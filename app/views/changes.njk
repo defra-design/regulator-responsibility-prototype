@@ -56,6 +56,26 @@
         </p>
       {% endif %}
 
+      {# Themes bundle related records into one impact view. Shown above the
+         list because they answer "where does all of X land?" — the question a
+         flat, newest-first list can't. #}
+      {% if themes and themes.length %}
+        <h2 class="govuk-heading-m govuk-!-margin-top-4">Themes</h2>
+        <p class="govuk-hint">The full impact of one behaviour, bundled across every change and surface it touched.</p>
+        <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-6">
+          {% for theme in themes %}
+            <li>
+              <a class="govuk-link govuk-!-font-weight-bold" href="/changes/theme/{{ theme.slug }}">{{ theme.title }}</a>
+              <span class="govuk-body-s">({{ theme.changeCount }} change{{ 's' if theme.changeCount != 1 else '' }})</span>
+              {% if theme.summary %}
+                <span class="govuk-body-s govuk-!-display-block">{{ theme.summary }}</span>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+        <hr class="govuk-section-break govuk-section-break--visible govuk-!-margin-bottom-6">
+      {% endif %}
+
       {% if changes and changes.length %}
         {% set rows = [] %}
         {% for change in changes %}

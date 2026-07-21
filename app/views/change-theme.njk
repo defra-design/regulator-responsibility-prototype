@@ -1,0 +1,133 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  {{ theme.title }} – {{ serviceName }} prototype
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      html: "Prototype",
+      classes: "govuk-tag--green"
+    },
+    html: 'What has changed in the prototype.'
+  }) }}
+  {{ govukBackLink({
+    text: "Back to all changes",
+    href: "/changes"
+  }) }}
+{% endblock %}
+
+{# Type prefix shown before each child record title. #}
+{% set _changeTypeLabels = { bug: "Bug", fix: "Fix", change: "Change", new: "New" } %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <span class="govuk-caption-l">Change theme</span>
+      <h1 class="govuk-heading-l">{{ theme.title }}</h1>
+      {% if theme.summary %}
+        <p class="govuk-body-l">{{ theme.summary }}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  {# The impact matrix — the whole point of a theme. One row per surface the
+     behaviour touched, so a BA sees the full footprint without opening a
+     single record. Wide, so it scrolls inside its own container. #}
+  {% if theme.impacts and theme.impacts.length %}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-full">
+        <h2 class="govuk-heading-m govuk-!-margin-top-4">Every surface this changed</h2>
+
+        {% set rows = [] %}
+        {% for i in theme.impacts %}
+          {% set needCell = i.need if i.need else 'None (visual)' %}
+          {% set recordCell = '<a class="govuk-link" href="/changes/' + i.recordSlug + '">' + i.recordTitle + '</a>' %}
+          {% set row = [
+            { text: i.surface },
+            { text: i.persona },
+            { text: i.scenario },
+            { text: i.changed },
+            { text: i.placement },
+            { text: needCell },
+            { html: recordCell }
+          ] %}
+          {% set rows = (rows.push(row), rows) %}
+        {% endfor %}
+
+        <div class="app-table-scroll" style="overflow-x: auto;">
+          {{ govukTable({
+            caption: theme.impacts.length + " impact points across " + theme.changeCount + " changes",
+            captionClasses: "govuk-visually-hidden",
+            firstCellIsHeader: false,
+            classes: "govuk-body-s",
+            head: [
+              { text: "Surface" },
+              { text: "Persona" },
+              { text: "Scenario" },
+              { text: "What changed" },
+              { text: "Placement" },
+              { text: "Requirement" },
+              { text: "Record" }
+            ],
+            rows: rows
+          }) }}
+        </div>
+
+        <p class="govuk-hint">
+          Open a record for its before and after. Each requirement ID links from its own record to the user need it meets.
+        </p>
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {% if theme.why %}
+        <h2 class="govuk-heading-m govuk-!-margin-top-6">Why</h2>
+        {{ theme.why | markdown | safe }}
+      {% endif %}
+
+      {% if theme.changes and theme.changes.length %}
+        <h2 class="govuk-heading-m govuk-!-margin-top-6">The changes in this theme</h2>
+        <ul class="govuk-list govuk-list--spaced">
+          {% for change in theme.changes %}
+            {% set typePrefix = '' %}
+            {% if change.type and _changeTypeLabels[change.type] %}
+              {% set typePrefix = '<span class="govuk-!-font-weight-bold">[' + _changeTypeLabels[change.type] + ']</span> ' %}
+            {% endif %}
+            <li>
+              {{ typePrefix | safe }}<a class="govuk-link" href="/changes/{{ change.slug }}">{{ change.title }}</a>
+              <span class="govuk-body-s govuk-!-display-block">{{ change.why | firstParagraph }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      {% if theme.milestoneIds and theme.milestoneIds.length %}
+        <h2 class="govuk-heading-m govuk-!-margin-top-6">Milestones affected</h2>
+        <ul class="govuk-list govuk-list--bullet">
+          {% for id in theme.milestoneIds %}
+            <li>
+              <a class="govuk-link" href="/changes?milestone={{ id }}">{{ milestoneTitles[id] or id }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      {% if theme.needs and theme.needs.length %}
+        <h2 class="govuk-heading-m govuk-!-margin-top-6">User needs met</h2>
+        <ul class="govuk-list govuk-list--bullet">
+          {% for need in theme.needs %}
+            <li>
+              <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">{{ need }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+    </div>
+  </div>
+{% endblock %}

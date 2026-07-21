@@ -36,6 +36,7 @@ const path = require('path')
 
 const DATA_DIR = path.join(__dirname, '..', 'data')
 const CHANGES_DIR = path.join(DATA_DIR, 'changes')
+const THEMES_DIR = path.join(DATA_DIR, 'change-themes')
 const CHANGELOG_FILE = path.join(DATA_DIR, 'changelog.json')
 const MILESTONES_FILE = path.join(DATA_DIR, 'milestones.json')
 
@@ -196,10 +197,134 @@ function findChangeBySlug (slug) {
   }) || null
 }
 
+// ---------------------------------------------------------------------------
+// Themes — a bundle of related change records.
+//
+// A single behaviour (e.g. cancelling a submission) can shape several records
+// across milestones and folders, and no one record shows a BA the whole
+// footprint. A theme (app/data/change-themes/<slug>.json) names the child
+// records, and findThemeBySlug flattens their enriched pages into one impact
+// matrix — one row per surface the behaviour touched. Read from disk per
+// request, like records, so a theme is live the moment it is written.
+// ---------------------------------------------------------------------------
+
+function readThemes () {
+  let files
+  try {
+    files = fs.readdirSync(THEMES_DIR)
+  } catch (e) {
+    return {} // no themes yet
+  }
+
+  const bySlug = {}
+  files
+    .filter(function (f) { return f.endsWith('.json') && !f.startsWith('_') })
+    .forEach(function (f) {
+      const theme = readJson(path.join(THEMES_DIR, f), null)
+      if (!theme) return
+      const slug = theme.slug || f.replace(/\.json$/, '')
+      bySlug[slug] = Object.assign({}, theme, { slug: slug })
+    })
+
+  return bySlug
+}
+
+// A map of slug -> resolved change, so a theme can look its children up without
+// re-scanning the whole list per child.
+function changesBySlug () {
+  const bySlug = {}
+  findChanges().forEach(function (c) { if (c.slug) bySlug[c.slug] = c })
+  return bySlug
+}
+
+// Every theme, newest child first, for the list at /changes. Carries a child
+// count and the date of its most recent child so it can sort against changes.
+function getThemes () {
+  const themes = readThemes()
+  const bySlug = changesBySlug()
+
+  return Object.keys(themes)
+    .map(function (slug) {
+      const theme = themes[slug]
+      const children = (theme.changeSlugs || [])
+        .map(function (s) { return bySlug[s] })
+        .filter(Boolean)
+
+      let isoDate = ''
+      children.forEach(function (c) { if (c.isoDate > isoDate) isoDate = c.isoDate })
+
+      return Object.assign({}, theme, {
+        slug: slug,
+        changeCount: children.length,
+        isoDate: isoDate
+      })
+    })
+    .sort(function (a, b) {
+      return a.isoDate < b.isoDate ? 1 : (a.isoDate > b.isoDate ? -1 : 0)
+    })
+}
+
+// One theme, with its child records resolved and their enriched pages
+// flattened into an impact matrix — the whole point of the bundle. Returns
+// null for an unknown slug so the route can 404.
+function findThemeBySlug (slug) {
+  const theme = readThemes()[slug]
+  if (!theme) return null
+
+  const bySlug = changesBySlug()
+  const children = (theme.changeSlugs || [])
+    .map(function (s) { return bySlug[s] })
+    .filter(Boolean)
+
+  // One row per page entry across every child, carrying the record it came
+  // from. The enriched fields (surface/persona/scenario/placement/changed/
+  // need) are optional on a page — a child that predates enrichment still
+  // contributes rows, just sparser ones.
+  const impacts = []
+  children.forEach(function (change) {
+    (change.pages || []).forEach(function (page) {
+      impacts.push({
+        surface: page.surface || '',
+        persona: page.persona || '',
+        scenario: page.scenario || '',
+        changed: page.changed || '',
+        placement: page.placement || '',
+        need: page.need || '',
+        url: page.url,
+        label: page.label,
+        recordSlug: change.slug,
+        recordTitle: change.title
+      })
+    })
+  })
+
+  // Collect milestones and needs across the whole theme for its header.
+  const milestoneIds = []
+  const needs = []
+  children.forEach(function (c) {
+    (c.milestoneIds || []).forEach(function (id) {
+      if (milestoneIds.indexOf(id) === -1) milestoneIds.push(id)
+    });
+    (c.needs || []).forEach(function (n) {
+      if (n && needs.indexOf(n) === -1) needs.push(n)
+    })
+  })
+
+  return Object.assign({}, theme, {
+    slug: slug,
+    changes: children,
+    impacts: impacts,
+    milestoneIds: milestoneIds,
+    needs: needs
+  })
+}
+
 module.exports = {
   findChanges,
   findChangesForMilestone,
   findChangesByMilestone,
   findChangeBySlug,
-  getMilestones
+  getMilestones,
+  getThemes,
+  findThemeBySlug
 }

@@ -53,7 +53,9 @@ const {
   findChanges,
   findChangesByMilestone,
   findChangeBySlug,
-  getMilestones
+  getMilestones,
+  getThemes,
+  findThemeBySlug
 } = require('./utils/find-changes');
 const config = require('./config.json');
 const journeys = require('./data/journeys.json');
@@ -850,11 +852,39 @@ router.get('/changes', function (req, res) {
   var milestoneTitles = {};
   milestones.forEach(function (m) { milestoneTitles[m.id] = m.title; });
 
+  // Themes bundle related records into one impact view. Shown only on the
+  // unfiltered list — they span milestones, so they don't belong under a
+  // single milestone filter.
+  var themes = selected ? [] : getThemes();
+
   res.render('changes', {
     changes: changes,
+    themes: themes,
     milestones: milestones,
     milestoneTitles: milestoneTitles,
     selectedMilestone: selected
+  });
+});
+
+/**
+ * A theme — the full impact of one behaviour, bundled across every record and
+ * surface it touched. The route that answers "where does all of X land?".
+ *
+ * Two path segments, so it never collides with /changes/:slug.
+ *
+ * Route: GET /changes/theme/:slug
+ * Template: views/change-theme.njk
+ */
+router.get('/changes/theme/:slug', function (req, res, next) {
+  var theme = findThemeBySlug(req.params.slug);
+  if (!theme) return next();
+
+  var milestoneTitles = {};
+  getMilestones().forEach(function (m) { milestoneTitles[m.id] = m.title; });
+
+  res.render('change-theme', {
+    theme: theme,
+    milestoneTitles: milestoneTitles
   });
 });
 
