@@ -62,12 +62,14 @@
     },
     {
       "name": "The cancelled record is set aside from active work",
-      "description": "The cancelled record is closed — there is nothing left to do to it — so it lifts out of the admin's \"Assigned to me\" list into a separate Cancelled submissions table beneath it. That table has no count, checkboxes or actions: it is a record to refer back to, not a workload.",
+      "description": "The cancelled record is closed — there is nothing left to do to it — so it lifts out of the admin's \"Assigned to me\" list into a separate Cancelled submissions table beneath it. That table has no count, checkboxes or actions: it is a record to refer back to, not a workload. For a basic user, the same closed submission sits in their Completed tab, out of their active To action list.",
       "pages": [
-        { "label": "Admin — Assigned to me", "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?tab=mine&producer-type=direct-producer" }
+        { "label": "Admin — Assigned to me", "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?tab=mine&producer-type=direct-producer" },
+        { "label": "Basic user — Completed tab", "url": "/v3/certificates-of-compliance/allocation/basic-user/certificates?mvp-coc-search=105300" }
       ],
       "shots": [
-        { "record": "cancelled-submissions-own-table", "label": "Assigned to me — a cancelled case", "note": "Cancelled rows lift out of the workload list into their own table.", "persona": "Admin user", "where": "Admin — Assigned to me", "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?tab=mine&producer-type=direct-producer", "scenario": "Admin has a cancelled case", "need": "ALLOC-16, ALLOC-19" }
+        { "record": "cancelled-submissions-own-table", "label": "Assigned to me — a cancelled case", "note": "Cancelled rows lift out of the workload list into their own table.", "persona": "Admin user", "where": "Admin — Assigned to me", "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?tab=mine&producer-type=direct-producer", "scenario": "Admin has a cancelled case", "need": "ALLOC-16, ALLOC-19" },
+        { "record": "submission-lifecycle-in-allocation", "label": "Basic user task list", "note": "For a basic user, the cancelled submission is closed, so it sits in the Completed tab — out of their active To action list.", "persona": "Basic user", "where": "Basic user task list — Completed tab", "url": "/v3/certificates-of-compliance/allocation/basic-user/certificates?mvp-coc-search=105300", "scenario": "Caseworker with a cancelled case", "need": "SPV3" }
       ]
     },
     {
