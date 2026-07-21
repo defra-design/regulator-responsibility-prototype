@@ -25,6 +25,7 @@ process.
   "slug": "unassign-from-admin-search",
   "title": "Admin users can unassign a case from search results",
   "type": "new",
+  "categories": ["logic"],
   "date": "2026-07-16",
   "why": "One plain sentence saying what was wrong.\n\n**The problem**\n\n- A short bullet per problem.\n\n**What changed**\n\n- A short bullet per change.",
   "milestones": ["coc-iteration-2"],
@@ -46,7 +47,8 @@ process.
 |---|---|
 | `slug` | Must match the filename, and the `Change:` trailer on each commit in the piece of work. That trailer is what groups the commits together. |
 | `title` | Short, verb-led action describing what changed — e.g. "Move cancelled submissions to their own table". This is what shows on the card. |
-| `type` | One of `bug` (a data or logic defect), `fix` (a smaller correction or consistency tidy-up), `change` (an adjustment to existing design) or `new` (new functionality). Renders as a `[Bug]` / `[Fix]` / `[Change]` / `[New]` prefix before the title on the card and at `/changes`. |
+| `type` | One of `bug` (a data or logic defect), `fix` (a smaller correction or consistency tidy-up), `change` (an adjustment to existing design) or `new` (new functionality). Renders as a coloured tag (red / blue / yellow / green) above the title on the card and at `/changes`. |
+| `categories` | Optional array of design-type categories — the *nature* of the change, a separate axis from `type`. Any of `visual` (how it looks), `logic` (how it behaves), `content` (the words) or `data` (the underlying values). A change can carry several — e.g. `["logic", "data"]`. Renders as grey 14px tags next to the type tag. Omit if none apply. |
 | `date` | `YYYY-MM-DD`. Used for ordering. |
 | `why` | Markdown, rendered through the `markdown` filter. The bit that matters — a BA can read the diff, they cannot read your reasoning. **Short, simple language and bullet points** — see "Writing the why" below. |
 | `milestones` | Optional. Leave it out and the milestones are inferred from the folders the commits touched. Set it to override — useful when a shared include change touches three folders but is really about one. `[]` means the change belongs to no card and shows only at `/changes`. |

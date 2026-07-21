@@ -18,10 +18,15 @@
   }) }}
 {% endblock %}
 
-{# Type prefix shown before a change title: [Bug] (a data or logic defect),
-   [Fix] (a smaller correction or consistency tidy-up), [Change] (an adjustment
-   to existing design) or [New] (new functionality). #}
+{# A row of compact (14px) tags sits above each change title: the type — Bug
+   (a data or logic defect), Fix (a smaller correction), Change (an adjustment
+   to existing design) or New (new functionality), coloured by type — followed
+   by the design-type categories (the NATURE of the change: how it looks /
+   behaves / reads / what data it holds), a separate axis. A change can carry
+   more than one category. #}
 {% set _changeTypeLabels = { bug: "Bug", fix: "Fix", change: "Change", new: "New" } %}
+{% set _changeTypeColours = { bug: "govuk-tag--red", fix: "govuk-tag--blue", change: "govuk-tag--yellow", new: "govuk-tag--green" } %}
+{% set _changeCategoryLabels = { visual: "Visual", logic: "Logic", content: "Content", data: "Data" } %}
 
 {% block content %}
   <div class="govuk-grid-row">
@@ -80,18 +85,27 @@
         {% set rows = [] %}
         {% for change in changes %}
 
-          {# Type prefix before the title: [Fix] / [Change] / [New]. #}
-          {% set typePrefix = '' %}
+          {# A compact tag row above the title: coloured type tag, then grey
+             category tags. #}
+          {% set tagsHtml = '' %}
           {% if change.type and _changeTypeLabels[change.type] %}
-            {% set typePrefix = '<span class="govuk-!-font-weight-bold">[' + _changeTypeLabels[change.type] + ']</span> ' %}
+            {% set tagsHtml = tagsHtml + '<strong class="govuk-tag ' + _changeTypeColours[change.type] + ' govuk-!-font-size-14">' + _changeTypeLabels[change.type] + '</strong> ' %}
+          {% endif %}
+          {% for cat in change.categories %}
+            {% if _changeCategoryLabels[cat] %}
+              {% set tagsHtml = tagsHtml + '<strong class="govuk-tag govuk-tag--grey govuk-!-font-size-14">' + _changeCategoryLabels[cat] + '</strong> ' %}
+            {% endif %}
+          {% endfor %}
+          {% if tagsHtml %}
+            {% set tagsHtml = '<div class="govuk-!-margin-bottom-1">' + tagsHtml + '</div>' %}
           {% endif %}
 
           {# Only a curated record has somewhere to link to. A bare commit
              shows its title as plain text. #}
           {% if change.hasRecord %}
-            {% set titleCell = typePrefix + '<a class="govuk-link govuk-!-font-weight-bold" href="/changes/' + change.slug + '">' + change.title + '</a>' %}
+            {% set titleCell = tagsHtml + '<a class="govuk-link govuk-!-font-weight-bold" href="/changes/' + change.slug + '">' + change.title + '</a>' %}
           {% else %}
-            {% set titleCell = change.title %}
+            {% set titleCell = tagsHtml + change.title %}
           {% endif %}
 
           {% set milestoneLabels = [] %}

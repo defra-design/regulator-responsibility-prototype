@@ -2,6 +2,7 @@
   "slug": "changes-on-milestone-cards",
   "title": "Show recent changes on milestone cards",
   "type": "new",
+  "categories": ["visual", "logic"],
   "date": "2026-07-16",
   "why": "Keeping requirements in step with the prototype meant clicking through it and comparing against memory. There was no record of what changed, why, or where — so a change could land and go unnoticed until someone happened to open the right page.\n\nEach milestone card now lists its three most recent changes, and `/changes` holds the full list, filterable by milestone. Which commits belong to which milestone is worked out from the files each commit touches, matched against the folder paths in `app/data/milestones.json` — not from commit message scopes, which only about half the history follows.\n\nThis first pass reads the existing history, so every card has a change list without anything being written by hand. Where a change has a record like this one, the card links to it and you get the reasoning and the before and after. Where it does not, the card falls back to the commit description.",
   "milestones": [],

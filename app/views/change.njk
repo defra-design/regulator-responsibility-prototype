@@ -22,6 +22,18 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <span class="govuk-caption-l">{{ change.date | displayDate }}</span>
+      {# A compact tag row above the title: coloured type tag, then grey
+         category tags (the nature of the change — how it looks / behaves /
+         reads / what data it holds). #}
+      {% set _changeTypeLabels = { bug: "Bug", fix: "Fix", change: "Change", new: "New" } %}
+      {% set _changeTypeColours = { bug: "govuk-tag--red", fix: "govuk-tag--blue", change: "govuk-tag--yellow", new: "govuk-tag--green" } %}
+      {% set _changeCategoryLabels = { visual: "Visual", logic: "Logic", content: "Content", data: "Data" } %}
+      {% if (change.type and _changeTypeLabels[change.type]) or (change.categories and change.categories.length) %}
+        <p class="govuk-!-margin-bottom-2">
+          {% if change.type and _changeTypeLabels[change.type] %}<strong class="govuk-tag {{ _changeTypeColours[change.type] }} govuk-!-font-size-14">{{ _changeTypeLabels[change.type] }}</strong> {% endif %}
+          {% for cat in change.categories %}{% if _changeCategoryLabels[cat] %}<strong class="govuk-tag govuk-tag--grey govuk-!-font-size-14">{{ _changeCategoryLabels[cat] }}</strong> {% endif %}{% endfor %}
+        </p>
+      {% endif %}
       <h1 class="govuk-heading-l">{{ change.title }}</h1>
     </div>
   </div>

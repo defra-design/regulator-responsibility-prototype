@@ -19,6 +19,7 @@
 //     slug,          // null for an ungrouped commit with no record
 //     title,
 //     type,          // 'bug' | 'fix' | 'change' | 'new' — record only, drives the type prefix
+//     categories,    // ['visual'|'logic'|'content'|'data'] — record only, tags next to the type
 //     body,          // markdown-ish prose from the commit body
 //     why,           // record only — the rationale a BA needs
 //     date,          // 'YYYY-MM-DD'
@@ -80,6 +81,9 @@ function toChange (entry, milestoneIds, record) {
     title: entry ? entry.title : '',
     // 'bug' | 'fix' | 'change' | 'new' — record only, drives the type prefix.
     type: '',
+    // 'visual' | 'logic' | 'content' | 'data' — record only, the NATURE of the
+    // change shown as tags next to the type prefix. A change can carry several.
+    categories: [],
     body: entry ? entry.body : '',
     why: '',
     date: entry ? entry.date : '',
@@ -98,6 +102,7 @@ function toChange (entry, milestoneIds, record) {
   return Object.assign(base, {
     title: record.title || base.title,
     type: record.type || '',
+    categories: record.categories || [],
     why: record.why || '',
     date: record.date || base.date,
     // Sort on when the work actually landed, which is what the commits say. A
