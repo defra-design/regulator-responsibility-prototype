@@ -29,82 +29,75 @@
     </div>
   </div>
 
-  {# The process map — how the behaviour is meant to work, at a glance. Each
-     stage jumps to its detailed section below. #}
+  {# How the behaviour works, as an MoJ activity timeline — one item per stage,
+     each carrying the pages it shows on and the before/after inline, so the
+     process and the UI that makes it real sit together. #}
   {% if theme.process and theme.process.length %}
     <div class="govuk-grid-row">
-      <div class="govuk-grid-column-two-thirds">
+      <div class="govuk-grid-column-full">
         <h2 class="govuk-heading-m govuk-!-margin-top-4">How it works</h2>
-        <ol class="change-map">
+
+        <div class="moj-timeline">
           {% for stage in theme.process %}
-            <li class="change-map__stage">
-              <span class="change-num change-map__num">{{ stage.number }}</span>
-              <a class="govuk-link govuk-!-font-weight-bold" href="#stage-{{ stage.number }}">{{ stage.name }}</a>
-              {% if stage.description %}
-                <span class="govuk-body-s govuk-!-display-block govuk-!-margin-top-1">{{ stage.description }}</span>
-              {% endif %}
-            </li>
+            <div class="moj-timeline__item" id="stage-{{ stage.number }}">
+              <div class="moj-timeline__header">
+                <h3 class="moj-timeline__title">{{ stage.name }}</h3>
+              </div>
+              <div class="moj-timeline__description">
+
+                <div class="govuk-grid-row">
+                  <div class="govuk-grid-column-two-thirds">
+                    {% if stage.description %}
+                      <p class="govuk-body">{{ stage.description }}</p>
+                    {% endif %}
+
+                    {% if stage.pages and stage.pages.length %}
+                      <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">Where it shows</p>
+                      <ul class="govuk-list govuk-list--spaced">
+                        {% for page in stage.pages %}
+                          <li><a class="govuk-link" href="{{ page.url }}">{{ page.label }}</a></li>
+                        {% endfor %}
+                      </ul>
+                    {% endif %}
+                  </div>
+                </div>
+
+                {% for shot in stage.shots %}
+                  <div class="govuk-grid-row govuk-!-margin-top-2 govuk-!-margin-bottom-6">
+                    <div class="govuk-grid-column-full govuk-!-margin-bottom-2">
+                      {% if shot.persona %}
+                        {{ govukTag({ text: shot.persona, classes: "govuk-tag--grey govuk-!-margin-right-2" }) }}
+                      {% endif %}
+                      {% if shot.note %}<span class="govuk-body">{{ shot.note }}</span>{% endif %}
+                    </div>
+                    <div class="govuk-grid-column-one-half">
+                      <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">Before</p>
+                      <a href="/public/images/{{ shot.before }}" target="_blank" rel="noreferrer noopener">
+                        <img src="/public/images/{{ shot.before }}" alt="{{ stage.name }} — before" class="change__screenshot">
+                      </a>
+                    </div>
+                    <div class="govuk-grid-column-one-half">
+                      <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">After</p>
+                      <a href="/public/images/{{ shot.after }}" target="_blank" rel="noreferrer noopener">
+                        <img src="/public/images/{{ shot.after }}" alt="{{ stage.name }} — after" class="change__screenshot">
+                      </a>
+                    </div>
+                  </div>
+                {% endfor %}
+
+              </div>
+            </div>
           {% endfor %}
-        </ol>
+        </div>
       </div>
     </div>
-
-    {# Each stage in full: what it means, the pages it shows on, and the
-       before/after that makes it real — all inline, nothing to click out to. #}
-    {% for stage in theme.process %}
-      <section class="change-stage" id="stage-{{ stage.number }}">
-        <div class="govuk-grid-row">
-          <div class="govuk-grid-column-two-thirds">
-            <div class="change-stage__heading">
-              <span class="change-num">{{ stage.number }}</span>
-              <h2 class="govuk-heading-m govuk-!-margin-bottom-0">{{ stage.name }}</h2>
-            </div>
-            {% if stage.description %}
-              <p class="govuk-body">{{ stage.description }}</p>
-            {% endif %}
-
-            {% if stage.pages and stage.pages.length %}
-              <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">Where it shows</p>
-              <ul class="govuk-list govuk-list--spaced">
-                {% for page in stage.pages %}
-                  <li><a class="govuk-link" href="{{ page.url }}">{{ page.label }}</a></li>
-                {% endfor %}
-              </ul>
-            {% endif %}
-          </div>
-        </div>
-
-        {% for shot in stage.shots %}
-          <div class="govuk-grid-row govuk-!-margin-top-2 govuk-!-margin-bottom-6">
-            <div class="govuk-grid-column-full govuk-!-margin-bottom-2">
-              {% if shot.persona %}
-                {{ govukTag({ text: shot.persona, classes: "govuk-tag--grey govuk-!-margin-right-2" }) }}
-              {% endif %}
-              {% if shot.note %}<span class="govuk-body">{{ shot.note }}</span>{% endif %}
-            </div>
-            <div class="govuk-grid-column-one-half">
-              <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">Before</p>
-              <a href="/public/images/{{ shot.before }}" target="_blank" rel="noreferrer noopener">
-                <img src="/public/images/{{ shot.before }}" alt="{{ stage.name }} — before" class="change__screenshot">
-              </a>
-            </div>
-            <div class="govuk-grid-column-one-half">
-              <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">After</p>
-              <a href="/public/images/{{ shot.after }}" target="_blank" rel="noreferrer noopener">
-                <img src="/public/images/{{ shot.after }}" alt="{{ stage.name }} — after" class="change__screenshot">
-              </a>
-            </div>
-          </div>
-        {% endfor %}
-      </section>
-    {% endfor %}
   {% endif %}
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
       {% if theme.milestoneIds and theme.milestoneIds.length %}
-        <h2 class="govuk-heading-m govuk-!-margin-top-8">Milestones affected</h2>
+        <h2 class="govuk-heading-m govuk-!-margin-top-6">Milestones affected</h2>
         <ul class="govuk-list govuk-list--bullet">
           {% for id in theme.milestoneIds %}
             <li><a class="govuk-link" href="/changes?milestone={{ id }}">{{ milestoneTitles[id] or id }}</a></li>
