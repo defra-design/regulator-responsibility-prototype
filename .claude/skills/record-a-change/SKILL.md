@@ -5,7 +5,8 @@ description: >
   requirements in step with the prototype without clicking through it. Runs the
   whole process in order: capture the before screenshot (cropped) BEFORE
   editing, build with a Change: trailer on every commit, capture the after,
-  write the record at app/data/changes/<slug>.json, regenerate the changelog.
+  write the record at app/data/changes/<slug>.json, check whether it supersedes
+  an earlier record, regenerate the changelog.
   Use when starting any user-facing design change, or when the user says
   "record this change", "write a change record", "capture before and after",
   "add this to /changes", or asks what changed on a milestone card. Invoke this
@@ -104,6 +105,13 @@ Fields and the full table: `app/data/changes/README.md`. Canonical example:
 `admin-user-in-workload-and-assign.json`. Records are read from disk per
 request, so it is live as soon as it is saved — no build, no restart.
 
+- **`title`** — a short, verb-led action, e.g. "Move cancelled submissions to
+  their own table". This is what shows on the card and at `/changes`.
+- **`type`** — one of `bug` (a data or logic defect), `fix` (a smaller
+  correction or consistency tidy-up), `change` (an adjustment to existing
+  design) or `new` (new functionality). Shows as a `[Bug]` / `[Fix]` /
+  `[Change]` / `[New]` prefix before the title.
+
 **The `why` is the bit that matters.** A BA can read the diff; they cannot read
 your reasoning. House style is **short, simple language and bullet points**:
 
@@ -126,7 +134,37 @@ record, spots what moves a requirement, and gets out.
 Cite `needs` IDs from `/docs/caseworking/research/regulator-user-needs` where
 the change meets one. Omit if it meets none — **don't invent one**.
 
-### 5. Regenerate the changelog
+### 5. Check whether this supersedes an earlier record
+
+A change often revises something already recorded — the same page, the same
+panel, a pattern an earlier record described. Two records then describe the
+same area and the older one describes a state that no longer exists. That is
+exactly what confuses a BA reading the history.
+
+Before regenerating the changelog, scan `app/data/changes/` for a record
+covering the same ground: start with records that share a `pages` url, then
+read any whose `why` describes the behaviour you just changed.
+
+If one is now out of date, **do not silently edit or delete it — ask the
+user** (an `AskUserQuestion` with these options) what to do with the older
+record:
+
+- **Update** — reword it so it describes the current state; its slug and URL
+  stay.
+- **Merge** — fold its point into the new record, then remove the old one.
+- **Remove** — delete it outright when the new record fully covers it.
+- **Leave** — the two are genuinely separate changes.
+
+Acting on the choice:
+
+- **Remove / merge** — `git rm` the old `app/data/changes/<slug>.json` and its
+  `app/assets/images/changes/<slug>/` folder, and reword the surviving record
+  so it stands alone (drop any "this revises …" cross-reference). A
+  `/changes/<slug>` URL for a removed record 404s on its own — the route only
+  serves a slug that still has a record.
+- **Update** — edit the older record's `title` / `why` in place.
+
+### 6. Regenerate the changelog
 
 ```
 npm run changelog

@@ -229,7 +229,7 @@ Milestone cards show their last 3 changes; `/changes` holds the full list; `/cha
 
 **→ Invoke the `record-a-change` skill. Do it BEFORE you edit anything** — step 1 is capturing the before screenshot, and once the template changes the old design is gone from the working tree.
 
-The skill runs the whole process: capture before (cropped) → build with a `Change:` trailer on every commit → capture after → write the record → `npm run changelog`. It carries the crop flags, the `why` house style, the recovery route for a missed before, and the gotchas.
+The skill runs the whole process: capture before (cropped) → build with a `Change:` trailer on every commit → capture after → write the record → check whether it supersedes an earlier record (ask before updating/merging/removing it) → `npm run changelog`. It carries the crop flags, the `why` house style, the recovery route for a missed before, and the gotchas.
 
 Commit message shape — `Change:` is the only mandatory addition, and it is what groups the commits into one change:
 
