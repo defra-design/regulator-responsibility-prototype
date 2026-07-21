@@ -1,7 +1,7 @@
 {
   "slug": "cancelled-submission-lifecycle",
   "title": "Show all of a producer's submissions in search",
-  "type": "fix",
+  "type": "bug",
   "date": "2026-07-16",
   "why": "Search and the certificate contradicted each other: a cancelled certificate showed as \"Not submitted\" in search, but opening it showed \"Cancelled\". Search also only ever showed one row per producer, so where a producer was cancelled and resubmitted, the cancellation — the reason the resubmission exists — was invisible.\n\n- Search lists **one row per submission, most recent first**, so the current submission leads and cancellations sit below it\n- Each row opens the submission it describes: a cancelled one opens its frozen snapshot, the live one opens the certificate\n- The Current year list links each entry to the submission the action was taken on\n- Cancelling leaves the producer owing a new submission, now shown as \"Not submitted\" — the Not submitted tab opens that, not the cancelled certificate\n\nA producer can submit more than once in a compliance year, and that sequence is already recorded in each certificate's submission history, so it is read from there rather than invented. A cancellation ends a submission; an acceptance does not, because the regulator can accept a submission and later cancel the same one.",
   "milestones": ["coc-iteration-1"],

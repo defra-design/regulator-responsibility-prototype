@@ -15,11 +15,12 @@
    ============================================================ #}
 
 {% macro milestoneChanges(changesByMilestone, milestoneId) %}
-  {# Type prefix shown before a change title: [Fix] (something was wrong),
-     [Change] (an adjustment to existing design) or [New] (new functionality).
-     Defined inside the macro because an imported macro cannot reach the
-     importing template's variables. #}
-  {% set _typeLabels = { fix: "Fix", change: "Change", new: "New" } %}
+  {# Type prefix shown before a change title: [Bug] (a data or logic defect),
+     [Fix] (a smaller correction or consistency tidy-up), [Change] (an
+     adjustment to existing design) or [New] (new functionality). Defined
+     inside the macro because an imported macro cannot reach the importing
+     template's variables. #}
+  {% set _typeLabels = { bug: "Bug", fix: "Fix", change: "Change", new: "New" } %}
   {% set changes = changesByMilestone[milestoneId] %}
   {% if changes and changes.length %}
     <div class="index__changes">

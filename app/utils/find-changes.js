@@ -18,7 +18,7 @@
 //   {
 //     slug,          // null for an ungrouped commit with no record
 //     title,
-//     type,          // 'fix' | 'change' | 'new' — record only, drives the type tag
+//     type,          // 'bug' | 'fix' | 'change' | 'new' — record only, drives the type prefix
 //     body,          // markdown-ish prose from the commit body
 //     why,           // record only — the rationale a BA needs
 //     date,          // 'YYYY-MM-DD'
@@ -77,7 +77,7 @@ function toChange (entry, milestoneIds, record) {
   const base = {
     slug: entry ? entry.slug : record.slug,
     title: entry ? entry.title : '',
-    // 'fix' | 'change' | 'new' — record only, drives the type tag on the title.
+    // 'bug' | 'fix' | 'change' | 'new' — record only, drives the type prefix.
     type: '',
     body: entry ? entry.body : '',
     why: '',

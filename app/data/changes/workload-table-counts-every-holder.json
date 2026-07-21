@@ -1,7 +1,7 @@
 {
   "slug": "workload-table-counts-every-holder",
-  "title": "Count every held case in the team workload",
-  "type": "fix",
+  "title": "Fix the team workload count for compliance schemes",
+  "type": "bug",
   "date": "2026-07-20",
   "why": "On the compliance schemes view the headline said 9 pending submissions were assigned, but the Team workload table below it totalled 4. Five assigned cases were counted nowhere.\n\n**The problem**\n\n- Compliance schemes are worked by a separate team of four. The workload table listed those four and no one else.\n- Five pending schemes are held by a direct-producer caseworker who carries schemes as well. She was not in the table, so her cases vanished from it.\n- The figures on one screen disagreed: Assigned said 9, the table's Pending total said 4.\n\n**What changed**\n\n- The table now also lists anyone outside the producer type's team who is actually holding one of its cases.\n- Pending totals 9, matching the Assigned figure above it.\n- To assign 3 plus Assigned 9 now matches the Pending tab count of 12.\n- Direct producers were never affected and are unchanged — 65 either way.\n\n**What did not change**\n\n- Who a case can be assigned to. The assign and distribute lists are still the producer type's own team. This only changes who is counted.\n\n**Where**\n\n- The admin user certificates page, Team workload, compliance schemes view.",
   "milestones": ["coc-iteration-2"],

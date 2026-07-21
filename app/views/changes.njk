@@ -18,9 +18,10 @@
   }) }}
 {% endblock %}
 
-{# Type prefix shown before a change title: [Fix] (something was wrong),
-   [Change] (an adjustment to existing design) or [New] (new functionality). #}
-{% set _changeTypeLabels = { fix: "Fix", change: "Change", new: "New" } %}
+{# Type prefix shown before a change title: [Bug] (a data or logic defect),
+   [Fix] (a smaller correction or consistency tidy-up), [Change] (an adjustment
+   to existing design) or [New] (new functionality). #}
+{% set _changeTypeLabels = { bug: "Bug", fix: "Fix", change: "Change", new: "New" } %}
 
 {% block content %}
   <div class="govuk-grid-row">
