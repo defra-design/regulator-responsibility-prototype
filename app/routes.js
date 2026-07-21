@@ -834,7 +834,12 @@ router.get('/changes', function (req, res) {
   var selectedId = req.query.milestone || null;
   var selected = milestones.find(function (m) { return m.id === selectedId; }) || null;
 
-  var changes = findChanges();
+  // Only changes with a curated record are listed. A bare commit (refactor,
+  // chore, data fix) has no record to open, so it stays in git rather than
+  // adding noise here.
+  var changes = findChanges().filter(function (change) {
+    return change.hasRecord;
+  });
   if (selected) {
     changes = changes.filter(function (change) {
       return change.milestoneIds.indexOf(selected.id) !== -1;
