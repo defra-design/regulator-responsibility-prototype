@@ -36,6 +36,7 @@ const fs = require('fs')
 const path = require('path')
 
 const DATA_DIR = path.join(__dirname, '..', 'data')
+const DOCS_DIR = path.join(__dirname, '..', 'docs')
 const CHANGES_DIR = path.join(DATA_DIR, 'changes')
 const THEMES_DIR = path.join(DATA_DIR, 'change-themes')
 const CHANGELOG_FILE = path.join(DATA_DIR, 'changelog.json')
@@ -75,6 +76,41 @@ function getMilestones () {
   return raw.milestones || []
 }
 
+// Userflow diagrams that walk through one or more change records end to end. A
+// flow manifest (app/docs/<topic>/flows/<slug>.flow.json) may carry a `changes`
+// array naming the record slugs it illustrates, so a change page can link to
+// the flow that shows it in the app. The mapping lives on the flow — one place,
+// like a theme's changeSlugs — and is inverted here to changeSlug -> [links].
+function readFlowManifests () {
+  const out = []
+  ;(function walk (dir) {
+    let entries
+    try { entries = fs.readdirSync(dir, { withFileTypes: true }) } catch (e) { return }
+    entries.forEach(function (e) {
+      const p = path.join(dir, e.name)
+      if (e.isDirectory()) { if (e.name !== 'node_modules' && e.name.charAt(0) !== '.') walk(p) }
+      else if (e.name.endsWith('.flow.json')) {
+        const flow = readJson(p, null)
+        if (flow) out.push(flow)
+      }
+    })
+  })(DOCS_DIR)
+  return out
+}
+
+function flowsByChangeSlug () {
+  const map = {}
+  readFlowManifests().forEach(function (flow) {
+    if (!flow.slug || !Array.isArray(flow.changes)) return
+    const link = { title: flow.title || flow.slug, url: '/docs/' + (flow.topic || 'shared') + '/flows/' + flow.slug }
+    flow.changes.forEach(function (slug) {
+      if (!map[slug]) map[slug] = []
+      if (!map[slug].some(function (l) { return l.url === link.url })) map[slug].push(link)
+    })
+  })
+  return map
+}
+
 function toChange (entry, milestoneIds, record) {
   const base = {
     slug: entry ? entry.slug : record.slug,
@@ -92,6 +128,9 @@ function toChange (entry, milestoneIds, record) {
     needs: [],
     pages: [],
     beforeAfter: [],
+    // Userflow diagrams that walk through this change end to end, filled in by
+    // findChanges from the flow manifests. { title, url } each.
+    flows: [],
     commits: entry ? entry.commits : [],
     milestoneIds: milestoneIds
   }
@@ -154,6 +193,12 @@ function findChanges () {
     if (byKey[slug]) return
     const record = records[slug]
     changes.push(toChange(null, record.milestones || [], record))
+  })
+
+  // Link each change to any userflow diagram that walks through it.
+  const flowMap = flowsByChangeSlug()
+  changes.forEach(function (change) {
+    change.flows = (change.slug && flowMap[change.slug]) || []
   })
 
   changes.sort(function (a, b) {

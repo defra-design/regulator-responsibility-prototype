@@ -65,6 +65,23 @@
         </div>
       {% endif %}
 
+      {# A userflow diagram that walks this change through the app end to end,
+         mapped from the flow manifest's `changes` list (see find-changes.js). #}
+      {% if change.flows and change.flows.length %}
+        <div class="govuk-grid-row">
+          <div class="govuk-grid-column-two-thirds">
+            <h2 class="govuk-heading-m govuk-!-margin-top-6">Userflow</h2>
+            <ul class="govuk-list govuk-list--spaced">
+              {% for flow in change.flows %}
+                <li>
+                  <a class="govuk-link" href="{{ flow.url }}">{{ flow.title }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      {% endif %}
+
       {# Before and after, one row per page. The whole point of the record —
          a BA should be able to see the change without opening the prototype. #}
       {% if change.beforeAfter and change.beforeAfter.length %}
