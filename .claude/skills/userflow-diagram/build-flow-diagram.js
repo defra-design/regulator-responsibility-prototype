@@ -257,13 +257,13 @@ const scenarioBlocks = flow.scenarios.map(function (scenario, si) {
   return [
     '<section class="flow-scenario" aria-labelledby="scenario-h-' + (si + 1) + '">',
     '  <div class="flow-scenario__head">',
-    '    <h2 class="govuk-heading-l govuk-!-margin-bottom-1" id="scenario-h-' + (si + 1) + '">' + esc(scenario.name) + '</h2>',
-    '    <div class="flow-scenario__actions">',
+    '    <h2 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-' + (si + 1) + '">' + esc(scenario.name) + '</h2>',
+    scenario.description ? '    <p class="govuk-hint govuk-!-margin-bottom-3 flow-scenario__description">' + esc(scenario.description) + '</p>' : '',
+    '  </div>',
+    '  <div class="flow-scenario__actions">',
     modelJson ? '    <button type="button" class="govuk-button govuk-button--secondary" data-copy-mural="' + built.id + '">Copy to Mural</button>' : '',
     '    <button type="button" class="govuk-button govuk-button--secondary" data-download-svg="' + built.id + '" data-filename="' + esc((flow.slug || 'userflow') + '-' + (si + 1)) + '.png">Download scenario as PNG</button>',
-    '    </div>',
     '  </div>',
-    scenario.description ? '  <p class="govuk-body">' + esc(scenario.description) + '</p>' : '',
     modelJson ? '  <script type="application/json" data-mural-model="' + built.id + '">' + modelJson + '</script>' : '',
     '  <div class="flow-scroll">',
     built.svg,
@@ -293,10 +293,23 @@ const html = `<!DOCTYPE html>
     body { font-family: "GDS Transport", arial, sans-serif; }
     .flow-container { padding: 0 30px; max-width: none; }
     .flow-scenario { margin-bottom: 50px; }
-    .flow-scenario__head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-    .flow-scenario__head .govuk-button { margin-bottom: 0; }
-    .flow-scenario__actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .flow-scenario__head + .govuk-body { margin-bottom: 10px; }
+    .flow-scenario__head { max-width: 60em; }
+    .flow-scenario__actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 0 0 10px;
+      padding-top: 8px;
+      border-top: 1px solid #b1b4b6;
+    }
+    .flow-scenario__actions .govuk-button {
+      margin-bottom: 0;
+      padding: 7px 14px;
+      font-size: 14px;
+      line-height: 1.25;
+    }
     .flow-scroll { overflow-x: auto; padding: 10px; background: #f3f2f1; }
     .flow-scroll svg { display: block; }
     @media print {
