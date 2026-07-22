@@ -128,8 +128,10 @@ Iterate on the manifest + re-run capture/build until it reads well.
 ### 6. Hand over and commit
 Tell the user:
 - View: `http://localhost:3000/docs/<topic>/flows/<slug>` (also listed on `/docs`)
-- Download: "Download all scenarios as PNG" (whole diagram) or per-scenario
-  buttons; screenshots in the diagram are clickable links to the live pages.
+- Download: per-scenario "Download scenario as PNG" buttons; screenshots in the
+  diagram are clickable links to the live pages.
+- Navigate: multi-scenario flows show a Contents list, and each scenario has a
+  "Back to contents" link so readers can jump back to the top.
 
 Commit the `.flow.json` + `.html` together as one small commit.
 

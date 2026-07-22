@@ -55,7 +55,7 @@
       <span class="govuk-caption-xl">Userflow diagram</span>
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">CSoC Iteration 2 - Allocation</h1>
       
-<nav aria-label="Contents" class="govuk-!-margin-bottom-6 govuk-!-margin-top-8">
+<nav id="flow-contents" aria-label="Contents" class="govuk-!-margin-bottom-6 govuk-!-margin-top-8">
   <h2 class="govuk-heading-s govuk-!-margin-bottom-1">Contents</h2>
   <ul class="govuk-list govuk-!-margin-bottom-0">
     <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-1">Assign cases to a basic user</a></li>
@@ -67,8 +67,6 @@
     <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-7">Admin user finds a cancelled submission</a></li>
   </ul>
 </nav>
-      <button type="button" class="govuk-button govuk-!-margin-bottom-8" data-download-all data-filename="allocation.png">Download all scenarios as PNG</button>
-
 <section class="flow-scenario" aria-labelledby="scenario-h-1">
   <div class="flow-scenario__head">
     <h2 class="govuk-heading-l govuk-!-margin-bottom-1" id="scenario-h-1">Assign cases to a basic user</h2>
@@ -118,6 +116,7 @@
 <text x="1104.7042236328125" y="339.625" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Confirm</text>
 </svg>
   </div>
+  <p class="flow-scenario__backtotop govuk-!-margin-top-2"><a class="govuk-link govuk-link--no-visited-state" href="#flow-contents">&uarr; Back to contents</a></p>
 </section>
 
 <section class="flow-scenario" aria-labelledby="scenario-h-2">
@@ -181,6 +180,7 @@
 <text x="1784.7042236328125" y="205.1328125" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Confirm</text>
 </svg>
   </div>
+  <p class="flow-scenario__backtotop govuk-!-margin-top-2"><a class="govuk-link govuk-link--no-visited-state" href="#flow-contents">&uarr; Back to contents</a></p>
 </section>
 
 <section class="flow-scenario" aria-labelledby="scenario-h-3">
@@ -220,6 +220,7 @@
 <text x="457.514892578125" y="452.753662109375" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Assign to me</text>
 </svg>
   </div>
+  <p class="flow-scenario__backtotop govuk-!-margin-top-2"><a class="govuk-link govuk-link--no-visited-state" href="#flow-contents">&uarr; Back to contents</a></p>
 </section>
 
 <section class="flow-scenario" aria-labelledby="scenario-h-4">
@@ -259,6 +260,7 @@
 <text x="431.2569580078125" y="452.753662109375" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Unassign</text>
 </svg>
   </div>
+  <p class="flow-scenario__backtotop govuk-!-margin-top-2"><a class="govuk-link govuk-link--no-visited-state" href="#flow-contents">&uarr; Back to contents</a></p>
 </section>
 
 <section class="flow-scenario" aria-labelledby="scenario-h-5">
@@ -310,6 +312,7 @@
 <text x="1106.4867553710938" y="664.0390625" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Add note</text>
 </svg>
   </div>
+  <p class="flow-scenario__backtotop govuk-!-margin-top-2"><a class="govuk-link govuk-link--no-visited-state" href="#flow-contents">&uarr; Back to contents</a></p>
 </section>
 
 <section class="flow-scenario" aria-labelledby="scenario-h-6">
@@ -397,6 +400,7 @@
 <text x="3162.7678833007812" y="126.0703125" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Back to cases</text>
 </svg>
   </div>
+  <p class="flow-scenario__backtotop govuk-!-margin-top-2"><a class="govuk-link govuk-link--no-visited-state" href="#flow-contents">&uarr; Back to contents</a></p>
 </section>
 
 <section class="flow-scenario" aria-labelledby="scenario-h-7">
@@ -436,6 +440,7 @@
 <text x="525.98291015625" y="174.1953125" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Search</text>
 </svg>
   </div>
+  <p class="flow-scenario__backtotop govuk-!-margin-top-2"><a class="govuk-link govuk-link--no-visited-state" href="#flow-contents">&uarr; Back to contents</a></p>
 </section>
     </main>
   </div>
@@ -697,48 +702,6 @@
       })
     })
 
-    var allBtn = document.querySelector('[data-download-all]')
-    if (allBtn) {
-      allBtn.addEventListener('click', function () {
-        var sections = Array.prototype.slice.call(document.querySelectorAll('.flow-scenario'))
-        var TITLE_H = 56
-        var PAD = 30
-        var items = sections.map(function (sec) {
-          return {
-            title: sec.querySelector('h2').textContent,
-            svg: sec.querySelector('svg')
-          }
-        }).filter(function (it) { return it.svg })
-
-        var width = 0
-        var height = PAD
-        items.forEach(function (it) {
-          width = Math.max(width, it.svg.viewBox.baseVal.width)
-          height += TITLE_H + it.svg.viewBox.baseVal.height + PAD
-        })
-        var scale = exportScaleFor(width + PAD * 2, height)
-        Promise.all(items.map(function (it) { return svgToImage(it.svg, scale) })).then(function (imgs) {
-          var canvas = document.createElement('canvas')
-          canvas.width = (width + PAD * 2) * scale
-          canvas.height = height * scale
-          var ctx = canvas.getContext('2d')
-          ctx.imageSmoothingQuality = 'high'
-          ctx.scale(scale, scale)
-          ctx.fillStyle = '#ffffff'
-          ctx.fillRect(0, 0, width + PAD * 2, height)
-          var y = PAD
-          items.forEach(function (it, i) {
-            ctx.fillStyle = '#0b0c0c'
-            ctx.font = '700 26px "GDS Transport", arial, sans-serif'
-            ctx.fillText(it.title, PAD, y + 30)
-            y += TITLE_H
-            ctx.drawImage(imgs[i], PAD, y, it.svg.viewBox.baseVal.width, it.svg.viewBox.baseVal.height)
-            y += it.svg.viewBox.baseVal.height + PAD
-          })
-          download(canvas, allBtn.getAttribute('data-filename'))
-        })
-      })
-    }
   })()
   </script>
 </body>

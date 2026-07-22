@@ -240,7 +240,7 @@ function buildScenarioSvg (scenario, sIndex) {
 // ---- assemble the page ----
 const contentsLinks = flow.scenarios.length > 1
   ? [
-      '<nav aria-label="Contents" class="govuk-!-margin-bottom-6 govuk-!-margin-top-8">',
+      '<nav id="flow-contents" aria-label="Contents" class="govuk-!-margin-bottom-6 govuk-!-margin-top-8">',
       '  <h2 class="govuk-heading-s govuk-!-margin-bottom-1">Contents</h2>',
       '  <ul class="govuk-list govuk-!-margin-bottom-0">',
       flow.scenarios.map(function (s, i) {
@@ -268,6 +268,7 @@ const scenarioBlocks = flow.scenarios.map(function (scenario, si) {
     '  <div class="flow-scroll">',
     built.svg,
     '  </div>',
+    flow.scenarios.length > 1 ? '  <p class="flow-scenario__backtotop govuk-!-margin-top-2"><a class="govuk-link govuk-link--no-visited-state" href="#flow-contents">&uarr; Back to contents</a></p>' : '',
     '</section>'
   ].filter(Boolean).join('\n')
 }).join('\n\n')
@@ -345,7 +346,6 @@ const html = `<!DOCTYPE html>
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">${esc(flow.title)}</h1>
       ${flow.intro ? '<p class="govuk-body govuk-!-margin-bottom-4">' + esc(flow.intro) + '</p>' : ''}
 ${contentsLinks}
-      <button type="button" class="govuk-button govuk-!-margin-bottom-8" data-download-all data-filename="${esc(flow.slug || 'userflow')}.png">Download all scenarios as PNG</button>
 
 ${scenarioBlocks}
     </main>
@@ -608,48 +608,6 @@ ${scenarioBlocks}
       })
     })
 
-    var allBtn = document.querySelector('[data-download-all]')
-    if (allBtn) {
-      allBtn.addEventListener('click', function () {
-        var sections = Array.prototype.slice.call(document.querySelectorAll('.flow-scenario'))
-        var TITLE_H = 56
-        var PAD = 30
-        var items = sections.map(function (sec) {
-          return {
-            title: sec.querySelector('h2').textContent,
-            svg: sec.querySelector('svg')
-          }
-        }).filter(function (it) { return it.svg })
-
-        var width = 0
-        var height = PAD
-        items.forEach(function (it) {
-          width = Math.max(width, it.svg.viewBox.baseVal.width)
-          height += TITLE_H + it.svg.viewBox.baseVal.height + PAD
-        })
-        var scale = exportScaleFor(width + PAD * 2, height)
-        Promise.all(items.map(function (it) { return svgToImage(it.svg, scale) })).then(function (imgs) {
-          var canvas = document.createElement('canvas')
-          canvas.width = (width + PAD * 2) * scale
-          canvas.height = height * scale
-          var ctx = canvas.getContext('2d')
-          ctx.imageSmoothingQuality = 'high'
-          ctx.scale(scale, scale)
-          ctx.fillStyle = '#ffffff'
-          ctx.fillRect(0, 0, width + PAD * 2, height)
-          var y = PAD
-          items.forEach(function (it, i) {
-            ctx.fillStyle = '#0b0c0c'
-            ctx.font = '700 26px "GDS Transport", arial, sans-serif'
-            ctx.fillText(it.title, PAD, y + 30)
-            y += TITLE_H
-            ctx.drawImage(imgs[i], PAD, y, it.svg.viewBox.baseVal.width, it.svg.viewBox.baseVal.height)
-            y += it.svg.viewBox.baseVal.height + PAD
-          })
-          download(canvas, allBtn.getAttribute('data-filename'))
-        })
-      })
-    }
   })()
   </script>
 </body>

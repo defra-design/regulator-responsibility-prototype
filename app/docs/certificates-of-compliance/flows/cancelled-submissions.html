@@ -68,7 +68,7 @@
       <span class="govuk-caption-xl">Userflow diagram</span>
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Cancelling a submission</h1>
       
-<nav aria-label="Contents" class="govuk-!-margin-bottom-6 govuk-!-margin-top-8">
+<nav id="flow-contents" aria-label="Contents" class="govuk-!-margin-bottom-6 govuk-!-margin-top-8">
   <h2 class="govuk-heading-s govuk-!-margin-bottom-1">Contents</h2>
   <ul class="govuk-list govuk-!-margin-bottom-0">
     <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-1">Iteration 1 — Cancel a certificate</a></li>
@@ -77,8 +77,6 @@
     <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-4">Allocation: Admin user — cancel a case from your workload</a></li>
   </ul>
 </nav>
-      <button type="button" class="govuk-button govuk-!-margin-bottom-8" data-download-all data-filename="cancelled-submissions.png">Download all scenarios as PNG</button>
-
 <section class="flow-scenario" aria-labelledby="scenario-h-1">
   <div class="flow-scenario__head">
     <h2 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-1">Iteration 1 — Cancel a certificate</h2>
@@ -180,6 +178,7 @@
 <text x="3841.2035522460938" y="244.58624267578125" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Open the cancelled submission</text>
 </svg>
   </div>
+  <p class="flow-scenario__backtotop govuk-!-margin-top-2"><a class="govuk-link govuk-link--no-visited-state" href="#flow-contents">&uarr; Back to contents</a></p>
 </section>
 
 <section class="flow-scenario" aria-labelledby="scenario-h-2">
@@ -280,6 +279,7 @@
 <text x="4045" y="149" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Search your cases</text>
 </svg>
   </div>
+  <p class="flow-scenario__backtotop govuk-!-margin-top-2"><a class="govuk-link govuk-link--no-visited-state" href="#flow-contents">&uarr; Back to contents</a></p>
 </section>
 
 <section class="flow-scenario" aria-labelledby="scenario-h-3">
@@ -322,6 +322,7 @@
 <text x="525.98291015625" y="194.1953125" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Search</text>
 </svg>
   </div>
+  <p class="flow-scenario__backtotop govuk-!-margin-top-2"><a class="govuk-link govuk-link--no-visited-state" href="#flow-contents">&uarr; Back to contents</a></p>
 </section>
 
 <section class="flow-scenario" aria-labelledby="scenario-h-4">
@@ -421,6 +422,7 @@
 <text x="4045" y="149" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Not submitted</text>
 </svg>
   </div>
+  <p class="flow-scenario__backtotop govuk-!-margin-top-2"><a class="govuk-link govuk-link--no-visited-state" href="#flow-contents">&uarr; Back to contents</a></p>
 </section>
     </main>
   </div>
@@ -682,48 +684,6 @@
       })
     })
 
-    var allBtn = document.querySelector('[data-download-all]')
-    if (allBtn) {
-      allBtn.addEventListener('click', function () {
-        var sections = Array.prototype.slice.call(document.querySelectorAll('.flow-scenario'))
-        var TITLE_H = 56
-        var PAD = 30
-        var items = sections.map(function (sec) {
-          return {
-            title: sec.querySelector('h2').textContent,
-            svg: sec.querySelector('svg')
-          }
-        }).filter(function (it) { return it.svg })
-
-        var width = 0
-        var height = PAD
-        items.forEach(function (it) {
-          width = Math.max(width, it.svg.viewBox.baseVal.width)
-          height += TITLE_H + it.svg.viewBox.baseVal.height + PAD
-        })
-        var scale = exportScaleFor(width + PAD * 2, height)
-        Promise.all(items.map(function (it) { return svgToImage(it.svg, scale) })).then(function (imgs) {
-          var canvas = document.createElement('canvas')
-          canvas.width = (width + PAD * 2) * scale
-          canvas.height = height * scale
-          var ctx = canvas.getContext('2d')
-          ctx.imageSmoothingQuality = 'high'
-          ctx.scale(scale, scale)
-          ctx.fillStyle = '#ffffff'
-          ctx.fillRect(0, 0, width + PAD * 2, height)
-          var y = PAD
-          items.forEach(function (it, i) {
-            ctx.fillStyle = '#0b0c0c'
-            ctx.font = '700 26px "GDS Transport", arial, sans-serif'
-            ctx.fillText(it.title, PAD, y + 30)
-            y += TITLE_H
-            ctx.drawImage(imgs[i], PAD, y, it.svg.viewBox.baseVal.width, it.svg.viewBox.baseVal.height)
-            y += it.svg.viewBox.baseVal.height + PAD
-          })
-          download(canvas, allBtn.getAttribute('data-filename'))
-        })
-      })
-    }
   })()
   </script>
   <script type="application/json" id="flow-fingerprint">[{"s":1,"i":1,"id":"main-list","sig":null,"h":3825,"w":1280},{"s":1,"i":2,"id":"main-details","sig":null,"h":3087,"w":1280},{"s":1,"i":3,"id":"main-reason","sig":null,"h":1167,"w":1280},{"s":1,"i":4,"id":"main-check","sig":null,"h":1094,"w":1280},{"s":1,"i":5,"id":"main-cancelled","sig":null,"h":3395,"w":1280},{"s":1,"i":6,"id":"main-search","sig":null,"h":3867,"w":1280},{"s":1,"i":7,"id":"main-snapshot","sig":null,"h":2736,"w":1280},{"s":2,"i":1,"id":"cw-queue","sig":null,"h":1837,"w":1280},{"s":2,"i":2,"id":"cw-details","sig":null,"h":3296,"w":1280},{"s":2,"i":3,"id":"cw-reason","sig":null,"h":1132,"w":1280},{"s":2,"i":4,"id":"cw-check","sig":null,"h":1094,"w":1280},{"s":2,"i":5,"id":"cw-cancelled","sig":null,"h":3639,"w":1280},{"s":2,"i":6,"id":"cw-completed","sig":null,"h":1879,"w":1280},{"s":2,"i":7,"id":"cw-search","sig":null,"h":1917,"w":1280},{"s":3,"i":1,"id":"team-search","sig":null,"h":5554,"w":1280},{"s":3,"i":2,"id":"team-results","sig":null,"h":5739,"w":1280},{"s":4,"i":1,"id":"own-workload","sig":null,"h":3028,"w":1280},{"s":4,"i":2,"id":"own-details","sig":null,"h":3296,"w":1280},{"s":4,"i":3,"id":"own-reason","sig":null,"h":1132,"w":1280},{"s":4,"i":4,"id":"own-check","sig":null,"h":1094,"w":1280},{"s":4,"i":5,"id":"own-cancelled","sig":null,"h":3639,"w":1280},{"s":4,"i":6,"id":"own-mine","sig":null,"h":3028,"w":1280},{"s":4,"i":7,"id":"own-not-submitted","sig":null,"h":3948,"w":1280}]</script>
