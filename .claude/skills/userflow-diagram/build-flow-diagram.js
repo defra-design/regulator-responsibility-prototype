@@ -643,8 +643,23 @@ ${scenarioBlocks}
 </html>
 `
 
+// Per-page content fingerprint, embedded so refresh-flow.js can tell whether
+// the underlying UI changed since this diagram was last built (see the skill's
+// "Keeping a flow current" section). Signatures come from capture-flow.js with
+// dynamic dates/times masked, so a re-capture only reads as changed when the UI
+// actually changed.
+const fingerprint = flow.scenarios.reduce(function (acc, scenario, si) {
+  (scenario.steps || []).forEach(function (st, i) {
+    acc.push({ s: si + 1, i: i + 1, id: st.id, sig: st.contentSig || null, h: st.pageH || null, w: st.pageW || null })
+  })
+  return acc
+}, [])
+const fpScript = '  <script type="application/json" id="flow-fingerprint">' +
+  JSON.stringify(fingerprint).replace(/</g, '\\u003c') + '</script>\n'
+const htmlOut = html.replace('</body>', fpScript + '</body>')
+
 fs.mkdirSync(path.dirname(outHtml), { recursive: true })
-fs.writeFileSync(outHtml, html)
+fs.writeFileSync(outHtml, htmlOut)
 const relOut = path.relative(repoRoot, outHtml)
 const urlPath = '/' + relOut.replace(/^app\//, '').replace(/\.html$/, '')
 console.log('Wrote ' + relOut + ' (' + Math.round(fs.statSync(outHtml).size / 1024) + ' KB)')

@@ -28,11 +28,27 @@
  */
 const path = require('path')
 const fs = require('fs')
+const crypto = require('crypto')
 const { chromium } = require('playwright')
 
 const BASE = process.env.PROTOTYPE_URL || 'http://localhost:3000'
 const VIEWPORT = { width: 1280, height: 900 }
 const SCALE = Number(process.env.CAPTURE_SCALE || 2)
+
+const MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December'
+
+// A stable fingerprint of a page's visible content, used by refresh-flow.js to
+// tell whether the underlying UI changed since the flow was last built. Dynamic
+// values that shift on every capture (dates and times — e.g. a cancellation
+// stamped with "now") are masked so they do not read as a change.
+function contentSig (text) {
+  const norm = String(text || '')
+    .replace(new RegExp('\\d{1,2}\\s+(' + MONTHS + ')\\s+\\d{4}', 'gi'), '#DATE')
+    .replace(/\b\d{1,2}:\d{2}(:\d{2})?\b/g, '#TIME')
+    .replace(/\s+/g, ' ')
+    .trim()
+  return crypto.createHash('sha1').update(norm).digest('hex').slice(0, 16)
+}
 
 const flowPath = process.argv[2]
 const outDir = process.argv[3]

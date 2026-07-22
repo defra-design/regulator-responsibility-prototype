@@ -133,6 +133,30 @@ Tell the user:
 
 Commit the `.flow.json` + `.html` together as one small commit.
 
+### 7. Keeping a flow current
+The prototype UI keeps moving, so a flow's screenshots go stale. To check a
+built flow against the **live** prototype and refresh it if anything changed:
+
+```
+node .claude/skills/userflow-diagram/refresh-flow.js <slug|flow.json|.html>
+node .claude/skills/userflow-diagram/refresh-flow.js <slug> --check   # report only, no write
+node .claude/skills/userflow-diagram/refresh-flow.js --all            # every flow
+```
+
+How it works: `build-flow-diagram.js` embeds a per-page **content fingerprint**
+into the `.html` (a signature of each page's visible text, with dynamic dates
+and times masked, plus its dimensions). `refresh-flow.js` re-captures the flow
+and diffs the fresh signatures against that baseline, printing per-page
+`CHANGED` / `NEW` / `GONE` / `resized` / unchanged. By default it rebuilds the
+`.html` in place **only when a page actually changed** (so an unchanged flow
+isn't churned just because a cancellation is stamped with today's date);
+`--check` reports without writing and exits non-zero if anything changed;
+`--force` always rebuilds. Requires the dev server running. After a refresh,
+Read the served doc to confirm it still reads well, then commit the updated
+`.html`. Signatures compare visible text, so a same-size copy tweak is caught,
+but a purely visual change with identical text (e.g. a colour) is not — verify
+visually when in doubt.
+
 ## Copy to Mural
 
 Each scenario has a **Copy to Mural** button that writes Mural's own clipboard
