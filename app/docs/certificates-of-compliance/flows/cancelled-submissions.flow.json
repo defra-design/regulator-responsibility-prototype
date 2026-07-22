@@ -1,0 +1,194 @@
+{
+  "title": "Cancelling a submission",
+  "description": "What cancelling a submission does end to end, across the main certificate pages, a basic user's queue and an admin user's team views.",
+  "topic": "certificates-of-compliance",
+  "slug": "cancelled-submissions",
+  "date": "2026-07-21",
+  "tileWidth": 550,
+  "scenarios": [
+    {
+      "name": "Main pages — cancel a certificate",
+      "description": "A regulator cancels a certificate in the main pages and sees the record it leaves behind.",
+      "steps": [
+        {
+          "id": "main-list",
+          "url": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer&mvp-coc-search=100032",
+          "label": "Find the certificate",
+          "note": "The producer's live, pending certificate",
+          "maxHeight": 700,
+          "next": [
+            { "click": "main a[href*=\"certificate-details?orgId=100032\"]", "to": "main-details", "label": "Open certificate" }
+          ]
+        },
+        {
+          "id": "main-details",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100032",
+          "label": "Certificate details",
+          "note": "A live certificate, ready to accept or cancel",
+          "next": [
+            { "click": "a[href*=\"cancel-certificate?orgId=100032\"]", "to": "main-reason", "label": "Cancel certificate" }
+          ]
+        },
+        {
+          "id": "main-reason",
+          "url": "/v3/certificates-of-compliance/main/cancel-certificate?orgId=100032",
+          "label": "Reason for cancelling",
+          "note": "A reason is selected",
+          "setup": [ { "check": "input[name=\"cancel-reason\"]" } ],
+          "next": [
+            { "click": "main button:text-is(\"Continue\")", "to": "main-check", "label": "Continue" }
+          ]
+        },
+        {
+          "id": "main-check",
+          "url": "/v3/certificates-of-compliance/main/cancel-certificate-check?orgId=100032",
+          "label": "Check and send",
+          "note": "The cancellation and email, before sending",
+          "next": [
+            { "click": "main button:text-is(\"Confirm and send\")", "to": "main-cancelled", "label": "Confirm and send" }
+          ]
+        },
+        {
+          "id": "main-cancelled",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100032",
+          "label": "Certificate cancelled",
+          "note": "A yellow Cancelled tag showing who cancelled it and why",
+          "maxHeight": 1050,
+          "next": [
+            { "to": "main-search", "label": "Back to search", "style": "dashed" }
+          ]
+        },
+        {
+          "id": "main-search",
+          "url": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer&mvp-coc-search=100032",
+          "label": "One row per submission",
+          "note": "The cancelled submission and the re-submission it now owes, both listed",
+          "maxHeight": 640,
+          "next": [
+            { "click": "main a[href*=\"cancelled-submission?orgId=100032\"]", "to": "main-snapshot", "label": "Open the cancelled submission" }
+          ]
+        },
+        {
+          "id": "main-snapshot",
+          "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100032",
+          "label": "The cancelled submission reopened",
+          "note": "A read-only snapshot of what was submitted, frozen at cancellation",
+          "maxHeight": 1050
+        }
+      ]
+    },
+    {
+      "name": "Basic user — cancel from your queue",
+      "description": "A caseworker cancels a case from their own queue. The cancelled submission becomes their completed work; the re-submission it leaves returns to the pot.",
+      "steps": [
+        {
+          "id": "cw-queue",
+          "url": "/v3/certificates-of-compliance/allocation/basic-user/certificates?producer-type=direct-producer",
+          "label": "Your cases — to action",
+          "note": "A case in the caseworker's queue",
+          "next": [
+            { "click": "main a[href*=\"certificate-details?orgId=107643\"]", "to": "cw-details", "label": "Open case" }
+          ]
+        },
+        {
+          "id": "cw-details",
+          "url": "/v3/certificates-of-compliance/allocation/basic-user/certificate-details?orgId=107643",
+          "label": "Case details",
+          "note": "The certificate, ready to accept or cancel",
+          "next": [
+            { "click": "a[href*=\"cancel-certificate?orgId=107643\"]", "to": "cw-reason", "label": "Cancel certificate" }
+          ]
+        },
+        {
+          "id": "cw-reason",
+          "url": "/v3/certificates-of-compliance/allocation/basic-user/cancel-certificate?orgId=107643",
+          "label": "Reason for cancelling",
+          "note": "A reason is selected",
+          "setup": [ { "check": "input[name=\"cancel-reason\"]" } ],
+          "next": [
+            { "click": "main button:text-is(\"Continue\")", "to": "cw-check", "label": "Continue" }
+          ]
+        },
+        {
+          "id": "cw-check",
+          "url": "/v3/certificates-of-compliance/allocation/basic-user/cancel-certificate-check?orgId=107643",
+          "label": "Check and send",
+          "note": "The cancellation and email, before sending",
+          "next": [
+            { "click": "main button:text-is(\"Confirm and send\")", "to": "cw-cancelled", "label": "Confirm and send" }
+          ]
+        },
+        {
+          "id": "cw-cancelled",
+          "url": "/v3/certificates-of-compliance/allocation/basic-user/certificate-details?orgId=107643",
+          "label": "Certificate cancelled",
+          "note": "A success banner on the cancelled case",
+          "next": [
+            { "click": "a.govuk-back-link", "to": "cw-completed", "label": "Back to cases" }
+          ]
+        },
+        {
+          "id": "cw-completed",
+          "url": "/v3/certificates-of-compliance/allocation/basic-user/certificates",
+          "label": "Your cases — completed",
+          "note": "The cancelled submission recorded as completed work, out of the active list",
+          "setup": [ { "click": "a[href=\"#completed\"]" } ],
+          "next": [
+            { "to": "cw-search", "label": "Search your cases", "style": "dashed" }
+          ]
+        },
+        {
+          "id": "cw-search",
+          "url": "/v3/certificates-of-compliance/allocation/basic-user/certificates?mvp-coc-search=107643",
+          "label": "Your search",
+          "note": "Only the cancelled record you worked. The re-submission has returned to the pot, so it is not here",
+          "maxHeight": 560
+        }
+      ]
+    },
+    {
+      "name": "Admin user — a cancelled case in the team views",
+      "description": "A team lead sees a cancelled case across the allocation views: who worked it, the re-submission waiting to be re-allocated, and the closed record set aside.",
+      "steps": [
+        {
+          "id": "admin-search",
+          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?producer-type=direct-producer&tab=pending",
+          "label": "Search all cases",
+          "note": "Search by organisation name or ID",
+          "maxHeight": 380,
+          "setup": [ { "fill": [ "input[name=\"mvp-coc-search\"]", "O-I Glass" ] } ],
+          "next": [
+            { "click": "main button:text-is(\"Search\")", "to": "admin-results", "label": "Search" }
+          ]
+        },
+        {
+          "id": "admin-results",
+          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates",
+          "label": "Search results",
+          "note": "The cancelled submission keeps the caseworker who worked it. The re-submission it owes is unassigned, with an Assign action",
+          "maxHeight": 640,
+          "next": [
+            { "to": "admin-not-submitted", "label": "Not submitted tab", "style": "dashed" }
+          ]
+        },
+        {
+          "id": "admin-not-submitted",
+          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?producer-type=direct-producer",
+          "label": "Not submitted",
+          "note": "The owed re-submission waits in the pool for the team lead to re-allocate",
+          "setup": [ { "click": "a[href=\"#not-submitted\"]" } ],
+          "next": [
+            { "to": "admin-mine", "label": "Assigned to me", "style": "dashed" }
+          ]
+        },
+        {
+          "id": "admin-mine",
+          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?producer-type=direct-producer",
+          "label": "Assigned to me",
+          "note": "Cancelled submissions are shown in their own table, set aside from the active caseload",
+          "setup": [ { "click": "a[href=\"#mine\"]" } ]
+        }
+      ]
+    }
+  ]
+}
