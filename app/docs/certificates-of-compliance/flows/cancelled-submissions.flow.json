@@ -1,13 +1,13 @@
 {
   "title": "Cancelling a submission",
-  "description": "What cancelling a submission does end to end, across the main certificate pages, a basic user's queue and an admin user's team views.",
+  "description": "What cancelling a submission does end to end, across the main certificate pages and the basic user and admin user allocation flows.",
   "topic": "certificates-of-compliance",
   "slug": "cancelled-submissions",
   "date": "2026-07-21",
   "tileWidth": 550,
   "scenarios": [
     {
-      "name": "Main pages — cancel a certificate",
+      "name": "Iteration 1 — Cancel a certificate",
       "description": "A regulator cancels a certificate in the main pages and sees the record it leaves behind.",
       "steps": [
         {
@@ -78,7 +78,7 @@
       ]
     },
     {
-      "name": "Basic user — cancel from your queue",
+      "name": "Allocation: Basic user — cancel flow",
       "description": "A caseworker cancels a case from their own queue. The cancelled submission becomes their completed work; the re-submission it leaves returns to the pot.",
       "steps": [
         {
@@ -147,26 +147,53 @@
       ]
     },
     {
-      "name": "Admin user — a cancelled case in the team views",
-      "description": "A team lead sees a cancelled case across the allocation views: who worked it, and the re-submission waiting to be re-allocated. A case they cancelled themselves is set aside in their own table — a case their team cancelled is not shown here.",
+      "name": "Allocation: Admin user — cancel flow",
+      "description": "An admin user (team lead) cancels a case, then sees where it goes: the re-submission returns to the pot, and the cancelled record is set aside in their own table.",
       "steps": [
         {
           "id": "admin-search",
-          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?producer-type=direct-producer&tab=pending",
-          "label": "Search all cases",
-          "note": "Search by organisation name or ID",
-          "maxHeight": 380,
-          "setup": [ { "fill": [ "input[name=\"mvp-coc-search\"]", "O-I Glass" ] } ],
+          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?producer-type=direct-producer&mvp-coc-search=100032",
+          "label": "Find the case",
+          "note": "Search all cases by organisation name or ID",
+          "maxHeight": 700,
           "next": [
-            { "click": "main button:text-is(\"Search\")", "to": "admin-results", "label": "Search" }
+            { "click": "main a[href*=\"certificate-details?orgId=100032\"]", "to": "admin-details", "label": "Open case" }
           ]
         },
         {
-          "id": "admin-results",
-          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates",
-          "label": "Search results",
-          "note": "The cancelled submission keeps the caseworker who worked it. The re-submission is unassigned, with an Assign action",
-          "maxHeight": 640,
+          "id": "admin-details",
+          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificate-details?orgId=100032",
+          "label": "Case details",
+          "note": "A live certificate, ready to accept or cancel",
+          "next": [
+            { "click": "a[href*=\"cancel-certificate?orgId=100032\"]", "to": "admin-reason", "label": "Cancel certificate" }
+          ]
+        },
+        {
+          "id": "admin-reason",
+          "url": "/v3/certificates-of-compliance/allocation/admin-user/cancel-certificate?orgId=100032",
+          "label": "Reason for cancelling",
+          "note": "A reason is selected",
+          "setup": [ { "check": "input[name=\"cancel-reason\"]" } ],
+          "next": [
+            { "click": "main button:text-is(\"Continue\")", "to": "admin-check", "label": "Continue" }
+          ]
+        },
+        {
+          "id": "admin-check",
+          "url": "/v3/certificates-of-compliance/allocation/admin-user/cancel-certificate-check?orgId=100032",
+          "label": "Check and send",
+          "note": "The cancellation and email, before sending",
+          "next": [
+            { "click": "main button:text-is(\"Confirm and send\")", "to": "admin-cancelled", "label": "Confirm and send" }
+          ]
+        },
+        {
+          "id": "admin-cancelled",
+          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificate-details?orgId=100032",
+          "label": "Certificate cancelled",
+          "note": "A yellow Cancelled tag showing who cancelled it and why",
+          "maxHeight": 1050,
           "next": [
             { "to": "admin-not-submitted", "label": "Not submitted tab", "style": "dashed" }
           ]
@@ -175,7 +202,7 @@
           "id": "admin-not-submitted",
           "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?producer-type=direct-producer",
           "label": "Not submitted",
-          "note": "The re-submission waits in the pool for the team lead to re-allocate",
+          "note": "The re-submission returns to the pot, waiting for the team lead to re-allocate",
           "setup": [ { "click": "a[href=\"#not-submitted\"]" } ],
           "next": [
             { "to": "admin-mine", "label": "Assigned to me", "style": "dashed" }
@@ -185,8 +212,18 @@
           "id": "admin-mine",
           "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?producer-type=direct-producer",
           "label": "Assigned to me",
-          "note": "Only cases the admin user cancelled themselves are set aside here, in their own table. A case their team cancelled does not appear",
-          "setup": [ { "click": "a[href=\"#mine\"]" } ]
+          "note": "The case the admin user cancelled is set aside in their own Cancelled submissions table — not a case their team cancelled",
+          "setup": [ { "click": "a[href=\"#mine\"]" } ],
+          "next": [
+            { "to": "admin-search-both", "label": "Search the producer", "style": "dashed" }
+          ]
+        },
+        {
+          "id": "admin-search-both",
+          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?producer-type=direct-producer&mvp-coc-search=100032",
+          "label": "One row per submission",
+          "note": "The cancelled submission and the re-submission that replaces it, both listed",
+          "maxHeight": 640
         }
       ]
     }
