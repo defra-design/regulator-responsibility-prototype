@@ -147,83 +147,97 @@
       ]
     },
     {
-      "name": "Allocation: Admin user — cancel flow",
-      "description": "An admin user (team lead) cancels a case, then sees where it goes: the re-submission returns to the pot, and the cancelled record is set aside in their own table.",
+      "name": "Allocation: Admin user — check a cancelled submission from your team",
+      "description": "A team lead searches for a case a caseworker on their team cancelled, and finds it in the results.",
       "steps": [
         {
-          "id": "admin-search",
-          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?producer-type=direct-producer&mvp-coc-search=100032",
-          "label": "Find the case",
-          "note": "Search all cases by organisation name or ID",
-          "maxHeight": 700,
+          "id": "team-search",
+          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?producer-type=direct-producer&tab=pending",
+          "label": "Search all cases",
+          "note": "Search by organisation name or ID",
+          "maxHeight": 380,
+          "setup": [ { "fill": [ "input[name=\"mvp-coc-search\"]", "O-I Glass" ] } ],
           "next": [
-            { "click": "main a[href*=\"certificate-details?orgId=100032\"]", "to": "admin-details", "label": "Open case" }
+            { "click": "main button:text-is(\"Search\")", "to": "team-results", "label": "Search" }
           ]
         },
         {
-          "id": "admin-details",
+          "id": "team-results",
+          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates",
+          "label": "Search results",
+          "note": "The submission the team cancelled, kept against the caseworker who worked it. The re-submission is unassigned, with an Assign action",
+          "maxHeight": 640
+        }
+      ]
+    },
+    {
+      "name": "Allocation: Admin user — cancel a case from your workload",
+      "description": "A team lead cancels a case from their own workload, then sees the cancelled record set aside in their workload and the re-submission returned to the pot.",
+      "steps": [
+        {
+          "id": "own-workload",
+          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?producer-type=direct-producer",
+          "label": "Your workload",
+          "note": "Your assigned cases, on the Assigned to me tab",
+          "setup": [ { "click": "a[href=\"#mine\"]" } ],
+          "next": [
+            { "click": "#mine a[href*=\"certificate-details?orgId=100032\"]", "to": "own-details", "label": "Open case" }
+          ]
+        },
+        {
+          "id": "own-details",
           "url": "/v3/certificates-of-compliance/allocation/admin-user/certificate-details?orgId=100032",
           "label": "Case details",
           "note": "A live certificate, ready to accept or cancel",
           "next": [
-            { "click": "a[href*=\"cancel-certificate?orgId=100032\"]", "to": "admin-reason", "label": "Cancel certificate" }
+            { "click": "a[href*=\"cancel-certificate?orgId=100032\"]", "to": "own-reason", "label": "Cancel certificate" }
           ]
         },
         {
-          "id": "admin-reason",
+          "id": "own-reason",
           "url": "/v3/certificates-of-compliance/allocation/admin-user/cancel-certificate?orgId=100032",
           "label": "Reason for cancelling",
           "note": "A reason is selected",
           "setup": [ { "check": "input[name=\"cancel-reason\"]" } ],
           "next": [
-            { "click": "main button:text-is(\"Continue\")", "to": "admin-check", "label": "Continue" }
+            { "click": "main button:text-is(\"Continue\")", "to": "own-check", "label": "Continue" }
           ]
         },
         {
-          "id": "admin-check",
+          "id": "own-check",
           "url": "/v3/certificates-of-compliance/allocation/admin-user/cancel-certificate-check?orgId=100032",
           "label": "Check and send",
           "note": "The cancellation and email, before sending",
           "next": [
-            { "click": "main button:text-is(\"Confirm and send\")", "to": "admin-cancelled", "label": "Confirm and send" }
+            { "click": "main button:text-is(\"Confirm and send\")", "to": "own-cancelled", "label": "Confirm and send" }
           ]
         },
         {
-          "id": "admin-cancelled",
+          "id": "own-cancelled",
           "url": "/v3/certificates-of-compliance/allocation/admin-user/certificate-details?orgId=100032",
           "label": "Certificate cancelled",
           "note": "A yellow Cancelled tag showing who cancelled it and why",
           "maxHeight": 1050,
           "next": [
-            { "to": "admin-not-submitted", "label": "Not submitted tab", "style": "dashed" }
+            { "to": "own-mine", "label": "Assigned to me", "style": "dashed" }
           ]
         },
         {
-          "id": "admin-not-submitted",
+          "id": "own-mine",
           "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?producer-type=direct-producer",
-          "label": "Not submitted",
-          "note": "The re-submission returns to the pot, waiting for the team lead to re-allocate",
-          "setup": [ { "click": "a[href=\"#not-submitted\"]" } ],
-          "next": [
-            { "to": "admin-mine", "label": "Assigned to me", "style": "dashed" }
-          ]
-        },
-        {
-          "id": "admin-mine",
-          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?producer-type=direct-producer",
-          "label": "Assigned to me",
-          "note": "The case the admin user cancelled is set aside in their own Cancelled submissions table — not a case their team cancelled",
+          "label": "Cancelled in your workload",
+          "note": "The case you cancelled is set aside in your Cancelled submissions table, out of the active list",
           "setup": [ { "click": "a[href=\"#mine\"]" } ],
           "next": [
-            { "to": "admin-search-both", "label": "Search the producer", "style": "dashed" }
+            { "to": "own-not-submitted", "label": "Not submitted", "style": "dashed" }
           ]
         },
         {
-          "id": "admin-search-both",
-          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?producer-type=direct-producer&mvp-coc-search=100032",
-          "label": "One row per submission",
-          "note": "The cancelled submission and the re-submission that replaces it, both listed",
-          "maxHeight": 640
+          "id": "own-not-submitted",
+          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?producer-type=direct-producer",
+          "label": "Not submitted",
+          "note": "The re-submission returns to the pot, waiting to be re-allocated",
+          "setup": [ { "click": "a[href=\"#not-submitted\"]" } ]
         }
       ]
     }
