@@ -62,7 +62,7 @@
           "id": "main-search",
           "url": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer&mvp-coc-search=100032",
           "label": "One row per submission",
-          "note": "The cancelled submission and the re-submission it now owes, both listed",
+          "note": "The cancelled submission and the re-submission that replaces it, both listed",
           "maxHeight": 640,
           "next": [
             { "click": "main a[href*=\"cancelled-submission?orgId=100032\"]", "to": "main-snapshot", "label": "Open the cancelled submission" }
@@ -165,7 +165,7 @@
           "id": "admin-results",
           "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates",
           "label": "Search results",
-          "note": "The cancelled submission keeps the caseworker who worked it. The re-submission it owes is unassigned, with an Assign action",
+          "note": "The cancelled submission keeps the caseworker who worked it. The re-submission is unassigned, with an Assign action",
           "maxHeight": 640,
           "next": [
             { "to": "admin-not-submitted", "label": "Not submitted tab", "style": "dashed" }
@@ -175,7 +175,7 @@
           "id": "admin-not-submitted",
           "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?producer-type=direct-producer",
           "label": "Not submitted",
-          "note": "The owed re-submission waits in the pool for the team lead to re-allocate",
+          "note": "The re-submission waits in the pool for the team lead to re-allocate",
           "setup": [ { "click": "a[href=\"#not-submitted\"]" } ],
           "next": [
             { "to": "admin-mine", "label": "Assigned to me", "style": "dashed" }
