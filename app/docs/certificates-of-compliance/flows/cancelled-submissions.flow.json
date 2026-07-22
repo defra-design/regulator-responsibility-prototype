@@ -148,7 +148,7 @@
     },
     {
       "name": "Admin user — a cancelled case in the team views",
-      "description": "A team lead sees a cancelled case across the allocation views: who worked it, the re-submission waiting to be re-allocated, and the closed record set aside.",
+      "description": "A team lead sees a cancelled case across the allocation views: who worked it, and the re-submission waiting to be re-allocated. A case they cancelled themselves is set aside in their own table — a case their team cancelled is not shown here.",
       "steps": [
         {
           "id": "admin-search",
@@ -185,7 +185,7 @@
           "id": "admin-mine",
           "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?producer-type=direct-producer",
           "label": "Assigned to me",
-          "note": "Cancelled submissions are shown in their own table, set aside from the active caseload",
+          "note": "Only cases the admin user cancelled themselves are set aside here, in their own table. A case their team cancelled does not appear",
           "setup": [ { "click": "a[href=\"#mine\"]" } ]
         }
       ]
