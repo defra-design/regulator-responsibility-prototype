@@ -18,6 +18,7 @@ const fs = require('fs');
 const path = require('path');
 const { marked } = require('marked');
 const docsEditor = require('./lib/docs-editor');
+const flowRecorder = require('./lib/flow-recorder');
 
 // Sanitise rendered markdown HTML to prevent XSS
 function sanitiseHtml (html) {
@@ -601,6 +602,93 @@ router.use(function (req, res, next) {
   
   // Continue to the next middleware/route handler
   next();
+});
+
+// ============================================
+// FLOW RECORDER (local only) — inject the recorder control into prototype pages
+// ============================================
+//
+// On localhost, wrap res.send to append the recorder control + script to HTML
+// responses, so "Record flow" is available on every prototype page. Skips /docs
+// (the doc editor owns those), the kit admin, and the recorder's own endpoints.
+// Never mounts on Heroku (!process.env.DYNO).
+router.use(function (req, res, next) {
+  if (process.env.DYNO) return next();
+  const p = req.path;
+  if (p.indexOf('/docs') === 0 || p.indexOf('/manage-prototype') === 0 || p.indexOf('/flow-recorder') === 0) {
+    return next();
+  }
+  const origSend = res.send;
+  res.send = function (body) {
+    // Detect HTML from the body itself: res.render doesn't set Content-Type
+    // until inside res.send, so the header isn't reliable here. A </body> tag
+    // is a safe HTML signal; JSON/text responses never contain one.
+    if (typeof body === 'string' && body.indexOf('</body>') !== -1) {
+      const rec = (req.session.data && req.session.data['flow-recording']) || {};
+      body = flowRecorder.injectRecorder(body, { active: !!rec.active, count: (rec.events || []).length });
+    }
+    return origSend.call(this, body);
+  };
+  next();
+});
+
+// Flow recorder endpoints (local only). The client beacons one event per page;
+// state accumulates in the kit session under 'flow-recording'. Stop writes the
+// manifest into app/docs/<topic>/flows/<slug>.flow.json for the capture+build
+// pipeline. All read `req.body.payload` (JSON) for parity with the doc editor.
+function frParse (req) {
+  try { return JSON.parse(req.body.payload || '{}'); } catch (e) { return null; }
+}
+
+router.post('/flow-recorder/start', function (req, res) {
+  if (process.env.DYNO) return res.status(403).json({ error: 'Disabled in this environment' });
+  const p = frParse(req);
+  if (!p) return res.status(400).json({ error: 'Invalid payload' });
+  const events = [];
+  if (p.url) events.push({ t: 'visit', url: p.url, label: p.label || '' });
+  req.session.data['flow-recording'] = { active: true, events: events };
+  return res.json({ ok: true });
+});
+
+router.post('/flow-recorder/event', function (req, res) {
+  if (process.env.DYNO) return res.status(403).json({ error: 'Disabled in this environment' });
+  const rec = req.session.data['flow-recording'];
+  if (!rec || !rec.active) return res.json({ ok: false });
+  const ev = frParse(req);
+  if (ev && (ev.t === 'visit' || ev.t === 'click')) rec.events.push(ev);
+  return res.json({ ok: true, count: rec.events.length });
+});
+
+router.post('/flow-recorder/cancel', function (req, res) {
+  if (process.env.DYNO) return res.status(403).json({ error: 'Disabled in this environment' });
+  req.session.data['flow-recording'] = { active: false, events: [] };
+  return res.json({ ok: true });
+});
+
+router.post('/flow-recorder/stop', function (req, res) {
+  if (process.env.DYNO) return res.status(403).json({ error: 'Disabled in this environment' });
+  const rec = req.session.data['flow-recording'];
+  if (!rec || !rec.events.length) return res.status(400).json({ error: 'Nothing recorded' });
+  const meta = frParse(req) || {};
+  if (!meta.title || !SAFE_DOC_SEGMENT.test(meta.slug || '') || !flowRecorder.isValidTopic(meta.topic)) {
+    return res.status(400).json({ error: 'Need a title, a valid slug and a known topic' });
+  }
+  const d = new Date();
+  meta.date = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const manifest = flowRecorder.buildManifest(rec, meta);
+  const dir = path.join(__dirname, 'docs', meta.topic, 'flows');
+  fs.mkdirSync(dir, { recursive: true });
+  const rel = path.join('app', 'docs', meta.topic, 'flows', meta.slug + '.flow.json');
+  fs.writeFileSync(path.join(dir, meta.slug + '.flow.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+  req.session.data['flow-recording'] = { active: false, events: [] };
+  return res.json({
+    ok: true,
+    path: rel,
+    commands: [
+      'node .claude/skills/userflow-diagram/capture-flow.js ' + rel + ' /tmp/flow-' + meta.slug,
+      'node .claude/skills/userflow-diagram/build-flow-diagram.js /tmp/flow-' + meta.slug + '/flow-capture.json'
+    ]
+  });
 });
 
 // ============================================
