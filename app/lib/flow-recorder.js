@@ -135,7 +135,11 @@ const RECORDER_CSS = [
   '#fr-dialog-actions #fr-save{background:#00703c;color:#fff;border:0;border-radius:4px;padding:8px 14px;cursor:pointer;font:inherit}',
   '#fr-dialog-actions #fr-close{background:transparent;border:0;text-decoration:underline;cursor:pointer;font:inherit}',
   '#fr-result{margin-top:16px;font-size:15px}',
-  '#fr-result pre{background:#f3f2f1;padding:10px;overflow:auto;font-size:13px;white-space:pre-wrap}'
+  '#fr-result pre{background:#f3f2f1;padding:10px;overflow:auto;font-size:13px;white-space:pre-wrap}',
+  // The `hidden` attribute must win: the id-specificity display rules above
+  // (e.g. #fr-dialog{display:flex}) otherwise override [hidden]{display:none},
+  // leaving the save dialog and control states permanently visible and unclosable.
+  '#fr-rec[hidden],#fr-live[hidden],#fr-stop[hidden],#fr-cancel[hidden],#fr-dialog[hidden]{display:none!important}'
 ].join('')
 
 // ES5-ish, self-contained. Runs inline on every prototype page (local only).
