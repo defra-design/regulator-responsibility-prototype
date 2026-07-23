@@ -20,11 +20,14 @@
                                           default; pass captionVisible: true to show).
     captionVisible (boolean, optional)  — show the caption above the table.
     id       (string, optional)         — table id (defaults to an auto id).
+    emptyText (string, optional)        — placeholder for empty cells
+                                          (defaults to "Not set").
 #}
 
 {% macro dataTable(params) %}
   {% set headers = params.headers or [] %}
   {% set rows = params.rows or [] %}
+  {% set emptyText = params.emptyText or "Not set" %}
   {% set tableId = params.id or ("data-table-" + (headers | length) + "x" + (rows | length)) %}
   <div class="app-data-table-wrapper" tabindex="0" role="region" aria-label="{{ params.caption or 'Data table' }}">
     <table class="gem-c-table govuk-table app-data-table" id="{{ tableId }}">
@@ -41,7 +44,7 @@
           <tr class="govuk-table__row js-govuk-table__row">
             {% for cell in row %}
               {% if cell === "" or cell === null or cell === undefined %}
-                <td class="govuk-table__cell govuk-table__cell--empty">Not set</td>
+                <td class="govuk-table__cell govuk-table__cell--empty">{{ emptyText }}</td>
               {% else %}
                 <td class="govuk-table__cell">{{ cell }}</td>
               {% endif %}
