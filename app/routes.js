@@ -17,6 +17,7 @@ const router = govukPrototypeKit.requests.setupRouter();
 const fs = require('fs');
 const path = require('path');
 const { marked } = require('marked');
+const docsEditor = require('./lib/docs-editor');
 
 // Sanitise rendered markdown HTML to prevent XSS
 function sanitiseHtml (html) {
@@ -777,7 +778,15 @@ router.get('/docs/:topic/:type/:file', function (req, res) {
   const mdPath = path.join(dir, file + '.md');
 
   if (fs.existsSync(htmlPath)) {
-    return res.type('html').send(fs.readFileSync(htmlPath, 'utf8'));
+    let html = fs.readFileSync(htmlPath, 'utf8');
+    // Local-only in-browser editor (never on Heroku, never on generated docs).
+    if (!process.env.DYNO) {
+      const rel = path.join(topic, type, file + '.html');
+      if (docsEditor.isEditableDoc(html, rel)) {
+        html = docsEditor.injectEditable(html, { topic: topic, type: type, file: file });
+      }
+    }
+    return res.type('html').send(html);
   }
   if (fs.existsSync(mdPath)) {
     const markdown = fs.readFileSync(mdPath, 'utf8');
@@ -795,6 +804,49 @@ router.get('/docs/:topic/:type/:file', function (req, res) {
     error: 'Documentation not found',
     message: 'The documentation file could not be found.'
   });
+});
+
+/**
+ * Save in-browser doc edits back to the source .html file. LOCAL ONLY.
+ *
+ * Body: urlencoded `payload` = JSON { topic, type, file, sig, edits:[{index,next}] }.
+ * `sig` is the editable-element count captured when the page was served; if the
+ * file's structure has changed since, we reject and ask the client to reload.
+ *
+ * Route: POST /docs-editor/save
+ */
+router.post('/docs-editor/save', function (req, res) {
+  if (process.env.DYNO) {
+    return res.status(403).json({ error: 'Editing is disabled in this environment' });
+  }
+  let payload;
+  try {
+    payload = JSON.parse(req.body.payload || '{}');
+  } catch (e) {
+    return res.status(400).json({ error: 'Invalid payload' });
+  }
+  const topic = payload.topic;
+  const type = payload.type;
+  const file = payload.file;
+  if (![topic, type, file].every(function (s) { return typeof s === 'string' && SAFE_DOC_SEGMENT.test(s); })) {
+    return res.status(400).json({ error: 'Invalid file path' });
+  }
+  const rel = path.join(topic, type, file + '.html');
+  const full = path.join(docsDir, rel);
+  if (full.indexOf(docsDir + path.sep) !== 0 || !fs.existsSync(full)) {
+    return res.status(404).json({ error: 'Document not found' });
+  }
+  const html = fs.readFileSync(full, 'utf8');
+  if (!docsEditor.isEditableDoc(html, rel)) {
+    return res.status(403).json({ error: 'This document is generated and cannot be edited here' });
+  }
+  const current = docsEditor.scanEditable(html).length;
+  if (payload.sig !== current) {
+    return res.status(409).json({ error: 'The document has changed on disk — reload the page and try again' });
+  }
+  const result = docsEditor.applyEdits(html, payload.edits);
+  fs.writeFileSync(full, result.html, 'utf8');
+  return res.json({ ok: true, applied: result.applied });
 });
 
 /**
