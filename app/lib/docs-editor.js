@@ -175,6 +175,9 @@ const EDITOR_CSS = [
 const CLIENT_JS = [
   '(function(){',
   'var cfg=window.__DOCS_EDIT__;if(!cfg)return;',
+  // Automated browsers (Playwright screenshot tooling) set navigator.webdriver
+  // — remove the toolbar so it never appears in captured doc screenshots.
+  'if(navigator.webdriver){var b0=document.getElementById("de-bar");if(b0)b0.remove();return;}',
   'var bar=document.getElementById("de-bar"),bEdit=document.getElementById("de-edit"),',
   'bSave=document.getElementById("de-save"),bCancel=document.getElementById("de-cancel"),',
   'st=document.getElementById("de-status");',
