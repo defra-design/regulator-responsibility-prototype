@@ -46,6 +46,7 @@
     @media print {
       .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; }
     }
+    .govuk-grid-column-full > section > p, .govuk-grid-column-full > section > ul, .govuk-grid-column-full > section > ol { max-width: 46em; }
   </style>
 </head>
 <body class="govuk-template__body">
@@ -99,6 +100,7 @@
             <ul class="govuk-list govuk-list--bullet govuk-body-s">
               <li><a class="govuk-link" href="#overview">The one checklist</a></li>
               <li><a class="govuk-link" href="#tools">The tools a regulator uses today</a></li>
+              <li><a class="govuk-link" href="#sample">Cross-referenced against a real submission</a></li>
               <li><a class="govuk-link" href="#registration-checks">Small Direct Registrant checklist</a></li>
               <li><a class="govuk-link" href="#tag-summary">How the checks break down, by category</a></li>
               <li><a class="govuk-link" href="#historical">Checks that need historical or cross-file data</a></li>
@@ -130,7 +132,7 @@
       </div>
 
       <div class="govuk-grid-row">
-        <div class="govuk-grid-column-two-thirds">
+        <div class="govuk-grid-column-full">
 
           <hr class="govuk-section-break govuk-section-break--l">
 
@@ -169,6 +171,17 @@
 
           <hr class="govuk-section-break govuk-section-break--l">
 
+          <section id="sample">
+            <h2 class="govuk-heading-l">Cross-referenced against a real submission</h2>
+            <p class="govuk-body">Each check is cross-referenced to the real submission it runs on: the <strong>Reads</strong> column in the checklist below names the actual field(s) that check inspects in the sample file, or the outside source it needs.</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><a class="govuk-link" href="/public/sample-uploads/reg-small-03072026_10_44_30-1%20(1).csv" download>reg-small-03072026_10_44_30-1 (1).csv</a> &mdash; a small registration: organisation size <code>S</code>, turnover <code>1.9</code>, total tonnage <code>49</code> (both inside the small-producer thresholds), organisation type <code>PAR</code> (partnership).</li>
+            </ul>
+            <p class="govuk-body-s">This sample is a partnership, so it is not on Companies House &mdash; the name, postcode and approved/delegated person checks (all <span class="status status--binary">C</span>) have nothing to match against here; they fire on a company registered at Companies House. It registers as a single organisation, so the group-size check has no subsidiaries to compare.</p>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l">
+
           <section id="registration-checks">
             <h2 class="govuk-heading-l">Small Direct Registrant checklist</h2>
             <p class="govuk-body">13 checks, from <em>Small Direct Registrants - General Application Checklist</em>. Covers small producers only.</p>
@@ -176,43 +189,43 @@
             <h3 class="govuk-heading-m">Org Identity checks</h3>
             <table class="govuk-table">
               <thead class="govuk-table__head"><tr class="govuk-table__row">
-                <th scope="col" class="govuk-table__header">Check, verbatim</th>
+                <th scope="col" class="govuk-table__header">Check, verbatim</th><th scope="col" class="govuk-table__header">Reads</th>
                 <th scope="col" class="govuk-table__header">Tags</th>
               </tr></thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">"Does Company Name in registration match companies house?" On the SP checker, additional spaces or capital-letter differences are acceptable and don't need querying — e.g. "A&amp;D Instruments Limited" instead of "A &amp; D INSTRUMENTS LIMITED".</td><td class="govuk-table__cell"><span class="status status--binary">C · Auto-check, binary</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">"Check the approved person, delegated person listed in the registration file matches what we have officially recorded on the system. Also check against companies house to make sure they remain a live director or company secretary." Checked against the enrolment report and Companies House; an abbreviated first name (e.g. "Sam" for "Samantha") can be accepted. If the director isn't still active on Companies House it needs querying and amending for next time.</td><td class="govuk-table__cell"><span class="status status--binary">C · Auto-check, binary</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Does Company Name in registration match companies house?" On the SP checker, additional spaces or capital-letter differences are acceptable and don't need querying — e.g. "A&amp;D Instruments Limited" instead of "A &amp; D INSTRUMENTS LIMITED".</td><td class="govuk-table__cell"><code>organisation_name</code> <span style="color:#505a5f;">+ Companies House</span></td><td class="govuk-table__cell"><span class="status status--binary">C · Auto-check, binary</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Check the approved person, delegated person listed in the registration file matches what we have officially recorded on the system. Also check against companies house to make sure they remain a live director or company secretary." Checked against the enrolment report and Companies House; an abbreviated first name (e.g. "Sam" for "Samantha") can be accepted. If the director isn't still active on Companies House it needs querying and amending for next time.</td><td class="govuk-table__cell"><code>approved_person_*</code>, <code>delegated_person_*</code> <span style="color:#505a5f;">+ enrolment report + Companies House</span></td><td class="govuk-table__cell"><span class="status status--binary">C · Auto-check, binary</span></td></tr>
               </tbody>
             </table>
 
             <h3 class="govuk-heading-m">Company Details checks</h3>
             <table class="govuk-table">
               <thead class="govuk-table__head"><tr class="govuk-table__row">
-                <th scope="col" class="govuk-table__header">Check, verbatim</th>
+                <th scope="col" class="govuk-table__header">Check, verbatim</th><th scope="col" class="govuk-table__header">Reads</th>
                 <th scope="col" class="govuk-table__header">Tags</th>
               </tr></thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">"Does postcode for the registered office address match?" A missing space is fine; a genuinely different postcode is checked against Companies House and the producer asked to rectify it if it's wrong.</td><td class="govuk-table__cell"><span class="status status--binary">C · Auto-check, binary</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">"Is the audit address country in the UK?" If not in the UK, or left empty, the producer must resubmit with a UK audit address.</td><td class="govuk-table__cell"><span class="status status--binary">C · Auto-check, binary</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">"Brand owner, is the SP a Brand owner and if so have they submitted a brand file." Flags if they've declared as a brand owner but reported no brands, or declared they're not a brand owner yet reported some — and checks whether missed brand-owner packaging has still been included in the data.</td><td class="govuk-table__cell"><span class="status status--validate">A · Submission validation</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">"Has the producer denoted they are an OMP, are they a genuine OMP if so have they submitted a methodology. If not please get them to amend this." If they aren't a genuine online marketplace, ask them to amend it — they may need refunding if they paid the additional OMP fee.</td><td class="govuk-table__cell"><span class="status status--human">E · Human judgement</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">"Threshold check is total turnover above 1 million but below 2 million? And/Or Tonnage above 25T but below 50T? If tonnage is over 50t please do a sense check on companies house to see if the turnover is declare and if so check it matches with what the producer has put in the registration file." If reported as a group, checks the combined group tonnage and turnover against the thresholds; if not declared as part of a group, checks whether the producer may have confused which year's data applies.</td><td class="govuk-table__cell"><span class="status status--validate">A · Submission validation</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">"If reporting as a group have they all applied for the same size i.e all SP?" Checks every subsidiary and the holding company under the same org ID declared the same "small" status.</td><td class="govuk-table__cell"><span class="status status--binary">C · Auto-check, binary</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">"Have they ticked that they are liable for disposal costs? No small producer is liable for disposal costs, they will appear incorrectly on the public register if this has been flagged." The producer must amend this if incorrect.</td><td class="govuk-table__cell"><span class="status status--validate">A · Submission validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Does postcode for the registered office address match?" A missing space is fine; a genuinely different postcode is checked against Companies House and the producer asked to rectify it if it's wrong.</td><td class="govuk-table__cell"><code>registered_addr_postcode</code> <span style="color:#505a5f;">+ Companies House</span></td><td class="govuk-table__cell"><span class="status status--binary">C · Auto-check, binary</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Is the audit address country in the UK?" If not in the UK, or left empty, the producer must resubmit with a UK audit address.</td><td class="govuk-table__cell"><code>audit_addr_country</code></td><td class="govuk-table__cell"><span class="status status--binary">C · Auto-check, binary</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Brand owner, is the SP a Brand owner and if so have they submitted a brand file." Flags if they've declared as a brand owner but reported no brands, or declared they're not a brand owner yet reported some — and checks whether missed brand-owner packaging has still been included in the data.</td><td class="govuk-table__cell"><code>packaging_activity_*</code> <span style="color:#505a5f;">(brand owner) + brand details CSV</span></td><td class="govuk-table__cell"><span class="status status--validate">A · Submission validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Has the producer denoted they are an OMP, are they a genuine OMP if so have they submitted a methodology. If not please get them to amend this." If they aren't a genuine online marketplace, ask them to amend it — they may need refunding if they paid the additional OMP fee.</td><td class="govuk-table__cell"><code>packaging_activity_om</code> <span style="color:#505a5f;">+ OMP methodology + web search</span></td><td class="govuk-table__cell"><span class="status status--human">E · Human judgement</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Threshold check is total turnover above 1 million but below 2 million? And/Or Tonnage above 25T but below 50T? If tonnage is over 50t please do a sense check on companies house to see if the turnover is declare and if so check it matches with what the producer has put in the registration file." If reported as a group, checks the combined group tonnage and turnover against the thresholds; if not declared as part of a group, checks whether the producer may have confused which year's data applies.</td><td class="govuk-table__cell"><code>turnover</code>, <code>total_tonnage</code> <span style="color:#505a5f;">+ Companies House</span></td><td class="govuk-table__cell"><span class="status status--validate">A · Submission validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"If reporting as a group have they all applied for the same size i.e all SP?" Checks every subsidiary and the holding company under the same org ID declared the same "small" status.</td><td class="govuk-table__cell"><code>organisation_size</code>, <code>organisation_sub_type_code</code>, <code>subsidiary_id</code></td><td class="govuk-table__cell"><span class="status status--binary">C · Auto-check, binary</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Have they ticked that they are liable for disposal costs? No small producer is liable for disposal costs, they will appear incorrectly on the public register if this has been flagged." The producer must amend this if incorrect.</td><td class="govuk-table__cell"><code>liable_for_disposal_costs_flag</code></td><td class="govuk-table__cell"><span class="status status--validate">A · Submission validation</span></td></tr>
               </tbody>
             </table>
 
             <h3 class="govuk-heading-m">Manual data checks</h3>
             <table class="govuk-table">
               <thead class="govuk-table__head"><tr class="govuk-table__row">
-                <th scope="col" class="govuk-table__header">Check, verbatim</th>
+                <th scope="col" class="govuk-table__header">Check, verbatim</th><th scope="col" class="govuk-table__header">Reads</th>
                 <th scope="col" class="govuk-table__header">Tags</th>
               </tr></thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">"Has the company submitted a packaging (PoM) file for this period?" Checked on the SP tracker's data tab, and double-checked against the RPD manage packaging data submissions workflow; chased if not submitted.</td><td class="govuk-table__cell"><span class="status status--binary">C · Auto-check, binary</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">"Compare tonnage threshold reported in registration file against the Packaging reported in PoM file. These shouldn't match as they will come from different years. If more that 20% difference with value in reg file query with the producer. Also if it's exactly the same you would need to query this." Registration-file tonnage is in tonnes; PoM-file tonnage is in kg.</td><td class="govuk-table__cell"><span class="status status--rag">D · Auto-check, RAG / risk score</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">"Check in the producer folder to see if this producer has registered, reported before, are there any outstanding issues."</td><td class="govuk-table__cell"><span class="status status--human">E · Human judgement</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">"Check the tracker and RPD to make sure payment has been received. IMPORTANT do not grant a registration before payment has been received." Checked against the small producer tracker and the RPD registration workflow, then chased with the national team and finally the producer if still not found.</td><td class="govuk-table__cell"><span class="status status--process">B · Automated process</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Has the company submitted a packaging (PoM) file for this period?" Checked on the SP tracker's data tab, and double-checked against the RPD manage packaging data submissions workflow; chased if not submitted.</td><td class="govuk-table__cell"><span style="color:#505a5f;">SP tracker / RPD PoM workflow</span></td><td class="govuk-table__cell"><span class="status status--binary">C · Auto-check, binary</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Compare tonnage threshold reported in registration file against the Packaging reported in PoM file. These shouldn't match as they will come from different years. If more that 20% difference with value in reg file query with the producer. Also if it's exactly the same you would need to query this." Registration-file tonnage is in tonnes; PoM-file tonnage is in kg.</td><td class="govuk-table__cell"><code>total_tonnage</code> <span style="color:#505a5f;">+ PoM file (packaging_material_weight)</span></td><td class="govuk-table__cell"><span class="status status--rag">D · Auto-check, RAG / risk score</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Check in the producer folder to see if this producer has registered, reported before, are there any outstanding issues."</td><td class="govuk-table__cell"><span style="color:#505a5f;">producer folder</span></td><td class="govuk-table__cell"><span class="status status--human">E · Human judgement</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Check the tracker and RPD to make sure payment has been received. IMPORTANT do not grant a registration before payment has been received." Checked against the small producer tracker and the RPD registration workflow, then chased with the national team and finally the producer if still not found.</td><td class="govuk-table__cell"><span style="color:#505a5f;">payment record, RPD</span></td><td class="govuk-table__cell"><span class="status status--process">B · Automated process</span></td></tr>
               </tbody>
             </table>
             <p class="govuk-body-s">"Once this section has been completed update the tracker" — an admin step, not a compliance check.</p>
