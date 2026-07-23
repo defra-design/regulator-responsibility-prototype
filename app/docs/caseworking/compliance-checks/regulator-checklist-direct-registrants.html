@@ -109,6 +109,7 @@
             <ul class="govuk-list govuk-list--bullet govuk-body-s">
               <li><a class="govuk-link" href="#overview">The three checklists</a></li>
               <li><a class="govuk-link" href="#tools">The tools a regulator uses today</a></li>
+              <li><a class="govuk-link" href="#sample">Cross-referenced against a real submission</a></li>
               <li><a class="govuk-link" href="#registration-checks">Registration details checklist</a></li>
               <li><a class="govuk-link" href="#packaging-checks">Packaging data (POM) checklist — H1 version</a></li>
               <li><a class="govuk-link" href="#packaging-checks-h2">Packaging data (POM) checklist — H2 version</a></li>
@@ -183,6 +184,81 @@
                 <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>Shared spreadsheets and folders</strong></td><td class="govuk-table__cell">Subsid checker, data comparison tool, standard responses, the OMP methodology log, previous checklists and email correspondence, the tracker, and templates.</td></tr>
               </tbody>
             </table>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l">
+
+          <section id="sample">
+            <h2 class="govuk-heading-l">Cross-referenced against a real submission</h2>
+            <p class="govuk-body">The checks are decoded from the checklist wording. This section ties them to a real submission held in the prototype, so each check can be traced to the actual field it reads and each category tag can be checked against real data. Both sample files are large direct registrants — the population this checklist covers.</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><a class="govuk-link" href="/public/sample-uploads/sample-registration-file.csv" download>sample-registration-file.csv</a> — a group registration: organisation size <code>L</code>, turnover <code>2.1</code>, total tonnage <code>51</code>, one standalone organisation and three holding companies with subsidiaries.</li>
+              <li><a class="govuk-link" href="/public/sample-uploads/sample-packaging-data-file-2025-H2.csv" download>sample-packaging-data-file-2025-H2.csv</a> — the matching <code>2025-H2</code> packaging (POM) data for a large producer.</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">Registration file &rarr; checks</h3>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--s">Each field in <code>sample-registration-file.csv</code>, its value in this sample, and the check it feeds</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Field</th>
+                <th scope="col" class="govuk-table__header">Example (this sample)</th>
+                <th scope="col" class="govuk-table__header">The check it feeds</th>
+                <th scope="col" class="govuk-table__header">Category</th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><code>organisation_id</code></td><td class="govuk-table__cell"><code>167653</code></td><td class="govuk-table__cell">Org ID matches the one assigned at enrolment</td><td class="govuk-table__cell"><span class="status status--validate">A</span> <span class="status status--gap">Needs validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><code>organisation_size</code></td><td class="govuk-table__cell"><code>L</code></td><td class="govuk-table__cell">Small or large producer declared (this checklist is large only)</td><td class="govuk-table__cell"><span class="status status--validate">A</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><code>turnover</code></td><td class="govuk-table__cell"><code>2.1</code></td><td class="govuk-table__cell">Turnover over £2m, numbers-only to two decimal places</td><td class="govuk-table__cell"><span class="status status--validate">A</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><code>total_tonnage</code></td><td class="govuk-table__cell"><code>51</code></td><td class="govuk-table__cell">Tonnage over 50 tonnes, including group thresholds</td><td class="govuk-table__cell"><span class="status status--validate">A</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><code>organisation_name</code></td><td class="govuk-table__cell"><code>THE ARTS YARD C.I.C.</code></td><td class="govuk-table__cell">Company name matches Companies House</td><td class="govuk-table__cell"><span class="status status--binary">C</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><code>companies_house_number</code></td><td class="govuk-table__cell"><code>17201885</code></td><td class="govuk-table__cell">CH number reported and matches; name and type match CH</td><td class="govuk-table__cell"><span class="status status--binary">C</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><code>organisation_type_code</code></td><td class="govuk-table__cell"><code>LTD</code></td><td class="govuk-table__cell">Organisation type matches Companies House</td><td class="govuk-table__cell"><span class="status status--binary">C</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><code>main_activity_sic</code></td><td class="govuk-table__cell"><code>62020</code></td><td class="govuk-table__cell">SIC provided, right format, matches Companies House</td><td class="govuk-table__cell"><span class="status status--binary">C</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><code>home_nation_code</code></td><td class="govuk-table__cell"><code>EN</code></td><td class="govuk-table__cell">Registered office / principal place is an English address (else route to a devolved agency)</td><td class="govuk-table__cell"><span class="status status--validate">A</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><code>registered_addr_*</code></td><td class="govuk-table__cell"><code>CB113DG</code>, <code>EN</code></td><td class="govuk-table__cell">Registered office address matches Companies House</td><td class="govuk-table__cell"><span class="status status--binary">C</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><code>audit_addr_*</code></td><td class="govuk-table__cell"><code>TT11TT</code>, <code>EN</code></td><td class="govuk-table__cell">Audit address is a UK address</td><td class="govuk-table__cell"><span class="status status--binary">C</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><code>service_of_notice_addr_*</code></td><td class="govuk-table__cell"><em>(blank)</em></td><td class="govuk-table__cell">Service-of-notice address is a UK address, if provided</td><td class="govuk-table__cell"><span class="status status--binary">C</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><code>organisation_sub_type_code</code></td><td class="govuk-table__cell"><em>(blank; <code>HCY</code>/<code>SUB</code> when grouped)</em></td><td class="govuk-table__cell">Holding-company and subsidiary codes entered correctly</td><td class="govuk-table__cell"><span class="status status--validate">A</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><code>registration_type_code</code></td><td class="govuk-table__cell"><code>IN</code></td><td class="govuk-table__cell">Group registration code (<code>GR</code>) entered when registering as a group</td><td class="govuk-table__cell"><span class="status status--validate">A</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><code>subsidiary_id</code></td><td class="govuk-table__cell"><code>167655</code> (on grouped rows)</td><td class="govuk-table__cell">Holding company lists at least one subsidiary; sub IDs generated</td><td class="govuk-table__cell"><span class="status status--validate">A</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><code>packaging_activity_*</code></td><td class="govuk-table__cell"><code>packaging_activity_om</code> = <code>Primary</code></td><td class="govuk-table__cell">Declared functions match the general information; online marketplace is genuine</td><td class="govuk-table__cell"><span class="status status--validate">A</span> <span class="status status--human">E</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><code>liable_for_disposal_costs_flag</code></td><td class="govuk-table__cell"><code>Yes</code></td><td class="govuk-table__cell">Flag ticked when household data is reported</td><td class="govuk-table__cell"><span class="status status--validate">A</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><code>approved_person_*</code>, <code>delegated_person_*</code></td><td class="govuk-table__cell"><em>(blank &mdash; see note)</em></td><td class="govuk-table__cell">AP/DP identity matches RPD/Power BI; AP is a current CH director or secretary</td><td class="govuk-table__cell"><span class="status status--binary">C</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><code>leaver_code</code>, <code>joiner_date</code></td><td class="govuk-table__cell"><em>(blank)</em></td><td class="govuk-table__cell">Joiner/leaver codes followed up with the producer</td><td class="govuk-table__cell"><span class="status status--human">E</span></td></tr>
+              </tbody>
+            </table>
+            <p class="govuk-body-s">In this sample the <code>approved_person_*</code> and <code>delegated_person_*</code> columns are empty &mdash; the file carries a primary contact (Ted Tester) instead. The two approved/delegated person checks (both <span class="status status--binary">C</span>) therefore have nothing to match here; they fire on a file where those fields are populated.</p>
+
+            <h3 class="govuk-heading-m">Packaging data file &rarr; checks</h3>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--s">Each field in <code>sample-packaging-data-file-2025-H2.csv</code>, its value in this sample, and the check it feeds</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Field</th>
+                <th scope="col" class="govuk-table__header">Example (this sample)</th>
+                <th scope="col" class="govuk-table__header">The check it feeds</th>
+                <th scope="col" class="govuk-table__header">Category</th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><code>submission_period</code></td><td class="govuk-table__cell"><code>2025-H2</code></td><td class="govuk-table__cell">Selects the H1 or H2 checklist; period-on-period comparison</td><td class="govuk-table__cell"><span class="status status--binary">C</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><code>packaging_activity</code></td><td class="govuk-table__cell"><code>SO</code>, <code>PF</code>, <code>IM</code></td><td class="govuk-table__cell">Tonnages entered against all declared activities; highest weight matches the main activity</td><td class="govuk-table__cell"><span class="status status--validate">A</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><code>packaging_type</code></td><td class="govuk-table__cell"><code>HH</code>, <code>NH</code>, <code>PB</code>, <code>RU</code>, <code>CW</code>, <code>OW</code></td><td class="govuk-table__cell">Reusable (<code>RU</code>) meets the reuse test; self-managed waste (<code>CW</code>/<code>OW</code>) is genuine</td><td class="govuk-table__cell"><span class="status status--human">E</span> <span class="status status--rag">D</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><code>packaging_class</code></td><td class="govuk-table__cell"><code>P1</code>, <code>P2</code>, <code>P3</code>, <code>P5</code>, <code>B1</code>, <code>O1</code>, <code>O2</code></td><td class="govuk-table__cell">Secondary or tertiary packaging reported (unusual not to be)</td><td class="govuk-table__cell"><span class="status status--rag">D</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><code>packaging_material</code></td><td class="govuk-table__cell"><code>PC</code>, <code>FC</code>, <code>GL</code>, <code>WD</code>, <code>AL</code>, <code>PL</code>, <code>OT</code></td><td class="govuk-table__cell">Duplicate values per material type; material-level sense checks</td><td class="govuk-table__cell"><span class="status status--binary">C</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><code>packaging_material_subtype</code></td><td class="govuk-table__cell"><code>Cork</code>, <code>Rubber</code>, <code>Ribbon</code> (when material = <code>OT</code>)</td><td class="govuk-table__cell">"Other" free-text is a genuine "other" material, not a mislabelled standard one</td><td class="govuk-table__cell"><span class="status status--human">E</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><code>packaging_material_weight</code></td><td class="govuk-table__cell"><code>147274</code></td><td class="govuk-table__cell">Decimal/rounding errors and kg-not-tonnes; duplicate values; average drinks-container weight</td><td class="govuk-table__cell"><span class="status status--rag">D</span> <span class="status status--binary">C</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><code>from_country</code>, <code>to_country</code></td><td class="govuk-table__cell"><code>EN</code>, <code>NI</code>, <code>SC</code>, <code>WS</code> (on <code>CW</code>/<code>OW</code> rows)</td><td class="govuk-table__cell">Self-managed-waste nation split</td><td class="govuk-table__cell"><span class="status status--rag">D</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><code>packaging_material_units</code></td><td class="govuk-table__cell"><em>(blank)</em></td><td class="govuk-table__cell">HH/NHH drinks containers include both units and weight</td><td class="govuk-table__cell"><span class="status status--validate">A</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><code>ram_rag_rating</code></td><td class="govuk-table__cell"><em>(blank &mdash; see note)</em></td><td class="govuk-table__cell">RAM recyclability assessment reported; unlikely RAM ratings queried</td><td class="govuk-table__cell"><span class="status status--validate">A</span> <span class="status status--rag">D</span> <span class="status status--gap">Needs validation</span></td></tr>
+              </tbody>
+            </table>
+            <p class="govuk-body-s">In this sample the <code>ram_rag_rating</code> and <code>packaging_material_units</code> columns are empty throughout, and there are no household drinks containers. The RAM and units checks have nothing to assess here &mdash; consistent with the checklist itself flagging RAM as having <span class="status status--gap">no validation in place</span>.</p>
+
+            <h3 class="govuk-heading-m">Where a classification is finely balanced</h3>
+            <p class="govuk-body">Tracing checks to real fields surfaced three that sit on the A/C boundary &mdash; a single-field rule that could stop the file at upload (<span class="status status--validate">A</span>), versus a pass/fail the system answers by looking the value up against another source (<span class="status status--binary">C</span>). They are tagged conservatively above and in the <a class="govuk-link" href="#automation">category breakdown</a>; each is defensible either way, and the counts follow the tags as they stand:</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Org ID matches the one assigned at enrolment</strong> &mdash; tagged <span class="status status--validate">A</span> and a validation gap, because the intent is to reject at upload. It also reads as a join to the enrolment record, which would make it <span class="status status--binary">C</span>.</li>
+              <li><strong>Audit address is a UK address</strong> and <strong>service-of-notice address is a UK address</strong> &mdash; tagged <span class="status status--binary">C</span>, though each is a rule on a single address field with no external join, which would make them <span class="status status--validate">A</span>.</li>
+            </ul>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--l">
