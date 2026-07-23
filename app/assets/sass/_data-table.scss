@@ -26,7 +26,13 @@
   .govuk-table__header,
   .govuk-table__cell {
     @include govuk-font(16);
-    white-space: nowrap;
+    // Wrap long text (e.g. checklist question cells) within a bounded width so
+    // it stays readable. Short/numeric values still sit on one line, so the
+    // packaging-data submission grid is unaffected.
+    white-space: normal;
+    overflow-wrap: break-word;
+    max-width: 30rem;
+    vertical-align: top;
   }
 
   // Keep the header visible while scrolling large files.
