@@ -17,6 +17,7 @@ const path = require('path');
 
 const FILES_DIR = path.join(__dirname, '../docs/caseworking/submission-files');
 const SAMPLE_UPLOADS_DIR = path.join(__dirname, '../assets/sample-uploads');
+const CHECKLIST_DIR = path.join(__dirname, '../assets/compliance-checklist/dp-large');
 
 // Registry of the published example files. `title`/`description` mirror the
 // GOV.UK publication page verbatim; do not reword.
@@ -24,6 +25,8 @@ const SAMPLE_UPLOADS_DIR = path.join(__dirname, '../assets/sample-uploads');
 // `internal: true` entries are loadable by id via getSubmissionFile() but are
 // excluded from listSubmissionFiles() so they don't show on the /submission-files
 // index — used for files consumed by a specific POC rather than published there.
+// `caption` overrides the viewer's default "Packaging data submission" caption
+// for files that are not packaging submissions (e.g. checklists, registrations).
 const REGISTRY = [
   {
     id: '2025-lp',
@@ -50,6 +53,38 @@ const REGISTRY = [
     file: 'sample-registration-file.csv',
     dir: SAMPLE_UPLOADS_DIR,
     title: 'Example registration submission file',
+    caption: 'Registration submission',
+    internal: true
+  },
+  {
+    id: 'sample-packaging-h2',
+    file: 'sample-packaging-data-file-2025-H2.csv',
+    dir: SAMPLE_UPLOADS_DIR,
+    title: 'Sample packaging data file',
+    internal: true
+  },
+  {
+    id: 'checklist-registration',
+    file: '[REG] registration-details-checklist-2026.csv',
+    dir: CHECKLIST_DIR,
+    title: 'Registration details checklist 2026',
+    caption: 'Compliance checklist',
+    internal: true
+  },
+  {
+    id: 'checklist-pom-h1',
+    file: '[REG]packaging-data-pom-checklist-2026.csv',
+    dir: CHECKLIST_DIR,
+    title: 'Packaging data (POM) checklist 2026 — H1 version',
+    caption: 'Compliance checklist',
+    internal: true
+  },
+  {
+    id: 'checklist-pom-h2',
+    file: '[H2] DR H2 2026 checklist (2)(Packaging Checklist H2).csv',
+    dir: CHECKLIST_DIR,
+    title: 'Packaging data (POM) checklist 2026 — H2 version',
+    caption: 'Compliance checklist',
     internal: true
   }
 ];
@@ -111,6 +146,7 @@ function loadFile (entry) {
   return {
     id: entry.id,
     title: entry.title,
+    caption: entry.caption || null,
     file: entry.file,
     headers: headers,
     rows: rows,
