@@ -224,6 +224,27 @@
       <strong>{{ tab.count }}</strong> {{ summaryText | replace("{n}", tab.count) | safe }}
     </p>
 
+    {# ── Download this tab ─────────────────────────
+         Each status tab downloads its own list, so the file matches what the
+         tab shows rather than the whole caseload. Rendered only where the
+         calling page set tabDownloadBase (an export route), and only on the
+         status tabs — "Assigned to me" is a slice of them, not a status.
+         Link rather than a button: it leaves the page, and the panel's
+         buttons are the actions on the selected rows. ── #}
+    {% set _downloadable = tabDownloadBase and (id == 'not-submitted' or id == 'pending' or id == 'accepted') %}
+    {% if _downloadable and tab.data and tab.data.length > 0 %}
+      {% if id == 'not-submitted' %}
+        {% set _downloadText = "Download not submitted list (CSV)" %}
+      {% elif id == 'pending' %}
+        {% set _downloadText = "Download pending list (CSV)" %}
+      {% else %}
+        {% set _downloadText = "Download accepted list (CSV)" %}
+      {% endif %}
+      <p class="govuk-body govuk-!-margin-bottom-4">
+        <a class="govuk-link" href="{{ tabDownloadBase }}?tab={{ id }}&producer-type={{ producerType }}">{{ _downloadText }}</a>
+      </p>
+    {% endif %}
+
     {% if tab.data and tab.data.length > 0 %}
       {% if multiSelect and actionButtonText %}
         {# Panels that override the wrapping form action use the secondary

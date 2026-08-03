@@ -1655,13 +1655,14 @@ function registerM3AllocationRoutes (router) {
   })
 
   // ------------------------------------------
-  // GET /allocation/admin-user/export-submissions — CSV of the whole list
+  // GET /allocation/admin-user/export-submissions — CSV of one tab's list
   // ------------------------------------------
   //
-  // The tabs split the list four ways and paginate at 50 rows, so there is no
-  // view of the whole producer-type caseload on screen. The export is that
-  // view: every submission in the current producer-type list, across all tabs,
-  // with its status and who holds it — the columns the tabs show between them.
+  // A tab paginates at 50 rows, so a 266-row Pending list takes six pages to
+  // read. The export is that tab in one file: the submissions the tab holds,
+  // with the columns the tables carry. ?tab= picks the tab and MUST use the
+  // same filters as buildListPageData, or the file and the count above it
+  // disagree. No tab means the whole producer-type list.
   router.get('/certificates-of-compliance/allocation/admin-user/export-submissions', function (req, res) {
     applyPersonaForJourney(req, 'team-lead')
     seedAllocationsIfEmpty(req)
@@ -1673,6 +1674,25 @@ function registerM3AllocationRoutes (router) {
     var isCs = producerType === 'compliance-scheme'
     var certs = allCerts.filter(function (c) { return c.type === producerType })
       .sort(function (a, b) { return String(a.orgName).localeCompare(String(b.orgName)) })
+
+    // Tab filters mirror buildListPageData exactly. A cancelled cert sits in
+    // Not submitted because the cancellation leaves the producer owing a new
+    // submission — the row is that submission, not the cancelled record.
+    var TAB_FILTERS = {
+      'not-submitted': function (c) {
+        return c.submissionStatus === 'Not submitted' || c.submissionStatus === 'Late' || c.reviewStatus === 'Cancelled'
+      },
+      pending: function (c) {
+        return c.submissionStatus !== 'Not submitted' && c.submissionStatus !== 'Late' && c.reviewStatus === 'Pending'
+      },
+      accepted: function (c) { return c.reviewStatus === 'Accepted' }
+    }
+    var tab = req.query.tab
+    var listName = 'all-submissions'
+    if (TAB_FILTERS[tab]) {
+      certs = certs.filter(TAB_FILTERS[tab])
+      listName = tab
+    }
 
     function csvEscape (val) {
       var str = (val === undefined || val === null) ? '' : String(val)
@@ -1708,7 +1728,7 @@ function registerM3AllocationRoutes (router) {
     })
 
     res.setHeader('Content-Type', 'text/csv')
-    res.setHeader('Content-Disposition', 'attachment; filename="all-submissions-' + producerType + '-2026.csv"')
+    res.setHeader('Content-Disposition', 'attachment; filename="' + listName + '-' + producerType + '-2026.csv"')
     res.send(rows.join('\n'))
   })
 
