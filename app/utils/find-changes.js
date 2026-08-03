@@ -131,6 +131,9 @@ function toChange (entry, milestoneIds, record) {
     requirements: [],
     pages: [],
     beforeAfter: [],
+    // Pictures of what the change produces that a before/after cannot show —
+    // e.g. the columns in a CSV export. { label, image, caption } each.
+    samples: [],
     // Userflow diagrams that walk through this change end to end, filled in by
     // findChanges from the flow manifests. { title, url } each.
     flows: [],
@@ -159,6 +162,7 @@ function toChange (entry, milestoneIds, record) {
     requirements: record.requirements || [],
     pages: record.pages || [],
     beforeAfter: record.beforeAfter || [],
+    samples: record.samples || [],
     milestoneIds: record.milestones || milestoneIds
   })
 }

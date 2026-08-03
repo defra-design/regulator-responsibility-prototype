@@ -162,6 +162,18 @@
     border: 1px solid $govuk-border-colour;
 }
 
+// A "What you get" sample on a change record — a picture of a CSV export's
+// columns, say. These are wider than the page: scrolling the image keeps every
+// column reachable, where scaling it to fit would make the headers unreadable
+// at exactly the moment someone is trying to read them.
+.change__sample {
+    overflow-x: auto;
+
+    .change__screenshot {
+        max-width: none;
+    }
+}
+
 // The "Latest changes" block on an index milestone card. Sits below the card's
 // own content, separated by a rule rather than a heavier container.
 .index__changes {
