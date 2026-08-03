@@ -14,6 +14,7 @@ var certificatesData = require('../../data/certificates.json')
 var allSubmissions = require('../../data/submissions.json')
 var cocUtils = require('../../lib/coc-utils')
 var teamConfig = require('../../data/team-config.json')
+var formatDisplayDate = require('../../utils/date-utils').formatDisplayDate
 var getObligationStatus = cocUtils.getObligationStatus
 var getMaterialBreakdown = cocUtils.getMaterialBreakdown
 var getObligationPercent = cocUtils.getObligationPercent
@@ -1651,6 +1652,64 @@ function registerM3AllocationRoutes (router) {
   // Hybrid panel variant — same data and actions, "two honest stat rows" panel.
   router.get('/certificates-of-compliance/allocation/admin-user/certificates-hybrid-panel', function (req, res) {
     renderTeamLeadCerts(req, res, version + '/certificates-of-compliance/allocation/admin-user/certificates-hybrid-panel')
+  })
+
+  // ------------------------------------------
+  // GET /allocation/admin-user/export-submissions — CSV of the whole list
+  // ------------------------------------------
+  //
+  // The tabs split the list four ways and paginate at 50 rows, so there is no
+  // view of the whole producer-type caseload on screen. The export is that
+  // view: every submission in the current producer-type list, across all tabs,
+  // with its status and who holds it — the columns the tabs show between them.
+  router.get('/certificates-of-compliance/allocation/admin-user/export-submissions', function (req, res) {
+    applyPersonaForJourney(req, 'team-lead')
+    seedAllocationsIfEmpty(req)
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    allCerts = addAllocationData(allCerts, allocations, getTeamMembers())
+
+    var producerType = req.query['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+    var isCs = producerType === 'compliance-scheme'
+    var certs = allCerts.filter(function (c) { return c.type === producerType })
+      .sort(function (a, b) { return String(a.orgName).localeCompare(String(b.orgName)) })
+
+    function csvEscape (val) {
+      var str = (val === undefined || val === null) ? '' : String(val)
+      // Prevent CSV formula injection by prefixing dangerous characters
+      if (/^[=+\-@\t\r]/.test(str)) {
+        str = "'" + str
+      }
+      // Always quote and escape internal double quotes
+      return '"' + str.replace(/"/g, '""') + '"'
+    }
+
+    // Mirrors the on-screen columns: compliance schemes carry a regulation 43
+    // column the direct-producer tables don't.
+    var header = ['Organisation name', 'Organisation ID']
+    if (isCs) header.push('Regulation 43')
+    header = header.concat(['Recycling obligations', 'Percentage met', 'Date submitted', 'Status', 'Assigned to'])
+
+    var rows = [header.map(csvEscape).join(',')]
+    certs.forEach(function (cert) {
+      var notSubmitted = cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
+      var row = [csvEscape(cert.orgName), csvEscape(cert.orgId)]
+      if (isCs) {
+        // A cert that was never submitted has not declared reg 43 — that is
+        // absent data, not a compliance judgement.
+        row.push(csvEscape(notSubmitted ? 'No data' : (cert.reg43Status === 'compliant' ? 'Compliant' : 'Not compliant')))
+      }
+      row.push(csvEscape(cert.obligationStatus === 'met' ? 'Met' : 'Not met'))
+      row.push(csvEscape(cert.obligationPercent + '%'))
+      row.push(csvEscape(cert.submissionDate ? formatDisplayDate(cert.submissionDate) : (notSubmitted ? 'Not applicable' : 'No data')))
+      row.push(csvEscape(deriveDisplayStatus(cert).displayStatus))
+      row.push(csvEscape(cert.allocatedToName || 'Unassigned'))
+      rows.push(row.join(','))
+    })
+
+    res.setHeader('Content-Type', 'text/csv')
+    res.setHeader('Content-Disposition', 'attachment; filename="all-submissions-' + producerType + '-2026.csv"')
+    res.send(rows.join('\n'))
   })
 
   // ------------------------------------------

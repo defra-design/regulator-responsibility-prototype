@@ -100,6 +100,18 @@
     <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
     <h2 class="govuk-heading-m govuk-!-margin-bottom-4">All submissions</h2>
 
+    {# ── Download the whole list ───────────────────
+         The tabs split the caseload four ways and paginate at 50 rows, so
+         there is no view of the whole list on screen. Sits above the tabs
+         because it covers all of them, not the tab in view. ── #}
+    {% if showDownloadAllButton %}
+      {{ govukButton({
+        text: "Download all submissions",
+        classes: "govuk-button--secondary govuk-!-margin-bottom-4",
+        href: journeyBase + "/export-submissions?producer-type=" + producerType
+      }) }}
+    {% endif %}
+
     {# ── Submissions tabs — multi-select assigns to basic user.
          "Assign" is the primary (green) action; "Unassign"
          and "Assign to me" sit beside it as secondary buttons. ── #}
