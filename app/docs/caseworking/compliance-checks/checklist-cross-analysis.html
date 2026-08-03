@@ -152,7 +152,8 @@
                 <tr class="govuk-table__row"><td class="govuk-table__cell">Total tagged items</td><td class="govuk-table__cell">14</td><td class="govuk-table__cell">88</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">Items with a counterpart in the other set</td><td class="govuk-table__cell">12 of 14</td><td class="govuk-table__cell">21 of 88</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">Items with no counterpart</td><td class="govuk-table__cell">2</td><td class="govuk-table__cell">67</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Checks on the content of the packaging data</td><td class="govuk-table__cell">0</td><td class="govuk-table__cell">40</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Checks that read the packaging data file</td><td class="govuk-table__cell">2</td><td class="govuk-table__cell">42</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">— of those, checks on the breakdown <em>within</em> the file</td><td class="govuk-table__cell">0</td><td class="govuk-table__cell">40</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">Share of items that are automatable (A+B+C+D)</td><td class="govuk-table__cell">86%</td><td class="govuk-table__cell">70%</td></tr>
               </tbody>
             </table>
@@ -162,7 +163,7 @@
               <li><strong>Only four checks are genuinely the same</strong> — company name against Companies House, UK audit address, payment received before granting, and update the tracker. Everything else that looks shared is shared in subject only.</li>
               <li><strong>Eight checks cover the same subject with a different rule.</strong> Thresholds are inverted (small is a band, large is a floor), the disposal-cost flag is inverted (small must never be ticked, large must be ticked when household data is reported), the registered-office check is postcode-only for small and full-address for large, and the two checklists compare a different pair of tonnage figures.</li>
               <li><strong>The small checklist has the only numeric variance threshold in either set</strong> — "more than 20% difference … query with the producer". The large checklists say "significantly different" with no number.</li>
-              <li><strong>Nothing on the small checklist inspects the content of a packaging data file.</strong> It checks that a file exists and that the total is in the right ballpark. The 40 large-only checks on classification, recyclability, self-managed waste, units and rounding have no small equivalent.</li>
+              <li><strong>The small checklist reads the packaging data file, but only at the total.</strong> It confirms a file was submitted, then totals the packaging reported in it and compares that against the tonnage declared at registration under a defined rule — query if more than 20% apart, or if exactly the same. What it does not do is look at the breakdown inside the file: the 40 large-only checks on materials, classification, recyclability, self-managed waste, units and rounding have no small equivalent.</li>
               <li><strong>Several identity checks exist only for large producers</strong> — org ID correctness, Companies House number, SIC code, organisation type, service-of-notice address, and English/devolved-nation routing. None of these is inherently size-dependent.</li>
             </ol>
           </section>
@@ -223,7 +224,7 @@
 
                 <tr class="govuk-table__row"><td class="govuk-table__cell" colspan="5"><strong>Band 3 — What it reported</strong></td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>8. Cross-file and cross-period consistency</strong></td><td class="govuk-table__cell">Comparing one file against another or against a previous period — registration vs packaging data, H1 vs H2, this year vs last year, resubmission vs the version it replaced, and whether an expected file arrived at all</td><td class="govuk-table__cell num">2</td><td class="govuk-table__cell num">8</td><td class="govuk-table__cell">Both, different pairs compared</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>9. Packaging data quality and classification</strong></td><td class="govuk-table__cell">Household vs non-household, reusable, secondary and tertiary, shipment packaging, recyclability (RAM) ratings, "other" material subtypes, self-managed waste, drinks-container units, rounding and decimal errors</td><td class="govuk-table__cell num">0</td><td class="govuk-table__cell num">40</td><td class="govuk-table__cell"><span class="match match--large">Large only</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>9. Packaging data quality and classification</strong></td><td class="govuk-table__cell">The breakdown <em>within</em> a packaging data file — household vs non-household, reusable, secondary and tertiary, shipment packaging, recyclability (RAM) ratings, "other" material subtypes, self-managed waste, drinks-container units, rounding and decimal errors</td><td class="govuk-table__cell num">0</td><td class="govuk-table__cell num">40</td><td class="govuk-table__cell"><span class="match match--large">Large only</span> — but small reads the file's <em>total</em> under theme 8</td></tr>
 
                 <tr class="govuk-table__row"><td class="govuk-table__cell" colspan="5"><strong>Band 4 — How the case is handled</strong></td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>10. Case history and prior issues</strong></td><td class="govuk-table__cell">Whether this producer has been seen before, whether previous issues were resolved, and whether an audit is in progress or due</td><td class="govuk-table__cell num">1</td><td class="govuk-table__cell num">5</td><td class="govuk-table__cell">Both</td></tr>
@@ -233,7 +234,7 @@
               </tbody>
             </table>
 
-            <p class="govuk-body">Seven of the eleven themes are the same shape in both — identity, people, addresses, thresholds, activities, fees and case history all appear on both checklists, with the small version doing less of each. The two that genuinely diverge are <strong>theme 5</strong>, where both checklists check group structure but no individual check is shared, and <strong>theme 9</strong>, which does not exist for small producers at all.</p>
+            <p class="govuk-body">Seven of the eleven themes are the same shape in both — identity, people, addresses, thresholds, activities, fees and case history all appear on both checklists, with the small version doing less of each. The two that genuinely diverge are <strong>theme 5</strong>, where both checklists check group structure but no individual check is shared, and <strong>theme 9</strong>, where the small checklist stops at the file's total and the large checklists go into its breakdown.</p>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--l">
@@ -394,7 +395,7 @@
             <p class="govuk-body">The small checklist also carries three <strong>written tolerance rules</strong> that have no equivalent anywhere in the large set: extra spaces and capitalisation are acceptable on a company name, a missing space is acceptable in a postcode, and an abbreviated first name is acceptable for an approved person. On the large checklists the same judgements are made without written guidance.</p>
 
             <h3 class="govuk-heading-m">On the large checklists only</h3>
-            <p class="govuk-body">67 of the 88 large items have no small counterpart. 40 of them are packaging data quality checks, which the small checklist does not attempt at all. The other 27 are listed below.</p>
+            <p class="govuk-body">67 of the 88 large items have no small counterpart. 40 of them look inside the packaging data file, which the small checklist does not do — it stops at the file's total. The other 27 are listed below.</p>
 
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-table__caption--m">Large-only checks outside packaging data quality</caption>
@@ -504,7 +505,8 @@
               <li><strong>Data mechanics</strong> — drinks-container units alongside weights, plausible average container weights, decimal-place and rounding errors, identical values repeated across materials, types or functions, and genuine use of the "other" free-text material subtype</li>
               <li><strong>Plausibility</strong> — whether the producer performs more than one function, reports more than one material, and reports the packaging its business would be expected to produce</li>
             </ul>
-            <p class="govuk-body">The small checklist checks that a packaging file <em>exists</em> and that its total is in the right ballpark. Nothing in it inspects the file's contents.</p>
+            <p class="govuk-body">The small checklist does read the packaging data file — check 11 requires totalling the packaging reported in it and comparing that total against the tonnage declared at registration, under a defined rule (query if more than 20% apart, or if exactly the same, and note that registration is in tonnes while the PoM file is in kg). That check is counted under theme 8, because what it is doing is comparing two files; it sits on the boundary with theme 9, and it is the one point at which a small producer's reported packaging is examined at all.</p>
+            <p class="govuk-body">What the small checklist does not do is go below that total. None of the 40 checks above — material, packaging type and class, activity split, recyclability rating, units, self-managed waste, rounding — has a small-producer equivalent.</p>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--l">
@@ -592,7 +594,7 @@
 
             <h3 class="govuk-heading-m">5. Two decisions to put to the EA before designing</h3>
             <ul class="govuk-list govuk-list--bullet">
-              <li>Is the absence of any packaging-data content check for small producers a proportionality decision, or a consequence of the checklist having grown up separately? The answer changes whether theme 9 needs a small-producer variant.</li>
+              <li>A small producer's packaging data is examined once, at the total. Is stopping there a proportionality decision, or a consequence of the checklist having grown up separately? The answer changes whether theme 9 needs a small-producer variant, and how much of one.</li>
               <li>Should the small checklist's 20% variance band become the default for every period and file comparison, including the large ones? It is the only quantified variance rule in either set.</li>
             </ul>
           </section>
