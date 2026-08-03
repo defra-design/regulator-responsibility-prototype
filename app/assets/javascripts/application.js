@@ -355,6 +355,56 @@ window.GOVUKPrototypeKit.documentReady(() => {
     applyPagination()
   })
 
+  // --------------------------------------------
+  // "Download list (CSV)" — carry the table's current sort into the file
+  // REUSABLE: any link marked data-module="app-table-download" sitting in a
+  // tab panel alongside a paginated sortable table.
+  //
+  // Why: the export route builds the file from the server's default order, but
+  // the table is sortable client-side, so what the user is looking at is often
+  // a different order. The pagination module above is what makes this
+  // solvable — it keeps every row in the DOM and hides rows outside the
+  // current page, so the DOM always holds the full dataset in the user's
+  // order, not just the visible 50.
+  //
+  // Progressive enhancement: the link is a working GET on its own. This
+  // upgrades the click to a POST carrying the row order. The server stays the
+  // sole author of the CSV either way, so the two paths cannot drift on
+  // columns, escaping, title or filename.
+  // --------------------------------------------
+  document.querySelectorAll('a[data-module="app-table-download"]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var panel = link.closest('.govuk-tabs__panel')
+      var table = panel && panel.querySelector('table[data-paginate-rows]')
+      if (!table) return
+
+      var ids = Array.from(table.querySelectorAll('tbody tr[data-org-id]'))
+        .map(function (row) { return row.getAttribute('data-org-id') })
+      // Nothing to say about the order — let the plain GET through.
+      if (!ids.length) return
+
+      e.preventDefault()
+
+      // The tabs sit inside the assign form, and a nested form is invalid
+      // HTML — so this one is appended to the body, submitted, and removed.
+      var form = document.createElement('form')
+      form.method = 'post'
+      form.action = link.getAttribute('href')
+
+      var input = document.createElement('input')
+      input.type = 'hidden'
+      // Leading underscore: prototype-kit's autoStoreData skips these, so the
+      // row order never lands in session data.
+      input.name = '_row-order'
+      input.value = ids.join(',')
+      form.appendChild(input)
+
+      document.body.appendChild(form)
+      form.submit()
+      form.remove()
+    })
+  })
+
   // ============================================
   // PAGE-SPECIFIC CODE - Only used on specific pages
   // ============================================
