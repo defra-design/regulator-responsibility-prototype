@@ -53,6 +53,7 @@ process.
 | `why` | Markdown, rendered through the `markdown` filter. The bit that matters — a BA can read the diff, they cannot read your reasoning. **Short, simple language and bullet points** — see "Writing the why" below. |
 | `milestones` | Optional. Leave it out and the milestones are inferred from the folders the commits touched. Set it to override — useful when a shared include change touches three folders but is really about one. `[]` means the change belongs to no card and shows only at `/changes`. |
 | `needs` | Optional. User-need IDs from `/docs/caseworking/research/regulator-user-needs`. Omit if the change meets none — don't invent one. |
+| `requirements` | Optional. Where the ask came from — `{ label, url }` each, e.g. a Jira ticket or a Confluence page. The rest of the record says what was built; this says who asked for it, so a BA can open the ticket instead of reconstructing the ask from the design. Renders under "Where it changed", opening in a new tab. Add one whenever a written requirement drove the change. |
 | `pages` | Deep links to what changed, so a BA can go straight there. |
 | `beforeAfter` | Paths relative to `app/assets/images`, produced by `npm run capture-change`. **Always crop** — see "Capturing the shots" below. |
 
