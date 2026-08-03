@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <!-- Index metadata — read by the /docs listing. Keep these accurate. -->
+  <title>Compliance checks: small vs large direct registrants</title>
+  <meta name="description" content="Cross-analysis of the two decoded EA checklists — which checks are the same, which cover the same ground but differ, which exist in only one, and the eleven themes that group all 102 checks.">
+  <meta name="artifact-type" content="research">
+  <meta name="artifact-date" content="2026-08-03">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    /* GOV.UK Frontend sets GDS Transport per-class, not on <body> — without this, bare
+       custom elements (span.label, span.when) fall back to the Times serif default. */
+    body { font-family: "GDS Transport", arial, sans-serif; }
+
+    .status { display: inline-block; font-size: 14px; font-weight: 700; padding: 1px 8px; border-radius: 3px; white-space: nowrap; }
+    .status--validate { background: #d2e2f1; color: #144e81; }
+    .status--process { background: #dbd5e9; color: #3d2375; }
+    .status--binary { background: #cce2d8; color: #00703c; }
+    .status--rag { background: #fcd7b3; color: #b35900; }
+    .status--human { background: #f6d7d2; color: #942514; }
+    .status--other { background: #eeefef; color: #383f43; }
+    .status--gap { background: #f6d7d2; color: #d4351c; }
+
+    .match { display: inline-block; font-size: 14px; font-weight: 700; padding: 1px 8px; border-radius: 3px; white-space: nowrap; }
+    .match--same { background: #cce2d8; color: #00703c; }
+    .match--similar { background: #fcd7b3; color: #b35900; }
+    .match--small { background: #ece7f6; color: #4c2c92; }
+    .match--large { background: #d2e2f1; color: #144e81; }
+
+    .value-prop { font-size: 1.25rem; line-height: 1.45; font-weight: 700; border-left: 6px solid #1d70b8; padding-left: 18px; margin: 24px 0; }
+
+    .govuk-table td code, .govuk-body code { background: #f3f2f1; padding: 0 4px; border-radius: 3px; font-size: 0.9em; }
+    .govuk-table .govuk-table__cell { vertical-align: top; }
+    .num { text-align: right; }
+
+    @media print {
+      .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; }
+    }
+    .govuk-grid-column-full > section > p, .govuk-grid-column-full > section > ul, .govuk-grid-column-full > section > ol { max-width: 46em; }
+  </style>
+</head>
+<body class="govuk-template__body">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <header class="govuk-header" data-module="govuk-header">
+    <div class="govuk-header__container govuk-width-container">
+      <div class="govuk-header__logo">
+        <a href="/" class="govuk-header__link govuk-header__link--homepage">
+          <svg focusable="false" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 60" height="30" width="148" fill="currentcolor" class="govuk-header__logotype" aria-label="GOV.UK"><title>GOV.UK</title>
+            <g>
+              <circle cx="20" cy="17.6" r="3.7"/><circle cx="10.2" cy="23.5" r="3.7"/><circle cx="3.7" cy="33.2" r="3.7"/><circle cx="31.7" cy="30.6" r="3.7"/><circle cx="43.3" cy="17.6" r="3.7"/><circle cx="53.2" cy="23.5" r="3.7"/><circle cx="59.7" cy="33.2" r="3.7"/><circle cx="31.7" cy="30.6" r="3.7"/>
+              <path d="M33.1,9.8c.2-.1.3-.3.5-.5l4.6,2.4v-6.8l-4.6,1.5c-.1-.2-.3-.3-.5-.5l1.9-5.9h-6.7l1.9,5.9c-.2.1-.3.3-.5.5l-4.6-1.5v6.8l4.6-2.4c.1.2.3.3.5.5l-2.6,8c-.9,2.8,1.2,5.7,4.1,5.7h0c3,0,5.1-2.9,4.1-5.7l-2.6-8ZM37,37.9s-3.4,3.8-4.1,6.1c2.2,0,4.2-.5,6.4-2.8l-.7,8.5c-2-2.8-4.4-4.1-5.7-3.8.1,3.1.5,6.7,5.8,7.2,3.7.3,6.7-1.5,7-3.8.4-2.6-2-4.3-3.7-1.6-1.4-4.5,2.4-6.1,4.9-3.2-1.9-4.5-1.8-7.7,2.4-10.9,3,4,2.6,7.3-1.2,11.1,2.4-1.3,6.2,0,4,4.6-1.2-2.8-3.7-2.2-4.2.2-.3,1.7.7,3.7,3,4.2,1.9.3,4.7-.9,7-5.9-1.3,0-2.4.7-3.9,1.7l2.4-8c.6,2.3,1.4,3.7,2.2,4.5.6-1.6.5-2.8,0-5.3l5,1.8c-2.6,3.6-5.2,8.7-7.3,17.5-7.4-1.1-15.7-1.7-24.5-1.7h0c-8.8,0-17.1.6-24.5,1.7-2.1-8.9-4.7-13.9-7.3-17.5l5-1.8c-.5,2.5-.6,3.7,0,5.3.8-.8,1.6-2.3,2.2-4.5l2.4,8c-1.5-1-2.6-1.7-3.9-1.7,2.3,5,5.2,6.2,7,5.9,2.3-.4,3.3-2.4,3-4.2-.5-2.4-3-3.1-4.2-.2-2.2-4.6,1.6-6,4-4.6-3.7-3.7-4.2-7.1-1.2-11.1,4.2,3.2,4.3,6.4,2.4,10.9,2.5-2.8,6.3-1.3,4.9,3.2-1.8-2.7-4.1-1-3.7,1.6.3,2.3,3.3,4.1,7,3.8,5.4-.5,5.7-4.2,5.8-7.2-1.3-.2-3.7,1-5.7,3.8l-.7-8.5c2.2,2.3,4.2,2.7,6.4,2.8-.7-2.3-4.1-6.1-4.1-6.1h10.6,0Z"/>
+            </g>
+            <path d="M88.6,33.2c0,1.8.2,3.4.6,5s1.2,3,2,4.4c1,1.2,2,2.2,3.4,3s3,1.2,5,1.2,3.4-.2,4.6-.8,2.2-1.4,3-2.2,1.2-1.8,1.6-3c.2-1,.4-2,.4-3v-.4h-10.6v-6.4h18.8v23h-7.4v-5c-.6.8-1.2,1.6-2,2.2-.8.6-1.6,1.2-2.6,1.8-1,.4-2,.8-3.2,1.2s-2.4.4-3.6.4c-3,0-5.8-.6-8-1.6-2.4-1.2-4.4-2.6-6-4.6s-2.8-4.2-3.6-6.8c-.6-2.8-1-5.6-1-8.6s.4-5.8,1.4-8.4,2.2-4.8,4-6.8,3.8-3.4,6.2-4.6c2.4-1.2,5.2-1.6,8.2-1.6s3.8.2,5.6.6c1.8.4,3.4,1.2,4.8,2s2.8,1.8,3.8,3c1.2,1.2,2,2.6,2.8,4l-7.4,4.2c-.4-.8-1-1.8-1.6-2.4-.6-.8-1.2-1.4-2-2s-1.6-1-2.6-1.4-2.2-.4-3.4-.4c-2,0-3.6.4-5,1.2-1.4.8-2.6,1.8-3.4,3-1,1.2-1.6,2.8-2,4.4-.6,1.6-.8,3.8-.8,5.4ZM161.4,24.6c-.8-2.6-2.2-4.8-4-6.8s-3.8-3.4-6.2-4.6c-2.4-1.2-5.2-1.6-8.4-1.6s-5.8.6-8.4,1.6c-2.2,1.2-4.4,2.8-6,4.6-1.8,2-3,4.2-4,6.8-.8,2.6-1.4,5.4-1.4,8.4s.4,5.8,1.4,8.4c.8,2.6,2.2,4.8,4,6.8s3.8,3.4,6.2,4.6c2.4,1.2,5.2,1.6,8.4,1.6s5.8-.6,8.4-1.6c2.4-1.2,4.6-2.6,6.2-4.6,1.8-2,3-4.2,4-6.8.8-2.6,1.4-5.4,1.4-8.4-.2-3-.6-5.8-1.6-8.4h0ZM154,33.2c0,2-.2,3.8-.8,5.4-.4,1.6-1.2,3.2-2.2,4.4s-2.2,2.2-3.4,2.8c-1.4.6-3,1-4.8,1s-3.4-.4-4.8-1-2.6-1.6-3.4-2.8c-1-1.2-1.6-2.6-2.2-4.4-.4-1.6-.8-3.4-.8-5.4v-.2c0-2,.2-3.8.8-5.4.4-1.6,1.2-3.2,2.2-4.4,1-1.2,2.2-2.2,3.4-2.8,1.4-.6,3-1,4.8-1s3.4.4,4.8,1,2.6,1.6,3.4,2.8c1,1.2,1.6,2.6,2.2,4.4.4,1.6.8,3.4.8,5.4v.2ZM177.8,54l-11.8-42h9.4l8,31.4h.2l8-31.4h9.4l-11.8,42h-11.4,0ZM235.4,46.7c1.2,0,2.4-.2,3.4-.6,1-.4,2-.8,2.8-1.6s1.4-1.6,1.8-2.8c.4-1.2.6-2.4.6-4V11.8h8.2v27.2c0,2.4-.4,4.4-1.2,6.2s-2,3.4-3.6,4.8c-1.4,1.4-3.2,2.4-5.4,3-2,.8-4.4,1-6.8,1s-4.8-.4-6.8-1c-2-.8-3.8-1.8-5.4-3-1.6-1.4-2.6-3-3.6-4.8-.8-1.8-1.2-4-1.2-6.2V11.7h8.4v26c0,1.6.2,2.8.6,4,.4,1.2,1,2,1.8,2.8s1.6,1.2,2.8,1.6c1.2.4,2.2.6,3.6.6h0ZM261.4,11.9h8.4v18.2l14.8-18.2h10.4l-14.4,16.8,15.4,25.2h-9.8l-11-18.8-5.4,6v12.8h-8.4V11.9h0ZM206.2,44.2c-3,0-5.4,2.4-5.4,5.4s2.4,5.4,5.4,5.4,5.4-2.4,5.4-5.4-2.4-5.4-5.4-5.4Z"/>
+          </svg>
+        </a>
+      </div>
+      <div class="govuk-header__content">
+        <a href="/docs" class="govuk-header__link govuk-header__service-name">
+          pEPR: Regulator capability
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">Documentation</strong>
+        <span class="govuk-phase-banner__text">Compliance checks</span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; All documentation</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+
+          <span class="govuk-caption-xl">Caseworking</span>
+          <h1 class="govuk-heading-xl">Compliance checks: small vs large direct registrants</h1>
+
+          <p class="govuk-body">Two EA working checklists have already been decoded check-by-check: <a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants">large direct registrants</a> (3 checklists, 88 checks) and <a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-small-direct-registrants">small direct registrants</a> (1 checklist, 13 checks plus an admin step). This page compares them: what is the same, what covers the same ground but differs, what exists in only one, and how all 102 items group into themes.</p>
+
+          <nav aria-label="Contents">
+            <h2 class="govuk-heading-s govuk-!-margin-bottom-2">Contents</h2>
+            <ul class="govuk-list govuk-list--bullet govuk-body-s">
+              <li><a class="govuk-link" href="#headline">In short</a></li>
+              <li><a class="govuk-link" href="#structure">How the two checklists are structured</a></li>
+              <li><a class="govuk-link" href="#themes">Eleven themes across both checklists</a></li>
+              <li><a class="govuk-link" href="#same">Checks that are the same</a></li>
+              <li><a class="govuk-link" href="#similar">Checks that are similar but differ</a></li>
+              <li><a class="govuk-link" href="#only">Checks that exist in only one</a></li>
+              <li><a class="govuk-link" href="#gaps">Gaps that cut both ways</a></li>
+              <li><a class="govuk-link" href="#categories">How the automation mix differs</a></li>
+              <li><a class="govuk-link" href="#implications">What this suggests for the build</a></li>
+              <li><a class="govuk-link" href="#method">How the comparison was made</a></li>
+              <li><a class="govuk-link" href="#sources">Sources</a></li>
+            </ul>
+          </nav>
+
+          <h2 class="govuk-heading-s govuk-!-margin-bottom-2">Key</h2>
+          <table class="govuk-table">
+            <caption class="govuk-table__caption govuk-table__caption--s">Match markers used on this page</caption>
+            <thead class="govuk-table__head"><tr class="govuk-table__row">
+              <th scope="col" class="govuk-table__header">Marker</th>
+              <th scope="col" class="govuk-table__header">Meaning</th>
+            </tr></thead>
+            <tbody class="govuk-table__body">
+              <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="match match--same">Same</span></td><td class="govuk-table__cell">Same subject, same rule, same expected answer. Wording differs only trivially.</td></tr>
+              <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="match match--similar">Similar</span></td><td class="govuk-table__cell">Same subject, but the scope, threshold, source or direction of the rule is different.</td></tr>
+              <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="match match--small">Small only</span></td><td class="govuk-table__cell">On the small checklist with no counterpart in any of the three large checklists.</td></tr>
+              <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="match match--large">Large only</span></td><td class="govuk-table__cell">On a large checklist with no counterpart on the small checklist.</td></tr>
+            </tbody>
+          </table>
+          <p class="govuk-body-s">The A–F automation categories (<span class="status status--validate">A</span> submission validation, <span class="status status--process">B</span> automated process, <span class="status status--binary">C</span> auto-check binary, <span class="status status--rag">D</span> auto-check RAG, <span class="status status--human">E</span> human judgement) are carried over unchanged from the two source pages and the <a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis#categories">spreadsheet landscape analysis</a>.</p>
+        </div>
+      </div>
+
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-full">
+
+          <hr class="govuk-section-break govuk-section-break--l">
+
+          <section id="headline">
+            <h2 class="govuk-heading-l">In short</h2>
+
+            <p class="value-prop">The small checklist is not a cut-down version of the large one. It is a different checklist that happens to share about a third of its subject matter — and where it does share a subject, the rule is often set differently.</p>
+
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">The headline numbers</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Measure</th>
+                <th scope="col" class="govuk-table__header">Small</th>
+                <th scope="col" class="govuk-table__header">Large</th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Checklists</td><td class="govuk-table__cell">1</td><td class="govuk-table__cell">3</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Total tagged items</td><td class="govuk-table__cell">14</td><td class="govuk-table__cell">88</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Items with a counterpart in the other set</td><td class="govuk-table__cell">12 of 14</td><td class="govuk-table__cell">21 of 88</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Items with no counterpart</td><td class="govuk-table__cell">2</td><td class="govuk-table__cell">67</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Checks on the content of the packaging data</td><td class="govuk-table__cell">0</td><td class="govuk-table__cell">40</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Share of items that are automatable (A+B+C+D)</td><td class="govuk-table__cell">86%</td><td class="govuk-table__cell">70%</td></tr>
+              </tbody>
+            </table>
+
+            <h3 class="govuk-heading-m">The five things to take away</h3>
+            <ol class="govuk-list govuk-list--number">
+              <li><strong>Only four checks are genuinely the same</strong> — company name against Companies House, UK audit address, payment received before granting, and update the tracker. Everything else that looks shared is shared in subject only.</li>
+              <li><strong>Eight checks cover the same subject with a different rule.</strong> Thresholds are inverted (small is a band, large is a floor), the disposal-cost flag is inverted (small must never be ticked, large must be ticked when household data is reported), the registered-office check is postcode-only for small and full-address for large, and the two checklists compare a different pair of tonnage figures.</li>
+              <li><strong>The small checklist has the only numeric variance threshold in either set</strong> — "more than 20% difference … query with the producer". The large checklists say "significantly different" with no number.</li>
+              <li><strong>Nothing on the small checklist inspects the content of a packaging data file.</strong> It checks that a file exists and that the total is in the right ballpark. The 40 large-only checks on classification, recyclability, self-managed waste, units and rounding have no small equivalent.</li>
+              <li><strong>Several identity checks exist only for large producers</strong> — org ID correctness, Companies House number, SIC code, organisation type, service-of-notice address, and English/devolved-nation routing. None of these is inherently size-dependent.</li>
+            </ol>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l">
+
+          <section id="structure">
+            <h2 class="govuk-heading-l">How the two checklists are structured</h2>
+            <p class="govuk-body">Before comparing individual checks, the shape of the two processes differs — which explains some, but not all, of the differences that follow.</p>
+
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Operating model, side by side</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Aspect</th>
+                <th scope="col" class="govuk-table__header">Small direct registrants</th>
+                <th scope="col" class="govuk-table__header">Large direct registrants</th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Documents</td><td class="govuk-table__cell">One combined checklist — <em>Small Direct Registrants - General Application Checklist</em></td><td class="govuk-table__cell">Three — registration details, POM H1, POM H2</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">When it runs</td><td class="govuk-table__cell">Once a year, at registration</td><td class="govuk-table__cell">Registration and H1 together, then H2 six months later</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Deadline recorded</td><td class="govuk-table__cell">1 April</td><td class="govuk-table__cell">1 October (a late fee of £332 applies after it)</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">How packaging data is handled</td><td class="govuk-table__cell">Inside the same checklist — one existence check and one total-tonnage comparison</td><td class="govuk-table__cell">Two dedicated checklists of ~30 checks each</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Primary working tool</td><td class="govuk-table__cell">The <strong>SP checker</strong> — a spreadsheet that pre-computes most checks into "potential issue found" flag columns</td><td class="govuk-table__cell">Power BI reports, Companies House, RPD raw files, and a set of shared spreadsheets and folders</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">What the caseworker actually does</td><td class="govuk-table__cell">Often reads a pre-computed flag column rather than doing the comparison</td><td class="govuk-table__cell">Assembles evidence from several sources per check</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Groups</td><td class="govuk-table__cell">One checklist for the group; checks every member declared the same size</td><td class="govuk-table__cell">A separate copy of the registration checklist per subsidiary; checks the structure codes (HCY, SUB, GR) and sub-ID generation</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Fee</td><td class="govuk-table__cell">Confirm payment has been received</td><td class="govuk-table__cell">Confirm receipt <em>and</em> recalculate the fee by hand (£2,620 base, £558 per subsidiary 1–20, £140 per subsidiary 21–100, £2,579 for an OMP, £332 late fee)</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Closing steps</td><td class="govuk-table__cell">Update the tracker</td><td class="govuk-table__cell">Report and OAT, email from the shared inbox, save correspondence to SharePoint, file sent items, update the tracker, send a registration letter or cover email</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l">
+
+          <section id="themes">
+            <h2 class="govuk-heading-l">Eleven themes across both checklists</h2>
+            <p class="govuk-body">Every item on both checklists falls into one of eleven themes. The themes are grouped into four bands that follow the order a caseworker works through a case: who the organisation is, what it says it does and what it paid, what it reported, and how the case is closed.</p>
+
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Themes, with the number of checks in each</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Theme</th>
+                <th scope="col" class="govuk-table__header">What it covers</th>
+                <th scope="col" class="govuk-table__header num">Small (14)</th>
+                <th scope="col" class="govuk-table__header num">Large (88)</th>
+                <th scope="col" class="govuk-table__header">Coverage</th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell" colspan="5"><strong>Band 1 — Who the organisation is</strong></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>1. Identity and legal entity</strong></td><td class="govuk-table__cell">Company name, registered office, company number, organisation type, SIC code, org ID — all matched against Companies House or the enrolment record</td><td class="govuk-table__cell num">2</td><td class="govuk-table__cell num">6</td><td class="govuk-table__cell">Both, small much narrower</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>2. People and authority</strong></td><td class="govuk-table__cell">Approved and delegated person recorded correctly, and still a live director or company secretary</td><td class="govuk-table__cell num">1</td><td class="govuk-table__cell num">2</td><td class="govuk-table__cell">Both</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>3. Addresses and jurisdiction</strong></td><td class="govuk-table__cell">Audit address in the UK, service-of-notice address in the UK, and which nation's regulator the case belongs to</td><td class="govuk-table__cell num">1</td><td class="govuk-table__cell num">3</td><td class="govuk-table__cell">Both, small much narrower</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>4. Size and obligation threshold</strong></td><td class="govuk-table__cell">Turnover and tonnage against the thresholds that decide whether and how the producer is obligated</td><td class="govuk-table__cell num">1</td><td class="govuk-table__cell num">4</td><td class="govuk-table__cell">Both, rules inverted</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>5. Group and subsidiary structure</strong></td><td class="govuk-table__cell">Holding-company and subsidiary codes, sub-ID generation, group registration type, joiners and leavers, size consistency across the group</td><td class="govuk-table__cell num">1</td><td class="govuk-table__cell num">5</td><td class="govuk-table__cell">Both, but no check is shared</td></tr>
+
+                <tr class="govuk-table__row"><td class="govuk-table__cell" colspan="5"><strong>Band 2 — What it says it does, and what it paid</strong></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>6. Declared activities and supporting files</strong></td><td class="govuk-table__cell">Packaging activity flags, brand and partnership files, online marketplace status and methodology, plausibility against the company's website</td><td class="govuk-table__cell num">2</td><td class="govuk-table__cell num">6</td><td class="govuk-table__cell">Both</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>7. Fees and liability flags</strong></td><td class="govuk-table__cell">The disposal-cost liability flag, fee calculation, and payment received before a registration is granted</td><td class="govuk-table__cell num">2</td><td class="govuk-table__cell num">2</td><td class="govuk-table__cell">Both, one rule inverted</td></tr>
+
+                <tr class="govuk-table__row"><td class="govuk-table__cell" colspan="5"><strong>Band 3 — What it reported</strong></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>8. Cross-file and cross-period consistency</strong></td><td class="govuk-table__cell">Comparing one file against another or against a previous period — registration vs packaging data, H1 vs H2, this year vs last year, resubmission vs the version it replaced, and whether an expected file arrived at all</td><td class="govuk-table__cell num">2</td><td class="govuk-table__cell num">8</td><td class="govuk-table__cell">Both, different pairs compared</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>9. Packaging data quality and classification</strong></td><td class="govuk-table__cell">Household vs non-household, reusable, secondary and tertiary, shipment packaging, recyclability (RAM) ratings, "other" material subtypes, self-managed waste, drinks-container units, rounding and decimal errors</td><td class="govuk-table__cell num">0</td><td class="govuk-table__cell num">40</td><td class="govuk-table__cell"><span class="match match--large">Large only</span></td></tr>
+
+                <tr class="govuk-table__row"><td class="govuk-table__cell" colspan="5"><strong>Band 4 — How the case is handled</strong></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>10. Case history and prior issues</strong></td><td class="govuk-table__cell">Whether this producer has been seen before, whether previous issues were resolved, and whether an audit is in progress or due</td><td class="govuk-table__cell num">1</td><td class="govuk-table__cell num">5</td><td class="govuk-table__cell">Both</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>11. Casework admin and decisions</strong></td><td class="govuk-table__cell">Accept or reject on RPD, the resubmission decision, correspondence, filing, and updating the tracker</td><td class="govuk-table__cell num">1</td><td class="govuk-table__cell num">7</td><td class="govuk-table__cell">Both, small far lighter</td></tr>
+
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>Total</strong></td><td class="govuk-table__cell"></td><td class="govuk-table__cell num"><strong>14</strong></td><td class="govuk-table__cell num"><strong>88</strong></td><td class="govuk-table__cell"></td></tr>
+              </tbody>
+            </table>
+
+            <p class="govuk-body">Seven of the eleven themes are the same shape in both — identity, people, addresses, thresholds, activities, fees and case history all appear on both checklists, with the small version doing less of each. The two that genuinely diverge are <strong>theme 5</strong>, where both checklists check group structure but no individual check is shared, and <strong>theme 9</strong>, which does not exist for small producers at all.</p>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l">
+
+          <section id="same">
+            <h2 class="govuk-heading-l">Checks that are the same</h2>
+            <p class="govuk-body">Four items ask the same question of the same field, with the same expected answer. These are the safest candidates for a single shared implementation.</p>
+
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Identical checks</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Check</th>
+                <th scope="col" class="govuk-table__header">Reads</th>
+                <th scope="col" class="govuk-table__header">Small wording</th>
+                <th scope="col" class="govuk-table__header">Large wording</th>
+                <th scope="col" class="govuk-table__header">Category</th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><strong>Company name matches Companies House</strong></td>
+                  <td class="govuk-table__cell"><code>organisation_name</code> + Companies House</td>
+                  <td class="govuk-table__cell">"Does Company Name in registration match companies house?"</td>
+                  <td class="govuk-table__cell">"Does the company name reported in the csv file match what is listed on companies house?"</td>
+                  <td class="govuk-table__cell"><span class="status status--binary">C</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><strong>Audit address is a UK address</strong></td>
+                  <td class="govuk-table__cell"><code>audit_addr_country</code></td>
+                  <td class="govuk-table__cell">"Is the audit address country in the UK?"</td>
+                  <td class="govuk-table__cell">"Have they provided a UK audit address?"</td>
+                  <td class="govuk-table__cell"><span class="status status--binary">C</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><strong>Payment received before the registration is granted</strong></td>
+                  <td class="govuk-table__cell">payment record, RPD</td>
+                  <td class="govuk-table__cell">"IMPORTANT do not grant a registration before payment has been received."</td>
+                  <td class="govuk-table__cell">"DO NOT ACCEPT THE APPLICATION ON RPD UNTIL PAYMENT HAS BEEN RECIEVED."</td>
+                  <td class="govuk-table__cell"><span class="status status--process">B</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><strong>Update the tracker</strong></td>
+                  <td class="govuk-table__cell">tracker</td>
+                  <td class="govuk-table__cell">"Once this section has been completed update the tracker"</td>
+                  <td class="govuk-table__cell">"Filled in the tracker with the current status/comments around this application?" (step 4 of the final admin steps)</td>
+                  <td class="govuk-table__cell"><span class="status status--process">B</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="govuk-body-s">The tracker step is the same instruction, but on the large checklists it is one of five closing steps rather than the whole of the closing routine.</p>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l">
+
+          <section id="similar">
+            <h2 class="govuk-heading-l">Checks that are similar but differ</h2>
+            <p class="govuk-body">Eight checks address the same subject in both sets, but the rule itself is not the same. These are the ones that matter most for a build: implemented once without noticing the difference, they would produce wrong answers for one of the two populations. The final column is an inference — it states the decision the difference forces, not something either checklist says.</p>
+
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Same subject, different rule</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Subject</th>
+                <th scope="col" class="govuk-table__header">Small checklist</th>
+                <th scope="col" class="govuk-table__header">Large checklists</th>
+                <th scope="col" class="govuk-table__header">What differs</th>
+                <th scope="col" class="govuk-table__header">Question it raises <span class="status status--other">Inferred</span></th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><strong>Size and threshold</strong></td>
+                  <td class="govuk-table__cell">One check: turnover above £1m but below £2m, and/or tonnage above 25T but below 50T. Over 50T, sense-check the turnover on Companies House. Group figures are combined.</td>
+                  <td class="govuk-table__cell">Four checks: is small or large declared; is turnover over £2m in numbers-only format to two decimal places; is tonnage over 50T; and are both above threshold when part of a group.</td>
+                  <td class="govuk-table__cell">Small is a <strong>band</strong> (between two values), large is a <strong>floor</strong> (above one value). Large adds an explicit number-format rule; small adds a Companies House turnover cross-check that large does not have.</td>
+                  <td class="govuk-table__cell">One threshold rule with a size parameter, or two separate rules? The format rule and the Companies House cross-check should probably apply to both.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><strong>Disposal-cost liability flag</strong></td>
+                  <td class="govuk-table__cell">The flag must <strong>not</strong> be ticked — "No small producer is liable for disposal costs, they will appear incorrectly on the public register if this has been flagged."</td>
+                  <td class="govuk-table__cell">The flag <strong>must</strong> be ticked — "If the producer has reported any household data have they ticked yes to the liable for disposal cost flag."</td>
+                  <td class="govuk-table__cell">The rule is <strong>inverted</strong>. Same field, opposite expected value, and the trigger differs (producer size vs whether household data was reported).</td>
+                  <td class="govuk-table__cell">This one field needs two rules keyed on producer size. Small also names a downstream consequence — the public register — that large does not.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><strong>Registered office match</strong></td>
+                  <td class="govuk-table__cell">Postcode only. A missing space is acceptable; a genuinely different postcode is checked against Companies House and the producer asked to rectify it.</td>
+                  <td class="govuk-table__cell">The full registered office address, and only for Plcs and Ltds. Non-UK Ltd companies may have a branch record — escalate to a process driver if they do not appear.</td>
+                  <td class="govuk-table__cell">Scope: one field vs the whole address. Small states a written tolerance; large leaves it to the caseworker.</td>
+                  <td class="govuk-table__cell">Is postcode-only sufficient, or is the small check narrower than it should be? Either way the tolerance rule needs to be written once, not per checklist.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><strong>Approved and delegated person</strong></td>
+                  <td class="govuk-table__cell">One check covering both: does the AP/DP in the registration file match what is officially recorded, and are they still a live director or company secretary on Companies House. An abbreviated first name ("Sam" for "Samantha") can be accepted. Source is the <strong>enrolment report</strong>.</td>
+                  <td class="govuk-table__cell">Two checks: is the submitter an approved or delegated person and do the listed details match <strong>RPD/Power BI</strong>; and separately, is the approved person still a current Companies House director or secretary. The file can be accepted with a warning if details are wrong.</td>
+                  <td class="govuk-table__cell">One question vs two. Different reference source named. Small states a name-abbreviation tolerance; large states an accept-with-warning outcome.</td>
+                  <td class="govuk-table__cell">Are the enrolment report and RPD/Power BI the same underlying record? If so this is one check with one tolerance rule and one outcome.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><strong>Brand owner and the brand file</strong></td>
+                  <td class="govuk-table__cell">Two-way: flags a producer who declared as a brand owner but reported no brands, <em>and</em> one who declared they are not a brand owner yet reported some. Also checks whether missed brand-owner packaging is still in the data.</td>
+                  <td class="govuk-table__cell">One-way: "If brand owner has brand owner CSV been submitted?"</td>
+                  <td class="govuk-table__cell">Small catches both failure directions; large catches one.</td>
+                  <td class="govuk-table__cell">The reverse case — brands reported without a brand-owner declaration — appears to go unchecked for large producers.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><strong>Online marketplace (OMP)</strong></td>
+                  <td class="govuk-table__cell">One check at registration covering all of it: is OMP declared, is it a genuine OMP, has a methodology been submitted, and does the additional OMP fee need refunding if not.</td>
+                  <td class="govuk-table__cell">Split across two checklists and six months: genuineness is checked at registration <span class="status status--human">E</span>; the annual methodology is checked only at H2 <span class="status status--binary">C</span>, six months later.</td>
+                  <td class="govuk-table__cell"><strong>Timing.</strong> A small OMP's methodology is checked at registration; a large OMP's is not checked until H2.</td>
+                  <td class="govuk-table__cell">Methodologies are due every April. Deferring the large check to H2 leaves a gap of roughly six months — is that deliberate?</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><strong>Comparing two tonnage figures</strong></td>
+                  <td class="govuk-table__cell">Registration tonnage against the total in the producer's PoM file. Expected to differ because they are different years. <strong>Query if more than 20% apart, or if exactly the same.</strong> Notes that registration is in tonnes and PoM is in kg.</td>
+                  <td class="govuk-table__cell">H1 against H2, and this year against last year. "Query if exactly the same or if significantly different." No number given. H2 adds a resubmission comparison against the version it replaced.</td>
+                  <td class="govuk-table__cell">Different pair of figures compared, and only the small checklist states a threshold. Both share the "exactly the same is also suspicious" rule.</td>
+                  <td class="govuk-table__cell">The 20% band is the only quantified variance rule in either checklist. Should it become the shared default, and should large also compare registration against packaging data?</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><strong>Prior issues and history</strong></td>
+                  <td class="govuk-table__cell">One check against the <strong>producer folder</strong> — has this producer registered or reported before, are there outstanding issues.</td>
+                  <td class="govuk-table__cell">Three checks against the <strong>previous checklist and email correspondence</strong> — once on the registration checklist, once on each packaging checklist. Plus a separate audit-history check.</td>
+                  <td class="govuk-table__cell">Different artefact consulted (folder vs checklist and email), and large repeats it per checklist.</td>
+                  <td class="govuk-table__cell">Both are asking "what do we already know about this producer" from a source that is not the service. This is one capability, not four checks.</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l">
+
+          <section id="only">
+            <h2 class="govuk-heading-l">Checks that exist in only one</h2>
+
+            <h3 class="govuk-heading-m">On the small checklist only</h3>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Two checks with no large-registrant counterpart</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Check, verbatim</th>
+                <th scope="col" class="govuk-table__header">Theme</th>
+                <th scope="col" class="govuk-table__header">Category</th>
+                <th scope="col" class="govuk-table__header">Nearest thing in the large set</th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">"If reporting as a group have they all applied for the same size i.e all SP?" — checks every subsidiary and the holding company under the same org ID declared the same "small" status.</td>
+                  <td class="govuk-table__cell">5. Group and subsidiary structure</td>
+                  <td class="govuk-table__cell"><span class="status status--binary">C</span></td>
+                  <td class="govuk-table__cell">The large checklist has four group-structure checks, but all four are about codes (HCY, SUB, GR) and sub-ID generation. None checks size consistency across the group.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">"Has the company submitted a packaging (PoM) file for this period?"</td>
+                  <td class="govuk-table__cell">8. Cross-file and cross-period consistency</td>
+                  <td class="govuk-table__cell"><span class="status status--binary">C</span></td>
+                  <td class="govuk-table__cell">The large POM checklists ask whether a holding company's subsidiaries have all submitted data — but nothing asks whether the producer itself submitted a file at all.</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p class="govuk-body">The small checklist also carries three <strong>written tolerance rules</strong> that have no equivalent anywhere in the large set: extra spaces and capitalisation are acceptable on a company name, a missing space is acceptable in a postcode, and an abbreviated first name is acceptable for an approved person. On the large checklists the same judgements are made without written guidance.</p>
+
+            <h3 class="govuk-heading-m">On the large checklists only</h3>
+            <p class="govuk-body">67 of the 88 large items have no small counterpart. 40 of them are packaging data quality checks, which the small checklist does not attempt at all. The other 27 are listed below.</p>
+
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Large-only checks outside packaging data quality</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Theme</th>
+                <th scope="col" class="govuk-table__header">Checks</th>
+                <th scope="col" class="govuk-table__header num">Count</th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">1. Identity and legal entity</td>
+                  <td class="govuk-table__cell">
+                    <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+                      <li>Org ID matches the one assigned at enrolment — flagged in the source as a validation gap: "Current validation only checks the org ID exists not that its the correct one for the producer"</li>
+                      <li>Companies House number reported and matches</li>
+                      <li>SIC code provided, in the right format, and matching Companies House</li>
+                      <li>Organisation type matches Companies House (Ltd, plc, LLP)</li>
+                    </ul>
+                  </td>
+                  <td class="govuk-table__cell num">4</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">3. Addresses and jurisdiction</td>
+                  <td class="govuk-table__cell">
+                    <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+                      <li>Registered office or principal place of business is an English address — otherwise it may need transferring to the relevant devolved agency</li>
+                      <li>Service-of-notice address, if provided, is a UK address</li>
+                    </ul>
+                  </td>
+                  <td class="govuk-table__cell num">2</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">5. Group and subsidiary structure</td>
+                  <td class="govuk-table__cell">
+                    <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+                      <li>A holding company registering as a group has at least one subsidiary listed</li>
+                      <li>Subsidiary management functionality used to generate sub IDs</li>
+                      <li>HCY entry present, with its subsidiary ID left blank</li>
+                      <li>GR registration type code entered for a group registration</li>
+                      <li>Joiner and leaver codes followed up, and a leaving subsidiary removed from the data file</li>
+                    </ul>
+                  </td>
+                  <td class="govuk-table__cell num">5</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">6. Declared activities and supporting files</td>
+                  <td class="govuk-table__cell">
+                    <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+                      <li>All declared functions present (brand owner, importer, pack filler, service provider, seller, distributor, online marketplace)</li>
+                      <li>The company's website reflects its main packaging function</li>
+                      <li>Partnership CSV submitted if a partnership</li>
+                    </ul>
+                  </td>
+                  <td class="govuk-table__cell num">3</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">7. Fees and liability flags</td>
+                  <td class="govuk-table__cell">
+                    <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+                      <li>The fee itself recalculated by hand — base, per-subsidiary tiers, OMP supplement and late fee</li>
+                    </ul>
+                  </td>
+                  <td class="govuk-table__cell num">1</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">8. Cross-file and cross-period consistency</td>
+                  <td class="govuk-table__cell">
+                    <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+                      <li>Tonnages entered against every activity declared in the registration file (H1 and H2)</li>
+                      <li>Highest weight corresponds to the main declared activity (H1 and H2)</li>
+                      <li>All subsidiaries, franchises and licensees listed on the registration have submitted data (H1 and H2)</li>
+                    </ul>
+                  </td>
+                  <td class="govuk-table__cell num">6</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">10. Case history and prior issues</td>
+                  <td class="govuk-table__cell">
+                    <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+                      <li>Has the producer had an audit in the last year or is one scheduled — if so, consider reallocating the case to the auditing officer</li>
+                      <li>A general web search to get a feel for the company before starting</li>
+                    </ul>
+                  </td>
+                  <td class="govuk-table__cell num">2</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">11. Casework admin and decisions</td>
+                  <td class="govuk-table__cell">
+                    <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+                      <li>Accept or reject the registration file on RPD</li>
+                      <li>Accept or reject the packaging data file on RPD (H1 and H2)</li>
+                      <li>Does the producer need to resubmit (H1 and H2)</li>
+                    </ul>
+                  </td>
+                  <td class="govuk-table__cell num">4</td>
+                </tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>Total</strong></td><td class="govuk-table__cell"></td><td class="govuk-table__cell num"><strong>27</strong></td></tr>
+              </tbody>
+            </table>
+
+            <h3 class="govuk-heading-m">And the 40 packaging data quality checks</h3>
+            <p class="govuk-body">Theme 9 exists only for large producers. Its 40 checks — 20 in the H1 checklist and the same 20 in H2 — cover:</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Classification</strong> — household vs non-household, primary vs secondary vs tertiary, shipment packaging, and whether reusable packaging meets the system-of-reuse test in Schedule 4, paragraph 9</li>
+              <li><strong>Recyclability (RAM)</strong> — whether a rating was reported for all applicable packaging, and a manual list of unlikely rating combinations (flexible plastic, wood or "other" reported green or amber), which the source flags as having <span class="status status--gap">no validation in place</span></li>
+              <li><strong>Self-managed waste</strong> — whether a consumer take-back service is real, whether evidence of recycling exists, and whether commonly collected materials have been declared as self-managed</li>
+              <li><strong>Data mechanics</strong> — drinks-container units alongside weights, plausible average container weights, decimal-place and rounding errors, identical values repeated across materials, types or functions, and genuine use of the "other" free-text material subtype</li>
+              <li><strong>Plausibility</strong> — whether the producer performs more than one function, reports more than one material, and reports the packaging its business would be expected to produce</li>
+            </ul>
+            <p class="govuk-body">The small checklist checks that a packaging file <em>exists</em> and that its total is in the right ballpark. Nothing in it inspects the file's contents.</p>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l">
+
+          <section id="gaps">
+            <h2 class="govuk-heading-l">Gaps that cut both ways</h2>
+            <p class="govuk-body">The differences above are only worth acting on where they look unintended — where a check exists for one population and nothing about the check is size-dependent. These are the candidates. Whether each is a real gap or a deliberate proportionality decision is a question for the EA, not something either checklist answers.</p>
+
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Checks present in one set that are not obviously size-specific</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Check</th>
+                <th scope="col" class="govuk-table__header">Exists for</th>
+                <th scope="col" class="govuk-table__header">Missing for</th>
+                <th scope="col" class="govuk-table__header">Risk if the omission is unintended <span class="status status--other">Inferred</span></th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Org ID matches the one assigned at enrolment</td><td class="govuk-table__cell">Large</td><td class="govuk-table__cell">Small</td><td class="govuk-table__cell">A small producer submitting under a valid but wrong org ID would pass unchallenged. The large checklist already records that current validation only checks the ID exists.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Companies House number and organisation type match</td><td class="govuk-table__cell">Large</td><td class="govuk-table__cell">Small</td><td class="govuk-table__cell">The small checklist matches the name and the postcode but not the number, so two similarly named entities could be conflated.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Registered office or principal place of business is an English address</td><td class="govuk-table__cell">Large</td><td class="govuk-table__cell">Small</td><td class="govuk-table__cell">This is the check that routes a case to the right devolved regulator. Nothing on the small checklist performs that routing.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Service-of-notice address is a UK address</td><td class="govuk-table__cell">Large</td><td class="govuk-table__cell">Small</td><td class="govuk-table__cell">Formal notices could be served to an address that does not meet the requirement.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Partnership CSV submitted if a partnership</td><td class="govuk-table__cell">Large</td><td class="govuk-table__cell">Small</td><td class="govuk-table__cell">The small doc's own sample submission is a partnership (<code>PAR</code>), so the case arises in practice.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Every group member declared the same size</td><td class="govuk-table__cell">Small</td><td class="govuk-table__cell">Large</td><td class="govuk-table__cell">A large group could contain a subsidiary that declared the wrong size, with no check to catch it.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Has a packaging file been submitted for this period at all</td><td class="govuk-table__cell">Small</td><td class="govuk-table__cell">Large</td><td class="govuk-table__cell">The large checklists only ask this of a holding company's subsidiaries. A standalone large producer that submitted nothing has no check that would surface it.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Registration tonnage compared against reported packaging tonnage</td><td class="govuk-table__cell">Small</td><td class="govuk-table__cell">Large</td><td class="govuk-table__cell">The large set compares period to period and year to year, but never the registration declaration against what was actually reported.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">A numeric variance threshold (20%)</td><td class="govuk-table__cell">Small</td><td class="govuk-table__cell">Large</td><td class="govuk-table__cell">"Significantly different" is left to the caseworker on every large comparison, so the same data could be queried by one officer and accepted by another.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Written tolerance rules for name, postcode and person-name matching</td><td class="govuk-table__cell">Small</td><td class="govuk-table__cell">Large</td><td class="govuk-table__cell">Same inconsistency risk, on the checks that fire most often.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">OMP methodology checked at registration rather than at H2</td><td class="govuk-table__cell">Small</td><td class="govuk-table__cell">Large</td><td class="govuk-table__cell">Methodologies are due every April. A large OMP's methodology is not checked until the H2 submission six months later.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Brand declaration checked in both directions</td><td class="govuk-table__cell">Small</td><td class="govuk-table__cell">Large</td><td class="govuk-table__cell">A large producer reporting brands without declaring as a brand owner is not caught.</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l">
+
+          <section id="categories">
+            <h2 class="govuk-heading-l">How the automation mix differs</h2>
+            <p class="govuk-body">Both source pages tag every check with the same six-category set. Comparing the two distributions shows what kind of work each population generates.</p>
+
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Category mix, small vs large</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Category</th>
+                <th scope="col" class="govuk-table__header num">Small</th>
+                <th scope="col" class="govuk-table__header num">Small %</th>
+                <th scope="col" class="govuk-table__header num">Large</th>
+                <th scope="col" class="govuk-table__header num">Large %</th>
+                <th scope="col" class="govuk-table__header">What the difference means</th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="status status--validate">A · Submission validation</span></td><td class="govuk-table__cell num">3</td><td class="govuk-table__cell num">21%</td><td class="govuk-table__cell num">24</td><td class="govuk-table__cell num">27%</td><td class="govuk-table__cell">Similar share. Large has more because of the group-structure codes.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="status status--process">B · Automated process</span></td><td class="govuk-table__cell num">2</td><td class="govuk-table__cell num">14%</td><td class="govuk-table__cell num">6</td><td class="govuk-table__cell num">7%</td><td class="govuk-table__cell">Proportionally heavier for small, because the checklist is short and the admin overhead per case is not.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="status status--binary">C · Auto-check, binary</span></td><td class="govuk-table__cell num">6</td><td class="govuk-table__cell num">43%</td><td class="govuk-table__cell num">18</td><td class="govuk-table__cell num">20%</td><td class="govuk-table__cell">The clearest difference. Nearly half the small checklist is a pass/fail lookup against another source — which is why the SP checker can pre-compute it into a flag column.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="status status--rag">D · Auto-check, RAG / risk score</span></td><td class="govuk-table__cell num">1</td><td class="govuk-table__cell num">7%</td><td class="govuk-table__cell num">14</td><td class="govuk-table__cell num">16%</td><td class="govuk-table__cell">Almost all of the large set's graded signals sit in the packaging data checks that small does not have.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="status status--human">E · Human judgement</span></td><td class="govuk-table__cell num">2</td><td class="govuk-table__cell num">14%</td><td class="govuk-table__cell num">26</td><td class="govuk-table__cell num">30%</td><td class="govuk-table__cell">Large casework is twice as judgement-heavy. Small judgement is confined to the OMP question and the producer-folder review.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>Automatable (A+B+C+D)</strong></td><td class="govuk-table__cell num"><strong>12</strong></td><td class="govuk-table__cell num"><strong>86%</strong></td><td class="govuk-table__cell num"><strong>62</strong></td><td class="govuk-table__cell num"><strong>70%</strong></td><td class="govuk-table__cell">Both are majority-automatable. Small more so.</td></tr>
+              </tbody>
+            </table>
+
+            <p class="govuk-body">Neither checklist has any category F items — nothing on either is a data-collection or reference-content gap rather than a check or a process step.</p>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l">
+
+          <section id="implications">
+            <h2 class="govuk-heading-l">What this suggests for the build</h2>
+            <p class="govuk-body">Everything in this section is <span class="status status--other">Inferred</span> from the comparison above. It is not stated by either checklist, and it is offered as a starting point for a decision rather than a decision.</p>
+
+            <h3 class="govuk-heading-m">1. One check engine, two rule sets — not two check engines</h3>
+            <p class="govuk-body">Twelve of the fourteen small items share a subject with a large check. The things that vary between them are few and enumerable: a threshold band vs a floor, the direction of a boolean, which record the match runs against, whether an address check is postcode-only, and how much tolerance a string match allows. Those are parameters, not different checks. Building identity matching, threshold checking and file-presence checking once, with a producer-size parameter, covers both populations.</p>
+
+            <h3 class="govuk-heading-m">2. The differences that would silently produce wrong answers</h3>
+            <p class="govuk-body">Three in particular need to be settled before anything is built, because a single implementation would be wrong for one population:</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>The <strong>disposal-cost flag</strong> is expected to be false for small producers and true for large producers reporting household data.</li>
+              <li>The <strong>size threshold</strong> is a band for small and a floor for large.</li>
+              <li>The <strong>registered-office match</strong> is postcode-only for small and full-address for large.</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">3. Identity matching is the single biggest shared prize</h3>
+            <p class="govuk-body">Theme 1 and theme 2 together account for 3 of the 14 small items and 8 of the 88 large items, and every one of them is a <span class="status status--binary">C</span> — a lookup the system can answer. The prototype already has the integration for most of it (<code>app/lib/companies-house.js</code> and <code>app/lib/person-validator.js</code>), so this is the part of both checklists closest to being demonstrable.</p>
+
+            <h3 class="govuk-heading-m">4. The small process is already closer to the target model</h3>
+            <p class="govuk-body">The SP checker pre-computes most of the small checks into "potential issue found" flag columns, so the caseworker reads a result rather than assembling one. That is close to what a service would do — with the difference that it lives in a spreadsheet, is recomputed manually, and its rules are not visible or version-controlled. The large process has no equivalent. If a first slice needs a population where the target interaction is already understood, small direct registrants is the obvious candidate.</p>
+
+            <h3 class="govuk-heading-m">5. Two decisions to put to the EA before designing</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Is the absence of any packaging-data content check for small producers a proportionality decision, or a consequence of the checklist having grown up separately? The answer changes whether theme 9 needs a small-producer variant.</li>
+              <li>Should the small checklist's 20% variance band become the default for every period and file comparison, including the large ones? It is the only quantified variance rule in either set.</li>
+            </ul>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l">
+
+          <section id="method">
+            <h2 class="govuk-heading-l">How the comparison was made</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Every check on both source pages was read in the verbatim form recorded there, along with its <strong>Reads</strong> field mapping and its A–F category tag. No check was re-tagged; the category counts on this page are the source pages' counts.</li>
+              <li>Checks were paired where they inspect the same field or the same subject. A pair is <span class="match match--same">Same</span> only where the rule and the expected answer also match; anything else is <span class="match match--similar">Similar</span>.</li>
+              <li>The eleven themes are new to this page. They were derived by grouping all 102 items by what a check is about, not by which section of a checklist it sits in — the two checklists use different section headings, so their own groupings are not comparable.</li>
+              <li>The small checklist has 13 questions plus one closing admin step. The source page tags all 14, and this page counts 14 throughout so the totals reconcile.</li>
+              <li>The <em>Question it raises</em> and <em>Risk</em> columns, and the whole of <a class="govuk-link" href="#implications">What this suggests for the build</a>, are inferences drawn from the comparison. They are flagged as such wherever they appear. Everything else on this page is reported from the two source pages.</li>
+            </ul>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l">
+
+          <section id="sources">
+            <h2 class="govuk-heading-l">Sources</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants">Compliance checks: large direct registrants</a> — decodes the EA's registration, POM H1 and POM H2 checklists (88 checks)</li>
+              <li><a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-small-direct-registrants">Compliance checks: small direct registrants</a> — decodes the EA's Small Direct Registrants general application checklist (13 checks plus an admin step)</li>
+              <li><a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis#categories">Regulator spreadsheet landscape analysis</a> — the A–F category set used on all three pages</li>
+              <li>EA working checklists, 2026 — <a class="govuk-link" href="/v3/caseworking/submission-files?file=checklist-registration">registration details</a>, <a class="govuk-link" href="/v3/caseworking/submission-files?file=checklist-pom-h1">POM H1</a>, <a class="govuk-link" href="/v3/caseworking/submission-files?file=checklist-pom-h2">POM H2</a>, and <a class="govuk-link" href="/public/compliance-checklist/dp-large/%5BSMALL%5D%5BREG%5D%202026%20Technical%20Checklist%20(Small%20Direct%20Registrants)%20(1)(Small%20Direct%20Checklist)%20(1).csv" download>Small Direct Registrants (CSV)</a></li>
+              <li>GOV.UK — <a class="govuk-link" href="https://www.gov.uk/government/publications/organisation-details-how-to-create-your-file-for-extended-producer-responsibility-epr-for-packaging/organisation-details-file-specification-for-extended-producer-responsibility">Organisation details file specification</a></li>
+              <li>GOV.UK — <a class="govuk-link" href="https://www.gov.uk/government/publications/packaging-data-how-to-create-your-file-for-extended-producer-responsibility/file-specification-for-packaging-data-from-2025">File specification for packaging data from 2025</a></li>
+              <li>Repo guidance — <a class="govuk-link" href="/docs/shared/guidance/PEPR_REGULATIONS">pEPR regulations</a>, <a class="govuk-link" href="/docs/shared/guidance/gov-guidance">GOV.UK guidance</a></li>
+            </ul>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="govuk-footer">
+    <div class="govuk-width-container">
+      <div class="govuk-footer__meta">
+        <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+          <h2 class="govuk-visually-hidden">Footer links</h2>
+          <ul class="govuk-footer__inline-list">
+            <li class="govuk-footer__inline-list-item"><a class="govuk-footer__link" href="/docs">Documentation</a></li>
+          </ul>
+          <span class="govuk-footer__licence-description">
+            All content is available under the
+            <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>, except where otherwise stated
+          </span>
+        </div>
+        <div class="govuk-footer__meta-item">
+          <a class="govuk-footer__link govuk-footer__copyright-logo" href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/">© Crown copyright</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
