@@ -103,6 +103,24 @@ Same flags as step 1. Then **look at both images** (Read them) before writing
 the record — a crop that missed, or a shot taken against a stale session, is
 obvious in the picture and invisible in the tool output.
 
+### 3b. If the change touches a file download, capture what's in the file
+
+A before/after shows the link, not the columns — and "what's in the file?" is
+the first thing anyone asks. Fetch the CSV the prototype actually serves and
+render it:
+
+```
+npm run capture-csv-preview -- <slug> "<csv-url>" "<label>" [--rows=6]
+```
+
+Writes `csv--<label>.png` beside the before/after shots. Add each to `samples`
+in the record. One capture per variant where the columns actually differ (per
+tab, per user type) — not one per file the route can emit.
+
+**Write the `alt` out in full, naming every column.** The image exists to show
+the field list; without that, a screenshot of a table tells a screen-reader user
+nothing.
+
 ### 4. Write `app/data/changes/<slug>.json`
 
 Fields and the full table: `app/data/changes/README.md`. Canonical example:
@@ -322,5 +340,9 @@ rename silently vanishes from the card.
 - `scripts/capture-change.js` → wraps `scripts/screenshot-page.js` (honours
   `SCREENSHOT_SCALE` and `PROTOTYPE_URL`). PNGs at scale 1 into
   `app/assets/images/changes/<slug>/`.
+- `scripts/capture-csv-preview.js` (`npm run capture-csv-preview`) — fetches a
+  CSV the prototype serves and screenshots it as a table, into the same folder.
+  Sizes the viewport to the content first, because these tables run past a
+  default viewport and anything past the edge is silently cropped out.
 - Views: `/changes` (list, `?milestone=` filter), `/changes/<slug>` (record),
   `includes/milestone-changes.njk` (last 3 per card).

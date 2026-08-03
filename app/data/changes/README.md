@@ -56,6 +56,7 @@ process.
 | `requirements` | **Always optional — an addition, never a gate.** Where the ask came from: `{ label, url }` each, e.g. a Jira ticket or a Confluence page. The rest of the record says what was built; this says who asked for it, so a BA can open the ticket instead of reconstructing the ask from the design. Renders under "Where it changed", opening in a new tab. Most changes here start from a design decision rather than a ticket, and those records are complete without one — add it if a ticket is in hand, otherwise leave the field out. Never chase one. |
 | `pages` | Deep links to what changed, so a BA can go straight there. |
 | `beforeAfter` | Paths relative to `app/assets/images`, produced by `npm run capture-change`. **Always crop** — see "Capturing the shots" below. |
+| `samples` | Optional. Pictures of what the change *produces*, where a before/after of the page cannot show it — the columns in a CSV export being the case it was built for. `{ label, image, caption, alt }` each; `image` is relative to `app/assets/images`. Renders under "What you get". Produce them with `npm run capture-csv-preview` — see below. |
 
 ## Capturing the shots
 
@@ -77,6 +78,23 @@ npm run capture-change -- <slug> after  <page-url> "<label>" --section="Team wor
 An uncropped pair is two near-identical full pages with the change buried
 somewhere in the middle, and a record several screens tall before it gets to
 the point. Cropping took one record's shots from 5,602px to ~660px.
+
+### Showing what a download contains
+
+When a change adds or alters a file export, the question everyone asks is
+"what's in the file?" — and a before/after of the page shows the link, not the
+columns. `capture-csv-preview` fetches the CSV the prototype actually serves and
+renders it as a table, so the picture cannot drift from the route:
+
+```
+npm run capture-csv-preview -- <slug> "<csv-url>" "<label>" [--rows=6]
+```
+
+It writes `csv--<label>.png` next to the before/after shots. Add each to
+`samples`, and **write the `alt` out in full, naming every column** — the whole
+point of the image is the field list, and a screenshot of a table is otherwise a
+dead end for anyone not looking at it. One capture per variant where the columns
+differ (per tab, per user type), not one per file the route can emit.
 
 Forgot to crop, or captured the before uncropped? The old design is gone from
 the working tree, so recapture it from git — check the old versions of just the
