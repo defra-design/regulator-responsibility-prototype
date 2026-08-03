@@ -148,8 +148,8 @@ doc = '''<!DOCTYPE html>
   <meta name="theme-color" content="#0b0c0c">
 
   <!-- Index metadata — read by the /docs listing. Keep these accurate. -->
-  <title>Packaging data (POM) checklist: H1 vs H2 side by side</title>
-  <meta name="description" content="Every question on the large direct registrant POM checklist, H1 against H2, verbatim from the source spreadsheets, with the differences highlighted.">
+  <title>Large direct registrants: packaging data (POM) checklist, H1 vs H2</title>
+  <meta name="description" content="Every question on the large direct registrant packaging data (POM) checklist, H1 against H2, verbatim from the source spreadsheets, with the differences highlighted. Large producers only.">
   <meta name="artifact-type" content="research">
   <meta name="artifact-date" content="2026-08-03">
 
@@ -196,7 +196,8 @@ doc = '''<!DOCTYPE html>
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
           <span class="govuk-caption-xl">Caseworking</span>
-          <h1 class="govuk-heading-xl">Packaging data (POM) checklist: H1 vs H2 side by side</h1>
+          <h1 class="govuk-heading-xl">Large direct registrants: packaging data (POM) checklist, H1 vs H2</h1>
+          <p class="govuk-body">This page covers <strong>large direct registrants only</strong>. Small direct registrants have no packaging data checklist &mdash; they get a single combined checklist with one packaging question in it, decoded at <a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-small-direct-registrants">compliance checks: small direct registrants</a>. Compliance schemes, reprocessors and exporters have separate checklists, not covered here.</p>
           <p class="govuk-body">Every question on the large direct registrant packaging data checklist, H1 against H2, in the checklist&rsquo;s own section order. The question text is reproduced <strong>verbatim from the source spreadsheets</strong> &mdash; this page is generated from those files, not retyped.</p>
           <p class="govuk-body">Where a question was reworded, the changed words are highlighted: <span class="del">removed in H2</span> and <span class="ins">added in H2</span>. Everything else is unmarked and identical.</p>
 
