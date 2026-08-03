@@ -1660,38 +1660,46 @@ function registerM3AllocationRoutes (router) {
   //
   // A tab paginates at 50 rows, so a 266-row Pending list takes six pages to
   // read. The export is that tab in one file: the submissions the tab holds,
-  // with the columns the tables carry. ?tab= picks the tab and MUST use the
-  // same filters as buildListPageData, or the file and the count above it
-  // disagree. No tab means the whole producer-type list.
+  // in the order the tab shows them, with the columns the tables carry.
+  //
+  // Rows come straight out of buildListPageData — the same call the list page
+  // renders from — so the file cannot drift from the screen on either which
+  // submissions a tab holds or how they are ordered. Each tab carries its own
+  // default sort (Not submitted by percentage met low to high, Pending by
+  // unassigned then oldest, Accepted by oldest), and the table's initial
+  // client-side sort mirrors it, so this order is what the user sees.
+  // No tab means the whole producer-type list, in tab order.
   router.get('/certificates-of-compliance/allocation/admin-user/export-submissions', function (req, res) {
     applyPersonaForJourney(req, 'team-lead')
     seedAllocationsIfEmpty(req)
+    var currentUser = req.session.data['currentUser'] || {}
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
     allCerts = addAllocationData(allCerts, allocations, getTeamMembers())
 
     var producerType = req.query['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
     var isCs = producerType === 'compliance-scheme'
-    var certs = allCerts.filter(function (c) { return c.type === producerType })
-      .sort(function (a, b) { return String(a.orgName).localeCompare(String(b.orgName)) })
+    var typeFilteredCerts = allCerts.filter(function (c) { return c.type === producerType })
+    var listData = buildListPageData(typeFilteredCerts, currentUser.id, journeyBaseFor('admin-user'))
 
-    // Tab filters mirror buildListPageData exactly. A cancelled cert sits in
-    // Not submitted because the cancellation leaves the producer owing a new
-    // submission — the row is that submission, not the cancelled record.
-    var TAB_FILTERS = {
-      'not-submitted': function (c) {
-        return c.submissionStatus === 'Not submitted' || c.submissionStatus === 'Late' || c.reviewStatus === 'Cancelled'
-      },
-      pending: function (c) {
-        return c.submissionStatus !== 'Not submitted' && c.submissionStatus !== 'Late' && c.reviewStatus === 'Pending'
-      },
-      accepted: function (c) { return c.reviewStatus === 'Accepted' }
+    var TABS = {
+      'not-submitted': listData.notSubmittedTab,
+      pending: listData.pendingTab,
+      accepted: listData.acceptedTab
     }
     var tab = req.query.tab
-    var listName = 'all-submissions'
-    if (TAB_FILTERS[tab]) {
-      certs = certs.filter(TAB_FILTERS[tab])
+    var certs
+    var listName
+    if (TABS[tab]) {
+      certs = TABS[tab].data
       listName = tab
+    } else {
+      // Tab order on screen, so the whole-list file reads top to bottom the
+      // way the tabs do.
+      certs = listData.notSubmittedTab.data
+        .concat(listData.pendingTab.data)
+        .concat(listData.acceptedTab.data)
+      listName = 'all-submissions'
     }
 
     function csvEscape (val) {
