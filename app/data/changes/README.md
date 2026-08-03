@@ -111,5 +111,25 @@ requirements, not reading an essay.
 Prose paragraphs are the old house style — bullets replaced them because a BA
 has to scan a record, spot what moves a requirement, and get out.
 
+**Length: roughly 250–300 words, at most four bold-labelled sections.** Records
+grow without anyone deciding to grow them — a change gets built over several
+turns and each turn adds its bit. One reached eight sections and 700 words
+before it was cut to 275 with no loss a reader would notice. Over budget
+usually means one of these has crept in:
+
+- **Verification evidence** — that row counts were checked against the screen,
+  or a sort was re-run to prove it held. That is how the writer got confident,
+  not something the reader acts on. Say the behaviour, not the proof.
+- **Superseded designs** — an option built and replaced inside the same piece of
+  work never reached anyone. Mention it only where someone might still meet it.
+- **Exhaustive field lists** — give the rule plus the exceptions, not three
+  near-identical lists. Anyone needing the exact set can open the thing.
+- **The problem twice** — the opening sentence already carries it, so a
+  `**The problem**` section that restates it earns nothing.
+
+What always earns its place: what changed, what the user now gets, anything
+departing from a written requirement and why, and open questions owned by
+someone else. Put each point in the section a reader would look for it in.
+
 Files starting with `_` and anything that is not `.json` are ignored, so this
 README is safe here.

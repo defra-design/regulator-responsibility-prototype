@@ -140,6 +140,33 @@ your reasoning. House style is **short, simple language and bullet points**:
 Prose paragraphs are the old style. Bullets replaced them because a BA scans a
 record, spots what moves a requirement, and gets out.
 
+**Keep it to a scan — roughly 250–300 words, at most four bold-labelled
+sections.** Records grow without anyone deciding to grow them: a change gets
+built over several turns, each turn adds its bit, and the record ends up an
+essay nobody reads. One reached eight sections and 700 words before it was cut
+back to 275 with no loss a reader would notice. If you are over, you are almost
+certainly carrying one of these:
+
+- **Verification evidence.** That you checked row counts against the screen, or
+  re-sorted and re-downloaded to prove the order held, is how *you* got
+  confident. It is not something the reader acts on. Say the behaviour, not the
+  proof.
+- **Superseded designs.** An option that was built and replaced within the same
+  piece of work never reached anyone. The record describes the current state.
+  Mention an earlier design only where someone might still run into it.
+- **Exhaustive field and column lists.** State the rule that generates them plus
+  the exceptions — "the tab's on-screen columns, then contact name, email and
+  phone; Accepted carries no contacts" — not three near-identical lists. Anyone
+  needing the exact set can open the thing.
+- **The problem said twice.** The opening sentence already carries it. A
+  `**The problem**` section that restates it earns nothing.
+
+What always earns its place: what changed, what the user now gets, anything that
+departs from a written requirement and why, and open questions that belong to
+someone else. Sort each point into the section a reader would look for it in —
+a fact about the output goes under what it produces, not under a list of
+deviations.
+
 Cite `needs` IDs from `/docs/caseworking/research/regulator-user-needs` where
 the change meets one. Omit if it meets none — **don't invent one**.
 
