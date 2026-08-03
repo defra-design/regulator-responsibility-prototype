@@ -20,6 +20,9 @@ var getMaterialBreakdown = cocUtils.getMaterialBreakdown
 var getObligationPercent = cocUtils.getObligationPercent
 var filterBySearch = cocUtils.filterBySearch
 var version = 'v3'
+// The relevant year the list page is scoped to ("2026 relevant year" in the
+// caption). Used to name export files.
+var COMPLIANCE_YEAR = '2026'
 
 var SESSION_KEYS = {
   ALLOCATIONS: 'm3-allocations',
@@ -1655,21 +1658,23 @@ function registerM3AllocationRoutes (router) {
   })
 
   // ------------------------------------------
-  // GET /allocation/admin-user/export-submissions — CSV of one tab's list
+  // GET|POST /allocation/admin-user/export-submissions — CSV of one tab's list
   // ------------------------------------------
   //
   // A tab paginates at 50 rows, so a 266-row Pending list takes six pages to
   // read. The export is that tab in one file: the submissions the tab holds,
   // in the order the tab shows them, with the columns the tables carry.
   //
-  // Rows come straight out of buildListPageData — the same call the list page
-  // renders from — so the file cannot drift from the screen on either which
-  // submissions a tab holds or how they are ordered. Each tab carries its own
-  // default sort (Not submitted by percentage met low to high, Pending by
-  // unassigned then oldest, Accepted by oldest), and the table's initial
-  // client-side sort mirrors it, so this order is what the user sees.
-  // No tab means the whole producer-type list, in tab order.
-  router.get('/certificates-of-compliance/allocation/admin-user/export-submissions', function (req, res) {
+  // Two ways in, one builder, so the file cannot differ between them:
+  //   GET   the plain link — the tab's default order (also the no-JS path)
+  //   POST  carries `_row-order`, the orgIds in the order the user has sorted
+  //         the table into. The leading underscore keeps prototype-kit's
+  //         autoStoreData from writing the payload into session data.
+  //
+  // Rows come from buildListPageData — the same call the list page renders
+  // from — so which submissions a tab holds, and their default order, cannot
+  // drift from the screen. No tab means the whole producer-type list.
+  function buildTabExport (req, res) {
     applyPersonaForJourney(req, 'team-lead')
     seedAllocationsIfEmpty(req)
     var currentUser = req.session.data['currentUser'] || {}
@@ -1683,23 +1688,48 @@ function registerM3AllocationRoutes (router) {
     var listData = buildListPageData(typeFilteredCerts, currentUser.id, journeyBaseFor('admin-user'))
 
     var TABS = {
-      'not-submitted': listData.notSubmittedTab,
-      pending: listData.pendingTab,
-      accepted: listData.acceptedTab
+      'not-submitted': { data: listData.notSubmittedTab.data, label: 'Not submitted' },
+      pending: { data: listData.pendingTab.data, label: 'Pending' },
+      accepted: { data: listData.acceptedTab.data, label: 'Accepted' }
     }
-    var tab = req.query.tab
+    var tabId = TABS[req.query.tab] ? req.query.tab : 'all-submissions'
     var certs
-    var listName
-    if (TABS[tab]) {
-      certs = TABS[tab].data
-      listName = tab
+    var tabLabel
+    if (TABS[tabId]) {
+      certs = TABS[tabId].data
+      tabLabel = TABS[tabId].label
     } else {
       // Tab order on screen, so the whole-list file reads top to bottom the
       // way the tabs do.
       certs = listData.notSubmittedTab.data
         .concat(listData.pendingTab.data)
         .concat(listData.acceptedTab.data)
-      listName = 'all-submissions'
+      tabLabel = 'All'
+    }
+
+    // The table is sortable client-side, so the order on screen is not always
+    // the order it loaded in. `_row-order` carries what the user is actually
+    // looking at. Anything the payload does not name keeps its default
+    // position at the end rather than being dropped — a stale or partial list
+    // must never silently shrink the file.
+    var rowOrder = String((req.body || {})['_row-order'] || '').split(',')
+      .map(function (id) { return id.trim() })
+      .filter(Boolean)
+    if (rowOrder.length) {
+      var rank = {}
+      rowOrder.forEach(function (id, i) {
+        if (!(id in rank)) rank[id] = i
+      })
+      certs = certs.map(function (cert, i) { return { cert: cert, i: i } })
+        .sort(function (a, b) {
+          var ra = rank[String(a.cert.orgId)]
+          var rb = rank[String(b.cert.orgId)]
+          if (ra === undefined && rb === undefined) return a.i - b.i
+          if (ra === undefined) return 1
+          if (rb === undefined) return -1
+          return ra - rb
+        })
+        .map(function (entry) { return entry.cert })
     }
 
     function csvEscape (val) {
@@ -1712,33 +1742,87 @@ function registerM3AllocationRoutes (router) {
       return '"' + str.replace(/"/g, '""') + '"'
     }
 
-    // Mirrors the on-screen columns: compliance schemes carry a regulation 43
-    // column the direct-producer tables don't.
-    var header = ['Organisation name', 'Organisation ID']
-    if (isCs) header.push('Regulation 43')
-    header = header.concat(['Recycling obligations', 'Percentage met', 'Date submitted', 'Status', 'Assigned to'])
+    function notSubmitted (cert) {
+      return cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
+    }
 
-    var rows = [header.map(csvEscape).join(',')]
-    certs.forEach(function (cert) {
-      var notSubmitted = cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
-      var row = [csvEscape(cert.orgName), csvEscape(cert.orgId)]
-      if (isCs) {
+    // Columns mirror the tab's on-screen table, then the contact details the
+    // regulator needs to chase a producer. Two tab-driven differences, both
+    // taken from the tables: Not submitted has no Date submitted column, and
+    // an accepted case needs no chasing so carries no contacts. Compliance
+    // schemes show Regulation 43 in place of Percentage met.
+    var includeDate = tabId !== 'not-submitted'
+    var includeContacts = tabId !== 'accepted'
+
+    var columns = [
+      { label: 'Organisation name', value: function (c) { return c.orgName } },
+      { label: 'Organisation ID', value: function (c) { return c.orgId } }
+    ]
+    if (isCs) {
+      columns.push({
+        label: 'Regulation 43',
         // A cert that was never submitted has not declared reg 43 — that is
         // absent data, not a compliance judgement.
-        row.push(csvEscape(notSubmitted ? 'No data' : (cert.reg43Status === 'compliant' ? 'Compliant' : 'Not compliant')))
-      }
-      row.push(csvEscape(cert.obligationStatus === 'met' ? 'Met' : 'Not met'))
-      row.push(csvEscape(cert.obligationPercent + '%'))
-      row.push(csvEscape(cert.submissionDate ? formatDisplayDate(cert.submissionDate) : (notSubmitted ? 'Not applicable' : 'No data')))
-      row.push(csvEscape(deriveDisplayStatus(cert).displayStatus))
-      row.push(csvEscape(cert.allocatedToName || 'Unassigned'))
-      rows.push(row.join(','))
+        value: function (c) {
+          return notSubmitted(c) ? 'No data' : (c.reg43Status === 'compliant' ? 'Compliant' : 'Not compliant')
+        }
+      })
+    }
+    columns.push({
+      label: 'Recycling obligations',
+      value: function (c) { return c.obligationStatus === 'met' ? 'Met' : 'Not met' }
+    })
+    if (!isCs) {
+      columns.push({ label: 'Percentage met', value: function (c) { return c.obligationPercent + '%' } })
+    }
+    if (includeDate) {
+      columns.push({
+        label: 'Date submitted',
+        value: function (c) {
+          if (c.submissionDate) return formatDisplayDate(c.submissionDate)
+          return notSubmitted(c) ? 'Not applicable' : 'No data'
+        }
+      })
+    }
+    columns.push({
+      label: 'Assigned to',
+      value: function (c) { return c.allocatedToName || 'Unassigned' }
+    })
+    if (includeContacts) {
+      columns.push(
+        { label: 'Contact name', value: function (c) { return (c.contact || {}).name || '' } },
+        { label: 'Contact email', value: function (c) { return (c.contact || {}).email || '' } },
+        { label: 'Contact phone', value: function (c) { return (c.contact || {}).phone || '' } }
+      )
+    }
+
+    // Direct producers certify; compliance schemes give a statement.
+    var docLabel = isCs ? 'statement of compliance' : 'certificate of compliance'
+    var downloadedOn = new Date()
+    var titleDate = downloadedOn.toLocaleDateString('en-GB', {
+      weekday: 'long', day: 'numeric', month: 'long'
     })
 
+    // A title row above the header, so a file opened away from the service
+    // still says which list it is and when it was taken.
+    var rows = [csvEscape(tabLabel + ' ' + docLabel + ' submissions, ' + titleDate)]
+    rows.push(columns.map(function (col) { return csvEscape(col.label) }).join(','))
+    certs.forEach(function (cert) {
+      rows.push(columns.map(function (col) { return csvEscape(col.value(cert)) }).join(','))
+    })
+
+    var pad = function (n) { return String(n).padStart(2, '0') }
+    var fileDate = pad(downloadedOn.getDate()) + '-' + pad(downloadedOn.getMonth() + 1) + '-' + downloadedOn.getFullYear()
+    var filename = COMPLIANCE_YEAR + '-' + (isCs ? 'statements' : 'certificates') +
+      '-of-compliance-' + tabId + '-' + fileDate + '.csv'
+
     res.setHeader('Content-Type', 'text/csv')
-    res.setHeader('Content-Disposition', 'attachment; filename="' + listName + '-' + producerType + '-2026.csv"')
+    res.setHeader('Content-Disposition', 'attachment; filename="' + filename + '"')
     res.send(rows.join('\n'))
-  })
+  }
+
+  router.get('/certificates-of-compliance/allocation/admin-user/export-submissions', buildTabExport)
+  router.post('/certificates-of-compliance/allocation/admin-user/export-submissions', buildTabExport)
 
   // ------------------------------------------
   // GET /allocation/admin-user/certificate-details
