@@ -170,14 +170,19 @@ deviations.
 Cite `needs` IDs from `/docs/caseworking/research/regulator-user-needs` where
 the change meets one. Omit if it meets none — **don't invent one**.
 
-**Where a written requirement drove the change, link it in `requirements`** —
+**`requirements` is always optional — an addition, never a gate.** Where a
+written requirement drove the change, link it:
 `[{ "label": "AMCR-215 — Download the current tab's list as a CSV", "url":
 "https://eaflood.atlassian.net/browse/AMCR-215" }]`. A Jira ticket or a
 Confluence page. The rest of the record says what was built; this says who asked
 for it, so a BA lands on the ticket instead of reconstructing the ask from the
 design. Label it with the ticket ID and its title, so the list reads without
-opening anything. Omit it when the change came from a design decision rather
-than a written ask — don't hunt for a ticket to attach.
+opening anything.
+
+Most changes here start from a design decision, not a ticket, and those records
+are complete without one. **Never hold up or chase a record for a missing
+ticket, and never ask the user to find one** — add it if a ticket is already in
+hand, otherwise leave the field out.
 
 ### 5. Check whether this supersedes an earlier record
 
