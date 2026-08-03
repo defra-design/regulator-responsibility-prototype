@@ -21,6 +21,8 @@ var getObligationPercent = cocUtils.getObligationPercent
 var filterBySearch = cocUtils.filterBySearch
 var formatDisplayDate = dateUtils.formatDisplayDate
 var version = 'v3'
+// The relevant year the list pages are scoped to. Used to name export files.
+var COMPLIANCE_YEAR = '2026'
 
 // Demo simulation config — grouped for easy year-over-year updates
 var DEMO_CONFIG = {
@@ -1751,56 +1753,100 @@ function registerMainCocRoutes (router) {
   })
 
   // ------------------------------------------
-  // GET /main/export-list — CSV export matching active tab view
+  // GET|POST /main/export-list — CSV of one tab's list
   // ------------------------------------------
-  router.get('/certificates-of-compliance/main/export-list', function (req, res) {
-    var tab = req.query.tab || 'submitted'
+  //
+  // The same export the allocation list gives, minus "Assigned to" — main does
+  // no allocation. A tab paginates at 50 rows, so a 266-row Pending list takes
+  // six pages to read; the export is that tab in one file, in the order the tab
+  // shows it, with the columns the tables carry plus the contact details a
+  // regulator needs to chase a producer.
+  //
+  // Two ways in, one builder, so the file cannot differ between them:
+  //   GET   the plain link — the tab's default order (also the no-JS path)
+  //   POST  carries `_row-order`, the orgIds in the order the user has sorted
+  //         the table into. The leading underscore keeps prototype-kit's
+  //         autoStoreData from writing the payload into session data.
+  function buildTabExport (req, res) {
+    // Tab ids are the page's own — 'pending', not 'submitted'. The tabs have
+    // always passed ?tab=pending, so an id-per-page mismatch here silently
+    // served the wrong list rather than erroring.
+    var tabId = req.query.tab || 'pending'
     var searchTerm = (req.query.search || '').trim()
+    // Scope to a producer type only where the calling page has a producer-type
+    // sub-nav to scope by. The variant and dashboard pages sharing this route
+    // list both types in one table, so filtering there would hand them a file
+    // shorter than their own screen. Those keep the Type column instead.
+    var producerType = req.query['producer-type']
+    if (producerType !== 'direct-producer' && producerType !== 'compliance-scheme') producerType = null
+    var isCs = producerType === 'compliance-scheme'
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
 
     allCerts = filterBySearch(allCerts, searchTerm)
-
-    // Apply same tab filters as list page
-    var filtered
-    var filename
-    var header
-    if (tab === 'submitted') {
-      filtered = allCerts.filter(function (cert) {
-        return cert.submissionStatus !== 'Not submitted' &&
-               cert.submissionStatus !== 'Late' &&
-               cert.reviewStatus === 'Pending'
-      }).sort(function (a, b) {
-        return new Date(b.submissionDate) - new Date(a.submissionDate)
-      })
-      filename = 'submitted-coc-2026.csv'
-      header = 'Organisation name,Organisation ID,Type,Obligation,Submission date'
-    } else if (tab === 'not-submitted') {
-      filtered = allCerts.filter(function (cert) {
-        return cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
-      }).sort(function (a, b) {
-        return (a.obligationPercent || 0) - (b.obligationPercent || 0)
-      })
-      filename = 'not-submitted-coc-2026.csv'
-      header = 'Organisation name,Organisation ID,Type,Status,Obligations met (%)'
-    } else if (tab === 'accepted') {
-      filtered = allCerts.filter(function (cert) {
-        return cert.reviewStatus === 'Accepted'
-      }).sort(function (a, b) {
-        return new Date(b.submissionDate) - new Date(a.submissionDate)
-      })
-      filename = 'accepted-coc-2026.csv'
-      header = 'Organisation name,Organisation ID,Type,Obligation,Submission date'
-    } else {
-      filtered = allCerts.filter(function (cert) {
-        return cert.reviewStatus === 'Cancelled'
-      }).sort(function (a, b) {
-        return new Date(b.submissionDate) - new Date(a.submissionDate)
-      })
-      filename = 'cancelled-coc-2026.csv'
-      header = 'Organisation name,Organisation ID,Type,Obligation,Submission date'
+    if (producerType) {
+      allCerts = allCerts.filter(function (cert) { return cert.type === producerType })
     }
 
-    // Build CSV rows matching the columns shown in each tab
+    // Filters and sorts mirror the list page exactly — same membership, same
+    // default order — so the file cannot drift from the screen. A cancelled
+    // cert sits in Not submitted because the cancellation leaves the producer
+    // owing a new submission.
+    var byNewest = function (a, b) { return new Date(b.submissionDate) - new Date(a.submissionDate) }
+    var TABS = {
+      pending: {
+        label: 'Pending',
+        filter: function (c) {
+          return c.submissionStatus !== 'Not submitted' && c.submissionStatus !== 'Late' && c.reviewStatus === 'Pending'
+        },
+        sort: byNewest
+      },
+      accepted: {
+        label: 'Accepted',
+        filter: function (c) { return c.reviewStatus === 'Accepted' },
+        sort: byNewest
+      },
+      'not-submitted': {
+        label: 'Not submitted',
+        filter: function (c) {
+          return c.submissionStatus === 'Not submitted' || c.submissionStatus === 'Late' || c.reviewStatus === 'Cancelled'
+        },
+        sort: function (a, b) { return (a.obligationPercent || 0) - (b.obligationPercent || 0) }
+      },
+      cancelled: {
+        label: 'Cancelled',
+        filter: function (c) { return c.reviewStatus === 'Cancelled' },
+        sort: byNewest
+      }
+    }
+    if (!TABS[tabId]) tabId = 'pending'
+    var tab = TABS[tabId]
+    var certs = allCerts.filter(tab.filter).sort(tab.sort)
+
+    // The table is sortable client-side, so the order on screen is not always
+    // the order it loaded in. `_row-order` carries what the user is actually
+    // looking at. Anything the payload does not name keeps its default position
+    // at the end rather than being dropped — a stale or partial list must never
+    // silently shrink the file.
+    var rowOrder = String((req.body || {})['_row-order'] || '').split(',')
+      .map(function (id) { return id.trim() })
+      .filter(Boolean)
+    if (rowOrder.length) {
+      var rank = {}
+      rowOrder.forEach(function (id, i) {
+        if (!(id in rank)) rank[id] = i
+      })
+      certs = certs.map(function (cert, i) { return { cert: cert, i: i } })
+        .sort(function (a, b) {
+          var ra = rank[String(a.cert.orgId)]
+          var rb = rank[String(b.cert.orgId)]
+          if (ra === undefined && rb === undefined) return a.i - b.i
+          if (ra === undefined) return 1
+          if (rb === undefined) return -1
+          return ra - rb
+        })
+        .map(function (entry) { return entry.cert })
+    }
+
     function csvEscape (val) {
       var str = (val === undefined || val === null) ? '' : String(val)
       // Prevent CSV formula injection by prefixing dangerous characters
@@ -1811,30 +1857,88 @@ function registerMainCocRoutes (router) {
       return '"' + str.replace(/"/g, '""') + '"'
     }
 
-    var rows = [header]
-    filtered.forEach(function (cert) {
-      var obligationLabel = cert.obligationStatus === 'met' ? 'Met' : 'Not met · ' + cert.obligationPercent + '%'
-      var dateLabel = formatDisplayDate(cert.submissionDate) || ''
+    function notSubmitted (cert) {
+      return cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
+    }
 
-      if (tab === 'submitted' || tab === 'accepted' || tab === 'cancelled') {
-        rows.push([
-          csvEscape(cert.orgName), cert.orgId, csvEscape(cert.typeLabel),
-          obligationLabel, dateLabel
-        ].join(','))
-      } else if (tab === 'not-submitted') {
-        var statusLabel = cert.submissionStatus === 'Late' ? 'Late' : 'Not submitted'
-        rows.push([
-          csvEscape(cert.orgName), cert.orgId, csvEscape(cert.typeLabel),
-          statusLabel, cert.obligationPercent + '%'
-        ].join(','))
-      }
+    // Columns mirror the tab's on-screen table, then the contact details needed
+    // to chase a producer. Not submitted has no Date submitted column, and an
+    // accepted case needs no chasing so carries no contacts. Compliance schemes
+    // show Regulation 43 in place of Percentage met.
+    var includeDate = tabId !== 'not-submitted'
+    var includeContacts = tabId !== 'accepted'
+
+    var columns = [
+      { label: 'Organisation name', value: function (c) { return c.orgName } },
+      { label: 'Organisation ID', value: function (c) { return c.orgId } }
+    ]
+    // Unscoped pages list both types together, so the file has to say which is
+    // which — the column the old export always carried.
+    if (!producerType) {
+      columns.push({ label: 'Type', value: function (c) { return c.typeLabel } })
+    }
+    if (isCs) {
+      columns.push({
+        label: 'Regulation 43',
+        // A cert that was never submitted has not declared reg 43 — that is
+        // absent data, not a compliance judgement.
+        value: function (c) {
+          return notSubmitted(c) ? 'No data' : (c.reg43Status === 'compliant' ? 'Compliant' : 'Not compliant')
+        }
+      })
+    }
+    columns.push({
+      label: 'Recycling obligations',
+      value: function (c) { return c.obligationStatus === 'met' ? 'Met' : 'Not met' }
+    })
+    if (!isCs) {
+      columns.push({ label: 'Percentage met', value: function (c) { return c.obligationPercent + '%' } })
+    }
+    if (includeDate) {
+      columns.push({
+        label: 'Date submitted',
+        value: function (c) {
+          if (c.submissionDate) return formatDisplayDate(c.submissionDate)
+          return notSubmitted(c) ? 'Not applicable' : 'No data'
+        }
+      })
+    }
+    if (includeContacts) {
+      columns.push(
+        { label: 'Contact name', value: function (c) { return (c.contact || {}).name || '' } },
+        { label: 'Contact email', value: function (c) { return (c.contact || {}).email || '' } },
+        { label: 'Contact phone', value: function (c) { return (c.contact || {}).phone || '' } }
+      )
+    }
+
+    // Direct producers certify; compliance schemes give a statement.
+    var docLabel = isCs ? 'statement of compliance' : 'certificate of compliance'
+    var downloadedOn = new Date()
+    var titleDate = downloadedOn.toLocaleDateString('en-GB', {
+      weekday: 'long', day: 'numeric', month: 'long'
     })
 
-    var csvString = rows.join('\n')
+    // A title row above the header, so a file opened away from the service
+    // still says which list it is and when it was taken.
+    var rows = [csvEscape(tab.label + ' ' + docLabel + ' submissions, ' + titleDate)]
+    rows.push(columns.map(function (col) { return csvEscape(col.label) }).join(','))
+    certs.forEach(function (cert) {
+      rows.push(columns.map(function (col) { return csvEscape(col.value(cert)) }).join(','))
+    })
+
+    var pad = function (n) { return String(n).padStart(2, '0') }
+    var fileDate = pad(downloadedOn.getDate()) + '-' + pad(downloadedOn.getMonth() + 1) + '-' + downloadedOn.getFullYear()
+    var filename = COMPLIANCE_YEAR + '-' + (isCs ? 'statements' : 'certificates') +
+      '-of-compliance-' + tabId + '-' + fileDate + '.csv'
+
+
     res.setHeader('Content-Type', 'text/csv')
     res.setHeader('Content-Disposition', 'attachment; filename="' + filename + '"')
-    res.send(csvString)
-  })
+    res.send(rows.join('\n'))
+  }
+
+  router.get('/certificates-of-compliance/main/export-list', buildTabExport)
+  router.post('/certificates-of-compliance/main/export-list', buildTabExport)
 }
 
 module.exports = { registerMainCocRoutes }
