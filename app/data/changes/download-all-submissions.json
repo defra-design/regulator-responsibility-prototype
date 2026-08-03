@@ -1,19 +1,19 @@
 {
   "slug": "download-all-submissions",
-  "title": "Download the whole submissions list as a spreadsheet",
+  "title": "Download each tab's list as a spreadsheet",
   "type": "new",
   "categories": ["visual", "logic"],
   "date": "2026-08-03",
-  "why": "There was no way to see or take away the whole list of submissions. The tabs split it four ways and each table stops at 50 rows a page.\n\n**The problem**\n\n- The direct producer list holds 336 submissions. They are spread across Not submitted (32), Pending (266) and Accepted (38).\n- A tab shows 50 rows at a time, so reading the full list takes 7 pages and 4 tabs.\n- Nothing on the page gave the admin user a copy of the list to work on outside the service.\n\n**What changed**\n\n- A **Download all submissions** button now sits under the All submissions heading, above the tabs.\n- It downloads a CSV of every submission in the view, across all four tabs — not just the tab on screen.\n- The file follows the producer type the user is looking at. Direct producers and compliance schemes download separately.\n- Columns are the ones the tables show between them: organisation name, organisation ID, recycling obligations, percentage met, date submitted, status and who it is assigned to. Compliance schemes also carry regulation 43.\n\n**Also**\n\n- The status column names cancelled submissions as Cancelled. On screen they sit inside the Not submitted tab, so the file separates the 18 never submitted from the 14 cancelled.\n- Where there is no submission the date reads Not applicable, matching the empty states on the page.\n- The button label is a placeholder for a content designer to confirm.",
+  "why": "There was no way to take the list of submissions off the service to work on. Each tab stops at 50 rows a page, so a long list could only be read a page at a time.\n\n**The problem**\n\n- The direct producer list holds 336 submissions, split across Not submitted (32), Pending (266) and Accepted (38).\n- Pending alone runs to 6 pages of 50.\n- Nothing on the page gave the admin user a copy of a list.\n\n**What changed**\n\n- Not submitted, Pending and Accepted each carry a download link, sitting under the count and above the action buttons.\n- Each link downloads only that tab. The Pending file holds the 266 pending submissions and nothing else.\n- A link, not a button. The buttons in a tab act on the rows the user has ticked; this leaves the page instead.\n- Assigned to me has no link. It is a slice of the other three tabs, not a status of its own.\n- Each file follows the producer type on screen. Direct producers and compliance schemes download separately.\n\n**What is in the file**\n\n- The columns the tables carry: organisation name, organisation ID, recycling obligations, percentage met, date submitted, status, and who it is assigned to. Compliance schemes also carry regulation 43.\n- Row counts match the number on the tab exactly — 32, 266 and 38.\n- The status column names cancelled submissions as Cancelled. They sit inside the Not submitted tab on screen, so the file separates the 18 never submitted from the 14 cancelled.\n- Where there is no submission the date reads Not applicable, matching the empty states on the page.\n\n**Still to confirm**\n\n- The link labels are a first pass for a content designer: \"Download not submitted list (CSV)\", \"Download pending list (CSV)\", \"Download accepted list (CSV)\".\n- An earlier version of this change put a single \"Download all submissions\" button above the tabs, covering the whole list at once. It was replaced by the per-tab links and is no longer on the page.",
   "milestones": ["coc-iteration-2"],
   "pages": [
-    { "label": "Admin user — certificates and statements of compliance", "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates#mine" }
+    { "label": "Admin user — certificates and statements of compliance", "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?tab=not-submitted" }
   ],
   "beforeAfter": [
     {
-      "label": "All submissions heading and tabs",
-      "before": "changes/download-all-submissions/before--all-submissions-heading-and-tabs.png",
-      "after": "changes/download-all-submissions/after--all-submissions-heading-and-tabs.png"
+      "label": "Not submitted tab",
+      "before": "changes/download-all-submissions/before--not-submitted-tab.png",
+      "after": "changes/download-all-submissions/after--not-submitted-tab.png"
     }
   ]
 }
