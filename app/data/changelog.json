@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-03T11:21:44.756Z",
+  "generatedAt": "2026-08-03T13:08:52.827Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -595,12 +595,33 @@
     "coc-iteration-2": [
       {
         "slug": "download-all-submissions",
-        "title": "feat(allocation): move the tab download link below the assign buttons",
-        "body": "Why the assign buttons are the actions on the rows the user has ticked, so\nthey come first. The download link leaves the page with the whole tab and\nnow sits under them. Label matched to main's existing \"Download list (CSV)\"\nrather than three per-tab variants.",
+        "title": "fix(allocation): keep the download link on an empty tab",
+        "body": "Why the link sat inside the has-rows guard, so the one tab where a regulator\nmost wants to confirm there is nothing to chase offered no download at all.\nIt now renders outside the guard, in the same place.\n\nAlso escapes the ampersand in the href and tags each row with its\norganisation ID, so the sort order can be read off the table.",
         "date": "2026-08-03",
-        "isoDate": "2026-08-03T12:21:14+01:00",
+        "isoDate": "2026-08-03T14:07:41+01:00",
         "fileCount": 4,
         "commits": [
+          {
+            "sha": "8674f694987446ecad839a90005d90bfe0507cdd",
+            "shortSha": "8674f69",
+            "subject": "fix(allocation): keep the download link on an empty tab",
+            "isoDate": "2026-08-03T14:07:41+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/8674f694987446ecad839a90005d90bfe0507cdd"
+          },
+          {
+            "sha": "1d998863d20f59774e97cd8b580568278a27467d",
+            "shortSha": "1d99886",
+            "subject": "feat(allocation): match the tab CSV to the written requirements",
+            "isoDate": "2026-08-03T14:07:41+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1d998863d20f59774e97cd8b580568278a27467d"
+          },
+          {
+            "sha": "b9471bc50620b8a1a7b847de7f6d1f81d9c73b83",
+            "shortSha": "b9471bc",
+            "subject": "fix(allocation): download each tab in the order shown on screen",
+            "isoDate": "2026-08-03T12:24:29+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b9471bc50620b8a1a7b847de7f6d1f81d9c73b83"
+          },
           {
             "sha": "0117c6c71a3b71b089918e2c2efa2250c93c6533",
             "shortSha": "0117c6c",
