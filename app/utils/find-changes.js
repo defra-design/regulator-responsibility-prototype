@@ -126,6 +126,9 @@ function toChange (entry, milestoneIds, record) {
     isoDate: entry ? entry.isoDate : '',
     hasRecord: false,
     needs: [],
+    // Where the requirement came from — a Jira ticket, a Confluence page. The
+    // record says what was built; this says who asked for it. { label, url }.
+    requirements: [],
     pages: [],
     beforeAfter: [],
     // Userflow diagrams that walk through this change end to end, filled in by
@@ -153,6 +156,7 @@ function toChange (entry, milestoneIds, record) {
     isoDate: base.isoDate || (record.date ? record.date + 'T00:00:00.000Z' : ''),
     hasRecord: true,
     needs: record.needs || [],
+    requirements: record.requirements || [],
     pages: record.pages || [],
     beforeAfter: record.beforeAfter || [],
     milestoneIds: record.milestones || milestoneIds

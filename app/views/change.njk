@@ -41,7 +41,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
 
-      {% if change.why or (change.pages and change.pages.length) %}
+      {% if change.why or (change.pages and change.pages.length) or (change.requirements and change.requirements.length) %}
         <div class="govuk-grid-row">
           <div class="govuk-grid-column-two-thirds">
             {% if change.why %}
@@ -57,6 +57,20 @@
                 {% for page in change.pages %}
                   <li>
                     <a class="govuk-link" href="{{ page.url }}">{{ page.label }}</a>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+
+            {# Where the requirement came from. The rest of the record says what
+               was built; this says who asked for it, so a BA can go back to the
+               ticket rather than reconstructing the ask from the design. #}
+            {% if change.requirements and change.requirements.length %}
+              <h2 class="govuk-heading-m govuk-!-margin-top-6">Requirements</h2>
+              <ul class="govuk-list govuk-list--spaced">
+                {% for requirement in change.requirements %}
+                  <li>
+                    <a class="govuk-link" href="{{ requirement.url }}" target="_blank" rel="noreferrer noopener">{{ requirement.label }}</a>
                   </li>
                 {% endfor %}
               </ul>
