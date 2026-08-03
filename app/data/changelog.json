@@ -1,9 +1,33 @@
 {
-  "generatedAt": "2026-08-03T13:08:52.827Z",
+  "generatedAt": "2026-08-03T15:23:07.461Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": "main-csv-download-matches-allocation",
+        "title": "fix(main): the Pending tab downloaded the cancelled list",
+        "body": "Why the tabs have always passed ?tab=pending, but the export route only knew\n'submitted' and fell through to its cancelled branch. Downloading from\nPending returned a cancelled-coc file holding no rows at all. The route now\nuses the page's own tab ids.\n\nAlso turns the download into a link rather than a secondary button, matching\nthe allocation list - it submits nothing - renders it outside the has-rows\nguard so an empty tab still offers it, and tags each row with its\norganisation ID so the current sort order can be read off the table.",
+        "date": "2026-08-03",
+        "isoDate": "2026-08-03T16:21:55+01:00",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "e5fc78f87aa27fcaf36c6bb07516591afdac1fbb",
+            "shortSha": "e5fc78f",
+            "subject": "fix(main): the Pending tab downloaded the cancelled list",
+            "isoDate": "2026-08-03T16:21:55+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e5fc78f87aa27fcaf36c6bb07516591afdac1fbb"
+          },
+          {
+            "sha": "d0736de1c9e6afea6cf6e98bc71a08a79ef10e37",
+            "shortSha": "d0736de",
+            "subject": "feat(main): match the CSV download to the allocation list",
+            "isoDate": "2026-08-03T16:21:55+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d0736de1c9e6afea6cf6e98bc71a08a79ef10e37"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "Team leader 'name' on workload and bulk allocation",
@@ -571,23 +595,6 @@
             "subject": "refactor(caseworking): consolidate all caseworking-tab explorations under /v3/caseworking",
             "isoDate": "2026-06-18T09:25:56+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9c23798f118fa6f1efec143158ad15cfd82be023"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v3): sort Organisation name by name, not the href",
-        "body": "The org-name cells had no data-sort-value, so MoJ sortable-table fell\nback to the cell innerHTML — the full anchor markup — and sorted on the\norgId in the href instead of the visible name. Add\ndata-sort-value=\"{{ orgName | lower }}\" so the column sorts A-Z.",
-        "date": "2026-06-15",
-        "isoDate": "2026-06-15T16:20:59+01:00",
-        "fileCount": 12,
-        "commits": [
-          {
-            "sha": "a382d3c06cf797a1b39fdd37718a9b37f5c5f074",
-            "shortSha": "a382d3c",
-            "subject": "fix(v3): sort Organisation name by name, not the href",
-            "isoDate": "2026-06-15T16:20:59+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a382d3c06cf797a1b39fdd37718a9b37f5c5f074"
           }
         ]
       }

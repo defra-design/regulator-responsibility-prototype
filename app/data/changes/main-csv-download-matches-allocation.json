@@ -1,0 +1,42 @@
+{
+  "slug": "main-csv-download-matches-allocation",
+  "title": "Download a list from the main certificates page the same way as allocation",
+  "type": "change",
+  "categories": ["visual", "logic", "data"],
+  "date": "2026-08-03",
+  "why": "The main certificates page had a download, but it did not match its own screen or the allocation list. Downloading from the Pending tab returned a cancelled-submissions file holding no rows at all.\n\n**The bug**\n\n- The tabs asked the export for the \"pending\" list. The export only recognised \"submitted\", so it fell through to cancelled and served that instead.\n- The file it produced was empty, and named `cancelled-coc-2026.csv`.\n- Downloads from Accepted and Not submitted were unaffected.\n\n**What changed**\n\n- The download now behaves as it does on the allocation list, **without the \"Assigned to\" column** — main does no allocation.\n- **Download list (CSV)** is a link rather than a button. It submits nothing.\n- It stays on an empty tab, where the file is the title and header rows on their own.\n- The file follows whatever order the table has been sorted into, and holds every row — all 266 pending, not the 50 on screen.\n\n**What is in the file**\n\n- A title row: \"Pending certificate of compliance submissions, Monday 3 August\". Compliance schemes read \"statement of compliance\".\n- Then the tab's on-screen columns, then contact name, email and phone.\n- Accepted carries no contact columns — an accepted case needs no chasing.\n- Not submitted carries no date submitted column, as the table has none.\n- Schemes show regulation 43 in place of percentage met, as their tables do.\n- Filename: `2026-certificates-of-compliance-pending-03-08-2026.csv`\n\n**Also**\n\n- The old file carried a Type column the table does not show, and listed both producer types however the sub-nav was set. It now follows the type on screen.\n- The variant, dashboard and archive pages share this export and list both types in one table, so they keep the Type column and the full list.",
+  "milestones": ["coc-iteration-1"],
+  "requirements": [
+    { "label": "AMCR-215 — Download the current tab's submission list as a CSV", "url": "https://eaflood.atlassian.net/browse/AMCR-215" }
+  ],
+  "pages": [
+    { "label": "Certificates and statements of compliance", "url": "/v3/certificates-of-compliance/main/certificates" }
+  ],
+  "samples": [
+    {
+      "label": "Pending",
+      "caption": "Eight columns. The five on screen, then contact name, email and phone.",
+      "alt": "The pending CSV, with columns for organisation name, organisation ID, recycling obligations, percentage met, date submitted, contact name, contact email and contact phone",
+      "image": "changes/main-csv-download-matches-allocation/csv--pending.png"
+    },
+    {
+      "label": "Not submitted",
+      "caption": "The same, without date submitted — the tab has no such column.",
+      "alt": "The not submitted CSV, with columns for organisation name, organisation ID, recycling obligations, percentage met, contact name, contact email and contact phone",
+      "image": "changes/main-csv-download-matches-allocation/csv--not-submitted.png"
+    },
+    {
+      "label": "Accepted",
+      "caption": "Five columns, no contacts — an accepted case needs no chasing.",
+      "alt": "The accepted CSV, with columns for organisation name, organisation ID, recycling obligations, percentage met and date submitted",
+      "image": "changes/main-csv-download-matches-allocation/csv--accepted.png"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Pending tab",
+      "before": "changes/main-csv-download-matches-allocation/before--pending-tab.png",
+      "after": "changes/main-csv-download-matches-allocation/after--pending-tab.png"
+    }
+  ]
+}
