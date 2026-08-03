@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-21T16:45:40.680Z",
+  "generatedAt": "2026-08-03T11:09:09.925Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -594,6 +594,23 @@
     ],
     "coc-iteration-2": [
       {
+        "slug": "download-all-submissions",
+        "title": "feat(allocation): download the whole submissions list as a CSV",
+        "body": "Why the tabs split the admin user's caseload four ways and paginate at 50\nrows, so there was no view of the whole producer-type list — and no way to\ntake one off the service to work on. The export carries every submission in\nthe current producer-type view with its status and who holds it.",
+        "date": "2026-08-03",
+        "isoDate": "2026-08-03T12:08:33+01:00",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "c04c95574c0092bd4bff56bad6c8d435c4c6ef7e",
+            "shortSha": "c04c955",
+            "subject": "feat(allocation): download the whole submissions list as a CSV",
+            "isoDate": "2026-08-03T12:08:33+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c04c95574c0092bd4bff56bad6c8d435c4c6ef7e"
+          }
+        ]
+      },
+      {
         "slug": "cancelled-case-returns-to-pot",
         "title": "feat(allocation): return a cancelled case's re-submission to the pot",
         "body": "A cancellation leaves the producer owing a re-submission — fresh,\nunstarted work. It was staying with the caseworker who cancelled the old\nsubmission; it now returns to the pot as unassigned work for the team\nlead to re-allocate. The cancelled submission itself still stays with the\ncaseworker who cancelled it, derived from its own record (reviewedBy)\nrather than the live allocation, so it keeps showing on their Cancelled /\nCompleted table. A basic user's search no longer surfaces the unassigned\nre-submission. Applies across all four allocation journeys and the seeded\nstarting state.",
@@ -1174,23 +1191,6 @@
             "subject": "Preassigned index: add producer search, remove org-details and approved-person items",
             "isoDate": "2026-07-13T13:51:14+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d6b5d14d1dba9dc8151523eb90f65b86f506f017"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Use govuk-hint instead of custom app-empty-state for secondary text colour",
-        "body": "",
-        "date": "2026-07-10",
-        "isoDate": "2026-07-10T14:09:32+01:00",
-        "fileCount": 17,
-        "commits": [
-          {
-            "sha": "d974acd57ecd519c88562756ec839574dfd9411a",
-            "shortSha": "d974acd",
-            "subject": "Use govuk-hint instead of custom app-empty-state for secondary text colour",
-            "isoDate": "2026-07-10T14:09:32+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d974acd57ecd519c88562756ec839574dfd9411a"
           }
         ]
       }
