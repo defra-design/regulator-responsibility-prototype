@@ -101,6 +101,7 @@
             <ul class="govuk-list govuk-list--bullet govuk-body-s">
               <li><a class="govuk-link" href="#headline">In short</a></li>
               <li><a class="govuk-link" href="#structure">How the two checklists are structured</a></li>
+              <li><a class="govuk-link" href="#h1-h2">H1 and H2 are near-duplicates</a></li>
               <li><a class="govuk-link" href="#themes">Eleven themes across both checklists</a></li>
               <li><a class="govuk-link" href="#same">Checks that are the same</a></li>
               <li><a class="govuk-link" href="#similar">Checks that are similar but differ</a></li>
@@ -151,6 +152,7 @@
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row"><td class="govuk-table__cell">Checklists</td><td class="govuk-table__cell num">1</td><td class="govuk-table__cell num">3</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">Numbered questions</td><td class="govuk-table__cell num">13</td><td class="govuk-table__cell num">88</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">— <em>distinct</em> questions, once H1/H2 duplication is removed</td><td class="govuk-table__cell num">13</td><td class="govuk-table__cell num">60</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">Questions with a counterpart in the other set</td><td class="govuk-table__cell num">11</td><td class="govuk-table__cell num">19</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">— of those, asking exactly the same thing</td><td class="govuk-table__cell num">2</td><td class="govuk-table__cell num">2</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">Questions with no counterpart</td><td class="govuk-table__cell num">2</td><td class="govuk-table__cell num">69</td></tr>
@@ -165,7 +167,7 @@
               <li><strong>Only two checks are genuinely the same</strong> — company name against Companies House, and a UK audit address. Everything else that looks shared is shared in subject only.</li>
               <li><strong>Nine checks cover the same subject with a different rule.</strong> Thresholds are inverted (small is a band, large is a floor), the disposal-cost flag is inverted (small must never be ticked, large must be ticked when household data is reported), the registered-office check is postcode-only for small and full-address for large, the payment check adds a full fee recalculation for large, and the two checklists compare a different pair of tonnage figures.</li>
               <li><strong>The small checklist has the only numeric variance threshold in either set</strong> — "more than 20% difference … query with the producer". The large checklists say "significantly different" with no number.</li>
-              <li><strong>The small checklist reads the packaging data file, but only at the total.</strong> It confirms a file was submitted, then totals the packaging reported in it and compares that against the tonnage declared at registration under a defined rule — query if more than 20% apart, or if exactly the same. What it does not do is look at the breakdown inside the file: the 40 large-only checks on materials, classification, recyclability, self-managed waste, units and rounding have no small equivalent.</li>
+              <li><strong>The small checklist reads the packaging data file, but only at the total.</strong> It confirms a file was submitted, then totals the packaging reported in it and compares that against the tonnage declared at registration under a defined rule — query if more than 20% apart, or if exactly the same. What it does not do is look at the breakdown inside the file: the 20 distinct large-only checks on materials, classification, recyclability, self-managed waste, units and rounding — each asked twice a year, so 40 questions — have no small equivalent.</li>
               <li><strong>Several identity checks exist only for large producers</strong> — org ID correctness, Companies House number, SIC code, organisation type, service-of-notice address, and English/devolved-nation routing. None of these is inherently size-dependent.</li>
             </ol>
           </section>
@@ -199,6 +201,59 @@
 
           <hr class="govuk-section-break govuk-section-break--l">
 
+          <section id="h1-h2">
+            <h2 class="govuk-heading-l">H1 and H2 are near-duplicates</h2>
+            <p class="govuk-body">Two of the three large checklists are the same checklist run twice — H1 alongside that year's registration, H2 six months later. Comparing the two spreadsheets question by question confirms it, and matters for every large-side count on this page: <strong>88 is a count of questions a caseworker answers in a year, not a count of distinct checks.</strong></p>
+
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">H1 (30 questions) against H2 (29 questions)</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Relationship</th>
+                <th scope="col" class="govuk-table__header num">Questions</th>
+                <th scope="col" class="govuk-table__header">What it means</th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="match match--same">Word-for-word identical</span></td><td class="govuk-table__cell num">20</td><td class="govuk-table__cell">The question text is character-for-character the same in both. All three self-managed waste questions, four of the five general data checks, both duplicate-value checks, and most of the packaging data section.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="match match--similar">Same question, reworded</span></td><td class="govuk-table__cell num">8</td><td class="govuk-table__cell">The same check with a clause added or a reference renamed — listed below.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="match match--large">H1 only</span></td><td class="govuk-table__cell num">2</td><td class="govuk-table__cell">The payment and fee question, and "Have you accepted/rejected the registration file on RPD?" — both because that year's registration is decided in H1.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="match match--small">H2 only</span></td><td class="govuk-table__cell num">1</td><td class="govuk-table__cell">The online marketplace methodology check.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>Overlap</strong></td><td class="govuk-table__cell num"><strong>28</strong></td><td class="govuk-table__cell"><strong>28 of H1's 30 questions (93%) have an H2 counterpart. 20 of the 30 (67%) are identical word-for-word.</strong></td></tr>
+              </tbody>
+            </table>
+
+            <h3 class="govuk-heading-m">The eight that were reworded</h3>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Every textual difference between the two, from the source spreadsheets</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Question</th>
+                <th scope="col" class="govuk-table__header">What H2 changes</th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Recyclability (RAM) assessment reported</td><td class="govuk-table__cell">The biggest change of the eight. H1 ends "Or are they choosing to follow the RPS? They need to either do a RAM rating for all HH packaging or none at all they cant part apply the RPS". H2 replaces that with an accept-anyway rule: "If no send standard wording about this needing to be reported ASAP but if this is the only thing missing or wrong you can accept the data, any missing RAG ratings will be assumed to be red".</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Period comparison</td><td class="govuk-table__cell">Adds only: "If this is a resubmission of data compare what was previously submitted against the changes, have the changes been explianed and justified? Particularly important if amending HH to NHH". H1's wording is otherwise unchanged.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Unlikely RAM ratings</td><td class="govuk-table__cell">Drops H1's "there are currently no validations in place for this" and adds "Please check last halves checklist to see if this has already been questioned and a justifiable answer provided."</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Highest weight vs main activity</td><td class="govuk-table__cell">Renames the source document only — "noted in the general information" becomes "noted in the registration file".</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Final admin steps</td><td class="govuk-table__cell">"send a registration letter to the producer" becomes "send a cover email to the producer". Steps 1–4 are identical.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Reusable packaging (RU code)</td><td class="govuk-table__cell">Adds only "and they should have recieved a warning in H1 about this too". The reuse-system test is unchanged.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Prior-checklist review</td><td class="govuk-table__cell">"Check last years checklist" becomes "Check last half's checklist". Nothing else changes.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Tonnages against declared activities</td><td class="govuk-table__cell">Renames the source document only — "specified in the org details CSV" becomes "specified in the registration details CSV".</td></tr>
+              </tbody>
+            </table>
+            <p class="govuk-body">Five of the eight are a renamed reference or a single added clause. Only the RAM assessment question changes what a caseworker should actually do — H2 lets the data be accepted with the rating missing, H1 does not.</p>
+            <p class="govuk-body-s">One further difference is not in the question text at all: H2's "more than one packaging function" question carries a link to the uktradeinfo.com trader search in the spreadsheet's links column, where H1 has none. The question wording is identical.</p>
+
+            <h3 class="govuk-heading-m">What this does to the counts</h3>
+            <p class="govuk-body">Removing the 28 duplicated questions leaves <strong>60 distinct large questions</strong> rather than 88 — 29 on the registration checklist and 31 across the two POM checklists. The duplication is concentrated in exactly the themes where the large set looks biggest:</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Theme 9 (packaging data quality) is 40 questions but 20 distinct checks</strong>, each run twice a year. Every one of the 20 is paired.</li>
+              <li>Theme 8 is 8 questions, 4 distinct. Theme 11 is 7 questions, 4 distinct. Theme 10 is 5 questions, 4 distinct.</li>
+              <li>Themes 1 to 7 are unaffected — they sit on the registration checklist, which runs once.</li>
+            </ul>
+            <p class="govuk-body">Both figures are kept side by side throughout this page: <strong>88</strong> is the annual casework volume, <strong>60</strong> is the number of rules a service would need to implement.</p>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l">
+
           <section id="themes">
             <h2 class="govuk-heading-l">Eleven themes across both checklists</h2>
             <p class="govuk-body">Every item on both checklists falls into one of eleven themes. The themes are grouped into four bands that follow the order a caseworker works through a case: who the organisation is, what it says it does and what it paid, what it reported, and how the case is closed.</p>
@@ -210,29 +265,30 @@
                 <th scope="col" class="govuk-table__header">What it covers</th>
                 <th scope="col" class="govuk-table__header num">Small (13)</th>
                 <th scope="col" class="govuk-table__header num">Large (88)</th>
+                <th scope="col" class="govuk-table__header num">Large distinct (60)</th>
                 <th scope="col" class="govuk-table__header">Coverage</th>
               </tr></thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell" colspan="5"><strong>Band 1 — Who the organisation is</strong></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>1. Identity and legal entity</strong></td><td class="govuk-table__cell">Company name, registered office, company number, organisation type, SIC code, org ID — all matched against Companies House or the enrolment record</td><td class="govuk-table__cell num">2</td><td class="govuk-table__cell num">6</td><td class="govuk-table__cell">Both, small much narrower</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>2. People and authority</strong></td><td class="govuk-table__cell">Approved and delegated person recorded correctly, and still a live director or company secretary</td><td class="govuk-table__cell num">1</td><td class="govuk-table__cell num">2</td><td class="govuk-table__cell">Both</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>3. Addresses and jurisdiction</strong></td><td class="govuk-table__cell">Audit address in the UK, service-of-notice address in the UK, and which nation's regulator the case belongs to</td><td class="govuk-table__cell num">1</td><td class="govuk-table__cell num">3</td><td class="govuk-table__cell">Both, small much narrower</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>4. Size and obligation threshold</strong></td><td class="govuk-table__cell">Turnover and tonnage against the thresholds that decide whether and how the producer is obligated</td><td class="govuk-table__cell num">1</td><td class="govuk-table__cell num">4</td><td class="govuk-table__cell">Both, rules inverted</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>5. Group and subsidiary structure</strong></td><td class="govuk-table__cell">Holding-company and subsidiary codes, sub-ID generation, group registration type, joiners and leavers, size consistency across the group</td><td class="govuk-table__cell num">1</td><td class="govuk-table__cell num">5</td><td class="govuk-table__cell">Both, but no check is shared</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell" colspan="6"><strong>Band 1 — Who the organisation is</strong></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>1. Identity and legal entity</strong></td><td class="govuk-table__cell">Company name, registered office, company number, organisation type, SIC code, org ID — all matched against Companies House or the enrolment record</td><td class="govuk-table__cell num">2</td><td class="govuk-table__cell num">6</td><td class="govuk-table__cell num">6</td><td class="govuk-table__cell">Both, small much narrower</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>2. People and authority</strong></td><td class="govuk-table__cell">Approved and delegated person recorded correctly, and still a live director or company secretary</td><td class="govuk-table__cell num">1</td><td class="govuk-table__cell num">2</td><td class="govuk-table__cell num">2</td><td class="govuk-table__cell">Both</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>3. Addresses and jurisdiction</strong></td><td class="govuk-table__cell">Audit address in the UK, service-of-notice address in the UK, and which nation's regulator the case belongs to</td><td class="govuk-table__cell num">1</td><td class="govuk-table__cell num">3</td><td class="govuk-table__cell num">3</td><td class="govuk-table__cell">Both, small much narrower</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>4. Size and obligation threshold</strong></td><td class="govuk-table__cell">Turnover and tonnage against the thresholds that decide whether and how the producer is obligated</td><td class="govuk-table__cell num">1</td><td class="govuk-table__cell num">4</td><td class="govuk-table__cell num">4</td><td class="govuk-table__cell">Both, rules inverted</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>5. Group and subsidiary structure</strong></td><td class="govuk-table__cell">Holding-company and subsidiary codes, sub-ID generation, group registration type, joiners and leavers, size consistency across the group</td><td class="govuk-table__cell num">1</td><td class="govuk-table__cell num">5</td><td class="govuk-table__cell num">5</td><td class="govuk-table__cell">Both, but no check is shared</td></tr>
 
-                <tr class="govuk-table__row"><td class="govuk-table__cell" colspan="5"><strong>Band 2 — What it says it does, and what it paid</strong></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>6. Declared activities and supporting files</strong></td><td class="govuk-table__cell">Packaging activity flags, brand and partnership files, online marketplace status and methodology, plausibility against the company's website</td><td class="govuk-table__cell num">2</td><td class="govuk-table__cell num">6</td><td class="govuk-table__cell">Both</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>7. Fees and liability flags</strong></td><td class="govuk-table__cell">The disposal-cost liability flag, fee calculation, and payment received before a registration is granted</td><td class="govuk-table__cell num">2</td><td class="govuk-table__cell num">2</td><td class="govuk-table__cell">Both, one rule inverted</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell" colspan="6"><strong>Band 2 — What it says it does, and what it paid</strong></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>6. Declared activities and supporting files</strong></td><td class="govuk-table__cell">Packaging activity flags, brand and partnership files, online marketplace status and methodology, plausibility against the company's website</td><td class="govuk-table__cell num">2</td><td class="govuk-table__cell num">6</td><td class="govuk-table__cell num">6</td><td class="govuk-table__cell">Both</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>7. Fees and liability flags</strong></td><td class="govuk-table__cell">The disposal-cost liability flag, fee calculation, and payment received before a registration is granted</td><td class="govuk-table__cell num">2</td><td class="govuk-table__cell num">2</td><td class="govuk-table__cell num">2</td><td class="govuk-table__cell">Both, one rule inverted</td></tr>
 
-                <tr class="govuk-table__row"><td class="govuk-table__cell" colspan="5"><strong>Band 3 — What it reported</strong></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>8. Cross-file and cross-period consistency</strong></td><td class="govuk-table__cell">Comparing one file against another or against a previous period — registration vs packaging data, H1 vs H2, this year vs last year, resubmission vs the version it replaced, and whether an expected file arrived at all</td><td class="govuk-table__cell num">2</td><td class="govuk-table__cell num">8</td><td class="govuk-table__cell">Both, different pairs compared</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>9. Packaging data quality and classification</strong></td><td class="govuk-table__cell">The breakdown <em>within</em> a packaging data file — household vs non-household, reusable, secondary and tertiary, shipment packaging, recyclability (RAM) ratings, "other" material subtypes, self-managed waste, drinks-container units, rounding and decimal errors</td><td class="govuk-table__cell num">0</td><td class="govuk-table__cell num">40</td><td class="govuk-table__cell"><span class="match match--large">Large only</span> — but small reads the file's <em>total</em> under theme 8</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell" colspan="6"><strong>Band 3 — What it reported</strong></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>8. Cross-file and cross-period consistency</strong></td><td class="govuk-table__cell">Comparing one file against another or against a previous period — registration vs packaging data, H1 vs H2, this year vs last year, resubmission vs the version it replaced, and whether an expected file arrived at all</td><td class="govuk-table__cell num">2</td><td class="govuk-table__cell num">8</td><td class="govuk-table__cell num">4</td><td class="govuk-table__cell">Both, different pairs compared</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>9. Packaging data quality and classification</strong></td><td class="govuk-table__cell">The breakdown <em>within</em> a packaging data file — household vs non-household, reusable, secondary and tertiary, shipment packaging, recyclability (RAM) ratings, "other" material subtypes, self-managed waste, drinks-container units, rounding and decimal errors</td><td class="govuk-table__cell num">0</td><td class="govuk-table__cell num">40</td><td class="govuk-table__cell num">20</td><td class="govuk-table__cell"><span class="match match--large">Large only</span> — but small reads the file's <em>total</em> under theme 8</td></tr>
 
-                <tr class="govuk-table__row"><td class="govuk-table__cell" colspan="5"><strong>Band 4 — How the case is handled</strong></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>10. Case history and prior issues</strong></td><td class="govuk-table__cell">Whether this producer has been seen before, whether previous issues were resolved, and whether an audit is in progress or due</td><td class="govuk-table__cell num">1</td><td class="govuk-table__cell num">5</td><td class="govuk-table__cell">Both</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>11. Casework admin and decisions</strong></td><td class="govuk-table__cell">Accept or reject on RPD, the resubmission decision, correspondence, filing, and updating the tracker</td><td class="govuk-table__cell num">0</td><td class="govuk-table__cell num">7</td><td class="govuk-table__cell">Both, small far lighter</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell" colspan="6"><strong>Band 4 — How the case is handled</strong></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>10. Case history and prior issues</strong></td><td class="govuk-table__cell">Whether this producer has been seen before, whether previous issues were resolved, and whether an audit is in progress or due</td><td class="govuk-table__cell num">1</td><td class="govuk-table__cell num">5</td><td class="govuk-table__cell num">4</td><td class="govuk-table__cell">Both</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>11. Casework admin and decisions</strong></td><td class="govuk-table__cell">Accept or reject on RPD, the resubmission decision, correspondence, filing, and updating the tracker</td><td class="govuk-table__cell num">0</td><td class="govuk-table__cell num">7</td><td class="govuk-table__cell num">4</td><td class="govuk-table__cell">Both, small far lighter</td></tr>
 
-                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>Total</strong></td><td class="govuk-table__cell"></td><td class="govuk-table__cell num"><strong>13</strong></td><td class="govuk-table__cell num"><strong>88</strong></td><td class="govuk-table__cell"></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>Total</strong></td><td class="govuk-table__cell"></td><td class="govuk-table__cell num"><strong>13</strong></td><td class="govuk-table__cell num"><strong>88</strong></td><td class="govuk-table__cell num"><strong>60</strong></td><td class="govuk-table__cell"></td></tr>
               </tbody>
             </table>
 
@@ -396,7 +452,7 @@
             <p class="govuk-body">The small checklist also carries three <strong>written tolerance rules</strong> that have no equivalent anywhere in the large set: extra spaces and capitalisation are acceptable on a company name, a missing space is acceptable in a postcode, and an abbreviated first name is acceptable for an approved person. On the large checklists the same judgements are made without written guidance.</p>
 
             <h3 class="govuk-heading-m">On the large checklists only</h3>
-            <p class="govuk-body">69 of the 88 large questions have no small counterpart. 40 of them look inside the packaging data file, which the small checklist does not do — it stops at the file's total. The other 29 are listed below.</p>
+            <p class="govuk-body">69 of the 88 large questions have no small counterpart. 40 of them look inside the packaging data file, which the small checklist does not do — it stops at the file's total; those 40 are 20 distinct checks asked twice. The other 29 are listed below.</p>
 
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-table__caption--m">Large-only checks outside packaging data quality</caption>
@@ -489,8 +545,8 @@
               </tbody>
             </table>
 
-            <h3 class="govuk-heading-m">And the 40 packaging data quality checks</h3>
-            <p class="govuk-body">Theme 9 exists only for large producers. Its 40 checks — 20 in the H1 checklist and the same 20 in H2 — cover:</p>
+            <h3 class="govuk-heading-m">And the packaging data quality checks</h3>
+            <p class="govuk-body">Theme 9 exists only for large producers. It is 40 questions but <strong>20 distinct checks</strong>, every one of them run twice — once in H1 and again, in identical or near-identical wording, in H2 (see <a class="govuk-link" href="#h1-h2">H1 and H2 are near-duplicates</a>). The 20 cover:</p>
             <ul class="govuk-list govuk-list--bullet">
               <li><strong>Classification</strong> — household vs non-household, primary vs secondary vs tertiary, shipment packaging, and whether reusable packaging meets the system-of-reuse test in Schedule 4, paragraph 9</li>
               <li><strong>Recyclability (RAM)</strong> — whether a rating was reported for all applicable packaging, and a manual list of unlikely rating combinations (flexible plastic, wood or "other" reported green or amber), which the source flags as having <span class="status status--gap">no validation in place</span></li>
@@ -582,10 +638,13 @@
             <h3 class="govuk-heading-m">3. Identity matching is the single biggest shared prize</h3>
             <p class="govuk-body">Theme 1 and theme 2 together account for 3 of the 13 small questions and 8 of the 88 large questions, and every one of them is a <span class="status status--binary">C</span> — a lookup the system can answer. The prototype already has the integration for most of it (<code>app/lib/companies-house.js</code> and <code>app/lib/person-validator.js</code>), so this is the part of both checklists closest to being demonstrable.</p>
 
-            <h3 class="govuk-heading-m">4. The small process is already closer to the target model</h3>
+            <h3 class="govuk-heading-m">4. The large workload is smaller than 88 suggests</h3>
+            <p class="govuk-body">H1 and H2 are the same checklist run twice: 28 of H1's 30 questions reappear in H2, 20 of them word-for-word. A service would implement <strong>60 rules, not 88</strong> — and for packaging data quality, <strong>20 checks rather than 40</strong>, run against whichever half-year submission has arrived. The one place the two genuinely diverge is the recyclability question, where H2 permits accepting data with the rating missing and H1 does not; that is a parameter on one rule, not a second rule.</p>
+
+            <h3 class="govuk-heading-m">5. The small process is already closer to the target model</h3>
             <p class="govuk-body">The SP checker pre-computes most of the small checks into "potential issue found" flag columns, so the caseworker reads a result rather than assembling one. That is close to what a service would do — with the difference that it lives in a spreadsheet, is recomputed manually, and its rules are not visible or version-controlled. The large process has no equivalent. If a first slice needs a population where the target interaction is already understood, small direct registrants is the obvious candidate.</p>
 
-            <h3 class="govuk-heading-m">5. Two decisions to put to the EA before designing</h3>
+            <h3 class="govuk-heading-m">6. Two decisions to put to the EA before designing</h3>
             <ul class="govuk-list govuk-list--bullet">
               <li>A small producer's packaging data is examined once, at the total. Is stopping there a proportionality decision, or a consequence of the checklist having grown up separately? The answer changes whether theme 9 needs a small-producer variant, and how much of one.</li>
               <li>Should the small checklist's 20% variance band become the default for every period and file comparison, including the large ones? It is the only quantified variance rule in either set.</li>
