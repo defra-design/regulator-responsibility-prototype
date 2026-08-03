@@ -124,7 +124,9 @@
           {% if selectable == 'mine' and _isMine %}{% set _rowSelectable = true %}{% endif %}
           {% if selectable == 'all' %}{% set _rowSelectable = true %}{% endif %}
         {% endif %}
-        <tr class="govuk-table__row">
+        {# data-org-id lets app-table-download read the current sort order
+           straight off the DOM, rather than scraping cell text. #}
+        <tr class="govuk-table__row" data-org-id="{{ cert.orgId }}">
           {% if _showSelectCol %}
             <td class="govuk-table__cell">
               {% if _rowSelectable %}
@@ -268,14 +270,22 @@
           }) }}
         {% endif %}
       {% endif %}
-      {# Sits under the assign buttons: those act on the rows the user has
-         ticked, this leaves the page with the whole tab — so it is a link,
-         and it comes after the actions rather than ahead of them. #}
-      {% if _downloadable %}
-        <p class="govuk-body govuk-!-margin-bottom-4">
-          <a class="govuk-link" href="{{ tabDownloadBase }}?tab={{ id }}&producer-type={{ producerType }}">Download list (CSV)</a>
-        </p>
-      {% endif %}
+    {% endif %}
+
+    {# Sits under the assign buttons: those act on the rows the user has ticked,
+       this leaves the page with the whole tab — so it is a link, and it comes
+       after the actions rather than ahead of them. Rendered outside the
+       has-rows guard so an empty tab still offers the download; that file is
+       the title and header rows on their own.
+       app-table-download upgrades the click to carry the table's current sort
+       order; without JS the link is a plain GET of the tab's default order. #}
+    {% if _downloadable %}
+      <p class="govuk-body govuk-!-margin-bottom-4">
+        <a class="govuk-link" data-module="app-table-download" href="{{ tabDownloadBase }}?tab={{ id }}&amp;producer-type={{ producerType }}">Download list (CSV)</a>
+      </p>
+    {% endif %}
+
+    {% if tab.data and tab.data.length > 0 %}
       {{ renderRowsTable(tab.data, id, captionText, includeDateColumn, includeStatusColumn,
            sortColumn, multiSelect, showSelectAll, selectable, detailBasePath, currentUserId, producerType, sortDir) }}
     {% else %}
