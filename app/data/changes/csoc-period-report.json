@@ -1,0 +1,41 @@
+{
+  "slug": "csoc-period-report",
+  "title": "Report on accepted and cancelled submissions for the period",
+  "type": "new",
+  "categories": ["logic", "visual"],
+  "date": "2026-08-04",
+  "why": "Regulators could see one certificate at a time, or a paginated worklist. Nothing showed what the review process actually did over a period.\n\n**What changed**\n\n- A new report page, linked from the regulator index directly under the certificates link.\n- Three figures for the year: 364 received, 44 accepted, 50 cancelled. They reconcile — 50 cancelled plus 43 accepted plus 271 pending is the 364 received.\n- Two tables beneath: who accepted or cancelled what, and when. Cancelled also carries the reason. Both sort, and both download as CSV.\n- There is no chart. Received, accepted and cancelled are not slices of one whole, so a ring or a stacked bar would imply a split that does not exist.\n\n**A row is a decision, not a producer**\n\n- A producer cancelled in November and accepted in January appears in both tables. That is what was asked for.\n- Count says which decision it is: \"1 of 2\" on the cancellation, \"2 of 2\" on the acceptance. A single decision reads \"1 of 1\".\n- 18 organisations now follow that path. Before this work, not one did.\n- Received counts submissions sent, not producers, so a producer who resubmitted counts twice. That is what makes the figures add up.\n\n**Data corrected so the period reads correctly**\n\n- Every one of the 53 review dates fell before the submission it reviewed. One producer was submitted on 20 December and reviewed on 12 November. All corrected.\n- Cancellation reasons were written three different ways. They are now one set of four.\n- Four compliance schemes are now accepted and three cancelled. Before, no scheme had ever been cancelled, so the User type column was 84 rows saying the same thing. Pending drops from 278 to 271 as a result, which the certificate lists show too.\n\n**Placeholders**\n\n- Every new piece of copy is bracketed for a content designer: the page heading, the as-at line, both section headings, both table captions, the qualifier on each percentage, and the link text on the regulator index.",
+  "milestones": ["coc-iteration-1"],
+  "needs": ["CC3"],
+  "pages": [
+    { "label": "Certificates and statements of compliance report", "url": "/v3/certificates-of-compliance/main/report" },
+    { "label": "Regulator index", "url": "/v3/certificates-of-compliance/main/regulator-index" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Regulator index links",
+      "before": "changes/csoc-period-report/before--regulator-index-links.png",
+      "after": "changes/csoc-period-report/after--regulator-index-links.png"
+    }
+  ],
+  "samples": [
+    {
+      "label": "Report summary",
+      "image": "changes/csoc-period-report/after--report-summary.png",
+      "caption": "The three figures the report opens with, and the outstanding work behind them. New page, so there is no before.",
+      "alt": "Three bordered cards showing Received 364, Accepted 44 with 12 percent of received, and Cancelled 50 with 14 percent of received. Below them a panel showing Pending 271 and Not submitted 36."
+    },
+    {
+      "label": "Accepted CSV",
+      "image": "changes/csoc-period-report/csv--accepted-csv.png",
+      "caption": "Columns: Organisation name, Organisation ID, Accepted by, Accepted date, Count, User type.",
+      "alt": "A spreadsheet titled Accepted certificates and statements of compliance 2026, with columns Organisation name, Organisation ID, Accepted by, Accepted date, Count and User type."
+    },
+    {
+      "label": "Cancelled CSV",
+      "image": "changes/csoc-period-report/csv--cancelled-csv.png",
+      "caption": "Adds Cancelled reason to the same shape.",
+      "alt": "A spreadsheet titled Cancelled certificates and statements of compliance 2026, with columns Organisation name, Organisation ID, Cancelled by, Cancelled date, Cancelled reason, Count and User type."
+    }
+  ]
+}
