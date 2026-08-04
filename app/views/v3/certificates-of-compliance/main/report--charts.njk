@@ -1,0 +1,32 @@
+{# Variant: charts
+   Rationale: Doughnut cards for the summary, reusing the caseworking dashboard
+   treatment, so the report reads as the same service as the progress dashboard.
+   Trade-offs: More vertical space than the large-format numbers, and each ring
+   is independent rather than a slice of one pie, which takes a moment to read. #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  [Report heading] – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/certificates-of-compliance/main/regulator-index"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      {# Every journey difference is a variable, never a branch on folder name.
+         Set before the include: {% set %} inside an include does not propagate
+         back to the parent scope. #}
+      {% set journeyBase = "/" + version + "/certificates-of-compliance/main" %}
+      {# Same file either way — the summary design differs, the data does not. #}
+      {% set exportBase = journeyBase + "/export-report" %}
+      {% set summaryVariant = 'charts' %}
+      {% include version ~ "/certificates-of-compliance/main/includes/report-body.njk" %}
+    </div>
+  </div>
+{% endblock %}

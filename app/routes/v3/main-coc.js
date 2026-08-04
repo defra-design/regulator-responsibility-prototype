@@ -2003,7 +2003,9 @@ function registerMainCocRoutes (router) {
     }
   }
 
+  // Two summary designs over the same data and the same tables.
   router.get('/certificates-of-compliance/main/report', renderReport('report'))
+  router.get('/certificates-of-compliance/main/report--charts', renderReport('report--charts'))
 
   // ------------------------------------------
   // GET|POST /main/export-report — Report tables as CSV

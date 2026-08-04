@@ -1,0 +1,88 @@
+{#
+  Report summary — doughnut cards (design option 2).
+
+  Reuses the card treatment from the caseworking dashboard
+  (v3/caseworking/dashboard/includes/progress-dashboard-cards.njk) so the report
+  reads as the same service. Each ring is independent: it shows one state
+  against report.totals.totalSubmissions, the submissions the period expected.
+  They are not slices of one pie and do not need to sum to 100%.
+
+  The ring is decorative — role="img" carries the figure for a screen reader,
+  and the visually hidden table below repeats all four as data.
+
+  Requires in the parent scope: report
+#}
+
+{% macro doughnutCard(label, count, total, percent, headerModifier, inverted) %}
+  <div class="v3-progress-card">
+    <h3 class="v3-progress-card__header v3-progress-card__header--{{ headerModifier }}">{{ label }}</h3>
+    <div class="v3-card-doughnut" role="img" aria-label="{{ label }}: {{ count }} of {{ total }} ({{ percent }}%)">
+      <div class="v3-card-doughnut__ring v3-card-doughnut__ring--{{ headerModifier }}{{ ' v3-card-doughnut__ring--inverted' if inverted }}" aria-hidden="true" style="--fill: {{ percent }}%;"></div>
+      <div class="v3-card-doughnut__cutout" aria-hidden="true"></div>
+      <div class="v3-card-doughnut__centre" aria-hidden="true">
+        <span class="v3-card-doughnut__value">{{ percent }}%</span>
+        <span class="v3-card-doughnut__count">{{ count | numComma }} of {{ total | numComma }}</span>
+      </div>
+    </div>
+  </div>
+{% endmacro %}
+
+{% set totalSubmissions = report.totals.totalSubmissions %}
+
+<div class="v3-progress-dashboard govuk-!-margin-bottom-6">
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-one-half">
+      {{ doughnutCard("Received", report.totals.received, totalSubmissions, report.totals.receivedPercent, "grey") }}
+    </div>
+    <div class="govuk-grid-column-one-half">
+      {{ doughnutCard("Accepted", report.totals.accepted, totalSubmissions, report.totals.acceptedPercent, "green") }}
+    </div>
+  </div>
+
+  <div class="govuk-grid-row govuk-!-margin-top-4">
+    <div class="govuk-grid-column-one-half">
+      {# Inverted: the accent fills the remainder, so a small figure still reads
+         as the problem area rather than as progress. #}
+      {{ doughnutCard("Cancelled", report.totals.cancelled, totalSubmissions, report.totals.cancelledPercent, "red", true) }}
+    </div>
+    <div class="govuk-grid-column-one-half">
+      {{ doughnutCard("Not submitted", report.totals.notSubmitted, totalSubmissions, report.totals.notSubmittedPercent, "blue", true) }}
+    </div>
+  </div>
+
+  {# The charts as data, for anyone not reading the rings. #}
+  <table class="govuk-table govuk-visually-hidden">
+    <caption class="govuk-table__caption">[Summary table caption]</caption>
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        <th class="govuk-table__header" scope="col">Status</th>
+        <th class="govuk-table__header" scope="col">Count</th>
+        <th class="govuk-table__header" scope="col">Percentage</th>
+      </tr>
+    </thead>
+    <tbody class="govuk-table__body">
+      <tr class="govuk-table__row">
+        <td class="govuk-table__cell">Received</td>
+        <td class="govuk-table__cell">{{ report.totals.received }}</td>
+        <td class="govuk-table__cell">{{ report.totals.receivedPercent }}%</td>
+      </tr>
+      <tr class="govuk-table__row">
+        <td class="govuk-table__cell">Accepted</td>
+        <td class="govuk-table__cell">{{ report.totals.accepted }}</td>
+        <td class="govuk-table__cell">{{ report.totals.acceptedPercent }}%</td>
+      </tr>
+      <tr class="govuk-table__row">
+        <td class="govuk-table__cell">Cancelled</td>
+        <td class="govuk-table__cell">{{ report.totals.cancelled }}</td>
+        <td class="govuk-table__cell">{{ report.totals.cancelledPercent }}%</td>
+      </tr>
+      <tr class="govuk-table__row">
+        <td class="govuk-table__cell">Not submitted</td>
+        <td class="govuk-table__cell">{{ report.totals.notSubmitted }}</td>
+        <td class="govuk-table__cell">{{ report.totals.notSubmittedPercent }}%</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
