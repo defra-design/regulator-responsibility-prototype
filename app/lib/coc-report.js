@@ -41,6 +41,151 @@ function normaliseReason (reason) {
   return REASON_ALIASES[reason] || reason
 }
 
+// ============================================
+// CLOSED SUBMISSION WINDOW
+// ============================================
+
+// The report is a year-end artefact: it shows what the period came to, not
+// what is still in the tray. The working data is mid-year, with 271
+// certificates still pending, so a report built straight off it is mostly a
+// picture of unfinished work.
+//
+// This resolves the period into its final shape. It is applied by the report
+// routes only — the certificate list pages keep their pending worklist, which
+// is what the rest of the prototype is for.
+const CLOSED_WINDOW = {
+  neverSubmitted: 12,
+  cancelledTerminal: 5,
+  cancelledThenAccepted: 5,
+  reviewers: ['Rachel Thompson', 'James Walker', 'Mark Anderson', 'Emily Chen', 'David Wilson', 'Ben Taylor'],
+  reasons: [
+    'Not signed by correct person',
+    'Recycling obligations changed',
+    'Producer can meet recycling obligations',
+    'Producer requested to cancel'
+  ]
+}
+
+function hashOf (seed) {
+  let h = 0
+  for (let i = 0; i < seed.length; i++) { h = ((h << 5) - h) + seed.charCodeAt(i); h = h & h }
+  return Math.abs(h)
+}
+
+function displayDate (date) {
+  return date.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })
+}
+
+function clockTime (n) {
+  return String(8 + (n % 9)).padStart(2, '0') + ':' + String((n * 7) % 60).padStart(2, '0')
+}
+
+// Submissions ran to the 31 January deadline; reviews followed through February.
+const WINDOW_OPENS = new Date(2026, 11, 1)
+const WINDOW_CLOSES = new Date(2027, 0, 31)
+
+function submissionDateFor (orgId) {
+  const span = WINDOW_CLOSES.getTime() - WINDOW_OPENS.getTime()
+  return new Date(WINDOW_OPENS.getTime() + (hashOf(orgId + '-sent') % span))
+}
+
+/**
+ * Resolve every certificate into a terminal state, as at the close of the
+ * submission window. Nothing is left pending.
+ *
+ * Deterministic: the same organisation lands in the same bucket on every
+ * request, so the figures on the page do not move between refreshes.
+ *
+ * @param {Array} certs - Enriched certificates
+ * @param {Object} opts - optional overrides of the bucket sizes
+ * @returns {Array} Certificates with terminal statuses and a full history
+ */
+function closeSubmissionWindow (certs, opts) {
+  const config = Object.assign({}, CLOSED_WINDOW, opts || {})
+  const ordered = certs.slice().sort(function (a, b) { return String(a.orgId).localeCompare(String(b.orgId)) })
+
+  const neverEnd = config.neverSubmitted
+  const terminalEnd = neverEnd + config.cancelledTerminal
+  const resubmittedEnd = terminalEnd + config.cancelledThenAccepted
+
+  return ordered.map(function (cert, index) {
+    const h = hashOf(cert.orgId)
+    const reviewer = config.reviewers[h % config.reviewers.length]
+    const reason = config.reasons[hashOf(cert.orgId + '-why') % config.reasons.length]
+    const sent = submissionDateFor(cert.orgId)
+    const reviewed = new Date(sent.getTime() + (3 + h % 18) * 86400000)
+
+    // Never submitted. No submission, so no decision to report — they appear
+    // only in the outstanding list.
+    if (index < neverEnd) {
+      return Object.assign({}, cert, {
+        submissionStatus: 'Not submitted',
+        reviewStatus: 'Not submitted',
+        submissionDate: null,
+        reviewDate: null,
+        reviewedBy: null,
+        submissionHistory: []
+      })
+    }
+
+    // Cancelled and never resubmitted. The cancellation closes the submission
+    // and leaves the producer owing one, so these organisations show in both
+    // the cancelled list and the outstanding list.
+    if (index < terminalEnd) {
+      return Object.assign({}, cert, {
+        submissionStatus: 'Submitted',
+        reviewStatus: 'Cancelled',
+        submissionDate: displayDate(sent),
+        reviewDate: displayDate(reviewed),
+        reviewedBy: reviewer,
+        cancelReason: reason,
+        submissionHistory: [{
+          action: 'Cancelled',
+          date: displayDate(reviewed),
+          time: clockTime(h),
+          by: reviewer,
+          reason: reason
+        }]
+      })
+    }
+
+    // Cancelled, resubmitted, then accepted — the case the requirement calls
+    // out. These organisations appear in both the accepted and cancelled lists.
+    if (index < resubmittedEnd) {
+      const cancelled = new Date(sent.getTime() + (4 + h % 10) * 86400000)
+      const resent = new Date(cancelled.getTime() + (6 + h % 12) * 86400000)
+      const accepted = new Date(resent.getTime() + (3 + h % 9) * 86400000)
+      const secondReviewer = config.reviewers[(h + 3) % config.reviewers.length]
+      return Object.assign({}, cert, {
+        submissionStatus: 'Submitted',
+        reviewStatus: 'Accepted',
+        submissionDate: displayDate(resent),
+        reviewDate: displayDate(accepted),
+        reviewedBy: secondReviewer,
+        submissionHistory: [
+          { action: 'Cancelled', date: displayDate(cancelled), time: clockTime(h), by: reviewer, reason: reason },
+          { action: 'Accepted', date: displayDate(accepted), time: clockTime(h + 5), by: secondReviewer }
+        ]
+      })
+    }
+
+    // Everyone else submitted once and was accepted.
+    return Object.assign({}, cert, {
+      submissionStatus: 'Submitted',
+      reviewStatus: 'Accepted',
+      submissionDate: displayDate(sent),
+      reviewDate: displayDate(reviewed),
+      reviewedBy: reviewer,
+      submissionHistory: [{
+        action: 'Accepted',
+        date: displayDate(reviewed),
+        time: clockTime(h),
+        by: reviewer
+      }]
+    })
+  })
+}
+
 /**
  * Turn one event-log entry into a report row.
  *
@@ -101,9 +246,9 @@ function buildReportViewModel (certs, opts) {
 
   const acceptedRows = []
   const cancelledRows = []
+  const notSubmittedRows = []
   let received = 0
   let pending = 0
-  let notSubmitted = 0
 
   inPeriod.forEach(function (cert) {
     const urls = urlsFor(cert)
@@ -115,7 +260,12 @@ function buildReportViewModel (certs, opts) {
     // sent the regulator two.
     cocUtils.buildCurrentYearSubmissions(cert, urls).forEach(function (submission) {
       if (submission.status === 'Not submitted') {
-        notSubmitted++
+        notSubmittedRows.push({
+          orgName: cert.orgName,
+          orgId: cert.orgId,
+          typeLabel: cert.typeLabel,
+          viewUrl: submission.viewUrl
+        })
         return
       }
       received++
@@ -130,6 +280,13 @@ function buildReportViewModel (certs, opts) {
 
   acceptedRows.sort(byNewest)
   cancelledRows.sort(byNewest)
+  notSubmittedRows.sort(function (a, b) { return a.orgName.localeCompare(b.orgName) })
+
+  const notSubmitted = notSubmittedRows.length
+  // Every submission the period expected: the ones sent, plus the ones still
+  // owed. Each figure on the page is a share of this one number, so the
+  // percentages can be read against each other.
+  const totalSubmissions = received + notSubmitted
 
   return {
     periodLabel: complianceYear ? String(complianceYear) : null,
@@ -139,13 +296,18 @@ function buildReportViewModel (certs, opts) {
       cancelled: cancelledRows.length,
       pending: pending,
       notSubmitted: notSubmitted,
-      acceptedPercent: percentOf(acceptedRows.length, received),
-      cancelledPercent: percentOf(cancelledRows.length, received)
+      totalSubmissions: totalSubmissions,
+      receivedPercent: percentOf(received, totalSubmissions),
+      acceptedPercent: percentOf(acceptedRows.length, totalSubmissions),
+      cancelledPercent: percentOf(cancelledRows.length, totalSubmissions),
+      notSubmittedPercent: percentOf(notSubmitted, totalSubmissions)
     },
     acceptedRows: acceptedRows,
     cancelledRows: cancelledRows,
+    notSubmittedRows: notSubmittedRows,
     acceptedTotal: acceptedRows.length,
-    cancelledTotal: cancelledRows.length
+    cancelledTotal: cancelledRows.length,
+    notSubmittedTotal: notSubmitted
   }
 }
 
@@ -161,15 +323,15 @@ function csvEscape (val) {
   return '"' + str.replace(/"/g, '""') + '"'
 }
 
-// The two column sets the requirement lists, in its order. Cancelled carries
-// the reason; accepted has none to carry.
+// One set per tab, matching that tab's on-screen columns. Cancelled carries the
+// reason; accepted has none to carry; an outstanding submission has no decision
+// behind it at all, so it carries only the organisation.
 const REPORT_COLUMNS = {
   accepted: [
     { label: 'Organisation name', value: function (r) { return r.orgName } },
     { label: 'Organisation ID', value: function (r) { return r.orgId } },
     { label: 'Accepted by', value: function (r) { return r.by || 'No data' } },
     { label: 'Accepted date', value: function (r) { return r.date || 'No data' } },
-    { label: 'Count', value: function (r) { return r.countLabel } },
     { label: 'User type', value: function (r) { return r.typeLabel } }
   ],
   cancelled: [
@@ -178,9 +340,19 @@ const REPORT_COLUMNS = {
     { label: 'Cancelled by', value: function (r) { return r.by || 'No data' } },
     { label: 'Cancelled date', value: function (r) { return r.date || 'No data' } },
     { label: 'Cancelled reason', value: function (r) { return r.reason || 'No data' } },
-    { label: 'Count', value: function (r) { return r.countLabel } },
+    { label: 'User type', value: function (r) { return r.typeLabel } }
+  ],
+  'not-submitted': [
+    { label: 'Organisation name', value: function (r) { return r.orgName } },
+    { label: 'Organisation ID', value: function (r) { return r.orgId } },
     { label: 'User type', value: function (r) { return r.typeLabel } }
   ]
+}
+
+const SECTION_LABELS = {
+  accepted: 'Accepted',
+  cancelled: 'Cancelled',
+  'not-submitted': 'Not submitted'
 }
 
 /**
@@ -201,7 +373,7 @@ function buildReportCsv (rows, section, opts) {
   const titleDate = downloadedOn.toLocaleDateString('en-GB', {
     weekday: 'long', day: 'numeric', month: 'long'
   })
-  const sectionLabel = key === 'accepted' ? 'Accepted' : 'Cancelled'
+  const sectionLabel = SECTION_LABELS[key]
 
   // A title row above the header, so a file opened away from the service still
   // says which list it is, which period it covers and when it was taken.
@@ -225,5 +397,6 @@ function buildReportCsv (rows, section, opts) {
 module.exports = {
   buildReportViewModel,
   buildReportCsv,
+  closeSubmissionWindow,
   REPORT_COLUMNS
 }
