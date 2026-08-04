@@ -1,0 +1,52 @@
+{#
+  Report summary — large-format numbers (design option 1).
+
+  Every figure is a share of the same denominator, report.totals.totalSubmissions,
+  so the four can be read against each other. No chart: received, accepted and
+  cancelled are not slices of one whole, so a ring would imply a split that does
+  not exist.
+
+  Requires in the parent scope: report
+#}
+
+<div class="govuk-grid-row govuk-!-margin-bottom-6">
+  <div class="govuk-grid-column-one-quarter">
+    <div class="v3-progress-card">
+      {# A heading rather than a div, so the label and the figure are announced
+         together. The class sets font, weight and margin, so an h3 renders
+         identically. #}
+      <h3 class="v3-progress-card__header v3-progress-card__header--grey">Received</h3>
+      <div class="v3-big-stat">
+        <div class="v3-big-stat__number">{{ report.totals.received | numComma }}</div>
+        <div class="v3-big-stat__percent">{{ report.totals.receivedPercent }}% of {{ report.totals.totalSubmissions | numComma }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="govuk-grid-column-one-quarter">
+    <div class="v3-progress-card">
+      <h3 class="v3-progress-card__header v3-progress-card__header--green">Accepted</h3>
+      <div class="v3-big-stat">
+        <div class="v3-big-stat__number">{{ report.totals.accepted | numComma }}</div>
+        <div class="v3-big-stat__percent">{{ report.totals.acceptedPercent }}% of {{ report.totals.totalSubmissions | numComma }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="govuk-grid-column-one-quarter">
+    <div class="v3-progress-card">
+      <h3 class="v3-progress-card__header v3-progress-card__header--red">Cancelled</h3>
+      <div class="v3-big-stat">
+        <div class="v3-big-stat__number">{{ report.totals.cancelled | numComma }}</div>
+        <div class="v3-big-stat__percent">{{ report.totals.cancelledPercent }}% of {{ report.totals.totalSubmissions | numComma }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="govuk-grid-column-one-quarter">
+    <div class="v3-progress-card">
+      <h3 class="v3-progress-card__header v3-progress-card__header--blue">Not submitted</h3>
+      <div class="v3-big-stat">
+        <div class="v3-big-stat__number">{{ report.totals.notSubmitted | numComma }}</div>
+        <div class="v3-big-stat__percent">{{ report.totals.notSubmittedPercent }}% of {{ report.totals.totalSubmissions | numComma }}</div>
+      </div>
+    </div>
+  </div>
+</div>

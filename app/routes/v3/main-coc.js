@@ -1975,20 +1975,35 @@ function registerMainCocRoutes (router) {
   // producer cancelled in November and accepted in January appears in both
   // tables. The view model is built in lib so allocation/ can mount the same
   // report against its own decorated certificate array.
+  // The report is a year-end artefact, so the period is resolved to its final
+  // shape before it is counted: nothing pending, every submission either
+  // accepted, cancelled or still owed. The certificate list pages keep the live
+  // mid-year data — only the report closes the window.
   function buildReport (req) {
     var certs = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
-    return cocReport.buildReportViewModel(certs, {
+    return cocReport.buildReportViewModel(cocReport.closeSubmissionWindow(certs), {
       complianceYear: COMPLIANCE_YEAR,
       urlsFor: submissionUrlsFor
     })
   }
 
-  router.get('/certificates-of-compliance/main/report', function (req, res) {
-    res.render(version + '/certificates-of-compliance/main/report', {
-      report: buildReport(req),
-      version: version
-    })
-  })
+  var REPORT_TABS = ['accepted', 'cancelled', 'not-submitted']
+
+  function activeReportTab (req) {
+    return REPORT_TABS.indexOf(req.query.tab) > -1 ? req.query.tab : 'accepted'
+  }
+
+  function renderReport (template) {
+    return function (req, res) {
+      res.render(version + '/certificates-of-compliance/main/' + template, {
+        report: buildReport(req),
+        activeTab: activeReportTab(req),
+        version: version
+      })
+    }
+  }
+
+  router.get('/certificates-of-compliance/main/report', renderReport('report'))
 
   // ------------------------------------------
   // GET|POST /main/export-report — Report tables as CSV
@@ -2000,10 +2015,14 @@ function registerMainCocRoutes (router) {
   // the last defect here was a tab downloading the wrong list.
   function buildReportExport (req, res) {
     var report = buildReport(req)
-    var section = req.query.section === 'cancelled' ? 'cancelled' : 'accepted'
-    var rows = section === 'cancelled' ? report.cancelledRows : report.acceptedRows
+    var section = REPORT_TABS.indexOf(req.query.section) > -1 ? req.query.section : 'accepted'
+    var rowsBySection = {
+      accepted: report.acceptedRows,
+      cancelled: report.cancelledRows,
+      'not-submitted': report.notSubmittedRows
+    }
 
-    var file = cocReport.buildReportCsv(rows, section, { complianceYear: COMPLIANCE_YEAR })
+    var file = cocReport.buildReportCsv(rowsBySection[section], section, { complianceYear: COMPLIANCE_YEAR })
     res.setHeader('Content-Type', 'text/csv')
     res.setHeader('Content-Disposition', 'attachment; filename="' + file.filename + '"')
     res.send(file.body)

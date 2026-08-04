@@ -5,195 +5,35 @@
   next. All markup and all copy live here once — a journey difference is a
   variable set by the wrapper, never a branch on folder name.
 
-  Requires in the parent scope:
-    version              — 'v3'
-    journeyBase          — journey root, e.g. "/v3/certificates-of-compliance/main"
-    exportBase           — journeyBase + "/export-report"
-    report               — view model from app/lib/coc-report.js
-    showPeriodBreakdown  — optional, default true. The Pending / Not submitted band.
+  Two summary designs sit above one shared set of tables. The tables are the
+  report; the summary is the design choice under review.
 
-  Rows are review EVENTS, not certificates, so one organisation can appear in
-  both tables. That is the requirement: a producer cancelled, resubmitted and
-  then accepted shows up in each.
+  Requires in the parent scope:
+    version          — 'v3'
+    journeyBase      — journey root, e.g. "/v3/certificates-of-compliance/main"
+    exportBase       — journeyBase + "/export-report"
+    report           — view model from app/lib/coc-report.js
+    summaryVariant   — 'stats' (large-format numbers) | 'charts' (doughnut cards)
+    activeTab        — 'accepted' | 'cancelled' | 'not-submitted'
+
+  The period is shown as at the close of the submission window, so nothing is
+  pending — see closeSubmissionWindow in app/lib/coc-report.js.
 #}
 
 <span class="govuk-caption-l">{{ report.periodLabel }} relevant year</span>
 <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">[Report heading]</h1>
 <p class="govuk-hint govuk-!-margin-bottom-7">[As at line]</p>
 
-{# ============================================================ #}
-{# Summary — the three figures the requirement asks for          #}
-{# ============================================================ #}
 <section aria-labelledby="report-summary-heading">
   <h2 class="govuk-heading-l" id="report-summary-heading">[Summary heading]</h2>
 
-  <div class="govuk-grid-row govuk-!-margin-bottom-6">
-    <div class="govuk-grid-column-one-third">
-      <div class="v3-progress-card">
-        {# A heading rather than a div, so a screen reader reads the label and
-           the figure as one thing. The class already sets font, weight and
-           margin, so an h3 renders identically. #}
-        <h3 class="v3-progress-card__header v3-progress-card__header--grey">Received</h3>
-        <div class="v3-big-stat">
-          <div class="v3-big-stat__number">{{ report.totals.received | numComma }}</div>
-        </div>
-      </div>
-    </div>
-    <div class="govuk-grid-column-one-third">
-      <div class="v3-progress-card">
-        <h3 class="v3-progress-card__header v3-progress-card__header--green">Accepted</h3>
-        <div class="v3-big-stat">
-          <div class="v3-big-stat__number">{{ report.totals.accepted | numComma }}</div>
-          <div class="v3-big-stat__percent">{{ report.totals.acceptedPercent }}% [of received]</div>
-        </div>
-      </div>
-    </div>
-    <div class="govuk-grid-column-one-third">
-      <div class="v3-progress-card">
-        <h3 class="v3-progress-card__header v3-progress-card__header--red">Cancelled</h3>
-        <div class="v3-big-stat">
-          <div class="v3-big-stat__number">{{ report.totals.cancelled | numComma }}</div>
-          <div class="v3-big-stat__percent">{{ report.totals.cancelledPercent }}% [of received]</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  {% if showPeriodBreakdown !== false %}
-    {# Not in the requirement's summary, which lists three figures. Included so
-       the period's outstanding work is visible somewhere on the page — the two
-       states below appear in no other figure here. #}
-    <div class="v3-progress-panel govuk-!-margin-bottom-6">
-      <h3 class="v3-tile__title">[Outstanding heading]</h3>
-      <div class="v3-tile__body">
-        <div class="govuk-grid-row">
-          <div class="govuk-grid-column-one-half">
-            <div class="v3-stat-tile v3-stat-tile--blue">
-              <div class="v3-stat-tile__number">{{ report.totals.pending | numComma }}</div>
-              <div class="v3-stat-tile__label">Pending</div>
-            </div>
-          </div>
-          <div class="govuk-grid-column-one-half">
-            <div class="v3-stat-tile v3-stat-tile--grey">
-              <div class="v3-stat-tile__number">{{ report.totals.notSubmitted | numComma }}</div>
-              <div class="v3-stat-tile__label">Not submitted</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  {% endif %}
-</section>
-
-<hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
-
-{# ============================================================ #}
-{# Accepted                                                      #}
-{# ============================================================ #}
-<section aria-labelledby="report-accepted-heading">
-  <h2 class="govuk-heading-l" id="report-accepted-heading">Accepted</h2>
-
-  <p class="govuk-body govuk-!-margin-bottom-4">
-    <a class="govuk-link" data-module="app-table-download" href="{{ exportBase }}?section=accepted">Download list (CSV)</a>
-  </p>
-
-  {% if report.acceptedRows.length > 0 %}
-    <div class="v3-table-scroll">
-      <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
-        <caption class="govuk-table__caption govuk-visually-hidden">[Accepted table caption]</caption>
-        <thead class="govuk-table__head">
-          <tr class="govuk-table__row">
-            <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="none">Organisation name</th>
-            <th class="govuk-table__header" scope="col" aria-sort="none">Organisation ID</th>
-            <th class="govuk-table__header" scope="col" aria-sort="none">Accepted by</th>
-            <th class="govuk-table__header" scope="col" aria-sort="descending" data-type="date">Accepted date</th>
-            <th class="govuk-table__header" scope="col" aria-sort="none">Count</th>
-            <th class="govuk-table__header" scope="col" aria-sort="none">User type</th>
-          </tr>
-        </thead>
-        <tbody class="govuk-table__body">
-          {% for row in report.acceptedRows %}
-            <tr class="govuk-table__row" data-org-id="{{ row.orgId }}">
-              {# A cell holding a link sorts by its href unless told otherwise. #}
-              <td class="govuk-table__cell" data-sort-value="{{ row.orgName }}">
-                <a href="{{ row.viewUrl }}" class="govuk-link govuk-link--no-visited-state">{{ row.orgName }}</a>
-              </td>
-              <td class="govuk-table__cell">{{ row.orgId }}</td>
-              {# Sort on the value, not the cell text — an empty state would
-                 otherwise sort as the literal words "No data". #}
-              <td class="govuk-table__cell" data-sort-value="{{ row.by }}">
-                {% if row.by %}{{ row.by }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
-              </td>
-              <td class="govuk-table__cell" data-sort-value="{{ row.dateIso }}">
-                {% if row.date %}{{ row.date }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
-              </td>
-              {# Sorts by how many decisions the organisation had, then by which
-                 one this row is, so repeat cases group together. #}
-              <td class="govuk-table__cell" data-sort-value="{{ row.countTotal * 100 + row.count }}">{{ row.countLabel }}</td>
-              <td class="govuk-table__cell">{{ row.typeLabel }}</td>
-            </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
+  {% if summaryVariant == 'charts' %}
+    {% include version ~ "/certificates-of-compliance/main/includes/report-summary--charts.njk" %}
   {% else %}
-    <p class="govuk-body">[No accepted submissions message]</p>
+    {% include version ~ "/certificates-of-compliance/main/includes/report-summary--stats.njk" %}
   {% endif %}
 </section>
 
-<hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+<hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible govuk-!-margin-bottom-6">
 
-{# ============================================================ #}
-{# Cancelled                                                     #}
-{# ============================================================ #}
-<section aria-labelledby="report-cancelled-heading">
-  <h2 class="govuk-heading-l" id="report-cancelled-heading">Cancelled</h2>
-
-  <p class="govuk-body govuk-!-margin-bottom-4">
-    <a class="govuk-link" data-module="app-table-download" href="{{ exportBase }}?section=cancelled">Download list (CSV)</a>
-  </p>
-
-  {% if report.cancelledRows.length > 0 %}
-    <div class="v3-table-scroll">
-      <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
-        <caption class="govuk-table__caption govuk-visually-hidden">[Cancelled table caption]</caption>
-        <thead class="govuk-table__head">
-          <tr class="govuk-table__row">
-            <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="none">Organisation name</th>
-            <th class="govuk-table__header" scope="col" aria-sort="none">Organisation ID</th>
-            <th class="govuk-table__header" scope="col" aria-sort="none">Cancelled by</th>
-            <th class="govuk-table__header" scope="col" aria-sort="descending" data-type="date">Cancelled date</th>
-            <th class="govuk-table__header" scope="col" aria-sort="none">Cancelled reason</th>
-            <th class="govuk-table__header" scope="col" aria-sort="none">Count</th>
-            <th class="govuk-table__header" scope="col" aria-sort="none">User type</th>
-          </tr>
-        </thead>
-        <tbody class="govuk-table__body">
-          {% for row in report.cancelledRows %}
-            <tr class="govuk-table__row" data-org-id="{{ row.orgId }}">
-              <td class="govuk-table__cell" data-sort-value="{{ row.orgName }}">
-                <a href="{{ row.viewUrl }}" class="govuk-link govuk-link--no-visited-state">{{ row.orgName }}</a>
-              </td>
-              <td class="govuk-table__cell">{{ row.orgId }}</td>
-              {# Sort on the value, not the cell text — an empty state would
-                 otherwise sort as the literal words "No data". #}
-              <td class="govuk-table__cell" data-sort-value="{{ row.by }}">
-                {% if row.by %}{{ row.by }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
-              </td>
-              <td class="govuk-table__cell" data-sort-value="{{ row.dateIso }}">
-                {% if row.date %}{{ row.date }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
-              </td>
-              <td class="govuk-table__cell" data-sort-value="{{ row.reason }}">
-                {% if row.reason %}{{ row.reason }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
-              </td>
-              <td class="govuk-table__cell" data-sort-value="{{ row.countTotal * 100 + row.count }}">{{ row.countLabel }}</td>
-              <td class="govuk-table__cell">{{ row.typeLabel }}</td>
-            </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
-  {% else %}
-    <p class="govuk-body">[No cancelled submissions message]</p>
-  {% endif %}
-</section>
+{% include version ~ "/certificates-of-compliance/main/includes/report-tables.njk" %}
