@@ -1,17 +1,38 @@
 {
-  "generatedAt": "2026-08-04T11:40:46.453Z",
+  "generatedAt": "2026-08-04T11:45:26.875Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "csoc-period-report",
-        "title": "feat(main): link to the CSoC period report from the regulator index",
-        "body": "Why the report had no entry point. It sits directly under \"View certificates\nand statements of compliance\", as a sibling list item following the same\nmarkup as every other item on the page.\n\nLink text and description are bracketed placeholders for the content designer.",
+        "title": "fix(main): stop the time machine recording an acceptance twice",
+        "body": "Why advance-deadline can be POSTed more than once in a session. The second run\nread the acceptance it wrote the first time and appended another, so the\nreport's Accepted headline grew with every click while the certificates behind\nit had not changed.\n\nGuarded the way withAcceptanceHistory guards: append only where the history\nholds no acceptance already. Three POSTs now leave the figure at 141, where it\npreviously climbed each time.",
         "date": "2026-08-04",
-        "isoDate": "2026-08-04T12:39:01+01:00",
-        "fileCount": 7,
+        "isoDate": "2026-08-04T12:45:22+01:00",
+        "fileCount": 16,
         "commits": [
+          {
+            "sha": "f9b668b617a24b9852adc518b75e5e2d41b6c203",
+            "shortSha": "f9b668b",
+            "subject": "fix(main): stop the time machine recording an acceptance twice",
+            "isoDate": "2026-08-04T12:45:22+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f9b668b617a24b9852adc518b75e5e2d41b6c203"
+          },
+          {
+            "sha": "d3415d91a4e55d432ff076f459bcb77602da5276",
+            "shortSha": "d3415d9",
+            "subject": "fix(main): sort report columns on their value, not the empty-state text",
+            "isoDate": "2026-08-04T12:45:22+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d3415d91a4e55d432ff076f459bcb77602da5276"
+          },
+          {
+            "sha": "741c9e94151f3363600ba0b9f2574f7e57685985",
+            "shortSha": "741c9e9",
+            "subject": "docs(changes): record the CSoC period report",
+            "isoDate": "2026-08-04T12:42:02+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/741c9e94151f3363600ba0b9f2574f7e57685985"
+          },
           {
             "sha": "25a8e7ad78718073c76521a48c581a561360b9c9",
             "shortSha": "25a8e7a",
