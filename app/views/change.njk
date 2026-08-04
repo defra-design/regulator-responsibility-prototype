@@ -128,7 +128,16 @@
         <h2 class="govuk-heading-m govuk-!-margin-top-6">What you get</h2>
 
         {% for sample in change.samples %}
-          <h3 class="govuk-heading-s govuk-!-margin-bottom-2">{{ sample.label }}</h3>
+          {# A sample with a url links straight to the thing it pictures, so a
+             reader comparing design options can open each one rather than
+             hunting for it in "Where it changed". #}
+          <h3 class="govuk-heading-s govuk-!-margin-bottom-2">
+            {% if sample.url %}
+              <a class="govuk-link" href="{{ sample.url }}">{{ sample.label }}</a>
+            {% else %}
+              {{ sample.label }}
+            {% endif %}
+          </h3>
           {% if sample.caption %}
             <p class="govuk-body-s govuk-!-margin-bottom-2">{{ sample.caption }}</p>
           {% endif %}
