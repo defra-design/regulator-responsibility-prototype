@@ -1,0 +1,25 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  [Report heading] – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/certificates-of-compliance/main/regulator-index"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      {# Every journey difference is a variable, never a branch on folder name.
+         Set before the include: {% set %} inside an include does not propagate
+         back to the parent scope. #}
+      {% set journeyBase = "/" + version + "/certificates-of-compliance/main" %}
+      {% set exportBase = journeyBase + "/export-report" %}
+      {% include version ~ "/certificates-of-compliance/main/includes/report-body.njk" %}
+    </div>
+  </div>
+{% endblock %}

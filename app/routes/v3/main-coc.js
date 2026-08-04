@@ -14,6 +14,7 @@ var fs = require('fs')
 var path = require('path')
 var certificatesData = require('../../data/certificates.json')
 var cocUtils = require('../../lib/coc-utils')
+var cocReport = require('../../lib/coc-report')
 var dateUtils = require('../../utils/date-utils')
 var getObligationStatus = cocUtils.getObligationStatus
 var getMaterialBreakdown = cocUtils.getMaterialBreakdown
@@ -1945,6 +1946,51 @@ function registerMainCocRoutes (router) {
 
   router.get('/certificates-of-compliance/main/export-list', buildTabExport)
   router.post('/certificates-of-compliance/main/export-list', buildTabExport)
+
+  // ------------------------------------------
+  // GET /main/report — Period report
+  // ------------------------------------------
+  //
+  // Counts review decisions across the period rather than certificates, so a
+  // producer cancelled in November and accepted in January appears in both
+  // tables. The view model is built in lib so allocation/ can mount the same
+  // report against its own decorated certificate array.
+  function buildReport (req) {
+    var certs = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    return cocReport.buildReportViewModel(certs, {
+      complianceYear: COMPLIANCE_YEAR,
+      urlsFor: submissionUrlsFor
+    })
+  }
+
+  router.get('/certificates-of-compliance/main/report', function (req, res) {
+    res.render(version + '/certificates-of-compliance/main/report', {
+      report: buildReport(req),
+      version: version
+    })
+  })
+
+  // ------------------------------------------
+  // GET|POST /main/export-report — Report tables as CSV
+  // ------------------------------------------
+  //
+  // Both verbs, as the list export does: the plain link is the no-JS path, and
+  // app-table-download POSTs the same URL to carry the table's current sort.
+  // The section is validated in the lib rather than trusted from the query —
+  // the last defect here was a tab downloading the wrong list.
+  function buildReportExport (req, res) {
+    var report = buildReport(req)
+    var section = req.query.section === 'cancelled' ? 'cancelled' : 'accepted'
+    var rows = section === 'cancelled' ? report.cancelledRows : report.acceptedRows
+
+    var file = cocReport.buildReportCsv(rows, section, { complianceYear: COMPLIANCE_YEAR })
+    res.setHeader('Content-Type', 'text/csv')
+    res.setHeader('Content-Disposition', 'attachment; filename="' + file.filename + '"')
+    res.send(file.body)
+  }
+
+  router.get('/certificates-of-compliance/main/export-report', buildReportExport)
+  router.post('/certificates-of-compliance/main/export-report', buildReportExport)
 }
 
 module.exports = { registerMainCocRoutes }
