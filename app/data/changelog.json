@@ -1,17 +1,38 @@
 {
-  "generatedAt": "2026-08-04T11:45:26.875Z",
+  "generatedAt": "2026-08-04T12:36:31.234Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "csoc-period-report",
-        "title": "fix(main): stop the time machine recording an acceptance twice",
-        "body": "Why advance-deadline can be POSTed more than once in a session. The second run\nread the acceptance it wrote the first time and appended another, so the\nreport's Accepted headline grew with every click while the certificates behind\nit had not changed.\n\nGuarded the way withAcceptanceHistory guards: append only where the history\nholds no acceptance already. Three POSTs now leave the figure at 141, where it\npreviously climbed each time.",
+        "title": "feat(main): add a doughnut-chart variant of the report summary",
+        "body": "Why a second design option to compare against the large-format numbers. It\nreuses the card treatment from the caseworking progress dashboard, so the\nreport reads as the same service rather than a page of its own invention.\n\nOnly the summary differs — the tables, the data and the CSV are shared, so the\ntwo can be judged on the summary alone. Each ring is independent, showing one\nstate against the submissions the period expected, and the cancelled and\noutstanding rings are inverted so a small figure still reads as the problem\narea rather than as progress.\n\nThe rings are decorative: role=\"img\" carries the figure for a screen reader,\nand a visually hidden table repeats all four as data.",
         "date": "2026-08-04",
-        "isoDate": "2026-08-04T12:45:22+01:00",
-        "fileCount": 16,
+        "isoDate": "2026-08-04T13:35:49+01:00",
+        "fileCount": 20,
         "commits": [
+          {
+            "sha": "138c42fba1498fc20d162fc9079c3045c555148d",
+            "shortSha": "138c42f",
+            "subject": "feat(main): add a doughnut-chart variant of the report summary",
+            "isoDate": "2026-08-04T13:35:49+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/138c42fba1498fc20d162fc9079c3045c555148d"
+          },
+          {
+            "sha": "6a8983721bddc20c0705f9a866c68d77f202598e",
+            "shortSha": "6a89837",
+            "subject": "feat(main): put the report lists in tabs and drop the Count column",
+            "isoDate": "2026-08-04T13:35:34+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6a8983721bddc20c0705f9a866c68d77f202598e"
+          },
+          {
+            "sha": "009c6d09f2c5bb93d0b360c91960038df98349f3",
+            "shortSha": "009c6d0",
+            "subject": "feat(coc-report): close the submission window and list what is outstanding",
+            "isoDate": "2026-08-04T13:35:25+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/009c6d09f2c5bb93d0b360c91960038df98349f3"
+          },
           {
             "sha": "f9b668b617a24b9852adc518b75e5e2d41b6c203",
             "shortSha": "f9b668b",
