@@ -169,6 +169,12 @@ function enrichCertificates (sessionOverrides) {
   // Shared with allocation/, which needs the same guarantee — see coc-utils.
   certs = cocUtils.withCancellationHistory(certs, CANCEL_REASON_TEMPLATES)
 
+  // The same guarantee for acceptances. The static JSON marks certs Accepted
+  // without a history array, so without this the period report — which counts
+  // review events rather than terminal statuses — finds one Accepted event
+  // across the whole cohort.
+  certs = cocUtils.withAcceptanceHistory(certs)
+
   // Enrich each certificate with obligation status and breakdown
   return certs.map(function (cert) {
     var obligationStatus = getObligationStatus(cert.materials)

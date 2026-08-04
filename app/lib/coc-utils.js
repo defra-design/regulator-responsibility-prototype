@@ -278,6 +278,44 @@ function withCancellationHistory (certs, templates) {
 }
 
 /**
+ * Make sure every accepted cert carries an Accepted entry in its
+ * submissionHistory — the acceptance twin of withCancellationHistory.
+ *
+ * The static JSON marks 39 certs Accepted without shipping a history array, so
+ * before this ran the cohort held exactly one Accepted event against those 39.
+ * That is invisible on a detail page, which reads the cert's own status, but a
+ * report counting review events sees an Accepted table of one row under a
+ * headline figure of 39.
+ *
+ * As with the cancellation twin, a cert accepted in-session already gets its
+ * entry from the override's historyEntries, so the caller must merge those in
+ * BEFORE calling this or a second entry is synthesised on top of the real one.
+ *
+ * An Accepted entry does not close a submission (see buildCurrentYearSubmissions),
+ * so appending one cannot change how a cert's submissions are segmented.
+ *
+ * @param {Array} certs - Certificates, session overrides already applied
+ * @returns {Array} Certs, accepted ones carrying an Accepted history entry
+ */
+function withAcceptanceHistory (certs) {
+  return certs.map(function (cert) {
+    if (cert.reviewStatus !== 'Accepted') return cert
+    var hasAccept = (cert.submissionHistory || []).some(function (h) {
+      return h.action === 'Accepted'
+    })
+    if (hasAccept) return cert
+    return Object.assign({}, cert, {
+      submissionHistory: (cert.submissionHistory || []).concat([{
+        action: 'Accepted',
+        date: cert.reviewDate || null,
+        time: cert.actionTime || null,
+        by: cert.reviewedBy || ''
+      }])
+    })
+  })
+}
+
+/**
  * Overlay the submission a cancellation leaves the producer owing.
  *
  * The data model stores one cert per producer, so the owed submission has no
@@ -439,6 +477,7 @@ module.exports = {
   filterBySearch,
   synthesizeCancellationDetails,
   withCancellationHistory,
+  withAcceptanceHistory,
   applyOwedSubmissionView,
   buildCurrentYearSubmissions,
   buildHistoryWithLinks
