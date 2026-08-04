@@ -13,10 +13,13 @@
 // Exports: getObligationStatus, isAutoAcceptCandidate,
 //          getMaterialBreakdown, getObligationPercent, needsAttention,
 //          filterBySearch, synthesizeCancellationDetails,
-//          withCancellationHistory, applyOwedSubmissionView,
-//          buildCurrentYearSubmissions, buildHistoryWithLinks
+//          withCancellationHistory, withAcceptanceHistory,
+//          applyOwedSubmissionView, buildCurrentYearSubmissions,
+//          buildHistoryWithLinks, buildEventLog
 //
 // ============================================
+
+const formatDisplayDate = require('../utils/date-utils').formatDisplayDate
 
 // Standard pEPR material list (alphabetical). Every cert is rendered
 // against this canonical list — materials missing from the cert's data
@@ -464,6 +467,55 @@ function buildHistoryWithLinks (cert, urls) {
   return entries
 }
 
+/**
+ * Flatten a certificate's current year into one row per review event.
+ *
+ * buildHistoryWithLinks answers "what happened to this certificate" for one
+ * detail page. This answers "what did the regulator do in this period" for a
+ * whole cohort, so it adds the two things a report row needs and a detail page
+ * does not: a sortable date, because history dates are display strings that
+ * sort alphabetically, and the event's position in that organisation's
+ * sequence.
+ *
+ * That position is what makes a cancel-then-resubmit-then-accept producer read
+ * correctly across two separate tables — the cancellation says 1 of 2 and the
+ * acceptance says 2 of 2, so neither row looks like the whole story.
+ *
+ * @param {Object} cert - Certificate (needs submissionHistory, reviewStatus)
+ * @param {Object} urls - { detailsUrl, snapshotUrl }, as buildCurrentYearSubmissions
+ * @returns {Array} [{ orgId, orgName, typeLabel, action, date, dateIso, time,
+ *                     by, reason, viewUrl, occurrence, occurrenceTotal }] oldest first
+ */
+function buildEventLog (cert, urls) {
+  var entries = buildHistoryWithLinks(cert, urls).filter(function (entry) {
+    return entry.action === 'Accepted' || entry.action === 'Cancelled'
+  })
+
+  return entries.map(function (entry, index) {
+    var parsed = entry.date ? new Date(entry.date) : null
+    var valid = parsed && !isNaN(parsed.getTime())
+    return {
+      orgId: cert.orgId,
+      orgName: cert.orgName,
+      type: cert.type,
+      typeLabel: cert.typeLabel,
+      action: entry.action,
+      // Display form stays whatever the source held — the static JSON already
+      // carries '2 November 2026' and reformatting it would be a no-op.
+      date: valid ? formatDisplayDate(parsed.toISOString()) : (entry.date || null),
+      // Sortable form. Without it a date column sorts '2 November' above
+      // '20 December' because it is comparing strings.
+      dateIso: valid ? parsed.toISOString().split('T')[0] : null,
+      time: entry.time || null,
+      by: entry.by || null,
+      reason: entry.reason || null,
+      viewUrl: entry.viewUrl,
+      occurrence: index + 1,
+      occurrenceTotal: entries.length
+    }
+  })
+}
+
 // ============================================
 // EXPORTS
 // ============================================
@@ -480,5 +532,6 @@ module.exports = {
   withAcceptanceHistory,
   applyOwedSubmissionView,
   buildCurrentYearSubmissions,
-  buildHistoryWithLinks
+  buildHistoryWithLinks,
+  buildEventLog
 }
