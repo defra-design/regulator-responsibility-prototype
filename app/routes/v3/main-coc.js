@@ -1724,11 +1724,19 @@ function registerMainCocRoutes (router) {
       // Record the acceptance as an event, not just a status. The report counts
       // events, so without this the time machine would raise its Accepted
       // headline by 83 while the table beneath it gained no rows.
+      //
+      // Guarded the same way withAcceptanceHistory guards: this route can be
+      // POSTed more than once in a session, and a second run would otherwise
+      // append a second acceptance for a certificate already accepted, quietly
+      // inflating the report's headline every time it is clicked.
+      var history = carried.historyEntries || []
+      var hasAccept = history.some(function (h) { return h.action === 'Accepted' })
+
       newOverrides[c.orgId] = Object.assign(carried, {
         reviewStatus: 'Accepted',
         reviewedBy: reviewer,
         actionDate: isoReviewDate,
-        historyEntries: (carried.historyEntries || []).concat([{
+        historyEntries: hasAccept ? history : history.concat([{
           action: 'Accepted',
           date: formatDisplayDate(isoReviewDate),
           time: carried.actionTime || null,
