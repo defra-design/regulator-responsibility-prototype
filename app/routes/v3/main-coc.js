@@ -1718,10 +1718,22 @@ function registerMainCocRoutes (router) {
       var reviewDate = new Date(subDate.getTime() + daysAfter * 86400000)
       var isoReviewDate = reviewDate.toISOString().split('T')[0]
 
-      newOverrides[c.orgId] = Object.assign({}, newOverrides[c.orgId] || {}, existingOverrides[c.orgId] || {}, {
+      var reviewer = reviewers[index % reviewers.length]
+      var carried = Object.assign({}, newOverrides[c.orgId] || {}, existingOverrides[c.orgId] || {})
+
+      // Record the acceptance as an event, not just a status. The report counts
+      // events, so without this the time machine would raise its Accepted
+      // headline by 83 while the table beneath it gained no rows.
+      newOverrides[c.orgId] = Object.assign(carried, {
         reviewStatus: 'Accepted',
-        reviewedBy: reviewers[index % reviewers.length],
-        actionDate: isoReviewDate
+        reviewedBy: reviewer,
+        actionDate: isoReviewDate,
+        historyEntries: (carried.historyEntries || []).concat([{
+          action: 'Accepted',
+          date: formatDisplayDate(isoReviewDate),
+          time: carried.actionTime || null,
+          by: reviewer
+        }])
       })
     })
 
