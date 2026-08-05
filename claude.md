@@ -255,6 +255,7 @@ This supersedes the ad-hoc before/after audit as a temp HTML doc — same inform
 
 - All docs + artefacts live under `app/docs/<topic>/<type>/` (topics: `certificates-of-compliance`, `caseworking`, `shared`; types: `overview`, `requirements`, `design-options`, `audits`, `research`, `reference`, `guidance`). Markdown is rendered via `marked`; self-contained `.html` artefacts are served raw. See `CLAUDE-AGENTS.md` "Documentation library".
 - Served at `/docs/<topic>/<type>/<file>` (no extension). Inter-doc links should use this full path. Legacy `/artifacts` and flat `/docs/<file>` URLs 301-redirect into the tree.
+- The index groups most topics by type, but **caseworking groups by work area** (compliance checks, organisation single view, …) via `DOCS_AREAS` in `app/routes.js` — add a new caseworking doc to an area, or it lists under "Not yet placed in a work area". Retired docs go in `<topic>/archive/` and show in a details at the foot of the index.
 - **Always include inline source links** — link each insight or claim to where it specifically came from (exact file-spec section, research deck + observation number, or guidance page), not just a general "Sources" list. In provenance columns, distinguish grounded (file spec / GOV.UK guidance / research) from inferred, and flag inferences explicitly. Verify primary sources rather than assuming.
 
 ---

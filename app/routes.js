@@ -739,6 +739,76 @@ const DOCS_TYPE_LABELS = {
   archive: 'Archive'
 };
 
+// Work areas, in display order. Where a topic appears here the index groups its
+// docs by the area of work they belong to rather than by the type sub-folder
+// they happen to sit in — someone arrives asking "what do we have on compliance
+// checks", not "what design options do we have". Docs are listed by base
+// filename and render in the order given. Anything the map does not claim falls
+// into a trailing group, so a new doc is never invisible; archived docs are
+// pulled out separately and shown in a details at the foot of the page.
+const DOCS_AREAS = {
+  caseworking: [
+    {
+      title: 'Compliance checks',
+      docs: [
+        'regulator-checklist-direct-registrants',
+        'regulator-checklist-small-direct-registrants',
+        'checklist-cross-analysis',
+        'pom-h1-h2-comparison',
+        'spreadsheet-landscape-analysis',
+        'compliance-checking-opportunities'
+      ]
+    },
+    {
+      title: 'Organisation single view',
+      docs: ['org-single-view-redesign-requirements']
+    },
+    {
+      title: 'Comparing data across reporting periods',
+      docs: ['data-comparison-compliance-evidence-base']
+    },
+    {
+      title: 'How the teams work today',
+      docs: [
+        'regulator-workflow',
+        'CW_REGULATOR_TEAMS',
+        'direct-registration-journey-map',
+        'schemes-journey-map',
+        'enrolments-journey-map',
+        'compliance-journey-map',
+        'data-risk-profiling-journey-map',
+        'audit-journey-map',
+        'civil-sanctions-journey-map',
+        'it-support-journey-map'
+      ]
+    },
+    {
+      title: 'Capability mapping by team',
+      docs: [
+        'direct-registrants-workflow',
+        'schemes-workflow',
+        'enrolments-workflow'
+      ]
+    },
+    {
+      title: 'Product direction',
+      docs: [
+        'vision-outcomes-and-measures-diagram',
+        'capability-build-approach',
+        'direct-registrants-kickoff'
+      ]
+    },
+    {
+      title: 'User needs and data',
+      docs: [
+        'regulator-user-needs',
+        'CW_GREY_IT_FEATURE_GAPS',
+        'CW_DATA_SETS'
+      ]
+    }
+  ]
+};
+
 function humaniseSlug (slug) {
   return slug.replace(/[-_]/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
 }
@@ -786,6 +856,36 @@ function buildDocEntry (topicSlug, typeSlug, file) {
 }
 
 /**
+ * Regroup a topic's docs by work area, using the DOCS_AREAS map. Archived docs
+ * are excluded — they are listed separately. Returns null for a topic with no
+ * area map, so it keeps the by-type grouping.
+ */
+function groupTopicByArea (topicSlug, types) {
+  const map = DOCS_AREAS[topicSlug];
+  if (!map) return null;
+  const live = [];
+  types.forEach(function (t) {
+    if (t.slug === 'archive') return;
+    t.docs.forEach(function (d) { live.push(d); });
+  });
+  const claimed = {};
+  const areas = map.map(function (area) {
+    const docs = area.docs
+      .map(function (name) {
+        return live.find(function (d) { return d.filename === name; });
+      })
+      .filter(Boolean);
+    docs.forEach(function (d) { claimed[d.filename] = true; });
+    return { title: area.title, docs: docs };
+  }).filter(function (a) { return a.docs.length; });
+  const unplaced = live.filter(function (d) { return !claimed[d.filename]; });
+  if (unplaced.length) {
+    areas.push({ title: 'Not yet placed in a work area', docs: unplaced });
+  }
+  return areas;
+}
+
+/**
  * Scan app/docs/<topic>/<type>/ and build the topic -> type -> docs tree.
  * Runs on each request so new files appear without a restart.
  */
@@ -813,7 +913,16 @@ function buildDocsTree () {
         });
     }
     const docCount = types.reduce(function (n, t) { return n + t.docs.length; }, 0);
-    return { slug: topic.slug, title: topic.title, description: topic.description, types: types, docCount: docCount };
+    const archived = types.find(function (t) { return t.slug === 'archive'; });
+    return {
+      slug: topic.slug,
+      title: topic.title,
+      description: topic.description,
+      types: types,
+      areas: groupTopicByArea(topic.slug, types),
+      archive: archived ? archived.docs : [],
+      docCount: docCount
+    };
   }).filter(function (t) { return t.docCount; });
 }
 
@@ -888,6 +997,17 @@ router.get('/docs/:topic/:type/:file', function (req, res) {
       backLinkText: 'Documentation'
     });
   }
+  // Archiving a doc moves it between type folders, so an older link points at a
+  // path that no longer exists. Fall through to the topic's archive folder
+  // before giving up.
+  if (type !== 'archive') {
+    const archiveDir = path.join(docsDir, topic, 'archive');
+    if (fs.existsSync(path.join(archiveDir, file + '.html')) ||
+        fs.existsSync(path.join(archiveDir, file + '.md'))) {
+      return res.redirect(301, '/docs/' + topic + '/archive/' + file);
+    }
+  }
+
   return res.status(404).render('error', {
     error: 'Documentation not found',
     message: 'The documentation file could not be found.'

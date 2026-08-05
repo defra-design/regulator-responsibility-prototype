@@ -15,7 +15,11 @@ app/docs/<topic>/<type>/
 - **Topics** (top-level folders): `certificates-of-compliance`, `caseworking`, `shared`. Add a new topic by adding it to `DOCS_TOPICS` in `app/routes.js`.
 - **Types** (sub-folders, display order): `overview`, `requirements`, `design-options`, `audits`, `research`, `reference`, `guidance`.
 
-Each type folder can hold **`.md`** (rendered via the `marked` pipeline) and **`.html`** (self-contained artefacts, served raw and tagged "Interactive" on the index). The `/docs` index scans the tree on every request and groups it topic → type, so a new file appears with no route change. Files prefixed with `_` (e.g. `app/docs/_template.html`) are hidden from the index. URL shape: `/docs/<topic>/<type>/<file>` (no extension). Legacy `/artifacts` and flat `/docs/<file>` URLs 301-redirect into the tree.
+Each type folder can hold **`.md`** (rendered via the `marked` pipeline) and **`.html`** (self-contained artefacts, served raw and tagged "Interactive" on the index). The `/docs` index scans the tree on every request, so a new file appears with no route change. Files prefixed with `_` (e.g. `app/docs/_template.html`) are hidden from the index. URL shape: `/docs/<topic>/<type>/<file>` (no extension). Legacy `/artifacts` and flat `/docs/<file>` URLs 301-redirect into the tree.
+
+**How the index groups them.** By default a topic groups topic → type. A topic listed in `DOCS_AREAS` in `app/routes.js` instead groups by **work area** — what the work is about, not which folder the file sits in — because people arrive asking "what do we have on compliance checks", not "what design options do we have". Caseworking works this way. Each area lists docs by base filename, in the order given; **a doc missing from the map still shows, under "Not yet placed in a work area"** — so add new caseworking docs to an area. Folders stay as they are: the area map is a display layer over them.
+
+**Archiving a doc.** Move it into `app/docs/<topic>/archive/`, then update the links that point at it (`grep -rn` the slug). Archived docs are pulled out of the normal grouping and listed in a details component at the foot of the index. A stale link to the doc's old type folder 301-redirects to the archive copy, so nothing hard-breaks if a reference is missed.
 
 ### When to write a rich HTML artefact
 

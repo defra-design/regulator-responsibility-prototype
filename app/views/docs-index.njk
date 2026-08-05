@@ -46,33 +46,32 @@
 
       {% for topic in topics %}
         {% if topic.slug == activeTopic %}
-        {% for type in topic.types %}
 
-          {% if type.slug == 'problem-statements' %}
-            {# Present the high-level statement as the overarching problem, with
-               the rest grouped beneath it as focused area problems. #}
-            {% set overarching = null %}
-            {% set focused = [] %}
-            {% for doc in type.docs %}
-              {% if doc.filename == 'problem-statement-supporting-regulators' %}
-                {% set overarching = doc %}
-              {% else %}
-                {% set focused = (focused.push(doc), focused) %}
+          {# Topics with a work-area map group by what the work is about; the
+             rest fall back to grouping by type sub-folder. #}
+          {% if topic.areas %}
+            {% for area in topic.areas %}
+              {{ docTable(area.title, area.docs) }}
+            {% endfor %}
+          {% else %}
+            {% for type in topic.types %}
+              {% if type.slug != 'archive' %}
+                {{ docTable(type.title, type.docs) }}
               {% endif %}
             {% endfor %}
-
-            {% if overarching %}
-              {{ docTable("High-level problem statement", [overarching]) }}
-              {{ docTable("Focused area problems", focused) }}
-            {% else %}
-              {{ docTable(type.title, type.docs) }}
-            {% endif %}
-
-          {% else %}
-            {{ docTable(type.title, type.docs) }}
           {% endif %}
 
-        {% endfor %}
+          {% if topic.archive.length %}
+            {% set archiveHtml %}
+              {{ docTable("Archived documents", topic.archive) }}
+            {% endset %}
+            {{ govukDetails({
+              summaryText: "Archive (" + topic.archive.length + " documents)",
+              html: archiveHtml,
+              classes: "govuk-!-margin-top-6"
+            }) }}
+          {% endif %}
+
         {% endif %}
       {% endfor %}
 
