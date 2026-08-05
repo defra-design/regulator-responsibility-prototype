@@ -57,6 +57,9 @@
               <th class="govuk-table__header" scope="col" aria-sort="none">Organisation ID</th>
               <th class="govuk-table__header" scope="col" aria-sort="none">Accepted by</th>
               <th class="govuk-table__header" scope="col" aria-sort="descending" data-type="date">Accepted date</th>
+              {# The chart splits accepted by obligation, so the list has to
+                 say which is which or the segment leads nowhere useful. #}
+              <th class="govuk-table__header" scope="col" aria-sort="none">Recycling obligations</th>
               <th class="govuk-table__header" scope="col" aria-sort="none">User type</th>
             </tr>
           </thead>
@@ -75,6 +78,13 @@
                 </td>
                 <td class="govuk-table__cell" data-sort-value="{{ row.dateIso }}">
                   {% if row.date %}{{ row.date }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
+                </td>
+                <td class="govuk-table__cell" data-sort-value="{{ '1' if row.obligationStatus == 'met' else '0' }}">
+                  {% if row.obligationStatus == 'met' %}
+                    {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                  {% else %}
+                    {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                  {% endif %}
                 </td>
                 <td class="govuk-table__cell">{{ row.typeLabel }}</td>
               </tr>
