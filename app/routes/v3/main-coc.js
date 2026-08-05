@@ -1979,11 +1979,17 @@ function registerMainCocRoutes (router) {
   // shape before it is counted: nothing pending, every submission either
   // accepted, cancelled or still owed. The certificate list pages keep the live
   // mid-year data — only the report closes the window.
-  function buildReport (req) {
+  function buildReport (req, page) {
     var certs = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var base = '/' + version + '/certificates-of-compliance/main/' + (page || 'report')
     return cocReport.buildReportViewModel(cocReport.closeSubmissionWindow(certs), {
       complianceYear: COMPLIANCE_YEAR,
-      urlsFor: submissionUrlsFor
+      urlsFor: submissionUrlsFor,
+      // Each chart segment links to the list behind it, on whichever page is
+      // rendering — the two designs must not link at each other.
+      tabUrlFor: function (tab) {
+        return base + '?tab=' + tab + '#' + tab
+      }
     })
   }
 
@@ -1996,7 +2002,7 @@ function registerMainCocRoutes (router) {
   function renderReport (template) {
     return function (req, res) {
       res.render(version + '/certificates-of-compliance/main/' + template, {
-        report: buildReport(req),
+        report: buildReport(req, template),
         activeTab: activeReportTab(req),
         version: version
       })

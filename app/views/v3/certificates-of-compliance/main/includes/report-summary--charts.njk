@@ -1,88 +1,86 @@
 {#
-  Report summary — doughnut cards (design option 2).
+  Report summary — one ring for the whole period (design option 2).
 
-  Reuses the card treatment from the caseworking dashboard
-  (v3/caseworking/dashboard/includes/progress-dashboard-cards.njk) so the report
-  reads as the same service. Each ring is independent: it shows one state
-  against report.totals.totalSubmissions, the submissions the period expected.
-  They are not slices of one pie and do not need to sum to 100%.
+  The whole is every submission the period expected. Accepted and cancelled
+  together are the ones received; not submitted is the remainder. That is the
+  only whole all four segments fit inside — an outstanding submission cannot sit
+  within the ones received, because it never was.
 
-  The ring is decorative — role="img" carries the figure for a screen reader,
-  and the visually hidden table below repeats all four as data.
+  The four segments sum to exactly 100%: percentages are apportioned by largest
+  remainder in app/lib/coc-report.js, so the chart cannot disagree with itself
+  the way four independently rounded figures did.
+
+  Accessibility: the SVG is decorative. Every figure in it is repeated in the
+  legend beside it as a real link to that segment's list, and again in the
+  visually hidden table. Colour is never the only channel — each segment is
+  named and numbered. Without JavaScript the links still work; the hover
+  highlight is the only thing lost.
 
   Requires in the parent scope: report
 #}
 
-{% macro doughnutCard(label, count, total, percent, headerModifier, inverted) %}
-  <div class="v3-progress-card">
-    <h3 class="v3-progress-card__header v3-progress-card__header--{{ headerModifier }}">{{ label }}</h3>
-    <div class="v3-card-doughnut" role="img" aria-label="{{ label }}: {{ count }} of {{ total }} ({{ percent }}%)">
-      <div class="v3-card-doughnut__ring v3-card-doughnut__ring--{{ headerModifier }}{{ ' v3-card-doughnut__ring--inverted' if inverted }}" aria-hidden="true" style="--fill: {{ percent }}%;"></div>
-      <div class="v3-card-doughnut__cutout" aria-hidden="true"></div>
-      <div class="v3-card-doughnut__centre" aria-hidden="true">
-        <span class="v3-card-doughnut__value">{{ percent }}%</span>
-        <span class="v3-card-doughnut__count">{{ count | numComma }} of {{ total | numComma }}</span>
-      </div>
-    </div>
-  </div>
-{% endmacro %}
-
-{% set totalSubmissions = report.totals.totalSubmissions %}
-
-<div class="v3-progress-dashboard govuk-!-margin-bottom-6">
-
-  <div class="govuk-grid-row">
-    <div class="govuk-grid-column-one-half">
-      {{ doughnutCard("Received", report.totals.received, totalSubmissions, report.totals.receivedPercent, "grey") }}
-    </div>
-    <div class="govuk-grid-column-one-half">
-      {{ doughnutCard("Accepted", report.totals.accepted, totalSubmissions, report.totals.acceptedPercent, "green") }}
-    </div>
+<div class="govuk-grid-row govuk-!-margin-bottom-6" data-module="app-report-donut">
+  <div class="govuk-grid-column-one-half">
+    {# viewBox is square and the circle is drawn from the top: the group is
+       rotated -90deg so the first segment starts at 12 o'clock. #}
+    <svg class="v3-report-donut" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+      <g transform="rotate(-90 100 100)">
+        {% for segment in report.segments %}
+          {% if segment.count > 0 %}
+            <circle
+              class="v3-report-donut__segment v3-report-donut__segment--{{ segment.key }}"
+              data-segment="{{ segment.key }}"
+              cx="100" cy="100" r="{{ report.donut.radius }}"
+              stroke-dasharray="{{ segment.dashArray }}"
+              stroke-dashoffset="{{ segment.dashOffset }}"></circle>
+          {% endif %}
+        {% endfor %}
+      </g>
+      {# Swapped for the hovered segment's figures by the JS, and put back on
+         the way out. Decorative, so nothing is announced twice. #}
+      <text class="v3-report-donut__centre-number" x="100" y="98" text-anchor="middle" data-donut-number>{{ report.totals.totalSubmissions | numComma }}</text>
+      <text class="v3-report-donut__centre-label" x="100" y="120" text-anchor="middle" data-donut-label>[Label]</text>
+    </svg>
   </div>
 
-  <div class="govuk-grid-row govuk-!-margin-top-4">
-    <div class="govuk-grid-column-one-half">
-      {# Inverted: the accent fills the remainder, so a small figure still reads
-         as the problem area rather than as progress. #}
-      {{ doughnutCard("Cancelled", report.totals.cancelled, totalSubmissions, report.totals.cancelledPercent, "red", true) }}
-    </div>
-    <div class="govuk-grid-column-one-half">
-      {{ doughnutCard("Not submitted", report.totals.notSubmitted, totalSubmissions, report.totals.notSubmittedPercent, "blue", true) }}
-    </div>
+  <div class="govuk-grid-column-one-half">
+    <ul class="v3-report-donut-legend">
+      {% for segment in report.segments %}
+        <li class="v3-report-donut-legend__item" data-segment-item="{{ segment.key }}">
+          <a class="v3-report-donut-legend__link govuk-link govuk-link--no-visited-state" href="{{ segment.url }}">
+            <span class="v3-report-donut-legend__swatch v3-report-donut-legend__swatch--{{ segment.key }}" aria-hidden="true"></span>
+            <span class="v3-report-donut-legend__label">{{ segment.label }}</span>
+            <span class="v3-report-donut-legend__count">{{ segment.count | numComma }}</span>
+            <span class="v3-report-donut-legend__percent">{{ segment.percent }}%</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
   </div>
-
-  {# The charts as data, for anyone not reading the rings. #}
-  <table class="govuk-table govuk-visually-hidden">
-    <caption class="govuk-table__caption">[Summary table caption]</caption>
-    <thead class="govuk-table__head">
-      <tr class="govuk-table__row">
-        <th class="govuk-table__header" scope="col">Status</th>
-        <th class="govuk-table__header" scope="col">Count</th>
-        <th class="govuk-table__header" scope="col">Percentage</th>
-      </tr>
-    </thead>
-    <tbody class="govuk-table__body">
-      <tr class="govuk-table__row">
-        <td class="govuk-table__cell">Received</td>
-        <td class="govuk-table__cell">{{ report.totals.received }}</td>
-        <td class="govuk-table__cell">{{ report.totals.receivedPercent }}%</td>
-      </tr>
-      <tr class="govuk-table__row">
-        <td class="govuk-table__cell">Accepted</td>
-        <td class="govuk-table__cell">{{ report.totals.accepted }}</td>
-        <td class="govuk-table__cell">{{ report.totals.acceptedPercent }}%</td>
-      </tr>
-      <tr class="govuk-table__row">
-        <td class="govuk-table__cell">Cancelled</td>
-        <td class="govuk-table__cell">{{ report.totals.cancelled }}</td>
-        <td class="govuk-table__cell">{{ report.totals.cancelledPercent }}%</td>
-      </tr>
-      <tr class="govuk-table__row">
-        <td class="govuk-table__cell">Not submitted</td>
-        <td class="govuk-table__cell">{{ report.totals.notSubmitted }}</td>
-        <td class="govuk-table__cell">{{ report.totals.notSubmittedPercent }}%</td>
-      </tr>
-    </tbody>
-  </table>
-
 </div>
+
+{# The chart as data, for anyone not reading the ring. #}
+<table class="govuk-table govuk-visually-hidden">
+  <caption class="govuk-table__caption">[Summary table caption]</caption>
+  <thead class="govuk-table__head">
+    <tr class="govuk-table__row">
+      <th class="govuk-table__header" scope="col">Status</th>
+      <th class="govuk-table__header" scope="col">Submissions</th>
+      <th class="govuk-table__header" scope="col">Percentage</th>
+    </tr>
+  </thead>
+  <tbody class="govuk-table__body">
+    {% for segment in report.segments %}
+      <tr class="govuk-table__row">
+        <td class="govuk-table__cell">{{ segment.label }}</td>
+        <td class="govuk-table__cell">{{ segment.count }}</td>
+        <td class="govuk-table__cell">{{ segment.percent }}%</td>
+      </tr>
+    {% endfor %}
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">Received</td>
+      <td class="govuk-table__cell">{{ report.totals.received }}</td>
+      <td class="govuk-table__cell">{{ report.totals.receivedPercent }}%</td>
+    </tr>
+  </tbody>
+</table>

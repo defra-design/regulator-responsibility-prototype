@@ -565,6 +565,68 @@ window.GOVUKPrototypeKit.documentReady(() => {
   }
 
   // --------------------------------------------
+  // Report summary ring — highlight a segment from the chart or the legend.
+  //
+  // Guarded by data-module="app-report-donut". Progressive enhancement: the
+  // chart is drawn server-side and every legend row is a real link to that
+  // segment's list, so without JS the only thing lost is the highlight.
+  //
+  // Figures are read out of the legend rather than repeated in a data
+  // attribute — one source on the page, so the two cannot drift apart.
+  // --------------------------------------------
+  var donutEl = document.querySelector('[data-module="app-report-donut"]')
+  if (donutEl) {
+    var donutNumber = donutEl.querySelector('[data-donut-number]')
+    var donutLabel = donutEl.querySelector('[data-donut-label]')
+    var restNumber = donutNumber ? donutNumber.textContent : ''
+    var restLabel = donutLabel ? donutLabel.textContent : ''
+
+    var segmentEls = donutEl.querySelectorAll('[data-segment]')
+    var legendEls = donutEl.querySelectorAll('[data-segment-item]')
+
+    var focusSegment = function (key) {
+      segmentEls.forEach(function (el) {
+        el.classList.toggle('v3-report-donut__segment--active', el.getAttribute('data-segment') === key)
+      })
+      legendEls.forEach(function (el) {
+        var isMatch = el.getAttribute('data-segment-item') === key
+        el.classList.toggle('v3-report-donut-legend__item--muted', !isMatch)
+        if (!isMatch) return
+        var count = el.querySelector('.v3-report-donut-legend__count')
+        var percent = el.querySelector('.v3-report-donut-legend__percent')
+        if (donutNumber && count) donutNumber.textContent = count.textContent.trim()
+        if (donutLabel && percent) donutLabel.textContent = percent.textContent.trim()
+      })
+    }
+
+    var clearSegment = function () {
+      segmentEls.forEach(function (el) { el.classList.remove('v3-report-donut__segment--active') })
+      legendEls.forEach(function (el) { el.classList.remove('v3-report-donut-legend__item--muted') })
+      if (donutNumber) donutNumber.textContent = restNumber
+      if (donutLabel) donutLabel.textContent = restLabel
+    }
+
+    segmentEls.forEach(function (el) {
+      var key = el.getAttribute('data-segment')
+      el.addEventListener('mouseenter', function () { focusSegment(key) })
+      el.addEventListener('mouseleave', clearSegment)
+    })
+
+    legendEls.forEach(function (el) {
+      var key = el.getAttribute('data-segment-item')
+      el.addEventListener('mouseenter', function () { focusSegment(key) })
+      el.addEventListener('mouseleave', clearSegment)
+      // Keyboard users tab the legend links, so the highlight has to follow
+      // focus as well as the pointer.
+      var link = el.querySelector('a')
+      if (link) {
+        link.addEventListener('focus', function () { focusSegment(key) })
+        link.addEventListener('blur', clearSegment)
+      }
+    })
+  }
+
+  // --------------------------------------------
   // V3 search — incremental client-side substring filter
   //
   // Opt-in via data-module="v3-search" on a wrapper that contains:

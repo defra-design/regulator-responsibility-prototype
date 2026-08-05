@@ -1329,6 +1329,130 @@
     @include govuk-font($size: 16, $weight: bold);
   }
 
+  // ============================================
+  // Report summary ring
+  // ============================================
+  //
+  // One chart for the whole period, sized to its column rather than fixed, so
+  // it can carry four segments at a readable size. Drawn as one circle per
+  // segment with stroke-dasharray, so each arc is a real element that can be
+  // hovered, and the arcs tile exactly with no seams.
+  //
+  // The SVG is decorative — the legend beside it carries the same figures as
+  // links, and a data table repeats them for anyone not reading the chart.
+
+  .v3-report-donut {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    overflow: visible;
+  }
+
+  .v3-report-donut__segment {
+    fill: none;
+    stroke-width: 34;
+    transition: stroke-width 0.15s ease-in-out;
+  }
+
+  // Lifts the hovered or focused segment out of the ring without moving the
+  // others, so the highlight reads without the chart reflowing.
+  .v3-report-donut__segment--active {
+    stroke-width: 44;
+  }
+
+  .v3-report-donut__segment--accepted-met     { stroke: $v3-chart-green; }
+  .v3-report-donut__segment--accepted-not-met { stroke: $v3-chart-orange; }
+  .v3-report-donut__segment--cancelled        { stroke: $v3-chart-dark-grey; }
+  .v3-report-donut__segment--not-submitted    { stroke: $v3-chart-blue; }
+
+  .v3-report-donut__centre-number {
+    @include govuk-font($size: 48, $weight: bold);
+    fill: $govuk-text-colour;
+  }
+
+  .v3-report-donut__centre-label {
+    @include govuk-font($size: 16);
+    fill: $govuk-secondary-text-colour;
+  }
+
+  // Legend — a vertical list of links, one per segment, each opening that
+  // segment's list. Vertical rather than the dashboard's centred row because it
+  // sits beside the chart rather than beneath it.
+  .v3-report-donut-legend {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .v3-report-donut-legend__item {
+    border-bottom: 1px solid $govuk-border-colour;
+
+    &:first-child {
+      border-top: 1px solid $govuk-border-colour;
+    }
+  }
+
+  .v3-report-donut-legend__link {
+    display: flex;
+    align-items: baseline;
+    gap: govuk-spacing(2);
+    padding: govuk-spacing(2);
+    text-decoration: none;
+
+    &:hover {
+      background-color: govuk-colour("light-grey");
+    }
+
+    // The whole row is the target, so the focus state has to cover the row
+    // rather than just the text inside it.
+    &:focus {
+      outline: $govuk-focus-width solid $govuk-focus-colour;
+      outline-offset: 0;
+      background-color: $govuk-focus-colour;
+      box-shadow: 0 -2px $govuk-focus-colour, 0 4px $govuk-text-colour;
+    }
+  }
+
+  .v3-report-donut-legend__swatch {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 2px;
+    flex-shrink: 0;
+    // Nudges the square onto the text baseline it sits beside.
+    transform: translateY(2px);
+  }
+
+  .v3-report-donut-legend__swatch--accepted-met     { background-color: $v3-chart-green; }
+  .v3-report-donut-legend__swatch--accepted-not-met { background-color: $v3-chart-orange; }
+  .v3-report-donut-legend__swatch--cancelled        { background-color: $v3-chart-dark-grey; }
+  .v3-report-donut-legend__swatch--not-submitted    { background-color: $v3-chart-blue; }
+
+  .v3-report-donut-legend__label {
+    @include govuk-font($size: 19);
+    flex-grow: 1;
+  }
+
+  .v3-report-donut-legend__count {
+    @include govuk-font($size: 19, $weight: bold);
+    white-space: nowrap;
+  }
+
+  .v3-report-donut-legend__percent {
+    @include govuk-font($size: 19);
+    color: $govuk-secondary-text-colour;
+    white-space: nowrap;
+    min-width: 3.5em;
+    text-align: right;
+  }
+
+  // Dimmed while another segment is highlighted, so the active one stands out
+  // in the legend as well as in the ring.
+  .v3-report-donut-legend__item--muted .v3-report-donut-legend__link {
+    opacity: 0.5;
+  }
+
   // Sticky decision panel — sticks to viewport bottom while scrolling,
   // unsticks when parent container ends (never overlaps footer).
   .v3-sticky-action-panel {
