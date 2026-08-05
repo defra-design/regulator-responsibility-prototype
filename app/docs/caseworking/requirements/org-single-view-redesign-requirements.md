@@ -4,7 +4,7 @@
 
 A redesign of the regulator [organisation single view](/v3/caseworking/producer-view/version-1?orgId=100332) so a caseworker can see **where a producer is at and what needs doing**, then drill into a process for the detail. The model below was agreed with the team on 10 June 2026 and supersedes the earlier draft.
 
-The visual record is in the companion [design‑options doc](/docs/caseworking/design-options/org-single-view-design-options). Both are grounded in the prototype's [caseworking pattern research](/docs/caseworking/research/caseworking-patterns-across-govuk-design-systems) and [industry best‑practice research](/docs/caseworking/research/caseworking-patterns-industry-best-practice).
+The visual record is in the companion [design‑options doc](/docs/caseworking/archive/org-single-view-design-options). Both are grounded in the prototype's [caseworking pattern research](/docs/caseworking/archive/caseworking-patterns-across-govuk-design-systems) and [industry best‑practice research](/docs/caseworking/archive/caseworking-patterns-industry-best-practice).
 
 > **Build as an isolated proof of concept.** The design and its mock data are self‑contained: their own route, views folder and mock data file. Do **not** modify or enrich the shared datasets (`submissions.json`, `certificates.json`, `previous-submissions.json`, `prn-obligations.json`) or the existing org‑single‑view files. Mirror the v3 feature‑folder pattern so it can be demoed on its own.
 
@@ -141,4 +141,4 @@ Structural/people changes are **"changed" markers**, not risk flags.
 
 ---
 
-*Numbers, names and dates in examples are illustrative. Sources: prototype [caseworking pattern research](/docs/caseworking/research/caseworking-patterns-across-govuk-design-systems) · [industry best‑practice research](/docs/caseworking/research/caseworking-patterns-industry-best-practice) · live page [`/v3/caseworking/producer-view/version-1?orgId=100332`](/v3/caseworking/producer-view/version-1?orgId=100332).*
+*Numbers, names and dates in examples are illustrative. Sources: prototype [caseworking pattern research](/docs/caseworking/archive/caseworking-patterns-across-govuk-design-systems) · [industry best‑practice research](/docs/caseworking/archive/caseworking-patterns-industry-best-practice) · live page [`/v3/caseworking/producer-view/version-1?orgId=100332`](/v3/caseworking/producer-view/version-1?orgId=100332).*

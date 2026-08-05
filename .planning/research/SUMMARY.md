@@ -224,8 +224,8 @@ Phases with standard patterns (lower planning overhead):
 - `app/data/team-config.json` — confirmed `compliance-schemes` team: 1 team-lead + 10 caseworkers
 - `node_modules/@ministryofjustice/frontend/moj/components/` — all MoJ component dirs confirmed; `mojTag` confirmed archived
 - `node_modules/govuk-frontend/dist/govuk/components/` — all GOV.UK macros confirmed native in 5.13.0
-- `app/docs/caseworking/research/caseworking-patterns-across-govuk-design-systems.html` — GOV.UK/MoJ casework component patterns
-- `app/docs/caseworking/research/caseworking-patterns-industry-best-practice.html` — enterprise patterns; names orchestration gaps v4.0 fills
+- `app/docs/caseworking/archive/caseworking-patterns-across-govuk-design-systems.html` — GOV.UK/MoJ casework component patterns
+- `app/docs/caseworking/archive/caseworking-patterns-industry-best-practice.html` — enterprise patterns; names orchestration gaps v4.0 fills
 - `app/docs/caseworking/research/data-comparison-compliance-evidence-base.html` — ±20% threshold is provisional; audit trail not optional for enforcement evidence
 - `.planning/PROJECT.md` — v4.0 scope, validated decisions, Out of Scope
 

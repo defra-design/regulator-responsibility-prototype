@@ -196,8 +196,8 @@ The end-to-end story must be walkable: **risk → flag → team lead → allocat
 ## Sources
 
 **Internal (authoritative — build on, do not repeat):**
-- `app/docs/caseworking/research/caseworking-patterns-across-govuk-design-systems.html` — GOV.UK/MoJ casework component patterns. HIGH.
-- `app/docs/caseworking/research/caseworking-patterns-industry-best-practice.html` — enterprise/case-mgmt patterns, graded; names the orchestration *gaps*. HIGH.
+- `app/docs/caseworking/archive/caseworking-patterns-across-govuk-design-systems.html` — GOV.UK/MoJ casework component patterns. HIGH.
+- `app/docs/caseworking/archive/caseworking-patterns-industry-best-practice.html` — enterprise/case-mgmt patterns, graded; names the orchestration *gaps*. HIGH.
 - `app/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS.md` — regulator pain points (workflow/case mgmt, team-lead dashboards, org overview). HIGH.
 - `app/docs/caseworking/overview/CW_PROTOTYPE-OVERVIEW.md` — roles, validated single-list hypothesis (note: scoped reporting dashboards out — v4.0 reopens an *operational* dashboard, not analytics). HIGH.
 - `app/docs/caseworking/requirements/org-single-view-redesign-requirements.md` — the signal engine (±20% variance, PRN pace, late/missing, resubmission re-check) the pipeline reuses. HIGH.

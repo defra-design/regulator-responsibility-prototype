@@ -431,7 +431,7 @@ Indicative phases (final names set by the roadmap). The dependency order is: sca
 
 ### Domain research (HIGH confidence)
 - `app/docs/caseworking/research/data-comparison-compliance-evidence-base.html` — "The ±20% threshold is a design choice, not a research finding… marked as provisional and for the regulator to sign off"; audit trail "not optional" for enforcement evidence; "RPD lacks critical audit trails, data is overwritten"
-- `app/docs/caseworking/research/caseworking-patterns-industry-best-practice.html` — Pega worklist/workbasket (team vs personal queue), scannable/sortable/selectable case list, immutable audit trail as a legal requirement, queue empty/error states "foundational not polish", role-based saved views, deadline countdown + "N at risk" metric, self-assign-from-pool visible-to-avoid-duplication, "skip AI recommendation engines (revisit later)"
+- `app/docs/caseworking/archive/caseworking-patterns-industry-best-practice.html` — Pega worklist/workbasket (team vs personal queue), scannable/sortable/selectable case list, immutable audit trail as a legal requirement, queue empty/error states "foundational not polish", role-based saved views, deadline countdown + "N at risk" metric, self-assign-from-pool visible-to-avoid-duplication, "skip AI recommendation engines (revisit later)"
 - `app/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS.md` — workflow/case-management and dashboard needs (operational vs analytical), org overview, historical comparison, resubmission audit trail
 
 ### External (MEDIUM–HIGH confidence — corroborates auto-approval risks)

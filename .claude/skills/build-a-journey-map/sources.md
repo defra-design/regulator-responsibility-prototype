@@ -24,7 +24,7 @@ Good for frontstage actions and stage timings. Never a source for a pain point.
 | pEPR guidance | `/docs/shared/guidance/PEPR_GUIDANCE` |
 | EPR regulations | `/docs/shared/guidance/epr-regs` |
 | PRN obligations | `/docs/shared/guidance/PRN_OBLIGATIONS` |
-| pEPR submission timeline | `/docs/caseworking/reference/pepr-submission-timeline` |
+| pEPR submission timeline | `/docs/caseworking/archive/pepr-submission-timeline` |
 | Spreadsheet landscape analysis | `/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis` — 28 real regulator spreadsheets, 74 checks; grounds what teams actually check |
 | Regulator checklists | `/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants` — real EA working checklists |
 
@@ -38,7 +38,7 @@ citing them for a pain launders an inference into an apparent finding.
 | Compliance checking opportunities | `/docs/caseworking/product/compliance-checking-opportunities` |
 | Capability build approach | `/docs/caseworking/product/capability-build-approach` |
 | Direct registrants kickoff | `/docs/caseworking/product/direct-registrants-kickoff` |
-| Problem statements | `/docs/caseworking/problem-statements/*` |
+| Problem statements | `/docs/caseworking/archive/problem-statement-*` |
 
 ## Existing maps
 
