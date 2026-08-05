@@ -756,7 +756,8 @@ const DOCS_AREAS = {
         'checklist-cross-analysis',
         'pom-h1-h2-comparison',
         'spreadsheet-landscape-analysis',
-        'compliance-checking-opportunities'
+        'compliance-checking-opportunities',
+        'data-comparison-compliance-evidence-base'
       ]
     },
     {
@@ -764,13 +765,8 @@ const DOCS_AREAS = {
       docs: ['org-single-view-redesign-requirements']
     },
     {
-      title: 'Comparing data across reporting periods',
-      docs: ['data-comparison-compliance-evidence-base']
-    },
-    {
       title: 'How the teams work today',
       docs: [
-        'regulator-workflow',
         'CW_REGULATOR_TEAMS',
         'direct-registration-journey-map',
         'schemes-journey-map',
