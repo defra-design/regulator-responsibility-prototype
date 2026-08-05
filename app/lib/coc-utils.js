@@ -499,6 +499,7 @@ function buildEventLog (cert, urls) {
       orgName: cert.orgName,
       type: cert.type,
       typeLabel: cert.typeLabel,
+      obligationStatus: cert.obligationStatus || null,
       action: entry.action,
       // Display form stays whatever the source held — the static JSON already
       // carries '2 November 2026' and reformatting it would be a no-op.

@@ -206,8 +206,93 @@ function toRow (event) {
     countTotal: event.occurrenceTotal,
     countLabel: event.occurrence + ' of ' + event.occurrenceTotal,
     typeLabel: event.typeLabel,
+    obligationStatus: event.obligationStatus,
     viewUrl: event.viewUrl
   }
+}
+
+// ============================================
+// SUMMARY CHART
+// ============================================
+
+/**
+ * Round a set of parts to whole percentages that still sum to 100.
+ *
+ * Rounding each part on its own does not hold: accepted is 92.5% and cancelled
+ * 2.78%, which round to 93 and 3 and imply 96% received — but received is
+ * 95.28%, which rounds to 95. The chart then visibly failed to add up.
+ *
+ * Largest remainder: floor everything, then hand the leftover points to the
+ * parts with the biggest fractions.
+ *
+ * @param {Array} counts - the parts, in display order
+ * @param {number} total - the whole
+ * @returns {Array} whole percentages, summing to exactly 100 (or all 0)
+ */
+function roundToHundred (counts, total) {
+  if (!total) return counts.map(function () { return 0 })
+
+  const exact = counts.map(function (count) { return (count / total) * 100 })
+  const floors = exact.map(function (value) { return Math.floor(value) })
+  let remaining = 100 - floors.reduce(function (sum, value) { return sum + value }, 0)
+
+  exact
+    .map(function (value, index) { return { index: index, fraction: value - Math.floor(value) } })
+    .sort(function (a, b) { return b.fraction - a.fraction })
+    .slice(0, Math.max(0, remaining))
+    .forEach(function (entry) { floors[entry.index]++ })
+
+  return floors
+}
+
+// Geometry for an SVG ring drawn as a single circle per segment, using
+// stroke-dasharray to show only that segment's arc. Segments are laid end to
+// end from the top, so they tile exactly with no seams.
+const DONUT = { radius: 70, circumference: 2 * Math.PI * 70 }
+
+/**
+ * Build the segments of the summary ring.
+ *
+ * The whole is every submission the period expected. Accepted and cancelled
+ * together are the ones received; not submitted is the remainder. That is the
+ * only whole all four fit inside — an outstanding submission cannot sit within
+ * the ones received, because it never was.
+ *
+ * @param {Object} counts - { acceptedMet, acceptedNotMet, cancelled, notSubmitted }
+ * @param {Object} opts - { tabUrlFor(tab) }
+ * @returns {Array} segments with geometry, percentage and a link to their list
+ */
+function buildDonutSegments (counts, opts) {
+  const options = opts || {}
+  const tabUrlFor = options.tabUrlFor || function () { return null }
+
+  const parts = [
+    { key: 'accepted-met', label: 'Accepted — obligations met', count: counts.acceptedMet, tab: 'accepted' },
+    { key: 'accepted-not-met', label: 'Accepted — obligations not met', count: counts.acceptedNotMet, tab: 'accepted' },
+    { key: 'cancelled', label: 'Cancelled', count: counts.cancelled, tab: 'cancelled' },
+    { key: 'not-submitted', label: 'Not submitted', count: counts.notSubmitted, tab: 'not-submitted' }
+  ]
+
+  const total = parts.reduce(function (sum, part) { return sum + part.count }, 0)
+  const percents = roundToHundred(parts.map(function (part) { return part.count }), total)
+
+  let travelled = 0
+  return parts.map(function (part, index) {
+    // Geometry uses the exact fraction, not the rounded percentage, so the
+    // arcs tile perfectly even though the labels are whole numbers.
+    const length = total ? (part.count / total) * DONUT.circumference : 0
+    const segment = {
+      key: part.key,
+      label: part.label,
+      count: part.count,
+      percent: percents[index],
+      url: tabUrlFor(part.tab),
+      dashArray: length + ' ' + (DONUT.circumference - length),
+      dashOffset: -travelled
+    }
+    travelled += length
+    return segment
+  })
 }
 
 // Newest decision first, and a stable tie-break so two events on the same day
@@ -217,11 +302,6 @@ function byNewest (a, b) {
   if (a.dateIso && !b.dateIso) return -1
   if (!a.dateIso && b.dateIso) return 1
   return a.orgId.localeCompare(b.orgId)
-}
-
-function percentOf (part, whole) {
-  if (!whole) return 0
-  return Math.round((part / whole) * 100)
 }
 
 /**
@@ -288,19 +368,46 @@ function buildReportViewModel (certs, opts) {
   // percentages can be read against each other.
   const totalSubmissions = received + notSubmitted
 
+  const acceptedMet = acceptedRows.filter(function (row) { return row.obligationStatus === 'met' }).length
+  const acceptedNotMet = acceptedRows.length - acceptedMet
+
+  const segments = buildDonutSegments({
+    acceptedMet: acceptedMet,
+    acceptedNotMet: acceptedNotMet,
+    cancelled: cancelledRows.length,
+    notSubmitted: notSubmitted
+  }, { tabUrlFor: options.tabUrlFor })
+
+  // Derived from the segments rather than rounded again, so the headline
+  // figures cannot disagree with the chart they sit beside.
+  const percentFor = function (key) {
+    const match = segments.filter(function (segment) { return segment.key === key })[0]
+    return match ? match.percent : 0
+  }
+  const acceptedPercent = percentFor('accepted-met') + percentFor('accepted-not-met')
+  const cancelledPercent = percentFor('cancelled')
+
   return {
     periodLabel: complianceYear ? String(complianceYear) : null,
+    segments: segments,
+    donut: DONUT,
     totals: {
       received: received,
       accepted: acceptedRows.length,
+      acceptedMet: acceptedMet,
+      acceptedNotMet: acceptedNotMet,
       cancelled: cancelledRows.length,
       pending: pending,
       notSubmitted: notSubmitted,
       totalSubmissions: totalSubmissions,
-      receivedPercent: percentOf(received, totalSubmissions),
-      acceptedPercent: percentOf(acceptedRows.length, totalSubmissions),
-      cancelledPercent: percentOf(cancelledRows.length, totalSubmissions),
-      notSubmittedPercent: percentOf(notSubmitted, totalSubmissions)
+      // Received is accepted plus cancelled, so its percentage is too. Rounding
+      // it independently is what made 93 + 3 sit beside a received of 95.
+      receivedPercent: acceptedPercent + cancelledPercent,
+      acceptedPercent: acceptedPercent,
+      acceptedMetPercent: percentFor('accepted-met'),
+      acceptedNotMetPercent: percentFor('accepted-not-met'),
+      cancelledPercent: cancelledPercent,
+      notSubmittedPercent: percentFor('not-submitted')
     },
     acceptedRows: acceptedRows,
     cancelledRows: cancelledRows,
@@ -332,6 +439,7 @@ const REPORT_COLUMNS = {
     { label: 'Organisation ID', value: function (r) { return r.orgId } },
     { label: 'Accepted by', value: function (r) { return r.by || 'No data' } },
     { label: 'Accepted date', value: function (r) { return r.date || 'No data' } },
+    { label: 'Recycling obligations', value: function (r) { return r.obligationStatus === 'met' ? 'Met' : 'Not met' } },
     { label: 'User type', value: function (r) { return r.typeLabel } }
   ],
   cancelled: [
