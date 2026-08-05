@@ -751,6 +751,8 @@ const DOCS_AREAS = {
     {
       title: 'Compliance checks',
       docs: [
+        'problem-statement-compliance-checks-off-the-system',
+        'problem-statement-comparing-data-across-reporting-periods',
         'regulator-checklist-direct-registrants',
         'regulator-checklist-small-direct-registrants',
         'checklist-cross-analysis',
@@ -762,11 +764,22 @@ const DOCS_AREAS = {
     },
     {
       title: 'Organisation single view',
-      docs: ['org-single-view-redesign-requirements']
+      docs: [
+        'problem-statement-single-view-of-a-producer',
+        'org-single-view-redesign-requirements'
+      ]
+    },
+    {
+      title: 'Managing and allocating casework',
+      docs: [
+        'problem-statement-case-allocation',
+        'problem-statement-knowing-what-needs-attention'
+      ]
     },
     {
       title: 'How the teams work today',
       docs: [
+        'problem-statement-team-size-ways-of-working',
         'CW_REGULATOR_TEAMS',
         'direct-registration-journey-map',
         'schemes-journey-map',
@@ -789,6 +802,7 @@ const DOCS_AREAS = {
     {
       title: 'Product direction',
       docs: [
+        'problem-statement-supporting-regulators',
         'vision-outcomes-and-measures-diagram',
         'capability-build-approach',
         'direct-registrants-kickoff'
