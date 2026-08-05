@@ -1,17 +1,38 @@
 {
-  "generatedAt": "2026-08-04T13:15:02.381Z",
+  "generatedAt": "2026-08-05T20:43:29.505Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "csoc-period-report",
-        "title": "chore(main): pick up the scenarios stub for the report variant",
-        "body": "",
-        "date": "2026-08-04",
-        "isoDate": "2026-08-04T13:36:35+01:00",
-        "fileCount": 20,
+        "title": "feat(main): show recycling obligations in the accepted list",
+        "body": "Why the summary splits accepted by whether obligations were met, so the list\nbehind it has to say which is which — otherwise the chart segment leads to a\nlist that cannot answer the question it just raised.\n\nUses the Met and Not met tags the certificate lists already carry.",
+        "date": "2026-08-05",
+        "isoDate": "2026-08-05T21:42:48+01:00",
+        "fileCount": 22,
         "commits": [
+          {
+            "sha": "80bf85c29e2f442002c8eff0f8c072570b10f476",
+            "shortSha": "80bf85c",
+            "subject": "feat(main): show recycling obligations in the accepted list",
+            "isoDate": "2026-08-05T21:42:48+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/80bf85c29e2f442002c8eff0f8c072570b10f476"
+          },
+          {
+            "sha": "b33b6aa03b6ce65ee491de0d55497d828bdff40a",
+            "shortSha": "b33b6aa",
+            "subject": "feat(main): show the period as one ring instead of four",
+            "isoDate": "2026-08-05T21:42:48+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b33b6aa03b6ce65ee491de0d55497d828bdff40a"
+          },
+          {
+            "sha": "66969680ccada6c9e704e96f437d4f8765dceaf3",
+            "shortSha": "6696968",
+            "subject": "fix(coc-report): make the summary percentages add up",
+            "isoDate": "2026-08-05T21:42:48+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/66969680ccada6c9e704e96f437d4f8765dceaf3"
+          },
           {
             "sha": "da7f6116800f13d1398cf6a8687f0eca11b894db",
             "shortSha": "da7f611",
@@ -2650,6 +2671,23 @@
     "caseworking-submission-allocation": [
       {
         "slug": null,
+        "title": "docs(caseworking): archive superseded design options, problem statements and early research",
+        "body": "Why the caseworking library had grown to hold work that has since been\nanswered: the three design-options docs whose designs are now built, all\nseven problem statements (superseded by the vision, outcomes and the\ndirect-registrants kick-off), the two 2 June pattern-research docs from\ndiscovery, and the submission timeline now covered by the eight journey\nmaps. Thirteen docs move to caseworking/archive; every inbound link is\nrepointed at the archive path.",
+        "date": "2026-08-05",
+        "isoDate": "2026-08-05T21:26:00+01:00",
+        "fileCount": 34,
+        "commits": [
+          {
+            "sha": "7476247bdc43cada0eb3558f1bd4ea78962875eb",
+            "shortSha": "7476247",
+            "subject": "docs(caseworking): archive superseded design options, problem statements and early research",
+            "isoDate": "2026-08-05T21:26:00+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7476247bdc43cada0eb3558f1bd4ea78962875eb"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "case notes - no data",
         "body": "",
         "date": "2026-07-20",
@@ -3138,23 +3176,6 @@
             "subject": "Allocation: rework packaging caseworker as a \"Your tasks\" view",
             "isoDate": "2026-06-25T09:28:40+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b2f0887d4577820332ba6db6b4d3650da46363fa"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Allocation: rework registration caseworker as a \"Your tasks\" view",
-        "body": "Mirror the CoC allocation caseworker rework onto registration:\n- Drop self-allocation (no checkboxes, no \"Assign to me\", no pool tabs);\n  retire the caseworker assign-to-me POST and assign-self GET handlers and\n  the dead self-assign banner wiring.\n- Split the caseload into two tabs via a mineOnly branch in the tabs include:\n  \"Submissions to action\" (Pending/Updated/Queried) and \"Completed\n  submissions\" (Granted/Refused), Assigned-to column hidden on both.\n- Active sorts oldest-first, Completed most-recent-first, aligned via\n  reg.dateSortKey + sortDir.\n\nTeam-lead view unchanged.",
-        "date": "2026-06-25",
-        "isoDate": "2026-06-25T09:24:12+01:00",
-        "fileCount": 6,
-        "commits": [
-          {
-            "sha": "a9e4f43d0b8c1f7b8780ac6a534b1783267d26f0",
-            "shortSha": "a9e4f43",
-            "subject": "Allocation: rework registration caseworker as a \"Your tasks\" view",
-            "isoDate": "2026-06-25T09:24:12+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a9e4f43d0b8c1f7b8780ac6a534b1783267d26f0"
           }
         ]
       }
