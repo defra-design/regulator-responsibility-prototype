@@ -33,13 +33,18 @@
    every list stacked with a Status column saying which is which. Four downloads
    inside the tabs made getting the period into a spreadsheet a four-step job
    with four files to join up afterwards. #}
-{# One download, above the tabs and outside them, because it is not a download
-   of the list you happen to be looking at — it is the whole report in one file,
-   every list stacked with a Status column saying which is which. Four downloads
+{# One download of the whole report, above the tabs and outside them, because it
+   is not a download of the list you happen to be looking at. Four downloads
    inside the tabs made getting the period into a spreadsheet a four-step job
-   with four files to join up afterwards. #}
+   with four files to join up afterwards.
+
+   A spreadsheet rather than a CSV, because the report is four differently
+   shaped lists and a CSV is one table. As a CSV they had to be stacked under a
+   union of their columns with a Status column to tell them apart, which left a
+   third of every row blank. The workbook keeps the shape the page has: a sheet
+   per tab, each with only the columns its list actually carries. #}
 <p class="govuk-body govuk-!-margin-bottom-4">
-  <a class="govuk-link" data-module="app-table-download" href="{{ exportBase }}">Download report (CSV)</a>
+  <a class="govuk-link" data-module="app-table-download" href="{{ journeyBase }}/export-report-workbook">Download report (spreadsheet)</a>
 </p>
 
 <div class="govuk-tabs" data-module="govuk-tabs">

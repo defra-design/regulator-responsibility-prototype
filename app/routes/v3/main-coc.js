@@ -15,6 +15,7 @@ var path = require('path')
 var certificatesData = require('../../data/certificates.json')
 var cocUtils = require('../../lib/coc-utils')
 var cocReport = require('../../lib/coc-report')
+var reportWorkbook = require('../../lib/report-workbook')
 var dateUtils = require('../../utils/date-utils')
 var getObligationStatus = cocUtils.getObligationStatus
 var getMaterialBreakdown = cocUtils.getMaterialBreakdown
@@ -2062,6 +2063,30 @@ function registerMainCocRoutes (router) {
 
   router.get('/certificates-of-compliance/main/export-report', buildReportExport)
   router.post('/certificates-of-compliance/main/export-report', buildReportExport)
+
+  // ------------------------------------------
+  // GET|POST /main/export-report-workbook — the report as a spreadsheet
+  // ------------------------------------------
+  //
+  // One sheet per tab, which is the shape the page has and the shape a CSV
+  // cannot hold. Both verbs, as the CSV does, so the no-JS link and the
+  // sort-carrying POST both work.
+  function buildReportWorkbookExport (req, res) {
+    reportWorkbook.buildReportWorkbook(buildReport(req), { complianceYear: COMPLIANCE_YEAR })
+      .then(function (file) {
+        res.setHeader('Content-Type',
+          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+        res.setHeader('Content-Disposition', 'attachment; filename="' + file.filename + '"')
+        res.send(file.body)
+      })
+      .catch(function (err) {
+        console.error('Report workbook failed:', err.message)
+        res.status(500).send('The report spreadsheet could not be built.')
+      })
+  }
+
+  router.get('/certificates-of-compliance/main/export-report-workbook', buildReportWorkbookExport)
+  router.post('/certificates-of-compliance/main/export-report-workbook', buildReportWorkbookExport)
 }
 
 module.exports = { registerMainCocRoutes }
