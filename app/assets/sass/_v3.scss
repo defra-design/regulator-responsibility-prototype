@@ -1464,6 +1464,14 @@
     }
   }
 
+  // Not submitted is a different status from the two rows above it, so it is
+  // set apart rather than run on from them. Butted up against the group, the
+  // Submitted heading read as though it covered all three rows.
+  .v3-report-donut-legend__item--detached {
+    margin-top: govuk-spacing(4);
+    border-top: 1px solid $govuk-border-colour;
+  }
+
   // Names what the two rows under it have in common. Not a link and not a
   // figure — the row it replaced was both, and the count on it repeated the
   // centre of the ring.
