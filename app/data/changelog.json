@@ -1,17 +1,24 @@
 {
-  "generatedAt": "2026-08-06T08:10:20.048Z",
+  "generatedAt": "2026-08-06T08:48:19.932Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "csoc-period-report",
-        "title": "feat(main): rework the summary ring's geometry, colour and seams",
-        "body": "Why the centre figure was crowded and the ring was signalling something it\ndoes not show.\n\nGeometry: the ring is thinner and slightly wider — radius 76, stroke 24 — which\nopens the hole from 106 units to 128, 64% of the chart. Thinning the ring does\nfar more for the hole than growing the radius would. The centre figure steps\ndown one size and re-centres in the space, so it has about a quarter of the\nhole's width clear on each side rather than under a tenth.\n\nColour: accepted is now neutral blue, not green. It contains both the producers\nwho met their obligations and the 195 who did not, so a green ring was reading\nas a compliance verdict the ring never showed. Green and orange keep that\nmeaning, on the breakdown beneath it.\n\nSeams: the chart palette was picked to contrast against white, not against\nitself — green on dark grey is about 1.1:1 — so two arcs could meet with no\nvisible edge. A hairline in the page colour now marks each boundary. It sits on\ntop of the arcs rather than being cut out of them: a gap would have taken the\nsame absolute length from both segments, which is a third of the cancelled arc\nand a rounding error on the accepted one.\n\nThe small segment is drawn at its true length. Square-ended arcs render a 3%\nsegment as a short distinct block, so the floor that was rounding it up to 4%\nis no longer needed and now only guards against far smaller values.\n\nAlso fixes the large-format cards, which read \"100% of 360\" and \"0% of 360\"\nonce the ring's percentages became shares of received. Each card now states the\ndenominator it belongs to: accepted and cancelled are shares of the 343\nreceived, received and not submitted are shares of the 360 expected. Both pairs\ntotal 100 within their own whole.",
+        "title": "feat(main): split accepted by obligation inside the ring",
+        "body": "Why the obligations split only existed in the legend, so the chart showed one\nundifferentiated block of accepted certificates and the more interesting\nnumber — that 195 of the 333 accepted had not met their recycling obligations\n— was invisible in it.\n\nAccepted is now two segments in different shades of the same blue. Both were\naccepted, so they still read as one block of the ring, but the split shows.\nShades rather than green and orange: those would have signalled a pass/fail\nverdict on what is really a single outcome. The two shades are close in\nluminance and would not reach the 3:1 wanted between adjacent graphical\nelements, which is what the white seam already drawn on each boundary is for,\nand why every segment is named and numbered in the legend as well.\n\nThe summary now states what the headline figure is read against: the\ncertificates received, then the producers obligated to send one. Not submitted\ncomes out of the legend — it was never in the ring, and the obligated total is\nwhat it is judged by. It keeps its tab and its own list.\n\nNote the two figures are different units: 343 counts certificates received and\n350 counts producers, so the difference between them is not the outstanding\ncount. Flagged for a decision rather than papered over.",
         "date": "2026-08-06",
-        "isoDate": "2026-08-06T09:09:59+01:00",
+        "isoDate": "2026-08-06T09:47:58+01:00",
         "fileCount": 23,
         "commits": [
+          {
+            "sha": "b3bbc7f683e801a52cf398d61d3075fc50c12eb8",
+            "shortSha": "b3bbc7f",
+            "subject": "feat(main): split accepted by obligation inside the ring",
+            "isoDate": "2026-08-06T09:47:58+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b3bbc7f683e801a52cf398d61d3075fc50c12eb8"
+          },
           {
             "sha": "6b99db6a3515c191bffbcd4fb9e68faae931bbcf",
             "shortSha": "6b99db6",
