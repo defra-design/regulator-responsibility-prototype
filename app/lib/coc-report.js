@@ -274,19 +274,17 @@ const DONUT = {
  * cancellations in the ring would count those producers twice and make the
  * whole meaningless. They are reported separately as supplementary figures.
  *
- * @param {Object} counts - { acceptedMet, acceptedNotMet, notSubmitted }
+ * The geometry is the same whatever the ring is of, so the parts are passed in
+ * rather than named here — the period ring and the cancellations ring below it
+ * are both built by this.
+ *
+ * @param {Array} parts - [{ key, label, count, tab }], in ring order
  * @param {Object} opts - { tabUrlFor(tab) }
  * @returns {Array} segments with geometry, percentage and a link to their list
  */
-function buildDonutSegments (counts, opts) {
+function buildDonutSegments (parts, opts) {
   const options = opts || {}
   const tabUrlFor = options.tabUrlFor || function () { return null }
-
-  const parts = [
-    { key: 'accepted-met', label: 'Obligations met', count: counts.acceptedMet, tab: 'accepted' },
-    { key: 'accepted-not-met', label: 'Obligations not met', count: counts.acceptedNotMet, tab: 'accepted' },
-    { key: 'not-submitted', label: 'Not submitted', count: counts.notSubmitted, tab: 'not-submitted' }
-  ]
 
   const total = parts.reduce(function (sum, part) { return sum + part.count }, 0)
   const percents = roundToHundred(parts.map(function (part) { return part.count }), total)
@@ -406,11 +404,11 @@ function buildReportViewModel (certs, opts) {
   const acceptedMet = acceptedRows.filter(function (row) { return row.obligationStatus === 'met' }).length
   const acceptedNotMet = acceptedRows.length - acceptedMet
 
-  const segments = buildDonutSegments({
-    acceptedMet: acceptedMet,
-    acceptedNotMet: acceptedNotMet,
-    notSubmitted: notSubmitted
-  }, { tabUrlFor: options.tabUrlFor })
+  const segments = buildDonutSegments([
+    { key: 'accepted-met', label: 'Obligations met', count: acceptedMet, tab: 'accepted' },
+    { key: 'accepted-not-met', label: 'Obligations not met', count: acceptedNotMet, tab: 'accepted' },
+    { key: 'not-submitted', label: 'Not submitted', count: notSubmitted, tab: 'not-submitted' }
+  ], { tabUrlFor: options.tabUrlFor })
 
   // Derived from the segments rather than rounded again, so the headline
   // figures cannot disagree with the chart they sit beside.
@@ -430,11 +428,19 @@ function buildReportViewModel (certs, opts) {
   // cancellations happened and how many of them the producer put right.
   const cancelledOrgIds = {}
   cancelledRows.forEach(function (row) { cancelledOrgIds[row.orgId] = true })
-  const acceptedOrgIds = {}
-  acceptedRows.forEach(function (row) { acceptedOrgIds[row.orgId] = true })
+  const acceptedByOrgId = {}
+  acceptedRows.forEach(function (row) { acceptedByOrgId[row.orgId] = row })
 
-  const cancelledResubmitted = Object.keys(cancelledOrgIds).filter(function (orgId) {
-    return acceptedOrgIds[orgId]
+  // Where each cancelled organisation ended the period. One entry per
+  // organisation, not per cancellation: a producer that cancelled twice and
+  // then resubmitted put it right once, and would otherwise be counted twice
+  // in a ring whose whole has to be the organisations.
+  const cancelledOutcomes = Object.keys(cancelledOrgIds).map(function (orgId) {
+    return acceptedByOrgId[orgId] || null
+  })
+  const cancelledResubmitted = cancelledOutcomes.filter(Boolean).length
+  const cancelledResubmittedMet = cancelledOutcomes.filter(function (row) {
+    return row && row.obligationStatus === 'met'
   }).length
 
   const cancellations = {
@@ -444,6 +450,18 @@ function buildReportViewModel (certs, opts) {
     outstanding: Object.keys(cancelledOrgIds).length - cancelledResubmitted,
     url: options.tabUrlFor ? options.tabUrlFor('cancelled') : null
   }
+
+  // A second ring, of the cancelled organisations only. It asks what happened
+  // next: did the producer put it right, and if they did, did the certificate
+  // they sent instead meet their obligations. The whole is the organisations
+  // that cancelled, and each one is in exactly one of the three states, so the
+  // percentages total 100 and are read against that whole — NOT against the
+  // 350 the ring above is read against.
+  const cancellationSegments = buildDonutSegments([
+    { key: 'accepted-met', label: 'Re-submitted, obligations met', count: cancelledResubmittedMet, tab: 'accepted' },
+    { key: 'accepted-not-met', label: 'Re-submitted, obligations not met', count: cancelledResubmitted - cancelledResubmittedMet, tab: 'accepted' },
+    { key: 'not-submitted', label: 'Not re-submitted', count: cancellations.outstanding, tab: 'not-submitted' }
+  ], { tabUrlFor: options.tabUrlFor })
 
   // Groups the two accepted segments in the legend. Not a segment itself — the
   // ring already draws its two parts.
@@ -459,6 +477,7 @@ function buildReportViewModel (certs, opts) {
     segments: segments,
     acceptedGroup: acceptedGroup,
     cancellations: cancellations,
+    cancellationSegments: cancellationSegments,
     donut: DONUT,
     totals: {
       received: received,
