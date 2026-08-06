@@ -8,7 +8,9 @@
   Accepted is drawn as two segments in different shades of the same blue: both
   were accepted, so they read as one block, while the split between producers
   who met their recycling obligations and those who did not is visible in the
-  ring rather than only in the legend.
+  ring rather than only in the legend. The legend does not group them under an
+  Accepted row — the centre of the ring states what was submitted, so
+  acceptance is implied and the group row only repeated it.
 
   Cancelled is not here. A cancellation is not an outcome, it is something that
   happens on the way to one: a producer cancelled in December either resubmitted
@@ -52,51 +54,30 @@
           {% endfor %}
         {% endif %}
       </g>
-      {# What arrived, with the population it is read against as its caption —
-         the ring's whole is the obligated total, so it has to be stated or
-         there is nothing to judge the figure by. Organisations, not
-         submissions: a producer that resubmitted still owed exactly one
-         certificate. Both are swapped for the hovered figure and put back on
-         the way out. Decorative, so nothing is announced twice. #}
+      {# What arrived, named. Organisations, not submissions: a producer that
+         resubmitted still owed exactly one certificate. Both lines are swapped
+         for the hovered figure and put back on the way out. Decorative, so
+         nothing is announced twice. #}
       <text class="v3-report-donut__centre-number" x="100" y="96" text-anchor="middle" data-donut-number>{{ report.totals.accepted | numComma }}</text>
-      <text class="v3-report-donut__centre-label" x="100" y="120" text-anchor="middle" data-donut-label>{{ report.totals.totalProducers | numComma }} [Label]</text>
+      <text class="v3-report-donut__centre-label" x="100" y="120" text-anchor="middle" data-donut-label>Total submitted</text>
     </svg>
   </div>
 
   <div class="govuk-grid-column-one-half">
+    {# One row per segment, all three at the same weight. There is no Accepted
+       row grouping the first two: the centre of the ring already states what
+       was submitted, so acceptance is implied and a group row would have put
+       333 on the page twice. #}
     <ul class="v3-report-donut-legend">
-      {# Groups the two shaded segments below it. No swatch of its own: the ring
-         draws its two parts, not the group. #}
-      <li class="v3-report-donut-legend__item">
-        <a class="v3-report-donut-legend__link govuk-link govuk-link--no-visited-state" href="{{ report.acceptedGroup.url }}">
-          <span class="v3-report-donut-legend__label">{{ report.acceptedGroup.label }}</span>
-          <span class="v3-report-donut-legend__count">{{ report.acceptedGroup.count | numComma }}</span>
-          <span class="v3-report-donut-legend__percent">{{ report.acceptedGroup.percent }}%</span>
-        </a>
-      </li>
-
       {% for segment in report.segments %}
-        {% if segment.key == 'not-submitted' %}
-          <li class="v3-report-donut-legend__item" data-segment-item="{{ segment.key }}">
-            <a class="v3-report-donut-legend__link govuk-link govuk-link--no-visited-state" href="{{ segment.url }}">
-              <span class="v3-report-donut-legend__swatch v3-report-donut-legend__swatch--{{ segment.key }}" aria-hidden="true"></span>
-              <span class="v3-report-donut-legend__label">{{ segment.label }}</span>
-              <span class="v3-report-donut-legend__count">{{ segment.count | numComma }}</span>
-              <span class="v3-report-donut-legend__percent">{{ segment.percent }}%</span>
-            </a>
-          </li>
-        {% else %}
-          {# Indented under Accepted: these break the row above down rather than
-             standing beside it. #}
-          <li class="v3-report-donut-legend__item v3-report-donut-legend__item--sub" data-segment-item="{{ segment.key }}">
-            <a class="v3-report-donut-legend__link v3-report-donut-legend__link--sub govuk-link govuk-link--no-visited-state" href="{{ segment.url }}">
-              <span class="v3-report-donut-legend__swatch v3-report-donut-legend__swatch--{{ segment.key }}" aria-hidden="true"></span>
-              <span class="v3-report-donut-legend__label">{{ segment.label }}</span>
-              <span class="v3-report-donut-legend__count">{{ segment.count | numComma }}</span>
-              <span class="v3-report-donut-legend__percent">{{ segment.percent }}%</span>
-            </a>
-          </li>
-        {% endif %}
+        <li class="v3-report-donut-legend__item" data-segment-item="{{ segment.key }}">
+          <a class="v3-report-donut-legend__link govuk-link govuk-link--no-visited-state" href="{{ segment.url }}">
+            <span class="v3-report-donut-legend__swatch v3-report-donut-legend__swatch--{{ segment.key }}" aria-hidden="true"></span>
+            <span class="v3-report-donut-legend__label">{{ segment.label }}</span>
+            <span class="v3-report-donut-legend__count">{{ segment.count | numComma }}</span>
+            <span class="v3-report-donut-legend__percent">{{ segment.percent }}%</span>
+          </a>
+        </li>
       {% endfor %}
     </ul>
   </div>
