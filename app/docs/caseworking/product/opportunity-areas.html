@@ -77,11 +77,16 @@
       border-color: #0b0c0c; border-top-color: #0b0c0c;
       background: #fff7bf; box-shadow: 0 4px 0 rgba(11, 12, 12, .18);
     }
-    .area__star {
-      position: absolute; top: -20px; left: 14px;
-      font-size: 34px; line-height: 1; color: #d4351c;
-      text-shadow: 0 0 3px #ffffff, 0 0 3px #ffffff;
+    /* Flag bar bleeds to the card edge, so a starred card is legible on its
+       own in a screenshot without the reader needing the legend. */
+    .area__flag, .team__flag {
+      display: flex; align-items: center; gap: 8px;
+      margin: -18px -20px 14px; padding: 9px 20px;
+      background: #0b0c0c; color: #ffdd00;
+      font-size: 15px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .05em;
     }
+    .area__flag .star, .team__flag .star { color: #d4351c; font-size: 19px; line-height: 1; }
 
     /* Meta line pinned to the foot so every card in a row aligns */
     .area__needs, .team__size {
@@ -111,8 +116,10 @@
     .capgrid { border-collapse: collapse; min-width: 860px; width: 100%; }
     .capgrid caption { text-align: left; font-weight: 700; font-size: 19px; padding: 0 0 12px; }
     .capgrid th { font-weight: 700; text-align: left; line-height: 1.2; }
-    .capgrid thead th { font-size: 16px; padding: 8px 10px; vertical-align: bottom; border-bottom: 4px solid #0b0c0c; min-width: 96px; }
+    .capgrid thead th { font-size: 16px; padding: 8px 10px; vertical-align: bottom; border-bottom: 4px solid #0b0c0c; min-width: 96px; background: #ffffff; }
     .capgrid tbody th { font-size: 18px; padding: 10px 16px 10px 0; border-right: 4px solid #0b0c0c; white-space: nowrap; }
+    /* Hold the row labels in view when the matrix scrolls on a narrow screen */
+    .capgrid thead th:first-child, .capgrid tbody th { position: sticky; left: 0; z-index: 2; background: #ffffff; }
     .capgrid td { border: 1px solid #b1b4b6; height: 62px; min-width: 72px; background: #ffffff; }
     .capgrid td.on { background: #1d70b8; border: 1px solid #ffffff; }
     .capgrid td.start { background: #ffdd00; border: 4px solid #0b0c0c; font-size: 16px; font-weight: 700; text-align: center; }
@@ -125,7 +132,11 @@
 
     @media print {
       .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; }
-      .area, .team, .move, .capgrid td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .area, .team, .move, .capgrid td, .area__flag, .team__flag { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .area, .team, .move { page-break-inside: avoid; break-inside: avoid; }
+      .grid-scroll { overflow: visible; }
+      .capgrid { min-width: 0; }
+      .capgrid thead th:first-child, .capgrid tbody th { position: static; }
     }
   </style>
 </head>
@@ -206,11 +217,10 @@
           <div class="areas">
 
             <div class="area area--start">
-              <span class="area__star" aria-hidden="true">&starf;</span>
+              <span class="area__flag"><span class="star" aria-hidden="true">&starf;</span> Start here</span>
               <strong>Data/ Compliance checks</strong>
               Checking a submission is right, and flagging where it is not
               <span class="area__needs">5 needs &middot; CC1&ndash;CC5</span>
-              <span class="govuk-visually-hidden">Start here</span>
             </div>
 
             <div class="area">
@@ -220,11 +230,10 @@
             </div>
 
             <div class="area area--start">
-              <span class="area__star" aria-hidden="true">&starf;</span>
+              <span class="area__flag"><span class="star" aria-hidden="true">&starf;</span> Start here</span>
               <strong>Trusted data</strong>
               Data that is current, from one source, and reachable
               <span class="area__needs">3 needs &middot; TD1&ndash;TD3</span>
-              <span class="govuk-visually-hidden">Start here</span>
             </div>
 
             <div class="area">
@@ -271,7 +280,7 @@
           <div class="teams">
 
             <div class="team team--start">
-              <span class="area__star" aria-hidden="true">&starf;</span>
+              <span class="team__flag"><span class="star" aria-hidden="true">&starf;</span> Start here</span>
               <strong>Direct registrants</strong>
               <span class="team__size">40 members, going to 120 &middot; 5% of producers</span>
               <a class="govuk-link team__link" href="/docs/caseworking/flows/direct-registration-journey-map">Journey map</a>
@@ -443,7 +452,6 @@
         </div>
       </div>
 
-    </main>
     </main>
   </div>
 
