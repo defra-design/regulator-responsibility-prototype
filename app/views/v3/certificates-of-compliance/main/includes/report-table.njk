@@ -27,30 +27,13 @@
     tableTotal      — the whole, the 100% the rows are shares of
     tableTotalLabel — what that whole is
 
-  Optional: tableNumber / tableLabel state a figure that is not the whole — the
-  period's submitted total, which the ring carries in its centre. Where there is
-  no such figure, leave them unset and only the whole is stated.
+  Optional: tableSubtotalLabel / tableSubtotalCount / tableSubtotalPercent add a
+  row inside the table, after the two obligations rows it adds up — the period's
+  submitted total. Every figure lives in the table and appears once; a line of
+  totals above it said the same numbers a second time.
 #}
 
-{# Heading and totals together at the top, and the breakdown under them. The
-   totals are the figures the set is read by — every row below is a share of
-   one of them — so they come first. At body size, on one line: the table under
-   them is where the figures are compared, and a pair of outsized numbers up
-   here competed with it rather than framing it. #}
 <h3 class="govuk-heading-m govuk-!-margin-bottom-2">{{ tableHeading }}</h3>
-
-<ul class="v3-inline-stats v3-inline-stats--divided govuk-!-margin-bottom-6">
-  {% if tableLabel %}
-    <li class="v3-inline-stats__item">
-      <span class="v3-inline-stats__number">{{ tableNumber | numComma }}</span>
-      <span class="v3-inline-stats__label">{{ tableLabel }}</span>
-    </li>
-  {% endif %}
-  <li class="v3-inline-stats__item">
-    <span class="v3-inline-stats__number">{{ tableTotal | numComma }}</span>
-    <span class="v3-inline-stats__label">{{ tableTotalLabel }}</span>
-  </li>
-</ul>
 
 <table class="govuk-table v3-report-bars govuk-!-margin-bottom-6">
   <caption class="govuk-table__caption govuk-visually-hidden">{{ tableCaption }}</caption>
@@ -78,6 +61,18 @@
         <td class="govuk-table__cell govuk-table__cell--numeric">{{ segment.count | numComma }}</td>
         <td class="govuk-table__cell govuk-table__cell--numeric">{{ segment.percent }}%</td>
       </tr>
+
+      {# The two rows above it added up, sitting directly under them and above
+         the row they are not part of. No bar: it is not a fourth state
+         competing with the three, it is a line drawn under two of them. #}
+      {% if tableSubtotalLabel and segment.key == 'accepted-not-met' %}
+        <tr class="govuk-table__row v3-report-bars__subtotal">
+          <th class="govuk-table__header" scope="row">{{ tableSubtotalLabel }}</th>
+          <td class="govuk-table__cell"></td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ tableSubtotalCount | numComma }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ tableSubtotalPercent }}%</td>
+        </tr>
+      {% endif %}
     {% endfor %}
     <tr class="govuk-table__row v3-report-bars__total">
       <th class="govuk-table__header" scope="row">{{ tableTotalLabel }}</th>

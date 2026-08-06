@@ -203,58 +203,6 @@
     display: block;
   }
 
-  // Supplementary figures stated in one line: each number sits on the baseline
-  // of its own label rather than above it, so a pair costs a single line of the
-  // page instead of a panel. For counts whose detail is a click away — the
-  // period report's cancellations, whose list is in the tab beneath them.
-  .v3-inline-stats {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: govuk-spacing(2) govuk-spacing(6);
-  }
-
-  .v3-inline-stats__item {
-    display: flex;
-    align-items: baseline;
-    gap: govuk-spacing(1);
-  }
-
-  .v3-inline-stats__number {
-    @include govuk-font($size: 24, $weight: bold);
-  }
-
-  .v3-inline-stats__label {
-    @include govuk-font($size: 19);
-  }
-
-  // One line of figures at body size, separated by a middot — the report's
-  // totals, above the table that breaks them down. Everything is the standard
-  // size here: the table is where the figures are compared, so a pair of
-  // outsized numbers above it competed with the comparison rather than framing
-  // it. Weight alone marks the figures out from their labels.
-  .v3-inline-stats--divided {
-    gap: govuk-spacing(1) govuk-spacing(3);
-
-    .v3-inline-stats__number {
-      @include govuk-font($size: 19, $weight: bold);
-    }
-
-    .v3-inline-stats__item {
-      gap: govuk-spacing(1);
-    }
-
-    // Presentational, so it is drawn rather than written into the markup and
-    // never lands in the accessibility tree as a word of its own.
-    .v3-inline-stats__item + .v3-inline-stats__item::before {
-      content: "·";
-      color: $govuk-secondary-text-colour;
-      margin-right: govuk-spacing(2);
-    }
-  }
-
   // Link-styled submit button — a POST action rendered inline in a table
   // row where a link would normally sit (mirrors .v2-link-button).
   .v3-link-button {
@@ -1472,6 +1420,13 @@
   .v3-report-bars__fill--accepted-met     { background-color: govuk-colour("green"); }
   .v3-report-bars__fill--accepted-not-met { background-color: govuk-colour("red"); }
   .v3-report-bars__fill--not-submitted    { background-color: $v3-chart-dark-grey; }
+
+  // Two of the rows above it added up — not a fourth state, so it carries no
+  // bar. Bold, like the total it is a step towards, and it keeps its bottom
+  // rule because there are more rows under it.
+  .v3-report-bars__subtotal {
+    font-weight: bold;
+  }
 
   // The whole, under the rows that are shares of it.
   .v3-report-bars__total {

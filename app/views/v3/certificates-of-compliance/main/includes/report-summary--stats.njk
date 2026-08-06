@@ -18,8 +18,9 @@
 
 {% set tableHeading = "Status of obligated producers" %}
 {% set tableSegments = report.segments %}
-{% set tableNumber = report.totals.accepted %}
-{% set tableLabel = "Total submitted" %}
+{% set tableSubtotalLabel = "Total submitted" %}
+{% set tableSubtotalCount = report.totals.accepted %}
+{% set tableSubtotalPercent = report.acceptedGroup.percent %}
 {% set tableTotal = report.totals.totalProducers %}
 {% set tableTotalLabel = "Total" %}
 {% set tableCaption = "[Summary table caption]" %}
