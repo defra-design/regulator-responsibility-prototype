@@ -28,6 +28,15 @@
     activeTab   — 'obligations-met' | 'obligations-not-met' | 'cancelled' | 'not-submitted'
 #}
 
+{# One download, above the tabs and outside them, because it is not a download
+   of the list you happen to be looking at — it is the whole report in one file,
+   every list stacked with a Status column saying which is which. Four downloads
+   inside the tabs made getting the period into a spreadsheet a four-step job
+   with four files to join up afterwards. #}
+<p class="govuk-body govuk-!-margin-bottom-4">
+  <a class="govuk-link" data-module="app-table-download" href="{{ exportBase }}">Download report (CSV)</a>
+</p>
+
 <div class="govuk-tabs" data-module="govuk-tabs">
 
   <h2 class="govuk-tabs__title">Contents</h2>
@@ -65,12 +74,6 @@
     { id: 'obligations-not-met', rows: report.obligationsNotMetRows, caption: '[Obligations not met table caption]', empty: '[No obligations not met message]' }
   ] %}
     <div class="govuk-tabs__panel{% if activeTab != panel.id %} govuk-tabs__panel--hidden{% endif %}" id="{{ panel.id }}">
-      {# Outside the has-rows guard so an empty list still offers the file —
-         that download is the title and header rows on their own. #}
-      <p class="govuk-body govuk-!-margin-bottom-4">
-        <a class="govuk-link" data-module="app-table-download" href="{{ exportBase }}?section={{ panel.id }}">Download list (CSV)</a>
-      </p>
-
       {% if panel.rows.length > 0 %}
         <div class="v3-table-scroll">
           <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
@@ -112,10 +115,6 @@
 
   {# ---------- Not submitted ---------- #}
   <div class="govuk-tabs__panel{% if activeTab != 'not-submitted' %} govuk-tabs__panel--hidden{% endif %}" id="not-submitted">
-    <p class="govuk-body govuk-!-margin-bottom-4">
-      <a class="govuk-link" data-module="app-table-download" href="{{ exportBase }}?section=not-submitted">Download list (CSV)</a>
-    </p>
-
     {% if report.notSubmittedRows.length > 0 %}
       <div class="v3-table-scroll">
         <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
@@ -145,10 +144,6 @@
 
   {# ---------- Cancelled ---------- #}
   <div class="govuk-tabs__panel{% if activeTab != 'cancelled' %} govuk-tabs__panel--hidden{% endif %}" id="cancelled">
-    <p class="govuk-body govuk-!-margin-bottom-4">
-      <a class="govuk-link" data-module="app-table-download" href="{{ exportBase }}?section=cancelled">Download list (CSV)</a>
-    </p>
-
     {% if report.cancelledRows.length > 0 %}
       <div class="v3-table-scroll">
         <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">

@@ -2042,8 +2042,12 @@ function registerMainCocRoutes (router) {
   // the last defect here was a tab downloading the wrong list.
   function buildReportExport (req, res) {
     var report = buildReport(req)
-    var section = REPORT_TABS.indexOf(req.query.section) > -1 ? req.query.section : 'obligations-met'
+    // One file of the whole report by default. The download sits above the tabs
+    // now, so it is not asking about the list you happen to be looking at — a
+    // per-tab section is still honoured for anything linking straight to one.
+    var section = REPORT_TABS.indexOf(req.query.section) > -1 ? req.query.section : 'all'
     var rowsBySection = {
+      all: cocReport.buildCombinedReportRows(report),
       'obligations-met': report.obligationsMetRows,
       'obligations-not-met': report.obligationsNotMetRows,
       cancelled: report.cancelledRows,

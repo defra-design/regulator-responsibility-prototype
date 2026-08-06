@@ -695,6 +695,56 @@ const SECTION_LABELS = {
   'not-submitted': 'Not submitted'
 }
 
+// The whole report as one file. Every list has a different shape, so the
+// columns are the union of all four and a Status column says which list each
+// row came from — without it the file would be four tables stacked with no way
+// to tell them apart, and sorting it would destroy even that.
+//
+// A cell is blank where the column does not apply to that row's list: an
+// outstanding submission has no decision behind it, so it has no Accepted by to
+// be missing. "No data" is kept for the other case, where the column does apply
+// and the value is absent.
+const COMBINED_COLUMNS = [
+  { label: 'Status', value: function (r) { return r.statusLabel } },
+  { label: 'Organisation name', value: function (r) { return r.orgName } },
+  { label: 'Organisation ID', value: function (r) { return r.orgId } },
+  { label: 'Accepted by', value: function (r) { return r.statusKey.indexOf('obligations-') === 0 ? (r.by || 'No data') : '' } },
+  { label: 'Accepted date', value: function (r) { return r.statusKey.indexOf('obligations-') === 0 ? (r.date || 'No data') : '' } },
+  { label: 'Cancelled by', value: function (r) { return r.statusKey === 'cancelled' ? (r.by || 'No data') : '' } },
+  { label: 'Cancelled date', value: function (r) { return r.statusKey === 'cancelled' ? (r.date || 'No data') : '' } },
+  { label: 'Cancelled reason', value: function (r) { return r.statusKey === 'cancelled' ? (r.reason || 'No data') : '' } },
+  { label: 'Re-submitted', value: function (r) { return r.statusKey === 'cancelled' ? (r.resubmitted ? 'Yes' : 'No') : '' } }
+]
+
+REPORT_COLUMNS.all = COMBINED_COLUMNS
+SECTION_LABELS.all = 'All'
+
+/**
+ * Every list in the report as one array, tagged with which list each row came
+ * from. In the tabs' order, so the file reads down the page.
+ *
+ * A producer cancelled in December and accepted in January is two decisions and
+ * appears twice, once under its obligation outcome and once under Cancelled —
+ * the same as on screen.
+ *
+ * @param {Object} report - the view model
+ * @returns {Array} rows, each carrying statusKey and statusLabel
+ */
+function buildCombinedReportRows (report) {
+  const out = []
+  const add = function (rows, key) {
+    ;(rows || []).forEach(function (row) {
+      out.push(Object.assign({}, row, { statusKey: key, statusLabel: SECTION_LABELS[key] }))
+    })
+  }
+
+  add(report.obligationsMetRows, 'obligations-met')
+  add(report.obligationsNotMetRows, 'obligations-not-met')
+  add(report.notSubmittedRows, 'not-submitted')
+  add(report.cancelledRows, 'cancelled')
+  return out
+}
+
 /**
  * Build one of the report's two tables as a CSV.
  *
@@ -737,6 +787,7 @@ function buildReportCsv (rows, section, opts) {
 module.exports = {
   buildReportViewModel,
   buildReportCsv,
+  buildCombinedReportRows,
   closeSubmissionWindow,
   spinReportPopulation,
   spinObligationRatio,
