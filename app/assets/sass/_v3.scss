@@ -1421,17 +1421,20 @@
   .v3-report-bars__fill--accepted-not-met { background-color: govuk-colour("red"); }
   .v3-report-bars__fill--not-submitted    { background-color: $v3-chart-dark-grey; }
 
-  // Two of the rows above it added up — not a fourth state, so it carries no
-  // bar. Bold, like the total it is a step towards, and it keeps its bottom
-  // rule because there are more rows under it.
-  .v3-report-bars__subtotal {
-    font-weight: bold;
-  }
-
-  // The whole, under the rows that are shares of it.
+  // Totals — the subtotal of two rows, and the whole. Tinted so the rule reads
+  // at a glance: a shaded row is arithmetic on the rows around it, an unshaded
+  // one is a state a producer is actually in. Bold alone did not carry that,
+  // because the column headings above are bold too.
+  //
+  // Neither carries a bar. They are not states competing with the three, so
+  // there is nothing to draw a length for.
+  .v3-report-bars__subtotal,
   .v3-report-bars__total {
     font-weight: bold;
+    background-color: govuk-colour("light-grey");
+  }
 
+  .v3-report-bars__total {
     .govuk-table__cell,
     .govuk-table__header {
       border-bottom: 0;
