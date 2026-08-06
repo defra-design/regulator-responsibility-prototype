@@ -1981,8 +1981,18 @@ function registerMainCocRoutes (router) {
   // mid-year data — only the report closes the window.
   function buildReport (req, page) {
     var certs = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    // Direct producers only. A compliance scheme operator submits one
+    // certificate on behalf of every member, so its single row is not the same
+    // unit as a producer's and cannot share a total, a percentage or a ring
+    // with them. Schemes get their own report.
+    //
+    // Filtered BEFORE the window closes, not after: closeSubmissionWindow
+    // hands out a fixed number of cancelled and not-submitted outcomes across
+    // whatever it is given, so filtering afterwards would have dropped some of
+    // them onto schemes and quietly shrunk those figures.
+    var directProducers = certs.filter(function (cert) { return cert.type === 'direct-producer' })
     var base = '/' + version + '/certificates-of-compliance/main/' + (page || 'report')
-    return cocReport.buildReportViewModel(cocReport.closeSubmissionWindow(certs), {
+    return cocReport.buildReportViewModel(cocReport.closeSubmissionWindow(directProducers), {
       complianceYear: COMPLIANCE_YEAR,
       urlsFor: submissionUrlsFor,
       // Each chart segment links to the list behind it, on whichever page is
