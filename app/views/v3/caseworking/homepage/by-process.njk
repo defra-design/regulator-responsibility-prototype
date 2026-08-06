@@ -31,6 +31,8 @@
     </p>
 
     {% if group.items and group.items.length > 0 %}
+      {# Horizontal scroll on narrow viewports so the table never overflows the page. #}
+      <div class="v3-table-scroll">
       <table class="govuk-table v3-compact-table" data-module="moj-sortable-table">
         <caption class="govuk-table__caption govuk-visually-hidden">{{ group.label }} — submissions assigned to you</caption>
         <thead class="govuk-table__head">
@@ -77,6 +79,7 @@
           {% endfor %}
         </tbody>
       </table>
+      </div>
     {% else %}
       <p class="govuk-body">You have no submissions assigned to you.</p>
     {% endif %}
