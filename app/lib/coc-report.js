@@ -533,21 +533,18 @@ const REPORT_COLUMNS = {
     { label: 'Organisation ID', value: function (r) { return r.orgId } },
     { label: 'Accepted by', value: function (r) { return r.by || 'No data' } },
     { label: 'Accepted date', value: function (r) { return r.date || 'No data' } },
-    { label: 'Recycling obligations', value: function (r) { return r.obligationStatus === 'met' ? 'Met' : 'Not met' } },
-    { label: 'User type', value: function (r) { return r.typeLabel } }
+    { label: 'Recycling obligations', value: function (r) { return r.obligationStatus === 'met' ? 'Met' : 'Not met' } }
   ],
   cancelled: [
     { label: 'Organisation name', value: function (r) { return r.orgName } },
     { label: 'Organisation ID', value: function (r) { return r.orgId } },
     { label: 'Cancelled by', value: function (r) { return r.by || 'No data' } },
     { label: 'Cancelled date', value: function (r) { return r.date || 'No data' } },
-    { label: 'Cancelled reason', value: function (r) { return r.reason || 'No data' } },
-    { label: 'User type', value: function (r) { return r.typeLabel } }
+    { label: 'Cancelled reason', value: function (r) { return r.reason || 'No data' } }
   ],
   'not-submitted': [
     { label: 'Organisation name', value: function (r) { return r.orgName } },
-    { label: 'Organisation ID', value: function (r) { return r.orgId } },
-    { label: 'User type', value: function (r) { return r.typeLabel } }
+    { label: 'Organisation ID', value: function (r) { return r.orgId } }
   ]
 }
 
