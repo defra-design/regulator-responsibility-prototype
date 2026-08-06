@@ -1,17 +1,24 @@
 {
-  "generatedAt": "2026-08-06T16:26:40.442Z",
+  "generatedAt": "2026-08-06T16:29:35.405Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "csoc-period-report",
-        "title": "feat(main): download the whole report as a PDF",
-        "body": "Why a CSV cannot carry the charts. It is one plain-text table — no images, no\nsecond sheet — and the charts are most of what a stakeholder is being shown. So\nthe report could be sent as 400 rows of spreadsheet or not at all.\n\nA PDF of the page itself now sits beside the CSV: the charts, the headings and\nall four lists in one file, for someone who will never open the prototype. The\nCSV stays for anyone who is going to work on the data.\n\nThe page is fetched over HTTP from this same server rather than rendered again,\nso the PDF cannot drift from what is on screen — it IS what is on screen. The\nsession cookie goes with it, so a reader who has accepted or cancelled something\ngets a PDF of their own figures. Each design downloads itself.\n\nPrint adjustments are injected at render rather than added to the stylesheet,\nbeing true only of the PDF. They open every tab panel, because a PDF has no tabs\nto click; give each list its caption back as a visible heading, because with the\ntab strip gone nothing else says which list a table is; and undo the pagination,\nbecause the file carries all 400 rows.\n\nPlaywright is a devDependency, so it is required lazily and the route says so\nwhen it is absent. Every other page still boots without it.",
+        "title": "revert(main): remove the report PDF download",
+        "body": "Why it did not earn its place. What came out was the web page paginated onto\nA4 — service header, prototype banner and all — rather than something built to\nbe read as a report, and nobody would send it to a stakeholder as it stood.\n\nThe CSV download stays: one file, the whole report, above the tabs.\n\nReverts the route, the print-adjustment lib and the second link. Playwright goes\nback to being used only by the screenshot scripts, so nothing about deploying\nthis prototype changes.",
         "date": "2026-08-06",
-        "isoDate": "2026-08-06T17:26:19+01:00",
+        "isoDate": "2026-08-06T17:29:17+01:00",
         "fileCount": 34,
         "commits": [
+          {
+            "sha": "edbe76764c71ac9514e8a5b92d5fc1900a3c997c",
+            "shortSha": "edbe767",
+            "subject": "revert(main): remove the report PDF download",
+            "isoDate": "2026-08-06T17:29:17+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/edbe76764c71ac9514e8a5b92d5fc1900a3c997c"
+          },
           {
             "sha": "d01ae0de6cf90b23b8d4d21d1dc15bff7c6a61c1",
             "shortSha": "d01ae0d",
