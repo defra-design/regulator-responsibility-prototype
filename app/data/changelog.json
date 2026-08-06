@@ -1,17 +1,31 @@
 {
-  "generatedAt": "2026-08-05T20:43:29.505Z",
+  "generatedAt": "2026-08-06T08:10:20.048Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "csoc-period-report",
-        "title": "feat(main): show recycling obligations in the accepted list",
-        "body": "Why the summary splits accepted by whether obligations were met, so the list\nbehind it has to say which is which — otherwise the chart segment leads to a\nlist that cannot answer the question it just raised.\n\nUses the Met and Not met tags the certificate lists already carry.",
-        "date": "2026-08-05",
-        "isoDate": "2026-08-05T21:42:48+01:00",
-        "fileCount": 22,
+        "title": "feat(main): rework the summary ring's geometry, colour and seams",
+        "body": "Why the centre figure was crowded and the ring was signalling something it\ndoes not show.\n\nGeometry: the ring is thinner and slightly wider — radius 76, stroke 24 — which\nopens the hole from 106 units to 128, 64% of the chart. Thinning the ring does\nfar more for the hole than growing the radius would. The centre figure steps\ndown one size and re-centres in the space, so it has about a quarter of the\nhole's width clear on each side rather than under a tenth.\n\nColour: accepted is now neutral blue, not green. It contains both the producers\nwho met their obligations and the 195 who did not, so a green ring was reading\nas a compliance verdict the ring never showed. Green and orange keep that\nmeaning, on the breakdown beneath it.\n\nSeams: the chart palette was picked to contrast against white, not against\nitself — green on dark grey is about 1.1:1 — so two arcs could meet with no\nvisible edge. A hairline in the page colour now marks each boundary. It sits on\ntop of the arcs rather than being cut out of them: a gap would have taken the\nsame absolute length from both segments, which is a third of the cancelled arc\nand a rounding error on the accepted one.\n\nThe small segment is drawn at its true length. Square-ended arcs render a 3%\nsegment as a short distinct block, so the floor that was rounding it up to 4%\nis no longer needed and now only guards against far smaller values.\n\nAlso fixes the large-format cards, which read \"100% of 360\" and \"0% of 360\"\nonce the ring's percentages became shares of received. Each card now states the\ndenominator it belongs to: accepted and cancelled are shares of the 343\nreceived, received and not submitted are shares of the 360 expected. Both pairs\ntotal 100 within their own whole.",
+        "date": "2026-08-06",
+        "isoDate": "2026-08-06T09:09:59+01:00",
+        "fileCount": 23,
         "commits": [
+          {
+            "sha": "6b99db6a3515c191bffbcd4fb9e68faae931bbcf",
+            "shortSha": "6b99db6",
+            "subject": "feat(main): rework the summary ring's geometry, colour and seams",
+            "isoDate": "2026-08-06T09:09:59+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6b99db6a3515c191bffbcd4fb9e68faae931bbcf"
+          },
+          {
+            "sha": "d1510a6e4ab2ac41f232123d9b126ad32110fb5d",
+            "shortSha": "d1510a6",
+            "subject": "feat(main): focus the summary ring on received, accepted and cancelled",
+            "isoDate": "2026-08-06T09:06:11+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d1510a6e4ab2ac41f232123d9b126ad32110fb5d"
+          },
           {
             "sha": "80bf85c29e2f442002c8eff0f8c072570b10f476",
             "shortSha": "80bf85c",
@@ -2158,6 +2172,23 @@
     ],
     "caseworking-compliance-workflows": [
       {
+        "slug": null,
+        "title": "docs: rename the single producer view area and align the term in comments",
+        "body": "Why \"organisation single view\" was the older name for the same thing, and\nthe view is about one producer. Renames the docs index area, the redesign\nrequirements doc title and body, and the code comments that used the old\nterm.\n\nDeliberately untouched: the three prototype page titles on the producer\nview pages, and every filename, route and JSON key — this is a language\nchange in the docs library, not a rename.",
+        "date": "2026-08-06",
+        "isoDate": "2026-08-06T09:02:22+01:00",
+        "fileCount": 19,
+        "commits": [
+          {
+            "sha": "bc1c720f82ffe256652f8aa8060493a945b91ee4",
+            "shortSha": "bc1c720",
+            "subject": "docs: rename the single producer view area and align the term in comments",
+            "isoDate": "2026-08-06T09:02:22+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/bc1c720f82ffe256652f8aa8060493a945b91ee4"
+          }
+        ]
+      },
+      {
         "slug": "cancelled-tag-yellow",
         "title": "style(coc): show the cancelled status tag in yellow",
         "body": "Why cancelled was grey in most places and red in some, so the same status\nlooked like two different things depending on the page.\n\nCovers every surface that renders the tag: the certificate lists and\nsearch, the detail and history views, notifications, auto-accept,\nproducer view, registration allocation and v2.",
@@ -2647,23 +2678,6 @@
             "subject": "Rework producer-view compare tables to submission-listing columns",
             "isoDate": "2026-07-07T09:37:31+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9f0455424420b1c7cad35f0ddb0020bd3986b61b"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Derive producer-overview flags from the checklist state",
-        "body": "buildFlagGroups now reads the same computed state the task list renders\n— failed or unverifiable system checks plus non-green RAG flags —\ninstead of the static flags arrays, so reg-30 appears and items a\nperson has actioned or reviewed show that state. Row-level packaging\nflags still join on for the data detail.",
-        "date": "2026-07-07",
-        "isoDate": "2026-07-07T09:20:56+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "ed7cd84015f3ac29f39c3361ac53a2d5ca7174cf",
-            "shortSha": "ed7cd84",
-            "subject": "Derive producer-overview flags from the checklist state",
-            "isoDate": "2026-07-07T09:20:56+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/ed7cd84015f3ac29f39c3361ac53a2d5ca7174cf"
           }
         ]
       }
@@ -3183,6 +3197,23 @@
     "caseworking-end-to-end": [
       {
         "slug": null,
+        "title": "docs: rename the single producer view area and align the term in comments",
+        "body": "Why \"organisation single view\" was the older name for the same thing, and\nthe view is about one producer. Renames the docs index area, the redesign\nrequirements doc title and body, and the code comments that used the old\nterm.\n\nDeliberately untouched: the three prototype page titles on the producer\nview pages, and every filename, route and JSON key — this is a language\nchange in the docs library, not a rename.",
+        "date": "2026-08-06",
+        "isoDate": "2026-08-06T09:02:22+01:00",
+        "fileCount": 19,
+        "commits": [
+          {
+            "sha": "bc1c720f82ffe256652f8aa8060493a945b91ee4",
+            "shortSha": "bc1c720",
+            "subject": "docs: rename the single producer view area and align the term in comments",
+            "isoDate": "2026-08-06T09:02:22+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/bc1c720f82ffe256652f8aa8060493a945b91ee4"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "Use govuk-hint instead of custom app-empty-state for secondary text colour",
         "body": "",
         "date": "2026-07-10",
@@ -3671,23 +3702,6 @@
             "subject": "feat(29-01): scaffold isolated casework route module and persona stubs",
             "isoDate": "2026-06-15T16:19:52+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b7def6a3ca583ad6a7eb7481ba7ba805854eec2f"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor: DRY extraction, shared utilities, ISO dates, and v1/v3 deduplication",
-        "body": "Extract duplicated logic into shared utilities and standardise data patterns\nacross the codebase for maintainability and consistency.\n\nShared utilities:\n- normaliseToArray() in route-utils.js (replaces 6 inline ensureArray defs)\n- formatDateTime/formatDateOnly/formatNumber in date-utils.js (replaces 2 todayFormatted + 1 formatNumber)\n- parseSubmissionDate/daysBetween moved to date-utils.js as canonical location\n- classifyOrgType/isComplianceScheme in new org-types.js (replaces 5 inline patterns)\n- getObligationPercent() in coc-utils.js (replaces 2 identical inline loops)\n- displayDate Nunjucks filter for ISO date rendering\n\nData improvements:\n- certificates.json dates converted to ISO 8601 (59 dates)\n- needsAttention() deadline derived from sla-config.json instead of hardcoded\n- Redundant getMaterialBreakdown() call removed from detail page\n\nRoute deduplication:\n- v1 manage-org-details and packaging-data now re-export from v3\n- Inline pagination replaced with shared buildPagination()\n- Deprecated url.parse replaced with req.query\n\nNew agent: .claude/agents/tech-architect.md (DDAT-informed architecture reviewer)",
-        "date": "2026-03-25",
-        "isoDate": "2026-03-25T10:23:31Z",
-        "fileCount": 28,
-        "commits": [
-          {
-            "sha": "2334b88288954d2071a3fedfbbadd4b5aa084fa8",
-            "shortSha": "2334b88",
-            "subject": "refactor: DRY extraction, shared utilities, ISO dates, and v1/v3 deduplication",
-            "isoDate": "2026-03-25T10:23:31Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2334b88288954d2071a3fedfbbadd4b5aa084fa8"
           }
         ]
       }
