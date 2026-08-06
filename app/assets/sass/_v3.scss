@@ -1391,17 +1391,16 @@
     stroke-width: 30;
   }
 
-  // Accepted is drawn as two shades of the same blue rather than green and
-  // orange: both were accepted, so they should read as one block of the ring,
-  // with the obligations split visible inside it. Green and orange would have
-  // signalled a pass/fail verdict on a segment that is really one outcome.
+  // Green and red across the obligations split. Meeting a recycling obligation
+  // or missing it is a pass and a fail, so the ring says so. The grouping the
+  // two shades of blue used to carry is now the Submitted heading in the
+  // legend, which is a better place for it: the pair are held together by what
+  // they are, not by sharing a hue.
   //
-  // The two shades are close in luminance and would not meet the 3:1 contrast
-  // wanted between adjacent graphical elements — which is exactly what the
-  // white seam below is for, and why every segment is also named and numbered
-  // in the legend.
-  .v3-report-donut__segment--accepted-met     { stroke: govuk-colour("blue"); }
-  .v3-report-donut__segment--accepted-not-met { stroke: govuk-colour("light-blue"); }
+  // Colour is never the only channel — every segment is named and numbered in
+  // the legend beside it, and again in the visually hidden table.
+  .v3-report-donut__segment--accepted-met     { stroke: govuk-colour("green"); }
+  .v3-report-donut__segment--accepted-not-met { stroke: govuk-colour("red"); }
   .v3-report-donut__segment--not-submitted    { stroke: $v3-chart-dark-grey; }
 
   // The chart colours were picked to contrast with white, not with each other
@@ -1475,8 +1474,8 @@
     transform: translateY(2px);
   }
 
-  .v3-report-donut-legend__swatch--accepted-met     { background-color: govuk-colour("blue"); }
-  .v3-report-donut-legend__swatch--accepted-not-met { background-color: govuk-colour("light-blue"); }
+  .v3-report-donut-legend__swatch--accepted-met     { background-color: govuk-colour("green"); }
+  .v3-report-donut-legend__swatch--accepted-not-met { background-color: govuk-colour("red"); }
   .v3-report-donut-legend__swatch--not-submitted    { background-color: $v3-chart-dark-grey; }
 
   .v3-report-donut-legend__label {
