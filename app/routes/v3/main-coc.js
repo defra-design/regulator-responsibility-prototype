@@ -1991,8 +1991,17 @@ function registerMainCocRoutes (router) {
     // whatever it is given, so filtering afterwards would have dropped some of
     // them onto schemes and quietly shrunk those figures.
     var directProducers = certs.filter(function (cert) { return cert.type === 'direct-producer' })
+
+    // The population and the obligation ratio are spun to the shape the design
+    // is being reviewed at — 390 producers, 20% of them missing their
+    // obligations. Nothing is written to certificates.json and no other page
+    // sees it; see DEMO SPIN in app/lib/coc-report.js for what that costs.
+    // Delete these two calls to get the real population back.
+    var population = cocReport.spinReportPopulation(directProducers, cocReport.SPIN)
+    var closed = cocReport.spinObligationRatio(cocReport.closeSubmissionWindow(population), cocReport.SPIN)
+
     var base = '/' + version + '/certificates-of-compliance/main/' + (page || 'report')
-    return cocReport.buildReportViewModel(cocReport.closeSubmissionWindow(directProducers), {
+    return cocReport.buildReportViewModel(closed, {
       complianceYear: COMPLIANCE_YEAR,
       urlsFor: submissionUrlsFor,
       // Each chart segment links to the list behind it, on whichever page is

@@ -186,6 +186,124 @@ function closeSubmissionWindow (certs, opts) {
   })
 }
 
+// ============================================
+// DEMO SPIN
+// ============================================
+//
+// The report is a design option under review, and the shape of the population
+// it draws is part of what is being judged. These two functions set that shape
+// without touching certificates.json: nothing is written, and no other page in
+// the prototype sees any of it.
+//
+// Read every figure on the report as illustrative, not as the data. Two things
+// follow that are worth knowing before demoing it:
+//
+//   - The padded producers exist only in the report. They have no certificate
+//     behind them, so their rows link to a page that does not know them.
+//   - Real producers have their obligation outcome reassigned to hit the ratio,
+//     so a producer the report calls met may still read not met on its own
+//     certificate, where the answer comes from the material tonnages.
+//
+// Both are the cost of spinning rather than changing the data, which is the
+// trade that was asked for. Delete the two calls in the route to get back to
+// the real population.
+
+const SPIN = {
+  // The population the report should show.
+  totalProducers: 390,
+  // The share of that population that submitted and missed its recycling
+  // obligations, as drawn in the ring.
+  notMetShare: 0.2
+}
+
+// Padding for the producers the real data does not have. Built from parts
+// rather than written out, so the list stretches if the target moves.
+const SPIN_NAME_STEMS = [
+  'Ashfield', 'Brackley', 'Calderstone', 'Denholm', 'Eastgate', 'Farnworth',
+  'Garnett', 'Hollingworth', 'Ingleby', 'Kelsall', 'Langdale', 'Marchwood',
+  'Northcote', 'Oakhanger', 'Pendlebury', 'Quarrington', 'Rushmere', 'Selby',
+  'Thornbury', 'Uppingham', 'Walgrave', 'Yarborough'
+]
+const SPIN_NAME_TRADES = [
+  'Packaging', 'Plastics', 'Foods', 'Beverages', 'Chemicals', 'Coatings',
+  'Textiles', 'Components', 'Distribution', 'Products'
+]
+const SPIN_NAME_SUFFIXES = ['Limited', 'Ltd', '(UK) Limited', 'Group Limited']
+
+function spunOrgName (index) {
+  const stem = SPIN_NAME_STEMS[index % SPIN_NAME_STEMS.length]
+  const trade = SPIN_NAME_TRADES[Math.floor(index / SPIN_NAME_STEMS.length) % SPIN_NAME_TRADES.length]
+  const suffix = SPIN_NAME_SUFFIXES[Math.floor(index / (SPIN_NAME_STEMS.length * SPIN_NAME_TRADES.length)) % SPIN_NAME_SUFFIXES.length]
+  return stem + ' ' + trade + ' ' + suffix
+}
+
+/**
+ * Pad the population out to the target size.
+ *
+ * The padded organisations take orgIds above every real one, so they sort last
+ * — which matters, because closeSubmissionWindow hands out its cancelled and
+ * not-submitted outcomes by position. Keeping the padding at the end leaves
+ * every one of those outcomes on a real producer with a real certificate to
+ * open.
+ *
+ * @param {Array} certs - enriched certificates
+ * @param {Object} opts - { totalProducers }
+ * @returns {Array} the same certificates, padded to totalProducers
+ */
+function spinReportPopulation (certs, opts) {
+  const target = (opts || {}).totalProducers || SPIN.totalProducers
+  const out = certs.slice()
+  const template = out[0]
+  if (!template || out.length >= target) return out
+
+  for (let i = 0; out.length < target; i++) {
+    out.push(Object.assign({}, template, {
+      orgId: String(200000 + i),
+      orgName: spunOrgName(i),
+      companyNumber: String(70000000 + hashOf('spun-' + i) % 9999999),
+      assignedTo: null
+    }))
+  }
+  return out
+}
+
+/**
+ * Reassign obligation outcomes so the ring shows the ratio being designed for.
+ *
+ * A share of the WHOLE population, not of the accepted rows, because that is
+ * what the legend states — 20% of 390 is the 20% a reader sees. Only accepted
+ * certificates carry an outcome, so that is where the count lands.
+ *
+ * Which producers miss is chosen by a hash of their orgId, so they are spread
+ * through the list rather than clustered at one end of it, and the same
+ * producers miss on every request.
+ *
+ * @param {Array} certs - certificates with terminal states
+ * @param {Object} opts - { notMetShare }
+ * @returns {Array} the same certificates, with obligationStatus reassigned
+ */
+function spinObligationRatio (certs, opts) {
+  const share = (opts || {}).notMetShare
+  if (typeof share !== 'number') return certs
+
+  const notMetTarget = Math.round(share * certs.length)
+  const ranked = certs
+    .filter(function (cert) { return cert.reviewStatus === 'Accepted' })
+    .map(function (cert) { return { orgId: cert.orgId, rank: hashOf(cert.orgId + '-obligation') } })
+    .sort(function (a, b) {
+      if (a.rank !== b.rank) return a.rank - b.rank
+      return String(a.orgId).localeCompare(String(b.orgId))
+    })
+
+  const missing = {}
+  ranked.slice(0, notMetTarget).forEach(function (entry) { missing[entry.orgId] = true })
+
+  return certs.map(function (cert) {
+    if (cert.reviewStatus !== 'Accepted') return cert
+    return Object.assign({}, cert, { obligationStatus: missing[cert.orgId] ? 'not-met' : 'met' })
+  })
+}
+
 /**
  * Turn one event-log entry into a report row.
  *
@@ -597,5 +715,8 @@ module.exports = {
   buildReportViewModel,
   buildReportCsv,
   closeSubmissionWindow,
-  REPORT_COLUMNS
+  spinReportPopulation,
+  spinObligationRatio,
+  REPORT_COLUMNS,
+  SPIN
 }
