@@ -27,27 +27,11 @@
 <section aria-labelledby="report-summary-heading">
   <h2 class="govuk-heading-l govuk-!-margin-bottom-2" id="report-summary-heading">[Summary heading]</h2>
 
-  {# The period's two headline figures, in the stat-tile treatment used for
-     counts elsewhere in v3 (see allocation/preassigned/index.njk). The second
-     is what the first is read against: the ring's whole is what arrived, so
-     the obligated population has to be stated or there is nothing to judge 343
-     by. Organisations, not submissions — a producer that resubmitted still
-     owed exactly one certificate. #}
-  <div class="govuk-grid-row govuk-!-margin-bottom-7">
-    <div class="govuk-grid-column-one-third">
-      <div class="v3-stat-tile v3-stat-tile--grey">
-        <span class="v3-stat-tile__number">{{ report.totals.totalProducers | numComma }}</span>
-        <span class="v3-stat-tile__label">Total producers obligated to send a certificate</span>
-      </div>
-    </div>
-    <div class="govuk-grid-column-one-third">
-      <div class="v3-stat-tile v3-stat-tile--blue">
-        <span class="v3-stat-tile__number">{{ report.totals.accepted | numComma }}</span>
-        <span class="v3-stat-tile__label">Total submitted</span>
-      </div>
-    </div>
-  </div>
-
+  {# The period's two headline figures are not stated separately here. Each
+     summary design already carries both: the ring puts what arrived in its
+     centre and the population it is read against beneath it, and the cards
+     state every count as a percentage of that population. Repeating them
+     above put the same numbers on the page twice. #}
   {% if summaryVariant == 'charts' %}
     {% include version ~ "/certificates-of-compliance/main/includes/report-summary--charts.njk" %}
   {% else %}

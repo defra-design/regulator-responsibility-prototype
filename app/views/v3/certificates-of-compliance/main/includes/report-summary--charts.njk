@@ -52,10 +52,14 @@
           {% endfor %}
         {% endif %}
       </g>
-      {# Swapped for the hovered figure and put back on the way out.
-         Decorative, so nothing is announced twice. #}
-      <text class="v3-report-donut__centre-number" x="100" y="96" text-anchor="middle" data-donut-number>{{ report.totals.totalProducers | numComma }}</text>
-      <text class="v3-report-donut__centre-label" x="100" y="120" text-anchor="middle" data-donut-label>[Label]</text>
+      {# What arrived, with the population it is read against as its caption —
+         the ring's whole is the obligated total, so it has to be stated or
+         there is nothing to judge the figure by. Organisations, not
+         submissions: a producer that resubmitted still owed exactly one
+         certificate. Both are swapped for the hovered figure and put back on
+         the way out. Decorative, so nothing is announced twice. #}
+      <text class="v3-report-donut__centre-number" x="100" y="96" text-anchor="middle" data-donut-number>{{ report.totals.accepted | numComma }}</text>
+      <text class="v3-report-donut__centre-label" x="100" y="120" text-anchor="middle" data-donut-label>{{ report.totals.totalProducers | numComma }} [Label]</text>
     </svg>
   </div>
 
