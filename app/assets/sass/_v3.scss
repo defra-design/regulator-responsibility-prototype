@@ -230,6 +230,19 @@
     @include govuk-font($size: 19);
   }
 
+  // Leading the set rather than supplementing it — the report's card design
+  // states its totals at the top, above the breakdown that is a share of them.
+  // Bigger than the figures on the cards below for that reason.
+  .v3-inline-stats--lead {
+    .v3-inline-stats__number {
+      @include govuk-font($size: 48, $weight: bold);
+    }
+
+    .v3-inline-stats__item {
+      gap: govuk-spacing(2);
+    }
+  }
+
   // Link-styled submit button — a POST action rendered inline in a table
   // row where a link would normally sit (mirrors .v2-link-button).
   .v3-link-button {
@@ -1094,6 +1107,20 @@
     @include govuk-font($size: 80, $weight: bold);
     line-height: 1;
     color: $govuk-text-colour;
+  }
+
+  // The report's cards, where the figure that leads is the total above them
+  // rather than any one card. At 80px each card outshouted the total it is a
+  // part of, and three of them in a row read as three headlines.
+  .v3-big-stat--compact {
+    .v3-big-stat__number {
+      @include govuk-font($size: 36, $weight: bold);
+      line-height: 1;
+    }
+
+    .v3-big-stat__percent {
+      @include govuk-font($size: 19);
+    }
   }
 
   .v3-big-stat__percent {
