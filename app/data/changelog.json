@@ -1,17 +1,24 @@
 {
-  "generatedAt": "2026-08-06T14:53:59.073Z",
+  "generatedAt": "2026-08-06T15:24:30.587Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "csoc-period-report",
-        "title": "feat(main): spin the report population to 390 with 20% missing obligations",
-        "body": "Why the report is a design option under review and the shape of the population\nit draws is part of what is being judged. Two things were wrong for that: 336\nproducers is smaller than the real register, and 57% of them missing their\nrecycling obligations put the chart in a state nobody expects to see, so the\ndesign was being read against a worst case.\n\n390 producers now, 20% of them accepted but short of their obligations: 295\nmet, 78 not met, 17 not submitted. The percentages still total 100 and the\ncancellations ring picks the ratio up with them.\n\nNothing is written to certificates.json and no other page in the prototype sees\nany of it. Two costs, both documented in the lib and both the price of spinning\nrather than changing the data, which is the trade that was asked for:\n\n- The 54 padded producers have no certificate behind them, so their rows link\n  to a page that does not know them and it redirects. They take orgIds above\n  every real one so they sort last, which keeps every cancelled and\n  not-submitted outcome on a real producer with a real certificate to open.\n- Real producers have their obligation outcome reassigned to hit the ratio, so\n  one the report calls met may still read not met on its own certificate, where\n  the answer comes from the material tonnages.\n\nDeleting the two calls in the route gets the real population back.",
+        "title": "content(main): fill in the two report summary headings",
+        "body": "The content designer's wording, in place of the placeholders. Both designs use\nthe same two, so the cards and the rings stay aligned.\n\n[Overview heading] becomes \"Certificates submitted\".\n[Cancellations heading] becomes \"Cancelled submission\".",
         "date": "2026-08-06",
-        "isoDate": "2026-08-06T15:53:35+01:00",
+        "isoDate": "2026-08-06T16:24:20+01:00",
         "fileCount": 25,
         "commits": [
+          {
+            "sha": "485c8aa159f8af6c7bafe8cb3374d7f219b14153",
+            "shortSha": "485c8aa",
+            "subject": "content(main): fill in the two report summary headings",
+            "isoDate": "2026-08-06T16:24:20+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/485c8aa159f8af6c7bafe8cb3374d7f219b14153"
+          },
           {
             "sha": "d7dcec2a31bfbd4513dd392cee81c9a61daa973b",
             "shortSha": "d7dcec2",
