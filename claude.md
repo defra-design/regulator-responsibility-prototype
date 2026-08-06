@@ -38,7 +38,7 @@ This is a **GOV.UK Prototype Kit** application for exploring solutions that supp
 
 **Developer:** Interaction Designer in a UK government digital delivery team with coding experience, seeking help with complex coding concepts and creating interactive, data-driven prototypes.
 
-**User needs (validate features against these):** `/docs/caseworking/research/regulator-user-needs` — the regulator capability's user needs, each with a stable ID (whole-service: `CC`/`SPV`/`TD`/`CWA`/`PAY`/`SAN`; allocation: `ALLOC-01`…`ALLOC-22`). Cite the ID when stating what a page/feature is meeting.
+**User needs (validate features against these):** `/docs/caseworking/research/regulator-user-needs` — the central user needs log, grouped by activity, each need with a stable ID: `MA` monitoring and auto-flagging, `CM` casework management, `AI` active investigation and comparison, `EC` engagement and contact, `AP` audit preparation and inspection, `XC` cross-cutting. Sub-needs use a decimal (`CM-2.4`). Cite the ID when stating what a page/feature is meeting. The retired `CC`/`SPV`/`TD`/`CWA`/`PAY`/`SAN`/`ALLOC` IDs are dead — do not use them; the log's crosswalk maps them across.
 
 **Domain references:** See `CLAUDE-REFERENCE.md` for the full index. Key locations:
 - Guidance and regulations: `app/docs/shared/guidance/`
@@ -243,7 +243,7 @@ Why admin users had no way to reverse a mis-assignment without opening
 the case detail page.
 
 Change: unassign-from-admin-search
-Needs: ALLOC-14
+Needs: CM-2.8
 ```
 
 Keep writing bodies as well as you already do — where no record exists, the commit body *is* what the card shows.

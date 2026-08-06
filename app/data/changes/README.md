@@ -29,7 +29,7 @@ process.
   "date": "2026-07-16",
   "why": "One plain sentence saying what was wrong.\n\n**The problem**\n\n- A short bullet per problem.\n\n**What changed**\n\n- A short bullet per change.",
   "milestones": ["coc-iteration-2"],
-  "needs": ["ALLOC-14"],
+  "needs": ["CM-2.8"],
   "pages": [
     { "label": "Admin user search results", "url": "/v3/.../search" }
   ],

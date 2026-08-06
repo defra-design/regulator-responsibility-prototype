@@ -17,7 +17,7 @@
  * Returns a NEW assignments map with each key in keys set to
  * { caseworkerId: caseworker.id, caseworkerName: caseworker.name }.
  * Does not mutate the input map — callers control persistence.
- * (ALLOC-01, ALLOC-04)
+ * (CM-2, CM-3.4)
  *
  * @param {Object} assignments  Current assignment map (case.key → {caseworkerId, caseworkerName})
  * @param {string[]} keys       Case keys to assign
@@ -35,7 +35,7 @@ function applyAssignment (assignments, keys, caseworker) {
 /**
  * Returns a NEW assignments map with each key in keys deleted.
  * Keys not present in the map are a no-op. Does not mutate the
- * input map — callers control persistence. (ALLOC-02)
+ * input map — callers control persistence. (CM-2.8)
  *
  * @param {Object} assignments  Current assignment map
  * @param {string[]} keys       Case keys to unassign
@@ -80,7 +80,7 @@ function filterKnownKeys (keys, knownKeys) {
 /**
  * Normalises a raw checkbox value (string, array, or undefined)
  * to a plain array with falsy values and the Prototype Kit
- * '_unchecked' sentinel removed. (ALLOC-04, CLAUDE.md hard rule)
+ * '_unchecked' sentinel removed. (CM-2.6, CLAUDE.md hard rule)
  *
  * @param {string | string[] | undefined} raw  req.body checkbox value
  * @returns {string[]}

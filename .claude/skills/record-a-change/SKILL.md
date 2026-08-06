@@ -87,7 +87,7 @@ Why admin users had no way to reverse a mis-assignment without opening
 the case detail page.
 
 Change: unassign-from-admin-search
-Needs: ALLOC-14
+Needs: CM-2.8
 ```
 
 Keep writing bodies well — where no record exists, the commit body **is** what

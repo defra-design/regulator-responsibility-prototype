@@ -56,7 +56,7 @@ The design must show every state, not just the populated happy path.
 
 ### Gate 3 — All linked requirements and user needs met
 Trace the feature back to what it is supposed to satisfy.
-- Find the linked sources: the feature's **requirements docs** (e.g. `/docs/certificates-of-compliance/requirements/*`, with IDs like `AU-1`, `BU-2`), the **user needs register** at `/docs/caseworking/research/regulator-user-needs` (IDs `CC`/`SPV`/`TD`/`CWA`/`PAY`/`SAN`, `ALLOC-01`…`ALLOC-22`), the folder `README.md`, and any `product requirements` doc.
+- Find the linked sources: the feature's **requirements docs** (e.g. `/docs/certificates-of-compliance/requirements/*`, with IDs like `AU-1`, `BU-2`), the **central user needs log** at `/docs/caseworking/research/regulator-user-needs` (IDs `MA` monitoring and auto-flagging, `CM` casework management, `AI` active investigation and comparison, `EC` engagement and contact, `AP` audit preparation and inspection, `XC` cross-cutting; sub-needs use a decimal such as `CM-2.4`), the folder `README.md`, and any `product requirements` doc.
 - List **every** linked requirement / user-need ID in scope for this feature.
 - For each: is it **met** by the prototype? Point to where (`file:line` / route). Mark **Met / Partial / Not met / Out of scope (with reason)**.
 - Spawn **`qa-reviewer`** to verify requirements against the implementation and catch integration gaps.
