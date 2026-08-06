@@ -61,6 +61,11 @@
      the chart it is supplementary to. Either way the detail is a click away in
      the Cancelled tab directly beneath. #}
   {% if summaryVariant == 'charts' %}
+    {# Two rings of different wholes, one under the other. Space alone was not
+       enough to stop the second reading as a continuation of the first, so
+       there is a rule across the gap: they are separate figures, and adding
+       one to the other is exactly the mistake to head off. #}
+    <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible govuk-!-margin-bottom-8">
     {% include version ~ "/certificates-of-compliance/main/includes/report-cancellations--charts.njk" %}
   {% else %}
     <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Cancelled submission</h3>
