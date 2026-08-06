@@ -1347,6 +1347,17 @@
   // The SVG is decorative — the legend beside it carries the same figures as
   // links, and a data table repeats them for anyone not reading the chart.
 
+  // The legend is much shorter than the chart, so left to the grid's default it
+  // sat against the top of the row with the chart running on beneath it. Flex
+  // on the row centres the two against each other instead. The columns keep
+  // their grid widths — a float is simply ignored inside a flex container — and
+  // wrap to full width at mobile as they already did.
+  .v3-report-summary-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
   .v3-report-donut {
     display: block;
     width: 100%;
