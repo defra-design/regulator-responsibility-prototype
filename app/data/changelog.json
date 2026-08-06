@@ -1,17 +1,24 @@
 {
-  "generatedAt": "2026-08-06T08:52:14.134Z",
+  "generatedAt": "2026-08-06T08:57:15.527Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "csoc-period-report",
-        "title": "feat(main): show the period's two headline figures as stat tiles",
-        "body": "Why the certificates received and the producers obligated to send one are the\nfigures everything else on the page is judged against, but they were sitting in\ntwo lines of body text above a chart full of large numbers, so they read as\nless important than the breakdown beneath them.\n\nBoth now use the stat-tile treatment already used for counts elsewhere in v3 —\na coloured rule, the figure, then its caption. Blue for what arrived, grey for\nthe population it is measured against.\n\nReceived also comes out of the large-format cards. It is stated above them now,\nso a card would have put 343 on the page twice; the remaining three share the\nrow evenly.",
+        "title": "feat(main): take cancellations out of the chart and report them separately",
+        "body": "Why a cancellation is not an outcome. It is something that happens on the way\nto one: a producer cancelled in December either resubmitted and was accepted,\nor still owes a certificate. Either way they are already counted somewhere\nelse, so a cancelled slice was counting those producers twice and the ring's\nwhole meant nothing.\n\nThe page is now three things.\n\nThe population and how much of it responded: 350 producers obligated, 333\nsubmitted. That subtraction now works — the 17 left over is exactly the not\nsubmitted figure. It did not before, because 343 counted certificates including\nresubmissions while 350 counted producers.\n\nThe outcome, as one chart: obligations met 138, obligations not met 195, not\nsubmitted 17. Every obligated producer ends the period in exactly one of the\nthree, so they are the whole and the percentages total 100. Accepted stays two\nshades of the same blue and keeps its subtotal in the legend.\n\nThen cancellations, as supplementary figures in their own panel below: 10\ncancelled, 5 of which the producer put right and resubmitted. Deliberately\noutside the chart, and labelled as its own thing.\n\nBoth designs now show the same three states, so they still differ only in how\nthe summary is drawn.",
         "date": "2026-08-06",
-        "isoDate": "2026-08-06T09:51:59+01:00",
+        "isoDate": "2026-08-06T09:56:39+01:00",
         "fileCount": 23,
         "commits": [
+          {
+            "sha": "79a4a738d341da2ee0cb83362b1bd839821ff648",
+            "shortSha": "79a4a73",
+            "subject": "feat(main): take cancellations out of the chart and report them separately",
+            "isoDate": "2026-08-06T09:56:39+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/79a4a738d341da2ee0cb83362b1bd839821ff648"
+          },
           {
             "sha": "e5711fd62d61aea80e67534a9cbb5ca4daaacdd5",
             "shortSha": "e5711fd",
