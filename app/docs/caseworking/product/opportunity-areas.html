@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#0b0c0c">
 
   <title>Opportunity areas and where to deliver them</title>
-  <meta name="description" content="Three diagrams for prioritisation: the areas of functionality where there is an opportunity to support regulators, the teams where that functionality can land, and the two combined - build once, land with one team, scale across the rest.">
+  <meta name="description" content="Three diagrams for prioritisation: the six work areas from the regulator user needs register, the seven caseworking teams, and the two combined - build once, land with one team, scale across the rest.">
   <meta name="artifact-type" content="product">
-  <meta name="artifact-date" content="2026-08-05">
+  <meta name="artifact-date" content="2026-08-06">
 
   <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
   <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
@@ -31,62 +31,29 @@
     .legend { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0 0 20px; font-size: 16px; color: #0b0c0c; }
     .legend__item { display: flex; align-items: center; gap: 8px; }
     .key { width: 18px; height: 18px; flex: none; }
-    .key--built { background: #d2e2f1; border: 2px solid #1d70b8; }
-    .key--issues { background: #ffffff; border: 2px dashed #1d70b8; }
-    .key--missing { background: #f3f2f1; border: 2px dashed #505a5f; }
     .key--start { background: #ffdd00; border: 2px solid #0b0c0c; }
     .key--on { background: #1d70b8; }
-    .key--next { background: repeating-linear-gradient(45deg, #d2e2f1, #d2e2f1 4px, #ffffff 4px, #ffffff 8px); border: 2px solid #1d70b8; }
     .key--none { background: #ffffff; border: 1px solid #b1b4b6; }
 
-    /* Shared card / band furniture */
-    .band { border: 3px solid #b1b4b6; background: #ffffff; padding: 16px 18px 18px; }
-    .band + .band { margin-top: 10px; }
-    .band--core { border-color: #0b0c0c; }
-    .band__head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 16px; flex-wrap: wrap; margin: 0 0 4px; }
-    .band__label { font-weight: 700; font-size: 16px; text-transform: uppercase; letter-spacing: .05em; margin: 0; }
-    .band__tag { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #0b0c0c; }
-    .band__sub { font-size: 16px; line-height: 1.35; color: #0b0c0c; margin: 0 0 12px; }
-
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .cards--2 { grid-template-columns: repeat(2, 1fr); }
-    .cards--4 { grid-template-columns: repeat(4, 1fr); }
-    @media (max-width: 48em) { .cards, .cards--2, .cards--4 { grid-template-columns: 1fr; } }
-
-    .card { background: #f3f2f1; border: 2px dashed #505a5f; padding: 12px 14px; font-size: 16px; line-height: 1.35; }
-    .card--built { background: #d2e2f1; border: 2px solid #1d70b8; }
-    .card--issues { background: #ffffff; border: 2px dashed #1d70b8; }
-    .card strong { display: block; font-size: 19px; }
-    .card .band__tag { display: block; margin-top: 6px; }
-    .card--wide { grid-column: 1 / -1; }
-
-    /* Outcome and user-need labels */
-    .need-tag { display: block; margin-top: 8px; font-size: 14px; line-height: 1.3; color: #1d70b8; font-weight: 700; }
-    .out-tag { display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 700; line-height: 1.3; color: #0b0c0c; background: #ffffff; border: 2px solid #0b0c0c; padding: 1px 6px; }
-    .card--built .out-tag { background: #ffffff; }
-
-    /* Outcome strip above diagram 1 */
-    .outcomes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 14px; }
-    @media (max-width: 48em) { .outcomes { grid-template-columns: 1fr; } }
-    .outcome { border: 3px solid #0b0c0c; background: #ffffff; padding: 12px 14px; font-size: 16px; line-height: 1.35; }
-    .outcome strong { display: block; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
-
-    /* Connector arrow */
-    .needs { display: flex; align-items: center; justify-content: center; padding: 8px; }
-    .arrow { position: relative; width: 3px; height: 34px; background: #0b0c0c; flex: none; }
-    .arrow--down::after { content: ""; position: absolute; bottom: -9px; left: 50%; transform: translateX(-50%); border: 6px solid transparent; border-top: 9px solid #0b0c0c; }
+    /* Diagram 1 — the six work areas */
+    .areas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 60em) { .areas { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 40em) { .areas { grid-template-columns: 1fr; } }
+    .area { position: relative; border: 2px solid #b1b4b6; background: #ffffff; padding: 14px 16px; font-size: 16px; line-height: 1.35; }
+    .area--start { border: 3px solid #0b0c0c; background: #fff7bf; }
+    .area strong { display: block; font-size: 19px; margin-bottom: 4px; }
+    .area__needs { display: block; margin-top: 10px; font-size: 14px; font-weight: 700; letter-spacing: .02em; color: #505a5f; }
+    .area--start .area__needs { color: #0b0c0c; }
+    .area__star { position: absolute; top: -13px; left: 10px; font-size: 26px; line-height: 1; color: #d4351c; }
 
     /* Diagram 2 — teams */
     .teams { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
     @media (max-width: 60em) { .teams { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 40em) { .teams { grid-template-columns: 1fr; } }
-    .team { border: 2px solid #b1b4b6; background: #ffffff; padding: 12px 14px; font-size: 16px; line-height: 1.35; display: flex; flex-direction: column; }
+    .team { position: relative; border: 2px solid #b1b4b6; background: #ffffff; padding: 14px 16px; font-size: 16px; line-height: 1.35; display: flex; flex-direction: column; }
     .team--start { border: 3px solid #0b0c0c; background: #fff7bf; }
-    .team--cross { border-style: dashed; border-color: #505a5f; background: #f3f2f1; }
     .team strong { display: block; font-size: 19px; }
-    .team__size { display: block; margin-top: 6px; font-weight: 700; }
-    .team__pain { display: block; margin-top: 6px; color: #0b0c0c; }
-    .team__flag { display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; background: #0b0c0c; color: #ffffff; padding: 2px 6px; align-self: flex-start; }
+    .team__size { display: block; margin-top: 6px; }
     .team__link { display: block; margin-top: 10px; font-size: 16px; }
 
     /* Diagram 3 — the combined grid */
@@ -107,9 +74,9 @@
     .capgrid tbody th { border-right: 3px solid #0b0c0c; white-space: nowrap; }
     .capgrid td { border: 1px solid #b1b4b6; height: 46px; min-width: 64px; background: #ffffff; }
     .capgrid td.on { background: #1d70b8; border-color: #1d70b8; }
-    .capgrid td.next { background: repeating-linear-gradient(45deg, #d2e2f1, #d2e2f1 4px, #ffffff 4px, #ffffff 8px); border: 2px solid #1d70b8; }
     .capgrid td.start { background: #ffdd00; border: 3px solid #0b0c0c; font-size: 14px; font-weight: 700; text-align: center; }
     .capgrid td.scale-note { color: #ffffff; font-size: 14px; font-weight: 700; text-align: center; white-space: nowrap; padding: 0 8px; }
+    .capgrid .row-star { color: #d4351c; font-size: 18px; }
     .capgrid__note { font-size: 16px; line-height: 1.4; color: #0b0c0c; margin: 10px 0 0; }
 
     @media print {
@@ -172,169 +139,69 @@
           <div class="value-prop">
             <p>Build a piece of functionality once, deliver it with one team, then scale it across the rest.</p>
           </div>
-
-          <p class="govuk-body govuk-!-margin-top-6">Two questions decide what to work on next: <strong>what</strong> functionality is the opportunity, and <strong>where</strong> can it land. The three diagrams answer them in order &mdash; the areas of functionality, the teams, then the two combined.</p>
         </div>
       </div>
 
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-full">
 
-          <h2 class="govuk-heading-l govuk-!-margin-top-6" id="opportunity-areas">1. The opportunity areas</h2>
+          <h2 class="govuk-heading-l govuk-!-margin-top-6" id="areas">1. The work areas</h2>
 
           <div class="govuk-grid-row">
             <div class="govuk-grid-column-two-thirds">
-              <p class="govuk-body">Every area below is work a regulator does today. Most of it happens off the service, in 28 spreadsheets and trackers plus working instructions and a Power BI report, covering the Environment Agency, NIEA and SEPA. Each is an opportunity because the job already exists and the service does not support it. <span class="src">(<a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis">spreadsheet landscape analysis</a>, <a class="govuk-link" href="/docs/caseworking/product/direct-registrants-workflow">direct registrants capability mapping</a>)</span></p>
-
-              <p class="govuk-body">The diagram shows <strong>where</strong> the opportunity is, not which area is worth most. Nothing here is ranked by effort or by time saved &mdash; that evidence does not exist yet, and agreeing the ranking is the conversation this page is for.</p>
+              <p class="govuk-body">Six areas, each an epic in the <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">regulator user needs</a> register. Two are where we start.</p>
             </div>
           </div>
-
-          <div class="outcomes">
-            <div class="outcome"><strong>Outcome 1</strong> Regulators take less time to identify non-compliance</div>
-            <div class="outcome"><strong>Outcome 2</strong> Regulators trust the data they are working with</div>
-            <div class="outcome"><strong>Outcome 3</strong> Regulators work more effectively because the service shows what to focus on and when</div>
-          </div>
-          <p class="src govuk-!-margin-bottom-6">The three outcomes, verbatim, as they stood on the Mural board on 15 July 2026. (<a class="govuk-link" href="/docs/caseworking/product/vision-outcomes-and-measures-diagram">vision, outcomes and measures</a>)</p>
 
           <div class="legend" aria-hidden="true">
-            <span class="legend__item"><span class="key key--built"></span> In the service today</span>
-            <span class="legend__item"><span class="key key--issues"></span> In the service, with known issues</span>
-            <span class="legend__item"><span class="key key--missing"></span> Not in the service &mdash; the opportunity</span>
+            <span class="legend__item"><span class="key key--start"></span> Start here</span>
           </div>
 
-          <div class="band">
-            <div class="band__head">
-              <p class="band__label">A. Get the data in, and keep it</p>
-              <span class="band__tag">Enabler &mdash; everything else reads from here</span>
+          <div class="areas">
+
+            <div class="area area--start">
+              <span class="area__star" aria-hidden="true">&starf;</span>
+              <strong>Data/ Compliance checks</strong>
+              Checking a submission is right, and flagging where it is not
+              <span class="area__needs">5 needs &middot; CC1&ndash;CC5</span>
+              <span class="govuk-visually-hidden">Start here</span>
             </div>
-            <p class="band__sub">Nothing below this band can run automatically until the data is in the new platform and its history is kept.</p>
-            <div class="cards cards--2">
-              <div class="card card--built">
-                <strong>Submission data feed</strong>
-                What producers submit, fed into the new platform
-                <span class="band__tag">In the service</span>
-                <span class="out-tag">Outcome 2</span>
-                <span class="need-tag">Meets: Trusted data (TD)</span>
-              </div>
-              <div class="card">
-                <strong>Kept history</strong>
-                Every version retained, never overwritten &mdash; RPD hides data after 6 months and overwrites on resubmission. Whether older data is deleted or only hidden is an open question
-                <span class="band__tag">Not in the service</span>
-                <span class="out-tag">Outcome 2</span>
-                <span class="need-tag">Meets: Trusted data (TD)</span>
-              </div>
+
+            <div class="area">
+              <strong>Single producer view</strong>
+              Everything known about one producer, in one place
+              <span class="area__needs">6 needs &middot; SPV1&ndash;SPV6</span>
             </div>
+
+            <div class="area area--start">
+              <span class="area__star" aria-hidden="true">&starf;</span>
+              <strong>Trusted data</strong>
+              Data that is current, from one source, and reachable
+              <span class="area__needs">3 needs &middot; TD1&ndash;TD3</span>
+              <span class="govuk-visually-hidden">Start here</span>
+            </div>
+
+            <div class="area">
+              <strong>Case work/ Allocation</strong>
+              Who works on what, and in what order
+              <span class="area__needs">4 needs &middot; CWA1&ndash;CWA4, plus ALLOC-01&ndash;22</span>
+            </div>
+
+            <div class="area">
+              <strong>Payment checks</strong>
+              Whether a producer has paid, and in full
+              <span class="area__needs">3 needs &middot; PAY1&ndash;PAY3</span>
+            </div>
+
+            <div class="area">
+              <strong>Service prompts/ notifications</strong>
+              Telling producers and caseworkers what needs attention
+              <span class="area__needs">2 needs &middot; SAN1&ndash;SAN2</span>
+            </div>
+
           </div>
 
-          <div class="needs" aria-hidden="true"><span class="arrow arrow--down"></span></div>
-
-          <div class="band">
-            <div class="band__head">
-              <p class="band__label">B. Organise and prioritise the work</p>
-              <span class="band__tag">Where the caseworker starts the day</span>
-            </div>
-            <div class="cards">
-              <div class="card">
-                <strong>Allocation</strong>
-                Who is working on what
-                <span class="band__tag">Not in the service</span>
-                <span class="out-tag">Outcome 3</span>
-                <span class="need-tag">Meets: Case work allocation (CWA, ALLOC)</span>
-              </div>
-              <div class="card">
-                <strong>Prioritising work</strong>
-                What needs attention, and when
-                <span class="band__tag">Not in the service</span>
-                <span class="out-tag">Outcome 3</span>
-                <span class="need-tag">Meets: Prioritising (CWA4, SPV4, SAN2)</span>
-              </div>
-              <div class="card">
-                <strong>Single producer view</strong>
-                The surface the checks run on
-                <span class="band__tag">Not in the service</span>
-                <span class="out-tag">Outcome 3</span>
-                <span class="need-tag">Meets: Single producer view (SPV)</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="needs" aria-hidden="true"><span class="arrow arrow--down"></span></div>
-
-          <div class="band band--core">
-            <div class="band__head">
-              <p class="band__label">C. Compliance checks</p>
-              <span class="band__tag">The core</span>
-            </div>
-            <p class="band__sub">Around two-thirds of the distinct check and task types are deterministic &mdash; 49 of 74 &mdash; so they can run automatically on live data, which a spreadsheet cannot do. Deterministic checks alone, setting aside data assembly and record-keeping, are half. <span class="src">(<a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis#distribution">spreadsheet landscape analysis</a>)</span></p>
-            <div class="cards cards--2">
-              <div class="card">
-                <strong>Validating submission data</strong>
-                Is the submission itself right
-                <span class="band__tag">Not in the service</span>
-                <span class="out-tag">Outcome 1</span>
-              </div>
-              <div class="card">
-                <strong>Validating against external sources</strong>
-                Does it match Companies House and other sources
-                <span class="band__tag">Not in the service</span>
-                <span class="out-tag">Outcome 1</span>
-              </div>
-              <div class="card">
-                <strong>Cross-referencing across submissions</strong>
-                Does it hold together across the year's submissions
-                <span class="band__tag">Not in the service</span>
-                <span class="out-tag">Outcome 1</span>
-              </div>
-              <div class="card">
-                <strong>Historical data checks</strong>
-                Does it hold against previous years
-                <span class="band__tag">Not in the service</span>
-                <span class="out-tag">Outcome 1</span>
-              </div>
-              <div class="card card--issues card--wide">
-                <strong>Payment received</strong>
-                Fees arrive by Bacs and GOV.UK Pay, so checking a producer has paid is manual today
-                <span class="band__tag">In the service, with known issues</span>
-                <span class="out-tag">Outcome 1</span>
-              </div>
-            </div>
-            <p class="band__sub govuk-!-margin-top-4 govuk-!-margin-bottom-0"><span class="need-tag">Meets: Compliance checks (CC), payment checks (PAY)</span></p>
-          </div>
-
-          <div class="needs" aria-hidden="true"><span class="arrow arrow--down"></span></div>
-
-          <div class="band">
-            <div class="band__head">
-              <p class="band__label">D. Record, action and tell people</p>
-              <span class="band__tag">What the check leads to</span>
-            </div>
-            <div class="cards">
-              <div class="card">
-                <strong>Case notes</strong>
-                The record of what was found and decided
-                <span class="band__tag">Not in the service</span>
-                <span class="out-tag">Outcome 2</span>
-                <span class="need-tag">Meets: Case notes (SPV5, ALLOC-21)</span>
-              </div>
-              <div class="card card--built">
-                <strong>Actioning</strong>
-                Accept or cancel the submission
-                <span class="band__tag">In the service</span>
-                <span class="out-tag">Outcome 1</span>
-                <span class="need-tag">Meets: Case activities (ALLOC-22)</span>
-              </div>
-              <div class="card">
-                <strong>Notifications</strong>
-                Telling the producer and the caseworker what has happened
-                <span class="band__tag">Not in the service</span>
-                <span class="out-tag">Outcome 3</span>
-                <span class="need-tag">Meets: Service alerts and notifications (SAN)</span>
-              </div>
-            </div>
-          </div>
-
-          <p class="govuk-body govuk-!-margin-top-4">Only the submission-data feed and actioning run in the service today, with payment received a partial, manual exception. Everything else is an opportunity area. The grouping and the outcome labels are a design judgement; the user-need IDs come from the <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">regulator user needs</a> register.</p>
+          <p class="govuk-body govuk-!-margin-top-4">Only the submission-data feed and actioning run in the service today. Everything else in these six areas happens off the service, in 28 spreadsheets and trackers across the Environment Agency, NIEA and SEPA. <span class="src">(<a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis">spreadsheet landscape analysis</a>, <a class="govuk-link" href="/docs/caseworking/product/direct-registrants-workflow">capability mapping</a>)</span></p>
 
         </div>
       </div>
@@ -342,90 +209,66 @@
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-full">
 
-          <h2 class="govuk-heading-l govuk-!-margin-top-8" id="teams">2. The teams it can be delivered with</h2>
+          <h2 class="govuk-heading-l govuk-!-margin-top-8" id="teams">2. The teams</h2>
 
           <div class="govuk-grid-row">
             <div class="govuk-grid-column-two-thirds">
-              <p class="govuk-body">Seven caseworking teams do this work, supported by a cross-team IT function that builds and maintains the spreadsheets they rely on. Each of the seven is a place a piece of functionality can land and prove itself. Whether every team needs every opportunity area, and to what depth, is not established by the research &mdash; it needs checking team by team. <span class="src">(<a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">regulator teams</a>, from Round 1 research with the Environment Agency, November 2025)</span></p>
+              <p class="govuk-body">Seven caseworking teams, each a place a work area can land and prove itself. Direct registrants is the proposed starting point. <span class="src">(<a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">regulator teams</a>)</span></p>
             </div>
           </div>
 
           <div class="legend" aria-hidden="true">
-            <span class="legend__item"><span class="key key--start"></span> Proposed starting point</span>
-            <span class="legend__item"><span class="key key--none"></span> Delivery team</span>
-            <span class="legend__item"><span class="key key--missing"></span> Cross-team support</span>
+            <span class="legend__item"><span class="key key--start"></span> Start here</span>
           </div>
 
           <div class="teams">
 
             <div class="team team--start">
+              <span class="area__star" aria-hidden="true">&starf;</span>
               <strong>Direct registrants</strong>
-              Producers who register themselves, not through a compliance scheme
               <span class="team__size">40 members, going to 120 &middot; 5% of producers</span>
-              <span class="team__pain">Less experienced users; most time spent supporting producers with service issues</span>
-              <span class="team__flag">Start here</span>
               <a class="govuk-link team__link" href="/docs/caseworking/flows/direct-registration-journey-map">Journey map</a>
             </div>
 
             <div class="team">
               <strong>Schemes</strong>
-              Data and compliance for compliance scheme operators
               <span class="team__size">5 members &middot; 95% of producers</span>
-              <span class="team__pain">Fee calculations run offline because of CSO-specific issues with the RPD calculator</span>
               <a class="govuk-link team__link" href="/docs/caseworking/flows/schemes-journey-map">Journey map</a>
             </div>
 
             <div class="team">
               <strong>Enrolments</strong>
-              Checks approved person details, approves or rejects enrolment
               <span class="team__size">6 in the national team, growing</span>
-              <span class="team__pain">Validation of Companies House data; re-enrolment issues with emails and Org IDs</span>
               <a class="govuk-link team__link" href="/docs/caseworking/flows/enrolments-journey-map">Journey map</a>
             </div>
 
             <div class="team">
               <strong>Compliance</strong>
-              Investigates drop-offs and free riders
               <span class="team__size">7 members, 1 team lead</span>
-              <span class="team__pain">Time spent identifying data errors rather than non-compliance; manual Excel trackers; data out of date</span>
               <a class="govuk-link team__link" href="/docs/caseworking/flows/compliance-journey-map">Journey map</a>
             </div>
 
             <div class="team">
               <strong>Data and risk profiling</strong>
-              Analyses RPD data to identify risk profiles; provides the RAG score to Audit
               <span class="team__size">Size not recorded in research</span>
-              <span class="team__pain">6-month retention complicates comparison over time; RPD reports do not support cross-checks</span>
               <a class="govuk-link team__link" href="/docs/caseworking/flows/data-risk-profiling-journey-map">Journey map</a>
             </div>
 
             <div class="team">
               <strong>Audit</strong>
-              Inspects producers, mostly direct registrants, focused on packaging data
               <span class="team__size">Size not recorded in research</span>
-              <span class="team__pain">Reports not sufficient for analysis; nowhere to upload audit reports; finding producer contact details</span>
               <a class="govuk-link team__link" href="/docs/caseworking/flows/audit-journey-map">Journey map</a>
             </div>
 
             <div class="team">
               <strong>Civil sanctions</strong>
-              Handles producers found non-compliant after investigation
               <span class="team__size">6 members</span>
-              <span class="team__pain">Snapshot data only, no trends over time; the obligations calculator cannot break data down correctly</span>
               <a class="govuk-link team__link" href="/docs/caseworking/flows/civil-sanctions-journey-map">Journey map</a>
-            </div>
-
-            <div class="team team--cross">
-              <strong>IT cross-team support</strong>
-              Builds and maintains the Excel and Power BI the other teams rely on
-              <span class="team__size">Works across every team</span>
-              <span class="team__pain">Multiple grey IT to maintain; always working from snapshots; key tools held by a few people</span>
-              <a class="govuk-link team__link" href="/docs/caseworking/flows/it-support-journey-map">Journey map</a>
             </div>
 
           </div>
 
-          <p class="govuk-body govuk-!-margin-top-4">Direct registrants is the proposed starting point: the largest team managing the smallest share of producers, which suggests caseworker hours are most concentrated there &mdash; and with recruitment in progress, new starters could learn the system rather than the spreadsheets. The team sizes are from research; the reading of them is a judgement. <span class="src">(<a class="govuk-link" href="/docs/caseworking/product/capability-build-approach">a strategy for caseworking</a>)</span></p>
+          <p class="govuk-body govuk-!-margin-top-4">A cross-team IT function builds and maintains the spreadsheets all seven rely on. It is not a delivery target itself &mdash; the measure of success there is how much of that grey IT it no longer has to maintain. <span class="src">(<a class="govuk-link" href="/docs/caseworking/flows/it-support-journey-map">IT cross-team support journey map</a>)</span></p>
 
         </div>
       </div>
@@ -437,125 +280,122 @@
 
           <div class="govuk-grid-row">
             <div class="govuk-grid-column-two-thirds">
-              <p class="govuk-body">Opportunity areas down the side, teams across the top. The proposed approach is to work <strong>along a row</strong>, not down a column: build the functionality once, land it with one team until it replaces what a real spreadsheet does, then scale it across the teams that need it. Which row goes first is not settled.</p>
+              <p class="govuk-body">Work moves <strong>along a row</strong>: build the area once, land it with one team, then scale it across the rest. Which row goes first is not settled.</p>
             </div>
           </div>
 
           <div class="moves">
             <div class="move">
-              <span class="move__num">Move 1</span>
+              <span class="move__num">1</span>
               <strong>Build it once</strong>
-              One capability, built for every team &mdash; not a version per team
+              For every team, not a version per team
             </div>
             <div class="move">
-              <span class="move__num">Move 2</span>
+              <span class="move__num">2</span>
               <strong>Land it with one team</strong>
-              Replace one named spreadsheet job for one named team, and prove it beats the spreadsheet
+              Until it replaces what a real spreadsheet does
             </div>
             <div class="move">
-              <span class="move__num">Move 3</span>
+              <span class="move__num">3</span>
               <strong>Scale it across</strong>
-              Turn it on for the rest, then start the next row
+              Then start the next row
             </div>
           </div>
 
           <div class="legend" aria-hidden="true">
             <span class="legend__item"><span class="key key--start"></span> Land it here first</span>
-            <span class="legend__item"><span class="key key--on"></span> Scaled across teams</span>
-            <span class="legend__item"><span class="key key--next"></span> Next row</span>
-            <span class="legend__item"><span class="key key--none"></span> Still off the service</span>
+            <span class="legend__item"><span class="key key--on"></span> Scale across</span>
+            <span class="legend__item"><span class="key key--none"></span> Later</span>
           </div>
 
           <div class="grid-scroll">
             <table class="capgrid">
-              <caption>An illustration of the approach &mdash; the order is not agreed, and the grid shows breadth of relevance, not identical depth in every team</caption>
+              <caption>An illustration of the approach &mdash; the order is not agreed</caption>
               <thead>
                 <tr>
-                  <th scope="col"><span class="govuk-visually-hidden">Opportunity area</span></th>
+                  <th scope="col"><span class="govuk-visually-hidden">Work area</span></th>
                   <th scope="col">Direct registrants</th>
                   <th scope="col">Schemes</th>
                   <th scope="col">Enrolments</th>
                   <th scope="col">Compliance</th>
+                  <th scope="col">Data and risk profiling</th>
                   <th scope="col">Audit</th>
                   <th scope="col">Civil sanctions</th>
-                  <th scope="col">Data and risk profiling</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row">Get the data in, and keep it</th>
-                  <td class="on"><span class="govuk-visually-hidden">Scaled across teams</span></td>
-                  <td class="on"><span class="govuk-visually-hidden">Scaled across teams</span></td>
-                  <td class="on"><span class="govuk-visually-hidden">Scaled across teams</span></td>
-                  <td class="on"><span class="govuk-visually-hidden">Scaled across teams</span></td>
-                  <td class="on"><span class="govuk-visually-hidden">Scaled across teams</span></td>
-                  <td class="on"><span class="govuk-visually-hidden">Scaled across teams</span></td>
-                  <td class="on"><span class="govuk-visually-hidden">Scaled across teams</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Organise and prioritise the work</th>
+                  <th scope="row"><span class="row-star" aria-hidden="true">&starf;</span> Trusted data</th>
                   <td class="start">Land it here</td>
-                  <td class="on scale-note">then scale across &rarr;<span class="govuk-visually-hidden"> Scaled across teams</span></td>
-                  <td class="on"><span class="govuk-visually-hidden">Scaled across teams</span></td>
-                  <td class="on"><span class="govuk-visually-hidden">Scaled across teams</span></td>
-                  <td class="on"><span class="govuk-visually-hidden">Scaled across teams</span></td>
-                  <td class="on"><span class="govuk-visually-hidden">Scaled across teams</span></td>
-                  <td class="on"><span class="govuk-visually-hidden">Scaled across teams</span></td>
+                  <td class="on scale-note">then scale across &rarr;<span class="govuk-visually-hidden"> Scale across</span></td>
+                  <td class="on"><span class="govuk-visually-hidden">Scale across</span></td>
+                  <td class="on"><span class="govuk-visually-hidden">Scale across</span></td>
+                  <td class="on"><span class="govuk-visually-hidden">Scale across</span></td>
+                  <td class="on"><span class="govuk-visually-hidden">Scale across</span></td>
+                  <td class="on"><span class="govuk-visually-hidden">Scale across</span></td>
                 </tr>
                 <tr>
-                  <th scope="row">Compliance checks</th>
-                  <td class="next"><span class="govuk-visually-hidden">Next row</span></td>
-                  <td class="next"><span class="govuk-visually-hidden">Next row</span></td>
-                  <td class="next"><span class="govuk-visually-hidden">Next row</span></td>
-                  <td class="next"><span class="govuk-visually-hidden">Next row</span></td>
-                  <td class="next"><span class="govuk-visually-hidden">Next row</span></td>
-                  <td class="next"><span class="govuk-visually-hidden">Next row</span></td>
-                  <td class="next"><span class="govuk-visually-hidden">Next row</span></td>
+                  <th scope="row"><span class="row-star" aria-hidden="true">&starf;</span> Data/ Compliance checks</th>
+                  <td class="start">Land it here</td>
+                  <td class="on scale-note">then scale across &rarr;<span class="govuk-visually-hidden"> Scale across</span></td>
+                  <td class="on"><span class="govuk-visually-hidden">Scale across</span></td>
+                  <td class="on"><span class="govuk-visually-hidden">Scale across</span></td>
+                  <td class="on"><span class="govuk-visually-hidden">Scale across</span></td>
+                  <td class="on"><span class="govuk-visually-hidden">Scale across</span></td>
+                  <td class="on"><span class="govuk-visually-hidden">Scale across</span></td>
                 </tr>
                 <tr>
-                  <th scope="row">Record, action and tell people</th>
-                  <td><span class="govuk-visually-hidden">Still off the service</span></td>
-                  <td><span class="govuk-visually-hidden">Still off the service</span></td>
-                  <td><span class="govuk-visually-hidden">Still off the service</span></td>
-                  <td><span class="govuk-visually-hidden">Still off the service</span></td>
-                  <td><span class="govuk-visually-hidden">Still off the service</span></td>
-                  <td><span class="govuk-visually-hidden">Still off the service</span></td>
-                  <td><span class="govuk-visually-hidden">Still off the service</span></td>
+                  <th scope="row">Single producer view</th>
+                  <td><span class="govuk-visually-hidden">Later</span></td>
+                  <td><span class="govuk-visually-hidden">Later</span></td>
+                  <td><span class="govuk-visually-hidden">Later</span></td>
+                  <td><span class="govuk-visually-hidden">Later</span></td>
+                  <td><span class="govuk-visually-hidden">Later</span></td>
+                  <td><span class="govuk-visually-hidden">Later</span></td>
+                  <td><span class="govuk-visually-hidden">Later</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Case work/ Allocation</th>
+                  <td><span class="govuk-visually-hidden">Later</span></td>
+                  <td><span class="govuk-visually-hidden">Later</span></td>
+                  <td><span class="govuk-visually-hidden">Later</span></td>
+                  <td><span class="govuk-visually-hidden">Later</span></td>
+                  <td><span class="govuk-visually-hidden">Later</span></td>
+                  <td><span class="govuk-visually-hidden">Later</span></td>
+                  <td><span class="govuk-visually-hidden">Later</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Payment checks</th>
+                  <td><span class="govuk-visually-hidden">Later</span></td>
+                  <td><span class="govuk-visually-hidden">Later</span></td>
+                  <td><span class="govuk-visually-hidden">Later</span></td>
+                  <td><span class="govuk-visually-hidden">Later</span></td>
+                  <td><span class="govuk-visually-hidden">Later</span></td>
+                  <td><span class="govuk-visually-hidden">Later</span></td>
+                  <td><span class="govuk-visually-hidden">Later</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Service prompts/ notifications</th>
+                  <td><span class="govuk-visually-hidden">Later</span></td>
+                  <td><span class="govuk-visually-hidden">Later</span></td>
+                  <td><span class="govuk-visually-hidden">Later</span></td>
+                  <td><span class="govuk-visually-hidden">Later</span></td>
+                  <td><span class="govuk-visually-hidden">Later</span></td>
+                  <td><span class="govuk-visually-hidden">Later</span></td>
+                  <td><span class="govuk-visually-hidden">Later</span></td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <p class="capgrid__note">Reading it the other way &mdash; building every area for one team before anyone else gets anything &mdash; means nothing changes for anyone until the last area lands, and then only for a team managing 5% of producers. Team differences should be handled as configuration of one engine, not forks. <span class="src">(<a class="govuk-link" href="/docs/caseworking/product/capability-build-approach">a strategy for caseworking</a>)</span></p>
+          <p class="capgrid__note">Reading it the other way &mdash; building every area for one team before anyone else gets anything &mdash; means nothing changes for anyone until the last area lands, and then only for a team managing 5% of producers. <span class="src">(<a class="govuk-link" href="/docs/caseworking/product/capability-build-approach">a strategy for caseworking</a>)</span></p>
 
-          <p class="capgrid__note">IT cross-team support is not a column: it supports every team, and the measure of success there is how much grey IT it no longer has to maintain.</p>
-
-          <p class="capgrid__note">The grid is a future state, not today's. Diagram 1 shows what is in the service now &mdash; the submission-data feed and actioning only.</p>
-
-          <h3 class="govuk-heading-m govuk-!-margin-top-6">What could change this order</h3>
-
-          <div class="govuk-grid-row">
-            <div class="govuk-grid-column-two-thirds">
-              <ul class="govuk-list govuk-list--bullet">
-                <li>What data access RPD's owners grant, and when &mdash; the top row is the enabler for everything below it.</li>
-                <li>Whether submission data older than 6 months is deleted or only hidden. If deleted, historical checks move by years.</li>
-                <li>Whether the four regulators can converge on one rulebook. If only some sign, the build-once economics change.</li>
-                <li>Whether the checks data model fits the scheme operator and member structure covering 95% of producers, or whether that difference is structural rather than configurable.</li>
-                <li>Whether RPD has, or would accept, an interface to write decisions back.</li>
-              </ul>
-              <p class="src">The full set is in <a class="govuk-link" href="/docs/caseworking/product/capability-build-approach">a strategy for caseworking</a> &mdash; open questions.</p>
-            </div>
-          </div>
+          <p class="capgrid__note">The grid is a future state, not today's. It shows breadth of relevance, not identical depth in every team.</p>
 
         </div>
       </div>
 
-      <div class="govuk-grid-row">
-        <div class="govuk-grid-column-two-thirds">
-          <p class="govuk-body govuk-!-margin-top-6">These diagrams are for prioritisation conversations. The opportunity areas and team facts are sourced; the sequence in diagram 3 is an illustration of the approach, not an agreed order. Deciding which area ships first with the team it lands with, rather than for them, is this page's judgement &mdash; the strategy doc makes that argument only for which kind of check ships first. <span class="src">(<a class="govuk-link" href="/docs/caseworking/product/capability-build-approach">a strategy for caseworking</a> &mdash; open questions)</span></p>
-        </div>
-      </div>
-
+    </main>
     </main>
   </div>
 
