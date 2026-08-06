@@ -1,17 +1,31 @@
 {
-  "generatedAt": "2026-08-06T08:57:15.527Z",
+  "generatedAt": "2026-08-06T10:20:41.819Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "csoc-period-report",
-        "title": "feat(main): take cancellations out of the chart and report them separately",
-        "body": "Why a cancellation is not an outcome. It is something that happens on the way\nto one: a producer cancelled in December either resubmitted and was accepted,\nor still owes a certificate. Either way they are already counted somewhere\nelse, so a cancelled slice was counting those producers twice and the ring's\nwhole meant nothing.\n\nThe page is now three things.\n\nThe population and how much of it responded: 350 producers obligated, 333\nsubmitted. That subtraction now works — the 17 left over is exactly the not\nsubmitted figure. It did not before, because 343 counted certificates including\nresubmissions while 350 counted producers.\n\nThe outcome, as one chart: obligations met 138, obligations not met 195, not\nsubmitted 17. Every obligated producer ends the period in exactly one of the\nthree, so they are the whole and the percentages total 100. Accepted stays two\nshades of the same blue and keeps its subtotal in the legend.\n\nThen cancellations, as supplementary figures in their own panel below: 10\ncancelled, 5 of which the producer put right and resubmitted. Deliberately\noutside the chart, and labelled as its own thing.\n\nBoth designs now show the same three states, so they still differ only in how\nthe summary is drawn.",
+        "title": "fix(main): render the cancellations panel heading at heading size",
+        "body": "Why the heading sat in its grey strip at browser-default h3 size — smaller\nthan the body text under it and in the wrong face, so the panel looked\nunstyled next to every other tile on the page.\n\nThe class on it only draws the strip. It never set the type; the tile pattern\nexpects a govuk-heading class alongside it, which the other four tiles in v3\nall carry and this one did not.",
         "date": "2026-08-06",
-        "isoDate": "2026-08-06T09:56:39+01:00",
+        "isoDate": "2026-08-06T11:19:41+01:00",
         "fileCount": 23,
         "commits": [
+          {
+            "sha": "ec570c0da0263c9a4778a829816d5a1a40d47772",
+            "shortSha": "ec570c0",
+            "subject": "fix(main): render the cancellations panel heading at heading size",
+            "isoDate": "2026-08-06T11:19:41+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/ec570c0da0263c9a4778a829816d5a1a40d47772"
+          },
+          {
+            "sha": "fb44658c0fb6f5d40ca4939d3202f4a056716228",
+            "shortSha": "fb44658",
+            "subject": "feat(main): move the period's headline figures into the ring",
+            "isoDate": "2026-08-06T11:19:31+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fb44658c0fb6f5d40ca4939d3202f4a056716228"
+          },
           {
             "sha": "79a4a738d341da2ee0cb83362b1bd839821ff648",
             "shortSha": "79a4a73",
