@@ -215,7 +215,7 @@ window.GOVUKPrototypeKit.documentReady(() => {
   });
 
   // --------------------------------------------
-  // Compare submissions (organisation single view)
+  // Compare submissions (single producer view)
   // The "Compare submissions" button needs at least two ticked rows, or a
   // single resubmitted row (which compares against the version it replaced).
   // Disable it until the selection is valid; the cross-process reconcile button

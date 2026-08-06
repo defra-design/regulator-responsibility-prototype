@@ -763,7 +763,7 @@ const DOCS_AREAS = {
       ]
     },
     {
-      title: 'Organisation single view',
+      title: 'Single producer view',
       docs: [
         'problem-statement-single-view-of-a-producer',
         'org-single-view-redesign-requirements'

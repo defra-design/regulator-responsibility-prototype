@@ -115,7 +115,7 @@ function registerDataComparisonRoutes (router) {
 
   // ------------------------------------------
   // GET /data-comparison/from-single-view — entry point C: the multi-select
-  // "Compare submissions" actions on the organisation single view. Reads the
+  // "Compare submissions" actions on the single producer view. Reads the
   // ticked refs + the action, works out the right comparison, and redirects to
   // the canonical /results URL (so the result stays shareable). `return` is the
   // single-view URL to come back to.

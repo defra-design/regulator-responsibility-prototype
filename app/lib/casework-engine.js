@@ -2,7 +2,7 @@
 // CASEWORK SIGNAL ENGINE (scheme scale)
 // ============================================
 //
-// Runs the org single view signal engine LIVE across every producer and all
+// Runs the single producer view signal engine LIVE across every producer and all
 // four submission processes (packaging data, registration, approved/delegated
 // person, certificate of compliance). Derives the per-process risk signals,
 // collapses them into a cross-process case model keyed <process>-<orgId>-<period>,
@@ -295,11 +295,11 @@ function buildSignals (data, compareRows, base) {
 // signals) but the per-producer slices in casework-poc.json carry no demoDate —
 // it lives at the top level of the dataset. So inject the dataset-level demoDate
 // onto the slice before calling buildSignals (Wave 1 note). The deep-link `base`
-// points OUT to the org single view for this producer — the engine never imports
+// points OUT to the single producer view for this producer — the engine never imports
 // the target journey, it only builds the href string (verify links deep-link out).
 // ---------------------------------------------------------------------------
 function producerBase (producer) {
-  // Deep-link OUT to the org single view POC for this producer. Keeps the
+  // Deep-link OUT to the single producer view POC for this producer. Keeps the
   // existing ?section=... shape the copied signals build. NEVER imports the
   // target route — this is a plain string.
   return '/v3/caseworking/producer-view/version-2?org=' + producer.org.orgId;

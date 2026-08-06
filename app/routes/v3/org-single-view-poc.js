@@ -1,7 +1,7 @@
 // ============================================
-// ORGANISATION SINGLE VIEW — PROOF OF CONCEPT
+// SINGLE PRODUCER VIEW — PROOF OF CONCEPT
 // ============================================
-// Self-contained proof of concept for the redesigned organisation single view.
+// Self-contained proof of concept for the redesigned single producer view.
 // ISOLATED: own route, own views folder (views/v3/caseworking/producer-view/version-2/), and
 // own mock data file (data/org-single-view-poc.json). It does NOT read or
 // modify any shared dataset or the existing org-single-view.

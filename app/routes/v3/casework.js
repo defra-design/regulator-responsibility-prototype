@@ -149,7 +149,7 @@ function applyPersonaForJourney (req, key) {
 // templates rule, CLAUDE.md). All figures derive from the casework-engine (the
 // only cross-module require); no hard-coded counts. Each case row carries an
 // assigneeName from the seeded cw-caseworker-assignments map, kept SEPARATE from
-// review/risk status (D-02). Deep-links OUT to the org single view are plain
+// review/risk status (D-02). Deep-links OUT to the single producer view are plain
 // strings — that route is linked to, never required.
 
 // The four processes in a stable display order, with a human label for each.

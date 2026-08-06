@@ -8,7 +8,7 @@
 // caseworker submission pages and the producer single view:
 //   - Organisation identities (orgId, name, company number, type, address) come
 //     from app/data/submissions.json — the same records the allocation lists and
-//     org single view use. Every distinct producer (Compliance scheme / Large /
+//     single producer view use. Every distinct producer (Compliance scheme / Large /
 //     Small) is covered, so a "Compare data" button works on any of them.
 //   - The packaging material distribution is derived from the REAL
 //     sample-packaging-data-file-2025-H2.csv (aggregated by material +
@@ -17,7 +17,7 @@
 // From that base year the script generates the previous 4 years (2022-2025),
 // each split into H1 and H2, with small deterministic year-on-year drift — plus
 // PLANTED anomalies on the hero producer 123456 (Aluminium Packaging Recycling
-// Organisation, the org single view worked example) and a milder one on a second
+// Organisation, the single producer view worked example) and a milder one on a second
 // producer, so the comparison checks have real issues to surface.
 //
 // Deterministic: a seeded PRNG (mulberry32) makes the committed JSON stable.
@@ -32,7 +32,7 @@ const DOWNLOADS = path.join(ROOT, 'app', 'assets', 'downloads');
 const SUBMISSIONS = path.join(ROOT, 'app', 'data', 'submissions.json');
 const OUT = path.join(ROOT, 'app', 'data', 'data-comparison-poc.json');
 
-const HERO_ORG_ID = '123456';      // dramatic anomalies (org single view worked example)
+const HERO_ORG_ID = '123456';      // dramatic anomalies (single producer view worked example)
 const SECONDARY_INDEX = 2;          // a second producer with a milder, single flag
 
 // ---------------------------------------------------------------------------

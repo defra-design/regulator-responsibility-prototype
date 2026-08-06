@@ -212,7 +212,7 @@ function getProducerCompareDefaults (orgId) {
   };
 }
 
-// History rows for the organisation single view's "Previous submissions" table.
+// History rows for the single producer view's "Previous submissions" table.
 // One row per submission of the chosen process, newest first, carrying the ref
 // (so a comparison can target it), status + colour, the headline figure and a
 // resubmission flag (so the table can mark resubmitted submissions). This lets
@@ -769,7 +769,7 @@ function decorate (result) {
 
 // ---------------------------------------------------------------------------
 // SELECTED — compare an arbitrary set of submissions the caseworker ticked on
-// the organisation single view ("Compare submissions"). Produces the same
+// the single producer view ("Compare submissions"). Produces the same
 // multi-column view model the year-on-year multi-year diff uses (one column per
 // selected submission, oldest → newest), so results.njk renders it unchanged.
 // Status, change, flag and the issue summary are computed on the span endpoints

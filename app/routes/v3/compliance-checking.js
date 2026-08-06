@@ -606,7 +606,7 @@ function registerComplianceCheckingRoutes (router) {
       });
     }
 
-    // 4. Producer view — the org single view, copied into this folder, as the entry
+    // 4. Producer view — the single producer view, copied into this folder, as the entry
     //    point into the checks. Full section set so it looks like the real producer page.
     if (req.query.view === 'producer') {
       var allowed = ['overview', 'coc', 'packaging', 'registrations', 'people'];
