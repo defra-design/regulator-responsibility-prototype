@@ -1,28 +1,29 @@
 {#
-  Report summary — one ring for the whole period (design option 2).
+  Report summary — one ring for the period (design option 2).
 
-  The whole is every submission the period expected. Accepted and cancelled
-  together are the ones received; not submitted is the remainder. That is the
-  only whole all four segments fit inside — an outstanding submission cannot sit
-  within the ones received, because it never was.
+  The whole is the submissions RECEIVED, and the two segments are what the
+  regulator did with them: accepted and cancelled. Those two ARE the whole,
+  exactly — 333 plus 10 is the 343 received — so the ring cannot misstate the
+  proportion, and the three figures it carries are the three the requirement
+  asks for.
 
-  The four segments sum to exactly 100%: percentages are apportioned by largest
-  remainder in app/lib/coc-report.js, so the chart cannot disagree with itself
-  the way four independently rounded figures did.
+  Not submitted is deliberately outside the ring. It never arrived, so it
+  cannot be part of a whole that means "what we received". It sits below the
+  legend, separated, as a share of what the period expected.
 
   Accessibility: the SVG is decorative. Every figure in it is repeated in the
-  legend beside it as a real link to that segment's list, and again in the
-  visually hidden table. Colour is never the only channel — each segment is
+  legend beside it as a real link to that figure's list, and again in the
+  visually hidden table. Colour is never the only channel — each figure is
   named and numbered. Without JavaScript the links still work; the hover
   highlight is the only thing lost.
 
   Requires in the parent scope: report
 #}
 
-<div class="govuk-grid-row govuk-!-margin-bottom-6" data-module="app-report-donut">
+<div class="govuk-grid-row govuk-!-margin-bottom-8" data-module="app-report-donut">
   <div class="govuk-grid-column-one-half">
-    {# viewBox is square and the circle is drawn from the top: the group is
-       rotated -90deg so the first segment starts at 12 o'clock. #}
+    {# The group is rotated -90deg so the first segment starts at 12 o'clock.
+       Type inside is sized in the viewBox's own units — see the SCSS. #}
     <svg class="v3-report-donut" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
       <g transform="rotate(-90 100 100)">
         {% for segment in report.segments %}
@@ -36,9 +37,9 @@
           {% endif %}
         {% endfor %}
       </g>
-      {# Swapped for the hovered segment's figures by the JS, and put back on
-         the way out. Decorative, so nothing is announced twice. #}
-      <text class="v3-report-donut__centre-number" x="100" y="98" text-anchor="middle" data-donut-number>{{ report.totals.totalSubmissions | numComma }}</text>
+      {# Swapped for the hovered figure and put back on the way out.
+         Decorative, so nothing is announced twice. #}
+      <text class="v3-report-donut__centre-number" x="100" y="102" text-anchor="middle" data-donut-number>{{ report.totals.received | numComma }}</text>
       <text class="v3-report-donut__centre-label" x="100" y="120" text-anchor="middle" data-donut-label>[Label]</text>
     </svg>
   </div>
@@ -54,7 +55,34 @@
             <span class="v3-report-donut-legend__percent">{{ segment.percent }}%</span>
           </a>
         </li>
+
+        {# The obligations split breaks down the accepted row above it, so it is
+           indented and quieter rather than a segment competing with it. #}
+        {% if segment.key == 'accepted' %}
+          {% for part in report.acceptedBreakdown %}
+            <li class="v3-report-donut-legend__item v3-report-donut-legend__item--sub">
+              <a class="v3-report-donut-legend__link v3-report-donut-legend__link--sub govuk-link govuk-link--no-visited-state" href="{{ part.url }}">
+                <span class="v3-report-donut-legend__label">{{ part.label }}</span>
+                <span class="v3-report-donut-legend__count">{{ part.count | numComma }}</span>
+                <span class="v3-report-donut-legend__percent">{{ part.percent }}%</span>
+              </a>
+            </li>
+          {% endfor %}
+        {% endif %}
       {% endfor %}
+
+      {# Outside the ring: never received, so not part of the whole above. It
+         carries no data-segment-item deliberately — hovering it must not dim
+         the ring and drop its figure into the centre, which would imply the
+         ring contains it. #}
+      <li class="v3-report-donut-legend__item v3-report-donut-legend__item--outside">
+        <a class="v3-report-donut-legend__link govuk-link govuk-link--no-visited-state" href="{{ report.outstanding.url }}">
+          <span class="v3-report-donut-legend__swatch v3-report-donut-legend__swatch--not-submitted" aria-hidden="true"></span>
+          <span class="v3-report-donut-legend__label">{{ report.outstanding.label }}</span>
+          <span class="v3-report-donut-legend__count">{{ report.outstanding.count | numComma }}</span>
+          <span class="v3-report-donut-legend__percent">{{ report.outstanding.percent }}%</span>
+        </a>
+      </li>
     </ul>
   </div>
 </div>
@@ -70,6 +98,11 @@
     </tr>
   </thead>
   <tbody class="govuk-table__body">
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">Received</td>
+      <td class="govuk-table__cell">{{ report.totals.received }}</td>
+      <td class="govuk-table__cell">100%</td>
+    </tr>
     {% for segment in report.segments %}
       <tr class="govuk-table__row">
         <td class="govuk-table__cell">{{ segment.label }}</td>
@@ -77,10 +110,17 @@
         <td class="govuk-table__cell">{{ segment.percent }}%</td>
       </tr>
     {% endfor %}
+    {% for part in report.acceptedBreakdown %}
+      <tr class="govuk-table__row">
+        <td class="govuk-table__cell">Accepted — {{ part.label | lower }}</td>
+        <td class="govuk-table__cell">{{ part.count }}</td>
+        <td class="govuk-table__cell">{{ part.percent }}% of accepted</td>
+      </tr>
+    {% endfor %}
     <tr class="govuk-table__row">
-      <td class="govuk-table__cell">Received</td>
-      <td class="govuk-table__cell">{{ report.totals.received }}</td>
-      <td class="govuk-table__cell">{{ report.totals.receivedPercent }}%</td>
+      <td class="govuk-table__cell">{{ report.outstanding.label }}</td>
+      <td class="govuk-table__cell">{{ report.outstanding.count }}</td>
+      <td class="govuk-table__cell">{{ report.outstanding.percent }}% of {{ report.totals.totalSubmissions }} expected</td>
     </tr>
   </tbody>
 </table>

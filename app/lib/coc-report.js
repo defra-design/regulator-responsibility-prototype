@@ -253,12 +253,16 @@ const DONUT = { radius: 70, circumference: 2 * Math.PI * 70 }
 /**
  * Build the segments of the summary ring.
  *
- * The whole is every submission the period expected. Accepted and cancelled
- * together are the ones received; not submitted is the remainder. That is the
- * only whole all four fit inside — an outstanding submission cannot sit within
- * the ones received, because it never was.
+ * The whole is the submissions RECEIVED, and the two segments are what the
+ * regulator did with them: accepted and cancelled. Those two are the whole,
+ * exactly — every submission received ended one way or the other, so the ring
+ * cannot mislead about the proportion.
  *
- * @param {Object} counts - { acceptedMet, acceptedNotMet, cancelled, notSubmitted }
+ * Not submitted is deliberately NOT a segment. It was never received, so it
+ * cannot sit inside a ring whose whole is what arrived. It is returned
+ * separately, to be shown beside the ring rather than in it.
+ *
+ * @param {Object} counts - { accepted, cancelled }
  * @param {Object} opts - { tabUrlFor(tab) }
  * @returns {Array} segments with geometry, percentage and a link to their list
  */
@@ -267,20 +271,31 @@ function buildDonutSegments (counts, opts) {
   const tabUrlFor = options.tabUrlFor || function () { return null }
 
   const parts = [
-    { key: 'accepted-met', label: 'Accepted — obligations met', count: counts.acceptedMet, tab: 'accepted' },
-    { key: 'accepted-not-met', label: 'Accepted — obligations not met', count: counts.acceptedNotMet, tab: 'accepted' },
-    { key: 'cancelled', label: 'Cancelled', count: counts.cancelled, tab: 'cancelled' },
-    { key: 'not-submitted', label: 'Not submitted', count: counts.notSubmitted, tab: 'not-submitted' }
+    { key: 'accepted', label: 'Accepted', count: counts.accepted, tab: 'accepted' },
+    { key: 'cancelled', label: 'Cancelled', count: counts.cancelled, tab: 'cancelled' }
   ]
 
   const total = parts.reduce(function (sum, part) { return sum + part.count }, 0)
   const percents = roundToHundred(parts.map(function (part) { return part.count }), total)
 
+  // A 3% arc is barely a mark on the ring, and at some point it stops reading
+  // as a segment at all. Every arc is drawn at least this long so it stays
+  // findable; the label always states the true figure, and the shortfall is
+  // taken off the largest segment so the ring still closes.
+  const MIN_FRACTION = 0.04
+  const fractions = parts.map(function (part) { return total ? part.count / total : 0 })
+  const lifted = fractions.map(function (fraction) {
+    return fraction > 0 && fraction < MIN_FRACTION ? MIN_FRACTION : fraction
+  })
+  const overflow = lifted.reduce(function (sum, f) { return sum + f }, 0) - 1
+  if (overflow > 0) {
+    const biggest = lifted.indexOf(Math.max.apply(null, lifted))
+    lifted[biggest] -= overflow
+  }
+
   let travelled = 0
   return parts.map(function (part, index) {
-    // Geometry uses the exact fraction, not the rounded percentage, so the
-    // arcs tile perfectly even though the labels are whole numbers.
-    const length = total ? (part.count / total) * DONUT.circumference : 0
+    const length = lifted[index] * DONUT.circumference
     const segment = {
       key: part.key,
       label: part.label,
@@ -372,10 +387,8 @@ function buildReportViewModel (certs, opts) {
   const acceptedNotMet = acceptedRows.length - acceptedMet
 
   const segments = buildDonutSegments({
-    acceptedMet: acceptedMet,
-    acceptedNotMet: acceptedNotMet,
-    cancelled: cancelledRows.length,
-    notSubmitted: notSubmitted
+    accepted: acceptedRows.length,
+    cancelled: cancelledRows.length
   }, { tabUrlFor: options.tabUrlFor })
 
   // Derived from the segments rather than rounded again, so the headline
@@ -384,12 +397,35 @@ function buildReportViewModel (certs, opts) {
     const match = segments.filter(function (segment) { return segment.key === key })[0]
     return match ? match.percent : 0
   }
-  const acceptedPercent = percentFor('accepted-met') + percentFor('accepted-not-met')
+  const acceptedPercent = percentFor('accepted')
   const cancelledPercent = percentFor('cancelled')
+
+  // Shown beside the ring rather than in it: these submissions never arrived,
+  // so they are a share of what the period expected, not of what it received.
+  const outstanding = {
+    key: 'not-submitted',
+    label: 'Not submitted',
+    count: notSubmitted,
+    percent: roundToHundred([notSubmitted, received], totalSubmissions)[0],
+    url: options.tabUrlFor ? options.tabUrlFor('not-submitted') : null
+  }
+
+  // The split within accepted, for the legend beneath it.
+  const acceptedBreakdown = [
+    { key: 'accepted-met', label: 'Obligations met', count: acceptedMet },
+    { key: 'accepted-not-met', label: 'Obligations not met', count: acceptedNotMet }
+  ].map(function (part) {
+    return Object.assign(part, {
+      percent: roundToHundred([acceptedMet, acceptedNotMet], acceptedRows.length)[part.key === 'accepted-met' ? 0 : 1],
+      url: options.tabUrlFor ? options.tabUrlFor('accepted') : null
+    })
+  })
 
   return {
     periodLabel: complianceYear ? String(complianceYear) : null,
     segments: segments,
+    outstanding: outstanding,
+    acceptedBreakdown: acceptedBreakdown,
     donut: DONUT,
     totals: {
       received: received,

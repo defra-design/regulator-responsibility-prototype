@@ -1344,41 +1344,48 @@
   .v3-report-donut {
     display: block;
     width: 100%;
-    max-width: 420px;
+    max-width: 300px;
     margin: 0 auto;
     overflow: visible;
   }
 
+  // Geometry, in the SVG's own 200-unit coordinate space:
+  //   radius 70, stroke 28  ->  outer 84, inner 56, so the hole is 112 across.
+  // The centre type is sized against that hole, NOT with govuk-font: a CSS
+  // font-size inside an SVG is read in user units, so govuk-font's 48px became
+  // 48 units — nearly a quarter of the chart — and crowded the number against
+  // the arc. These are user units, deliberately.
   .v3-report-donut__segment {
     fill: none;
-    stroke-width: 34;
+    stroke-width: 28;
     transition: stroke-width 0.15s ease-in-out;
   }
 
-  // Lifts the hovered or focused segment out of the ring without moving the
-  // others, so the highlight reads without the chart reflowing.
+  // Lifts the hovered or focused segment without moving the others, so the
+  // highlight reads without the chart reflowing.
   .v3-report-donut__segment--active {
-    stroke-width: 44;
+    stroke-width: 36;
   }
 
-  .v3-report-donut__segment--accepted-met     { stroke: $v3-chart-green; }
-  .v3-report-donut__segment--accepted-not-met { stroke: $v3-chart-orange; }
-  .v3-report-donut__segment--cancelled        { stroke: $v3-chart-dark-grey; }
-  .v3-report-donut__segment--not-submitted    { stroke: $v3-chart-blue; }
+  .v3-report-donut__segment--accepted  { stroke: $v3-chart-green; }
+  .v3-report-donut__segment--cancelled { stroke: $v3-chart-red; }
 
   .v3-report-donut__centre-number {
-    @include govuk-font($size: 48, $weight: bold);
+    font-family: $govuk-font-family;
+    font-size: 30px;
+    font-weight: 700;
     fill: $govuk-text-colour;
   }
 
   .v3-report-donut__centre-label {
-    @include govuk-font($size: 16);
+    font-family: $govuk-font-family;
+    font-size: 11px;
     fill: $govuk-secondary-text-colour;
   }
 
-  // Legend — a vertical list of links, one per segment, each opening that
-  // segment's list. Vertical rather than the dashboard's centred row because it
-  // sits beside the chart rather than beneath it.
+  // Legend — a vertical list of links, one per figure, each opening the list
+  // behind it. Vertical rather than the dashboard's centred row because it sits
+  // beside the chart rather than beneath it.
   .v3-report-donut-legend {
     list-style: none;
     padding: 0;
@@ -1391,6 +1398,13 @@
     &:first-child {
       border-top: 1px solid $govuk-border-colour;
     }
+  }
+
+  // Not submitted sits outside the ring — it never arrived, so it is not part
+  // of what was received. The gap says so before the label has to.
+  .v3-report-donut-legend__item--outside {
+    margin-top: govuk-spacing(4);
+    border-top: 1px solid $govuk-border-colour;
   }
 
   .v3-report-donut-legend__link {
@@ -1414,6 +1428,29 @@
     }
   }
 
+  // The split within accepted: indented and quieter, because it breaks down the
+  // row above rather than standing beside it.
+  .v3-report-donut-legend__link--sub {
+    padding-top: govuk-spacing(1);
+    padding-bottom: govuk-spacing(1);
+    padding-left: govuk-spacing(6);
+
+    .v3-report-donut-legend__label,
+    .v3-report-donut-legend__count,
+    .v3-report-donut-legend__percent {
+      @include govuk-font($size: 16);
+      color: $govuk-secondary-text-colour;
+    }
+
+    .v3-report-donut-legend__count {
+      font-weight: bold;
+    }
+  }
+
+  .v3-report-donut-legend__item--sub {
+    border-bottom: 0;
+  }
+
   .v3-report-donut-legend__swatch {
     display: inline-block;
     width: 16px;
@@ -1424,10 +1461,9 @@
     transform: translateY(2px);
   }
 
-  .v3-report-donut-legend__swatch--accepted-met     { background-color: $v3-chart-green; }
-  .v3-report-donut-legend__swatch--accepted-not-met { background-color: $v3-chart-orange; }
-  .v3-report-donut-legend__swatch--cancelled        { background-color: $v3-chart-dark-grey; }
-  .v3-report-donut-legend__swatch--not-submitted    { background-color: $v3-chart-blue; }
+  .v3-report-donut-legend__swatch--accepted      { background-color: $v3-chart-green; }
+  .v3-report-donut-legend__swatch--cancelled     { background-color: $v3-chart-red; }
+  .v3-report-donut-legend__swatch--not-submitted { background-color: $v3-chart-blue; }
 
   .v3-report-donut-legend__label {
     @include govuk-font($size: 19);
