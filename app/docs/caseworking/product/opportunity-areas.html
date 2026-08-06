@@ -20,6 +20,17 @@
   <style>
     body { font-family: "GDS Transport", arial, sans-serif; }
 
+    /* Wider than the 1100px default — a seven-column matrix needs the room.
+       Same treatment as the vision-outcomes diagram: GOV.UK switches the
+       container to `margin: 0 auto` above 1160px, so hold the 30px side
+       margins until the viewport is wide enough to centre 1400px. */
+    @media (min-width: 1200px) {
+      .govuk-width-container { max-width: 1400px; margin-left: 30px; margin-right: 30px; }
+    }
+    @media (min-width: 1460px) {
+      .govuk-width-container { margin-left: auto; margin-right: auto; }
+    }
+
     /* Headline statement — bold display text, no container */
     .value-prop { margin: 16px 0 8px; }
     .value-prop p { margin: 0; font-family: "GDS Transport", arial, sans-serif; font-weight: 700; font-size: 1.75rem; line-height: 1.25; color: #0b0c0c; }
@@ -27,60 +38,94 @@
 
     .src { font-size: 16px; color: #505a5f; }
 
+    /* Each numbered section opens on a full-width rule, so the three diagrams
+       read as three beats rather than one continuous column of boxes. */
+    .diagram-section { border-top: 5px solid #0b0c0c; padding-top: 10px; margin-top: 50px; }
+
     /* Legend */
-    .legend { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0 0 20px; font-size: 16px; color: #0b0c0c; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0 0 16px; font-size: 16px; font-weight: 700; color: #0b0c0c; }
     .legend__item { display: flex; align-items: center; gap: 8px; }
-    .key { width: 18px; height: 18px; flex: none; }
-    .key--start { background: #ffdd00; border: 2px solid #0b0c0c; }
+    .key { width: 22px; height: 22px; flex: none; }
+    .key--start { background: #ffdd00; border: 3px solid #0b0c0c; }
     .key--on { background: #1d70b8; }
-    .key--none { background: #ffffff; border: 1px solid #b1b4b6; }
+    .key--none { background: #ffffff; border: 2px solid #b1b4b6; }
 
-    /* Diagram 1 — the six work areas */
-    .areas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    @media (max-width: 60em) { .areas { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 40em) { .areas { grid-template-columns: 1fr; } }
-    .area { position: relative; border: 2px solid #b1b4b6; background: #ffffff; padding: 14px 16px; font-size: 16px; line-height: 1.35; }
-    .area--start { border: 3px solid #0b0c0c; background: #fff7bf; }
-    .area strong { display: block; font-size: 19px; margin-bottom: 4px; }
-    .area__needs { display: block; margin-top: 10px; font-size: 14px; font-weight: 700; letter-spacing: .02em; color: #505a5f; }
-    .area--start .area__needs { color: #0b0c0c; }
-    .area__star { position: absolute; top: -13px; left: 10px; font-size: 26px; line-height: 1; color: #d4351c; }
+    /* Shared card system for diagrams 1 and 2 — a colour bar across the head
+       carries the emphasis, so a starred card dominates on weight and not on
+       size, and the six areas stay one uniform grid. */
+    .areas, .teams { display: grid; gap: 14px; align-items: stretch; }
+    .areas { grid-template-columns: repeat(3, 1fr); }
+    .teams { grid-template-columns: repeat(4, 1fr); }
+    @media (max-width: 60em) { .areas, .teams { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 40em) { .areas, .teams { grid-template-columns: 1fr; } }
 
-    /* Diagram 2 — teams */
-    .teams { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    @media (max-width: 60em) { .teams { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 40em) { .teams { grid-template-columns: 1fr; } }
-    .team { position: relative; border: 2px solid #b1b4b6; background: #ffffff; padding: 14px 16px; font-size: 16px; line-height: 1.35; display: flex; flex-direction: column; }
-    .team--start { border: 3px solid #0b0c0c; background: #fff7bf; }
-    .team strong { display: block; font-size: 19px; }
-    .team__size { display: block; margin-top: 6px; }
-    .team__link { display: block; margin-top: 10px; font-size: 16px; }
+    .area, .team {
+      position: relative; display: flex; flex-direction: column;
+      border: 2px solid #b1b4b6; border-top: 10px solid #b1b4b6;
+      background: #ffffff; padding: 18px 20px 20px;
+      font-size: 16px; line-height: 1.4;
+    }
+    .area strong, .team strong {
+      display: block; font-size: 22px; line-height: 1.2;
+      letter-spacing: -.01em; margin-bottom: 8px;
+    }
+    @media (min-width: 40.0625em) { .area strong, .team strong { font-size: 24px; } }
 
-    /* Diagram 3 — the combined grid */
-    .moves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 0 0 16px; }
+    /* Start here — black head bar, yellow field, and a red star that breaks
+       the top edge so it is visible even in a thumbnail. */
+    .area--start, .team--start {
+      border-color: #0b0c0c; border-top-color: #0b0c0c;
+      background: #fff7bf; box-shadow: 0 4px 0 rgba(11, 12, 12, .18);
+    }
+    .area__star {
+      position: absolute; top: -20px; left: 14px;
+      font-size: 34px; line-height: 1; color: #d4351c;
+      text-shadow: 0 0 3px #ffffff, 0 0 3px #ffffff;
+    }
+
+    /* Meta line pinned to the foot so every card in a row aligns */
+    .area__needs, .team__size {
+      display: block; margin-top: auto; padding-top: 14px;
+      font-size: 15px; font-weight: 700; letter-spacing: .02em; color: #505a5f;
+    }
+    .area--start .area__needs, .team--start .team__size { color: #0b0c0c; }
+    .team__size { margin-top: 6px; padding-top: 0; }
+    .team__link { display: block; margin-top: auto; padding-top: 14px; font-size: 16px; font-weight: 700; }
+
+    /* Diagram 3 — the three moves, as numbered blocks */
+    .moves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 0 0 26px; }
     @media (max-width: 48em) { .moves { grid-template-columns: 1fr; } }
-    .move { border: 3px solid #0b0c0c; background: #ffffff; padding: 12px 14px; font-size: 16px; line-height: 1.35; position: relative; }
+    .move { border: 3px solid #0b0c0c; background: #ffffff; padding: 18px 20px 20px; font-size: 16px; line-height: 1.4; }
     .move + .move { border-left-width: 0; }
     @media (max-width: 48em) { .move + .move { border-left-width: 3px; border-top-width: 0; } }
-    .move strong { display: block; font-size: 19px; }
-    .move__num { display: inline-block; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+    .move strong { display: block; font-size: 22px; line-height: 1.2; margin-bottom: 6px; }
+    .move__num {
+      display: flex; align-items: center; justify-content: center;
+      width: 38px; height: 38px; margin-bottom: 12px;
+      background: #0b0c0c; color: #ffffff;
+      font-size: 20px; font-weight: 700; line-height: 1;
+    }
 
-    .grid-scroll { overflow-x: auto; margin: 14px 0 6px; position: relative; }
-    .grid-scroll::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 24px; background: linear-gradient(to right, transparent, rgba(255,255,255,.9)); pointer-events: none; }
-    .capgrid { border-collapse: collapse; min-width: 720px; width: 100%; }
-    .capgrid caption { text-align: left; font-weight: 700; font-size: 19px; padding: 0 0 10px; }
-    .capgrid th { font-size: 14px; font-weight: 700; text-align: left; padding: 6px 8px; vertical-align: bottom; line-height: 1.2; }
-    .capgrid thead th { border-bottom: 3px solid #0b0c0c; min-width: 90px; }
-    .capgrid tbody th { border-right: 3px solid #0b0c0c; white-space: nowrap; }
-    .capgrid td { border: 1px solid #b1b4b6; height: 46px; min-width: 64px; background: #ffffff; }
-    .capgrid td.on { background: #1d70b8; border-color: #1d70b8; }
-    .capgrid td.start { background: #ffdd00; border: 3px solid #0b0c0c; font-size: 14px; font-weight: 700; text-align: center; }
-    .capgrid td.scale-note { color: #ffffff; font-size: 14px; font-weight: 700; text-align: center; white-space: nowrap; padding: 0 8px; }
-    .capgrid .row-star { color: #d4351c; font-size: 18px; }
-    .capgrid__note { font-size: 16px; line-height: 1.4; color: #0b0c0c; margin: 10px 0 0; }
+    /* Diagram 3 — the matrix */
+    .grid-scroll { overflow-x: auto; margin: 16px 0 6px; }
+    .capgrid { border-collapse: collapse; min-width: 860px; width: 100%; }
+    .capgrid caption { text-align: left; font-weight: 700; font-size: 19px; padding: 0 0 12px; }
+    .capgrid th { font-weight: 700; text-align: left; line-height: 1.2; }
+    .capgrid thead th { font-size: 16px; padding: 8px 10px; vertical-align: bottom; border-bottom: 4px solid #0b0c0c; min-width: 96px; }
+    .capgrid tbody th { font-size: 18px; padding: 10px 16px 10px 0; border-right: 4px solid #0b0c0c; white-space: nowrap; }
+    .capgrid td { border: 1px solid #b1b4b6; height: 62px; min-width: 72px; background: #ffffff; }
+    .capgrid td.on { background: #1d70b8; border: 1px solid #ffffff; }
+    .capgrid td.start { background: #ffdd00; border: 4px solid #0b0c0c; font-size: 16px; font-weight: 700; text-align: center; }
+    .capgrid td.scale-note { color: #ffffff; font-size: 16px; font-weight: 700; text-align: center; white-space: nowrap; padding: 0 12px; }
+    /* The two starred rows are the argument — lift them off the later rows */
+    .capgrid tr.row--start th { font-size: 19px; }
+    .capgrid tr.row--start td { height: 68px; }
+    .capgrid .row-star { color: #d4351c; font-size: 22px; }
+    .capgrid__note { font-size: 16px; line-height: 1.4; color: #0b0c0c; margin: 12px 0 0; max-width: 60em; }
 
     @media print {
       .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; }
+      .area, .team, .move, .capgrid td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
 </head>
@@ -145,7 +190,8 @@
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-full">
 
-          <h2 class="govuk-heading-l govuk-!-margin-top-6" id="areas">1. The work areas</h2>
+          <div class="diagram-section"></div>
+          <h2 class="govuk-heading-l" id="areas">1. The work areas</h2>
 
           <div class="govuk-grid-row">
             <div class="govuk-grid-column-two-thirds">
@@ -209,7 +255,8 @@
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-full">
 
-          <h2 class="govuk-heading-l govuk-!-margin-top-8" id="teams">2. The teams</h2>
+          <div class="diagram-section"></div>
+          <h2 class="govuk-heading-l" id="teams">2. The teams</h2>
 
           <div class="govuk-grid-row">
             <div class="govuk-grid-column-two-thirds">
@@ -276,7 +323,8 @@
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-full">
 
-          <h2 class="govuk-heading-l govuk-!-margin-top-8" id="combined">3. The two combined</h2>
+          <div class="diagram-section"></div>
+          <h2 class="govuk-heading-l" id="combined">3. The two combined</h2>
 
           <div class="govuk-grid-row">
             <div class="govuk-grid-column-two-thirds">
@@ -324,7 +372,7 @@
                 </tr>
               </thead>
               <tbody>
-                <tr>
+                <tr class="row--start">
                   <th scope="row"><span class="row-star" aria-hidden="true">&starf;</span> Trusted data</th>
                   <td class="start">Land it here</td>
                   <td class="on scale-note">then scale across &rarr;<span class="govuk-visually-hidden"> Scale across</span></td>
@@ -334,7 +382,7 @@
                   <td class="on"><span class="govuk-visually-hidden">Scale across</span></td>
                   <td class="on"><span class="govuk-visually-hidden">Scale across</span></td>
                 </tr>
-                <tr>
+                <tr class="row--start">
                   <th scope="row"><span class="row-star" aria-hidden="true">&starf;</span> Data/ Compliance checks</th>
                   <td class="start">Land it here</td>
                   <td class="on scale-note">then scale across &rarr;<span class="govuk-visually-hidden"> Scale across</span></td>
