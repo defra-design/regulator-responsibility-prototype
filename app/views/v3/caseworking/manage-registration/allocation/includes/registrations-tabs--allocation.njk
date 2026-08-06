@@ -100,6 +100,8 @@
       <div data-module="moj-multi-select" data-moj-multi-select-id-prefix="select-{{ id }}-">
         {% endif %}
       {% endif %}
+      {# Horizontal scroll on narrow viewports so the table never overflows the page. #}
+      <div class="v3-table-scroll">
       <table class="govuk-table v3-compact-table"
         data-module="moj-sortable-table"
         data-paginate-rows="50">
@@ -188,6 +190,7 @@
           {% endfor %}
         </tbody>
       </table>
+      </div>
       {% if multiSelect %}
       </div>
       {% endif %}
