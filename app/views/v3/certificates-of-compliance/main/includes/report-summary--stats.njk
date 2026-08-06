@@ -16,11 +16,11 @@
   Requires in the parent scope: report
 #}
 
-{% set tableHeading = "Obligated producers" %}
+{# The submitted figure rides in the heading rather than in a row of its own.
+   As a row it sat between the states and read as a fourth one; up here it is
+   plainly a summary of the table beneath it. #}
+{% set tableHeading = "Obligated producers — " + (report.totals.accepted | numComma) + " submitted" %}
 {% set tableSegments = report.segments %}
-{% set tableSubtotalLabel = "Total submitted" %}
-{% set tableSubtotalCount = report.totals.accepted %}
-{% set tableSubtotalPercent = report.acceptedGroup.percent %}
 {% set tableTotal = report.totals.totalProducers %}
 {% set tableTotalLabel = "Total" %}
 {% set tableCaption = "[Summary table caption]" %}

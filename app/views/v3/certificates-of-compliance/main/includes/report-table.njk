@@ -27,10 +27,9 @@
     tableTotal      — the whole, the 100% the rows are shares of
     tableTotalLabel — what that whole is
 
-  Optional: tableSubtotalLabel / tableSubtotalCount / tableSubtotalPercent add a
-  row inside the table, after the two obligations rows it adds up — the period's
-  submitted total. Every figure lives in the table and appears once; a line of
-  totals above it said the same numbers a second time.
+  Only the states and their whole. A submitted subtotal row was tried and read
+  as a fourth state a producer could be in rather than as two of the rows above
+  it added up — that figure belongs in the heading, where the caller puts it.
 #}
 
 <h3 class="govuk-heading-m govuk-!-margin-bottom-2">{{ tableHeading }}</h3>
@@ -61,18 +60,6 @@
         <td class="govuk-table__cell govuk-table__cell--numeric">{{ segment.count | numComma }}</td>
         <td class="govuk-table__cell govuk-table__cell--numeric">{{ segment.percent }}%</td>
       </tr>
-
-      {# The two rows above it added up, sitting directly under them and above
-         the row they are not part of. No bar: it is not a fourth state
-         competing with the three, it is a line drawn under two of them. #}
-      {% if tableSubtotalLabel and segment.key == 'accepted-not-met' %}
-        <tr class="govuk-table__row v3-report-bars__subtotal">
-          <th class="govuk-table__header" scope="row">{{ tableSubtotalLabel }}</th>
-          <td class="govuk-table__cell"></td>
-          <td class="govuk-table__cell govuk-table__cell--numeric">{{ tableSubtotalCount | numComma }}</td>
-          <td class="govuk-table__cell govuk-table__cell--numeric">{{ tableSubtotalPercent }}%</td>
-        </tr>
-      {% endif %}
     {% endfor %}
     <tr class="govuk-table__row v3-report-bars__total">
       <th class="govuk-table__header" scope="row">{{ tableTotalLabel }}</th>
