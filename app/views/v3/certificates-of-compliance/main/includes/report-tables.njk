@@ -33,8 +33,16 @@
    every list stacked with a Status column saying which is which. Four downloads
    inside the tabs made getting the period into a spreadsheet a four-step job
    with four files to join up afterwards. #}
-<p class="govuk-body govuk-!-margin-bottom-4">
+{# Two downloads, because they are for two different jobs. The CSV is the data,
+   for anyone who is going to work on it. The PDF is the page — charts, headings
+   and every list — for anyone being shown the period who will never open the
+   prototype. A CSV cannot carry a chart: it is one plain-text table, no images
+   and no second sheet. #}
+<p class="govuk-body app-report-download govuk-!-margin-bottom-4">
   <a class="govuk-link" data-module="app-table-download" href="{{ exportBase }}">Download report (CSV)</a>
+  <span class="govuk-!-margin-left-3">
+    <a class="govuk-link" href="{{ journeyBase }}/export-report-pdf?page={{ 'report--charts' if summaryVariant == 'charts' else 'report' }}">Download report (PDF)</a>
+  </span>
 </p>
 
 <div class="govuk-tabs" data-module="govuk-tabs">
