@@ -27,19 +27,26 @@
 <section aria-labelledby="report-summary-heading">
   <h2 class="govuk-heading-l govuk-!-margin-bottom-2" id="report-summary-heading">[Summary heading]</h2>
 
-  {# The period's headline figure, stated before the chart rather than only
-     inside it. Same shape as the count above each submissions tab. #}
-  <p class="govuk-body-l govuk-!-margin-bottom-1">
-    <strong>{{ report.totals.received | numComma }}</strong> Certificates received for this relevant year.
-  </p>
-
-  {# What the figure above is read against. The ring's whole is what arrived,
-     so the obligated population has to be stated somewhere or there is nothing
-     to judge 343 by. Organisations, not submissions: a producer that
-     resubmitted still owed exactly one certificate. #}
-  <p class="govuk-body govuk-!-margin-bottom-6">
-    Total producers obligated to send a certificate: <strong>{{ report.totals.totalProducers | numComma }}</strong>
-  </p>
+  {# The period's two headline figures, in the stat-tile treatment used for
+     counts elsewhere in v3 (see allocation/preassigned/index.njk). The second
+     is what the first is read against: the ring's whole is what arrived, so
+     the obligated population has to be stated or there is nothing to judge 343
+     by. Organisations, not submissions — a producer that resubmitted still
+     owed exactly one certificate. #}
+  <div class="govuk-grid-row govuk-!-margin-bottom-7">
+    <div class="govuk-grid-column-one-third">
+      <div class="v3-stat-tile v3-stat-tile--blue">
+        <span class="v3-stat-tile__number">{{ report.totals.received | numComma }}</span>
+        <span class="v3-stat-tile__label">Certificates received for this relevant year</span>
+      </div>
+    </div>
+    <div class="govuk-grid-column-one-third">
+      <div class="v3-stat-tile v3-stat-tile--grey">
+        <span class="v3-stat-tile__number">{{ report.totals.totalProducers | numComma }}</span>
+        <span class="v3-stat-tile__label">Total producers obligated to send a certificate</span>
+      </div>
+    </div>
+  </div>
 
   {% if summaryVariant == 'charts' %}
     {% include version ~ "/certificates-of-compliance/main/includes/report-summary--charts.njk" %}

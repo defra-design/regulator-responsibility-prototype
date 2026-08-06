@@ -1,29 +1,23 @@
 {#
   Report summary — large-format numbers (design option 1).
 
+  Received is not a card here — it is a headline figure above, alongside the
+  obligated total, so a card would state it twice.
+
   Each card states the denominator it is a share of. Accepted and cancelled are
-  shares of what was RECEIVED — together they are all of it. Received and not
-  submitted are shares of what the period EXPECTED. Two wholes, each stated, so
-  a reader is never left guessing which one a percentage refers to.
+  shares of what was RECEIVED — together they are all of it. Not submitted is a
+  share of what the period EXPECTED. Two wholes, each stated, so a reader is
+  never left guessing which one a percentage refers to.
 
   Requires in the parent scope: report
 #}
 
 <div class="govuk-grid-row govuk-!-margin-bottom-6">
-  <div class="govuk-grid-column-one-quarter">
+  <div class="govuk-grid-column-one-third">
     <div class="v3-progress-card">
       {# A heading rather than a div, so the label and the figure are announced
          together. The class sets font, weight and margin, so an h3 renders
          identically. #}
-      <h3 class="v3-progress-card__header v3-progress-card__header--grey">Received</h3>
-      <div class="v3-big-stat">
-        <div class="v3-big-stat__number">{{ report.totals.received | numComma }}</div>
-        <div class="v3-big-stat__percent">{{ report.totals.receivedPercent }}% of {{ report.totals.receivedOf | numComma }}</div>
-      </div>
-    </div>
-  </div>
-  <div class="govuk-grid-column-one-quarter">
-    <div class="v3-progress-card">
       <h3 class="v3-progress-card__header v3-progress-card__header--green">Accepted</h3>
       <div class="v3-big-stat">
         <div class="v3-big-stat__number">{{ report.totals.accepted | numComma }}</div>
@@ -31,7 +25,7 @@
       </div>
     </div>
   </div>
-  <div class="govuk-grid-column-one-quarter">
+  <div class="govuk-grid-column-one-third">
     <div class="v3-progress-card">
       <h3 class="v3-progress-card__header v3-progress-card__header--red">Cancelled</h3>
       <div class="v3-big-stat">
@@ -40,7 +34,7 @@
       </div>
     </div>
   </div>
-  <div class="govuk-grid-column-one-quarter">
+  <div class="govuk-grid-column-one-third">
     <div class="v3-progress-card">
       <h3 class="v3-progress-card__header v3-progress-card__header--blue">Not submitted</h3>
       <div class="v3-big-stat">
