@@ -1,17 +1,31 @@
 {
-  "generatedAt": "2026-08-06T11:34:03.838Z",
+  "generatedAt": "2026-08-06T11:41:48.218Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "csoc-period-report",
-        "title": "feat(main): state cancellations in one line instead of a panel",
-        "body": "Why cancellations are supplementary to the chart but were taking as much of the\npage as it — a bordered panel, a full-width heading strip and two 48px figures,\nfor two numbers.\n\nThey are now a small heading and one line: the count, then the count that came\nback. The detail is a click away in the Cancelled tab directly beneath, so the\noverview only needs to say the two figures exist.\n\nEvery word is unchanged. The new inline-stat treatment is available to any pair\nof counts whose detail is a click away.",
+        "title": "feat(main): break cancellations down in a second ring",
+        "body": "Why the cancellation figures said how many, not what came of them. The tab\nbeneath holds every cancelled certificate, but nothing between the two answered\nthe question a regulator actually has: did the producer put it right, and was\nthe certificate they sent instead any good.\n\nA second ring, of the cancelled organisations only. Three states, the same\nthree colours as the ring above and meaning the same thing on both: resubmitted\nand obligations met, resubmitted and not met, not resubmitted.\n\nIt is a different whole from the ring above — the organisations that cancelled,\nnot the 350 obligated — so each ring names its centre figure and each set of\npercentages is read against its own denominator. Both now sit under a heading\nsaying what they are of.\n\nThe drawing moves to a shared report-donut.njk taking what to put in it, so the\ntwo rings cannot drift apart. The hover highlight wires every ring on the page\nrather than the first one it finds. The cards design keeps the one-line\ncancellation figures, so the two designs still differ only in how the summary\nis drawn.",
         "date": "2026-08-06",
-        "isoDate": "2026-08-06T12:33:39+01:00",
-        "fileCount": 23,
+        "isoDate": "2026-08-06T12:41:18+01:00",
+        "fileCount": 25,
         "commits": [
+          {
+            "sha": "534d39fedbdbcdb81d2e8dd28b6f180ee254d6ec",
+            "shortSha": "534d39f",
+            "subject": "feat(main): break cancellations down in a second ring",
+            "isoDate": "2026-08-06T12:41:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/534d39fedbdbcdb81d2e8dd28b6f180ee254d6ec"
+          },
+          {
+            "sha": "dd4c849910ebae9107e00f83d0eac2508f2432ed",
+            "shortSha": "dd4c849",
+            "subject": "feat(main): work out what happened after each cancellation",
+            "isoDate": "2026-08-06T12:41:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/dd4c849910ebae9107e00f83d0eac2508f2432ed"
+          },
           {
             "sha": "5dd70265609e173c071425f3af8408200a8f8e43",
             "shortSha": "5dd7026",
