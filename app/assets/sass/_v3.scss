@@ -203,6 +203,33 @@
     display: block;
   }
 
+  // Supplementary figures stated in one line: each number sits on the baseline
+  // of its own label rather than above it, so a pair costs a single line of the
+  // page instead of a panel. For counts whose detail is a click away — the
+  // period report's cancellations, whose list is in the tab beneath them.
+  .v3-inline-stats {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: govuk-spacing(2) govuk-spacing(6);
+  }
+
+  .v3-inline-stats__item {
+    display: flex;
+    align-items: baseline;
+    gap: govuk-spacing(1);
+  }
+
+  .v3-inline-stats__number {
+    @include govuk-font($size: 24, $weight: bold);
+  }
+
+  .v3-inline-stats__label {
+    @include govuk-font($size: 19);
+  }
+
   // Link-styled submit button — a POST action rendered inline in a table
   // row where a link would normally sit (mirrors .v2-link-button).
   .v3-link-button {

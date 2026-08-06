@@ -45,26 +45,23 @@
      not an outcome — it is something that happens on the way to one. Every
      producer cancelled here is already counted in the chart, either as accepted
      because they resubmitted, or as not submitted because they have not. Adding
-     cancellations to the ring would count those producers twice. #}
-  <div class="v3-progress-panel govuk-!-margin-bottom-6">
-    <h3 class="govuk-heading-m v3-tile__title">[Cancellations heading]</h3>
-    <div class="v3-tile__body">
-      <div class="govuk-grid-row">
-        <div class="govuk-grid-column-one-third">
-          <div class="v3-stat-tile v3-stat-tile--grey">
-            <span class="v3-stat-tile__number">{{ report.cancellations.total | numComma }}</span>
-            <span class="v3-stat-tile__label">Cancelled</span>
-          </div>
-        </div>
-        <div class="govuk-grid-column-one-third">
-          <div class="v3-stat-tile v3-stat-tile--blue">
-            <span class="v3-stat-tile__number">{{ report.cancellations.resubmitted | numComma }}</span>
-            <span class="v3-stat-tile__label">Cancelled then re-submitted</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+     cancellations to the ring would count those producers twice.
+
+     Stated in one line rather than a bordered panel of large-format tiles. It
+     is the overview, and the Cancelled tab directly beneath holds the detail,
+     so it only needs to say the two figures exist — as a panel it took as much
+     of the page as the chart it is supplementary to. #}
+  <h3 class="govuk-heading-s govuk-!-margin-bottom-2">[Cancellations heading]</h3>
+  <ul class="v3-inline-stats govuk-!-margin-bottom-6">
+    <li class="v3-inline-stats__item">
+      <span class="v3-inline-stats__number">{{ report.cancellations.total | numComma }}</span>
+      <span class="v3-inline-stats__label">Cancelled</span>
+    </li>
+    <li class="v3-inline-stats__item">
+      <span class="v3-inline-stats__number">{{ report.cancellations.resubmitted | numComma }}</span>
+      <span class="v3-inline-stats__label">Cancelled then re-submitted</span>
+    </li>
+  </ul>
 </section>
 
 <hr class="govuk-section-break govuk-section-break--l govuk-!-margin-bottom-6">
