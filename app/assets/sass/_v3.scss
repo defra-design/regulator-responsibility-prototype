@@ -933,6 +933,27 @@
     overflow: hidden;
   }
 
+  // A row of cards, stretched to the tallest of them. Without this a heading
+  // that wraps to two lines pushes its own figure down and leaves the row
+  // reading as three cards of three different sizes.
+  //
+  // The column is made a flex container and the card told to grow, rather than
+  // giving the card height:100%. A percentage height against the negative
+  // margins on the card's own header resolved taller than the row, so the cards
+  // hung out of the bottom of it and over whatever came next.
+  .v3-card-row {
+    display: flex;
+    flex-wrap: wrap;
+
+    > [class*="govuk-grid-column"] {
+      display: flex;
+    }
+
+    .v3-progress-card {
+      flex: 1 1 auto;
+    }
+  }
+
   .v3-progress-card__header {
     @include govuk-font($size: 16, $weight: bold);
     text-align: center;

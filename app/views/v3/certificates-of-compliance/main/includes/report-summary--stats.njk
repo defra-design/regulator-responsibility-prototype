@@ -1,37 +1,25 @@
 {#
   Report summary — large-format numbers (design option 1).
 
-  The same three states the ring variant draws, as cards. Every producer
-  obligated to send a certificate ends the period in exactly one of them, so
-  the three counts are the obligated total and the percentages sum to 100.
+  The same three states the ring variant draws, in the same order, as cards.
+  Every producer obligated to send a certificate ends the period in exactly one
+  of them, so the three counts are the obligated total and the percentages sum
+  to 100.
 
   Cancelled is not here. It is not an outcome — a producer cancelled in
   December either resubmitted and was accepted, or still owes a certificate, so
-  they are already counted in one of these three. It is reported below as a
-  supplementary figure.
+  they are already counted in one of these three. It is broken down separately
+  below, as it is on the ring design.
+
+  The drawing is in report-cards.njk. This file only says what goes in it.
 
   Requires in the parent scope: report
 #}
 
-<div class="govuk-grid-row govuk-!-margin-bottom-4">
-  {% for segment in report.segments %}
-    <div class="govuk-grid-column-one-third">
-      <div class="v3-progress-card">
-        {# A heading rather than a div, so the label and the figure are
-           announced together. The class sets font, weight and margin, so an h3
-           renders identically. #}
-        <h3 class="v3-progress-card__header v3-progress-card__header--{{ 'blue' if segment.key == 'accepted-met' else ('light-blue' if segment.key == 'accepted-not-met' else 'grey') }}">{{ segment.label }}</h3>
-        <div class="v3-big-stat">
-          <div class="v3-big-stat__number">{{ segment.count | numComma }}</div>
-          <div class="v3-big-stat__percent">{{ segment.percent }}% of {{ report.totals.totalProducers | numComma }}</div>
-        </div>
-      </div>
-    </div>
-  {% endfor %}
-</div>
-
-{# The subtotal the two blue cards add up to. #}
-<p class="govuk-body govuk-!-margin-bottom-6">
-  <a class="govuk-link govuk-link--no-visited-state" href="{{ report.acceptedGroup.url }}">Accepted</a>:
-  <strong>{{ report.acceptedGroup.count | numComma }}</strong> ({{ report.acceptedGroup.percent }}% of {{ report.totals.totalProducers | numComma }})
-</p>
+{% set cardsHeading = "Certificates submitted" %}
+{% set cardsSegments = report.segments %}
+{% set cardsNumber = report.totals.accepted %}
+{% set cardsLabel = "Total submitted" %}
+{% set cardsTotal = report.totals.totalProducers %}
+{% set cardsTotalLabel = "Total" %}
+{% include version ~ "/certificates-of-compliance/main/includes/report-cards.njk" %}

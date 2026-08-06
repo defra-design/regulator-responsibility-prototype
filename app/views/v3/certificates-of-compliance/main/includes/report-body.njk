@@ -35,15 +35,12 @@
      centre and the cards state every count as a percentage of the population.
      Repeating them above put the same numbers on the page twice.
 
-     The heading names what the summary is of, which matters now there is more
-     than one thing below it — this and the cancellations breakdown are of
-     different wholes, so each says which. The ring design sets it over the
-     legend, where the figures it names are read, so it is passed in there
-     rather than written here. #}
+     Both designs carry the same headings, in the same places, and each sets
+     its own — the ring puts it over the legend, where the figures it names are
+     read, and the cards put it over the cards. #}
   {% if summaryVariant == 'charts' %}
     {% include version ~ "/certificates-of-compliance/main/includes/report-summary--charts.njk" %}
   {% else %}
-    <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Certificates submitted</h3>
     {% include version ~ "/certificates-of-compliance/main/includes/report-summary--stats.njk" %}
   {% endif %}
 
@@ -53,32 +50,22 @@
      because they resubmitted, or as not submitted because they have not. Adding
      cancellations to the ring would count those producers twice.
 
-     Each design says it in its own terms, as with the summary above. The ring
-     variant breaks the cancellations down: what the producer did next, and
+     Both designs break it down the same way — what the producer did next, and
      where they put it right, whether the certificate they sent instead met
-     their obligations. The cards variant states the two figures in one line —
-     as a bordered panel of large-format tiles it took as much of the page as
-     the chart it is supplementary to. Either way the detail is a click away in
-     the Cancelled tab directly beneath. #}
+     their obligations — so the two options differ only in how those figures are
+     drawn. Either way the detail is a click away in the Cancelled tab directly
+     beneath.
+
+     Two sets of different wholes, one under the other. Space alone was not
+     enough to stop the second reading as a continuation of the first, so there
+     is a rule across the gap: they are separate figures, and adding one to the
+     other is exactly the mistake to head off. #}
+  <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible govuk-!-margin-bottom-8">
+
   {% if summaryVariant == 'charts' %}
-    {# Two rings of different wholes, one under the other. Space alone was not
-       enough to stop the second reading as a continuation of the first, so
-       there is a rule across the gap: they are separate figures, and adding
-       one to the other is exactly the mistake to head off. #}
-    <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible govuk-!-margin-bottom-8">
     {% include version ~ "/certificates-of-compliance/main/includes/report-cancellations--charts.njk" %}
   {% else %}
-    <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Cancelled submissions</h3>
-    <ul class="v3-inline-stats govuk-!-margin-bottom-6">
-      <li class="v3-inline-stats__item">
-        <span class="v3-inline-stats__number">{{ report.cancellations.total | numComma }}</span>
-        <span class="v3-inline-stats__label">Cancelled</span>
-      </li>
-      <li class="v3-inline-stats__item">
-        <span class="v3-inline-stats__number">{{ report.cancellations.resubmitted | numComma }}</span>
-        <span class="v3-inline-stats__label">Cancelled then re-submitted</span>
-      </li>
-    </ul>
+    {% include version ~ "/certificates-of-compliance/main/includes/report-cancellations--stats.njk" %}
   {% endif %}
 </section>
 
