@@ -1,17 +1,31 @@
 {
-  "generatedAt": "2026-08-06T16:16:11.706Z",
+  "generatedAt": "2026-08-06T16:26:40.442Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "csoc-period-report",
-        "title": "feat(main): give the report a tab per figure in its summary",
-        "body": "Why the tabs and the summary above them described the period differently. The\nsummary drew four figures; the tabs offered three lists, one of which held two\nof those figures mixed together.\n\nFour tabs now, in the summary's order: Obligations met (295), Obligations not\nmet (78), Not submitted (17), then Cancelled (10) — cancellations last, being\nsupplementary rather than an outcome.\n\nCancelled stays one list of every cancellation, because a cancellation is not an\nobligation outcome. What it gains is a Re-submitted column saying whether the\nproducer went on to send another certificate, which is the breakdown the\nsummary's second chart draws: five Yes, five No.\n\nThe two obligation lists share one markup block rendered twice. They differ only\nin which rows they hold and what they are called, so writing them out separately\nwould be two chances for them to drift apart.",
+        "title": "feat(main): download the whole report as a PDF",
+        "body": "Why a CSV cannot carry the charts. It is one plain-text table — no images, no\nsecond sheet — and the charts are most of what a stakeholder is being shown. So\nthe report could be sent as 400 rows of spreadsheet or not at all.\n\nA PDF of the page itself now sits beside the CSV: the charts, the headings and\nall four lists in one file, for someone who will never open the prototype. The\nCSV stays for anyone who is going to work on the data.\n\nThe page is fetched over HTTP from this same server rather than rendered again,\nso the PDF cannot drift from what is on screen — it IS what is on screen. The\nsession cookie goes with it, so a reader who has accepted or cancelled something\ngets a PDF of their own figures. Each design downloads itself.\n\nPrint adjustments are injected at render rather than added to the stylesheet,\nbeing true only of the PDF. They open every tab panel, because a PDF has no tabs\nto click; give each list its caption back as a visible heading, because with the\ntab strip gone nothing else says which list a table is; and undo the pagination,\nbecause the file carries all 400 rows.\n\nPlaywright is a devDependency, so it is required lazily and the route says so\nwhen it is absent. Every other page still boots without it.",
         "date": "2026-08-06",
-        "isoDate": "2026-08-06T17:15:49+01:00",
-        "fileCount": 32,
+        "isoDate": "2026-08-06T17:26:19+01:00",
+        "fileCount": 34,
         "commits": [
+          {
+            "sha": "d01ae0de6cf90b23b8d4d21d1dc15bff7c6a61c1",
+            "shortSha": "d01ae0d",
+            "subject": "feat(main): download the whole report as a PDF",
+            "isoDate": "2026-08-06T17:26:19+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d01ae0de6cf90b23b8d4d21d1dc15bff7c6a61c1"
+          },
+          {
+            "sha": "f90ab61297777ff5257b2805328c6292a8b4e52c",
+            "shortSha": "f90ab61",
+            "subject": "feat(main): one download, of the whole report, above the tabs",
+            "isoDate": "2026-08-06T17:21:17+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f90ab61297777ff5257b2805328c6292a8b4e52c"
+          },
           {
             "sha": "851d8bccc41306aa96da98bb44ef0339d1aa30b9",
             "shortSha": "851d8bc",
