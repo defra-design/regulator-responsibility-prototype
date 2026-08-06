@@ -77,31 +77,29 @@
 
     {# One row per segment, all at the same weight. No grouping over the first
        two: a heading and a gap before the last row were tried and read as more
-       structure than three rows can carry. #}
+       structure than three rows can carry.
+
+       No links either. Each row named a state and led to the tab holding the
+       producers in it, which sent the reader off the summary before they had
+       finished reading it, and back to a page they were already on. The tabs
+       are directly beneath and carry the same counts in their labels. #}
     <ul class="v3-report-donut-legend">
       {% for segment in donutSegments %}
         <li class="v3-report-donut-legend__item" data-segment-item="{{ segment.key }}">
-          <a class="v3-report-donut-legend__link govuk-link govuk-link--no-visited-state" href="{{ segment.url }}">
+          <span class="v3-report-donut-legend__link">
             <span class="v3-report-donut-legend__swatch v3-report-donut-legend__swatch--{{ segment.key }}" aria-hidden="true"></span>
             <span class="v3-report-donut-legend__label">{{ segment.label }}</span>
             <span class="v3-report-donut-legend__count">{{ segment.count | numComma }}</span>
             <span class="v3-report-donut-legend__percent">{{ segment.percent }}%</span>
-          </a>
+          </span>
         </li>
       {% endfor %}
-
-      {# The whole the rows above are shares of, so the legend adds up on the
-         page rather than in the reader's head. Not a link and not a segment —
-         it is every row at once, so there is no one list behind it. The two
-         empty spans hold the swatch and percentage columns so its figure lines
-         up with the counts above it. #}
-      <li class="v3-report-donut-legend__item v3-report-donut-legend__total">
-        <span class="v3-report-donut-legend__swatch" aria-hidden="true"></span>
-        <span class="v3-report-donut-legend__label">{{ donutTotalLabel }}</span>
-        <span class="v3-report-donut-legend__count">{{ donutTotal | numComma }}</span>
-        <span class="v3-report-donut-legend__percent" aria-hidden="true"></span>
-      </li>
     </ul>
+
+    {# No total row. The whole is the figure in the centre of the ring beside
+       this legend, so a row here repeated it. It is still in the data table
+       below, which is what a screen reader gets — the SVG that states it is
+       decorative and announces nothing. #}
   </div>
 </div>
 

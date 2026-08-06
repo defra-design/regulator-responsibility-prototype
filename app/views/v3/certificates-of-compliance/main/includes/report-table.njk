@@ -65,9 +65,11 @@
   <tbody class="govuk-table__body">
     {% for segment in tableSegments %}
       <tr class="govuk-table__row">
-        <th class="govuk-table__header" scope="row">
-          <a class="govuk-link govuk-link--no-visited-state" href="{{ segment.url }}">{{ segment.label }}</a>
-        </th>
+        {# Not a link. The row names a state, and the list of producers in it is
+           a tab away — three links up here sent the reader off the summary
+           before they had finished reading it, and back to a page they were
+           already on. #}
+        <th class="govuk-table__header" scope="row">{{ segment.label }}</th>
         <td class="govuk-table__cell v3-report-bars__cell">
           <span class="v3-report-bars__track" aria-hidden="true">
             <span class="v3-report-bars__fill v3-report-bars__fill--{{ segment.key }}" style="--bar-width: {{ segment.percent }}%"></span>
