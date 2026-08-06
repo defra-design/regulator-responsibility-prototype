@@ -1,17 +1,31 @@
 {
-  "generatedAt": "2026-08-06T16:11:09.997Z",
+  "generatedAt": "2026-08-06T16:16:11.706Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "csoc-period-report",
-        "title": "revert(main): drop the submitted subtotal row and the tint on the totals",
-        "body": "Why the subtotal sat in the middle of the three states and read as a fourth one\na producer could be in, rather than as two of the rows above it added up. The\ntint was added to tell it apart from them, which only confirmed the row was in\nthe wrong place.\n\n373 now rides in the heading — \"Obligated producers — 373 submitted\" — where it\nis plainly a summary of the table beneath rather than a row inside it. The table\nis back to the three states and their total, and the total row keeps bold on a\nplain background.",
+        "title": "feat(main): give the report a tab per figure in its summary",
+        "body": "Why the tabs and the summary above them described the period differently. The\nsummary drew four figures; the tabs offered three lists, one of which held two\nof those figures mixed together.\n\nFour tabs now, in the summary's order: Obligations met (295), Obligations not\nmet (78), Not submitted (17), then Cancelled (10) — cancellations last, being\nsupplementary rather than an outcome.\n\nCancelled stays one list of every cancellation, because a cancellation is not an\nobligation outcome. What it gains is a Re-submitted column saying whether the\nproducer went on to send another certificate, which is the breakdown the\nsummary's second chart draws: five Yes, five No.\n\nThe two obligation lists share one markup block rendered twice. They differ only\nin which rows they hold and what they are called, so writing them out separately\nwould be two chances for them to drift apart.",
         "date": "2026-08-06",
-        "isoDate": "2026-08-06T17:11:09+01:00",
-        "fileCount": 28,
+        "isoDate": "2026-08-06T17:15:49+01:00",
+        "fileCount": 32,
         "commits": [
+          {
+            "sha": "851d8bccc41306aa96da98bb44ef0339d1aa30b9",
+            "shortSha": "851d8bc",
+            "subject": "feat(main): give the report a tab per figure in its summary",
+            "isoDate": "2026-08-06T17:15:49+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/851d8bccc41306aa96da98bb44ef0339d1aa30b9"
+          },
+          {
+            "sha": "e60e99edaf5eaa486f150216ce66bb648d83aecc",
+            "shortSha": "e60e99e",
+            "subject": "feat(main): split the accepted list by obligation outcome",
+            "isoDate": "2026-08-06T17:15:49+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e60e99edaf5eaa486f150216ce66bb648d83aecc"
+          },
           {
             "sha": "b4be12ab4527adb018db48158121a3b46f1a6731",
             "shortSha": "b4be12a",
