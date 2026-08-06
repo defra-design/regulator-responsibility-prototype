@@ -74,12 +74,15 @@
             { html: apStatusHtml }
           ]), apRows) %}
         {% endfor %}
+        {# Horizontal scroll on narrow viewports so the table never overflows the page. #}
+        <div class="v3-table-scroll">
         {{ govukTable({
           caption: "Approved persons",
           captionClasses: "govuk-visually-hidden",
           head: peopleHead,
           rows: apRows
         }) }}
+        </div>
       {% else %}
         <p class="govuk-body">No approved persons.</p>
       {% endif %}
@@ -99,12 +102,15 @@
             { html: dpStatusHtml }
           ]), dpRows) %}
         {% endfor %}
+        {# Horizontal scroll on narrow viewports so the table never overflows the page. #}
+        <div class="v3-table-scroll">
         {{ govukTable({
           caption: "Delegated persons",
           captionClasses: "govuk-visually-hidden",
           head: peopleHead,
           rows: dpRows
         }) }}
+        </div>
       {% else %}
         <p class="govuk-body">No delegated persons.</p>
       {% endif %}
@@ -124,12 +130,15 @@
             { html: auStatusHtml }
           ]), auRows) %}
         {% endfor %}
+        {# Horizontal scroll on narrow viewports so the table never overflows the page. #}
+        <div class="v3-table-scroll">
         {{ govukTable({
           caption: "Admin users",
           captionClasses: "govuk-visually-hidden",
           head: peopleHead,
           rows: auRows
         }) }}
+        </div>
       {% else %}
         <p class="govuk-body">No admin users.</p>
       {% endif %}
@@ -149,6 +158,8 @@
             { html: buStatusHtml }
           ]), buRows) %}
         {% endfor %}
+        {# Horizontal scroll on narrow viewports so the table never overflows the page. #}
+        <div class="v3-table-scroll">
         {{ govukTable({
           caption: "Other users",
           captionClasses: "govuk-visually-hidden",
@@ -161,6 +172,7 @@
           ],
           rows: buRows
         }) }}
+        </div>
       {% else %}
         <p class="govuk-body">No other users.</p>
       {% endif %}
