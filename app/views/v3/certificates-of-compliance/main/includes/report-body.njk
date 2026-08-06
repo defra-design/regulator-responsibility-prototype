@@ -24,9 +24,12 @@
 <h1 class="govuk-heading-xl govuk-!-margin-bottom-3">[Report heading]</h1>
 <p class="govuk-hint govuk-!-margin-bottom-7">[As at line]</p>
 
-<section aria-labelledby="report-summary-heading">
-  <h2 class="govuk-heading-l govuk-!-margin-bottom-2" id="report-summary-heading">[Summary heading]</h2>
-
+{# No heading over the summary. The h1 and the as-at line above it already say
+   what the page is and what it covers, and the section is the first thing on
+   it, so a second heading only pushed the figures down the page. The class is
+   the crop target for the change-record screenshots — the section carries no
+   accessible name now, so there is nothing to aim at by heading. #}
+<section class="v3-report-summary">
   {# The period's two headline figures are not stated separately here. Each
      summary design already carries both: the ring puts what arrived in its
      centre and the population it is read against beneath it, and the cards
