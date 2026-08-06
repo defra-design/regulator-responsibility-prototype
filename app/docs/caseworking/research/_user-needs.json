@@ -1,0 +1,1264 @@
+{
+  "meta": {
+    "title": "Regulator user needs",
+    "source": "User needs log_RPD Regulators.ods, sheet \"User needs by activity\", gathered by Fia",
+    "imported": "2026-08-06",
+    "supersedes": "regulator-user-needs-epics (retired epic and case work allocation register)",
+    "idScheme": "Activity prefix plus number, continuing the numbering in the source log. Sub-needs use a decimal (CM-2.1)."
+  },
+  "activities": [
+    {
+      "key": "MA",
+      "title": "Monitoring and auto-flagging"
+    },
+    {
+      "key": "CM",
+      "title": "Casework management"
+    },
+    {
+      "key": "AI",
+      "title": "Active investigation and comparison"
+    },
+    {
+      "key": "EC",
+      "title": "Engagement and contact"
+    },
+    {
+      "key": "AP",
+      "title": "Audit preparation and inspection"
+    },
+    {
+      "key": "XC",
+      "title": "Cross-cutting need / non-functional requirement"
+    }
+  ],
+  "needs": [
+    {
+      "id": "MA-1",
+      "activity": "Monitoring and auto-flagging",
+      "activityKey": "MA",
+      "level": "High",
+      "need": "to see flags for differences in data comparisons for a producer",
+      "soThat": "I can find out if there is something wrong",
+      "painPoint": "All compliance checks are manual, with no functionality for comparing or flagging anomalies in the data within the RPD service. This is very time consuming, and reduces time to focus on the actual checks.",
+      "notes": "",
+      "roles": {
+        "RO (EA - Audits and FreeRiders)": "Yes",
+        "Team Leader (EA)": "?",
+        "Case Worker (EA - Schemes)": "Yes",
+        "Case Worker (EA - Direct Producers)": "Yes",
+        "RO (Devolved)": "Yes"
+      },
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 2,
+      "supersedes": [
+        "CC2"
+      ],
+      "status": "In prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "MA-2",
+      "activity": "Monitoring and auto-flagging",
+      "activityKey": "MA",
+      "level": "",
+      "need": "to see differences in data comparisons across the programme",
+      "soThat": "I can identify trends and risk",
+      "painPoint": "There is no efficient tool supporting the Compliance team with managing risks, identifying risk patterns and fraud across the service.",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 4,
+      "supersedes": [
+        "CC3"
+      ],
+      "status": "In prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "MA-3",
+      "activity": "Monitoring and auto-flagging",
+      "activityKey": "MA",
+      "level": "",
+      "need": "to check company data",
+      "soThat": "I know the organisation is who they say they are",
+      "painPoint": "Checks agains Companies house are frequent and ongoing to ensure compliance. These checks are currently done manually - either directly on the Companies house website, or via 3rd party sofware (FAME)",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 5,
+      "supersedes": [
+        "CC4"
+      ],
+      "status": "In prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "MA-4",
+      "activity": "Monitoring and auto-flagging",
+      "activityKey": "MA",
+      "level": "",
+      "need": "data checks to be configurable",
+      "soThat": "I can adjust them to support changes in our priorities or the legislation",
+      "painPoint": "How we run checks change and evolve over time. RPD and the PowerBI reports we use are mostly 'frozen in time' and its hard to get any changes done. This is one reason why we use Grey IT, so we can control how checks are run and make changes ourselves.",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 6,
+      "supersedes": [
+        "CC5"
+      ],
+      "status": "Not in prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "MA-5",
+      "activity": "Monitoring and auto-flagging",
+      "activityKey": "MA",
+      "level": "",
+      "need": "to see an overview of all payments",
+      "soThat": "I can track fees across the programme",
+      "painPoint": "There is no cross-service overview or tracking of producer payments. This casuses delalys in chasing outstanding payments.",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 7,
+      "supersedes": [
+        "PAY2"
+      ],
+      "status": "Not in prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "MA-6",
+      "activity": "Monitoring and auto-flagging",
+      "activityKey": "MA",
+      "level": "",
+      "need": "to be know when a payment is overdue",
+      "soThat": "I know when to chase for payment",
+      "painPoint": "There is no list or flags telling me what payments are overdue. This casuses delalys in chasing outstanding payments.",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 8,
+      "supersedes": [
+        "PAY3"
+      ],
+      "status": "Not in prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "CM-1",
+      "activity": "Casework management",
+      "activityKey": "CM",
+      "level": "High",
+      "need": "to be notified about new work coming in",
+      "soThat": "I can do the work or delegate it to others",
+      "painPoint": "The RPD service doesn't notify regulators on new events and updates. They have to manually go in to look at diferent reports on both RPD and PowerBI to identify new events, e.g. if a re-submission have been made. This adds to their workload and there's a risk important tasks may be missed out.",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 9,
+      "supersedes": [
+        "ALLOC-01",
+        "CWA2",
+        "SAN2",
+        "SPV4"
+      ],
+      "status": "Partly",
+      "statusNote": "Unassigned and pending work is visible as counts and list tabs in the allocation views, but nothing notifies a regulator that it has arrived.",
+      "statusBasis": "Assessed against the prototype, 6 August 2026"
+    },
+    {
+      "id": "CM-2",
+      "activity": "Casework management",
+      "activityKey": "CM",
+      "level": "High",
+      "need": "to asign submissions to myself or others",
+      "soThat": "work is prioritised and tracked",
+      "painPoint": "No support in RPD - managed in Grey IT.",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 10,
+      "supersedes": [
+        "ALLOC-14",
+        "CWA3"
+      ],
+      "status": "Partly",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "CM-2.1",
+      "activity": "Casework management",
+      "activityKey": "CM",
+      "level": "Low",
+      "need": "to easily view the details of a submission",
+      "soThat": "that I can assess how to allocate it",
+      "painPoint": "",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 11,
+      "supersedes": [
+        "ALLOC-04"
+      ],
+      "status": "In prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "CM-2.2",
+      "activity": "Casework management",
+      "activityKey": "CM",
+      "level": "Low",
+      "need": "to prioritise submissions",
+      "soThat": "that caseworkers work on them first",
+      "painPoint": "",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 12,
+      "supersedes": [
+        "ALLOC-05"
+      ],
+      "status": "Not in prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "CM-2.3",
+      "activity": "Casework management",
+      "activityKey": "CM",
+      "level": "Low",
+      "need": "to comment on a submission",
+      "soThat": "that extra information is captured for the caseworker and any future audit",
+      "painPoint": "",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 13,
+      "supersedes": [],
+      "status": "Partly",
+      "statusNote": "Case notes can be added on the certificate details page, but no note or instruction can be attached at the point of assigning.",
+      "statusBasis": "Assessed against the prototype, 6 August 2026"
+    },
+    {
+      "id": "CM-2.4",
+      "activity": "Casework management",
+      "activityKey": "CM",
+      "level": "Low",
+      "need": "to search for a producer or compliance scheme",
+      "soThat": "that I can quickly find and assign their submission",
+      "painPoint": "",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 14,
+      "supersedes": [
+        "ALLOC-07"
+      ],
+      "status": "In prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "CM-2.5",
+      "activity": "Casework management",
+      "activityKey": "CM",
+      "level": "Low",
+      "need": "to assign submissions to an area team",
+      "soThat": "that team leaders can allocate tasks for those submissions to their team",
+      "painPoint": "",
+      "notes": "Added 'area' back in @jason (and kept the red, not sure why it was red but...)",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 15,
+      "supersedes": [
+        "ALLOC-08"
+      ],
+      "status": "Not in prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "CM-2.6",
+      "activity": "Casework management",
+      "activityKey": "CM",
+      "level": "Low",
+      "need": "to assign a number of submissions at once across my team",
+      "soThat": "I can assign large numbers of submissions easily",
+      "painPoint": "",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 16,
+      "supersedes": [
+        "ALLOC-11"
+      ],
+      "status": "In prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "CM-2.7",
+      "activity": "Casework management",
+      "activityKey": "CM",
+      "level": "Low",
+      "need": "to see who worked on a producer last",
+      "soThat": "I can assign work to the casework with relevant experience",
+      "painPoint": "",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 17,
+      "supersedes": [
+        "ALLOC-13"
+      ],
+      "status": "Not in prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "CM-2.8",
+      "activity": "Casework management",
+      "activityKey": "CM",
+      "level": "Low",
+      "need": "to unassign submissions from caseworkers and myself",
+      "soThat": "that I can re-assign them if needed",
+      "painPoint": "",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 18,
+      "supersedes": [
+        "ALLOC-15"
+      ],
+      "status": "In prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "CM-2.9",
+      "activity": "Casework management",
+      "activityKey": "CM",
+      "level": "Low",
+      "need": "producers to be allocated based on their location",
+      "soThat": "I don't have to manually allocate submissions",
+      "painPoint": "",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 19,
+      "supersedes": [],
+      "status": "Partly",
+      "statusNote": "The pre-assigned journey scopes producers to caseworkers in their own nation, but the caseworker claims from that list rather than the service allocating on location.",
+      "statusBasis": "Assessed against the prototype, 6 August 2026"
+    },
+    {
+      "id": "CM-3",
+      "activity": "Casework management",
+      "activityKey": "CM",
+      "level": "High",
+      "need": "to see the workload across the team",
+      "soThat": "work is distributed evenly and nothing is missed",
+      "painPoint": "No support on RPD - managed in Grey IT. Caseworkers must manually change statuses, which they don't always remember to do. Team leaders must chase caseworkers to manually change statuses so they have a correct view of the workload.",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 21,
+      "supersedes": [
+        "ALLOC-06"
+      ],
+      "status": "Partly",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "CM-3.1",
+      "activity": "Casework management",
+      "activityKey": "CM",
+      "level": "Low",
+      "need": "to see which submissions are assigned or unassigned",
+      "soThat": "that I can track ongoing work and allocate new work",
+      "painPoint": "",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 22,
+      "supersedes": [
+        "ALLOC-02"
+      ],
+      "status": "In prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "CM-3.2",
+      "activity": "Casework management",
+      "activityKey": "CM",
+      "level": "Low",
+      "need": "to order work by different variables",
+      "soThat": "that I can effectively oversee the work",
+      "painPoint": "",
+      "notes": "(Org name / Org ID / Date submitted / Assigned status)",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 23,
+      "supersedes": [
+        "ALLOC-03"
+      ],
+      "status": "In prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "CM-3.3",
+      "activity": "Casework management",
+      "activityKey": "CM",
+      "level": "Low",
+      "need": "to see the workload of my team",
+      "soThat": "that I can manage their workload",
+      "painPoint": "",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 24,
+      "supersedes": [
+        "ALLOC-10"
+      ],
+      "status": "In prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "CM-3.4",
+      "activity": "Casework management",
+      "activityKey": "CM",
+      "level": "Low",
+      "need": "to asign specific submissions to a caseworker",
+      "soThat": "caseworkers with the relevant experience get the right submissions",
+      "painPoint": "",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 25,
+      "supersedes": [
+        "ALLOC-09",
+        "ALLOC-12"
+      ],
+      "status": "In prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "CM-4",
+      "activity": "Casework management",
+      "activityKey": "CM",
+      "level": "",
+      "need": "to see and sort my work in one place",
+      "soThat": "I can work efficiently",
+      "painPoint": "No support on RPD - managed in Grey IT. Caseworkers must refer to multiple spreadsheets to manage their workload.",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 26,
+      "supersedes": [
+        "CWA1",
+        "CWA4"
+      ],
+      "status": "In prototype",
+      "statusNote": "The basic user has an \"Assigned to me\" tab listing their own work, sortable by column.",
+      "statusBasis": "Assessed against the prototype, 6 August 2026"
+    },
+    {
+      "id": "CM-4.1",
+      "activity": "Casework management",
+      "activityKey": "CM",
+      "level": "Low",
+      "need": "to see what's assigned to me",
+      "soThat": "so that I can work on it",
+      "painPoint": "No support in RPD - managed in Grey IT.",
+      "notes": "",
+      "roles": {},
+      "source": "Carried over verbatim from the retired case work allocation log, row 18",
+      "sourceRow": null,
+      "carriedOver": true,
+      "supersedes": [
+        "ALLOC-16"
+      ],
+      "status": "In prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "CM-4.2",
+      "activity": "Casework management",
+      "activityKey": "CM",
+      "level": "Low",
+      "need": "to see the oldest submissions first",
+      "soThat": "so that I work on them in the right order",
+      "painPoint": "No support in RPD - managed in Grey IT.",
+      "notes": "",
+      "roles": {},
+      "source": "Carried over verbatim from the retired case work allocation log, row 19",
+      "sourceRow": null,
+      "carriedOver": true,
+      "supersedes": [
+        "ALLOC-17"
+      ],
+      "status": "In prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "CM-4.3",
+      "activity": "Casework management",
+      "activityKey": "CM",
+      "level": "Low",
+      "need": "to see what submissions are a priority",
+      "soThat": "so that I can work on them first",
+      "painPoint": "No support in RPD - managed in Grey IT.",
+      "notes": "",
+      "roles": {},
+      "source": "Carried over verbatim from the retired case work allocation log, row 20",
+      "sourceRow": null,
+      "carriedOver": true,
+      "supersedes": [
+        "ALLOC-18"
+      ],
+      "status": "Not in prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "CM-4.4",
+      "activity": "Casework management",
+      "activityKey": "CM",
+      "level": "Low",
+      "need": "to see submissions I've completed",
+      "soThat": "so I can return to them if needed",
+      "painPoint": "No support in RPD - managed in Grey IT.",
+      "notes": "",
+      "roles": {},
+      "source": "Carried over verbatim from the retired case work allocation log, row 24",
+      "sourceRow": null,
+      "carriedOver": true,
+      "supersedes": [
+        "ALLOC-19"
+      ],
+      "status": "In prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "CM-4.5",
+      "activity": "Casework management",
+      "activityKey": "CM",
+      "level": "Low",
+      "need": "to see an audit trail of actions and comments",
+      "soThat": "so I take the case history in to consideration in future decisions",
+      "painPoint": "No easy access to this information in Grey IT",
+      "notes": "",
+      "roles": {},
+      "source": "Carried over verbatim from the retired case work allocation log, row 25",
+      "sourceRow": null,
+      "carriedOver": true,
+      "supersedes": [
+        "ALLOC-20",
+        "ALLOC-22"
+      ],
+      "status": "In prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "CM-4.6",
+      "activity": "Casework management",
+      "activityKey": "CM",
+      "level": "Low",
+      "need": "to comment on a submission",
+      "soThat": "so that extra information is captured future audits",
+      "painPoint": "No support in RPD - managed in Grey IT.",
+      "notes": "",
+      "roles": {},
+      "source": "Carried over verbatim from the retired case work allocation log, row 26",
+      "sourceRow": null,
+      "carriedOver": true,
+      "supersedes": [
+        "ALLOC-21"
+      ],
+      "status": "In prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "AI-1",
+      "activity": "Active investigation and comparison",
+      "activityKey": "AI",
+      "level": "",
+      "need": "to select and compare specific data sets",
+      "soThat": "I know if there are anomalies that need investigation",
+      "painPoint": "All compliance checks are manual, with no functionality for comparing or flagging anomalies in the data within the RPD service. This is very time consuming, and reduces time to focus on the actual checks.",
+      "notes": "Must include previous years and abiity to split out data by subsidiaries (to see those with the highest tonnage and turnover)",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 28,
+      "supersedes": [
+        "CC1",
+        "SPV3"
+      ],
+      "status": "In prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "AI-2",
+      "activity": "Active investigation and comparison",
+      "activityKey": "AI",
+      "level": "",
+      "need": "to see all information on a producer in one place",
+      "soThat": "I can reduce the time needed to find it",
+      "painPoint": "Producer data needed for compliance checks are scattered across the RPD servcie, Power BI reports and the submitted data files. Grey IT had to be evolved to bring it together in a way that makes producer data accessible",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 29,
+      "supersedes": [
+        "SPV1"
+      ],
+      "status": "In prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "AI-3",
+      "activity": "Active investigation and comparison",
+      "activityKey": "AI",
+      "level": "",
+      "need": "to see how a producer is progressing with submissions within a relevant year",
+      "soThat": "I can nudge them towards compliance if needed",
+      "painPoint": "Unable to easily see if a producer have complied and where they are in the process.\nRPD and Power BI reports provide a scattered landscape of data, making it impossible to track where producers are in the process and where they are/aren't compliant",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 30,
+      "supersedes": [
+        "SPV2"
+      ],
+      "status": "In prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "AI-4",
+      "activity": "Active investigation and comparison",
+      "activityKey": "AI",
+      "level": "",
+      "need": "to be able to see the history of a producer's system activity and notes",
+      "soThat": "I can make informed decisions",
+      "painPoint": "All case notes and email communication with producers must be stored for audit purposes. Currently, producer case information is stored in multiple repositories - folders on Sharepoint and in various Grey IT spreadsheets. This makes it hard to build a picture of a single producer and to conduct investigations and audits",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 31,
+      "supersedes": [
+        "SPV5"
+      ],
+      "status": "Partly",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "AI-5",
+      "activity": "Active investigation and comparison",
+      "activityKey": "AI",
+      "level": "",
+      "need": "to see the details of a producer's payment",
+      "soThat": "I know when to chase for payment",
+      "painPoint": "Due to manual work and no integration with the FSS service, BACS payment are difficult to trace and machw ith a producer. Regulators must trawl through spreadsheets to try to match payment details to producers. This causes delays in chasing outstanding payments.",
+      "notes": "Jason, FYI there was a note about re-wording...?",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 32,
+      "supersedes": [
+        "PAY1"
+      ],
+      "status": "Partly",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "EC-1",
+      "activity": "Engagement and contact",
+      "activityKey": "EC",
+      "level": "",
+      "need": "to see current contact details for a producer",
+      "soThat": "so that I can support them when needed",
+      "painPoint": "Regulators can't rely on the RPD service to show up-to-date contact details, which means they must go in to the most recent CSV submission to confirm no changes have been made to email addresses. RPD doesn't pick email changes, but retain the original one regardless",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 33,
+      "supersedes": [
+        "SPV6"
+      ],
+      "status": "In prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "EC-2",
+      "activity": "Engagement and contact",
+      "activityKey": "EC",
+      "level": "",
+      "need": "to be notified when a producer or scheme gets in touch",
+      "soThat": "we can reply promptly",
+      "painPoint": "",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 34,
+      "supersedes": [
+        "SPV4"
+      ],
+      "status": "In prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "EC-3",
+      "activity": "Engagement and contact",
+      "activityKey": "EC",
+      "level": "",
+      "need": "to send reminders and missed deadline alerts to producers and schemes",
+      "soThat": "they know what to do and when",
+      "painPoint": "Regulators have a large overhead of work with manuallty chasing, notifying and 'nudging' producers to complete tasks. For each stage of the service, several rounds of bulk emails are sent to producer who have not yet completed tasks. The RPD service only has a few automatic emails issued.",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 35,
+      "supersedes": [
+        "SAN1"
+      ],
+      "status": "Partly",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "EC-4",
+      "activity": "Engagement and contact",
+      "activityKey": "EC",
+      "level": "",
+      "need": "any reminders to be logged in the service",
+      "soThat": "so I can see who has received what",
+      "painPoint": "emergent need / logical flipside of service comms automation",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 36,
+      "supersedes": [],
+      "status": "In prototype",
+      "statusNote": "Sent notifications appear in the notification sent history and reminders are tagged in the producer activity log.",
+      "statusBasis": "Assessed against the prototype, 6 August 2026"
+    },
+    {
+      "id": "EC-5",
+      "activity": "Engagement and contact",
+      "activityKey": "EC",
+      "level": "",
+      "need": "to notify producers and schemes of actions taken by the regulator",
+      "soThat": "they know how to proceed",
+      "painPoint": "Regulators have a large overhead of work with manuallty chasing, notifying and 'nudging' producers to complete tasks. For each stage of the service, several rounds of bulk emails are sent to producer who have not yet completed tasks. The RPD service only has a few automatic emails issued.",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 37,
+      "supersedes": [
+        "SAN1"
+      ],
+      "status": "Partly",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "AP-1",
+      "activity": "Audit preparation and inspection",
+      "activityKey": "AP",
+      "level": "",
+      "need": "I need an offline friendly and easy-to-fill-in form to fill in during the audit",
+      "soThat": "I can make the most of my time on site",
+      "painPoint": "",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 38,
+      "supersedes": [],
+      "status": "Not in prototype",
+      "statusNote": "There is no audit visit or inspection journey in the prototype.",
+      "statusBasis": "Assessed against the prototype, 6 August 2026"
+    },
+    {
+      "id": "AP-2",
+      "activity": "Audit preparation and inspection",
+      "activityKey": "AP",
+      "level": "",
+      "need": "the producer to explain their data submission in detail ahead of a visit",
+      "soThat": "I can dig deeper make the most of my time on site",
+      "painPoint": "",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 39,
+      "supersedes": [],
+      "status": "Not in prototype",
+      "statusNote": "There is no audit visit or inspection journey in the prototype.",
+      "statusBasis": "Assessed against the prototype, 6 August 2026"
+    },
+    {
+      "id": "AP-3",
+      "activity": "Audit preparation and inspection",
+      "activityKey": "AP",
+      "level": "",
+      "need": "the producer to express clearly what they did wrong and how they'll fix it following an inspection",
+      "soThat": "I am sure they understand what they need to do and there is a record for tracking and future reference",
+      "painPoint": "",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 40,
+      "supersedes": [],
+      "status": "Not in prototype",
+      "statusNote": "There is no audit visit or inspection journey in the prototype.",
+      "statusBasis": "Assessed against the prototype, 6 August 2026"
+    },
+    {
+      "id": "XC-1",
+      "activity": "Cross-cutting need / non-functional requirement",
+      "activityKey": "XC",
+      "level": "",
+      "need": "to see 'live' data",
+      "soThat": "I am confident my decisions are accurate",
+      "painPoint": "Regulators work on copies of data in Grey iT which is usually 2-3 days old. PowerBI reports have 24h delay in showing data. This means the regulators don't have a real view of what is happening on the service - for instance, what producers to chase for fees",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 41,
+      "supersedes": [
+        "TD1"
+      ],
+      "status": "Not in prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "XC-2",
+      "activity": "Cross-cutting need / non-functional requirement",
+      "activityKey": "XC",
+      "level": "",
+      "need": "to trust the data",
+      "soThat": "I am confident my decisions are accurate",
+      "painPoint": "Regulators work on different snapshots of data - within the EA and across the nations. There's no shared view of the service and you will give different answers depending on who you ask. Regulators don't trust the data they see.",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 42,
+      "supersedes": [
+        "TD2"
+      ],
+      "status": "Partly",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "XC-3",
+      "activity": "Cross-cutting need / non-functional requirement",
+      "activityKey": "XC",
+      "level": "",
+      "need": "to see the details of the query I've made",
+      "soThat": "I know the data I get is what I need",
+      "painPoint": "When using PowerBI reports, complex filtering and various options for slicing the data, makes it hard to confidently trust the data. Incidents have happened when important data dropped off, which delayed important actions.",
+      "notes": "",
+      "roles": {},
+      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 43,
+      "supersedes": [
+        "TD3"
+      ],
+      "status": "Partly",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    }
+  ],
+  "crosswalk": [
+    {
+      "old": "CC1",
+      "new": [
+        "AI-1"
+      ],
+      "oldStatus": "In prototype",
+      "note": "Merged with SPV3 — the sheet records \"Must include previous years etc as per line 9\"."
+    },
+    {
+      "old": "CC2",
+      "new": [
+        "MA-1"
+      ],
+      "oldStatus": "In prototype",
+      "note": ""
+    },
+    {
+      "old": "CC3",
+      "new": [
+        "MA-2"
+      ],
+      "oldStatus": "In prototype",
+      "note": ""
+    },
+    {
+      "old": "CC4",
+      "new": [
+        "MA-3"
+      ],
+      "oldStatus": "In prototype",
+      "note": ""
+    },
+    {
+      "old": "CC5",
+      "new": [
+        "MA-4"
+      ],
+      "oldStatus": "Not in prototype",
+      "note": ""
+    },
+    {
+      "old": "CWA1",
+      "new": [
+        "CM-4"
+      ],
+      "oldStatus": "In prototype",
+      "note": "Mapped by meaning — this need has no row in the log Fia supplied."
+    },
+    {
+      "old": "CWA2",
+      "new": [
+        "CM-1"
+      ],
+      "oldStatus": "Not in prototype",
+      "note": ""
+    },
+    {
+      "old": "CWA3",
+      "new": [
+        "CM-2"
+      ],
+      "oldStatus": "Partly",
+      "note": ""
+    },
+    {
+      "old": "CWA4",
+      "new": [
+        "CM-4"
+      ],
+      "oldStatus": "Partly",
+      "note": ""
+    },
+    {
+      "old": "ALLOC-01",
+      "new": [
+        "CM-1"
+      ],
+      "oldStatus": "Not in prototype",
+      "note": ""
+    },
+    {
+      "old": "ALLOC-02",
+      "new": [
+        "CM-3.1"
+      ],
+      "oldStatus": "In prototype",
+      "note": ""
+    },
+    {
+      "old": "ALLOC-03",
+      "new": [
+        "CM-3.2"
+      ],
+      "oldStatus": "In prototype",
+      "note": ""
+    },
+    {
+      "old": "ALLOC-04",
+      "new": [
+        "CM-2.1"
+      ],
+      "oldStatus": "In prototype",
+      "note": ""
+    },
+    {
+      "old": "ALLOC-05",
+      "new": [
+        "CM-2.2"
+      ],
+      "oldStatus": "Not in prototype",
+      "note": ""
+    },
+    {
+      "old": "ALLOC-06",
+      "new": [
+        "CM-3"
+      ],
+      "oldStatus": "Partly",
+      "note": ""
+    },
+    {
+      "old": "ALLOC-07",
+      "new": [
+        "CM-2.4"
+      ],
+      "oldStatus": "In prototype",
+      "note": ""
+    },
+    {
+      "old": "ALLOC-08",
+      "new": [
+        "CM-2.5"
+      ],
+      "oldStatus": "Not in prototype",
+      "note": ""
+    },
+    {
+      "old": "ALLOC-09",
+      "new": [
+        "CM-3.4"
+      ],
+      "oldStatus": "In prototype",
+      "note": ""
+    },
+    {
+      "old": "ALLOC-10",
+      "new": [
+        "CM-3.3"
+      ],
+      "oldStatus": "In prototype",
+      "note": "Duplicate of ALLOC-06 — the sheet flags it \"duplicate of row 8 ?\"."
+    },
+    {
+      "old": "ALLOC-11",
+      "new": [
+        "CM-2.6"
+      ],
+      "oldStatus": "In prototype",
+      "note": ""
+    },
+    {
+      "old": "ALLOC-12",
+      "new": [
+        "CM-3.4"
+      ],
+      "oldStatus": "In prototype",
+      "note": "Duplicate of ALLOC-09 — the sheet flags it \"duplicate of row 11 ?\"."
+    },
+    {
+      "old": "ALLOC-13",
+      "new": [
+        "CM-2.7"
+      ],
+      "oldStatus": "Not in prototype",
+      "note": ""
+    },
+    {
+      "old": "ALLOC-14",
+      "new": [
+        "CM-2"
+      ],
+      "oldStatus": "Partly",
+      "note": ""
+    },
+    {
+      "old": "ALLOC-15",
+      "new": [
+        "CM-2.8"
+      ],
+      "oldStatus": "In prototype",
+      "note": ""
+    },
+    {
+      "old": "ALLOC-16",
+      "new": [
+        "CM-4.1"
+      ],
+      "oldStatus": "In prototype",
+      "note": ""
+    },
+    {
+      "old": "ALLOC-17",
+      "new": [
+        "CM-4.2"
+      ],
+      "oldStatus": "In prototype",
+      "note": ""
+    },
+    {
+      "old": "ALLOC-18",
+      "new": [
+        "CM-4.3"
+      ],
+      "oldStatus": "Not in prototype",
+      "note": ""
+    },
+    {
+      "old": "ALLOC-19",
+      "new": [
+        "CM-4.4"
+      ],
+      "oldStatus": "In prototype",
+      "note": ""
+    },
+    {
+      "old": "ALLOC-20",
+      "new": [
+        "CM-4.5"
+      ],
+      "oldStatus": "In prototype",
+      "note": ""
+    },
+    {
+      "old": "ALLOC-21",
+      "new": [
+        "CM-4.6"
+      ],
+      "oldStatus": "In prototype",
+      "note": ""
+    },
+    {
+      "old": "ALLOC-22",
+      "new": [
+        "CM-4.5"
+      ],
+      "oldStatus": "In prototype",
+      "note": "Duplicate of ALLOC-20 — the sheet flags it \"duplicate of row 25 ?\"."
+    },
+    {
+      "old": "PAY1",
+      "new": [
+        "AI-5"
+      ],
+      "oldStatus": "Partly",
+      "note": ""
+    },
+    {
+      "old": "PAY2",
+      "new": [
+        "MA-5"
+      ],
+      "oldStatus": "Not in prototype",
+      "note": ""
+    },
+    {
+      "old": "PAY3",
+      "new": [
+        "MA-6"
+      ],
+      "oldStatus": "Not in prototype",
+      "note": ""
+    },
+    {
+      "old": "SAN1",
+      "new": [
+        "EC-3",
+        "EC-5"
+      ],
+      "oldStatus": "Partly",
+      "note": "Split across EC-3 and EC-5."
+    },
+    {
+      "old": "SAN2",
+      "new": [
+        "CM-1"
+      ],
+      "oldStatus": "Partly",
+      "note": "Removed as a separate need — the sheet records \"Remove\", \"Covered by line 14 and line 10\"."
+    },
+    {
+      "old": "SPV1",
+      "new": [
+        "AI-2"
+      ],
+      "oldStatus": "In prototype",
+      "note": ""
+    },
+    {
+      "old": "SPV2",
+      "new": [
+        "AI-3"
+      ],
+      "oldStatus": "In prototype",
+      "note": ""
+    },
+    {
+      "old": "SPV3",
+      "new": [
+        "AI-1"
+      ],
+      "oldStatus": "In prototype",
+      "note": "Merged into AI-1 — the sheet records \"As per line 2\"."
+    },
+    {
+      "old": "SPV4",
+      "new": [
+        "CM-1",
+        "EC-2"
+      ],
+      "oldStatus": "In prototype",
+      "note": "Split into two needs — the sheet records \"Split into two needs - submission notification and communciations notifications\"."
+    },
+    {
+      "old": "SPV5",
+      "new": [
+        "AI-4"
+      ],
+      "oldStatus": "Partly",
+      "note": ""
+    },
+    {
+      "old": "SPV6",
+      "new": [
+        "EC-1"
+      ],
+      "oldStatus": "In prototype",
+      "note": ""
+    },
+    {
+      "old": "TD1",
+      "new": [
+        "XC-1"
+      ],
+      "oldStatus": "Not in prototype",
+      "note": "Re-cut as a cross-cutting need — the sheet records \"Remove as need - include as ‘Cross-cutting’ user needs / Principles / Hygiene / NFRs\"."
+    },
+    {
+      "old": "TD2",
+      "new": [
+        "XC-2"
+      ],
+      "oldStatus": "Partly",
+      "note": "Re-cut as a cross-cutting need — the sheet records \"Remove as need - include as ‘Cross-cutting’ user needs / Principles / Hygiene / NFRs\"."
+    },
+    {
+      "old": "TD3",
+      "new": [
+        "XC-3"
+      ],
+      "oldStatus": "Partly",
+      "note": "Re-cut as a cross-cutting need — the sheet records \"Remove as need - include as ‘Cross-cutting’ user needs / Principles / Hygiene / NFRs\"."
+    }
+  ]
+}
