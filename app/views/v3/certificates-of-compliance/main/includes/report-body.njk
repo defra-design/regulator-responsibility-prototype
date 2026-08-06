@@ -29,8 +29,16 @@
 
   {# The period's headline figure, stated before the chart rather than only
      inside it. Same shape as the count above each submissions tab. #}
-  <p class="govuk-body-l govuk-!-margin-bottom-6">
-    <strong>{{ report.totals.received | numComma }}</strong> [received label]
+  <p class="govuk-body-l govuk-!-margin-bottom-1">
+    <strong>{{ report.totals.received | numComma }}</strong> Certificates received for this relevant year.
+  </p>
+
+  {# What the figure above is read against. The ring's whole is what arrived,
+     so the obligated population has to be stated somewhere or there is nothing
+     to judge 343 by. Organisations, not submissions: a producer that
+     resubmitted still owed exactly one certificate. #}
+  <p class="govuk-body govuk-!-margin-bottom-6">
+    Total producers obligated to send a certificate: <strong>{{ report.totals.totalProducers | numComma }}</strong>
   </p>
 
   {% if summaryVariant == 'charts' %}

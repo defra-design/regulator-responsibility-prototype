@@ -1,15 +1,18 @@
 {#
   Report summary — one ring for the period (design option 2).
 
-  The whole is the submissions RECEIVED, and the two segments are what the
-  regulator did with them: accepted and cancelled. Those two ARE the whole,
-  exactly — 333 plus 10 is the 343 received — so the ring cannot misstate the
-  proportion, and the three figures it carries are the three the requirement
-  asks for.
+  The whole is the submissions RECEIVED, and the segments are what the regulator
+  did with them. Accepted is drawn as two segments in different shades of the
+  same blue: both were accepted, so they read as one block, while the split
+  between producers who met their recycling obligations and those who did not is
+  visible in the ring rather than only in the legend.
 
-  Not submitted is deliberately outside the ring. It never arrived, so it
-  cannot be part of a whole that means "what we received". It sits below the
-  legend, separated, as a share of what the period expected.
+  The three segments ARE the whole, exactly — 138 plus 195 plus 10 is the 343
+  received — so the ring cannot misstate the proportion.
+
+  Not submitted is not here. It never arrived, so it cannot be part of a whole
+  that means "what we received"; the obligated total stated above the chart is
+  what it is read against.
 
   Accessibility: the SVG is decorative. Every figure in it is repeated in the
   legend beside it as a real link to that figure's list, and again in the
@@ -56,44 +59,39 @@
 
   <div class="govuk-grid-column-one-half">
     <ul class="v3-report-donut-legend">
-      {% for segment in report.segments %}
-        <li class="v3-report-donut-legend__item" data-segment-item="{{ segment.key }}">
-          <a class="v3-report-donut-legend__link govuk-link govuk-link--no-visited-state" href="{{ segment.url }}">
-            <span class="v3-report-donut-legend__swatch v3-report-donut-legend__swatch--{{ segment.key }}" aria-hidden="true"></span>
-            <span class="v3-report-donut-legend__label">{{ segment.label }}</span>
-            <span class="v3-report-donut-legend__count">{{ segment.count | numComma }}</span>
-            <span class="v3-report-donut-legend__percent">{{ segment.percent }}%</span>
-          </a>
-        </li>
-
-        {# The obligations split breaks down the accepted row above it, so it is
-           indented and quieter rather than a segment competing with it. #}
-        {% if segment.key == 'accepted' %}
-          {% for part in report.acceptedBreakdown %}
-            <li class="v3-report-donut-legend__item v3-report-donut-legend__item--sub">
-              <a class="v3-report-donut-legend__link v3-report-donut-legend__link--sub govuk-link govuk-link--no-visited-state" href="{{ part.url }}">
-                <span class="v3-report-donut-legend__swatch v3-report-donut-legend__swatch--{{ part.key }}" aria-hidden="true"></span>
-                <span class="v3-report-donut-legend__label">{{ part.label }}</span>
-                <span class="v3-report-donut-legend__count">{{ part.count | numComma }}</span>
-                <span class="v3-report-donut-legend__percent">{{ part.percent }}%</span>
-              </a>
-            </li>
-          {% endfor %}
-        {% endif %}
-      {% endfor %}
-
-      {# Outside the ring: never received, so not part of the whole above. It
-         carries no data-segment-item deliberately — hovering it must not dim
-         the ring and drop its figure into the centre, which would imply the
-         ring contains it. #}
-      <li class="v3-report-donut-legend__item v3-report-donut-legend__item--outside">
-        <a class="v3-report-donut-legend__link govuk-link govuk-link--no-visited-state" href="{{ report.outstanding.url }}">
-          <span class="v3-report-donut-legend__swatch v3-report-donut-legend__swatch--not-submitted" aria-hidden="true"></span>
-          <span class="v3-report-donut-legend__label">{{ report.outstanding.label }}</span>
-          <span class="v3-report-donut-legend__count">{{ report.outstanding.count | numComma }}</span>
-          <span class="v3-report-donut-legend__percent">{{ report.outstanding.percent }}%</span>
+      {# Groups the two shaded segments below it. No swatch of its own: the ring
+         draws its two parts, not the group. #}
+      <li class="v3-report-donut-legend__item">
+        <a class="v3-report-donut-legend__link govuk-link govuk-link--no-visited-state" href="{{ report.acceptedGroup.url }}">
+          <span class="v3-report-donut-legend__label">{{ report.acceptedGroup.label }}</span>
+          <span class="v3-report-donut-legend__count">{{ report.acceptedGroup.count | numComma }}</span>
+          <span class="v3-report-donut-legend__percent">{{ report.acceptedGroup.percent }}%</span>
         </a>
       </li>
+
+      {% for segment in report.segments %}
+        {% if segment.key == 'cancelled' %}
+          <li class="v3-report-donut-legend__item" data-segment-item="{{ segment.key }}">
+            <a class="v3-report-donut-legend__link govuk-link govuk-link--no-visited-state" href="{{ segment.url }}">
+              <span class="v3-report-donut-legend__swatch v3-report-donut-legend__swatch--{{ segment.key }}" aria-hidden="true"></span>
+              <span class="v3-report-donut-legend__label">{{ segment.label }}</span>
+              <span class="v3-report-donut-legend__count">{{ segment.count | numComma }}</span>
+              <span class="v3-report-donut-legend__percent">{{ segment.percent }}%</span>
+            </a>
+          </li>
+        {% else %}
+          {# Indented under Accepted: these break the row above down rather than
+             standing beside it. #}
+          <li class="v3-report-donut-legend__item v3-report-donut-legend__item--sub" data-segment-item="{{ segment.key }}">
+            <a class="v3-report-donut-legend__link v3-report-donut-legend__link--sub govuk-link govuk-link--no-visited-state" href="{{ segment.url }}">
+              <span class="v3-report-donut-legend__swatch v3-report-donut-legend__swatch--{{ segment.key }}" aria-hidden="true"></span>
+              <span class="v3-report-donut-legend__label">{{ segment.label }}</span>
+              <span class="v3-report-donut-legend__count">{{ segment.count | numComma }}</span>
+              <span class="v3-report-donut-legend__percent">{{ segment.percent }}%</span>
+            </a>
+          </li>
+        {% endif %}
+      {% endfor %}
     </ul>
   </div>
 </div>
@@ -114,6 +112,11 @@
       <td class="govuk-table__cell">{{ report.totals.received }}</td>
       <td class="govuk-table__cell">100%</td>
     </tr>
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">{{ report.acceptedGroup.label }}</td>
+      <td class="govuk-table__cell">{{ report.acceptedGroup.count }}</td>
+      <td class="govuk-table__cell">{{ report.acceptedGroup.percent }}%</td>
+    </tr>
     {% for segment in report.segments %}
       <tr class="govuk-table__row">
         <td class="govuk-table__cell">{{ segment.label }}</td>
@@ -121,17 +124,5 @@
         <td class="govuk-table__cell">{{ segment.percent }}%</td>
       </tr>
     {% endfor %}
-    {% for part in report.acceptedBreakdown %}
-      <tr class="govuk-table__row">
-        <td class="govuk-table__cell">Accepted — {{ part.label | lower }}</td>
-        <td class="govuk-table__cell">{{ part.count }}</td>
-        <td class="govuk-table__cell">{{ part.percent }}% of accepted</td>
-      </tr>
-    {% endfor %}
-    <tr class="govuk-table__row">
-      <td class="govuk-table__cell">{{ report.outstanding.label }}</td>
-      <td class="govuk-table__cell">{{ report.outstanding.count }}</td>
-      <td class="govuk-table__cell">{{ report.outstanding.percent }}% of {{ report.totals.totalSubmissions }} expected</td>
-    </tr>
   </tbody>
 </table>

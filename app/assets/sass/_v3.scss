@@ -1374,12 +1374,18 @@
     stroke-width: 30;
   }
 
-  // Accepted is deliberately neutral rather than green. It contains both the
-  // producers who met their obligations and the 59% who did not, so a green
-  // ring would signal a compliance verdict the ring is not showing. Green and
-  // orange keep that meaning, on the breakdown beneath.
-  .v3-report-donut__segment--accepted  { stroke: $v3-chart-blue; }
-  .v3-report-donut__segment--cancelled { stroke: $v3-chart-dark-grey; }
+  // Accepted is drawn as two shades of the same blue rather than green and
+  // orange: both were accepted, so they should read as one block of the ring,
+  // with the obligations split visible inside it. Green and orange would have
+  // signalled a pass/fail verdict on a segment that is really one outcome.
+  //
+  // The two shades are close in luminance and would not meet the 3:1 contrast
+  // wanted between adjacent graphical elements — which is exactly what the
+  // white seam below is for, and why every segment is also named and numbered
+  // in the legend.
+  .v3-report-donut__segment--accepted-met     { stroke: govuk-colour("blue"); }
+  .v3-report-donut__segment--accepted-not-met { stroke: govuk-colour("light-blue"); }
+  .v3-report-donut__segment--cancelled        { stroke: $v3-chart-dark-grey; }
 
   // The chart colours were picked to contrast with white, not with each other
   // — green on dark grey is about 1.1:1 — so two arcs can meet with no visible
@@ -1419,13 +1425,6 @@
     &:first-child {
       border-top: 1px solid $govuk-border-colour;
     }
-  }
-
-  // Not submitted sits outside the ring — it never arrived, so it is not part
-  // of what was received. The gap says so before the label has to.
-  .v3-report-donut-legend__item--outside {
-    margin-top: govuk-spacing(4);
-    border-top: 1px solid $govuk-border-colour;
   }
 
   .v3-report-donut-legend__link {
@@ -1482,17 +1481,9 @@
     transform: translateY(2px);
   }
 
-  .v3-report-donut-legend__swatch--accepted        { background-color: $v3-chart-blue; }
-  .v3-report-donut-legend__swatch--cancelled       { background-color: $v3-chart-dark-grey; }
-  .v3-report-donut-legend__swatch--accepted-met    { background-color: $v3-chart-green; }
-  .v3-report-donut-legend__swatch--accepted-not-met { background-color: $v3-chart-orange; }
-
-  // Outlined rather than filled: this figure sits outside the ring, so its
-  // shape says so and not only its colour.
-  .v3-report-donut-legend__swatch--not-submitted {
-    background-color: transparent;
-    border: 2px solid $govuk-secondary-text-colour;
-  }
+  .v3-report-donut-legend__swatch--accepted-met     { background-color: govuk-colour("blue"); }
+  .v3-report-donut-legend__swatch--accepted-not-met { background-color: govuk-colour("light-blue"); }
+  .v3-report-donut-legend__swatch--cancelled        { background-color: $v3-chart-dark-grey; }
 
   .v3-report-donut-legend__label {
     @include govuk-font($size: 19);

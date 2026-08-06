@@ -260,16 +260,19 @@ const DONUT = {
 /**
  * Build the segments of the summary ring.
  *
- * The whole is the submissions RECEIVED, and the two segments are what the
- * regulator did with them: accepted and cancelled. Those two are the whole,
- * exactly — every submission received ended one way or the other, so the ring
- * cannot mislead about the proportion.
+ * The whole is the submissions RECEIVED, and the segments are what the
+ * regulator did with them. Accepted is drawn as two segments in different
+ * shades of the same blue: both were accepted, so they read as one block, but
+ * the split between producers who met their recycling obligations and those
+ * who did not is visible in the ring rather than only in the legend.
+ *
+ * The three together are the whole, exactly — every submission received ended
+ * one way or another — so the ring cannot mislead about the proportion.
  *
  * Not submitted is deliberately NOT a segment. It was never received, so it
- * cannot sit inside a ring whose whole is what arrived. It is returned
- * separately, to be shown beside the ring rather than in it.
+ * cannot sit inside a ring whose whole is what arrived.
  *
- * @param {Object} counts - { accepted, cancelled }
+ * @param {Object} counts - { acceptedMet, acceptedNotMet, cancelled }
  * @param {Object} opts - { tabUrlFor(tab) }
  * @returns {Array} segments with geometry, percentage and a link to their list
  */
@@ -278,7 +281,8 @@ function buildDonutSegments (counts, opts) {
   const tabUrlFor = options.tabUrlFor || function () { return null }
 
   const parts = [
-    { key: 'accepted', label: 'Accepted', count: counts.accepted, tab: 'accepted' },
+    { key: 'accepted-met', label: 'Obligations met', count: counts.acceptedMet, tab: 'accepted' },
+    { key: 'accepted-not-met', label: 'Obligations not met', count: counts.acceptedNotMet, tab: 'accepted' },
     { key: 'cancelled', label: 'Cancelled', count: counts.cancelled, tab: 'cancelled' }
   ]
 
@@ -401,7 +405,8 @@ function buildReportViewModel (certs, opts) {
   const acceptedNotMet = acceptedRows.length - acceptedMet
 
   const segments = buildDonutSegments({
-    accepted: acceptedRows.length,
+    acceptedMet: acceptedMet,
+    acceptedNotMet: acceptedNotMet,
     cancelled: cancelledRows.length
   }, { tabUrlFor: options.tabUrlFor })
 
@@ -411,39 +416,26 @@ function buildReportViewModel (certs, opts) {
     const match = segments.filter(function (segment) { return segment.key === key })[0]
     return match ? match.percent : 0
   }
-  const acceptedPercent = percentFor('accepted')
+  const acceptedPercent = percentFor('accepted-met') + percentFor('accepted-not-met')
   const cancelledPercent = percentFor('cancelled')
 
   // What the period expected, split into what arrived and what did not. These
   // two are the whole, so they are rounded together and total 100.
   const expectedSplit = roundToHundred([received, notSubmitted], totalSubmissions)
 
-  // Shown beside the ring rather than in it: these submissions never arrived,
-  // so they are a share of what the period expected, not of what it received.
-  const outstanding = {
-    key: 'not-submitted',
-    label: 'Not submitted',
-    count: notSubmitted,
-    percent: expectedSplit[1],
-    url: options.tabUrlFor ? options.tabUrlFor('not-submitted') : null
+  // Groups the two accepted segments in the legend. Not a segment itself — the
+  // ring already draws its two parts.
+  const acceptedGroup = {
+    label: 'Accepted',
+    count: acceptedRows.length,
+    percent: acceptedPercent,
+    url: options.tabUrlFor ? options.tabUrlFor('accepted') : null
   }
-
-  // The split within accepted, for the legend beneath it.
-  const acceptedBreakdown = [
-    { key: 'accepted-met', label: 'Obligations met', count: acceptedMet },
-    { key: 'accepted-not-met', label: 'Obligations not met', count: acceptedNotMet }
-  ].map(function (part) {
-    return Object.assign(part, {
-      percent: roundToHundred([acceptedMet, acceptedNotMet], acceptedRows.length)[part.key === 'accepted-met' ? 0 : 1],
-      url: options.tabUrlFor ? options.tabUrlFor('accepted') : null
-    })
-  })
 
   return {
     periodLabel: complianceYear ? String(complianceYear) : null,
     segments: segments,
-    outstanding: outstanding,
-    acceptedBreakdown: acceptedBreakdown,
+    acceptedGroup: acceptedGroup,
     donut: DONUT,
     totals: {
       received: received,
@@ -463,12 +455,13 @@ function buildReportViewModel (certs, opts) {
       receivedOf: totalSubmissions,
       notSubmittedPercent: expectedSplit[1],
       notSubmittedOf: totalSubmissions,
+      totalProducers: inPeriod.length,
       acceptedPercent: acceptedPercent,
       acceptedOf: received,
       cancelledPercent: cancelledPercent,
       cancelledOf: received,
-      acceptedMetPercent: acceptedBreakdown[0].percent,
-      acceptedNotMetPercent: acceptedBreakdown[1].percent
+      acceptedMetPercent: percentFor('accepted-met'),
+      acceptedNotMetPercent: percentFor('accepted-not-met')
     },
     acceptedRows: acceptedRows,
     cancelledRows: cancelledRows,
