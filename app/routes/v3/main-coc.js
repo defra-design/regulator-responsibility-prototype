@@ -2012,10 +2012,10 @@ function registerMainCocRoutes (router) {
     })
   }
 
-  var REPORT_TABS = ['accepted', 'cancelled', 'not-submitted']
+  var REPORT_TABS = ['obligations-met', 'obligations-not-met', 'cancelled', 'not-submitted']
 
   function activeReportTab (req) {
-    return REPORT_TABS.indexOf(req.query.tab) > -1 ? req.query.tab : 'accepted'
+    return REPORT_TABS.indexOf(req.query.tab) > -1 ? req.query.tab : 'obligations-met'
   }
 
   function renderReport (template) {
@@ -2042,9 +2042,10 @@ function registerMainCocRoutes (router) {
   // the last defect here was a tab downloading the wrong list.
   function buildReportExport (req, res) {
     var report = buildReport(req)
-    var section = REPORT_TABS.indexOf(req.query.section) > -1 ? req.query.section : 'accepted'
+    var section = REPORT_TABS.indexOf(req.query.section) > -1 ? req.query.section : 'obligations-met'
     var rowsBySection = {
-      accepted: report.acceptedRows,
+      'obligations-met': report.obligationsMetRows,
+      'obligations-not-met': report.obligationsNotMetRows,
       cancelled: report.cancelledRows,
       'not-submitted': report.notSubmittedRows
     }

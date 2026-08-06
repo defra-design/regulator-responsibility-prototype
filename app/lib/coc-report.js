@@ -523,8 +523,8 @@ function buildReportViewModel (certs, opts) {
   const acceptedNotMet = acceptedRows.length - acceptedMet
 
   const segments = buildDonutSegments([
-    { key: 'accepted-met', label: 'Obligations met', count: acceptedMet, tab: 'accepted' },
-    { key: 'accepted-not-met', label: 'Obligations not met', count: acceptedNotMet, tab: 'accepted' },
+    { key: 'accepted-met', label: 'Obligations met', count: acceptedMet, tab: 'obligations-met' },
+    { key: 'accepted-not-met', label: 'Obligations not met', count: acceptedNotMet, tab: 'obligations-not-met' },
     { key: 'not-submitted', label: 'Not submitted', count: notSubmitted, tab: 'not-submitted' }
   ], { tabUrlFor: options.tabUrlFor })
 
@@ -576,10 +576,22 @@ function buildReportViewModel (certs, opts) {
   // percentages total 100 and are read against that whole — NOT against the
   // 350 the ring above is read against.
   const cancellationSegments = buildDonutSegments([
-    { key: 'accepted-met', label: 'Re-submitted, obligations met', count: cancelledResubmittedMet, tab: 'accepted' },
-    { key: 'accepted-not-met', label: 'Re-submitted, obligations not met', count: cancelledResubmitted - cancelledResubmittedMet, tab: 'accepted' },
-    { key: 'not-submitted', label: 'Not re-submitted', count: cancellations.outstanding, tab: 'not-submitted' }
+    { key: 'accepted-met', label: 'Re-submitted, obligations met', count: cancelledResubmittedMet, tab: 'cancelled' },
+    { key: 'accepted-not-met', label: 'Re-submitted, obligations not met', count: cancelledResubmitted - cancelledResubmittedMet, tab: 'cancelled' },
+    { key: 'not-submitted', label: 'Not re-submitted', count: cancellations.outstanding, tab: 'cancelled' }
   ], { tabUrlFor: options.tabUrlFor })
+
+  // Each cancelled row says whether that organisation went on to submit again.
+  // Per organisation, not per cancellation: a producer that cancelled twice and
+  // then resubmitted put both of them right with the one certificate.
+  cancelledRows.forEach(function (row) {
+    row.resubmitted = Boolean(acceptedByOrgId[row.orgId])
+  })
+
+  // The accepted list, split the way the summary above it splits: a tab per
+  // outcome rather than one Accepted tab the reader has to filter by eye.
+  const obligationsMetRows = acceptedRows.filter(function (row) { return row.obligationStatus === 'met' })
+  const obligationsNotMetRows = acceptedRows.filter(function (row) { return row.obligationStatus !== 'met' })
 
   // Groups the two accepted segments in the legend. Not a segment itself — the
   // ring already draws its two parts.
@@ -622,9 +634,13 @@ function buildReportViewModel (certs, opts) {
       acceptedNotMetPercent: percentFor('accepted-not-met')
     },
     acceptedRows: acceptedRows,
+    obligationsMetRows: obligationsMetRows,
+    obligationsNotMetRows: obligationsNotMetRows,
     cancelledRows: cancelledRows,
     notSubmittedRows: notSubmittedRows,
     acceptedTotal: acceptedRows.length,
+    obligationsMetTotal: obligationsMetRows.length,
+    obligationsNotMetTotal: obligationsNotMetRows.length,
     cancelledTotal: cancelledRows.length,
     notSubmittedTotal: notSubmitted
   }
@@ -645,20 +661,26 @@ function csvEscape (val) {
 // One set per tab, matching that tab's on-screen columns. Cancelled carries the
 // reason; accepted has none to carry; an outstanding submission has no decision
 // behind it at all, so it carries only the organisation.
+const ACCEPTED_COLUMNS = [
+  { label: 'Organisation name', value: function (r) { return r.orgName } },
+  { label: 'Organisation ID', value: function (r) { return r.orgId } },
+  { label: 'Accepted by', value: function (r) { return r.by || 'No data' } },
+  { label: 'Accepted date', value: function (r) { return r.date || 'No data' } }
+]
+
 const REPORT_COLUMNS = {
-  accepted: [
-    { label: 'Organisation name', value: function (r) { return r.orgName } },
-    { label: 'Organisation ID', value: function (r) { return r.orgId } },
-    { label: 'Accepted by', value: function (r) { return r.by || 'No data' } },
-    { label: 'Accepted date', value: function (r) { return r.date || 'No data' } },
-    { label: 'Recycling obligations', value: function (r) { return r.obligationStatus === 'met' ? 'Met' : 'Not met' } }
-  ],
+  // The two accepted lists carry no Recycling obligations column. Which tab you
+  // are in IS the obligation outcome now, so a column repeating it would say
+  // the same thing on every row of the file.
+  'obligations-met': ACCEPTED_COLUMNS,
+  'obligations-not-met': ACCEPTED_COLUMNS,
   cancelled: [
     { label: 'Organisation name', value: function (r) { return r.orgName } },
     { label: 'Organisation ID', value: function (r) { return r.orgId } },
     { label: 'Cancelled by', value: function (r) { return r.by || 'No data' } },
     { label: 'Cancelled date', value: function (r) { return r.date || 'No data' } },
-    { label: 'Cancelled reason', value: function (r) { return r.reason || 'No data' } }
+    { label: 'Cancelled reason', value: function (r) { return r.reason || 'No data' } },
+    { label: 'Re-submitted', value: function (r) { return r.resubmitted ? 'Yes' : 'No' } }
   ],
   'not-submitted': [
     { label: 'Organisation name', value: function (r) { return r.orgName } },
@@ -667,7 +689,8 @@ const REPORT_COLUMNS = {
 }
 
 const SECTION_LABELS = {
-  accepted: 'Accepted',
+  'obligations-met': 'Obligations met',
+  'obligations-not-met': 'Obligations not met',
   cancelled: 'Cancelled',
   'not-submitted': 'Not submitted'
 }
@@ -682,7 +705,7 @@ const SECTION_LABELS = {
  */
 function buildReportCsv (rows, section, opts) {
   const options = opts || {}
-  const key = REPORT_COLUMNS[section] ? section : 'accepted'
+  const key = REPORT_COLUMNS[section] ? section : 'obligations-met'
   const columns = REPORT_COLUMNS[key]
   const complianceYear = options.complianceYear || ''
   const downloadedOn = options.downloadedOn || new Date()
