@@ -34,10 +34,12 @@
 
 {# Heading and totals together at the top, and the breakdown under them. The
    totals are the figures the set is read by — every row below is a share of
-   one of them — so they lead. #}
-<h3 class="govuk-heading-l govuk-!-margin-bottom-2">{{ tableHeading }}</h3>
+   one of them — so they come first. At body size, on one line: the table under
+   them is where the figures are compared, and a pair of outsized numbers up
+   here competed with it rather than framing it. #}
+<h3 class="govuk-heading-m govuk-!-margin-bottom-2">{{ tableHeading }}</h3>
 
-<ul class="v3-inline-stats v3-inline-stats--lead govuk-!-margin-bottom-6">
+<ul class="v3-inline-stats v3-inline-stats--divided govuk-!-margin-bottom-6">
   {% if tableLabel %}
     <li class="v3-inline-stats__item">
       <span class="v3-inline-stats__number">{{ tableNumber | numComma }}</span>

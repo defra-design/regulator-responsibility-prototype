@@ -230,16 +230,28 @@
     @include govuk-font($size: 19);
   }
 
-  // Leading the set rather than supplementing it — the report's card design
-  // states its totals at the top, above the breakdown that is a share of them.
-  // Bigger than the figures on the cards below for that reason.
-  .v3-inline-stats--lead {
+  // One line of figures at body size, separated by a middot — the report's
+  // totals, above the table that breaks them down. Everything is the standard
+  // size here: the table is where the figures are compared, so a pair of
+  // outsized numbers above it competed with the comparison rather than framing
+  // it. Weight alone marks the figures out from their labels.
+  .v3-inline-stats--divided {
+    gap: govuk-spacing(1) govuk-spacing(3);
+
     .v3-inline-stats__number {
-      @include govuk-font($size: 48, $weight: bold);
+      @include govuk-font($size: 19, $weight: bold);
     }
 
     .v3-inline-stats__item {
-      gap: govuk-spacing(2);
+      gap: govuk-spacing(1);
+    }
+
+    // Presentational, so it is drawn rather than written into the markup and
+    // never lands in the accessibility tree as a word of its own.
+    .v3-inline-stats__item + .v3-inline-stats__item::before {
+      content: "·";
+      color: $govuk-secondary-text-colour;
+      margin-right: govuk-spacing(2);
     }
   }
 
