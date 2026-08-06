@@ -1,9 +1,22 @@
 {#
-  CSoC period report — the three lists, as tabs.
+  CSoC period report — the lists, as tabs.
 
   Shared by every summary variant: the tables are the report, the summary above
-  them is the design choice. Rows are review EVENTS, so an organisation
-  cancelled and later accepted appears in both the Accepted and Cancelled tabs.
+  them is the design choice.
+
+  One tab per figure in the summary. Accepted used to be a single tab holding
+  both obligation outcomes, so a reader who came from the chart wanting the 78
+  producers that missed their obligations landed in a list of 373 and had to
+  filter it by eye. The tabs now match the rows above them, and the Recycling
+  obligations column goes with the split — which tab you are in IS the outcome,
+  so a column repeating it said the same thing on every row.
+
+  Cancelled stays one list of every cancellation, because a cancellation is not
+  an obligation outcome. What it gains is a column saying whether the producer
+  went on to submit again, which is the breakdown the summary draws.
+
+  Rows are review EVENTS, so an organisation cancelled and later accepted appears
+  in both its obligation tab and the Cancelled tab.
 
   SNAPSHOT-SAFE: every panel is rendered into the DOM. Inactive panels carry
   govuk-tabs__panel--hidden so the GOV.UK Tabs JS can toggle them, and a static
@@ -12,7 +25,7 @@
   Requires in the parent scope:
     report      — view model from app/lib/coc-report.js
     exportBase  — journey root + "/export-report"
-    activeTab   — 'accepted' | 'cancelled' | 'not-submitted'
+    activeTab   — 'obligations-met' | 'obligations-not-met' | 'cancelled' | 'not-submitted'
 #}
 
 <div class="govuk-tabs" data-module="govuk-tabs">
@@ -20,14 +33,14 @@
   <h2 class="govuk-tabs__title">Contents</h2>
 
   <ul class="govuk-tabs__list">
-    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'accepted' }}">
-      <a class="govuk-tabs__tab" href="#accepted" id="tab-accepted">
-        Accepted ({{ report.acceptedTotal | numComma }})
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'obligations-met' }}">
+      <a class="govuk-tabs__tab" href="#obligations-met" id="tab-obligations-met">
+        Obligations met ({{ report.obligationsMetTotal | numComma }})
       </a>
     </li>
-    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'cancelled' }}">
-      <a class="govuk-tabs__tab" href="#cancelled" id="tab-cancelled">
-        Cancelled ({{ report.cancelledTotal | numComma }})
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'obligations-not-met' }}">
+      <a class="govuk-tabs__tab" href="#obligations-not-met" id="tab-obligations-not-met">
+        Obligations not met ({{ report.obligationsNotMetTotal | numComma }})
       </a>
     </li>
     <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'not-submitted' }}">
@@ -35,108 +48,67 @@
         Not submitted ({{ report.notSubmittedTotal | numComma }})
       </a>
     </li>
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'cancelled' }}">
+      <a class="govuk-tabs__tab" href="#cancelled" id="tab-cancelled">
+        Cancelled ({{ report.cancelledTotal | numComma }})
+      </a>
+    </li>
   </ul>
 
-  {# ---------- Accepted ---------- #}
-  <div class="govuk-tabs__panel{% if activeTab != 'accepted' %} govuk-tabs__panel--hidden{% endif %}" id="accepted">
-    {# Outside the has-rows guard so an empty list still offers the file —
-       that download is the title and header rows on their own. #}
-    <p class="govuk-body govuk-!-margin-bottom-4">
-      <a class="govuk-link" data-module="app-table-download" href="{{ exportBase }}?section=accepted">Download list (CSV)</a>
-    </p>
+  {# ---------- Obligations met / Obligations not met ----------
 
-    {% if report.acceptedRows.length > 0 %}
-      <div class="v3-table-scroll">
-        <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
-          <caption class="govuk-table__caption govuk-visually-hidden">[Accepted table caption]</caption>
-          <thead class="govuk-table__head">
-            <tr class="govuk-table__row">
-              <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="none">Organisation name</th>
-              <th class="govuk-table__header" scope="col" aria-sort="none">Organisation ID</th>
-              <th class="govuk-table__header" scope="col" aria-sort="none">Accepted by</th>
-              <th class="govuk-table__header" scope="col" aria-sort="descending" data-type="date">Accepted date</th>
-              {# The chart splits accepted by obligation, so the list has to
-                 say which is which or the segment leads nowhere useful. #}
-              <th class="govuk-table__header" scope="col" aria-sort="none">Recycling obligations</th>
-            </tr>
-          </thead>
-          <tbody class="govuk-table__body">
-            {% for row in report.acceptedRows %}
-              <tr class="govuk-table__row" data-org-id="{{ row.orgId }}">
-                {# A cell holding a link sorts by its href unless told otherwise. #}
-                <td class="govuk-table__cell" data-sort-value="{{ row.orgName }}">
-                  <a href="{{ row.viewUrl }}" class="govuk-link govuk-link--no-visited-state">{{ row.orgName }}</a>
-                </td>
-                <td class="govuk-table__cell">{{ row.orgId }}</td>
-                {# Sort on the value, not the cell text — an empty state would
-                   otherwise sort as the literal words "No data". #}
-                <td class="govuk-table__cell" data-sort-value="{{ row.by }}">
-                  {% if row.by %}{{ row.by }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
-                </td>
-                <td class="govuk-table__cell" data-sort-value="{{ row.dateIso }}">
-                  {% if row.date %}{{ row.date }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
-                </td>
-                <td class="govuk-table__cell" data-sort-value="{{ '1' if row.obligationStatus == 'met' else '0' }}">
-                  {% if row.obligationStatus == 'met' %}
-                    {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
-                  {% else %}
-                    {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
-                  {% endif %}
-                </td>
+     One markup block, rendered twice. The two lists differ only in which rows
+     they hold and what they are called, so writing them out separately would
+     be two chances for them to drift apart. #}
+  {% for panel in [
+    { id: 'obligations-met', rows: report.obligationsMetRows, caption: '[Obligations met table caption]', empty: '[No obligations met message]' },
+    { id: 'obligations-not-met', rows: report.obligationsNotMetRows, caption: '[Obligations not met table caption]', empty: '[No obligations not met message]' }
+  ] %}
+    <div class="govuk-tabs__panel{% if activeTab != panel.id %} govuk-tabs__panel--hidden{% endif %}" id="{{ panel.id }}">
+      {# Outside the has-rows guard so an empty list still offers the file —
+         that download is the title and header rows on their own. #}
+      <p class="govuk-body govuk-!-margin-bottom-4">
+        <a class="govuk-link" data-module="app-table-download" href="{{ exportBase }}?section={{ panel.id }}">Download list (CSV)</a>
+      </p>
+
+      {% if panel.rows.length > 0 %}
+        <div class="v3-table-scroll">
+          <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
+            <caption class="govuk-table__caption govuk-visually-hidden">{{ panel.caption }}</caption>
+            <thead class="govuk-table__head">
+              <tr class="govuk-table__row">
+                <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="none">Organisation name</th>
+                <th class="govuk-table__header" scope="col" aria-sort="none">Organisation ID</th>
+                <th class="govuk-table__header" scope="col" aria-sort="none">Accepted by</th>
+                <th class="govuk-table__header" scope="col" aria-sort="descending" data-type="date">Accepted date</th>
               </tr>
-            {% endfor %}
-          </tbody>
-        </table>
-      </div>
-    {% else %}
-      <p class="govuk-body">[No accepted submissions message]</p>
-    {% endif %}
-  </div>
-
-  {# ---------- Cancelled ---------- #}
-  <div class="govuk-tabs__panel{% if activeTab != 'cancelled' %} govuk-tabs__panel--hidden{% endif %}" id="cancelled">
-    <p class="govuk-body govuk-!-margin-bottom-4">
-      <a class="govuk-link" data-module="app-table-download" href="{{ exportBase }}?section=cancelled">Download list (CSV)</a>
-    </p>
-
-    {% if report.cancelledRows.length > 0 %}
-      <div class="v3-table-scroll">
-        <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
-          <caption class="govuk-table__caption govuk-visually-hidden">[Cancelled table caption]</caption>
-          <thead class="govuk-table__head">
-            <tr class="govuk-table__row">
-              <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="none">Organisation name</th>
-              <th class="govuk-table__header" scope="col" aria-sort="none">Organisation ID</th>
-              <th class="govuk-table__header" scope="col" aria-sort="none">Cancelled by</th>
-              <th class="govuk-table__header" scope="col" aria-sort="descending" data-type="date">Cancelled date</th>
-              <th class="govuk-table__header" scope="col" aria-sort="none">Cancelled reason</th>
-            </tr>
-          </thead>
-          <tbody class="govuk-table__body">
-            {% for row in report.cancelledRows %}
-              <tr class="govuk-table__row" data-org-id="{{ row.orgId }}">
-                <td class="govuk-table__cell" data-sort-value="{{ row.orgName }}">
-                  <a href="{{ row.viewUrl }}" class="govuk-link govuk-link--no-visited-state">{{ row.orgName }}</a>
-                </td>
-                <td class="govuk-table__cell">{{ row.orgId }}</td>
-                <td class="govuk-table__cell" data-sort-value="{{ row.by }}">
-                  {% if row.by %}{{ row.by }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
-                </td>
-                <td class="govuk-table__cell" data-sort-value="{{ row.dateIso }}">
-                  {% if row.date %}{{ row.date }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
-                </td>
-                <td class="govuk-table__cell" data-sort-value="{{ row.reason }}">
-                  {% if row.reason %}{{ row.reason }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
-                </td>
-              </tr>
-            {% endfor %}
-          </tbody>
-        </table>
-      </div>
-    {% else %}
-      <p class="govuk-body">[No cancelled submissions message]</p>
-    {% endif %}
-  </div>
+            </thead>
+            <tbody class="govuk-table__body">
+              {% for row in panel.rows %}
+                <tr class="govuk-table__row" data-org-id="{{ row.orgId }}">
+                  {# A cell holding a link sorts by its href unless told otherwise. #}
+                  <td class="govuk-table__cell" data-sort-value="{{ row.orgName }}">
+                    <a href="{{ row.viewUrl }}" class="govuk-link govuk-link--no-visited-state">{{ row.orgName }}</a>
+                  </td>
+                  <td class="govuk-table__cell">{{ row.orgId }}</td>
+                  {# Sort on the value, not the cell text — an empty state would
+                     otherwise sort as the literal words "No data". #}
+                  <td class="govuk-table__cell" data-sort-value="{{ row.by }}">
+                    {% if row.by %}{{ row.by }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
+                  </td>
+                  <td class="govuk-table__cell" data-sort-value="{{ row.dateIso }}">
+                    {% if row.date %}{{ row.date }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="govuk-body">{{ panel.empty }}</p>
+      {% endif %}
+    </div>
+  {% endfor %}
 
   {# ---------- Not submitted ---------- #}
   <div class="govuk-tabs__panel{% if activeTab != 'not-submitted' %} govuk-tabs__panel--hidden{% endif %}" id="not-submitted">
@@ -168,6 +140,58 @@
       </div>
     {% else %}
       <p class="govuk-body">[No outstanding submissions message]</p>
+    {% endif %}
+  </div>
+
+  {# ---------- Cancelled ---------- #}
+  <div class="govuk-tabs__panel{% if activeTab != 'cancelled' %} govuk-tabs__panel--hidden{% endif %}" id="cancelled">
+    <p class="govuk-body govuk-!-margin-bottom-4">
+      <a class="govuk-link" data-module="app-table-download" href="{{ exportBase }}?section=cancelled">Download list (CSV)</a>
+    </p>
+
+    {% if report.cancelledRows.length > 0 %}
+      <div class="v3-table-scroll">
+        <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
+          <caption class="govuk-table__caption govuk-visually-hidden">[Cancelled table caption]</caption>
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="none">Organisation name</th>
+              <th class="govuk-table__header" scope="col" aria-sort="none">Organisation ID</th>
+              <th class="govuk-table__header" scope="col" aria-sort="none">Cancelled by</th>
+              <th class="govuk-table__header" scope="col" aria-sort="descending" data-type="date">Cancelled date</th>
+              <th class="govuk-table__header" scope="col" aria-sort="none">Cancelled reason</th>
+              {# What the producer did next. Per organisation, not per
+                 cancellation: one that cancelled twice and then resubmitted put
+                 both right with the one certificate, so both rows say Yes. #}
+              <th class="govuk-table__header" scope="col" aria-sort="none">Re-submitted</th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            {% for row in report.cancelledRows %}
+              <tr class="govuk-table__row" data-org-id="{{ row.orgId }}">
+                <td class="govuk-table__cell" data-sort-value="{{ row.orgName }}">
+                  <a href="{{ row.viewUrl }}" class="govuk-link govuk-link--no-visited-state">{{ row.orgName }}</a>
+                </td>
+                <td class="govuk-table__cell">{{ row.orgId }}</td>
+                <td class="govuk-table__cell" data-sort-value="{{ row.by }}">
+                  {% if row.by %}{{ row.by }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
+                </td>
+                <td class="govuk-table__cell" data-sort-value="{{ row.dateIso }}">
+                  {% if row.date %}{{ row.date }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
+                </td>
+                <td class="govuk-table__cell" data-sort-value="{{ row.reason }}">
+                  {% if row.reason %}{{ row.reason }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
+                </td>
+                <td class="govuk-table__cell" data-sort-value="{{ '1' if row.resubmitted else '0' }}">
+                  {{ "Yes" if row.resubmitted else "No" }}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="govuk-body">[No cancelled submissions message]</p>
     {% endif %}
   </div>
 
