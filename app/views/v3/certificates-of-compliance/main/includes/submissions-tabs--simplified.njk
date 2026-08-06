@@ -41,6 +41,8 @@
         href: "/" + version + "/certificates-of-compliance/main/export-list?tab=" + id + ("&search=" + searchTerm if searchTerm)
       }) }}
 
+      {# Horizontal scroll on narrow viewports so the table never overflows the page. #}
+      <div class="v3-table-scroll">
       <table class="govuk-table v3-compact-table" data-module="moj-sortable-table">
         <caption class="govuk-table__caption govuk-visually-hidden">{{ captionText }}</caption>
         <thead class="govuk-table__head">
@@ -105,6 +107,7 @@
           {% endfor %}
         </tbody>
       </table>
+      </div>
 
       {# Pagination — only meaningful for the active tab. Inactive tabs always show page 1. #}
       {% if id == activeTab and tab.totalPages > 1 %}

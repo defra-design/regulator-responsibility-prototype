@@ -44,6 +44,8 @@
     </p>
 
     {% if tab.data and tab.data.length > 0 %}
+      {# Horizontal scroll on narrow viewports so the table never overflows the page. #}
+      <div class="v3-table-scroll">
       <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
         <caption class="govuk-table__caption govuk-visually-hidden">{{ captionText }}</caption>
         <thead class="govuk-table__head">
@@ -139,6 +141,7 @@
           {% endfor %}
         </tbody>
       </table>
+      </div>
 
       {# Visual pagination is layered on by application.js
          (PaginatedSortableTable) — driven by the data-paginate-rows
