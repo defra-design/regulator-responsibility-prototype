@@ -8,9 +8,9 @@
   Accepted is drawn as two segments in different shades of the same blue: both
   were accepted, so they read as one block, while the split between producers
   who met their recycling obligations and those who did not is visible in the
-  ring rather than only in the legend. The legend does not group them under an
-  Accepted row — the centre of the ring states what was submitted, so
-  acceptance is implied and the group row only repeated it.
+  ring rather than only in the legend. The legend does not group them — the
+  centre of the ring states what was submitted, so acceptance is implied and a
+  grouping row or heading only repeated it.
 
   Cancelled is not here. A cancellation is not an outcome, it is something that
   happens on the way to one: a producer cancelled in December either resubmitted
@@ -64,21 +64,13 @@
   </div>
 
   <div class="govuk-grid-column-one-half">
-    {# One row per segment, all three at the same weight, with a heading over
-       the two that were submitted. The heading carries no figure: the centre
-       of the ring already states what was submitted, so a count here would put
-       333 on the page twice. It says what the two rows beneath it have in
-       common — a submission status — where the earlier Accepted row said what
-       they add up to. Not submitted is set apart by a gap: run on from the
-       other two, the heading read as though it covered all three. #}
+    {# One row per segment, all three at the same weight. No grouping over the
+       first two: a Submitted heading and a gap before Not submitted were tried
+       and read as more structure than three rows can carry. The centre of the
+       ring already states what was submitted. #}
     <ul class="v3-report-donut-legend">
       {% for segment in report.segments %}
-        {% if loop.first %}
-          <li class="v3-report-donut-legend__group">
-            <h3 class="v3-report-donut-legend__group-title">Submitted</h3>
-          </li>
-        {% endif %}
-        <li class="v3-report-donut-legend__item{{ ' v3-report-donut-legend__item--detached' if segment.key == 'not-submitted' }}" data-segment-item="{{ segment.key }}">
+        <li class="v3-report-donut-legend__item" data-segment-item="{{ segment.key }}">
           <a class="v3-report-donut-legend__link govuk-link govuk-link--no-visited-state" href="{{ segment.url }}">
             <span class="v3-report-donut-legend__swatch v3-report-donut-legend__swatch--{{ segment.key }}" aria-hidden="true"></span>
             <span class="v3-report-donut-legend__label">{{ segment.label }}</span>
