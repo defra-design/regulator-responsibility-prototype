@@ -260,19 +260,21 @@ const DONUT = {
 /**
  * Build the segments of the summary ring.
  *
- * The whole is the submissions RECEIVED, and the segments are what the
- * regulator did with them. Accepted is drawn as two segments in different
- * shades of the same blue: both were accepted, so they read as one block, but
- * the split between producers who met their recycling obligations and those
- * who did not is visible in the ring rather than only in the legend.
+ * The whole is every producer obligated to send a certificate, and each one
+ * ends the period in exactly one of these states. Accepted is drawn as two
+ * segments in different shades of the same blue: both were accepted, so they
+ * read as one block, while the split between producers who met their recycling
+ * obligations and those who did not is visible in the ring rather than only in
+ * the legend.
  *
- * The three together are the whole, exactly — every submission received ended
- * one way or another — so the ring cannot mislead about the proportion.
+ * Cancelled is deliberately NOT a segment. A cancellation is not an outcome —
+ * it is something that happens on the way to one. A producer cancelled in
+ * December either resubmitted and was accepted, or still owes a certificate,
+ * so they are already counted in one of the segments below. Putting
+ * cancellations in the ring would count those producers twice and make the
+ * whole meaningless. They are reported separately as supplementary figures.
  *
- * Not submitted is deliberately NOT a segment. It was never received, so it
- * cannot sit inside a ring whose whole is what arrived.
- *
- * @param {Object} counts - { acceptedMet, acceptedNotMet, cancelled }
+ * @param {Object} counts - { acceptedMet, acceptedNotMet, notSubmitted }
  * @param {Object} opts - { tabUrlFor(tab) }
  * @returns {Array} segments with geometry, percentage and a link to their list
  */
@@ -283,7 +285,7 @@ function buildDonutSegments (counts, opts) {
   const parts = [
     { key: 'accepted-met', label: 'Obligations met', count: counts.acceptedMet, tab: 'accepted' },
     { key: 'accepted-not-met', label: 'Obligations not met', count: counts.acceptedNotMet, tab: 'accepted' },
-    { key: 'cancelled', label: 'Cancelled', count: counts.cancelled, tab: 'cancelled' }
+    { key: 'not-submitted', label: 'Not submitted', count: counts.notSubmitted, tab: 'not-submitted' }
   ]
 
   const total = parts.reduce(function (sum, part) { return sum + part.count }, 0)
@@ -407,7 +409,7 @@ function buildReportViewModel (certs, opts) {
   const segments = buildDonutSegments({
     acceptedMet: acceptedMet,
     acceptedNotMet: acceptedNotMet,
-    cancelled: cancelledRows.length
+    notSubmitted: notSubmitted
   }, { tabUrlFor: options.tabUrlFor })
 
   // Derived from the segments rather than rounded again, so the headline
@@ -417,11 +419,31 @@ function buildReportViewModel (certs, opts) {
     return match ? match.percent : 0
   }
   const acceptedPercent = percentFor('accepted-met') + percentFor('accepted-not-met')
-  const cancelledPercent = percentFor('cancelled')
 
   // What the period expected, split into what arrived and what did not. These
   // two are the whole, so they are rounded together and total 100.
   const expectedSplit = roundToHundred([received, notSubmitted], totalSubmissions)
+
+  // Cancellations are events, not outcomes, so they are counted on their own
+  // rather than against the ring. A producer cancelled and then accepted is
+  // already inside the accepted segment; the interest here is how many
+  // cancellations happened and how many of them the producer put right.
+  const cancelledOrgIds = {}
+  cancelledRows.forEach(function (row) { cancelledOrgIds[row.orgId] = true })
+  const acceptedOrgIds = {}
+  acceptedRows.forEach(function (row) { acceptedOrgIds[row.orgId] = true })
+
+  const cancelledResubmitted = Object.keys(cancelledOrgIds).filter(function (orgId) {
+    return acceptedOrgIds[orgId]
+  }).length
+
+  const cancellations = {
+    total: cancelledRows.length,
+    organisations: Object.keys(cancelledOrgIds).length,
+    resubmitted: cancelledResubmitted,
+    outstanding: Object.keys(cancelledOrgIds).length - cancelledResubmitted,
+    url: options.tabUrlFor ? options.tabUrlFor('cancelled') : null
+  }
 
   // Groups the two accepted segments in the legend. Not a segment itself — the
   // ring already draws its two parts.
@@ -436,6 +458,7 @@ function buildReportViewModel (certs, opts) {
     periodLabel: complianceYear ? String(complianceYear) : null,
     segments: segments,
     acceptedGroup: acceptedGroup,
+    cancellations: cancellations,
     donut: DONUT,
     totals: {
       received: received,
@@ -457,9 +480,7 @@ function buildReportViewModel (certs, opts) {
       notSubmittedOf: totalSubmissions,
       totalProducers: inPeriod.length,
       acceptedPercent: acceptedPercent,
-      acceptedOf: received,
-      cancelledPercent: cancelledPercent,
-      cancelledOf: received,
+      acceptedOf: inPeriod.length,
       acceptedMetPercent: percentFor('accepted-met'),
       acceptedNotMetPercent: percentFor('accepted-not-met')
     },

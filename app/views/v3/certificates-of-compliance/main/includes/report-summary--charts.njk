@@ -1,18 +1,20 @@
 {#
   Report summary — one ring for the period (design option 2).
 
-  The whole is the submissions RECEIVED, and the segments are what the regulator
-  did with them. Accepted is drawn as two segments in different shades of the
-  same blue: both were accepted, so they read as one block, while the split
-  between producers who met their recycling obligations and those who did not is
-  visible in the ring rather than only in the legend.
+  The whole is every producer obligated to send a certificate, and each one ends
+  the period in exactly one of these states — 138 plus 195 plus 17 is the 350
+  obligated — so the ring cannot misstate the proportion.
 
-  The three segments ARE the whole, exactly — 138 plus 195 plus 10 is the 343
-  received — so the ring cannot misstate the proportion.
+  Accepted is drawn as two segments in different shades of the same blue: both
+  were accepted, so they read as one block, while the split between producers
+  who met their recycling obligations and those who did not is visible in the
+  ring rather than only in the legend.
 
-  Not submitted is not here. It never arrived, so it cannot be part of a whole
-  that means "what we received"; the obligated total stated above the chart is
-  what it is read against.
+  Cancelled is not here. A cancellation is not an outcome, it is something that
+  happens on the way to one: a producer cancelled in December either resubmitted
+  and was accepted, or still owes a certificate, so they are already counted in
+  one of the segments. Putting cancellations in the ring would count those
+  producers twice. They are reported separately, beneath.
 
   Accessibility: the SVG is decorative. Every figure in it is repeated in the
   legend beside it as a real link to that figure's list, and again in the
@@ -52,7 +54,7 @@
       </g>
       {# Swapped for the hovered figure and put back on the way out.
          Decorative, so nothing is announced twice. #}
-      <text class="v3-report-donut__centre-number" x="100" y="96" text-anchor="middle" data-donut-number>{{ report.totals.received | numComma }}</text>
+      <text class="v3-report-donut__centre-number" x="100" y="96" text-anchor="middle" data-donut-number>{{ report.totals.totalProducers | numComma }}</text>
       <text class="v3-report-donut__centre-label" x="100" y="120" text-anchor="middle" data-donut-label>[Label]</text>
     </svg>
   </div>
@@ -70,7 +72,7 @@
       </li>
 
       {% for segment in report.segments %}
-        {% if segment.key == 'cancelled' %}
+        {% if segment.key == 'not-submitted' %}
           <li class="v3-report-donut-legend__item" data-segment-item="{{ segment.key }}">
             <a class="v3-report-donut-legend__link govuk-link govuk-link--no-visited-state" href="{{ segment.url }}">
               <span class="v3-report-donut-legend__swatch v3-report-donut-legend__swatch--{{ segment.key }}" aria-hidden="true"></span>
@@ -108,8 +110,8 @@
   </thead>
   <tbody class="govuk-table__body">
     <tr class="govuk-table__row">
-      <td class="govuk-table__cell">Received</td>
-      <td class="govuk-table__cell">{{ report.totals.received }}</td>
+      <td class="govuk-table__cell">Producers obligated</td>
+      <td class="govuk-table__cell">{{ report.totals.totalProducers }}</td>
       <td class="govuk-table__cell">100%</td>
     </tr>
     <tr class="govuk-table__row">

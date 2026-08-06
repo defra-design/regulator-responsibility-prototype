@@ -880,6 +880,7 @@
 
   // Tinted header colour variables (O3)
   $v3-blue-tint:  #d2e2f1;
+  $v3-light-blue-tint: #e8f1f8;
   $v3-blue-text:  #144e81;
   $v3-green-tint: #cce2d8;
   $v3-green-text: #005a30;
@@ -921,6 +922,11 @@
 
   .v3-progress-card__header--blue {
     background-color: $v3-blue-tint;
+    color: $v3-blue-text;
+  }
+
+  .v3-progress-card__header--light-blue {
+    background-color: $v3-light-blue-tint;
     color: $v3-blue-text;
   }
 
@@ -1385,7 +1391,7 @@
   // in the legend.
   .v3-report-donut__segment--accepted-met     { stroke: govuk-colour("blue"); }
   .v3-report-donut__segment--accepted-not-met { stroke: govuk-colour("light-blue"); }
-  .v3-report-donut__segment--cancelled        { stroke: $v3-chart-dark-grey; }
+  .v3-report-donut__segment--not-submitted    { stroke: $v3-chart-dark-grey; }
 
   // The chart colours were picked to contrast with white, not with each other
   // — green on dark grey is about 1.1:1 — so two arcs can meet with no visible
@@ -1483,7 +1489,7 @@
 
   .v3-report-donut-legend__swatch--accepted-met     { background-color: govuk-colour("blue"); }
   .v3-report-donut-legend__swatch--accepted-not-met { background-color: govuk-colour("light-blue"); }
-  .v3-report-donut-legend__swatch--cancelled        { background-color: $v3-chart-dark-grey; }
+  .v3-report-donut-legend__swatch--not-submitted    { background-color: $v3-chart-dark-grey; }
 
   .v3-report-donut-legend__label {
     @include govuk-font($size: 19);

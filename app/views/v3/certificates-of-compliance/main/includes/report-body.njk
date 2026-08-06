@@ -35,15 +35,15 @@
      owed exactly one certificate. #}
   <div class="govuk-grid-row govuk-!-margin-bottom-7">
     <div class="govuk-grid-column-one-third">
-      <div class="v3-stat-tile v3-stat-tile--blue">
-        <span class="v3-stat-tile__number">{{ report.totals.received | numComma }}</span>
-        <span class="v3-stat-tile__label">Certificates received for this relevant year</span>
-      </div>
-    </div>
-    <div class="govuk-grid-column-one-third">
       <div class="v3-stat-tile v3-stat-tile--grey">
         <span class="v3-stat-tile__number">{{ report.totals.totalProducers | numComma }}</span>
         <span class="v3-stat-tile__label">Total producers obligated to send a certificate</span>
+      </div>
+    </div>
+    <div class="govuk-grid-column-one-third">
+      <div class="v3-stat-tile v3-stat-tile--blue">
+        <span class="v3-stat-tile__number">{{ report.totals.accepted | numComma }}</span>
+        <span class="v3-stat-tile__label">Total submitted</span>
       </div>
     </div>
   </div>
@@ -53,6 +53,37 @@
   {% else %}
     {% include version ~ "/certificates-of-compliance/main/includes/report-summary--stats.njk" %}
   {% endif %}
+
+  {# Supplementary, and deliberately outside the chart above. A cancellation is
+     not an outcome — it is something that happens on the way to one. Every
+     producer cancelled here is already counted in the chart, either as accepted
+     because they resubmitted, or as not submitted because they have not. Adding
+     cancellations to the ring would count those producers twice. #}
+  <div class="v3-progress-panel govuk-!-margin-bottom-6">
+    <h3 class="v3-tile__title">[Cancellations heading]</h3>
+    <div class="v3-tile__body">
+      <p class="govuk-hint">[Cancellations hint]</p>
+
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-one-third">
+          <div class="v3-stat-tile v3-stat-tile--grey">
+            <span class="v3-stat-tile__number">{{ report.cancellations.total | numComma }}</span>
+            <span class="v3-stat-tile__label">Cancelled</span>
+          </div>
+        </div>
+        <div class="govuk-grid-column-one-third">
+          <div class="v3-stat-tile v3-stat-tile--blue">
+            <span class="v3-stat-tile__number">{{ report.cancellations.resubmitted | numComma }}</span>
+            <span class="v3-stat-tile__label">Cancelled then re-submitted</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="govuk-body govuk-!-margin-top-5 govuk-!-margin-bottom-0">
+        <a class="govuk-link govuk-link--no-visited-state" href="{{ report.cancellations.url }}">View cancelled certificates</a>
+      </p>
+    </div>
+  </div>
 </section>
 
 <hr class="govuk-section-break govuk-section-break--l govuk-!-margin-bottom-6">

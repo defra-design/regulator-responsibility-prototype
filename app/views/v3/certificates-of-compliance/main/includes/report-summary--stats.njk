@@ -1,46 +1,37 @@
 {#
   Report summary — large-format numbers (design option 1).
 
-  Received is not a card here — it is a headline figure above, alongside the
-  obligated total, so a card would state it twice.
+  The same three states the ring variant draws, as cards. Every producer
+  obligated to send a certificate ends the period in exactly one of them, so
+  the three counts are the obligated total and the percentages sum to 100.
 
-  Each card states the denominator it is a share of. Accepted and cancelled are
-  shares of what was RECEIVED — together they are all of it. Not submitted is a
-  share of what the period EXPECTED. Two wholes, each stated, so a reader is
-  never left guessing which one a percentage refers to.
+  Cancelled is not here. It is not an outcome — a producer cancelled in
+  December either resubmitted and was accepted, or still owes a certificate, so
+  they are already counted in one of these three. It is reported below as a
+  supplementary figure.
 
   Requires in the parent scope: report
 #}
 
-<div class="govuk-grid-row govuk-!-margin-bottom-6">
-  <div class="govuk-grid-column-one-third">
-    <div class="v3-progress-card">
-      {# A heading rather than a div, so the label and the figure are announced
-         together. The class sets font, weight and margin, so an h3 renders
-         identically. #}
-      <h3 class="v3-progress-card__header v3-progress-card__header--green">Accepted</h3>
-      <div class="v3-big-stat">
-        <div class="v3-big-stat__number">{{ report.totals.accepted | numComma }}</div>
-        <div class="v3-big-stat__percent">{{ report.totals.acceptedPercent }}% of {{ report.totals.acceptedOf | numComma }}</div>
+<div class="govuk-grid-row govuk-!-margin-bottom-4">
+  {% for segment in report.segments %}
+    <div class="govuk-grid-column-one-third">
+      <div class="v3-progress-card">
+        {# A heading rather than a div, so the label and the figure are
+           announced together. The class sets font, weight and margin, so an h3
+           renders identically. #}
+        <h3 class="v3-progress-card__header v3-progress-card__header--{{ 'blue' if segment.key == 'accepted-met' else ('light-blue' if segment.key == 'accepted-not-met' else 'grey') }}">{{ segment.label }}</h3>
+        <div class="v3-big-stat">
+          <div class="v3-big-stat__number">{{ segment.count | numComma }}</div>
+          <div class="v3-big-stat__percent">{{ segment.percent }}% of {{ report.totals.totalProducers | numComma }}</div>
+        </div>
       </div>
     </div>
-  </div>
-  <div class="govuk-grid-column-one-third">
-    <div class="v3-progress-card">
-      <h3 class="v3-progress-card__header v3-progress-card__header--red">Cancelled</h3>
-      <div class="v3-big-stat">
-        <div class="v3-big-stat__number">{{ report.totals.cancelled | numComma }}</div>
-        <div class="v3-big-stat__percent">{{ report.totals.cancelledPercent }}% of {{ report.totals.cancelledOf | numComma }}</div>
-      </div>
-    </div>
-  </div>
-  <div class="govuk-grid-column-one-third">
-    <div class="v3-progress-card">
-      <h3 class="v3-progress-card__header v3-progress-card__header--blue">Not submitted</h3>
-      <div class="v3-big-stat">
-        <div class="v3-big-stat__number">{{ report.totals.notSubmitted | numComma }}</div>
-        <div class="v3-big-stat__percent">{{ report.totals.notSubmittedPercent }}% of {{ report.totals.notSubmittedOf | numComma }}</div>
-      </div>
-    </div>
-  </div>
+  {% endfor %}
 </div>
+
+{# The subtotal the two blue cards add up to. #}
+<p class="govuk-body govuk-!-margin-bottom-6">
+  <a class="govuk-link govuk-link--no-visited-state" href="{{ report.acceptedGroup.url }}">Accepted</a>:
+  <strong>{{ report.acceptedGroup.count | numComma }}</strong> ({{ report.acceptedGroup.percent }}% of {{ report.totals.totalProducers | numComma }})
+</p>
