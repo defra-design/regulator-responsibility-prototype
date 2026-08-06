@@ -1,0 +1,29 @@
+{#
+  Cancellations — one ring for what happened next (design option 2).
+
+  A different question from the ring above, so a different whole. The whole here
+  is the organisations that cancelled, not the 350 obligated, and it asks what
+  the producer did about it: put it right, or not. Where they did, the ring goes
+  on to say whether the certificate they sent instead met their obligations —
+  which is the point of the breakdown. A resubmission that still misses the
+  obligation is not the same result as one that meets it.
+
+  One entry per organisation, not per cancellation: a producer that cancelled
+  twice and then resubmitted put it right once.
+
+  The colours carry over from the ring above and mean the same thing on both:
+  green for obligations met, red for not met, dark grey for the absence.
+
+  The drawing is in report-donut.njk. This file only says what goes in it.
+
+  Requires in the parent scope: report
+#}
+
+{% set donutSegments = report.cancellationSegments %}
+{% set donutNumber = report.cancellations.organisations %}
+{% set donutLabel = "Cancelled" %}
+{% set donutTotal = report.cancellations.organisations %}
+{% set donutTotalLabel = "Cancelled" %}
+{% set donutCentreLabel = "" %}
+{% set donutTableCaption = "[Cancellations table caption]" %}
+{% include version ~ "/certificates-of-compliance/main/includes/report-donut.njk" %}

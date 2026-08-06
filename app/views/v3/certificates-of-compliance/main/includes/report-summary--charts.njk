@@ -3,113 +3,31 @@
 
   The whole is every producer obligated to send a certificate, and each one ends
   the period in exactly one of these states — 138 plus 195 plus 17 is the 350
-  obligated — so the ring cannot misstate the proportion.
+  obligated — so the ring cannot misstate the proportion. The centre states what
+  was submitted, which is the two accepted segments together.
 
-  Accepted is drawn as two segments in different shades of the same blue: both
-  were accepted, so they read as one block, while the split between producers
-  who met their recycling obligations and those who did not is visible in the
-  ring rather than only in the legend. The legend does not group them — the
-  centre of the ring states what was submitted, so acceptance is implied and a
-  grouping row or heading only repeated it.
+  Obligations met is green and not met red: meeting a recycling obligation or
+  missing it is a pass and a fail, so the ring says so.
 
   Cancelled is not here. A cancellation is not an outcome, it is something that
   happens on the way to one: a producer cancelled in December either resubmitted
   and was accepted, or still owes a certificate, so they are already counted in
   one of the segments. Putting cancellations in the ring would count those
-  producers twice. They are reported separately, beneath.
+  producers twice. They get their own ring beneath, of the cancelled
+  organisations only.
 
-  Accessibility: the SVG is decorative. Every figure in it is repeated in the
-  legend beside it as a real link to that figure's list, and again in the
-  visually hidden table. Colour is never the only channel — each figure is
-  named and numbered. Without JavaScript the links still work; the hover
-  highlight is the only thing lost.
+  The drawing is in report-donut.njk. This file only says what goes in it.
 
   Requires in the parent scope: report
 #}
 
-<div class="govuk-grid-row v3-report-summary-row govuk-!-margin-bottom-8" data-module="app-report-donut">
-  <div class="govuk-grid-column-one-half">
-    {# The group is rotated -90deg so the first segment starts at 12 o'clock.
-       Type inside is sized in the viewBox's own units — see the SCSS. #}
-    <svg class="v3-report-donut" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-      <g transform="rotate(-90 100 100)">
-        {% for segment in report.segments %}
-          {% if segment.count > 0 %}
-            <circle
-              class="v3-report-donut__segment v3-report-donut__segment--{{ segment.key }}"
-              data-segment="{{ segment.key }}"
-              cx="100" cy="100" r="{{ report.donut.radius }}"
-              stroke-dasharray="{{ segment.dashArray }}"
-              stroke-dashoffset="{{ segment.dashOffset }}"></circle>
-          {% endif %}
-        {% endfor %}
-        {% if report.segments.length > 1 %}
-          {% for segment in report.segments %}
-            {% if segment.count > 0 %}
-              <line class="v3-report-donut__divider"
-                x1="{{ 100 + report.donut.innerRadius }}" y1="100"
-                x2="{{ 100 + report.donut.outerRadius }}" y2="100"
-                transform="rotate({{ segment.startAngle }} 100 100)"></line>
-            {% endif %}
-          {% endfor %}
-        {% endif %}
-      </g>
-      {# What arrived, named. Organisations, not submissions: a producer that
-         resubmitted still owed exactly one certificate. Both lines are swapped
-         for the hovered figure and put back on the way out. Decorative, so
-         nothing is announced twice. #}
-      <text class="v3-report-donut__centre-number" x="100" y="96" text-anchor="middle" data-donut-number>{{ report.totals.accepted | numComma }}</text>
-      <text class="v3-report-donut__centre-label" x="100" y="120" text-anchor="middle" data-donut-label>Total submitted</text>
-    </svg>
-  </div>
-
-  <div class="govuk-grid-column-one-half">
-    {# One row per segment, all three at the same weight. No grouping over the
-       first two: a Submitted heading and a gap before Not submitted were tried
-       and read as more structure than three rows can carry. The centre of the
-       ring already states what was submitted. #}
-    <ul class="v3-report-donut-legend">
-      {% for segment in report.segments %}
-        <li class="v3-report-donut-legend__item" data-segment-item="{{ segment.key }}">
-          <a class="v3-report-donut-legend__link govuk-link govuk-link--no-visited-state" href="{{ segment.url }}">
-            <span class="v3-report-donut-legend__swatch v3-report-donut-legend__swatch--{{ segment.key }}" aria-hidden="true"></span>
-            <span class="v3-report-donut-legend__label">{{ segment.label }}</span>
-            <span class="v3-report-donut-legend__count">{{ segment.count | numComma }}</span>
-            <span class="v3-report-donut-legend__percent">{{ segment.percent }}%</span>
-          </a>
-        </li>
-      {% endfor %}
-    </ul>
-  </div>
-</div>
-
-{# The chart as data, for anyone not reading the ring. #}
-<table class="govuk-table govuk-visually-hidden">
-  <caption class="govuk-table__caption">[Summary table caption]</caption>
-  <thead class="govuk-table__head">
-    <tr class="govuk-table__row">
-      <th class="govuk-table__header" scope="col">Status</th>
-      <th class="govuk-table__header" scope="col">Submissions</th>
-      <th class="govuk-table__header" scope="col">Percentage</th>
-    </tr>
-  </thead>
-  <tbody class="govuk-table__body">
-    <tr class="govuk-table__row">
-      <td class="govuk-table__cell">Producers obligated</td>
-      <td class="govuk-table__cell">{{ report.totals.totalProducers }}</td>
-      <td class="govuk-table__cell">100%</td>
-    </tr>
-    <tr class="govuk-table__row">
-      <td class="govuk-table__cell">{{ report.acceptedGroup.label }}</td>
-      <td class="govuk-table__cell">{{ report.acceptedGroup.count }}</td>
-      <td class="govuk-table__cell">{{ report.acceptedGroup.percent }}%</td>
-    </tr>
-    {% for segment in report.segments %}
-      <tr class="govuk-table__row">
-        <td class="govuk-table__cell">{{ segment.label }}</td>
-        <td class="govuk-table__cell">{{ segment.count }}</td>
-        <td class="govuk-table__cell">{{ segment.percent }}%</td>
-      </tr>
-    {% endfor %}
-  </tbody>
-</table>
+{% set donutSegments = report.segments %}
+{% set donutNumber = report.totals.accepted %}
+{% set donutLabel = "Total submitted" %}
+{% set donutTotal = report.totals.totalProducers %}
+{% set donutTotalLabel = "Producers obligated" %}
+{% set donutCentreLabel = report.acceptedGroup.label %}
+{% set donutCentreCount = report.acceptedGroup.count %}
+{% set donutCentrePercent = report.acceptedGroup.percent %}
+{% set donutTableCaption = "[Summary table caption]" %}
+{% include version ~ "/certificates-of-compliance/main/includes/report-donut.njk" %}

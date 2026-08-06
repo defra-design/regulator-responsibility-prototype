@@ -1,0 +1,124 @@
+{#
+  One ring, its legend and its data table. Canonical for every doughnut on the
+  report — the period ring and the cancellations ring beneath it are the same
+  drawing of different figures, so the markup lives here once and the caller
+  sets what goes in it.
+
+  The whole is whatever the segments add up to, and every member of that whole
+  is in exactly one segment, so the ring cannot misstate the proportion. The
+  percentages are read against that whole and total 100 — each ring has its own
+  denominator, which is why the centre names its figure.
+
+  Colour is by segment key, not by position: obligations met is green and not
+  met is red on both rings, because they mean the same thing on both.
+
+  Accessibility: the SVG is decorative. Every figure in it is repeated in the
+  legend beside it as a real link to that figure's list, and again in the
+  visually hidden table. Colour is never the only channel — each figure is
+  named and numbered. Without JavaScript the links still work; the hover
+  highlight is the only thing lost.
+
+  Requires in the parent scope:
+    report            — view model, for the shared geometry in report.donut
+    donutSegments     — the segments to draw, in ring order
+    donutNumber       — the figure in the centre
+    donutLabel        — what that figure is
+    donutTotal        — the ring's whole, the 100% the segments are shares of
+    donutTotalLabel   — what that whole is
+    donutTableCaption — caption for the visually hidden data table
+
+  Optional: donutCentreLabel / donutCentreCount / donutCentrePercent add a row
+  to the data table for a centre figure that is NOT the ring's whole — the
+  period ring puts what was submitted in its centre but is a ring of every
+  producer obligated. Where the centre IS the whole, leave them unset.
+#}
+
+<div class="govuk-grid-row v3-report-summary-row govuk-!-margin-bottom-8" data-module="app-report-donut">
+  <div class="govuk-grid-column-one-half">
+    {# The group is rotated -90deg so the first segment starts at 12 o'clock.
+       Type inside is sized in the viewBox's own units — see the SCSS. #}
+    <svg class="v3-report-donut" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+      <g transform="rotate(-90 100 100)">
+        {% for segment in donutSegments %}
+          {% if segment.count > 0 %}
+            <circle
+              class="v3-report-donut__segment v3-report-donut__segment--{{ segment.key }}"
+              data-segment="{{ segment.key }}"
+              cx="100" cy="100" r="{{ report.donut.radius }}"
+              stroke-dasharray="{{ segment.dashArray }}"
+              stroke-dashoffset="{{ segment.dashOffset }}"></circle>
+          {% endif %}
+        {% endfor %}
+        {% if donutSegments.length > 1 %}
+          {% for segment in donutSegments %}
+            {% if segment.count > 0 %}
+              <line class="v3-report-donut__divider"
+                x1="{{ 100 + report.donut.innerRadius }}" y1="100"
+                x2="{{ 100 + report.donut.outerRadius }}" y2="100"
+                transform="rotate({{ segment.startAngle }} 100 100)"></line>
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+      </g>
+      {# The figure, named — each ring has its own whole, so an unnamed number
+         in the centre would be ambiguous between them. Both lines are swapped
+         for the hovered figure and put back on the way out. Decorative, so
+         nothing is announced twice. #}
+      <text class="v3-report-donut__centre-number" x="100" y="96" text-anchor="middle" data-donut-number>{{ donutNumber | numComma }}</text>
+      <text class="v3-report-donut__centre-label" x="100" y="120" text-anchor="middle" data-donut-label>{{ donutLabel }}</text>
+    </svg>
+  </div>
+
+  <div class="govuk-grid-column-one-half">
+    {# One row per segment, all at the same weight. No grouping over the first
+       two: a heading and a gap before the last row were tried and read as more
+       structure than three rows can carry. #}
+    <ul class="v3-report-donut-legend">
+      {% for segment in donutSegments %}
+        <li class="v3-report-donut-legend__item" data-segment-item="{{ segment.key }}">
+          <a class="v3-report-donut-legend__link govuk-link govuk-link--no-visited-state" href="{{ segment.url }}">
+            <span class="v3-report-donut-legend__swatch v3-report-donut-legend__swatch--{{ segment.key }}" aria-hidden="true"></span>
+            <span class="v3-report-donut-legend__label">{{ segment.label }}</span>
+            <span class="v3-report-donut-legend__count">{{ segment.count | numComma }}</span>
+            <span class="v3-report-donut-legend__percent">{{ segment.percent }}%</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+{# The chart as data, for anyone not reading the ring. The whole comes first,
+   because it is the 100% every figure beneath it is a share of, and the SVG
+   that draws it is decorative. #}
+<table class="govuk-table govuk-visually-hidden">
+  <caption class="govuk-table__caption">{{ donutTableCaption }}</caption>
+  <thead class="govuk-table__head">
+    <tr class="govuk-table__row">
+      <th class="govuk-table__header" scope="col">Status</th>
+      <th class="govuk-table__header" scope="col">Submissions</th>
+      <th class="govuk-table__header" scope="col">Percentage</th>
+    </tr>
+  </thead>
+  <tbody class="govuk-table__body">
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">{{ donutTotalLabel }}</td>
+      <td class="govuk-table__cell">{{ donutTotal }}</td>
+      <td class="govuk-table__cell">100%</td>
+    </tr>
+    {% if donutCentreLabel %}
+      <tr class="govuk-table__row">
+        <td class="govuk-table__cell">{{ donutCentreLabel }}</td>
+        <td class="govuk-table__cell">{{ donutCentreCount }}</td>
+        <td class="govuk-table__cell">{{ donutCentrePercent }}%</td>
+      </tr>
+    {% endif %}
+    {% for segment in donutSegments %}
+      <tr class="govuk-table__row">
+        <td class="govuk-table__cell">{{ segment.label }}</td>
+        <td class="govuk-table__cell">{{ segment.count }}</td>
+        <td class="govuk-table__cell">{{ segment.percent }}%</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>

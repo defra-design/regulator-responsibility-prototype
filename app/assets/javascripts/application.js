@@ -574,8 +574,9 @@ window.GOVUKPrototypeKit.documentReady(() => {
   // Figures are read out of the legend rather than repeated in a data
   // attribute — one source on the page, so the two cannot drift apart.
   // --------------------------------------------
-  var donutEl = document.querySelector('[data-module="app-report-donut"]')
-  if (donutEl) {
+  // Every ring on the page, wired independently — the report draws two, and
+  // hovering one must not disturb the other.
+  document.querySelectorAll('[data-module="app-report-donut"]').forEach(function (donutEl) {
     var donutNumber = donutEl.querySelector('[data-donut-number]')
     var donutLabel = donutEl.querySelector('[data-donut-label]')
     var restNumber = donutNumber ? donutNumber.textContent : ''
@@ -624,7 +625,7 @@ window.GOVUKPrototypeKit.documentReady(() => {
         link.addEventListener('blur', clearSegment)
       }
     })
-  }
+  })
 
   // --------------------------------------------
   // V3 search — incremental client-side substring filter
