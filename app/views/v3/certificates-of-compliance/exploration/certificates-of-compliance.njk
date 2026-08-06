@@ -153,6 +153,8 @@
                 </div>
             {% endif %}
 
+            {# Horizontal scroll on narrow viewports so the table never overflows the page. #}
+            <div class="v3-table-scroll">
             <table class="govuk-table v3-compact-table" data-module="moj-sortable-table">
               <caption class="govuk-table__caption govuk-visually-hidden">
                 {% if activeTab == 'review' %}Awaiting review
@@ -287,6 +289,7 @@
                 {% endfor %}
               </tbody>
             </table>
+            </div>
 
             {# Close the form tag for review and in-progress tabs #}
             {% if activeTab == 'review' or activeTab == 'in-progress' %}
