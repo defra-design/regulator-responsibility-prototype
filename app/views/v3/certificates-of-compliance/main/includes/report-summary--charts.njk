@@ -2,9 +2,10 @@
   Report summary — one ring for the period (design option 2).
 
   The whole is every producer obligated to send a certificate, and each one ends
-  the period in exactly one of these states — 138 plus 195 plus 17 is the 350
-  obligated — so the ring cannot misstate the proportion. The centre states what
-  was submitted, which is the two accepted segments together.
+  the period in exactly one of these states — 295 plus 78 plus 17 is the 390
+  obligated — so the ring cannot misstate the proportion. The centre states that
+  whole, because that is what the ring is of and what every percentage in the
+  legend is a share of.
 
   Obligations met is green and not met red: meeting a recycling obligation or
   missing it is a pass and a fail, so the ring says so.
@@ -23,8 +24,8 @@
 
 {% set donutHeading = "Certificates submitted" %}
 {% set donutSegments = report.segments %}
-{% set donutNumber = report.totals.accepted %}
-{% set donutLabel = "Total submitted" %}
+{% set donutNumber = report.totals.totalProducers %}
+{% set donutLabel = "Total producers" %}
 {% set donutTotal = report.totals.totalProducers %}
 {% set donutTotalLabel = "Total" %}
 {% set donutCentreLabel = report.acceptedGroup.label %}
