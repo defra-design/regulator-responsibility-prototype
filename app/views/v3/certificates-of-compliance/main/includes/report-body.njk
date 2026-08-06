@@ -60,7 +60,11 @@
      enough to stop the second reading as a continuation of the first, so there
      is a rule across the gap: they are separate figures, and adding one to the
      other is exactly the mistake to head off. #}
-  <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible govuk-!-margin-bottom-8">
+  {# Drawn on the ring design, where the gap has nothing else in it. Not on the
+     table design: those two tables already carry a rule under every row, and
+     one more across the gap between them was another line in a page made of
+     them. The space does the separating there. #}
+  <hr class="govuk-section-break govuk-section-break--xl{{ ' govuk-section-break--visible' if summaryVariant == 'charts' }} govuk-!-margin-bottom-8">
 
   {% if summaryVariant == 'charts' %}
     {% include version ~ "/certificates-of-compliance/main/includes/report-cancellations--charts.njk" %}
