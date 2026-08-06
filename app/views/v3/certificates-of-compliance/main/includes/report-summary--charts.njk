@@ -64,12 +64,19 @@
   </div>
 
   <div class="govuk-grid-column-one-half">
-    {# One row per segment, all three at the same weight. There is no Accepted
-       row grouping the first two: the centre of the ring already states what
-       was submitted, so acceptance is implied and a group row would have put
-       333 on the page twice. #}
+    {# One row per segment, all three at the same weight, with a heading over
+       the two that were submitted. The heading carries no figure: the centre
+       of the ring already states what was submitted, so a count here would put
+       333 on the page twice. It says what the two rows beneath it have in
+       common — a submission status — where the earlier Accepted row said what
+       they add up to. #}
     <ul class="v3-report-donut-legend">
       {% for segment in report.segments %}
+        {% if loop.first %}
+          <li class="v3-report-donut-legend__item v3-report-donut-legend__group">
+            <h3 class="v3-report-donut-legend__group-title">Submitted</h3>
+          </li>
+        {% endif %}
         <li class="v3-report-donut-legend__item" data-segment-item="{{ segment.key }}">
           <a class="v3-report-donut-legend__link govuk-link govuk-link--no-visited-state" href="{{ segment.url }}">
             <span class="v3-report-donut-legend__swatch v3-report-donut-legend__swatch--{{ segment.key }}" aria-hidden="true"></span>
