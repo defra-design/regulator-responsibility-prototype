@@ -1350,36 +1350,57 @@
   }
 
   // Geometry, in the SVG's own 200-unit coordinate space:
-  //   radius 70, stroke 28  ->  outer 84, inner 56, so the hole is 112 across.
-  // The centre type is sized against that hole, NOT with govuk-font: a CSS
-  // font-size inside an SVG is read in user units, so govuk-font's 48px became
-  // 48 units — nearly a quarter of the chart — and crowded the number against
-  // the arc. These are user units, deliberately.
+  //   radius 76, stroke 24  ->  outer 88, inner 64, so the hole is 128 across,
+  //   64% of the chart. Thinning the ring opens the hole far more than growing
+  //   the radius would.
+  //
+  // The centre type is sized against that hole in user units, NOT with
+  // govuk-font: a CSS font-size inside an SVG is read in user units, so
+  // govuk-font's 48px became 48 units of a 200-unit box — nearly a quarter of
+  // the chart — which is what jammed the number against the arc.
   .v3-report-donut__segment {
     fill: none;
-    stroke-width: 28;
+    stroke-width: 24;
+    // Square ends, deliberately. Round caps on an arc shorter than its own
+    // thickness balloon into a blob that spills past the true boundary, which
+    // would overstate a small segment.
+    stroke-linecap: butt;
     transition: stroke-width 0.15s ease-in-out;
   }
 
   // Lifts the hovered or focused segment without moving the others, so the
   // highlight reads without the chart reflowing.
   .v3-report-donut__segment--active {
-    stroke-width: 36;
+    stroke-width: 30;
   }
 
-  .v3-report-donut__segment--accepted  { stroke: $v3-chart-green; }
-  .v3-report-donut__segment--cancelled { stroke: $v3-chart-red; }
+  // Accepted is deliberately neutral rather than green. It contains both the
+  // producers who met their obligations and the 59% who did not, so a green
+  // ring would signal a compliance verdict the ring is not showing. Green and
+  // orange keep that meaning, on the breakdown beneath.
+  .v3-report-donut__segment--accepted  { stroke: $v3-chart-blue; }
+  .v3-report-donut__segment--cancelled { stroke: $v3-chart-dark-grey; }
+
+  // The chart colours were picked to contrast with white, not with each other
+  // — green on dark grey is about 1.1:1 — so two arcs can meet with no visible
+  // edge. This marks the seam in the page colour rather than eating into
+  // either arc, which a dasharray gap would do, and would cost the small
+  // segment a third of its length.
+  .v3-report-donut__divider {
+    stroke: govuk-colour("white");
+    stroke-width: 1.5;
+  }
 
   .v3-report-donut__centre-number {
     font-family: $govuk-font-family;
-    font-size: 30px;
+    font-size: 36px;
     font-weight: 700;
     fill: $govuk-text-colour;
   }
 
   .v3-report-donut__centre-label {
     font-family: $govuk-font-family;
-    font-size: 11px;
+    font-size: 16px;
     fill: $govuk-secondary-text-colour;
   }
 
@@ -1411,7 +1432,7 @@
     display: flex;
     align-items: baseline;
     gap: govuk-spacing(2);
-    padding: govuk-spacing(2);
+    padding: govuk-spacing(3) govuk-spacing(2);
     text-decoration: none;
 
     &:hover {
@@ -1433,7 +1454,7 @@
   .v3-report-donut-legend__link--sub {
     padding-top: govuk-spacing(1);
     padding-bottom: govuk-spacing(1);
-    padding-left: govuk-spacing(6);
+    padding-left: govuk-spacing(3);
 
     .v3-report-donut-legend__label,
     .v3-report-donut-legend__count,
@@ -1461,9 +1482,17 @@
     transform: translateY(2px);
   }
 
-  .v3-report-donut-legend__swatch--accepted      { background-color: $v3-chart-green; }
-  .v3-report-donut-legend__swatch--cancelled     { background-color: $v3-chart-red; }
-  .v3-report-donut-legend__swatch--not-submitted { background-color: $v3-chart-blue; }
+  .v3-report-donut-legend__swatch--accepted        { background-color: $v3-chart-blue; }
+  .v3-report-donut-legend__swatch--cancelled       { background-color: $v3-chart-dark-grey; }
+  .v3-report-donut-legend__swatch--accepted-met    { background-color: $v3-chart-green; }
+  .v3-report-donut-legend__swatch--accepted-not-met { background-color: $v3-chart-orange; }
+
+  // Outlined rather than filled: this figure sits outside the ring, so its
+  // shape says so and not only its colour.
+  .v3-report-donut-legend__swatch--not-submitted {
+    background-color: transparent;
+    border: 2px solid $govuk-secondary-text-colour;
+  }
 
   .v3-report-donut-legend__label {
     @include govuk-font($size: 19);

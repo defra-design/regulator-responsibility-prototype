@@ -248,7 +248,14 @@ function roundToHundred (counts, total) {
 // Geometry for an SVG ring drawn as a single circle per segment, using
 // stroke-dasharray to show only that segment's arc. Segments are laid end to
 // end from the top, so they tile exactly with no seams.
-const DONUT = { radius: 70, circumference: 2 * Math.PI * 70 }
+const DONUT = {
+  radius: 76,
+  strokeWidth: 24,
+  circumference: 2 * Math.PI * 76,
+  // The ring's edges, so a boundary marker can be drawn across its width.
+  innerRadius: 76 - 12,
+  outerRadius: 76 + 12
+}
 
 /**
  * Build the segments of the summary ring.
@@ -278,11 +285,13 @@ function buildDonutSegments (counts, opts) {
   const total = parts.reduce(function (sum, part) { return sum + part.count }, 0)
   const percents = roundToHundred(parts.map(function (part) { return part.count }), total)
 
-  // A 3% arc is barely a mark on the ring, and at some point it stops reading
-  // as a segment at all. Every arc is drawn at least this long so it stays
-  // findable; the label always states the true figure, and the shortfall is
-  // taken off the largest segment so the ring still closes.
-  const MIN_FRACTION = 0.04
+  // A floor for arcs so small they stop reading as a segment at all. Set below
+  // where the data sits today: with square-ended arcs a 3% segment renders as a
+  // short, distinct block, so it is drawn at its true length and the ring stays
+  // honest. This only engages if the data drifts far smaller. Any floor breaks
+  // the 1:1 map between arc and value, which is defensible only because the
+  // legend and the data table always carry the exact figure.
+  const MIN_FRACTION = 0.015
   const fractions = parts.map(function (part) { return total ? part.count / total : 0 })
   const lifted = fractions.map(function (fraction) {
     return fraction > 0 && fraction < MIN_FRACTION ? MIN_FRACTION : fraction
@@ -303,7 +312,12 @@ function buildDonutSegments (counts, opts) {
       percent: percents[index],
       url: tabUrlFor(part.tab),
       dashArray: length + ' ' + (DONUT.circumference - length),
-      dashOffset: -travelled
+      dashOffset: -travelled,
+      // Where this arc begins, so a divider can be drawn on the seam. The chart
+      // colours were chosen to contrast with white, not with each other — green
+      // on dark grey is about 1.1:1 — so without a marker two adjacent segments
+      // can meet with no visible edge.
+      startAngle: (travelled / DONUT.circumference) * 360
     }
     travelled += length
     return segment
@@ -400,13 +414,17 @@ function buildReportViewModel (certs, opts) {
   const acceptedPercent = percentFor('accepted')
   const cancelledPercent = percentFor('cancelled')
 
+  // What the period expected, split into what arrived and what did not. These
+  // two are the whole, so they are rounded together and total 100.
+  const expectedSplit = roundToHundred([received, notSubmitted], totalSubmissions)
+
   // Shown beside the ring rather than in it: these submissions never arrived,
   // so they are a share of what the period expected, not of what it received.
   const outstanding = {
     key: 'not-submitted',
     label: 'Not submitted',
     count: notSubmitted,
-    percent: roundToHundred([notSubmitted, received], totalSubmissions)[0],
+    percent: expectedSplit[1],
     url: options.tabUrlFor ? options.tabUrlFor('not-submitted') : null
   }
 
@@ -436,14 +454,21 @@ function buildReportViewModel (certs, opts) {
       pending: pending,
       notSubmitted: notSubmitted,
       totalSubmissions: totalSubmissions,
-      // Received is accepted plus cancelled, so its percentage is too. Rounding
-      // it independently is what made 93 + 3 sit beside a received of 95.
-      receivedPercent: acceptedPercent + cancelledPercent,
+      // Two denominators, because two different questions are being asked.
+      // Accepted and cancelled are shares of what was RECEIVED — together they
+      // are all of it. Received and not submitted are shares of what the period
+      // EXPECTED. Each figure is shown with the denominator it belongs to, so a
+      // reader is never left guessing which whole a percentage refers to.
+      receivedPercent: expectedSplit[0],
+      receivedOf: totalSubmissions,
+      notSubmittedPercent: expectedSplit[1],
+      notSubmittedOf: totalSubmissions,
       acceptedPercent: acceptedPercent,
-      acceptedMetPercent: percentFor('accepted-met'),
-      acceptedNotMetPercent: percentFor('accepted-not-met'),
+      acceptedOf: received,
       cancelledPercent: cancelledPercent,
-      notSubmittedPercent: percentFor('not-submitted')
+      cancelledOf: received,
+      acceptedMetPercent: acceptedBreakdown[0].percent,
+      acceptedNotMetPercent: acceptedBreakdown[1].percent
     },
     acceptedRows: acceptedRows,
     cancelledRows: cancelledRows,
