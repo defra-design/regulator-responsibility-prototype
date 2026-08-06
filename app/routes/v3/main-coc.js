@@ -15,7 +15,6 @@ var path = require('path')
 var certificatesData = require('../../data/certificates.json')
 var cocUtils = require('../../lib/coc-utils')
 var cocReport = require('../../lib/coc-report')
-var reportPdf = require('../../lib/report-pdf')
 var dateUtils = require('../../utils/date-utils')
 var getObligationStatus = cocUtils.getObligationStatus
 var getMaterialBreakdown = cocUtils.getMaterialBreakdown
@@ -2063,36 +2062,6 @@ function registerMainCocRoutes (router) {
 
   router.get('/certificates-of-compliance/main/export-report', buildReportExport)
   router.post('/certificates-of-compliance/main/export-report', buildReportExport)
-
-  // ------------------------------------------
-  // GET /main/export-report-pdf — the report page as a PDF
-  // ------------------------------------------
-  //
-  // For sending the period to someone who will never open the prototype. The
-  // CSV carries the rows; this carries the charts, which is most of what a
-  // stakeholder is being shown and is the one thing a CSV cannot hold.
-  //
-  // Renders whichever page asked for it, so each design downloads itself.
-  router.get('/certificates-of-compliance/main/export-report-pdf', function (req, res) {
-    var page = req.query.page === 'report--charts' ? 'report--charts' : 'report'
-    var url = req.protocol + '://' + req.get('host') +
-      '/' + version + '/certificates-of-compliance/main/' + page
-
-    reportPdf.renderReportPdf({ url: url, cookie: req.headers.cookie })
-      .then(function (pdf) {
-        res.setHeader('Content-Type', 'application/pdf')
-        res.setHeader('Content-Disposition',
-          'attachment; filename="' + COMPLIANCE_YEAR + '-csoc-report.pdf"')
-        res.send(pdf)
-      })
-      .catch(function (err) {
-        // Playwright is a devDependency, so this is the expected failure on a
-        // deploy installed without them. Say so rather than showing a stack.
-        console.error('Report PDF failed:', err.message)
-        res.status(500).send('The report PDF could not be built. It needs Playwright, ' +
-          'which is a devDependency — run npm install locally, or use Download report (CSV).')
-      })
-  })
 }
 
 module.exports = { registerMainCocRoutes }
