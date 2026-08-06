@@ -36,13 +36,14 @@
      Repeating them above put the same numbers on the page twice.
 
      The heading names what the summary is of, which matters now there is more
-     than one thing below it — this and the cancellations breakdown are rings of
-     different wholes, so each says which. #}
-  <h3 class="govuk-heading-s govuk-!-margin-bottom-2">[Overview heading]</h3>
-
+     than one thing below it — this and the cancellations breakdown are of
+     different wholes, so each says which. The ring design sets it over the
+     legend, where the figures it names are read, so it is passed in there
+     rather than written here. #}
   {% if summaryVariant == 'charts' %}
     {% include version ~ "/certificates-of-compliance/main/includes/report-summary--charts.njk" %}
   {% else %}
+    <h3 class="govuk-heading-s govuk-!-margin-bottom-2">[Overview heading]</h3>
     {% include version ~ "/certificates-of-compliance/main/includes/report-summary--stats.njk" %}
   {% endif %}
 
@@ -59,11 +60,10 @@
      as a bordered panel of large-format tiles it took as much of the page as
      the chart it is supplementary to. Either way the detail is a click away in
      the Cancelled tab directly beneath. #}
-  <h3 class="govuk-heading-s govuk-!-margin-bottom-2">[Cancellations heading]</h3>
-
   {% if summaryVariant == 'charts' %}
     {% include version ~ "/certificates-of-compliance/main/includes/report-cancellations--charts.njk" %}
   {% else %}
+    <h3 class="govuk-heading-s govuk-!-margin-bottom-2">[Cancellations heading]</h3>
     <ul class="v3-inline-stats govuk-!-margin-bottom-6">
       <li class="v3-inline-stats__item">
         <span class="v3-inline-stats__number">{{ report.cancellations.total | numComma }}</span>

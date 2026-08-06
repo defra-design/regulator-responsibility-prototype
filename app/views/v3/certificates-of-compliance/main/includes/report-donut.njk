@@ -70,6 +70,11 @@
   </div>
 
   <div class="govuk-grid-column-one-half">
+    {# The heading sits over the legend rather than over the whole row. It names
+       what the ring is of, and the legend is where that is read — over the row
+       it floated above the chart with the figures it labels off to one side. #}
+    <h3 class="govuk-heading-s govuk-!-margin-bottom-2">{{ donutHeading }}</h3>
+
     {# One row per segment, all at the same weight. No grouping over the first
        two: a heading and a gap before the last row were tried and read as more
        structure than three rows can carry. #}
@@ -84,6 +89,18 @@
           </a>
         </li>
       {% endfor %}
+
+      {# The whole the rows above are shares of, so the legend adds up on the
+         page rather than in the reader's head. Not a link and not a segment —
+         it is every row at once, so there is no one list behind it. The two
+         empty spans hold the swatch and percentage columns so its figure lines
+         up with the counts above it. #}
+      <li class="v3-report-donut-legend__item v3-report-donut-legend__total">
+        <span class="v3-report-donut-legend__swatch" aria-hidden="true"></span>
+        <span class="v3-report-donut-legend__label">{{ donutTotalLabel }}</span>
+        <span class="v3-report-donut-legend__count">{{ donutTotal | numComma }}</span>
+        <span class="v3-report-donut-legend__percent" aria-hidden="true"></span>
+      </li>
     </ul>
   </div>
 </div>

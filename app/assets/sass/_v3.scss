@@ -1491,6 +1491,25 @@
     }
   }
 
+  // The whole, under the rows that are shares of it. Laid out on the same
+  // columns as a legend row so the figures line up, but not a link — it is
+  // every row at once, so there is no one list behind it.
+  .v3-report-donut-legend__total {
+    display: flex;
+    align-items: baseline;
+    gap: govuk-spacing(2);
+    padding: govuk-spacing(3) govuk-spacing(2);
+
+    .v3-report-donut-legend__label {
+      font-weight: bold;
+    }
+
+    // The swatch column, held open with nothing in it.
+    .v3-report-donut-legend__swatch {
+      background-color: transparent;
+    }
+  }
+
   .v3-report-donut-legend__swatch {
     display: inline-block;
     width: 16px;
