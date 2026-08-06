@@ -43,7 +43,7 @@
   {% if summaryVariant == 'charts' %}
     {% include version ~ "/certificates-of-compliance/main/includes/report-summary--charts.njk" %}
   {% else %}
-    <h3 class="govuk-heading-s govuk-!-margin-bottom-2">[Overview heading]</h3>
+    <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Certificates submitted</h3>
     {% include version ~ "/certificates-of-compliance/main/includes/report-summary--stats.njk" %}
   {% endif %}
 
@@ -63,7 +63,7 @@
   {% if summaryVariant == 'charts' %}
     {% include version ~ "/certificates-of-compliance/main/includes/report-cancellations--charts.njk" %}
   {% else %}
-    <h3 class="govuk-heading-s govuk-!-margin-bottom-2">[Cancellations heading]</h3>
+    <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Cancelled submission</h3>
     <ul class="v3-inline-stats govuk-!-margin-bottom-6">
       <li class="v3-inline-stats__item">
         <span class="v3-inline-stats__number">{{ report.cancellations.total | numComma }}</span>
