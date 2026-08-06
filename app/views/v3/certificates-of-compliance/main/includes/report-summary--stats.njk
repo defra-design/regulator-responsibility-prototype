@@ -1,25 +1,26 @@
 {#
-  Report summary — large-format numbers (design option 1).
+  Report summary — figures and bars (design option 1).
 
-  The same three states the ring variant draws, in the same order, as cards.
-  Every producer obligated to send a certificate ends the period in exactly one
-  of them, so the three counts are the obligated total and the percentages sum
-  to 100.
+  The same three states the ring variant draws, in the same order, as a table
+  with a proportional bar per row. Every producer obligated to send a
+  certificate ends the period in exactly one of them, so the three counts are
+  the obligated total and the percentages sum to 100.
 
   Cancelled is not here. It is not an outcome — a producer cancelled in
   December either resubmitted and was accepted, or still owes a certificate, so
   they are already counted in one of these three. It is broken down separately
   below, as it is on the ring design.
 
-  The drawing is in report-cards.njk. This file only says what goes in it.
+  The drawing is in report-table.njk. This file only says what goes in it.
 
   Requires in the parent scope: report
 #}
 
-{% set cardsHeading = "Certificates submitted" %}
-{% set cardsSegments = report.segments %}
-{% set cardsNumber = report.totals.accepted %}
-{% set cardsLabel = "Total submitted" %}
-{% set cardsTotal = report.totals.totalProducers %}
-{% set cardsTotalLabel = "Total" %}
-{% include version ~ "/certificates-of-compliance/main/includes/report-cards.njk" %}
+{% set tableHeading = "Certificates submitted" %}
+{% set tableSegments = report.segments %}
+{% set tableNumber = report.totals.accepted %}
+{% set tableLabel = "Total submitted" %}
+{% set tableTotal = report.totals.totalProducers %}
+{% set tableTotalLabel = "Total" %}
+{% set tableCaption = "[Summary table caption]" %}
+{% include version ~ "/certificates-of-compliance/main/includes/report-table.njk" %}

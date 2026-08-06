@@ -1411,6 +1411,67 @@
   }
 
   // ============================================
+  // Report summary bars
+  // ============================================
+  //
+  // The numbers answer to the summary ring: the same figures read down a column,
+  // with a proportional bar per row doing the job the ring's arc lengths do.
+  // Counts and percentages sit on a shared right edge so they can be compared
+  // without reading each one, which is what cards could not do.
+  //
+  // The bar is decorative. Every row states its count and its percentage as
+  // text, so nothing depends on the bar or on its colour.
+
+  .v3-report-bars {
+    table-layout: fixed;
+
+    // The bar takes the slack. The other three columns are sized to their
+    // content so the figures do not drift apart as the page widens.
+    th:first-child { width: 16em; }
+    th:nth-child(3) { width: 8em; }
+    th:nth-child(4) { width: 7em; }
+  }
+
+  .v3-report-bars__cell {
+    vertical-align: middle;
+  }
+
+  // Holds the row's full width open, so every bar is measured against the same
+  // baseline and two rows can be compared by length alone.
+  .v3-report-bars__track {
+    display: block;
+    width: 100%;
+    height: 20px;
+    background-color: govuk-colour("light-grey");
+  }
+
+  .v3-report-bars__fill {
+    display: block;
+    height: 100%;
+    // Set inline per row, following the half-doughnut already in v3 — a custom
+    // property rather than a width, so the value stays out of the stylesheet
+    // and the rule stays readable.
+    width: var(--bar-width, 0%);
+    // A share small enough to round to nothing still happened, so it keeps a
+    // sliver rather than disappearing. The figure beside it is exact either way.
+    min-width: 2px;
+  }
+
+  .v3-report-bars__fill--accepted-met     { background-color: govuk-colour("green"); }
+  .v3-report-bars__fill--accepted-not-met { background-color: govuk-colour("red"); }
+  .v3-report-bars__fill--not-submitted    { background-color: $v3-chart-dark-grey; }
+
+  // The whole, under the rows that are shares of it.
+  .v3-report-bars__total {
+    font-weight: bold;
+
+    .govuk-table__cell,
+    .govuk-table__header {
+      border-bottom: 0;
+    }
+  }
+
+  // ============================================
   // Report summary ring
   // ============================================
   //

@@ -1,0 +1,85 @@
+{#
+  One set of figures as a table with a proportional bar per row.
+
+  The numbers answer of the two designs under review, and the counterpart to
+  report-donut.njk — same figures, same order, same hierarchy, read down a
+  column instead of round a ring.
+
+  Cards put each figure in its own box, which made three states hard to compare:
+  the reader had to hold one number in their head while looking at the next, and
+  nothing on the page showed the difference between them. A table sets the
+  counts and the percentages on a shared edge so they line up, and the bar gives
+  the comparison the cards were missing — the same job the ring's arc lengths
+  do.
+
+  Colour matches the ring and means the same thing: green for obligations met,
+  red for not met, grey for the absence.
+
+  Accessibility: the bar is decorative and carries no figure of its own. Every
+  row states its count and its percentage as text, so nothing depends on the
+  bar or on its colour. Bar width is set as a custom property rather than a
+  width, following the half-doughnut already in v3.
+
+  Requires in the parent scope:
+    tableHeading    — what this set is of
+    tableSegments   — the rows, in the ring's order
+    tableCaption    — caption for the table
+    tableTotal      — the whole, the 100% the rows are shares of
+    tableTotalLabel — what that whole is
+
+  Optional: tableNumber / tableLabel state a figure that is not the whole — the
+  period's submitted total, which the ring carries in its centre. Where there is
+  no such figure, leave them unset and only the whole is stated.
+#}
+
+{# Heading and totals together at the top, and the breakdown under them. The
+   totals are the figures the set is read by — every row below is a share of
+   one of them — so they lead. #}
+<h3 class="govuk-heading-l govuk-!-margin-bottom-2">{{ tableHeading }}</h3>
+
+<ul class="v3-inline-stats v3-inline-stats--lead govuk-!-margin-bottom-6">
+  {% if tableLabel %}
+    <li class="v3-inline-stats__item">
+      <span class="v3-inline-stats__number">{{ tableNumber | numComma }}</span>
+      <span class="v3-inline-stats__label">{{ tableLabel }}</span>
+    </li>
+  {% endif %}
+  <li class="v3-inline-stats__item">
+    <span class="v3-inline-stats__number">{{ tableTotal | numComma }}</span>
+    <span class="v3-inline-stats__label">{{ tableTotalLabel }}</span>
+  </li>
+</ul>
+
+<table class="govuk-table v3-report-bars govuk-!-margin-bottom-6">
+  <caption class="govuk-table__caption govuk-visually-hidden">{{ tableCaption }}</caption>
+  <thead class="govuk-table__head">
+    <tr class="govuk-table__row">
+      <th class="govuk-table__header" scope="col">Status</th>
+      <th class="govuk-table__header" scope="col"><span class="govuk-visually-hidden">Proportion</span></th>
+      <th class="govuk-table__header govuk-table__header--numeric" scope="col">Submissions</th>
+      <th class="govuk-table__header govuk-table__header--numeric" scope="col">Percentage</th>
+    </tr>
+  </thead>
+  <tbody class="govuk-table__body">
+    {% for segment in tableSegments %}
+      <tr class="govuk-table__row">
+        <th class="govuk-table__header" scope="row">
+          <a class="govuk-link govuk-link--no-visited-state" href="{{ segment.url }}">{{ segment.label }}</a>
+        </th>
+        <td class="govuk-table__cell v3-report-bars__cell">
+          <span class="v3-report-bars__track" aria-hidden="true">
+            <span class="v3-report-bars__fill v3-report-bars__fill--{{ segment.key }}" style="--bar-width: {{ segment.percent }}%"></span>
+          </span>
+        </td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">{{ segment.count | numComma }}</td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">{{ segment.percent }}%</td>
+      </tr>
+    {% endfor %}
+    <tr class="govuk-table__row v3-report-bars__total">
+      <th class="govuk-table__header" scope="row">{{ tableTotalLabel }}</th>
+      <td class="govuk-table__cell"></td>
+      <td class="govuk-table__cell govuk-table__cell--numeric">{{ tableTotal | numComma }}</td>
+      <td class="govuk-table__cell govuk-table__cell--numeric">100%</td>
+    </tr>
+  </tbody>
+</table>

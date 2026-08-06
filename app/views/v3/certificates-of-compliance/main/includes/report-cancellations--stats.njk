@@ -1,28 +1,29 @@
 {#
-  Cancellations — what happened next, as large-format numbers (design option 1).
+  Cancellations — what happened next, as figures and bars (design option 1).
 
   The counterpart to report-cancellations--charts.njk: the same breakdown of the
-  same organisations, drawn as cards. A different question from the summary
-  above, so a different whole — the organisations that cancelled, not the
-  producers obligated — and it asks what the producer did about it: put it
-  right, or not. Where they did, it goes on to say whether the certificate they
-  sent instead met their obligations.
+  same organisations, read down a column instead of round a ring. A different
+  question from the summary above, so a different whole — the organisations that
+  cancelled, not the producers obligated — and it asks what the producer did
+  about it: put it right, or not. Where they did, it goes on to say whether the
+  certificate they sent instead met their obligations.
 
   One entry per organisation, not per cancellation: a producer that cancelled
   twice and then resubmitted put it right once.
 
   There is no separate submitted figure here, because the whole is what
-  cancelled and every one of them is already in one of the three cards.
+  cancelled and every one of them is already in one of the three rows.
 
-  The drawing is in report-cards.njk. This file only says what goes in it.
+  The drawing is in report-table.njk. This file only says what goes in it.
 
   Requires in the parent scope: report
 #}
 
-{% set cardsHeading = "Cancelled submissions" %}
-{% set cardsSegments = report.cancellationSegments %}
-{% set cardsNumber = "" %}
-{% set cardsLabel = "" %}
-{% set cardsTotal = report.cancellations.organisations %}
-{% set cardsTotalLabel = "Total" %}
-{% include version ~ "/certificates-of-compliance/main/includes/report-cards.njk" %}
+{% set tableHeading = "Cancelled submissions" %}
+{% set tableSegments = report.cancellationSegments %}
+{% set tableNumber = "" %}
+{% set tableLabel = "" %}
+{% set tableTotal = report.cancellations.organisations %}
+{% set tableTotalLabel = "Total" %}
+{% set tableCaption = "[Cancellations table caption]" %}
+{% include version ~ "/certificates-of-compliance/main/includes/report-table.njk" %}
