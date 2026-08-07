@@ -1,17 +1,31 @@
 {
-  "generatedAt": "2026-08-06T20:33:08.985Z",
+  "generatedAt": "2026-08-07T09:05:59.037Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "csoc-period-report",
-        "title": "content(main): drop the submitted figure from the report summary heading",
-        "body": "Why the heading on the cards design read \"Obligated producers — 373 submitted\"\nwhile the charts design read \"Obligated producers\". Both now say the same\nthing, so the two options differ only in how they draw the figures.",
-        "date": "2026-08-06",
-        "isoDate": "2026-08-06T21:17:13+01:00",
-        "fileCount": 34,
+        "title": "feat(main): add a plain-table report design with a Reporting sub-nav",
+        "body": "Why options 1 and 2 both draw the period as a chart. This third option draws\nnothing: the same figures as counts and percentages read down a column, which\nis the shape of the spreadsheets it replaces. It carries both populations on\none page, under a Reporting item added to the certificates page sub-navigation.",
+        "date": "2026-08-07",
+        "isoDate": "2026-08-07T10:03:46+01:00",
+        "fileCount": 36,
         "commits": [
+          {
+            "sha": "8ce78a6bbb0fb4644ffc9c80c98e965ff9ceee3c",
+            "shortSha": "8ce78a6",
+            "subject": "feat(main): add a plain-table report design with a Reporting sub-nav",
+            "isoDate": "2026-08-07T10:03:46+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/8ce78a6bbb0fb4644ffc9c80c98e965ff9ceee3c"
+          },
+          {
+            "sha": "e4201c01e989879a328b858a56f0117a3f907a6b",
+            "shortSha": "e4201c0",
+            "subject": "feat(main): report the period for compliance schemes as well as producers",
+            "isoDate": "2026-08-07T10:03:46+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e4201c01e989879a328b858a56f0117a3f907a6b"
+          },
           {
             "sha": "7d690cf1911be773ea4d96349d9189283cf3c651",
             "shortSha": "7d690cf",
@@ -3027,6 +3041,23 @@
     "caseworking-submission-allocation": [
       {
         "slug": null,
+        "title": "docs: re-point every live user-need citation at the central log",
+        "body": "Why the epic and ALLOC IDs no longer resolve to anything. Everything\nthat cited a user need now cites the activity ID that holds it:\n\n- product docs, the allocation requirements doc and the spreadsheet\n  landscape analysis, including the theme labels on the workflow\n  diagrams (\"Meets: Trusted data (TD)\" is now \"Cross-cutting needs (XC)\")\n- the eight change records and the changes README\n- casework-allocation.js, whose comments cited the wrong needs even\n  before the remap — applyAssignment was tagged with \"notified of new\n  work\", and now names the assignment needs it actually serves\n- the build-a-journey-map, ready-for-build and record-a-change skills,\n  and the user-needs line in CLAUDE.md\n\nRanges written as one token needed judgement rather than substitution:\n\"ALLOC-01–22\" covered the whole allocation register, so it becomes the\nfour casework management needs, and duplicate needs the log itself flags\n(ALLOC-20 and ALLOC-22) collapse to one ID rather than repeating.\n\nLeft alone: .planning/ phase records and the commit messages the\nchangelog quotes. Those are records of what was true at the time.",
+        "date": "2026-08-06",
+        "isoDate": "2026-08-06T21:33:54+01:00",
+        "fileCount": 24,
+        "commits": [
+          {
+            "sha": "31d8520df2da892711591c3d84f8bd51c16505f8",
+            "shortSha": "31d8520",
+            "subject": "docs: re-point every live user-need citation at the central log",
+            "isoDate": "2026-08-06T21:33:54+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/31d8520df2da892711591c3d84f8bd51c16505f8"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "fix(dashboard): scroll the dashboard and homepage tab tables on small viewports",
         "body": "Why same problem as the main CoC tabs: wide tables inside a tab panel\noverflowed the page rather than scrolling within their own container.",
         "date": "2026-08-06",
@@ -3515,23 +3546,6 @@
             "subject": "Allocation: label personas Admin role / Basic role on milestone + scenario cards",
             "isoDate": "2026-06-25T09:50:27+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/23e3132cf9348c96bc4c949e8b98a22759152ff1"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Allocation: allocation-first team-lead overview for packaging",
-        "body": "Mirror the CoC team-lead allocation-first overview onto packaging data:\n- New allocation-panel-block--allocation-first: \"Pending submissions\"\n  headline (To assign / In progress) + an inline \"Assigned to caseworkers\"\n  active-caseload table with a per-caseworker Assign action.\n- Point the team-lead list at the new panel; add an \"All submissions\"\n  section heading/break above the tabs.\n- Add the assign-by-count quick-allocate page (GET/POST) reached from the\n  panel.\n- Route: expose allocationStats.toAllocate/inProgress, sort the caseworker\n  breakdown by active caseload, add caseworkerActiveTotal.",
-        "date": "2026-06-25",
-        "isoDate": "2026-06-25T09:35:57+01:00",
-        "fileCount": 6,
-        "commits": [
-          {
-            "sha": "c873f6d44b052006e85216e1fe1c34389d1ac4f8",
-            "shortSha": "c873f6d",
-            "subject": "Allocation: allocation-first team-lead overview for packaging",
-            "isoDate": "2026-06-25T09:35:57+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c873f6d44b052006e85216e1fe1c34389d1ac4f8"
           }
         ]
       }
