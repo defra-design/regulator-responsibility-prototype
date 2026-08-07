@@ -31,25 +31,24 @@
     .contents-nav h2 { margin-top: 0; }
     .contents-nav ol { margin-bottom: 0; }
 
-    /* Needs tables */
-    table.needs { font-size: 16px; table-layout: fixed; width: 100%; }
-    table.needs th, table.needs td { vertical-align: top; }
-    table.needs col.col-id { width: 9%; }
-    table.needs col.col-status { width: 15%; }
-    table.needs col.col-level { width: 7%; }
-    table.needs col.col-need { width: 40%; }
-    table.needs col.col-pain { width: 29%; }
+    /* Needs table — the sheet reproduced, so it is wide and scrolls in its own box */
+    .table-scroll { overflow-x: auto; margin-bottom: 40px; }
+    table.needs { font-size: 14px; width: 100%; min-width: 1600px; }
+    table.needs th, table.needs td { vertical-align: top; padding-right: 12px; }
+    table.needs .col-id { width: 70px; }
+    table.needs .col-level { width: 52px; }
+    table.needs .col-activity { width: 130px; }
+    table.needs .col-i-need { width: 200px; }
+    table.needs .col-so-that { width: 160px; }
+    table.needs .col-pain-point { width: 300px; }
+    table.needs .col-notes { width: 130px; }
+    table.needs .col-in-prototype { width: 150px; }
     table.needs .uid { font-weight: 700; white-space: nowrap; }
-    table.needs .uid--sub { font-weight: 400; padding-left: 12px; }
+    table.needs .uid--sub { font-weight: 400; padding-left: 10px; }
+    table.needs .uid--assigned { font-weight: 400; color: #505a5f; }
     table.needs .govuk-tag { white-space: normal; }
-    table.needs .sothat { display: block; margin-top: 6px; color: #505a5f; }
-    table.needs .needmeta { display: block; margin-top: 8px; }
-    table.needs .was { color: #505a5f; font-size: 14px; }
-    table.needs .sourcenote { display: block; margin-top: 8px; color: #505a5f; font-size: 14px; }
-    table.needs .statusnote { display: block; margin-top: 6px; color: #505a5f; font-size: 14px; }
-    table.needs .pain { color: #383f43; }
-    table.needs .pain.empty { color: #6f777b; }
-    .theme-count { color: #505a5f; font-size: 16px; font-weight: 400; }
+    table.needs .was { display: block; margin-top: 6px; color: #505a5f; font-size: 13px; }
+    table.needs .statusnote { display: block; margin-top: 6px; color: #505a5f; font-size: 13px; }
 
     /* Crosswalk */
     table.crosswalk { font-size: 16px; table-layout: fixed; width: 100%; }
@@ -126,7 +125,8 @@
 
               <p class="govuk-body">
                 Needs are grouped by <strong>activity</strong> &mdash; what a regulator is doing at the time, rather than which
-                part of the service they are in. There are 6 activities and 45 needs.
+                part of the service they are in. 6 activities, 41 rows:
+                39 needs and 2 rows the log has reserved an ID for but not yet written a need against.
               </p>
 
               <p class="govuk-body">
@@ -163,11 +163,11 @@
                 <li><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong> &nbsp;not built yet</li>
               </ul>
               <p class="govuk-body">
-                Of 45 needs: <strong>23 in the prototype</strong>,
-                <strong>11 partly</strong>, and <strong>11 not in the prototype</strong>.
+                Of 39 needs: <strong>18 in the prototype</strong>,
+                <strong>11 partly</strong>, and <strong>10 not in the prototype</strong>.
               </p>
               <p class="govuk-body">
-                37 statuses are carried forward from the retired register, which was assessed
+                31 statuses are carried forward from the retired register, which was assessed
                 on 30 June 2026. 8 were assessed against the prototype on 6 August 2026, because the retired
                 register either had no equivalent need or gave conflicting answers for one. Those 8 carry a note
                 explaining what the prototype does.
@@ -178,14 +178,22 @@
                 prototype can point at these but cannot prove them.
               </p>
 
-              <h2 class="govuk-heading-m" id="carried-over">Needs carried over from the allocation log</h2>
+              <h2 class="govuk-heading-m" id="fidelity">What this page shows</h2>
               <p class="govuk-body">
-                The source log is coarser on the caseworker&rsquo;s own view of their work than the retired case work
-                allocation register was. 6 needs the register held and the log does not &mdash;
-                <strong>CM-4.1</strong>, <strong>CM-4.2</strong>, <strong>CM-4.3</strong>, <strong>CM-4.4</strong>, <strong>CM-4.5</strong>, <strong>CM-4.6</strong>
-                &mdash; have been carried over word for word so the allocation designs keep their traceability. They are
-                marked <strong class="govuk-tag govuk-tag--blue">Carried over</strong> in the tables. Fia and the BA should
-                confirm whether they belong in the log.
+                The table is the sheet: its columns, its column headings, its row order, its wording. Nothing is
+                reworded, merged or tidied. One column is ours and sits after the sheet&rsquo;s own &mdash;
+                <strong>In prototype</strong>, which also names the retired IDs each need replaces.
+              </p>
+              <p class="govuk-body">
+                <strong>MA-1.1</strong> and <strong>CM-2.10</strong> are rows the log holds with an ID and no need written against them yet. They are shown as they stand.
+                21 of the 41 rows had a blank ID cell; those carry an assigned ID, shown in a lighter weight.
+              </p>
+              <p class="govuk-body">
+                The log has no sub-needs for the caseworker&rsquo;s own view of their work &mdash; seeing their caseload,
+                ordering it oldest first, priority flags, completed cases, the audit trail, case notes. The retired
+                register held seven. They now point at <strong>CM-4</strong>, and the
+                <a class="govuk-link" href="#crosswalk">crosswalk</a> says so for each. Worth raising with Fia and the BA
+                if that detail needs to come back into the log.
               </p>
 
             </div>
@@ -194,445 +202,663 @@
           <nav class="contents-nav" aria-label="Contents">
             <h2 class="govuk-heading-s">On this page</h2>
             <ol class="govuk-list govuk-list--number">
-              <li><a class="govuk-link" href="#monitoring-and-auto-flagging">Monitoring and auto-flagging (MA) &middot; 6</a></li>
-              <li><a class="govuk-link" href="#casework-management">Casework management (CM) &middot; 23</a></li>
-              <li><a class="govuk-link" href="#active-investigation-and-comparison">Active investigation and comparison (AI) &middot; 5</a></li>
-              <li><a class="govuk-link" href="#engagement-and-contact">Engagement and contact (EC) &middot; 5</a></li>
-              <li><a class="govuk-link" href="#audit-preparation-and-inspection">Audit preparation and inspection (AP) &middot; 3</a></li>
-              <li><a class="govuk-link" href="#cross-cutting-need-non-functional-requirement">Cross-cutting need / non-functional requirement (XC) &middot; 3</a></li>
+              <li><a class="govuk-link" href="#needs">All needs by activity</a>
+                <ul class="govuk-list">
+                  <li>1.Monitoring + Auto-flagging (MA) &middot; 7</li>
+                  <li>2.Casework Management (CM) &middot; 18</li>
+                  <li>3.Active Investigation + Comparison (AI) &middot; 5</li>
+                  <li>4.Engagement / Contact (EC) &middot; 5</li>
+                  <li>5.Audit preparation and inspection (AP) &middot; 3</li>
+                  <li>6.Cross-cutting need / Non-functional requirement (XC) &middot; 3</li>
+                </ul>
+              </li>
               <li><a class="govuk-link" href="#crosswalk">Crosswalk from the retired IDs</a></li>
             </ol>
           </nav>
 
-          <section class="theme">
-            <h3 class="govuk-heading-m" id="monitoring-and-auto-flagging">Monitoring and auto-flagging <span class="theme-count">(MA) &middot; 6 needs</span></h3>
-            <table class="govuk-table needs">
-              <colgroup><col class="col-id"><col class="col-status"><col class="col-level"><col class="col-need"><col class="col-pain"></colgroup>
-              <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Monitoring and auto-flagging user needs</caption>
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">ID</th>
-                  <th scope="col" class="govuk-table__header">In prototype</th>
-                  <th scope="col" class="govuk-table__header">Level</th>
-                  <th scope="col" class="govuk-table__header">I need&hellip;</th>
-                  <th scope="col" class="govuk-table__header">Pain point</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">MA-1</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">In prototype</strong></td>
-                  <td class="govuk-table__cell">High</td>
-                  <td class="govuk-table__cell">to see flags for differences in data comparisons for a producer<span class="sothat">I can find out if there is something wrong</span><span class="needmeta"><span class="was">Was CC2</span></span><span class="sourcenote">Roles in the log: RO (EA - Audits and FreeRiders) Yes &middot; Team Leader (EA) ? &middot; Case Worker (EA - Schemes) Yes &middot; Case Worker (EA - Direct Producers) Yes &middot; RO (Devolved) Yes</span></td>
-                  <td class="govuk-table__cell"><span class="pain">All compliance checks are manual, with no functionality for comparing or flagging anomalies in the data within the RPD service. This is very time consuming, and reduces time to focus on the actual checks.</span></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">MA-2</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">In prototype</strong></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                  <td class="govuk-table__cell">to see differences in data comparisons across the programme<span class="sothat">I can identify trends and risk</span><span class="needmeta"><span class="was">Was CC3</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain">There is no efficient tool supporting the Compliance team with managing risks, identifying risk patterns and fraud across the service.</span></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">MA-3</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">In prototype</strong></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                  <td class="govuk-table__cell">to check company data<span class="sothat">I know the organisation is who they say they are</span><span class="needmeta"><span class="was">Was CC4</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain">Checks agains Companies house are frequent and ongoing to ensure compliance. These checks are currently done manually - either directly on the Companies house website, or via 3rd party sofware (FAME)</span></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">MA-4</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                  <td class="govuk-table__cell">data checks to be configurable<span class="sothat">I can adjust them to support changes in our priorities or the legislation</span><span class="needmeta"><span class="was">Was CC5</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain">How we run checks change and evolve over time. RPD and the PowerBI reports we use are mostly 'frozen in time' and its hard to get any changes done. This is one reason why we use Grey IT, so we can control how checks are run and make changes ourselves.</span></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">MA-5</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                  <td class="govuk-table__cell">to see an overview of all payments<span class="sothat">I can track fees across the programme</span><span class="needmeta"><span class="was">Was PAY2</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain">There is no cross-service overview or tracking of producer payments. This casuses delalys in chasing outstanding payments.</span></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">MA-6</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                  <td class="govuk-table__cell">to be know when a payment is overdue<span class="sothat">I know when to chase for payment</span><span class="needmeta"><span class="was">Was PAY3</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain">There is no list or flags telling me what payments are overdue. This casuses delalys in chasing outstanding payments.</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </section>
+          <h2 class="govuk-heading-l" id="needs">All needs by activity</h2>
+          <p class="govuk-body">Reproduced from the &ldquo;User needs by activity&rdquo; sheet, in its order, with its column headings.</p>
 
-          <section class="theme">
-            <h3 class="govuk-heading-m" id="casework-management">Casework management <span class="theme-count">(CM) &middot; 23 needs</span></h3>
+          <div class="table-scroll">
             <table class="govuk-table needs">
-              <colgroup><col class="col-id"><col class="col-status"><col class="col-level"><col class="col-need"><col class="col-pain"></colgroup>
-              <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Casework management user needs</caption>
+              <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Regulator user needs by activity</caption>
               <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">ID</th>
-                  <th scope="col" class="govuk-table__header">In prototype</th>
-                  <th scope="col" class="govuk-table__header">Level</th>
-                  <th scope="col" class="govuk-table__header">I need&hellip;</th>
-                  <th scope="col" class="govuk-table__header">Pain point</th>
+                  <th scope="col" class="govuk-table__header col-id">ID</th>
+                  <th scope="col" class="govuk-table__header col-level">Level</th>
+                  <th scope="col" class="govuk-table__header col-activity">Activity</th>
+                  <th scope="col" class="govuk-table__header col-i-need">I need...</th>
+                  <th scope="col" class="govuk-table__header col-so-that">So that...</th>
+                  <th scope="col" class="govuk-table__header col-pain-point">Pain point</th>
+                  <th scope="col" class="govuk-table__header col-notes">Notes</th>
+                  <th scope="col" class="govuk-table__header col-ro-ea-audits-and-freeriders">RO (EA - Audits and FreeRiders)</th>
+                  <th scope="col" class="govuk-table__header col-team-leader-ea">Team Leader (EA)</th>
+                  <th scope="col" class="govuk-table__header col-case-worker-ea-schemes">Case Worker (EA - Schemes)</th>
+                  <th scope="col" class="govuk-table__header col-case-worker-ea-direct-producers">Case Worker (EA - Direct Producers)</th>
+                  <th scope="col" class="govuk-table__header col-ro-devolved">RO (Devolved)</th>
+                  <th scope="col" class="govuk-table__header col-in-prototype">In prototype</th>
                 </tr>
               </thead>
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">CM-1</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Partly</strong><span class="statusnote">Unassigned and pending work is visible as counts and list tabs in the allocation views, but nothing notifies a regulator that it has arrived.</span></td>
-                  <td class="govuk-table__cell">High</td>
-                  <td class="govuk-table__cell">to be notified about new work coming in<span class="sothat">I can do the work or delegate it to others</span><span class="needmeta"><span class="was">Was ALLOC-01, CWA2, SAN2, SPV4</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain">The RPD service doesn't notify regulators on new events and updates. They have to manually go in to look at diferent reports on both RPD and PowerBI to identify new events, e.g. if a re-submission have been made. This adds to their workload and there's a risk important tasks may be missed out.</span></td>
+                  <td class="govuk-table__cell col-id"><span class="uid">MA-1</span></td>
+                  <td class="govuk-table__cell col-level">High</td>
+                  <td class="govuk-table__cell col-activity">1.Monitoring + Auto-flagging</td>
+                  <td class="govuk-table__cell col-i-need">to see flags for differences in data comparisons for a producer</td>
+                  <td class="govuk-table__cell col-so-that">I can find out if there is something wrong</td>
+                  <td class="govuk-table__cell col-pain-point">All compliance checks are manual, with no functionality for comparing or flagging anomalies in the data within the RPD service. This is very time consuming, and reduces time to focus on the actual checks.</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders">Yes</td>
+                  <td class="govuk-table__cell col-team-leader-ea">?</td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes">Yes</td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers">Yes</td>
+                  <td class="govuk-table__cell col-ro-devolved">Yes</td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="was">Was CC2</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">CM-2</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Partly</strong></td>
-                  <td class="govuk-table__cell">High</td>
-                  <td class="govuk-table__cell">to asign submissions to myself or others<span class="sothat">work is prioritised and tracked</span><span class="needmeta"><span class="was">Was ALLOC-14, CWA3</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain">No support in RPD - managed in Grey IT.</span></td>
+                  <td class="govuk-table__cell col-id"><span class="uid uid--sub">MA-1.1</span></td>
+                  <td class="govuk-table__cell col-level">Low</td>
+                  <td class="govuk-table__cell col-activity">1.Monitoring + Auto-flagging</td>
+                  <td class="govuk-table__cell col-i-need"></td>
+                  <td class="govuk-table__cell col-so-that"></td>
+                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid uid--sub">CM-2.1</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">In prototype</strong></td>
-                  <td class="govuk-table__cell">Low</td>
-                  <td class="govuk-table__cell">to easily view the details of a submission<span class="sothat">that I can assess how to allocate it</span><span class="needmeta"><span class="was">Was ALLOC-04</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell col-id"><span class="uid uid--assigned">MA-2</span></td>
+                  <td class="govuk-table__cell col-level"></td>
+                  <td class="govuk-table__cell col-activity">1.Monitoring + Auto-flagging</td>
+                  <td class="govuk-table__cell col-i-need">to see differences in data comparisons across the programme</td>
+                  <td class="govuk-table__cell col-so-that">I can identify trends and risk</td>
+                  <td class="govuk-table__cell col-pain-point">There is no efficient tool supporting the Compliance team with managing risks, identifying risk patterns and fraud across the service.</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="was">Was CC3</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid uid--sub">CM-2.2</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong></td>
-                  <td class="govuk-table__cell">Low</td>
-                  <td class="govuk-table__cell">to prioritise submissions<span class="sothat">that caseworkers work on them first</span><span class="needmeta"><span class="was">Was ALLOC-05</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell col-id"><span class="uid uid--assigned">MA-3</span></td>
+                  <td class="govuk-table__cell col-level"></td>
+                  <td class="govuk-table__cell col-activity">1.Monitoring + Auto-flagging</td>
+                  <td class="govuk-table__cell col-i-need">to check company data</td>
+                  <td class="govuk-table__cell col-so-that">I know the organisation is who they say they are</td>
+                  <td class="govuk-table__cell col-pain-point">Checks agains Companies house are frequent and ongoing to ensure compliance. These checks are currently done manually - either directly on the Companies house website, or via 3rd party sofware (FAME)</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="was">Was CC4</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid uid--sub">CM-2.3</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Partly</strong><span class="statusnote">Case notes can be added on the certificate details page, but no note or instruction can be attached at the point of assigning.</span></td>
-                  <td class="govuk-table__cell">Low</td>
-                  <td class="govuk-table__cell">to comment on a submission<span class="sothat">that extra information is captured for the caseworker and any future audit</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell col-id"><span class="uid uid--assigned">MA-4</span></td>
+                  <td class="govuk-table__cell col-level"></td>
+                  <td class="govuk-table__cell col-activity">1.Monitoring + Auto-flagging</td>
+                  <td class="govuk-table__cell col-i-need">data checks to be configurable</td>
+                  <td class="govuk-table__cell col-so-that">I can adjust them to support changes in our priorities or the legislation</td>
+                  <td class="govuk-table__cell col-pain-point">How we run checks change and evolve over time. RPD and the PowerBI reports we use are mostly 'frozen in time' and its hard to get any changes done. This is one reason why we use Grey IT, so we can control how checks are run and make changes ourselves.</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong><span class="was">Was CC5</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid uid--sub">CM-2.4</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">In prototype</strong></td>
-                  <td class="govuk-table__cell">Low</td>
-                  <td class="govuk-table__cell">to search for a producer or compliance scheme<span class="sothat">that I can quickly find and assign their submission</span><span class="needmeta"><span class="was">Was ALLOC-07</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell col-id"><span class="uid uid--assigned">MA-5</span></td>
+                  <td class="govuk-table__cell col-level"></td>
+                  <td class="govuk-table__cell col-activity">1.Monitoring + Auto-flagging</td>
+                  <td class="govuk-table__cell col-i-need">to see an overview of all payments</td>
+                  <td class="govuk-table__cell col-so-that">I can track fees across the programme</td>
+                  <td class="govuk-table__cell col-pain-point">There is no cross-service overview or tracking of producer payments. This casuses delalys in chasing outstanding payments.</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong><span class="was">Was PAY2</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid uid--sub">CM-2.5</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong></td>
-                  <td class="govuk-table__cell">Low</td>
-                  <td class="govuk-table__cell">to assign submissions to an area team<span class="sothat">that team leaders can allocate tasks for those submissions to their team</span><span class="needmeta"><span class="was">Was ALLOC-08</span></span><span class="sourcenote">Note in the log: Added 'area' back in @jason (and kept the red, not sure why it was red but...)</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell col-id"><span class="uid uid--assigned">MA-6</span></td>
+                  <td class="govuk-table__cell col-level"></td>
+                  <td class="govuk-table__cell col-activity">1.Monitoring + Auto-flagging</td>
+                  <td class="govuk-table__cell col-i-need">to be know when a payment is overdue</td>
+                  <td class="govuk-table__cell col-so-that">I know when to chase for payment</td>
+                  <td class="govuk-table__cell col-pain-point">There is no list or flags telling me what payments are overdue. This casuses delalys in chasing outstanding payments.</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong><span class="was">Was PAY3</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid uid--sub">CM-2.6</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">In prototype</strong></td>
-                  <td class="govuk-table__cell">Low</td>
-                  <td class="govuk-table__cell">to assign a number of submissions at once across my team<span class="sothat">I can assign large numbers of submissions easily</span><span class="needmeta"><span class="was">Was ALLOC-11</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell col-id"><span class="uid">CM-1</span></td>
+                  <td class="govuk-table__cell col-level">High</td>
+                  <td class="govuk-table__cell col-activity">2.Casework Management</td>
+                  <td class="govuk-table__cell col-i-need">to be notified about new work coming in</td>
+                  <td class="govuk-table__cell col-so-that">I can do the work or delegate it to others</td>
+                  <td class="govuk-table__cell col-pain-point">The RPD service doesn't notify regulators on new events and updates. They have to manually go in to look at diferent reports on both RPD and PowerBI to identify new events, e.g. if a re-submission have been made. This adds to their workload and there's a risk important tasks may be missed out.</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--yellow">Partly</strong><span class="statusnote">Unassigned and pending work is visible as counts and list tabs in the allocation views, but nothing notifies a regulator that it has arrived.</span><span class="was">Was ALLOC-01, CWA2, SAN2, SPV4</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid uid--sub">CM-2.7</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong></td>
-                  <td class="govuk-table__cell">Low</td>
-                  <td class="govuk-table__cell">to see who worked on a producer last<span class="sothat">I can assign work to the casework with relevant experience</span><span class="needmeta"><span class="was">Was ALLOC-13</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell col-id"><span class="uid">CM-2</span></td>
+                  <td class="govuk-table__cell col-level">High</td>
+                  <td class="govuk-table__cell col-activity">2.Casework Management</td>
+                  <td class="govuk-table__cell col-i-need">to asign submissions to myself or others</td>
+                  <td class="govuk-table__cell col-so-that">work is prioritised and tracked</td>
+                  <td class="govuk-table__cell col-pain-point">No support in RPD - managed in Grey IT.</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--yellow">Partly</strong><span class="was">Was ALLOC-14, CWA3</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid uid--sub">CM-2.8</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">In prototype</strong></td>
-                  <td class="govuk-table__cell">Low</td>
-                  <td class="govuk-table__cell">to unassign submissions from caseworkers and myself<span class="sothat">that I can re-assign them if needed</span><span class="needmeta"><span class="was">Was ALLOC-15</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell col-id"><span class="uid uid--sub">CM-2.1</span></td>
+                  <td class="govuk-table__cell col-level">Low</td>
+                  <td class="govuk-table__cell col-activity">2.Casework Management</td>
+                  <td class="govuk-table__cell col-i-need">to easily view the details of a submission</td>
+                  <td class="govuk-table__cell col-so-that">that I can assess how to allocate it</td>
+                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="was">Was ALLOC-04</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid uid--sub">CM-2.9</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Partly</strong><span class="statusnote">The pre-assigned journey scopes producers to caseworkers in their own nation, but the caseworker claims from that list rather than the service allocating on location.</span></td>
-                  <td class="govuk-table__cell">Low</td>
-                  <td class="govuk-table__cell">producers to be allocated based on their location<span class="sothat">I don't have to manually allocate submissions</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell col-id"><span class="uid uid--sub">CM-2.2</span></td>
+                  <td class="govuk-table__cell col-level">Low</td>
+                  <td class="govuk-table__cell col-activity">2.Casework Management</td>
+                  <td class="govuk-table__cell col-i-need">to prioritise submissions</td>
+                  <td class="govuk-table__cell col-so-that">that caseworkers work on them first</td>
+                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong><span class="was">Was ALLOC-05</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">CM-3</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Partly</strong></td>
-                  <td class="govuk-table__cell">High</td>
-                  <td class="govuk-table__cell">to see the workload across the team<span class="sothat">work is distributed evenly and nothing is missed</span><span class="needmeta"><span class="was">Was ALLOC-06</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain">No support on RPD - managed in Grey IT. Caseworkers must manually change statuses, which they don't always remember to do. Team leaders must chase caseworkers to manually change statuses so they have a correct view of the workload.</span></td>
+                  <td class="govuk-table__cell col-id"><span class="uid uid--sub">CM-2.3</span></td>
+                  <td class="govuk-table__cell col-level">Low</td>
+                  <td class="govuk-table__cell col-activity">2.Casework Management</td>
+                  <td class="govuk-table__cell col-i-need">to comment on a submission</td>
+                  <td class="govuk-table__cell col-so-that">that extra information is captured for the caseworker and any future audit</td>
+                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--yellow">Partly</strong><span class="statusnote">Case notes can be added on the certificate details page, but no note or instruction can be attached at the point of assigning.</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid uid--sub">CM-3.1</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">In prototype</strong></td>
-                  <td class="govuk-table__cell">Low</td>
-                  <td class="govuk-table__cell">to see which submissions are assigned or unassigned<span class="sothat">that I can track ongoing work and allocate new work</span><span class="needmeta"><span class="was">Was ALLOC-02</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell col-id"><span class="uid uid--sub">CM-2.4</span></td>
+                  <td class="govuk-table__cell col-level">Low</td>
+                  <td class="govuk-table__cell col-activity">2.Casework Management</td>
+                  <td class="govuk-table__cell col-i-need">to search for a producer or compliance scheme</td>
+                  <td class="govuk-table__cell col-so-that">that I can quickly find and assign their submission</td>
+                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="was">Was ALLOC-07</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid uid--sub">CM-3.2</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">In prototype</strong></td>
-                  <td class="govuk-table__cell">Low</td>
-                  <td class="govuk-table__cell">to order work by different variables<span class="sothat">that I can effectively oversee the work</span><span class="needmeta"><span class="was">Was ALLOC-03</span></span><span class="sourcenote">Note in the log: (Org name / Org ID / Date submitted / Assigned status)</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell col-id"><span class="uid uid--sub">CM-2.5</span></td>
+                  <td class="govuk-table__cell col-level">Low</td>
+                  <td class="govuk-table__cell col-activity">2.Casework Management</td>
+                  <td class="govuk-table__cell col-i-need">to assign submissions to an area team</td>
+                  <td class="govuk-table__cell col-so-that">that team leaders can allocate tasks for those submissions to their team</td>
+                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-notes">Added 'area' back in @jason (and kept the red, not sure why it was red but...)</td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong><span class="was">Was ALLOC-08</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid uid--sub">CM-3.3</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">In prototype</strong></td>
-                  <td class="govuk-table__cell">Low</td>
-                  <td class="govuk-table__cell">to see the workload of my team<span class="sothat">that I can manage their workload</span><span class="needmeta"><span class="was">Was ALLOC-10</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell col-id"><span class="uid uid--sub">CM-2.6</span></td>
+                  <td class="govuk-table__cell col-level">Low</td>
+                  <td class="govuk-table__cell col-activity">2.Casework Management</td>
+                  <td class="govuk-table__cell col-i-need">to assign a number of submissions at once across my team</td>
+                  <td class="govuk-table__cell col-so-that">I can assign large numbers of submissions easily</td>
+                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="was">Was ALLOC-11</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid uid--sub">CM-3.4</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">In prototype</strong></td>
-                  <td class="govuk-table__cell">Low</td>
-                  <td class="govuk-table__cell">to asign specific submissions to a caseworker<span class="sothat">caseworkers with the relevant experience get the right submissions</span><span class="needmeta"><span class="was">Was ALLOC-09, ALLOC-12</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell col-id"><span class="uid uid--sub">CM-2.7</span></td>
+                  <td class="govuk-table__cell col-level">Low</td>
+                  <td class="govuk-table__cell col-activity">2.Casework Management</td>
+                  <td class="govuk-table__cell col-i-need">to see who worked on a producer last</td>
+                  <td class="govuk-table__cell col-so-that">I can assign work to the casework with relevant experience</td>
+                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong><span class="was">Was ALLOC-13</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">CM-4</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="statusnote">The basic user has an "Assigned to me" tab listing their own work, sortable by column.</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                  <td class="govuk-table__cell">to see and sort my work in one place<span class="sothat">I can work efficiently</span><span class="needmeta"><span class="was">Was CWA1, CWA4</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain">No support on RPD - managed in Grey IT. Caseworkers must refer to multiple spreadsheets to manage their workload.</span></td>
+                  <td class="govuk-table__cell col-id"><span class="uid uid--sub">CM-2.8</span></td>
+                  <td class="govuk-table__cell col-level">Low</td>
+                  <td class="govuk-table__cell col-activity">2.Casework Management</td>
+                  <td class="govuk-table__cell col-i-need">to unassign submissions from caseworkers and myself</td>
+                  <td class="govuk-table__cell col-so-that">that I can re-assign them if needed</td>
+                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="was">Was ALLOC-15</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid uid--sub">CM-4.1</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">In prototype</strong></td>
-                  <td class="govuk-table__cell">Low</td>
-                  <td class="govuk-table__cell">to see what's assigned to me<span class="sothat">so that I can work on it</span><span class="needmeta"><strong class="govuk-tag govuk-tag--blue">Carried over</strong> <span class="was">Was ALLOC-16</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain">No support in RPD - managed in Grey IT.</span></td>
+                  <td class="govuk-table__cell col-id"><span class="uid uid--sub">CM-2.9</span></td>
+                  <td class="govuk-table__cell col-level">Low</td>
+                  <td class="govuk-table__cell col-activity">2.Casework Management</td>
+                  <td class="govuk-table__cell col-i-need">producers to be allocated based on their location</td>
+                  <td class="govuk-table__cell col-so-that">I don't have to manually allocate submissions</td>
+                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--yellow">Partly</strong><span class="statusnote">The pre-assigned journey scopes producers to caseworkers in their own nation, but the caseworker claims from that list rather than the service allocating on location.</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid uid--sub">CM-4.2</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">In prototype</strong></td>
-                  <td class="govuk-table__cell">Low</td>
-                  <td class="govuk-table__cell">to see the oldest submissions first<span class="sothat">so that I work on them in the right order</span><span class="needmeta"><strong class="govuk-tag govuk-tag--blue">Carried over</strong> <span class="was">Was ALLOC-17</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain">No support in RPD - managed in Grey IT.</span></td>
+                  <td class="govuk-table__cell col-id"><span class="uid uid--sub">CM-2.10</span></td>
+                  <td class="govuk-table__cell col-level">Low</td>
+                  <td class="govuk-table__cell col-activity">2.Casework Management</td>
+                  <td class="govuk-table__cell col-i-need"></td>
+                  <td class="govuk-table__cell col-so-that"></td>
+                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid uid--sub">CM-4.3</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong></td>
-                  <td class="govuk-table__cell">Low</td>
-                  <td class="govuk-table__cell">to see what submissions are a priority<span class="sothat">so that I can work on them first</span><span class="needmeta"><strong class="govuk-tag govuk-tag--blue">Carried over</strong> <span class="was">Was ALLOC-18</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain">No support in RPD - managed in Grey IT.</span></td>
+                  <td class="govuk-table__cell col-id"><span class="uid">CM-3</span></td>
+                  <td class="govuk-table__cell col-level">High</td>
+                  <td class="govuk-table__cell col-activity">2.Casework Management</td>
+                  <td class="govuk-table__cell col-i-need">to see the workload across the team</td>
+                  <td class="govuk-table__cell col-so-that">work is distributed evenly and nothing is missed</td>
+                  <td class="govuk-table__cell col-pain-point">No support on RPD - managed in Grey IT. Caseworkers must manually change statuses, which they don't always remember to do. Team leaders must chase caseworkers to manually change statuses so they have a correct view of the workload.</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--yellow">Partly</strong><span class="was">Was ALLOC-06</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid uid--sub">CM-4.4</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">In prototype</strong></td>
-                  <td class="govuk-table__cell">Low</td>
-                  <td class="govuk-table__cell">to see submissions I've completed<span class="sothat">so I can return to them if needed</span><span class="needmeta"><strong class="govuk-tag govuk-tag--blue">Carried over</strong> <span class="was">Was ALLOC-19</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain">No support in RPD - managed in Grey IT.</span></td>
+                  <td class="govuk-table__cell col-id"><span class="uid uid--sub">CM-3.1</span></td>
+                  <td class="govuk-table__cell col-level">Low</td>
+                  <td class="govuk-table__cell col-activity">2.Casework Management</td>
+                  <td class="govuk-table__cell col-i-need">to see which submissions are assigned or unassigned</td>
+                  <td class="govuk-table__cell col-so-that">that I can track ongoing work and allocate new work</td>
+                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="was">Was ALLOC-02</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid uid--sub">CM-4.5</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">In prototype</strong></td>
-                  <td class="govuk-table__cell">Low</td>
-                  <td class="govuk-table__cell">to see an audit trail of actions and comments<span class="sothat">so I take the case history in to consideration in future decisions</span><span class="needmeta"><strong class="govuk-tag govuk-tag--blue">Carried over</strong> <span class="was">Was ALLOC-20, ALLOC-22</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain">No easy access to this information in Grey IT</span></td>
+                  <td class="govuk-table__cell col-id"><span class="uid uid--sub">CM-3.2</span></td>
+                  <td class="govuk-table__cell col-level">Low</td>
+                  <td class="govuk-table__cell col-activity">2.Casework Management</td>
+                  <td class="govuk-table__cell col-i-need">to order work by different variables</td>
+                  <td class="govuk-table__cell col-so-that">that I can effectively oversee the work</td>
+                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-notes">(Org name / Org ID / Date submitted / Assigned status)</td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="was">Was ALLOC-03</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid uid--sub">CM-4.6</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">In prototype</strong></td>
-                  <td class="govuk-table__cell">Low</td>
-                  <td class="govuk-table__cell">to comment on a submission<span class="sothat">so that extra information is captured future audits</span><span class="needmeta"><strong class="govuk-tag govuk-tag--blue">Carried over</strong> <span class="was">Was ALLOC-21</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain">No support in RPD - managed in Grey IT.</span></td>
+                  <td class="govuk-table__cell col-id"><span class="uid uid--sub">CM-3.3</span></td>
+                  <td class="govuk-table__cell col-level">Low</td>
+                  <td class="govuk-table__cell col-activity">2.Casework Management</td>
+                  <td class="govuk-table__cell col-i-need">to see the workload of my team</td>
+                  <td class="govuk-table__cell col-so-that">that I can manage their workload</td>
+                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="was">Was ALLOC-10</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid uid--sub">CM-3.4</span></td>
+                  <td class="govuk-table__cell col-level">Low</td>
+                  <td class="govuk-table__cell col-activity">2.Casework Management</td>
+                  <td class="govuk-table__cell col-i-need">to asign specific submissions to a caseworker</td>
+                  <td class="govuk-table__cell col-so-that">caseworkers with the relevant experience get the right submissions</td>
+                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="was">Was ALLOC-09, ALLOC-12</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid">CM-4</span></td>
+                  <td class="govuk-table__cell col-level"></td>
+                  <td class="govuk-table__cell col-activity">2.Casework Management</td>
+                  <td class="govuk-table__cell col-i-need">to see and sort my work in one place</td>
+                  <td class="govuk-table__cell col-so-that">I can work efficiently</td>
+                  <td class="govuk-table__cell col-pain-point">No support on RPD - managed in Grey IT. Caseworkers must refer to multiple spreadsheets to manage their workload.</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="statusnote">The basic user has an "Assigned to me" tab listing their own work, sortable by column.</span><span class="was">Was ALLOC-16, ALLOC-17, ALLOC-18, ALLOC-19, ALLOC-20, ALLOC-21, ALLOC-22, CWA1, CWA4</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid uid--assigned">AI-1</span></td>
+                  <td class="govuk-table__cell col-level"></td>
+                  <td class="govuk-table__cell col-activity">3.Active Investigation + Comparison</td>
+                  <td class="govuk-table__cell col-i-need">to select and compare specific data sets</td>
+                  <td class="govuk-table__cell col-so-that">I know if there are anomalies that need investigation</td>
+                  <td class="govuk-table__cell col-pain-point">All compliance checks are manual, with no functionality for comparing or flagging anomalies in the data within the RPD service. This is very time consuming, and reduces time to focus on the actual checks.</td>
+                  <td class="govuk-table__cell col-notes">Must include previous years and abiity to split out data by subsidiaries (to see those with the highest tonnage and turnover)</td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="was">Was CC1, SPV3</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid uid--assigned">AI-2</span></td>
+                  <td class="govuk-table__cell col-level"></td>
+                  <td class="govuk-table__cell col-activity">3.Active Investigation + Comparison</td>
+                  <td class="govuk-table__cell col-i-need">to see all information on a producer in one place</td>
+                  <td class="govuk-table__cell col-so-that">I can reduce the time needed to find it</td>
+                  <td class="govuk-table__cell col-pain-point">Producer data needed for compliance checks are scattered across the RPD servcie, Power BI reports and the submitted data files. Grey IT had to be evolved to bring it together in a way that makes producer data accessible</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="was">Was SPV1</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid uid--assigned">AI-3</span></td>
+                  <td class="govuk-table__cell col-level"></td>
+                  <td class="govuk-table__cell col-activity">3.Active Investigation + Comparison</td>
+                  <td class="govuk-table__cell col-i-need">to see how a producer is progressing with submissions within a relevant year</td>
+                  <td class="govuk-table__cell col-so-that">I can nudge them towards compliance if needed</td>
+                  <td class="govuk-table__cell col-pain-point">Unable to easily see if a producer have complied and where they are in the process.
+RPD and Power BI reports provide a scattered landscape of data, making it impossible to track where producers are in the process and where they are/aren't compliant</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="was">Was SPV2</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid uid--assigned">AI-4</span></td>
+                  <td class="govuk-table__cell col-level"></td>
+                  <td class="govuk-table__cell col-activity">3.Active Investigation + Comparison</td>
+                  <td class="govuk-table__cell col-i-need">to be able to see the history of a producer's system activity and notes</td>
+                  <td class="govuk-table__cell col-so-that">I can make informed decisions</td>
+                  <td class="govuk-table__cell col-pain-point">All case notes and email communication with producers must be stored for audit purposes. Currently, producer case information is stored in multiple repositories - folders on Sharepoint and in various Grey IT spreadsheets. This makes it hard to build a picture of a single producer and to conduct investigations and audits</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--yellow">Partly</strong><span class="was">Was SPV5</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid uid--assigned">AI-5</span></td>
+                  <td class="govuk-table__cell col-level"></td>
+                  <td class="govuk-table__cell col-activity">3.Active Investigation + Comparison</td>
+                  <td class="govuk-table__cell col-i-need">to see the details of a producer's payment</td>
+                  <td class="govuk-table__cell col-so-that">I know when to chase for payment</td>
+                  <td class="govuk-table__cell col-pain-point">Due to manual work and no integration with the FSS service, BACS payment are difficult to trace and machw ith a producer. Regulators must trawl through spreadsheets to try to match payment details to producers. This causes delays in chasing outstanding payments.</td>
+                  <td class="govuk-table__cell col-notes">Jason, FYI there was a note about re-wording...?</td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--yellow">Partly</strong><span class="was">Was PAY1</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid uid--assigned">EC-1</span></td>
+                  <td class="govuk-table__cell col-level"></td>
+                  <td class="govuk-table__cell col-activity">4.Engagement / Contact</td>
+                  <td class="govuk-table__cell col-i-need">to see current contact details for a producer</td>
+                  <td class="govuk-table__cell col-so-that">so that I can support them when needed</td>
+                  <td class="govuk-table__cell col-pain-point">Regulators can't rely on the RPD service to show up-to-date contact details, which means they must go in to the most recent CSV submission to confirm no changes have been made to email addresses. RPD doesn't pick email changes, but retain the original one regardless</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="was">Was SPV6</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid uid--assigned">EC-2</span></td>
+                  <td class="govuk-table__cell col-level"></td>
+                  <td class="govuk-table__cell col-activity">4.Engagement / Contact</td>
+                  <td class="govuk-table__cell col-i-need">to be notified when a producer or scheme gets in touch</td>
+                  <td class="govuk-table__cell col-so-that">we can reply promptly</td>
+                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="was">Was SPV4</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid uid--assigned">EC-3</span></td>
+                  <td class="govuk-table__cell col-level"></td>
+                  <td class="govuk-table__cell col-activity">4.Engagement / Contact</td>
+                  <td class="govuk-table__cell col-i-need">to send reminders and missed deadline alerts to producers and schemes</td>
+                  <td class="govuk-table__cell col-so-that">they know what to do and when</td>
+                  <td class="govuk-table__cell col-pain-point">Regulators have a large overhead of work with manuallty chasing, notifying and 'nudging' producers to complete tasks. For each stage of the service, several rounds of bulk emails are sent to producer who have not yet completed tasks. The RPD service only has a few automatic emails issued.</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--yellow">Partly</strong><span class="was">Was SAN1</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid uid--assigned">EC-4</span></td>
+                  <td class="govuk-table__cell col-level"></td>
+                  <td class="govuk-table__cell col-activity">4.Engagement / Contact</td>
+                  <td class="govuk-table__cell col-i-need">any reminders to be logged in the service</td>
+                  <td class="govuk-table__cell col-so-that">so I can see who has received what</td>
+                  <td class="govuk-table__cell col-pain-point">emergent need / logical flipside of service comms automation</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="statusnote">Sent notifications appear in the notification sent history and reminders are tagged in the producer activity log.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid uid--assigned">EC-5</span></td>
+                  <td class="govuk-table__cell col-level"></td>
+                  <td class="govuk-table__cell col-activity">4.Engagement / Contact</td>
+                  <td class="govuk-table__cell col-i-need">to notify producers and schemes of actions taken by the regulator</td>
+                  <td class="govuk-table__cell col-so-that">they know how to proceed</td>
+                  <td class="govuk-table__cell col-pain-point">Regulators have a large overhead of work with manuallty chasing, notifying and 'nudging' producers to complete tasks. For each stage of the service, several rounds of bulk emails are sent to producer who have not yet completed tasks. The RPD service only has a few automatic emails issued.</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--yellow">Partly</strong><span class="was">Was SAN1</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid uid--assigned">AP-1</span></td>
+                  <td class="govuk-table__cell col-level"></td>
+                  <td class="govuk-table__cell col-activity">5.Audit preparation and inspection</td>
+                  <td class="govuk-table__cell col-i-need">I need an offline friendly and easy-to-fill-in form to fill in during the audit</td>
+                  <td class="govuk-table__cell col-so-that">I can make the most of my time on site</td>
+                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong><span class="statusnote">There is no audit visit or inspection journey in the prototype.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid uid--assigned">AP-2</span></td>
+                  <td class="govuk-table__cell col-level"></td>
+                  <td class="govuk-table__cell col-activity">5.Audit preparation and inspection</td>
+                  <td class="govuk-table__cell col-i-need">the producer to explain their data submission in detail ahead of a visit</td>
+                  <td class="govuk-table__cell col-so-that">I can dig deeper make the most of my time on site</td>
+                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong><span class="statusnote">There is no audit visit or inspection journey in the prototype.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid uid--assigned">AP-3</span></td>
+                  <td class="govuk-table__cell col-level"></td>
+                  <td class="govuk-table__cell col-activity">5.Audit preparation and inspection</td>
+                  <td class="govuk-table__cell col-i-need">the producer to express clearly what they did wrong and how they'll fix it following an inspection</td>
+                  <td class="govuk-table__cell col-so-that">I am sure they understand what they need to do and there is a record for tracking and future reference</td>
+                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong><span class="statusnote">There is no audit visit or inspection journey in the prototype.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid uid--assigned">XC-1</span></td>
+                  <td class="govuk-table__cell col-level"></td>
+                  <td class="govuk-table__cell col-activity">6.Cross-cutting need / Non-functional requirement</td>
+                  <td class="govuk-table__cell col-i-need">to see 'live' data</td>
+                  <td class="govuk-table__cell col-so-that">I am confident my decisions are accurate</td>
+                  <td class="govuk-table__cell col-pain-point">Regulators work on copies of data in Grey iT which is usually 2-3 days old. PowerBI reports have 24h delay in showing data. This means the regulators don't have a real view of what is happening on the service - for instance, what producers to chase for fees</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong><span class="was">Was TD1</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid uid--assigned">XC-2</span></td>
+                  <td class="govuk-table__cell col-level"></td>
+                  <td class="govuk-table__cell col-activity">6.Cross-cutting need / Non-functional requirement</td>
+                  <td class="govuk-table__cell col-i-need">to trust the data</td>
+                  <td class="govuk-table__cell col-so-that">I am confident my decisions are accurate</td>
+                  <td class="govuk-table__cell col-pain-point">Regulators work on different snapshots of data - within the EA and across the nations. There's no shared view of the service and you will give different answers depending on who you ask. Regulators don't trust the data they see.</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--yellow">Partly</strong><span class="was">Was TD2</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid uid--assigned">XC-3</span></td>
+                  <td class="govuk-table__cell col-level"></td>
+                  <td class="govuk-table__cell col-activity">6.Cross-cutting need / Non-functional requirement</td>
+                  <td class="govuk-table__cell col-i-need">to see the details of the query I've made</td>
+                  <td class="govuk-table__cell col-so-that">I know the data I get is what I need</td>
+                  <td class="govuk-table__cell col-pain-point">When using PowerBI reports, complex filtering and various options for slicing the data, makes it hard to confidently trust the data. Incidents have happened when important data dropped off, which delayed important actions.</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-ro-ea-audits-and-freeriders"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-ro-devolved"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--yellow">Partly</strong><span class="was">Was TD3</span></td>
                 </tr>
               </tbody>
             </table>
-          </section>
-
-          <section class="theme">
-            <h3 class="govuk-heading-m" id="active-investigation-and-comparison">Active investigation and comparison <span class="theme-count">(AI) &middot; 5 needs</span></h3>
-            <table class="govuk-table needs">
-              <colgroup><col class="col-id"><col class="col-status"><col class="col-level"><col class="col-need"><col class="col-pain"></colgroup>
-              <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Active investigation and comparison user needs</caption>
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">ID</th>
-                  <th scope="col" class="govuk-table__header">In prototype</th>
-                  <th scope="col" class="govuk-table__header">Level</th>
-                  <th scope="col" class="govuk-table__header">I need&hellip;</th>
-                  <th scope="col" class="govuk-table__header">Pain point</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">AI-1</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">In prototype</strong></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                  <td class="govuk-table__cell">to select and compare specific data sets<span class="sothat">I know if there are anomalies that need investigation</span><span class="needmeta"><span class="was">Was CC1, SPV3</span></span><span class="sourcenote">Note in the log: Must include previous years and abiity to split out data by subsidiaries (to see those with the highest tonnage and turnover)</span></td>
-                  <td class="govuk-table__cell"><span class="pain">All compliance checks are manual, with no functionality for comparing or flagging anomalies in the data within the RPD service. This is very time consuming, and reduces time to focus on the actual checks.</span></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">AI-2</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">In prototype</strong></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                  <td class="govuk-table__cell">to see all information on a producer in one place<span class="sothat">I can reduce the time needed to find it</span><span class="needmeta"><span class="was">Was SPV1</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain">Producer data needed for compliance checks are scattered across the RPD servcie, Power BI reports and the submitted data files. Grey IT had to be evolved to bring it together in a way that makes producer data accessible</span></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">AI-3</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">In prototype</strong></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                  <td class="govuk-table__cell">to see how a producer is progressing with submissions within a relevant year<span class="sothat">I can nudge them towards compliance if needed</span><span class="needmeta"><span class="was">Was SPV2</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain">Unable to easily see if a producer have complied and where they are in the process.
-RPD and Power BI reports provide a scattered landscape of data, making it impossible to track where producers are in the process and where they are/aren't compliant</span></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">AI-4</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Partly</strong></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                  <td class="govuk-table__cell">to be able to see the history of a producer's system activity and notes<span class="sothat">I can make informed decisions</span><span class="needmeta"><span class="was">Was SPV5</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain">All case notes and email communication with producers must be stored for audit purposes. Currently, producer case information is stored in multiple repositories - folders on Sharepoint and in various Grey IT spreadsheets. This makes it hard to build a picture of a single producer and to conduct investigations and audits</span></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">AI-5</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Partly</strong></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                  <td class="govuk-table__cell">to see the details of a producer's payment<span class="sothat">I know when to chase for payment</span><span class="needmeta"><span class="was">Was PAY1</span></span><span class="sourcenote">Note in the log: Jason, FYI there was a note about re-wording...?</span></td>
-                  <td class="govuk-table__cell"><span class="pain">Due to manual work and no integration with the FSS service, BACS payment are difficult to trace and machw ith a producer. Regulators must trawl through spreadsheets to try to match payment details to producers. This causes delays in chasing outstanding payments.</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </section>
-
-          <section class="theme">
-            <h3 class="govuk-heading-m" id="engagement-and-contact">Engagement and contact <span class="theme-count">(EC) &middot; 5 needs</span></h3>
-            <table class="govuk-table needs">
-              <colgroup><col class="col-id"><col class="col-status"><col class="col-level"><col class="col-need"><col class="col-pain"></colgroup>
-              <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Engagement and contact user needs</caption>
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">ID</th>
-                  <th scope="col" class="govuk-table__header">In prototype</th>
-                  <th scope="col" class="govuk-table__header">Level</th>
-                  <th scope="col" class="govuk-table__header">I need&hellip;</th>
-                  <th scope="col" class="govuk-table__header">Pain point</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">EC-1</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">In prototype</strong></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                  <td class="govuk-table__cell">to see current contact details for a producer<span class="sothat">so that I can support them when needed</span><span class="needmeta"><span class="was">Was SPV6</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain">Regulators can't rely on the RPD service to show up-to-date contact details, which means they must go in to the most recent CSV submission to confirm no changes have been made to email addresses. RPD doesn't pick email changes, but retain the original one regardless</span></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">EC-2</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">In prototype</strong></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                  <td class="govuk-table__cell">to be notified when a producer or scheme gets in touch<span class="sothat">we can reply promptly</span><span class="needmeta"><span class="was">Was SPV4</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">EC-3</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Partly</strong></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                  <td class="govuk-table__cell">to send reminders and missed deadline alerts to producers and schemes<span class="sothat">they know what to do and when</span><span class="needmeta"><span class="was">Was SAN1</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain">Regulators have a large overhead of work with manuallty chasing, notifying and 'nudging' producers to complete tasks. For each stage of the service, several rounds of bulk emails are sent to producer who have not yet completed tasks. The RPD service only has a few automatic emails issued.</span></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">EC-4</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="statusnote">Sent notifications appear in the notification sent history and reminders are tagged in the producer activity log.</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                  <td class="govuk-table__cell">any reminders to be logged in the service<span class="sothat">so I can see who has received what</span></td>
-                  <td class="govuk-table__cell"><span class="pain">emergent need / logical flipside of service comms automation</span></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">EC-5</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Partly</strong></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                  <td class="govuk-table__cell">to notify producers and schemes of actions taken by the regulator<span class="sothat">they know how to proceed</span><span class="needmeta"><span class="was">Was SAN1</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain">Regulators have a large overhead of work with manuallty chasing, notifying and 'nudging' producers to complete tasks. For each stage of the service, several rounds of bulk emails are sent to producer who have not yet completed tasks. The RPD service only has a few automatic emails issued.</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </section>
-
-          <section class="theme">
-            <h3 class="govuk-heading-m" id="audit-preparation-and-inspection">Audit preparation and inspection <span class="theme-count">(AP) &middot; 3 needs</span></h3>
-            <table class="govuk-table needs">
-              <colgroup><col class="col-id"><col class="col-status"><col class="col-level"><col class="col-need"><col class="col-pain"></colgroup>
-              <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Audit preparation and inspection user needs</caption>
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">ID</th>
-                  <th scope="col" class="govuk-table__header">In prototype</th>
-                  <th scope="col" class="govuk-table__header">Level</th>
-                  <th scope="col" class="govuk-table__header">I need&hellip;</th>
-                  <th scope="col" class="govuk-table__header">Pain point</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">AP-1</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong><span class="statusnote">There is no audit visit or inspection journey in the prototype.</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                  <td class="govuk-table__cell">I need an offline friendly and easy-to-fill-in form to fill in during the audit<span class="sothat">I can make the most of my time on site</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">AP-2</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong><span class="statusnote">There is no audit visit or inspection journey in the prototype.</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                  <td class="govuk-table__cell">the producer to explain their data submission in detail ahead of a visit<span class="sothat">I can dig deeper make the most of my time on site</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">AP-3</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong><span class="statusnote">There is no audit visit or inspection journey in the prototype.</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                  <td class="govuk-table__cell">the producer to express clearly what they did wrong and how they'll fix it following an inspection<span class="sothat">I am sure they understand what they need to do and there is a record for tracking and future reference</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </section>
-
-          <section class="theme">
-            <h3 class="govuk-heading-m" id="cross-cutting-need-non-functional-requirement">Cross-cutting need / non-functional requirement <span class="theme-count">(XC) &middot; 3 needs</span></h3>
-            <table class="govuk-table needs">
-              <colgroup><col class="col-id"><col class="col-status"><col class="col-level"><col class="col-need"><col class="col-pain"></colgroup>
-              <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Cross-cutting need / non-functional requirement user needs</caption>
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">ID</th>
-                  <th scope="col" class="govuk-table__header">In prototype</th>
-                  <th scope="col" class="govuk-table__header">Level</th>
-                  <th scope="col" class="govuk-table__header">I need&hellip;</th>
-                  <th scope="col" class="govuk-table__header">Pain point</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">XC-1</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                  <td class="govuk-table__cell">to see 'live' data<span class="sothat">I am confident my decisions are accurate</span><span class="needmeta"><span class="was">Was TD1</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain">Regulators work on copies of data in Grey iT which is usually 2-3 days old. PowerBI reports have 24h delay in showing data. This means the regulators don't have a real view of what is happening on the service - for instance, what producers to chase for fees</span></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">XC-2</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Partly</strong></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                  <td class="govuk-table__cell">to trust the data<span class="sothat">I am confident my decisions are accurate</span><span class="needmeta"><span class="was">Was TD2</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain">Regulators work on different snapshots of data - within the EA and across the nations. There's no shared view of the service and you will give different answers depending on who you ask. Regulators don't trust the data they see.</span></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">XC-3</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Partly</strong></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                  <td class="govuk-table__cell">to see the details of the query I've made<span class="sothat">I know the data I get is what I need</span><span class="needmeta"><span class="was">Was TD3</span></span></td>
-                  <td class="govuk-table__cell"><span class="pain">When using PowerBI reports, complex filtering and various options for slicing the data, makes it hard to confidently trust the data. Incidents have happened when important data dropped off, which delayed important actions.</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </section>
+          </div>
 
           <h2 class="govuk-heading-l" id="crosswalk">Crosswalk from the retired IDs</h2>
           <div class="govuk-grid-row">
@@ -657,174 +883,174 @@ RPD and Power BI reports provide a scattered landscape of data, making it imposs
             </thead>
             <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">CC1</span></td>
-                  <td class="govuk-table__cell"><span class="uid">AI-1</span></td>
-                  <td class="govuk-table__cell">Merged with SPV3 — the sheet records "Must include previous years etc as per line 9".</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">CC2</span></td>
-                  <td class="govuk-table__cell"><span class="uid">MA-1</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">CC3</span></td>
-                  <td class="govuk-table__cell"><span class="uid">MA-2</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">CC4</span></td>
-                  <td class="govuk-table__cell"><span class="uid">MA-3</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">CC5</span></td>
-                  <td class="govuk-table__cell"><span class="uid">MA-4</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">CWA1</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-4</span></td>
-                  <td class="govuk-table__cell">Mapped by meaning — this need has no row in the log Fia supplied.</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">CWA2</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-1</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">CWA3</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-2</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">CWA4</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-4</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
-                </tr>
-                <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">ALLOC-01</span></td>
                   <td class="govuk-table__cell"><span class="uid">CM-1</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell"></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">ALLOC-02</span></td>
                   <td class="govuk-table__cell"><span class="uid">CM-3.1</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell"></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">ALLOC-03</span></td>
                   <td class="govuk-table__cell"><span class="uid">CM-3.2</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell"></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">ALLOC-04</span></td>
                   <td class="govuk-table__cell"><span class="uid">CM-2.1</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell"></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">ALLOC-05</span></td>
                   <td class="govuk-table__cell"><span class="uid">CM-2.2</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell"></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">ALLOC-06</span></td>
                   <td class="govuk-table__cell"><span class="uid">CM-3</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell"></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">ALLOC-07</span></td>
                   <td class="govuk-table__cell"><span class="uid">CM-2.4</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell"></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">ALLOC-08</span></td>
                   <td class="govuk-table__cell"><span class="uid">CM-2.5</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell"></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">ALLOC-09</span></td>
                   <td class="govuk-table__cell"><span class="uid">CM-3.4</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell"></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">ALLOC-10</span></td>
                   <td class="govuk-table__cell"><span class="uid">CM-3.3</span></td>
-                  <td class="govuk-table__cell">Duplicate of ALLOC-06 — the sheet flags it "duplicate of row 8 ?".</td>
+                  <td class="govuk-table__cell">Duplicate of ALLOC-06 — the retired register flagged it "duplicate of row 8 ?".</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">ALLOC-11</span></td>
                   <td class="govuk-table__cell"><span class="uid">CM-2.6</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell"></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">ALLOC-12</span></td>
                   <td class="govuk-table__cell"><span class="uid">CM-3.4</span></td>
-                  <td class="govuk-table__cell">Duplicate of ALLOC-09 — the sheet flags it "duplicate of row 11 ?".</td>
+                  <td class="govuk-table__cell">Duplicate of ALLOC-09 — the retired register flagged it "duplicate of row 11 ?".</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">ALLOC-13</span></td>
                   <td class="govuk-table__cell"><span class="uid">CM-2.7</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell"></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">ALLOC-14</span></td>
                   <td class="govuk-table__cell"><span class="uid">CM-2</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell"></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">ALLOC-15</span></td>
                   <td class="govuk-table__cell"><span class="uid">CM-2.8</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell"></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">ALLOC-16</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-4.1</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell"><span class="uid">CM-4</span></td>
+                  <td class="govuk-table__cell">No counterpart in the log, which has no sub-needs for the caseworker seeing their own caseload. Points at CM-4, the need covering a caseworker’s own view of their work.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">ALLOC-17</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-4.2</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell"><span class="uid">CM-4</span></td>
+                  <td class="govuk-table__cell">No counterpart in the log, which has no sub-needs for ordering a caseload oldest first. Points at CM-4, the need covering a caseworker’s own view of their work.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">ALLOC-18</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-4.3</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell"><span class="uid">CM-4</span></td>
+                  <td class="govuk-table__cell">No counterpart in the log, which has no sub-needs for seeing which cases the admin flagged as a priority. Points at CM-4, the need covering a caseworker’s own view of their work.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">ALLOC-19</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-4.4</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell"><span class="uid">CM-4</span></td>
+                  <td class="govuk-table__cell">No counterpart in the log, which has no sub-needs for seeing completed cases separately. Points at CM-4, the need covering a caseworker’s own view of their work.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">ALLOC-20</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-4.5</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell"><span class="uid">CM-4</span></td>
+                  <td class="govuk-table__cell">No counterpart in the log, which has no sub-needs for the case history audit trail. Points at CM-4, the need covering a caseworker’s own view of their work.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">ALLOC-21</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-4.6</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell"><span class="uid">CM-4</span></td>
+                  <td class="govuk-table__cell">No counterpart in the log, which has no sub-needs for adding case notes. Points at CM-4, the need covering a caseworker’s own view of their work.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">ALLOC-22</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-4.5</span></td>
-                  <td class="govuk-table__cell">Duplicate of ALLOC-20 — the sheet flags it "duplicate of row 25 ?".</td>
+                  <td class="govuk-table__cell"><span class="uid">CM-4</span></td>
+                  <td class="govuk-table__cell">No counterpart in the log, which has no sub-needs for case activity logged automatically. Points at CM-4, the need covering a caseworker’s own view of their work.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">CC1</span></td>
+                  <td class="govuk-table__cell"><span class="uid">AI-1</span></td>
+                  <td class="govuk-table__cell">Merged with SPV3 — the log records "Must include previous years etc as per line 9".</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">CC2</span></td>
+                  <td class="govuk-table__cell"><span class="uid">MA-1</span></td>
+                  <td class="govuk-table__cell"></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">CC3</span></td>
+                  <td class="govuk-table__cell"><span class="uid">MA-2</span></td>
+                  <td class="govuk-table__cell"></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">CC4</span></td>
+                  <td class="govuk-table__cell"><span class="uid">MA-3</span></td>
+                  <td class="govuk-table__cell"></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">CC5</span></td>
+                  <td class="govuk-table__cell"><span class="uid">MA-4</span></td>
+                  <td class="govuk-table__cell"></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">CWA1</span></td>
+                  <td class="govuk-table__cell"><span class="uid">CM-4</span></td>
+                  <td class="govuk-table__cell">Mapped by meaning — this need has no row in the log.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">CWA2</span></td>
+                  <td class="govuk-table__cell"><span class="uid">CM-1</span></td>
+                  <td class="govuk-table__cell"></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">CWA3</span></td>
+                  <td class="govuk-table__cell"><span class="uid">CM-2</span></td>
+                  <td class="govuk-table__cell"></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">CWA4</span></td>
+                  <td class="govuk-table__cell"><span class="uid">CM-4</span></td>
+                  <td class="govuk-table__cell"></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">PAY1</span></td>
                   <td class="govuk-table__cell"><span class="uid">AI-5</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell"></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">PAY2</span></td>
                   <td class="govuk-table__cell"><span class="uid">MA-5</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell"></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">PAY3</span></td>
                   <td class="govuk-table__cell"><span class="uid">MA-6</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell"></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">SAN1</span></td>
@@ -834,52 +1060,52 @@ RPD and Power BI reports provide a scattered landscape of data, making it imposs
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">SAN2</span></td>
                   <td class="govuk-table__cell"><span class="uid">CM-1</span></td>
-                  <td class="govuk-table__cell">Removed as a separate need — the sheet records "Remove", "Covered by line 14 and line 10".</td>
+                  <td class="govuk-table__cell">Removed as a separate need — the log records "Remove", "Covered by line 14 and line 10".</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">SPV1</span></td>
                   <td class="govuk-table__cell"><span class="uid">AI-2</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell"></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">SPV2</span></td>
                   <td class="govuk-table__cell"><span class="uid">AI-3</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell"></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">SPV3</span></td>
                   <td class="govuk-table__cell"><span class="uid">AI-1</span></td>
-                  <td class="govuk-table__cell">Merged into AI-1 — the sheet records "As per line 2".</td>
+                  <td class="govuk-table__cell">Merged into AI-1 — the log records "As per line 2".</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">SPV4</span></td>
                   <td class="govuk-table__cell"><span class="uid">CM-1</span> <span class="uid">EC-2</span></td>
-                  <td class="govuk-table__cell">Split into two needs — the sheet records "Split into two needs - submission notification and communciations notifications".</td>
+                  <td class="govuk-table__cell">Split into two needs — the log records "Split into two needs - submission notification and communciations notifications".</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">SPV5</span></td>
                   <td class="govuk-table__cell"><span class="uid">AI-4</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell"></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">SPV6</span></td>
                   <td class="govuk-table__cell"><span class="uid">EC-1</span></td>
-                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                  <td class="govuk-table__cell"></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">TD1</span></td>
                   <td class="govuk-table__cell"><span class="uid">XC-1</span></td>
-                  <td class="govuk-table__cell">Re-cut as a cross-cutting need — the sheet records "Remove as need - include as ‘Cross-cutting’ user needs / Principles / Hygiene / NFRs".</td>
+                  <td class="govuk-table__cell">Re-cut as a cross-cutting need — the log records "Remove as need - include as ‘Cross-cutting’ user needs / Principles / Hygiene / NFRs".</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">TD2</span></td>
                   <td class="govuk-table__cell"><span class="uid">XC-2</span></td>
-                  <td class="govuk-table__cell">Re-cut as a cross-cutting need — the sheet records "Remove as need - include as ‘Cross-cutting’ user needs / Principles / Hygiene / NFRs".</td>
+                  <td class="govuk-table__cell">Re-cut as a cross-cutting need — the log records "Remove as need - include as ‘Cross-cutting’ user needs / Principles / Hygiene / NFRs".</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="uid">TD3</span></td>
                   <td class="govuk-table__cell"><span class="uid">XC-3</span></td>
-                  <td class="govuk-table__cell">Re-cut as a cross-cutting need — the sheet records "Remove as need - include as ‘Cross-cutting’ user needs / Principles / Hygiene / NFRs".</td>
+                  <td class="govuk-table__cell">Re-cut as a cross-cutting need — the log records "Remove as need - include as ‘Cross-cutting’ user needs / Principles / Hygiene / NFRs".</td>
                 </tr>
             </tbody>
           </table>

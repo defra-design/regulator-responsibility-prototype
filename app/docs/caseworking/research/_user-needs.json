@@ -2,55 +2,74 @@
   "meta": {
     "title": "Regulator user needs",
     "source": "User needs log_RPD Regulators.ods, sheet \"User needs by activity\", gathered by Fia",
+    "sourceSheet": "User needs by activity",
     "imported": "2026-08-06",
+    "updated": "2026-08-07",
     "supersedes": "regulator-user-needs-epics (retired epic and case work allocation register)",
-    "idScheme": "Activity prefix plus number, continuing the numbering in the source log. Sub-needs use a decimal (CM-2.1)."
+    "idScheme": "Activity prefix plus number, continuing the numbering in the log. Sub-needs use a decimal (CM-2.1)."
   },
+  "columns": [
+    "ID",
+    "Level",
+    "Activity",
+    "I need...",
+    "So that...",
+    "Pain point",
+    "Notes",
+    "RO (EA - Audits and FreeRiders)",
+    "Team Leader (EA)",
+    "Case Worker (EA - Schemes)",
+    "Case Worker (EA - Direct Producers)",
+    "RO (Devolved)"
+  ],
   "activities": [
     {
       "key": "MA",
-      "title": "Monitoring and auto-flagging"
+      "title": "1.Monitoring + Auto-flagging"
     },
     {
       "key": "CM",
-      "title": "Casework management"
+      "title": "2.Casework Management"
     },
     {
       "key": "AI",
-      "title": "Active investigation and comparison"
+      "title": "3.Active Investigation + Comparison"
     },
     {
       "key": "EC",
-      "title": "Engagement and contact"
+      "title": "4.Engagement / Contact"
     },
     {
       "key": "AP",
-      "title": "Audit preparation and inspection"
+      "title": "5.Audit preparation and inspection"
     },
     {
       "key": "XC",
-      "title": "Cross-cutting need / non-functional requirement"
+      "title": "6.Cross-cutting need / Non-functional requirement"
     }
   ],
   "needs": [
     {
       "id": "MA-1",
-      "activity": "Monitoring and auto-flagging",
+      "sourceId": "MA-1",
+      "idAssigned": false,
       "activityKey": "MA",
-      "level": "High",
-      "need": "to see flags for differences in data comparisons for a producer",
-      "soThat": "I can find out if there is something wrong",
-      "painPoint": "All compliance checks are manual, with no functionality for comparing or flagging anomalies in the data within the RPD service. This is very time consuming, and reduces time to focus on the actual checks.",
-      "notes": "",
-      "roles": {
+      "sourceRow": 2,
+      "placeholder": false,
+      "cells": {
+        "ID": "MA-1",
+        "Level": "High",
+        "Activity": "1.Monitoring + Auto-flagging",
+        "I need...": "to see flags for differences in data comparisons for a producer",
+        "So that...": "I can find out if there is something wrong",
+        "Pain point": "All compliance checks are manual, with no functionality for comparing or flagging anomalies in the data within the RPD service. This is very time consuming, and reduces time to focus on the actual checks.",
+        "Notes": "",
         "RO (EA - Audits and FreeRiders)": "Yes",
         "Team Leader (EA)": "?",
         "Case Worker (EA - Schemes)": "Yes",
         "Case Worker (EA - Direct Producers)": "Yes",
         "RO (Devolved)": "Yes"
       },
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
-      "sourceRow": 2,
       "supersedes": [
         "CC2"
       ],
@@ -59,17 +78,52 @@
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
-      "id": "MA-2",
-      "activity": "Monitoring and auto-flagging",
+      "id": "MA-1.1",
+      "sourceId": "MA-1.1",
+      "idAssigned": false,
       "activityKey": "MA",
-      "level": "",
-      "need": "to see differences in data comparisons across the programme",
-      "soThat": "I can identify trends and risk",
-      "painPoint": "There is no efficient tool supporting the Compliance team with managing risks, identifying risk patterns and fraud across the service.",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 3,
+      "placeholder": true,
+      "cells": {
+        "ID": "MA-1.1",
+        "Level": "Low",
+        "Activity": "1.Monitoring + Auto-flagging",
+        "I need...": "",
+        "So that...": "",
+        "Pain point": "",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
+      "supersedes": [],
+      "status": "",
+      "statusNote": "",
+      "statusBasis": ""
+    },
+    {
+      "id": "MA-2",
+      "sourceId": "",
+      "idAssigned": true,
+      "activityKey": "MA",
       "sourceRow": 4,
+      "placeholder": false,
+      "cells": {
+        "ID": "",
+        "Level": "",
+        "Activity": "1.Monitoring + Auto-flagging",
+        "I need...": "to see differences in data comparisons across the programme",
+        "So that...": "I can identify trends and risk",
+        "Pain point": "There is no efficient tool supporting the Compliance team with managing risks, identifying risk patterns and fraud across the service.",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
         "CC3"
       ],
@@ -79,16 +133,25 @@
     },
     {
       "id": "MA-3",
-      "activity": "Monitoring and auto-flagging",
+      "sourceId": "",
+      "idAssigned": true,
       "activityKey": "MA",
-      "level": "",
-      "need": "to check company data",
-      "soThat": "I know the organisation is who they say they are",
-      "painPoint": "Checks agains Companies house are frequent and ongoing to ensure compliance. These checks are currently done manually - either directly on the Companies house website, or via 3rd party sofware (FAME)",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 5,
+      "placeholder": false,
+      "cells": {
+        "ID": "",
+        "Level": "",
+        "Activity": "1.Monitoring + Auto-flagging",
+        "I need...": "to check company data",
+        "So that...": "I know the organisation is who they say they are",
+        "Pain point": "Checks agains Companies house are frequent and ongoing to ensure compliance. These checks are currently done manually - either directly on the Companies house website, or via 3rd party sofware (FAME)",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
         "CC4"
       ],
@@ -98,16 +161,25 @@
     },
     {
       "id": "MA-4",
-      "activity": "Monitoring and auto-flagging",
+      "sourceId": "",
+      "idAssigned": true,
       "activityKey": "MA",
-      "level": "",
-      "need": "data checks to be configurable",
-      "soThat": "I can adjust them to support changes in our priorities or the legislation",
-      "painPoint": "How we run checks change and evolve over time. RPD and the PowerBI reports we use are mostly 'frozen in time' and its hard to get any changes done. This is one reason why we use Grey IT, so we can control how checks are run and make changes ourselves.",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 6,
+      "placeholder": false,
+      "cells": {
+        "ID": "",
+        "Level": "",
+        "Activity": "1.Monitoring + Auto-flagging",
+        "I need...": "data checks to be configurable",
+        "So that...": "I can adjust them to support changes in our priorities or the legislation",
+        "Pain point": "How we run checks change and evolve over time. RPD and the PowerBI reports we use are mostly 'frozen in time' and its hard to get any changes done. This is one reason why we use Grey IT, so we can control how checks are run and make changes ourselves.",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
         "CC5"
       ],
@@ -117,16 +189,25 @@
     },
     {
       "id": "MA-5",
-      "activity": "Monitoring and auto-flagging",
+      "sourceId": "",
+      "idAssigned": true,
       "activityKey": "MA",
-      "level": "",
-      "need": "to see an overview of all payments",
-      "soThat": "I can track fees across the programme",
-      "painPoint": "There is no cross-service overview or tracking of producer payments. This casuses delalys in chasing outstanding payments.",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 7,
+      "placeholder": false,
+      "cells": {
+        "ID": "",
+        "Level": "",
+        "Activity": "1.Monitoring + Auto-flagging",
+        "I need...": "to see an overview of all payments",
+        "So that...": "I can track fees across the programme",
+        "Pain point": "There is no cross-service overview or tracking of producer payments. This casuses delalys in chasing outstanding payments.",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
         "PAY2"
       ],
@@ -136,16 +217,25 @@
     },
     {
       "id": "MA-6",
-      "activity": "Monitoring and auto-flagging",
+      "sourceId": "",
+      "idAssigned": true,
       "activityKey": "MA",
-      "level": "",
-      "need": "to be know when a payment is overdue",
-      "soThat": "I know when to chase for payment",
-      "painPoint": "There is no list or flags telling me what payments are overdue. This casuses delalys in chasing outstanding payments.",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 8,
+      "placeholder": false,
+      "cells": {
+        "ID": "",
+        "Level": "",
+        "Activity": "1.Monitoring + Auto-flagging",
+        "I need...": "to be know when a payment is overdue",
+        "So that...": "I know when to chase for payment",
+        "Pain point": "There is no list or flags telling me what payments are overdue. This casuses delalys in chasing outstanding payments.",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
         "PAY3"
       ],
@@ -155,16 +245,25 @@
     },
     {
       "id": "CM-1",
-      "activity": "Casework management",
+      "sourceId": "CM-1",
+      "idAssigned": false,
       "activityKey": "CM",
-      "level": "High",
-      "need": "to be notified about new work coming in",
-      "soThat": "I can do the work or delegate it to others",
-      "painPoint": "The RPD service doesn't notify regulators on new events and updates. They have to manually go in to look at diferent reports on both RPD and PowerBI to identify new events, e.g. if a re-submission have been made. This adds to their workload and there's a risk important tasks may be missed out.",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 9,
+      "placeholder": false,
+      "cells": {
+        "ID": "CM-1",
+        "Level": "High",
+        "Activity": "2.Casework Management",
+        "I need...": "to be notified about new work coming in",
+        "So that...": "I can do the work or delegate it to others",
+        "Pain point": "The RPD service doesn't notify regulators on new events and updates. They have to manually go in to look at diferent reports on both RPD and PowerBI to identify new events, e.g. if a re-submission have been made. This adds to their workload and there's a risk important tasks may be missed out.",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
         "ALLOC-01",
         "CWA2",
@@ -177,16 +276,25 @@
     },
     {
       "id": "CM-2",
-      "activity": "Casework management",
+      "sourceId": "CM-2",
+      "idAssigned": false,
       "activityKey": "CM",
-      "level": "High",
-      "need": "to asign submissions to myself or others",
-      "soThat": "work is prioritised and tracked",
-      "painPoint": "No support in RPD - managed in Grey IT.",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 10,
+      "placeholder": false,
+      "cells": {
+        "ID": "CM-2",
+        "Level": "High",
+        "Activity": "2.Casework Management",
+        "I need...": "to asign submissions to myself or others",
+        "So that...": "work is prioritised and tracked",
+        "Pain point": "No support in RPD - managed in Grey IT.",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
         "ALLOC-14",
         "CWA3"
@@ -197,16 +305,25 @@
     },
     {
       "id": "CM-2.1",
-      "activity": "Casework management",
+      "sourceId": "CM-2.1",
+      "idAssigned": false,
       "activityKey": "CM",
-      "level": "Low",
-      "need": "to easily view the details of a submission",
-      "soThat": "that I can assess how to allocate it",
-      "painPoint": "",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 11,
+      "placeholder": false,
+      "cells": {
+        "ID": "CM-2.1",
+        "Level": "Low",
+        "Activity": "2.Casework Management",
+        "I need...": "to easily view the details of a submission",
+        "So that...": "that I can assess how to allocate it",
+        "Pain point": "",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
         "ALLOC-04"
       ],
@@ -216,16 +333,25 @@
     },
     {
       "id": "CM-2.2",
-      "activity": "Casework management",
+      "sourceId": "CM-2.2",
+      "idAssigned": false,
       "activityKey": "CM",
-      "level": "Low",
-      "need": "to prioritise submissions",
-      "soThat": "that caseworkers work on them first",
-      "painPoint": "",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 12,
+      "placeholder": false,
+      "cells": {
+        "ID": "CM-2.2",
+        "Level": "Low",
+        "Activity": "2.Casework Management",
+        "I need...": "to prioritise submissions",
+        "So that...": "that caseworkers work on them first",
+        "Pain point": "",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
         "ALLOC-05"
       ],
@@ -235,16 +361,25 @@
     },
     {
       "id": "CM-2.3",
-      "activity": "Casework management",
+      "sourceId": "CM-2.3",
+      "idAssigned": false,
       "activityKey": "CM",
-      "level": "Low",
-      "need": "to comment on a submission",
-      "soThat": "that extra information is captured for the caseworker and any future audit",
-      "painPoint": "",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 13,
+      "placeholder": false,
+      "cells": {
+        "ID": "CM-2.3",
+        "Level": "Low",
+        "Activity": "2.Casework Management",
+        "I need...": "to comment on a submission",
+        "So that...": "that extra information is captured for the caseworker and any future audit",
+        "Pain point": "",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [],
       "status": "Partly",
       "statusNote": "Case notes can be added on the certificate details page, but no note or instruction can be attached at the point of assigning.",
@@ -252,16 +387,25 @@
     },
     {
       "id": "CM-2.4",
-      "activity": "Casework management",
+      "sourceId": "CM-2.4",
+      "idAssigned": false,
       "activityKey": "CM",
-      "level": "Low",
-      "need": "to search for a producer or compliance scheme",
-      "soThat": "that I can quickly find and assign their submission",
-      "painPoint": "",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 14,
+      "placeholder": false,
+      "cells": {
+        "ID": "CM-2.4",
+        "Level": "Low",
+        "Activity": "2.Casework Management",
+        "I need...": "to search for a producer or compliance scheme",
+        "So that...": "that I can quickly find and assign their submission",
+        "Pain point": "",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
         "ALLOC-07"
       ],
@@ -271,16 +415,25 @@
     },
     {
       "id": "CM-2.5",
-      "activity": "Casework management",
+      "sourceId": "CM-2.5",
+      "idAssigned": false,
       "activityKey": "CM",
-      "level": "Low",
-      "need": "to assign submissions to an area team",
-      "soThat": "that team leaders can allocate tasks for those submissions to their team",
-      "painPoint": "",
-      "notes": "Added 'area' back in @jason (and kept the red, not sure why it was red but...)",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 15,
+      "placeholder": false,
+      "cells": {
+        "ID": "CM-2.5",
+        "Level": "Low",
+        "Activity": "2.Casework Management",
+        "I need...": "to assign submissions to an area team",
+        "So that...": "that team leaders can allocate tasks for those submissions to their team",
+        "Pain point": "",
+        "Notes": "Added 'area' back in @jason (and kept the red, not sure why it was red but...)",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
         "ALLOC-08"
       ],
@@ -290,16 +443,25 @@
     },
     {
       "id": "CM-2.6",
-      "activity": "Casework management",
+      "sourceId": "CM-2.6",
+      "idAssigned": false,
       "activityKey": "CM",
-      "level": "Low",
-      "need": "to assign a number of submissions at once across my team",
-      "soThat": "I can assign large numbers of submissions easily",
-      "painPoint": "",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 16,
+      "placeholder": false,
+      "cells": {
+        "ID": "CM-2.6",
+        "Level": "Low",
+        "Activity": "2.Casework Management",
+        "I need...": "to assign a number of submissions at once across my team",
+        "So that...": "I can assign large numbers of submissions easily",
+        "Pain point": "",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
         "ALLOC-11"
       ],
@@ -309,16 +471,25 @@
     },
     {
       "id": "CM-2.7",
-      "activity": "Casework management",
+      "sourceId": "CM-2.7",
+      "idAssigned": false,
       "activityKey": "CM",
-      "level": "Low",
-      "need": "to see who worked on a producer last",
-      "soThat": "I can assign work to the casework with relevant experience",
-      "painPoint": "",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 17,
+      "placeholder": false,
+      "cells": {
+        "ID": "CM-2.7",
+        "Level": "Low",
+        "Activity": "2.Casework Management",
+        "I need...": "to see who worked on a producer last",
+        "So that...": "I can assign work to the casework with relevant experience",
+        "Pain point": "",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
         "ALLOC-13"
       ],
@@ -328,16 +499,25 @@
     },
     {
       "id": "CM-2.8",
-      "activity": "Casework management",
+      "sourceId": "CM-2.8",
+      "idAssigned": false,
       "activityKey": "CM",
-      "level": "Low",
-      "need": "to unassign submissions from caseworkers and myself",
-      "soThat": "that I can re-assign them if needed",
-      "painPoint": "",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 18,
+      "placeholder": false,
+      "cells": {
+        "ID": "CM-2.8",
+        "Level": "Low",
+        "Activity": "2.Casework Management",
+        "I need...": "to unassign submissions from caseworkers and myself",
+        "So that...": "that I can re-assign them if needed",
+        "Pain point": "",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
         "ALLOC-15"
       ],
@@ -347,33 +527,77 @@
     },
     {
       "id": "CM-2.9",
-      "activity": "Casework management",
+      "sourceId": "CM-2.9",
+      "idAssigned": false,
       "activityKey": "CM",
-      "level": "Low",
-      "need": "producers to be allocated based on their location",
-      "soThat": "I don't have to manually allocate submissions",
-      "painPoint": "",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 19,
+      "placeholder": false,
+      "cells": {
+        "ID": "CM-2.9",
+        "Level": "Low",
+        "Activity": "2.Casework Management",
+        "I need...": "producers to be allocated based on their location",
+        "So that...": "I don't have to manually allocate submissions",
+        "Pain point": "",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [],
       "status": "Partly",
       "statusNote": "The pre-assigned journey scopes producers to caseworkers in their own nation, but the caseworker claims from that list rather than the service allocating on location.",
       "statusBasis": "Assessed against the prototype, 6 August 2026"
     },
     {
-      "id": "CM-3",
-      "activity": "Casework management",
+      "id": "CM-2.10",
+      "sourceId": "CM-2.10",
+      "idAssigned": false,
       "activityKey": "CM",
-      "level": "High",
-      "need": "to see the workload across the team",
-      "soThat": "work is distributed evenly and nothing is missed",
-      "painPoint": "No support on RPD - managed in Grey IT. Caseworkers must manually change statuses, which they don't always remember to do. Team leaders must chase caseworkers to manually change statuses so they have a correct view of the workload.",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
+      "sourceRow": 20,
+      "placeholder": true,
+      "cells": {
+        "ID": "CM-2.10",
+        "Level": "Low",
+        "Activity": "2.Casework Management",
+        "I need...": "",
+        "So that...": "",
+        "Pain point": "",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
+      "supersedes": [],
+      "status": "",
+      "statusNote": "",
+      "statusBasis": ""
+    },
+    {
+      "id": "CM-3",
+      "sourceId": "CM-3",
+      "idAssigned": false,
+      "activityKey": "CM",
       "sourceRow": 21,
+      "placeholder": false,
+      "cells": {
+        "ID": "CM-3",
+        "Level": "High",
+        "Activity": "2.Casework Management",
+        "I need...": "to see the workload across the team",
+        "So that...": "work is distributed evenly and nothing is missed",
+        "Pain point": "No support on RPD - managed in Grey IT. Caseworkers must manually change statuses, which they don't always remember to do. Team leaders must chase caseworkers to manually change statuses so they have a correct view of the workload.",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
         "ALLOC-06"
       ],
@@ -383,16 +607,25 @@
     },
     {
       "id": "CM-3.1",
-      "activity": "Casework management",
+      "sourceId": "CM-3.1",
+      "idAssigned": false,
       "activityKey": "CM",
-      "level": "Low",
-      "need": "to see which submissions are assigned or unassigned",
-      "soThat": "that I can track ongoing work and allocate new work",
-      "painPoint": "",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 22,
+      "placeholder": false,
+      "cells": {
+        "ID": "CM-3.1",
+        "Level": "Low",
+        "Activity": "2.Casework Management",
+        "I need...": "to see which submissions are assigned or unassigned",
+        "So that...": "that I can track ongoing work and allocate new work",
+        "Pain point": "",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
         "ALLOC-02"
       ],
@@ -402,16 +635,25 @@
     },
     {
       "id": "CM-3.2",
-      "activity": "Casework management",
+      "sourceId": "CM-3.2",
+      "idAssigned": false,
       "activityKey": "CM",
-      "level": "Low",
-      "need": "to order work by different variables",
-      "soThat": "that I can effectively oversee the work",
-      "painPoint": "",
-      "notes": "(Org name / Org ID / Date submitted / Assigned status)",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 23,
+      "placeholder": false,
+      "cells": {
+        "ID": "CM-3.2",
+        "Level": "Low",
+        "Activity": "2.Casework Management",
+        "I need...": "to order work by different variables",
+        "So that...": "that I can effectively oversee the work",
+        "Pain point": "",
+        "Notes": "(Org name / Org ID / Date submitted / Assigned status)",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
         "ALLOC-03"
       ],
@@ -421,16 +663,25 @@
     },
     {
       "id": "CM-3.3",
-      "activity": "Casework management",
+      "sourceId": "CM-3.3",
+      "idAssigned": false,
       "activityKey": "CM",
-      "level": "Low",
-      "need": "to see the workload of my team",
-      "soThat": "that I can manage their workload",
-      "painPoint": "",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 24,
+      "placeholder": false,
+      "cells": {
+        "ID": "CM-3.3",
+        "Level": "Low",
+        "Activity": "2.Casework Management",
+        "I need...": "to see the workload of my team",
+        "So that...": "that I can manage their workload",
+        "Pain point": "",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
         "ALLOC-10"
       ],
@@ -440,16 +691,25 @@
     },
     {
       "id": "CM-3.4",
-      "activity": "Casework management",
+      "sourceId": "CM-3.4",
+      "idAssigned": false,
       "activityKey": "CM",
-      "level": "Low",
-      "need": "to asign specific submissions to a caseworker",
-      "soThat": "caseworkers with the relevant experience get the right submissions",
-      "painPoint": "",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 25,
+      "placeholder": false,
+      "cells": {
+        "ID": "CM-3.4",
+        "Level": "Low",
+        "Activity": "2.Casework Management",
+        "I need...": "to asign specific submissions to a caseworker",
+        "So that...": "caseworkers with the relevant experience get the right submissions",
+        "Pain point": "",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
         "ALLOC-09",
         "ALLOC-12"
@@ -460,17 +720,33 @@
     },
     {
       "id": "CM-4",
-      "activity": "Casework management",
+      "sourceId": "CM-4",
+      "idAssigned": false,
       "activityKey": "CM",
-      "level": "",
-      "need": "to see and sort my work in one place",
-      "soThat": "I can work efficiently",
-      "painPoint": "No support on RPD - managed in Grey IT. Caseworkers must refer to multiple spreadsheets to manage their workload.",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 26,
+      "placeholder": false,
+      "cells": {
+        "ID": "CM-4",
+        "Level": "",
+        "Activity": "2.Casework Management",
+        "I need...": "to see and sort my work in one place",
+        "So that...": "I can work efficiently",
+        "Pain point": "No support on RPD - managed in Grey IT. Caseworkers must refer to multiple spreadsheets to manage their workload.",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
+        "ALLOC-16",
+        "ALLOC-17",
+        "ALLOC-18",
+        "ALLOC-19",
+        "ALLOC-20",
+        "ALLOC-21",
+        "ALLOC-22",
         "CWA1",
         "CWA4"
       ],
@@ -479,138 +755,26 @@
       "statusBasis": "Assessed against the prototype, 6 August 2026"
     },
     {
-      "id": "CM-4.1",
-      "activity": "Casework management",
-      "activityKey": "CM",
-      "level": "Low",
-      "need": "to see what's assigned to me",
-      "soThat": "so that I can work on it",
-      "painPoint": "No support in RPD - managed in Grey IT.",
-      "notes": "",
-      "roles": {},
-      "source": "Carried over verbatim from the retired case work allocation log, row 18",
-      "sourceRow": null,
-      "carriedOver": true,
-      "supersedes": [
-        "ALLOC-16"
-      ],
-      "status": "In prototype",
-      "statusNote": "",
-      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
-    },
-    {
-      "id": "CM-4.2",
-      "activity": "Casework management",
-      "activityKey": "CM",
-      "level": "Low",
-      "need": "to see the oldest submissions first",
-      "soThat": "so that I work on them in the right order",
-      "painPoint": "No support in RPD - managed in Grey IT.",
-      "notes": "",
-      "roles": {},
-      "source": "Carried over verbatim from the retired case work allocation log, row 19",
-      "sourceRow": null,
-      "carriedOver": true,
-      "supersedes": [
-        "ALLOC-17"
-      ],
-      "status": "In prototype",
-      "statusNote": "",
-      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
-    },
-    {
-      "id": "CM-4.3",
-      "activity": "Casework management",
-      "activityKey": "CM",
-      "level": "Low",
-      "need": "to see what submissions are a priority",
-      "soThat": "so that I can work on them first",
-      "painPoint": "No support in RPD - managed in Grey IT.",
-      "notes": "",
-      "roles": {},
-      "source": "Carried over verbatim from the retired case work allocation log, row 20",
-      "sourceRow": null,
-      "carriedOver": true,
-      "supersedes": [
-        "ALLOC-18"
-      ],
-      "status": "Not in prototype",
-      "statusNote": "",
-      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
-    },
-    {
-      "id": "CM-4.4",
-      "activity": "Casework management",
-      "activityKey": "CM",
-      "level": "Low",
-      "need": "to see submissions I've completed",
-      "soThat": "so I can return to them if needed",
-      "painPoint": "No support in RPD - managed in Grey IT.",
-      "notes": "",
-      "roles": {},
-      "source": "Carried over verbatim from the retired case work allocation log, row 24",
-      "sourceRow": null,
-      "carriedOver": true,
-      "supersedes": [
-        "ALLOC-19"
-      ],
-      "status": "In prototype",
-      "statusNote": "",
-      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
-    },
-    {
-      "id": "CM-4.5",
-      "activity": "Casework management",
-      "activityKey": "CM",
-      "level": "Low",
-      "need": "to see an audit trail of actions and comments",
-      "soThat": "so I take the case history in to consideration in future decisions",
-      "painPoint": "No easy access to this information in Grey IT",
-      "notes": "",
-      "roles": {},
-      "source": "Carried over verbatim from the retired case work allocation log, row 25",
-      "sourceRow": null,
-      "carriedOver": true,
-      "supersedes": [
-        "ALLOC-20",
-        "ALLOC-22"
-      ],
-      "status": "In prototype",
-      "statusNote": "",
-      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
-    },
-    {
-      "id": "CM-4.6",
-      "activity": "Casework management",
-      "activityKey": "CM",
-      "level": "Low",
-      "need": "to comment on a submission",
-      "soThat": "so that extra information is captured future audits",
-      "painPoint": "No support in RPD - managed in Grey IT.",
-      "notes": "",
-      "roles": {},
-      "source": "Carried over verbatim from the retired case work allocation log, row 26",
-      "sourceRow": null,
-      "carriedOver": true,
-      "supersedes": [
-        "ALLOC-21"
-      ],
-      "status": "In prototype",
-      "statusNote": "",
-      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
-    },
-    {
       "id": "AI-1",
-      "activity": "Active investigation and comparison",
+      "sourceId": "",
+      "idAssigned": true,
       "activityKey": "AI",
-      "level": "",
-      "need": "to select and compare specific data sets",
-      "soThat": "I know if there are anomalies that need investigation",
-      "painPoint": "All compliance checks are manual, with no functionality for comparing or flagging anomalies in the data within the RPD service. This is very time consuming, and reduces time to focus on the actual checks.",
-      "notes": "Must include previous years and abiity to split out data by subsidiaries (to see those with the highest tonnage and turnover)",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 28,
+      "placeholder": false,
+      "cells": {
+        "ID": "",
+        "Level": "",
+        "Activity": "3.Active Investigation + Comparison",
+        "I need...": "to select and compare specific data sets",
+        "So that...": "I know if there are anomalies that need investigation",
+        "Pain point": "All compliance checks are manual, with no functionality for comparing or flagging anomalies in the data within the RPD service. This is very time consuming, and reduces time to focus on the actual checks.",
+        "Notes": "Must include previous years and abiity to split out data by subsidiaries (to see those with the highest tonnage and turnover)",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
         "CC1",
         "SPV3"
@@ -621,16 +785,25 @@
     },
     {
       "id": "AI-2",
-      "activity": "Active investigation and comparison",
+      "sourceId": "",
+      "idAssigned": true,
       "activityKey": "AI",
-      "level": "",
-      "need": "to see all information on a producer in one place",
-      "soThat": "I can reduce the time needed to find it",
-      "painPoint": "Producer data needed for compliance checks are scattered across the RPD servcie, Power BI reports and the submitted data files. Grey IT had to be evolved to bring it together in a way that makes producer data accessible",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 29,
+      "placeholder": false,
+      "cells": {
+        "ID": "",
+        "Level": "",
+        "Activity": "3.Active Investigation + Comparison",
+        "I need...": "to see all information on a producer in one place",
+        "So that...": "I can reduce the time needed to find it",
+        "Pain point": "Producer data needed for compliance checks are scattered across the RPD servcie, Power BI reports and the submitted data files. Grey IT had to be evolved to bring it together in a way that makes producer data accessible",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
         "SPV1"
       ],
@@ -640,16 +813,25 @@
     },
     {
       "id": "AI-3",
-      "activity": "Active investigation and comparison",
+      "sourceId": "",
+      "idAssigned": true,
       "activityKey": "AI",
-      "level": "",
-      "need": "to see how a producer is progressing with submissions within a relevant year",
-      "soThat": "I can nudge them towards compliance if needed",
-      "painPoint": "Unable to easily see if a producer have complied and where they are in the process.\nRPD and Power BI reports provide a scattered landscape of data, making it impossible to track where producers are in the process and where they are/aren't compliant",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 30,
+      "placeholder": false,
+      "cells": {
+        "ID": "",
+        "Level": "",
+        "Activity": "3.Active Investigation + Comparison",
+        "I need...": "to see how a producer is progressing with submissions within a relevant year",
+        "So that...": "I can nudge them towards compliance if needed",
+        "Pain point": "Unable to easily see if a producer have complied and where they are in the process.\nRPD and Power BI reports provide a scattered landscape of data, making it impossible to track where producers are in the process and where they are/aren't compliant",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
         "SPV2"
       ],
@@ -659,16 +841,25 @@
     },
     {
       "id": "AI-4",
-      "activity": "Active investigation and comparison",
+      "sourceId": "",
+      "idAssigned": true,
       "activityKey": "AI",
-      "level": "",
-      "need": "to be able to see the history of a producer's system activity and notes",
-      "soThat": "I can make informed decisions",
-      "painPoint": "All case notes and email communication with producers must be stored for audit purposes. Currently, producer case information is stored in multiple repositories - folders on Sharepoint and in various Grey IT spreadsheets. This makes it hard to build a picture of a single producer and to conduct investigations and audits",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 31,
+      "placeholder": false,
+      "cells": {
+        "ID": "",
+        "Level": "",
+        "Activity": "3.Active Investigation + Comparison",
+        "I need...": "to be able to see the history of a producer's system activity and notes",
+        "So that...": "I can make informed decisions",
+        "Pain point": "All case notes and email communication with producers must be stored for audit purposes. Currently, producer case information is stored in multiple repositories - folders on Sharepoint and in various Grey IT spreadsheets. This makes it hard to build a picture of a single producer and to conduct investigations and audits",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
         "SPV5"
       ],
@@ -678,16 +869,25 @@
     },
     {
       "id": "AI-5",
-      "activity": "Active investigation and comparison",
+      "sourceId": "",
+      "idAssigned": true,
       "activityKey": "AI",
-      "level": "",
-      "need": "to see the details of a producer's payment",
-      "soThat": "I know when to chase for payment",
-      "painPoint": "Due to manual work and no integration with the FSS service, BACS payment are difficult to trace and machw ith a producer. Regulators must trawl through spreadsheets to try to match payment details to producers. This causes delays in chasing outstanding payments.",
-      "notes": "Jason, FYI there was a note about re-wording...?",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 32,
+      "placeholder": false,
+      "cells": {
+        "ID": "",
+        "Level": "",
+        "Activity": "3.Active Investigation + Comparison",
+        "I need...": "to see the details of a producer's payment",
+        "So that...": "I know when to chase for payment",
+        "Pain point": "Due to manual work and no integration with the FSS service, BACS payment are difficult to trace and machw ith a producer. Regulators must trawl through spreadsheets to try to match payment details to producers. This causes delays in chasing outstanding payments.",
+        "Notes": "Jason, FYI there was a note about re-wording...?",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
         "PAY1"
       ],
@@ -697,16 +897,25 @@
     },
     {
       "id": "EC-1",
-      "activity": "Engagement and contact",
+      "sourceId": "",
+      "idAssigned": true,
       "activityKey": "EC",
-      "level": "",
-      "need": "to see current contact details for a producer",
-      "soThat": "so that I can support them when needed",
-      "painPoint": "Regulators can't rely on the RPD service to show up-to-date contact details, which means they must go in to the most recent CSV submission to confirm no changes have been made to email addresses. RPD doesn't pick email changes, but retain the original one regardless",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 33,
+      "placeholder": false,
+      "cells": {
+        "ID": "",
+        "Level": "",
+        "Activity": "4.Engagement / Contact",
+        "I need...": "to see current contact details for a producer",
+        "So that...": "so that I can support them when needed",
+        "Pain point": "Regulators can't rely on the RPD service to show up-to-date contact details, which means they must go in to the most recent CSV submission to confirm no changes have been made to email addresses. RPD doesn't pick email changes, but retain the original one regardless",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
         "SPV6"
       ],
@@ -716,16 +925,25 @@
     },
     {
       "id": "EC-2",
-      "activity": "Engagement and contact",
+      "sourceId": "",
+      "idAssigned": true,
       "activityKey": "EC",
-      "level": "",
-      "need": "to be notified when a producer or scheme gets in touch",
-      "soThat": "we can reply promptly",
-      "painPoint": "",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 34,
+      "placeholder": false,
+      "cells": {
+        "ID": "",
+        "Level": "",
+        "Activity": "4.Engagement / Contact",
+        "I need...": "to be notified when a producer or scheme gets in touch",
+        "So that...": "we can reply promptly",
+        "Pain point": "",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
         "SPV4"
       ],
@@ -735,16 +953,25 @@
     },
     {
       "id": "EC-3",
-      "activity": "Engagement and contact",
+      "sourceId": "",
+      "idAssigned": true,
       "activityKey": "EC",
-      "level": "",
-      "need": "to send reminders and missed deadline alerts to producers and schemes",
-      "soThat": "they know what to do and when",
-      "painPoint": "Regulators have a large overhead of work with manuallty chasing, notifying and 'nudging' producers to complete tasks. For each stage of the service, several rounds of bulk emails are sent to producer who have not yet completed tasks. The RPD service only has a few automatic emails issued.",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 35,
+      "placeholder": false,
+      "cells": {
+        "ID": "",
+        "Level": "",
+        "Activity": "4.Engagement / Contact",
+        "I need...": "to send reminders and missed deadline alerts to producers and schemes",
+        "So that...": "they know what to do and when",
+        "Pain point": "Regulators have a large overhead of work with manuallty chasing, notifying and 'nudging' producers to complete tasks. For each stage of the service, several rounds of bulk emails are sent to producer who have not yet completed tasks. The RPD service only has a few automatic emails issued.",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
         "SAN1"
       ],
@@ -754,16 +981,25 @@
     },
     {
       "id": "EC-4",
-      "activity": "Engagement and contact",
+      "sourceId": "",
+      "idAssigned": true,
       "activityKey": "EC",
-      "level": "",
-      "need": "any reminders to be logged in the service",
-      "soThat": "so I can see who has received what",
-      "painPoint": "emergent need / logical flipside of service comms automation",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 36,
+      "placeholder": false,
+      "cells": {
+        "ID": "",
+        "Level": "",
+        "Activity": "4.Engagement / Contact",
+        "I need...": "any reminders to be logged in the service",
+        "So that...": "so I can see who has received what",
+        "Pain point": "emergent need / logical flipside of service comms automation",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [],
       "status": "In prototype",
       "statusNote": "Sent notifications appear in the notification sent history and reminders are tagged in the producer activity log.",
@@ -771,16 +1007,25 @@
     },
     {
       "id": "EC-5",
-      "activity": "Engagement and contact",
+      "sourceId": "",
+      "idAssigned": true,
       "activityKey": "EC",
-      "level": "",
-      "need": "to notify producers and schemes of actions taken by the regulator",
-      "soThat": "they know how to proceed",
-      "painPoint": "Regulators have a large overhead of work with manuallty chasing, notifying and 'nudging' producers to complete tasks. For each stage of the service, several rounds of bulk emails are sent to producer who have not yet completed tasks. The RPD service only has a few automatic emails issued.",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 37,
+      "placeholder": false,
+      "cells": {
+        "ID": "",
+        "Level": "",
+        "Activity": "4.Engagement / Contact",
+        "I need...": "to notify producers and schemes of actions taken by the regulator",
+        "So that...": "they know how to proceed",
+        "Pain point": "Regulators have a large overhead of work with manuallty chasing, notifying and 'nudging' producers to complete tasks. For each stage of the service, several rounds of bulk emails are sent to producer who have not yet completed tasks. The RPD service only has a few automatic emails issued.",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
         "SAN1"
       ],
@@ -790,16 +1035,25 @@
     },
     {
       "id": "AP-1",
-      "activity": "Audit preparation and inspection",
+      "sourceId": "",
+      "idAssigned": true,
       "activityKey": "AP",
-      "level": "",
-      "need": "I need an offline friendly and easy-to-fill-in form to fill in during the audit",
-      "soThat": "I can make the most of my time on site",
-      "painPoint": "",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 38,
+      "placeholder": false,
+      "cells": {
+        "ID": "",
+        "Level": "",
+        "Activity": "5.Audit preparation and inspection",
+        "I need...": "I need an offline friendly and easy-to-fill-in form to fill in during the audit",
+        "So that...": "I can make the most of my time on site",
+        "Pain point": "",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [],
       "status": "Not in prototype",
       "statusNote": "There is no audit visit or inspection journey in the prototype.",
@@ -807,16 +1061,25 @@
     },
     {
       "id": "AP-2",
-      "activity": "Audit preparation and inspection",
+      "sourceId": "",
+      "idAssigned": true,
       "activityKey": "AP",
-      "level": "",
-      "need": "the producer to explain their data submission in detail ahead of a visit",
-      "soThat": "I can dig deeper make the most of my time on site",
-      "painPoint": "",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 39,
+      "placeholder": false,
+      "cells": {
+        "ID": "",
+        "Level": "",
+        "Activity": "5.Audit preparation and inspection",
+        "I need...": "the producer to explain their data submission in detail ahead of a visit",
+        "So that...": "I can dig deeper make the most of my time on site",
+        "Pain point": "",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [],
       "status": "Not in prototype",
       "statusNote": "There is no audit visit or inspection journey in the prototype.",
@@ -824,16 +1087,25 @@
     },
     {
       "id": "AP-3",
-      "activity": "Audit preparation and inspection",
+      "sourceId": "",
+      "idAssigned": true,
       "activityKey": "AP",
-      "level": "",
-      "need": "the producer to express clearly what they did wrong and how they'll fix it following an inspection",
-      "soThat": "I am sure they understand what they need to do and there is a record for tracking and future reference",
-      "painPoint": "",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 40,
+      "placeholder": false,
+      "cells": {
+        "ID": "",
+        "Level": "",
+        "Activity": "5.Audit preparation and inspection",
+        "I need...": "the producer to express clearly what they did wrong and how they'll fix it following an inspection",
+        "So that...": "I am sure they understand what they need to do and there is a record for tracking and future reference",
+        "Pain point": "",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [],
       "status": "Not in prototype",
       "statusNote": "There is no audit visit or inspection journey in the prototype.",
@@ -841,16 +1113,25 @@
     },
     {
       "id": "XC-1",
-      "activity": "Cross-cutting need / non-functional requirement",
+      "sourceId": "",
+      "idAssigned": true,
       "activityKey": "XC",
-      "level": "",
-      "need": "to see 'live' data",
-      "soThat": "I am confident my decisions are accurate",
-      "painPoint": "Regulators work on copies of data in Grey iT which is usually 2-3 days old. PowerBI reports have 24h delay in showing data. This means the regulators don't have a real view of what is happening on the service - for instance, what producers to chase for fees",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 41,
+      "placeholder": false,
+      "cells": {
+        "ID": "",
+        "Level": "",
+        "Activity": "6.Cross-cutting need / Non-functional requirement",
+        "I need...": "to see 'live' data",
+        "So that...": "I am confident my decisions are accurate",
+        "Pain point": "Regulators work on copies of data in Grey iT which is usually 2-3 days old. PowerBI reports have 24h delay in showing data. This means the regulators don't have a real view of what is happening on the service - for instance, what producers to chase for fees",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
         "TD1"
       ],
@@ -860,16 +1141,25 @@
     },
     {
       "id": "XC-2",
-      "activity": "Cross-cutting need / non-functional requirement",
+      "sourceId": "",
+      "idAssigned": true,
       "activityKey": "XC",
-      "level": "",
-      "need": "to trust the data",
-      "soThat": "I am confident my decisions are accurate",
-      "painPoint": "Regulators work on different snapshots of data - within the EA and across the nations. There's no shared view of the service and you will give different answers depending on who you ask. Regulators don't trust the data they see.",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 42,
+      "placeholder": false,
+      "cells": {
+        "ID": "",
+        "Level": "",
+        "Activity": "6.Cross-cutting need / Non-functional requirement",
+        "I need...": "to trust the data",
+        "So that...": "I am confident my decisions are accurate",
+        "Pain point": "Regulators work on different snapshots of data - within the EA and across the nations. There's no shared view of the service and you will give different answers depending on who you ask. Regulators don't trust the data they see.",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
         "TD2"
       ],
@@ -879,16 +1169,25 @@
     },
     {
       "id": "XC-3",
-      "activity": "Cross-cutting need / non-functional requirement",
+      "sourceId": "",
+      "idAssigned": true,
       "activityKey": "XC",
-      "level": "",
-      "need": "to see the details of the query I've made",
-      "soThat": "I know the data I get is what I need",
-      "painPoint": "When using PowerBI reports, complex filtering and various options for slicing the data, makes it hard to confidently trust the data. Incidents have happened when important data dropped off, which delayed important actions.",
-      "notes": "",
-      "roles": {},
-      "source": "User needs log (RPD Regulators), sheet \"User needs by activity\"",
       "sourceRow": 43,
+      "placeholder": false,
+      "cells": {
+        "ID": "",
+        "Level": "",
+        "Activity": "6.Cross-cutting need / Non-functional requirement",
+        "I need...": "to see the details of the query I've made",
+        "So that...": "I know the data I get is what I need",
+        "Pain point": "When using PowerBI reports, complex filtering and various options for slicing the data, makes it hard to confidently trust the data. Incidents have happened when important data dropped off, which delayed important actions.",
+        "Notes": "",
+        "RO (EA - Audits and FreeRiders)": "",
+        "Team Leader (EA)": "",
+        "Case Worker (EA - Schemes)": "",
+        "Case Worker (EA - Direct Producers)": "",
+        "RO (Devolved)": ""
+      },
       "supersedes": [
         "TD3"
       ],
@@ -898,78 +1197,6 @@
     }
   ],
   "crosswalk": [
-    {
-      "old": "CC1",
-      "new": [
-        "AI-1"
-      ],
-      "oldStatus": "In prototype",
-      "note": "Merged with SPV3 — the sheet records \"Must include previous years etc as per line 9\"."
-    },
-    {
-      "old": "CC2",
-      "new": [
-        "MA-1"
-      ],
-      "oldStatus": "In prototype",
-      "note": ""
-    },
-    {
-      "old": "CC3",
-      "new": [
-        "MA-2"
-      ],
-      "oldStatus": "In prototype",
-      "note": ""
-    },
-    {
-      "old": "CC4",
-      "new": [
-        "MA-3"
-      ],
-      "oldStatus": "In prototype",
-      "note": ""
-    },
-    {
-      "old": "CC5",
-      "new": [
-        "MA-4"
-      ],
-      "oldStatus": "Not in prototype",
-      "note": ""
-    },
-    {
-      "old": "CWA1",
-      "new": [
-        "CM-4"
-      ],
-      "oldStatus": "In prototype",
-      "note": "Mapped by meaning — this need has no row in the log Fia supplied."
-    },
-    {
-      "old": "CWA2",
-      "new": [
-        "CM-1"
-      ],
-      "oldStatus": "Not in prototype",
-      "note": ""
-    },
-    {
-      "old": "CWA3",
-      "new": [
-        "CM-2"
-      ],
-      "oldStatus": "Partly",
-      "note": ""
-    },
-    {
-      "old": "CWA4",
-      "new": [
-        "CM-4"
-      ],
-      "oldStatus": "Partly",
-      "note": ""
-    },
     {
       "old": "ALLOC-01",
       "new": [
@@ -1048,7 +1275,7 @@
         "CM-3.3"
       ],
       "oldStatus": "In prototype",
-      "note": "Duplicate of ALLOC-06 — the sheet flags it \"duplicate of row 8 ?\"."
+      "note": "Duplicate of ALLOC-06 — the retired register flagged it \"duplicate of row 8 ?\"."
     },
     {
       "old": "ALLOC-11",
@@ -1064,7 +1291,7 @@
         "CM-3.4"
       ],
       "oldStatus": "In prototype",
-      "note": "Duplicate of ALLOC-09 — the sheet flags it \"duplicate of row 11 ?\"."
+      "note": "Duplicate of ALLOC-09 — the retired register flagged it \"duplicate of row 11 ?\"."
     },
     {
       "old": "ALLOC-13",
@@ -1093,58 +1320,130 @@
     {
       "old": "ALLOC-16",
       "new": [
-        "CM-4.1"
+        "CM-4"
       ],
       "oldStatus": "In prototype",
-      "note": ""
+      "note": "No counterpart in the log, which has no sub-needs for the caseworker seeing their own caseload. Points at CM-4, the need covering a caseworker’s own view of their work."
     },
     {
       "old": "ALLOC-17",
       "new": [
-        "CM-4.2"
+        "CM-4"
+      ],
+      "oldStatus": "In prototype",
+      "note": "No counterpart in the log, which has no sub-needs for ordering a caseload oldest first. Points at CM-4, the need covering a caseworker’s own view of their work."
+    },
+    {
+      "old": "ALLOC-18",
+      "new": [
+        "CM-4"
+      ],
+      "oldStatus": "Not in prototype",
+      "note": "No counterpart in the log, which has no sub-needs for seeing which cases the admin flagged as a priority. Points at CM-4, the need covering a caseworker’s own view of their work."
+    },
+    {
+      "old": "ALLOC-19",
+      "new": [
+        "CM-4"
+      ],
+      "oldStatus": "In prototype",
+      "note": "No counterpart in the log, which has no sub-needs for seeing completed cases separately. Points at CM-4, the need covering a caseworker’s own view of their work."
+    },
+    {
+      "old": "ALLOC-20",
+      "new": [
+        "CM-4"
+      ],
+      "oldStatus": "In prototype",
+      "note": "No counterpart in the log, which has no sub-needs for the case history audit trail. Points at CM-4, the need covering a caseworker’s own view of their work."
+    },
+    {
+      "old": "ALLOC-21",
+      "new": [
+        "CM-4"
+      ],
+      "oldStatus": "In prototype",
+      "note": "No counterpart in the log, which has no sub-needs for adding case notes. Points at CM-4, the need covering a caseworker’s own view of their work."
+    },
+    {
+      "old": "ALLOC-22",
+      "new": [
+        "CM-4"
+      ],
+      "oldStatus": "In prototype",
+      "note": "No counterpart in the log, which has no sub-needs for case activity logged automatically. Points at CM-4, the need covering a caseworker’s own view of their work."
+    },
+    {
+      "old": "CC1",
+      "new": [
+        "AI-1"
+      ],
+      "oldStatus": "In prototype",
+      "note": "Merged with SPV3 — the log records \"Must include previous years etc as per line 9\"."
+    },
+    {
+      "old": "CC2",
+      "new": [
+        "MA-1"
       ],
       "oldStatus": "In prototype",
       "note": ""
     },
     {
-      "old": "ALLOC-18",
+      "old": "CC3",
       "new": [
-        "CM-4.3"
+        "MA-2"
+      ],
+      "oldStatus": "In prototype",
+      "note": ""
+    },
+    {
+      "old": "CC4",
+      "new": [
+        "MA-3"
+      ],
+      "oldStatus": "In prototype",
+      "note": ""
+    },
+    {
+      "old": "CC5",
+      "new": [
+        "MA-4"
       ],
       "oldStatus": "Not in prototype",
       "note": ""
     },
     {
-      "old": "ALLOC-19",
+      "old": "CWA1",
       "new": [
-        "CM-4.4"
+        "CM-4"
       ],
       "oldStatus": "In prototype",
+      "note": "Mapped by meaning — this need has no row in the log."
+    },
+    {
+      "old": "CWA2",
+      "new": [
+        "CM-1"
+      ],
+      "oldStatus": "Not in prototype",
       "note": ""
     },
     {
-      "old": "ALLOC-20",
+      "old": "CWA3",
       "new": [
-        "CM-4.5"
+        "CM-2"
       ],
-      "oldStatus": "In prototype",
+      "oldStatus": "Partly",
       "note": ""
     },
     {
-      "old": "ALLOC-21",
+      "old": "CWA4",
       "new": [
-        "CM-4.6"
+        "CM-4"
       ],
-      "oldStatus": "In prototype",
+      "oldStatus": "Partly",
       "note": ""
-    },
-    {
-      "old": "ALLOC-22",
-      "new": [
-        "CM-4.5"
-      ],
-      "oldStatus": "In prototype",
-      "note": "Duplicate of ALLOC-20 — the sheet flags it \"duplicate of row 25 ?\"."
     },
     {
       "old": "PAY1",
@@ -1185,7 +1484,7 @@
         "CM-1"
       ],
       "oldStatus": "Partly",
-      "note": "Removed as a separate need — the sheet records \"Remove\", \"Covered by line 14 and line 10\"."
+      "note": "Removed as a separate need — the log records \"Remove\", \"Covered by line 14 and line 10\"."
     },
     {
       "old": "SPV1",
@@ -1209,7 +1508,7 @@
         "AI-1"
       ],
       "oldStatus": "In prototype",
-      "note": "Merged into AI-1 — the sheet records \"As per line 2\"."
+      "note": "Merged into AI-1 — the log records \"As per line 2\"."
     },
     {
       "old": "SPV4",
@@ -1218,7 +1517,7 @@
         "EC-2"
       ],
       "oldStatus": "In prototype",
-      "note": "Split into two needs — the sheet records \"Split into two needs - submission notification and communciations notifications\"."
+      "note": "Split into two needs — the log records \"Split into two needs - submission notification and communciations notifications\"."
     },
     {
       "old": "SPV5",
@@ -1242,7 +1541,7 @@
         "XC-1"
       ],
       "oldStatus": "Not in prototype",
-      "note": "Re-cut as a cross-cutting need — the sheet records \"Remove as need - include as ‘Cross-cutting’ user needs / Principles / Hygiene / NFRs\"."
+      "note": "Re-cut as a cross-cutting need — the log records \"Remove as need - include as ‘Cross-cutting’ user needs / Principles / Hygiene / NFRs\"."
     },
     {
       "old": "TD2",
@@ -1250,7 +1549,7 @@
         "XC-2"
       ],
       "oldStatus": "Partly",
-      "note": "Re-cut as a cross-cutting need — the sheet records \"Remove as need - include as ‘Cross-cutting’ user needs / Principles / Hygiene / NFRs\"."
+      "note": "Re-cut as a cross-cutting need — the log records \"Remove as need - include as ‘Cross-cutting’ user needs / Principles / Hygiene / NFRs\"."
     },
     {
       "old": "TD3",
@@ -1258,7 +1557,7 @@
         "XC-3"
       ],
       "oldStatus": "Partly",
-      "note": "Re-cut as a cross-cutting need — the sheet records \"Remove as need - include as ‘Cross-cutting’ user needs / Principles / Hygiene / NFRs\"."
+      "note": "Re-cut as a cross-cutting need — the log records \"Remove as need - include as ‘Cross-cutting’ user needs / Principles / Hygiene / NFRs\"."
     }
   ]
 }

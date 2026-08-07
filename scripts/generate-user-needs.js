@@ -33,61 +33,51 @@ function isSub (id) {
   return id.split('-')[1].indexOf('.') !== -1
 }
 
+// One row per row of the source sheet, one cell per source column, in source
+// order. The ID cell shows the assigned ID where the log left it blank.
 function needRow (n) {
-  const tag = STATUS_TAG[n.status] || 'govuk-tag--grey'
-  const parts = []
-  parts.push('                <tr class="govuk-table__row">')
-  parts.push('                  <td class="govuk-table__cell"><span class="uid' + (isSub(n.id) ? ' uid--sub' : '') + '">' + esc(n.id) + '</span></td>')
-  parts.push('                  <td class="govuk-table__cell"><strong class="govuk-tag ' + tag + '">' + esc(n.status) + '</strong>' +
-    (n.statusNote ? '<span class="statusnote">' + esc(n.statusNote) + '</span>' : '') + '</td>')
-  parts.push('                  <td class="govuk-table__cell">' + (n.level ? esc(n.level) : '<span class="pain empty">&mdash;</span>') + '</td>')
-
-  let need = esc(n.need)
-  if (n.soThat) need += '<span class="sothat">' + esc(n.soThat) + '</span>'
-  const meta = []
-  if (n.carriedOver) meta.push('<strong class="govuk-tag govuk-tag--blue">Carried over</strong>')
-  if (n.supersedes && n.supersedes.length) {
-    meta.push('<span class="was">Was ' + n.supersedes.map(esc).join(', ') + '</span>')
-  }
-  if (meta.length) need += '<span class="needmeta">' + meta.join(' ') + '</span>'
-  if (n.notes) need += '<span class="sourcenote">Note in the log: ' + esc(n.notes) + '</span>'
-  const roles = Object.keys(n.roles || {})
-  if (roles.length) {
-    need += '<span class="sourcenote">Roles in the log: ' +
-      roles.map(function (r) { return esc(r) + ' ' + esc(n.roles[r]) }).join(' &middot; ') + '</span>'
-  }
-  parts.push('                  <td class="govuk-table__cell">' + need + '</td>')
-  parts.push('                  <td class="govuk-table__cell">' + (n.painPoint
-    ? '<span class="pain">' + esc(n.painPoint) + '</span>'
-    : '<span class="pain empty">&mdash;</span>') + '</td>')
+  const parts = ['                <tr class="govuk-table__row">']
+  model.columns.forEach(function (h) {
+    const cls = 'govuk-table__cell col-' + slug(h)
+    let v
+    if (h === 'ID') {
+      v = '<span class="uid' + (isSub(n.id) ? ' uid--sub' : '') +
+        (n.idAssigned ? ' uid--assigned' : '') + '">' + esc(n.id) + '</span>'
+    } else {
+      v = esc(n.cells[h])
+    }
+    parts.push('                  <td class="' + cls + '">' + v + '</td>')
+  })
+  const tag = STATUS_TAG[n.status]
+  parts.push('                  <td class="govuk-table__cell col-in-prototype">' +
+    (tag ? '<strong class="govuk-tag ' + tag + '">' + esc(n.status) + '</strong>' : '') +
+    (n.statusNote ? '<span class="statusnote">' + esc(n.statusNote) + '</span>' : '') +
+    (n.supersedes && n.supersedes.length
+      ? '<span class="was">Was ' + n.supersedes.map(esc).join(', ') + '</span>' : '') +
+    '</td>')
   parts.push('                </tr>')
   return parts.join('\n')
 }
 
-function activitySection (act) {
-  const needs = model.needs.filter(function (n) { return n.activityKey === act.key })
-  if (!needs.length) return ''
+// The whole sheet as one table: source column headings, source row order.
+function needsTable () {
   return [
-    '          <section class="theme">',
-    '            <h3 class="govuk-heading-m" id="' + slug(act.title) + '">' + esc(act.title) +
-      ' <span class="theme-count">(' + esc(act.key) + ') &middot; ' + needs.length + ' need' + (needs.length === 1 ? '' : 's') + '</span></h3>',
+    '          <div class="table-scroll">',
     '            <table class="govuk-table needs">',
-    '              <colgroup><col class="col-id"><col class="col-status"><col class="col-level"><col class="col-need"><col class="col-pain"></colgroup>',
-    '              <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">' + esc(act.title) + ' user needs</caption>',
+    '              <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Regulator user needs by activity</caption>',
     '              <thead class="govuk-table__head">',
     '                <tr class="govuk-table__row">',
-    '                  <th scope="col" class="govuk-table__header">ID</th>',
-    '                  <th scope="col" class="govuk-table__header">In prototype</th>',
-    '                  <th scope="col" class="govuk-table__header">Level</th>',
-    '                  <th scope="col" class="govuk-table__header">I need&hellip;</th>',
-    '                  <th scope="col" class="govuk-table__header">Pain point</th>',
+    model.columns.map(function (h) {
+      return '                  <th scope="col" class="govuk-table__header col-' + slug(h) + '">' + esc(h) + '</th>'
+    }).join('\n'),
+    '                  <th scope="col" class="govuk-table__header col-in-prototype">In prototype</th>',
     '                </tr>',
     '              </thead>',
     '              <tbody class="govuk-table__body">',
-    needs.map(needRow).join('\n'),
+    model.needs.map(needRow).join('\n'),
     '              </tbody>',
     '            </table>',
-    '          </section>'
+    '          </div>'
   ].join('\n')
 }
 
@@ -98,7 +88,7 @@ function crosswalkRow (c) {
     '                  <td class="govuk-table__cell">' + c.new.map(function (id) {
       return '<span class="uid">' + esc(id) + '</span>'
     }).join(' ') + '</td>',
-    '                  <td class="govuk-table__cell">' + (c.note ? esc(c.note) : '<span class="pain empty">&mdash;</span>') + '</td>',
+    '                  <td class="govuk-table__cell">' + (c.note ? esc(c.note) : '') + '</td>',
     '                </tr>'
   ].join('\n')
 }
@@ -107,8 +97,10 @@ const counts = model.needs.reduce(function (acc, n) {
   acc[n.status] = (acc[n.status] || 0) + 1
   return acc
 }, {})
-const carried = model.needs.filter(function (n) { return n.carriedOver }).length
 const assessed = model.needs.filter(function (n) { return /Assessed against/.test(n.statusBasis) }).length
+const placeholders = model.needs.filter(function (n) { return n.placeholder })
+const assignedIds = model.needs.filter(function (n) { return n.idAssigned }).length
+const withNeed = model.needs.length - placeholders.length
 
 const html = `<!DOCTYPE html>
 <html lang="en" class="govuk-template">
@@ -143,25 +135,24 @@ const html = `<!DOCTYPE html>
     .contents-nav h2 { margin-top: 0; }
     .contents-nav ol { margin-bottom: 0; }
 
-    /* Needs tables */
-    table.needs { font-size: 16px; table-layout: fixed; width: 100%; }
-    table.needs th, table.needs td { vertical-align: top; }
-    table.needs col.col-id { width: 9%; }
-    table.needs col.col-status { width: 15%; }
-    table.needs col.col-level { width: 7%; }
-    table.needs col.col-need { width: 40%; }
-    table.needs col.col-pain { width: 29%; }
+    /* Needs table — the sheet reproduced, so it is wide and scrolls in its own box */
+    .table-scroll { overflow-x: auto; margin-bottom: 40px; }
+    table.needs { font-size: 14px; width: 100%; min-width: 1600px; }
+    table.needs th, table.needs td { vertical-align: top; padding-right: 12px; }
+    table.needs .col-id { width: 70px; }
+    table.needs .col-level { width: 52px; }
+    table.needs .col-activity { width: 130px; }
+    table.needs .col-i-need { width: 200px; }
+    table.needs .col-so-that { width: 160px; }
+    table.needs .col-pain-point { width: 300px; }
+    table.needs .col-notes { width: 130px; }
+    table.needs .col-in-prototype { width: 150px; }
     table.needs .uid { font-weight: 700; white-space: nowrap; }
-    table.needs .uid--sub { font-weight: 400; padding-left: 12px; }
+    table.needs .uid--sub { font-weight: 400; padding-left: 10px; }
+    table.needs .uid--assigned { font-weight: 400; color: #505a5f; }
     table.needs .govuk-tag { white-space: normal; }
-    table.needs .sothat { display: block; margin-top: 6px; color: #505a5f; }
-    table.needs .needmeta { display: block; margin-top: 8px; }
-    table.needs .was { color: #505a5f; font-size: 14px; }
-    table.needs .sourcenote { display: block; margin-top: 8px; color: #505a5f; font-size: 14px; }
-    table.needs .statusnote { display: block; margin-top: 6px; color: #505a5f; font-size: 14px; }
-    table.needs .pain { color: #383f43; }
-    table.needs .pain.empty { color: #6f777b; }
-    .theme-count { color: #505a5f; font-size: 16px; font-weight: 400; }
+    table.needs .was { display: block; margin-top: 6px; color: #505a5f; font-size: 13px; }
+    table.needs .statusnote { display: block; margin-top: 6px; color: #505a5f; font-size: 13px; }
 
     /* Crosswalk */
     table.crosswalk { font-size: 16px; table-layout: fixed; width: 100%; }
@@ -238,7 +229,8 @@ const html = `<!DOCTYPE html>
 
               <p class="govuk-body">
                 Needs are grouped by <strong>activity</strong> &mdash; what a regulator is doing at the time, rather than which
-                part of the service they are in. There are ${model.activities.length} activities and ${model.needs.length} needs.
+                part of the service they are in. ${model.activities.length} activities, ${model.needs.length} rows:
+                ${withNeed} needs and ${placeholders.length} rows the log has reserved an ID for but not yet written a need against.
               </p>
 
               <p class="govuk-body">
@@ -275,11 +267,11 @@ const html = `<!DOCTYPE html>
                 <li><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong> &nbsp;not built yet</li>
               </ul>
               <p class="govuk-body">
-                Of ${model.needs.length} needs: <strong>${counts['In prototype'] || 0} in the prototype</strong>,
+                Of ${withNeed} needs: <strong>${counts['In prototype'] || 0} in the prototype</strong>,
                 <strong>${counts.Partly || 0} partly</strong>, and <strong>${counts['Not in prototype'] || 0} not in the prototype</strong>.
               </p>
               <p class="govuk-body">
-                ${model.needs.length - assessed} statuses are carried forward from the retired register, which was assessed
+                ${withNeed - assessed} statuses are carried forward from the retired register, which was assessed
                 on 30 June 2026. ${assessed} were assessed against the prototype on 6 August 2026, because the retired
                 register either had no equivalent need or gave conflicting answers for one. Those ${assessed} carry a note
                 explaining what the prototype does.
@@ -290,14 +282,22 @@ const html = `<!DOCTYPE html>
                 prototype can point at these but cannot prove them.
               </p>
 
-              <h2 class="govuk-heading-m" id="carried-over">Needs carried over from the allocation log</h2>
+              <h2 class="govuk-heading-m" id="fidelity">What this page shows</h2>
               <p class="govuk-body">
-                The source log is coarser on the caseworker&rsquo;s own view of their work than the retired case work
-                allocation register was. ${carried} needs the register held and the log does not &mdash;
-                ${model.needs.filter(function (n) { return n.carriedOver }).map(function (n) { return '<strong>' + esc(n.id) + '</strong>' }).join(', ')}
-                &mdash; have been carried over word for word so the allocation designs keep their traceability. They are
-                marked <strong class="govuk-tag govuk-tag--blue">Carried over</strong> in the tables. Fia and the BA should
-                confirm whether they belong in the log.
+                The table is the sheet: its columns, its column headings, its row order, its wording. Nothing is
+                reworded, merged or tidied. One column is ours and sits after the sheet&rsquo;s own &mdash;
+                <strong>In prototype</strong>, which also names the retired IDs each need replaces.
+              </p>
+              <p class="govuk-body">
+                ${placeholders.length ? placeholders.map(function (n) { return '<strong>' + esc(n.id) + '</strong>' }).join(' and ') + ' are rows the log holds with an ID and no need written against them yet. They are shown as they stand.' : ''}
+                ${assignedIds} of the ${model.needs.length} rows had a blank ID cell; those carry an assigned ID, shown in a lighter weight.
+              </p>
+              <p class="govuk-body">
+                The log has no sub-needs for the caseworker&rsquo;s own view of their work &mdash; seeing their caseload,
+                ordering it oldest first, priority flags, completed cases, the audit trail, case notes. The retired
+                register held seven. They now point at <strong>CM-4</strong>, and the
+                <a class="govuk-link" href="#crosswalk">crosswalk</a> says so for each. Worth raising with Fia and the BA
+                if that detail needs to come back into the log.
               </p>
 
             </div>
@@ -306,15 +306,22 @@ const html = `<!DOCTYPE html>
           <nav class="contents-nav" aria-label="Contents">
             <h2 class="govuk-heading-s">On this page</h2>
             <ol class="govuk-list govuk-list--number">
+              <li><a class="govuk-link" href="#needs">All needs by activity</a>
+                <ul class="govuk-list">
 ${model.activities.map(function (a) {
   const n = model.needs.filter(function (x) { return x.activityKey === a.key }).length
-  return '              <li><a class="govuk-link" href="#' + slug(a.title) + '">' + esc(a.title) + ' (' + esc(a.key) + ') &middot; ' + n + '</a></li>'
+  return '                  <li>' + esc(a.title) + ' (' + esc(a.key) + ') &middot; ' + n + '</li>'
 }).join('\n')}
+                </ul>
+              </li>
               <li><a class="govuk-link" href="#crosswalk">Crosswalk from the retired IDs</a></li>
             </ol>
           </nav>
 
-${model.activities.map(activitySection).filter(Boolean).join('\n\n')}
+          <h2 class="govuk-heading-l" id="needs">All needs by activity</h2>
+          <p class="govuk-body">Reproduced from the &ldquo;${esc(model.meta.sourceSheet)}&rdquo; sheet, in its order, with its column headings.</p>
+
+${needsTable()}
 
           <h2 class="govuk-heading-l" id="crosswalk">Crosswalk from the retired IDs</h2>
           <div class="govuk-grid-row">
@@ -377,10 +384,10 @@ function cell (s) {
   const v = String(s == null ? '' : s)
   return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v
 }
-const csv = [['ID', 'Activity', 'Level', 'I need...', 'So that...', 'Pain point', 'Notes', 'In prototype', 'Status note', 'Status basis', 'Replaces', 'Source'].join(',')]
+const csv = [model.columns.concat(['In prototype', 'Status note', 'Status basis', 'Replaces']).map(cell).join(',')]
 model.needs.forEach(function (n) {
-  csv.push([n.id, n.activity, n.level, n.need, n.soThat, n.painPoint, n.notes, n.status, n.statusNote,
-    n.statusBasis, (n.supersedes || []).join(' '), n.source].map(cell).join(','))
+  const row = model.columns.map(function (h) { return h === 'ID' ? n.id : n.cells[h] })
+  csv.push(row.concat([n.status, n.statusNote, n.statusBasis, (n.supersedes || []).join(' ')]).map(cell).join(','))
 })
 fs.writeFileSync(csvPath, csv.join('\n') + '\n')
 
