@@ -1,0 +1,51 @@
+{#
+  One set of figures as a plain table (design option 3).
+
+  The counterpart to report-table.njk and report-donut.njk — the same figures in
+  the same order, with nothing drawn. No bar, no ring, no colour: a regulator
+  reading down a column of counts and percentages, which is the shape the
+  spreadsheets this replaces already have.
+
+  The count column is named by the caller, because the two sections count
+  different things: submissions in one, schemes in the other.
+
+  Requires in the parent scope:
+    tableHeading    — what this set is of, or false for no heading
+    tableSegments   — the rows, in order
+    tableCaption    — caption for the table
+    tableCountLabel — what the count column counts
+    tableTotal      — the whole, the 100% the rows are shares of
+    tableTotalLabel — what that whole is
+#}
+
+{% if tableHeading %}
+  {# govuk-heading-m, matching the table headings on options 1 and 2. At -s it
+     rendered smaller than the bold header row directly beneath it and stopped
+     reading as a heading at all. #}
+  <h3 class="govuk-heading-m govuk-!-margin-bottom-2">{{ tableHeading }}</h3>
+{% endif %}
+
+<table class="govuk-table v3-report-summary-table govuk-!-margin-bottom-6">
+  <caption class="govuk-table__caption govuk-visually-hidden">{{ tableCaption }}</caption>
+  <thead class="govuk-table__head">
+    <tr class="govuk-table__row">
+      <th class="govuk-table__header" scope="col">Status</th>
+      <th class="govuk-table__header govuk-table__header--numeric" scope="col">{{ tableCountLabel }}</th>
+      <th class="govuk-table__header govuk-table__header--numeric" scope="col">Percentage</th>
+    </tr>
+  </thead>
+  <tbody class="govuk-table__body">
+    {% for segment in tableSegments %}
+      <tr class="govuk-table__row">
+        <th class="govuk-table__header" scope="row">{{ segment.label }}</th>
+        <td class="govuk-table__cell govuk-table__cell--numeric">{{ segment.count | numComma }}</td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">{{ segment.percent }}%</td>
+      </tr>
+    {% endfor %}
+    <tr class="govuk-table__row v3-report-bars__total">
+      <th class="govuk-table__header" scope="row">{{ tableTotalLabel }}</th>
+      <td class="govuk-table__cell govuk-table__cell--numeric">{{ tableTotal | numComma }}</td>
+      <td class="govuk-table__cell govuk-table__cell--numeric">100%</td>
+    </tr>
+  </tbody>
+</table>

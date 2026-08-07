@@ -1,0 +1,116 @@
+{# Variant: plain tables (design option 3)
+   Rationale: no chart of any kind — the period as counts and percentages read
+   down a column, which is the shape of the spreadsheets this replaces. It also
+   carries both populations rather than producers alone, under a Reporting item
+   added to the certificates page sub-navigation.
+   Trade-offs: nothing shows the relative size of two figures without reading
+   both, which is the job the bar and the ring do in options 1 and 2. #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  [Report heading] – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/certificates-of-compliance/main/regulator-index"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  {% set journeyBase = "/" + version + "/certificates-of-compliance/main" %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <span class="govuk-caption-l">{{ report.periodLabel }} relevant year</span>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-3">[Report heading]</h1>
+      <p class="govuk-hint govuk-!-margin-bottom-6">[As at line]</p>
+
+      {# ============================================================ #}
+      {# Sub-navigation                                                #}
+      {# ============================================================ #}
+      {# The certificates page sub-nav with a third item on it. The first two
+         are the lists they already are, so a reader who wants the organisations
+         behind a figure goes to the same place they always have; Reporting is
+         this page, and reports on both populations at once. #}
+      <nav class="moj-sub-navigation govuk-!-margin-bottom-6" aria-label="Certificate sections">
+        <ul class="moj-sub-navigation__list">
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
+              href="{{ journeyBase }}/certificates?producer-type=direct-producer">Direct producers</a>
+          </li>
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
+              href="{{ journeyBase }}/certificates?producer-type=compliance-scheme">Compliance schemes</a>
+          </li>
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link" aria-current="page"
+              href="{{ journeyBase }}/report--tables">Reporting</a>
+          </li>
+        </ul>
+      </nav>
+
+      {# ============================================================ #}
+      {# Direct producers                                              #}
+      {# ============================================================ #}
+      {# Two wholes, one under the other: every producer obligated to send a
+         certificate, then the ones that cancelled. A cancellation is not an
+         outcome — the producer who cancelled is already counted above, either
+         as accepted because they resubmitted or as not submitted because they
+         have not — so the two tables are never added together. #}
+      <h2 class="govuk-heading-l govuk-!-margin-bottom-4">Direct producers</h2>
+
+      {% set tableHeading = false %}
+      {% set tableSegments = report.segments %}
+      {% set tableTotal = report.totals.totalProducers %}
+      {% set tableTotalLabel = "Total" %}
+      {% set tableCountLabel = "Submissions" %}
+      {% set tableCaption = "[Summary table caption]" %}
+      {% include version ~ "/certificates-of-compliance/main/includes/report-summary-table.njk" %}
+
+      {% set tableHeading = "Cancelled producers" %}
+      {% set tableSegments = report.cancellationSegments %}
+      {% set tableTotal = report.cancellations.organisations %}
+      {% set tableTotalLabel = "Total" %}
+      {% set tableCountLabel = "Producers" %}
+      {% set tableCaption = "[Cancellations table caption]" %}
+      {% include version ~ "/certificates-of-compliance/main/includes/report-summary-table.njk" %}
+
+      <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible govuk-!-margin-bottom-6">
+
+      {# ============================================================ #}
+      {# Compliance schemes                                            #}
+      {# ============================================================ #}
+      {# A separate population and a separate test. A scheme operator submits one
+         certificate on behalf of every member it represents, and declares under
+         Regulation 43 rather than against recycling obligations, so its figures
+         cannot share a total or a percentage with the producers above. #}
+      <h2 class="govuk-heading-l govuk-!-margin-bottom-4">Compliance schemes</h2>
+
+      {% set tableHeading = false %}
+      {% set tableSegments = schemeReport.segments %}
+      {% set tableTotal = schemeReport.totals.totalSchemes %}
+      {% set tableTotalLabel = "Total" %}
+      {% set tableCountLabel = "Schemes" %}
+      {% set tableCaption = "[Schemes summary table caption]" %}
+      {% include version ~ "/certificates-of-compliance/main/includes/report-summary-table.njk" %}
+
+      {% set tableHeading = "[Cancelled schemes heading]" %}
+      {% set tableSegments = schemeReport.cancellationSegments %}
+      {% set tableTotal = schemeReport.cancellations.organisations %}
+      {% set tableTotalLabel = "Total" %}
+      {% set tableCountLabel = "Schemes" %}
+      {% set tableCaption = "[Schemes cancellations table caption]" %}
+      {% include version ~ "/certificates-of-compliance/main/includes/report-summary-table.njk" %}
+
+      <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible govuk-!-margin-bottom-6">
+
+      <p class="govuk-body">
+        <a class="govuk-link" href="{{ journeyBase }}/export-report-workbook">Download report (spreadsheet)</a>
+      </p>
+
+    </div>
+  </div>
+{% endblock %}

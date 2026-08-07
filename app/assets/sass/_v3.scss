@@ -1422,7 +1422,8 @@
   .v3-report-bars__fill--not-submitted    { background-color: $v3-chart-dark-grey; }
 
   // The whole, under the rows that are shares of it. No bar: it is not a state
-  // competing with the three, so there is no length to draw for it.
+  // competing with the three, so there is no length to draw for it. Shared with
+  // the plain summary table, which has no bar to leave out in the first place.
   .v3-report-bars__total {
     font-weight: bold;
 
@@ -1430,6 +1431,13 @@
     .govuk-table__header {
       border-bottom: 0;
     }
+  }
+
+  // Plain summary table (design option 3). Sized to its content rather than
+  // stretched across the column, so the counts and the percentages stay beside
+  // the state they belong to instead of drifting to the far edge.
+  .v3-report-summary-table {
+    th:first-child { width: 24em; }
   }
 
   // ============================================
