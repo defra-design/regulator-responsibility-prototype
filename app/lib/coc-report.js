@@ -66,6 +66,15 @@ const CLOSED_WINDOW = {
   ]
 }
 
+// The same window, closed over the 14 compliance schemes. The bucket sizes are
+// counts, not shares, so the producer config applied to 14 schemes would leave
+// 12 of them never submitting. Scaled to the population instead.
+const CLOSED_WINDOW_SCHEMES = {
+  neverSubmitted: 2,
+  cancelledTerminal: 1,
+  cancelledThenAccepted: 2
+}
+
 function hashOf (seed) {
   let h = 0
   for (let i = 0; i < seed.length; i++) { h = ((h << 5) - h) + seed.charCodeAt(i); h = h & h }
@@ -647,6 +656,80 @@ function buildReportViewModel (certs, opts) {
 }
 
 // ============================================
+// COMPLIANCE SCHEMES
+// ============================================
+
+/**
+ * Build the compliance-scheme half of the period report.
+ *
+ * A separate view model from the producers one, because a scheme is judged on a
+ * different thing. A producer either met its recycling obligations or did not;
+ * a scheme declares under Regulation 43 whether it did what the regulation
+ * requires of it. The two cannot share a total, a percentage or a table, so the
+ * report states each against its own population and never adds them together.
+ *
+ * The three states cover every scheme exactly once. Regulation 43 is declared
+ * on the certificate, so the outcome only exists where one was accepted; a
+ * scheme that cancelled and never sent another still owes a certificate, so it
+ * sits with the ones that never sent one at all.
+ *
+ * @param {Array} certs - scheme certificates with terminal states
+ * @param {Object} opts - { complianceYear }
+ * @returns {Object} { segments, cancellationSegments, cancellations, totals }
+ */
+function buildSchemeReportViewModel (certs, opts) {
+  const options = opts || {}
+  const complianceYear = options.complianceYear
+
+  const inPeriod = complianceYear
+    ? certs.filter(function (cert) { return String(cert.complianceYear) === String(complianceYear) })
+    : certs
+
+  const isCompliant = function (cert) { return cert.reg43Status === 'compliant' }
+  const accepted = inPeriod.filter(function (cert) { return cert.reviewStatus === 'Accepted' })
+  const compliant = accepted.filter(isCompliant).length
+  const notCompliant = accepted.length - compliant
+  const notSubmitted = inPeriod.length - accepted.length
+
+  const segments = buildDonutSegments([
+    { key: 'accepted-met', label: 'Regulation 43 compliant', count: compliant },
+    { key: 'accepted-not-met', label: 'Regulation 43 not compliant', count: notCompliant },
+    { key: 'not-submitted', label: 'Not submitted', count: notSubmitted }
+  ], {})
+
+  // Cancellations, on the same terms as the producers section: one entry per
+  // organisation, and the question is what the scheme did next rather than how
+  // many times it cancelled.
+  const cancelledOrgs = inPeriod.filter(function (cert) {
+    return (cert.submissionHistory || []).some(function (entry) { return entry.action === 'Cancelled' })
+  })
+  const resubmitted = cancelledOrgs.filter(function (cert) { return cert.reviewStatus === 'Accepted' })
+  const resubmittedCompliant = resubmitted.filter(isCompliant).length
+
+  const cancellationSegments = buildDonutSegments([
+    { key: 'accepted-met', label: 'Re-submitted, Regulation 43 compliant', count: resubmittedCompliant },
+    { key: 'accepted-not-met', label: 'Re-submitted, Regulation 43 not compliant', count: resubmitted.length - resubmittedCompliant },
+    { key: 'not-submitted', label: 'Not re-submitted', count: cancelledOrgs.length - resubmitted.length }
+  ], {})
+
+  return {
+    segments: segments,
+    cancellationSegments: cancellationSegments,
+    cancellations: {
+      organisations: cancelledOrgs.length,
+      resubmitted: resubmitted.length,
+      outstanding: cancelledOrgs.length - resubmitted.length
+    },
+    totals: {
+      totalSchemes: inPeriod.length,
+      compliant: compliant,
+      notCompliant: notCompliant,
+      notSubmitted: notSubmitted
+    }
+  }
+}
+
+// ============================================
 // CSV EXPORT
 // ============================================
 
@@ -786,11 +869,13 @@ function buildReportCsv (rows, section, opts) {
 
 module.exports = {
   buildReportViewModel,
+  buildSchemeReportViewModel,
   buildReportCsv,
   buildCombinedReportRows,
   closeSubmissionWindow,
   spinReportPopulation,
   spinObligationRatio,
   REPORT_COLUMNS,
+  CLOSED_WINDOW_SCHEMES,
   SPIN
 }

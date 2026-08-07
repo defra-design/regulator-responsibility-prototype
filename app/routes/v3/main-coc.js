@@ -2013,6 +2013,16 @@ function registerMainCocRoutes (router) {
     })
   }
 
+  // The scheme half of the report, for the design option that carries both
+  // populations on one page. Not spun: there are 14 schemes and the real number
+  // is the number, so nothing is padded and no outcome is reassigned.
+  function buildSchemeReport (req) {
+    var certs = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var schemes = certs.filter(function (cert) { return cert.type === 'compliance-scheme' })
+    var closed = cocReport.closeSubmissionWindow(schemes, cocReport.CLOSED_WINDOW_SCHEMES)
+    return cocReport.buildSchemeReportViewModel(closed, { complianceYear: COMPLIANCE_YEAR })
+  }
+
   var REPORT_TABS = ['obligations-met', 'obligations-not-met', 'cancelled', 'not-submitted']
 
   function activeReportTab (req) {
@@ -2032,6 +2042,16 @@ function registerMainCocRoutes (router) {
   // Two summary designs over the same data and the same tables.
   router.get('/certificates-of-compliance/main/report', renderReport('report'))
   router.get('/certificates-of-compliance/main/report--charts', renderReport('report--charts'))
+
+  // A third, with no chart of any kind: the same period as plain tables, and
+  // both populations on one page rather than producers alone.
+  router.get('/certificates-of-compliance/main/report--tables', function (req, res) {
+    res.render(version + '/certificates-of-compliance/main/report--tables', {
+      report: buildReport(req, 'report--tables'),
+      schemeReport: buildSchemeReport(req),
+      version: version
+    })
+  })
 
   // ------------------------------------------
   // GET|POST /main/export-report — Report tables as CSV
