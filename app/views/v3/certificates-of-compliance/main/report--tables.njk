@@ -21,12 +21,14 @@
 {% block content %}
   {% set journeyBase = "/" + version + "/certificates-of-compliance/main" %}
 
+  {# Full width, like the sub-navigation under it. The heading runs to two lines
+     in a two-thirds column and only ever read as a narrower page than the one
+     the sub-nav draws. #}
   <div class="govuk-grid-row">
-    <div class="govuk-grid-column-two-thirds">
+    <div class="govuk-grid-column-full">
 
       <span class="govuk-caption-l">{{ report.periodLabel }} relevant year</span>
-      <h1 class="govuk-heading-xl govuk-!-margin-bottom-3">View certificates and statements of compliance</h1>
-      <p class="govuk-hint govuk-!-margin-bottom-6">[As at line]</p>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">View certificates and statements of compliance</h1>
 
     </div>
   </div>
