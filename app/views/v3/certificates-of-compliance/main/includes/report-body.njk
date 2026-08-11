@@ -16,6 +16,14 @@
     summaryVariant   — 'stats' (large-format numbers) | 'charts' (doughnut cards)
     activeTab        — 'accepted' | 'cancelled' | 'not-submitted'
 
+  Optional:
+    populationNav    — true to split the two populations across a sub-navigation
+                       instead of stacking them. One population on the page at a
+                       time, so the report is as long as the design that reports
+                       producers alone. Without it both are stacked.
+    producerType     — which population the sub-navigation is on:
+                       'direct-producer' (default) | 'compliance-scheme'
+
   The period is shown as at the close of the submission window, so nothing is
   pending — see closeSubmissionWindow in app/lib/coc-report.js.
 #}
@@ -24,11 +32,40 @@
 <h1 class="govuk-heading-xl govuk-!-margin-bottom-3">[Report heading]</h1>
 <p class="govuk-hint govuk-!-margin-bottom-7">[As at line]</p>
 
+{# Which populations this render shows. Stacked, it is both; on the
+   sub-navigation, it is whichever one the reader is on. #}
+{% set showProducers = (not populationNav) or producerType != 'compliance-scheme' %}
+{% set showSchemes = (not populationNav) or producerType == 'compliance-scheme' %}
+
+{% if populationNav %}
+  {# The certificates page splits the two populations on a sub-navigation, so
+     the report splits them the same way rather than inventing a second control
+     for the same job. Producers and schemes are separate counts on separate
+     tests and are never added together, which is what a sub-navigation says and
+     a stack of two sections does not. #}
+  <nav class="moj-sub-navigation govuk-!-margin-bottom-6" aria-label="Filter by producer type">
+    <ul class="moj-sub-navigation__list">
+      <li class="moj-sub-navigation__item">
+        <a class="moj-sub-navigation__link"
+          {% if showProducers %}aria-current="page"{% endif %}
+          href="?producer-type=direct-producer">Direct producers</a>
+      </li>
+      <li class="moj-sub-navigation__item">
+        <a class="moj-sub-navigation__link"
+          {% if showSchemes %}aria-current="page"{% endif %}
+          href="?producer-type=compliance-scheme">Compliance schemes</a>
+      </li>
+    </ul>
+  </nav>
+{% endif %}
+
+{% if showProducers %}
+
 {# The summary had no heading over it while the page reported producers alone —
-   the h1 said what it was of. Compliance schemes are reported underneath now,
-   so each population is named, or the first set of figures reads as the whole
-   report and the second as a footnote to it. The class is still the crop target
-   for the change-record screenshots. #}
+   the h1 said what it was of. Compliance schemes are reported as well now, so
+   each population is named: the figures below carry h3 headings of their own,
+   and without this they would sit under no heading at all. The class is still
+   the crop target for the change-record screenshots. #}
 <h2 class="govuk-heading-l govuk-!-margin-bottom-4">Direct producers</h2>
 <section class="v3-report-summary">
   {# The period's two headline figures are not stated separately here. Each
@@ -78,8 +115,16 @@
 
 {% include version ~ "/certificates-of-compliance/main/includes/report-tables.njk" %}
 
-{# The second population. Ruled off from the producers above rather than run on
-   from them, because the two are never added together. #}
-<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible govuk-!-margin-bottom-8 govuk-!-margin-top-8">
+{% endif %}
 
-{% include version ~ "/certificates-of-compliance/main/includes/report-schemes.njk" %}
+{# Stacked only. The second population is ruled off from the producers above
+   rather than run on from them, because the two are never added together. On
+   the sub-navigation there is nothing to rule off — one population is on the
+   page at a time. #}
+{% if showProducers and showSchemes %}
+  <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible govuk-!-margin-bottom-8 govuk-!-margin-top-8">
+{% endif %}
+
+{% if showSchemes %}
+  {% include version ~ "/certificates-of-compliance/main/includes/report-schemes.njk" %}
+{% endif %}

@@ -20,6 +20,11 @@
       {% set journeyBase = "/" + version + "/certificates-of-compliance/main" %}
       {% set exportBase = journeyBase + "/export-report" %}
       {% set summaryVariant = 'stats' %}
+      {# The two populations on a sub-navigation rather than stacked, the way the
+         certificates page splits them, so the page stays the length it was when
+         it reported producers alone. Option 2 stacks them: that is the
+         comparison between the two. #}
+      {% set populationNav = true %}
       {% include version ~ "/certificates-of-compliance/main/includes/report-body.njk" %}
     </div>
   </div>

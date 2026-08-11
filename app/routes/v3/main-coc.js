@@ -2031,12 +2031,23 @@ function registerMainCocRoutes (router) {
 
   // Every design carries both populations now, so every one of them needs the
   // scheme view model as well as the producer one.
+  //
+  // producerType is only read by the designs that split the two across a
+  // sub-navigation; the ones that stack them ignore it. Validated here rather
+  // than trusted from the query, as the certificates page does.
+  function reportProducerType (req) {
+    return req.query['producer-type'] === 'compliance-scheme'
+      ? 'compliance-scheme'
+      : 'direct-producer'
+  }
+
   function renderReport (template) {
     return function (req, res) {
       res.render(version + '/certificates-of-compliance/main/' + template, {
         report: buildReport(req, template),
         schemeReport: buildSchemeReport(req),
         activeTab: activeReportTab(req),
+        producerType: reportProducerType(req),
         version: version
       })
     }
