@@ -25,6 +25,7 @@
     donutLabel        — what that figure is
     donutTotal        — the ring's whole, the 100% the segments are shares of
     donutTotalLabel   — what that whole is
+    donutCountLabel   — what the count column of the hidden table counts
     donutTableCaption — caption for the visually hidden data table
 
   Optional: donutCentreLabel / donutCentreCount / donutCentrePercent add a row
@@ -111,7 +112,7 @@
   <thead class="govuk-table__head">
     <tr class="govuk-table__row">
       <th class="govuk-table__header" scope="col">Status</th>
-      <th class="govuk-table__header" scope="col">Submissions</th>
+      <th class="govuk-table__header" scope="col">{{ donutCountLabel }}</th>
       <th class="govuk-table__header" scope="col">Percentage</th>
     </tr>
   </thead>

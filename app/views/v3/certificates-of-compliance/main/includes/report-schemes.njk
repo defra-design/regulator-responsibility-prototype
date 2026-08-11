@@ -1,0 +1,75 @@
+{#
+  Compliance schemes, on whichever summary design the page is drawing.
+
+  The producers half of the report is above this. A scheme operator submits one
+  certificate on behalf of every member it represents, and declares under
+  Regulation 43 rather than against recycling obligations, so its figures cannot
+  share a total, a percentage or a chart with the producers — this is a second
+  set of wholes, never added to the first.
+
+  Two sets, as the producers have: every scheme the period expected a
+  certificate from, then the ones that cancelled. Counts only, and the
+  organisations behind them in the download — the same treatment the plain-table
+  design gives them.
+
+  Requires in the parent scope:
+    version        — 'v3'
+    journeyBase    — journey root
+    schemeReport   — view model from buildSchemeReportViewModel
+    summaryVariant — 'stats' (figures and bars) | 'charts' (doughnut rings)
+#}
+
+<h2 class="govuk-heading-l govuk-!-margin-bottom-4">Compliance schemes</h2>
+
+<p class="govuk-body govuk-!-margin-bottom-6">
+  <a class="govuk-link" href="{{ journeyBase }}/export-scheme-report-workbook">Download compliance schemes report (spreadsheet)</a>
+</p>
+
+{% if summaryVariant == 'charts' %}
+
+  {# No centre figure that is not the whole. The producers ring puts what was
+     submitted in its centre because it is a ring of every producer obligated;
+     a scheme's ring centre IS its whole, so the extra row is left unset. #}
+  {% set donutHeading = "[Compliance schemes table heading]" %}
+  {% set donutSegments = schemeReport.segments %}
+  {% set donutNumber = schemeReport.totals.totalSchemes %}
+  {% set donutLabel = "Total schemes" %}
+  {% set donutTotal = schemeReport.totals.totalSchemes %}
+  {% set donutTotalLabel = "Total schemes" %}
+  {% set donutCentreLabel = "" %}
+  {% set donutCountLabel = "Schemes" %}
+  {% set donutTableCaption = "[Schemes summary table caption]" %}
+  {% include version ~ "/certificates-of-compliance/main/includes/report-donut.njk" %}
+
+  <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible govuk-!-margin-bottom-8">
+
+  {% set donutHeading = "[Cancelled schemes heading]" %}
+  {% set donutSegments = schemeReport.cancellationSegments %}
+  {% set donutNumber = schemeReport.cancellations.organisations %}
+  {% set donutLabel = "Cancelled" %}
+  {% set donutTotal = schemeReport.cancellations.organisations %}
+  {% set donutTotalLabel = "Cancelled" %}
+  {% set donutCentreLabel = "" %}
+  {% set donutCountLabel = "Schemes" %}
+  {% set donutTableCaption = "[Schemes cancellations table caption]" %}
+  {% include version ~ "/certificates-of-compliance/main/includes/report-donut.njk" %}
+
+{% else %}
+
+  {% set tableHeading = "[Compliance schemes table heading]" %}
+  {% set tableSegments = schemeReport.segments %}
+  {% set tableTotal = schemeReport.totals.totalSchemes %}
+  {% set tableTotalLabel = "Total" %}
+  {% set tableCountLabel = "Schemes" %}
+  {% set tableCaption = "[Schemes summary table caption]" %}
+  {% include version ~ "/certificates-of-compliance/main/includes/report-table.njk" %}
+
+  {% set tableHeading = "[Cancelled schemes heading]" %}
+  {% set tableSegments = schemeReport.cancellationSegments %}
+  {% set tableTotal = schemeReport.cancellations.organisations %}
+  {% set tableTotalLabel = "Total" %}
+  {% set tableCountLabel = "Schemes" %}
+  {% set tableCaption = "[Schemes cancellations table caption]" %}
+  {% include version ~ "/certificates-of-compliance/main/includes/report-table.njk" %}
+
+{% endif %}

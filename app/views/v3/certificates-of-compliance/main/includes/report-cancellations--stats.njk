@@ -19,9 +19,10 @@
   Requires in the parent scope: report
 #}
 
-{% set tableHeading = "Cancelled producers" %}
+{% set tableHeading = "Cancelled submissions" %}
 {% set tableSegments = report.cancellationSegments %}
 {% set tableTotal = report.cancellations.organisations %}
 {% set tableTotalLabel = "Total" %}
+{% set tableCountLabel = "Producers" %}
 {% set tableCaption = "[Cancellations table caption]" %}
 {% include version ~ "/certificates-of-compliance/main/includes/report-table.njk" %}

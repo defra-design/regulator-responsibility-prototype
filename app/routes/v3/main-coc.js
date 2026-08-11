@@ -2029,10 +2029,13 @@ function registerMainCocRoutes (router) {
     return REPORT_TABS.indexOf(req.query.tab) > -1 ? req.query.tab : 'obligations-met'
   }
 
+  // Every design carries both populations now, so every one of them needs the
+  // scheme view model as well as the producer one.
   function renderReport (template) {
     return function (req, res) {
       res.render(version + '/certificates-of-compliance/main/' + template, {
         report: buildReport(req, template),
+        schemeReport: buildSchemeReport(req),
         activeTab: activeReportTab(req),
         version: version
       })

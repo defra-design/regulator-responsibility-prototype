@@ -19,12 +19,13 @@
   Requires in the parent scope: report
 #}
 
-{% set donutHeading = "Cancelled producers" %}
+{% set donutHeading = "Cancelled submissions" %}
 {% set donutSegments = report.cancellationSegments %}
 {% set donutNumber = report.cancellations.organisations %}
 {% set donutLabel = "Cancelled" %}
 {% set donutTotal = report.cancellations.organisations %}
 {% set donutTotalLabel = "Cancelled" %}
 {% set donutCentreLabel = "" %}
+{% set donutCountLabel = "Producers" %}
 {% set donutTableCaption = "[Cancellations table caption]" %}
 {% include version ~ "/certificates-of-compliance/main/includes/report-donut.njk" %}

@@ -24,11 +24,12 @@
 <h1 class="govuk-heading-xl govuk-!-margin-bottom-3">[Report heading]</h1>
 <p class="govuk-hint govuk-!-margin-bottom-7">[As at line]</p>
 
-{# No heading over the summary. The h1 and the as-at line above it already say
-   what the page is and what it covers, and the section is the first thing on
-   it, so a second heading only pushed the figures down the page. The class is
-   the crop target for the change-record screenshots — the section carries no
-   accessible name now, so there is nothing to aim at by heading. #}
+{# The summary had no heading over it while the page reported producers alone —
+   the h1 said what it was of. Compliance schemes are reported underneath now,
+   so each population is named, or the first set of figures reads as the whole
+   report and the second as a footnote to it. The class is still the crop target
+   for the change-record screenshots. #}
+<h2 class="govuk-heading-l govuk-!-margin-bottom-4">Direct producers</h2>
 <section class="v3-report-summary">
   {# The period's two headline figures are not stated separately here. Each
      summary design already carries both: the ring puts what arrived in its
@@ -76,3 +77,9 @@
 <hr class="govuk-section-break govuk-section-break--l govuk-!-margin-bottom-6">
 
 {% include version ~ "/certificates-of-compliance/main/includes/report-tables.njk" %}
+
+{# The second population. Ruled off from the producers above rather than run on
+   from them, because the two are never added together. #}
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible govuk-!-margin-bottom-8 govuk-!-margin-top-8">
+
+{% include version ~ "/certificates-of-compliance/main/includes/report-schemes.njk" %}

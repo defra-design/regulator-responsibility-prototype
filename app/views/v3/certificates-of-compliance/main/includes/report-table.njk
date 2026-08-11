@@ -24,6 +24,8 @@
     tableHeading    — what this set is of
     tableSegments   — the rows, in the ring's order
     tableCaption    — caption for the table
+    tableCountLabel — what the count column counts, named by the caller because
+                      the two populations count different things
     tableTotal      — the whole, the 100% the rows are shares of
     tableTotalLabel — what that whole is
 
@@ -40,7 +42,7 @@
     <tr class="govuk-table__row">
       <th class="govuk-table__header" scope="col">Status</th>
       <th class="govuk-table__header" scope="col"><span class="govuk-visually-hidden">Proportion</span></th>
-      <th class="govuk-table__header govuk-table__header--numeric" scope="col">Submissions</th>
+      <th class="govuk-table__header govuk-table__header--numeric" scope="col">{{ tableCountLabel }}</th>
       <th class="govuk-table__header govuk-table__header--numeric" scope="col">Percentage</th>
     </tr>
   </thead>
