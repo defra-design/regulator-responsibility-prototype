@@ -26,6 +26,9 @@
       {# Same file either way — the summary design differs, the data does not. #}
       {% set exportBase = journeyBase + "/export-report" %}
       {% set summaryVariant = 'charts' %}
+      {# The two populations on a sub-navigation, the way the certificates page
+         splits them, rather than stacked one under the other. #}
+      {% set populationNav = true %}
       {% include version ~ "/certificates-of-compliance/main/includes/report-body.njk" %}
     </div>
   </div>

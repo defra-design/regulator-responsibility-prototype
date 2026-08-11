@@ -2066,6 +2066,10 @@ function registerMainCocRoutes (router) {
       res.render(version + '/certificates-of-compliance/main/' + template, {
         report: buildReport(req, template),
         schemeReport: buildSchemeReport(req),
+        // Option 4 carries the producer lists and the population sub-navigation
+        // that options 1 and 2 have; option 3 uses neither and ignores both.
+        activeTab: activeReportTab(req),
+        producerType: reportProducerType(req),
         version: version
       })
     }

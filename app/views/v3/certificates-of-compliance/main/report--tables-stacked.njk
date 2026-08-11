@@ -1,9 +1,11 @@
-{# Variant: plain tables, stacked (design option 4)
-   Rationale: option 3's tables under option 1's header. A report you arrive at
-   and read top to bottom — no search, no sub-navigation, no tabs, so nothing on
-   the page is a way out of it and both populations are visible at once.
-   Trade-offs: the page is twice as long as option 3, and the second population
-   is below the fold, which is what the tabs were there to fix. #}
+{# Variant: plain tables (design option 4)
+   Rationale: option 3's summary tables under option 1's header and structure —
+   the two populations on a sub-navigation, the organisations behind the
+   producer figures in tabs underneath. What separates it from option 3 is what
+   is NOT on it: no search, and no Reporting item linking back out to the
+   certificates page.
+   Trade-offs: nothing shows the relative size of two figures without reading
+   both, which is the job the bar and the ring do in options 1 and 2. #}
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
@@ -32,6 +34,34 @@
     </div>
   </div>
 
+  {# Which population this render shows. #}
+  {% set showProducers = producerType != 'compliance-scheme' %}
+
+  {# The certificates page splits the two populations on a sub-navigation, so
+     the report splits them the same way rather than inventing a second control
+     for the same job. Producers and schemes are separate counts on separate
+     tests and are never added together, which is what a sub-navigation says. #}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <nav class="moj-sub-navigation govuk-!-margin-bottom-6" aria-label="Filter by producer type">
+        <ul class="moj-sub-navigation__list">
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
+              {% if showProducers %}aria-current="page"{% endif %}
+              href="?producer-type=direct-producer">Direct producers</a>
+          </li>
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
+              {% if not showProducers %}aria-current="page"{% endif %}
+              href="?producer-type=compliance-scheme">Compliance schemes</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  {% if showProducers %}
+
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
@@ -44,10 +74,6 @@
          as accepted because they resubmitted or as not submitted because they
          have not — so the two tables are never added together. #}
       <h2 class="govuk-heading-l govuk-!-margin-bottom-4">Direct producers</h2>
-
-      <p class="govuk-body govuk-!-margin-bottom-6">
-        <a class="govuk-link" href="{{ journeyBase }}/export-report-workbook">Download direct producers report (spreadsheet)</a>
-      </p>
 
       {% set tableHeading = "Obligated producers" %}
       {% set tableSegments = report.segments %}
@@ -65,9 +91,26 @@
       {% set tableCaption = "[Cancellations table caption]" %}
       {% include version ~ "/certificates-of-compliance/main/includes/report-summary-table.njk" %}
 
-      {# The rule the tabs used to do the job of. Without it the compliance
-         schemes heading read as a third table in the producers section. #}
-      <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible govuk-!-margin-bottom-6">
+    </div>
+  </div>
+
+  {# The lists run full width, as they do on options 1 and 2. In the two-thirds
+     column the four tab labels wrapped onto three rows and an organisation name
+     took three lines of its cell. The summary tables above stay in the reading
+     column — they are three narrow columns and stretching them left a gap
+     between the status and its count. #}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      {# The organisations behind the figures above: a tab per figure, with the
+         download over them. #}
+      {% include version ~ "/certificates-of-compliance/main/includes/report-tables.njk" %}
+    </div>
+  </div>
+
+  {% else %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
 
       {# ============================================================ #}
       {# Compliance schemes                                            #}
@@ -100,4 +143,6 @@
 
     </div>
   </div>
+
+  {% endif %}
 {% endblock %}
