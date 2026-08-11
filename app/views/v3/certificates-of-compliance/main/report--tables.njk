@@ -153,19 +153,20 @@
 
           {% set tableHeading = "[Direct producers table heading]" %}
           {% set tableSegments = report.segments %}
+          {# Producers, not submissions: the Total is the organisations the
+             period expected a certificate from, so the column has to be named
+             for what its total counts. #}
           {% set tableTotal = report.totals.totalProducers %}
           {% set tableTotalLabel = "Total" %}
-          {% set tableCountLabel = "Submissions" %}
+          {% set tableCountLabel = "Producers" %}
           {% set tableCaption = "[Summary table caption]" %}
           {% include version ~ "/certificates-of-compliance/main/includes/report-summary-table.njk" %}
 
-          {# Submissions, not producers: the rows are what was submitted against
-             a cancellation, which is the same thing the whole above them counts. #}
           {% set tableHeading = "Cancelled submissions" %}
           {% set tableSegments = report.cancellationSegments %}
           {% set tableTotal = report.cancellations.organisations %}
           {% set tableTotalLabel = "Total" %}
-          {% set tableCountLabel = "Submissions" %}
+          {% set tableCountLabel = "Producers" %}
           {% set tableCaption = "[Cancellations table caption]" %}
           {% include version ~ "/certificates-of-compliance/main/includes/report-summary-table.njk" %}
 
@@ -186,7 +187,7 @@
           {% set tableSegments = schemeReport.segments %}
           {% set tableTotal = schemeReport.totals.totalSchemes %}
           {% set tableTotalLabel = "Total" %}
-          {% set tableCountLabel = "Submissions" %}
+          {% set tableCountLabel = "Schemes" %}
           {% set tableCaption = "[Schemes summary table caption]" %}
           {% include version ~ "/certificates-of-compliance/main/includes/report-summary-table.njk" %}
 
@@ -194,7 +195,7 @@
           {% set tableSegments = schemeReport.cancellationSegments %}
           {% set tableTotal = schemeReport.cancellations.organisations %}
           {% set tableTotalLabel = "Total" %}
-          {% set tableCountLabel = "Submissions" %}
+          {% set tableCountLabel = "Schemes" %}
           {% set tableCaption = "[Schemes cancellations table caption]" %}
           {% include version ~ "/certificates-of-compliance/main/includes/report-summary-table.njk" %}
 
