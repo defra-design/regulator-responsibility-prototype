@@ -72,9 +72,10 @@
          certificate, then the ones that cancelled. A cancellation is not an
          outcome — the producer who cancelled is already counted above, either
          as accepted because they resubmitted or as not submitted because they
-         have not — so the two tables are never added together. #}
-      <h2 class="govuk-heading-l govuk-!-margin-bottom-4">Direct producers</h2>
+         have not — so the two tables are never added together.
 
+         No heading over them: the sub-navigation above already names the
+         population, with the current item marked. #}
       {% set tableHeading = "Obligated producers" %}
       {% set tableSegments = report.segments %}
       {% set tableTotal = report.totals.totalProducers %}
@@ -118,9 +119,10 @@
       {# A separate population and a separate test. A scheme operator submits one
          certificate on behalf of every member it represents, and declares under
          Regulation 43 rather than against recycling obligations, so its figures
-         cannot share a total or a percentage with the producers above. #}
-      <h2 class="govuk-heading-l govuk-!-margin-bottom-4">Compliance schemes</h2>
+         cannot share a total or a percentage with the producers above.
 
+         No heading over them, as on the producers side — the sub-navigation
+         names the population. #}
       <p class="govuk-body govuk-!-margin-bottom-6">
         <a class="govuk-link" href="{{ journeyBase }}/export-scheme-report-workbook">Download compliance schemes report (spreadsheet)</a>
       </p>
