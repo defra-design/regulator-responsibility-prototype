@@ -2044,14 +2044,21 @@ function registerMainCocRoutes (router) {
   router.get('/certificates-of-compliance/main/report--charts', renderReport('report--charts'))
 
   // A third, with no chart of any kind: the same period as plain tables, and
-  // both populations on one page rather than producers alone.
-  router.get('/certificates-of-compliance/main/report--tables', function (req, res) {
-    res.render(version + '/certificates-of-compliance/main/report--tables', {
-      report: buildReport(req, 'report--tables'),
-      schemeReport: buildSchemeReport(req),
-      version: version
-    })
-  })
+  // both populations on one page rather than producers alone. The fourth is the
+  // same tables stacked under the header options 1 and 2 use, with no search,
+  // sub-navigation or tabs on the page at all.
+  function renderTableReport (template) {
+    return function (req, res) {
+      res.render(version + '/certificates-of-compliance/main/' + template, {
+        report: buildReport(req, template),
+        schemeReport: buildSchemeReport(req),
+        version: version
+      })
+    }
+  }
+
+  router.get('/certificates-of-compliance/main/report--tables', renderTableReport('report--tables'))
+  router.get('/certificates-of-compliance/main/report--tables-stacked', renderTableReport('report--tables-stacked'))
 
   // ------------------------------------------
   // GET|POST /main/export-report — Report tables as CSV
