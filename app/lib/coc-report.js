@@ -680,6 +680,7 @@ function buildReportViewModel (certs, opts) {
 function buildSchemeReportViewModel (certs, opts) {
   const options = opts || {}
   const complianceYear = options.complianceYear
+  const urlsFor = options.urlsFor || function () { return {} }
 
   const inPeriod = complianceYear
     ? certs.filter(function (cert) { return String(cert.complianceYear) === String(complianceYear) })
@@ -725,7 +726,8 @@ function buildSchemeReportViewModel (certs, opts) {
   const schemeCancelledRows = []
 
   inPeriod.forEach(function (cert) {
-    const events = cocUtils.buildEventLog(cert, {})
+    const urls = urlsFor(cert)
+    const events = cocUtils.buildEventLog(cert, urls)
 
     events.forEach(function (event) {
       if (event.action !== 'Cancelled') return
@@ -737,7 +739,11 @@ function buildSchemeReportViewModel (certs, opts) {
     })
 
     if (cert.reviewStatus !== 'Accepted') {
-      schemeNotSubmittedRows.push({ orgName: cert.orgName, orgId: cert.orgId })
+      schemeNotSubmittedRows.push({
+        orgName: cert.orgName,
+        orgId: cert.orgId,
+        viewUrl: urls.detailsUrl
+      })
       return
     }
 
@@ -748,7 +754,14 @@ function buildSchemeReportViewModel (certs, opts) {
     const latest = acceptedEvents[acceptedEvents.length - 1]
     const row = latest
       ? toRow(latest)
-      : { orgName: cert.orgName, orgId: cert.orgId, by: null, date: null, dateIso: null }
+      : {
+          orgName: cert.orgName,
+          orgId: cert.orgId,
+          by: null,
+          date: null,
+          dateIso: null,
+          viewUrl: urls.detailsUrl
+        }
     if (isCompliant(cert)) reg43CompliantRows.push(row)
     else reg43NotCompliantRows.push(row)
   })

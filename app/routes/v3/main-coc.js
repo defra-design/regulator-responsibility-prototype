@@ -2020,7 +2020,22 @@ function registerMainCocRoutes (router) {
     var certs = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var schemes = certs.filter(function (cert) { return cert.type === 'compliance-scheme' })
     var closed = cocReport.closeSubmissionWindow(schemes, cocReport.CLOSED_WINDOW_SCHEMES)
-    return cocReport.buildSchemeReportViewModel(closed, { complianceYear: COMPLIANCE_YEAR })
+    return cocReport.buildSchemeReportViewModel(closed, {
+      complianceYear: COMPLIANCE_YEAR,
+      urlsFor: submissionUrlsFor
+    })
+  }
+
+  // The scheme lists are named for the Regulation 43 test, not the producers'
+  // recycling-obligation one, so they are a separate set of tab ids.
+  var SCHEME_REPORT_TABS = [
+    'reg43-compliant', 'reg43-not-compliant', 'schemes-not-submitted', 'schemes-cancelled'
+  ]
+
+  function activeSchemeTab (req) {
+    return SCHEME_REPORT_TABS.indexOf(req.query['scheme-tab']) > -1
+      ? req.query['scheme-tab']
+      : 'reg43-compliant'
   }
 
   var REPORT_TABS = ['obligations-met', 'obligations-not-met', 'cancelled', 'not-submitted']
@@ -2047,6 +2062,7 @@ function registerMainCocRoutes (router) {
         report: buildReport(req, template),
         schemeReport: buildSchemeReport(req),
         activeTab: activeReportTab(req),
+        activeSchemeTab: activeSchemeTab(req),
         producerType: reportProducerType(req),
         version: version
       })
@@ -2069,6 +2085,7 @@ function registerMainCocRoutes (router) {
         // Option 4 carries the producer lists and the population sub-navigation
         // that options 1 and 2 have; option 3 uses neither and ignores both.
         activeTab: activeReportTab(req),
+        activeSchemeTab: activeSchemeTab(req),
         producerType: reportProducerType(req),
         version: version
       })

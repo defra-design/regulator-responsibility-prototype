@@ -122,11 +122,8 @@
          cannot share a total or a percentage with the producers above.
 
          No heading over them, as on the producers side — the sub-navigation
-         names the population. #}
-      <p class="govuk-body govuk-!-margin-bottom-6">
-        <a class="govuk-link" href="{{ journeyBase }}/export-scheme-report-workbook">Download compliance schemes report (spreadsheet)</a>
-      </p>
-
+         names the population. The download sits over the lists below, not
+         here, which is where the producers' one is. #}
       {% set tableHeading = "[Compliance schemes table heading]" %}
       {% set tableSegments = schemeReport.segments %}
       {% set tableTotal = schemeReport.totals.totalSchemes %}
@@ -143,6 +140,13 @@
       {% set tableCaption = "[Schemes cancellations table caption]" %}
       {% include version ~ "/certificates-of-compliance/main/includes/report-summary-table.njk" %}
 
+    </div>
+  </div>
+
+  {# Full width, as the producer lists are. #}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      {% include version ~ "/certificates-of-compliance/main/includes/report-scheme-tables.njk" %}
     </div>
   </div>
 
