@@ -756,8 +756,6 @@ const DOCS_AREAS = {
         'regulator-checklist-direct-registrants',
         'regulator-checklist-small-direct-registrants',
         'checklist-cross-analysis',
-        'pom-h1-h2-comparison',
-        'spreadsheet-landscape-analysis',
         'compliance-checking-opportunities',
         'data-comparison-compliance-evidence-base'
       ]
@@ -794,7 +792,6 @@ const DOCS_AREAS = {
     {
       title: 'Capability mapping by team',
       docs: [
-        'direct-registrants-workflow',
         'schemes-workflow',
         'enrolments-workflow'
       ]
