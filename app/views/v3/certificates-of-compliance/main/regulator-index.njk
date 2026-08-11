@@ -48,11 +48,19 @@
       </li>
       <li>
         <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="/{{ version }}/certificates-of-compliance/main/certificates">View certificates and statements of compliance</a>
-        <p class="govuk-body govuk-!-margin-top-2">View, accept or cancel certificates and statements of compliance</p>
-      </li>
-      <li>
-        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="/{{ version }}/certificates-of-compliance/main/report">[Report link text]</a>
-        <p class="govuk-body govuk-!-margin-top-2">[Report link description]</p>
+        <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-2">View, accept or cancel certificates and statements of compliance</p>
+
+        {# The report is not a service of its own — it reports on the
+           certificates the link above manages. At the same size and weight as
+           the seven things a regulator comes here to do, it read as an eighth.
+           A bullet under its parent says what it is: somewhere you go from
+           certificates, not somewhere you start. #}
+        <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+          <li>
+            <a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/certificates-of-compliance/main/report">[Report link text]</a>
+            <p class="govuk-hint govuk-!-margin-top-1 govuk-!-margin-bottom-0">[Report link description]</p>
+          </li>
+        </ul>
       </li>
     </ul>
   </div>
