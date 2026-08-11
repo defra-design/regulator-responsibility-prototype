@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#0b0c0c">
 
   <title>Opportunity areas and where to deliver them</title>
-  <meta name="description" content="Three diagrams for prioritisation: the six work areas from the regulator user needs register, the seven caseworking teams, and the two combined - build once, land with one team, scale across the rest.">
+  <meta name="description" content="Three diagrams for prioritisation: the four opportunity areas from the activity-based user needs register with the hypotheses each one tests, the seven caseworking teams, and the two combined - build once, land with one team, scale across the rest.">
   <meta name="artifact-type" content="product">
-  <meta name="artifact-date" content="2026-08-06">
+  <meta name="artifact-date" content="2026-08-11">
 
   <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
   <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
@@ -21,9 +21,8 @@
     body { font-family: "GDS Transport", arial, sans-serif; }
 
     /* Wider than the 1100px default — a seven-column matrix needs the room.
-       Same treatment as the vision-outcomes diagram: GOV.UK switches the
-       container to `margin: 0 auto` above 1160px, so hold the 30px side
-       margins until the viewport is wide enough to centre 1400px. */
+       GOV.UK switches the container to `margin: 0 auto` above 1160px, so hold
+       the 30px side margins until the viewport is wide enough to centre 1400px. */
     @media (min-width: 1200px) {
       .govuk-width-container { max-width: 1400px; margin-left: 30px; margin-right: 30px; }
     }
@@ -31,87 +30,94 @@
       .govuk-width-container { margin-left: auto; margin-right: auto; }
     }
 
-    /* Headline statement — bold display text, no container */
-    .value-prop { margin: 16px 0 8px; }
-    .value-prop p { margin: 0; font-family: "GDS Transport", arial, sans-serif; font-weight: 700; font-size: 1.75rem; line-height: 1.25; color: #0b0c0c; }
-    @media (min-width: 40.0625em) { .value-prop p { font-size: 2.25rem; } }
+    /* Shared conventions with the vision-outcomes-and-measures diagram, so the
+       two pages read as one ladder: uppercase labels, grey-bordered containers,
+       a filled pale-blue head band on every card, solid blue for the statement
+       that outranks the rest, and a blue rail on anything subordinate. Blue is
+       the only accent — the one exception is GOV.UK red, kept for the gap this
+       page exists to flag. */
+
+    /* Approach — top of this page, solid blue so it outranks the filled card heads */
+    .approach { background: #1d70b8; border: 3px solid #1d70b8; padding: 18px 20px 22px; margin: 16px 0 8px; }
+    .approach__label { font-weight: 700; font-size: 16px; text-transform: uppercase; letter-spacing: .05em; margin: 0 0 10px; color: #ffffff; }
+    .approach__text { margin: 0; font-weight: 700; font-size: 1.25rem; line-height: 1.3; color: #ffffff; max-width: 40em; }
+    @media (min-width: 40.0625em) { .approach__text { font-size: 1.5rem; } }
 
     .src { font-size: 16px; color: #505a5f; }
 
-    /* Each numbered section opens on a full-width rule, so the three diagrams
-       read as three beats rather than one continuous column of boxes. */
+    /* Each numbered section opens on a full-width rule, so the diagrams read as
+       separate beats rather than one continuous column of boxes. */
     .diagram-section { border-top: 5px solid #0b0c0c; padding-top: 10px; margin-top: 50px; }
 
     /* Legend */
     .legend { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0 0 16px; font-size: 16px; font-weight: 700; color: #0b0c0c; }
     .legend__item { display: flex; align-items: center; gap: 8px; }
     .key { width: 22px; height: 22px; flex: none; }
-    .key--start { background: #ffdd00; border: 3px solid #0b0c0c; }
-    .key--on { background: #1d70b8; }
+    .key--start { background: #1d70b8; border: 3px solid #0b0c0c; }
+    .key--on { background: #d2e2f1; border: 2px solid #1d70b8; }
     .key--none { background: #ffffff; border: 2px solid #b1b4b6; }
+    .key--gap { background: #fdf2f2; border: 2px dashed #d4351c; }
 
-    /* Shared card system for diagrams 1 and 2 — a colour bar across the head
-       carries the emphasis, so a starred card dominates on weight and not on
-       size, and the six areas stay one uniform grid. */
+    /* Shared card system for the areas and the teams — a filled head band carries the
+       card's name, so a start-here card dominates on weight and not on size and
+       the areas stay one uniform grid. Two columns for the areas: the compliance
+       checks card carries three sub-areas and needs the depth. */
     .areas, .teams { display: grid; gap: 14px; align-items: stretch; }
-    .areas { grid-template-columns: repeat(3, 1fr); }
+    .areas { grid-template-columns: repeat(2, 1fr); }
     .teams { grid-template-columns: repeat(4, 1fr); }
-    @media (max-width: 60em) { .areas, .teams { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 60em) { .teams { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 40em) { .areas, .teams { grid-template-columns: 1fr; } }
 
-    .area, .team {
-      position: relative; display: flex; flex-direction: column;
-      border: 2px solid #b1b4b6; border-top: 10px solid #b1b4b6;
-      background: #ffffff; padding: 18px 20px 20px;
-      font-size: 16px; line-height: 1.4;
-    }
-    .area strong, .team strong {
-      display: block; font-size: 22px; line-height: 1.2;
-      letter-spacing: -.01em; margin-bottom: 8px;
-    }
-    @media (min-width: 40.0625em) { .area strong, .team strong { font-size: 24px; } }
+    .area, .team { display: flex; flex-direction: column; border: 3px solid #b1b4b6; background: #ffffff; }
+    .area__head, .team__head { background: #d2e2f1; border-bottom: 3px solid #1d70b8; padding: 14px 20px 16px; }
+    .area__label, .team__label { font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; margin: 0 0 6px; color: #505a5f; }
+    .area__title, .team__title { display: block; font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -.01em; color: #0b0c0c; }
+    @media (min-width: 40.0625em) { .area__title, .team__title { font-size: 24px; } }
+    .area__body, .team__body { display: flex; flex-direction: column; flex: 1; padding: 16px 20px 20px; font-size: 16px; line-height: 1.4; }
 
-    /* Start here — black head bar, yellow field, and a red star that breaks
-       the top edge so it is visible even in a thumbnail. */
-    .area--start, .team--start {
-      border-color: #0b0c0c; border-top-color: #0b0c0c;
-      background: #fff7bf; box-shadow: 0 4px 0 rgba(11, 12, 12, .18);
-    }
-    /* Flag bar bleeds to the card edge, so a starred card is legible on its
-       own in a screenshot without the reader needing the legend. */
-    .area__flag, .team__flag {
-      display: flex; align-items: center; gap: 8px;
-      margin: -18px -20px 14px; padding: 9px 20px;
-      background: #0b0c0c; color: #ffdd00;
-      font-size: 15px; font-weight: 700;
-      text-transform: uppercase; letter-spacing: .05em;
-    }
-    .area__flag .star, .team__flag .star { color: #d4351c; font-size: 19px; line-height: 1; }
+    /* Start here — solid blue head, black border. Same device as the vision
+       band: the card that outranks the others is the one filled with blue. */
+    .area--start, .team--start { border-color: #0b0c0c; box-shadow: 0 4px 0 rgba(11, 12, 12, .18); }
+    .area--start > .area__head, .team--start > .team__head { background: #1d70b8; border-bottom-color: #0b0c0c; }
+    .area--start .area__label, .team--start .team__label,
+    .area--start .area__title, .team--start .team__title { color: #ffffff; }
 
     /* Meta line pinned to the foot so every card in a row aligns */
     .area__needs, .team__size {
       display: block; margin-top: auto; padding-top: 14px;
       font-size: 15px; font-weight: 700; letter-spacing: .02em; color: #505a5f;
     }
-    .area--start .area__needs, .team--start .team__size { color: #0b0c0c; }
-    .team__size { margin-top: 6px; padding-top: 0; }
-    .team__link { display: block; margin-top: auto; padding-top: 14px; font-size: 16px; font-weight: 700; }
+    .team__size { margin-top: auto; padding-top: 0; }
+    .team__link { display: block; margin-top: 14px; font-size: 16px; font-weight: 700; }
 
-    /* Diagram 3 — the three moves, as numbered blocks */
+    /* Sub-areas sit inside their parent card on a blue rail, the same rail the
+       vision diagram puts under a hypothesis. The nesting is structural. */
+    .subs { margin: 16px 0 0; padding: 2px 0 0 12px; border-left: 4px solid #1d70b8; }
+    .sub + .sub { margin-top: 14px; }
+    .sub b { display: block; font-size: 18px; line-height: 1.2; font-weight: 700; }
+    .sub .area__needs { margin-top: 6px; padding-top: 6px; }
+
+    /* The hypotheses each area tests — the rung above, named on the card so the
+       two pages join up without a third diagram. Numbers are H1 to H8 on the
+       vision, outcomes and measures diagram. */
+    .area__hyps { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid #b1b4b6; font-size: 16px; font-weight: 700; }
+    .area__hyps-label { text-transform: uppercase; letter-spacing: .05em; font-size: 14px; color: #505a5f; }
+
+    /* Section 3 — the three moves, as numbered blocks */
     .moves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 0 0 26px; }
     @media (max-width: 48em) { .moves { grid-template-columns: 1fr; } }
-    .move { border: 3px solid #0b0c0c; background: #ffffff; padding: 18px 20px 20px; font-size: 16px; line-height: 1.4; }
+    .move { border: 2px solid #0b0c0c; background: #ffffff; padding: 18px 20px 20px; font-size: 16px; line-height: 1.4; }
     .move + .move { border-left-width: 0; }
-    @media (max-width: 48em) { .move + .move { border-left-width: 3px; border-top-width: 0; } }
+    @media (max-width: 48em) { .move + .move { border-left-width: 2px; border-top-width: 0; } }
     .move strong { display: block; font-size: 22px; line-height: 1.2; margin-bottom: 6px; }
     .move__num {
       display: flex; align-items: center; justify-content: center;
       width: 38px; height: 38px; margin-bottom: 12px;
-      background: #0b0c0c; color: #ffffff;
+      background: #1d70b8; color: #ffffff;
       font-size: 20px; font-weight: 700; line-height: 1;
     }
 
-    /* Diagram 3 — the matrix */
+    /* Section 3 — the matrix */
     .grid-scroll { overflow-x: auto; margin: 16px 0 6px; }
     .capgrid { border-collapse: collapse; min-width: 860px; width: 100%; }
     .capgrid caption { text-align: left; font-weight: 700; font-size: 19px; padding: 0 0 12px; }
@@ -121,18 +127,23 @@
     /* Hold the row labels in view when the matrix scrolls on a narrow screen */
     .capgrid thead th:first-child, .capgrid tbody th { position: sticky; left: 0; z-index: 2; background: #ffffff; }
     .capgrid td { border: 1px solid #b1b4b6; height: 62px; min-width: 72px; background: #ffffff; }
-    .capgrid td.on { background: #1d70b8; border: 1px solid #ffffff; }
-    .capgrid td.start { background: #ffdd00; border: 4px solid #0b0c0c; font-size: 16px; font-weight: 700; text-align: center; }
-    .capgrid td.scale-note { color: #ffffff; font-size: 16px; font-weight: 700; text-align: center; white-space: nowrap; padding: 0 12px; }
-    /* The two starred rows are the argument — lift them off the later rows */
+    .capgrid td.on { background: #d2e2f1; border: 1px solid #ffffff; }
+    .capgrid td.start { background: #1d70b8; border: 3px solid #0b0c0c; color: #ffffff; font-size: 16px; font-weight: 700; text-align: center; }
+    .capgrid td.scale-note { color: #0b0c0c; font-size: 16px; font-weight: 700; text-align: center; white-space: nowrap; padding: 0 12px; }
+    /* The two start rows are the argument — lift them off the later rows */
     .capgrid tr.row--start th { font-size: 19px; }
     .capgrid tr.row--start td { height: 68px; }
-    .capgrid .row-star { color: #d4351c; font-size: 22px; }
+    .capgrid .row-flag { display: inline-block; margin-right: 8px; padding: 2px 8px; background: #1d70b8; color: #ffffff; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; vertical-align: 2px; }
+    /* The gap row is not a plan — it is the uncovered activity, drawn against
+       the team column it belongs to so it is visible in the diagram. */
+    .capgrid tr.row--gap th { color: #d4351c; background: #fdf2f2; }
+    .capgrid tr.row--gap td { background: #fdf2f2; border: 1px dashed #d4351c; }
+    .capgrid tr.row--gap td.gap-note { font-size: 16px; font-weight: 700; color: #d4351c; text-align: center; white-space: nowrap; padding: 0 12px; }
     .capgrid__note { font-size: 16px; line-height: 1.4; color: #0b0c0c; margin: 12px 0 0; max-width: 60em; }
 
     @media print {
       .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; }
-      .area, .team, .move, .capgrid td, .area__flag, .team__flag { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .area, .team, .move, .capgrid td, .capgrid td.start, .area__head, .team__head, .approach { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .area, .team, .move { page-break-inside: avoid; break-inside: avoid; }
       .grid-scroll { overflow: visible; }
       .capgrid { min-width: 0; }
@@ -192,8 +203,9 @@
           <span class="govuk-caption-l">Regulator capability</span>
           <h1 class="govuk-heading-xl">Opportunity areas and where to deliver them</h1>
 
-          <div class="value-prop">
-            <p>Build a piece of functionality once, deliver it with one team, then scale it across the rest.</p>
+          <div class="approach">
+            <p class="approach__label">Approach</p>
+            <p class="approach__text">Build a piece of functionality once, deliver it with one team, then scale it across the rest.</p>
           </div>
         </div>
       </div>
@@ -202,61 +214,118 @@
         <div class="govuk-grid-column-full">
 
           <div class="diagram-section"></div>
-          <h2 class="govuk-heading-l" id="areas">1. The work areas</h2>
+          <h2 class="govuk-heading-l" id="areas">1. The opportunity areas</h2>
 
           <div class="govuk-grid-row">
             <div class="govuk-grid-column-two-thirds">
-              <p class="govuk-body">Six areas, drawn from the <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">regulator user needs</a> log. Two are where we start.</p>
+              <p class="govuk-body">Four areas, re-derived from the <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">regulator user needs</a> log now it is grouped by activity. Three are where we start. Each card names the hypotheses it tests &mdash; H1 to H8 on the <a class="govuk-link" href="/docs/caseworking/product/vision-outcomes-and-measures-diagram">vision, outcomes and measures diagram</a>.</p>
             </div>
           </div>
 
           <div class="legend" aria-hidden="true">
             <span class="legend__item"><span class="key key--start"></span> Start here</span>
+            <span class="legend__item"><span class="key key--none"></span> Later</span>
           </div>
 
           <div class="areas">
 
             <div class="area area--start">
-              <span class="area__flag"><span class="star" aria-hidden="true">&starf;</span> Start here</span>
-              <strong>Data/ Compliance checks</strong>
-              Checking a submission is right, and flagging where it is not
-              <span class="area__needs">5 needs &middot; MA-1 to MA-4, AI-1</span>
-            </div>
-
-            <div class="area">
-              <strong>Single producer view</strong>
-              Everything known about one producer, in one place
-              <span class="area__needs">7 needs &middot; AI-1 to AI-4, CM-1, EC-1, EC-2</span>
+              <div class="area__head">
+                <p class="area__label">Opportunity area &middot; start here</p>
+                <span class="area__title">Trusted data</span>
+              </div>
+              <div class="area__body">
+                Data that is current, from one source, and reachable
+                <span class="area__needs">3 needs &middot; XC-1 to XC-3 &middot; all of activity 6</span>
+                <p class="area__hyps"><span class="area__hyps-label">Tests</span> <a class="govuk-link" href="/docs/caseworking/product/vision-outcomes-and-measures-diagram#H1">H1</a>, <a class="govuk-link" href="/docs/caseworking/product/vision-outcomes-and-measures-diagram#H2">H2</a>, <a class="govuk-link" href="/docs/caseworking/product/vision-outcomes-and-measures-diagram#H5">H5</a></p>
+              </div>
             </div>
 
             <div class="area area--start">
-              <span class="area__flag"><span class="star" aria-hidden="true">&starf;</span> Start here</span>
-              <strong>Trusted data</strong>
-              Data that is current, from one source, and reachable
-              <span class="area__needs">3 needs &middot; XC-1&ndash;XC-3</span>
+              <div class="area__head">
+                <p class="area__label">Opportunity area &middot; start here</p>
+                <span class="area__title">Compliance checks</span>
+              </div>
+              <div class="area__body">
+                The whole of the checking job &mdash; the checks themselves, the surface they run on, and whether the producer has paid
+                <span class="area__needs">11 needs &middot; 3 sub-areas &middot; all of activity 1, and activity 3 except AI-4</span>
+
+                <div class="subs">
+                  <div class="sub">
+                    <b>Running the checks</b>
+                    Checking a submission is right, and flagging where it is not &mdash; configurable as priorities and legislation change
+                    <span class="area__needs">5 needs &middot; MA-1 to MA-4, AI-1</span>
+                  </div>
+                  <div class="sub">
+                    <b>Single producer view</b>
+                    Everything known about one producer, in one place &mdash; the surface the checks run on
+                    <span class="area__needs">3 needs &middot; AI-2, AI-3, EC-1</span>
+                  </div>
+                  <div class="sub">
+                    <b>Payment checks</b>
+                    Whether a producer has paid, and in full
+                    <span class="area__needs">3 needs &middot; MA-5, MA-6, AI-5</span>
+                  </div>
+                </div>
+
+                <p class="area__hyps"><span class="area__hyps-label">Tests</span> <a class="govuk-link" href="/docs/caseworking/product/vision-outcomes-and-measures-diagram#H1">H1</a>, <a class="govuk-link" href="/docs/caseworking/product/vision-outcomes-and-measures-diagram#H2">H2</a>, <a class="govuk-link" href="/docs/caseworking/product/vision-outcomes-and-measures-diagram#H3">H3</a>, <a class="govuk-link" href="/docs/caseworking/product/vision-outcomes-and-measures-diagram#H4">H4</a>, <a class="govuk-link" href="/docs/caseworking/product/vision-outcomes-and-measures-diagram#H5">H5</a>, <a class="govuk-link" href="/docs/caseworking/product/vision-outcomes-and-measures-diagram#H7">H7</a></p>
+              </div>
+            </div>
+
+            <div class="area area--start">
+              <div class="area__head">
+                <p class="area__label">Opportunity area &middot; start here</p>
+                <span class="area__title">Case management</span>
+              </div>
+              <div class="area__body">
+                Who works on what, in what order, and what was done &mdash; the case itself, not the producer
+                <span class="area__needs">4 needs &middot; 3 sub-areas &middot; all of activity 2 except CM-1, plus AI-4</span>
+
+                <div class="subs">
+                  <div class="sub">
+                    <b>Case allocation</b>
+                    Getting a submission to the right caseworker, one at a time or in bulk
+                    <span class="area__needs">1 need, 8 with sub-needs &middot; CM-2, CM-3.4</span>
+                  </div>
+                  <div class="sub">
+                    <b>Caseload prioritisation</b>
+                    What gets worked on first, across a team and in one caseworker&rsquo;s own list
+                    <span class="area__needs">2 needs, 6 with sub-needs &middot; CM-3, CM-4, CM-2.2</span>
+                  </div>
+                  <div class="sub">
+                    <b>Case recording &amp; history</b>
+                    Notes, decisions and who did what &mdash; the record an audit is run from
+                    <span class="area__needs">1 need, 3 with sub-needs &middot; AI-4, CM-2.3, CM-2.7</span>
+                  </div>
+                </div>
+
+                <p class="area__hyps"><span class="area__hyps-label">Tests</span> <a class="govuk-link" href="/docs/caseworking/product/vision-outcomes-and-measures-diagram#H1">H1</a>, <a class="govuk-link" href="/docs/caseworking/product/vision-outcomes-and-measures-diagram#H2">H2</a>, <a class="govuk-link" href="/docs/caseworking/product/vision-outcomes-and-measures-diagram#H3">H3</a>, <a class="govuk-link" href="/docs/caseworking/product/vision-outcomes-and-measures-diagram#H4">H4</a>, <a class="govuk-link" href="/docs/caseworking/product/vision-outcomes-and-measures-diagram#H5">H5</a>, <a class="govuk-link" href="/docs/caseworking/product/vision-outcomes-and-measures-diagram#H6">H6</a></p>
+              </div>
             </div>
 
             <div class="area">
-              <strong>Case work/ Allocation</strong>
-              Who works on what, and in what order
-              <span class="area__needs">17 needs &middot; CM-1 to CM-4</span>
-            </div>
-
-            <div class="area">
-              <strong>Payment checks</strong>
-              Whether a producer has paid, and in full
-              <span class="area__needs">3 needs &middot; MA-5, MA-6, AI-5</span>
-            </div>
-
-            <div class="area">
-              <strong>Service prompts/ notifications</strong>
-              Telling producers and caseworkers what needs attention
-              <span class="area__needs">3 needs &middot; CM-1, EC-3, EC-5</span>
+              <div class="area__head">
+                <p class="area__label">Opportunity area &middot; later</p>
+                <span class="area__title">Service notifications</span>
+              </div>
+              <div class="area__body">
+                Telling producers and caseworkers what needs attention
+                <span class="area__needs">5 needs &middot; CM-1, EC-2 to EC-5</span>
+                <p class="area__hyps"><span class="area__hyps-label">Tests</span> <a class="govuk-link" href="/docs/caseworking/product/vision-outcomes-and-measures-diagram#H6">H6</a>, <a class="govuk-link" href="/docs/caseworking/product/vision-outcomes-and-measures-diagram#H7">H7</a>, <a class="govuk-link" href="/docs/caseworking/product/vision-outcomes-and-measures-diagram#H8">H8</a></p>
+              </div>
             </div>
 
           </div>
 
-          <p class="govuk-body govuk-!-margin-top-4">Only the submission-data feed and actioning run in the service today. Everything else in these six areas happens off the service, in 28 spreadsheets and trackers across the Environment Agency, NIEA and SEPA. <span class="src">(<a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis">spreadsheet landscape analysis</a>, <a class="govuk-link" href="/docs/caseworking/product/direct-registrants-workflow">capability mapping</a>)</span></p>
+          <div class="govuk-grid-row">
+            <div class="govuk-grid-column-two-thirds">
+              <p class="govuk-body govuk-!-margin-top-4">Activities 1 and 6 land wholly inside an area. Activity 2 is case management minus CM-1. Activity 3 splits: the checks and the producer view, less AI-4 &mdash; the history of a producer&rsquo;s activity and notes &mdash; which is case recording, so it sits with case management. Activity 4 splits four ways to notifications and one (EC-1) to the producer view. <strong>Activity 5, audit preparation and inspection, has no area</strong> &mdash; AP-1 to AP-3, all unbuilt, and part of where H8 rests. Promote it, fold it into the producer view, or call it out of scope; leaving it unsaid is the option that costs something.</p>
+
+              <p class="govuk-body">Counts are top-level needs, one home each, so an area with one need split into ten sub-needs does not outrank an area with five distinct needs. <span class="src">(the previous six areas cited CM-1 on three cards, counted sub-needs on some and not others, and gave 17 CM needs where the log holds 18)</span></p>
+
+              <p class="govuk-body">Only the submission-data feed and actioning run in the service today. Everything else in these areas happens off the service, in 28 spreadsheets and trackers across the Environment Agency, NIEA and SEPA. <span class="src">(<a class="govuk-link" href="/docs/caseworking/archive/spreadsheet-landscape-analysis">spreadsheet landscape analysis</a>, <a class="govuk-link" href="/docs/caseworking/product/capability-build-approach">capability mapping</a>)</span></p>
+            </div>
+          </div>
 
         </div>
       </div>
@@ -269,57 +338,92 @@
 
           <div class="govuk-grid-row">
             <div class="govuk-grid-column-two-thirds">
-              <p class="govuk-body">Seven caseworking teams, each a place a work area can land and prove itself. Direct registrants is the proposed starting point. <span class="src">(<a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">regulator teams</a>)</span></p>
+              <p class="govuk-body">Seven caseworking teams, each a place an area can land and prove itself. Direct registrants is the proposed starting point. <span class="src">(<a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">regulator teams</a>)</span></p>
             </div>
           </div>
 
           <div class="legend" aria-hidden="true">
             <span class="legend__item"><span class="key key--start"></span> Start here</span>
+            <span class="legend__item"><span class="key key--none"></span> Later</span>
           </div>
 
           <div class="teams">
 
             <div class="team team--start">
-              <span class="team__flag"><span class="star" aria-hidden="true">&starf;</span> Start here</span>
-              <strong>Direct registrants</strong>
-              <span class="team__size">40 members, going to 120 &middot; 5% of producers</span>
-              <a class="govuk-link team__link" href="/docs/caseworking/flows/direct-registration-journey-map">Journey map</a>
+              <div class="team__head">
+                <p class="team__label">Team &middot; start here</p>
+                <span class="team__title">Direct registrants</span>
+              </div>
+              <div class="team__body">
+                <span class="team__size">40 members, going to 120 &middot; 5% of producers</span>
+                <a class="govuk-link team__link" href="/docs/caseworking/flows/direct-registration-journey-map">Journey map</a>
+              </div>
             </div>
 
             <div class="team">
-              <strong>Schemes</strong>
-              <span class="team__size">5 members &middot; 95% of producers</span>
-              <a class="govuk-link team__link" href="/docs/caseworking/flows/schemes-journey-map">Journey map</a>
+              <div class="team__head">
+                <p class="team__label">Team</p>
+                <span class="team__title">Schemes</span>
+              </div>
+              <div class="team__body">
+                <span class="team__size">5 members &middot; 95% of producers</span>
+                <a class="govuk-link team__link" href="/docs/caseworking/flows/schemes-journey-map">Journey map</a>
+              </div>
             </div>
 
             <div class="team">
-              <strong>Enrolments</strong>
-              <span class="team__size">6 in the national team, growing</span>
-              <a class="govuk-link team__link" href="/docs/caseworking/flows/enrolments-journey-map">Journey map</a>
+              <div class="team__head">
+                <p class="team__label">Team</p>
+                <span class="team__title">Enrolments</span>
+              </div>
+              <div class="team__body">
+                <span class="team__size">6 in the national team, growing</span>
+                <a class="govuk-link team__link" href="/docs/caseworking/flows/enrolments-journey-map">Journey map</a>
+              </div>
             </div>
 
             <div class="team">
-              <strong>Compliance</strong>
-              <span class="team__size">7 members, 1 team lead</span>
-              <a class="govuk-link team__link" href="/docs/caseworking/flows/compliance-journey-map">Journey map</a>
+              <div class="team__head">
+                <p class="team__label">Team</p>
+                <span class="team__title">Compliance</span>
+              </div>
+              <div class="team__body">
+                <span class="team__size">7 members, 1 team lead</span>
+                <a class="govuk-link team__link" href="/docs/caseworking/flows/compliance-journey-map">Journey map</a>
+              </div>
             </div>
 
             <div class="team">
-              <strong>Data and risk profiling</strong>
-              <span class="team__size">Size not recorded in research</span>
-              <a class="govuk-link team__link" href="/docs/caseworking/flows/data-risk-profiling-journey-map">Journey map</a>
+              <div class="team__head">
+                <p class="team__label">Team</p>
+                <span class="team__title">Data and risk profiling</span>
+              </div>
+              <div class="team__body">
+                <span class="team__size">Size not recorded in research</span>
+                <a class="govuk-link team__link" href="/docs/caseworking/flows/data-risk-profiling-journey-map">Journey map</a>
+              </div>
             </div>
 
             <div class="team">
-              <strong>Audit</strong>
-              <span class="team__size">Size not recorded in research</span>
-              <a class="govuk-link team__link" href="/docs/caseworking/flows/audit-journey-map">Journey map</a>
+              <div class="team__head">
+                <p class="team__label">Team</p>
+                <span class="team__title">Audit</span>
+              </div>
+              <div class="team__body">
+                <span class="team__size">Size not recorded in research</span>
+                <a class="govuk-link team__link" href="/docs/caseworking/flows/audit-journey-map">Journey map</a>
+              </div>
             </div>
 
             <div class="team">
-              <strong>Civil sanctions</strong>
-              <span class="team__size">6 members</span>
-              <a class="govuk-link team__link" href="/docs/caseworking/flows/civil-sanctions-journey-map">Journey map</a>
+              <div class="team__head">
+                <p class="team__label">Team</p>
+                <span class="team__title">Civil sanctions</span>
+              </div>
+              <div class="team__body">
+                <span class="team__size">6 members</span>
+                <a class="govuk-link team__link" href="/docs/caseworking/flows/civil-sanctions-journey-map">Journey map</a>
+              </div>
             </div>
 
           </div>
@@ -363,6 +467,7 @@
             <span class="legend__item"><span class="key key--start"></span> Land it here first</span>
             <span class="legend__item"><span class="key key--on"></span> Scale across</span>
             <span class="legend__item"><span class="key key--none"></span> Later</span>
+            <span class="legend__item"><span class="key key--gap"></span> No area yet</span>
           </div>
 
           <div class="grid-scroll">
@@ -370,7 +475,7 @@
               <caption>An illustration of the approach &mdash; the order is not agreed</caption>
               <thead>
                 <tr>
-                  <th scope="col"><span class="govuk-visually-hidden">Work area</span></th>
+                  <th scope="col"><span class="govuk-visually-hidden">Opportunity area</span></th>
                   <th scope="col">Direct registrants</th>
                   <th scope="col">Schemes</th>
                   <th scope="col">Enrolments</th>
@@ -382,7 +487,7 @@
               </thead>
               <tbody>
                 <tr class="row--start">
-                  <th scope="row"><span class="row-star" aria-hidden="true">&starf;</span> Trusted data</th>
+                  <th scope="row"><span class="row-flag" aria-hidden="true">Start</span> Trusted data</th>
                   <td class="start">Land it here</td>
                   <td class="on scale-note">then scale across &rarr;<span class="govuk-visually-hidden"> Scale across</span></td>
                   <td class="on"><span class="govuk-visually-hidden">Scale across</span></td>
@@ -392,7 +497,17 @@
                   <td class="on"><span class="govuk-visually-hidden">Scale across</span></td>
                 </tr>
                 <tr class="row--start">
-                  <th scope="row"><span class="row-star" aria-hidden="true">&starf;</span> Data/ Compliance checks</th>
+                  <th scope="row"><span class="row-flag" aria-hidden="true">Start</span> Compliance checks</th>
+                  <td class="start">Land it here</td>
+                  <td class="on scale-note">then scale across &rarr;<span class="govuk-visually-hidden"> Scale across</span></td>
+                  <td class="on"><span class="govuk-visually-hidden">Scale across</span></td>
+                  <td class="on"><span class="govuk-visually-hidden">Scale across</span></td>
+                  <td class="on"><span class="govuk-visually-hidden">Scale across</span></td>
+                  <td class="on"><span class="govuk-visually-hidden">Scale across</span></td>
+                  <td class="on"><span class="govuk-visually-hidden">Scale across</span></td>
+                </tr>
+                <tr class="row--start">
+                  <th scope="row"><span class="row-flag" aria-hidden="true">Start</span> Case management</th>
                   <td class="start">Land it here</td>
                   <td class="on scale-note">then scale across &rarr;<span class="govuk-visually-hidden"> Scale across</span></td>
                   <td class="on"><span class="govuk-visually-hidden">Scale across</span></td>
@@ -402,7 +517,7 @@
                   <td class="on"><span class="govuk-visually-hidden">Scale across</span></td>
                 </tr>
                 <tr>
-                  <th scope="row">Single producer view</th>
+                  <th scope="row">Service notifications</th>
                   <td><span class="govuk-visually-hidden">Later</span></td>
                   <td><span class="govuk-visually-hidden">Later</span></td>
                   <td><span class="govuk-visually-hidden">Later</span></td>
@@ -411,39 +526,21 @@
                   <td><span class="govuk-visually-hidden">Later</span></td>
                   <td><span class="govuk-visually-hidden">Later</span></td>
                 </tr>
-                <tr>
-                  <th scope="row">Case work/ Allocation</th>
-                  <td><span class="govuk-visually-hidden">Later</span></td>
-                  <td><span class="govuk-visually-hidden">Later</span></td>
-                  <td><span class="govuk-visually-hidden">Later</span></td>
-                  <td><span class="govuk-visually-hidden">Later</span></td>
-                  <td><span class="govuk-visually-hidden">Later</span></td>
-                  <td><span class="govuk-visually-hidden">Later</span></td>
-                  <td><span class="govuk-visually-hidden">Later</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Payment checks</th>
-                  <td><span class="govuk-visually-hidden">Later</span></td>
-                  <td><span class="govuk-visually-hidden">Later</span></td>
-                  <td><span class="govuk-visually-hidden">Later</span></td>
-                  <td><span class="govuk-visually-hidden">Later</span></td>
-                  <td><span class="govuk-visually-hidden">Later</span></td>
-                  <td><span class="govuk-visually-hidden">Later</span></td>
-                  <td><span class="govuk-visually-hidden">Later</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Service prompts/ notifications</th>
-                  <td><span class="govuk-visually-hidden">Later</span></td>
-                  <td><span class="govuk-visually-hidden">Later</span></td>
-                  <td><span class="govuk-visually-hidden">Later</span></td>
-                  <td><span class="govuk-visually-hidden">Later</span></td>
-                  <td><span class="govuk-visually-hidden">Later</span></td>
-                  <td><span class="govuk-visually-hidden">Later</span></td>
-                  <td><span class="govuk-visually-hidden">Later</span></td>
+                <tr class="row--gap">
+                  <th scope="row">Audit preparation and inspection</th>
+                  <td><span class="govuk-visually-hidden">No area yet</span></td>
+                  <td><span class="govuk-visually-hidden">No area yet</span></td>
+                  <td><span class="govuk-visually-hidden">No area yet</span></td>
+                  <td><span class="govuk-visually-hidden">No area yet</span></td>
+                  <td><span class="govuk-visually-hidden">No area yet</span></td>
+                  <td class="gap-note">AP-1 to AP-3, no area<span class="govuk-visually-hidden">: this activity has no opportunity area</span></td>
+                  <td><span class="govuk-visually-hidden">No area yet</span></td>
                 </tr>
               </tbody>
             </table>
           </div>
+
+          <p class="capgrid__note">The last row is not a plan. It is the uncovered activity, drawn against the team column it belongs to, so the gap is visible in the diagram and not only in the prose.</p>
 
           <p class="capgrid__note">Reading it the other way &mdash; building every area for one team before anyone else gets anything &mdash; means nothing changes for anyone until the last area lands, and then only for a team managing 5% of producers. <span class="src">(<a class="govuk-link" href="/docs/caseworking/product/capability-build-approach">a strategy for caseworking</a>)</span></p>
 

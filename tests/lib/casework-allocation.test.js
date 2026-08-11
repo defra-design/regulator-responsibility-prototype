@@ -36,13 +36,13 @@ describe('applyAssignment', function () {
     })
   })
 
-  test('does not mutate the input map (ALLOC-01)', function () {
+  test('does not mutate the input map', function () {
     var assignments = {}
     applyAssignment(assignments, ['packaging-123456-2024'], MOCK_CASEWORKERS[0])
     expect(assignments['packaging-123456-2024']).toBeUndefined()
   })
 
-  test('reassign — overwrites an existing entry for a key (ALLOC-02)', function () {
+  test('reassign — overwrites an existing entry for a key (CM-2)', function () {
     var assignments = {
       'packaging-123456-2024': { caseworkerId: 'cs-cw-01', caseworkerName: 'Sarah Sheridan' }
     }
@@ -53,13 +53,13 @@ describe('applyAssignment', function () {
     })
   })
 
-  test('assignee separate from status — value object has exactly caseworkerId and caseworkerName (ALLOC-03)', function () {
+  test('assignee separate from status — value object has exactly caseworkerId and caseworkerName (CM-3.1)', function () {
     var result = applyAssignment({}, ['packaging-123456-2024'], MOCK_CASEWORKERS[0])
     var value = result['packaging-123456-2024']
     expect(Object.keys(value).sort()).toEqual(['caseworkerId', 'caseworkerName'])
   })
 
-  test('batch assign — applies one caseworker to all pending keys (ALLOC-04)', function () {
+  test('batch assign — applies one caseworker to all pending keys (CM-2.6)', function () {
     var keys = ['packaging-123456-2024', 'registration-123456-2024', 'packaging-789012-2024']
     var result = applyAssignment({}, keys, MOCK_CASEWORKERS[2])
     expect(result['packaging-123456-2024'].caseworkerId).toBe('cs-cw-03')
@@ -84,7 +84,7 @@ describe('applyAssignment', function () {
 // ============================================
 
 describe('applyUnassign', function () {
-  test('unassign — deletes the case key from the map (ALLOC-02)', function () {
+  test('unassign — deletes the case key from the map (CM-2.8)', function () {
     var assignments = {
       'packaging-123456-2024': { caseworkerId: 'cs-cw-01', caseworkerName: 'Sarah Sheridan' }
     }
@@ -170,7 +170,7 @@ describe('stripUnchecked', function () {
     expect(result).toEqual(['packaging-123456-2024'])
   })
 
-  test('removes _unchecked sentinel from array (ALLOC-04)', function () {
+  test('removes _unchecked sentinel from array (CM-2.6)', function () {
     var result = stripUnchecked(['packaging-123456-2024', '_unchecked'])
     expect(result).toEqual(['packaging-123456-2024'])
   })

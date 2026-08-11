@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#0b0c0c">
 
   <title>Vision, outcomes and measures - diagram</title>
-  <meta name="description" content="The vision on one page, with the three outcomes that ladder up to it and the hypotheses and measures stacked underneath each as a pillar.">
+  <meta name="description" content="The vision on one page: the 2 outcomes that support it, with the hypotheses, measures and opportunity areas under each.">
   <meta name="artifact-type" content="flow-map">
-  <meta name="artifact-date" content="2026-07-15">
+  <meta name="artifact-date" content="2026-08-11">
 
   <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
   <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
@@ -20,16 +20,9 @@
   <style>
     body { font-family: "GDS Transport", arial, sans-serif; }
 
-    /* Wider than the 1100px default — three pillars of stacked cards need the room.
-       GOV.UK switches the container to `margin: 0 auto` above 1160px, so raising
-       max-width alone leaves the page flush to the viewport edges. Hold the 30px
-       side margins until the viewport is wide enough to centre 1400px. */
-    @media (min-width: 1200px) {
-      .govuk-width-container { max-width: 1400px; margin-left: 30px; margin-right: 30px; }
-    }
-    @media (min-width: 1460px) {
-      .govuk-width-container { margin-left: auto; margin-right: auto; }
-    }
+    /* Two pillars fit the 1100px default container, so no width override here.
+       This page carried one while it had three pillars; it was removed with the
+       reframe rather than left to stretch two cards across 1400px. */
 
     /* Shared conventions with the casework-model diagram:
        uppercase 16px container labels, 19px item titles, grey-bordered
@@ -49,10 +42,10 @@
     .vom .arrow { position: relative; width: 3px; height: 40px; background: #0b0c0c; flex: none; }
     .vom .arrow--down::after { content: ""; position: absolute; bottom: -9px; left: 50%; transform: translateX(-50%); border: 6px solid transparent; border-top: 9px solid #0b0c0c; }
 
-    /* Three pillars side by side. Subgrid lets every outcome band share one row
+    /* Two pillars side by side. Subgrid lets every outcome band share one row
        height, so the bands line up however long the outcome text runs. Without
        subgrid the pillars still stretch to equal height, only the bands go ragged. */
-    .vom .pillars { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto 1fr; gap: 30px; }
+    .vom .pillars { display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: auto 1fr; gap: 30px; }
     .vom .pillar { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
     @media (max-width: 60em) {
       .vom .pillars { grid-template-columns: 1fr; grid-template-rows: none; }
@@ -72,6 +65,7 @@
     /* Hypothesis card — black border, matching .process__step in the casework model */
     .vom .hyp { border: 2px solid #0b0c0c; background: #ffffff; padding: 16px 18px 18px; }
     .vom .hyp + .hyp { margin-top: 16px; }
+    .vom .hyp__id { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #505a5f; margin: 0 0 6px; }
     .vom .hyp__text { margin: 0; font-size: 16px; line-height: 1.35; font-weight: 700; color: #0b0c0c; }
     .vom .hyp__measures-label { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #505a5f; margin: 12px 0 6px; }
 
@@ -81,9 +75,15 @@
     .vom .measures li + li { margin-top: 6px; }
     .vom .measures--none { border-left: 4px solid #b1b4b6; padding: 2px 0 2px 10px; font-size: 16px; color: #505a5f; margin: 0; }
 
+    /* Opportunity area — the rung below, named on the card so the two pages
+       join up without a third diagram. Areas are on the opportunity areas page. */
+    .vom .hyp__area { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid #b1b4b6; font-size: 16px; font-weight: 700; color: #0b0c0c; }
+    .vom .hyp__area-label { text-transform: uppercase; letter-spacing: .05em; font-size: 14px; font-weight: 700; color: #505a5f; }
+    .vom .hyp__area-gap { color: #d4351c; }
+
     @media print {
       .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; }
-      .vom .pillars { grid-template-columns: repeat(3, 1fr); }
+      .vom .pillars { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
@@ -153,6 +153,8 @@
               <span class="ladder__step ladder__step--current">Hypothesis</span>
               <span>&rarr;</span>
               <span class="ladder__step ladder__step--current">Measure</span>
+              <span>&rarr;</span>
+              <span class="ladder__step ladder__step--current">Opportunity area</span>
             </p>
 
             <div class="vision">
@@ -166,17 +168,18 @@
 
             <div class="pillars">
 
-              <!-- Pillar 1 -->
+              <!-- Pillar 1 — cost to regulate -->
               <div class="pillar">
                 <div class="pillar__head">
                   <p class="pillar__label">Outcome 1</p>
-                  <p class="pillar__outcome">Regulators <strong>take less time</strong> to identify non-compliance</p>
+                  <p class="pillar__outcome">Regulators <strong>spend less</strong> to regulate the pEPR scheme</p>
                 </div>
 
                 <div class="pillar__body">
                 <p class="pillar__sublabel">Hypotheses and measures</p>
 
-                <div class="hyp">
+                <div class="hyp" id="H1">
+                  <p class="hyp__id">H1</p>
                   <p class="hyp__text">Regulators can easily find the information they need to do their job</p>
                   <p class="hyp__measures-label">Measures</p>
                   <ul class="measures">
@@ -185,89 +188,92 @@
                     <li>Regulator satisfaction with service</li>
                     <li>Reduction in helpdesk queries from regulators</li>
                   </ul>
+                  <p class="hyp__area"><span class="hyp__area-label">Opportunity area</span> <a class="govuk-link" href="/docs/caseworking/product/opportunity-areas#areas">Trusted data</a> &middot; <a class="govuk-link" href="/docs/caseworking/product/opportunity-areas#areas">Compliance checks</a> &middot; <a class="govuk-link" href="/docs/caseworking/product/opportunity-areas#areas">Case management</a></p>
                 </div>
 
-                <div class="hyp">
-                  <p class="hyp__text">Regulators can do more with fewer resources</p>
-                  <p class="hyp__measures-label">Measures</p>
-                  <ul class="measures">
-                    <li>Better RoI of costs</li>
-                    <li>Reduction in grey IT use</li>
-                  </ul>
-                </div>
-
-                <div class="hyp">
-                  <p class="hyp__text">Regulators have more time to focus on non-compliance</p>
-                  <p class="hyp__measures-label">Measures</p>
-                  <ul class="measures">
-                    <li>Time spent on a task</li>
-                    <li>Increase in identifying non-compliance</li>
-                    <li>Better RoI of costs</li>
-                  </ul>
-                </div>
-                </div>
-              </div>
-
-              <!-- Pillar 2 -->
-              <div class="pillar">
-                <div class="pillar__head">
-                  <p class="pillar__label">Outcome 2</p>
-                  <p class="pillar__outcome">Regulators <strong>trust the data</strong> they are working with</p>
-                </div>
-
-                <div class="pillar__body">
-                <p class="pillar__sublabel">Hypotheses and measures</p>
-
-                <div class="hyp">
-                  <p class="hyp__text">Regulators feel confident their decisions are based on solid data and are supported with evidence</p>
-                  <p class="hyp__measures-label">Measures</p>
-                  <ul class="measures">
-                    <li>Reduction in grey IT use</li>
-                    <li>Regulator satisfaction with service</li>
-                  </ul>
-                </div>
-
-                <div class="hyp">
+                <div class="hyp" id="H2">
+                  <p class="hyp__id">H2</p>
                   <p class="hyp__text">Regulators are confident they know what has happened up until now</p>
                   <p class="hyp__measures-label">Measures</p>
                   <ul class="measures">
                     <li>Increase in number of caseworkers using regulator service</li>
                     <li>Reduction in helpdesk queries from regulators</li>
                   </ul>
+                  <p class="hyp__area"><span class="hyp__area-label">Opportunity area</span> <a class="govuk-link" href="/docs/caseworking/product/opportunity-areas#areas">Trusted data</a> &middot; <a class="govuk-link" href="/docs/caseworking/product/opportunity-areas#areas">Compliance checks</a> &middot; <a class="govuk-link" href="/docs/caseworking/product/opportunity-areas#areas">Case management</a></p>
+                </div>
+
+                <div class="hyp" id="H3">
+                  <p class="hyp__id">H3</p>
+                  <p class="hyp__text">Regulators can do more with fewer resources</p>
+                  <p class="hyp__measures-label">Measures</p>
+                  <ul class="measures">
+                    <li>Better RoI of costs</li>
+                    <li>Reduction in grey IT use</li>
+                  </ul>
+                  <p class="hyp__area"><span class="hyp__area-label">Opportunity area</span> <a class="govuk-link" href="/docs/caseworking/product/opportunity-areas#areas">Compliance checks</a> &middot; <a class="govuk-link" href="/docs/caseworking/product/opportunity-areas#areas">Case management</a></p>
+                </div>
+
+                <div class="hyp" id="H4">
+                  <p class="hyp__id">H4</p>
+                  <p class="hyp__text">Regulators have more time to focus on non-compliance</p>
+                  <p class="hyp__measures-label">Measures</p>
+                  <ul class="measures">
+                    <li>Time spent on a task</li>
+                    <li>Better RoI of costs</li>
+                  </ul>
+                  <p class="hyp__area"><span class="hyp__area-label">Opportunity area</span> <a class="govuk-link" href="/docs/caseworking/product/opportunity-areas#areas">Compliance checks</a> &middot; <a class="govuk-link" href="/docs/caseworking/product/opportunity-areas#areas">Case management</a></p>
                 </div>
                 </div>
               </div>
 
-              <!-- Pillar 3 -->
+              <!-- Pillar 2 — compliance -->
               <div class="pillar">
                 <div class="pillar__head">
-                  <p class="pillar__label">Outcome 3</p>
-                  <p class="pillar__outcome">Regulators work <strong>more effectively</strong> because the service shows what to focus on and when</p>
+                  <p class="pillar__label">Outcome 2</p>
+                  <p class="pillar__outcome">Regulators <strong>get more businesses to follow the rules</strong> of the pEPR scheme</p>
                 </div>
 
                 <div class="pillar__body">
                 <p class="pillar__sublabel">Hypotheses and measures</p>
 
-                <div class="hyp">
+                <div class="hyp" id="H5">
+                  <p class="hyp__id">H5</p>
+                  <p class="hyp__text">Regulators feel confident their decisions are based on solid data and are supported with evidence</p>
+                  <p class="hyp__measures-label">Measures</p>
+                  <ul class="measures">
+                    <li>Reduction in grey IT use</li>
+                    <li>Regulator satisfaction with service</li>
+                  </ul>
+                  <p class="hyp__area"><span class="hyp__area-label">Opportunity area</span> <a class="govuk-link" href="/docs/caseworking/product/opportunity-areas#areas">Trusted data</a> &middot; <a class="govuk-link" href="/docs/caseworking/product/opportunity-areas#areas">Compliance checks</a> &middot; <a class="govuk-link" href="/docs/caseworking/product/opportunity-areas#areas">Case management</a></p>
+                </div>
+
+                <div class="hyp" id="H6">
+                  <p class="hyp__id">H6</p>
                   <p class="hyp__text">Regulators are confident what to focus on next</p>
                   <p class="hyp__measures-label">Measures</p>
                   <p class="measures--none">None identified</p>
+                  <p class="hyp__area"><span class="hyp__area-label">Opportunity area</span> <a class="govuk-link" href="/docs/caseworking/product/opportunity-areas#areas">Case management</a> &middot; <a class="govuk-link" href="/docs/caseworking/product/opportunity-areas#areas">Service notifications</a></p>
                 </div>
 
-                <div class="hyp">
+                <div class="hyp" id="H7">
+                  <p class="hyp__id">H7</p>
                   <p class="hyp__text">Regulators can spot risk earlier and intervene</p>
                   <p class="hyp__measures-label">Measures</p>
                   <ul class="measures">
+                    <li>Increase in identifying non-compliance</li>
                     <li>Regulator satisfaction with service</li>
                   </ul>
+                  <p class="hyp__area"><span class="hyp__area-label">Opportunity area</span> <a class="govuk-link" href="/docs/caseworking/product/opportunity-areas#areas">Compliance checks</a> &middot; <a class="govuk-link" href="/docs/caseworking/product/opportunity-areas#areas">Service notifications</a></p>
                 </div>
 
-                <div class="hyp">
+                <div class="hyp" id="H8">
+                  <p class="hyp__id">H8</p>
                   <p class="hyp__text">Regulators can have a positive effect on the outcomes of EPR policy</p>
                   <p class="hyp__measures-label">Measures</p>
                   <ul class="measures">
                     <li>Increase in compliance</li>
                   </ul>
+                  <p class="hyp__area"><span class="hyp__area-label">Opportunity area</span> <a class="govuk-link" href="/docs/caseworking/product/opportunity-areas#areas">Service notifications</a> &middot; <span class="hyp__area-gap">audit preparation has no area</span></p>
                 </div>
                 </div>
               </div>
@@ -280,7 +286,8 @@
 
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
-          <p class="govuk-body govuk-!-margin-top-6">Each outcome is a pillar: its hypotheses and their measures belong to that outcome only. Reproduced from the Mural board as it stood on 15 July 2026.</p>
+          <p class="govuk-body govuk-!-margin-top-6">Each hypothesis names the <a class="govuk-link" href="/docs/caseworking/product/opportunity-areas#areas">opportunity area</a> that would test it, and is referenced back as H1 to H8 on that page. Each outcome is a pillar. A hypothesis belongs to one pillar only, but 3 measures are shared across both: reduction in grey IT use, regulator satisfaction with service, and reduction in helpdesk queries from regulators.</p>
+          <p class="govuk-body">In August 2026 we replaced the 3 earlier outcomes with these 2. We kept all 8 hypotheses and their measures from the Mural board of 15 July 2026, and moved one measure: increase in identifying non-compliance now sits under outcome 2, because finding more non-compliance raises the cost to regulate rather than lowering it.</p>
         </div>
       </div>
     </main>
