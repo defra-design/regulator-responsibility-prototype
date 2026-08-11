@@ -1,0 +1,42 @@
+{
+  "slug": "report-tables-tabs",
+  "title": "Split the plain-table report into a tab per population",
+  "type": "change",
+  "categories": [
+    "visual"
+  ],
+  "date": "2026-08-11",
+  "why": "The plain-table report stacked direct producers and compliance schemes, so a reader scrolled past one whole population to reach the other.\n\n**What changed**\n\n- The two populations are now a tab each — Direct producers, Compliance schemes — instead of two sections one under the other. Direct producers opens first.\n- Nothing was merged. They are still separate counts with separate totals and separate tests, and are never added together. Tabs put them at the same level, which is what they are.\n- Each tab holds the same two tables it did: the whole population, then the cancellations under it.\n- The sub-navigation now runs the full width of the page rather than sitting inside the reading column, matching the certificates page it came from.\n\n**Also**\n\n- Both summary tables gained a heading. Only the cancellations had one, so the table above it read as though it belonged to the page rather than being a set in its own right.\n- On cancelled producers the count column now says Submissions rather than Producers, the same word the table above it uses.\n\n**Still bracketed for a content designer**\n\n- The two new table headings, `[Direct producers table heading]` and `[Compliance schemes table heading]`, alongside the page heading, the as-at line, the table captions and `[Cancelled schemes heading]` that were already placeholders.",
+  "milestones": [
+    "coc-iteration-1"
+  ],
+  "needs": [
+    "MA-2"
+  ],
+  "pages": [
+    {
+      "label": "Report — option 3, plain tables",
+      "url": "/v3/certificates-of-compliance/main/report--tables"
+    },
+    {
+      "label": "Report — compliance schemes tab",
+      "url": "/v3/certificates-of-compliance/main/report--tables#compliance-schemes"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Report tables",
+      "before": "changes/report-tables-tabs/before--report-tables.png",
+      "after": "changes/report-tables-tabs/after--report-tables.png"
+    }
+  ],
+  "samples": [
+    {
+      "label": "Report — compliance schemes tab",
+      "image": "changes/report-tables-tabs/after--compliance-schemes-tab.png",
+      "caption": "The second tab, which the before design reached by scrolling past the producers.",
+      "alt": "Two tabs, Direct producers and Compliance schemes, with Compliance schemes open. Under a heading reading [Compliance schemes table heading], a table of Status, Schemes and Percentage: Regulation 43 compliant 8 and 57%, Regulation 43 not compliant 3 and 22%, not submitted 3 and 21%, total 14 and 100%. Beneath it a table headed [Cancelled schemes heading] with the same three columns: re-submitted Regulation 43 compliant 1 and 34%, re-submitted Regulation 43 not compliant 1 and 33%, not re-submitted 1 and 33%, total 3 and 100%.",
+      "url": "/v3/certificates-of-compliance/main/report--tables#compliance-schemes"
+    }
+  ]
+}
