@@ -67,13 +67,6 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      {# One download, above the tabs and outside them, because it is not a
-         download of the tab you happen to be looking at — it is the whole
-         report in one file, both populations in it. #}
-      <p class="govuk-body govuk-!-margin-bottom-4">
-        <a class="govuk-link" href="{{ journeyBase }}/export-report-workbook">Download report (spreadsheet)</a>
-      </p>
-
       {# ============================================================ #}
       {# The two populations, as tabs                                  #}
       {# ============================================================ #}
@@ -110,6 +103,14 @@
            the tab and the second as an afterthought. #}
         <div class="govuk-tabs__panel" id="direct-producers">
 
+          {# A download per tab, because there is a file per population. Each
+             link is inside the tab it belongs to, so the file you get is the
+             figures you are looking at — the two are never in one workbook,
+             the way the two tabs are never added together. #}
+          <p class="govuk-body govuk-!-margin-bottom-6">
+            <a class="govuk-link" href="{{ journeyBase }}/export-report-workbook">Download direct producers report (spreadsheet)</a>
+          </p>
+
           {% set tableHeading = "[Direct producers table heading]" %}
           {% set tableSegments = report.segments %}
           {% set tableTotal = report.totals.totalProducers %}
@@ -136,6 +137,10 @@
            under Regulation 43 rather than against recycling obligations, so its
            figures cannot share a total or a percentage with the producers. #}
         <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="compliance-schemes">
+
+          <p class="govuk-body govuk-!-margin-bottom-6">
+            <a class="govuk-link" href="{{ journeyBase }}/export-scheme-report-workbook">Download compliance schemes report (spreadsheet)</a>
+          </p>
 
           {% set tableHeading = "[Compliance schemes table heading]" %}
           {% set tableSegments = schemeReport.segments %}

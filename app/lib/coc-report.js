@@ -712,9 +712,59 @@ function buildSchemeReportViewModel (certs, opts) {
     { key: 'not-submitted', label: 'Not re-submitted', count: cancelledOrgs.length - resubmitted.length }
   ], {})
 
+  // The organisations behind each figure, for the spreadsheet. The page states
+  // the schemes as counts only, so these lists exist for the download alone.
+  //
+  // One row per scheme in the three outcome lists rather than one per event, so
+  // a sheet's length is the figure the page shows. Cancellations are the
+  // exception and carry one row per cancellation, as the producers file does: a
+  // scheme that cancelled twice is two decisions the regulator has to see.
+  const reg43CompliantRows = []
+  const reg43NotCompliantRows = []
+  const schemeNotSubmittedRows = []
+  const schemeCancelledRows = []
+
+  inPeriod.forEach(function (cert) {
+    const events = cocUtils.buildEventLog(cert, {})
+
+    events.forEach(function (event) {
+      if (event.action !== 'Cancelled') return
+      const row = toRow(event)
+      // What the scheme did next, per organisation: one that cancelled twice
+      // and then sent an accepted certificate put both right with the one.
+      row.resubmitted = cert.reviewStatus === 'Accepted'
+      schemeCancelledRows.push(row)
+    })
+
+    if (cert.reviewStatus !== 'Accepted') {
+      schemeNotSubmittedRows.push({ orgName: cert.orgName, orgId: cert.orgId })
+      return
+    }
+
+    // The certificate that stands at the end of the period is the one the
+    // Regulation 43 outcome belongs to, so an earlier acceptance that was later
+    // cancelled and replaced does not put the scheme in the list twice.
+    const acceptedEvents = events.filter(function (event) { return event.action === 'Accepted' })
+    const latest = acceptedEvents[acceptedEvents.length - 1]
+    const row = latest
+      ? toRow(latest)
+      : { orgName: cert.orgName, orgId: cert.orgId, by: null, date: null, dateIso: null }
+    if (isCompliant(cert)) reg43CompliantRows.push(row)
+    else reg43NotCompliantRows.push(row)
+  })
+
+  reg43CompliantRows.sort(byNewest)
+  reg43NotCompliantRows.sort(byNewest)
+  schemeCancelledRows.sort(byNewest)
+  schemeNotSubmittedRows.sort(function (a, b) { return a.orgName.localeCompare(b.orgName) })
+
   return {
     segments: segments,
     cancellationSegments: cancellationSegments,
+    reg43CompliantRows: reg43CompliantRows,
+    reg43NotCompliantRows: reg43NotCompliantRows,
+    notSubmittedRows: schemeNotSubmittedRows,
+    cancelledRows: schemeCancelledRows,
     cancellations: {
       organisations: cancelledOrgs.length,
       resubmitted: resubmitted.length,

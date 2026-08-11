@@ -14,7 +14,11 @@
 // Columns come from REPORT_COLUMNS in coc-report.js, the same definitions the
 // CSV uses, so the two exports cannot describe the same list differently.
 //
-// Exports: buildReportWorkbook
+// A file per population, because the page is a tab per population and the two
+// are never added together. One file holding both would need a sheet set for
+// each and a reader would have to know which half of it to look at.
+//
+// Exports: buildReportWorkbook, buildSchemeReportWorkbook
 //
 // ============================================
 
@@ -28,6 +32,20 @@ const SHEETS = [
   { section: 'not-submitted', name: 'Not submitted', rows: function (r) { return r.notSubmittedRows } },
   { section: 'cancelled', name: 'Cancelled', rows: function (r) { return r.cancelledRows } }
 ]
+
+// The schemes file, on the same four columns sets. A scheme is judged under
+// Regulation 43 rather than against recycling obligations, so only the two
+// outcome sheets are named differently — what they hold is the same shape.
+const SCHEME_SHEETS = [
+  { section: 'obligations-met', name: 'Regulation 43 compliant', rows: function (r) { return r.reg43CompliantRows } },
+  { section: 'obligations-not-met', name: 'Regulation 43 not compliant', rows: function (r) { return r.reg43NotCompliantRows } },
+  { section: 'not-submitted', name: 'Not submitted', rows: function (r) { return r.notSubmittedRows } },
+  { section: 'cancelled', name: 'Cancelled', rows: function (r) { return r.cancelledRows } }
+]
+
+// Excel rejects a sheet name over 31 characters outright — the file will not
+// open. "Regulation 43 not compliant" plus a four-figure count is over it.
+const MAX_SHEET_NAME = 31
 
 // Excel truncates a column to its set width, so these are generous. Name and
 // reason are the two that run long.
@@ -43,13 +61,14 @@ const COLUMN_WIDTHS = {
 }
 
 /**
- * Build the whole report as a workbook.
+ * Build one population's lists as a workbook.
  *
- * @param {Object} report - the view model from buildReportViewModel
- * @param {Object} opts - { complianceYear, downloadedOn }
+ * @param {Array} sheets - SHEETS or SCHEME_SHEETS
+ * @param {Object} report - the matching view model
+ * @param {Object} opts - { complianceYear, downloadedOn, population }
  * @returns {Promise<Object>} { filename, body } — body is a Buffer
  */
-async function buildReportWorkbook (report, opts) {
+async function buildWorkbook (sheets, report, opts) {
   const options = opts || {}
   const complianceYear = options.complianceYear || ''
   const downloadedOn = options.downloadedOn || new Date()
@@ -57,12 +76,13 @@ async function buildReportWorkbook (report, opts) {
   const workbook = new ExcelJS.Workbook()
   workbook.created = downloadedOn
 
-  SHEETS.forEach(function (sheet) {
+  sheets.forEach(function (sheet) {
     const columns = cocReport.REPORT_COLUMNS[sheet.section]
     const rows = sheet.rows(report) || []
     // The tab label carries its count, as it does on the page, so the shape of
     // the period is readable from the sheet tabs alone.
-    const worksheet = workbook.addWorksheet(sheet.name + ' (' + rows.length + ')')
+    const worksheet = workbook.addWorksheet(
+      (sheet.name + ' (' + rows.length + ')').slice(0, MAX_SHEET_NAME))
 
     worksheet.columns = columns.map(function (col) {
       return { header: col.label, key: col.label, width: COLUMN_WIDTHS[col.label] || 20 }
@@ -89,10 +109,35 @@ async function buildReportWorkbook (report, opts) {
   const fileDate = pad(downloadedOn.getDate()) + '-' + pad(downloadedOn.getMonth() + 1) +
     '-' + downloadedOn.getFullYear()
 
+  // The population is in the filename because both files land in the same
+  // downloads folder, and "csoc-report" twice tells the reader nothing about
+  // which one holds the schemes.
   return {
-    filename: complianceYear + '-csoc-report-' + fileDate + '.xlsx',
+    filename: complianceYear + '-csoc-report-' + options.population + '-' + fileDate + '.xlsx',
     body: await workbook.xlsx.writeBuffer()
   }
 }
 
-module.exports = { buildReportWorkbook }
+/**
+ * The direct producers file — four sheets, one per tab on the report.
+ *
+ * @param {Object} report - the view model from buildReportViewModel
+ * @param {Object} opts - { complianceYear, downloadedOn }
+ * @returns {Promise<Object>} { filename, body }
+ */
+function buildReportWorkbook (report, opts) {
+  return buildWorkbook(SHEETS, report, Object.assign({}, opts, { population: 'direct-producers' }))
+}
+
+/**
+ * The compliance schemes file, on the same four sheets.
+ *
+ * @param {Object} schemeReport - the view model from buildSchemeReportViewModel
+ * @param {Object} opts - { complianceYear, downloadedOn }
+ * @returns {Promise<Object>} { filename, body }
+ */
+function buildSchemeReportWorkbook (schemeReport, opts) {
+  return buildWorkbook(SCHEME_SHEETS, schemeReport, Object.assign({}, opts, { population: 'compliance-schemes' }))
+}
+
+module.exports = { buildReportWorkbook, buildSchemeReportWorkbook }

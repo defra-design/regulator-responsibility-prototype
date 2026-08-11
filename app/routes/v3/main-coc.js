@@ -2086,13 +2086,19 @@ function registerMainCocRoutes (router) {
 
   // ------------------------------------------
   // GET|POST /main/export-report-workbook — the report as a spreadsheet
+  // GET|POST /main/export-scheme-report-workbook — the schemes, as their own
   // ------------------------------------------
   //
   // One sheet per tab, which is the shape the page has and the shape a CSV
   // cannot hold. Both verbs, as the CSV does, so the no-JS link and the
   // sort-carrying POST both work.
-  function buildReportWorkbookExport (req, res) {
-    reportWorkbook.buildReportWorkbook(buildReport(req), { complianceYear: COMPLIANCE_YEAR })
+  //
+  // A file per population rather than one file with both in it. Producers and
+  // schemes are separate counts on separate tests, so the plain-table report
+  // gives each its own tab and its own download; there is nothing a reader
+  // would do with the two stacked in one workbook.
+  function sendWorkbook (res, building) {
+    building
       .then(function (file) {
         res.setHeader('Content-Type',
           'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
@@ -2105,8 +2111,20 @@ function registerMainCocRoutes (router) {
       })
   }
 
+  function buildReportWorkbookExport (req, res) {
+    sendWorkbook(res, reportWorkbook.buildReportWorkbook(
+      buildReport(req), { complianceYear: COMPLIANCE_YEAR }))
+  }
+
+  function buildSchemeReportWorkbookExport (req, res) {
+    sendWorkbook(res, reportWorkbook.buildSchemeReportWorkbook(
+      buildSchemeReport(req), { complianceYear: COMPLIANCE_YEAR }))
+  }
+
   router.get('/certificates-of-compliance/main/export-report-workbook', buildReportWorkbookExport)
   router.post('/certificates-of-compliance/main/export-report-workbook', buildReportWorkbookExport)
+  router.get('/certificates-of-compliance/main/export-scheme-report-workbook', buildSchemeReportWorkbookExport)
+  router.post('/certificates-of-compliance/main/export-scheme-report-workbook', buildSchemeReportWorkbookExport)
 }
 
 module.exports = { registerMainCocRoutes }
