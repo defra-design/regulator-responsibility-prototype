@@ -28,13 +28,23 @@
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-3">[Report heading]</h1>
       <p class="govuk-hint govuk-!-margin-bottom-6">[As at line]</p>
 
-      {# ============================================================ #}
-      {# Sub-navigation                                                #}
-      {# ============================================================ #}
-      {# The certificates page sub-nav with a third item on it. The first two
-         are the lists they already are, so a reader who wants the organisations
-         behind a figure goes to the same place they always have; Reporting is
-         this page, and reports on both populations at once. #}
+    </div>
+  </div>
+
+  {# ============================================================ #}
+  {# Sub-navigation                                                #}
+  {# ============================================================ #}
+  {# The certificates page sub-nav with a third item on it. The first two
+     are the lists they already are, so a reader who wants the organisations
+     behind a figure goes to the same place they always have; Reporting is
+     this page, and reports on both populations at once.
+
+     Full width, in its own grid row rather than inside the two-thirds column
+     with the report. It is navigation for the page, not part of the reading
+     column, and its rule now runs the width of the page the way it does on the
+     certificates page it came from. #}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
       <nav class="moj-sub-navigation govuk-!-margin-bottom-6" aria-label="Certificate sections">
         <ul class="moj-sub-navigation__list">
           <li class="moj-sub-navigation__item">
@@ -51,59 +61,94 @@
           </li>
         </ul>
       </nav>
+    </div>
+  </div>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
 
       {# ============================================================ #}
-      {# Direct producers                                              #}
+      {# The two populations, as tabs                                  #}
       {# ============================================================ #}
-      {# Two wholes, one under the other: every producer obligated to send a
-         certificate, then the ones that cancelled. A cancellation is not an
-         outcome — the producer who cancelled is already counted above, either
-         as accepted because they resubmitted or as not submitted because they
-         have not — so the two tables are never added together. #}
-      <h2 class="govuk-heading-l govuk-!-margin-bottom-4">Direct producers</h2>
+      {# Producers and schemes are separate populations counted separately —
+         different totals, different tests, never added together — so stacking
+         them made a page you scrolled past one whole to reach the other. As
+         tabs they sit at the same level, which is what they are, and each is
+         read on its own.
 
-      {% set tableHeading = false %}
-      {% set tableSegments = report.segments %}
-      {% set tableTotal = report.totals.totalProducers %}
-      {% set tableTotalLabel = "Total" %}
-      {% set tableCountLabel = "Submissions" %}
-      {% set tableCaption = "[Summary table caption]" %}
-      {% include version ~ "/certificates-of-compliance/main/includes/report-summary-table.njk" %}
+         SNAPSHOT-SAFE: both panels are in the DOM; the inactive one carries
+         govuk-tabs__panel--hidden. See "Tabbed list pages" in CLAUDE.md. #}
+      <div class="govuk-tabs" data-module="govuk-tabs">
 
-      {% set tableHeading = "Cancelled producers" %}
-      {% set tableSegments = report.cancellationSegments %}
-      {% set tableTotal = report.cancellations.organisations %}
-      {% set tableTotalLabel = "Total" %}
-      {% set tableCountLabel = "Producers" %}
-      {% set tableCaption = "[Cancellations table caption]" %}
-      {% include version ~ "/certificates-of-compliance/main/includes/report-summary-table.njk" %}
+        <h2 class="govuk-tabs__title">Contents</h2>
 
-      <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible govuk-!-margin-bottom-6">
+        <ul class="govuk-tabs__list">
+          <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
+            <a class="govuk-tabs__tab" href="#direct-producers" id="tab-direct-producers">Direct producers</a>
+          </li>
+          <li class="govuk-tabs__list-item">
+            <a class="govuk-tabs__tab" href="#compliance-schemes" id="tab-compliance-schemes">Compliance schemes</a>
+          </li>
+        </ul>
 
-      {# ============================================================ #}
-      {# Compliance schemes                                            #}
-      {# ============================================================ #}
-      {# A separate population and a separate test. A scheme operator submits one
-         certificate on behalf of every member it represents, and declares under
-         Regulation 43 rather than against recycling obligations, so its figures
-         cannot share a total or a percentage with the producers above. #}
-      <h2 class="govuk-heading-l govuk-!-margin-bottom-4">Compliance schemes</h2>
+        {# ---------- Direct producers ----------
+           Two wholes, one under the other: every producer obligated to send a
+           certificate, then the ones that cancelled. A cancellation is not an
+           outcome — the producer who cancelled is already counted above, either
+           as accepted because they resubmitted or as not submitted because they
+           have not — so the two tables are never added together.
 
-      {% set tableHeading = false %}
-      {% set tableSegments = schemeReport.segments %}
-      {% set tableTotal = schemeReport.totals.totalSchemes %}
-      {% set tableTotalLabel = "Total" %}
-      {% set tableCountLabel = "Schemes" %}
-      {% set tableCaption = "[Schemes summary table caption]" %}
-      {% include version ~ "/certificates-of-compliance/main/includes/report-summary-table.njk" %}
+           Both tables carry a heading. With one on the cancellations and none
+           on the whole above it, the first table read as though it belonged to
+           the tab and the second as an afterthought. #}
+        <div class="govuk-tabs__panel" id="direct-producers">
 
-      {% set tableHeading = "[Cancelled schemes heading]" %}
-      {% set tableSegments = schemeReport.cancellationSegments %}
-      {% set tableTotal = schemeReport.cancellations.organisations %}
-      {% set tableTotalLabel = "Total" %}
-      {% set tableCountLabel = "Schemes" %}
-      {% set tableCaption = "[Schemes cancellations table caption]" %}
-      {% include version ~ "/certificates-of-compliance/main/includes/report-summary-table.njk" %}
+          {% set tableHeading = "[Direct producers table heading]" %}
+          {% set tableSegments = report.segments %}
+          {% set tableTotal = report.totals.totalProducers %}
+          {% set tableTotalLabel = "Total" %}
+          {% set tableCountLabel = "Submissions" %}
+          {% set tableCaption = "[Summary table caption]" %}
+          {% include version ~ "/certificates-of-compliance/main/includes/report-summary-table.njk" %}
+
+          {# Submissions, not producers: the rows are what was submitted against
+             a cancellation, which is the same thing the whole above them counts. #}
+          {% set tableHeading = "Cancelled producers" %}
+          {% set tableSegments = report.cancellationSegments %}
+          {% set tableTotal = report.cancellations.organisations %}
+          {% set tableTotalLabel = "Total" %}
+          {% set tableCountLabel = "Submissions" %}
+          {% set tableCaption = "[Cancellations table caption]" %}
+          {% include version ~ "/certificates-of-compliance/main/includes/report-summary-table.njk" %}
+
+        </div>
+
+        {# ---------- Compliance schemes ----------
+           A separate population and a separate test. A scheme operator submits
+           one certificate on behalf of every member it represents, and declares
+           under Regulation 43 rather than against recycling obligations, so its
+           figures cannot share a total or a percentage with the producers. #}
+        <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="compliance-schemes">
+
+          {% set tableHeading = "[Compliance schemes table heading]" %}
+          {% set tableSegments = schemeReport.segments %}
+          {% set tableTotal = schemeReport.totals.totalSchemes %}
+          {% set tableTotalLabel = "Total" %}
+          {% set tableCountLabel = "Schemes" %}
+          {% set tableCaption = "[Schemes summary table caption]" %}
+          {% include version ~ "/certificates-of-compliance/main/includes/report-summary-table.njk" %}
+
+          {% set tableHeading = "[Cancelled schemes heading]" %}
+          {% set tableSegments = schemeReport.cancellationSegments %}
+          {% set tableTotal = schemeReport.cancellations.organisations %}
+          {% set tableTotalLabel = "Total" %}
+          {% set tableCountLabel = "Schemes" %}
+          {% set tableCaption = "[Schemes cancellations table caption]" %}
+          {% include version ~ "/certificates-of-compliance/main/includes/report-summary-table.njk" %}
+
+        </div>
+
+      </div>
 
       <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible govuk-!-margin-bottom-6">
 
