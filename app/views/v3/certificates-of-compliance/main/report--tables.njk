@@ -8,7 +8,7 @@
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  [Report heading] – pEPR – GOV.UK
+  View certificates and statements of compliance – pEPR – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -25,7 +25,7 @@
     <div class="govuk-grid-column-two-thirds">
 
       <span class="govuk-caption-l">{{ report.periodLabel }} relevant year</span>
-      <h1 class="govuk-heading-xl govuk-!-margin-bottom-3">[Report heading]</h1>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-3">View certificates and statements of compliance</h1>
       <p class="govuk-hint govuk-!-margin-bottom-6">[As at line]</p>
 
     </div>
@@ -66,6 +66,13 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
+
+      {# One download, above the tabs and outside them, because it is not a
+         download of the tab you happen to be looking at — it is the whole
+         report in one file, both populations in it. #}
+      <p class="govuk-body govuk-!-margin-bottom-4">
+        <a class="govuk-link" href="{{ journeyBase }}/export-report-workbook">Download report (spreadsheet)</a>
+      </p>
 
       {# ============================================================ #}
       {# The two populations, as tabs                                  #}
@@ -113,7 +120,7 @@
 
           {# Submissions, not producers: the rows are what was submitted against
              a cancellation, which is the same thing the whole above them counts. #}
-          {% set tableHeading = "Cancelled producers" %}
+          {% set tableHeading = "Cancelled submissions" %}
           {% set tableSegments = report.cancellationSegments %}
           {% set tableTotal = report.cancellations.organisations %}
           {% set tableTotalLabel = "Total" %}
@@ -134,7 +141,7 @@
           {% set tableSegments = schemeReport.segments %}
           {% set tableTotal = schemeReport.totals.totalSchemes %}
           {% set tableTotalLabel = "Total" %}
-          {% set tableCountLabel = "Schemes" %}
+          {% set tableCountLabel = "Submissions" %}
           {% set tableCaption = "[Schemes summary table caption]" %}
           {% include version ~ "/certificates-of-compliance/main/includes/report-summary-table.njk" %}
 
@@ -142,19 +149,13 @@
           {% set tableSegments = schemeReport.cancellationSegments %}
           {% set tableTotal = schemeReport.cancellations.organisations %}
           {% set tableTotalLabel = "Total" %}
-          {% set tableCountLabel = "Schemes" %}
+          {% set tableCountLabel = "Submissions" %}
           {% set tableCaption = "[Schemes cancellations table caption]" %}
           {% include version ~ "/certificates-of-compliance/main/includes/report-summary-table.njk" %}
 
         </div>
 
       </div>
-
-      <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible govuk-!-margin-bottom-6">
-
-      <p class="govuk-body">
-        <a class="govuk-link" href="{{ journeyBase }}/export-report-workbook">Download report (spreadsheet)</a>
-      </p>
 
     </div>
   </div>
