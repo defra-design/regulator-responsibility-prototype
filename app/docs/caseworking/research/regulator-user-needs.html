@@ -50,13 +50,6 @@
     table.needs .was { display: block; margin-top: 6px; color: #505a5f; font-size: 13px; }
     table.needs .statusnote { display: block; margin-top: 6px; color: #505a5f; font-size: 13px; }
 
-    /* Crosswalk */
-    table.crosswalk { font-size: 16px; table-layout: fixed; width: 100%; }
-    table.crosswalk th, table.crosswalk td { vertical-align: top; }
-    table.crosswalk col.col-old { width: 14%; }
-    table.crosswalk col.col-new { width: 22%; }
-    table.crosswalk .uid { font-weight: 700; white-space: nowrap; }
-
     /* Section separators between activity tables */
     section.theme { margin-bottom: 40px; }
 
@@ -150,7 +143,7 @@
               <p class="govuk-body">
                 IDs are a reference handle for this prototype, not official requirement numbers. They stay fixed so links and
                 citations do not break. If you are looking for an older ID &mdash; <strong>CC2</strong>, <strong>SPV1</strong>,
-                <strong>ALLOC-09</strong> &mdash; the <a class="govuk-link" href="#crosswalk">crosswalk</a> shows where it went.
+                <strong>ALLOC-09</strong> &mdash; the <strong>In prototype</strong> column names the retired IDs each need replaces.
               </p>
 
               <h2 class="govuk-heading-m" id="coverage">Prototype coverage</h2>
@@ -191,8 +184,7 @@
               <p class="govuk-body">
                 The log has no sub-needs for the caseworker&rsquo;s own view of their work &mdash; seeing their caseload,
                 ordering it oldest first, priority flags, completed cases, the audit trail, case notes. The retired
-                register held seven. They now point at <strong>CM-4</strong>, and the
-                <a class="govuk-link" href="#crosswalk">crosswalk</a> says so for each. Worth raising with Fia and the BA
+                register held seven. They all now point at <strong>CM-4</strong>. Worth raising with Fia and the BA
                 if that detail needs to come back into the log.
               </p>
 
@@ -212,7 +204,6 @@
                   <li>6.Cross-cutting need / Non-functional requirement (XC) &middot; 3</li>
                 </ul>
               </li>
-              <li><a class="govuk-link" href="#crosswalk">Crosswalk from the retired IDs</a></li>
             </ol>
           </nav>
 
@@ -859,256 +850,6 @@ RPD and Power BI reports provide a scattered landscape of data, making it imposs
               </tbody>
             </table>
           </div>
-
-          <h2 class="govuk-heading-l" id="crosswalk">Crosswalk from the retired IDs</h2>
-          <div class="govuk-grid-row">
-            <div class="govuk-grid-column-two-thirds">
-              <p class="govuk-body">
-                Where each ID from the retired epic and case work allocation register now points. The register itself is
-                kept at <a class="govuk-link" href="/docs/caseworking/archive/regulator-user-needs-epics">Regulator user needs (retired epic register)</a>.
-                Most of these mappings are recorded in the source log itself, in the columns where the needs were re-edited,
-                merged and split; the notes say where a mapping was made by meaning instead.
-              </p>
-            </div>
-          </div>
-          <table class="govuk-table crosswalk">
-            <colgroup><col class="col-old"><col class="col-new"><col></colgroup>
-            <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Crosswalk from retired user need IDs to current IDs</caption>
-            <thead class="govuk-table__head">
-              <tr class="govuk-table__row">
-                <th scope="col" class="govuk-table__header">Retired ID</th>
-                <th scope="col" class="govuk-table__header">Now</th>
-                <th scope="col" class="govuk-table__header">Note</th>
-              </tr>
-            </thead>
-            <tbody class="govuk-table__body">
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">ALLOC-01</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-1</span></td>
-                  <td class="govuk-table__cell"></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">ALLOC-02</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-3.1</span></td>
-                  <td class="govuk-table__cell"></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">ALLOC-03</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-3.2</span></td>
-                  <td class="govuk-table__cell"></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">ALLOC-04</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-2.1</span></td>
-                  <td class="govuk-table__cell"></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">ALLOC-05</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-2.2</span></td>
-                  <td class="govuk-table__cell"></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">ALLOC-06</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-3</span></td>
-                  <td class="govuk-table__cell"></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">ALLOC-07</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-2.4</span></td>
-                  <td class="govuk-table__cell"></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">ALLOC-08</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-2.5</span></td>
-                  <td class="govuk-table__cell"></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">ALLOC-09</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-3.4</span></td>
-                  <td class="govuk-table__cell"></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">ALLOC-10</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-3.3</span></td>
-                  <td class="govuk-table__cell">Duplicate of ALLOC-06 — the retired register flagged it "duplicate of row 8 ?".</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">ALLOC-11</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-2.6</span></td>
-                  <td class="govuk-table__cell"></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">ALLOC-12</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-3.4</span></td>
-                  <td class="govuk-table__cell">Duplicate of ALLOC-09 — the retired register flagged it "duplicate of row 11 ?".</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">ALLOC-13</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-2.7</span></td>
-                  <td class="govuk-table__cell"></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">ALLOC-14</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-2</span></td>
-                  <td class="govuk-table__cell"></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">ALLOC-15</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-2.8</span></td>
-                  <td class="govuk-table__cell"></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">ALLOC-16</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-4</span></td>
-                  <td class="govuk-table__cell">No counterpart in the log, which has no sub-needs for the caseworker seeing their own caseload. Points at CM-4, the need covering a caseworker’s own view of their work.</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">ALLOC-17</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-4</span></td>
-                  <td class="govuk-table__cell">No counterpart in the log, which has no sub-needs for ordering a caseload oldest first. Points at CM-4, the need covering a caseworker’s own view of their work.</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">ALLOC-18</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-4</span></td>
-                  <td class="govuk-table__cell">No counterpart in the log, which has no sub-needs for seeing which cases the admin flagged as a priority. Points at CM-4, the need covering a caseworker’s own view of their work.</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">ALLOC-19</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-4</span></td>
-                  <td class="govuk-table__cell">No counterpart in the log, which has no sub-needs for seeing completed cases separately. Points at CM-4, the need covering a caseworker’s own view of their work.</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">ALLOC-20</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-4</span></td>
-                  <td class="govuk-table__cell">No counterpart in the log, which has no sub-needs for the case history audit trail. Points at CM-4, the need covering a caseworker’s own view of their work.</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">ALLOC-21</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-4</span></td>
-                  <td class="govuk-table__cell">No counterpart in the log, which has no sub-needs for adding case notes. Points at CM-4, the need covering a caseworker’s own view of their work.</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">ALLOC-22</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-4</span></td>
-                  <td class="govuk-table__cell">No counterpart in the log, which has no sub-needs for case activity logged automatically. Points at CM-4, the need covering a caseworker’s own view of their work.</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">CC1</span></td>
-                  <td class="govuk-table__cell"><span class="uid">AI-1</span></td>
-                  <td class="govuk-table__cell">Merged with SPV3 — the log records "Must include previous years etc as per line 9".</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">CC2</span></td>
-                  <td class="govuk-table__cell"><span class="uid">MA-1</span></td>
-                  <td class="govuk-table__cell"></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">CC3</span></td>
-                  <td class="govuk-table__cell"><span class="uid">MA-2</span></td>
-                  <td class="govuk-table__cell"></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">CC4</span></td>
-                  <td class="govuk-table__cell"><span class="uid">MA-3</span></td>
-                  <td class="govuk-table__cell"></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">CC5</span></td>
-                  <td class="govuk-table__cell"><span class="uid">MA-4</span></td>
-                  <td class="govuk-table__cell"></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">CWA1</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-4</span></td>
-                  <td class="govuk-table__cell">Mapped by meaning — this need has no row in the log.</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">CWA2</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-1</span></td>
-                  <td class="govuk-table__cell"></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">CWA3</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-2</span></td>
-                  <td class="govuk-table__cell"></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">CWA4</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-4</span></td>
-                  <td class="govuk-table__cell"></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">PAY1</span></td>
-                  <td class="govuk-table__cell"><span class="uid">AI-5</span></td>
-                  <td class="govuk-table__cell"></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">PAY2</span></td>
-                  <td class="govuk-table__cell"><span class="uid">MA-5</span></td>
-                  <td class="govuk-table__cell"></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">PAY3</span></td>
-                  <td class="govuk-table__cell"><span class="uid">MA-6</span></td>
-                  <td class="govuk-table__cell"></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">SAN1</span></td>
-                  <td class="govuk-table__cell"><span class="uid">EC-3</span> <span class="uid">EC-5</span></td>
-                  <td class="govuk-table__cell">Split across EC-3 and EC-5.</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">SAN2</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-1</span></td>
-                  <td class="govuk-table__cell">Removed as a separate need — the log records "Remove", "Covered by line 14 and line 10".</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">SPV1</span></td>
-                  <td class="govuk-table__cell"><span class="uid">AI-2</span></td>
-                  <td class="govuk-table__cell"></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">SPV2</span></td>
-                  <td class="govuk-table__cell"><span class="uid">AI-3</span></td>
-                  <td class="govuk-table__cell"></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">SPV3</span></td>
-                  <td class="govuk-table__cell"><span class="uid">AI-1</span></td>
-                  <td class="govuk-table__cell">Merged into AI-1 — the log records "As per line 2".</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">SPV4</span></td>
-                  <td class="govuk-table__cell"><span class="uid">CM-1</span> <span class="uid">EC-2</span></td>
-                  <td class="govuk-table__cell">Split into two needs — the log records "Split into two needs - submission notification and communciations notifications".</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">SPV5</span></td>
-                  <td class="govuk-table__cell"><span class="uid">AI-4</span></td>
-                  <td class="govuk-table__cell"></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">SPV6</span></td>
-                  <td class="govuk-table__cell"><span class="uid">EC-1</span></td>
-                  <td class="govuk-table__cell"></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">TD1</span></td>
-                  <td class="govuk-table__cell"><span class="uid">XC-1</span></td>
-                  <td class="govuk-table__cell">Re-cut as a cross-cutting need — the log records "Remove as need - include as ‘Cross-cutting’ user needs / Principles / Hygiene / NFRs".</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">TD2</span></td>
-                  <td class="govuk-table__cell"><span class="uid">XC-2</span></td>
-                  <td class="govuk-table__cell">Re-cut as a cross-cutting need — the log records "Remove as need - include as ‘Cross-cutting’ user needs / Principles / Hygiene / NFRs".</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="uid">TD3</span></td>
-                  <td class="govuk-table__cell"><span class="uid">XC-3</span></td>
-                  <td class="govuk-table__cell">Re-cut as a cross-cutting need — the log records "Remove as need - include as ‘Cross-cutting’ user needs / Principles / Hygiene / NFRs".</td>
-                </tr>
-            </tbody>
-          </table>
 
           <div class="govuk-grid-row">
             <div class="govuk-grid-column-two-thirds">

@@ -3,6 +3,10 @@
 // and re-run this script. Never hand-edit the generated HTML.
 //
 // Usage: node scripts/generate-user-needs.js
+//
+// The model's "crosswalk" key is kept as a record of where each retired ID went,
+// but is no longer rendered. Each need's "supersedes" still shows "Was CC2" in
+// the In prototype column, which is how a retired ID is traced now.
 
 const fs = require('fs')
 const path = require('path')
@@ -81,18 +85,6 @@ function needsTable () {
   ].join('\n')
 }
 
-function crosswalkRow (c) {
-  return [
-    '                <tr class="govuk-table__row">',
-    '                  <td class="govuk-table__cell"><span class="uid">' + esc(c.old) + '</span></td>',
-    '                  <td class="govuk-table__cell">' + c.new.map(function (id) {
-      return '<span class="uid">' + esc(id) + '</span>'
-    }).join(' ') + '</td>',
-    '                  <td class="govuk-table__cell">' + (c.note ? esc(c.note) : '') + '</td>',
-    '                </tr>'
-  ].join('\n')
-}
-
 const counts = model.needs.reduce(function (acc, n) {
   acc[n.status] = (acc[n.status] || 0) + 1
   return acc
@@ -153,13 +145,6 @@ const html = `<!DOCTYPE html>
     table.needs .govuk-tag { white-space: normal; }
     table.needs .was { display: block; margin-top: 6px; color: #505a5f; font-size: 13px; }
     table.needs .statusnote { display: block; margin-top: 6px; color: #505a5f; font-size: 13px; }
-
-    /* Crosswalk */
-    table.crosswalk { font-size: 16px; table-layout: fixed; width: 100%; }
-    table.crosswalk th, table.crosswalk td { vertical-align: top; }
-    table.crosswalk col.col-old { width: 14%; }
-    table.crosswalk col.col-new { width: 22%; }
-    table.crosswalk .uid { font-weight: 700; white-space: nowrap; }
 
     /* Section separators between activity tables */
     section.theme { margin-bottom: 40px; }
@@ -254,7 +239,7 @@ const html = `<!DOCTYPE html>
               <p class="govuk-body">
                 IDs are a reference handle for this prototype, not official requirement numbers. They stay fixed so links and
                 citations do not break. If you are looking for an older ID &mdash; <strong>CC2</strong>, <strong>SPV1</strong>,
-                <strong>ALLOC-09</strong> &mdash; the <a class="govuk-link" href="#crosswalk">crosswalk</a> shows where it went.
+                <strong>ALLOC-09</strong> &mdash; the <strong>In prototype</strong> column names the retired IDs each need replaces.
               </p>
 
               <h2 class="govuk-heading-m" id="coverage">Prototype coverage</h2>
@@ -295,8 +280,7 @@ const html = `<!DOCTYPE html>
               <p class="govuk-body">
                 The log has no sub-needs for the caseworker&rsquo;s own view of their work &mdash; seeing their caseload,
                 ordering it oldest first, priority flags, completed cases, the audit trail, case notes. The retired
-                register held seven. They now point at <strong>CM-4</strong>, and the
-                <a class="govuk-link" href="#crosswalk">crosswalk</a> says so for each. Worth raising with Fia and the BA
+                register held seven. They all now point at <strong>CM-4</strong>. Worth raising with Fia and the BA
                 if that detail needs to come back into the log.
               </p>
 
@@ -314,7 +298,6 @@ ${model.activities.map(function (a) {
 }).join('\n')}
                 </ul>
               </li>
-              <li><a class="govuk-link" href="#crosswalk">Crosswalk from the retired IDs</a></li>
             </ol>
           </nav>
 
@@ -322,32 +305,6 @@ ${model.activities.map(function (a) {
           <p class="govuk-body">Reproduced from the &ldquo;${esc(model.meta.sourceSheet)}&rdquo; sheet, in its order, with its column headings.</p>
 
 ${needsTable()}
-
-          <h2 class="govuk-heading-l" id="crosswalk">Crosswalk from the retired IDs</h2>
-          <div class="govuk-grid-row">
-            <div class="govuk-grid-column-two-thirds">
-              <p class="govuk-body">
-                Where each ID from the retired epic and case work allocation register now points. The register itself is
-                kept at <a class="govuk-link" href="/docs/caseworking/archive/regulator-user-needs-epics">Regulator user needs (retired epic register)</a>.
-                Most of these mappings are recorded in the source log itself, in the columns where the needs were re-edited,
-                merged and split; the notes say where a mapping was made by meaning instead.
-              </p>
-            </div>
-          </div>
-          <table class="govuk-table crosswalk">
-            <colgroup><col class="col-old"><col class="col-new"><col></colgroup>
-            <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Crosswalk from retired user need IDs to current IDs</caption>
-            <thead class="govuk-table__head">
-              <tr class="govuk-table__row">
-                <th scope="col" class="govuk-table__header">Retired ID</th>
-                <th scope="col" class="govuk-table__header">Now</th>
-                <th scope="col" class="govuk-table__header">Note</th>
-              </tr>
-            </thead>
-            <tbody class="govuk-table__body">
-${model.crosswalk.map(crosswalkRow).join('\n')}
-            </tbody>
-          </table>
 
           <div class="govuk-grid-row">
             <div class="govuk-grid-column-two-thirds">
@@ -393,4 +350,4 @@ fs.writeFileSync(csvPath, csv.join('\n') + '\n')
 
 console.log('Wrote ' + htmlPath)
 console.log('Wrote ' + csvPath)
-console.log(model.needs.length + ' needs across ' + model.activities.length + ' activities, ' + model.crosswalk.length + ' crosswalk rows')
+console.log(model.needs.length + ' needs across ' + model.activities.length + ' activities')
