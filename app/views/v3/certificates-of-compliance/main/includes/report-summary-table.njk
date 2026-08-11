@@ -19,10 +19,9 @@
 #}
 
 {% if tableHeading %}
-  {# govuk-heading-m, matching the table headings on options 1 and 2. At -s it
-     rendered smaller than the bold header row directly beneath it and stopped
-     reading as a heading at all. #}
-  <h3 class="govuk-heading-m govuk-!-margin-bottom-2">{{ tableHeading }}</h3>
+  {# govuk-heading-s. Both tables in a tab now carry a heading, and at -m two of
+     them competed with the tab label above them for the same job. #}
+  <h3 class="govuk-heading-s govuk-!-margin-bottom-2">{{ tableHeading }}</h3>
 {% endif %}
 
 {# margin-bottom-9, not -6. Two of these sit one under the other in a tab, and
