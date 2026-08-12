@@ -1,0 +1,115 @@
+{# Reporting — one page for the whole service, a process at a time.
+   Rationale: the index used to list every process twice, once as work to do
+   and again as a report on that work. One Reporting link comes here instead,
+   and the processes are a sub-navigation rather than a second list: a senior
+   regulator moves between them without going back to the index, and the index
+   stops repeating itself.
+   Certificates leads the sub-navigation because it is the only process with a
+   report built. The other four state what they will hold, so the shape of the
+   page is reviewable before any of them exist. #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Reporting – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/certificates-of-compliance/main/regulator-index--reporting"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  {% set journeyBase = "/" + version + "/certificates-of-compliance/main" %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Reporting</h1>
+    </div>
+  </div>
+
+  {# A process at a time, on the sub-navigation the certificates pages already
+     use for their populations. Tabs were the other candidate and were left
+     alone: a tab set says its panels are parts of one thing, and these are
+     five separate reports on five separate processes. #}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <nav class="moj-sub-navigation govuk-!-margin-bottom-7" aria-label="Reporting sections">
+        <ul class="moj-sub-navigation__list">
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
+              {% if process == 'certificates' %}aria-current="page"{% endif %}
+              href="?process=certificates">Certificates and statements of compliance</a>
+          </li>
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
+              {% if process == 'approved-people' %}aria-current="page"{% endif %}
+              href="?process=approved-people">Approved and delegated people</a>
+          </li>
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
+              {% if process == 'registrations' %}aria-current="page"{% endif %}
+              href="?process=registrations">Registration submissions</a>
+          </li>
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
+              {% if process == 'packaging-data' %}aria-current="page"{% endif %}
+              href="?process=packaging-data">Packaging data submissions</a>
+          </li>
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
+              {% if process == 'organisation-details' %}aria-current="page"{% endif %}
+              href="?process=organisation-details">Organisation details submissions</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  {% if process == 'certificates' %}
+
+    {# The period as the certificates report states it, for direct producers.
+       The summary only: the two populations and the organisations behind every
+       figure are on the report itself, linked under it, so this page stays a
+       way in rather than a second copy of a page that already exists. #}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-full">
+        <span class="govuk-caption-l">{{ report.periodLabel }} relevant year</span>
+        <h2 class="govuk-heading-l govuk-!-margin-bottom-3">Direct producers</h2>
+        <p class="govuk-hint govuk-!-margin-bottom-7">[As at line]</p>
+      </div>
+    </div>
+
+    {% set sectionHeading = "Obligated producers" %}
+    {% set sectionTotal = report.totals.totalProducers %}
+    {% set sectionCountLabel = "producers" %}
+    {% set sectionSegments = report.segments %}
+    {% set sectionCancelledHeading = "Cancelled submissions" %}
+    {% set sectionCancellations = report.cancellations %}
+    {% set sectionCancellationSegments = report.cancellationSegments %}
+    {% include version ~ "/certificates-of-compliance/main/includes/report-sections.njk" %}
+
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        <p class="govuk-body">
+          <a class="govuk-link" href="{{ journeyBase }}/report--sections">[Full report link text]</a>
+        </p>
+      </div>
+    </div>
+
+  {% else %}
+
+    {# Nothing built for the other four. An empty state that says what the
+       report will hold beats a blank panel, which reads as a page that failed
+       to load. #}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        {{ govukInsetText({
+          text: "[No report for this process yet]"
+        }) }}
+      </div>
+    </div>
+
+  {% endif %}
+{% endblock %}

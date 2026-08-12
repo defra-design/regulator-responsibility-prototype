@@ -2100,6 +2100,29 @@ function registerMainCocRoutes (router) {
   router.get('/certificates-of-compliance/main/report--sections', renderTableReport('report--sections'))
 
   // ------------------------------------------
+  // GET /main/reporting — reporting across the service, a process at a time
+  // ------------------------------------------
+
+  // The processes a regulator works, in the order the reporting page lists
+  // them. Certificates leads because it is the only one with a report built;
+  // the other four are named so the shape of the page can be reviewed before
+  // they exist. Validated here rather than trusted from the query, as the
+  // report pages do with their population.
+  var REPORT_PROCESSES = [
+    'certificates', 'approved-people', 'registrations', 'packaging-data', 'organisation-details'
+  ]
+
+  router.get('/certificates-of-compliance/main/reporting', function (req, res) {
+    res.render(version + '/certificates-of-compliance/main/reporting', {
+      // The certificates half only. The scheme figures and the organisations
+      // behind each one are on the report itself, which this page links to.
+      report: buildReport(req, 'reporting'),
+      process: REPORT_PROCESSES.indexOf(req.query.process) > -1 ? req.query.process : 'certificates',
+      version: version
+    })
+  })
+
+  // ------------------------------------------
   // GET|POST /main/export-report — Report tables as CSV
   // ------------------------------------------
   //
