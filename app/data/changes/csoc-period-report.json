@@ -7,12 +7,9 @@
     "visual"
   ],
   "date": "2026-08-11",
-  "why": "A new page reporting what the review process did over a whole period. Regulators could see one certificate at a time, or a paginated worklist, and nothing else.\n\n**What it shows**\n\n- Direct producers and compliance schemes, reported separately and never added together — different tests on different populations. Producers: 295 obligations met, 78 not met, 17 not submitted, 390 in all. Schemes: 8 Regulation 43 compliant, 3 not compliant, 3 not submitted, 14 in all.\n- Cancellations are a table of their own under each. A cancellation is not an outcome — the organisation is already counted above.\n- The organisations behind every figure are a tab away on the page, and in a spreadsheet per population, four sheets each.\n- Four designs to choose between, all carrying the same figures: option 1 bars, option 2 rings, option 3 plain tables, option 4 the same tables with no navigation at all. Every one of them reaches the two populations the way the certificates page does, on a sub-navigation; option 3 also puts them in tabs, under a search. Options 1 and 2 also list the organisations on the page.\n- Reached from the regulator index, and from a Reporting item on the certificates sub-navigation.\n\n**Before demoing**\n\n- The producer figures are spun to 390 with 20% short. The real data is 336 with 57% short — one line in the route removes it, and nothing was written to the data. The scheme figures are real, and the 54 padded producers have rows that go nowhere.\n- Still bracketed for a content designer: the two compliance schemes table headings, the table captions, `[Report link text]` on the regulator index, and the page heading and as-at line on options 1, 2 and 4.",
+  "why": "A new page reporting what the review process did over a whole period. Regulators could see one certificate at a time, or a paginated worklist, and nothing else.\n\n**What it shows**\n\n- Direct producers and compliance schemes, reported separately and never added together — different tests on different populations. Producers: 295 obligations met, 78 not met, 17 not submitted, 390 in all. Schemes: 8 Regulation 43 compliant, 3 not compliant, 3 not submitted, 14 in all.\n- Cancellations are a table of their own under each. A cancellation is not an outcome — the organisation is already counted above.\n- The organisations behind every figure are a tab away on options 1, 2, 3 and 5, and in a spreadsheet per population, four sheets each.\n- Five designs to choose between, all carrying the same figures. Four are pages of their own, each reaching the two populations the way the certificates page does, on a sub-navigation: option 1 bars, option 2 rings, option 3 plain tables, and option 5 the same figures as three containers across the page — the population and its two obligation outcomes, then the cancellations split by whether the organisation re-submitted and whether the certificate it sent instead met its obligations, then the ones that never submitted — each figure large enough to take in without reading a table. Option 4 is option 3's tables built into the existing certificates page instead — that page's heading and its search over organisations, the two populations in tabs under them, and the organisations themselves left to the spreadsheet.\n- No user need is tagged. What this meets is a reporting need — seeing what the review process did over a whole period — and the reporting needs are still emerging, so the log has none to point at yet. Not MA-2, which is differences in data comparisons across the programme.\n- Options 1, 2, 3 and 5 are reached from the change record alone for now. Option 4 is reached from the regulator index, and from a Reporting item added to the certificates sub-navigation.\n\n**Before demoing**\n\n- The producer figures are spun to 390 with 20% short. The real data is 336 with 57% short — one line in the route removes it, and nothing was written to the data. The scheme figures are real, and the 54 padded producers have rows that go nowhere.\n- Still bracketed for a content designer: the two compliance schemes table headings, the table captions, `[Report link text]` on the regulator index, and the page heading and as-at line on options 1, 2, 3 and 5. Option 5 takes its two schemes headings from the same brackets as option 3.",
   "milestones": [
     "coc-iteration-1"
-  ],
-  "needs": [
-    "MA-2"
   ],
   "pages": [
     {
@@ -24,62 +21,16 @@
       "url": "/v3/certificates-of-compliance/main/report--charts"
     },
     {
-      "label": "Option 3 — plain tables, in tabs",
+      "label": "Option 3 — plain tables",
+      "url": "/v3/certificates-of-compliance/main/report--tables-stacked"
+    },
+    {
+      "label": "Option 4 — plain tables, on the certificates page",
       "url": "/v3/certificates-of-compliance/main/report--tables"
     },
     {
-      "label": "Option 4 — plain tables",
-      "url": "/v3/certificates-of-compliance/main/report--tables-stacked"
-    }
-  ],
-  "beforeAfter": [
-    {
-      "label": "Regulator index links",
-      "before": "changes/csoc-period-report/before--regulator-index-links.png",
-      "after": "changes/csoc-period-report/after--regulator-index-links.png"
-    },
-    {
-      "label": "Report summary as charts",
-      "before": "changes/csoc-period-report/before--report-summary-as-charts.png",
-      "after": "changes/csoc-period-report/after--report-summary-as-charts.png"
-    },
-    {
-      "label": "Report summary",
-      "before": "changes/csoc-period-report/before--report-summary.png",
-      "after": "changes/csoc-period-report/after--report-summary.png"
-    },
-    {
-      "label": "Report tables",
-      "before": "changes/csoc-period-report/before--report-tables.png",
-      "after": "changes/csoc-period-report/after--report-tables.png"
-    },
-    {
-      "label": "Report search and headings",
-      "before": "changes/csoc-period-report/before--report-search-and-headings.png",
-      "after": "changes/csoc-period-report/after--report-search-and-headings.png"
-    }
-  ],
-  "samples": [
-    {
-      "label": "Report — option 3, direct producers",
-      "image": "changes/csoc-period-report/option-3-plain-tables.png",
-      "caption": "The third design, and the only one carrying both populations. No before, because the page is new.",
-      "alt": "A report page headed View certificates and statements of compliance, running the full width, with a Search by organisation name or ID box under it, then a sub-navigation reading Direct producers, Compliance schemes and Reporting, Reporting current. Under it two tabs, Direct producers and Compliance schemes, with Direct producers open. Inside the tab a Download direct producers report (spreadsheet) link, then under a heading reading Obligated producers, a table of Status, Producers and Percentage: obligations met 295 and 76%, obligations not met 78 and 20%, not submitted 17 and 4%, total 390 and 100%. Beneath it a Cancelled submissions table with the same three columns: re-submitted obligations met 4 and 40%, re-submitted obligations not met 1 and 10%, not re-submitted 5 and 50%, total 10 and 100%.",
-      "url": "/v3/certificates-of-compliance/main/report--tables"
-    },
-    {
-      "label": "Report — option 3, compliance schemes",
-      "image": "changes/csoc-period-report/option-3-compliance-schemes-tab.png",
-      "caption": "The second tab. A scheme declares under Regulation 43 rather than against recycling obligations, so it cannot share a total with a producer.",
-      "alt": "Two tabs, Direct producers and Compliance schemes, with Compliance schemes open. Inside it a Download compliance schemes report (spreadsheet) link, then under a heading reading [Compliance schemes table heading], a table of Status, Schemes and Percentage: Regulation 43 compliant 8 and 57%, Regulation 43 not compliant 3 and 22%, not submitted 3 and 21%, total 14 and 100%. Beneath it a table headed [Cancelled schemes heading] with the same three columns: re-submitted Regulation 43 compliant 1 and 34%, re-submitted Regulation 43 not compliant 1 and 33%, not re-submitted 1 and 33%, total 3 and 100%.",
-      "url": "/v3/certificates-of-compliance/main/report--tables#compliance-schemes"
-    },
-    {
-      "label": "Option 4 — plain tables",
-      "image": "changes/csoc-period-report/option-4-tables-stacked.png",
-      "caption": "Option 3 tables under option 1 structure. What it does not have is the search and the Reporting item linking back to the certificates page.",
-      "alt": "A report headed 2026 relevant year, [Report heading] and [As at line], with a sub-navigation under it reading Direct producers and Compliance schemes, Direct producers current. A table headed Obligated producers with columns Status, Producers and Percentage: obligations met 295 and 76%, obligations not met 78 and 20%, not submitted 17 and 4%, total 390 and 100%. Beneath it a Cancelled submissions table: re-submitted obligations met 4 and 40%, re-submitted obligations not met 1 and 10%, not re-submitted 5 and 50%, total 10 and 100%. Then a Download direct producers report (spreadsheet) link and four tabs — Obligations met (295), Obligations not met (78), Not submitted (17), Cancelled (10) — the first open on a sortable, paginated table of Organisation name, Organisation ID, Accepted by and Accepted date.",
-      "url": "/v3/certificates-of-compliance/main/report--tables-stacked"
+      "label": "Option 5 — contained sections and large figures",
+      "url": "/v3/certificates-of-compliance/main/report--sections"
     }
   ]
 }
