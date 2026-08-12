@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#0b0c0c">
 
   <title>Problem statement: compliance checks off the system</title>
-  <meta name="description" content="A regulator works through checklists of compliance checks before accepting a registration or packaging data submission. RPD takes the file in and records the final decision; the checking happens off the system, across Power BI, Companies House, spreadsheets and email.">
+  <meta name="description" content="A regulator works through checklists of compliance checks before accepting a registration or packaging data submission. RPD takes the file in and records the final decision; the checking happens off the system, across Power BI, Companies House, spreadsheets and email — including the comparison against past periods, because RPD stops showing data after 6 months.">
   <meta name="artifact-type" content="report">
-  <meta name="artifact-date" content="2026-07-03">
+  <meta name="artifact-date" content="2026-08-12">
 
   <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
   <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
@@ -80,15 +80,15 @@
           <span class="govuk-caption-l">Regulator capability · caseworking</span>
           <h1 class="govuk-heading-xl">Problem statement: compliance checks off the system</h1>
 
-          <p class="govuk-body">When a producer submits a registration or packaging data file, a regulator works through a checklist of compliance checks before accepting it. This is the core compliance work. The Report Packaging Data (RPD) service takes the file in and records the final decision, but runs none of the checks in between. The checking happens off the system — the regulator downloads the file and checks it across Power BI reports, Companies House, the company website, shared spreadsheets and email. The checklist that holds it together is itself a spreadsheet. The <a class="govuk-link" href="/docs/caseworking/archive/regulator-workflow">regulator workflow diagram</a> shows this at a glance.</p>
+          <p class="govuk-body">When a producer submits a registration or packaging data file, a regulator works through a checklist of compliance checks before accepting it. This is the core compliance work. The Report Packaging Data (RPD) service takes the file in and records the final decision, but runs none of the checks in between. The checking happens off the system — across Power BI reports, Companies House, the company website, shared spreadsheets and email — and so does the comparison against past periods, because RPD stops showing data after 6 months. The checklist that holds it together is itself a spreadsheet. The <a class="govuk-link" href="/docs/caseworking/archive/regulator-workflow">regulator workflow diagram</a> shows this at a glance.</p>
 
-          <p class="govuk-body">This sits under the caseworking area of the wider <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-supporting-regulators">regulators' problem statement</a>. It is the work a caseworker does once a case reaches them — see <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-case-allocation">allocating casework</a>. Two sibling statements each cover one part of it: <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-comparing-data-across-reporting-periods">comparing data across reporting periods</a> is the check against history, and <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-knowing-what-needs-attention">knowing what needs attention</a> is knowing which submission to pick up first. This statement is about the checking as a whole.</p>
+          <p class="govuk-body">This sits under the caseworking area of the wider <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-supporting-regulators">regulators' problem statement</a>. It is the work a caseworker does once a case reaches them — see <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-case-allocation">allocating casework</a>. A sibling statement, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-knowing-what-needs-attention">knowing what needs attention</a>, covers which submission to pick up first. This statement is about the checking itself.</p>
 
           <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
           <section>
             <h2 class="govuk-heading-l">The core problem</h2>
-            <p class="govuk-body">A regulator's decision on a submission — accept it, query it, or reject it for resubmission — rests on checks the system does not run. RPD takes the file in, and records the decision once it is made. Everything in between is the checking itself: is the producer who they say they are, is the data classified correctly, does it match what they registered to do, and is it plausible against the business and against last year. The regulator even downloads the file to check it is well-formed. All of that happens off the system.</p>
+            <p class="govuk-body">A regulator's decision on a submission — accept it, query it, or reject it for resubmission — rests on checks the system does not run. RPD takes the file in, and records the decision once it is made. Everything in between is the checking itself: is the producer who they say they are, is the data classified correctly, does it match what they registered to do, and is it plausible against the business and against last year. The regulator even downloads the file to check it is well-formed.</p>
 
             <blockquote class="quote">
               "There is no support for our casework on RPD. We have had to build our own spreadsheets for that."
@@ -97,7 +97,17 @@
 
             <p class="govuk-body">The clearest evidence is the checklists themselves. The Environment Agency assesses a large direct registrant against three working checklists — registration details, then the packaging data at H1 and again at H2 — 88 checks in total (<a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants">compliance checks: large direct registrants</a>). A small direct registrant gets a single 13-question checklist, run once a year at registration (<a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-small-direct-registrants">compliance checks: small direct registrants</a>). Around the checklists sits a wider landscape: 28 working spreadsheets in use across the Environment Agency, NIEA and SEPA teams, holding 74 distinct check and task types between them (<a class="govuk-link" href="/docs/caseworking/archive/spreadsheet-landscape-analysis">spreadsheet landscape analysis</a>).</p>
 
-            <p class="govuk-body">Almost every task on a checklist is a manual lookup somewhere else — Power BI reports, RPD raw files, Companies House, the company website, an audit tracker and shared spreadsheets. The checklist is the only place these come together, and it lives in a spreadsheet.</p>
+            <p class="govuk-body">Almost every task on a checklist is a manual lookup somewhere else. The checklist is the only place these come together, and it lives in a spreadsheet.</p>
+
+            <h3 class="govuk-heading-m">The history to check against is not in the service either</h3>
+            <p class="govuk-body">Much of the checking is comparative: how a producer's data has moved between H1 and H2, between one year and the next, and across resubmissions. A swing in tonnage or turnover, a drop-off, or a figure that does not line up with last year is the signal to act. RPD removes submission data from view after 6 months — only "pending" states stay visible — and overwrites the old file when a producer resubmits. So teams keep their own data dumps on SharePoint, with tabs for past years and submission windows, and the main job of those files is to hold the history RPD stops showing.</p>
+
+            <blockquote class="quote">
+              "We rely on data dumps stored on SharePoint to access historical data for our compliance work. It's not on RPD."
+              <cite>Regulator, Grey IT mapping (Feb 2026) — observation 4, data comparison</cite>
+            </blockquote>
+
+            <p class="govuk-body">Nothing compares the periods or flags where the data has changed, so a regulator has no way to tell a submission that needs a closer look from one that does not. They check them all.</p>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
@@ -111,9 +121,18 @@
               <li><strong>Group and structure</strong> — a holding company lists its subsidiaries, and subsidiary IDs and group codes are used correctly.</li>
               <li><strong>Classification</strong> — household and non-household, packaging class and material follow the rules, and recyclability ratings are applied to all the packaging or none.</li>
               <li><strong>Plausibility</strong> — the data fits what the business actually does, with no implausible material mix, outliers or unit errors, and the totals reconcile with the registration.</li>
-              <li><strong>History</strong> — the data is consistent across H1 and H2, and against last year — see <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-comparing-data-across-reporting-periods">comparing data across reporting periods</a>.</li>
+              <li><strong>History</strong> — the data is consistent across H1 and H2, and against last year.</li>
             </ul>
             <p class="govuk-body">The full sets, quoted verbatim from the EA's own working checklists, are in <a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants">compliance checks: large direct registrants</a> and <a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-small-direct-registrants">compliance checks: small direct registrants</a>.</p>
+
+            <h3 class="govuk-heading-m">The checks that need history</h3>
+            <p class="govuk-body">Four of those checks cannot be run at all without past data (<a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants#historical">checks that need historical data</a>):</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Year-on-year change.</strong> Has tonnage or turnover moved beyond an expected range against the last period? There is no statutory threshold for what counts as significant, so it is regulator judgement.</li>
+              <li><strong>Plausible against past submissions.</strong> An unexpected jump or drop against what the producer has reported before is the signal to query the file.</li>
+              <li><strong>Both halves of the year.</strong> The obligation can only be finalised once H1 and H2 are both accepted, so one period is never enough on its own.</li>
+              <li><strong>What changed on resubmission.</strong> A new file replaces the old one rather than adding to it, so there is no record of what changed.</li>
+            </ul>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
@@ -152,13 +171,13 @@
                   <td class="govuk-table__cell">Whether the producer has had, or is due, an audit or freerider inspection</td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Shared spreadsheets and folders</td>
-                  <td class="govuk-table__cell">The subsid checker, the data comparison tool, standard responses, previous checklists and email, and the tracker</td>
+                  <td class="govuk-table__cell">SharePoint data dumps and shared spreadsheets</td>
+                  <td class="govuk-table__cell">Past years and submission windows to compare against, plus the subsid checker, the data comparison tool, standard responses, previous checklists and email, and the tracker</td>
                 </tr>
               </tbody>
             </table>
 
-            <p class="govuk-body">The system does not run any of these checks. The regulator downloads the file and brings the evidence together by hand. For small registrants, much of the comparison is pre-computed by another spreadsheet — the SP (small producer) checker — whose flag columns the caseworker reads instead. The full breakdowns are in the tools a regulator uses today (<a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants#tools">large registrants</a>, <a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-small-direct-registrants#tools">small registrants</a>).</p>
+            <p class="govuk-body">The system runs none of these checks. The regulator downloads the file and brings the evidence together by hand. For small registrants, much of the comparison is pre-computed by another spreadsheet — the SP (small producer) checker — whose flag columns the caseworker reads instead. The full breakdowns are in the tools a regulator uses today (<a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants#tools">large registrants</a>, <a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-small-direct-registrants#tools">small registrants</a>).</p>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
@@ -169,7 +188,7 @@
             <ol class="govuk-list govuk-list--number">
               <li><strong>Receive</strong> — the file is uploaded for a reporting period. <strong>On the system.</strong></li>
               <li><strong>Validate</strong> — is the file well-formed and using valid codes? <strong>By hand, from a downloaded copy.</strong></li>
-              <li><strong>Assess</strong> — is the data eligible, classified correctly, plausible, and a match for the registration? <strong>By hand.</strong></li>
+              <li><strong>Assess</strong> — is the data eligible, classified correctly, plausible, a match for the registration, and consistent with past periods? <strong>By hand.</strong></li>
               <li><strong>Query</strong> — ask the producer to explain or correct anything that looks wrong. <strong>By hand, in email.</strong></li>
               <li><strong>Decide</strong> — accept the file, or reject it for resubmission. <strong>On the system.</strong></li>
             </ol>
@@ -183,7 +202,9 @@
             <ul class="govuk-list govuk-list--bullet">
               <li>RPD only takes the file in and records the final decision, so the checking is off the system — basic validation means downloading the file and checking it by hand.</li>
               <li>RPD does not cross-check a submission against the registration, so the referential checks are manual.</li>
-              <li>RPD cannot compare a submission against its history, and hides data after 6 months and overwrites it on resubmission, so the comparative checks are run from spreadsheets.</li>
+              <li>RPD does not display data older than 6 months, so the history to compare against is held off-system in SharePoint spreadsheets.</li>
+              <li>RPD overwrites data when a resubmission is uploaded, with no way to verify what changed from the original.</li>
+              <li>RPD does not compare periods or flag differences, so nothing points a regulator to the submissions that need attention.</li>
               <li>RPD does not record the queries and decisions a caseworker makes, so the back-and-forth lives in email.</li>
             </ul>
           </section>
@@ -195,8 +216,8 @@
             <ul class="govuk-list govuk-list--bullet">
               <li>Every submission is assessed by hand, even those with no issues.</li>
               <li>A regulator pulls evidence together from Power BI, Companies House, the website and several spreadsheets for a single file.</li>
+              <li>Teams rebuild the history RPD stops showing, in files they maintain themselves.</li>
               <li>The query-and-decision trail lives in email and SharePoint, not against the producer.</li>
-              <li>The checklist — the one place the assessment comes together — is a spreadsheet, maintained off the system.</li>
               <li>Time goes on identifying errors in data rather than on the producers who are non-compliant.</li>
             </ul>
 
@@ -210,10 +231,12 @@
 
           <section>
             <h2 class="govuk-heading-l">Size of the problem</h2>
-            <p class="govuk-body">We can size a single assessment, but not the volume across a period. What we do know is the work that goes into checking submissions by hand.</p>
-            <p class="govuk-body">A large direct registrant registers every year — registration isn't a one-off. The Environment Agency assesses it against three working checklists — registration details, the H1 packaging data submitted as part of that registration, then packaging data again for the standalone H2 submission six months later — 88 checks in total: 29 for registration, 30 for H1 packaging and 29 for H2, each file ending in one accept-or-reject decision (<a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants">compliance checks: large direct registrants</a>). A small direct registrant is assessed once a year against a single 13-question checklist (<a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-small-direct-registrants">compliance checks: small direct registrants</a>).</p>
+            <p class="govuk-body">We can size a single assessment, but not the volume across a period. A large direct registrant registers every year — registration isn't a one-off. The Environment Agency assesses it against three working checklists — registration details, the H1 packaging data submitted as part of that registration, then packaging data again for the standalone H2 submission six months later — 88 checks in total: 29 for registration, 30 for H1 packaging and 29 for H2, each file ending in one accept-or-reject decision. A small direct registrant is assessed once a year against a single 13-question checklist.</p>
             <p class="govuk-body">Around the checklists, the teams run 28 working spreadsheets: 11 compliance-check tools, 11 trackers and 6 supporting tools. The formula-driven bulk checkers among them take pasted exports and flag issues across up to 3,500 producers at a time (<a class="govuk-link" href="/docs/caseworking/archive/spreadsheet-landscape-analysis#kinds">spreadsheet landscape analysis</a>).</p>
-            <p class="govuk-body"><strong>Gap:</strong> we do not have a measured figure for how many submissions arrive per period, how long a check or a full assessment takes, or how many registrants each team handles. The checklists decoded task by task are the Environment Agency's; SEPA and NIEA files appear in the spreadsheet inventory but are not decoded to the same depth, and compliance schemes are assessed differently.</p>
+            <p class="govuk-body">The missing history is not one team's complaint. Four teams raised comparison or historical-data limits independently — Compliance, Data and risk profiling, Civil sanctions, and Audit. Two named the 6-month cut-off in their own words: Data and risk profiling said it "complicates comparison of data over time", and Civil sanctions said they "can only get snapshot data from RPD, not trends over time". The finding is triangulated across two methods, two time points (November 2025 and February 2026) and two regulators — Round 1 research with 15 EA regulators across 8 sessions, and a grey IT mapping of 14 EA spreadsheets, 1 Power BI report and 7 NIEA spreadsheets (<a class="govuk-link" href="/docs/caseworking/research/data-comparison-compliance-evidence-base">data comparison evidence base</a>).</p>
+            <p class="govuk-body"><strong>Gap:</strong> there is no measured time figure. The pain is described as "a lot of time", with one anchor — it can take 10 minutes to run a comparison report. Nothing is measured in hours saved per case or per week, so the impact rating is directional.</p>
+            <p class="govuk-body"><strong>Gap:</strong> we do not know how many submissions arrive per period, how long an assessment takes, how many registrants each team handles, how often resubmissions overwrite data, or how often a swing would exceed a threshold.</p>
+            <p class="govuk-body"><strong>Gap:</strong> the decoded checklists are the Environment Agency's. SEPA and NIEA files appear in the spreadsheet inventory but are not decoded to the same depth, and compliance schemes are assessed differently.</p>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
@@ -221,14 +244,13 @@
           <section>
             <h2 class="govuk-heading-l">Hypothesis</h2>
             <h3 class="govuk-heading-s">What we'll do</h3>
-            <p class="govuk-body">Run the rule checks on upload, surface the flags with the evidence attached, and absorb the admin.</p>
+            <p class="govuk-body">Keep the history in the service, run the rule checks on upload, and surface the flags with the evidence attached.</p>
             <h3 class="govuk-heading-s">The outcome</h3>
             <p class="govuk-body">A regulator spends less time wrangling data across a checklist and around ten lookups, and more on the producers who need attention.</p>
             <h3 class="govuk-heading-s">How we'll prove it</h3>
-            <p class="govuk-body">Regulators open fewer separate sources per submission, and time shifts toward the cases that need judgement.</p>
-            <p class="govuk-body">This is a bet to test, not a promised outcome. It rests on the evidenced needs in this statement: that the checking is done by hand across many systems, and that, in the words of one Compliance team, time goes on identifying errors in data rather than on producers who are non-compliant (Round 1 research, collated in the <a class="govuk-link" href="/docs/caseworking/research/data-comparison-compliance-evidence-base">data comparison evidence base</a>).</p>
-            <p class="govuk-body">We cannot yet show this: time per check, sources opened, and submissions handled per period are not measured today. Judgement must stay with the caseworker — a flag points to a submission, it does not close it.</p>
-            <p class="govuk-body">It depends on the system holding history to compare against (see <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-comparing-data-across-reporting-periods">comparing data across reporting periods</a>) and on surfacing which submission needs attention (see <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-knowing-what-needs-attention">knowing what needs attention</a>).</p>
+            <p class="govuk-body">Regulators open fewer separate sources per submission, less time goes on rebuilding history in spreadsheets, and attention shifts to the cases that need judgement.</p>
+            <p class="govuk-body">This is a bet to test, not a promised outcome. It rests on the evidenced needs in this statement: the checking is done by hand across many systems; the history is held off-system because RPD stops showing data after 6 months and overwrites it on resubmission; and, in the words of one Compliance team, time goes on identifying errors in data rather than on producers who are non-compliant (<a class="govuk-link" href="/docs/caseworking/research/data-comparison-compliance-evidence-base">data comparison evidence base</a>).</p>
+            <p class="govuk-body">We cannot yet show this: time per check, sources opened, and submissions handled per period are not measured today, so any test would need to set that baseline first. Judgement must stay with the caseworker — a flag points to a submission, it does not close it. It also depends on surfacing which submission needs attention (see <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-knowing-what-needs-attention">knowing what needs attention</a>).</p>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
@@ -237,8 +259,9 @@
             <h2 class="govuk-heading-l">What we still need to learn</h2>
             <ul class="govuk-list govuk-list--bullet">
               <li>whether the decoded checklists hold beyond the Environment Agency — SEPA and NIEA spreadsheets are in the inventory but not decoded task by task, and compliance schemes are assessed differently</li>
+              <li>how regulators compare data by hand today, step by step, and which spreadsheets hold the history</li>
               <li>what counts as a significant year-on-year swing, and the thresholds behind each flag — a design choice to confirm with regulators, not a research finding</li>
-              <li>which checks regulators most want the system to take on first</li>
+              <li>which checks regulators most want the system to take on first, and what happens next when they spot a risk</li>
               <li>the volumes: how many submissions arrive per period, and how long an assessment takes</li>
             </ul>
           </section>
@@ -247,13 +270,13 @@
 
           <section>
             <h2 class="govuk-heading-m">Where the evidence comes from</h2>
-            <p class="govuk-body">The checks and the way they are done by hand come from three sources:</p>
             <ul class="govuk-list govuk-list--bullet">
               <li><strong>The working checklists</strong> — the Environment Agency's registration details and packaging data (POM) checklists for large direct registrants, and the combined checklist for small direct registrants, quoted verbatim and decoded task by task in <a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants">compliance checks: large direct registrants</a> and <a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-small-direct-registrants">compliance checks: small direct registrants</a> (2026).</li>
               <li><strong>The spreadsheet landscape</strong> — 28 working spreadsheets and 7 working instructions from Environment Agency, NIEA and SEPA teams, analysed file by file in the <a class="govuk-link" href="/docs/caseworking/archive/spreadsheet-landscape-analysis">spreadsheet landscape analysis</a> (July 2026).</li>
-              <li><strong>That casework has no support on RPD and runs on spreadsheets</strong> — Grey IT mapping, observation 2, February 2026 (<a class="govuk-link" href="https://defra.sharepoint.com/:p:/r/teams/Team1478/_layouts/15/Doc.aspx?sourcedoc=%7BE699BF65-C772-42E0-9B95-6B9FD68D8C8E%7D&file=RPD-EPR-Regulators-Grey%20IT%20mapping%20R1%20Feb26.pptx&action=edit&mobileredirect=true">deck</a>), and Round 1 research, the Compliance team profile, November/December 2025 (<a class="govuk-link" href="https://defra.sharepoint.com/:p:/r/teams/Team1478/_layouts/15/Doc.aspx?sourcedoc=%7BAAF9D9BE-7F62-484C-BE44-1176DD58AC6F%7D&file=RPD-EPR-Regulators-Research%20Round%201_Nov25.pptx&action=edit&mobileredirect=true">deck</a>).</li>
+              <li><strong>That casework has no support on RPD, and that spreadsheets hold the history</strong> — Grey IT mapping, observations 2 and 4, February 2026 (<a class="govuk-link" href="https://defra.sharepoint.com/:p:/r/teams/Team1478/_layouts/15/Doc.aspx?sourcedoc=%7BE699BF65-C772-42E0-9B95-6B9FD68D8C8E%7D&file=RPD-EPR-Regulators-Grey%20IT%20mapping%20R1%20Feb26.pptx&action=edit&mobileredirect=true">deck</a>), and Round 1 research, the Compliance team profile, November/December 2025 (<a class="govuk-link" href="https://defra.sharepoint.com/:p:/r/teams/Team1478/_layouts/15/Doc.aspx?sourcedoc=%7BAAF9D9BE-7F62-484C-BE44-1176DD58AC6F%7D&file=RPD-EPR-Regulators-Research%20Round%201_Nov25.pptx&action=edit&mobileredirect=true">deck</a>). Collated in the <a class="govuk-link" href="/docs/caseworking/research/data-comparison-compliance-evidence-base">data comparison evidence base</a> and the <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">grey IT feature gaps</a> (features F4, F5 and F9).</li>
             </ul>
-            <p class="govuk-body">The checks, and that they are done off the system, are grounded in this research. The tagging of checks into kinds of work — what a system could validate or run, what it could flag, what needs judgement — is the project's reading of the checklists, not a regulator finding. The decoded checklists are the Environment Agency's, so treating them as how every regulator works is an assumption, flagged above for research. The thresholds behind the flags are a design choice. The wider grounded findings are collated in the <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">grey IT feature gaps</a>. Quotations are taken from the source decks; minor spelling normalised for readability.</p>
+            <p class="govuk-body">The checks, and that they are done off the system, are grounded in this research. The tagging of checks into kinds of work — what a system could validate or run, what it could flag, what needs judgement — is the project's reading of the checklists, not a regulator finding. Treating the EA's checklists as how every regulator works is an assumption, flagged above for research, and the thresholds behind the flags are a design choice. Quotations are taken from the source decks; minor spelling normalised for readability.</p>
+            <p class="govuk-body govuk-!-font-size-16">This statement absorbs the former "comparing data across reporting periods" problem statement (June 2026), which covered the same problem from the history side.</p>
           </section>
 
         </div>
