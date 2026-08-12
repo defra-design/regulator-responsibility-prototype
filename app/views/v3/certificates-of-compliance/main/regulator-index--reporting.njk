@@ -1,0 +1,108 @@
+{# Variant: reporting as a section of its own (navigation design option 2)
+   Rationale: the live index hangs the period report off the certificates item
+   as a bullet, which says the report belongs to certificates. It does for now,
+   because certificates is the only process with one — but a senior regulator
+   coming here to see how the service is running has no way in, and every
+   process that grows a report would hang another bullet off another item.
+   This gives reporting a section of its own, with an item per process, so the
+   question "how is the service doing" has one place to start rather than seven
+   places to look.
+   Trade-offs: four of the five items go nowhere yet, so the section promises
+   more than the service does; and a reader who only wants the certificates
+   report now passes the six other processes to reach it. #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  pEPR: Regulators' Service – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">
+      pEPR: Regulators' Service
+    </h1>
+    <h2 class="govuk-heading-l govuk-!-margin-bottom-2">
+      Regulator Org - Nation 1
+    </h2>
+    <span class="govuk-caption-l govuk-!-margin-bottom-5">Syed Raza</span>
+
+    {# The seven things a regulator comes here to do, unchanged from the live
+       index — except that the certificates item no longer carries the report
+       as a bullet. The report has moved to the section below. A heading over
+       them, because a second section needs the first one named to sit under. #}
+    <h2 class="govuk-heading-m govuk-!-margin-top-7">[Casework section heading]</h2>
+
+    <ul class="govuk-list">
+      <li>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="#">Manage your account</a>
+        <p class="govuk-body govuk-!-margin-top-2">Add or remove team members from your account</p>
+      </li>
+      <li>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="#">Manage applications for approved and delegated people</a>
+        <p class="govuk-body govuk-!-margin-top-2">View, accept or reject applications for approved and delegated persons</p>
+      </li>
+      <li>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="#">Manage registration submissions</a>
+        <p class="govuk-body govuk-!-margin-top-2">View, accept or reject registration application submissions</p>
+      </li>
+      <li>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="#">Manage packaging data submissions</a>
+        <p class="govuk-body govuk-!-margin-top-2">View, accept or reject packaging data submissions</p>
+      </li>
+      <li>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="#">Manage organisation details submissions</a>
+        <p class="govuk-body govuk-!-margin-top-2">View, accept or reject organisation details submissions</p>
+      </li>
+      <li>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="#">Manage organisation and their approved person</a>
+        <p class="govuk-body govuk-!-margin-top-2">Remove or invite approved persons</p>
+      </li>
+      <li>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="/{{ version }}/certificates-of-compliance/main/certificates">View certificates and statements of compliance</a>
+        <p class="govuk-body govuk-!-margin-top-2">View, accept or cancel certificates and statements of compliance</p>
+      </li>
+    </ul>
+
+    {# ============================================================ #}
+    {# Reporting                                                     #}
+    {# ============================================================ #}
+    {# One item per process, in the order the section above lists them, so a
+       regulator reads the same service twice — once as work to do, once as
+       what that work came to. Certificates is the only one built; the rest go
+       nowhere, as six of the seven items above already do on this page. #}
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Reporting</h2>
+    <p class="govuk-body govuk-!-margin-bottom-5">[Reporting section description]</p>
+
+    <ul class="govuk-list">
+      <li>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="#">Applications for approved and delegated people</a>
+        <p class="govuk-body govuk-!-margin-top-2">[Report description]</p>
+      </li>
+      <li>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="#">Registration submissions</a>
+        <p class="govuk-body govuk-!-margin-top-2">[Report description]</p>
+      </li>
+      <li>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="#">Packaging data submissions</a>
+        <p class="govuk-body govuk-!-margin-top-2">[Report description]</p>
+      </li>
+      <li>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="#">Organisation details submissions</a>
+        <p class="govuk-body govuk-!-margin-top-2">[Report description]</p>
+      </li>
+      <li>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="/{{ version }}/certificates-of-compliance/main/report--sections">Certificates and statements of compliance</a>
+        <p class="govuk-body govuk-!-margin-top-2">[Report description]</p>
+      </li>
+    </ul>
+
+  </div>
+</div>
+{% endblock %}
