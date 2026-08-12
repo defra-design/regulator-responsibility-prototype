@@ -1441,6 +1441,61 @@
   }
 
   // ============================================
+  // Report sections (design option 5)
+  // ============================================
+  //
+  // The containers themselves are govuk-summary-card — bordered box, grey
+  // title band, padded body — so nothing here restyles them. What is left is
+  // the two things the Design System has no answer for: three cards that end
+  // level with each other, and a figure marked with the report's own colours.
+  //
+  // Colour is carried on a keyline down the left of each figure, meaning what
+  // it means everywhere else in the report — green for obligations met, red
+  // for not met, grey for the absence of a submission. It is decorative:
+  // every figure states its count and its percentage as text.
+
+  // Flex on the row, so the three cards are equal height whatever their
+  // breakdowns come to and their headline figures sit on one line. The columns
+  // keep their grid widths — a float is ignored inside a flex container — and
+  // wrap to full width at mobile as they already did.
+  .v3-report-section-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+
+    // Each column is a flex container of its own, so the card inside it grows
+    // to the height the row stretched the column to. A percentage height was
+    // tried first and overflowed the row — the row closed at its own content
+    // height and the download link under it ran through the borders.
+    > .govuk-grid-column-one-third {
+      display: flex;
+    }
+
+    .govuk-summary-card {
+      flex: 1;
+    }
+  }
+
+  .v3-report-figure {
+    border-left: 4px solid $govuk-border-colour;
+    padding-left: govuk-spacing(3);
+
+    // 32px, not a spacing step: govuk-spacing(4) at 20px let the figures run
+    // together and (5) at 30px was still short of separating them.
+    + .v3-report-figure {
+      margin-top: 32px;
+    }
+  }
+
+  .v3-report-figure--accepted-met     { border-left-color: govuk-colour("green"); }
+  .v3-report-figure--accepted-not-met { border-left-color: govuk-colour("red"); }
+  // Grey for the absence of a submission, and for the population total under
+  // the two outcomes — it is the whole they are shares of, and the only figure
+  // in the container that is not a state anything is in.
+  .v3-report-figure--not-submitted,
+  .v3-report-figure--total            { border-left-color: $v3-chart-dark-grey; }
+
+  // ============================================
   // Report summary ring
   // ============================================
   //

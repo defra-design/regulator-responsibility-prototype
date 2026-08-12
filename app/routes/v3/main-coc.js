@@ -2073,17 +2073,20 @@ function registerMainCocRoutes (router) {
   router.get('/certificates-of-compliance/main/report', renderReport('report'))
   router.get('/certificates-of-compliance/main/report--charts', renderReport('report--charts'))
 
-  // A third, with no chart of any kind: the same period as plain tables, and
-  // both populations on one page rather than producers alone. The fourth is the
-  // same tables stacked under the header options 1 and 2 use, with no search,
-  // sub-navigation or tabs on the page at all.
+  // The designs with no chart of any kind, off the same data as the two above.
+  // The third is the period as plain tables, on a page of its own under the
+  // header options 1 and 2 use. The fourth is those same tables on the
+  // certificates page itself, under its heading and its search, with the two
+  // populations in tabs. The fifth is the third page again with its summary
+  // tables replaced by contained sections and large figures.
   function renderTableReport (template) {
     return function (req, res) {
       res.render(version + '/certificates-of-compliance/main/' + template, {
         report: buildReport(req, template),
         schemeReport: buildSchemeReport(req),
-        // Option 4 carries the producer lists and the population sub-navigation
-        // that options 1 and 2 have; option 3 uses neither and ignores both.
+        // Options 3 and 5 carry the organisation lists and the population
+        // sub-navigation that options 1 and 2 have; option 4 keeps to the
+        // summary tables and ignores all three.
         activeTab: activeReportTab(req),
         activeSchemeTab: activeSchemeTab(req),
         producerType: reportProducerType(req),
@@ -2092,8 +2095,9 @@ function registerMainCocRoutes (router) {
     }
   }
 
-  router.get('/certificates-of-compliance/main/report--tables', renderTableReport('report--tables'))
   router.get('/certificates-of-compliance/main/report--tables-stacked', renderTableReport('report--tables-stacked'))
+  router.get('/certificates-of-compliance/main/report--tables', renderTableReport('report--tables'))
+  router.get('/certificates-of-compliance/main/report--sections', renderTableReport('report--sections'))
 
   // ------------------------------------------
   // GET|POST /main/export-report — Report tables as CSV

@@ -1,0 +1,118 @@
+{# Variant: contained sections and big numbers (design option 5)
+   Rationale: option 3's page — the same header, the same population
+   sub-navigation, the same lists and download — with the summary tables
+   replaced by three containers, each one figure and its breakdown at a size
+   that can be read across a room. Requirement 25 asks for the combined list
+   and its statuses; a regulator opening this wants the shape of the period
+   before the rows, and a table makes them read four numbers to find it.
+   Trade-offs: a container per question takes the vertical space three tables
+   took horizontally, so the lists start further down the page than they do on
+   option 3; and nothing shows the relative size of two figures without reading
+   both, which is the job the bar and the ring do in options 1 and 2. #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  [Report heading] – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/certificates-of-compliance/main/regulator-index"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  {% set journeyBase = "/" + version + "/certificates-of-compliance/main" %}
+
+  {# The header options 1, 2 and 3 carry, verbatim: the year as a caption, the
+     report heading, and the as-at line saying what the figures are true of. #}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      <span class="govuk-caption-l">{{ report.periodLabel }} relevant year</span>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-3">[Report heading]</h1>
+      <p class="govuk-hint govuk-!-margin-bottom-7">[As at line]</p>
+
+    </div>
+  </div>
+
+  {# Which population this render shows. #}
+  {% set showProducers = producerType != 'compliance-scheme' %}
+
+  {# The population sub-navigation option 3 carries, verbatim. Producers and
+     schemes are separate counts on separate tests and are never added
+     together, which is what a sub-navigation says. #}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <nav class="moj-sub-navigation govuk-!-margin-bottom-6" aria-label="Filter by producer type">
+        <ul class="moj-sub-navigation__list">
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
+              {% if showProducers %}aria-current="page"{% endif %}
+              href="?producer-type=direct-producer">Direct producers</a>
+          </li>
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
+              {% if not showProducers %}aria-current="page"{% endif %}
+              href="?producer-type=compliance-scheme">Compliance schemes</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  {% if showProducers %}
+
+  {# ============================================================ #}
+  {# Direct producers                                              #}
+  {# ============================================================ #}
+  {# The three containers run full width, as the lists below them do. The
+     include lays them out across the page; the page only says what goes in
+     them. #}
+  {% set sectionHeading = "Obligated producers" %}
+  {% set sectionTotal = report.totals.totalProducers %}
+  {% set sectionCountLabel = "producers" %}
+  {% set sectionSegments = report.segments %}
+  {% set sectionCancelledHeading = "Cancelled submissions" %}
+  {% set sectionCancellations = report.cancellations %}
+  {% set sectionCancellationSegments = report.cancellationSegments %}
+  {% include version ~ "/certificates-of-compliance/main/includes/report-sections.njk" %}
+
+  {# The lists run full width, as they do on options 1, 2 and 3. #}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      {# The organisations behind the figures above: a tab per figure, with the
+         download over them. #}
+      {% include version ~ "/certificates-of-compliance/main/includes/report-tables.njk" %}
+    </div>
+  </div>
+
+  {% else %}
+
+  {# ============================================================ #}
+  {# Compliance schemes                                            #}
+  {# ============================================================ #}
+  {# A separate population and a separate test. A scheme declares under
+     Regulation 43 rather than against recycling obligations, so its figures
+     cannot share a total or a percentage with the producers, and the sections
+     take their labels from the scheme segments rather than repeating the
+     producers' words. #}
+  {% set sectionHeading = "[Compliance schemes section heading]" %}
+  {% set sectionTotal = schemeReport.totals.totalSchemes %}
+  {% set sectionCountLabel = "schemes" %}
+  {% set sectionSegments = schemeReport.segments %}
+  {% set sectionCancelledHeading = "[Cancelled schemes heading]" %}
+  {% set sectionCancellations = schemeReport.cancellations %}
+  {% set sectionCancellationSegments = schemeReport.cancellationSegments %}
+  {% include version ~ "/certificates-of-compliance/main/includes/report-sections.njk" %}
+
+  {# Full width, as the producer lists are. #}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      {% include version ~ "/certificates-of-compliance/main/includes/report-scheme-tables.njk" %}
+    </div>
+  </div>
+
+  {% endif %}
+{% endblock %}

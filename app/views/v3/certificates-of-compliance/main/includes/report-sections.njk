@@ -1,0 +1,147 @@
+{#
+  Report summary as contained sections (design option 5).
+
+  The same figures every other design carries, in three containers across the
+  page so the period can be scanned rather than read. Each container is one
+  question:
+
+    1. How many sent a certificate, how they did, and how many were obligated
+    2. How many cancelled, and what happened next
+    3. How many never submitted
+
+  Three columns, not three stacked bands. Stacked, the second and third
+  questions were below the fold on a laptop and the reader scrolled to find out
+  whether anything was outstanding. Across, the whole period is one screen.
+  They are equal height and start on the same line, so the three headline
+  figures can be compared without the eye travelling.
+
+  The container is a govuk-summary-card, which already is a bordered box with a
+  light-grey title band and a padded body — the design this was drawn as before
+  it was written. Its title wrapper is a flex row at tablet and up, for a title
+  beside its action links; govuk-!-display-block turns that off so the figure
+  sits under its heading instead of beside it. The figures are GOV.UK
+  typography classes with spacing overrides; only the coloured keyline down
+  each one is not in the Design System.
+
+  Each container states its own whole and reads only against it. The outer two
+  are shares of the population; the cancellations in the middle are shares of
+  the organisations that cancelled. A cancellation is not an outcome — the
+  organisation is already counted in the containers either side of it, as
+  accepted because it resubmitted or as not submitted because it has not — so
+  the middle container is never added to them.
+
+  Colour means what it means everywhere else in the report: green for
+  obligations met, red for not met, grey for the absence of a submission. It
+  carries into the cancellations, where the two re-submitted figures are
+  obligation outcomes in their own right — a producer that put a cancellation
+  right and still missed its obligations is red there, as it is above. Every
+  figure states its count and its percentage as text, so nothing depends on the
+  keyline or its colour.
+
+  Requires in the parent scope:
+    sectionHeading           — the population, named under the first container
+    sectionTotal             — the whole, the 100% the figures are shares of
+    sectionCountLabel        — the noun the shares are of, e.g. "producers"
+    sectionSegments          — the three states, in the model's order:
+                               obligations met, not met, not submitted
+    sectionCancelledHeading  — what the cancellations container counts
+    sectionCancellations     — { organisations, resubmitted, outstanding }
+    sectionCancellationSegments — the cancellation states, in the model's
+                               order: re-submitted and met, re-submitted and
+                               not met, not re-submitted
+#}
+
+<div class="govuk-grid-row v3-report-section-row govuk-!-margin-bottom-6">
+
+  {# ---------------------------------------------------------------- #}
+  {# 1. What was sent, how it did, and the population behind it        #}
+  {# ---------------------------------------------------------------- #}
+  <div class="govuk-grid-column-one-third">
+    <div class="govuk-summary-card govuk-!-margin-bottom-0">
+      {# The figure that leads is the one the period turned on: how many of
+         them sent a certificate at all. Summed from the two outcomes below it
+         rather than taken from the view model, so it cannot disagree with
+         them. #}
+      <div class="govuk-summary-card__title-wrapper govuk-!-display-block">
+        <h2 class="govuk-heading-s govuk-!-font-weight-regular govuk-!-margin-bottom-1">Total submissions</h2>
+        <p class="govuk-heading-xl govuk-!-margin-bottom-0">{{ (sectionSegments[0].count + sectionSegments[1].count) | numComma }}</p>
+      </div>
+
+      <div class="govuk-summary-card__content">
+        {# Indexed rather than looped: the two obligation outcomes belong in
+           this container and the third state has one of its own, which a loop
+           over the three cannot say. Both view models build them in this
+           order. #}
+        <div class="v3-report-figure v3-report-figure--{{ sectionSegments[0].key }}">
+          <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">{{ sectionSegments[0].label }}</p>
+          <p class="govuk-heading-l govuk-!-padding-top-0 govuk-!-margin-bottom-1">{{ sectionSegments[0].count | numComma }}</p>
+          <p class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ sectionSegments[0].percent }}% of all {{ sectionCountLabel }}</p>
+        </div>
+        <div class="v3-report-figure v3-report-figure--{{ sectionSegments[1].key }}">
+          <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">{{ sectionSegments[1].label }}</p>
+          <p class="govuk-heading-l govuk-!-padding-top-0 govuk-!-margin-bottom-1">{{ sectionSegments[1].count | numComma }}</p>
+          <p class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ sectionSegments[1].percent }}% of all {{ sectionCountLabel }}</p>
+        </div>
+
+        {# The population last: it is the whole the percentages above are read
+           against, so it carries no percentage of its own. #}
+        <div class="v3-report-figure v3-report-figure--total">
+          <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">{{ sectionHeading }}</p>
+          <p class="govuk-heading-l govuk-!-padding-top-0 govuk-!-margin-bottom-0">{{ sectionTotal | numComma }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {# ---------------------------------------------------------------- #}
+  {# 2. The ones that cancelled, and what happened next                #}
+  {# ---------------------------------------------------------------- #}
+  <div class="govuk-grid-column-one-third">
+    <div class="govuk-summary-card govuk-!-margin-bottom-0">
+      <div class="govuk-summary-card__title-wrapper govuk-!-display-block">
+        <h2 class="govuk-heading-s govuk-!-font-weight-regular govuk-!-margin-bottom-1">{{ sectionCancelledHeading }}</h2>
+        <p class="govuk-heading-xl govuk-!-margin-bottom-0">{{ sectionCancellations.organisations | numComma }}</p>
+      </div>
+
+      <div class="govuk-summary-card__content">
+        {# Re-submitted is not the end of the question. A producer that put a
+           cancellation right and still missed its obligations is a different
+           result from one that met them, so the two are stated separately
+           rather than added into a single re-submitted figure — the same split
+           the container above makes, on the organisations that cancelled. #}
+        {% for segment in sectionCancellationSegments %}
+          <div class="v3-report-figure v3-report-figure--{{ segment.key }}">
+            <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">{{ segment.label }}</p>
+            <p class="govuk-heading-l govuk-!-padding-top-0 govuk-!-margin-bottom-1">{{ segment.count | numComma }}</p>
+            <p class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ segment.percent }}% of the cancellations</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  {# ---------------------------------------------------------------- #}
+  {# 3. The ones that never submitted                                  #}
+  {# ---------------------------------------------------------------- #}
+  <div class="govuk-grid-column-one-third">
+    <div class="govuk-summary-card govuk-!-margin-bottom-0">
+      <div class="govuk-summary-card__title-wrapper govuk-!-display-block">
+        <h2 class="govuk-heading-s govuk-!-font-weight-regular govuk-!-margin-bottom-1">{{ sectionSegments[2].label }}</h2>
+        <p class="govuk-heading-xl govuk-!-margin-bottom-0">{{ sectionSegments[2].count | numComma }}</p>
+      </div>
+
+      {# The share sits below the band, not in it. In the band it made this
+         head a line taller than the two beside it and the three grey blocks
+         ended at three different heights. #}
+      <div class="govuk-summary-card__content">
+        <p class="govuk-hint govuk-!-margin-bottom-0">{{ sectionSegments[2].percent }}% of {{ sectionTotal | numComma }} {{ sectionCountLabel }}</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{# The summary is one thing and the lists under it are another. The break says
+   so before the download link, which otherwise read as part of the third
+   container it sat under. #}
+<hr class="govuk-section-break govuk-section-break--xl">
