@@ -1,17 +1,41 @@
 {
-  "generatedAt": "2026-08-12T08:37:16.255Z",
+  "generatedAt": "2026-08-12T08:45:01.869Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
-        "slug": "csoc-period-report",
-        "title": "feat(main): add a fifth report design of contained sections",
-        "body": "Option 3's page — same header, same population sub-navigation, same lists and\ndownload — with the summary tables replaced by three cards across the top.\nEach answers one question at a size that can be read before the words around\nit: what was sent and how it did, what was cancelled and what happened next,\nwhat never arrived at all. Stacked, the second and third were below the fold\non a laptop; across, the period is one screen.\n\nThe cancellations carry the full split — re-submitted and met, re-submitted\nand not met, not re-submitted — so a producer that put a cancellation right\nand still missed its obligations is not counted as a success.\n\nBuilt on govuk-summary-card with GOV.UK typography and spacing overrides\nthroughout. The only custom CSS left is the equal-height row, which the grid\nhas no answer for, and the coloured keyline down each figure.",
+        "slug": "reporting-in-its-own-section",
+        "title": "feat(main): add a regulator index with reporting as its own section",
+        "body": "The index hangs the period report off the certificates item as a bullet,\nwhich says the report belongs to certificates. It does today, because\ncertificates is the only process with one — but a senior regulator coming\nhere to see how the whole service is running has nowhere to start, and every\nprocess that grows a report would hang another bullet off another item.\n\nThis design gives reporting a section of its own, with an item per process\nin the same order the casework section above lists them, so the service reads\ntwice: once as work to do, once as what that work came to. Certificates is\nthe only one built; the other four go nowhere, as six of the seven casework\nitems already do on this page.",
         "date": "2026-08-12",
-        "isoDate": "2026-08-12T09:36:45+01:00",
+        "isoDate": "2026-08-12T09:44:52+01:00",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "9322c164aaf393a513b6c635aa23b9252f96fa0f",
+            "shortSha": "9322c16",
+            "subject": "feat(main): add a regulator index with reporting as its own section",
+            "isoDate": "2026-08-12T09:44:52+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9322c164aaf393a513b6c635aa23b9252f96fa0f"
+          }
+        ]
+      },
+      {
+        "slug": "csoc-period-report",
+        "title": "content(main): point the index report link at option 5",
+        "body": "The design under review, so the one a reader following the index should land\non. Option 4 loses nothing by it — it IS the certificates page, reached from\nthe Reporting item on that page's sub-navigation rather than from here.",
+        "date": "2026-08-12",
+        "isoDate": "2026-08-12T09:44:43+01:00",
         "fileCount": 42,
         "commits": [
+          {
+            "sha": "7cda23c106bdcadfa07df9ba64511109309ab0f5",
+            "shortSha": "7cda23c",
+            "subject": "content(main): point the index report link at option 5",
+            "isoDate": "2026-08-12T09:44:43+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7cda23c106bdcadfa07df9ba64511109309ab0f5"
+          },
           {
             "sha": "d39d0a397848663fbddacf2c2691650c8a494673",
             "shortSha": "d39d0a3",
@@ -1166,23 +1190,6 @@
             "subject": "Updating recycling obligation empty state",
             "isoDate": "2026-06-25T12:28:11+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9187a8adbf6f73086667d92bdf60683126639728"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Update cancel-certificate.njk",
-        "body": "",
-        "date": "2026-06-25",
-        "isoDate": "2026-06-25T12:08:36+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "4d9eda14434b4d6d03f22549b79463969370ebcf",
-            "shortSha": "4d9eda1",
-            "subject": "Update cancel-certificate.njk",
-            "isoDate": "2026-06-25T12:08:36+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4d9eda14434b4d6d03f22549b79463969370ebcf"
           }
         ]
       }
