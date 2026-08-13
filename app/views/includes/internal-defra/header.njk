@@ -10,17 +10,18 @@
   Sign out, service name and Manage account.
 #}
 <header class="hods-header" role="banner">
-  <div class="hods-header__container hods-width-container govuk-width-container">
+  <div class="hods-header__container govuk-width-container">
     <div class="hods-header__main">
       <div class="hods-header__logo">
-        <div class="app-organisation-logo">
+        {# Links to the homepage, matching the GOV.UK header's logo behaviour. #}
+        <a class="app-organisation-logo" href="/">
           Department for Environment,<br>Food &amp; Rural Affairs
-        </div>
+        </a>
       </div>
       <div class="hods-header__account-menu">
         <ul>
-          <li>Syed Raza</li>
-          <li>Environment Agency</li>
+          <li><span class="govuk-visually-hidden">Signed in as </span>Syed Raza</li>
+          <li><span class="govuk-visually-hidden">Organisation: </span>Environment Agency</li>
         </ul>
       </div>
     </div>

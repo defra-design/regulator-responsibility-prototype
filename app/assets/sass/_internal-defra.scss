@@ -14,6 +14,7 @@
 // =============================================================================
 
 $internal-defra-brand: #00a33b;
+$internal-defra-footer-link: #3b3b3b;
 
 // -----------------------------------------------------------------------------
 // Typeface — Arial instead of GDS Transport, across the branded chrome and the
@@ -33,7 +34,7 @@ $internal-defra-brand: #00a33b;
 // -----------------------------------------------------------------------------
 .hods-header {
   background-color: govuk-colour("white");
-  border-bottom: 10px solid $internal-defra-brand;
+  border-bottom: 8px solid $internal-defra-brand;
 
   // Header links — including the service navigation — use the GOV.UK link
   // colour with no underline by default, taking the GDS thick underline on
@@ -56,6 +57,22 @@ $internal-defra-brand: #00a33b;
 
     &:focus {
       @include govuk-focused-text;
+    }
+  }
+
+  // The organisation lock-up links to the homepage but is not styled as a link:
+  // black text, underline on hover only (inherited from the rule above), and
+  // the standard GDS focus state.
+  .app-organisation-logo {
+    &:link,
+    &:visited,
+    &:hover,
+    &:active {
+      @include govuk-text-colour;
+    }
+
+    &:focus {
+      color: $govuk-focus-text-colour;
     }
   }
 
@@ -98,11 +115,13 @@ $internal-defra-brand: #00a33b;
     li {
       margin-bottom: 0;
 
-      // Vertical pipe separating each item from the previous one.
-      & + li::before {
-        content: "|";
-        margin: 0 govuk-spacing(3);
-        color: govuk-colour("mid-grey");
+      // Vertical rule separating each item from the previous one. Drawn as a
+      // border rather than a `content: "|"` pseudo-element, which screen
+      // readers announce as a stray character.
+      & + li {
+        margin-left: govuk-spacing(3);
+        padding-left: govuk-spacing(3);
+        border-left: 1px solid govuk-colour("mid-grey");
       }
     }
   }
@@ -116,8 +135,10 @@ $internal-defra-brand: #00a33b;
       align-items: flex-end;
     }
 
-    .hods-header__account-menu li + li::before {
-      content: none;
+    .hods-header__account-menu li + li {
+      margin-left: 0;
+      padding-left: 0;
+      border-left: 0;
     }
   }
 }
@@ -131,7 +152,6 @@ $internal-defra-brand: #00a33b;
   padding-left: 50px;
   border-left: 2px solid $internal-defra-brand;
   background: url(/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-crest.svg) 4px 1px / auto 34px no-repeat;
-  user-select: none;
 }
 
 // Service navigation — strip the GDS grey band so it sits cleanly under the
@@ -144,46 +164,53 @@ $internal-defra-brand: #00a33b;
 // -----------------------------------------------------------------------------
 // Footer
 // -----------------------------------------------------------------------------
+// Sticky footer — on pages using the Defra footer, keep it at the bottom of the
+// viewport when the content is too short to fill the screen, rather than
+// floating up under the content.
+//
+// Done with `position: sticky` rather than a flex body on purpose: making the
+// body a flex container suppresses the cross-axis stretch on
+// `.govuk-width-container` (a flex item with auto side margins opts out of
+// stretching), which collapses the page content to its intrinsic width and
+// knocks it out of line with the header and footer.
+//
+// Scoped with :has() so the standard GDS-branded pages are untouched.
+body:has(> .hods-footer) {
+  min-height: 100vh;
+
+  > .hods-footer {
+    position: sticky;
+    top: 100vh;
+  }
+}
+
 .hods-footer {
+  @include govuk-font($size: 16);
+  @include govuk-responsive-padding(6, "top");
+  @include govuk-responsive-padding(6, "bottom");
   border-top: 1px solid govuk-colour("mid-grey");
   background-color: govuk-colour("white");
 
-  &__inner {
-    @include govuk-width-container;
-  }
-
-  &__container {
-    @include govuk-font($size: 16);
-    @include govuk-responsive-padding(6, "top");
-    @include govuk-responsive-padding(6, "bottom");
-    margin: 0 auto;
-  }
-
-  &__content {
-    margin-bottom: govuk-spacing(2);
-  }
-
-  &__navigation-list {
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-  }
-
-  &__navigation-item {
-    @include govuk-font($size: 16);
-    @include govuk-responsive-padding(4, "right");
-    list-style: none;
-  }
-
+  // Footer links reuse the GDS link behaviour wholesale — underline thickness
+  // and offset, hover thickening and the yellow focus state — and override only
+  // the colour to the Defra footer grey. The focus state is declared here
+  // rather than left to the global `a:focus` that the DWP frontend plugin
+  // happens to ship, which would disappear with that plugin.
   &__link {
-    color: #3b3b3b;
+    @include govuk-link-common;
 
-    &:active,
-    &:hover,
     &:link,
-    &:visited {
-      color: #3b3b3b;
+    &:visited,
+    &:hover,
+    &:active {
+      color: $internal-defra-footer-link;
+    }
+
+    // Re-assert the GDS focus colour: the colours above are emitted after
+    // govuk-link-common's :focus rule and match it on specificity, so they
+    // would otherwise win while the link is focused.
+    &:focus {
+      color: $govuk-focus-text-colour;
     }
   }
 }

@@ -2,31 +2,45 @@
   internal-defra — footer
   -----------------------------------------------------------------------------
   Defra-branded footer extracted from defra-design/reex-regulator-prototype
-  (HODS footer with the Defra DDaT service line). Self-contained — styles live
-  in app/assets/sass/_internal-defra.scss.
+  (HODS footer with the Defra DDaT service line). Styles live in
+  app/assets/sass/_internal-defra.scss.
+
+  Built from stock GOV.UK Frontend classes wherever they exist —
+  `govuk-width-container`, `govuk-heading-s`, `govuk-body-s`, the spacing
+  overrides and `govuk-footer__inline-list` — so the only Defra-specific style
+  left is the link colour.
+
+  Carries the same information as the v1 GDS footer (get help contact details
+  and the support links), minus the Crown copyright, the Open Government
+  Licence logo and the prototype tools panel.
 #}
 <footer class="hods-footer" role="contentinfo">
-  <div class="hods-footer__inner">
-    <div class="hods-footer__container hods-width-container govuk-width-container">
-      <div class="hods-footer__content">
-        A Department for Environment, Food &amp; Rural Affairs Digital, Data and Technology service
-      </div>
-      <div class="hods-footer__navigation">
-        <ul class="hods-footer__navigation-list">
-          <li class="hods-footer__navigation-item">
-            <a class="hods-footer__link" href="#">Accessibility statement</a>
-          </li>
-          <li class="hods-footer__navigation-item">
-            <a class="hods-footer__link" href="#">Cookies</a>
-          </li>
-          <li class="hods-footer__navigation-item">
-            <a class="hods-footer__link" href="#">Privacy</a>
-          </li>
-          <li class="hods-footer__navigation-item">
-            <a class="hods-footer__link" href="/manage-prototype/clear-data">Clear session data</a>
-          </li>
-        </ul>
-      </div>
+  <div class="govuk-width-container">
+    <div class="govuk-!-margin-bottom-6">
+      <h2 class="govuk-heading-s govuk-!-margin-bottom-2">Get help</h2>
+      <p class="govuk-body-s govuk-!-margin-bottom-1">Email: <a class="hods-footer__link" href="mailto:eprcustomerservice@defra.gov.uk">eprcustomerservice@defra.gov.uk</a></p>
+      <p class="govuk-body-s govuk-!-margin-bottom-1">Telephone: 0300 060 0002</p>
+      <p class="govuk-body-s govuk-!-margin-bottom-0">Monday to Friday, 8am to 6pm</p>
     </div>
+
+    <p class="govuk-body-s govuk-!-margin-bottom-2">
+      A Department for Environment, Food &amp; Rural Affairs Digital, Data and Technology service
+    </p>
+
+    <h2 class="govuk-visually-hidden">Support links</h2>
+    <ul class="govuk-footer__inline-list">
+      <li class="govuk-footer__inline-list-item">
+        <a class="hods-footer__link" href="#">Accessibility statement</a>
+      </li>
+      <li class="govuk-footer__inline-list-item">
+        <a class="hods-footer__link" href="#">Cookies</a>
+      </li>
+      <li class="govuk-footer__inline-list-item">
+        <a class="hods-footer__link" href="#">Privacy</a>
+      </li>
+      <li class="govuk-footer__inline-list-item">
+        <a class="hods-footer__link" href="/manage-prototype/clear-data">Clear session data</a>
+      </li>
+    </ul>
   </div>
 </footer>
