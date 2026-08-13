@@ -2109,14 +2109,15 @@ function registerMainCocRoutes (router) {
   // they exist. Validated here rather than trusted from the query, as the
   // report pages do with their population.
   var REPORT_PROCESSES = [
-    'certificates', 'approved-people', 'registrations', 'packaging-data', 'organisation-details'
+    'certificates', 'approved-people', 'registrations', 'packaging-data'
   ]
 
   router.get('/certificates-of-compliance/main/reporting', function (req, res) {
     res.render(version + '/certificates-of-compliance/main/reporting', {
-      // The certificates half only. The scheme figures and the organisations
-      // behind each one are on the report itself, which this page links to.
+      // The direct producer half only. The compliance schemes are a population
+      // of their own on a separate test, and stay on the report page.
       report: buildReport(req, 'reporting'),
+      activeTab: activeReportTab(req),
       process: REPORT_PROCESSES.indexOf(req.query.process) > -1 ? req.query.process : 'certificates',
       version: version
     })

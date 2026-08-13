@@ -5,7 +5,7 @@
    regulator moves between them without going back to the index, and the index
    stops repeating itself.
    Certificates leads the sub-navigation because it is the only process with a
-   report built. The other four state what they will hold, so the shape of the
+   report built. The other three state what they will hold, so the shape of the
    page is reviewable before any of them exist. #}
 {% extends "layouts/" + version + ".njk" %}
 
@@ -32,7 +32,7 @@
   {# A process at a time, on the sub-navigation the certificates pages already
      use for their populations. Tabs were the other candidate and were left
      alone: a tab set says its panels are parts of one thing, and these are
-     five separate reports on five separate processes. #}
+     four separate reports on four separate processes. #}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
       <nav class="moj-sub-navigation govuk-!-margin-bottom-7" aria-label="Reporting sections">
@@ -50,17 +50,12 @@
           <li class="moj-sub-navigation__item">
             <a class="moj-sub-navigation__link"
               {% if process == 'registrations' %}aria-current="page"{% endif %}
-              href="?process=registrations">Registration submissions</a>
+              href="?process=registrations">Registration</a>
           </li>
           <li class="moj-sub-navigation__item">
             <a class="moj-sub-navigation__link"
               {% if process == 'packaging-data' %}aria-current="page"{% endif %}
-              href="?process=packaging-data">Packaging data submissions</a>
-          </li>
-          <li class="moj-sub-navigation__item">
-            <a class="moj-sub-navigation__link"
-              {% if process == 'organisation-details' %}aria-current="page"{% endif %}
-              href="?process=organisation-details">Organisation details submissions</a>
+              href="?process=packaging-data">Packaging data</a>
           </li>
         </ul>
       </nav>
@@ -70,14 +65,12 @@
   {% if process == 'certificates' %}
 
     {# The period as the certificates report states it, for direct producers.
-       The summary only: the two populations and the organisations behind every
-       figure are on the report itself, linked under it, so this page stays a
-       way in rather than a second copy of a page that already exists. #}
+       Producers only: the compliance schemes are a population of their own on
+       a separate test, and they sit on the report page rather than here. #}
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-full">
         <span class="govuk-caption-l">{{ report.periodLabel }} relevant year</span>
-        <h2 class="govuk-heading-l govuk-!-margin-bottom-3">Direct producers</h2>
-        <p class="govuk-hint govuk-!-margin-bottom-7">[As at line]</p>
+        <h2 class="govuk-heading-l govuk-!-margin-bottom-7">Direct producers</h2>
       </div>
     </div>
 
@@ -90,17 +83,18 @@
     {% set sectionCancellationSegments = report.cancellationSegments %}
     {% include version ~ "/certificates-of-compliance/main/includes/report-sections.njk" %}
 
+    {# The organisations behind each figure, with the spreadsheet over them —
+       the same lists the report itself carries, so a regulator who came here
+       for the numbers can get to the names without a second page. #}
     <div class="govuk-grid-row">
-      <div class="govuk-grid-column-two-thirds">
-        <p class="govuk-body">
-          <a class="govuk-link" href="{{ journeyBase }}/report--sections">[Full report link text]</a>
-        </p>
+      <div class="govuk-grid-column-full">
+        {% include version ~ "/certificates-of-compliance/main/includes/report-tables.njk" %}
       </div>
     </div>
 
   {% else %}
 
-    {# Nothing built for the other four. An empty state that says what the
+    {# Nothing built for the other three. An empty state that says what the
        report will hold beats a blank panel, which reads as a page that failed
        to load. #}
     <div class="govuk-grid-row">
