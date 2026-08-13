@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <!-- Index metadata — read by the /docs listing. Keep these accurate. -->
+  <title>Defra internal branding components</title>
+  <meta name="description" content="Header, footer and typeface switch for internal Defra regulator services — what each one looks like, the Nunjucks that renders it and the SCSS that styles it.">
+  <meta name="artifact-type" content="guide">
+  <meta name="artifact-date" content="2026-08-13">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <!-- The real compiled GOV.UK Frontend + app stylesheet — same as the rest of the docs. -->
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    /* Bare elements fall back to serif without this. */
+    body { font-family: "GDS Transport", arial, sans-serif; }
+
+    /* Wider page so component examples have room to show. */
+    .govuk-width-container { max-width: 1440px; }
+
+    /* Contents nav — sidebar, matching the patterns library. */
+    .contents-nav { margin-bottom: 30px; }
+    .contents-nav__heading {
+      margin: 0 0 5px; padding-top: 12px;
+      border-top: 2px solid #1d70b8;
+      font-size: 1.1875rem; font-weight: 700;
+    }
+    .contents-nav ol { list-style: none; margin: 0; padding: 0; }
+    .contents-nav li { margin: 0; }
+    .contents-nav a {
+      display: block; padding: 8px 10px; font-size: 1rem; line-height: 1.3;
+      text-decoration: none; border-left: 4px solid transparent;
+    }
+    .contents-nav a:hover { background: #f3f2f1; }
+
+    /* Component example frame — bordered preview with a grey caption bar.
+       Same convention as the docs patterns library. */
+    .x-example { border: 1px solid #b1b4b6; margin: 15px 0 0; }
+    .x-example__bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      background: #f3f2f1; border-bottom: 1px solid #b1b4b6; padding: 12px 15px; font-size: 1rem;
+    }
+    .x-example__bar .x-example__label { font-weight: 700; }
+    .x-example__frame { width: 100%; border: 0; display: block; background: #ffffff; }
+
+    /* Code block with a language label bar, sitting directly under an example. */
+    .x-code { margin: 0 0 30px; border: 1px solid #b1b4b6; border-top: 0; }
+    .x-code__bar {
+      background: #f3f2f1; border-bottom: 1px solid #b1b4b6;
+      padding: 10px 15px; font-size: 0.875rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .03em; color: #505a5f;
+    }
+    .x-code pre { margin: 0; border-radius: 0; }
+    /* A code block that stands on its own, not attached to an example above it. */
+    .x-code--standalone { border-top: 1px solid #b1b4b6; margin-top: 15px; }
+
+    pre { background: #0b0c0c; color: #f3f2f1; padding: 16px 18px; overflow: auto; font-size: 14px; line-height: 1.5; }
+    pre code { background: none; color: inherit; padding: 0; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+
+    /* Collapsed full-source blocks. */
+    details.x-source { margin: 0 0 30px; }
+    /* Font size only — govuk-details sets the left padding that makes room for
+       the disclosure arrow, and a padding shorthand here would wipe it. */
+    details.x-source > summary { font-size: 1rem; }
+    details.x-source .x-code { margin: 0; border-top: 1px solid #b1b4b6; }
+
+    /* Key statement — bold block, no callout box. */
+    .value-prop {
+      font-size: 1.1875rem; font-weight: 700; line-height: 1.4;
+      border-left: 5px solid #00703c; padding: 4px 0 4px 18px; margin: 20px 0 25px;
+    }
+
+    .govuk-table td code, .govuk-table th code { font-size: 0.9375rem; word-break: break-word; }
+
+    @media print {
+      .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer, .contents-nav { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <header class="govuk-header" data-module="govuk-header">
+    <div class="govuk-header__container govuk-width-container">
+      <div class="govuk-header__logo">
+        <a href="/" class="govuk-header__link govuk-header__link--homepage">
+          <svg focusable="false" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 60" height="30" width="148" fill="currentcolor" class="govuk-header__logotype" aria-label="GOV.UK"><title>GOV.UK</title>
+            <g>
+              <circle cx="20" cy="17.6" r="3.7"/>
+              <circle cx="10.2" cy="23.5" r="3.7"/>
+              <circle cx="3.7" cy="33.2" r="3.7"/>
+              <circle cx="31.7" cy="30.6" r="3.7"/>
+              <circle cx="43.3" cy="17.6" r="3.7"/>
+              <circle cx="53.2" cy="23.5" r="3.7"/>
+              <circle cx="59.7" cy="33.2" r="3.7"/>
+              <circle cx="31.7" cy="30.6" r="3.7"/>
+              <path d="M33.1,9.8c.2-.1.3-.3.5-.5l4.6,2.4v-6.8l-4.6,1.5c-.1-.2-.3-.3-.5-.5l1.9-5.9h-6.7l1.9,5.9c-.2.1-.3.3-.5.5l-4.6-1.5v6.8l4.6-2.4c.1.2.3.3.5.5l-2.6,8c-.9,2.8,1.2,5.7,4.1,5.7h0c3,0,5.1-2.9,4.1-5.7l-2.6-8ZM37,37.9s-3.4,3.8-4.1,6.1c2.2,0,4.2-.5,6.4-2.8l-.7,8.5c-2-2.8-4.4-4.1-5.7-3.8.1,3.1.5,6.7,5.8,7.2,3.7.3,6.7-1.5,7-3.8.4-2.6-2-4.3-3.7-1.6-1.4-4.5,2.4-6.1,4.9-3.2-1.9-4.5-1.8-7.7,2.4-10.9,3,4,2.6,7.3-1.2,11.1,2.4-1.3,6.2,0,4,4.6-1.2-2.8-3.7-2.2-4.2.2-.3,1.7.7,3.7,3,4.2,1.9.3,4.7-.9,7-5.9-1.3,0-2.4.7-3.9,1.7l2.4-8c.6,2.3,1.4,3.7,2.2,4.5.6-1.6.5-2.8,0-5.3l5,1.8c-2.6,3.6-5.2,8.7-7.3,17.5-7.4-1.1-15.7-1.7-24.5-1.7h0c-8.8,0-17.1.6-24.5,1.7-2.1-8.9-4.7-13.9-7.3-17.5l5-1.8c-.5,2.5-.6,3.7,0,5.3.8-.8,1.6-2.3,2.2-4.5l2.4,8c-1.5-1-2.6-1.7-3.9-1.7,2.3,5,5.2,6.2,7,5.9,2.3-.4,3.3-2.4,3-4.2-.5-2.4-3-3.1-4.2-.2-2.2-4.6,1.6-6,4-4.6-3.7-3.7-4.2-7.1-1.2-11.1,4.2,3.2,4.3,6.4,2.4,10.9,2.5-2.8,6.3-1.3,4.9,3.2-1.8-2.7-4.1-1-3.7,1.6.3,2.3,3.3,4.1,7,3.8,5.4-.5,5.7-4.2,5.8-7.2-1.3-.2-3.7,1-5.7,3.8l-.7-8.5c2.2,2.3,4.2,2.7,6.4,2.8-.7-2.3-4.1-6.1-4.1-6.1h10.6,0Z"/>
+            </g>
+            <path d="M88.6,33.2c0,1.8.2,3.4.6,5s1.2,3,2,4.4c1,1.2,2,2.2,3.4,3s3,1.2,5,1.2,3.4-.2,4.6-.8,2.2-1.4,3-2.2,1.2-1.8,1.6-3c.2-1,.4-2,.4-3v-.4h-10.6v-6.4h18.8v23h-7.4v-5c-.6.8-1.2,1.6-2,2.2-.8.6-1.6,1.2-2.6,1.8-1,.4-2,.8-3.2,1.2s-2.4.4-3.6.4c-3,0-5.8-.6-8-1.6-2.4-1.2-4.4-2.6-6-4.6s-2.8-4.2-3.6-6.8c-.6-2.8-1-5.6-1-8.6s.4-5.8,1.4-8.4,2.2-4.8,4-6.8,3.8-3.4,6.2-4.6c2.4-1.2,5.2-1.6,8.2-1.6s3.8.2,5.6.6c1.8.4,3.4,1.2,4.8,2s2.8,1.8,3.8,3c1.2,1.2,2,2.6,2.8,4l-7.4,4.2c-.4-.8-1-1.8-1.6-2.4-.6-.8-1.2-1.4-2-2s-1.6-1-2.6-1.4-2.2-.4-3.4-.4c-2,0-3.6.4-5,1.2-1.4.8-2.6,1.8-3.4,3-1,1.2-1.6,2.8-2,4.4-.6,1.6-.8,3.8-.8,5.4ZM161.4,24.6c-.8-2.6-2.2-4.8-4-6.8s-3.8-3.4-6.2-4.6c-2.4-1.2-5.2-1.6-8.4-1.6s-5.8.6-8.4,1.6c-2.2,1.2-4.4,2.8-6,4.6-1.8,2-3,4.2-4,6.8-.8,2.6-1.4,5.4-1.4,8.4s.4,5.8,1.4,8.4c.8,2.6,2.2,4.8,4,6.8s3.8,3.4,6.2,4.6c2.4,1.2,5.2,1.6,8.4,1.6s5.8-.6,8.4-1.6c2.4-1.2,4.6-2.6,6.2-4.6,1.8-2,3-4.2,4-6.8.8-2.6,1.4-5.4,1.4-8.4-.2-3-.6-5.8-1.6-8.4h0ZM154,33.2c0,2-.2,3.8-.8,5.4-.4,1.6-1.2,3.2-2.2,4.4s-2.2,2.2-3.4,2.8c-1.4.6-3,1-4.8,1s-3.4-.4-4.8-1-2.6-1.6-3.4-2.8c-1-1.2-1.6-2.6-2.2-4.4-.4-1.6-.8-3.4-.8-5.4v-.2c0-2,.2-3.8.8-5.4.4-1.6,1.2-3.2,2.2-4.4,1-1.2,2.2-2.2,3.4-2.8,1.4-.6,3-1,4.8-1s3.4.4,4.8,1,2.6,1.6,3.4,2.8c1,1.2,1.6,2.6,2.2,4.4.4,1.6.8,3.4.8,5.4v.2ZM177.8,54l-11.8-42h9.4l8,31.4h.2l8-31.4h9.4l-11.8,42h-11.4,0ZM235.4,46.7c1.2,0,2.4-.2,3.4-.6,1-.4,2-.8,2.8-1.6s1.4-1.6,1.8-2.8c.4-1.2.6-2.4.6-4V11.8h8.2v27.2c0,2.4-.4,4.4-1.2,6.2s-2,3.4-3.6,4.8c-1.4,1.4-3.2,2.4-5.4,3-2,.8-4.4,1-6.8,1s-4.8-.4-6.8-1c-2-.8-3.8-1.8-5.4-3-1.6-1.4-2.6-3-3.6-4.8-.8-1.8-1.2-4-1.2-6.2V11.7h8.4v26c0,1.6.2,2.8.6,4,.4,1.2,1,2,1.8,2.8s1.6,1.2,2.8,1.6c1.2.4,2.2.6,3.6.6h0ZM261.4,11.9h8.4v18.2l14.8-18.2h10.4l-14.4,16.8,15.4,25.2h-9.8l-11-18.8-5.4,6v12.8h-8.4V11.9h0ZM206.2,44.2c-3,0-5.4,2.4-5.4,5.4s2.4,5.4,5.4,5.4,5.4-2.4,5.4-5.4-2.4-5.4-5.4-5.4Z"/>
+          </svg>
+        </a>
+      </div>
+      <div class="govuk-header__content">
+        <a href="/docs" class="govuk-header__link govuk-header__service-name">
+          pEPR: Regulator capability
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Documentation
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/docs?topic=shared" class="govuk-back-link">Shared documentation</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="contents-nav" aria-label="Contents">
+            <p class="contents-nav__heading">Contents</p>
+            <ol class="govuk-list">
+              <li><a class="govuk-link" href="#components">Components</a></li>
+              <li><a class="govuk-link" href="#header">Header</a></li>
+              <li><a class="govuk-link" href="#footer">Footer</a></li>
+              <li><a class="govuk-link" href="#typeface">Typeface</a></li>
+              <li><a class="govuk-link" href="#applying">Applying the brand</a></li>
+              <li><a class="govuk-link" href="#files">Files to port</a></li>
+              <li><a class="govuk-link" href="#notes">Implementation notes</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+
+          <h1 class="govuk-heading-xl">Defra internal branding components</h1>
+
+          <p class="govuk-body-l">Three components put Defra chrome on an internal regulator service in place of GOV.UK chrome: a header, a footer, and a typeface switch that changes every GOV.UK, MoJ and DWP component at once.</p>
+
+          <p class="govuk-body">They were extracted from the Home Office Design System header and footer and the Defra theme layered over them in <a class="govuk-link" href="https://github.com/defra-design/reex-regulator-prototype">defra-design/reex-regulator-prototype</a>, then re-authored here as Nunjucks macros and a single SCSS partial with no <code>home-office-kit</code> dependency. The only runtime dependency is GOV.UK Frontend v5.13.0.</p>
+
+          <p class="govuk-body">Live on <a class="govuk-link" href="/v3/branding/regulator-index-defra">the Defra regulator index</a>. The examples below render the real components from source, so they cannot fall out of step with the code.</p>
+
+          <h2 class="govuk-heading-l" id="components">Components</h2>
+
+          <table class="govuk-table">
+            <caption class="govuk-table__caption govuk-visually-hidden">The three components, their Nunjucks source and their styles</caption>
+            <thead class="govuk-table__head">
+              <tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Component</th>
+                <th scope="col" class="govuk-table__header">Nunjucks</th>
+                <th scope="col" class="govuk-table__header">Styles</th>
+              </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><a class="govuk-link" href="#header">Header</a></td>
+                <td class="govuk-table__cell"><code>app/views/macros/internal-defra/header/</code></td>
+                <td class="govuk-table__cell"><code>.hods-header</code></td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><a class="govuk-link" href="#footer">Footer</a></td>
+                <td class="govuk-table__cell"><code>app/views/macros/internal-defra/footer/</code></td>
+                <td class="govuk-table__cell"><code>.hods-footer</code></td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><a class="govuk-link" href="#typeface">Typeface</a></td>
+                <td class="govuk-table__cell"><code>app/assets/sass/settings.scss</code></td>
+                <td class="govuk-table__cell"><code>.app-brand-defra</code></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="govuk-body">All three sets of styles live in one partial, <code>app/assets/sass/_internal-defra.scss</code>, imported from <code>application.scss</code>. It uses the GOV.UK Frontend Sass helpers throughout — <code>govuk-colour()</code>, <code>govuk-spacing()</code>, <code>govuk-font()</code>, <code>govuk-link-common</code>, <code>govuk-focused-text</code> — so govuk-frontend must be available to the compiler. These three variables sit at the top of the partial and are used by the sections quoted below:</p>
+
+          <div class="x-code x-code--standalone">
+            <div class="x-code__bar">SCSS — <code>_internal-defra.scss</code>, variables</div>
+            <pre><code>$internal-defra-brand: #00a33b;
+$internal-defra-footer-link: #3b3b3b;
+
+// The crest, by explicit path rather than `govuk-image-url()`. MoJ Frontend
+// re-forwards govuk-frontend with `$govuk-images-path: $moj-images-path`, so by
+// the time this file compiles the helper resolves to /assets/images/, which the
+// Prototype Kit does not serve (404). This is the URL the kit actually serves.
+$internal-defra-crest: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-crest.svg";</code></pre>
+          </div>
+
+          <!-- ============================================================ -->
+          <h2 class="govuk-heading-l" id="header">Header</h2>
+
+          <p class="govuk-body">A Defra text lock-up with the GOV.UK crest and a green keyline, standing in for the GOV.UK logo; the signed-in user and their organisation on the right; and the GOV.UK service navigation component below, with the grey band stripped so it sits inside the header's green keyline.</p>
+
+          <div class="x-example">
+            <div class="x-example__bar">
+              <span class="x-example__label">Header</span>
+              <a class="govuk-link" href="/v3/branding/examples/header" target="_blank" rel="noopener">Open in new tab</a>
+            </div>
+            <iframe class="x-example__frame" src="/v3/branding/examples/header" title="Defra header component example" height="170" loading="lazy"></iframe>
+          </div>
+          <div class="x-code">
+            <div class="x-code__bar">Nunjucks</div>
+            <pre><code>{% from "macros/internal-defra/header/macro.njk" import defraHeader %}
+
+{{ defraHeader({
+  organisationName: "Department for Environment,&lt;br&gt;Food &amp;amp; Rural Affairs",
+  homepageUrl: "/",
+  serviceName: "pEPR: Regulators' Service",
+  user: {
+    name: "Syed Raza",
+    organisation: "Environment Agency"
+  },
+  navigation: [
+    { href: "#", text: "Manage account" },
+    { href: "#", text: "Sign out" }
+  ]
+}) }}</code></pre>
+          </div>
+
+          <h3 class="govuk-heading-m">Options</h3>
+          <table class="govuk-table">
+            <caption class="govuk-table__caption govuk-visually-hidden">defraHeader parameters</caption>
+            <thead class="govuk-table__head">
+              <tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Name</th>
+                <th scope="col" class="govuk-table__header">Type</th>
+                <th scope="col" class="govuk-table__header">Description</th>
+              </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><code>organisationName</code></td>
+                <td class="govuk-table__cell">string</td>
+                <td class="govuk-table__cell">Lock-up text. Rendered with <code>safe</code>, so <code>&lt;br&gt;</code> controls the wrap. Defaults to the Defra lock-up.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><code>homepageUrl</code></td>
+                <td class="govuk-table__cell">string</td>
+                <td class="govuk-table__cell">Where the lock-up links to. Defaults to <code>/</code>.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><code>serviceName</code></td>
+                <td class="govuk-table__cell">string</td>
+                <td class="govuk-table__cell">Service name in the navigation bar.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><code>serviceUrl</code></td>
+                <td class="govuk-table__cell">string</td>
+                <td class="govuk-table__cell">Where the service name links to. Omit and it renders as plain text — which is what the live page does.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><code>user</code></td>
+                <td class="govuk-table__cell">object</td>
+                <td class="govuk-table__cell"><code>{ name, organisation }</code>, shown top right. Omit to hide the account menu; either key can stand alone.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><code>navigation</code></td>
+                <td class="govuk-table__cell">array</td>
+                <td class="govuk-table__cell"><code>[{ href, text }]</code>, passed straight to <code>govukServiceNavigation</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <details class="govuk-details x-source">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Full template — <code>header/template.njk</code></span></summary>
+            <div class="x-code">
+              <div class="x-code__bar">Nunjucks</div>
+              <pre><code>{#
+  internal-defra — header
+
+  params:
+    organisationName  {string}  logo lock-up text; use &lt;br&gt; to control wrapping
+    homepageUrl       {string}  where the lock-up links to (default "/")
+    serviceName       {string}  service name in the navigation bar
+    serviceUrl        {string}  where the service name links to
+    user              {object}  { name, organisation } shown top right; omit to
+                                hide the account menu
+    navigation        {array}   [{ href, text }] service navigation links
+
+  Styles: app/assets/sass/_internal-defra.scss
+#}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+&lt;header class="hods-header" role="banner"&gt;
+  &lt;div class="hods-header__container govuk-width-container"&gt;
+    &lt;div class="hods-header__main"&gt;
+      &lt;div class="hods-header__logo"&gt;
+        &lt;a class="app-organisation-logo" href="{{ params.homepageUrl | default('/') }}"&gt;
+          {{ params.organisationName | default("Department for Environment,&lt;br&gt;Food &amp;amp; Rural Affairs") | safe }}
+        &lt;/a&gt;
+      &lt;/div&gt;
+      {% if params.user %}
+        &lt;div class="hods-header__account-menu"&gt;
+          &lt;ul&gt;
+            {% if params.user.name %}
+              &lt;li&gt;&lt;span class="govuk-visually-hidden"&gt;Signed in as &lt;/span&gt;{{ params.user.name }}&lt;/li&gt;
+            {% endif %}
+            {% if params.user.organisation %}
+              &lt;li&gt;&lt;span class="govuk-visually-hidden"&gt;Organisation: &lt;/span&gt;{{ params.user.organisation }}&lt;/li&gt;
+            {% endif %}
+          &lt;/ul&gt;
+        &lt;/div&gt;
+      {% endif %}
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  {{ govukServiceNavigation({
+    serviceName: params.serviceName,
+    serviceUrl: params.serviceUrl,
+    navigationId: "service-navigation",
+    navigation: params.navigation
+  }) }}
+&lt;/header&gt;</code></pre>
+            </div>
+          </details>
+
+          <details class="govuk-details x-source">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Styles — <code>_internal-defra.scss</code>, header section</span></summary>
+            <div class="x-code">
+              <div class="x-code__bar">SCSS</div>
+              <pre><code>// -----------------------------------------------------------------------------
+// Header
+// -----------------------------------------------------------------------------
+.hods-header {
+  background-color: govuk-colour("white");
+  border-bottom: 8px solid $internal-defra-brand;
+
+  // Header links — including the service navigation — use the GOV.UK link
+  // colour with no underline by default, taking the GDS thick underline on
+  // hover. Colours and hover/focus behaviour only — the Defra typography is
+  // left untouched (no govuk-link-common, which would set the GDS font).
+  a,
+  .govuk-service-navigation__link {
+    color: $govuk-link-colour;
+    text-decoration: none;
+    @include govuk-link-hover-decoration;
+
+    &amp;:link,
+    &amp;:visited {
+      color: $govuk-link-colour;
+    }
+
+    &amp;:hover {
+      text-decoration-line: underline;
+    }
+
+    &amp;:focus {
+      @include govuk-focused-text;
+    }
+  }
+
+  // Defra organisation lock-up — text with a govuk crest and a green keyline,
+  // standing in for the GOV.UK logo. It links to the homepage but is not styled
+  // as a link: black text, underline on hover only (from the rule above), and
+  // the standard GDS focus state.
+  .app-organisation-logo {
+    position: relative;
+    display: block;
+    @include govuk-font($size: 19, $line-height: 1);
+    padding-left: govuk-spacing(8);
+    border-left: 2px solid $internal-defra-brand;
+    text-decoration: none;
+
+    &amp;:link,
+    &amp;:visited,
+    &amp;:hover,
+    &amp;:active {
+      @include govuk-text-colour;
+    }
+
+    &amp;:focus {
+      color: $govuk-focus-text-colour;
+    }
+
+    // The crest, drawn the way govuk-frontend draws this same asset in its
+    // footer: a background image by default, swapped for a `currentcolor` mask
+    // where masks are supported so it follows the text colour — otherwise it is
+    // painted black on black in dark forced-colours mode and disappears.
+    // See govuk-frontend/dist/govuk/components/footer/_index.scss:100-122
+    &amp;::before {
+      content: "";
+      position: absolute;
+      top: 1px;
+      left: 4px;
+      width: 36px;
+      height: 34px;
+      background: url($internal-defra-crest) no-repeat 50% 0 / auto 34px;
+
+      @supports ((-webkit-mask-position: initial) or (mask-position: initial)) {
+        background: currentcolor;
+        -webkit-mask: url($internal-defra-crest) no-repeat 50% 0 / auto 34px;
+        mask: url($internal-defra-crest) no-repeat 50% 0 / auto 34px;
+
+        // currentcolor is not computed correctly in forced-colours mode, so
+        // pin it to the system link colour as govuk-frontend does.
+        @media screen and (forced-colors: active) {
+          background: linktext;
+        }
+      }
+    }
+  }
+
+  &amp;__main {
+    @include govuk-responsive-padding(4, "top");
+    display: flex;
+    // Below ~390px the lock-up and the account menu cannot share a row without
+    // pushing the page into horizontal scroll (WCAG 1.4.10 Reflow). Let the
+    // account menu drop onto its own row instead; `margin-left: auto` keeps it
+    // right-aligned either way.
+    flex-wrap: wrap;
+    align-items: center;
+    width: 100%;
+    gap: govuk-spacing(4);
+
+    // Make the header row a query container so the account menu reacts to the
+    // space it actually has, not to the device screen size.
+    container-type: inline-size;
+    container-name: defra-header;
+  }
+
+  &amp;__logo {
+    flex-shrink: 0;
+  }
+
+  &amp;__account-menu {
+    @include govuk-font($size: 19);
+    margin-left: auto;
+
+    // Default: name and agency sit inline with a pipe between them.
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    li {
+      // Vertical rule separating each item from the previous one. Drawn as a
+      // border rather than a `content: "|"` pseudo-element, which screen
+      // readers announce as a stray character.
+      &amp; + li {
+        margin-left: govuk-spacing(3);
+        padding-left: govuk-spacing(3);
+        border-left: 1px solid govuk-colour("mid-grey");
+      }
+    }
+  }
+
+  // Once the name and agency run out of room beside the logo, stack the agency
+  // under the name (right-aligned) and drop the pipe — both driven by the
+  // header's own width via a container query.
+  @container defra-header (max-width: 620px) {
+    .hods-header__account-menu ul {
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .hods-header__account-menu li + li {
+      margin-left: 0;
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+}
+
+// Service navigation — strip the GDS grey band so it sits cleanly under the
+// Defra header keyline.
+.hods-header .govuk-service-navigation {
+  background: none;
+  border: 0;
+}</code></pre>
+            </div>
+          </details>
+
+          <p class="govuk-body">The macro file itself is a one-liner in both components — the params object is passed to the template by scope:</p>
+          <div class="x-code x-code--standalone">
+            <div class="x-code__bar">Nunjucks — <code>header/macro.njk</code></div>
+            <pre><code>{% macro defraHeader(params) %}{% include "macros/internal-defra/header/template.njk" %}{% endmacro %}</code></pre>
+          </div>
+
+          <!-- ============================================================ -->
+          <h2 class="govuk-heading-l" id="footer">Footer</h2>
+
+          <p class="govuk-body">Carries the same information as the GOV.UK footer it replaces, minus the Crown copyright and the Open Government Licence logo: a Get help block, the departmental service line, support links, and the licence wording as the GOV.UK footer states it.</p>
+
+          <div class="x-example">
+            <div class="x-example__bar">
+              <span class="x-example__label">Footer</span>
+              <a class="govuk-link" href="/v3/branding/examples/footer" target="_blank" rel="noopener">Open in new tab</a>
+            </div>
+            <iframe class="x-example__frame" src="/v3/branding/examples/footer" title="Defra footer component example" height="280" loading="lazy"></iframe>
+          </div>
+          <div class="x-code">
+            <div class="x-code__bar">Nunjucks</div>
+            <pre><code>{% from "macros/internal-defra/footer/macro.njk" import defraFooter %}
+
+{{ defraFooter({
+  getHelp: {
+    email: "eprcustomerservice@defra.gov.uk",
+    telephone: "0300 060 0002",
+    hours: "Monday to Friday, 8am to 6pm"
+  },
+  meta: "A Department for Environment, Food &amp; Rural Affairs Digital, Data and Technology service",
+  links: [
+    { href: "#", text: "Accessibility statement" },
+    { href: "#", text: "Cookies" },
+    { href: "#", text: "Privacy" }
+  ]
+}) }}</code></pre>
+          </div>
+
+          <h3 class="govuk-heading-m">Options</h3>
+          <table class="govuk-table">
+            <caption class="govuk-table__caption govuk-visually-hidden">defraFooter parameters</caption>
+            <thead class="govuk-table__head">
+              <tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Name</th>
+                <th scope="col" class="govuk-table__header">Type</th>
+                <th scope="col" class="govuk-table__header">Description</th>
+              </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><code>getHelp</code></td>
+                <td class="govuk-table__cell">object</td>
+                <td class="govuk-table__cell"><code>{ email, telephone, hours }</code>. Omit to hide the block; each key renders only if present.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><code>meta</code></td>
+                <td class="govuk-table__cell">string</td>
+                <td class="govuk-table__cell">The departmental service line.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><code>links</code></td>
+                <td class="govuk-table__cell">array</td>
+                <td class="govuk-table__cell"><code>[{ href, text }]</code> support links, rendered as an inline list.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><code>licence</code></td>
+                <td class="govuk-table__cell">boolean</td>
+                <td class="govuk-table__cell">Set <code>false</code> to drop the Open Government Licence line. Defaults to shown.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <details class="govuk-details x-source">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Full template — <code>footer/template.njk</code></span></summary>
+            <div class="x-code">
+              <div class="x-code__bar">Nunjucks</div>
+              <pre><code>{#
+  internal-defra — footer
+
+  Carries the same information as the v1 GDS footer, minus the Crown copyright,
+  the Open Government Licence logo and the prototype tools panel.
+
+  params:
+    getHelp   {object}  { email, telephone, hours }; omit to hide the block
+    meta      {string}  the departmental service line
+    links     {array}   [{ href, text }] support links
+    licence   {bool}    show the Open Government Licence line (default true)
+
+  Styles: app/assets/sass/_internal-defra.scss
+#}
+&lt;footer class="hods-footer" role="contentinfo"&gt;
+  &lt;div class="govuk-width-container"&gt;
+    {% if params.getHelp %}
+      &lt;div class="govuk-!-margin-bottom-6"&gt;
+        &lt;h2 class="govuk-heading-s govuk-!-margin-bottom-2"&gt;Get help&lt;/h2&gt;
+        {% if params.getHelp.email %}
+          &lt;p class="govuk-body-s govuk-!-margin-bottom-1"&gt;Email: &lt;a class="hods-footer__link" href="mailto:{{ params.getHelp.email }}"&gt;{{ params.getHelp.email }}&lt;/a&gt;&lt;/p&gt;
+        {% endif %}
+        {% if params.getHelp.telephone %}
+          &lt;p class="govuk-body-s govuk-!-margin-bottom-1"&gt;Telephone: {{ params.getHelp.telephone }}&lt;/p&gt;
+        {% endif %}
+        {% if params.getHelp.hours %}
+          &lt;p class="govuk-body-s govuk-!-margin-bottom-0"&gt;{{ params.getHelp.hours }}&lt;/p&gt;
+        {% endif %}
+      &lt;/div&gt;
+    {% endif %}
+
+    {% if params.meta %}
+      &lt;p class="govuk-body-s govuk-!-margin-bottom-2"&gt;{{ params.meta }}&lt;/p&gt;
+    {% endif %}
+
+    {% if params.links.length %}
+      &lt;h2 class="govuk-visually-hidden"&gt;Support links&lt;/h2&gt;
+      &lt;ul class="govuk-footer__inline-list"&gt;
+        {% for link in params.links %}
+          &lt;li class="govuk-footer__inline-list-item"&gt;
+            &lt;a class="hods-footer__link" href="{{ link.href }}"&gt;{{ link.text }}&lt;/a&gt;
+          &lt;/li&gt;
+        {% endfor %}
+      &lt;/ul&gt;
+    {% endif %}
+
+    {% if params.licence !== false %}
+      {# Licence wording as the GDS footer states it, without the OGL logo. #}
+      &lt;p class="govuk-body-s govuk-!-margin-bottom-0"&gt;
+        All content is available under the
+        &lt;a class="hods-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license"&gt;Open Government Licence v3.0&lt;/a&gt;, except where otherwise stated
+      &lt;/p&gt;
+    {% endif %}
+  &lt;/div&gt;
+&lt;/footer&gt;</code></pre>
+            </div>
+          </details>
+
+          <details class="govuk-details x-source">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Styles — <code>_internal-defra.scss</code>, footer section</span></summary>
+            <div class="x-code">
+              <div class="x-code__bar">SCSS</div>
+              <pre><code>// -----------------------------------------------------------------------------
+// Footer
+// -----------------------------------------------------------------------------
+// Sticky footer — on pages using the Defra footer, keep it at the bottom of the
+// viewport when the content is too short to fill the screen, rather than
+// floating up under the content.
+//
+// Done with `position: sticky` rather than a flex body on purpose: making the
+// body a flex container suppresses the cross-axis stretch on
+// `.govuk-width-container` (a flex item with auto side margins opts out of
+// stretching), which collapses the page content to its intrinsic width and
+// knocks it out of line with the header and footer.
+//
+// Scoped with :has() so the standard GDS-branded pages are untouched.
+body:has(&gt; .hods-footer) {
+  min-height: 100vh;
+
+  &gt; .hods-footer {
+    position: sticky;
+    top: 100vh;
+  }
+}
+
+.hods-footer {
+  @include govuk-font($size: 16);
+  @include govuk-responsive-padding(6, "top");
+  @include govuk-responsive-padding(6, "bottom");
+  border-top: 1px solid govuk-colour("mid-grey");
+  background-color: govuk-colour("white");
+
+  // Footer links reuse the GDS link behaviour wholesale — underline thickness
+  // and offset, hover thickening and the yellow focus state — and override only
+  // the colour to the Defra footer grey. The focus state is declared here
+  // rather than left to the global `a:focus` that the DWP frontend plugin
+  // happens to ship, which would disappear with that plugin.
+  &amp;__link {
+    @include govuk-link-common;
+
+    &amp;:link,
+    &amp;:visited,
+    &amp;:hover,
+    &amp;:active {
+      color: $internal-defra-footer-link;
+    }
+
+    // Re-assert the GDS focus colour: the colours above are emitted after
+    // govuk-link-common's :focus rule and match it on specificity, so they
+    // would otherwise win while the link is focused.
+    &amp;:focus {
+      color: $govuk-focus-text-colour;
+    }
+  }
+}</code></pre>
+            </div>
+          </details>
+
+          <!-- ============================================================ -->
+          <h2 class="govuk-heading-l" id="typeface">Typeface</h2>
+
+          <p class="govuk-body">Defra uses Arial where GOV.UK uses GDS Transport. The same markup renders in both below — the only difference is one class on the container.</p>
+
+          <div class="x-example">
+            <div class="x-example__bar">
+              <span class="x-example__label">The same components, default and inside <code>.app-brand-defra</code></span>
+              <a class="govuk-link" href="/v3/branding/examples/typeface" target="_blank" rel="noopener">Open in new tab</a>
+            </div>
+            <iframe class="x-example__frame" src="/v3/branding/examples/typeface" title="Typeface switch component example" height="440" loading="lazy"></iframe>
+          </div>
+
+          <p class="value-prop">govuk-frontend never sets <code>font-family</code> on <code>body</code> — it sets it per component, about 70 selectors deep. A scoping class on an ancestor therefore cannot change the typeface by inheritance. Routing the Sass token through a CSS custom property turns those 70 declarations into one runtime switch.</p>
+
+          <p class="govuk-body">Two files do the work. <code>settings.scss</code> is imported <strong>before</strong> govuk-frontend and the other plugins, so it configures how they compile:</p>
+
+          <div class="x-code x-code--standalone">
+            <div class="x-code__bar">SCSS — <code>app/assets/sass/settings.scss</code></div>
+            <pre><code>// =============================================================================
+// Sass settings
+// -----------------------------------------------------------------------------
+// The Prototype Kit imports this file BEFORE govuk-frontend and the other
+// plugins, so anything set here configures them.
+// See node_modules/govuk-prototype-kit/lib/assets/sass/prototype.scss
+// =============================================================================
+
+// Route every component's typeface through a custom property.
+//
+// govuk-frontend never sets `font-family` on `body` — it sets it per component,
+// through `govuk-typography-common`. That means a scoping class on an ancestor
+// cannot change the font by inheritance: ~70 component selectors match directly
+// and inheritance loses to all of them. Making the Sass value a custom property
+// turns those declarations into one runtime switch, so any scope can adopt a
+// different typeface by setting one variable — no `!important`, no `*` selector.
+//
+// The fallback is the GDS default, so nothing changes until a scope opts in.
+$govuk-font-family: var(--app-font-family, "GDS Transport", arial, sans-serif);
+$govuk-font-family-print: var(--app-font-family-print, sans-serif);
+
+// MoJ Frontend re-forwards govuk-frontend with `$govuk-font-family:
+// $moj-font-family` (moj/vendor/govuk-frontend/_index.scss:19), which resets the
+// value above for everything compiled after the plugins — including this
+// project's own stylesheets. Set the MoJ variable to the same token so the
+// override survives.
+$moj-font-family: var(--app-font-family, "GDS Transport", arial, sans-serif);
+
+// Must be set by hand. govuk-frontend infers this by looking for the string
+// "GDS Transport" inside $govuk-font-family, and `index()` cannot see inside a
+// `var()`. Without this line the @font-face blocks are dropped and every
+// GDS-branded page silently loses GDS Transport.
+// See govuk-frontend/dist/govuk/settings/_typography-font.scss:34
+$govuk-include-default-font-face: true;</code></pre>
+          </div>
+
+          <p class="govuk-body">Then any scope opts in by setting the property. Put <code>app-brand-defra</code> on <code>&lt;body&gt;</code> to switch a whole page, or on any ancestor to switch part of one:</p>
+
+          <div class="x-code x-code--standalone">
+            <div class="x-code__bar">SCSS — <code>_internal-defra.scss</code>, typeface section</div>
+            <pre><code>// -----------------------------------------------------------------------------
+// Typeface — Arial instead of GDS Transport.
+//
+// Setting the token is enough: every govuk-frontend, MoJ and DWP component asks
+// for its font through `$govuk-font-family`, which app/assets/sass/settings.scss
+// points at this custom property. Anything that deliberately sets its own font
+// — the monospace code blocks, the email-client preview — keeps it.
+//
+// Put `app-brand-defra` on &lt;body&gt; (or any ancestor) to switch a page, a folder
+// or a whole version. Nothing else is needed.
+// -----------------------------------------------------------------------------
+.app-brand-defra {
+  --app-font-family: arial, sans-serif;
+  --app-font-family-print: arial, sans-serif;
+
+  // govuk-frontend styles components, never `body`, so unclassed containers
+  // would otherwise fall back to the browser default.
+  font-family: var(--app-font-family);
+}</code></pre>
+          </div>
+
+          <p class="govuk-body">No <code>!important</code>, no <code>*</code> selector, and anything that deliberately sets its own font — monospace code blocks, the email-client preview — keeps it. The fallback in the <code>var()</code> is the GDS default, so nothing changes until a scope opts in.</p>
+
+          <!-- ============================================================ -->
+          <h2 class="govuk-heading-l" id="applying">Applying the brand</h2>
+
+          <p class="govuk-body">In the prototype, branding is applied by URL prefix rather than page by page, so no page carries branding code of its own. <code>app/lib/branding.js</code> holds the map; longest prefix wins, so a subtree can opt back out with <code>null</code>:</p>
+
+          <div class="x-code x-code--standalone">
+            <div class="x-code__bar">JavaScript — <code>app/lib/branding.js</code></div>
+            <pre><code>const BRANDS = {
+  'internal-defra': { bodyClasses: 'app-brand-defra' }
+}
+
+const BRANDED_PATHS = [
+  ['/v3/branding/regulator-index-defra', 'internal-defra'],
+  ['/v3/caseworking/compliance-checking', 'internal-defra']
+]</code></pre>
+          </div>
+
+          <p class="govuk-body">An Express middleware resolves the prefix and exposes <code>brand</code> and <code>brandClasses</code> to every template. The layout then branches on <code>brand</code>, and the body class carries the typeface token:</p>
+
+          <div class="x-code x-code--standalone">
+            <div class="x-code__bar">Nunjucks — <code>layouts/main.njk</code> and <code>layouts/v3.njk</code></div>
+            <pre><code>{% block header %}
+  {% if brand == "internal-defra" %}
+    {{ defraHeader({ ... }) }}
+  {% else %}
+    {{ govukHeader({ ... }) }}
+  {% endif %}
+{% endblock %}
+
+{# The typeface token, carried to the whole document. #}
+{% set bodyClasses = (version ~ " " ~ brandClasses) | trim %}</code></pre>
+          </div>
+
+          <p class="govuk-body">The prefix map is a prototype convenience — a production service knows its own brand and would call the macros from its layout unconditionally, or resolve the brand from configuration. The components themselves have no dependency on <code>branding.js</code>.</p>
+
+          <!-- ============================================================ -->
+          <h2 class="govuk-heading-l" id="files">Files to port</h2>
+
+          <table class="govuk-table">
+            <caption class="govuk-table__caption govuk-visually-hidden">Every file that makes up the Defra chrome</caption>
+            <thead class="govuk-table__head">
+              <tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">File</th>
+                <th scope="col" class="govuk-table__header">What it does</th>
+                <th scope="col" class="govuk-table__header">Needed?</th>
+              </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><code>app/views/macros/internal-defra/header/macro.njk</code><br><code>app/views/macros/internal-defra/header/template.njk</code></td>
+                <td class="govuk-table__cell">The header component.</td>
+                <td class="govuk-table__cell">Yes</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><code>app/views/macros/internal-defra/footer/macro.njk</code><br><code>app/views/macros/internal-defra/footer/template.njk</code></td>
+                <td class="govuk-table__cell">The footer component.</td>
+                <td class="govuk-table__cell">Yes</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><code>app/assets/sass/_internal-defra.scss</code></td>
+                <td class="govuk-table__cell">All styles for both components, plus the <code>.app-brand-defra</code> typeface token.</td>
+                <td class="govuk-table__cell">Yes</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><code>app/assets/sass/settings.scss</code></td>
+                <td class="govuk-table__cell">Routes <code>$govuk-font-family</code> through the custom property. Must be imported before govuk-frontend.</td>
+                <td class="govuk-table__cell">Yes, for the typeface</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><code>app/lib/branding.js</code></td>
+                <td class="govuk-table__cell">Maps a URL prefix to a brand and exposes it to templates.</td>
+                <td class="govuk-table__cell">No — prototype convenience</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><code>app/views/layouts/main.njk</code></td>
+                <td class="govuk-table__cell">Calls the macros in place of the GOV.UK header and footer.</td>
+                <td class="govuk-table__cell">Reference only</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="govuk-body">The only external asset is the GOV.UK crest, already shipped with GOV.UK Frontend at <code>govuk/assets/images/govuk-crest.svg</code>.</p>
+
+          <!-- ============================================================ -->
+          <h2 class="govuk-heading-l" id="notes">Implementation notes</h2>
+
+          <p class="govuk-body">Five things that are not obvious from the code and will fail quietly if they are dropped in the port.</p>
+
+          <h3 class="govuk-heading-m">1. <code>$govuk-include-default-font-face</code> must be set by hand</h3>
+          <p class="govuk-body">govuk-frontend infers this flag by looking for the string "GDS Transport" inside <code>$govuk-font-family</code>, and Sass's <code>index()</code> cannot see inside a <code>var()</code>. Without the explicit <code>true</code>, the <code>@font-face</code> blocks are dropped and every GOV.UK-branded page silently loses GDS Transport. See <code>govuk-frontend/dist/govuk/settings/_typography-font.scss:34</code>.</p>
+
+          <h3 class="govuk-heading-m">2. <code>$moj-font-family</code> must be set to the same token</h3>
+          <p class="govuk-body">MoJ Frontend re-forwards govuk-frontend with <code>$govuk-font-family: $moj-font-family</code>, which resets the token for everything compiled after the plugins. Only relevant if MoJ Frontend is in the build.</p>
+
+          <h3 class="govuk-heading-m">3. The crest is referenced by explicit path, not <code>govuk-image-url()</code></h3>
+          <p class="govuk-body">For the same reason as note 2 — MoJ also resets <code>$govuk-images-path</code>, so by the time the partial compiles the helper resolves to a path the Prototype Kit does not serve. In a production build with no MoJ Frontend, <code>govuk-image-url()</code> is the better call.</p>
+
+          <h3 class="govuk-heading-m">4. The sticky footer uses <code>position: sticky</code>, not a flex body</h3>
+          <p class="govuk-body">Making the body a flex container suppresses the cross-axis stretch on <code>.govuk-width-container</code> — a flex item with auto side margins opts out of stretching — which collapses page content to its intrinsic width and knocks it out of line with the header and footer. The rule is scoped with <code>:has()</code> so pages using the GOV.UK footer are untouched.</p>
+
+          <h3 class="govuk-heading-m">5. The account menu responds to a container query, not the viewport</h3>
+          <p class="govuk-body">Below about 620px of header width the user's name and organisation stack instead of sitting inline, and the dividing rule is dropped. It is driven by the header's own width so it behaves correctly regardless of what else is on the page. Below roughly 390px the account menu wraps onto its own row rather than pushing the page into horizontal scroll (WCAG 2.2 AA, 1.4.10 Reflow).</p>
+
+          <h3 class="govuk-heading-m">Accessibility decisions carried in the components</h3>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>The divider between the user's name and organisation is a CSS border, not a <code>content: "|"</code> pseudo-element, which screen readers announce as a stray character.</li>
+            <li>The account menu items carry visually hidden prefixes — "Signed in as", "Organisation:" — so they are not read as two bare names.</li>
+            <li>The crest is painted as a <code>currentcolor</code> mask where masks are supported, so it follows the text colour instead of disappearing in forced-colours mode.</li>
+            <li>Footer links reuse <code>govuk-link-common</code> wholesale and override only the colour, keeping the GDS underline behaviour and yellow focus state.</li>
+          </ul>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+          <p class="govuk-body-s">Source: <code>app/views/macros/internal-defra/README.md</code>. Component previews render from <code>app/views/v3/branding/examples/</code>.</p>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="govuk-footer">
+    <div class="govuk-width-container">
+      <div class="govuk-footer__meta">
+        <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+          <h2 class="govuk-visually-hidden">Footer links</h2>
+          <ul class="govuk-footer__inline-list">
+            <li class="govuk-footer__inline-list-item">
+              <a class="govuk-footer__link" href="/docs">Documentation</a>
+            </li>
+          </ul>
+          <svg aria-hidden="true" focusable="false" class="govuk-footer__licence-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 483.2 195.7" height="17" width="41">
+            <path fill="currentColor" d="M421.5 142.8V.1l-50.7 32.3v161.1h112.4v-50.7zm-122.3-9.6A47.12 47.12 0 0 1 221 97.8c0-26 21.1-47.1 47.1-47.1 16.7 0 31.4 8.7 39.7 21.8l42.7-27.2A97.63 97.63 0 0 0 268.1 0c-36.5 0-68.3 20.1-85.1 49.7A98 98 0 0 0 97.8 0C43.9 0 0 43.9 0 97.8s43.9 97.8 97.8 97.8c36.5 0 68.3-20.1 85.1-49.7a97.76 97.76 0 0 0 149.6 25.4l19.4 22.2h3v-87.8h-80l24.3 27.5zM97.8 145c-26 0-47.1-21.1-47.1-47.1s21.1-47.1 47.1-47.1 47.2 21 47.2 47S123.8 145 97.8 145"/>
+          </svg>
+          <span class="govuk-footer__licence-description">
+            All content is available under the
+            <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>, except where otherwise stated
+          </span>
+        </div>
+        <div class="govuk-footer__meta-item">
+          <a class="govuk-footer__link govuk-footer__copyright-logo" href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/">© Crown copyright</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
