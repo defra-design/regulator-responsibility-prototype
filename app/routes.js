@@ -19,6 +19,7 @@ const path = require('path');
 const { marked } = require('marked');
 const docsEditor = require('./lib/docs-editor');
 const flowRecorder = require('./lib/flow-recorder');
+const { brandingMiddleware } = require('./lib/branding');
 
 // Sanitise rendered markdown HTML to prevent XSS
 function sanitiseHtml (html) {
@@ -603,6 +604,13 @@ router.use(function (req, res, next) {
   // Continue to the next middleware/route handler
   next();
 });
+
+// ============================================
+// BRANDING — resolve which chrome this URL gets
+// ============================================
+// Sits alongside the version middleware above: `version` decides which layout,
+// `brand` decides which header/footer inside it. Configured in lib/branding.js.
+router.use(brandingMiddleware);
 
 // ============================================
 // FLOW RECORDER (local only) — inject the recorder control into prototype pages

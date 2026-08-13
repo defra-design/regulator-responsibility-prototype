@@ -1,7 +1,9 @@
 {% extends "layouts/main.html" %}
 {% from "../" ~ version ~ "/includes/manage-registration/summary-card-comments.njk" import summaryCardComments %}
 {% from "../" ~ version ~ "/includes/changelog-modal.njk" import changelogModal %}
-{% set bodyClasses = version %}
+{# `brandClasses` comes from lib/branding.js and is "" unless this URL is in a
+   branded folder. It carries the Defra typeface token to the whole document. #}
+{% set bodyClasses = (version ~ " " ~ brandClasses) | trim %}
 
 {# Only show the per-page "Scenario context" modal trigger when the page has populated content. #}
 {% set _hasPageScenario = false %}
@@ -35,7 +37,7 @@
 {% endblock %}
 
 {% block footer%}
-  {% include version ~ "/includes/footer.njk" %}
+  {% if brand %}{{ super() }}{% else %}{% include version ~ "/includes/footer.njk" %}{% endif %}
 {% endblock %}
 
 {% block bodyEnd %}

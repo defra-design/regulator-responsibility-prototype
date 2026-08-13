@@ -16,7 +16,7 @@
   includes it needs into app/views/v3/main/<feature>/includes/ and
   wire them into the blocks below — do NOT reference v3/includes/*.
 #}
-{% set bodyClasses = "v3 v3-main" %}
+{% set bodyClasses = ("v3 v3-main " ~ brandClasses) | trim %}
 
 {% block main %}
   <div class="govuk-width-container{%- if containerClasses %} {{ containerClasses }}{% endif %}">

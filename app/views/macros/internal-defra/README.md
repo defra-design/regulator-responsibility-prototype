@@ -1,0 +1,150 @@
+# internal-defra
+
+A small, self-contained Defra-branded design system for **internal regulator
+services**. Components and styles were extracted from:
+
+- the **Home Office Design System (HODS)** header/footer (`home-office-kit`), and
+- the **Defra theme** applied on top of HODS in
+  [`defra-design/reex-regulator-prototype`](https://github.com/defra-design/reex-regulator-prototype).
+
+They have been re-authored here as Nunjucks macros + a single SCSS partial, with
+**no `home-office-kit` dependency** — so this prototype keeps using GOV.UK
+Frontend while a Defra-branded chrome can be applied to any page or folder.
+
+Lives in `app/views/macros/` rather than `app/views/includes/` because these are
+callable components with a params API, not fragments you paste in.
+
+## What's here
+
+Two components, laid out exactly like GOV.UK Frontend's own — a `macro.njk` that
+takes params and a `template.njk` that renders them:
+
+| File | Purpose |
+| --- | --- |
+| `header/macro.njk` + `header/template.njk` | `defraHeader(params)` |
+| `footer/macro.njk` + `footer/template.njk` | `defraFooter(params)` |
+| `app/assets/sass/_internal-defra.scss` | All styles (imported in `application.scss`). |
+
+### Calling the components
+
+```nunjucks
+{% from "macros/internal-defra/header/macro.njk" import defraHeader %}
+{% from "macros/internal-defra/footer/macro.njk" import defraFooter %}
+
+{{ defraHeader({
+  organisationName: "Department for Environment,<br>Food &amp; Rural Affairs",
+  homepageUrl: "/",
+  serviceName: "pEPR: Regulators' Service",
+  serviceUrl: "/v3/regulator-index",
+  user: { name: "Syed Raza", organisation: "Environment Agency" },
+  navigation: [{ href: "#", text: "Manage account" }, { href: "#", text: "Sign out" }]
+}) }}
+
+{{ defraFooter({
+  getHelp: { email: "eprcustomerservice@defra.gov.uk", telephone: "0300 060 0002", hours: "Monday to Friday, 8am to 6pm" },
+  meta: "A Department for Environment, Food & Rural Affairs Digital, Data and Technology service",
+  links: [{ href: "#", text: "Cookies" }],
+  licence: true
+}) }}
+```
+
+Every param is optional — omit `user` and the account menu disappears, omit
+`getHelp` and the contact block does, set `licence: false` to drop the Open
+Government Licence line.
+
+## Brand
+
+- **Colour:** Defra green `#00a33b` — header bottom keyline, logo keyline.
+- **Logo:** text lock-up ("Department for Environment, Food & Rural Affairs")
+  with the GOV.UK crest, replacing the GOV.UK logo.
+- **Typeface:** **Arial**, replacing GDS Transport.
+
+## How to use — two routes
+
+### 1. A whole folder (the usual way)
+
+**Add one line to `app/lib/branding.js`.** Nothing else — no page is edited, and
+pages carry no branding code of their own.
+
+```js
+const BRANDED_PATHS = [
+  ['/v3/allocation', 'internal-defra'],   // brand one folder
+  ['/v3',            'internal-defra'],   // or a whole version
+  ['/v3/main',       null]                // ...carving a subtree back out
+]
+```
+
+Longest prefix wins, so a subtree can opt out with `null`. The Prototype Kit
+auto-routes `/a/b/c` to the view `a/b/c`, so a URL prefix is effectively a view
+folder.
+
+The middleware (`app/routes.js`) resolves the prefix to a brand and exposes
+`brand` and `brandClasses` to every template. `layouts/main.njk` calls the
+macros above in place of `govukHeader` / the kit footer; `layouts/v3.njk` and
+`layouts/v3-main.njk` add `app-brand-defra` to `bodyClasses`. Unbranded URLs
+render exactly as before.
+
+To add another brand: add its `header/` and `footer/` components, register it in
+`BRANDS`, and add one `{% elif %}` in `layouts/main.njk`.
+
+### 2. One page, with its own params
+
+Override the layout's blocks and call the macros yourself. Set `brandClasses` as
+well, or you get the chrome without the typeface:
+
+```nunjucks
+{% extends "layouts/" + version + ".njk" %}
+{% set brandClasses = "app-brand-defra" %}
+{% from "macros/internal-defra/header/macro.njk" import defraHeader %}
+
+{% block header %}
+  {{ defraHeader({ organisationName: "Environment Agency", user: { name: "Test User" } }) }}
+{% endblock %}
+```
+
+Set `brandClasses`, **not** `bodyClasses` — a layout's `{% set %}` runs after the
+page's and would overwrite `bodyClasses`. The layouts read `brandClasses` and
+append it, so the page's value survives.
+
+### Migrating a page that has its own header/footer overrides
+
+1. Delete its `{% block header %}` / `{% block footer %}` overrides and any
+   `.internal-defra` wrapper or `containerClasses` set.
+2. Add its URL prefix to `BRANDED_PATHS`.
+
+A page that keeps its own `{% block header %}` always wins over the folder
+brand — that is how a page opts out.
+
+## Typeface
+
+`app-brand-defra` sets one custom property:
+
+```scss
+.app-brand-defra { --app-font-family: arial, sans-serif; }
+```
+
+`app/assets/sass/settings.scss` points `$govuk-font-family` at that property
+before govuk-frontend compiles, so every GOV.UK, MoJ and DWP component picks the
+typeface up — no `!important`, no `*` selector. Anything that deliberately sets
+its own font (monospace code blocks, the email-client preview) keeps it.
+
+> Two variables must stay in `settings.scss` or things break silently:
+> `$govuk-include-default-font-face: true` (govuk-frontend infers this by looking
+> for "GDS Transport" inside `$govuk-font-family`, and `index()` cannot see
+> inside a `var()` — without it every GDS page loses GDS Transport), and
+> `$moj-font-family` (MoJ Frontend re-forwards govuk-frontend with
+> `$govuk-font-family: $moj-font-family`, resetting the token for everything
+> compiled after the plugins). For the same reason `govuk-image-url()` cannot be
+> used in this partial — MoJ also resets `$govuk-images-path` — so the crest is
+> referenced by explicit path.
+
+## Scoping
+
+Styles are scoped to the `.hods-*`, `.app-brand-defra` and (nested under
+`.hods-header`) `.app-organisation-logo` class names, which only appear on
+branded pages — nothing here affects the standard GDS-branded pages.
+
+## Used by
+
+Whatever `BRANDED_PATHS` lists. Currently
+`/v3/branding/regulator-index-defra` and `/v3/caseworking/compliance-checking`.

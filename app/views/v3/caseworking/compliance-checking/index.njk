@@ -24,14 +24,12 @@
   {% if mode == 'check' %}{{ check.title }}{% elif mode == 'submission' %}{{ submission.typeLabel }}{% elif mode == 'producer' %}{{ org.orgName }}{% elif mode == 'data' %}{{ viewer.heading }}{% elif mode == 'file' %}Submitted packaging data{% else %}Compliance checking{% endif %} – pEPR: Regulators' Service – GOV.UK
 {% endblock %}
 
-{# Defra internal-service branding from the internal-defra design system. Overrides
-   the GDS header/footer chrome for this POC only; the .internal-defra wrapper in
-   `block main` cascades the Arial typeface across the page content. #}
-{% block header %}{% include "includes/internal-defra/header.njk" %}{% endblock %}
-{% block footer %}{% include "includes/internal-defra/footer.njk" %}{% endblock %}
+{# The Defra header, footer and typeface come from the layout, because
+   app/lib/branding.js maps /v3/caseworking/compliance-checking to the
+   internal-defra brand. No branding code lives in this page. #}
 
 {% block main %}
-  <div class="internal-defra">
+  <div>
   {% if mode == 'producer' or mode == 'submission' %}
 
     {# Full-bleed identity strip (light green) with the back link inside it, then the

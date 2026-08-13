@@ -5,9 +5,29 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
 
 {% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
 
+{% from "macros/internal-defra/header/macro.njk" import defraHeader %}
+{% from "macros/internal-defra/footer/macro.njk" import defraFooter %}
+
+{# Branded chrome, if lib/branding.js maps this URL to a brand. Otherwise the
+   standard GDS header/footer, byte-identical to before. #}
 {% block header %}
+{% if brand == "internal-defra" %}
+  {# No serviceUrl: the Defra header shows the service name as plain text, not a
+     link. Pass serviceUrl to the macro if you want it linked. #}
+  {{ defraHeader({
+    serviceName: serviceName | default("pEPR: Regulators' Service"),
+    user: {
+      name: currentUser.name | default("Syed Raza"),
+      organisation: currentUser.organisation | default("Environment Agency")
+    },
+    navigation: [
+      { href: "#", text: "Manage account" },
+      { href: "#", text: "Sign out" }
+    ]
+  }) }}
+{% else %}
   {% from "govuk/components/header/macro.njk" import govukHeader %}
-  
+
   {% set headerNav = [] %}
   {% if showChangeRole %}
     {% set headerNav = (headerNav.push({
@@ -35,6 +55,28 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
     serviceUrl: "/" ~ version ~ "/regulator-index",
     navigation: headerNav
   }) }}
+{% endif %}
+{% endblock %}
+
+{% block footer %}
+  {% if brand == "internal-defra" %}
+    {{ defraFooter({
+      getHelp: {
+        email: "eprcustomerservice@defra.gov.uk",
+        telephone: "0300 060 0002",
+        hours: "Monday to Friday, 8am to 6pm"
+      },
+      meta: "A Department for Environment, Food & Rural Affairs Digital, Data and Technology service",
+      links: [
+        { href: "#", text: "Accessibility statement" },
+        { href: "#", text: "Cookies" },
+        { href: "#", text: "Privacy" },
+        { href: "/manage-prototype/clear-data", text: "Clear session data" }
+      ]
+    }) }}
+  {% else %}
+    {{ super() }}
+  {% endif %}
 {% endblock %}
 
 {% block bodyEnd %}

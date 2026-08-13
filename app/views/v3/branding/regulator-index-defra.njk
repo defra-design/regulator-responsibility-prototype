@@ -1,24 +1,11 @@
 {% extends "layouts/" + version + ".njk" %}
 
-{# Defra-brand the whole width container so the phase banner and language
-   toggle — which render in the layout, outside the content block — pick up the
-   internal-defra Arial override too. Scoped to this page only. #}
-{% set containerClasses = "internal-defra" %}
+{# The Defra header, footer and typeface come from the layout, because
+   app/lib/branding.js maps /v3/branding to the internal-defra brand. This page
+   carries no branding code of its own. #}
 
 {% block pageTitle %}
   pEPR: Regulators' Service – pEPR – GOV.UK
-{% endblock %}
-
-{# Defra-branded header from the internal-defra design system. Overrides the
-   shared header in the layout for this page only — every other page is
-   unaffected. Carries the same information as the GDS variant. #}
-{% block header %}
-  {% include "includes/internal-defra/header.njk" %}
-{% endblock %}
-
-{# Defra-branded footer from the internal-defra design system. #}
-{% block footer %}
-  {% include "includes/internal-defra/footer.njk" %}
 {% endblock %}
 
 {% block beforeContent %}
@@ -27,7 +14,6 @@
 {% endblock %}
 
 {% block content %}
-<div class="internal-defra">
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
@@ -61,5 +47,4 @@
       </ul>
     </div>
   </div>
-</div>
 {% endblock %}

@@ -1,5 +1,6 @@
 {% extends "layouts/main.html" %}
-{% set bodyClasses = version %}
+{# brandClasses is set by lib/branding.js; empty unless this URL is in a branded folder. #}
+{% set bodyClasses = (version ~ " " ~ brandClasses) | trim %}
 
 {% block beforeContent %}
     {% set showBackLink = true %}
@@ -7,7 +8,7 @@
 {% endblock %}
 
 {% block footer%}
-  {% include version ~ "/includes/footer.njk" %}
+  {% if brand %}{{ super() }}{% else %}{% include version ~ "/includes/footer.njk" %}{% endif %}
 {% endblock %}
 
 {% block bodyEnd %}

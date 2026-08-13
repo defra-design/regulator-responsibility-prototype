@@ -16,17 +16,30 @@
 $internal-defra-brand: #00a33b;
 $internal-defra-footer-link: #3b3b3b;
 
+// The crest, by explicit path rather than `govuk-image-url()`. MoJ Frontend
+// re-forwards govuk-frontend with `$govuk-images-path: $moj-images-path`, so by
+// the time this file compiles the helper resolves to /assets/images/, which the
+// Prototype Kit does not serve (404). This is the URL the kit actually serves.
+$internal-defra-crest: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-crest.svg";
+
 // -----------------------------------------------------------------------------
-// Typeface — Arial instead of GDS Transport, across the branded chrome and the
-// page content wrapped in `.internal-defra`.
+// Typeface — Arial instead of GDS Transport.
+//
+// Setting the token is enough: every govuk-frontend, MoJ and DWP component asks
+// for its font through `$govuk-font-family`, which app/assets/sass/settings.scss
+// points at this custom property. Anything that deliberately sets its own font
+// — the monospace code blocks, the email-client preview — keeps it.
+//
+// Put `app-brand-defra` on <body> (or any ancestor) to switch a page, a folder
+// or a whole version. Nothing else is needed.
 // -----------------------------------------------------------------------------
-.internal-defra,
-.hods-header,
-.hods-footer {
-  &,
-  * {
-    font-family: arial, sans-serif !important;
-  }
+.app-brand-defra {
+  --app-font-family: arial, sans-serif;
+  --app-font-family-print: arial, sans-serif;
+
+  // govuk-frontend styles components, never `body`, so unclassed containers
+  // would otherwise fall back to the browser default.
+  font-family: var(--app-font-family);
 }
 
 // -----------------------------------------------------------------------------
@@ -60,10 +73,18 @@ $internal-defra-footer-link: #3b3b3b;
     }
   }
 
-  // The organisation lock-up links to the homepage but is not styled as a link:
-  // black text, underline on hover only (inherited from the rule above), and
+  // Defra organisation lock-up — text with a govuk crest and a green keyline,
+  // standing in for the GOV.UK logo. It links to the homepage but is not styled
+  // as a link: black text, underline on hover only (from the rule above), and
   // the standard GDS focus state.
   .app-organisation-logo {
+    position: relative;
+    display: block;
+    @include govuk-font($size: 19, $line-height: 1);
+    padding-left: govuk-spacing(8);
+    border-left: 2px solid $internal-defra-brand;
+    text-decoration: none;
+
     &:link,
     &:visited,
     &:hover,
@@ -74,15 +95,43 @@ $internal-defra-footer-link: #3b3b3b;
     &:focus {
       color: $govuk-focus-text-colour;
     }
-  }
 
-  &__container {
-    align-items: center;
+    // The crest, drawn the way govuk-frontend draws this same asset in its
+    // footer: a background image by default, swapped for a `currentcolor` mask
+    // where masks are supported so it follows the text colour — otherwise it is
+    // painted black on black in dark forced-colours mode and disappears.
+    // See govuk-frontend/dist/govuk/components/footer/_index.scss:100-122
+    &::before {
+      content: "";
+      position: absolute;
+      top: 1px;
+      left: 4px;
+      width: 36px;
+      height: 34px;
+      background: url($internal-defra-crest) no-repeat 50% 0 / auto 34px;
+
+      @supports ((-webkit-mask-position: initial) or (mask-position: initial)) {
+        background: currentcolor;
+        -webkit-mask: url($internal-defra-crest) no-repeat 50% 0 / auto 34px;
+        mask: url($internal-defra-crest) no-repeat 50% 0 / auto 34px;
+
+        // currentcolor is not computed correctly in forced-colours mode, so
+        // pin it to the system link colour as govuk-frontend does.
+        @media screen and (forced-colors: active) {
+          background: linktext;
+        }
+      }
+    }
   }
 
   &__main {
     @include govuk-responsive-padding(4, "top");
     display: flex;
+    // Below ~390px the lock-up and the account menu cannot share a row without
+    // pushing the page into horizontal scroll (WCAG 1.4.10 Reflow). Let the
+    // account menu drop onto its own row instead; `margin-left: auto` keeps it
+    // right-aligned either way.
+    flex-wrap: wrap;
     align-items: center;
     width: 100%;
     gap: govuk-spacing(4);
@@ -94,7 +143,6 @@ $internal-defra-footer-link: #3b3b3b;
   }
 
   &__logo {
-    display: block;
     flex-shrink: 0;
   }
 
@@ -113,8 +161,6 @@ $internal-defra-footer-link: #3b3b3b;
     }
 
     li {
-      margin-bottom: 0;
-
       // Vertical rule separating each item from the previous one. Drawn as a
       // border rather than a `content: "|"` pseudo-element, which screen
       // readers announce as a stray character.
@@ -141,17 +187,6 @@ $internal-defra-footer-link: #3b3b3b;
       border-left: 0;
     }
   }
-}
-
-// Defra organisation logo — text lock-up with a govuk crest and a green keyline,
-// standing in for the GOV.UK logo.
-.app-organisation-logo {
-  display: block;
-  @include govuk-font($size: 19, $line-height: 1);
-  text-decoration: none;
-  padding-left: 50px;
-  border-left: 2px solid $internal-defra-brand;
-  background: url(/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-crest.svg) 4px 1px / auto 34px no-repeat;
 }
 
 // Service navigation — strip the GDS grey band so it sits cleanly under the
