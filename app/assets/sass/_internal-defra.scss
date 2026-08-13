@@ -6,7 +6,7 @@
 // the Defra theme used in defra-design/reex-regulator-prototype, re-authored
 // here as a self-contained, dependency-free partial (no home-office-kit needed).
 //
-// Scoped to the unique `.hods-*`, `.app-organisation-logo` and `.internal-defra`
+// Scoped to the unique `.defra-internal-*`, `.defra-internal-header__logo-link` and `.internal-defra`
 // class names, which only appear on the regulator-index-defra page — so nothing
 // here leaks into the standard GDS-branded pages.
 //
@@ -30,10 +30,10 @@ $internal-defra-crest: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/g
 // points at this custom property. Anything that deliberately sets its own font
 // — the monospace code blocks, the email-client preview — keeps it.
 //
-// Put `app-brand-defra` on <body> (or any ancestor) to switch a page, a folder
+// Put `defra-internal` on <body> (or any ancestor) to switch a page, a folder
 // or a whole version. Nothing else is needed.
 // -----------------------------------------------------------------------------
-.app-brand-defra {
+.defra-internal {
   --app-font-family: arial, sans-serif;
   --app-font-family-print: arial, sans-serif;
 
@@ -45,7 +45,7 @@ $internal-defra-crest: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/g
 // -----------------------------------------------------------------------------
 // Header
 // -----------------------------------------------------------------------------
-.hods-header {
+.defra-internal-header {
   background-color: govuk-colour("white");
   border-bottom: 8px solid $internal-defra-brand;
 
@@ -77,7 +77,12 @@ $internal-defra-crest: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/g
   // standing in for the GOV.UK logo. It links to the homepage but is not styled
   // as a link: black text, underline on hover only (from the rule above), and
   // the standard GDS focus state.
-  .app-organisation-logo {
+  //
+  // Written out in full rather than as `&__logo-link` on purpose. Nested like
+  // this it compiles to `.defra-internal-header .defra-internal-header__logo-link`
+  // (0,2,0), which outranks the `a` rule above (0,1,1); `&__logo-link` would
+  // compile to (0,1,0) and lose to it, turning the lock-up link-blue.
+  .defra-internal-header__logo-link {
     position: relative;
     display: block;
     @include govuk-font($size: 19, $line-height: 1);
@@ -176,12 +181,12 @@ $internal-defra-crest: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/g
   // under the name (right-aligned) and drop the pipe — both driven by the
   // header's own width via a container query.
   @container defra-header (max-width: 620px) {
-    .hods-header__account-menu ul {
+    .defra-internal-header__account-menu ul {
       flex-direction: column;
       align-items: flex-end;
     }
 
-    .hods-header__account-menu li + li {
+    .defra-internal-header__account-menu li + li {
       margin-left: 0;
       padding-left: 0;
       border-left: 0;
@@ -191,7 +196,7 @@ $internal-defra-crest: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/g
 
 // Service navigation — strip the GDS grey band so it sits cleanly under the
 // Defra header keyline.
-.hods-header .govuk-service-navigation {
+.defra-internal-header .govuk-service-navigation {
   background: none;
   border: 0;
 }
@@ -210,16 +215,16 @@ $internal-defra-crest: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/g
 // knocks it out of line with the header and footer.
 //
 // Scoped with :has() so the standard GDS-branded pages are untouched.
-body:has(> .hods-footer) {
+body:has(> .defra-internal-footer) {
   min-height: 100vh;
 
-  > .hods-footer {
+  > .defra-internal-footer {
     position: sticky;
     top: 100vh;
   }
 }
 
-.hods-footer {
+.defra-internal-footer {
   @include govuk-font($size: 16);
   @include govuk-responsive-padding(6, "top");
   @include govuk-responsive-padding(6, "bottom");

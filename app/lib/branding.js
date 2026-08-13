@@ -18,7 +18,7 @@
 // Known brands. Guards against a typo in BRANDED_PATHS half-branding a folder —
 // body class applied, but no matching branch in the layout.
 const BRANDS = {
-  'internal-defra': { bodyClasses: 'app-brand-defra' }
+  'internal-defra': { bodyClasses: 'defra-internal' }
 }
 
 const BRANDED_PATHS = [

@@ -13,16 +13,16 @@
   Styles: app/assets/sass/_internal-defra.scss
 #}
 {% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
-<header class="hods-header" role="banner">
-  <div class="hods-header__container govuk-width-container">
-    <div class="hods-header__main">
-      <div class="hods-header__logo">
-        <a class="app-organisation-logo" href="{{ params.homepageUrl | default('/') }}">
+<header class="defra-internal-header" role="banner">
+  <div class="defra-internal-header__container govuk-width-container">
+    <div class="defra-internal-header__main">
+      <div class="defra-internal-header__logo">
+        <a class="defra-internal-header__logo-link" href="{{ params.homepageUrl | default('/') }}">
           {{ params.organisationName | default("Department for Environment,<br>Food &amp; Rural Affairs") | safe }}
         </a>
       </div>
       {% if params.user %}
-        <div class="hods-header__account-menu">
+        <div class="defra-internal-header__account-menu">
           <ul>
             {% if params.user.name %}
               <li><span class="govuk-visually-hidden">Signed in as </span>{{ params.user.name }}</li>

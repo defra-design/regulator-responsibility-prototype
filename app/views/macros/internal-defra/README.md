@@ -86,7 +86,7 @@ folder.
 The middleware (`app/routes.js`) resolves the prefix to a brand and exposes
 `brand` and `brandClasses` to every template. `layouts/main.njk` calls the
 macros above in place of `govukHeader` / the kit footer; `layouts/v3.njk` and
-`layouts/v3-main.njk` add `app-brand-defra` to `bodyClasses`. Unbranded URLs
+`layouts/v3-main.njk` add `defra-internal` to `bodyClasses`. Unbranded URLs
 render exactly as before.
 
 To add another brand: add its `header/` and `footer/` components, register it in
@@ -99,7 +99,7 @@ well, or you get the chrome without the typeface:
 
 ```nunjucks
 {% extends "layouts/" + version + ".njk" %}
-{% set brandClasses = "app-brand-defra" %}
+{% set brandClasses = "defra-internal" %}
 {% from "macros/internal-defra/header/macro.njk" import defraHeader %}
 
 {% block header %}
@@ -122,10 +122,10 @@ brand — that is how a page opts out.
 
 ## Typeface
 
-`app-brand-defra` sets one custom property:
+`defra-internal` sets one custom property:
 
 ```scss
-.app-brand-defra { --app-font-family: arial, sans-serif; }
+.defra-internal { --app-font-family: arial, sans-serif; }
 ```
 
 `app/assets/sass/settings.scss` points `$govuk-font-family` at that property
@@ -145,9 +145,14 @@ its own font (monospace code blocks, the email-client preview) keeps it.
 
 ## Scoping
 
-Styles are scoped to the `.hods-*`, `.app-brand-defra` and (nested under
-`.hods-header`) `.app-organisation-logo` class names, which only appear on
-branded pages — nothing here affects the standard GDS-branded pages.
+Styles are scoped to `.defra-internal` (the brand/typeface scope) and the
+`.defra-internal-*` block classes, which only appear on branded pages — nothing
+here affects the standard GDS-branded pages.
+
+Do not confuse these with `.cw-chrome-*` in
+`app/views/includes/caseworking-patterns/`, which is a separate, older Defra
+chrome used by one caseworking page. Two implementations of the same idea; this
+one is the reusable set.
 
 ## Used by
 

@@ -12,7 +12,7 @@
 {% block pageTitle %}Defra footer – component example – GOV.UK{% endblock %}
 
 {# The typeface token — without it the chrome renders in GDS Transport. #}
-{% set bodyClasses = "app-brand-defra" %}
+{% set bodyClasses = "defra-internal" %}
 
 {% block skipLink %}{% endblock %}
 {% block header %}{% endblock %}
@@ -42,7 +42,7 @@
     /* Undo the sticky-footer rule for the preview only. On a real page it holds
        the footer at the bottom of a short viewport; in an isolated frame with no
        content above it, it would just leave a gap. */
-    body:has(> .hods-footer) { min-height: 0; }
-    body:has(> .hods-footer) > .hods-footer { position: static; }
+    body:has(> .defra-internal-footer) { min-height: 0; }
+    body:has(> .defra-internal-footer) > .defra-internal-footer { position: static; }
   </style>
 {% endblock %}
