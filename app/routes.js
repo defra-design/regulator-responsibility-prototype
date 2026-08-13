@@ -739,6 +739,7 @@ const DOCS_TYPE_LABELS = {
   'problem-statements': 'Problem statements',
   requirements: 'Requirements',
   'design-options': 'Design options',
+  implementation: 'Implementation',
   audits: 'Audits',
   research: 'Research',
   'compliance-checks': 'Compliance checks',
