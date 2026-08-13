@@ -8,7 +8,7 @@ prototypes, pulled from
 Self-contained — plain Nunjucks includes plus one SCSS partial
 (`app/assets/sass/_caseworking-patterns.scss`). No external kit dependency; the
 prototype keeps using GOV.UK Frontend. Styles are scoped to the unique
-`.defra-internal-*`, `.lg-div` and `.cw-case-nav` class names plus the
+`.cw-chrome-*`, `.lg-div` and `.cw-case-nav` class names plus the
 `.caseworking-patterns` content wrapper, so nothing here affects other pages.
 
 ## Components
