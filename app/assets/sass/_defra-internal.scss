@@ -1,34 +1,32 @@
 // =============================================================================
-// internal-defra
+// defra-internal
 // -----------------------------------------------------------------------------
 // Defra-branded design system for internal regulator services. Components and
 // styles extracted from the Home Office Design System (HODS) header/footer and
 // the Defra theme used in defra-design/reex-regulator-prototype, re-authored
 // here as a self-contained, dependency-free partial (no home-office-kit needed).
 //
-// Scoped to the unique `.defra-internal-*`, `.defra-internal-header__logo-link` and `.internal-defra`
+// Scoped to the unique `.defra-internal-*`, `.defra-internal-header__logo-link` and `.defra-internal`
 // class names, which only appear on the regulator-index-defra page — so nothing
 // here leaks into the standard GDS-branded pages.
 //
 // Brand: Defra green #00a33b. Typeface: Arial (replacing GDS Transport).
 // =============================================================================
 
-$internal-defra-brand: #00a33b;
-$internal-defra-footer-link: #3b3b3b;
+$defra-internal-brand: #00a33b;
+$defra-internal-footer-link: #3b3b3b;
 
-// The crest, by explicit path rather than `govuk-image-url()`. MoJ Frontend
-// re-forwards govuk-frontend with `$govuk-images-path: $moj-images-path`, so by
-// the time this file compiles the helper resolves to /assets/images/, which the
-// Prototype Kit does not serve (404). This is the URL the kit actually serves.
-$internal-defra-crest: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-crest.svg";
+// The crest ships with GOV.UK Frontend. `$govuk-images-path` is re-asserted at
+// the top of application.scss, so the standard helper resolves correctly here.
+$defra-internal-crest: govuk-image-url("govuk-crest.svg");
 
 // -----------------------------------------------------------------------------
 // Typeface — Arial instead of GDS Transport.
 //
-// Setting the token is enough: every govuk-frontend, MoJ and DWP component asks
-// for its font through `$govuk-font-family`, which app/assets/sass/settings.scss
-// points at this custom property. Anything that deliberately sets its own font
-// — the monospace code blocks, the email-client preview — keeps it.
+// Setting the token is enough: every GOV.UK Frontend component asks for its
+// font through `$govuk-font-family`, which settings.scss points at this custom
+// property (and application.scss re-asserts). Anything that deliberately sets
+// its own font — the monospace code blocks, the email-client preview — keeps it.
 //
 // Put `defra-internal` on <body> (or any ancestor) to switch a page, a folder
 // or a whole version. Nothing else is needed.
@@ -47,7 +45,7 @@ $internal-defra-crest: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/g
 // -----------------------------------------------------------------------------
 .defra-internal-header {
   background-color: govuk-colour("white");
-  border-bottom: 8px solid $internal-defra-brand;
+  border-bottom: 8px solid $defra-internal-brand;
 
   // Header links — including the service navigation — use the GOV.UK link
   // colour with no underline by default, taking the GDS thick underline on
@@ -87,7 +85,7 @@ $internal-defra-crest: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/g
     display: block;
     @include govuk-font($size: 19, $line-height: 1);
     padding-left: govuk-spacing(8);
-    border-left: 2px solid $internal-defra-brand;
+    border-left: 2px solid $defra-internal-brand;
     text-decoration: none;
 
     &:link,
@@ -113,12 +111,12 @@ $internal-defra-crest: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/g
       left: 4px;
       width: 36px;
       height: 34px;
-      background: url($internal-defra-crest) no-repeat 50% 0 / auto 34px;
+      background: #{$defra-internal-crest} no-repeat 50% 0 / auto 34px;
 
       @supports ((-webkit-mask-position: initial) or (mask-position: initial)) {
         background: currentcolor;
-        -webkit-mask: url($internal-defra-crest) no-repeat 50% 0 / auto 34px;
-        mask: url($internal-defra-crest) no-repeat 50% 0 / auto 34px;
+        -webkit-mask: #{$defra-internal-crest} no-repeat 50% 0 / auto 34px;
+        mask: #{$defra-internal-crest} no-repeat 50% 0 / auto 34px;
 
         // currentcolor is not computed correctly in forced-colours mode, so
         // pin it to the system link colour as govuk-frontend does.
@@ -243,7 +241,7 @@ body:has(> .defra-internal-footer) {
     &:visited,
     &:hover,
     &:active {
-      color: $internal-defra-footer-link;
+      color: $defra-internal-footer-link;
     }
 
     // Re-assert the GDS focus colour: the colours above are emitted after

@@ -3,13 +3,26 @@
 // https://prototype-kit.service.gov.uk/docs/adding-css-javascript-and-images
 //
 
+// Re-assert the design tokens set in settings.scss.
+//
+// settings.scss configures govuk-frontend before it compiles. Installed plugin
+// stylesheets compile in between, and they re-forward govuk-frontend with their
+// own tokens — which resets these values for everything compiled afterwards,
+// this file and its imports included. Without these two lines the project's own
+// styles silently lose the typeface switch (the Defra header lock-up, footer and
+// every .v3-* component fall back to GDS Transport) and image paths break.
+//
+// Keep this block first: the imports below depend on it.
+$govuk-font-family: var(--app-font-family, "GDS Transport", arial, sans-serif);
+$govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
+
 // Add extra styles here
 @import "v0.scss";
 @import "v1.scss";
 @import "v2.scss";
 @import "docs.scss";
 @import "v3.scss";
-@import "internal-defra.scss";
+@import "defra-internal.scss";
 @import "caseworking-patterns.scss";
 @import "casework.scss";
 @import "data-table.scss";

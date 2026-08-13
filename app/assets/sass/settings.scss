@@ -16,15 +16,14 @@
 // different typeface by setting one variable — no `!important`, no `*` selector.
 //
 // The fallback is the GDS default, so nothing changes until a scope opts in.
+//
+// This configures govuk-frontend itself. Installed plugin stylesheets compile
+// after this file and re-forward govuk-frontend with their own font token,
+// which resets the value for everything compiled afterwards — including this
+// project's own stylesheets. The same token is therefore re-asserted at the top
+// of application.scss. Both lines are needed; see the note there.
 $govuk-font-family: var(--app-font-family, "GDS Transport", arial, sans-serif);
 $govuk-font-family-print: var(--app-font-family-print, sans-serif);
-
-// MoJ Frontend re-forwards govuk-frontend with `$govuk-font-family:
-// $moj-font-family` (moj/vendor/govuk-frontend/_index.scss:19), which resets the
-// value above for everything compiled after the plugins — including this
-// project's own stylesheets. Set the MoJ variable to the same token so the
-// override survives.
-$moj-font-family: var(--app-font-family, "GDS Transport", arial, sans-serif);
 
 // Must be set by hand. govuk-frontend infers this by looking for the string
 // "GDS Transport" inside $govuk-font-family, and `index()` cannot see inside a
