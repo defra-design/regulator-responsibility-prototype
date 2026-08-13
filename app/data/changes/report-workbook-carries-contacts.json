@@ -1,0 +1,12 @@
+{
+  "slug": "report-workbook-carries-contacts",
+  "title": "The report spreadsheet carries the producer's contact name and email",
+  "type": "change",
+  "categories": ["logic", "data"],
+  "date": "2026-08-12",
+  "why": "The list download from the certificates page already carries contact details, so a regulator working from that file can act on a row without leaving it. The period report spreadsheet did not: every sheet ended at the organisation name, the organisation ID and the decision, so a row that needed following up was a name to go and look up one at a time.\n\n**What changed**\n\n- The **Not submitted** and **Cancelled** sheets now end with **Contact name** and **Contact email**.\n- Accepted carries no contacts, the same rule the list download follows — an accepted case needs no chasing. That holds for both accepted sheets, whether or not the producer met its recycling obligations.\n- The compliance schemes workbook and the combined report CSV follow the same rule. The three exports share one set of column definitions, so they cannot describe the same list differently.\n- Where a contact is absent the cell reads \"No data\", as the other report columns do. On the combined CSV an accepted row is blank rather than \"No data\" — the contact is not missing there, it is not a column that list carries.\n\n**Which sheets**\n\n| Sheet | Columns |\n| --- | --- |\n| Obligations met | Organisation name, organisation ID, accepted by, accepted date |\n| Obligations not met | The same |\n| Not submitted | Organisation name, organisation ID, contact name, contact email |\n| Cancelled | Organisation name, organisation ID, cancelled by, cancelled date, cancelled reason, re-submitted, contact name, contact email |\n\n**Also**\n\n- Contact phone is not carried. Name and email are what the follow-up needs. The list download carries all three.\n- The padded producers the report is demonstrated at took their contact from the certificate they were cloned from, which would have put one real-looking name and address against forty organisations. Each padded producer now has its own, derived from its trading name.\n- \"Accepted by\" and \"Cancelled by\" are the regulator caseworker who took the decision. The contact columns are the producer's. The two are never the same person.",
+  "milestones": ["coc-iteration-1"],
+  "pages": [
+    { "label": "Option 5 — contained sections and large figures", "url": "/v3/certificates-of-compliance/main/report--sections" }
+  ]
+}

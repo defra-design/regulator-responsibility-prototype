@@ -484,7 +484,8 @@ function buildHistoryWithLinks (cert, urls) {
  * @param {Object} cert - Certificate (needs submissionHistory, reviewStatus)
  * @param {Object} urls - { detailsUrl, snapshotUrl }, as buildCurrentYearSubmissions
  * @returns {Array} [{ orgId, orgName, typeLabel, action, date, dateIso, time,
- *                     by, reason, viewUrl, occurrence, occurrenceTotal }] oldest first
+ *                     by, reason, contact, viewUrl, occurrence, occurrenceTotal }]
+ *                  oldest first
  */
 function buildEventLog (cert, urls) {
   var entries = buildHistoryWithLinks(cert, urls).filter(function (entry) {
@@ -510,6 +511,10 @@ function buildEventLog (cert, urls) {
       time: entry.time || null,
       by: entry.by || null,
       reason: entry.reason || null,
+      // The producer's contact, carried through so a report row can say who to
+      // chase. `by` is the regulator caseworker who took the action — the two
+      // are never the same person.
+      contact: cert.contact || null,
       viewUrl: entry.viewUrl,
       occurrence: index + 1,
       occurrenceTotal: entries.length

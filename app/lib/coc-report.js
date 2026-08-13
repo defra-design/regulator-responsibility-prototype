@@ -246,6 +246,29 @@ function spunOrgName (index) {
   return stem + ' ' + trade + ' ' + suffix
 }
 
+// A padded producer needs its own contact. The report file carries contact name
+// and email now, and the padding clones one real certificate — so without this
+// the same person and address would stand against forty organisations, which
+// reads as a data fault rather than as padding.
+const SPIN_CONTACT_FIRST = ['Amara', 'Daniel', 'Priya', 'Callum', 'Nia', 'Tomasz', 'Rosa', 'Idris']
+const SPIN_CONTACT_LAST = ['Okafor', 'Whitfield', 'Nair', 'Docherty', 'Ellis', 'Zielinski', 'Mendes', 'Rahman']
+
+function spunContact (index, orgName) {
+  const first = SPIN_CONTACT_FIRST[index % SPIN_CONTACT_FIRST.length]
+  const last = SPIN_CONTACT_LAST[Math.floor(index / SPIN_CONTACT_FIRST.length) % SPIN_CONTACT_LAST.length]
+  // The trading name without its company suffix, as a domain would be.
+  const domain = String(orgName).toLowerCase()
+    .replace(/\b(limited|ltd|uk|group)\b/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+  return {
+    name: first + ' ' + last,
+    role: 'Environmental Manager',
+    email: first.charAt(0).toLowerCase() + '.' + last.toLowerCase() + '@' + domain + '.co.uk',
+    phone: '01' + String(200 + (hashOf('spun-phone-' + index) % 800)) + ' ' + String(100000 + hashOf('spun-line-' + index) % 899999)
+  }
+}
+
 /**
  * Pad the population out to the target size.
  *
@@ -266,10 +289,12 @@ function spinReportPopulation (certs, opts) {
   if (!template || out.length >= target) return out
 
   for (let i = 0; out.length < target; i++) {
+    const orgName = spunOrgName(i)
     out.push(Object.assign({}, template, {
       orgId: String(200000 + i),
-      orgName: spunOrgName(i),
+      orgName: orgName,
       companyNumber: String(70000000 + hashOf('spun-' + i) % 9999999),
+      contact: spunContact(i, orgName),
       assignedTo: null
     }))
   }
@@ -334,6 +359,7 @@ function toRow (event) {
     countLabel: event.occurrence + ' of ' + event.occurrenceTotal,
     typeLabel: event.typeLabel,
     obligationStatus: event.obligationStatus,
+    contact: event.contact || null,
     viewUrl: event.viewUrl
   }
 }
@@ -504,6 +530,7 @@ function buildReportViewModel (certs, opts) {
           orgName: cert.orgName,
           orgId: cert.orgId,
           typeLabel: cert.typeLabel,
+          contact: cert.contact || null,
           viewUrl: submission.viewUrl
         })
         return
@@ -742,6 +769,7 @@ function buildSchemeReportViewModel (certs, opts) {
       schemeNotSubmittedRows.push({
         orgName: cert.orgName,
         orgId: cert.orgId,
+        contact: cert.contact || null,
         viewUrl: urls.detailsUrl
       })
       return
@@ -760,6 +788,7 @@ function buildSchemeReportViewModel (certs, opts) {
           by: null,
           date: null,
           dateIso: null,
+          contact: cert.contact || null,
           viewUrl: urls.detailsUrl
         }
     if (isCompliant(cert)) reg43CompliantRows.push(row)
@@ -807,6 +836,17 @@ function csvEscape (val) {
 // One set per tab, matching that tab's on-screen columns. Cancelled carries the
 // reason; accepted has none to carry; an outstanding submission has no decision
 // behind it at all, so it carries only the organisation.
+//
+// A list the regulator has to act on ends with the producer's contact, so the
+// row carries a way to reach the organisation rather than a name to go and look
+// up one at a time. Accepted does not: the same rule the list download applies,
+// that an accepted case needs no chasing. Which leaves the two lists that do —
+// the submission that never arrived, and the one that was cancelled.
+const CONTACT_COLUMNS = [
+  { label: 'Contact name', value: function (r) { return (r.contact || {}).name || 'No data' } },
+  { label: 'Contact email', value: function (r) { return (r.contact || {}).email || 'No data' } }
+]
+
 const ACCEPTED_COLUMNS = [
   { label: 'Organisation name', value: function (r) { return r.orgName } },
   { label: 'Organisation ID', value: function (r) { return r.orgId } },
@@ -827,11 +867,11 @@ const REPORT_COLUMNS = {
     { label: 'Cancelled date', value: function (r) { return r.date || 'No data' } },
     { label: 'Cancelled reason', value: function (r) { return r.reason || 'No data' } },
     { label: 'Re-submitted', value: function (r) { return r.resubmitted ? 'Yes' : 'No' } }
-  ],
+  ].concat(CONTACT_COLUMNS),
   'not-submitted': [
     { label: 'Organisation name', value: function (r) { return r.orgName } },
     { label: 'Organisation ID', value: function (r) { return r.orgId } }
-  ]
+  ].concat(CONTACT_COLUMNS)
 }
 
 const SECTION_LABELS = {
@@ -859,8 +899,17 @@ const COMBINED_COLUMNS = [
   { label: 'Cancelled by', value: function (r) { return r.statusKey === 'cancelled' ? (r.by || 'No data') : '' } },
   { label: 'Cancelled date', value: function (r) { return r.statusKey === 'cancelled' ? (r.date || 'No data') : '' } },
   { label: 'Cancelled reason', value: function (r) { return r.statusKey === 'cancelled' ? (r.reason || 'No data') : '' } },
-  { label: 'Re-submitted', value: function (r) { return r.statusKey === 'cancelled' ? (r.resubmitted ? 'Yes' : 'No') : '' } }
+  { label: 'Re-submitted', value: function (r) { return r.statusKey === 'cancelled' ? (r.resubmitted ? 'Yes' : 'No') : '' } },
+  // Blank on an accepted row, on the same rule the sheets follow — the contact
+  // is not missing there, it is not a column that list carries.
+  { label: 'Contact name', value: function (r) { return needsChasing(r) ? ((r.contact || {}).name || 'No data') : '' } },
+  { label: 'Contact email', value: function (r) { return needsChasing(r) ? ((r.contact || {}).email || 'No data') : '' } }
 ]
+
+// The lists whose rows carry contacts: everything but the two accepted ones.
+function needsChasing (row) {
+  return row.statusKey.indexOf('obligations-') !== 0
+}
 
 REPORT_COLUMNS.all = COMBINED_COLUMNS
 SECTION_LABELS.all = 'All'
