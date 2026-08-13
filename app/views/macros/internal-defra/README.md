@@ -14,6 +14,11 @@ Frontend while a Defra-branded chrome can be applied to any page or folder.
 Lives in `app/views/macros/` rather than `app/views/includes/` because these are
 callable components with a params API, not fragments you paste in.
 
+**For handover to engineers**, the implementation doc at
+`/docs/shared/implementation/internal-defra-components` shows each component
+rendered live, the Nunjucks that produces it, its params and its SCSS. Its
+previews come from `app/views/v3/branding/examples/`.
+
 ## What's here
 
 Two components, laid out exactly like GOV.UK Frontend's own — a `macro.njk` that
