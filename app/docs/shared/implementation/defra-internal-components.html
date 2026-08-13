@@ -23,8 +23,12 @@
     /* Bare elements fall back to serif without this. */
     body { font-family: "GDS Transport", arial, sans-serif; }
 
-    /* Wider page so component examples have room to show. */
-    .govuk-width-container { max-width: 1440px; }
+    /* Wider page so component examples have room to show.
+       The padding matters: above 1080px govuk-width-container switches to auto
+       margins, so on a viewport narrower than this max-width the container runs
+       edge to edge and govuk-grid-row's -15px margins fall outside it, scrolling
+       the page sideways. Everything is border-box, so this keeps the 1440. */
+    .govuk-width-container { max-width: 1440px; padding-right: 15px; padding-left: 15px; }
 
     /* Contents nav — sidebar, matching the patterns library. */
     .contents-nav { margin-bottom: 30px; }
@@ -61,6 +65,15 @@
     .x-code pre { margin: 0; border-radius: 0; }
     /* A code block that stands on its own, not attached to an example above it. */
     .x-code--standalone { border-top: 1px solid #b1b4b6; margin-top: 15px; }
+
+    /* Usage, full template and styles tabbed into one place. The selected tab
+       joins the panel border, so the panel keeps its box and the code block
+       inside sits flush, with no border or padding of its own.
+       Without JS, and below tablet, govuk-tabs stacks every panel — the grey
+       bar on each code block is what labels them there. */
+    .x-tabs { margin-bottom: 30px; }
+    .x-tabs .govuk-tabs__panel { padding: 0; }
+    .x-tabs .x-code { margin: 0; border: 0; }
 
     pre { background: #0b0c0c; color: #f3f2f1; padding: 16px 18px; overflow: auto; font-size: 14px; line-height: 1.5; }
     pre code { background: none; color: inherit; padding: 0; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
@@ -212,6 +225,20 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
             </div>
             <iframe class="x-example__frame" src="/v3/branding/examples/header" title="Defra header component example" height="170" loading="lazy"></iframe>
           </div>
+          <div class="govuk-tabs x-tabs" data-module="govuk-tabs">
+            <h2 class="govuk-tabs__title">Code</h2>
+            <ul class="govuk-tabs__list">
+              <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
+                <a class="govuk-tabs__tab" href="#header-usage">Usage</a>
+              </li>
+              <li class="govuk-tabs__list-item">
+                <a class="govuk-tabs__tab" href="#header-template">Full template</a>
+              </li>
+              <li class="govuk-tabs__list-item">
+                <a class="govuk-tabs__tab" href="#header-styles">Styles</a>
+              </li>
+            </ul>
+            <div class="govuk-tabs__panel" id="header-usage">
           <div class="x-code">
             <div class="x-code__bar">Nunjucks</div>
             <pre><code>{% from "macros/defra-internal/header/macro.njk" import defraHeader %}
@@ -230,55 +257,10 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
   ]
 }) }}</code></pre>
           </div>
-
-          <h3 class="govuk-heading-m">Options</h3>
-          <table class="govuk-table">
-            <caption class="govuk-table__caption govuk-visually-hidden">defraHeader parameters</caption>
-            <thead class="govuk-table__head">
-              <tr class="govuk-table__row">
-                <th scope="col" class="govuk-table__header">Name</th>
-                <th scope="col" class="govuk-table__header">Type</th>
-                <th scope="col" class="govuk-table__header">Description</th>
-              </tr>
-            </thead>
-            <tbody class="govuk-table__body">
-              <tr class="govuk-table__row">
-                <td class="govuk-table__cell"><code>organisationName</code></td>
-                <td class="govuk-table__cell">string</td>
-                <td class="govuk-table__cell">The logo text. Rendered with <code>safe</code>, so <code>&lt;br&gt;</code> controls where it wraps. Defaults to the Defra wording.</td>
-              </tr>
-              <tr class="govuk-table__row">
-                <td class="govuk-table__cell"><code>homepageUrl</code></td>
-                <td class="govuk-table__cell">string</td>
-                <td class="govuk-table__cell">Where the logo links to. Defaults to <code>/</code>.</td>
-              </tr>
-              <tr class="govuk-table__row">
-                <td class="govuk-table__cell"><code>serviceName</code></td>
-                <td class="govuk-table__cell">string</td>
-                <td class="govuk-table__cell">Service name in the navigation bar.</td>
-              </tr>
-              <tr class="govuk-table__row">
-                <td class="govuk-table__cell"><code>serviceUrl</code></td>
-                <td class="govuk-table__cell">string</td>
-                <td class="govuk-table__cell">Where the service name links to. Leave it out and the name renders as plain text. That is what the live page does.</td>
-              </tr>
-              <tr class="govuk-table__row">
-                <td class="govuk-table__cell"><code>user</code></td>
-                <td class="govuk-table__cell">object</td>
-                <td class="govuk-table__cell"><code>{ name, organisation }</code>, shown top right. Leave it out to hide the account menu. You can use either key on its own.</td>
-              </tr>
-              <tr class="govuk-table__row">
-                <td class="govuk-table__cell"><code>navigation</code></td>
-                <td class="govuk-table__cell">array</td>
-                <td class="govuk-table__cell"><code>[{ href, text }]</code>, passed straight to <code>govukServiceNavigation</code>.</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <details class="govuk-details x-source">
-            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Full template — <code>header/template.njk</code></span></summary>
+            </div>
+            <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="header-template">
             <div class="x-code">
-              <div class="x-code__bar">Nunjucks</div>
+              <div class="x-code__bar">Nunjucks — <code>header/template.njk</code></div>
               <pre><code>{#
   defra-internal — header
 
@@ -325,12 +307,10 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
   }) }}
 &lt;/header&gt;</code></pre>
             </div>
-          </details>
-
-          <details class="govuk-details x-source">
-            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Styles — <code>_defra-internal.scss</code>, header section</span></summary>
+            </div>
+            <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="header-styles">
             <div class="x-code">
-              <div class="x-code__bar">SCSS</div>
+              <div class="x-code__bar">SCSS — <code>_defra-internal.scss</code>, header section</div>
               <pre><code>// -----------------------------------------------------------------------------
 // Header
 // -----------------------------------------------------------------------------
@@ -490,7 +470,53 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
   border: 0;
 }</code></pre>
             </div>
-          </details>
+            </div>
+          </div>
+
+          <h3 class="govuk-heading-m">Options</h3>
+          <table class="govuk-table">
+            <caption class="govuk-table__caption govuk-visually-hidden">defraHeader parameters</caption>
+            <thead class="govuk-table__head">
+              <tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Name</th>
+                <th scope="col" class="govuk-table__header">Type</th>
+                <th scope="col" class="govuk-table__header">Description</th>
+              </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><code>organisationName</code></td>
+                <td class="govuk-table__cell">string</td>
+                <td class="govuk-table__cell">The logo text. Rendered with <code>safe</code>, so <code>&lt;br&gt;</code> controls where it wraps. Defaults to the Defra wording.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><code>homepageUrl</code></td>
+                <td class="govuk-table__cell">string</td>
+                <td class="govuk-table__cell">Where the logo links to. Defaults to <code>/</code>.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><code>serviceName</code></td>
+                <td class="govuk-table__cell">string</td>
+                <td class="govuk-table__cell">Service name in the navigation bar.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><code>serviceUrl</code></td>
+                <td class="govuk-table__cell">string</td>
+                <td class="govuk-table__cell">Where the service name links to. Leave it out and the name renders as plain text. That is what the live page does.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><code>user</code></td>
+                <td class="govuk-table__cell">object</td>
+                <td class="govuk-table__cell"><code>{ name, organisation }</code>, shown top right. Leave it out to hide the account menu. You can use either key on its own.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><code>navigation</code></td>
+                <td class="govuk-table__cell">array</td>
+                <td class="govuk-table__cell"><code>[{ href, text }]</code>, passed straight to <code>govukServiceNavigation</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+
 
           <p class="govuk-body">The macro file is a single line in both components. It passes the params object to the template by scope.</p>
           <div class="x-code x-code--standalone">
@@ -511,6 +537,20 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
             </div>
             <iframe class="x-example__frame" src="/v3/branding/examples/footer" title="Defra footer component example" height="280" loading="lazy"></iframe>
           </div>
+          <div class="govuk-tabs x-tabs" data-module="govuk-tabs">
+            <h2 class="govuk-tabs__title">Code</h2>
+            <ul class="govuk-tabs__list">
+              <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
+                <a class="govuk-tabs__tab" href="#footer-usage">Usage</a>
+              </li>
+              <li class="govuk-tabs__list-item">
+                <a class="govuk-tabs__tab" href="#footer-template">Full template</a>
+              </li>
+              <li class="govuk-tabs__list-item">
+                <a class="govuk-tabs__tab" href="#footer-styles">Styles</a>
+              </li>
+            </ul>
+            <div class="govuk-tabs__panel" id="footer-usage">
           <div class="x-code">
             <div class="x-code__bar">Nunjucks</div>
             <pre><code>{% from "macros/defra-internal/footer/macro.njk" import defraFooter %}
@@ -528,50 +568,10 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
   ]
 }) }}</code></pre>
           </div>
-
-          <h3 class="govuk-heading-m">Options</h3>
-          <table class="govuk-table">
-            <caption class="govuk-table__caption govuk-visually-hidden">defraFooter parameters</caption>
-            <thead class="govuk-table__head">
-              <tr class="govuk-table__row">
-                <th scope="col" class="govuk-table__header">Name</th>
-                <th scope="col" class="govuk-table__header">Type</th>
-                <th scope="col" class="govuk-table__header">Description</th>
-              </tr>
-            </thead>
-            <tbody class="govuk-table__body">
-              <tr class="govuk-table__row">
-                <td class="govuk-table__cell"><code>getHelp</code></td>
-                <td class="govuk-table__cell">object</td>
-                <td class="govuk-table__cell"><code>{ email, telephone, hours }</code>. Leave it out to hide the block. Each key renders only if you set it.</td>
-              </tr>
-              <tr class="govuk-table__row">
-                <td class="govuk-table__cell"><code>meta</code></td>
-                <td class="govuk-table__cell">string</td>
-                <td class="govuk-table__cell">A line naming the department behind the service.</td>
-              </tr>
-              <tr class="govuk-table__row">
-                <td class="govuk-table__cell"><code>links</code></td>
-                <td class="govuk-table__cell">array</td>
-                <td class="govuk-table__cell"><code>[{ href, text }]</code> support links, rendered as an inline list.</td>
-              </tr>
-              <tr class="govuk-table__row">
-                <td class="govuk-table__cell"><code>licence</code></td>
-                <td class="govuk-table__cell">boolean</td>
-                <td class="govuk-table__cell">Set to <code>false</code> to hide the Open Government Licence line. Shown by default.</td>
-              </tr>
-              <tr class="govuk-table__row">
-                <td class="govuk-table__cell"><code>copyright</code></td>
-                <td class="govuk-table__cell">boolean</td>
-                <td class="govuk-table__cell">Set to <code>false</code> to hide the Crown copyright line. Shown by default.</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <details class="govuk-details x-source">
-            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Full template — <code>footer/template.njk</code></span></summary>
+            </div>
+            <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="footer-template">
             <div class="x-code">
-              <div class="x-code__bar">Nunjucks</div>
+              <div class="x-code__bar">Nunjucks — <code>footer/template.njk</code></div>
               <pre><code>{#
   defra-internal — footer
 
@@ -654,12 +654,10 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
   &lt;/div&gt;
 &lt;/footer&gt;</code></pre>
             </div>
-          </details>
-
-          <details class="govuk-details x-source">
-            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Styles — <code>_defra-internal.scss</code>, footer section</span></summary>
+            </div>
+            <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="footer-styles">
             <div class="x-code">
-              <div class="x-code__bar">SCSS</div>
+              <div class="x-code__bar">SCSS — <code>_defra-internal.scss</code>, footer section</div>
               <pre><code>// -----------------------------------------------------------------------------
 // Footer
 // -----------------------------------------------------------------------------
@@ -721,7 +719,48 @@ body:has(&gt; .defra-internal-footer) {
   // ours, from `&amp;__link` above.
 }</code></pre>
             </div>
-          </details>
+            </div>
+          </div>
+
+          <h3 class="govuk-heading-m">Options</h3>
+          <table class="govuk-table">
+            <caption class="govuk-table__caption govuk-visually-hidden">defraFooter parameters</caption>
+            <thead class="govuk-table__head">
+              <tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Name</th>
+                <th scope="col" class="govuk-table__header">Type</th>
+                <th scope="col" class="govuk-table__header">Description</th>
+              </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><code>getHelp</code></td>
+                <td class="govuk-table__cell">object</td>
+                <td class="govuk-table__cell"><code>{ email, telephone, hours }</code>. Leave it out to hide the block. Each key renders only if you set it.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><code>meta</code></td>
+                <td class="govuk-table__cell">string</td>
+                <td class="govuk-table__cell">A line naming the department behind the service.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><code>links</code></td>
+                <td class="govuk-table__cell">array</td>
+                <td class="govuk-table__cell"><code>[{ href, text }]</code> support links, rendered as an inline list.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><code>licence</code></td>
+                <td class="govuk-table__cell">boolean</td>
+                <td class="govuk-table__cell">Set to <code>false</code> to hide the Open Government Licence line. Shown by default.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><code>copyright</code></td>
+                <td class="govuk-table__cell">boolean</td>
+                <td class="govuk-table__cell">Set to <code>false</code> to hide the Crown copyright line. Shown by default.</td>
+              </tr>
+            </tbody>
+          </table>
+
 
           <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
 
@@ -839,5 +878,12 @@ $govuk-include-default-font-face: true;</code></pre>
       </div>
     </div>
   </footer>
+
+  <!-- Initialises govuk-tabs on the code blocks. Without this the page still
+       works: every panel renders stacked, which is how govuk-tabs degrades. -->
+  <script type="module">
+    import { initAll } from '/plugin-assets/govuk-frontend/dist/govuk/govuk-frontend.min.js'
+    initAll()
+  </script>
 </body>
 </html>
