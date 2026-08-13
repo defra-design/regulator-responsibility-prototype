@@ -47,7 +47,6 @@ takes params and a `template.njk` that renders them:
 
 {{ defraFooter({
   getHelp: { email: "eprcustomerservice@defra.gov.uk", telephone: "0300 060 0002", hours: "Monday to Friday, 8am to 6pm" },
-  meta: "A Department for Environment, Food & Rural Affairs Digital, Data and Technology service",
   links: [{ href: "#", text: "Cookies" }],
   licence: true,
   copyright: true

@@ -502,7 +502,7 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
 
           <h2 class="govuk-heading-l" id="footer">Footer</h2>
 
-          <p class="govuk-body">The footer shows the same information as the GOV.UK footer it replaces. It has a Get help block, a line naming the department behind the service, support links, and the Open Government Licence and Crown copyright lines worded as the GOV.UK footer words them. The GOV.UK footer repeats the crest above the copyright line. This footer does not, because the Defra logo in the header already shows one.</p>
+          <p class="govuk-body">The footer shows the same information as the GOV.UK footer it replaces. It has a Get help block, support links, and the Open Government Licence and Crown copyright lines worded as the GOV.UK footer words them. The crest sits above the copyright line, the same way the GOV.UK footer draws it.</p>
 
           <div class="x-example">
             <div class="x-example__bar">
@@ -521,7 +521,6 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
     telephone: "0300 060 0002",
     hours: "Monday to Friday, 8am to 6pm"
   },
-  meta: "A Department for Environment, Food &amp; Rural Affairs Digital, Data and Technology service",
   links: [
     { href: "#", text: "Accessibility statement" },
     { href: "#", text: "Cookies" },
@@ -586,63 +585,72 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
     licence   {bool}    show the Open Government Licence line (default true)
     copyright {bool}    show the Crown copyright line (default true)
 
+  Layout follows the GDS footer exactly: everything sits in one growing column,
+  with the crest and Crown copyright as its only sibling. The crest is 102px
+  tall, so it has to sit alongside the full column — put it next to the licence
+  line alone and `align-items: flex-end` bottom-aligns that one line against the
+  tall crest, opening a gap above it.
+
+  This reuses govuk-frontend's own `govuk-footer__*` classes rather than
+  redeclaring them. They are top-level selectors, not nested under
+  `.govuk-footer`, so they apply here and the spacing cannot drift from the GDS
+  footer. Only the link colour is ours.
+
   Styles: app/assets/sass/_defra-internal.scss
 #}
 &lt;footer class="defra-internal-footer" role="contentinfo"&gt;
   &lt;div class="govuk-width-container"&gt;
-    {% if params.getHelp %}
-      &lt;div class="govuk-!-margin-bottom-6"&gt;
-        &lt;h2 class="govuk-heading-s govuk-!-margin-bottom-2"&gt;Get help&lt;/h2&gt;
-        {% if params.getHelp.email %}
-          &lt;p class="govuk-body-s govuk-!-margin-bottom-1"&gt;Email: &lt;a class="defra-internal-footer__link" href="mailto:{{ params.getHelp.email }}"&gt;{{ params.getHelp.email }}&lt;/a&gt;&lt;/p&gt;
+    &lt;div class="govuk-footer__meta"&gt;
+      &lt;div class="govuk-footer__meta-item govuk-footer__meta-item--grow"&gt;
+        {% if params.getHelp %}
+          &lt;div class="govuk-!-margin-bottom-6"&gt;
+            &lt;h2 class="govuk-heading-s govuk-!-margin-bottom-2"&gt;Get help&lt;/h2&gt;
+            {% if params.getHelp.email %}
+              &lt;p class="govuk-body-s govuk-!-margin-bottom-1"&gt;Email: &lt;a class="defra-internal-footer__link" href="mailto:{{ params.getHelp.email }}"&gt;{{ params.getHelp.email }}&lt;/a&gt;&lt;/p&gt;
+            {% endif %}
+            {% if params.getHelp.telephone %}
+              &lt;p class="govuk-body-s govuk-!-margin-bottom-1"&gt;Telephone: {{ params.getHelp.telephone }}&lt;/p&gt;
+            {% endif %}
+            {% if params.getHelp.hours %}
+              &lt;p class="govuk-body-s govuk-!-margin-bottom-0"&gt;{{ params.getHelp.hours }}&lt;/p&gt;
+            {% endif %}
+          &lt;/div&gt;
         {% endif %}
-        {% if params.getHelp.telephone %}
-          &lt;p class="govuk-body-s govuk-!-margin-bottom-1"&gt;Telephone: {{ params.getHelp.telephone }}&lt;/p&gt;
+
+        {% if params.meta %}
+          &lt;p class="govuk-body-s govuk-!-margin-bottom-2"&gt;{{ params.meta }}&lt;/p&gt;
         {% endif %}
-        {% if params.getHelp.hours %}
-          &lt;p class="govuk-body-s govuk-!-margin-bottom-0"&gt;{{ params.getHelp.hours }}&lt;/p&gt;
+
+        {% if params.links.length %}
+          &lt;h2 class="govuk-visually-hidden"&gt;Support links&lt;/h2&gt;
+          &lt;ul class="govuk-footer__inline-list"&gt;
+            {% for link in params.links %}
+              &lt;li class="govuk-footer__inline-list-item"&gt;
+                &lt;a class="defra-internal-footer__link" href="{{ link.href }}"&gt;{{ link.text }}&lt;/a&gt;
+              &lt;/li&gt;
+            {% endfor %}
+          &lt;/ul&gt;
         {% endif %}
-      &lt;/div&gt;
-    {% endif %}
 
-    {% if params.meta %}
-      &lt;p class="govuk-body-s govuk-!-margin-bottom-2"&gt;{{ params.meta }}&lt;/p&gt;
-    {% endif %}
-
-    {% if params.links.length %}
-      &lt;h2 class="govuk-visually-hidden"&gt;Support links&lt;/h2&gt;
-      &lt;ul class="govuk-footer__inline-list"&gt;
-        {% for link in params.links %}
-          &lt;li class="govuk-footer__inline-list-item"&gt;
-            &lt;a class="defra-internal-footer__link" href="{{ link.href }}"&gt;{{ link.text }}&lt;/a&gt;
-          &lt;/li&gt;
-        {% endfor %}
-      &lt;/ul&gt;
-    {% endif %}
-
-    {# Licence and copyright as the GDS footer states them: the OGL logo and
-       wording on the left, Crown copyright on the right, stacking on narrow
-       screens. The crest is not repeated above the copyright line the way the
-       GDS footer does it — the Defra lockup in the header already carries one. #}
-    {% if params.licence !== false or params.copyright !== false %}
-      &lt;div class="defra-internal-footer__meta"&gt;
         {% if params.licence !== false %}
-          &lt;div class="defra-internal-footer__licence"&gt;
-            &lt;svg aria-hidden="true" focusable="false" class="govuk-footer__licence-logo" … /&gt;
-            &lt;span class="govuk-body-s govuk-!-margin-bottom-0"&gt;
-              All content is available under the
-              &lt;a class="defra-internal-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license"&gt;Open Government Licence v3.0&lt;/a&gt;, except where otherwise stated
-            &lt;/span&gt;
-          &lt;/div&gt;
-        {% endif %}
-
-        {% if params.copyright !== false %}
-          &lt;div class="defra-internal-footer__copyright"&gt;
-            &lt;a class="defra-internal-footer__link govuk-body-s" href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/"&gt;&amp;copy; Crown copyright&lt;/a&gt;
-          &lt;/div&gt;
+          &lt;svg aria-hidden="true" focusable="false" class="govuk-footer__licence-logo" … /&gt;
+          {# `govuk-!-margin-bottom-0` matters: this span is inline-block, so the
+             15px bottom margin `govuk-body-s` brings would make the column
+             taller than its text and lift this line clear of the Crown
+             copyright it is meant to sit level with. #}
+          &lt;span class="govuk-footer__licence-description govuk-body-s govuk-!-margin-bottom-0"&gt;
+            All content is available under the
+            &lt;a class="defra-internal-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license"&gt;Open Government Licence v3.0&lt;/a&gt;, except where otherwise stated
+          &lt;/span&gt;
         {% endif %}
       &lt;/div&gt;
-    {% endif %}
+
+      {% if params.copyright !== false %}
+        &lt;div class="govuk-footer__meta-item"&gt;
+          &lt;a class="defra-internal-footer__link govuk-footer__copyright-logo govuk-body-s" href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/"&gt;&amp;copy; Crown copyright&lt;/a&gt;
+        &lt;/div&gt;
+      {% endif %}
+    &lt;/div&gt;
   &lt;/div&gt;
 &lt;/footer&gt;</code></pre>
             </div>
@@ -705,35 +713,12 @@ body:has(&gt; .defra-internal-footer) {
     }
   }
 
-  // Licence and copyright share a row, as they do in the GDS footer: licence
-  // left, copyright right. The GDS original uses a two-column grid sized in
-  // thirds; a flex row is enough here, and lets the copyright drop under the
-  // licence text on narrow screens rather than being squeezed.
-  &amp;__meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    column-gap: govuk-spacing(4);
-    row-gap: govuk-spacing(2);
-  }
-
-  // The OGL logo sits on the same baseline as the first line of the licence
-  // wording, matching `govuk-footer__licence-description`.
-  &amp;__licence {
-    flex: 1 1 20em;
-
-    .govuk-footer__licence-logo {
-      display: inline-block;
-      margin-right: govuk-spacing(2);
-      vertical-align: top;
-      forced-color-adjust: auto;
-    }
-  }
-
-  &amp;__copyright {
-    flex: 0 0 auto;
-  }
+  // The licence and copyright row needs no styles of its own. The markup uses
+  // govuk-frontend's `govuk-footer__meta`, `__meta-item`, `__licence-logo`,
+  // `__licence-description` and `__copyright-logo` classes, which are top-level
+  // selectors rather than nested under `.govuk-footer`, so they apply here and
+  // keep this row pixel-identical to the GDS footer. Only the link colour is
+  // ours, from `&amp;__link` above.
 }</code></pre>
             </div>
           </details>
