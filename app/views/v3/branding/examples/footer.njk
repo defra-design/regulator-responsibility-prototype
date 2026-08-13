@@ -1,0 +1,48 @@
+{# ============================================================
+   Component preview — internal-defra footer, in isolation.
+   Renders ONLY defraFooter(): the Get help block, the departmental
+   meta line, the support links and the Open Government Licence line.
+
+   Rendered by: GET /v3/branding/examples/footer
+   Embedded by: /docs/shared/implementation/internal-defra-components
+   ============================================================ #}
+{% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
+{% from "macros/internal-defra/footer/macro.njk" import defraFooter %}
+
+{% block pageTitle %}Defra footer – component example – GOV.UK{% endblock %}
+
+{# The typeface token — without it the chrome renders in GDS Transport. #}
+{% set bodyClasses = "app-brand-defra" %}
+
+{% block skipLink %}{% endblock %}
+{% block header %}{% endblock %}
+{% block beforeContent %}{% endblock %}
+
+{% block footer %}
+  {{ defraFooter({
+    getHelp: {
+      email: "eprcustomerservice@defra.gov.uk",
+      telephone: "0300 060 0002",
+      hours: "Monday to Friday, 8am to 6pm"
+    },
+    meta: "A Department for Environment, Food & Rural Affairs Digital, Data and Technology service",
+    links: [
+      { href: "#", text: "Accessibility statement" },
+      { href: "#", text: "Cookies" },
+      { href: "#", text: "Privacy" }
+    ]
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <style>
+    /* Trim the main wrapper so the framed preview shows the component alone. */
+    .govuk-main-wrapper { padding: 0; }
+
+    /* Undo the sticky-footer rule for the preview only. On a real page it holds
+       the footer at the bottom of a short viewport; in an isolated frame with no
+       content above it, it would just leave a gap. */
+    body:has(> .hods-footer) { min-height: 0; }
+    body:has(> .hods-footer) > .hods-footer { position: static; }
+  </style>
+{% endblock %}

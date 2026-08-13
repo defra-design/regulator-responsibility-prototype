@@ -1,0 +1,45 @@
+{# ============================================================
+   Component preview — the typeface switch, in isolation.
+   The same GOV.UK Frontend components rendered twice: default
+   (GDS Transport) and inside `.app-brand-defra` (Arial). Proves the
+   switch reaches components by the custom property alone, with no
+   markup change on either side.
+
+   Rendered by: GET /v3/branding/examples/typeface
+   Embedded by: /docs/shared/implementation/internal-defra-components
+   ============================================================ #}
+{% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
+
+{% block pageTitle %}Typeface switch – component example – GOV.UK{% endblock %}
+
+{% block skipLink %}{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block beforeContent %}{% endblock %}
+
+{% block content %}
+  <style>
+    .govuk-main-wrapper { padding-top: 15px; padding-bottom: 15px; }
+    /* Rule between the two specimens so the comparison reads as a pair. */
+    .x-specimen + .x-specimen { border-left: 1px solid #b1b4b6; }
+    .x-specimen__label {
+      font-family: "GDS Transport", arial, sans-serif;
+      font-size: 0.875rem; font-weight: 700; color: #505a5f;
+      text-transform: uppercase; letter-spacing: .03em; margin: 0 0 10px;
+    }
+  </style>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-one-half x-specimen">
+      <p class="x-specimen__label">Default &mdash; GDS Transport</p>
+      {% set specimenId = "default" %}
+      {% include "v3/branding/examples/_typeface-specimen.njk" %}
+    </div>
+
+    <div class="govuk-grid-column-one-half x-specimen app-brand-defra">
+      <p class="x-specimen__label">app-brand-defra &mdash; Arial</p>
+      {% set specimenId = "defra" %}
+      {% include "v3/branding/examples/_typeface-specimen.njk" %}
+    </div>
+  </div>
+{% endblock %}

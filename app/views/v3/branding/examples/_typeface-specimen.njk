@@ -1,0 +1,21 @@
+{# One typeface specimen — identical markup on both sides of the comparison in
+   examples/typeface.njk, so the only difference is the scoping class above it.
+   `specimenId` keeps the input ids unique across the two copies. #}
+
+<h2 class="govuk-heading-m">Certificates of compliance</h2>
+
+<p class="govuk-body">Every govuk-frontend, MoJ and DWP component asks for its
+typeface through <code>$govuk-font-family</code>, so one custom property switches
+all of them at once.</p>
+
+{{ govukInput({
+  id: "producer-name-" + specimenId,
+  name: "producer-name-" + specimenId,
+  label: { text: "Producer name" },
+  hint: { text: "For example, Riverbank Drinks Ltd" },
+  spellcheck: false
+}) }}
+
+{{ govukTag({ text: "Accepted", classes: "govuk-tag--green" }) }}
+
+{{ govukButton({ text: "Continue", classes: "govuk-!-margin-top-4" }) }}
