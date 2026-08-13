@@ -5,7 +5,8 @@
 // Team-based filtering, user context middleware, and role guard
 // for the v2 case management dashboard.
 //
-// Exports: filterTasksForTeam, attachCurrentUser, requireRole
+// Exports: filterTasksForTeam, attachCurrentUser, organisationForRegion,
+//          findMemberById, requireRole
 //
 // ============================================
 
@@ -60,6 +61,51 @@ function filterTasksForTeam (tasks, team) {
 // USER CONTEXT MIDDLEWARE
 // ============================================
 
+// The regulator each nation's members work for. Every member in
+// team-config.json carries a `region`, so the organisation is derived rather
+// than stored twice. Used by the Defra-branded header, which shows the signed-in
+// user's organisation alongside their name.
+var REGULATOR_BY_REGION = {
+  England: 'Environment Agency',
+  Wales: 'Natural Resources Wales',
+  Scotland: 'Scottish Environment Protection Agency',
+  'Northern Ireland': 'Northern Ireland Environment Agency'
+}
+
+/**
+ * Resolve a member's region to the regulator they work for.
+ * @param {string|null} region e.g. "Wales"
+ * @returns {string|null} regulator name, or null if the region is unknown
+ */
+function organisationForRegion (region) {
+  return REGULATOR_BY_REGION[region] || null
+}
+
+/**
+ * Find a member by id across every team and role.
+ * v3 stores its signed-in user in session as { id, name, role, team }; this
+ * looks the id back up in team-config so the extra fields on the member —
+ * currently `region` — are available without duplicating them into session.
+ *
+ * @param {string} id e.g. "cs-cw-01"
+ * @returns {object|null} the member object, or null if the id is unknown
+ */
+function findMemberById (id) {
+  if (!id) return null
+
+  var teams = Object.keys(teamConfig.teams)
+  for (var i = 0; i < teams.length; i++) {
+    var members = teamConfig.teams[teams[i]].members || {}
+    var roles = Object.keys(members)
+    for (var j = 0; j < roles.length; j++) {
+      var found = members[roles[j]].find(function (m) { return m.id === id })
+      if (found) return found
+    }
+  }
+
+  return null
+}
+
 /**
  * Middleware that reads team/role from session and attaches a currentUser
  * object to res.locals for use in templates.
@@ -77,6 +123,7 @@ function attachCurrentUser (req, res, next) {
     var member = (config && config.members && config.members[role] && config.members[role][0]) || null
     var userName = member ? member.name : 'Unknown User'
     var memberId = member ? member.id : null
+    var region = member ? member.region : null
 
     res.locals.currentUser = {
       team: team,
@@ -84,7 +131,9 @@ function attachCurrentUser (req, res, next) {
       teamLabel: teamLabel,
       roleLabel: roleLabel,
       userName: userName,
-      memberId: memberId
+      memberId: memberId,
+      region: region,
+      organisation: organisationForRegion(region)
     }
   }
 
@@ -122,5 +171,7 @@ function requireRole (req, res, next) {
 module.exports = {
   filterTasksForTeam: filterTasksForTeam,
   attachCurrentUser: attachCurrentUser,
+  organisationForRegion: organisationForRegion,
+  findMemberById: findMemberById,
   requireRole: requireRole
 }

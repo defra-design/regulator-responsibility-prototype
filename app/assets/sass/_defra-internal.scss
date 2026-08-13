@@ -251,4 +251,34 @@ body:has(> .defra-internal-footer) {
       color: $govuk-focus-text-colour;
     }
   }
+
+  // Licence and copyright share a row, as they do in the GDS footer: licence
+  // left, copyright right. The GDS original uses a two-column grid sized in
+  // thirds; a flex row is enough here, and lets the copyright drop under the
+  // licence text on narrow screens rather than being squeezed.
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    column-gap: govuk-spacing(4);
+    row-gap: govuk-spacing(2);
+  }
+
+  // The OGL logo sits on the same baseline as the first line of the licence
+  // wording, matching `govuk-footer__licence-description`.
+  &__licence {
+    flex: 1 1 20em;
+
+    .govuk-footer__licence-logo {
+      display: inline-block;
+      margin-right: govuk-spacing(2);
+      vertical-align: top;
+      forced-color-adjust: auto;
+    }
+  }
+
+  &__copyright {
+    flex: 0 0 auto;
+  }
 }

@@ -49,13 +49,14 @@ takes params and a `template.njk` that renders them:
   getHelp: { email: "eprcustomerservice@defra.gov.uk", telephone: "0300 060 0002", hours: "Monday to Friday, 8am to 6pm" },
   meta: "A Department for Environment, Food & Rural Affairs Digital, Data and Technology service",
   links: [{ href: "#", text: "Cookies" }],
-  licence: true
+  licence: true,
+  copyright: true
 }) }}
 ```
 
 Every param is optional — omit `user` and the account menu disappears, omit
 `getHelp` and the contact block does, set `licence: false` to drop the Open
-Government Licence line.
+Government Licence line and `copyright: false` to drop the Crown copyright line.
 
 ## Brand
 

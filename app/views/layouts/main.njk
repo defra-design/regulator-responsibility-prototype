@@ -12,12 +12,18 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
    standard GDS header/footer, byte-identical to before. #}
 {% block header %}
 {% if brand == "defra-internal" %}
-  {# No serviceUrl: the Defra header shows the service name as plain text, not a
-     link. Pass serviceUrl to the macro if you want it linked. #}
+  {# `currentUser` comes from rbac.js attachCurrentUser and is only set once a
+     team and role are chosen, so the defaults cover every other page. Its
+     `organisation` is derived there from the member's region.
+
+     This branch ignores `showChangeRole` / `showManageAccount`: the Defra
+     navigation is fixed, and Manage account lives in the header rather than on
+     the page. Thread those flags through if a branded page ever needs them. #}
   {{ defraHeader({
     serviceName: serviceName | default("pEPR: Regulators' Service"),
+    serviceUrl: "/" ~ version ~ "/regulator-index",
     user: {
-      name: currentUser.name | default("Syed Raza"),
+      name: currentUser.userName | default("Syed Raza"),
       organisation: currentUser.organisation | default("Environment Agency")
     },
     navigation: [

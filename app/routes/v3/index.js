@@ -15,6 +15,8 @@
 const govukPrototypeKit = require("govuk-prototype-kit");
 const router = govukPrototypeKit.requests.setupRouter("/v3");
 
+const { findMemberById, organisationForRegion } = require('../../lib/rbac');
+
 // Import route modules
 const { registerManageRegistrationRoutes } = require('./manage-registration');
 const { registerManageRegistrationAllocationRoutes } = require('./manage-registration-allocation');
@@ -49,6 +51,26 @@ router.use(function (req, res, next) {
       team: 'compliance-schemes'
     }
   }
+
+  // The Prototype Kit exposes session data to templates as `data.*`, so the
+  // bare `currentUser` a template sees is res.locals. Mirror the session user
+  // there in the shape templates expect, with the organisation derived from the
+  // region. The Defra-branded header reads this to show who is signed in;
+  // unbranded pages ignore it.
+  //
+  // Personas set by the allocation and casework journeys already carry a
+  // `region`, so prefer theirs; fall back to looking the id up in team-config
+  // for the plainer users that only store { id, name, role, team }.
+  const sessionUser = req.session.data['currentUser']
+  const member = findMemberById(sessionUser.id)
+  const region = sessionUser.region || (member ? member.region : null)
+
+  res.locals.currentUser = Object.assign({}, sessionUser, {
+    userName: sessionUser.name,
+    region: region,
+    organisation: organisationForRegion(region)
+  })
+
   next()
 })
 
