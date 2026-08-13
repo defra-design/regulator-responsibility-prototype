@@ -149,11 +149,11 @@
 
           <h1 class="govuk-heading-xl">Defra internal branding components</h1>
 
-          <p class="govuk-body-l">Three components put Defra chrome on an internal regulator service in place of GOV.UK chrome: a header, a footer, and a typeface switch that changes every GOV.UK Frontend component at once.</p>
+          <p class="govuk-body-l">Three components make an internal regulator service Defra-branded instead of GOV.UK-branded: a header, a footer and a typeface switch. The typeface switch changes every GOV.UK Frontend component at once.</p>
 
-          <p class="govuk-body">They were extracted from the Home Office Design System header and footer and the Defra theme layered over them in <a class="govuk-link" href="https://github.com/defra-design/reex-regulator-prototype">defra-design/reex-regulator-prototype</a>, then re-authored here as Nunjucks macros and a single SCSS partial with no <code>home-office-kit</code> dependency. The only runtime dependency is GOV.UK Frontend v5.13.0.</p>
+          <p class="govuk-body">The header and footer started as Home Office Design System components with a Defra theme over them, in <a class="govuk-link" href="https://github.com/defra-design/reex-regulator-prototype">defra-design/reex-regulator-prototype</a>. They were rewritten here as Nunjucks macros and a single SCSS partial, with no <code>home-office-kit</code> dependency. The only runtime dependency is GOV.UK Frontend v5.13.0.</p>
 
-          <p class="govuk-body">Live on <a class="govuk-link" href="/v3/branding/regulator-index-defra">the Defra regulator index</a>. The examples below render the real components from source, so they cannot fall out of step with the code.</p>
+          <p class="govuk-body">You can see them live on <a class="govuk-link" href="/v3/branding/regulator-index-defra">the Defra regulator index</a>. The examples below render the real components from source, so they always match the code.</p>
 
           <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
 
@@ -187,7 +187,7 @@
             </tbody>
           </table>
 
-          <p class="govuk-body">All three sets of styles live in one partial, <code>app/assets/sass/_defra-internal.scss</code>, imported from <code>application.scss</code>. It uses the GOV.UK Frontend Sass helpers throughout — <code>govuk-colour()</code>, <code>govuk-spacing()</code>, <code>govuk-font()</code>, <code>govuk-link-common</code>, <code>govuk-focused-text</code> — so govuk-frontend must be available to the compiler. These three variables sit at the top of the partial and are used by the sections quoted below:</p>
+          <p class="govuk-body">All three sets of styles live in one partial, <code>app/assets/sass/_defra-internal.scss</code>. <code>application.scss</code> imports it. The partial uses the GOV.UK Frontend Sass helpers throughout, such as <code>govuk-colour()</code>, <code>govuk-spacing()</code>, <code>govuk-font()</code>, <code>govuk-link-common</code> and <code>govuk-focused-text</code>. This means govuk-frontend must be available to the compiler. The three variables below sit at the top of the partial. The sections quoted later use them.</p>
 
           <div class="x-code x-code--standalone">
             <div class="x-code__bar">SCSS — <code>_defra-internal.scss</code>, variables</div>
@@ -203,7 +203,7 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
 
           <h2 class="govuk-heading-l" id="header">Header</h2>
 
-          <p class="govuk-body">A Defra text lock-up with the GOV.UK crest and a green keyline, standing in for the GOV.UK logo; the signed-in user and their organisation on the right; and the GOV.UK service navigation component below, with the grey band stripped so it sits inside the header's green keyline.</p>
+          <p class="govuk-body">A Defra logo replaces the GOV.UK logo. The logo is text with the GOV.UK crest and a green keyline. The signed-in user's name and organisation sit on the right. The GOV.UK service navigation component sits below, with the grey band removed so it sits inside the header's green keyline.</p>
 
           <div class="x-example">
             <div class="x-example__bar">
@@ -245,12 +245,12 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell"><code>organisationName</code></td>
                 <td class="govuk-table__cell">string</td>
-                <td class="govuk-table__cell">Lock-up text. Rendered with <code>safe</code>, so <code>&lt;br&gt;</code> controls the wrap. Defaults to the Defra lock-up.</td>
+                <td class="govuk-table__cell">The logo text. Rendered with <code>safe</code>, so <code>&lt;br&gt;</code> controls where it wraps. Defaults to the Defra wording.</td>
               </tr>
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell"><code>homepageUrl</code></td>
                 <td class="govuk-table__cell">string</td>
-                <td class="govuk-table__cell">Where the lock-up links to. Defaults to <code>/</code>.</td>
+                <td class="govuk-table__cell">Where the logo links to. Defaults to <code>/</code>.</td>
               </tr>
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell"><code>serviceName</code></td>
@@ -260,12 +260,12 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell"><code>serviceUrl</code></td>
                 <td class="govuk-table__cell">string</td>
-                <td class="govuk-table__cell">Where the service name links to. Omit and it renders as plain text — which is what the live page does.</td>
+                <td class="govuk-table__cell">Where the service name links to. Leave it out and the name renders as plain text. That is what the live page does.</td>
               </tr>
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell"><code>user</code></td>
                 <td class="govuk-table__cell">object</td>
-                <td class="govuk-table__cell"><code>{ name, organisation }</code>, shown top right. Omit to hide the account menu; either key can stand alone.</td>
+                <td class="govuk-table__cell"><code>{ name, organisation }</code>, shown top right. Leave it out to hide the account menu. You can use either key on its own.</td>
               </tr>
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell"><code>navigation</code></td>
@@ -492,7 +492,7 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
             </div>
           </details>
 
-          <p class="govuk-body">The macro file itself is a one-liner in both components — the params object is passed to the template by scope:</p>
+          <p class="govuk-body">The macro file is a single line in both components. It passes the params object to the template by scope.</p>
           <div class="x-code x-code--standalone">
             <div class="x-code__bar">Nunjucks — <code>header/macro.njk</code></div>
             <pre><code>{% macro defraHeader(params) %}{% include "macros/defra-internal/header/template.njk" %}{% endmacro %}</code></pre>
@@ -502,7 +502,7 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
 
           <h2 class="govuk-heading-l" id="footer">Footer</h2>
 
-          <p class="govuk-body">Carries the same information as the GOV.UK footer it replaces: a Get help block, the departmental service line, support links, and the Open Government Licence and Crown copyright lines as the GOV.UK footer states them. The crest is not repeated above the copyright line the way the GOV.UK footer does it, because the Defra lockup in the header already carries one.</p>
+          <p class="govuk-body">The footer shows the same information as the GOV.UK footer it replaces. It has a Get help block, a line naming the department behind the service, support links, and the Open Government Licence and Crown copyright lines worded as the GOV.UK footer words them. The GOV.UK footer repeats the crest above the copyright line. This footer does not, because the Defra logo in the header already shows one.</p>
 
           <div class="x-example">
             <div class="x-example__bar">
@@ -544,12 +544,12 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell"><code>getHelp</code></td>
                 <td class="govuk-table__cell">object</td>
-                <td class="govuk-table__cell"><code>{ email, telephone, hours }</code>. Omit to hide the block; each key renders only if present.</td>
+                <td class="govuk-table__cell"><code>{ email, telephone, hours }</code>. Leave it out to hide the block. Each key renders only if you set it.</td>
               </tr>
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell"><code>meta</code></td>
                 <td class="govuk-table__cell">string</td>
-                <td class="govuk-table__cell">The departmental service line.</td>
+                <td class="govuk-table__cell">A line naming the department behind the service.</td>
               </tr>
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell"><code>links</code></td>
@@ -559,12 +559,12 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell"><code>licence</code></td>
                 <td class="govuk-table__cell">boolean</td>
-                <td class="govuk-table__cell">Set <code>false</code> to drop the Open Government Licence line. Defaults to shown.</td>
+                <td class="govuk-table__cell">Set to <code>false</code> to hide the Open Government Licence line. Shown by default.</td>
               </tr>
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell"><code>copyright</code></td>
                 <td class="govuk-table__cell">boolean</td>
-                <td class="govuk-table__cell">Set <code>false</code> to drop the Crown copyright line. Defaults to shown.</td>
+                <td class="govuk-table__cell">Set to <code>false</code> to hide the Crown copyright line. Shown by default.</td>
               </tr>
             </tbody>
           </table>
@@ -742,7 +742,7 @@ body:has(&gt; .defra-internal-footer) {
 
           <h2 class="govuk-heading-l" id="typeface">Typeface</h2>
 
-          <p class="govuk-body">Defra uses Arial where GOV.UK uses GDS Transport. The same markup renders in both below — the only difference is one class on the container.</p>
+          <p class="govuk-body">Defra uses Arial where GOV.UK uses GDS Transport. The example below renders the same markup in both typefaces. The only difference is one class on the container.</p>
 
           <div class="x-example">
             <div class="x-example__bar">
@@ -754,9 +754,9 @@ body:has(&gt; .defra-internal-footer) {
 
           <p class="value-prop">govuk-frontend never sets <code>font-family</code> on <code>body</code> — it sets it per component, about 70 selectors deep. A scoping class on an ancestor therefore cannot change the typeface by inheritance. Routing the Sass token through a CSS custom property turns those 70 declarations into one runtime switch.</p>
 
-          <p class="govuk-body">Two files do the work. <code>settings.scss</code> is imported <strong>before</strong> govuk-frontend and the other plugins, so it configures how they compile:</p>
+          <p class="govuk-body">Two files do the work. The Prototype Kit imports <code>settings.scss</code> <strong>before</strong> govuk-frontend and the other plugins, so it configures how they compile.</p>
 
-          <p class="govuk-body">The same token is re-asserted at the top of <code>application.scss</code>. Installed plugin stylesheets compile in between and re-forward govuk-frontend with their own tokens, resetting it for everything after them — including this project's own styles. Both declarations are needed; drop the second and the Defra lock-up, the footer and every <code>.v3-*</code> component quietly fall back to GDS Transport.</p>
+          <p class="govuk-body">The same token is then set again at the top of <code>application.scss</code>. Plugin stylesheets compile in between. They re-forward govuk-frontend with their own tokens, which resets the value for everything after them, including this project's own styles. You need both declarations. Without the second one, the Defra logo, the footer and every <code>.v3-*</code> component quietly fall back to GDS Transport.</p>
 
           <div class="x-code x-code--standalone">
             <div class="x-code__bar">SCSS — <code>app/assets/sass/settings.scss</code></div>
@@ -795,7 +795,7 @@ $govuk-font-family-print: var(--app-font-family-print, sans-serif);
 $govuk-include-default-font-face: true;</code></pre>
           </div>
 
-          <p class="govuk-body">Then any scope opts in by setting the property. Put <code>defra-internal</code> on <code>&lt;body&gt;</code> to switch a whole page, or on any ancestor to switch part of one:</p>
+          <p class="govuk-body">Any scope then opts in by setting the property. Put <code>defra-internal</code> on <code>&lt;body&gt;</code> to switch a whole page. Put it on any other ancestor to switch part of a page.</p>
 
           <div class="x-code x-code--standalone">
             <div class="x-code__bar">SCSS — <code>_defra-internal.scss</code>, typeface section</div>
@@ -820,7 +820,7 @@ $govuk-include-default-font-face: true;</code></pre>
 }</code></pre>
           </div>
 
-          <p class="govuk-body">No <code>!important</code>, no <code>*</code> selector, and anything that deliberately sets its own font — monospace code blocks, the email-client preview — keeps it. The fallback in the <code>var()</code> is the GDS default, so nothing changes until a scope opts in.</p>
+          <p class="govuk-body">This needs no <code>!important</code> and no <code>*</code> selector. Anything that deliberately sets its own font keeps it, such as monospace code blocks and the email-client preview. The fallback in the <code>var()</code> is the GDS default, so nothing changes until a scope opts in.</p>
 
           <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
           <p class="govuk-body-s">Source: <code>app/views/macros/defra-internal/README.md</code>. Component previews render from <code>app/views/v3/branding/examples/</code>.</p>
