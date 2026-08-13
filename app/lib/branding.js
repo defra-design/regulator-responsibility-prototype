@@ -8,9 +8,9 @@
 // TO BRAND A FOLDER: add one line to BRANDED_PATHS below. To unbrand: delete it.
 // Longest prefix wins, so a subtree can opt back out with `null`.
 //
-//   ['/v3',            'internal-defra'],   // the whole version
+//   ['/v3',            'defra-internal'],   // the whole version
 //   ['/v3/main',       null],               // ...except this subtree
-//   ['/v3/allocation', 'internal-defra'],   // or just one folder
+//   ['/v3/allocation', 'defra-internal'],   // or just one folder
 //
 // A brand name must be handled in layouts/main.njk, which calls that brand's
 // header and footer macros. `bodyClasses` carries the typeface token.
@@ -18,14 +18,14 @@
 // Known brands. Guards against a typo in BRANDED_PATHS half-branding a folder —
 // body class applied, but no matching branch in the layout.
 const BRANDS = {
-  'internal-defra': { bodyClasses: 'defra-internal' }
+  'defra-internal': { bodyClasses: 'defra-internal' }
 }
 
 const BRANDED_PATHS = [
   // Note: /v3/branding also holds regulator-index-gds, the deliberate GDS
   // comparison page — so brand the Defra page itself, not the folder.
-  ['/v3/branding/regulator-index-defra', 'internal-defra'],
-  ['/v3/caseworking/compliance-checking', 'internal-defra']
+  ['/v3/branding/regulator-index-defra', 'defra-internal'],
+  ['/v3/caseworking/compliance-checking', 'defra-internal']
 ]
 
 /**

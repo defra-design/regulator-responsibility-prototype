@@ -5,13 +5,13 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
 
 {% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
 
-{% from "macros/internal-defra/header/macro.njk" import defraHeader %}
-{% from "macros/internal-defra/footer/macro.njk" import defraFooter %}
+{% from "macros/defra-internal/header/macro.njk" import defraHeader %}
+{% from "macros/defra-internal/footer/macro.njk" import defraFooter %}
 
 {# Branded chrome, if lib/branding.js maps this URL to a brand. Otherwise the
    standard GDS header/footer, byte-identical to before. #}
 {% block header %}
-{% if brand == "internal-defra" %}
+{% if brand == "defra-internal" %}
   {# No serviceUrl: the Defra header shows the service name as plain text, not a
      link. Pass serviceUrl to the macro if you want it linked. #}
   {{ defraHeader({
@@ -59,7 +59,7 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
 {% endblock %}
 
 {% block footer %}
-  {% if brand == "internal-defra" %}
+  {% if brand == "defra-internal" %}
     {{ defraFooter({
       getHelp: {
         email: "eprcustomerservice@defra.gov.uk",

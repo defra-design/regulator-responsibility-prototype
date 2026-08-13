@@ -1,9 +1,43 @@
 {
-  "generatedAt": "2026-08-13T08:06:54.880Z",
+  "generatedAt": "2026-08-13T15:58:56.294Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": null,
+        "title": "feat(report): carry contact name and email on the lists that need chasing",
+        "body": "The report spreadsheet ended every sheet at the organisation and the\ndecision, so a row that needed following up was a name to go and look up\none at a time. The list download from the certificates page has carried\ncontact details since AMCR-215.\n\nNot submitted and Cancelled now end with Contact name and Contact email.\nAccepted carries none, the same rule the list download follows — an\naccepted case needs no chasing — and that holds for both accepted\nsheets, whether or not the producer met its obligations.\n\nThe schemes workbook and the combined report CSV follow from the same\ncolumn definitions, so the three exports cannot describe one list\ndifferently. On the combined CSV an accepted row is blank rather than\n\"No data\": the contact is not missing there, it is not a column that\nlist carries.\n\nbuildEventLog dropped the certificate's contact, so it is carried\nthrough the event and the report row to reach the columns.\n\nAlso gives each padded producer its own contact. The report is\ndemonstrated at 390 producers by cloning one certificate, which would\nhave put one name and address against forty organisations.",
+        "date": "2026-08-13",
+        "isoDate": "2026-08-13T09:07:50+01:00",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "0c4f0f7b799c85e05bb413b026f1ac846987a16d",
+            "shortSha": "0c4f0f7",
+            "subject": "feat(report): carry contact name and email on the lists that need chasing",
+            "isoDate": "2026-08-13T09:07:50+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0c4f0f7b799c85e05bb413b026f1ac846987a16d"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(main): drop organisation details from the reporting processes",
+        "body": "The Reporting page sub-navigation carried five processes. Organisation\ndetails is not one the regulator reports on, so it is removed and the\npage states four: certificates, approved and delegated people,\nregistration and packaging data.\n\nAlso sets activeTab on the Reporting render, as the two report pages\nalready do, so the sub-navigation knows which process it is on.",
+        "date": "2026-08-13",
+        "isoDate": "2026-08-13T09:07:34+01:00",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "33efc7b55b5c6ef958d31932339696abbffd0a62",
+            "shortSha": "33efc7b",
+            "subject": "feat(main): drop organisation details from the reporting processes",
+            "isoDate": "2026-08-13T09:07:34+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/33efc7b55b5c6ef958d31932339696abbffd0a62"
+          }
+        ]
+      },
       {
         "slug": "reporting-in-its-own-section",
         "title": "feat(main): put the reporting processes on one page, not on the index",
@@ -1170,40 +1204,6 @@
             "subject": "CoC: show 'Not applicable' for undeclared Regulation 43",
             "isoDate": "2026-07-10T12:11:14+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/dd9e982ef926249ac2a95faa580da017611a2535"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "style: grey system-generated empty states to distinguish from real data",
-        "body": "Add .app-empty-state ($govuk-secondary-text-colour) to _v3.scss and apply\nto all \"No data\" / \"Not applicable\" strings across main/ shared includes.\nCovers allocation automatically via shared include paths.",
-        "date": "2026-07-02",
-        "isoDate": "2026-07-02T10:00:36+01:00",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "6f7f21130c5657d0bdb098ddb16e6ec57a8b5e76",
-            "shortSha": "6f7f211",
-            "subject": "style: grey system-generated empty states to distinguish from real data",
-            "isoDate": "2026-07-02T10:00:36+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6f7f21130c5657d0bdb098ddb16e6ec57a8b5e76"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Updating recycling obligation empty state",
-        "body": "",
-        "date": "2026-06-25",
-        "isoDate": "2026-06-25T12:28:11+01:00",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "9187a8adbf6f73086667d92bdf60683126639728",
-            "shortSha": "9187a8a",
-            "subject": "Updating recycling obligation empty state",
-            "isoDate": "2026-06-25T12:28:11+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9187a8adbf6f73086667d92bdf60683126639728"
           }
         ]
       }
@@ -2669,6 +2669,23 @@
     "caseworking-compliance-workflows": [
       {
         "slug": null,
+        "title": "refactor(branding): make the Defra chrome reusable macros applied per folder",
+        "body": "Turns the one-off Defra header/footer into components that can be switched on\nfor a folder, a version or the whole prototype from one line of config, and\nfixes the accessibility and containment problems found auditing them.\n\nComponents\n- app/views/macros/internal-defra/{header,footer}/ — macro.njk + template.njk,\n  laid out like GOV.UK Frontend's own components, every param optional\n- moved out of app/views/includes/: these are callable components with a params\n  API, not fragments to paste in\n\nApplying them\n- app/lib/branding.js maps URL prefixes to a brand, longest prefix wins, so a\n  subtree opts back out with null. '/' brands everything\n- layouts/main.njk calls the macros; v0-v3 layouts append the brand's body class\n- the two pages that used the chrome carry no branding code at all now\n- measured: branding everything except v1/v2 takes 4 config lines and brands\n  180 of 191 pages with no page edits\n\nTypeface\n- app/assets/sass/settings.scss routes $govuk-font-family through a custom\n  property, so `app-brand-defra` switches the font for every GOV.UK, MoJ and DWP\n  component — replacing the `* { font-family: … !important }` rule\n- $moj-font-family must be set too: MoJ Frontend re-forwards govuk-frontend with\n  $govuk-font-family: $moj-font-family, resetting the token after the plugins\n- $govuk-include-default-font-face must be set by hand, since govuk-frontend\n  infers it with index() which cannot see inside a var()\n\nAccessibility\n- header wraps below ~390px instead of forcing horizontal scroll (WCAG 1.4.10);\n  the signed-in user and organisation were being clipped at 320px\n- crest drawn as a currentcolor mask so it survives dark forced-colours mode,\n  matching how govuk-frontend draws the same asset\n- account menu gains visually hidden \"Signed in as\" / \"Organisation:\" context\n\nReuse and containment\n- footer built from govuk-heading-s, govuk-body-s, govuk-footer__inline-list,\n  the spacing overrides and govuk-link-common\n- dropped dead rules and the unstyled hods-width-container class\n- .app-organisation-logo scoped under .hods-header",
+        "date": "2026-08-13",
+        "isoDate": "2026-08-13T15:32:59+01:00",
+        "fileCount": 21,
+        "commits": [
+          {
+            "sha": "fb5a08fbb0f4cc56e87b8796ca39522ff8f2cc58",
+            "shortSha": "fb5a08f",
+            "subject": "refactor(branding): make the Defra chrome reusable macros applied per folder",
+            "isoDate": "2026-08-13T15:32:59+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fb5a08fbb0f4cc56e87b8796ca39522ff8f2cc58"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "fix(producer-view): scroll the people tab tables on small viewports",
         "body": "Why the approved, delegated, admin and other-user tables each carry five\ncolumns including telephone and email, which do not wrap. Applied to both\nthe producer view and the compliance-checking copy of the same section.",
         "date": "2026-08-06",
@@ -3157,23 +3174,6 @@
             "subject": "Sequence multi-part checklists in the route",
             "isoDate": "2026-07-07T09:40:25+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/bcae9ccff6ea23fd4e7300157962f7bf058e6349"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Model the registration as two sequenced checklists in the data",
-        "body": "The registration submission gains parts (registration details + H1\npackaging data) per the real EA process: H1 data is submitted with the\nregistration and registration cannot be granted until it is accepted.\nThe h1-* checks mirror the pom (H2) set verbatim minus the payment and\nfinal-admin steps already covered by reg-29/30 and reg-33, with mocked\noutcomes grounded in the H1 data rows (h1-02 amber for undeclared\ndistributor tonnage). Packaging history drops the H1-2025 pseudo-\nsubmission and rows carry an origin; the current registration exposes\nits H1 data for the packaging tab via h1Packaging.",
-        "date": "2026-07-07",
-        "isoDate": "2026-07-07T09:38:13+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "f3d75de4876f0f7abec8c19b6642b94ffbe1b1af",
-            "shortSha": "f3d75de",
-            "subject": "Model the registration as two sequenced checklists in the data",
-            "isoDate": "2026-07-07T09:38:13+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f3d75de4876f0f7abec8c19b6642b94ffbe1b1af"
           }
         ]
       }
@@ -4753,6 +4753,91 @@
     "design-system-branding": [
       {
         "slug": null,
+        "title": "refactor(branding): rename the Defra chrome classes off the Home Office prefix",
+        "body": "Why `hods-` is the Home Office Design System, carried over from where the\nheader and footer were extracted. Defra internal styles should read as either\nGDS or Defra, and nothing in this module is Home Office any more.\n\n  .hods-*                →  .defra-internal-*\n  .app-brand-defra       →  .defra-internal\n  .app-organisation-logo →  .defra-internal-header__logo-link\n\nThe lock-up rule stays written out in full rather than as `&__logo-link`:\nnested, it compiles to a two-class selector that outranks the generic `a` rule\nabove it, and flattening it would turn the lock-up link-blue. Comment added.\n\nEvery branded page renders byte-identically before and after.",
+        "date": "2026-08-13",
+        "isoDate": "2026-08-13T16:48:52+01:00",
+        "fileCount": 8,
+        "commits": [
+          {
+            "sha": "152fe0993fb32656a259042ba9683bc23be044de",
+            "shortSha": "152fe09",
+            "subject": "refactor(branding): rename the Defra chrome classes off the Home Office prefix",
+            "isoDate": "2026-08-13T16:48:52+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/152fe0993fb32656a259042ba9683bc23be044de"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "docs(branding): point the component README at the implementation doc",
+        "body": "Why someone arriving at the macros needs to know the handover page exists,\nand that the previews it embeds live in a folder the README does not\notherwise mention.",
+        "date": "2026-08-13",
+        "isoDate": "2026-08-13T15:43:10+01:00",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "588796a5e1916135338d8dc3a97e49362c3873a8",
+            "shortSha": "588796a",
+            "subject": "docs(branding): point the component README at the implementation doc",
+            "isoDate": "2026-08-13T15:43:10+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/588796a5e1916135338d8dc3a97e49362c3873a8"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(branding): add isolated component previews for the Defra chrome",
+        "body": "Why the implementation doc needs to show each component on its own, the way\nthe GOV.UK Design System does — the live page only shows them in situ, with\neach other's chrome around them. Three pages render one component each with\nall other chrome stripped: the header, the footer, and a side-by-side\ntypeface specimen proving the switch reaches components through the custom\nproperty with no markup change on either side.\n\nThe footer preview turns off its own sticky rule, which would otherwise\nleave a gap in a frame that has no content above it.",
+        "date": "2026-08-13",
+        "isoDate": "2026-08-13T15:34:52+01:00",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "950f0103fe4c78468e0f2a1f3385d6c5d19d5c58",
+            "shortSha": "950f010",
+            "subject": "feat(branding): add isolated component previews for the Defra chrome",
+            "isoDate": "2026-08-13T15:34:52+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/950f0103fe4c78468e0f2a1f3385d6c5d19d5c58"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "refactor(branding): make the Defra chrome reusable macros applied per folder",
+        "body": "Turns the one-off Defra header/footer into components that can be switched on\nfor a folder, a version or the whole prototype from one line of config, and\nfixes the accessibility and containment problems found auditing them.\n\nComponents\n- app/views/macros/internal-defra/{header,footer}/ — macro.njk + template.njk,\n  laid out like GOV.UK Frontend's own components, every param optional\n- moved out of app/views/includes/: these are callable components with a params\n  API, not fragments to paste in\n\nApplying them\n- app/lib/branding.js maps URL prefixes to a brand, longest prefix wins, so a\n  subtree opts back out with null. '/' brands everything\n- layouts/main.njk calls the macros; v0-v3 layouts append the brand's body class\n- the two pages that used the chrome carry no branding code at all now\n- measured: branding everything except v1/v2 takes 4 config lines and brands\n  180 of 191 pages with no page edits\n\nTypeface\n- app/assets/sass/settings.scss routes $govuk-font-family through a custom\n  property, so `app-brand-defra` switches the font for every GOV.UK, MoJ and DWP\n  component — replacing the `* { font-family: … !important }` rule\n- $moj-font-family must be set too: MoJ Frontend re-forwards govuk-frontend with\n  $govuk-font-family: $moj-font-family, resetting the token after the plugins\n- $govuk-include-default-font-face must be set by hand, since govuk-frontend\n  infers it with index() which cannot see inside a var()\n\nAccessibility\n- header wraps below ~390px instead of forcing horizontal scroll (WCAG 1.4.10);\n  the signed-in user and organisation were being clipped at 320px\n- crest drawn as a currentcolor mask so it survives dark forced-colours mode,\n  matching how govuk-frontend draws the same asset\n- account menu gains visually hidden \"Signed in as\" / \"Organisation:\" context\n\nReuse and containment\n- footer built from govuk-heading-s, govuk-body-s, govuk-footer__inline-list,\n  the spacing overrides and govuk-link-common\n- dropped dead rules and the unstyled hods-width-container class\n- .app-organisation-logo scoped under .hods-header",
+        "date": "2026-08-13",
+        "isoDate": "2026-08-13T15:32:59+01:00",
+        "fileCount": 21,
+        "commits": [
+          {
+            "sha": "fb5a08fbb0f4cc56e87b8796ca39522ff8f2cc58",
+            "shortSha": "fb5a08f",
+            "subject": "refactor(branding): make the Defra chrome reusable macros applied per folder",
+            "isoDate": "2026-08-13T15:32:59+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fb5a08fbb0f4cc56e87b8796ca39522ff8f2cc58"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(branding): bring the Defra footer to parity and reuse GDS styles",
+        "body": "Footer now carries the same information as the v1 GDS footer — the get help\ncontact details alongside the existing support links — leaving out the Crown\ncopyright, the Open Government Licence lock-up and the prototype tools panel.\n\nHeader and footer both sit on the standard `govuk-width-container`, replacing\nthe doubled width container in the footer and the unstyled `hods-width-container`\nclass. The footer sticks to the bottom of the viewport on short pages, done with\n`position: sticky` rather than a flex body — flexing the body suppresses the\ncross-axis stretch on `.govuk-width-container` and knocks the page content out\nof line with the chrome. Header keyline drops from 10px to 8px.\n\nReuse: the footer's inline list, headings, body copy and link behaviour now come\nfrom `govuk-footer__inline-list`, `govuk-heading-s`, `govuk-body-s`, the spacing\noverrides and `govuk-link-common`. Only the Defra link grey remains bespoke.\n\nAccessibility:\n- footer links declare their own focus state instead of relying on the global\n  `a:focus` that the DWP frontend plugin happens to ship\n- account menu separator is a border rather than a `content: \"|\"` pseudo-element\n  that screen readers announce as a stray character\n- the organisation lock-up links to the homepage, matching the GOV.UK header\n- account menu gains visually hidden \"Signed in as\" / \"Organisation:\" context\n- dropped `user-select: none` from the organisation name",
+        "date": "2026-08-13",
+        "isoDate": "2026-08-13T13:15:15+01:00",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "33cc4aa5bd53cfcc9df5b88667dc93723269aad0",
+            "shortSha": "33cc4aa",
+            "subject": "feat(branding): bring the Defra footer to parity and reuse GDS styles",
+            "isoDate": "2026-08-13T13:15:15+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/33cc4aa5bd53cfcc9df5b88667dc93723269aad0"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "Move caseworking-patterns library under includes",
         "body": "Nest the self-contained Defra caseworking chrome library from\napp/views/caseworking-patterns/ into app/views/includes/caseworking-patterns/\nand update the include paths, README, and comment references. SCSS partial\nand .caseworking-patterns class names are unchanged.",
         "date": "2026-07-10",
@@ -4804,6 +4889,23 @@
       },
       {
         "slug": null,
+        "title": "Defra header: remove bottom padding from the header row",
+        "body": "",
+        "date": "2026-06-05",
+        "isoDate": "2026-06-05T13:52:22+01:00",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "a0dac4ce30062ef7ad88ad7ed2f44e9f83de5c2f",
+            "shortSha": "a0dac4c",
+            "subject": "Defra header: remove bottom padding from the header row",
+            "isoDate": "2026-06-05T13:52:22+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a0dac4ce30062ef7ad88ad7ed2f44e9f83de5c2f"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "Defra branding: render the phase banner and language toggle in Arial",
         "body": "Sets containerClasses to internal-defra so the layout's phase banner and\nlanguage toggle inherit the Defra Arial override, scoped to this page only.",
         "date": "2026-06-05",
@@ -4816,6 +4918,23 @@
             "subject": "Defra branding: render the phase banner and language toggle in Arial",
             "isoDate": "2026-06-05T13:52:19+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de9b24e034c608d91f61b193aa628adb08074797"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "Defra header: drop the Environment Agency and service-name links, restyle header links to the GOV.UK link colour",
+        "body": "",
+        "date": "2026-06-05",
+        "isoDate": "2026-06-05T13:52:14+01:00",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "309c0182644a97a20038d4b93edce181a2363a80",
+            "shortSha": "309c018",
+            "subject": "Defra header: drop the Environment Agency and service-name links, restyle header links to the GOV.UK link colour",
+            "isoDate": "2026-06-05T13:52:14+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/309c0182644a97a20038d4b93edce181a2363a80"
           }
         ]
       },

@@ -149,11 +149,13 @@
 
           <h1 class="govuk-heading-xl">Defra internal branding components</h1>
 
-          <p class="govuk-body-l">Three components put Defra chrome on an internal regulator service in place of GOV.UK chrome: a header, a footer, and a typeface switch that changes every GOV.UK, MoJ and DWP component at once.</p>
+          <p class="govuk-body-l">Three components put Defra chrome on an internal regulator service in place of GOV.UK chrome: a header, a footer, and a typeface switch that changes every GOV.UK Frontend component at once.</p>
 
           <p class="govuk-body">They were extracted from the Home Office Design System header and footer and the Defra theme layered over them in <a class="govuk-link" href="https://github.com/defra-design/reex-regulator-prototype">defra-design/reex-regulator-prototype</a>, then re-authored here as Nunjucks macros and a single SCSS partial with no <code>home-office-kit</code> dependency. The only runtime dependency is GOV.UK Frontend v5.13.0.</p>
 
           <p class="govuk-body">Live on <a class="govuk-link" href="/v3/branding/regulator-index-defra">the Defra regulator index</a>. The examples below render the real components from source, so they cannot fall out of step with the code.</p>
+
+          <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
 
           <h2 class="govuk-heading-l" id="components">Components</h2>
 
@@ -169,12 +171,12 @@
             <tbody class="govuk-table__body">
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell"><a class="govuk-link" href="#header">Header</a></td>
-                <td class="govuk-table__cell"><code>app/views/macros/internal-defra/header/</code></td>
+                <td class="govuk-table__cell"><code>app/views/macros/defra-internal/header/</code></td>
                 <td class="govuk-table__cell"><code>.defra-internal-header</code></td>
               </tr>
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell"><a class="govuk-link" href="#footer">Footer</a></td>
-                <td class="govuk-table__cell"><code>app/views/macros/internal-defra/footer/</code></td>
+                <td class="govuk-table__cell"><code>app/views/macros/defra-internal/footer/</code></td>
                 <td class="govuk-table__cell"><code>.defra-internal-footer</code></td>
               </tr>
               <tr class="govuk-table__row">
@@ -185,21 +187,20 @@
             </tbody>
           </table>
 
-          <p class="govuk-body">All three sets of styles live in one partial, <code>app/assets/sass/_internal-defra.scss</code>, imported from <code>application.scss</code>. It uses the GOV.UK Frontend Sass helpers throughout — <code>govuk-colour()</code>, <code>govuk-spacing()</code>, <code>govuk-font()</code>, <code>govuk-link-common</code>, <code>govuk-focused-text</code> — so govuk-frontend must be available to the compiler. These three variables sit at the top of the partial and are used by the sections quoted below:</p>
+          <p class="govuk-body">All three sets of styles live in one partial, <code>app/assets/sass/_defra-internal.scss</code>, imported from <code>application.scss</code>. It uses the GOV.UK Frontend Sass helpers throughout — <code>govuk-colour()</code>, <code>govuk-spacing()</code>, <code>govuk-font()</code>, <code>govuk-link-common</code>, <code>govuk-focused-text</code> — so govuk-frontend must be available to the compiler. These three variables sit at the top of the partial and are used by the sections quoted below:</p>
 
           <div class="x-code x-code--standalone">
-            <div class="x-code__bar">SCSS — <code>_internal-defra.scss</code>, variables</div>
-            <pre><code>$internal-defra-brand: #00a33b;
-$internal-defra-footer-link: #3b3b3b;
+            <div class="x-code__bar">SCSS — <code>_defra-internal.scss</code>, variables</div>
+            <pre><code>$defra-internal-brand: #00a33b;
+$defra-internal-footer-link: #3b3b3b;
 
-// The crest, by explicit path rather than `govuk-image-url()`. MoJ Frontend
-// re-forwards govuk-frontend with `$govuk-images-path: $moj-images-path`, so by
-// the time this file compiles the helper resolves to /assets/images/, which the
-// Prototype Kit does not serve (404). This is the URL the kit actually serves.
-$internal-defra-crest: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-crest.svg";</code></pre>
+// The crest ships with GOV.UK Frontend. `$govuk-images-path` is re-asserted at
+// the top of application.scss, so the standard helper resolves correctly here.
+$defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
           </div>
 
-          <!-- ============================================================ -->
+          <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+
           <h2 class="govuk-heading-l" id="header">Header</h2>
 
           <p class="govuk-body">A Defra text lock-up with the GOV.UK crest and a green keyline, standing in for the GOV.UK logo; the signed-in user and their organisation on the right; and the GOV.UK service navigation component below, with the grey band stripped so it sits inside the header's green keyline.</p>
@@ -213,7 +214,7 @@ $internal-defra-crest: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/g
           </div>
           <div class="x-code">
             <div class="x-code__bar">Nunjucks</div>
-            <pre><code>{% from "macros/internal-defra/header/macro.njk" import defraHeader %}
+            <pre><code>{% from "macros/defra-internal/header/macro.njk" import defraHeader %}
 
 {{ defraHeader({
   organisationName: "Department for Environment,&lt;br&gt;Food &amp;amp; Rural Affairs",
@@ -279,7 +280,7 @@ $internal-defra-crest: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/g
             <div class="x-code">
               <div class="x-code__bar">Nunjucks</div>
               <pre><code>{#
-  internal-defra — header
+  defra-internal — header
 
   params:
     organisationName  {string}  logo lock-up text; use &lt;br&gt; to control wrapping
@@ -290,7 +291,7 @@ $internal-defra-crest: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/g
                                 hide the account menu
     navigation        {array}   [{ href, text }] service navigation links
 
-  Styles: app/assets/sass/_internal-defra.scss
+  Styles: app/assets/sass/_defra-internal.scss
 #}
 {% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
 &lt;header class="defra-internal-header" role="banner"&gt;
@@ -327,7 +328,7 @@ $internal-defra-crest: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/g
           </details>
 
           <details class="govuk-details x-source">
-            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Styles — <code>_internal-defra.scss</code>, header section</span></summary>
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Styles — <code>_defra-internal.scss</code>, header section</span></summary>
             <div class="x-code">
               <div class="x-code__bar">SCSS</div>
               <pre><code>// -----------------------------------------------------------------------------
@@ -335,7 +336,7 @@ $internal-defra-crest: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/g
 // -----------------------------------------------------------------------------
 .defra-internal-header {
   background-color: govuk-colour("white");
-  border-bottom: 8px solid $internal-defra-brand;
+  border-bottom: 8px solid $defra-internal-brand;
 
   // Header links — including the service navigation — use the GOV.UK link
   // colour with no underline by default, taking the GDS thick underline on
@@ -375,7 +376,7 @@ $internal-defra-crest: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/g
     display: block;
     @include govuk-font($size: 19, $line-height: 1);
     padding-left: govuk-spacing(8);
-    border-left: 2px solid $internal-defra-brand;
+    border-left: 2px solid $defra-internal-brand;
     text-decoration: none;
 
     &amp;:link,
@@ -401,12 +402,12 @@ $internal-defra-crest: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/g
       left: 4px;
       width: 36px;
       height: 34px;
-      background: url($internal-defra-crest) no-repeat 50% 0 / auto 34px;
+      background: #{$defra-internal-crest} no-repeat 50% 0 / auto 34px;
 
       @supports ((-webkit-mask-position: initial) or (mask-position: initial)) {
         background: currentcolor;
-        -webkit-mask: url($internal-defra-crest) no-repeat 50% 0 / auto 34px;
-        mask: url($internal-defra-crest) no-repeat 50% 0 / auto 34px;
+        -webkit-mask: #{$defra-internal-crest} no-repeat 50% 0 / auto 34px;
+        mask: #{$defra-internal-crest} no-repeat 50% 0 / auto 34px;
 
         // currentcolor is not computed correctly in forced-colours mode, so
         // pin it to the system link colour as govuk-frontend does.
@@ -494,10 +495,11 @@ $internal-defra-crest: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/g
           <p class="govuk-body">The macro file itself is a one-liner in both components — the params object is passed to the template by scope:</p>
           <div class="x-code x-code--standalone">
             <div class="x-code__bar">Nunjucks — <code>header/macro.njk</code></div>
-            <pre><code>{% macro defraHeader(params) %}{% include "macros/internal-defra/header/template.njk" %}{% endmacro %}</code></pre>
+            <pre><code>{% macro defraHeader(params) %}{% include "macros/defra-internal/header/template.njk" %}{% endmacro %}</code></pre>
           </div>
 
-          <!-- ============================================================ -->
+          <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+
           <h2 class="govuk-heading-l" id="footer">Footer</h2>
 
           <p class="govuk-body">Carries the same information as the GOV.UK footer it replaces, minus the Crown copyright and the Open Government Licence logo: a Get help block, the departmental service line, support links, and the licence wording as the GOV.UK footer states it.</p>
@@ -511,7 +513,7 @@ $internal-defra-crest: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/g
           </div>
           <div class="x-code">
             <div class="x-code__bar">Nunjucks</div>
-            <pre><code>{% from "macros/internal-defra/footer/macro.njk" import defraFooter %}
+            <pre><code>{% from "macros/defra-internal/footer/macro.njk" import defraFooter %}
 
 {{ defraFooter({
   getHelp: {
@@ -567,7 +569,7 @@ $internal-defra-crest: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/g
             <div class="x-code">
               <div class="x-code__bar">Nunjucks</div>
               <pre><code>{#
-  internal-defra — footer
+  defra-internal — footer
 
   Carries the same information as the v1 GDS footer, minus the Crown copyright,
   the Open Government Licence logo and the prototype tools panel.
@@ -578,7 +580,7 @@ $internal-defra-crest: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/g
     links     {array}   [{ href, text }] support links
     licence   {bool}    show the Open Government Licence line (default true)
 
-  Styles: app/assets/sass/_internal-defra.scss
+  Styles: app/assets/sass/_defra-internal.scss
 #}
 &lt;footer class="defra-internal-footer" role="contentinfo"&gt;
   &lt;div class="govuk-width-container"&gt;
@@ -625,7 +627,7 @@ $internal-defra-crest: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/g
           </details>
 
           <details class="govuk-details x-source">
-            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Styles — <code>_internal-defra.scss</code>, footer section</span></summary>
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Styles — <code>_defra-internal.scss</code>, footer section</span></summary>
             <div class="x-code">
               <div class="x-code__bar">SCSS</div>
               <pre><code>// -----------------------------------------------------------------------------
@@ -670,7 +672,7 @@ body:has(&gt; .defra-internal-footer) {
     &amp;:visited,
     &amp;:hover,
     &amp;:active {
-      color: $internal-defra-footer-link;
+      color: $defra-internal-footer-link;
     }
 
     // Re-assert the GDS focus colour: the colours above are emitted after
@@ -684,7 +686,8 @@ body:has(&gt; .defra-internal-footer) {
             </div>
           </details>
 
-          <!-- ============================================================ -->
+          <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+
           <h2 class="govuk-heading-l" id="typeface">Typeface</h2>
 
           <p class="govuk-body">Defra uses Arial where GOV.UK uses GDS Transport. The same markup renders in both below — the only difference is one class on the container.</p>
@@ -700,6 +703,8 @@ body:has(&gt; .defra-internal-footer) {
           <p class="value-prop">govuk-frontend never sets <code>font-family</code> on <code>body</code> — it sets it per component, about 70 selectors deep. A scoping class on an ancestor therefore cannot change the typeface by inheritance. Routing the Sass token through a CSS custom property turns those 70 declarations into one runtime switch.</p>
 
           <p class="govuk-body">Two files do the work. <code>settings.scss</code> is imported <strong>before</strong> govuk-frontend and the other plugins, so it configures how they compile:</p>
+
+          <p class="govuk-body">The same token is re-asserted at the top of <code>application.scss</code>. Installed plugin stylesheets compile in between and re-forward govuk-frontend with their own tokens, resetting it for everything after them — including this project's own styles. Both declarations are needed; drop the second and the Defra lock-up, the footer and every <code>.v3-*</code> component quietly fall back to GDS Transport.</p>
 
           <div class="x-code x-code--standalone">
             <div class="x-code__bar">SCSS — <code>app/assets/sass/settings.scss</code></div>
@@ -721,15 +726,14 @@ body:has(&gt; .defra-internal-footer) {
 // different typeface by setting one variable — no `!important`, no `*` selector.
 //
 // The fallback is the GDS default, so nothing changes until a scope opts in.
+//
+// This configures govuk-frontend itself. Installed plugin stylesheets compile
+// after this file and re-forward govuk-frontend with their own font token,
+// which resets the value for everything compiled afterwards — including this
+// project's own stylesheets. The same token is therefore re-asserted at the top
+// of application.scss. Both lines are needed; see the note there.
 $govuk-font-family: var(--app-font-family, "GDS Transport", arial, sans-serif);
 $govuk-font-family-print: var(--app-font-family-print, sans-serif);
-
-// MoJ Frontend re-forwards govuk-frontend with `$govuk-font-family:
-// $moj-font-family` (moj/vendor/govuk-frontend/_index.scss:19), which resets the
-// value above for everything compiled after the plugins — including this
-// project's own stylesheets. Set the MoJ variable to the same token so the
-// override survives.
-$moj-font-family: var(--app-font-family, "GDS Transport", arial, sans-serif);
 
 // Must be set by hand. govuk-frontend infers this by looking for the string
 // "GDS Transport" inside $govuk-font-family, and `index()` cannot see inside a
@@ -742,14 +746,14 @@ $govuk-include-default-font-face: true;</code></pre>
           <p class="govuk-body">Then any scope opts in by setting the property. Put <code>defra-internal</code> on <code>&lt;body&gt;</code> to switch a whole page, or on any ancestor to switch part of one:</p>
 
           <div class="x-code x-code--standalone">
-            <div class="x-code__bar">SCSS — <code>_internal-defra.scss</code>, typeface section</div>
+            <div class="x-code__bar">SCSS — <code>_defra-internal.scss</code>, typeface section</div>
             <pre><code>// -----------------------------------------------------------------------------
 // Typeface — Arial instead of GDS Transport.
 //
-// Setting the token is enough: every govuk-frontend, MoJ and DWP component asks
-// for its font through `$govuk-font-family`, which app/assets/sass/settings.scss
-// points at this custom property. Anything that deliberately sets its own font
-// — the monospace code blocks, the email-client preview — keeps it.
+// Setting the token is enough: every GOV.UK Frontend component asks for its
+// font through `$govuk-font-family`, which settings.scss points at this custom
+// property (and application.scss re-asserts). Anything that deliberately sets
+// its own font — the monospace code blocks, the email-client preview — keeps it.
 //
 // Put `defra-internal` on &lt;body&gt; (or any ancestor) to switch a page, a folder
 // or a whole version. Nothing else is needed.
@@ -766,8 +770,8 @@ $govuk-include-default-font-face: true;</code></pre>
 
           <p class="govuk-body">No <code>!important</code>, no <code>*</code> selector, and anything that deliberately sets its own font — monospace code blocks, the email-client preview — keeps it. The fallback in the <code>var()</code> is the GDS default, so nothing changes until a scope opts in.</p>
 
-          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
-          <p class="govuk-body-s">Source: <code>app/views/macros/internal-defra/README.md</code>. Component previews render from <code>app/views/v3/branding/examples/</code>.</p>
+          <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+          <p class="govuk-body-s">Source: <code>app/views/macros/defra-internal/README.md</code>. Component previews render from <code>app/views/v3/branding/examples/</code>.</p>
 
         </div>
       </div>

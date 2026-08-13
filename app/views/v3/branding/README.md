@@ -7,7 +7,7 @@ directions. Two variants sit side by side:
   `govukHeader` + `govukServiceNavigation` header, reflecting an
   organisation > person > scheme > account taxonomy (Environment Agency as the
   header service name).
-- **Defra** — the `internal-defra` design system: a Defra-branded header and
+- **Defra** — the `defra-internal` design system: a Defra-branded header and
   footer (extracted from the Home Office Design System / `defra-design/reex-regulator-prototype`)
   with Arial in place of GDS Transport. Same content and header information as
   the GDS variant.
@@ -26,5 +26,5 @@ Both are linked from the "Branding and design system exploration" card on the ho
 ## Supporting code
 
 - `.v3-header-signout` style lives in the shared `app/assets/sass/_v3.scss`.
-- The Defra header/footer markup lives in `app/views/macros/internal-defra/` and its
-  styles in `app/assets/sass/_internal-defra.scss`. See `app/views/macros/internal-defra/README.md`.
+- The Defra header/footer markup lives in `app/views/macros/defra-internal/` and its
+  styles in `app/assets/sass/_defra-internal.scss`. See `app/views/macros/defra-internal/README.md`.

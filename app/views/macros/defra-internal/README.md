@@ -1,4 +1,4 @@
-# internal-defra
+# defra-internal
 
 A small, self-contained Defra-branded design system for **internal regulator
 services**. Components and styles were extracted from:
@@ -15,7 +15,7 @@ Lives in `app/views/macros/` rather than `app/views/includes/` because these are
 callable components with a params API, not fragments you paste in.
 
 **For handover to engineers**, the implementation doc at
-`/docs/shared/implementation/internal-defra-components` shows each component
+`/docs/shared/implementation/defra-internal-components` shows each component
 rendered live, the Nunjucks that produces it, its params and its SCSS. Its
 previews come from `app/views/v3/branding/examples/`.
 
@@ -28,13 +28,13 @@ takes params and a `template.njk` that renders them:
 | --- | --- |
 | `header/macro.njk` + `header/template.njk` | `defraHeader(params)` |
 | `footer/macro.njk` + `footer/template.njk` | `defraFooter(params)` |
-| `app/assets/sass/_internal-defra.scss` | All styles (imported in `application.scss`). |
+| `app/assets/sass/_defra-internal.scss` | All styles (imported in `application.scss`). |
 
 ### Calling the components
 
 ```nunjucks
-{% from "macros/internal-defra/header/macro.njk" import defraHeader %}
-{% from "macros/internal-defra/footer/macro.njk" import defraFooter %}
+{% from "macros/defra-internal/header/macro.njk" import defraHeader %}
+{% from "macros/defra-internal/footer/macro.njk" import defraFooter %}
 
 {{ defraHeader({
   organisationName: "Department for Environment,<br>Food &amp; Rural Affairs",
@@ -73,8 +73,8 @@ pages carry no branding code of their own.
 
 ```js
 const BRANDED_PATHS = [
-  ['/v3/allocation', 'internal-defra'],   // brand one folder
-  ['/v3',            'internal-defra'],   // or a whole version
+  ['/v3/allocation', 'defra-internal'],   // brand one folder
+  ['/v3',            'defra-internal'],   // or a whole version
   ['/v3/main',       null]                // ...carving a subtree back out
 ]
 ```
@@ -100,7 +100,7 @@ well, or you get the chrome without the typeface:
 ```nunjucks
 {% extends "layouts/" + version + ".njk" %}
 {% set brandClasses = "defra-internal" %}
-{% from "macros/internal-defra/header/macro.njk" import defraHeader %}
+{% from "macros/defra-internal/header/macro.njk" import defraHeader %}
 
 {% block header %}
   {{ defraHeader({ organisationName: "Environment Agency", user: { name: "Test User" } }) }}
@@ -114,7 +114,7 @@ append it, so the page's value survives.
 ### Migrating a page that has its own header/footer overrides
 
 1. Delete its `{% block header %}` / `{% block footer %}` overrides and any
-   `.internal-defra` wrapper or `containerClasses` set.
+   `.defra-internal` wrapper or `containerClasses` set.
 2. Add its URL prefix to `BRANDED_PATHS`.
 
 A page that keeps its own `{% block header %}` always wins over the folder
@@ -129,19 +129,22 @@ brand — that is how a page opts out.
 ```
 
 `app/assets/sass/settings.scss` points `$govuk-font-family` at that property
-before govuk-frontend compiles, so every GOV.UK, MoJ and DWP component picks the
+before govuk-frontend compiles, so every GOV.UK Frontend component picks the
 typeface up — no `!important`, no `*` selector. Anything that deliberately sets
 its own font (monospace code blocks, the email-client preview) keeps it.
 
-> Two variables must stay in `settings.scss` or things break silently:
-> `$govuk-include-default-font-face: true` (govuk-frontend infers this by looking
-> for "GDS Transport" inside `$govuk-font-family`, and `index()` cannot see
-> inside a `var()` — without it every GDS page loses GDS Transport), and
-> `$moj-font-family` (MoJ Frontend re-forwards govuk-frontend with
-> `$govuk-font-family: $moj-font-family`, resetting the token for everything
-> compiled after the plugins). For the same reason `govuk-image-url()` cannot be
-> used in this partial — MoJ also resets `$govuk-images-path` — so the crest is
-> referenced by explicit path.
+> Three lines must stay put or things break silently:
+>
+> - `$govuk-include-default-font-face: true` in `settings.scss`. govuk-frontend
+>   infers this by looking for "GDS Transport" inside `$govuk-font-family`, and
+>   `index()` cannot see inside a `var()` — without it every GDS page loses GDS
+>   Transport.
+> - `$govuk-font-family` **and** `$govuk-images-path` re-asserted at the top of
+>   `application.scss`. Installed plugin stylesheets compile between
+>   `settings.scss` and this project's own, and re-forward govuk-frontend with
+>   their own tokens, which resets both for everything after them. Without the
+>   re-assert the Defra header lock-up, the footer and every `.v3-*` component
+>   quietly fall back to GDS Transport.
 
 ## Scoping
 
