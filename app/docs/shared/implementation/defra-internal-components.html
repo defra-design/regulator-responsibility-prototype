@@ -71,7 +71,10 @@
        inside sits flush, with no border or padding of its own.
        Without JS, and below tablet, govuk-tabs stacks every panel — the grey
        bar on each code block is what labels them there. */
-    .x-tabs { margin-bottom: 30px; }
+    /* Space above so the tabs read as their own thing. `.x-example` sets no
+       bottom margin, because a plain `.x-code` is meant to butt right up under
+       an example as one unit — the tabs are not part of that unit. */
+    .x-tabs { margin-top: 30px; margin-bottom: 30px; }
     .x-tabs .govuk-tabs__panel { padding: 0; }
     .x-tabs .x-code { margin: 0; border: 0; }
 
