@@ -169,7 +169,7 @@
 
           <p class="govuk-body-l">Three components make an internal regulator service Defra-branded instead of GOV.UK-branded: a header, a footer and a typeface switch. The typeface switch changes every GOV.UK Frontend component at once.</p>
 
-          <p class="govuk-body">The header and footer started as Home Office Design System components with a Defra theme over them, in <a class="govuk-link" href="https://github.com/defra-design/reex-regulator-prototype">defra-design/reex-regulator-prototype</a>. They were rewritten here as Nunjucks macros and a single SCSS partial, with no <code>home-office-kit</code> dependency. The only runtime dependency is GOV.UK Frontend v5.13.0.</p>
+          <p class="govuk-body">The header and footer started as Home Office Design System components with a Defra theme over them, in <a class="govuk-link" href="https://github.com/defra-design/reex-regulator-prototype">defra-design/reex-regulator-prototype</a>. They were rewritten here as Nunjucks macros and one SCSS partial. The only dependency is GOV.UK Frontend v5.13.0.</p>
 
           <p class="govuk-body">You can see them live on <a class="govuk-link" href="/v3/branding/regulator-index-defra">the Defra regulator index</a>. The examples below render the real components from source, so they always match the code.</p>
 
@@ -210,7 +210,7 @@
             </tbody>
           </table>
 
-          <p class="govuk-body">All three sets of styles live in one partial, <code>app/assets/sass/_defra-internal.scss</code>. <code>application.scss</code> imports it. The partial uses the GOV.UK Frontend Sass helpers throughout, such as <code>govuk-colour()</code>, <code>govuk-spacing()</code>, <code>govuk-font()</code>, <code>govuk-link-common</code> and <code>govuk-focused-text</code>. This means govuk-frontend must be available to the compiler. The three variables below sit at the top of the partial. The sections quoted later use them.</p>
+          <p class="govuk-body">All the styles live in one partial, <code>app/assets/sass/_defra-internal.scss</code>, imported by <code>application.scss</code>. It uses GOV.UK Frontend Sass helpers throughout — <code>govuk-colour()</code>, <code>govuk-spacing()</code>, <code>govuk-font()</code> and others — so govuk-frontend must be available to the compiler. These three variables sit at the top.</p>
 
           <div class="x-code x-code--standalone">
             <div class="x-code__bar">SCSS — <code>_defra-internal.scss</code>, variables</div>
@@ -228,7 +228,7 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
 
           <p class="govuk-body">The Defra top bar. A Defra logo replaces the GOV.UK logo — text with the GOV.UK crest and a green keyline. The signed-in user's name and organisation sit on the right.</p>
 
-          <p class="govuk-body">The service name and its links are not part of this component. They are <a class="govuk-link" href="#service-navigation">govuk-frontend's service navigation</a>, rendered next to this one, the same way the GOV.UK header and service navigation are two components you combine on the page. <a class="govuk-link" href="#together">Using them together</a> shows the pairing.</p>
+          <p class="govuk-body">The service name and its links are not part of this component. They are <a class="govuk-link" href="#service-navigation">govuk-frontend's service navigation</a>, rendered next to it — the same way GOV.UK combines its own header and service navigation. See <a class="govuk-link" href="#together">using them together</a>.</p>
 
           <div class="x-example">
             <div class="x-example__bar">
@@ -523,9 +523,9 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
 
           <h2 class="govuk-heading-l" id="service-navigation">Service navigation</h2>
 
-          <p class="govuk-body">This is not a Defra component. It is govuk-frontend's own <a class="govuk-link" href="https://design-system.service.gov.uk/components/service-navigation/" rel="noreferrer noopener" target="_blank">service navigation</a>, used as it ships. The markup and the params are the ones in the GOV.UK Design System, so use that page for the full list.</p>
+          <p class="govuk-body">This is not a Defra component. It is govuk-frontend's own <a class="govuk-link" href="https://design-system.service.gov.uk/components/service-navigation/" rel="noreferrer noopener" target="_blank">service navigation</a>, used as it ships — same markup, same params. Use the Design System page for the full list.</p>
 
-          <p class="govuk-body">All that changes is the styling, and only two things change: the GDS grey band comes off, and the Defra green keyline goes on. That happens because <code>.defra-internal</code> is on <code>&lt;body&gt;</code>. There is nothing to import and nothing to rebuild — if your codebase already has the service navigation, you already have this.</p>
+          <p class="govuk-body">Only the styling differs. <code>.defra-internal</code> on <code>&lt;body&gt;</code> takes the grey band off and puts the Defra keyline on. If your codebase already has the service navigation, you already have this.</p>
 
           <div class="x-example">
             <div class="x-example__bar">
@@ -608,9 +608,9 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
 
           <h2 class="govuk-heading-l" id="together">Using them together</h2>
 
-          <p class="govuk-body">This is what every branded page renders, and what you should build: the Defra header, then the service navigation as its sibling. Both sit in the layout's <code>header</code> block, in that order.</p>
+          <p class="govuk-body">This is what every branded page renders: the Defra header, then the service navigation as its sibling. Both sit in the layout's <code>header</code> block, in that order.</p>
 
-          <p class="govuk-body">The green keyline moves. On its own the header carries it. Paired, the header gives it up and the navigation carries it instead, so the line closes the whole block rather than cutting between the logo and the links. The <code>:has()</code> rule in the header styles does that, and it means you do not have to think about it — render one or both and the keyline lands in the right place.</p>
+          <p class="govuk-body">The green keyline moves between them. Alone, the header carries it. Paired, the navigation does, so the line closes the whole block instead of cutting between the logo and the links. A <code>:has()</code> rule handles it — render either, or both, and it lands correctly.</p>
 
           <div class="x-example">
             <div class="x-example__bar">
@@ -646,7 +646,7 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
 
           <h2 class="govuk-heading-l" id="footer">Footer</h2>
 
-          <p class="govuk-body">The footer shows the same information as the GOV.UK footer it replaces. It has a Get help block, support links, and the Open Government Licence and Crown copyright lines worded as the GOV.UK footer words them. The crest sits above the copyright line, the same way the GOV.UK footer draws it.</p>
+          <p class="govuk-body">The footer shows the same information as the GOV.UK footer it replaces: a Get help block, support links, and the Open Government Licence and Crown copyright lines. The crest sits above the copyright, as it does on GOV.UK.</p>
 
           <div class="x-example">
             <div class="x-example__bar">
@@ -898,7 +898,7 @@ body:has(&gt; .defra-internal-footer) {
 
           <p class="govuk-body">Two files do the work. The Prototype Kit imports <code>settings.scss</code> <strong>before</strong> govuk-frontend and the other plugins, so it configures how they compile.</p>
 
-          <p class="govuk-body">The same token is then set again at the top of <code>application.scss</code>. Plugin stylesheets compile in between. They re-forward govuk-frontend with their own tokens, which resets the value for everything after them, including this project's own styles. You need both declarations. Without the second one, the Defra logo, the footer and every <code>.v3-*</code> component quietly fall back to GDS Transport.</p>
+          <p class="govuk-body">The same token is set again at the top of <code>application.scss</code>. Plugin stylesheets compile in between and re-forward govuk-frontend with their own tokens, resetting the value for everything after them. You need both declarations. Without the second, the Defra logo, the footer and every <code>.v3-*</code> component quietly fall back to GDS Transport.</p>
 
           <div class="x-code x-code--standalone">
             <div class="x-code__bar">SCSS — <code>app/assets/sass/settings.scss</code></div>
