@@ -30,18 +30,43 @@ takes params and a `template.njk` that renders them:
 | `footer/macro.njk` + `footer/template.njk` | `defraFooter(params)` |
 | `app/assets/sass/_defra-internal.scss` | All styles (imported in `application.scss`). |
 
+The service navigation that sits under the header is **not** here — it is
+govuk-frontend's, restyled by `.defra-internal`. See below.
+
+### The header is a pair
+
+The header is the Defra top bar only — the lock-up and the signed-in user. The
+service name and its links are **govuk-frontend's own `govukServiceNavigation`**,
+used as it ships and rendered as a sibling, exactly as the GOV.UK header and
+service navigation are two components you combine on the page.
+
+`.defra-internal` on `<body>` restyles the navigation: the GDS grey band comes
+off, the Defra keyline goes on. There is nothing to import and nothing to
+rebuild — a codebase that already has the service navigation already has this.
+
+The green keyline moves between the two. Alone, the header carries it. Paired,
+`.defra-internal-header:has(+ .govuk-service-navigation)` drops it and the
+navigation carries it instead, so the line closes the whole block rather than
+cutting between the lock-up and the links. Render either one, or both, and it
+lands correctly without you doing anything.
+
 ### Calling the components
 
 ```nunjucks
 {% from "macros/defra-internal/header/macro.njk" import defraHeader %}
 {% from "macros/defra-internal/footer/macro.njk" import defraFooter %}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
 
 {{ defraHeader({
   organisationName: "Department for Environment,<br>Food &amp; Rural Affairs",
   homepageUrl: "/",
+  user: { name: "Syed Raza", organisation: "Environment Agency" }
+}) }}
+
+{{ govukServiceNavigation({
   serviceName: "pEPR: Regulators' Service",
   serviceUrl: "/v3/regulator-index",
-  user: { name: "Syed Raza", organisation: "Environment Agency" },
+  navigationId: "service-navigation",
   navigation: [{ href: "#", text: "Manage account" }, { href: "#", text: "Sign out" }]
 }) }}
 

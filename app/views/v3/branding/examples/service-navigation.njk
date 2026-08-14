@@ -1,0 +1,41 @@
+{# ============================================================
+   Component preview — service navigation, in isolation.
+
+   This is govuk-frontend's own govukServiceNavigation, not a Defra
+   component. `.defra-internal` on <body> is what restyles it: the GDS
+   grey band comes off and the Defra keyline goes on. Nothing about the
+   markup or the params differs from the GOV.UK Design System.
+
+   Rendered by: GET /v3/branding/examples/service-navigation
+   Embedded by: /docs/shared/implementation/defra-internal-components
+   ============================================================ #}
+{% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+
+{% block pageTitle %}Service navigation – component example – GOV.UK{% endblock %}
+
+{# The brand class does the restyling as well as carrying the typeface. #}
+{% set bodyClasses = "defra-internal" %}
+
+{% block skipLink %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block beforeContent %}{% endblock %}
+
+{% block header %}
+  {{ govukServiceNavigation({
+    serviceName: "pEPR: Regulators' Service",
+    serviceUrl: "/v3/regulator-index",
+    navigationId: "service-navigation",
+    navigation: [
+      { href: "#", text: "Manage account" },
+      { href: "#", text: "Sign out" }
+    ]
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <style>
+    /* Trim the main wrapper so the framed preview shows the component alone. */
+    .govuk-main-wrapper { padding: 0; }
+  </style>
+{% endblock %}

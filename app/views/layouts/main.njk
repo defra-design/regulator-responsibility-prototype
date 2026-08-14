@@ -19,13 +19,19 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
      This branch ignores `showChangeRole` / `showManageAccount`: the Defra
      navigation is fixed, and Manage account lives in the header rather than on
      the page. Thread those flags through if a branded page ever needs them. #}
+  {% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+
   {{ defraHeader({
-    serviceName: serviceName | default("pEPR: Regulators' Service"),
-    serviceUrl: "/" ~ version ~ "/regulator-index",
     user: {
       name: currentUser.userName | default("Syed Raza"),
       organisation: currentUser.organisation | default("Environment Agency")
-    },
+    }
+  }) }}
+
+  {{ govukServiceNavigation({
+    serviceName: serviceName | default("pEPR: Regulators' Service"),
+    serviceUrl: "/" ~ version ~ "/regulator-index",
+    navigationId: "service-navigation",
     navigation: [
       { href: "#", text: "Manage account" },
       { href: "#", text: "Sign out" }

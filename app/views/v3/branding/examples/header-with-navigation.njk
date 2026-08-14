@@ -1,0 +1,52 @@
+{# ============================================================
+   Component preview — the two together, as this service uses them.
+
+   This is what layouts/main.njk renders on every branded page: the Defra
+   header, then govuk-frontend's service navigation as its sibling. The
+   green keyline moves onto the navigation when the two are paired, so the
+   line closes the whole block rather than splitting it — see the
+   `:has(+ .govuk-service-navigation)` rule in _defra-internal.scss.
+
+   Rendered by: GET /v3/branding/examples/header-with-navigation
+   Embedded by: /docs/shared/implementation/defra-internal-components
+   ============================================================ #}
+{% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
+{% from "macros/defra-internal/header/macro.njk" import defraHeader %}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+
+{% block pageTitle %}Defra header and service navigation – component example – GOV.UK{% endblock %}
+
+{# The typeface token — without it the chrome renders in GDS Transport. #}
+{% set bodyClasses = "defra-internal" %}
+
+{% block skipLink %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block beforeContent %}{% endblock %}
+
+{% block header %}
+  {{ defraHeader({
+    organisationName: "Department for Environment,<br>Food &amp; Rural Affairs",
+    homepageUrl: "/",
+    user: {
+      name: "Syed Raza",
+      organisation: "Environment Agency"
+    }
+  }) }}
+
+  {{ govukServiceNavigation({
+    serviceName: "pEPR: Regulators' Service",
+    serviceUrl: "/v3/regulator-index",
+    navigationId: "service-navigation",
+    navigation: [
+      { href: "#", text: "Manage account" },
+      { href: "#", text: "Sign out" }
+    ]
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <style>
+    /* Trim the main wrapper so the framed preview shows the components alone. */
+    .govuk-main-wrapper { padding: 0; }
+  </style>
+{% endblock %}

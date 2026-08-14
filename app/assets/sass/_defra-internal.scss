@@ -45,14 +45,22 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");
 // -----------------------------------------------------------------------------
 .defra-internal-header {
   background-color: govuk-colour("white");
+
+  // The green keyline closes the header block, so it belongs under whichever
+  // element ends it. Alone, that is this header; paired with the service
+  // navigation, it is the navigation (see below). Without the :has() the line
+  // would land between the lock-up and the nav and cut the block in half.
   border-bottom: 8px solid $defra-internal-brand;
 
-  // Header links — including the service navigation — use the GOV.UK link
-  // colour with no underline by default, taking the GDS thick underline on
-  // hover. Colours and hover/focus behaviour only — the Defra typography is
-  // left untouched (no govuk-link-common, which would set the GDS font).
-  a,
-  .govuk-service-navigation__link {
+  &:has(+ .govuk-service-navigation) {
+    border-bottom: 0;
+  }
+
+  // Header links use the GOV.UK link colour with no underline by default,
+  // taking the GDS thick underline on hover. Colours and hover/focus behaviour
+  // only — the Defra typography is left untouched (no govuk-link-common, which
+  // would set the GDS font).
+  a {
     color: $govuk-link-colour;
     text-decoration: none;
     @include govuk-link-hover-decoration;
@@ -192,11 +200,42 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");
   }
 }
 
-// Service navigation — strip the GDS grey band so it sits cleanly under the
-// Defra header keyline.
-.defra-internal-header .govuk-service-navigation {
+// -----------------------------------------------------------------------------
+// Service navigation
+// -----------------------------------------------------------------------------
+// govuk-frontend's own component, restyled rather than reimplemented. It is a
+// sibling of the header, not a child — the GOV.UK header and service navigation
+// are two components combined on the page, and this pair follows that.
+//
+// Scoped to `.defra-internal` on <body> rather than to the header, so the rules
+// hold wherever the navigation sits and the standard GDS pages are untouched.
+.defra-internal .govuk-service-navigation {
+  // Strip the GDS grey band, then close the header block with the Defra keyline
+  // the header hands over when the two are paired.
   background: none;
   border: 0;
+  border-bottom: 8px solid $defra-internal-brand;
+
+  // Matches the header's link treatment: GOV.UK link colour, no underline until
+  // hover, and no govuk-link-common so the Defra typeface is left alone.
+  .govuk-service-navigation__link {
+    color: $govuk-link-colour;
+    text-decoration: none;
+    @include govuk-link-hover-decoration;
+
+    &:link,
+    &:visited {
+      color: $govuk-link-colour;
+    }
+
+    &:hover {
+      text-decoration-line: underline;
+    }
+
+    &:focus {
+      @include govuk-focused-text;
+    }
+  }
 }
 
 // -----------------------------------------------------------------------------

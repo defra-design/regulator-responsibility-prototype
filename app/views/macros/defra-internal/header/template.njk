@@ -1,18 +1,20 @@
 {#
   defra-internal — header
 
+  The Defra top bar only: the organisation lock-up and the signed-in user. The
+  service name and its links are govuk-frontend's own service navigation
+  component, rendered next to this one rather than inside it — the same way the
+  GOV.UK header and service navigation are two components combined on the page.
+  See the README for the pairing.
+
   params:
     organisationName  {string}  logo lock-up text; use <br> to control wrapping
     homepageUrl       {string}  where the lock-up links to (default "/")
-    serviceName       {string}  service name in the navigation bar
-    serviceUrl        {string}  where the service name links to
     user              {object}  { name, organisation } shown top right; omit to
                                 hide the account menu
-    navigation        {array}   [{ href, text }] service navigation links
 
   Styles: app/assets/sass/_defra-internal.scss
 #}
-{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
 <header class="defra-internal-header" role="banner">
   <div class="defra-internal-header__container govuk-width-container">
     <div class="defra-internal-header__main">
@@ -35,11 +37,4 @@
       {% endif %}
     </div>
   </div>
-
-  {{ govukServiceNavigation({
-    serviceName: params.serviceName,
-    serviceUrl: params.serviceUrl,
-    navigationId: "service-navigation",
-    navigation: params.navigation
-  }) }}
 </header>

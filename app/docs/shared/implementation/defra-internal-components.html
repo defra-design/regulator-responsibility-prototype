@@ -155,6 +155,8 @@
             <ol class="govuk-list">
               <li><a class="govuk-link" href="#components">Components</a></li>
               <li><a class="govuk-link" href="#header">Header</a></li>
+              <li><a class="govuk-link" href="#service-navigation">Service navigation</a></li>
+              <li><a class="govuk-link" href="#together">Using them together</a></li>
               <li><a class="govuk-link" href="#footer">Footer</a></li>
               <li><a class="govuk-link" href="#typeface">Typeface</a></li>
             </ol>
@@ -191,6 +193,11 @@
                 <td class="govuk-table__cell"><code>.defra-internal-header</code></td>
               </tr>
               <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><a class="govuk-link" href="#service-navigation">Service navigation</a></td>
+                <td class="govuk-table__cell">govuk-frontend's own <code>govukServiceNavigation</code></td>
+                <td class="govuk-table__cell"><code>.defra-internal .govuk-service-navigation</code></td>
+              </tr>
+              <tr class="govuk-table__row">
                 <td class="govuk-table__cell"><a class="govuk-link" href="#footer">Footer</a></td>
                 <td class="govuk-table__cell"><code>app/views/macros/defra-internal/footer/</code></td>
                 <td class="govuk-table__cell"><code>.defra-internal-footer</code></td>
@@ -219,14 +226,16 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
 
           <h2 class="govuk-heading-l" id="header">Header</h2>
 
-          <p class="govuk-body">A Defra logo replaces the GOV.UK logo. The logo is text with the GOV.UK crest and a green keyline. The signed-in user's name and organisation sit on the right. The GOV.UK service navigation component sits below, with the grey band removed so it sits inside the header's green keyline.</p>
+          <p class="govuk-body">The Defra top bar. A Defra logo replaces the GOV.UK logo — text with the GOV.UK crest and a green keyline. The signed-in user's name and organisation sit on the right.</p>
+
+          <p class="govuk-body">The service name and its links are not part of this component. They are <a class="govuk-link" href="#service-navigation">govuk-frontend's service navigation</a>, rendered next to this one, the same way the GOV.UK header and service navigation are two components you combine on the page. <a class="govuk-link" href="#together">Using them together</a> shows the pairing.</p>
 
           <div class="x-example">
             <div class="x-example__bar">
               <span class="x-example__label">Header</span>
               <a class="govuk-link" href="/v3/branding/examples/header" target="_blank" rel="noopener">Open in new tab</a>
             </div>
-            <iframe class="x-example__frame" src="/v3/branding/examples/header" title="Defra header component example" height="170" loading="lazy"></iframe>
+            <iframe class="x-example__frame" src="/v3/branding/examples/header" title="Defra header component example" height="120" loading="lazy"></iframe>
           </div>
           <div class="govuk-tabs x-tabs" data-module="govuk-tabs">
             <h2 class="govuk-tabs__title">Code</h2>
@@ -249,15 +258,10 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
 {{ defraHeader({
   organisationName: "Department for Environment,&lt;br&gt;Food &amp;amp; Rural Affairs",
   homepageUrl: "/",
-  serviceName: "pEPR: Regulators' Service",
   user: {
     name: "Syed Raza",
     organisation: "Environment Agency"
-  },
-  navigation: [
-    { href: "#", text: "Manage account" },
-    { href: "#", text: "Sign out" }
-  ]
+  }
 }) }}</code></pre>
           </div>
             </div>
@@ -267,18 +271,20 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
               <pre><code>{#
   defra-internal — header
 
+  The Defra top bar only: the organisation lock-up and the signed-in user. The
+  service name and its links are govuk-frontend's own service navigation
+  component, rendered next to this one rather than inside it — the same way the
+  GOV.UK header and service navigation are two components combined on the page.
+  See the README for the pairing.
+
   params:
     organisationName  {string}  logo lock-up text; use &lt;br&gt; to control wrapping
     homepageUrl       {string}  where the lock-up links to (default "/")
-    serviceName       {string}  service name in the navigation bar
-    serviceUrl        {string}  where the service name links to
     user              {object}  { name, organisation } shown top right; omit to
                                 hide the account menu
-    navigation        {array}   [{ href, text }] service navigation links
 
   Styles: app/assets/sass/_defra-internal.scss
 #}
-{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
 &lt;header class="defra-internal-header" role="banner"&gt;
   &lt;div class="defra-internal-header__container govuk-width-container"&gt;
     &lt;div class="defra-internal-header__main"&gt;
@@ -301,13 +307,6 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
       {% endif %}
     &lt;/div&gt;
   &lt;/div&gt;
-
-  {{ govukServiceNavigation({
-    serviceName: params.serviceName,
-    serviceUrl: params.serviceUrl,
-    navigationId: "service-navigation",
-    navigation: params.navigation
-  }) }}
 &lt;/header&gt;</code></pre>
             </div>
             </div>
@@ -319,14 +318,22 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
 // -----------------------------------------------------------------------------
 .defra-internal-header {
   background-color: govuk-colour("white");
+
+  // The green keyline closes the header block, so it belongs under whichever
+  // element ends it. Alone, that is this header; paired with the service
+  // navigation, it is the navigation (see below). Without the :has() the line
+  // would land between the lock-up and the nav and cut the block in half.
   border-bottom: 8px solid $defra-internal-brand;
 
-  // Header links — including the service navigation — use the GOV.UK link
-  // colour with no underline by default, taking the GDS thick underline on
-  // hover. Colours and hover/focus behaviour only — the Defra typography is
-  // left untouched (no govuk-link-common, which would set the GDS font).
-  a,
-  .govuk-service-navigation__link {
+  &amp;:has(+ .govuk-service-navigation) {
+    border-bottom: 0;
+  }
+
+  // Header links use the GOV.UK link colour with no underline by default,
+  // taking the GDS thick underline on hover. Colours and hover/focus behaviour
+  // only — the Defra typography is left untouched (no govuk-link-common, which
+  // would set the GDS font).
+  a {
     color: $govuk-link-colour;
     text-decoration: none;
     @include govuk-link-hover-decoration;
@@ -498,24 +505,9 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
                 <td class="govuk-table__cell">Where the logo links to. Defaults to <code>/</code>.</td>
               </tr>
               <tr class="govuk-table__row">
-                <td class="govuk-table__cell"><code>serviceName</code></td>
-                <td class="govuk-table__cell">string</td>
-                <td class="govuk-table__cell">Service name in the navigation bar.</td>
-              </tr>
-              <tr class="govuk-table__row">
-                <td class="govuk-table__cell"><code>serviceUrl</code></td>
-                <td class="govuk-table__cell">string</td>
-                <td class="govuk-table__cell">Where the service name links to. Leave it out and the name renders as plain text. That is what the live page does.</td>
-              </tr>
-              <tr class="govuk-table__row">
                 <td class="govuk-table__cell"><code>user</code></td>
                 <td class="govuk-table__cell">object</td>
                 <td class="govuk-table__cell"><code>{ name, organisation }</code>, shown top right. Leave it out to hide the account menu. You can use either key on its own.</td>
-              </tr>
-              <tr class="govuk-table__row">
-                <td class="govuk-table__cell"><code>navigation</code></td>
-                <td class="govuk-table__cell">array</td>
-                <td class="govuk-table__cell"><code>[{ href, text }]</code>, passed straight to <code>govukServiceNavigation</code>.</td>
               </tr>
             </tbody>
           </table>
@@ -525,6 +517,129 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
           <div class="x-code x-code--standalone">
             <div class="x-code__bar">Nunjucks — <code>header/macro.njk</code></div>
             <pre><code>{% macro defraHeader(params) %}{% include "macros/defra-internal/header/template.njk" %}{% endmacro %}</code></pre>
+          </div>
+
+          <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+
+          <h2 class="govuk-heading-l" id="service-navigation">Service navigation</h2>
+
+          <p class="govuk-body">This is not a Defra component. It is govuk-frontend's own <a class="govuk-link" href="https://design-system.service.gov.uk/components/service-navigation/" rel="noreferrer noopener" target="_blank">service navigation</a>, used as it ships. The markup and the params are the ones in the GOV.UK Design System, so use that page for the full list.</p>
+
+          <p class="govuk-body">All that changes is the styling, and only two things change: the GDS grey band comes off, and the Defra green keyline goes on. That happens because <code>.defra-internal</code> is on <code>&lt;body&gt;</code>. There is nothing to import and nothing to rebuild — if your codebase already has the service navigation, you already have this.</p>
+
+          <div class="x-example">
+            <div class="x-example__bar">
+              <span class="x-example__label">Service navigation</span>
+              <a class="govuk-link" href="/v3/branding/examples/service-navigation" target="_blank" rel="noopener">Open in new tab</a>
+            </div>
+            <iframe class="x-example__frame" src="/v3/branding/examples/service-navigation" title="Service navigation component example" height="90" loading="lazy"></iframe>
+          </div>
+          <div class="govuk-tabs x-tabs" data-module="govuk-tabs">
+            <h2 class="govuk-tabs__title">Code</h2>
+            <ul class="govuk-tabs__list">
+              <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
+                <a class="govuk-tabs__tab" href="#nav-usage">Usage</a>
+              </li>
+              <li class="govuk-tabs__list-item">
+                <a class="govuk-tabs__tab" href="#nav-styles">Styles</a>
+              </li>
+            </ul>
+            <div class="govuk-tabs__panel" id="nav-usage">
+              <div class="x-code">
+                <div class="x-code__bar">Nunjucks</div>
+                <pre><code>{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+
+{{ govukServiceNavigation({
+  serviceName: "pEPR: Regulators' Service",
+  serviceUrl: "/v3/regulator-index",
+  navigationId: "service-navigation",
+  navigation: [
+    { href: "#", text: "Manage account" },
+    { href: "#", text: "Sign out" }
+  ]
+}) }}</code></pre>
+              </div>
+            </div>
+            <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="nav-styles">
+              <div class="x-code">
+                <div class="x-code__bar">SCSS — <code>_defra-internal.scss</code>, service navigation section</div>
+                <pre><code>// -----------------------------------------------------------------------------
+// Service navigation
+// -----------------------------------------------------------------------------
+// govuk-frontend's own component, restyled rather than reimplemented. It is a
+// sibling of the header, not a child — the GOV.UK header and service navigation
+// are two components combined on the page, and this pair follows that.
+//
+// Scoped to `.defra-internal` on &lt;body&gt; rather than to the header, so the rules
+// hold wherever the navigation sits and the standard GDS pages are untouched.
+.defra-internal .govuk-service-navigation {
+  // Strip the GDS grey band, then close the header block with the Defra keyline
+  // the header hands over when the two are paired.
+  background: none;
+  border: 0;
+  border-bottom: 8px solid $defra-internal-brand;
+
+  // Matches the header's link treatment: GOV.UK link colour, no underline until
+  // hover, and no govuk-link-common so the Defra typeface is left alone.
+  .govuk-service-navigation__link {
+    color: $govuk-link-colour;
+    text-decoration: none;
+    @include govuk-link-hover-decoration;
+
+    &amp;:link,
+    &amp;:visited {
+      color: $govuk-link-colour;
+    }
+
+    &amp;:hover {
+      text-decoration-line: underline;
+    }
+
+    &amp;:focus {
+      @include govuk-focused-text;
+    }
+  }
+}</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+
+          <h2 class="govuk-heading-l" id="together">Using them together</h2>
+
+          <p class="govuk-body">This is what every branded page renders, and what you should build: the Defra header, then the service navigation as its sibling. Both sit in the layout's <code>header</code> block, in that order.</p>
+
+          <p class="govuk-body">The green keyline moves. On its own the header carries it. Paired, the header gives it up and the navigation carries it instead, so the line closes the whole block rather than cutting between the logo and the links. The <code>:has()</code> rule in the header styles does that, and it means you do not have to think about it — render one or both and the keyline lands in the right place.</p>
+
+          <div class="x-example">
+            <div class="x-example__bar">
+              <span class="x-example__label">Header and service navigation</span>
+              <a class="govuk-link" href="/v3/branding/examples/header-with-navigation" target="_blank" rel="noopener">Open in new tab</a>
+            </div>
+            <iframe class="x-example__frame" src="/v3/branding/examples/header-with-navigation" title="Defra header and service navigation combined example" height="170" loading="lazy"></iframe>
+          </div>
+          <div class="x-code">
+            <div class="x-code__bar">Nunjucks — <code>layouts/main.njk</code></div>
+            <pre><code>{% from "macros/defra-internal/header/macro.njk" import defraHeader %}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+
+{{ defraHeader({
+  user: {
+    name: currentUser.userName,
+    organisation: currentUser.organisation
+  }
+}) }}
+
+{{ govukServiceNavigation({
+  serviceName: serviceName,
+  serviceUrl: "/v3/regulator-index",
+  navigationId: "service-navigation",
+  navigation: [
+    { href: "#", text: "Manage account" },
+    { href: "#", text: "Sign out" }
+  ]
+}) }}</code></pre>
           </div>
 
           <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
