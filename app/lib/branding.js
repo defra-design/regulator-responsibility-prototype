@@ -12,8 +12,9 @@
 //   ['/v3/main',       null],               // ...except this subtree
 //   ['/v3/allocation', 'defra-internal'],   // or just one folder
 //
-// A brand name must be handled in layouts/main.njk, which calls that brand's
-// header and footer macros. `bodyClasses` carries the typeface token.
+// A brand name must be handled in layouts/main.njk, which renders that brand's
+// header, the service navigation next to it, and its footer. `bodyClasses`
+// carries the typeface token and also restyles the service navigation.
 
 // Known brands. Guards against a typo in BRANDED_PATHS half-branding a folder —
 // body class applied, but no matching branch in the layout.

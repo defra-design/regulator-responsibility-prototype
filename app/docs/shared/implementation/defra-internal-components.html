@@ -7,9 +7,9 @@
 
   <!-- Index metadata — read by the /docs listing. Keep these accurate. -->
   <title>Defra internal branding components</title>
-  <meta name="description" content="Header, footer and typeface switch for internal Defra regulator services — what each one looks like, the Nunjucks that renders it and the SCSS that styles it.">
+  <meta name="description" content="Header, service navigation, footer and typeface switch for internal Defra regulator services — what each one looks like, the Nunjucks that renders it and the SCSS that styles it.">
   <meta name="artifact-type" content="guide">
-  <meta name="artifact-date" content="2026-08-13">
+  <meta name="artifact-date" content="2026-08-14">
 
   <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
   <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
@@ -167,7 +167,7 @@
 
           <h1 class="govuk-heading-xl">Defra internal branding components</h1>
 
-          <p class="govuk-body-l">Three components make an internal regulator service Defra-branded instead of GOV.UK-branded: a header, a footer and a typeface switch. The typeface switch changes every GOV.UK Frontend component at once.</p>
+          <p class="govuk-body-l">Four things make an internal regulator service Defra-branded instead of GOV.UK-branded: a header, a service navigation, a footer and a typeface switch. Only the header and footer are ours — the navigation is GOV.UK's, restyled. The typeface switch changes every GOV.UK Frontend component at once.</p>
 
           <p class="govuk-body">The header and footer started as Home Office Design System components with a Defra theme over them, in <a class="govuk-link" href="https://github.com/defra-design/reex-regulator-prototype">defra-design/reex-regulator-prototype</a>. They were rewritten here as Nunjucks macros and one SCSS partial. The only dependency is GOV.UK Frontend v5.13.0.</p>
 
@@ -178,7 +178,7 @@
           <h2 class="govuk-heading-l" id="components">Components</h2>
 
           <table class="govuk-table">
-            <caption class="govuk-table__caption govuk-visually-hidden">The three components, their Nunjucks source and their styles</caption>
+            <caption class="govuk-table__caption govuk-visually-hidden">The components, their Nunjucks source and their styles</caption>
             <thead class="govuk-table__head">
               <tr class="govuk-table__row">
                 <th scope="col" class="govuk-table__header">Component</th>
@@ -329,6 +329,14 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
     border-bottom: 0;
   }
 
+  // Used alone, nothing sits between the content and the keyline, so the header
+  // has to open up that space itself — matching its own top padding. Paired,
+  // the service navigation already is that space, and adding it here would just
+  // push the two apart.
+  &amp;:not(:has(+ .govuk-service-navigation)) &amp;__main {
+    @include govuk-responsive-padding(4, "bottom");
+  }
+
   // Header links use the GOV.UK link colour with no underline by default,
   // taking the GDS thick underline on hover. Colours and hover/focus behaviour
   // only — the Defra typography is left untouched (no govuk-link-common, which
@@ -365,7 +373,12 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
     position: relative;
     display: block;
     @include govuk-font($size: 19, $line-height: 1);
-    padding-left: govuk-spacing(8);
+
+    // The crest sits between the keyline and the text, positioned absolutely, so
+    // the text has to be padded clear of both. Written as the sum of its parts
+    // rather than a single number, so changing the gap below cannot silently
+    // leave the text overlapping the crest.
+    padding-left: 8px + 36px + govuk-spacing(2);
     border-left: 2px solid $defra-internal-brand;
     text-decoration: none;
 
@@ -389,7 +402,10 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
       content: "";
       position: absolute;
       top: 1px;
-      left: 4px;
+      // Gap between the green keyline and the crest. Off the GDS spacing scale
+      // deliberately — 10px is too wide here and 5px too tight. The padding-left
+      // above adds this to the crest width, so the two stay in step.
+      left: 8px;
       width: 36px;
       height: 34px;
       background: #{$defra-internal-crest} no-repeat 50% 0 / auto 34px;
@@ -431,7 +447,10 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
   }
 
   &amp;__account-menu {
-    @include govuk-font($size: 19);
+    // Same type as `govuk-body-s`, which is govuk-font($size: 16). Set through
+    // the mixin rather than by putting the class on the markup, because the
+    // class also carries margins that would break the flex row below.
+    @include govuk-font($size: 16);
     margin-left: auto;
 
     // Default: name and agency sit inline with a pipe between them.
@@ -471,13 +490,6 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
       border-left: 0;
     }
   }
-}
-
-// Service navigation — strip the GDS grey band so it sits cleanly under the
-// Defra header keyline.
-.defra-internal-header .govuk-service-navigation {
-  background: none;
-  border: 0;
 }</code></pre>
             </div>
             </div>
