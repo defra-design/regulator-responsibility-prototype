@@ -725,6 +725,11 @@ const DOCS_TOPICS = [
     description: 'Overview, data audits, research and reference for the caseworking prototype.'
   },
   {
+    slug: 'design-patterns',
+    title: 'Design patterns',
+    description: 'The pattern library — experimental design patterns for circular economy regulator caseworking services, and the Defra internal branding components they are built from.'
+  },
+  {
     slug: 'shared',
     title: 'Shared',
     description: 'Cross-cutting guidance, frontend references and prototype-wide documentation.'
@@ -735,6 +740,7 @@ const DOCS_TOPICS = [
 // 'archive' (retired docs) always sorts last of all.
 const DOCS_TYPE_LABELS = {
   overview: 'Overview',
+  patterns: 'Patterns',
   product: 'Product',
   'problem-statements': 'Problem statements',
   requirements: 'Requirements',
@@ -1023,6 +1029,11 @@ router.get('/docs/:topic/:type/:file', function (req, res) {
       return res.redirect(301, '/docs/' + topic + '/archive/' + file);
     }
   }
+
+  // Moving a doc to another topic breaks the same way. Filenames are unique
+  // across the tree, so look the file up wherever it landed before giving up.
+  const moved = findDocByFilename(file);
+  if (moved) return res.redirect(301, moved.href);
 
   return res.status(404).render('error', {
     error: 'Documentation not found',
