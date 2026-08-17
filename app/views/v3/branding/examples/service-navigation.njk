@@ -2,12 +2,13 @@
    Component preview — service navigation, in isolation.
 
    This is govuk-frontend's own govukServiceNavigation, not a Defra
-   component. `.defra-internal` on <body> is what restyles it: the GDS
-   grey band comes off and the Defra keyline goes on. Nothing about the
-   markup or the params differs from the GOV.UK Design System.
+   component. `.defra-internal` on <body> changes two things: the GDS grey
+   band becomes a wash of the brand green, and the links become green.
+   Everything else is the component's own. Nothing about the markup or the
+   params differs from the GOV.UK Design System.
 
    Rendered by: GET /v3/branding/examples/service-navigation
-   Embedded by: /docs/shared/implementation/defra-internal-components
+   Embedded by: /docs/design-patterns/implementation/defra-internal-components
    ============================================================ #}
 {% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
 {% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
