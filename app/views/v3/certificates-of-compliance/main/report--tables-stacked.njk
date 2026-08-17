@@ -2,10 +2,10 @@
    Rationale: no chart of any kind — the period as counts and percentages read
    down a column, which is the shape of the spreadsheets this replaces. A page
    of its own, like options 1 and 2: their header and structure, the two
-   populations on a sub-navigation, the organisations behind the producer
-   figures in tabs underneath. What separates it from option 4 is what is NOT on
-   it: no search, and no Reporting item linking back out to the certificates
-   page, because it does not sit on that page.
+   populations on a sub-navigation, and the download directly under it. What
+   separates it from option 4 is what is NOT on it: no search, and no Reporting
+   item linking back out to the certificates page, because it does not sit on
+   that page.
    Trade-offs: nothing shows the relative size of two figures without reading
    both, which is the job the bar and the ring do in options 1 and 2. #}
 {% extends "layouts/" + version + ".njk" %}
@@ -45,7 +45,7 @@
      tests and are never added together, which is what a sub-navigation says. #}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
-      <nav class="moj-sub-navigation govuk-!-margin-bottom-6" aria-label="Filter by producer type">
+      <nav class="moj-sub-navigation govuk-!-margin-bottom-4" aria-label="Filter by producer type">
         <ul class="moj-sub-navigation__list">
           <li class="moj-sub-navigation__item">
             <a class="moj-sub-navigation__link"
@@ -59,6 +59,19 @@
           </li>
         </ul>
       </nav>
+
+      {# Directly under the sub-navigation, and the population's own workbook.
+         The download used to sit at the foot of the page over the lists; with
+         the lists gone it is the only route to the organisations behind a
+         figure, so it goes where it is read rather than where it is scrolled
+         to. #}
+      <p class="govuk-body govuk-!-margin-bottom-8">
+        {% if showProducers %}
+          <a class="govuk-link" data-module="app-table-download" href="{{ journeyBase }}/export-report-workbook">Download direct producers report (spreadsheet)</a>
+        {% else %}
+          <a class="govuk-link" data-module="app-table-download" href="{{ journeyBase }}/export-scheme-report-workbook">Download compliance schemes report (spreadsheet)</a>
+        {% endif %}
+      </p>
     </div>
   </div>
 
@@ -97,19 +110,6 @@
     </div>
   </div>
 
-  {# The lists run full width, as they do on options 1 and 2. In the two-thirds
-     column the four tab labels wrapped onto three rows and an organisation name
-     took three lines of its cell. The summary tables above stay in the reading
-     column — they are three narrow columns and stretching them left a gap
-     between the status and its count. #}
-  <div class="govuk-grid-row">
-    <div class="govuk-grid-column-full">
-      {# The organisations behind the figures above: a tab per figure, with the
-         download over them. #}
-      {% include version ~ "/certificates-of-compliance/main/includes/report-tables.njk" %}
-    </div>
-  </div>
-
   {% else %}
 
   <div class="govuk-grid-row">
@@ -124,8 +124,7 @@
          cannot share a total or a percentage with the producers above.
 
          No heading over them, as on the producers side — the sub-navigation
-         names the population. The download sits over the lists below, not
-         here, which is where the producers' one is. #}
+         names the population, and the download sits directly under it. #}
       {% set tableHeading = "[Compliance schemes table heading]" %}
       {% set tableSegments = schemeReport.segments %}
       {% set tableTotal = schemeReport.totals.totalSchemes %}
@@ -142,13 +141,6 @@
       {% set tableCaption = "[Schemes cancellations table caption]" %}
       {% include version ~ "/certificates-of-compliance/main/includes/report-summary-table.njk" %}
 
-    </div>
-  </div>
-
-  {# Full width, as the producer lists are. #}
-  <div class="govuk-grid-row">
-    <div class="govuk-grid-column-full">
-      {% include version ~ "/certificates-of-compliance/main/includes/report-scheme-tables.njk" %}
     </div>
   </div>
 

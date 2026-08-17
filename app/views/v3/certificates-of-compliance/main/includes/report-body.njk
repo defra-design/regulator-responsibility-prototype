@@ -5,8 +5,9 @@
   next. All markup and all copy live here once — a journey difference is a
   variable set by the wrapper, never a branch on folder name.
 
-  Two summary designs sit above one shared set of tables. The tables are the
-  report; the summary is the design choice under review.
+  Two summary designs over the same figures. The summary is the whole page —
+  the organisations behind each figure are in the workbook the download links
+  to, not in a list underneath.
 
   Requires in the parent scope:
     version          — 'v3'
@@ -14,7 +15,6 @@
     exportBase       — journeyBase + "/export-report"
     report           — view model from app/lib/coc-report.js
     summaryVariant   — 'stats' (large-format numbers) | 'charts' (doughnut cards)
-    activeTab        — 'accepted' | 'cancelled' | 'not-submitted'
 
   Optional:
     populationNav    — true to split the two populations across a sub-navigation
@@ -43,7 +43,7 @@
      for the same job. Producers and schemes are separate counts on separate
      tests and are never added together, which is what a sub-navigation says and
      a stack of two sections does not. #}
-  <nav class="moj-sub-navigation govuk-!-margin-bottom-6" aria-label="Filter by producer type">
+  <nav class="moj-sub-navigation govuk-!-margin-bottom-4" aria-label="Filter by producer type">
     <ul class="moj-sub-navigation__list">
       <li class="moj-sub-navigation__item">
         <a class="moj-sub-navigation__link"
@@ -57,9 +57,29 @@
       </li>
     </ul>
   </nav>
+
+  {# Directly under the sub-navigation, and the population's own workbook. The
+     download used to sit at the foot of the page over the lists; with the
+     lists gone it is the only route to the organisations behind a figure, so
+     it goes where it is read rather than where it is scrolled to. #}
+  <p class="govuk-body govuk-!-margin-bottom-8">
+    {% if showSchemes %}
+      <a class="govuk-link" data-module="app-table-download" href="{{ journeyBase }}/export-scheme-report-workbook">Download compliance schemes report (spreadsheet)</a>
+    {% else %}
+      <a class="govuk-link" data-module="app-table-download" href="{{ journeyBase }}/export-report-workbook">Download direct producers report (spreadsheet)</a>
+    {% endif %}
+  </p>
 {% endif %}
 
 {% if showProducers %}
+
+{# Stacked, there is no sub-navigation to sit under, so each population carries
+   its own download over its own figures. #}
+{% if not populationNav %}
+  <p class="govuk-body govuk-!-margin-bottom-8">
+    <a class="govuk-link" data-module="app-table-download" href="{{ journeyBase }}/export-report-workbook">Download direct producers report (spreadsheet)</a>
+  </p>
+{% endif %}
 
 {# No heading over the summary. The sub-navigation above it already names the
    population, with the current item marked, so a heading underneath repeated
@@ -108,10 +128,6 @@
     {% include version ~ "/certificates-of-compliance/main/includes/report-cancellations--stats.njk" %}
   {% endif %}
 </section>
-
-<hr class="govuk-section-break govuk-section-break--l govuk-!-margin-bottom-6">
-
-{% include version ~ "/certificates-of-compliance/main/includes/report-tables.njk" %}
 
 {% endif %}
 

@@ -20,10 +20,17 @@
 #}
 
 {# No heading over these figures. The sub-navigation above already names the
-   population, with the current item marked.
+   population, with the current item marked, and the download sits directly
+   under it.
 
-   The download is not here. It sits above the lists at the foot of the page,
-   where the producers' one is — over the thing it is a download of. #}
+   Stacked, there is no sub-navigation to sit under, so the download goes over
+   the figures it is a download of, as the producers' one does. #}
+{% if not populationNav %}
+  <p class="govuk-body govuk-!-margin-bottom-8">
+    <a class="govuk-link" data-module="app-table-download" href="{{ journeyBase }}/export-scheme-report-workbook">Download compliance schemes report (spreadsheet)</a>
+  </p>
+{% endif %}
+
 {% if summaryVariant == 'charts' %}
 
   {# No centre figure that is not the whole. The producers ring puts what was
@@ -72,7 +79,3 @@
   {% include version ~ "/certificates-of-compliance/main/includes/report-table.njk" %}
 
 {% endif %}
-
-{# The organisations behind the figures above, as the producers have them: a tab
-   per figure, with the download over them. #}
-{% include version ~ "/certificates-of-compliance/main/includes/report-scheme-tables.njk" %}
