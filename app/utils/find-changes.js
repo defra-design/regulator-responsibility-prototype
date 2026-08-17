@@ -22,7 +22,7 @@
 //     categories,    // ['visual'|'logic'|'content'] — record only, tags next to the type
 //     body,          // markdown-ish prose from the commit body
 //     why,           // record only — the rationale a BA needs
-//     date,          // 'YYYY-MM-DD'
+//     date,          // 'YYYY-MM-DD' — the newest commit's, so it tracks updates
 //     isoDate,
 //     hasRecord,     // true if a curated record backs this entry
 //     needs: [],     // user-need IDs, record only
@@ -149,13 +149,19 @@ function toChange (entry, milestoneIds, record) {
     type: record.type || '',
     categories: record.categories || [],
     why: record.why || '',
-    date: record.date || base.date,
-    // Sort on when the work actually landed, which is what the commits say. A
-    // record's date is day-only, so deriving isoDate from it pins the change to
-    // midnight — behind every commit made later that same day, which drops it
-    // off a card that only shows three. The record curates the title and the
-    // rationale, not the timeline. Fall back to its date only when there are no
-    // commits yet (the record-before-changelog case below).
+    // Both dates come from the commits, which is when the work actually landed.
+    // The record curates the title and the rationale, not the timeline — and a
+    // change is worked on for weeks, so a date written into the record on day
+    // one goes stale the moment the next commit lands. Reading it from the
+    // newest commit means the date moves with the work, and a reader who wants
+    // to know whether they have seen this since it last changed gets an answer.
+    //
+    // A record's date is day-only, so deriving isoDate from it would pin the
+    // change to midnight — behind every commit made later that same day, which
+    // drops it off a card that only shows three. Both fall back to the record's
+    // date only when there are no commits yet (the record-before-changelog
+    // case below).
+    date: base.date || record.date,
     isoDate: base.isoDate || (record.date ? record.date + 'T00:00:00.000Z' : ''),
     hasRecord: true,
     needs: record.needs || [],
