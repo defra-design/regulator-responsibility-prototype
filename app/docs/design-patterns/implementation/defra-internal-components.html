@@ -573,14 +573,21 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
                 <div class="x-code__bar">Nunjucks</div>
                 <pre><code>{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
 
+{# The regulator is context for every link in the row, not a destination, so it
+   goes in the `end` slot rather than the navigation list. #}
+{% set regulatorContext %}
+  &lt;p class="defra-internal-service-navigation__context"&gt;Environment Agency&lt;/p&gt;
+{% endset %}
+
 {{ govukServiceNavigation({
   serviceName: "pEPR: Regulators' Service",
   serviceUrl: "/v3/regulator-index",
   navigationId: "service-navigation",
   navigation: [
-    { href: "#", text: "Manage account" },
-    { href: "#", text: "Sign out" }
-  ]
+    { href: "#", text: "Search" },
+    { href: "#", text: "Manage account" }
+  ],
+  slots: { end: regulatorContext }
 }) }}</code></pre>
               </div>
             </div>

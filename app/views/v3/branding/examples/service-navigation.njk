@@ -7,6 +7,10 @@
    Everything else is the component's own. Nothing about the markup or the
    params differs from the GOV.UK Design System.
 
+   It carries the service name, the links and the regulator the signed-in
+   person works for. Under option 2 the service name moves up into the
+   Defra bar and Home takes its place in the list; the regulator stays.
+
    Rendered by: GET /v3/branding/examples/service-navigation
    Embedded by: /docs/design-patterns/implementation/defra-internal-components
    ============================================================ #}
@@ -23,14 +27,22 @@
 {% block beforeContent %}{% endblock %}
 
 {% block header %}
+  {# The regulator is context for every link in the row, not a destination, so
+     it goes in the `end` slot rather than the navigation list. It is here in
+     both options, so the preview carries it. #}
+  {% set regulatorContext %}
+    <p class="defra-internal-service-navigation__context">Environment Agency</p>
+  {% endset %}
+
   {{ govukServiceNavigation({
     serviceName: "pEPR: Regulators' Service",
     serviceUrl: "/v3/regulator-index",
     navigationId: "service-navigation",
     navigation: [
-      { href: "#", text: "Manage account" },
-      { href: "#", text: "Sign out" }
-    ]
+      { href: "#", text: "Search" },
+      { href: "#", text: "Manage account" }
+    ],
+    slots: { end: regulatorContext }
   }) }}
 {% endblock %}
 
