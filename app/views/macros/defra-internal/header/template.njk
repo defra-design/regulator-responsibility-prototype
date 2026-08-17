@@ -10,26 +10,17 @@
   links and the regulator the person works for all belong to that component,
   not to this one.
 
-  Signing out is not a parameter of its own. Behind Entra ID an unauthenticated
-  request never reaches a rendered page — the middleware redirects to the
-  identity provider first — so every page carrying this header carries it for a
-  signed-in person, and a person who is signed in always has a way out. One
-  state, so one param: pass `user` and the account menu renders the name and
-  Sign out together. A separate `signOut` allowed two states that cannot exist,
-  a signed-in person with no way out and a sign-out link with nobody signed in.
-
-  On the pages that do render signed out — the post sign-out landing page and
-  the session-expired page — omit `user` and no account menu renders. Signing
-  back in belongs in the body of those pages, not in the chrome: there is no
-  page in the service where a Sign in link in the header could be reached.
+  Signing out is not a param of its own. A person is either signed in, with a
+  name and a way out, or they are not — one state, so one param. Pass `user`
+  and the account menu renders both; omit it and nothing renders, which is what
+  a signed-out page needs. There is no sign-in param: this header belongs to
+  pages you are already on, so signing in belongs on a page, not in the chrome.
 
   params:
     organisationName  {string}  logo lock-up text; use <br> to control wrapping
     homepageUrl       {string}  where the lock-up links to (default "/")
-    user              {object}  { name, signOutUrl } — the signed-in person and
-                                the route that ends their session. Omit the
-                                whole object on a signed-out page.
-                                signOutUrl defaults to "/auth/signout".
+    user              {object}  { name, signOutUrl } shown top right; omit on a
+                                signed-out page to hide the account menu
 
   Styles: app/assets/sass/_defra-internal.scss
 #}
@@ -41,20 +32,17 @@
           {{ params.organisationName | default("Department for Environment,<br>Food &amp; Rural Affairs") | safe }}
         </a>
       </div>
-      {# No nav landmark around this. It is a name and one action, and a landmark
-         per link is a landmark list a screen reader user has to read past. The
-         GOV.UK header marks up its navigation as `nav` because it is a set of
-         destinations; Sign out is not one. #}
+      {# A div, not a nav. The GOV.UK header marks its navigation up as `nav`
+         because it is a set of destinations; a name and one action is not. #}
       {% if params.user %}
         <div class="defra-internal-header__account-menu">
           <ul>
             {% if params.user.name %}
               <li><span class="govuk-visually-hidden">Signed in as </span>{{ params.user.name }}</li>
             {% endif %}
-            {# "Sign out" is the GOV.UK style guide's wording for this and is not
-               overridable — the same action should not be named two things in
-               one service. The route is, because it is the service's own. #}
-            <li><a href="{{ params.user.signOutUrl | default('/auth/signout') }}">Sign out</a></li>
+            {# The wording is fixed: one service should not name the same action
+               two things. The route is not, because it is the service's own. #}
+            <li><a href="{{ params.user.signOutUrl | default('#') }}">Sign out</a></li>
           </ul>
         </div>
       {% endif %}
