@@ -40,8 +40,15 @@
     .gap--small { border-left-color: #4c2c92; }
     .gap__lede { color: #505a5f; margin-bottom: 12px; }
     .gap__side { display: block; font-weight: 400; font-size: 0.85em; color: #505a5f; }
-    .gap .gap__col { width: 34%; vertical-align: top; }
+    .gap .gap__col { width: 22%; vertical-align: top; }
+    .gap .gap__does { width: 40%; }
     .gap tbody .gap__col { font-weight: 700; }
+
+    /* Large-only table — one row per check, so the section and question columns stay
+       narrow and the check itself takes the width. */
+    .lo__section { width: 18%; }
+    .lo__q { width: 12%; white-space: nowrap; }
+    .lo__dup { display: block; color: #505a5f; font-size: 0.85em; white-space: nowrap; }
 
     .govuk-table td code, .govuk-body code { background: #f3f2f1; padding: 0 4px; border-radius: 3px; font-size: 0.9em; }
     .govuk-table .govuk-table__cell { vertical-align: top; }
@@ -315,127 +322,67 @@ The quality of this will then be checked on audit"</span><span class="ref">REG �
 
           <section id="large-only">
             <h2 class="govuk-heading-l">Checks only on the large checklists</h2>
-            <p class="govuk-body">43 of the 59 large checks have no small counterpart — 16 on the registration checklist and 27 on POM H1. They are grouped below by the checklists' own section headings, so each row can be found in the source spreadsheet.</p>
+            <p class="govuk-body">43 of the 59 large checks have no small counterpart — 16 on the registration checklist and 27 on POM H1. Each check has a row of its own, with the question number it carries in its section of the source spreadsheet. Question numbers restart in every section.</p>
 
-            <table class="govuk-table">
+            <table class="govuk-table govuk-body-s">
               <caption class="govuk-table__caption govuk-table__caption--m">Large-only checks, by source section</caption>
               <thead class="govuk-table__head"><tr class="govuk-table__row">
-                <th scope="col" class="govuk-table__header">Section</th>
-                <th scope="col" class="govuk-table__header">Checks</th>
-                <th scope="col" class="govuk-table__header num">Count</th>
+                <th scope="col" class="govuk-table__header lo__section">Section</th>
+                <th scope="col" class="govuk-table__header">Check</th>
+                <th scope="col" class="govuk-table__header lo__q">Question</th>
               </tr></thead>
               <tbody class="govuk-table__body">
 
-                <tr class="govuk-table__row band"><td class="govuk-table__cell" colspan="3"><strong>Registration details checklist — 16</strong></td></tr>
+                <tr class="govuk-table__row band"><td class="govuk-table__cell" colspan="3"><strong>Registration details checklist — 16 large-only checks</strong></td></tr>
 
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Background checks</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
-                    <li>Whether the producer has had an audit in the last year or is scheduled to have one — if so, consider reallocating the case to the auditing officer</li>
-                    <li>A general google search to get a feel for the company before starting</li>
-                  </ul></td>
-                  <td class="govuk-table__cell num">2</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Org ID Check</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
-                    <li>The org ID matches the one assigned to the producer at enrolment — the checklist records the gap itself: "Current validation only checks the org ID exists not that its the correct one for the producer"</li>
-                  </ul></td>
-                  <td class="govuk-table__cell num">1</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">General information: Contact &amp; Applicant Information</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
-                    <li>Registered office or principal place of business is an English address — otherwise the case may need transferring to the relevant devolved agency</li>
-                    <li>Companies House number reported and matching, "an exact match including the leading zero"</li>
-                    <li>SIC code provided, in <code>XXXXX</code> format, matching Companies House and relating to the primary packaging activity</li>
-                    <li>Organisation type matches Companies House — Ltd, plc or LLP</li>
-                    <li>Service of notice address, if provided, is a UK address</li>
-                    <li>A holding company registering as a group has at least one subsidiary listed</li>
-                    <li>Subsidiary management functionality used to generate sub IDs</li>
-                    <li><code>HCY</code> entered in org sub type, with the corresponding subsidiary ID left blank</li>
-                    <li><code>GR</code> entered as the registration type for a group registration</li>
-                  </ul></td>
-                  <td class="govuk-table__cell num">9</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Packaging functions</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
-                    <li>All declared functions recorded — brand owner, importer, pack filling, service provider, seller, distributor, online marketplace</li>
-                    <li>The company's website reflects its main packaging function</li>
-                    <li>Joiner and leaver codes followed up, and a leaving subsidiary removed from the data file</li>
-                    <li>Partnership CSV submitted if a partnership</li>
-                  </ul></td>
-                  <td class="govuk-table__cell num">4</td>
-                </tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Background checks</td><td class="govuk-table__cell">Whether the producer has had an audit in the last year or is scheduled to have one — if so, consider reallocating the case to the auditing officer</td><td class="govuk-table__cell lo__q">unnumbered</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Background checks</td><td class="govuk-table__cell">A general google search to get a feel for the company before starting</td><td class="govuk-table__cell lo__q">unnumbered</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Org ID Check</td><td class="govuk-table__cell">The org ID matches the one assigned to the producer at enrolment — the checklist records the gap itself: "Current validation only checks the org ID exists not that its the correct one for the producer"</td><td class="govuk-table__cell lo__q">q1</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">General information</td><td class="govuk-table__cell">Registered office or principal place of business is an English address — otherwise the case may need transferring to the relevant devolved agency</td><td class="govuk-table__cell lo__q">q3</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">General information</td><td class="govuk-table__cell">Companies House number reported and matching, "an exact match including the leading zero"</td><td class="govuk-table__cell lo__q">q4</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">General information</td><td class="govuk-table__cell">SIC code provided, in <code>XXXXX</code> format, matching Companies House and relating to the primary packaging activity</td><td class="govuk-table__cell lo__q">q5</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">General information</td><td class="govuk-table__cell">Organisation type matches Companies House — Ltd, plc or LLP</td><td class="govuk-table__cell lo__q">q6</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">General information</td><td class="govuk-table__cell">Service of notice address, if provided, is a UK address</td><td class="govuk-table__cell lo__q">q7</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">General information</td><td class="govuk-table__cell">A holding company registering as a group has at least one subsidiary listed</td><td class="govuk-table__cell lo__q">q9</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">General information</td><td class="govuk-table__cell">Subsidiary management functionality used to generate sub IDs</td><td class="govuk-table__cell lo__q">q10</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">General information</td><td class="govuk-table__cell"><code>HCY</code> entered in org sub type, with the corresponding subsidiary ID left blank</td><td class="govuk-table__cell lo__q">q11</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">General information</td><td class="govuk-table__cell"><code>GR</code> entered as the registration type for a group registration</td><td class="govuk-table__cell lo__q">q12</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Packaging functions</td><td class="govuk-table__cell">All declared functions recorded — brand owner, importer, pack filling, service provider, seller, distributor, online marketplace</td><td class="govuk-table__cell lo__q">q1</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Packaging functions</td><td class="govuk-table__cell">The company's website reflects its main packaging function</td><td class="govuk-table__cell lo__q">q2</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Packaging functions</td><td class="govuk-table__cell">Joiner and leaver codes followed up, and a leaving subsidiary removed from the data file</td><td class="govuk-table__cell lo__q">q4</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Packaging functions</td><td class="govuk-table__cell">Partnership CSV submitted if a partnership</td><td class="govuk-table__cell lo__q">q5</td></tr>
 
-                <tr class="govuk-table__row band"><td class="govuk-table__cell" colspan="3"><strong>POM H1 checklist — 27</strong></td></tr>
+                <tr class="govuk-table__row band"><td class="govuk-table__cell" colspan="3"><strong>POM H1 checklist — 27 large-only checks</strong></td></tr>
 
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Activities</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
-                    <li>Tonnages entered against every activity specified in the org details CSV, with a brand-file cross-check</li>
-                    <li>The highest weight corresponds to the main declared activity</li>
-                    <li>Service provider data includes reusable primary and non-primary tonnages</li>
-                    <li>Secondary or tertiary packaging reported — "it's unusual for a company not to handle any tertiary packaging"</li>
-                    <li>Reusable packaging reported under <code>RU</code> only where a system of reuse has been instituted (Schedule 4, paragraph 9)</li>
-                    <li>Shipment packaging reported where the company sells directly to end users</li>
-                    <li>More than one packaging function performed</li>
-                  </ul></td>
-                  <td class="govuk-table__cell num">7</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Packaging data</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
-                    <li>Recyclability (RAM) assessment reported for all household packaging or none at all — the RPS cannot be part-applied</li>
-                    <li>Unlikely RAM ratings queried, from a written list — flexible plastic green, wood green or amber, other green or amber. The checklist notes "there are currently no validations in place for this"</li>
-                    <li>Non-household primary or shipment packaging justified, with evidence it went to a business end user</li>
-                    <li>The "other" free-text material subtype is a genuine other material, not a mis-filed known one</li>
-                    <li>All subsidiaries, franchises and licensees on the registration have submitted data</li>
-                    <li>Binned packaging reported where the business would be expected to produce it</li>
-                    <li>Data reported for more than one material and more than one activity type</li>
-                  </ul></td>
-                  <td class="govuk-table__cell num">7</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Self-managed waste</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
-                    <li>A consumer take-back service is genuinely advertised on the company's website</li>
-                    <li>Evidence provided that self-managed consumer waste was recycled</li>
-                    <li>Paper, card, glass, aluminium or steel declared as self-managed queried — these are commonly collected by local authorities</li>
-                  </ul></td>
-                  <td class="govuk-table__cell num">3</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">General data checks</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
-                    <li>Drinks containers reported with both units and weights</li>
-                    <li>Average container weight is plausible for the containers the producer supplies</li>
-                    <li>Decimal place and rounding errors — "If they have all round figures ikely they arent using AAARP"</li>
-                    <li>Any other issues, including how the producer worked out its packaging weights and whether it has a written methodology</li>
-                    <li>Whether the producer needs to resubmit</li>
-                  </ul></td>
-                  <td class="govuk-table__cell num">5</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Review your packaging obligations</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
-                    <li>The same values have not been entered per material type, packaging type, or household and non-household</li>
-                    <li>The same values have not been entered per packaging function</li>
-                  </ul></td>
-                  <td class="govuk-table__cell num">2</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Final section</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
-                    <li>Accept or reject the registration file on RPD</li>
-                    <li>Accept or reject the packaging data file on RPD</li>
-                    <li>The final admin steps — report and OAT, email from the packaging producers inbox, save correspondence to SharePoint, file sent items, update the tracker, send a registration letter</li>
-                  </ul></td>
-                  <td class="govuk-table__cell num">3</td>
-                </tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Activities</td><td class="govuk-table__cell">Tonnages entered against every activity specified in the org details CSV, with a brand-file cross-check</td><td class="govuk-table__cell lo__q">q1</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Activities</td><td class="govuk-table__cell">The highest weight corresponds to the main declared activity</td><td class="govuk-table__cell lo__q">q2</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Activities</td><td class="govuk-table__cell">Service provider data includes reusable primary and non-primary tonnages</td><td class="govuk-table__cell lo__q">q3</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Activities</td><td class="govuk-table__cell">Secondary or tertiary packaging reported — "it's unusual for a company not to handle any tertiary packaging"</td><td class="govuk-table__cell lo__q">q4</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Activities</td><td class="govuk-table__cell">Reusable packaging reported under <code>RU</code> only where a system of reuse has been instituted (Schedule 4, paragraph 9)</td><td class="govuk-table__cell lo__q">q5</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Activities</td><td class="govuk-table__cell">Shipment packaging reported where the company sells directly to end users</td><td class="govuk-table__cell lo__q">q6</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Activities</td><td class="govuk-table__cell">More than one packaging function performed</td><td class="govuk-table__cell lo__q">q7</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Packaging data</td><td class="govuk-table__cell">Recyclability (RAM) assessment reported for all household packaging or none at all — the RPS cannot be part-applied</td><td class="govuk-table__cell lo__q">q1</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Packaging data</td><td class="govuk-table__cell">Unlikely RAM ratings queried, from a written list — flexible plastic green, wood green or amber, other green or amber. The checklist notes "there are currently no validations in place for this"</td><td class="govuk-table__cell lo__q">q2 <span class="lo__dup">(first of two)</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Packaging data</td><td class="govuk-table__cell">Non-household primary or shipment packaging justified, with evidence it went to a business end user</td><td class="govuk-table__cell lo__q">q2 <span class="lo__dup">(second of two)</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Packaging data</td><td class="govuk-table__cell">The "other" free-text material subtype is a genuine other material, not a mis-filed known one</td><td class="govuk-table__cell lo__q">q3</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Packaging data</td><td class="govuk-table__cell">All subsidiaries, franchises and licensees on the registration have submitted data</td><td class="govuk-table__cell lo__q">q4 <span class="lo__dup">(second of two)</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Packaging data</td><td class="govuk-table__cell">Binned packaging reported where the business would be expected to produce it</td><td class="govuk-table__cell lo__q">q5</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Packaging data</td><td class="govuk-table__cell">Data reported for more than one material and more than one activity type</td><td class="govuk-table__cell lo__q">q6</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Self-managed waste</td><td class="govuk-table__cell">A consumer take-back service is genuinely advertised on the company's website</td><td class="govuk-table__cell lo__q">q1</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Self-managed waste</td><td class="govuk-table__cell">Evidence provided that self-managed consumer waste was recycled</td><td class="govuk-table__cell lo__q">q2</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Self-managed waste</td><td class="govuk-table__cell">Paper, card, glass, aluminium or steel declared as self-managed queried — these are commonly collected by local authorities</td><td class="govuk-table__cell lo__q">q3</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">General data checks</td><td class="govuk-table__cell">Drinks containers reported with both units and weights</td><td class="govuk-table__cell lo__q">q1</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">General data checks</td><td class="govuk-table__cell">Average container weight is plausible for the containers the producer supplies</td><td class="govuk-table__cell lo__q">q2</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">General data checks</td><td class="govuk-table__cell">Decimal place and rounding errors — "If they have all round figures ikely they arent using AAARP"</td><td class="govuk-table__cell lo__q">q3</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">General data checks</td><td class="govuk-table__cell">Any other issues, including how the producer worked out its packaging weights and whether it has a written methodology</td><td class="govuk-table__cell lo__q">q4</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">General data checks</td><td class="govuk-table__cell">Whether the producer needs to resubmit</td><td class="govuk-table__cell lo__q">q5</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Review your packaging obligations</td><td class="govuk-table__cell">The same values have not been entered per material type, packaging type, or household and non-household</td><td class="govuk-table__cell lo__q">q1</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Review your packaging obligations</td><td class="govuk-table__cell">The same values have not been entered per packaging function</td><td class="govuk-table__cell lo__q">q2</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Final section</td><td class="govuk-table__cell">Accept or reject the registration file on RPD</td><td class="govuk-table__cell lo__q">q2</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Final section</td><td class="govuk-table__cell">Accept or reject the packaging data file on RPD</td><td class="govuk-table__cell lo__q">q3</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Final section</td><td class="govuk-table__cell">The final admin steps — report and OAT, email from the packaging producers inbox, save correspondence to SharePoint, file sent items, update the tracker, send a registration letter</td><td class="govuk-table__cell lo__q">q4</td></tr>
 
-                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>Total</strong></td><td class="govuk-table__cell"></td><td class="govuk-table__cell num"><strong>43</strong></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>Total</strong></td><td class="govuk-table__cell"></td><td class="govuk-table__cell lo__q"><strong>43</strong></td></tr>
               </tbody>
             </table>
 
@@ -446,26 +393,57 @@ The quality of this will then be checked on audit"</span><span class="ref">REG �
 
           <section id="gaps">
             <h2 class="govuk-heading-l">Gaps that follow</h2>
-            <p class="govuk-body">Of the checks that exist on one side only, these are the ones where nothing about the check is obviously size-dependent. Whether each is a real gap or a deliberate proportionality decision is a question for the EA — neither checklist answers it. <strong>Seven run each way.</strong> The <em>What it raises</em> column is <span class="rule rule--inferred">Inferred</span> from the comparison; the rest is reported from the source spreadsheets.</p>
+            <p class="govuk-body">Of the checks that exist on one side only, these are the ones where nothing about the check is obviously size-dependent. Whether each is a real gap or a deliberate proportionality decision is a question for the EA — neither checklist answers it. <strong>Seven run each way.</strong> The middle column names the check as it is actually written on the side that does it, so the gap can be read against a real rule rather than a description of one. The <em>What it raises</em> column is <span class="rule rule--inferred">Inferred</span>; everything else is reported from the source spreadsheets.</p>
 
             <div class="gap gap--large">
               <h3 class="govuk-heading-m govuk-!-margin-bottom-1">Done for large, not for small</h3>
               <p class="govuk-body-s gap__lede">Seven checks a large producer faces that a small producer does not.</p>
 
-              <table class="govuk-table govuk-!-margin-bottom-0">
+              <table class="govuk-table govuk-body-s govuk-!-margin-bottom-0">
                 <caption class="govuk-visually-hidden">Checks on the large checklists with no small equivalent</caption>
                 <thead class="govuk-table__head"><tr class="govuk-table__row">
                   <th scope="col" class="govuk-table__header gap__col">Check or rule <span class="gap__side">on large</span></th>
+                  <th scope="col" class="govuk-table__header gap__does">What the large checklist does</th>
                   <th scope="col" class="govuk-table__header">What it raises for small producers <span class="rule rule--inferred">Inferred</span></th>
                 </tr></thead>
                 <tbody class="govuk-table__body">
-                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header gap__col">Org ID matches the one assigned at enrolment</th><td class="govuk-table__cell">A small producer submitting under a valid but wrong org ID would pass unchallenged. The large checklist already records that current validation only checks the ID exists.</td></tr>
-                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header gap__col">Companies House number and organisation type match</th><td class="govuk-table__cell">The small checklist matches the name and the postcode but not the number, so two similarly named entities could be conflated.</td></tr>
-                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header gap__col">SIC code provided and in the right format</th><td class="govuk-table__cell">The large checklist notes the SIC code is "Not mandatory under the data SI but is part of the data spec", so the omission may be deliberate.</td></tr>
-                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header gap__col">Registered office or principal place of business is an English address</th><td class="govuk-table__cell">This is the check that routes a case to the right devolved regulator. Nothing on the small checklist performs that routing.</td></tr>
-                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header gap__col">Service of notice address is a UK address</th><td class="govuk-table__cell">Formal notices could be served to an address that does not meet the requirement.</td></tr>
-                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header gap__col">Partnership CSV submitted if a partnership</th><td class="govuk-table__cell">Small producers can be partnerships, and the small checklist's own company-name guidance acknowledges the case ("it might not be on companies house if it is a sole trader partnership").</td></tr>
-                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header gap__col">Prior audit history checked before starting</th><td class="govuk-table__cell">The large checklist reallocates the case to the auditing officer when an audit is in progress. A small case would be worked without that context.</td></tr>
+                  <tr class="govuk-table__row">
+                    <th scope="row" class="govuk-table__header gap__col">Org ID matches the one assigned at enrolment</th>
+                    <td class="govuk-table__cell"><span class="q">"Check the org ID matches the one assigned to the producer at enrolment. Current validation only checks the org ID exists not that its the correct one for the producer"</span><span class="ref">REG · Org ID Check q1 — checked on the Power BI enrolment report, which must also read "Approved"</span></td>
+                    <td class="govuk-table__cell">A small producer submitting under a valid but wrong org ID would pass unchallenged. The large checklist already records that current validation only checks the ID exists.</td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <th scope="row" class="govuk-table__header gap__col">Companies House number and organisation type match</th>
+                    <td class="govuk-table__cell"><span class="q">"Has a company's house number been reported and do the details match what is on companies house?" … "it should be an exact match including the leading zero!"
+
+"Does the organisations type match what's on companies house?" — "Ie Ltd, plc or LLP?"</span><span class="ref">REG · General information q4 and q6</span></td>
+                    <td class="govuk-table__cell">The small checklist matches the name and the postcode but not the number, so two similarly named entities could be conflated.</td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <th scope="row" class="govuk-table__header gap__col">SIC code provided and in the right format</th>
+                    <td class="govuk-table__cell"><span class="q">"Has a SIC code been provided? Please check that it's in the right format." — "Format should be XXXXX … Check it is the same SIC code as reported on Companies House and relates to primary packaging activity"</span><span class="ref">REG · General information q5</span></td>
+                    <td class="govuk-table__cell">The large checklist notes the SIC code is "Not mandatory under the data SI but is part of the data spec", so the omission may be deliberate.</td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <th scope="row" class="govuk-table__header gap__col">Registered office or principal place of business is an English address</th>
+                    <td class="govuk-table__cell"><span class="q">"Is the registered office address or principal place of business an English address?" — "if it's not a English address then it may need to be transferred to the relevant Devolved agency"</span><span class="ref">REG · General information q3</span></td>
+                    <td class="govuk-table__cell">This is the check that routes a case to the right devolved regulator. Nothing on the small checklist performs that routing.</td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <th scope="row" class="govuk-table__header gap__col">Service of notice address is a UK address</th>
+                    <td class="govuk-table__cell"><span class="q">"If provided, is the service of notice address a UK address?" — if it is the same as the registered office "it should be left blank to pass validation, but if this is the only error include as advisory to correct next time"</span><span class="ref">REG · General information q7</span></td>
+                    <td class="govuk-table__cell">Formal notices could be served to an address that does not meet the requirement.</td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <th scope="row" class="govuk-table__header gap__col">Partnership CSV submitted if a partnership</th>
+                    <td class="govuk-table__cell"><span class="q">"If partnership has partnership CSV been submitted?" — "You can find these either in the raw data files or on RPD itself"</span><span class="ref">REG · Packaging functions q5</span></td>
+                    <td class="govuk-table__cell">Small producers can be partnerships, and the small checklist's own company-name guidance acknowledges the case ("it might not be on companies house if it is a sole trader partnership").</td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <th scope="row" class="govuk-table__header gap__col">Prior audit history checked before starting</th>
+                    <td class="govuk-table__cell"><span class="q">"Has the producer had an audit in the last year, or are they scheduled to have one this year? If so speak to Cath/Kayleigh about potentially reallocating this to the auditing officer …"</span><span class="ref">REG · Background checks, unnumbered — read from the audit tracking tool</span></td>
+                    <td class="govuk-table__cell">The large checklist reallocates the case to the auditing officer when an audit is in progress. A small case would be worked without that context.</td>
+                  </tr>
                 </tbody>
               </table>
             </div>
@@ -474,20 +452,53 @@ The quality of this will then be checked on audit"</span><span class="ref">REG �
               <h3 class="govuk-heading-m govuk-!-margin-bottom-1">Done for small, not for large</h3>
               <p class="govuk-body-s gap__lede">Seven checks a small producer faces that a large producer does not.</p>
 
-              <table class="govuk-table govuk-!-margin-bottom-0">
+              <table class="govuk-table govuk-body-s govuk-!-margin-bottom-0">
                 <caption class="govuk-visually-hidden">Checks on the small checklist with no large equivalent</caption>
                 <thead class="govuk-table__head"><tr class="govuk-table__row">
                   <th scope="col" class="govuk-table__header gap__col">Check or rule <span class="gap__side">on small</span></th>
+                  <th scope="col" class="govuk-table__header gap__does">What the small checklist does</th>
                   <th scope="col" class="govuk-table__header">What it raises for large producers <span class="rule rule--inferred">Inferred</span></th>
                 </tr></thead>
                 <tbody class="govuk-table__body">
-                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header gap__col">Every group member declared the same size</th><td class="govuk-table__cell">A large group could contain a subsidiary that declared the wrong size, with no check to catch it.</td></tr>
-                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header gap__col">Whether a packaging file was submitted at all</th><td class="govuk-table__cell">The large checklists only ask this of a holding company's subsidiaries. A standalone large producer that submitted nothing has no check that would surface it — the POM checklist only runs once a file arrives.</td></tr>
-                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header gap__col">Registration tonnage compared against reported packaging tonnage</th><td class="govuk-table__cell">The large set compares period to period and year to year, but never the registration declaration against what was actually reported.</td></tr>
-                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header gap__col">A numeric variance threshold — 20%</th><td class="govuk-table__cell">"Significantly different" is left to the caseworker on every large comparison, so the same data could be queried by one officer and accepted by another. This is the only quantified variance rule in either set.</td></tr>
-                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header gap__col">Written tolerance rules for name, postcode and person-name matching</th><td class="govuk-table__cell">The same inconsistency risk, on the checks that fire most often.</td></tr>
-                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header gap__col">Brand declaration checked in both directions</th><td class="govuk-table__cell">A large producer reporting brands without declaring as a brand owner is not caught.</td></tr>
-                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header gap__col">OMP methodology requested at registration</th><td class="govuk-table__cell">Methodologies are due every April. Within the registration cycle no large check asks for one — the large methodology check sits on the POM H2 checklist, six months later.</td></tr>
+                  <tr class="govuk-table__row">
+                    <th scope="row" class="govuk-table__header gap__col">Every group member declared the same size</th>
+                    <td class="govuk-table__cell"><span class="q">"If reporting as a group have they all applied for the same size i.e all SP?" — "Check they have all applied under the same "s" small status in column X"</span><span class="ref">Small q8 — company details checks tab of the SP checker</span></td>
+                    <td class="govuk-table__cell">A large group could contain a subsidiary that declared the wrong size, with no check to catch it.</td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <th scope="row" class="govuk-table__header gap__col">Whether a packaging file was submitted at all</th>
+                    <td class="govuk-table__cell"><span class="q">"Has the company submitted a packaging (PoM) file for this period?" — "If not submitted you would need to chase this"</span><span class="ref">Small q10 — SP tracker data tab, double-checked against the RPD packaging data submissions workflow</span></td>
+                    <td class="govuk-table__cell">The large checklists only ask this of a holding company's subsidiaries. A standalone large producer that submitted nothing has no check that would surface it — the POM checklist only runs once a file arrives.</td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <th scope="row" class="govuk-table__header gap__col">Registration tonnage compared against reported packaging tonnage</th>
+                    <td class="govuk-table__cell"><span class="q">"Compare tonnage threshold reported in registration file against the Packaging reported in PoM file. These shouldn't match as they will come from different years."</span><span class="ref">Small q11 — registration tonnage from the SP checker, reported tonnage from the Power BI packaging supplied summary. "Note the weights in the registration file will be reported in tonnes whereas the weights in the POM file will be in KG"</span></td>
+                    <td class="govuk-table__cell">The large set compares period to period and year to year, but never the registration declaration against what was actually reported.</td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <th scope="row" class="govuk-table__header gap__col">A numeric variance threshold — 20%</th>
+                    <td class="govuk-table__cell"><span class="q">"If more that 20% difference with value in reg file query with the producer. Also if it's exactly the same you would need to query this."</span><span class="ref">Small q11 — the same check as above, and the only place either set writes a number down</span></td>
+                    <td class="govuk-table__cell">"Significantly different" is left to the caseworker on every large comparison, so the same data could be queried by one officer and accepted by another. This is the only quantified variance rule in either set.</td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <th scope="row" class="govuk-table__header gap__col">Written tolerance rules for name, postcode and person-name matching</th>
+                    <td class="govuk-table__cell"><span class="q">"if it's just missing a space or capital letter differences these are acceptable and you do not need to query" (company name)
+
+"If there's just a space missing but the postcode is fine its ok to accept" (postcode)
+
+"If they are just an abbreviation Sam instead of Samatha this can be accepted" (approved person)</span><span class="ref">Small q1, q3 and q2</span></td>
+                    <td class="govuk-table__cell">The same inconsistency risk, on the checks that fire most often.</td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <th scope="row" class="govuk-table__header gap__col">Brand declaration checked in both directions</th>
+                    <td class="govuk-table__cell"><span class="q">"They could have either declared they are a brand owner but then submitted no brands or / Declared that they are not a brand owner and yet reported some brands"</span><span class="ref">Small q5 — columns N and O of the company details checks tab</span></td>
+                    <td class="govuk-table__cell">A large producer reporting brands without declaring as a brand owner is not caught.</td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <th scope="row" class="govuk-table__header gap__col">OMP methodology requested at registration</th>
+                    <td class="govuk-table__cell"><span class="q">"are they a genuine OMP if so have they submitted a methodology. If not please get them to amend this." — "they may need to be refunded if they have paid the additional OMP fee"</span><span class="ref">Small q6 — checked against the live log of OMP methodologies</span></td>
+                    <td class="govuk-table__cell">Methodologies are due every April. Within the registration cycle no large check asks for one — the large methodology check sits on the POM H2 checklist, six months later.</td>
+                  </tr>
                 </tbody>
               </table>
             </div>
