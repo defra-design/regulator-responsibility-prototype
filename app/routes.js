@@ -806,6 +806,7 @@ const DOCS_AREAS = {
     {
       title: 'Capability mapping by team',
       docs: [
+        'direct-registrants-workflow',
         'schemes-workflow',
         'enrolments-workflow'
       ]
