@@ -24,7 +24,10 @@
 
   Styles: app/assets/sass/_defra-internal.scss
 #}
-<footer class="defra-internal-footer" role="contentinfo">
+{# No `role="contentinfo"`. A top-level `<footer>` already is one, and
+   govuk-frontend dropped the explicit role from its own footer for the same
+   reason. #}
+<footer class="defra-internal-footer">
   <div class="govuk-width-container">
     <div class="govuk-footer__meta">
       <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">

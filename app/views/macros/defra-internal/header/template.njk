@@ -24,8 +24,10 @@
 
   Styles: app/assets/sass/_defra-internal.scss
 #}
-<header class="defra-internal-header" role="banner">
-  <div class="defra-internal-header__container govuk-width-container">
+{# No `role="banner"`. A top-level `<header>` already is one, and govuk-frontend
+   dropped the explicit role from its own header for the same reason. #}
+<header class="defra-internal-header">
+  <div class="govuk-width-container">
     <div class="defra-internal-header__main">
       <div class="defra-internal-header__logo">
         <a class="defra-internal-header__logo-link" href="{{ params.homepageUrl | default('/') }}">

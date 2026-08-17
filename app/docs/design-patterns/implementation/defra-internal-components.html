@@ -227,8 +227,10 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
 
   Styles: app/assets/sass/_defra-internal.scss
 #}
-&lt;header class="defra-internal-header" role="banner"&gt;
-  &lt;div class="defra-internal-header__container govuk-width-container"&gt;
+{# No `role="banner"`. A top-level `<header>` already is one, and govuk-frontend
+   dropped the explicit role from its own header for the same reason. #}
+&lt;header class="defra-internal-header"&gt;
+  &lt;div class="govuk-width-container"&gt;
     &lt;div class="defra-internal-header__main"&gt;
       &lt;div class="defra-internal-header__logo"&gt;
         &lt;a class="defra-internal-header__logo-link" href="{{ params.homepageUrl | default('/') }}"&gt;
@@ -656,7 +658,10 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
 
   Styles: app/assets/sass/_defra-internal.scss
 #}
-&lt;footer class="defra-internal-footer" role="contentinfo"&gt;
+{# No `role="contentinfo"`. A top-level `<footer>` already is one, and
+   govuk-frontend dropped the explicit role from its own footer for the same
+   reason. #}
+&lt;footer class="defra-internal-footer"&gt;
   &lt;div class="govuk-width-container"&gt;
     &lt;div class="govuk-footer__meta"&gt;
       &lt;div class="govuk-footer__meta-item govuk-footer__meta-item--grow"&gt;
