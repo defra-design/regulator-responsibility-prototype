@@ -26,8 +26,6 @@
     .rule { display: inline-block; font-size: 14px; font-weight: 700; padding: 1px 8px; border-radius: 3px; white-space: nowrap; }
     .rule--same { background: #cce2d8; color: #00703c; }
     .rule--param { background: #fcd7b3; color: #b35900; }
-    .rule--scope { background: #d2e2f1; color: #0c2d4a; }
-    .rule--differs { background: #f6d7d2; color: #942514; }
     .rule--inferred { background: #eeefef; color: #383f43; }
 
     /* Every table on the page runs at 16px — these are dense reference tables read by
@@ -44,9 +42,7 @@
     .status--validate { background: #d2e2f1; color: #144e81; }
     .status--process { background: #dbd5e9; color: #3d2375; }
     .status--binary { background: #cce2d8; color: #00703c; }
-    .status--rag { background: #fcd7b3; color: #b35900; }
     .status--human { background: #f6d7d2; color: #942514; }
-    .status--other { background: #eeefef; color: #383f43; }
 
     /* The two key tables sit in a full-width column but are read like body copy, so
        they are held to a readable measure rather than stretched across it. */
@@ -208,10 +204,8 @@
                 <th scope="col" class="govuk-table__header">What it means</th>
               </tr></thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="rule rule--same">Same rule</span></td><td class="govuk-table__cell">The same test and the same expected answer. Only the wording, or the system the caseworker opens, changes.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="rule rule--same">Same rule</span></td><td class="govuk-table__cell">The same test and the same expected answer. Only the wording, the system the caseworker opens, or how far the check reaches changes.</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="rule rule--param">Parameter</span></td><td class="govuk-table__cell">The same test with one value or direction changed.</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="rule rule--scope">Scope</span></td><td class="govuk-table__cell">The same test, over a different set of producers or fields.</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="rule rule--differs">Different test</span></td><td class="govuk-table__cell">Not the same test. The two sides establish different facts.</td></tr>
               </tbody>
             </table>
 
@@ -229,7 +223,6 @@
               </tbody>
             </table>
 
-            <p class="govuk-body-s">The six-category set is taken from <a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants#tag-summary">Compliance checks: large direct registrants</a>. Each pair carries the category that page already gives its large question, so a check keeps the same category on both. No pair falls in <span class="status status--rag">D · Auto-check, RAG / risk score</span> or <span class="status status--other">F · Other</span>. On the Rule scale, no pair falls in <span class="rule rule--scope">Scope</span> or <span class="rule rule--differs">Different test</span>.</p>
 
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-table__caption--m">Every check that exists on both checklists</caption>
