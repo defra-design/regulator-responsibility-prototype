@@ -185,7 +185,7 @@
               <li><strong>The two that differ, differ by a parameter.</strong> The <strong>size threshold</strong> is the same two fields and the same £2m / 50t boundary, tested from opposite sides — a band below for small, a floor above for large. The <strong>tonnage comparison</strong> is the same variance test pointed at a different file: registration against packaging reported for small, one period against another for large. Both are configuration, not new logic.</li>
               <li><strong>Designing the rules once should carry across.</strong> The work is getting at the data and writing the rule down; adapting it for the other size is mostly not work at all. Nine of the eleven need no change, and two need one parameter changed. Two things are still not free: the large fee recalculation — base fee, subsidiary bands, OMP fee, late fee — has no small rule to adapt, and whether a large OMP is asked for its methodology in this cycle is a decision for the EA rather than an edit.</li>
               <li><strong>43 of the 59 large checks are large-only</strong>, and 27 of those 43 are on the POM H1 checklist — the point at which the large process looks inside the packaging data file. The small checklist reads that file once, at the total, and never below it. This, not the paired checks, is where the two processes actually diverge.</li>
-              <li><strong>Both sides carry checks the other lacks that are not obviously size-dependent.</strong> Org ID, Companies House number, SIC code, organisation type, English-address routing and the partnership file are large-only. Group size consistency, whether a packaging file arrived at all, and the only numeric variance threshold in either set are small-only.</li>
+              <li><strong>The unmatched checks are almost all on the large side.</strong> Org ID, Companies House number, SIC code, organisation type, English-address routing, the partnership file and prior audit history are large-only, and none of them is obviously size-dependent. The small side has only two checks with no large counterpart &mdash; group size consistency, and whether a packaging file arrived at all &mdash; and both of those look size-independent too.</li>
             </ol>
           </section>
 
@@ -386,7 +386,7 @@ No small producer is liable for disposal costs, they will appear incorrectly on 
               </tbody>
             </table>
 
-            <p class="govuk-body">The small checklist also carries three written <strong>tolerance rules</strong> that have no equivalent on the large side: extra spaces and capital letters are acceptable on a company name, a missing space is acceptable in a postcode, and an abbreviated first name is acceptable for an approved person. The large checklists leave the same judgements to the caseworker.</p>
+            <p class="govuk-body">The small checklist also carries three written <strong>tolerance rules</strong> that have no equivalent on the large side. They sit in the checklist's Notes &amp; Guidance column rather than its Questions column, so they are not checks in their own right &mdash; they set how strictly three of the paired checks are applied: extra spaces and capital letters are acceptable on a company name, a missing space is acceptable in a postcode, and an abbreviated first name is acceptable for an approved person. The large checklists leave the same judgements to the caseworker.</p>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--l">
@@ -464,7 +464,7 @@ No small producer is liable for disposal costs, they will appear incorrectly on 
 
           <section id="gaps">
             <h2 class="govuk-heading-l">Gaps that follow</h2>
-            <p class="govuk-body">Of the checks that exist on one side only, these are the ones where nothing about the check is obviously size-dependent. Whether each is a real gap or a deliberate proportionality decision is a question for the EA — neither checklist answers it. <strong>Seven run each way.</strong> The middle column names the check as it is actually written on the side that does it, so the gap can be read against a real rule rather than a description of one. The <em>What it raises</em> column is <span class="rule rule--inferred">Inferred</span>; everything else is reported from the source spreadsheets.</p>
+            <p class="govuk-body">Of the checks that exist on one side only, these are the ones where nothing about the check is obviously size-dependent. Whether each is a real gap or a deliberate proportionality decision is a question for the EA &mdash; neither checklist answers it. Seven of the 43 large-only checks qualify; on the small side, both of the two do. The middle column reproduces the check from the Questions column of the source spreadsheet, so each gap reads against the rule as written. The <em>What it raises</em> column is <span class="rule rule--inferred">Inferred</span>; everything else is reported from the source spreadsheets.</p>
 
             <div class="gap gap--large">
               <h3 class="govuk-heading-m govuk-!-margin-bottom-1">Done for large, not for small</h3>
@@ -474,45 +474,53 @@ No small producer is liable for disposal costs, they will appear incorrectly on 
                 <caption class="govuk-visually-hidden">Checks on the large checklists with no small equivalent</caption>
                 <thead class="govuk-table__head"><tr class="govuk-table__row">
                   <th scope="col" class="govuk-table__header gap__col">Check or rule <span class="gap__side">on large</span></th>
-                  <th scope="col" class="govuk-table__header gap__does">What the large checklist does</th>
+                  <th scope="col" class="govuk-table__header gap__does">The check, verbatim</th>
                   <th scope="col" class="govuk-table__header">What it raises for small producers <span class="rule rule--inferred">Inferred</span></th>
                 </tr></thead>
                 <tbody class="govuk-table__body">
                   <tr class="govuk-table__row">
                     <th scope="row" class="govuk-table__header gap__col">Org ID matches the one assigned at enrolment</th>
-                    <td class="govuk-table__cell"><span class="q">"Check the org ID matches the one assigned to the producer at enrolment. Current validation only checks the org ID exists not that its the correct one for the producer"</span><span class="ref">REG · Org ID Check q1 — checked on the Power BI enrolment report, which must also read "Approved"</span></td>
+                    <td class="govuk-table__cell"><span class="q">"Check the correct org ID has been used
+
+Check the org ID matches the one assigned to the producer at enrolment. Current validation only checks the org ID exists not that its the correct one for the producer"</span><span class="ref">REG &middot; Org ID Check q1</span></td>
                     <td class="govuk-table__cell">A small producer submitting under a valid but wrong org ID would pass unchallenged. The large checklist already records that current validation only checks the ID exists.</td>
                   </tr>
                   <tr class="govuk-table__row">
                     <th scope="row" class="govuk-table__header gap__col">Companies House number and organisation type match</th>
-                    <td class="govuk-table__cell"><span class="q">"Has a company's house number been reported and do the details match what is on companies house?" … "it should be an exact match including the leading zero!"
+                    <td class="govuk-table__cell"><span class="q">"Has a company's house number been reported and do the details match what is on companies house?
 
-"Does the organisations type match what's on companies house?" — "Ie Ltd, plc or LLP?"</span><span class="ref">REG · General information q4 and q6</span></td>
+Note - Only applicable for Plcs &amp; Ltd."
+
+"Does the organisations type match what's on companies house?"</span><span class="ref">REG &middot; General information q4 and q6</span></td>
                     <td class="govuk-table__cell">The small checklist matches the name and the postcode but not the number, so two similarly named entities could be conflated.</td>
                   </tr>
                   <tr class="govuk-table__row">
                     <th scope="row" class="govuk-table__header gap__col">SIC code provided and in the right format</th>
-                    <td class="govuk-table__cell"><span class="q">"Has a SIC code been provided? Please check that it's in the right format." — "Format should be XXXXX … Check it is the same SIC code as reported on Companies House and relates to primary packaging activity"</span><span class="ref">REG · General information q5</span></td>
-                    <td class="govuk-table__cell">The large checklist notes the SIC code is "Not mandatory under the data SI but is part of the data spec", so the omission may be deliberate.</td>
+                    <td class="govuk-table__cell"><span class="q">"Has a SIC code been provided? Please check that it's in the right format.
+
+Note - only required for single registrations, holding companies or head organisations."</span><span class="ref">REG &middot; General information q5</span></td>
+                    <td class="govuk-table__cell">Nothing on the small checklist looks at the SIC code, so the primary packaging activity a small producer declares is never cross-checked. The large check is itself limited to single registrations, holding companies and head organisations.</td>
                   </tr>
                   <tr class="govuk-table__row">
                     <th scope="row" class="govuk-table__header gap__col">Registered office or principal place of business is an English address</th>
-                    <td class="govuk-table__cell"><span class="q">"Is the registered office address or principal place of business an English address?" — "if it's not a English address then it may need to be transferred to the relevant Devolved agency"</span><span class="ref">REG · General information q3</span></td>
+                    <td class="govuk-table__cell"><span class="q">"Is the registered office address or principal place of business an English address?"</span><span class="ref">REG &middot; General information q3</span></td>
                     <td class="govuk-table__cell">This is the check that routes a case to the right devolved regulator. Nothing on the small checklist performs that routing.</td>
                   </tr>
                   <tr class="govuk-table__row">
                     <th scope="row" class="govuk-table__header gap__col">Service of notice address is a UK address</th>
-                    <td class="govuk-table__cell"><span class="q">"If provided, is the service of notice address a UK address?" — if it is the same as the registered office "it should be left blank to pass validation, but if this is the only error include as advisory to correct next time"</span><span class="ref">REG · General information q7</span></td>
+                    <td class="govuk-table__cell"><span class="q">"If provided, is the service of notice address a UK address?"</span><span class="ref">REG &middot; General information q7</span></td>
                     <td class="govuk-table__cell">Formal notices could be served to an address that does not meet the requirement.</td>
                   </tr>
                   <tr class="govuk-table__row">
                     <th scope="row" class="govuk-table__header gap__col">Partnership CSV submitted if a partnership</th>
-                    <td class="govuk-table__cell"><span class="q">"If partnership has partnership CSV been submitted?" — "You can find these either in the raw data files or on RPD itself"</span><span class="ref">REG · Packaging functions q5</span></td>
-                    <td class="govuk-table__cell">Small producers can be partnerships, and the small checklist's own company-name guidance acknowledges the case ("it might not be on companies house if it is a sole trader partnership").</td>
+                    <td class="govuk-table__cell"><span class="q">"If partnership has partnership CSV been submitted?"</span><span class="ref">REG &middot; Packaging functions q5</span></td>
+                    <td class="govuk-table__cell">Small producers can be partnerships, and the large company-name check records that a sole trader or partnership may not appear on Companies House at all.</td>
                   </tr>
                   <tr class="govuk-table__row">
                     <th scope="row" class="govuk-table__header gap__col">Prior audit history checked before starting</th>
-                    <td class="govuk-table__cell"><span class="q">"Has the producer had an audit in the last year, or are they scheduled to have one this year? If so speak to Cath/Kayleigh about potentially reallocating this to the auditing officer …"</span><span class="ref">REG · Background checks, unnumbered — read from the audit tracking tool</span></td>
+                    <td class="govuk-table__cell"><span class="q">"Has the producer had an audit in the last year, or are they scheduled to have one this year?
+If so speak to Cath/Kayleigh about potentially reallocating this to the auditing officer, or if the audit has already been complete speak to the auditing officer to see if anything outstanding needs to be taken into account
+Please check the onsite and remote audits tab and the freerider inspections tab"</span><span class="ref">REG &middot; Background checks, unnumbered</span></td>
                     <td class="govuk-table__cell">The large checklist reallocates the case to the auditing officer when an audit is in progress. A small case would be worked without that context.</td>
                   </tr>
                 </tbody>
@@ -521,58 +529,30 @@ No small producer is liable for disposal costs, they will appear incorrectly on 
 
             <div class="gap gap--small">
               <h3 class="govuk-heading-m govuk-!-margin-bottom-1">Done for small, not for large</h3>
-              <p class="govuk-body-s gap__lede">Seven checks a small producer faces that a large producer does not.</p>
+              <p class="govuk-body-s gap__lede">Both of them &mdash; the small checklist has only two checks with no large counterpart, and neither is obviously size-dependent.</p>
 
               <table class="govuk-table govuk-!-margin-bottom-0">
                 <caption class="govuk-visually-hidden">Checks on the small checklist with no large equivalent</caption>
                 <thead class="govuk-table__head"><tr class="govuk-table__row">
                   <th scope="col" class="govuk-table__header gap__col">Check or rule <span class="gap__side">on small</span></th>
-                  <th scope="col" class="govuk-table__header gap__does">What the small checklist does</th>
+                  <th scope="col" class="govuk-table__header gap__does">The check, verbatim</th>
                   <th scope="col" class="govuk-table__header">What it raises for large producers <span class="rule rule--inferred">Inferred</span></th>
                 </tr></thead>
                 <tbody class="govuk-table__body">
                   <tr class="govuk-table__row">
                     <th scope="row" class="govuk-table__header gap__col">Every group member declared the same size</th>
-                    <td class="govuk-table__cell"><span class="q">"If reporting as a group have they all applied for the same size i.e all SP?" — "Check they have all applied under the same "s" small status in column X"</span><span class="ref">Small q8 — company details checks tab of the SP checker</span></td>
+                    <td class="govuk-table__cell"><span class="q">"If reporting as a group have they all applied for the same size i.e all SP?"</span><span class="ref">Small q8</span></td>
                     <td class="govuk-table__cell">A large group could contain a subsidiary that declared the wrong size, with no check to catch it.</td>
                   </tr>
                   <tr class="govuk-table__row">
                     <th scope="row" class="govuk-table__header gap__col">Whether a packaging file was submitted at all</th>
-                    <td class="govuk-table__cell"><span class="q">"Has the company submitted a packaging (PoM) file for this period?" — "If not submitted you would need to chase this"</span><span class="ref">Small q10 — SP tracker data tab, double-checked against the RPD packaging data submissions workflow</span></td>
-                    <td class="govuk-table__cell">The large checklists only ask this of a holding company's subsidiaries. A standalone large producer that submitted nothing has no check that would surface it — the POM checklist only runs once a file arrives.</td>
-                  </tr>
-                  <tr class="govuk-table__row">
-                    <th scope="row" class="govuk-table__header gap__col">Registration tonnage compared against reported packaging tonnage</th>
-                    <td class="govuk-table__cell"><span class="q">"Compare tonnage threshold reported in registration file against the Packaging reported in PoM file. These shouldn't match as they will come from different years."</span><span class="ref">Small q11 — registration tonnage from the SP checker, reported tonnage from the Power BI packaging supplied summary. "Note the weights in the registration file will be reported in tonnes whereas the weights in the POM file will be in KG"</span></td>
-                    <td class="govuk-table__cell">The large set compares period to period and year to year, but never the registration declaration against what was actually reported.</td>
-                  </tr>
-                  <tr class="govuk-table__row">
-                    <th scope="row" class="govuk-table__header gap__col">A numeric variance threshold — 20%</th>
-                    <td class="govuk-table__cell"><span class="q">"If more that 20% difference with value in reg file query with the producer. Also if it's exactly the same you would need to query this."</span><span class="ref">Small q11 — the same check as above, and the only place either set writes a number down</span></td>
-                    <td class="govuk-table__cell">"Significantly different" is left to the caseworker on every large comparison, so the same data could be queried by one officer and accepted by another. This is the only quantified variance rule in either set.</td>
-                  </tr>
-                  <tr class="govuk-table__row">
-                    <th scope="row" class="govuk-table__header gap__col">Written tolerance rules for name, postcode and person-name matching</th>
-                    <td class="govuk-table__cell"><span class="q">"if it's just missing a space or capital letter differences these are acceptable and you do not need to query" (company name)
-
-"If there's just a space missing but the postcode is fine its ok to accept" (postcode)
-
-"If they are just an abbreviation Sam instead of Samatha this can be accepted" (approved person)</span><span class="ref">Small q1, q3 and q2</span></td>
-                    <td class="govuk-table__cell">The same inconsistency risk, on the checks that fire most often.</td>
-                  </tr>
-                  <tr class="govuk-table__row">
-                    <th scope="row" class="govuk-table__header gap__col">Brand declaration checked in both directions</th>
-                    <td class="govuk-table__cell"><span class="q">"They could have either declared they are a brand owner but then submitted no brands or / Declared that they are not a brand owner and yet reported some brands"</span><span class="ref">Small q5 — columns N and O of the company details checks tab</span></td>
-                    <td class="govuk-table__cell">A large producer reporting brands without declaring as a brand owner is not caught.</td>
-                  </tr>
-                  <tr class="govuk-table__row">
-                    <th scope="row" class="govuk-table__header gap__col">OMP methodology requested at registration</th>
-                    <td class="govuk-table__cell"><span class="q">"are they a genuine OMP if so have they submitted a methodology. If not please get them to amend this." — "they may need to be refunded if they have paid the additional OMP fee"</span><span class="ref">Small q6 — checked against the live log of OMP methodologies</span></td>
-                    <td class="govuk-table__cell">Methodologies are due every April. Within the registration cycle no large check asks for one — the large methodology check sits on the POM H2 checklist, six months later.</td>
+                    <td class="govuk-table__cell"><span class="q">"Has the company submitted a packaging (PoM) file for this period?"</span><span class="ref">Small q10</span></td>
+                    <td class="govuk-table__cell">The large checklists only ask this of a holding company's subsidiaries. A standalone large producer that submitted nothing has no check that would surface it &mdash; the POM checklist only runs once a file arrives.</td>
                   </tr>
                 </tbody>
               </table>
             </div>
+
           </section>
 
           <hr class="govuk-section-break govuk-section-break--l">
