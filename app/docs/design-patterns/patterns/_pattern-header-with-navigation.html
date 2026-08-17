@@ -7,7 +7,7 @@
 
   <!-- Index metadata — read by the /docs listing. Keep these accurate. -->
   <title>Header and service navigation</title>
-  <meta name="description" content="The two ways of arranging the Defra header and service navigation together, and what moves between them.">
+  <meta name="description" content="How the Defra header and the service navigation stack as a pair, and what each one carries.">
   <meta name="artifact-type" content="reference">
   <meta name="artifact-date" content="2026-08-17">
 
@@ -129,9 +129,7 @@
           <nav class="contents-nav" aria-label="Contents">
             <p class="contents-nav__heading">Contents</p>
             <ol class="govuk-list">
-              <li><a class="govuk-link" href="#option-1">Option 1</a></li>
-              <li><a class="govuk-link" href="#option-2">Option 2</a></li>
-              <li><a class="govuk-link" href="#choosing">Choosing between them</a></li>
+              <li><a class="govuk-link" href="#the-pair">The pair</a></li>
               <li><a class="govuk-link" href="#how-it-works">How it works</a></li>
             </ol>
           </nav>
@@ -139,10 +137,10 @@
 
         <div class="govuk-grid-column-three-quarters">
           <h1 class="govuk-heading-xl">Header and service navigation</h1>
-          <p class="govuk-body-l">What every branded page actually renders: the <a class="govuk-link" href="_pattern-header">header</a> and the <a class="govuk-link" href="_pattern-service-navigation">service navigation</a> stacked as a pair. There are two arrangements of the same two components, and they differ in what the top bar is for.</p>
+          <p class="govuk-body-l">What every branded page actually renders: the <a class="govuk-link" href="_pattern-header">header</a> and the <a class="govuk-link" href="_pattern-service-navigation">service navigation</a> stacked as a pair.</p>
 
-          <h2 class="govuk-heading-l" id="option-1">Option 1</h2>
-          <p class="govuk-body">The bar identifies the department and the user. The band below identifies the service and carries its links.</p>
+          <h2 class="govuk-heading-l" id="the-pair">The pair</h2>
+          <p class="govuk-body">The bar identifies the department and the person signed in. The band below identifies the service, carries its links, and states the regulator they work for.</p>
           <div class="x-example">
             <div class="x-example__bar">
               <span class="x-example__label">Header and service navigation</span>
@@ -151,32 +149,14 @@
             <iframe class="x-example__frame" src="/v3/branding/examples/header-with-navigation" title="Defra header and service navigation combined example" height="170" loading="lazy"></iframe>
           </div>
 
-          <h2 class="govuk-heading-l" id="option-2">Option 2</h2>
-          <p class="govuk-body">The same two components, arranged after the <a class="govuk-link" href="https://design-patterns.service.justice.gov.uk/" rel="noopener" target="_blank">MOJ</a> header. The bar takes the whole identity row &mdash; department, service, who you are and the way out &mdash; so the band below is navigation and nothing else.</p>
-          <p class="govuk-body">One thing moves: the service name goes up into the bar. Home becomes a navigation link, because the service name was the way home and it has left the navigation. Everything else is the same in both options.</p>
-          <div class="x-example">
-            <div class="x-example__bar">
-              <span class="x-example__label">Header and service navigation, option 2</span>
-              <a class="govuk-link" href="/v3/branding/examples/header-with-navigation-option-2" target="_blank" rel="noopener">Open in new tab</a>
-            </div>
-            <iframe class="x-example__frame" src="/v3/branding/examples/header-with-navigation-option-2" title="Defra header and service navigation, option 2, combined example" height="170" loading="lazy"></iframe>
-          </div>
-
-          <h2 class="govuk-heading-l" id="choosing">Choosing between them</h2>
-          <p class="govuk-body">Both options are live and neither has been settled on yet. The trade-off is what the top bar means:</p>
-          <ul class="govuk-list govuk-list--bullet">
-            <li><strong>option 1</strong> keeps the bar to the department and the user, so the service name reads as part of the navigation and the two bands stay one block</li>
-            <li><strong>option 2</strong> makes the bar the whole identity row, so navigation is the only thing in the band below &mdash; which helps when a service has several areas to move between</li>
-          </ul>
-
-          <p class="govuk-body">You can see them side by side on <a class="govuk-link" href="/v3/branding/regulator-index-defra">the regulator index</a> and <a class="govuk-link" href="/v3/branding/regulator-index-defra-option-2">the option 2 regulator index</a>.</p>
+          <p class="govuk-body">See it on <a class="govuk-link" href="/v3/branding/regulator-index-defra">the regulator index</a>.</p>
 
           <h2 class="govuk-heading-l" id="how-it-works">How it works</h2>
           <ul class="govuk-list govuk-list--bullet">
             <li>the two components are siblings, in that order &mdash; the header does not contain the navigation</li>
             <li>the green keyline always closes the bar, so either component works alone or as a pair</li>
-            <li>the regulator sits at the far end of the navigation in both options, so it is visible at a glance to people who work across more than one</li>
-            <li>nothing is forked &mdash; one template branch and one set of styles serve both options, and option 2 adds a single rule</li>
+            <li>the regulator sits at the far end of the navigation, not in the bar, so it is visible at a glance to people who work across more than one</li>
+            <li>the navigation is govuk-frontend's own component &mdash; only its colours change</li>
           </ul>
 
           <div class="govuk-inset-text">

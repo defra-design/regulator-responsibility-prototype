@@ -50,8 +50,8 @@ work alone or together with no rule that has to know about the other.
 
 The header's own links are GDS links: `govuk-link-common`,
 `govuk-link-style-no-visited-state` and `govuk-link-style-no-underline`. The
-lock-up and the option 2 service name take `govuk-link-style-text`, the Design
-System mixin for links that must not look like links. `$govuk-font-family` already
+lock-up takes `govuk-link-style-text`, the Design System mixin for links that
+must not look like links. `$govuk-font-family` already
 points at the Defra typeface in `application.scss`, so those mixins carry Defra
 typography.
 
@@ -98,63 +98,6 @@ Every param is optional:
 - set `licence: false` to drop the Open Government Licence line
 - set `copyright: false` to drop the Crown copyright line
 
-### Option 2 — one bar, one navigation
-
-The same two components, arranged after the MOJ header. The bar takes the whole
-identity row, so the band below is navigation only.
-
-**One thing moves:** the service name goes up into the bar. Home then becomes a
-link, because the service name was the way home.
-
-Nothing is forked. `app/views/layouts/main.njk` renders both options from one
-branch, switched on `serviceInBar`. In `_defra-internal.scss` the whole
-`.defra-internal--option-2` block is a single rule: the service name at 22px.
-Everything else is written to hold either way round:
-
-| Difference | How it is handled, once, for both |
-| --- | --- |
-| Keyline placement | Always closes the bar; the bar always pads to clear it. |
-| Account menu | Always the person's name then Sign out, no dividers. The regulator is never in the bar. |
-| Service name in the bar | Same `govuk-link-style-text` rule as the lock-up. |
-| Navigation band and links | The shared `.defra-internal .govuk-service-navigation` rules. |
-| Regulator in the `end` slot | The shared flex row on the component's width container. |
-
-`defra-internal--option-2` on `<body>` is the switch. It is registered as a brand
-in `app/lib/branding.js` just like option 1, so a page opts in with one line in
-`BRANDED_PATHS`.
-
-```nunjucks
-{{ defraHeader({
-  serviceName: "pEPR: Regulators' Service",
-  serviceUrl: "/v3/regulator-index",
-  user: { name: "Syed Raza" },
-  signOut: { href: "#", text: "Sign out" }
-}) }}
-
-{# Context, not a destination — so the `end` slot, not the navigation list,
-   which sits inside the nav landmark. #}
-{% set regulatorContext %}
-  <p class="defra-internal-service-navigation__context">Environment Agency</p>
-{% endset %}
-
-{{ govukServiceNavigation({
-  navigationId: "service-navigation",
-  navigation: [
-    { href: "/v3/regulator-index", text: "Home", active: true },
-    { href: "#", text: "Search" },
-    { href: "#", text: "Manage account" }
-  ],
-  slots: { end: regulatorContext }
-}) }}
-```
-
-Option 1 is the same call with `serviceName` / `serviceUrl` moved from
-`defraHeader` to `govukServiceNavigation`, and no Home link.
-
-Live at `/v3/branding/regulator-index-defra-option-2`, beside the option 1 page.
-The preview is `examples/header-with-navigation-option-2`, embedded in the
-implementation doc under "Option 2".
-
 ## Brand
 
 - **Colour:** Defra green `#00a33b` — header bottom keyline, logo keyline.
@@ -188,9 +131,9 @@ in place of `govukHeader` and the kit footer. `layouts/v3.njk` and
 as before.
 
 To add another brand: add its `header/` and `footer/` components, register it in
-`BRANDS`, and add one `{% elif %}` in `layouts/main.njk`. `defra-internal-option-2`
-uses that pattern for a variant rather than a new brand: same components, same
-footer, a different arrangement and a modifier class.
+`BRANDS`, and add one `{% elif %}` in `layouts/main.njk`. For a variant of an
+existing brand rather than a new one, reuse the same components and footer and
+hang the differences off a modifier class in `bodyClasses`.
 
 ### 2. One page, with its own params
 

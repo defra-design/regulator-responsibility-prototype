@@ -11,12 +11,10 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
 {# Branded chrome, if lib/branding.js maps this URL to a brand. Otherwise the
    standard GDS header/footer, byte-identical to before. #}
 {% block header %}
-{% if brand == "defra-internal" or brand == "defra-internal-option-2" %}
-  {# The two options are one arrangement with one thing moved, so they are one
-     branch. Option 1 leaves the service name in the service navigation, where
-     govuk-frontend puts it; option 2 lifts it into the bar beside the
-     department. Everything else is the same in both and is written once. See
-     defra-internal/README.md.
+{% if brand == "defra-internal" %}
+  {# The Defra bar, then govuk-frontend's service navigation as its sibling —
+     the same way the GOV.UK header and service navigation combine on a page.
+     See defra-internal/README.md.
 
      `currentUser` comes from rbac.js attachCurrentUser and is only set once a
      team and role are chosen, so the defaults cover every other page. Its
@@ -27,30 +25,15 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
      Thread those flags through if a branded page ever needs them. #}
   {% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
 
-  {% set serviceInBar = brand == "defra-internal-option-2" %}
-  {% set defraServiceName = serviceName | default("pEPR: Regulators' Service") %}
-  {% set defraServiceUrl = "/" ~ version ~ "/regulator-index" %}
-
-  {# Signing out is not a place to go, so it sits with the name it belongs to
-     rather than among the navigation links — in both options. #}
+  {# The bar carries the department and the signed-in person. Signing out is not
+     a place to go, so it sits with the name it belongs to rather than among the
+     navigation links. #}
   {{ defraHeader({
-    serviceName: defraServiceName if serviceInBar,
-    serviceUrl: defraServiceUrl if serviceInBar,
     user: {
       name: currentUser.userName | default("Syed Raza")
     },
     signOut: { href: "#", text: "Sign out" }
   }) }}
-
-  {# Home is only a link when the service name is not one. In option 1 the
-     service name sits at the head of the navigation and is itself the way
-     home; lifting it into the bar leaves that job to a link. #}
-  {% set defraNav = [] %}
-  {% if serviceInBar %}
-    {% set defraNav = (defraNav.push({ href: defraServiceUrl, text: "Home", active: true }), defraNav) %}
-  {% endif %}
-  {% set defraNav = (defraNav.push({ href: "#", text: "Search" }), defraNav) %}
-  {% set defraNav = (defraNav.push({ href: "#", text: "Manage account" }), defraNav) %}
 
   {# The regulator goes in the `end` slot rather than the navigation list: it is
      context for every link in the row, not another place to go, and the list
@@ -62,10 +45,13 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
   {% endset %}
 
   {{ govukServiceNavigation({
-    serviceName: defraServiceName if not serviceInBar,
-    serviceUrl: defraServiceUrl if not serviceInBar,
+    serviceName: serviceName | default("pEPR: Regulators' Service"),
+    serviceUrl: "/" ~ version ~ "/regulator-index",
     navigationId: "service-navigation",
-    navigation: defraNav,
+    navigation: [
+      { href: "#", text: "Search" },
+      { href: "#", text: "Manage account" }
+    ],
     slots: { end: regulatorContext }
   }) }}
 {% else %}
@@ -102,9 +88,7 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
 {% endblock %}
 
 {% block footer %}
-  {# Both header arrangements share one footer — the options differ above the
-     content, not below it. #}
-  {% if brand == "defra-internal" or brand == "defra-internal-option-2" %}
+  {% if brand == "defra-internal" %}
     {{ defraFooter({
       getHelp: {
         email: "eprcustomerservice@defra.gov.uk",

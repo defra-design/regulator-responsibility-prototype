@@ -8,8 +8,7 @@
    params differs from the GOV.UK Design System.
 
    It carries the service name, the links and the regulator the signed-in
-   person works for. Under option 2 the service name moves up into the
-   Defra bar and Home takes its place in the list; the regulator stays.
+   person works for.
 
    Rendered by: GET /v3/branding/examples/service-navigation
    Embedded by: /docs/design-patterns/implementation/defra-internal-components
@@ -28,8 +27,7 @@
 
 {% block header %}
   {# The regulator is context for every link in the row, not a destination, so
-     it goes in the `end` slot rather than the navigation list. It is here in
-     both options, so the preview carries it. #}
+     it goes in the `end` slot rather than the navigation list. #}
   {% set regulatorContext %}
     <p class="defra-internal-service-navigation__context">Environment Agency</p>
   {% endset %}

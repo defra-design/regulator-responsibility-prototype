@@ -174,7 +174,6 @@
               <li><a class="govuk-link" href="#header">Header</a></li>
               <li><a class="govuk-link" href="#service-navigation">Service navigation</a></li>
               <li><a class="govuk-link" href="#together">Using them together</a></li>
-              <li><a class="govuk-link" href="#option-2">Option 2</a></li>
               <li><a class="govuk-link" href="#footer">Footer</a></li>
               <li><a class="govuk-link" href="#typeface">Typeface</a></li>
             </ol>
@@ -302,34 +301,18 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
               <pre><code>{#
   defra-internal — header
 
-  The Defra top bar: the organisation lock-up and the signed-in user.
+  The Defra top bar: the organisation lock-up, the signed-in person and the way
+  out.
 
   It pairs with govuk-frontend's own service navigation, rendered next to this
   one rather than inside it — the same way the GOV.UK header and service
-  navigation are two components combined on the page.
-
-  One param decides which of the two options you get:
-
-  Option 1 (default) — omit `serviceName`, and the bar carries the department
-  and the user. The service name stays in the service navigation, where
-  govuk-frontend puts it.
-
-  Option 2 — pass `serviceName`, and the bar carries the whole identity row:
-  department, service, who you are and the way out. The band below is then
-  navigation and nothing else. Needs `defra-internal--option-2` on &lt;body&gt;, which
-  sizes the name; see the README.
-
-  Everything else is the same in both, so pass it the same way in both. The bar
-  carries the signed-in person, never the regulator they work for — that sits in
-  the navigation's `end` slot in both options, where it is context for every
-  link in the row.
+  navigation are two components combined on the page. The service name, the
+  links and the regulator the person works for all belong to that component,
+  not to this one.
 
   params:
     organisationName  {string}  logo lock-up text; use &lt;br&gt; to control wrapping
     homepageUrl       {string}  where the lock-up links to (default "/")
-    serviceName       {string}  service name in the bar — this is the option
-                                switch; omit for option 1
-    serviceUrl        {string}  where the service name links to; omit for plain text
     user              {object}  { name } shown top right; omit to hide the
                                 account menu
     signOut           {object}  { href, text } as the last account menu item
@@ -344,13 +327,6 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
           {{ params.organisationName | default("Department for Environment,&lt;br&gt;Food &amp;amp; Rural Affairs") | safe }}
         &lt;/a&gt;
       &lt;/div&gt;
-      {% if params.serviceName %}
-        {% if params.serviceUrl %}
-          &lt;a class="defra-internal-header__service-name" href="{{ params.serviceUrl }}"&gt;{{ params.serviceName }}&lt;/a&gt;
-        {% else %}
-          &lt;span class="defra-internal-header__service-name"&gt;{{ params.serviceName }}&lt;/span&gt;
-        {% endif %}
-      {% endif %}
       {% if params.user or params.signOut %}
         &lt;div class="defra-internal-header__account-menu"&gt;
           &lt;ul&gt;
@@ -377,11 +353,8 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
 .defra-internal-header {
   background-color: govuk-colour("white");
 
-  // The green keyline always closes the bar, paired or not. It used to be
-  // handed down to the service navigation when the two sat together, back when
-  // the navigation was white and the line closing the pair was the only edge
-  // the block needed. Now the navigation carries its own tint, so the line has
-  // a second job: separating the white bar from the band under it.
+  // The green keyline closes the bar, whether or not the navigation follows it.
+  // Paired, it also separates the white bar from the green band below.
   border-bottom: 8px solid $defra-internal-brand;
 
   // Header links are GDS links, nothing more: the standard link colour with no
@@ -399,17 +372,15 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
     @include govuk-link-style-no-underline;
   }
 
-  // Two links in the bar must not look like links — the lock-up and, under
-  // option 2, the service name. Both are the page identifying itself, so both
-  // take the GDS text-link style: black in every state, underline on hover from
-  // the `a` rule above.
+  // The lock-up is a link that must not look like one — it is the page
+  // identifying itself. The GDS text-link style: black in every state, with the
+  // underline on hover coming from the `a` rule above.
   //
   // Written out in full rather than as `&amp;__logo-link` on purpose. Nested like
-  // this they compile to `.defra-internal-header .defra-internal-header__…`
+  // this it compiles to `.defra-internal-header .defra-internal-header__logo-link`
   // (0,3,0 with the pseudo-class), which outranks the `a` rule above (0,2,1);
-  // `&amp;__logo-link` would compile to (0,2,0) and lose to it, turning them blue.
-  .defra-internal-header__logo-link,
-  .defra-internal-header__service-name {
+  // `&amp;__logo-link` would compile to (0,2,0) and lose to it, turning it blue.
+  .defra-internal-header__logo-link {
     @include govuk-link-style-text;
   }
 
@@ -460,8 +431,7 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
   }
 
   &amp;__main {
-    // Even top and bottom, because the keyline now closes the bar in every
-    // arrangement and the content has to sit clear of it either way.
+    // Even top and bottom, so the content sits clear of the keyline.
     @include govuk-responsive-padding(4, "top");
     @include govuk-responsive-padding(4, "bottom");
     display: flex;
@@ -704,194 +674,6 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
           </div>
 
           <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
-
-          <h2 class="govuk-heading-l" id="option-2">Option 2</h2>
-
-          <p class="govuk-body">The same two components, arranged the other way. The bar takes the whole identity row: department, service, user and Sign out. The band below is navigation only.</p>
-
-          <p class="govuk-body"><strong>One thing moves:</strong> the service name goes up into the bar. Home becomes a link, because the service name was the way home.</p>
-
-          <p class="govuk-body">Everything else is shared. <code>layouts/main.njk</code> renders both options from one branch. The option 2 styles are a single rule: the service name at 22px. To use it, pass <code>serviceName</code> to <code>defraHeader</code> and add <code>defra-internal--option-2</code> to <code>&lt;body&gt;</code> in <code>app/lib/branding.js</code>.</p>
-
-          <p class="govuk-body">See it on <a class="govuk-link" href="/v3/branding/regulator-index-defra-option-2">the option 2 regulator index</a>.</p>
-
-          <div class="x-example">
-            <div class="x-example__bar">
-              <span class="x-example__label">Header and service navigation, option 2</span>
-              <a class="govuk-link" href="/v3/branding/examples/header-with-navigation-option-2" target="_blank" rel="noopener">Open in new tab</a>
-            </div>
-            <iframe class="x-example__frame" src="/v3/branding/examples/header-with-navigation-option-2" title="Defra header and service navigation, option 2, combined example" height="170" loading="lazy"></iframe>
-          </div>
-          <div class="govuk-tabs x-tabs" data-module="govuk-tabs">
-            <h2 class="govuk-tabs__title">Code</h2>
-            <ul class="govuk-tabs__list">
-              <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
-                <a class="govuk-tabs__tab" href="#option-2-usage">Usage</a>
-              </li>
-              <li class="govuk-tabs__list-item">
-                <a class="govuk-tabs__tab" href="#option-2-template">Full template</a>
-              </li>
-              <li class="govuk-tabs__list-item">
-                <a class="govuk-tabs__tab" href="#option-2-styles">Styles</a>
-              </li>
-            </ul>
-            <div class="govuk-tabs__panel" id="option-2-usage">
-              <div class="x-code">
-                <div class="x-code__bar">Nunjucks</div>
-                <pre><code>{# Option 2 — pass serviceName to defraHeader, and it moves into the bar. #}
-{{ defraHeader({
-  serviceName: "pEPR: Regulators' Service",
-  serviceUrl: "/v3/regulator-index",
-  user: { name: "Syed Raza" },
-  signOut: { href: "#", text: "Sign out" }
-}) }}
-
-{# The regulator is context, not a destination, so it goes in the `end` slot
-   rather than the navigation list. #}
-{% set regulatorContext %}
-  &lt;p class="defra-internal-service-navigation__context"&gt;Environment Agency&lt;/p&gt;
-{% endset %}
-
-{{ govukServiceNavigation({
-  navigationId: "service-navigation",
-  navigation: [
-    { href: "/v3/regulator-index", text: "Home", active: true },
-    { href: "#", text: "Search" },
-    { href: "#", text: "Manage account" }
-  ],
-  slots: { end: regulatorContext }
-}) }}
-
-{# Option 1 is the same call with serviceName and serviceUrl moved to
-   govukServiceNavigation, and no Home link. #}</code></pre>
-              </div>
-            </div>
-            <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="option-2-template">
-              <div class="x-code">
-                <div class="x-code__bar">Nunjucks — <code>layouts/main.njk</code>, the branch both options share</div>
-                <pre><code>{% if brand == "defra-internal" or brand == "defra-internal-option-2" %}
-  {# The two options are one arrangement with one thing moved, so they are one
-     branch. Option 1 leaves the service name in the service navigation, where
-     govuk-frontend puts it; option 2 lifts it into the bar beside the
-     department. Everything else is the same in both and is written once. See
-     defra-internal/README.md.
-
-     `currentUser` comes from rbac.js attachCurrentUser and is only set once a
-     team and role are chosen, so the defaults cover every other page. Its
-     `organisation` is derived there from the member's region.
-
-     This ignores `showChangeRole` / `showManageAccount`: the Defra navigation
-     is fixed, and Manage account lives in the chrome rather than on the page.
-     Thread those flags through if a branded page ever needs them. #}
-  {% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
-
-  {% set serviceInBar = brand == "defra-internal-option-2" %}
-  {% set defraServiceName = serviceName | default("pEPR: Regulators' Service") %}
-  {% set defraServiceUrl = "/" ~ version ~ "/regulator-index" %}
-
-  {# Signing out is not a place to go, so it sits with the name it belongs to
-     rather than among the navigation links — in both options. #}
-  {{ defraHeader({
-    serviceName: defraServiceName if serviceInBar,
-    serviceUrl: defraServiceUrl if serviceInBar,
-    user: {
-      name: currentUser.userName | default("Syed Raza")
-    },
-    signOut: { href: "#", text: "Sign out" }
-  }) }}
-
-  {# Home is only a link when the service name is not one. In option 1 the
-     service name sits at the head of the navigation and is itself the way
-     home; lifting it into the bar leaves that job to a link. #}
-  {% set defraNav = [] %}
-  {% if serviceInBar %}
-    {% set defraNav = (defraNav.push({ href: defraServiceUrl, text: "Home", active: true }), defraNav) %}
-  {% endif %}
-  {% set defraNav = (defraNav.push({ href: "#", text: "Search" }), defraNav) %}
-  {% set defraNav = (defraNav.push({ href: "#", text: "Manage account" }), defraNav) %}
-
-  {# The regulator goes in the `end` slot rather than the navigation list: it is
-     context for every link in the row, not another place to go, and the list
-     sits inside the nav landmark. The slot renders beside `__container` in the
-     component's width container, which the Defra styles make a flex row so the
-     two sit at opposite ends. #}
-  {% set regulatorContext %}
-    &lt;p class="defra-internal-service-navigation__context"&gt;{{ currentUser.organisation | default("Environment Agency") }}&lt;/p&gt;
-  {% endset %}
-
-  {{ govukServiceNavigation({
-    serviceName: defraServiceName if not serviceInBar,
-    serviceUrl: defraServiceUrl if not serviceInBar,
-    navigationId: "service-navigation",
-    navigation: defraNav,
-    slots: { end: regulatorContext }
-  }) }}
-{% endif %}</code></pre>
-              </div>
-            </div>
-            <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="option-2-styles">
-              <div class="x-code">
-                <div class="x-code__bar">SCSS — <code>_defra-internal.scss</code>, the whole option 2 delta</div>
-                <pre><code>// -----------------------------------------------------------------------------
-// Option 2 — one bar, one navigation
-// -----------------------------------------------------------------------------
-// A second arrangement of the same two components, after the MOJ header: the
-// department, the service, the signed-in user and the way out all share the
-// white bar, and the band below is navigation and nothing else. Option 1 splits
-// that same content across the two.
-//
-// Almost nothing is needed to get there, and that is the point. The two options
-// are the same chrome with the content moved between the two components, so
-// everything above is written to hold either way round rather than to describe
-// option 1:
-//
-//   - the keyline always closes the bar;
-//   - the bar always pads top and bottom to clear it;
-//   - the account menu is the person's name then Sign out, and nothing else —
-//     the regulator lives in the navigation in both options;
-//   - the service name takes the same text-link style as the lock-up, so a bar
-//     with one is styled by the same rule as a bar without;
-//   - the navigation band, its green links and the `end` slot are the component's
-//     styles either way.
-//
-// What is left is the one thing option 2 alone has: a service name in the bar,
-// at a size neither option 1 nor the component needs. Switched on by
-// `defra-internal--option-2` on &lt;body&gt; (app/lib/branding.js).
-.defra-internal--option-2 {
-  // The service, next to the department that runs it. No divider between the
-  // two: the lock-up already carries a keyline down its left edge, and a second
-  // vertical rule a few inches away starts turning the bar into a row of cells.
-  //
-  // 22px sits between the 19 and 24 steps of the GDS scale, so the size is set
-  // directly and `$size: false` keeps the mixin to the typeface and weight —
-  // passing a size would emit a tablet media query that overrides it.
-  .defra-internal-header__service-name {
-    @include govuk-font($size: false, $weight: bold);
-    font-size: 22px;
-    line-height: 1.2;
-  }
-}
-
-// The regulator the signed-in user works for, in the navigation's `end` slot in
-// both options. Stated, not linked: it is context for everything in the
-// navigation, not another place to go.
-.defra-internal-service-navigation__context {
-  @include govuk-font($size: 16);
-  // Black, not the band's green: green marks the things you can act on, and
-  // this is the one item in the row that does nothing. Stated rather than
-  // inherited — the DWP frontend plugin styles bare `p`, and a declaration that
-  // matches the element beats an inherited value whatever its specificity.
-  @include govuk-text-colour;
-  margin: 0 0 govuk-spacing(3);
-
-  @include govuk-media-query($from: tablet) {
-    margin: 0 0 0 govuk-spacing(6);
-    padding: govuk-spacing(4) 0;
-  }
-}</code></pre>
-              </div>
-            </div>
-          </div>
 
           <h2 class="govuk-heading-l" id="footer">Footer</h2>
 

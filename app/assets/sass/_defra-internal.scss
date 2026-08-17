@@ -11,10 +11,6 @@
 // GDS-branded pages.
 //
 // Brand: Defra green #00a33b. Typeface: Arial (replacing GDS Transport).
-//
-// There are two header options. They share every rule below; the only thing
-// option 2 adds is the size of the service name in the bar. See the "Option 2"
-// section at the foot of this file.
 // =============================================================================
 
 $defra-internal-brand: #00a33b;
@@ -65,11 +61,8 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");
 .defra-internal-header {
   background-color: govuk-colour("white");
 
-  // The green keyline always closes the bar, paired or not. It used to be
-  // handed down to the service navigation when the two sat together, back when
-  // the navigation was white and the line closing the pair was the only edge
-  // the block needed. Now the navigation carries its own tint, so the line has
-  // a second job: separating the white bar from the band under it.
+  // The green keyline closes the bar, whether or not the navigation follows it.
+  // Paired, it also separates the white bar from the green band below.
   border-bottom: 8px solid $defra-internal-brand;
 
   // Header links are GDS links, nothing more: the standard link colour with no
@@ -87,17 +80,15 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");
     @include govuk-link-style-no-underline;
   }
 
-  // Two links in the bar must not look like links — the lock-up and, under
-  // option 2, the service name. Both are the page identifying itself, so both
-  // take the GDS text-link style: black in every state, underline on hover from
-  // the `a` rule above.
+  // The lock-up is a link that must not look like one — it is the page
+  // identifying itself. The GDS text-link style: black in every state, with the
+  // underline on hover coming from the `a` rule above.
   //
   // Written out in full rather than as `&__logo-link` on purpose. Nested like
-  // this they compile to `.defra-internal-header .defra-internal-header__…`
+  // this it compiles to `.defra-internal-header .defra-internal-header__logo-link`
   // (0,3,0 with the pseudo-class), which outranks the `a` rule above (0,2,1);
-  // `&__logo-link` would compile to (0,2,0) and lose to it, turning them blue.
-  .defra-internal-header__logo-link,
-  .defra-internal-header__service-name {
+  // `&__logo-link` would compile to (0,2,0) and lose to it, turning it blue.
+  .defra-internal-header__logo-link {
     @include govuk-link-style-text;
   }
 
@@ -148,8 +139,7 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");
   }
 
   &__main {
-    // Even top and bottom, because the keyline now closes the bar in every
-    // arrangement and the content has to sit clear of it either way.
+    // Even top and bottom, so the content sits clear of the keyline.
     @include govuk-responsive-padding(4, "top");
     @include govuk-responsive-padding(4, "bottom");
     display: flex;
@@ -255,49 +245,9 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");
   }
 }
 
-// -----------------------------------------------------------------------------
-// Option 2 — one bar, one navigation
-// -----------------------------------------------------------------------------
-// A second arrangement of the same two components, after the MOJ header: the
-// department, the service, the signed-in user and the way out all share the
-// white bar, and the band below is navigation and nothing else. Option 1 splits
-// that same content across the two.
-//
-// Almost nothing is needed to get there, and that is the point. The two options
-// are the same chrome with the content moved between the two components, so
-// everything above is written to hold either way round rather than to describe
-// option 1:
-//
-//   - the keyline always closes the bar;
-//   - the bar always pads top and bottom to clear it;
-//   - the account menu is the person's name then Sign out, and nothing else —
-//     the regulator lives in the navigation in both options;
-//   - the service name takes the same text-link style as the lock-up, so a bar
-//     with one is styled by the same rule as a bar without;
-//   - the navigation band, its green links and the `end` slot are the component's
-//     styles either way.
-//
-// What is left is the one thing option 2 alone has: a service name in the bar,
-// at a size neither option 1 nor the component needs. Switched on by
-// `defra-internal--option-2` on <body> (app/lib/branding.js).
-.defra-internal--option-2 {
-  // The service, next to the department that runs it. No divider between the
-  // two: the lock-up already carries a keyline down its left edge, and a second
-  // vertical rule a few inches away starts turning the bar into a row of cells.
-  //
-  // 22px sits between the 19 and 24 steps of the GDS scale, so the size is set
-  // directly and `$size: false` keeps the mixin to the typeface and weight —
-  // passing a size would emit a tablet media query that overrides it.
-  .defra-internal-header__service-name {
-    @include govuk-font($size: false, $weight: bold);
-    font-size: 22px;
-    line-height: 1.2;
-  }
-}
-
-// The regulator the signed-in user works for, in the navigation's `end` slot in
-// both options. Stated, not linked: it is context for everything in the
-// navigation, not another place to go.
+// The regulator the signed-in user works for, in the navigation's `end` slot.
+// Stated, not linked: it is context for everything in the navigation, not
+// another place to go.
 .defra-internal-service-navigation__context {
   @include govuk-font($size: 16);
   // Black, not the band's green: green marks the things you can act on, and
