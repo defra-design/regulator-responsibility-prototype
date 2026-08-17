@@ -816,9 +816,7 @@ const DOCS_AREAS = {
       docs: [
         'problem-statement-supporting-regulators',
         'vision-outcomes-and-measures-diagram',
-        'opportunity-areas',
-        'capability-build-approach',
-        'direct-registrants-kickoff'
+        'opportunity-areas'
       ]
     },
     {
