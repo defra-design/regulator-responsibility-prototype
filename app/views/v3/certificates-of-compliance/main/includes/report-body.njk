@@ -9,6 +9,10 @@
   the organisations behind each figure are in the workbook the download links
   to, not in a list underneath.
 
+  Direct producers only. Compliance schemes are a population of fourteen, which
+  is a list to read rather than a period to report on, so the report does not
+  carry them and there is no population sub-navigation to choose between them.
+
   Requires in the parent scope:
     version          — 'v3'
     journeyBase      — journey root, e.g. "/v3/certificates-of-compliance/main"
@@ -16,75 +20,23 @@
     report           — view model from app/lib/coc-report.js
     summaryVariant   — 'stats' (large-format numbers) | 'charts' (doughnut cards)
 
-  Optional:
-    populationNav    — true to split the two populations across a sub-navigation
-                       instead of stacking them. One population on the page at a
-                       time, so the report is as long as the design that reports
-                       producers alone. Without it both are stacked.
-    producerType     — which population the sub-navigation is on:
-                       'direct-producer' (default) | 'compliance-scheme'
-
   The period is shown as at the close of the submission window, so nothing is
   pending — see closeSubmissionWindow in app/lib/coc-report.js.
 #}
 
 <span class="govuk-caption-l">{{ report.periodLabel }} relevant year</span>
-<h1 class="govuk-heading-xl govuk-!-margin-bottom-3">[Report heading]</h1>
+<h1 class="govuk-heading-xl govuk-!-margin-bottom-3">Direct producer – CSoC process report</h1>
 <p class="govuk-hint govuk-!-margin-bottom-7">[As at line]</p>
 
-{# Which populations this render shows. Stacked, it is both; on the
-   sub-navigation, it is whichever one the reader is on. #}
-{% set showProducers = (not populationNav) or producerType != 'compliance-scheme' %}
-{% set showSchemes = (not populationNav) or producerType == 'compliance-scheme' %}
+{# The only route to the organisations behind a figure, so it goes where it is
+   read rather than where it is scrolled to. #}
+<p class="govuk-body govuk-!-margin-bottom-8">
+  <a class="govuk-link" data-module="app-table-download" href="{{ journeyBase }}/export-report-workbook">Download report (spreadsheet)</a>
+</p>
 
-{% if populationNav %}
-  {# The certificates page splits the two populations on a sub-navigation, so
-     the report splits them the same way rather than inventing a second control
-     for the same job. Producers and schemes are separate counts on separate
-     tests and are never added together, which is what a sub-navigation says and
-     a stack of two sections does not. #}
-  <nav class="moj-sub-navigation govuk-!-margin-bottom-4" aria-label="Filter by producer type">
-    <ul class="moj-sub-navigation__list">
-      <li class="moj-sub-navigation__item">
-        <a class="moj-sub-navigation__link"
-          {% if showProducers %}aria-current="page"{% endif %}
-          href="?producer-type=direct-producer">Direct producers</a>
-      </li>
-      <li class="moj-sub-navigation__item">
-        <a class="moj-sub-navigation__link"
-          {% if showSchemes %}aria-current="page"{% endif %}
-          href="?producer-type=compliance-scheme">Compliance schemes</a>
-      </li>
-    </ul>
-  </nav>
-
-  {# Directly under the sub-navigation, and the population's own workbook. The
-     download used to sit at the foot of the page over the lists; with the
-     lists gone it is the only route to the organisations behind a figure, so
-     it goes where it is read rather than where it is scrolled to. #}
-  <p class="govuk-body govuk-!-margin-bottom-8">
-    {% if showSchemes %}
-      <a class="govuk-link" data-module="app-table-download" href="{{ journeyBase }}/export-scheme-report-workbook">Download compliance schemes report (spreadsheet)</a>
-    {% else %}
-      <a class="govuk-link" data-module="app-table-download" href="{{ journeyBase }}/export-report-workbook">Download direct producers report (spreadsheet)</a>
-    {% endif %}
-  </p>
-{% endif %}
-
-{% if showProducers %}
-
-{# Stacked, there is no sub-navigation to sit under, so each population carries
-   its own download over its own figures. #}
-{% if not populationNav %}
-  <p class="govuk-body govuk-!-margin-bottom-8">
-    <a class="govuk-link" data-module="app-table-download" href="{{ journeyBase }}/export-report-workbook">Download direct producers report (spreadsheet)</a>
-  </p>
-{% endif %}
-
-{# No heading over the summary. The sub-navigation above it already names the
-   population, with the current item marked, so a heading underneath repeated
-   the words the reader had just clicked. The class is the crop target for the
-   change-record screenshots. #}
+{# No heading over the summary. The heading above already names the population,
+   so a heading underneath repeated the words the reader had just read. The
+   class is the crop target for the change-record screenshots. #}
 <section class="v3-report-summary">
   {# The period's two headline figures are not stated separately here. Each
      summary design already carries both: the ring puts what arrived in its
@@ -128,17 +80,3 @@
     {% include version ~ "/certificates-of-compliance/main/includes/report-cancellations--stats.njk" %}
   {% endif %}
 </section>
-
-{% endif %}
-
-{# Stacked only. The second population is ruled off from the producers above
-   rather than run on from them, because the two are never added together. On
-   the sub-navigation there is nothing to rule off — one population is on the
-   page at a time. #}
-{% if showProducers and showSchemes %}
-  <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible govuk-!-margin-bottom-8 govuk-!-margin-top-8">
-{% endif %}
-
-{% if showSchemes %}
-  {% include version ~ "/certificates-of-compliance/main/includes/report-schemes.njk" %}
-{% endif %}

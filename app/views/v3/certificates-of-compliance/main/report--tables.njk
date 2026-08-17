@@ -1,9 +1,9 @@
 {# Variant: plain tables, on the certificates page (design option 4)
    Rationale: option 3's tables, but not on a page of their own — this is the
    certificates page itself, with its heading and its search over organisations,
-   reached from a Reporting item added to that page's sub-navigation. The two
-   populations sit in tabs underneath, the sub-navigation here already belonging
-   to the certificates page.
+   reached from a Reporting item added to that page's sub-navigation. Direct
+   producers only, the sub-navigation here belonging to the certificates page
+   rather than to the report.
    Trade-offs: nothing shows the relative size of two figures without reading
    both, which is the job the bar and the ring do in options 1 and 2. #}
 {% extends "layouts/" + version + ".njk" %}
@@ -109,100 +109,38 @@
     <div class="govuk-grid-column-two-thirds">
 
       {# ============================================================ #}
-      {# The two populations, as tabs                                  #}
+      {# Direct producers                                              #}
       {# ============================================================ #}
-      {# Producers and schemes are separate populations counted separately —
-         different totals, different tests, never added together — so stacking
-         them made a page you scrolled past one whole to reach the other. As
-         tabs they sit at the same level, which is what they are, and each is
-         read on its own.
+      {# Two wholes, one under the other: every producer obligated to send a
+         certificate, then the ones that cancelled. A cancellation is not an
+         outcome — the producer who cancelled is already counted above, either
+         as accepted because they resubmitted or as not submitted because they
+         have not — so the two tables are never added together.
 
-         SNAPSHOT-SAFE: both panels are in the DOM; the inactive one carries
-         govuk-tabs__panel--hidden. See "Tabbed list pages" in CLAUDE.md. #}
-      <div class="govuk-tabs" data-module="govuk-tabs">
+         Both tables carry a heading, so neither reads as an afterthought to
+         the other. #}
+      <p class="govuk-body govuk-!-margin-bottom-6">
+        <a class="govuk-link" href="{{ journeyBase }}/export-report-workbook">Download report (spreadsheet)</a>
+      </p>
 
-        <h2 class="govuk-tabs__title">Contents</h2>
+      {% set tableHeading = "Obligated producers" %}
+      {% set tableSegments = report.segments %}
+      {# Producers, not submissions: the Total is the organisations the period
+         expected a certificate from, so the column has to be named for what
+         its total counts. #}
+      {% set tableTotal = report.totals.totalProducers %}
+      {% set tableTotalLabel = "Total" %}
+      {% set tableCountLabel = "Producers" %}
+      {% set tableCaption = "[Summary table caption]" %}
+      {% include version ~ "/certificates-of-compliance/main/includes/report-summary-table.njk" %}
 
-        <ul class="govuk-tabs__list">
-          <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
-            <a class="govuk-tabs__tab" href="#direct-producers" id="tab-direct-producers">Direct producers</a>
-          </li>
-          <li class="govuk-tabs__list-item">
-            <a class="govuk-tabs__tab" href="#compliance-schemes" id="tab-compliance-schemes">Compliance schemes</a>
-          </li>
-        </ul>
-
-        {# ---------- Direct producers ----------
-           Two wholes, one under the other: every producer obligated to send a
-           certificate, then the ones that cancelled. A cancellation is not an
-           outcome — the producer who cancelled is already counted above, either
-           as accepted because they resubmitted or as not submitted because they
-           have not — so the two tables are never added together.
-
-           Both tables carry a heading. With one on the cancellations and none
-           on the whole above it, the first table read as though it belonged to
-           the tab and the second as an afterthought. #}
-        <div class="govuk-tabs__panel" id="direct-producers">
-
-          {# A download per tab, because there is a file per population. Each
-             link is inside the tab it belongs to, so the file you get is the
-             figures you are looking at — the two are never in one workbook,
-             the way the two tabs are never added together. #}
-          <p class="govuk-body govuk-!-margin-bottom-6">
-            <a class="govuk-link" href="{{ journeyBase }}/export-report-workbook">Download direct producers report (spreadsheet)</a>
-          </p>
-
-          {% set tableHeading = "Obligated producers" %}
-          {% set tableSegments = report.segments %}
-          {# Producers, not submissions: the Total is the organisations the
-             period expected a certificate from, so the column has to be named
-             for what its total counts. #}
-          {% set tableTotal = report.totals.totalProducers %}
-          {% set tableTotalLabel = "Total" %}
-          {% set tableCountLabel = "Producers" %}
-          {% set tableCaption = "[Summary table caption]" %}
-          {% include version ~ "/certificates-of-compliance/main/includes/report-summary-table.njk" %}
-
-          {% set tableHeading = "Cancelled submissions" %}
-          {% set tableSegments = report.cancellationSegments %}
-          {% set tableTotal = report.cancellations.organisations %}
-          {% set tableTotalLabel = "Total" %}
-          {% set tableCountLabel = "Producers" %}
-          {% set tableCaption = "[Cancellations table caption]" %}
-          {% include version ~ "/certificates-of-compliance/main/includes/report-summary-table.njk" %}
-
-        </div>
-
-        {# ---------- Compliance schemes ----------
-           A separate population and a separate test. A scheme operator submits
-           one certificate on behalf of every member it represents, and declares
-           under Regulation 43 rather than against recycling obligations, so its
-           figures cannot share a total or a percentage with the producers. #}
-        <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="compliance-schemes">
-
-          <p class="govuk-body govuk-!-margin-bottom-6">
-            <a class="govuk-link" href="{{ journeyBase }}/export-scheme-report-workbook">Download compliance schemes report (spreadsheet)</a>
-          </p>
-
-          {% set tableHeading = "[Compliance schemes table heading]" %}
-          {% set tableSegments = schemeReport.segments %}
-          {% set tableTotal = schemeReport.totals.totalSchemes %}
-          {% set tableTotalLabel = "Total" %}
-          {% set tableCountLabel = "Schemes" %}
-          {% set tableCaption = "[Schemes summary table caption]" %}
-          {% include version ~ "/certificates-of-compliance/main/includes/report-summary-table.njk" %}
-
-          {% set tableHeading = "[Cancelled schemes heading]" %}
-          {% set tableSegments = schemeReport.cancellationSegments %}
-          {% set tableTotal = schemeReport.cancellations.organisations %}
-          {% set tableTotalLabel = "Total" %}
-          {% set tableCountLabel = "Schemes" %}
-          {% set tableCaption = "[Schemes cancellations table caption]" %}
-          {% include version ~ "/certificates-of-compliance/main/includes/report-summary-table.njk" %}
-
-        </div>
-
-      </div>
+      {% set tableHeading = "Cancelled submissions" %}
+      {% set tableSegments = report.cancellationSegments %}
+      {% set tableTotal = report.cancellations.organisations %}
+      {% set tableTotalLabel = "Total" %}
+      {% set tableCountLabel = "Producers" %}
+      {% set tableCaption = "[Cancellations table caption]" %}
+      {% include version ~ "/certificates-of-compliance/main/includes/report-summary-table.njk" %}
 
     </div>
   </div>

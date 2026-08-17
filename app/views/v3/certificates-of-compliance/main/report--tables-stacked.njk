@@ -1,8 +1,8 @@
 {# Variant: plain tables (design option 3)
    Rationale: no chart of any kind — the period as counts and percentages read
    down a column, which is the shape of the spreadsheets this replaces. A page
-   of its own, like options 1 and 2: their header and structure, the two
-   populations on a sub-navigation, and the download directly under it. What
+   of its own, like options 1 and 2: their header and structure, and the
+   download directly under it. What
    separates it from option 4 is what is NOT on it: no search, and no Reporting
    item linking back out to the certificates page, because it does not sit on
    that page.
@@ -11,7 +11,7 @@
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  [Report heading] – pEPR – GOV.UK
+  Direct producer – CSoC process report – pEPR – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -30,52 +30,21 @@
     <div class="govuk-grid-column-full">
 
       <span class="govuk-caption-l">{{ report.periodLabel }} relevant year</span>
-      <h1 class="govuk-heading-xl govuk-!-margin-bottom-3">[Report heading]</h1>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-3">Direct producer – CSoC process report</h1>
       <p class="govuk-hint govuk-!-margin-bottom-7">[As at line]</p>
 
     </div>
   </div>
 
-  {# Which population this render shows. #}
-  {% set showProducers = producerType != 'compliance-scheme' %}
-
-  {# The certificates page splits the two populations on a sub-navigation, so
-     the report splits them the same way rather than inventing a second control
-     for the same job. Producers and schemes are separate counts on separate
-     tests and are never added together, which is what a sub-navigation says. #}
+  {# The only route to the organisations behind a figure, so it goes where it is
+     read rather than where it is scrolled to. #}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
-      <nav class="moj-sub-navigation govuk-!-margin-bottom-4" aria-label="Filter by producer type">
-        <ul class="moj-sub-navigation__list">
-          <li class="moj-sub-navigation__item">
-            <a class="moj-sub-navigation__link"
-              {% if showProducers %}aria-current="page"{% endif %}
-              href="?producer-type=direct-producer">Direct producers</a>
-          </li>
-          <li class="moj-sub-navigation__item">
-            <a class="moj-sub-navigation__link"
-              {% if not showProducers %}aria-current="page"{% endif %}
-              href="?producer-type=compliance-scheme">Compliance schemes</a>
-          </li>
-        </ul>
-      </nav>
-
-      {# Directly under the sub-navigation, and the population's own workbook.
-         The download used to sit at the foot of the page over the lists; with
-         the lists gone it is the only route to the organisations behind a
-         figure, so it goes where it is read rather than where it is scrolled
-         to. #}
       <p class="govuk-body govuk-!-margin-bottom-8">
-        {% if showProducers %}
-          <a class="govuk-link" data-module="app-table-download" href="{{ journeyBase }}/export-report-workbook">Download direct producers report (spreadsheet)</a>
-        {% else %}
-          <a class="govuk-link" data-module="app-table-download" href="{{ journeyBase }}/export-scheme-report-workbook">Download compliance schemes report (spreadsheet)</a>
-        {% endif %}
+        <a class="govuk-link" data-module="app-table-download" href="{{ journeyBase }}/export-report-workbook">Download report (spreadsheet)</a>
       </p>
     </div>
   </div>
-
-  {% if showProducers %}
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
@@ -89,8 +58,8 @@
          as accepted because they resubmitted or as not submitted because they
          have not — so the two tables are never added together.
 
-         No heading over them: the sub-navigation above already names the
-         population, with the current item marked. #}
+         No heading over them: the page heading above already names the
+         population. #}
       {% set tableHeading = "Obligated producers" %}
       {% set tableSegments = report.segments %}
       {% set tableTotal = report.totals.totalProducers %}
@@ -109,40 +78,4 @@
 
     </div>
   </div>
-
-  {% else %}
-
-  <div class="govuk-grid-row">
-    <div class="govuk-grid-column-two-thirds">
-
-      {# ============================================================ #}
-      {# Compliance schemes                                            #}
-      {# ============================================================ #}
-      {# A separate population and a separate test. A scheme operator submits one
-         certificate on behalf of every member it represents, and declares under
-         Regulation 43 rather than against recycling obligations, so its figures
-         cannot share a total or a percentage with the producers above.
-
-         No heading over them, as on the producers side — the sub-navigation
-         names the population, and the download sits directly under it. #}
-      {% set tableHeading = "[Compliance schemes table heading]" %}
-      {% set tableSegments = schemeReport.segments %}
-      {% set tableTotal = schemeReport.totals.totalSchemes %}
-      {% set tableTotalLabel = "Total" %}
-      {% set tableCountLabel = "Schemes" %}
-      {% set tableCaption = "[Schemes summary table caption]" %}
-      {% include version ~ "/certificates-of-compliance/main/includes/report-summary-table.njk" %}
-
-      {% set tableHeading = "[Cancelled schemes heading]" %}
-      {% set tableSegments = schemeReport.cancellationSegments %}
-      {% set tableTotal = schemeReport.cancellations.organisations %}
-      {% set tableTotalLabel = "Total" %}
-      {% set tableCountLabel = "Schemes" %}
-      {% set tableCaption = "[Schemes cancellations table caption]" %}
-      {% include version ~ "/certificates-of-compliance/main/includes/report-summary-table.njk" %}
-
-    </div>
-  </div>
-
-  {% endif %}
 {% endblock %}
