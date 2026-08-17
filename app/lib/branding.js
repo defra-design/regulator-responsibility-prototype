@@ -19,13 +19,22 @@
 // Known brands. Guards against a typo in BRANDED_PATHS half-branding a folder —
 // body class applied, but no matching branch in the layout.
 const BRANDS = {
-  'defra-internal': { bodyClasses: 'defra-internal' }
+  'defra-internal': { bodyClasses: 'defra-internal' },
+
+  // The same components arranged the other way round: the service name moves up
+  // into the Defra bar, and Home becomes a navigation link. The modifier class
+  // is the whole switch, and all it styles is the service name — see the
+  // "Option 2" section of _defra-internal.scss.
+  'defra-internal-option-2': { bodyClasses: 'defra-internal defra-internal--option-2' }
 }
 
 const BRANDED_PATHS = [
   // Note: /v3/branding also holds regulator-index-gds, the deliberate GDS
-  // comparison page — so brand the Defra page itself, not the folder.
+  // comparison page — so brand the Defra pages themselves, not the folder.
+  // A prefix only matches a whole path segment (see resolveBrand), so the
+  // -option-2 page is never caught by the -defra entry above it.
   ['/v3/branding/regulator-index-defra', 'defra-internal'],
+  ['/v3/branding/regulator-index-defra-option-2', 'defra-internal-option-2'],
   ['/v3/caseworking/compliance-checking', 'defra-internal']
 ]
 

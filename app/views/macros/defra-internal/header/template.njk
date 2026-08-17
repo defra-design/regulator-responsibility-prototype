@@ -1,17 +1,38 @@
 {#
   defra-internal — header
 
-  The Defra top bar only: the organisation lock-up and the signed-in user. The
-  service name and its links are govuk-frontend's own service navigation
-  component, rendered next to this one rather than inside it — the same way the
-  GOV.UK header and service navigation are two components combined on the page.
-  See the README for the pairing.
+  The Defra top bar: the organisation lock-up and the signed-in user.
+
+  It pairs with govuk-frontend's own service navigation, rendered next to this
+  one rather than inside it — the same way the GOV.UK header and service
+  navigation are two components combined on the page.
+
+  One param decides which of the two options you get:
+
+  Option 1 (default) — omit `serviceName`, and the bar carries the department
+  and the user. The service name stays in the service navigation, where
+  govuk-frontend puts it.
+
+  Option 2 — pass `serviceName`, and the bar carries the whole identity row:
+  department, service, who you are and the way out. The band below is then
+  navigation and nothing else. Needs `defra-internal--option-2` on <body>, which
+  sizes the name; see the README.
+
+  Everything else is the same in both, so pass it the same way in both.
 
   params:
     organisationName  {string}  logo lock-up text; use <br> to control wrapping
     homepageUrl       {string}  where the lock-up links to (default "/")
+    serviceName       {string}  service name in the bar — this is the option
+                                switch; omit for option 1
+    serviceUrl        {string}  where the service name links to; omit for plain text
     user              {object}  { name, organisation } shown top right; omit to
-                                hide the account menu
+                                hide the account menu. The regulator sits in the
+                                navigation's `end` slot in both options, so pass
+                                `name` alone.
+    signOut           {object}  { href, text } as the last account menu item.
+                                Its presence is what drops the dividers between
+                                menu items — see the `:has(a)` rule in the SCSS.
 
   Styles: app/assets/sass/_defra-internal.scss
 #}
@@ -23,14 +44,24 @@
           {{ params.organisationName | default("Department for Environment,<br>Food &amp; Rural Affairs") | safe }}
         </a>
       </div>
-      {% if params.user %}
+      {% if params.serviceName %}
+        {% if params.serviceUrl %}
+          <a class="defra-internal-header__service-name" href="{{ params.serviceUrl }}">{{ params.serviceName }}</a>
+        {% else %}
+          <span class="defra-internal-header__service-name">{{ params.serviceName }}</span>
+        {% endif %}
+      {% endif %}
+      {% if params.user or params.signOut %}
         <div class="defra-internal-header__account-menu">
           <ul>
-            {% if params.user.name %}
+            {% if params.user and params.user.name %}
               <li><span class="govuk-visually-hidden">Signed in as </span>{{ params.user.name }}</li>
             {% endif %}
-            {% if params.user.organisation %}
+            {% if params.user and params.user.organisation %}
               <li><span class="govuk-visually-hidden">Organisation: </span>{{ params.user.organisation }}</li>
+            {% endif %}
+            {% if params.signOut %}
+              <li><a href="{{ params.signOut.href | default('#') }}">{{ params.signOut.text | default('Sign out') }}</a></li>
             {% endif %}
           </ul>
         </div>
