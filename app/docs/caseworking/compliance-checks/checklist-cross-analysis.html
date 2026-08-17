@@ -33,17 +33,26 @@
     .q { display: block; font-size: 0.9em; color: #383f43; white-space: pre-line; }
     .ref { display: block; font-size: 0.85em; color: #505a5f; margin-top: 4px; }
 
-    /* Checks that apply to both — the verdict, kind and difference columns all sit at
-       the same size as the quoted questions, so nothing shouts over the evidence. */
+    /* The six-category set, carried over from the large direct registrants page so a
+       check keeps the same category on both. Unlike there, these sit in a narrow
+       column, so they wrap rather than nowrap. */
+    .status { display: inline-block; font-size: 14px; font-weight: 700; padding: 1px 8px; border-radius: 3px; }
+    .status--validate { background: #d2e2f1; color: #144e81; }
+    .status--process { background: #dbd5e9; color: #3d2375; }
+    .status--binary { background: #cce2d8; color: #00703c; }
+    .status--rag { background: #fcd7b3; color: #b35900; }
+    .status--human { background: #f6d7d2; color: #942514; }
+    .status--other { background: #eeefef; color: #383f43; }
+
+    /* Checks that apply to both — the verdict and difference columns sit at the same
+       size as the quoted questions, so nothing shouts over the evidence. */
     .differs { font-size: 0.9em; }
-    .kind { font-size: 0.9em; }
-    .kind__second { display: block; color: #505a5f; font-size: 0.95em; }
     .both__subject { width: 10%; }
     .both__small { width: 18%; }
-    .both__large { width: 21%; }
+    .both__large { width: 20%; }
     .both__rule { width: 9%; }
-    .both__kind { width: 11%; }
-    .both__differs { width: 31%; }
+    .both__kind { width: 13%; }
+    .both__differs { width: 30%; }
 
     /* Gaps that follow — the direction of each gap is carried by the block it sits in,
        so the rows need no "on"/"not on" columns to invert in your head. */
@@ -180,7 +189,9 @@
             <h2 class="govuk-heading-l">Checks that apply to both</h2>
             <p class="govuk-body">11 checks appear on both sides, in small question order. Question wording is reproduced verbatim from the source spreadsheets, including their own spelling. <code>REG</code> is the large registration details checklist and <code>POM&nbsp;H1</code> the large packaging checklist; question numbers restart in every section, so each reference names its section.</p>
 
-            <p class="govuk-body">The <strong>Rule</strong> column reads: <span class="rule rule--same">Same rule</span> the same test and the same expected answer; <span class="rule rule--param">Parameter</span> the same test with one value or direction changed; <span class="rule rule--scope">Scope</span> the same test over a different set of producers or fields; <span class="rule rule--differs">Different test</span> not the same test at all. <strong>Kind</strong> is what it would take to run the check: a <em>binary check</em> is decidable from the submitted data, an <em>external check</em> needs a record outside it, and <em>human judgement</em> cannot be settled from a field value.</p>
+            <p class="govuk-body">The <strong>Rule</strong> column reads: <span class="rule rule--same">Same rule</span> the same test and the same expected answer; <span class="rule rule--param">Parameter</span> the same test with one value or direction changed; <span class="rule rule--scope">Scope</span> the same test over a different set of producers or fields; <span class="rule rule--differs">Different test</span> not the same test at all.</p>
+
+            <p class="govuk-body"><strong>Category</strong> is the six-category set used on <a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants#tag-summary">Compliance checks: large direct registrants</a> — where a check should live in a future service. Each pair carries the category that page already gives its large question, so a check keeps the same category on both: <span class="status status--validate">A · Submission validation</span> a deterministic rule that should stop the file at upload; <span class="status status--process">B · Automated process</span> not a check, but something the system should do; <span class="status status--binary">C · Auto-check, binary</span> a pass/fail the system can answer, usually by joining to another source; <span class="status status--human">E · Human judgement</span> genuinely discretionary. No pair falls in <span class="status status--rag">D</span> or <span class="status status--other">F</span>.</p>
 
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-table__caption--m">Every check that exists on both checklists</caption>
@@ -189,7 +200,7 @@
                 <th scope="col" class="govuk-table__header both__small">Small checklist</th>
                 <th scope="col" class="govuk-table__header both__large">Large checklists</th>
                 <th scope="col" class="govuk-table__header both__rule">Rule</th>
-                <th scope="col" class="govuk-table__header both__kind">Kind</th>
+                <th scope="col" class="govuk-table__header both__kind">Category</th>
                 <th scope="col" class="govuk-table__header both__differs">What differs</th>
               </tr></thead>
               <tbody class="govuk-table__body">
@@ -199,7 +210,7 @@
                   <td class="govuk-table__cell"><span class="q">"Does Company Name in registration match companies house?"</span><span class="ref">Small q1</span></td>
                   <td class="govuk-table__cell"><span class="q">"Does the company name reported in the csv file match what is listed on companies house?"</span><span class="ref">REG · General information q1</span></td>
                   <td class="govuk-table__cell"><span class="rule rule--same">Same rule</span></td>
-                  <td class="govuk-table__cell kind">External check<span class="kind__second">then a binary match</span></td>
+                  <td class="govuk-table__cell"><span class="status status--binary">C · Auto-check, binary</span></td>
                   <td class="govuk-table__cell differs">Nothing. Small writes down a spelling tolerance; large notes a sole trader or partnership may not be on Companies House at all.</td>
                 </tr>
 
@@ -213,7 +224,7 @@ Also check that the approved person/Delegated person they have listed in the org
 
 "Check the approved person on the account is still listed on companies house as a "current" director/company secretary"</span><span class="ref">REG · Approved/Delegated person check q1, q2</span></td>
                   <td class="govuk-table__cell"><span class="rule rule--same">Same rule</span></td>
-                  <td class="govuk-table__cell kind">External check<span class="kind__second">with human judgement</span></td>
+                  <td class="govuk-table__cell"><span class="status status--binary">C · Auto-check, binary</span></td>
                   <td class="govuk-table__cell differs">Which tool is opened — the SP checker enrolment report tab on small, RPD/Power BI on large — onto the same officially recorded person. The Companies House currency test is worded almost identically on both sides.</td>
                 </tr>
 
@@ -224,7 +235,7 @@ Also check that the approved person/Delegated person they have listed in the org
 
 Note - Only applicable for Plcs &amp; Ltd."</span><span class="ref">REG · General information q2</span></td>
                   <td class="govuk-table__cell"><span class="rule rule--scope">Scope</span></td>
-                  <td class="govuk-table__cell kind">External check<span class="kind__second">then a binary match</span></td>
+                  <td class="govuk-table__cell"><span class="status status--binary">C · Auto-check, binary</span></td>
                   <td class="govuk-table__cell differs">Small compares the postcode, for every producer. Large compares the whole address, for Plcs and Ltds only — a sole trader has no full Companies House address to match against.</td>
                 </tr>
 
@@ -233,7 +244,7 @@ Note - Only applicable for Plcs &amp; Ltd."</span><span class="ref">REG · Gener
                   <td class="govuk-table__cell"><span class="q">"Is the audit address country in the UK?"</span><span class="ref">Small q4</span></td>
                   <td class="govuk-table__cell"><span class="q">"Have they provided a UK audit address?"</span><span class="ref">REG · General information q8</span></td>
                   <td class="govuk-table__cell"><span class="rule rule--same">Same rule</span></td>
-                  <td class="govuk-table__cell kind">Binary check</td>
+                  <td class="govuk-table__cell"><span class="status status--binary">C · Auto-check, binary</span></td>
                   <td class="govuk-table__cell differs">Nothing. Large adds an instruction to confirm it is "the address that they wish us to audit and where the paperwork is kept".</td>
                 </tr>
 
@@ -242,7 +253,7 @@ Note - Only applicable for Plcs &amp; Ltd."</span><span class="ref">REG · Gener
                   <td class="govuk-table__cell"><span class="q">"Brand owner, is the SP a Brand owner and if so have they submitted a brand file"</span><span class="ref">Small q5</span></td>
                   <td class="govuk-table__cell"><span class="q">"If brand owner has brand owner CSV been submitted?"</span><span class="ref">REG · Packaging functions q6</span></td>
                   <td class="govuk-table__cell"><span class="rule rule--scope">Scope</span></td>
-                  <td class="govuk-table__cell kind">Binary check</td>
+                  <td class="govuk-table__cell"><span class="status status--validate">A · Submission validation</span></td>
                   <td class="govuk-table__cell differs">Small catches both directions — declared brand owner with no brands, and brands reported with no declaration. Large asks only the first.</td>
                 </tr>
 
@@ -252,7 +263,7 @@ Note - Only applicable for Plcs &amp; Ltd."</span><span class="ref">REG · Gener
                   <td class="govuk-table__cell"><span class="q">"Has the producer selected online market place as an activity?
 The quality of this will then be checked on audit"</span><span class="ref">REG · General information q13</span></td>
                   <td class="govuk-table__cell"><span class="rule rule--scope">Scope</span></td>
-                  <td class="govuk-table__cell kind">Human judgement<span class="kind__second">then a binary file check</span></td>
+                  <td class="govuk-table__cell"><span class="status status--human">E · Human judgement</span></td>
                   <td class="govuk-table__cell differs">When it happens. Large defers genuineness to audit and never asks for a methodology in this cycle. Small settles both now, including refunding the OMP fee if the declaration was wrong.<sup>*</sup></td>
                 </tr>
 
@@ -271,7 +282,7 @@ If tonnage is over 50t please do a sense check on companies house to see if the 
 
 "If registering as a large producer is the total turnover above 2 million and total packaging handled above 50T? …"</span><span class="ref">REG · Thresholds q1, q2, q3, q4</span></td>
                   <td class="govuk-table__cell"><span class="rule rule--param">Parameter</span></td>
-                  <td class="govuk-table__cell kind">Binary check<span class="kind__second">with an external sense-check</span></td>
+                  <td class="govuk-table__cell"><span class="status status--validate">A · Submission validation</span></td>
                   <td class="govuk-table__cell differs">The same two fields and the same £2m / 50t boundary, tested from opposite sides — a band below for small, a floor above for large. One small question covers what large splits across four. Large adds a number-format rule; small adds a Companies House turnover sense-check.</td>
                 </tr>
 
@@ -282,6 +293,7 @@ If tonnage is over 50t please do a sense check on companies house to see if the 
 No small producer is liable for disposal costs, they will appear incorrectly on the public register if this has been flagged."</span><span class="ref">Small q9</span></td>
                   <td class="govuk-table__cell"><span class="q">"If the producer has reported any household data have they ticked yes to the liable for disposal cost flag"</span><span class="ref">REG · Packaging functions q3</span></td>
                   <td class="govuk-table__cell"><span class="rule rule--differs">Different test</span></td>
+                  <td class="govuk-table__cell"><span class="status status--validate">A · Submission validation</span></td>
                   <td class="govuk-table__cell differs">Same field, different determining condition. Small excludes by producer category; large triggers on household data being reported. One rule can hold both only if it branches on producer size.</td>
                 </tr>
 
@@ -290,6 +302,7 @@ No small producer is liable for disposal costs, they will appear incorrectly on 
                   <td class="govuk-table__cell"><span class="q">"Compare tonnage threshold reported in registration file against the Packaging reported in PoM file. These shouldn't match as they will come from different years. If more that 20% difference with value in reg file query with the producer. Also if it's exactly the same you would need to query this."</span><span class="ref">Small q11</span></td>
                   <td class="govuk-table__cell"><span class="q">"Is the data submitted for Jan-Jun submission different to the data submitted for July-December? Compare last years submission to this years query if exactly the same or if significantly different"</span><span class="ref">POM H1 · Packaging data q4</span></td>
                   <td class="govuk-table__cell"><span class="rule rule--differs">Different test</span></td>
+                  <td class="govuk-table__cell"><span class="status status--binary">C · Auto-check, binary</span></td>
                   <td class="govuk-table__cell differs">A different pair of figures for a different purpose. Small: the registration declaration against the packaging reported. Large: one period against another. Only small states a number — "more that 20% difference".</td>
                 </tr>
 
@@ -300,7 +313,7 @@ No small producer is liable for disposal costs, they will appear incorrectly on 
 
 "Check last years checklist and email correspondance for this producer have all issues been addressed"</span><span class="ref">REG · Packaging functions q7 · POM H1 · Review your packaging obligations q3</span></td>
                   <td class="govuk-table__cell"><span class="rule rule--same">Same rule</span></td>
-                  <td class="govuk-table__cell kind">Human judgement<span class="kind__second">over an external record</span></td>
+                  <td class="govuk-table__cell"><span class="status status--human">E · Human judgement</span></td>
                   <td class="govuk-table__cell differs">How the same archive is named — "producer folder" on small, "last periods checklist and email correspondance" on large. Large asks it twice, once per checklist.</td>
                 </tr>
 
@@ -309,7 +322,7 @@ No small producer is liable for disposal costs, they will appear incorrectly on 
                   <td class="govuk-table__cell"><span class="q">"Check the tracker and RPD to make sure payment has been received. IMPORTANT do not grant a registration before payment has been received"</span><span class="ref">Small q13</span></td>
                   <td class="govuk-table__cell"><span class="q">"Has the producer paid? … Check the payment has been calculated correctly. For an individual producer the registration fee is: £2620 / For every subsidary add (£558 for the first 1-20) / (£140 for each susidary from 21-100) / If an onlinemarket place add £2579 … DO NOT ACCEPT THE APPLICATION ON RPD UNTIL PAYMENT HAS BEEN RECIEVED"</span><span class="ref">POM H1 · Final section q1</span></td>
                   <td class="govuk-table__cell"><span class="rule rule--scope">Scope</span></td>
-                  <td class="govuk-table__cell kind">External check<span class="kind__second">then a binary formula</span></td>
+                  <td class="govuk-table__cell"><span class="status status--process">B · Automated process</span></td>
                   <td class="govuk-table__cell differs">The receipt half is the same, in almost the same words. Large adds a fee recalculation by hand from five components, including a "£332" late fee after 1 October 2025.</td>
                 </tr>
               </tbody>
