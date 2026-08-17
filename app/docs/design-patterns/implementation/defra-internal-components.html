@@ -512,17 +512,6 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
             </tbody>
           </table>
 
-          <h3 class="govuk-heading-m" id="header-signed-out">Signed in, signed out</h3>
-
-          <p class="govuk-body">Sign out is not a param of its own, and there is no sign-in param. A person is either signed in, with a name and a way out, or they are not — one state, so one param. Splitting it allowed two states that cannot happen: a signed-in person with no way out, and a sign-out link with nobody signed in.</p>
-
-          <p class="govuk-body">This header belongs to the pages you are already on, so a signed-out page calls it with no <code>user</code> and gets the lock-up alone. Signing in belongs on that page rather than in the chrome.</p>
-
-          <div class="x-code x-code--standalone">
-            <div class="x-code__bar">Nunjucks — a signed-out page</div>
-            <pre><code>{{ defraHeader({}) }}</code></pre>
-          </div>
-
 
           <p class="govuk-body">The macro file is a single line in both components. It passes the params object to the template by scope.</p>
           <div class="x-code x-code--standalone">
