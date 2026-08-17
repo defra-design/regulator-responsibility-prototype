@@ -1,28 +1,26 @@
 # defra-internal
 
-A small, self-contained Defra-branded design system for **internal regulator
-services**. Components and styles were extracted from:
+A small Defra-branded design system for **internal regulator services**. Two
+Nunjucks macros and one SCSS partial, on top of GOV.UK Frontend.
 
-- the **Home Office Design System (HODS)** header/footer (`home-office-kit`), and
-- the **Defra theme** applied on top of HODS in
-  [`defra-design/reex-regulator-prototype`](https://github.com/defra-design/reex-regulator-prototype).
+The components came from the **Home Office Design System (HODS)** header/footer
+(`home-office-kit`) and the **Defra theme** applied over it in
+[`defra-design/reex-regulator-prototype`](https://github.com/defra-design/reex-regulator-prototype).
+They are re-authored here with **no `home-office-kit` dependency**, so any page or
+folder can take Defra chrome while the prototype stays on GOV.UK Frontend.
 
-They have been re-authored here as Nunjucks macros + a single SCSS partial, with
-**no `home-office-kit` dependency** — so this prototype keeps using GOV.UK
-Frontend while a Defra-branded chrome can be applied to any page or folder.
+They live in `app/views/macros/` rather than `app/views/includes/` because they
+are callable components with a params API, not fragments you paste in.
 
-Lives in `app/views/macros/` rather than `app/views/includes/` because these are
-callable components with a params API, not fragments you paste in.
-
-**For handover to engineers**, the implementation doc at
-`/docs/shared/implementation/defra-internal-components` shows each component
-rendered live, the Nunjucks that produces it, its params and its SCSS. Its
-previews come from `app/views/v3/branding/examples/`.
+**For handover to engineers:** the implementation doc at
+`/docs/design-patterns/implementation/defra-internal-components` shows each
+component rendered live, with its Nunjucks, params and SCSS. Previews come from
+`app/views/v3/branding/examples/`.
 
 ## What's here
 
-Two components, laid out exactly like GOV.UK Frontend's own — a `macro.njk` that
-takes params and a `template.njk` that renders them:
+Two components, laid out like GOV.UK Frontend's own — a `macro.njk` that takes
+params and a `template.njk` that renders them:
 
 | File | Purpose |
 | --- | --- |
@@ -30,25 +28,32 @@ takes params and a `template.njk` that renders them:
 | `footer/macro.njk` + `footer/template.njk` | `defraFooter(params)` |
 | `app/assets/sass/_defra-internal.scss` | All styles (imported in `application.scss`). |
 
-The service navigation that sits under the header is **not** here — it is
-govuk-frontend's, restyled by `.defra-internal`. See below.
+The service navigation under the header is **not** here. It is govuk-frontend's,
+restyled by `.defra-internal`. See below.
 
 ### The header is a pair
 
-The header is the Defra top bar only — the lock-up and the signed-in user. The
+The header is the Defra top bar only: the lock-up and the signed-in user. The
 service name and its links are **govuk-frontend's own `govukServiceNavigation`**,
-used as it ships and rendered as a sibling, exactly as the GOV.UK header and
-service navigation are two components you combine on the page.
+used as it ships and rendered as a sibling. That is how the GOV.UK header and
+service navigation pair up.
 
-`.defra-internal` on `<body>` restyles the navigation: the GDS grey band comes
-off, the Defra keyline goes on. There is nothing to import and nothing to
-rebuild — a codebase that already has the service navigation already has this.
+`.defra-internal` on `<body>` only restyles the navigation. The GDS grey band
+becomes a light tint of the brand green, the links become green, and hover
+darkens the green. Everything else is govuk-frontend's, untouched: no underline
+until hover, the thick hover underline, the yellow focus state, the current-page
+marker and the mobile Menu button. A codebase that already has the service
+navigation already has this.
 
-The green keyline moves between the two. Alone, the header carries it. Paired,
-`.defra-internal-header:has(+ .govuk-service-navigation)` drops it and the
-navigation carries it instead, so the line closes the whole block rather than
-cutting between the lock-up and the links. Render either one, or both, and it
-lands correctly without you doing anything.
+The green keyline always closes the bar, so the header and the navigation each
+work alone or together with no rule that has to know about the other.
+
+The header's own links are GDS links: `govuk-link-common`,
+`govuk-link-style-no-visited-state` and `govuk-link-style-no-underline`. The
+lock-up and the option 2 service name take `govuk-link-style-text`, the Design
+System mixin for links that must not look like links. `$govuk-font-family` already
+points at the Defra typeface in `application.scss`, so those mixins carry Defra
+typography.
 
 ### Calling the components
 
@@ -60,14 +65,22 @@ lands correctly without you doing anything.
 {{ defraHeader({
   organisationName: "Department for Environment,<br>Food &amp; Rural Affairs",
   homepageUrl: "/",
-  user: { name: "Syed Raza", organisation: "Environment Agency" }
+  user: { name: "Syed Raza" },
+  signOut: { href: "#", text: "Sign out" }
 }) }}
+
+{# The regulator is context for every link in the row, not a destination, so it
+   goes in the `end` slot rather than the navigation list. #}
+{% set regulatorContext %}
+  <p class="defra-internal-service-navigation__context">Environment Agency</p>
+{% endset %}
 
 {{ govukServiceNavigation({
   serviceName: "pEPR: Regulators' Service",
   serviceUrl: "/v3/regulator-index",
   navigationId: "service-navigation",
-  navigation: [{ href: "#", text: "Manage account" }, { href: "#", text: "Sign out" }]
+  navigation: [{ href: "#", text: "Search" }, { href: "#", text: "Manage account" }],
+  slots: { end: regulatorContext }
 }) }}
 
 {{ defraFooter({
@@ -78,9 +91,69 @@ lands correctly without you doing anything.
 }) }}
 ```
 
-Every param is optional — omit `user` and the account menu disappears, omit
-`getHelp` and the contact block does, set `licence: false` to drop the Open
-Government Licence line and `copyright: false` to drop the Crown copyright line.
+Every param is optional:
+
+- omit `user` to hide the account menu
+- omit `getHelp` to hide the contact block
+- set `licence: false` to drop the Open Government Licence line
+- set `copyright: false` to drop the Crown copyright line
+
+### Option 2 — one bar, one navigation
+
+The same two components, arranged after the MOJ header. The bar takes the whole
+identity row, so the band below is navigation only.
+
+**One thing moves:** the service name goes up into the bar. Home then becomes a
+link, because the service name was the way home.
+
+Nothing is forked. `app/views/layouts/main.njk` renders both options from one
+branch, switched on `serviceInBar`. In `_defra-internal.scss` the whole
+`.defra-internal--option-2` block is a single rule: the service name at 22px.
+Everything else is written to hold either way round:
+
+| Difference | How it is handled, once, for both |
+| --- | --- |
+| Keyline placement | Always closes the bar; the bar always pads to clear it. |
+| Account menu | Always the person's name then Sign out, no dividers. The regulator is never in the bar. |
+| Service name in the bar | Same `govuk-link-style-text` rule as the lock-up. |
+| Navigation band and links | The shared `.defra-internal .govuk-service-navigation` rules. |
+| Regulator in the `end` slot | The shared flex row on the component's width container. |
+
+`defra-internal--option-2` on `<body>` is the switch. It is registered as a brand
+in `app/lib/branding.js` just like option 1, so a page opts in with one line in
+`BRANDED_PATHS`.
+
+```nunjucks
+{{ defraHeader({
+  serviceName: "pEPR: Regulators' Service",
+  serviceUrl: "/v3/regulator-index",
+  user: { name: "Syed Raza" },
+  signOut: { href: "#", text: "Sign out" }
+}) }}
+
+{# Context, not a destination — so the `end` slot, not the navigation list,
+   which sits inside the nav landmark. #}
+{% set regulatorContext %}
+  <p class="defra-internal-service-navigation__context">Environment Agency</p>
+{% endset %}
+
+{{ govukServiceNavigation({
+  navigationId: "service-navigation",
+  navigation: [
+    { href: "/v3/regulator-index", text: "Home", active: true },
+    { href: "#", text: "Search" },
+    { href: "#", text: "Manage account" }
+  ],
+  slots: { end: regulatorContext }
+}) }}
+```
+
+Option 1 is the same call with `serviceName` / `serviceUrl` moved from
+`defraHeader` to `govukServiceNavigation`, and no Home link.
+
+Live at `/v3/branding/regulator-index-defra-option-2`, beside the option 1 page.
+The preview is `examples/header-with-navigation-option-2`, embedded in the
+implementation doc under "Option 2".
 
 ## Brand
 
@@ -93,7 +166,7 @@ Government Licence line and `copyright: false` to drop the Crown copyright line.
 
 ### 1. A whole folder (the usual way)
 
-**Add one line to `app/lib/branding.js`.** Nothing else — no page is edited, and
+**Add one line to `app/lib/branding.js`.** Nothing else. No page is edited, and
 pages carry no branding code of their own.
 
 ```js
@@ -108,14 +181,16 @@ Longest prefix wins, so a subtree can opt out with `null`. The Prototype Kit
 auto-routes `/a/b/c` to the view `a/b/c`, so a URL prefix is effectively a view
 folder.
 
-The middleware (`app/routes.js`) resolves the prefix to a brand and exposes
-`brand` and `brandClasses` to every template. `layouts/main.njk` calls the
-macros above in place of `govukHeader` / the kit footer; `layouts/v3.njk` and
-`layouts/v3-main.njk` add `defra-internal` to `bodyClasses`. Unbranded URLs
-render exactly as before.
+The middleware in `app/routes.js` resolves the prefix to a brand and exposes
+`brand` and `brandClasses` to every template. `layouts/main.njk` calls the macros
+in place of `govukHeader` and the kit footer. `layouts/v3.njk` and
+`layouts/v3-main.njk` add `defra-internal` to `bodyClasses`. Unbranded URLs render
+as before.
 
 To add another brand: add its `header/` and `footer/` components, register it in
-`BRANDS`, and add one `{% elif %}` in `layouts/main.njk`.
+`BRANDS`, and add one `{% elif %}` in `layouts/main.njk`. `defra-internal-option-2`
+uses that pattern for a variant rather than a new brand: same components, same
+footer, a different arrangement and a modifier class.
 
 ### 2. One page, with its own params
 
@@ -132,7 +207,7 @@ well, or you get the chrome without the typeface:
 {% endblock %}
 ```
 
-Set `brandClasses`, **not** `bodyClasses` — a layout's `{% set %}` runs after the
+Set `brandClasses`, **not** `bodyClasses`. A layout's `{% set %}` runs after the
 page's and would overwrite `bodyClasses`. The layouts read `brandClasses` and
 append it, so the page's value survives.
 
@@ -142,8 +217,8 @@ append it, so the page's value survives.
    `.defra-internal` wrapper or `containerClasses` set.
 2. Add its URL prefix to `BRANDED_PATHS`.
 
-A page that keeps its own `{% block header %}` always wins over the folder
-brand — that is how a page opts out.
+A page that keeps its own `{% block header %}` beats the folder brand. That is
+how a page opts out.
 
 ## Typeface
 
@@ -155,32 +230,31 @@ brand — that is how a page opts out.
 
 `app/assets/sass/settings.scss` points `$govuk-font-family` at that property
 before govuk-frontend compiles, so every GOV.UK Frontend component picks the
-typeface up — no `!important`, no `*` selector. Anything that deliberately sets
-its own font (monospace code blocks, the email-client preview) keeps it.
+typeface up. No `!important`, no `*` selector. Anything that deliberately sets
+its own font keeps it, such as monospace code blocks and the email-client
+preview.
 
 > Three lines must stay put or things break silently:
 >
 > - `$govuk-include-default-font-face: true` in `settings.scss`. govuk-frontend
 >   infers this by looking for "GDS Transport" inside `$govuk-font-family`, and
->   `index()` cannot see inside a `var()` — without it every GDS page loses GDS
+>   `index()` cannot see inside a `var()`. Without it, every GDS page loses GDS
 >   Transport.
 > - `$govuk-font-family` **and** `$govuk-images-path` re-asserted at the top of
->   `application.scss`. Installed plugin stylesheets compile between
->   `settings.scss` and this project's own, and re-forward govuk-frontend with
->   their own tokens, which resets both for everything after them. Without the
->   re-assert the Defra header lock-up, the footer and every `.v3-*` component
->   quietly fall back to GDS Transport.
+>   `application.scss`. Plugin stylesheets compile between `settings.scss` and
+>   this project's own, and re-forward govuk-frontend with their own tokens,
+>   which resets both for everything after them. Without the re-assert, the
+>   Defra header lock-up, the footer and every `.v3-*` component fall back to
+>   GDS Transport.
 
 ## Scoping
 
-Styles are scoped to `.defra-internal` (the brand/typeface scope) and the
-`.defra-internal-*` block classes, which only appear on branded pages — nothing
-here affects the standard GDS-branded pages.
+Styles are scoped to `.defra-internal` and the `.defra-internal-*` block classes,
+which only appear on branded pages. Standard GDS-branded pages are untouched.
 
-Do not confuse these with `.cw-chrome-*` in
-`app/views/includes/caseworking-patterns/`, which is a separate, older Defra
-chrome used by one caseworking page. Two implementations of the same idea; this
-one is the reusable set.
+Do not confuse them with `.cw-chrome-*` in
+`app/views/includes/caseworking-patterns/`. That is a separate, older Defra
+chrome used by one caseworking page. This one is the reusable set.
 
 ## Used by
 

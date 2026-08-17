@@ -28,6 +28,7 @@
       border-top: 2px solid #1d70b8;
       font-size: 1.1875rem; font-weight: 700;
     }
+    .pattern-nav__heading--group { margin-top: 25px; }
     .pattern-nav ul { list-style: none; margin: 0; padding: 0; }
     .pattern-nav li { margin: 0; }
     .pattern-nav li a {
@@ -36,6 +37,9 @@
     }
     .pattern-nav li a:hover { background: #f3f2f1; }
     .pattern-nav li a[aria-current] { font-weight: 700; color: #0b0c0c; border-left-color: #1d70b8; }
+
+    /* Wider page, matching the pattern pages this indexes */
+    .govuk-width-container { max-width: 1440px; }
   </style>
 </head>
 <body class="govuk-template__body">
@@ -84,18 +88,25 @@
     <main class="govuk-main-wrapper" id="main-content">
       <div class="govuk-grid-row">
 
-        <div class="govuk-grid-column-one-third">
-          <nav class="pattern-nav" aria-label="Patterns">
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="pattern-nav" aria-label="Design patterns">
             <p class="pattern-nav__heading"><a class="govuk-link" href="patterns" aria-current="page">Patterns</a></p>
             <ul>
               <li><a class="govuk-link" href="_pattern-submission-history">Submission history</a></li>
               <li><a class="govuk-link" href="_pattern-allocation">Allocation</a></li>
               <li><a class="govuk-link" href="_pattern-workload-overview">Workload overview</a></li>
+              <li><a class="govuk-link" href="_pattern-header-with-navigation">Header and service navigation</a></li>
+            </ul>
+            <p class="pattern-nav__heading pattern-nav__heading--group">Components</p>
+            <ul>
+              <li><a class="govuk-link" href="_pattern-header">Header</a></li>
+              <li><a class="govuk-link" href="_pattern-service-navigation">Service navigation</a></li>
+              <li><a class="govuk-link" href="_pattern-footer">Footer</a></li>
             </ul>
           </nav>
         </div>
 
-        <div class="govuk-grid-column-two-thirds">
+        <div class="govuk-grid-column-three-quarters">
           <h1 class="govuk-heading-xl">Caseworking design patterns</h1>
           <p class="govuk-body-l">Experimental ways to solve common design problems in regulator services.</p>
           <p class="govuk-body-l">These patterns come from user research and we're iterating on them based on user feedback. Use them to build consistent journeys across the Regulator Producer Data (RPD) service and other circular economy regulator teams.</p>

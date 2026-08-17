@@ -7,7 +7,7 @@
 
   <!-- Index metadata — read by the /docs listing. Keep these accurate. -->
   <title>Defra internal branding components</title>
-  <meta name="description" content="Header, service navigation, footer and typeface switch for internal Defra regulator services — what each one looks like, the Nunjucks that renders it and the SCSS that styles it.">
+  <meta name="description" content="Header, service navigation, footer and typeface switch for internal Defra regulator services. What each one looks like, the Nunjucks that renders it and the SCSS that styles it.">
   <meta name="artifact-type" content="guide">
   <meta name="artifact-date" content="2026-08-14">
 
@@ -29,6 +29,23 @@
        edge to edge and govuk-grid-row's -15px margins fall outside it, scrolling
        the page sideways. Everything is border-box, so this keeps the 1440. */
     .govuk-width-container { max-width: 1440px; padding-right: 15px; padding-left: 15px; }
+
+    /* Section nav — the design patterns sub nav, matching the patterns library. */
+    .pattern-nav { margin-bottom: 30px; }
+    .pattern-nav__heading {
+      margin: 0 0 5px; padding-top: 12px;
+      border-top: 2px solid #1d70b8;
+      font-size: 1.1875rem; font-weight: 700;
+    }
+    .pattern-nav__heading--group { margin-top: 25px; }
+    .pattern-nav ul { list-style: none; margin: 0; padding: 0; }
+    .pattern-nav li { margin: 0; }
+    .pattern-nav li a {
+      display: block; padding: 8px 10px; font-size: 1rem; line-height: 1.3;
+      text-decoration: none; border-left: 4px solid transparent;
+    }
+    .pattern-nav li a:hover { background: #f3f2f1; }
+    .pattern-nav li a[aria-current] { font-weight: 700; color: #0b0c0c; border-left-color: #1d70b8; }
 
     /* Contents nav — sidebar, matching the patterns library. */
     .contents-nav { margin-bottom: 30px; }
@@ -97,7 +114,7 @@
     .govuk-table td code, .govuk-table th code { font-size: 0.9375rem; word-break: break-word; }
 
     @media print {
-      .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer, .contents-nav { display: none; }
+      .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer, .contents-nav, .pattern-nav { display: none; }
     }
   </style>
 </head>
@@ -144,7 +161,7 @@
       </p>
     </div>
 
-    <a href="/docs?topic=shared" class="govuk-back-link">Shared documentation</a>
+    <a href="/docs?topic=design-patterns" class="govuk-back-link">Design patterns</a>
 
     <main class="govuk-main-wrapper" id="main-content">
       <div class="govuk-grid-row">
@@ -157,6 +174,7 @@
               <li><a class="govuk-link" href="#header">Header</a></li>
               <li><a class="govuk-link" href="#service-navigation">Service navigation</a></li>
               <li><a class="govuk-link" href="#together">Using them together</a></li>
+              <li><a class="govuk-link" href="#option-2">Option 2</a></li>
               <li><a class="govuk-link" href="#footer">Footer</a></li>
               <li><a class="govuk-link" href="#typeface">Typeface</a></li>
             </ol>
@@ -167,11 +185,11 @@
 
           <h1 class="govuk-heading-xl">Defra internal branding components</h1>
 
-          <p class="govuk-body-l">Four things make an internal regulator service Defra-branded instead of GOV.UK-branded: a header, a service navigation, a footer and a typeface switch. Only the header and footer are ours — the navigation is GOV.UK's, restyled. The typeface switch changes every GOV.UK Frontend component at once.</p>
+          <p class="govuk-body-l">Four things make an internal regulator service Defra-branded: a header, a service navigation, a footer and a typeface switch. Only the header and footer are ours. The navigation is GOV.UK's, restyled. The typeface switch changes every GOV.UK Frontend component at once.</p>
 
           <p class="govuk-body">The header and footer started as Home Office Design System components with a Defra theme over them, in <a class="govuk-link" href="https://github.com/defra-design/reex-regulator-prototype">defra-design/reex-regulator-prototype</a>. They were rewritten here as Nunjucks macros and one SCSS partial. The only dependency is GOV.UK Frontend v5.13.0.</p>
 
-          <p class="govuk-body">You can see them live on <a class="govuk-link" href="/v3/branding/regulator-index-defra">the Defra regulator index</a>. The examples below render the real components from source, so they always match the code.</p>
+          <p class="govuk-body">See them live on <a class="govuk-link" href="/v3/branding/regulator-index-defra">the Defra regulator index</a>. The examples below render the real components from source, so they always match the code.</p>
 
           <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
 
@@ -210,12 +228,27 @@
             </tbody>
           </table>
 
-          <p class="govuk-body">All the styles live in one partial, <code>app/assets/sass/_defra-internal.scss</code>, imported by <code>application.scss</code>. It uses GOV.UK Frontend Sass helpers throughout — <code>govuk-colour()</code>, <code>govuk-spacing()</code>, <code>govuk-font()</code> and others — so govuk-frontend must be available to the compiler. These three variables sit at the top.</p>
+          <p class="govuk-body">All the styles live in one partial, <code>app/assets/sass/_defra-internal.scss</code>, imported by <code>application.scss</code>. It uses GOV.UK Frontend Sass helpers throughout, so govuk-frontend must be available to the compiler. These variables sit at the top.</p>
 
           <div class="x-code x-code--standalone">
             <div class="x-code__bar">SCSS — <code>_defra-internal.scss</code>, variables</div>
             <pre><code>$defra-internal-brand: #00a33b;
 $defra-internal-footer-link: #3b3b3b;
+
+// The navigation band: the brand green washed out to the lightest tint that
+// still reads as a band rather than an off-white.
+$defra-internal-nav-background: govuk-tint($defra-internal-brand, 92%);
+
+// Green as the interaction colour, one step darker than the brand. The brand
+// green itself is 2.6:1 on that band — nowhere near readable — where GOV.UK's
+// green is 5.7:1, so the band gets the brand and the links get this.
+$defra-internal-link: govuk-colour("green");
+
+// Hover, the way the Design System does it: the link colour shaded down, so the
+// link darkens rather than changing hue. govuk-frontend pairs `$govuk-link-colour`
+// with dark-blue; there is no "dark green" in the palette, so it is shaded here
+// by the same order of magnitude.
+$defra-internal-link-hover: govuk-shade($defra-internal-link, 40%);
 
 // The crest ships with GOV.UK Frontend. `$govuk-images-path` is re-asserted at
 // the top of application.scss, so the standard helper resolves correctly here.
@@ -226,9 +259,9 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
 
           <h2 class="govuk-heading-l" id="header">Header</h2>
 
-          <p class="govuk-body">The Defra top bar. A Defra logo replaces the GOV.UK logo — text with the GOV.UK crest and a green keyline. The signed-in user's name and organisation sit on the right.</p>
+          <p class="govuk-body">The Defra top bar. A Defra logo replaces the GOV.UK logo: text with the GOV.UK crest and a green keyline. The signed-in user's name and organisation sit on the right.</p>
 
-          <p class="govuk-body">The service name and its links are not part of this component. They are <a class="govuk-link" href="#service-navigation">govuk-frontend's service navigation</a>, rendered next to it — the same way GOV.UK combines its own header and service navigation. See <a class="govuk-link" href="#together">using them together</a>.</p>
+          <p class="govuk-body">The service name and its links are not part of this component. They are <a class="govuk-link" href="#service-navigation">govuk-frontend's service navigation</a>, rendered next to it. GOV.UK combines its own header and service navigation the same way. See <a class="govuk-link" href="#together">using them together</a>.</p>
 
           <div class="x-example">
             <div class="x-example__bar">
@@ -258,10 +291,8 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
 {{ defraHeader({
   organisationName: "Department for Environment,&lt;br&gt;Food &amp;amp; Rural Affairs",
   homepageUrl: "/",
-  user: {
-    name: "Syed Raza",
-    organisation: "Environment Agency"
-  }
+  user: { name: "Syed Raza" },
+  signOut: { href: "#", text: "Sign out" }
 }) }}</code></pre>
           </div>
             </div>
@@ -271,17 +302,37 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
               <pre><code>{#
   defra-internal — header
 
-  The Defra top bar only: the organisation lock-up and the signed-in user. The
-  service name and its links are govuk-frontend's own service navigation
-  component, rendered next to this one rather than inside it — the same way the
-  GOV.UK header and service navigation are two components combined on the page.
-  See the README for the pairing.
+  The Defra top bar: the organisation lock-up and the signed-in user.
+
+  It pairs with govuk-frontend's own service navigation, rendered next to this
+  one rather than inside it — the same way the GOV.UK header and service
+  navigation are two components combined on the page.
+
+  One param decides which of the two options you get:
+
+  Option 1 (default) — omit `serviceName`, and the bar carries the department
+  and the user. The service name stays in the service navigation, where
+  govuk-frontend puts it.
+
+  Option 2 — pass `serviceName`, and the bar carries the whole identity row:
+  department, service, who you are and the way out. The band below is then
+  navigation and nothing else. Needs `defra-internal--option-2` on &lt;body&gt;, which
+  sizes the name; see the README.
+
+  Everything else is the same in both, so pass it the same way in both. The bar
+  carries the signed-in person, never the regulator they work for — that sits in
+  the navigation's `end` slot in both options, where it is context for every
+  link in the row.
 
   params:
     organisationName  {string}  logo lock-up text; use &lt;br&gt; to control wrapping
     homepageUrl       {string}  where the lock-up links to (default "/")
-    user              {object}  { name, organisation } shown top right; omit to
-                                hide the account menu
+    serviceName       {string}  service name in the bar — this is the option
+                                switch; omit for option 1
+    serviceUrl        {string}  where the service name links to; omit for plain text
+    user              {object}  { name } shown top right; omit to hide the
+                                account menu
+    signOut           {object}  { href, text } as the last account menu item
 
   Styles: app/assets/sass/_defra-internal.scss
 #}
@@ -293,14 +344,21 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
           {{ params.organisationName | default("Department for Environment,&lt;br&gt;Food &amp;amp; Rural Affairs") | safe }}
         &lt;/a&gt;
       &lt;/div&gt;
-      {% if params.user %}
+      {% if params.serviceName %}
+        {% if params.serviceUrl %}
+          &lt;a class="defra-internal-header__service-name" href="{{ params.serviceUrl }}"&gt;{{ params.serviceName }}&lt;/a&gt;
+        {% else %}
+          &lt;span class="defra-internal-header__service-name"&gt;{{ params.serviceName }}&lt;/span&gt;
+        {% endif %}
+      {% endif %}
+      {% if params.user or params.signOut %}
         &lt;div class="defra-internal-header__account-menu"&gt;
           &lt;ul&gt;
-            {% if params.user.name %}
+            {% if params.user and params.user.name %}
               &lt;li&gt;&lt;span class="govuk-visually-hidden"&gt;Signed in as &lt;/span&gt;{{ params.user.name }}&lt;/li&gt;
             {% endif %}
-            {% if params.user.organisation %}
-              &lt;li&gt;&lt;span class="govuk-visually-hidden"&gt;Organisation: &lt;/span&gt;{{ params.user.organisation }}&lt;/li&gt;
+            {% if params.signOut %}
+              &lt;li&gt;&lt;a href="{{ params.signOut.href | default('#') }}"&gt;{{ params.signOut.text | default('Sign out') }}&lt;/a&gt;&lt;/li&gt;
             {% endif %}
           &lt;/ul&gt;
         &lt;/div&gt;
@@ -319,57 +377,46 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
 .defra-internal-header {
   background-color: govuk-colour("white");
 
-  // The green keyline closes the header block, so it belongs under whichever
-  // element ends it. Alone, that is this header; paired with the service
-  // navigation, it is the navigation (see below). Without the :has() the line
-  // would land between the lock-up and the nav and cut the block in half.
+  // The green keyline always closes the bar, paired or not. It used to be
+  // handed down to the service navigation when the two sat together, back when
+  // the navigation was white and the line closing the pair was the only edge
+  // the block needed. Now the navigation carries its own tint, so the line has
+  // a second job: separating the white bar from the band under it.
   border-bottom: 8px solid $defra-internal-brand;
 
-  &amp;:has(+ .govuk-service-navigation) {
-    border-bottom: 0;
-  }
-
-  // Used alone, nothing sits between the content and the keyline, so the header
-  // has to open up that space itself — matching its own top padding. Paired,
-  // the service navigation already is that space, and adding it here would just
-  // push the two apart.
-  &amp;:not(:has(+ .govuk-service-navigation)) &amp;__main {
-    @include govuk-responsive-padding(4, "bottom");
-  }
-
-  // Header links use the GOV.UK link colour with no underline by default,
-  // taking the GDS thick underline on hover. Colours and hover/focus behaviour
-  // only — the Defra typography is left untouched (no govuk-link-common, which
-  // would set the GDS font).
+  // Header links are GDS links, nothing more: the standard link colour with no
+  // underline until hover, the standard thick hover underline, the standard
+  // yellow focus state. Sign out stays blue — green is the interaction colour of
+  // the navigation band, not of the whole chrome.
+  //
+  // The three mixins are the whole rule. Nothing is hand-rolled and nothing is
+  // reasserted afterwards: `$govuk-font-family` is already the Defra typeface
+  // (application.scss points it at `--app-font-family`), so the typography that
+  // comes with `govuk-link-common` is the Defra typography.
   a {
-    color: $govuk-link-colour;
-    text-decoration: none;
-    @include govuk-link-hover-decoration;
+    @include govuk-link-common;
+    @include govuk-link-style-no-visited-state;
+    @include govuk-link-style-no-underline;
+  }
 
-    &amp;:link,
-    &amp;:visited {
-      color: $govuk-link-colour;
-    }
-
-    &amp;:hover {
-      text-decoration-line: underline;
-    }
-
-    &amp;:focus {
-      @include govuk-focused-text;
-    }
+  // Two links in the bar must not look like links — the lock-up and, under
+  // option 2, the service name. Both are the page identifying itself, so both
+  // take the GDS text-link style: black in every state, underline on hover from
+  // the `a` rule above.
+  //
+  // Written out in full rather than as `&amp;__logo-link` on purpose. Nested like
+  // this they compile to `.defra-internal-header .defra-internal-header__…`
+  // (0,3,0 with the pseudo-class), which outranks the `a` rule above (0,2,1);
+  // `&amp;__logo-link` would compile to (0,2,0) and lose to it, turning them blue.
+  .defra-internal-header__logo-link,
+  .defra-internal-header__service-name {
+    @include govuk-link-style-text;
   }
 
   // Defra organisation lock-up — text with a govuk crest and a green keyline,
-  // standing in for the GOV.UK logo. It links to the homepage but is not styled
-  // as a link: black text, underline on hover only (from the rule above), and
-  // the standard GDS focus state.
-  //
-  // Written out in full rather than as `&amp;__logo-link` on purpose. Nested like
-  // this it compiles to `.defra-internal-header .defra-internal-header__logo-link`
-  // (0,2,0), which outranks the `a` rule above (0,1,1); `&amp;__logo-link` would
-  // compile to (0,1,0) and lose to it, turning the lock-up link-blue.
-  .defra-internal-header__logo-link {
+  // standing in for the GOV.UK logo. Its colours come from the text-link rule
+  // above; what is left here is the lock-up itself.
+  &amp;__logo-link {
     position: relative;
     display: block;
     @include govuk-font($size: 19, $line-height: 1);
@@ -380,18 +427,6 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
     // leave the text overlapping the crest.
     padding-left: 8px + 36px + govuk-spacing(2);
     border-left: 2px solid $defra-internal-brand;
-    text-decoration: none;
-
-    &amp;:link,
-    &amp;:visited,
-    &amp;:hover,
-    &amp;:active {
-      @include govuk-text-colour;
-    }
-
-    &amp;:focus {
-      color: $govuk-focus-text-colour;
-    }
 
     // The crest, drawn the way govuk-frontend draws this same asset in its
     // footer: a background image by default, swapped for a `currentcolor` mask
@@ -425,7 +460,10 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
   }
 
   &amp;__main {
+    // Even top and bottom, because the keyline now closes the bar in every
+    // arrangement and the content has to sit clear of it either way.
     @include govuk-responsive-padding(4, "top");
+    @include govuk-responsive-padding(4, "bottom");
     display: flex;
     // Below ~390px the lock-up and the account menu cannot share a row without
     // pushing the page into horizontal scroll (WCAG 1.4.10 Reflow). Let the
@@ -435,11 +473,6 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
     align-items: center;
     width: 100%;
     gap: govuk-spacing(4);
-
-    // Make the header row a query container so the account menu reacts to the
-    // space it actually has, not to the device screen size.
-    container-type: inline-size;
-    container-name: defra-header;
   }
 
   &amp;__logo {
@@ -453,7 +486,6 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
     @include govuk-font($size: 16);
     margin-left: auto;
 
-    // Default: name and agency sit inline with a pipe between them.
     ul {
       margin: 0;
       padding: 0;
@@ -463,31 +495,11 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
       justify-content: flex-end;
     }
 
-    li {
-      // Vertical rule separating each item from the previous one. Drawn as a
-      // border rather than a `content: "|"` pseudo-element, which screen
-      // readers announce as a stray character.
-      &amp; + li {
-        margin-left: govuk-spacing(3);
-        padding-left: govuk-spacing(3);
-        border-left: 1px solid govuk-colour("mid-grey");
-      }
-    }
-  }
-
-  // Once the name and agency run out of room beside the logo, stack the agency
-  // under the name (right-aligned) and drop the pipe — both driven by the
-  // header's own width via a container query.
-  @container defra-header (max-width: 620px) {
-    .defra-internal-header__account-menu ul {
-      flex-direction: column;
-      align-items: flex-end;
-    }
-
-    .defra-internal-header__account-menu li + li {
-      margin-left: 0;
-      padding-left: 0;
-      border-left: 0;
+    // No divider between them. The menu is a name and an action, and those
+    // already read as different things — a rule between them only makes the
+    // pair look like a menu of two links.
+    li + li {
+      margin-left: govuk-spacing(4);
     }
   }
 }</code></pre>
@@ -519,7 +531,7 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell"><code>user</code></td>
                 <td class="govuk-table__cell">object</td>
-                <td class="govuk-table__cell"><code>{ name, organisation }</code>, shown top right. Leave it out to hide the account menu. You can use either key on its own.</td>
+                <td class="govuk-table__cell"><code>{ name, organisation }</code>, shown top right. Omit it to hide the account menu. Either key works on its own.</td>
               </tr>
             </tbody>
           </table>
@@ -535,9 +547,9 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
 
           <h2 class="govuk-heading-l" id="service-navigation">Service navigation</h2>
 
-          <p class="govuk-body">This is not a Defra component. It is govuk-frontend's own <a class="govuk-link" href="https://design-system.service.gov.uk/components/service-navigation/" rel="noreferrer noopener" target="_blank">service navigation</a>, used as it ships — same markup, same params. Use the Design System page for the full list.</p>
+          <p class="govuk-body">This is not a Defra component. It is govuk-frontend's own <a class="govuk-link" href="https://design-system.service.gov.uk/components/service-navigation/" rel="noreferrer noopener" target="_blank">service navigation</a>, used as it ships, with the same markup and params. The Design System page has the full list.</p>
 
-          <p class="govuk-body">Only the styling differs. <code>.defra-internal</code> on <code>&lt;body&gt;</code> takes the grey band off and puts the Defra keyline on. If your codebase already has the service navigation, you already have this.</p>
+          <p class="govuk-body">Only the colours differ. <code>.defra-internal</code> on <code>&lt;body&gt;</code> swaps the GDS grey band for a light tint of the brand green and makes the links green. Hover darkens the green. Everything else is govuk-frontend's, untouched: no underline until hover, the thick hover underline, the yellow focus state, the current-page marker and the mobile Menu button. If your codebase has the service navigation, you already have this.</p>
 
           <div class="x-example">
             <div class="x-example__bar">
@@ -585,31 +597,56 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
 // Scoped to `.defra-internal` on &lt;body&gt; rather than to the header, so the rules
 // hold wherever the navigation sits and the standard GDS pages are untouched.
 .defra-internal .govuk-service-navigation {
-  // Strip the GDS grey band, then close the header block with the Defra keyline
-  // the header hands over when the two are paired.
-  background: none;
+  // The GDS grey band goes and a wash of the brand green takes its place. No
+  // line under it: the keyline on the bar above already separates identity from
+  // navigation, and a second one would bracket the band into a stripe. The tint
+  // is its own edge — where it stops, the page starts.
+  background-color: $defra-internal-nav-background;
   border: 0;
-  border-bottom: 8px solid $defra-internal-brand;
 
-  // Matches the header's link treatment: GOV.UK link colour, no underline until
-  // hover, and no govuk-link-common so the Defra typeface is left alone.
-  .govuk-service-navigation__link {
-    color: $govuk-link-colour;
-    text-decoration: none;
-    @include govuk-link-hover-decoration;
+  // Anything in the component's `end` slot — the regulator — sits opposite the
+  // navigation rather than under it. The width container is the only ancestor
+  // the two share, so it becomes the flex row. From tablet only, because below
+  // that everything in this band stacks anyway.
+  &gt; .govuk-width-container {
+    @include govuk-media-query($from: tablet) {
+      display: flex;
+      align-items: center;
+    }
+  }
 
-    &amp;:link,
-    &amp;:visited {
-      color: $govuk-link-colour;
+  .govuk-service-navigation__container {
+    flex-grow: 1;
+  }
+
+  // Green is the interaction colour in this band, and that is the only thing
+  // changed. Everything else about these links and the mobile Menu button —
+  // no underline until hover, the thick hover underline, the yellow focus
+  // state, black while pressed — is govuk-frontend's own and is left alone.
+  //
+  // The selectors mirror the component's: it colours the resting state through
+  // `:not(:hover):not(:focus)` so that hover and focus are not fought over, and
+  // matching that is what keeps this to two declarations.
+  .govuk-service-navigation__link,
+  .govuk-service-navigation__toggle {
+    &amp;:not(:hover):not(:focus) {
+      color: $defra-internal-link;
     }
 
+    // govuk-frontend hands hover to dark-blue, the one place the green band
+    // would flash a second hue. Shade the green instead, the way the Design
+    // System shades its own link colour — the thick underline that comes with
+    // the hover is what signals it, the colour only backs it up.
     &amp;:hover {
-      text-decoration-line: underline;
+      color: $defra-internal-link-hover;
     }
+  }
 
-    &amp;:focus {
-      @include govuk-focused-text;
-    }
+  // The current-page indicator is a border on the item, not on the link, so it
+  // takes its colour from govuk-frontend's own link variable and has to be
+  // moved across separately.
+  .govuk-service-navigation__item {
+    border-color: $defra-internal-link;
   }
 }</code></pre>
               </div>
@@ -622,7 +659,7 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
 
           <p class="govuk-body">This is what every branded page renders: the Defra header, then the service navigation as its sibling. Both sit in the layout's <code>header</code> block, in that order.</p>
 
-          <p class="govuk-body">The green keyline moves between them. Alone, the header carries it. Paired, the navigation does, so the line closes the whole block instead of cutting between the logo and the links. A <code>:has()</code> rule handles it — render either, or both, and it lands correctly.</p>
+          <p class="govuk-body">The green keyline always closes the bar, paired or not. So the header and the navigation each work alone or together, and neither needs a rule that knows about the other.</p>
 
           <div class="x-example">
             <div class="x-example__bar">
@@ -637,24 +674,217 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
 {% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
 
 {{ defraHeader({
-  user: {
-    name: currentUser.userName,
-    organisation: currentUser.organisation
-  }
+  user: { name: currentUser.userName },
+  signOut: { href: "#", text: "Sign out" }
 }) }}
+
+{# The regulator is context for every link in the row, not a destination, so it
+   goes in the `end` slot rather than the navigation list. #}
+{% set regulatorContext %}
+  &lt;p class="defra-internal-service-navigation__context"&gt;{{ currentUser.organisation }}&lt;/p&gt;
+{% endset %}
 
 {{ govukServiceNavigation({
   serviceName: serviceName,
   serviceUrl: "/v3/regulator-index",
   navigationId: "service-navigation",
   navigation: [
-    { href: "#", text: "Manage account" },
-    { href: "#", text: "Sign out" }
-  ]
+    { href: "#", text: "Search" },
+    { href: "#", text: "Manage account" }
+  ],
+  slots: { end: regulatorContext }
 }) }}</code></pre>
           </div>
 
           <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+
+          <h2 class="govuk-heading-l" id="option-2">Option 2</h2>
+
+          <p class="govuk-body">The same two components, arranged the other way. The bar takes the whole identity row: department, service, user and Sign out. The band below is navigation only.</p>
+
+          <p class="govuk-body"><strong>One thing moves:</strong> the service name goes up into the bar. Home becomes a link, because the service name was the way home.</p>
+
+          <p class="govuk-body">Everything else is shared. <code>layouts/main.njk</code> renders both options from one branch. The option 2 styles are a single rule: the service name at 22px. To use it, pass <code>serviceName</code> to <code>defraHeader</code> and add <code>defra-internal--option-2</code> to <code>&lt;body&gt;</code> in <code>app/lib/branding.js</code>.</p>
+
+          <p class="govuk-body">See it on <a class="govuk-link" href="/v3/branding/regulator-index-defra-option-2">the option 2 regulator index</a>.</p>
+
+          <div class="x-example">
+            <div class="x-example__bar">
+              <span class="x-example__label">Header and service navigation, option 2</span>
+              <a class="govuk-link" href="/v3/branding/examples/header-with-navigation-option-2" target="_blank" rel="noopener">Open in new tab</a>
+            </div>
+            <iframe class="x-example__frame" src="/v3/branding/examples/header-with-navigation-option-2" title="Defra header and service navigation, option 2, combined example" height="170" loading="lazy"></iframe>
+          </div>
+          <div class="govuk-tabs x-tabs" data-module="govuk-tabs">
+            <h2 class="govuk-tabs__title">Code</h2>
+            <ul class="govuk-tabs__list">
+              <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
+                <a class="govuk-tabs__tab" href="#option-2-usage">Usage</a>
+              </li>
+              <li class="govuk-tabs__list-item">
+                <a class="govuk-tabs__tab" href="#option-2-template">Full template</a>
+              </li>
+              <li class="govuk-tabs__list-item">
+                <a class="govuk-tabs__tab" href="#option-2-styles">Styles</a>
+              </li>
+            </ul>
+            <div class="govuk-tabs__panel" id="option-2-usage">
+              <div class="x-code">
+                <div class="x-code__bar">Nunjucks</div>
+                <pre><code>{# Option 2 — pass serviceName to defraHeader, and it moves into the bar. #}
+{{ defraHeader({
+  serviceName: "pEPR: Regulators' Service",
+  serviceUrl: "/v3/regulator-index",
+  user: { name: "Syed Raza" },
+  signOut: { href: "#", text: "Sign out" }
+}) }}
+
+{# The regulator is context, not a destination, so it goes in the `end` slot
+   rather than the navigation list. #}
+{% set regulatorContext %}
+  &lt;p class="defra-internal-service-navigation__context"&gt;Environment Agency&lt;/p&gt;
+{% endset %}
+
+{{ govukServiceNavigation({
+  navigationId: "service-navigation",
+  navigation: [
+    { href: "/v3/regulator-index", text: "Home", active: true },
+    { href: "#", text: "Search" },
+    { href: "#", text: "Manage account" }
+  ],
+  slots: { end: regulatorContext }
+}) }}
+
+{# Option 1 is the same call with serviceName and serviceUrl moved to
+   govukServiceNavigation, and no Home link. #}</code></pre>
+              </div>
+            </div>
+            <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="option-2-template">
+              <div class="x-code">
+                <div class="x-code__bar">Nunjucks — <code>layouts/main.njk</code>, the branch both options share</div>
+                <pre><code>{% if brand == "defra-internal" or brand == "defra-internal-option-2" %}
+  {# The two options are one arrangement with one thing moved, so they are one
+     branch. Option 1 leaves the service name in the service navigation, where
+     govuk-frontend puts it; option 2 lifts it into the bar beside the
+     department. Everything else is the same in both and is written once. See
+     defra-internal/README.md.
+
+     `currentUser` comes from rbac.js attachCurrentUser and is only set once a
+     team and role are chosen, so the defaults cover every other page. Its
+     `organisation` is derived there from the member's region.
+
+     This ignores `showChangeRole` / `showManageAccount`: the Defra navigation
+     is fixed, and Manage account lives in the chrome rather than on the page.
+     Thread those flags through if a branded page ever needs them. #}
+  {% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+
+  {% set serviceInBar = brand == "defra-internal-option-2" %}
+  {% set defraServiceName = serviceName | default("pEPR: Regulators' Service") %}
+  {% set defraServiceUrl = "/" ~ version ~ "/regulator-index" %}
+
+  {# Signing out is not a place to go, so it sits with the name it belongs to
+     rather than among the navigation links — in both options. #}
+  {{ defraHeader({
+    serviceName: defraServiceName if serviceInBar,
+    serviceUrl: defraServiceUrl if serviceInBar,
+    user: {
+      name: currentUser.userName | default("Syed Raza")
+    },
+    signOut: { href: "#", text: "Sign out" }
+  }) }}
+
+  {# Home is only a link when the service name is not one. In option 1 the
+     service name sits at the head of the navigation and is itself the way
+     home; lifting it into the bar leaves that job to a link. #}
+  {% set defraNav = [] %}
+  {% if serviceInBar %}
+    {% set defraNav = (defraNav.push({ href: defraServiceUrl, text: "Home", active: true }), defraNav) %}
+  {% endif %}
+  {% set defraNav = (defraNav.push({ href: "#", text: "Search" }), defraNav) %}
+  {% set defraNav = (defraNav.push({ href: "#", text: "Manage account" }), defraNav) %}
+
+  {# The regulator goes in the `end` slot rather than the navigation list: it is
+     context for every link in the row, not another place to go, and the list
+     sits inside the nav landmark. The slot renders beside `__container` in the
+     component's width container, which the Defra styles make a flex row so the
+     two sit at opposite ends. #}
+  {% set regulatorContext %}
+    &lt;p class="defra-internal-service-navigation__context"&gt;{{ currentUser.organisation | default("Environment Agency") }}&lt;/p&gt;
+  {% endset %}
+
+  {{ govukServiceNavigation({
+    serviceName: defraServiceName if not serviceInBar,
+    serviceUrl: defraServiceUrl if not serviceInBar,
+    navigationId: "service-navigation",
+    navigation: defraNav,
+    slots: { end: regulatorContext }
+  }) }}
+{% endif %}</code></pre>
+              </div>
+            </div>
+            <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="option-2-styles">
+              <div class="x-code">
+                <div class="x-code__bar">SCSS — <code>_defra-internal.scss</code>, the whole option 2 delta</div>
+                <pre><code>// -----------------------------------------------------------------------------
+// Option 2 — one bar, one navigation
+// -----------------------------------------------------------------------------
+// A second arrangement of the same two components, after the MOJ header: the
+// department, the service, the signed-in user and the way out all share the
+// white bar, and the band below is navigation and nothing else. Option 1 splits
+// that same content across the two.
+//
+// Almost nothing is needed to get there, and that is the point. The two options
+// are the same chrome with the content moved between the two components, so
+// everything above is written to hold either way round rather than to describe
+// option 1:
+//
+//   - the keyline always closes the bar;
+//   - the bar always pads top and bottom to clear it;
+//   - the account menu is the person's name then Sign out, and nothing else —
+//     the regulator lives in the navigation in both options;
+//   - the service name takes the same text-link style as the lock-up, so a bar
+//     with one is styled by the same rule as a bar without;
+//   - the navigation band, its green links and the `end` slot are the component's
+//     styles either way.
+//
+// What is left is the one thing option 2 alone has: a service name in the bar,
+// at a size neither option 1 nor the component needs. Switched on by
+// `defra-internal--option-2` on &lt;body&gt; (app/lib/branding.js).
+.defra-internal--option-2 {
+  // The service, next to the department that runs it. No divider between the
+  // two: the lock-up already carries a keyline down its left edge, and a second
+  // vertical rule a few inches away starts turning the bar into a row of cells.
+  //
+  // 22px sits between the 19 and 24 steps of the GDS scale, so the size is set
+  // directly and `$size: false` keeps the mixin to the typeface and weight —
+  // passing a size would emit a tablet media query that overrides it.
+  .defra-internal-header__service-name {
+    @include govuk-font($size: false, $weight: bold);
+    font-size: 22px;
+    line-height: 1.2;
+  }
+}
+
+// The regulator the signed-in user works for, in the navigation's `end` slot in
+// both options. Stated, not linked: it is context for everything in the
+// navigation, not another place to go.
+.defra-internal-service-navigation__context {
+  @include govuk-font($size: 16);
+  // Black, not the band's green: green marks the things you can act on, and
+  // this is the one item in the row that does nothing. Stated rather than
+  // inherited — the DWP frontend plugin styles bare `p`, and a declaration that
+  // matches the element beats an inherited value whatever its specificity.
+  @include govuk-text-colour;
+  margin: 0 0 govuk-spacing(3);
+
+  @include govuk-media-query($from: tablet) {
+    margin: 0 0 0 govuk-spacing(6);
+    padding: govuk-spacing(4) 0;
+  }
+}</code></pre>
+              </div>
+            </div>
+          </div>
 
           <h2 class="govuk-heading-l" id="footer">Footer</h2>
 
@@ -866,7 +1096,7 @@ body:has(&gt; .defra-internal-footer) {
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell"><code>getHelp</code></td>
                 <td class="govuk-table__cell">object</td>
-                <td class="govuk-table__cell"><code>{ email, telephone, hours }</code>. Leave it out to hide the block. Each key renders only if you set it.</td>
+                <td class="govuk-table__cell"><code>{ email, telephone, hours }</code>. Omit it to hide the block. Each key renders only if set.</td>
               </tr>
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell"><code>meta</code></td>
@@ -906,11 +1136,11 @@ body:has(&gt; .defra-internal-footer) {
             <iframe class="x-example__frame" src="/v3/branding/examples/typeface" title="Typeface switch component example" height="440" loading="lazy"></iframe>
           </div>
 
-          <p class="value-prop">govuk-frontend never sets <code>font-family</code> on <code>body</code> — it sets it per component, about 70 selectors deep. A scoping class on an ancestor therefore cannot change the typeface by inheritance. Routing the Sass token through a CSS custom property turns those 70 declarations into one runtime switch.</p>
+          <p class="value-prop">govuk-frontend never sets <code>font-family</code> on <code>body</code>. It sets it per component, across about 70 selectors. So a scoping class on an ancestor cannot change the typeface by inheritance. Routing the Sass token through a CSS custom property turns those 70 declarations into one runtime switch.</p>
 
           <p class="govuk-body">Two files do the work. The Prototype Kit imports <code>settings.scss</code> <strong>before</strong> govuk-frontend and the other plugins, so it configures how they compile.</p>
 
-          <p class="govuk-body">The same token is set again at the top of <code>application.scss</code>. Plugin stylesheets compile in between and re-forward govuk-frontend with their own tokens, resetting the value for everything after them. You need both declarations. Without the second, the Defra logo, the footer and every <code>.v3-*</code> component quietly fall back to GDS Transport.</p>
+          <p class="govuk-body">The same token is set again at the top of <code>application.scss</code>. Plugin stylesheets compile in between and re-forward govuk-frontend with their own tokens, which resets the value for everything after them. You need both declarations. Without the second, the Defra logo, the footer and every <code>.v3-*</code> component fall back to GDS Transport.</p>
 
           <div class="x-code x-code--standalone">
             <div class="x-code__bar">SCSS — <code>app/assets/sass/settings.scss</code></div>
@@ -949,7 +1179,7 @@ $govuk-font-family-print: var(--app-font-family-print, sans-serif);
 $govuk-include-default-font-face: true;</code></pre>
           </div>
 
-          <p class="govuk-body">Any scope then opts in by setting the property. Put <code>defra-internal</code> on <code>&lt;body&gt;</code> to switch a whole page. Put it on any other ancestor to switch part of a page.</p>
+          <p class="govuk-body">Any scope opts in by setting the property. Put <code>defra-internal</code> on <code>&lt;body&gt;</code> to switch a whole page, or on any other ancestor to switch part of one.</p>
 
           <div class="x-code x-code--standalone">
             <div class="x-code__bar">SCSS — <code>_defra-internal.scss</code>, typeface section</div>
