@@ -28,6 +28,7 @@
       border-top: 2px solid #1d70b8;
       font-size: 1.1875rem; font-weight: 700;
     }
+    .pattern-nav__heading--group { margin-top: 25px; }
     .pattern-nav ul { list-style: none; margin: 0; padding: 0; }
     .pattern-nav li { margin: 0; }
     .pattern-nav li a {
@@ -101,12 +102,19 @@
       <div class="govuk-grid-row">
 
         <div class="govuk-grid-column-one-quarter">
-          <nav class="pattern-nav" aria-label="Patterns">
+          <nav class="pattern-nav" aria-label="Design patterns">
             <p class="pattern-nav__heading"><a class="govuk-link" href="patterns">Patterns</a></p>
             <ul>
               <li><a class="govuk-link" href="_pattern-submission-history">Submission history</a></li>
               <li><a class="govuk-link" href="_pattern-allocation">Allocation</a></li>
               <li><a class="govuk-link" href="_pattern-workload-overview" aria-current="page">Workload overview</a></li>
+              <li><a class="govuk-link" href="_pattern-header-with-navigation">Header and service navigation</a></li>
+            </ul>
+            <p class="pattern-nav__heading pattern-nav__heading--group">Components</p>
+            <ul>
+              <li><a class="govuk-link" href="_pattern-header">Header</a></li>
+              <li><a class="govuk-link" href="_pattern-service-navigation">Service navigation</a></li>
+              <li><a class="govuk-link" href="_pattern-footer">Footer</a></li>
             </ul>
           </nav>
         </div>
@@ -115,15 +123,15 @@
           <h1 class="govuk-heading-xl">Workload overview</h1>
           <p class="govuk-body-l">A workload overview shows a team lead where work has got to and how work is shared across the team, so they can decide what to do next.</p>
 
-          <h2 class="govuk-heading-l" id="example">Workload overview</h2>
-          <p class="govuk-body">The overview sits at the top of the team lead's list. It has three parts: a count of submissions at each stage, a table that shows assigned and unassigned work for each stage, and a breakdown of how many cases each caseworker holds.</p>
-          <p class="govuk-body">The team lead reads it to spot what needs doing &mdash; unassigned work to share out, or one caseworker carrying too much &mdash; then acts from the same screen.</p>
+          <h2 class="govuk-heading-l" id="example">Example</h2>
+          <p class="govuk-body">The overview sits at the top of the team lead&rsquo;s list, in two panels. <strong>Pending submissions</strong> carries the two figures a team lead acts on &mdash; how much is still to assign, and how much is assigned and under way &mdash; with the Assign button beneath them. <strong>Team workload</strong> shows who is carrying what: a row per caseworker, split by status, with the team lead&rsquo;s own caseload and a total at the foot.</p>
+          <p class="govuk-body">The team lead reads it to spot what needs doing &mdash; work still to share out, or one caseworker carrying too much &mdash; then acts from the same screen.</p>
           <div class="x-example">
             <div class="x-example__bar">
               <span class="x-example__label">Workload overview component</span>
               <a class="govuk-link" href="/v3/certificates-of-compliance/allocation/examples/team-lead-overview" target="_blank" rel="noopener">Open in new tab</a>
             </div>
-            <iframe class="x-example__frame" src="/v3/certificates-of-compliance/allocation/examples/team-lead-overview" title="Workload overview component example" height="640" loading="lazy"></iframe>
+            <iframe class="x-example__frame" src="/v3/certificates-of-compliance/allocation/examples/team-lead-overview" title="Workload overview component example" height="960" loading="lazy"></iframe>
           </div>
 
           <h2 class="govuk-heading-l" id="when-to-use">When to use this pattern</h2>
@@ -143,11 +151,13 @@
 
           <h2 class="govuk-heading-l" id="how-it-works">How it works</h2>
           <ul class="govuk-list govuk-list--bullet">
-            <li>show where work has got to &mdash; a count of submissions at each stage</li>
-            <li>split each stage into assigned and unassigned, so it is clear how much work still needs sharing out</li>
-            <li>put the action next to the figure it relates to &mdash; offer a way to share out the unassigned work from the same row</li>
-            <li>show how many cases each caseworker holds, so the team lead can see who is carrying the most</li>
-            <li>keep the caseworker breakdown closed by default &mdash; it is detail the team lead opens when they need it</li>
+            <li>lead with the decision, not the data &mdash; two figures, to assign and assigned, because those are the two the team lead acts on</li>
+            <li>scope the headline figures to the work in play: submissions not yet in, and ones already accepted, are not part of today&rsquo;s allocation and drop out</li>
+            <li>put the action under the figures it relates to, so seeing the work and sharing it out are one step</li>
+            <li>show who is carrying what inline, not behind a &lsquo;view breakdown&rsquo; link &mdash; if it matters to the decision, it should not need opening</li>
+            <li>keep the caseworker table&rsquo;s columns the same as the list&rsquo;s tabs, so the pending total reconciles with the assigned figure above</li>
+            <li>include the team lead&rsquo;s own caseload as a row, and total the columns &mdash; a team lead carries work too</li>
+            <li>sort the heaviest caseload first, so whoever is carrying the most is the first thing read</li>
             <li>do not show capacity &mdash; what a caseworker can take on is a judgement for the team lead, not a system figure</li>
           </ul>
 

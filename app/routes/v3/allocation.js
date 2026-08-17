@@ -2601,35 +2601,13 @@ function registerM3AllocationRoutes (router) {
   // ------------------------------------------
   // GET /allocation/examples/team-lead-overview
   // Component preview — renders ONLY the team-lead workload overview panel
-  // (the "split by submission status" allocation-panel-block--by-status),
-  // with no page chrome. Embedded by the docs patterns library.
+  // (the live allocation-panel-block--allocation-first), with no page chrome.
+  // Embedded by the docs patterns library. Reuses the live team-lead data
+  // renderer, so the preview cannot drift from the real page: myAllocation and
+  // the per-column totals the panel needs are built there, not here.
   // ------------------------------------------
   router.get('/certificates-of-compliance/allocation/examples/team-lead-overview', function (req, res) {
-    applyPersonaForJourney(req, 'team-lead')
-    seedAllocationsIfEmpty(req)
-    var currentUser = req.session.data['currentUser'] || {}
-    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
-    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
-    allCerts = addAllocationData(allCerts, allocations, getTeamMembers())
-
-    // Default to the direct-producer view, matching the live team-lead page.
-    var typeFilteredCerts = allCerts.filter(function (c) { return c.type === 'direct-producer' })
-    var data = buildListPageData(typeFilteredCerts, currentUser.id, journeyBaseFor('admin-user'))
-
-    // Caseworker allocation breakdown for the "View current allocation by
-    // caseworker" details — same logic as the live team-lead route.
-    var caseworkerAllocations = getWorkloadBreakdown(typeFilteredCerts, allocations, getTeamMembers('direct-producer'))
-      .sort(function (a, b) { return b.totalAllocated - a.totalAllocated })
-    var caseworkerAllocatedTotal = caseworkerAllocations.reduce(function (sum, cw) {
-      return sum + cw.totalAllocated
-    }, 0)
-
-    res.render(version + '/certificates-of-compliance/allocation/examples/team-lead-overview', {
-      allocationStats: data.allocationStats,
-      caseworkerAllocations: caseworkerAllocations,
-      caseworkerAllocatedTotal: caseworkerAllocatedTotal,
-      version: version
-    })
+    renderTeamLeadCerts(req, res, version + '/certificates-of-compliance/allocation/examples/team-lead-overview')
   })
 
   // ------------------------------------------

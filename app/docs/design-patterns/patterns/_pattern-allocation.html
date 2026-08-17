@@ -28,6 +28,7 @@
       border-top: 2px solid #1d70b8;
       font-size: 1.1875rem; font-weight: 700;
     }
+    .pattern-nav__heading--group { margin-top: 25px; }
     .pattern-nav ul { list-style: none; margin: 0; padding: 0; }
     .pattern-nav li { margin: 0; }
     .pattern-nav li a {
@@ -109,21 +110,27 @@
       <div class="govuk-grid-row">
 
         <div class="govuk-grid-column-one-quarter">
-          <nav class="pattern-nav" aria-label="Patterns">
+          <nav class="pattern-nav" aria-label="Design patterns">
             <p class="pattern-nav__heading"><a class="govuk-link" href="patterns">Patterns</a></p>
             <ul>
               <li><a class="govuk-link" href="_pattern-submission-history">Submission history</a></li>
               <li><a class="govuk-link" href="_pattern-allocation" aria-current="page">Allocation</a></li>
               <li><a class="govuk-link" href="_pattern-workload-overview">Workload overview</a></li>
+              <li><a class="govuk-link" href="_pattern-header-with-navigation">Header and service navigation</a></li>
+            </ul>
+            <p class="pattern-nav__heading pattern-nav__heading--group">Components</p>
+            <ul>
+              <li><a class="govuk-link" href="_pattern-header">Header</a></li>
+              <li><a class="govuk-link" href="_pattern-service-navigation">Service navigation</a></li>
+              <li><a class="govuk-link" href="_pattern-footer">Footer</a></li>
             </ul>
           </nav>
 
           <nav class="contents-nav" aria-label="Contents">
             <p class="contents-nav__heading">Contents</p>
             <ol class="govuk-list">
-              <li><a class="govuk-link" href="#bulk-assign">Bulk assign</a></li>
-              <li><a class="govuk-link" href="#self-assign">Self assign</a></li>
-              <li><a class="govuk-link" href="#unassign">Unassign</a></li>
+              <li><a class="govuk-link" href="#example">Example</a></li>
+              <li><a class="govuk-link" href="#actions">The three actions</a></li>
               <li><a class="govuk-link" href="#when-to-use">When to use this pattern</a></li>
               <li><a class="govuk-link" href="#when-not-to-use">When not to use this pattern</a></li>
               <li><a class="govuk-link" href="#how-it-works">How it works</a></li>
@@ -133,37 +140,25 @@
 
         <div class="govuk-grid-column-three-quarters">
           <h1 class="govuk-heading-xl">Allocation</h1>
-          <p class="govuk-body-l">Allocation is how a team shares casework. It breaks down into three actions: a team lead bulk assigns cases to caseworkers, caseworkers self assign cases to themselves, and a team lead can unassign cases back to the queue.</p>
+          <p class="govuk-body-l">Allocation is how a team shares casework. A team lead works from one list of submissions, selects the ones they want, and either assigns them to a caseworker, takes them on themselves, or returns them to the pool.</p>
 
-          <h2 class="govuk-heading-l" id="bulk-assign">Bulk assign</h2>
-          <p class="govuk-body">A team lead selects one or more unassigned submissions and assigns them to a caseworker in a single action. Use the select-all checkbox to assign a whole page of work at once.</p>
+          <h2 class="govuk-heading-l" id="example">Example</h2>
+          <p class="govuk-body">The team lead&rsquo;s certificates list, on the Pending tab. Selecting one or more rows enables the three allocation actions above the table. The tabs change which submissions are in view &mdash; they do not change what you can do with them.</p>
           <div class="x-example">
             <div class="x-example__bar">
-              <span class="x-example__label">Bulk assign component</span>
-              <a class="govuk-link" href="/v3/certificates-of-compliance/allocation/examples/team-lead-overview" target="_blank" rel="noopener">Open in new tab</a>
+              <span class="x-example__label">Allocation on the certificates list</span>
+              <a class="govuk-link" href="/v3/certificates-of-compliance/allocation/admin-user/certificates#pending" target="_blank" rel="noopener">Open in new tab</a>
             </div>
-            <iframe class="x-example__frame" src="/v3/certificates-of-compliance/allocation/examples/team-lead-overview" title="Bulk assign component example" height="640" loading="lazy"></iframe>
+            <iframe class="x-example__frame" src="/v3/certificates-of-compliance/allocation/admin-user/certificates#pending" title="Allocation on the team lead certificates list" height="900" loading="lazy"></iframe>
           </div>
 
-          <h2 class="govuk-heading-l" id="self-assign">Self assign</h2>
-          <p class="govuk-body">A caseworker selects one or more unassigned submissions and assigns them to themselves. They cannot select cases that are already assigned to someone else.</p>
-          <div class="x-example">
-            <div class="x-example__bar">
-              <span class="x-example__label">Self assign component</span>
-              <a class="govuk-link" href="/v3/certificates-of-compliance/allocation/examples/assignment?part=self-assign" target="_blank" rel="noopener">Open in new tab</a>
-            </div>
-            <iframe class="x-example__frame" src="/v3/certificates-of-compliance/allocation/examples/assignment?part=self-assign" title="Self assign component example" height="540" loading="lazy"></iframe>
-          </div>
-
-          <h2 class="govuk-heading-l" id="unassign">Unassign</h2>
-          <p class="govuk-body">A team lead selects one or more assigned submissions and returns them to the unassigned queue, ready to be assigned to someone else. Only a team lead can unassign work.</p>
-          <div class="x-example">
-            <div class="x-example__bar">
-              <span class="x-example__label">Unassign component</span>
-              <a class="govuk-link" href="/v3/certificates-of-compliance/allocation/examples/team-lead-list" target="_blank" rel="noopener">Open in new tab</a>
-            </div>
-            <iframe class="x-example__frame" src="/v3/certificates-of-compliance/allocation/examples/team-lead-list" title="Unassign component example" height="900" loading="lazy"></iframe>
-          </div>
+          <h2 class="govuk-heading-l" id="actions">The three actions</h2>
+          <p class="govuk-body">All three act on whatever is selected, so one action can move a whole page of work at once.</p>
+          <ul class="govuk-list govuk-list--bullet">
+            <li><strong>Assign</strong> &mdash; hand the selected submissions to a caseworker. This is the primary action, and it leads to a page for choosing who.</li>
+            <li><strong>Assign to me</strong> &mdash; the team lead takes the selected submissions on themselves.</li>
+            <li><strong>Unassign</strong> &mdash; return the selected submissions to the pool for someone else to pick up. On the &lsquo;Assigned to me&rsquo; tab this is the only action offered, because those cases are already the team lead&rsquo;s.</li>
+          </ul>
 
           <h2 class="govuk-heading-l" id="when-to-use">When to use this pattern</h2>
           <p class="govuk-body">Use this pattern when a team shares one queue of work and needs to divide it among people. For example:</p>
@@ -181,13 +176,13 @@
 
           <h2 class="govuk-heading-l" id="how-it-works">How it works</h2>
           <ul class="govuk-list govuk-list--bullet">
-            <li>there are two roles &mdash; team leads who oversee and distribute work, and caseworkers who pick up and review cases</li>
-            <li>both roles work with the same queue and the same allocation state, so everyone sees a consistent view</li>
-            <li>team leads can bulk assign cases to caseworkers, and unassign work back to the queue</li>
-            <li>caseworkers can self assign unassigned cases to themselves but cannot unassign them &mdash; this keeps a single point of control</li>
-            <li>only let people select the cases an action applies to &mdash; unassigned cases for assigning, assigned cases for unassigning</li>
-            <li>show an &lsquo;Assigned to&rsquo; column and allocation progress so the team can see workload at a glance</li>
-            <li>let people filter the list to show only their own work, so they can focus</li>
+            <li>do the whole job from one list &mdash; there is no separate allocation screen to go to and come back from</li>
+            <li>allocation belongs to the team lead: caseworkers see only the submissions assigned to them, with no checkboxes and no allocation actions</li>
+            <li>keep rows selectable whatever state they are in, so work can be moved from one person to another without unassigning it first</li>
+            <li>put a select-all checkbox in the table header, so a whole page of work can be moved in one action</li>
+            <li>make Assign the primary action and let Assign to me and Unassign sit beside it, so the common case is the obvious one</li>
+            <li>show an &lsquo;Assigned to&rsquo; column, so the team can see who has what without leaving the list</li>
+            <li>keep an allocation summary above the list, so whoever is distributing work can see what is left to allocate before they start</li>
           </ul>
 
           <div class="govuk-inset-text">

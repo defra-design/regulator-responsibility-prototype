@@ -28,6 +28,7 @@
       border-top: 2px solid #1d70b8;
       font-size: 1.1875rem; font-weight: 700;
     }
+    .pattern-nav__heading--group { margin-top: 25px; }
     .pattern-nav ul { list-style: none; margin: 0; padding: 0; }
     .pattern-nav li { margin: 0; }
     .pattern-nav li a {
@@ -36,14 +37,6 @@
     }
     .pattern-nav li a:hover { background: #f3f2f1; }
     .pattern-nav li a[aria-current] { font-weight: 700; color: #0b0c0c; border-left-color: #1d70b8; }
-
-    /* Contents nav — sits in the left sidebar, below the pattern navigation */
-    .contents-nav { margin-top: 28px; border-top: 1px solid #b1b4b6; padding-top: 22px; }
-    .contents-nav__heading { font-size: 0.875rem; font-weight: 700; color: #505a5f; text-transform: uppercase; letter-spacing: .03em; margin: 0 0 4px; }
-    .contents-nav ol { list-style: none; margin: 0; padding: 0; }
-    .contents-nav li { margin: 0; }
-    .contents-nav a { display: block; padding: 7px 10px; font-size: 1rem; text-decoration: none; border-left: 4px solid transparent; line-height: 1.3; }
-    .contents-nav a:hover { background: #f3f2f1; }
 
     /* Component example frame — bordered preview with a grey caption bar.
        This is not a GOV.UK Frontend component, so it carries its own styles. */
@@ -109,23 +102,20 @@
       <div class="govuk-grid-row">
 
         <div class="govuk-grid-column-one-quarter">
-          <nav class="pattern-nav" aria-label="Patterns">
+          <nav class="pattern-nav" aria-label="Design patterns">
             <p class="pattern-nav__heading"><a class="govuk-link" href="patterns">Patterns</a></p>
             <ul>
               <li><a class="govuk-link" href="_pattern-submission-history" aria-current="page">Submission history</a></li>
               <li><a class="govuk-link" href="_pattern-allocation">Allocation</a></li>
               <li><a class="govuk-link" href="_pattern-workload-overview">Workload overview</a></li>
+              <li><a class="govuk-link" href="_pattern-header-with-navigation">Header and service navigation</a></li>
             </ul>
-          </nav>
-
-          <nav class="contents-nav" aria-label="Contents">
-            <p class="contents-nav__heading">Contents</p>
-            <ol class="govuk-list">
-              <li><a class="govuk-link" href="#example">Example</a></li>
-              <li><a class="govuk-link" href="#when-to-use">When to use this pattern</a></li>
-              <li><a class="govuk-link" href="#when-not-to-use">When not to use this pattern</a></li>
-              <li><a class="govuk-link" href="#how-it-works">How it works</a></li>
-            </ol>
+            <p class="pattern-nav__heading pattern-nav__heading--group">Components</p>
+            <ul>
+              <li><a class="govuk-link" href="_pattern-header">Header</a></li>
+              <li><a class="govuk-link" href="_pattern-service-navigation">Service navigation</a></li>
+              <li><a class="govuk-link" href="_pattern-footer">Footer</a></li>
+            </ul>
           </nav>
         </div>
 
