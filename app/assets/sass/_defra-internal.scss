@@ -161,11 +161,6 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");
     align-items: center;
     width: 100%;
     gap: govuk-spacing(4);
-
-    // Make the header row a query container so the account menu reacts to the
-    // space it actually has, not to the device screen size.
-    container-type: inline-size;
-    container-name: defra-header;
   }
 
   &__logo {
@@ -179,7 +174,6 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");
     @include govuk-font($size: 16);
     margin-left: auto;
 
-    // Default: name and agency sit inline with a pipe between them.
     ul {
       margin: 0;
       padding: 0;
@@ -189,41 +183,11 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");
       justify-content: flex-end;
     }
 
-    li {
-      // Vertical rule separating each item from the previous one. Drawn as a
-      // border rather than a `content: "|"` pseudo-element, which screen
-      // readers announce as a stray character.
-      & + li {
-        margin-left: govuk-spacing(3);
-        padding-left: govuk-spacing(3);
-        border-left: 1px solid govuk-colour("mid-grey");
-      }
-    }
-
-    // ...unless the menu ends in an action. The rule divides two facts of the
-    // same kind, name from organisation; a name and a Sign out link already
-    // read as different things, and dividing them only makes the pair look
-    // like a menu. `:has(a)` is the test — Sign out is the only link here.
-    &:has(a) li + li {
+    // No divider between them. The menu is a name and an action, and those
+    // already read as different things — a rule between them only makes the
+    // pair look like a menu of two links.
+    li + li {
       margin-left: govuk-spacing(4);
-      padding-left: 0;
-      border-left: 0;
-    }
-  }
-
-  // Once the name and agency run out of room beside the logo, stack the agency
-  // under the name (right-aligned) and drop the pipe — both driven by the
-  // header's own width via a container query.
-  @container defra-header (max-width: 620px) {
-    .defra-internal-header__account-menu ul {
-      flex-direction: column;
-      align-items: flex-end;
-    }
-
-    .defra-internal-header__account-menu li + li {
-      margin-left: 0;
-      padding-left: 0;
-      border-left: 0;
     }
   }
 }
@@ -306,8 +270,8 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");
 //
 //   - the keyline always closes the bar;
 //   - the bar always pads top and bottom to clear it;
-//   - the account menu drops its dividers when it ends in an action (`:has(a)`),
-//     which is what tells Sign out apart from a second fact about the user;
+//   - the account menu is the person's name then Sign out, and nothing else —
+//     the regulator lives in the navigation in both options;
 //   - the service name takes the same text-link style as the lock-up, so a bar
 //     with one is styled by the same rule as a bar without;
 //   - the navigation band, its green links and the `end` slot are the component's

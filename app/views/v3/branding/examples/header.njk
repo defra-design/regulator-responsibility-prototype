@@ -1,9 +1,14 @@
 {# ============================================================
    Component preview — defra-internal header, in isolation.
-   Renders ONLY defraHeader(): the Defra lock-up and the account menu.
-   The service name and its links are a separate component — see
-   examples/service-navigation.njk, and examples/header-with-navigation.njk
-   for the pairing this service actually uses.
+   Renders ONLY defraHeader(): the Defra lock-up, the signed-in person and
+   Sign out. This is option 1; option 2 adds the service name beside the
+   lock-up.
+
+   The two components are always used as a pair, so this preview is here to
+   show the bar's own parts, not an arrangement to ship on its own. The
+   service name, the links and the regulator all live in the service
+   navigation — see examples/service-navigation.njk, and
+   examples/header-with-navigation.njk for the real pairing.
 
    Rendered by: GET /v3/branding/examples/header
    Embedded by: /docs/design-patterns/implementation/defra-internal-components
@@ -24,10 +29,8 @@
   {{ defraHeader({
     organisationName: "Department for Environment,<br>Food &amp; Rural Affairs",
     homepageUrl: "/",
-    user: {
-      name: "Syed Raza",
-      organisation: "Environment Agency"
-    }
+    user: { name: "Syed Raza" },
+    signOut: { href: "#", text: "Sign out" }
   }) }}
 {% endblock %}
 

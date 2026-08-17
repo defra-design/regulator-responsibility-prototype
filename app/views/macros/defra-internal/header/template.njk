@@ -18,7 +18,10 @@
   navigation and nothing else. Needs `defra-internal--option-2` on <body>, which
   sizes the name; see the README.
 
-  Everything else is the same in both, so pass it the same way in both.
+  Everything else is the same in both, so pass it the same way in both. The bar
+  carries the signed-in person, never the regulator they work for — that sits in
+  the navigation's `end` slot in both options, where it is context for every
+  link in the row.
 
   params:
     organisationName  {string}  logo lock-up text; use <br> to control wrapping
@@ -26,13 +29,9 @@
     serviceName       {string}  service name in the bar — this is the option
                                 switch; omit for option 1
     serviceUrl        {string}  where the service name links to; omit for plain text
-    user              {object}  { name, organisation } shown top right; omit to
-                                hide the account menu. The regulator sits in the
-                                navigation's `end` slot in both options, so pass
-                                `name` alone.
-    signOut           {object}  { href, text } as the last account menu item.
-                                Its presence is what drops the dividers between
-                                menu items — see the `:has(a)` rule in the SCSS.
+    user              {object}  { name } shown top right; omit to hide the
+                                account menu
+    signOut           {object}  { href, text } as the last account menu item
 
   Styles: app/assets/sass/_defra-internal.scss
 #}
@@ -56,9 +55,6 @@
           <ul>
             {% if params.user and params.user.name %}
               <li><span class="govuk-visually-hidden">Signed in as </span>{{ params.user.name }}</li>
-            {% endif %}
-            {% if params.user and params.user.organisation %}
-              <li><span class="govuk-visually-hidden">Organisation: </span>{{ params.user.organisation }}</li>
             {% endif %}
             {% if params.signOut %}
               <li><a href="{{ params.signOut.href | default('#') }}">{{ params.signOut.text | default('Sign out') }}</a></li>
