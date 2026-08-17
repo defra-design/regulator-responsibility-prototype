@@ -27,12 +27,12 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
 
   {# The bar carries the department and the signed-in person. Signing out is not
      a place to go, so it sits with the name it belongs to rather than among the
-     navigation links. #}
+     navigation links — and it comes with `user` rather than being asked for
+     separately, because a person who is signed in always has a way out. #}
   {{ defraHeader({
     user: {
       name: currentUser.userName | default("Syed Raza")
-    },
-    signOut: { href: "#", text: "Sign out" }
+    }
   }) }}
 
   {# The regulator goes in the `end` slot rather than the navigation list: it is

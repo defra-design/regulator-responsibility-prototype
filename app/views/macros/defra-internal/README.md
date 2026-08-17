@@ -65,8 +65,7 @@ typography.
 {{ defraHeader({
   organisationName: "Department for Environment,<br>Food &amp; Rural Affairs",
   homepageUrl: "/",
-  user: { name: "Syed Raza" },
-  signOut: { href: "#", text: "Sign out" }
+  user: { name: "Syed Raza", signOutUrl: "/auth/signout" }
 }) }}
 
 {# The regulator is context for every link in the row, not a destination, so it
