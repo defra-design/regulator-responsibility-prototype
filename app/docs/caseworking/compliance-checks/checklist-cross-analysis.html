@@ -44,6 +44,15 @@
     .status--human { background: #f6d7d2; color: #942514; }
     .status--other { background: #eeefef; color: #383f43; }
 
+    /* The two key tables sit in a full-width column but are read like body copy, so
+       they are held to a readable measure rather than stretched across it. */
+    .key-table { max-width: 46em; }
+    .key-table th, .key-table td { font-size: 16px; }
+    .key-table__term { width: 34%; }
+    .key-table__term + th, .key-table td + td { vertical-align: top; }
+    .key-table tbody .govuk-table__cell:first-child .rule,
+    .key-table tbody .govuk-table__cell:first-child .status { white-space: nowrap; }
+
     /* Checks that apply to both — the verdict and difference columns sit at the same
        size as the quoted questions, so nothing shouts over the evidence. */
     .differs { font-size: 0.9em; }
@@ -189,9 +198,37 @@
             <h2 class="govuk-heading-l">Checks that apply to both</h2>
             <p class="govuk-body">11 checks appear on both sides, in small question order. Question wording is reproduced verbatim from the source spreadsheets, including their own spelling. <code>REG</code> is the large registration details checklist and <code>POM&nbsp;H1</code> the large packaging checklist; question numbers restart in every section, so each reference names its section.</p>
 
-            <p class="govuk-body">The <strong>Rule</strong> column reads: <span class="rule rule--same">Same rule</span> the same test and the same expected answer; <span class="rule rule--param">Parameter</span> the same test with one value or direction changed; <span class="rule rule--scope">Scope</span> the same test over a different set of producers or fields; <span class="rule rule--differs">Different test</span> not the same test at all.</p>
+            <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Key</h3>
 
-            <p class="govuk-body"><strong>Category</strong> is the six-category set used on <a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants#tag-summary">Compliance checks: large direct registrants</a> — where a check should live in a future service. Each pair carries the category that page already gives its large question, so a check keeps the same category on both: <span class="status status--validate">A · Submission validation</span> a deterministic rule that should stop the file at upload; <span class="status status--process">B · Automated process</span> not a check, but something the system should do; <span class="status status--binary">C · Auto-check, binary</span> a pass/fail the system can answer, usually by joining to another source; <span class="status status--human">E · Human judgement</span> genuinely discretionary. No pair falls in <span class="status status--rag">D</span> or <span class="status status--other">F</span>.</p>
+            <table class="govuk-table key-table">
+              <caption class="govuk-table__caption govuk-table__caption--s">Rule — how far apart the two sides are</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header key-table__term">Value</th>
+                <th scope="col" class="govuk-table__header">What it means</th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="rule rule--same">Same rule</span></td><td class="govuk-table__cell">The same test and the same expected answer. Only the wording, or the system the caseworker opens, changes.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="rule rule--param">Parameter</span></td><td class="govuk-table__cell">The same test with one value or direction changed.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="rule rule--scope">Scope</span></td><td class="govuk-table__cell">The same test, over a different set of producers or fields.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="rule rule--differs">Different test</span></td><td class="govuk-table__cell">Not the same test. The two sides establish different facts.</td></tr>
+              </tbody>
+            </table>
+
+            <table class="govuk-table key-table">
+              <caption class="govuk-table__caption govuk-table__caption--s">Category — where the check should live in a future service</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header key-table__term">Category</th>
+                <th scope="col" class="govuk-table__header">What it means</th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="status status--validate">A · Submission validation</span></td><td class="govuk-table__cell">A deterministic rule that should stop the file at upload.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="status status--process">B · Automated process</span></td><td class="govuk-table__cell">Not a check — something the system should simply do.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="status status--binary">C · Auto-check, binary</span></td><td class="govuk-table__cell">A pass/fail the system can answer, usually by joining the submission to another source.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="status status--human">E · Human judgement</span></td><td class="govuk-table__cell">Genuinely discretionary. The system supports but does not decide.</td></tr>
+              </tbody>
+            </table>
+
+            <p class="govuk-body-s">The six-category set is taken from <a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants#tag-summary">Compliance checks: large direct registrants</a>. Each pair carries the category that page already gives its large question, so a check keeps the same category on both. No pair falls in <span class="status status--rag">D · Auto-check, RAG / risk score</span> or <span class="status status--other">F · Other</span>.</p>
 
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-table__caption--m">Every check that exists on both checklists</caption>
