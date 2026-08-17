@@ -19,106 +19,8 @@
   <!-- The real compiled GOV.UK Frontend + app stylesheet — same as the rest of the docs. -->
   <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
 
-  <style>
-    /* Bare elements fall back to serif without this. */
-    body { font-family: "GDS Transport", arial, sans-serif; }
-
-    /* Wider page so component examples have room to show.
-       The padding matters: above 1080px govuk-width-container switches to auto
-       margins, so on a viewport narrower than this max-width the container runs
-       edge to edge and govuk-grid-row's -15px margins fall outside it, scrolling
-       the page sideways. Everything is border-box, so this keeps the 1440. */
-    .govuk-width-container { max-width: 1440px; padding-right: 15px; padding-left: 15px; }
-
-    /* Section nav — the design patterns sub nav, matching the patterns library. */
-    .pattern-nav { margin-bottom: 30px; }
-    .pattern-nav__heading {
-      margin: 0 0 5px; padding-top: 12px;
-      border-top: 2px solid #1d70b8;
-      font-size: 1.1875rem; font-weight: 700;
-    }
-    .pattern-nav__heading--group { margin-top: 25px; }
-    .pattern-nav ul { list-style: none; margin: 0; padding: 0; }
-    .pattern-nav li { margin: 0; }
-    .pattern-nav li a {
-      display: block; padding: 8px 10px; font-size: 1rem; line-height: 1.3;
-      text-decoration: none; border-left: 4px solid transparent;
-    }
-    .pattern-nav li a:hover { background: #f3f2f1; }
-    .pattern-nav li a[aria-current] { font-weight: 700; color: #0b0c0c; border-left-color: #1d70b8; }
-
-    /* Contents nav — sidebar, matching the patterns library. */
-    .contents-nav { margin-bottom: 30px; }
-    .contents-nav__heading {
-      margin: 0 0 5px; padding-top: 12px;
-      border-top: 2px solid #1d70b8;
-      font-size: 1.1875rem; font-weight: 700;
-    }
-    .contents-nav ol { list-style: none; margin: 0; padding: 0; }
-    .contents-nav li { margin: 0; }
-    .contents-nav a {
-      display: block; padding: 8px 10px; font-size: 1rem; line-height: 1.3;
-      text-decoration: none; border-left: 4px solid transparent;
-    }
-    .contents-nav a:hover { background: #f3f2f1; }
-
-    /* Component example frame — bordered preview with a grey caption bar.
-       Same convention as the docs patterns library. */
-    .x-example { border: 1px solid #b1b4b6; margin: 15px 0 0; }
-    .x-example__bar {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-      background: #f3f2f1; border-bottom: 1px solid #b1b4b6; padding: 12px 15px; font-size: 1rem;
-    }
-    .x-example__bar .x-example__label { font-weight: 700; }
-    .x-example__frame { width: 100%; border: 0; display: block; background: #ffffff; }
-
-    /* Code block with a language label bar, sitting directly under an example. */
-    .x-code { margin: 0 0 30px; border: 1px solid #b1b4b6; border-top: 0; }
-    .x-code__bar {
-      background: #f3f2f1; border-bottom: 1px solid #b1b4b6;
-      padding: 10px 15px; font-size: 0.875rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: .03em; color: #505a5f;
-    }
-    .x-code pre { margin: 0; border-radius: 0; }
-    /* A code block that stands on its own, not attached to an example above it. */
-    .x-code--standalone { border-top: 1px solid #b1b4b6; margin-top: 15px; }
-
-    /* Usage, full template and styles tabbed into one place. The selected tab
-       joins the panel border, so the panel keeps its box and the code block
-       inside sits flush, with no border or padding of its own.
-       Without JS, and below tablet, govuk-tabs stacks every panel — the grey
-       bar on each code block is what labels them there. */
-    /* Space above so the tabs read as their own thing. `.x-example` sets no
-       bottom margin, because a plain `.x-code` is meant to butt right up under
-       an example as one unit — the tabs are not part of that unit. */
-    .x-tabs { margin-top: 30px; margin-bottom: 30px; }
-    .x-tabs .govuk-tabs__panel { padding: 0; }
-    .x-tabs .x-code { margin: 0; border: 0; }
-
-    pre { background: #0b0c0c; color: #f3f2f1; padding: 16px 18px; overflow: auto; font-size: 14px; line-height: 1.5; }
-    pre code { background: none; color: inherit; padding: 0; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
-
-    /* Collapsed full-source blocks. */
-    details.x-source { margin: 0 0 30px; }
-    /* Font size only — govuk-details sets the left padding that makes room for
-       the disclosure arrow, and a padding shorthand here would wipe it. */
-    details.x-source > summary { font-size: 1rem; }
-    details.x-source .x-code { margin: 0; border-top: 1px solid #b1b4b6; }
-
-    /* Key statement — bold block, no callout box. */
-    .value-prop {
-      font-size: 1.1875rem; font-weight: 700; line-height: 1.4;
-      border-left: 5px solid #00703c; padding: 4px 0 4px 18px; margin: 20px 0 25px;
-    }
-
-    .govuk-table td code, .govuk-table th code { font-size: 0.9375rem; word-break: break-word; }
-
-    @media print {
-      .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer, .contents-nav, .pattern-nav { display: none; }
-    }
-  </style>
 </head>
-<body class="govuk-template__body">
+<body class="govuk-template__body app-doc">
   <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
 
   <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
@@ -167,15 +69,17 @@
       <div class="govuk-grid-row">
 
         <div class="govuk-grid-column-one-quarter">
-          <nav class="contents-nav" aria-label="Contents">
-            <p class="contents-nav__heading">Contents</p>
-            <ol class="govuk-list">
-              <li><a class="govuk-link" href="#components">Components</a></li>
-              <li><a class="govuk-link" href="#header">Header</a></li>
-              <li><a class="govuk-link" href="#service-navigation">Service navigation</a></li>
-              <li><a class="govuk-link" href="#together">Using them together</a></li>
-              <li><a class="govuk-link" href="#footer">Footer</a></li>
-              <li><a class="govuk-link" href="#typeface">Typeface</a></li>
+          <!-- MoJ side navigation, as on the pattern pages. An ordered list,
+               because these are the page's sections in the order they appear. -->
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#components">Components</a></li>
+              <li class="moj-side-navigation__item"><a href="#header">Header</a></li>
+              <li class="moj-side-navigation__item"><a href="#service-navigation">Service navigation</a></li>
+              <li class="moj-side-navigation__item"><a href="#together">Using them together</a></li>
+              <li class="moj-side-navigation__item"><a href="#footer">Footer</a></li>
+              <li class="moj-side-navigation__item"><a href="#typeface">Typeface</a></li>
             </ol>
           </nav>
         </div>
@@ -231,7 +135,7 @@
 
           <div class="x-code x-code--standalone">
             <div class="x-code__bar">SCSS — <code>_defra-internal.scss</code>, variables</div>
-            <pre><code>$defra-internal-brand: #00a33b;
+            <pre tabindex="0"><code>$defra-internal-brand: #00a33b;
 $defra-internal-footer-link: #3b3b3b;
 
 // The navigation band: the brand green washed out to the lightest tint that
@@ -270,7 +174,7 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
             <iframe class="x-example__frame" src="/v3/branding/examples/header" title="Defra header component example" height="120" loading="lazy"></iframe>
           </div>
           <div class="govuk-tabs x-tabs" data-module="govuk-tabs">
-            <h2 class="govuk-tabs__title">Code</h2>
+            <h3 class="govuk-tabs__title">Code</h3>
             <ul class="govuk-tabs__list">
               <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
                 <a class="govuk-tabs__tab" href="#header-usage">Usage</a>
@@ -285,7 +189,7 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
             <div class="govuk-tabs__panel" id="header-usage">
           <div class="x-code">
             <div class="x-code__bar">Nunjucks</div>
-            <pre><code>{% from "macros/defra-internal/header/macro.njk" import defraHeader %}
+            <pre tabindex="0"><code>{% from "macros/defra-internal/header/macro.njk" import defraHeader %}
 
 {{ defraHeader({
   organisationName: "Department for Environment,&lt;br&gt;Food &amp;amp; Rural Affairs",
@@ -297,7 +201,7 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
             <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="header-template">
             <div class="x-code">
               <div class="x-code__bar">Nunjucks — <code>header/template.njk</code></div>
-              <pre><code>{#
+              <pre tabindex="0"><code>{#
   defra-internal — header
 
   The Defra top bar: the organisation lock-up, the signed-in person and the way
@@ -353,7 +257,7 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
             <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="header-styles">
             <div class="x-code">
               <div class="x-code__bar">SCSS — <code>_defra-internal.scss</code>, header section</div>
-              <pre><code>// -----------------------------------------------------------------------------
+              <pre tabindex="0"><code>// -----------------------------------------------------------------------------
 // Header
 // -----------------------------------------------------------------------------
 .defra-internal-header {
@@ -516,7 +420,7 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
           <p class="govuk-body">The macro file is a single line in both components. It passes the params object to the template by scope.</p>
           <div class="x-code x-code--standalone">
             <div class="x-code__bar">Nunjucks — <code>header/macro.njk</code></div>
-            <pre><code>{% macro defraHeader(params) %}{% include "macros/defra-internal/header/template.njk" %}{% endmacro %}</code></pre>
+            <pre tabindex="0"><code>{% macro defraHeader(params) %}{% include "macros/defra-internal/header/template.njk" %}{% endmacro %}</code></pre>
           </div>
 
           <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
@@ -535,7 +439,7 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
             <iframe class="x-example__frame" src="/v3/branding/examples/service-navigation" title="Service navigation component example" height="90" loading="lazy"></iframe>
           </div>
           <div class="govuk-tabs x-tabs" data-module="govuk-tabs">
-            <h2 class="govuk-tabs__title">Code</h2>
+            <h3 class="govuk-tabs__title">Code</h3>
             <ul class="govuk-tabs__list">
               <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
                 <a class="govuk-tabs__tab" href="#nav-usage">Usage</a>
@@ -547,7 +451,7 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
             <div class="govuk-tabs__panel" id="nav-usage">
               <div class="x-code">
                 <div class="x-code__bar">Nunjucks</div>
-                <pre><code>{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+                <pre tabindex="0"><code>{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
 
 {# The regulator is context for every link in the row, not a destination, so it
    goes in the `end` slot rather than the navigation list. #}
@@ -570,7 +474,7 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
             <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="nav-styles">
               <div class="x-code">
                 <div class="x-code__bar">SCSS — <code>_defra-internal.scss</code>, service navigation section</div>
-                <pre><code>// -----------------------------------------------------------------------------
+                <pre tabindex="0"><code>// -----------------------------------------------------------------------------
 // Service navigation
 // -----------------------------------------------------------------------------
 // govuk-frontend's own component, restyled rather than reimplemented. It is a
@@ -653,7 +557,7 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
           </div>
           <div class="x-code">
             <div class="x-code__bar">Nunjucks — <code>layouts/main.njk</code></div>
-            <pre><code>{% from "macros/defra-internal/header/macro.njk" import defraHeader %}
+            <pre tabindex="0"><code>{% from "macros/defra-internal/header/macro.njk" import defraHeader %}
 {% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
 
 {{ defraHeader({
@@ -692,7 +596,7 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
             <iframe class="x-example__frame" src="/v3/branding/examples/footer" title="Defra footer component example" height="280" loading="lazy"></iframe>
           </div>
           <div class="govuk-tabs x-tabs" data-module="govuk-tabs">
-            <h2 class="govuk-tabs__title">Code</h2>
+            <h3 class="govuk-tabs__title">Code</h3>
             <ul class="govuk-tabs__list">
               <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
                 <a class="govuk-tabs__tab" href="#footer-usage">Usage</a>
@@ -707,7 +611,7 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
             <div class="govuk-tabs__panel" id="footer-usage">
           <div class="x-code">
             <div class="x-code__bar">Nunjucks</div>
-            <pre><code>{% from "macros/defra-internal/footer/macro.njk" import defraFooter %}
+            <pre tabindex="0"><code>{% from "macros/defra-internal/footer/macro.njk" import defraFooter %}
 
 {{ defraFooter({
   getHelp: {
@@ -726,7 +630,7 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
             <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="footer-template">
             <div class="x-code">
               <div class="x-code__bar">Nunjucks — <code>footer/template.njk</code></div>
-              <pre><code>{#
+              <pre tabindex="0"><code>{#
   defra-internal — footer
 
   Carries the same information as the v1 GDS footer, minus the prototype tools
@@ -812,7 +716,7 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
             <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="footer-styles">
             <div class="x-code">
               <div class="x-code__bar">SCSS — <code>_defra-internal.scss</code>, footer section</div>
-              <pre><code>// -----------------------------------------------------------------------------
+              <pre tabindex="0"><code>// -----------------------------------------------------------------------------
 // Footer
 // -----------------------------------------------------------------------------
 // Sticky footer — on pages using the Defra footer, keep it at the bottom of the
@@ -938,7 +842,7 @@ body:has(&gt; .defra-internal-footer) {
 
           <div class="x-code x-code--standalone">
             <div class="x-code__bar">SCSS — <code>app/assets/sass/settings.scss</code></div>
-            <pre><code>// =============================================================================
+            <pre tabindex="0"><code>// =============================================================================
 // Sass settings
 // -----------------------------------------------------------------------------
 // The Prototype Kit imports this file BEFORE govuk-frontend and the other
@@ -977,7 +881,7 @@ $govuk-include-default-font-face: true;</code></pre>
 
           <div class="x-code x-code--standalone">
             <div class="x-code__bar">SCSS — <code>_defra-internal.scss</code>, typeface section</div>
-            <pre><code>// -----------------------------------------------------------------------------
+            <pre tabindex="0"><code>// -----------------------------------------------------------------------------
 // Typeface — Arial instead of GDS Transport.
 //
 // Setting the token is enough: every GOV.UK Frontend component asks for its
