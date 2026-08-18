@@ -38,6 +38,24 @@ service name and its links are **govuk-frontend's own `govukServiceNavigation`**
 used as it ships and rendered as a sibling. That is how the GOV.UK header and
 service navigation pair up.
 
+So there are **two lists, and they are not interchangeable**:
+
+| Variable | What it is | Component |
+| --- | --- | --- |
+| `navigation` | Places to go | `govukServiceNavigation`, the green band |
+| `accountNavigation` | Who you are | `defraHeader`, the Defra bar above it |
+
+Both use govuk-frontend's `{ text, href, current }` item shape, so a service
+builds a second list rather than learning a second param. `defraHeader`'s param
+is called `navigation` because it is that component's navigation — the
+distinction lives in the variable names at the call site, where both are visible
+at once.
+
+Neither list is written in a template. They are built upstream in
+`app/lib/navigation.js` and put on `res.locals`, mirroring how the real service
+builds them in its Nunjucks context (`build-navigation.js` → `context.js` →
+`page.njk`). That file is the worked example.
+
 `.defra-internal` on `<body>` only restyles the navigation. The GDS grey band
 becomes a light tint of the brand green, the links become green, and hover
 darkens the green. Everything else is govuk-frontend's, untouched: no underline
@@ -65,7 +83,7 @@ typography.
 {{ defraHeader({
   organisationName: "Department for Environment,<br>Food &amp; Rural Affairs",
   homepageUrl: "/",
-  user: { name: "Syed Raza", signOutUrl: "#" }
+  navigation: accountNavigation
 }) }}
 
 {# The regulator is context for every link in the row, not a destination, so it
@@ -78,7 +96,7 @@ typography.
   serviceName: "pEPR: Regulators' Service",
   serviceUrl: "/v3/regulator-index",
   navigationId: "service-navigation",
-  navigation: [{ href: "#", text: "Search" }, { href: "#", text: "Manage account" }],
+  navigation: navigation,
   slots: { end: regulatorContext }
 }) }}
 
@@ -92,10 +110,16 @@ typography.
 
 Every param is optional:
 
-- omit `user` to hide the account menu
+- omit `navigation` to hide the account menu
 - omit `getHelp` to hide the contact block
 - set `licence: false` to drop the Open Government Licence line
 - set `copyright: false` to drop the Crown copyright line
+
+Two strings in the account menu are **fixed by convention**: "Sign out" and the
+"Signed in as " prefix. They used to be hardcoded in the template, which made
+that automatic; now they are caller data, so the convention is written down here
+instead. One service should not name the same action two things. The routes are
+the service's own.
 
 ## Brand
 
@@ -145,7 +169,7 @@ well, or you get the chrome without the typeface:
 {% from "macros/defra-internal/header/macro.njk" import defraHeader %}
 
 {% block header %}
-  {{ defraHeader({ organisationName: "Environment Agency", user: { name: "Test User" } }) }}
+  {{ defraHeader({ organisationName: "Environment Agency", navigation: accountNavigation }) }}
 {% endblock %}
 ```
 
