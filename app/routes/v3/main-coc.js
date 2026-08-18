@@ -2069,9 +2069,11 @@ function registerMainCocRoutes (router) {
     }
   }
 
-  // Two summary designs over the same data and the same tables.
+  // Two summary designs over the same data and the same tables. The doughnut
+  // design is the one the regulator index links to, so it has a url of its own
+  // rather than an option-numbered one.
   router.get('/certificates-of-compliance/main/report', renderReport('report'))
-  router.get('/certificates-of-compliance/main/report--charts', renderReport('report--charts'))
+  router.get('/certificates-of-compliance/main/dp-report', renderReport('dp-report'))
 
   // The designs with no chart of any kind, off the same data as the two above.
   // The third is the period as plain tables, on a page of its own under the
