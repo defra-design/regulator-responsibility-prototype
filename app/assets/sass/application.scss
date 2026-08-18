@@ -187,6 +187,17 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
     }
 }
 
+// A sample that pictures a page rather than a wide export. There are no columns
+// to keep reachable, so it scales to the width it sits in — left to scroll, the
+// page edge is cut off and the shot reads as broken.
+.change__sample--fit {
+    overflow-x: visible;
+
+    .change__screenshot {
+        max-width: 100%;
+    }
+}
+
 // The "Latest changes" block on an index milestone card. Sits below the card's
 // own content, separated by a rule rather than a heavier container.
 .index__changes {

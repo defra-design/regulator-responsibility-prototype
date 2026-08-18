@@ -123,7 +123,8 @@
       {# What the change produces, where a before/after of the page cannot show
          it — the columns in a CSV export being the case this was built for.
          Full width and scrollable: these are wide, and cropping one hides the
-         very columns it is here to show. #}
+         very columns it is here to show. A sample that pictures a page rather
+         than an export sets `fit` and scales to the width instead. #}
       {% if change.samples and change.samples.length %}
         <h2 class="govuk-heading-m govuk-!-margin-top-6">What you get</h2>
 
@@ -141,7 +142,7 @@
           {% if sample.caption %}
             <p class="govuk-body-s govuk-!-margin-bottom-2">{{ sample.caption }}</p>
           {% endif %}
-          <div class="change__sample govuk-!-margin-bottom-6">
+          <div class="change__sample{% if sample.fit %} change__sample--fit{% endif %} govuk-!-margin-bottom-6">
             <a href="/public/images/{{ sample.image }}" target="_blank" rel="noreferrer noopener">
               <img src="/public/images/{{ sample.image }}" alt="{{ sample.alt or sample.label }}" class="change__screenshot">
             </a>
