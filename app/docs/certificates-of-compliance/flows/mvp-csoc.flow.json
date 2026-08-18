@@ -1,9 +1,9 @@
 {
   "title": "MVP certificates and statements of compliance",
-  "description": "Userflow diagrams for the MVP certificate of compliance journeys: accepting a certificate, cancelling a certificate, and the validation error path.",
+  "description": "Userflow diagrams for the MVP certificate of compliance journeys: accepting a certificate, cancelling a certificate, the validation error path, and viewing the period report.",
   "topic": "certificates-of-compliance",
   "slug": "mvp-csoc",
-  "date": "2026-07-08",
+  "date": "2026-08-18",
   "scenarios": [
     {
       "name": "Accept a certificate",
@@ -136,6 +136,31 @@
           "url": "/v3/certificates-of-compliance/main/accept-certificate",
           "label": "Error state",
           "note": "Error summary and inline field error"
+        }
+      ]
+    },
+    {
+      "name": "View report",
+      "description": "Regulator opens the report on the certificates the period produced.",
+      "steps": [
+        {
+          "id": "regulator-index",
+          "url": "/v3/certificates-of-compliance/main/regulator-index",
+          "label": "Regulator index",
+          "note": "The report sits under the certificates link, not beside it",
+          "next": [
+            {
+              "click": "a[href*=\"dp-report\"]",
+              "to": "dp-report",
+              "label": "Direct producer – CSoC process report"
+            }
+          ]
+        },
+        {
+          "id": "dp-report",
+          "url": "/v3/certificates-of-compliance/main/dp-report",
+          "label": "Direct producer – CSoC process report",
+          "note": "Obligated producers and cancelled submissions for the relevant year. The organisations behind each figure are in the spreadsheet"
         }
       ]
     }
