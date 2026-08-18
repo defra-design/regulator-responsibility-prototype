@@ -194,7 +194,7 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
 {{ defraHeader({
   organisationName: "Department for Environment,&lt;br&gt;Food &amp;amp; Rural Affairs",
   homepageUrl: "/",
-  user: { name: "Syed Raza", signOutUrl: "#" }
+  navigation: accountNavigation
 }) }}</code></pre>
           </div>
             </div>
@@ -213,21 +213,36 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
   links and the regulator the person works for all belong to that component,
   not to this one.
 
-  Signing out is not a param of its own. A person is either signed in, with a
-  name and a way out, or they are not — one state, so one param. Pass `user`
-  and the account menu renders both; omit it and nothing renders, which is what
-  a signed-out page needs. There is no sign-in param: this header belongs to
-  pages you are already on, so signing in belongs on a page, not in the chrome.
+  The account menu is a list, not a bespoke user object, so it takes the shape a
+  service already builds for the service navigation: { text, href, current }. An
+  item with an `href` is a link; one without is plain text, which is how the
+  signed-in person's name renders. Pass nothing and no menu renders, which is
+  what a signed-out page needs. There is no sign-in param: this header belongs
+  to pages you are already on, so signing in belongs on a page, not the chrome.
+
+  The param is `navigation` because that is what this shape is called
+  everywhere. A service that already has a `navigation` feeding
+  govukServiceNavigation builds a SECOND list for this one — call it
+  `accountNavigation` — and passes `navigation: accountNavigation`. Two lists,
+  because they are two things: places to go, and who you are. Worked example in
+  app/lib/navigation.js.
+
+  There is no `html` key beside `text`. Nothing in an account menu is markup.
 
   params:
     organisationName  {string}  logo lock-up text; use &lt;br&gt; to control wrapping
     homepageUrl       {string}  where the lock-up links to (default "/")
-    user              {object}  { name, signOutUrl } shown top right; omit on a
-                                signed-out page to hide the account menu
+    navigation        {array}   [{ text, href, current, visuallyHiddenText }]
+                                shown top right; omit on a signed-out page to
+                                hide the account menu. No `href` renders plain
+                                text. `current` sets aria-current="page", the
+                                same as govuk-frontend. `visuallyHiddenText` is
+                                an optional screen-reader prefix, e.g.
+                                "Signed in as " before a person's name.
 
   Styles: app/assets/sass/_defra-internal.scss
 #}
-{# No `role="banner"`. A top-level `<header>` already is one, and govuk-frontend
+{# No `role="banner"`. A top-level `&lt;header&gt;` already is one, and govuk-frontend
    dropped the explicit role from its own header for the same reason. #}
 &lt;header class="defra-internal-header"&gt;
   &lt;div class="govuk-width-container"&gt;
@@ -239,15 +254,16 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
       &lt;/div&gt;
       {# A div, not a nav. The GOV.UK header marks its navigation up as `nav`
          because it is a set of destinations; a name and one action is not. #}
-      {% if params.user %}
+      {% if params.navigation.length %}
         &lt;div class="defra-internal-header__account-menu"&gt;
           &lt;ul&gt;
-            {% if params.user.name %}
-              &lt;li&gt;&lt;span class="govuk-visually-hidden"&gt;Signed in as &lt;/span&gt;{{ params.user.name }}&lt;/li&gt;
-            {% endif %}
-            {# The wording is fixed: one service should not name the same action
-               two things. The route is not, because it is the service's own. #}
-            &lt;li&gt;&lt;a href="{{ params.user.signOutUrl | default('#') }}"&gt;Sign out&lt;/a&gt;&lt;/li&gt;
+            {% for item in params.navigation %}
+              {# Captured once and used in both branches, the way govuk-frontend's
+                 own service navigation builds its items. `safe` on output only
+                 prevents double-escaping — both values are escaped at capture. #}
+              {%- set itemContent %}{% if item.visuallyHiddenText %}&lt;span class="govuk-visually-hidden"&gt;{{ item.visuallyHiddenText }}&lt;/span&gt;{% endif %}{{ item.text }}{% endset -%}
+              &lt;li&gt;{% if item.href %}&lt;a href="{{ item.href }}"{% if item.current %} aria-current="page"{% endif %}&gt;{{ itemContent | safe }}&lt;/a&gt;{% else %}{{ itemContent | safe }}{% endif %}&lt;/li&gt;
+            {% endfor %}
           &lt;/ul&gt;
         &lt;/div&gt;
       {% endif %}
@@ -411,9 +427,9 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
                 <td class="govuk-table__cell">Where the logo links to. Defaults to <code>/</code>.</td>
               </tr>
               <tr class="govuk-table__row">
-                <td class="govuk-table__cell"><code>user</code></td>
-                <td class="govuk-table__cell">object</td>
-                <td class="govuk-table__cell"><code>{ name, signOutUrl }</code>, shown top right. Passing it renders the name and Sign out together; omit it and no account menu renders. The link wording is fixed — one service should not name the same action two things — and <code>signOutUrl</code> is where it goes.</td>
+                <td class="govuk-table__cell"><code>navigation</code></td>
+                <td class="govuk-table__cell">array</td>
+                <td class="govuk-table__cell">The account menu, shown top right. Items are <code>{ text, href, current }</code> — the same shape <code>govukServiceNavigation</code> takes. An item with an <code>href</code> renders as a link, one without as plain text, which is how the signed-in person's name is shown. <code>current</code> sets <code>aria-current="page"</code>. <code>visuallyHiddenText</code> is an optional screen-reader prefix, e.g. <code>"Signed in as "</code> before a name. Omit the whole param and no account menu renders.</td>
               </tr>
             </tbody>
           </table>
@@ -563,7 +579,7 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
 {% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
 
 {{ defraHeader({
-  user: { name: currentUser.userName }
+  navigation: accountNavigation
 }) }}
 
 {# The regulator is context for every link in the row, not a destination, so it
@@ -576,13 +592,89 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
   serviceName: serviceName,
   serviceUrl: "/v3/regulator-index",
   navigationId: "service-navigation",
-  navigation: [
-    { href: "#", text: "Search" },
-    { href: "#", text: "Manage account" }
-  ],
+  navigation: navigation,
   slots: { end: regulatorContext }
 }) }}</code></pre>
           </div>
+
+          <h3 class="govuk-heading-m">Two lists, not one</h3>
+
+          <p class="govuk-body">Both components take a list of links, and both call the param <code>navigation</code>. They are not the same list:</p>
+
+          <table class="govuk-table">
+            <caption class="govuk-table__caption govuk-table__caption--s">The chrome's two navigation lists</caption>
+            <thead class="govuk-table__head">
+              <tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Variable</th>
+                <th scope="col" class="govuk-table__header">What it is</th>
+                <th scope="col" class="govuk-table__header">Component</th>
+              </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><code>navigation</code></td>
+                <td class="govuk-table__cell">Places to go</td>
+                <td class="govuk-table__cell"><code>govukServiceNavigation</code>, the green band</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><code>accountNavigation</code></td>
+                <td class="govuk-table__cell">Who you are</td>
+                <td class="govuk-table__cell"><code>defraHeader</code>, the Defra bar above it</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="govuk-body">Both use the same <code>{ text, href, current }</code> item shape, so a service builds a second list rather than learning a second param. The distinction lives in the variable names at the call site, where both are visible at once.</p>
+
+          <h3 class="govuk-heading-m">Building the lists</h3>
+
+          <p class="govuk-body">Neither list is written in a template. They are built upstream and injected into every render, the way this service already builds its service navigation. Add a second builder beside the first:</p>
+
+          <div class="x-code">
+            <div class="x-code__bar">JavaScript — <code>src/config/nunjucks/context/build-navigation.js</code></div>
+            <pre tabindex="0"><code>export function buildNavigation(request) {
+  // ...unchanged: the service links, { text, href, current }
+}
+
+export function buildAccountNavigation(request) {
+  const user = request.yar.get('user')
+  if (!user) return []
+
+  return [
+    { text: user.name, visuallyHiddenText: 'Signed in as ' },
+    { text: 'Sign out', href: '/logout' }
+  ]
+}</code></pre>
+          </div>
+
+          <p class="govuk-body">Return <code>[]</code> when nobody is signed in and no account menu renders, which is what a signed-out page needs. Then expose it alongside <code>navigation</code>:</p>
+
+          <div class="x-code">
+            <div class="x-code__bar">JavaScript — <code>src/config/nunjucks/context/context.js</code></div>
+            <pre tabindex="0"><code>return {
+  // ...
+  navigation: buildNavigation(request),
+  accountNavigation: buildAccountNavigation(request),
+  getAssetPath(asset) { /* ... */ }
+}</code></pre>
+          </div>
+
+          <p class="govuk-body">Both are then on the context of every page, and the layout passes each to its own component:</p>
+
+          <div class="x-code">
+            <div class="x-code__bar">Nunjucks — <code>src/server/common/templates/layouts/page.njk</code></div>
+            <pre tabindex="0"><code>{% block govukHeader %}
+  {{ defraHeader({ navigation: accountNavigation }) }}
+{% endblock %}
+
+{% block govukServiceNavigation %}
+  {{ govukServiceNavigation({ navigation: navigation }) }}
+{% endblock %}</code></pre>
+          </div>
+
+          <p class="govuk-body"><code>navigation</code> keeps exactly the meaning it already has, so nothing that reads it changes. The prototype's equivalent of these two files is <code>app/lib/navigation.js</code>.</p>
+
+          <p class="govuk-body">Two strings in the account menu are fixed by convention: <strong>Sign out</strong> and the <strong>Signed in as</strong> prefix. They used to be hardcoded in the component, which made that automatic; they are caller data now, so the convention is written down instead. One service should not name the same action two things. The routes are the service's own.</p>
 
           <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
 
