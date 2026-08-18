@@ -16,6 +16,7 @@ const govukPrototypeKit = require("govuk-prototype-kit");
 const router = govukPrototypeKit.requests.setupRouter("/v3");
 
 const { findMemberById, organisationForRegion } = require('../../lib/rbac');
+const { navigationMiddleware } = require('../../lib/navigation');
 
 // Import route modules
 const { registerManageRegistrationRoutes } = require('./manage-registration');
@@ -73,6 +74,14 @@ router.use(function (req, res, next) {
 
   next()
 })
+
+// The chrome's two navigation lists, built upstream and put on res.locals the
+// way the real service builds them in its Nunjucks context. See lib/navigation.js.
+//
+// Sits here rather than beside brandingMiddleware in routes.js because it reads
+// `currentUser`, which the middleware above sets — and that runs inside this
+// router, mounted near the foot of routes.js.
+router.use(navigationMiddleware);
 
 // Register scenarios middleware first so res.locals is populated for every v3 request
 registerScenariosRoutes(router);

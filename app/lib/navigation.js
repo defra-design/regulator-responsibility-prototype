@@ -1,0 +1,94 @@
+// ============================================
+// NAVIGATION — the lists the chrome renders
+// ============================================
+//
+// Mirrors the real service. In waste-packaging-regulators-fe the navigation is
+// built upstream and injected into every template, never assembled in the
+// template itself:
+//
+//   src/config/nunjucks/context/build-navigation.js  one builder per list
+//   src/config/nunjucks/context/context.js           puts them on the context
+//   src/server/common/templates/layouts/page.njk     passes them to components
+//
+// This file is that first step, and `navigationMiddleware` is the second. The
+// point is that a page never writes a navigation array by hand, so the shape
+// engineers build against is the shape this prototype demonstrates.
+//
+// THERE ARE TWO LISTS, AND THEY ARE NOT INTERCHANGEABLE:
+//
+//   navigation         places to go   -> govukServiceNavigation, the green band
+//   accountNavigation  who you are    -> defraHeader, the Defra bar above it
+//
+// Both use the item shape govuk-frontend's service navigation defines —
+// { text, href, current } — because a list of links is a list of links, and one
+// shape means a service builds a second array rather than learning a second
+// param. `defraHeader`'s param is called `navigation` for the same reason: it
+// is that component's navigation. The distinction lives in the variable names
+// at the call site, which is where a reader can see both at once.
+
+/**
+ * The service links — the green band under the Defra bar.
+ *
+ * `current` is exact-match on the request path, which is how the real service
+ * derives it (`request?.path === '/about'`). Both hrefs are "#" placeholders
+ * today so it always resolves false; the comparison is here so the highlight
+ * works the moment they become real paths.
+ *
+ * @param {object} req Express request
+ * @returns {Array<{text: string, href: string, current: boolean}>}
+ */
+function buildNavigation (req) {
+  const path = req && req.path
+
+  return [
+    { text: 'Search', href: '#', current: path === '#' },
+    { text: 'Manage account', href: '#', current: path === '#' }
+  ]
+}
+
+/**
+ * The account menu — the signed-in person and the way out, top right.
+ *
+ * The name has no `href`, so the macro renders it as plain text rather than a
+ * link. `visuallyHiddenText` is the only key beyond the real service's shape:
+ * without it a screen reader hears "Syed Raza" with nothing to say it is the
+ * person signed in. A plain { text, href, current } array simply omits it.
+ *
+ * Signing out sits here rather than among the service links: it is not a place
+ * to go, and a person who is signed in always has a way out.
+ *
+ * The real service would return [] when nobody is signed in — the macro renders
+ * no account menu for an empty list. This keeps the demo name so every branded
+ * page has someone in the bar, the same fallback the layout used to carry.
+ *
+ * @param {object} currentUser res.locals.currentUser, set by the v3 router
+ * @returns {Array<object>} account items in service-navigation item shape
+ */
+function buildAccountNavigation (currentUser) {
+  const name = (currentUser && currentUser.userName) || 'Syed Raza'
+
+  return [
+    { text: name, visuallyHiddenText: 'Signed in as ' },
+    { text: 'Sign out', href: '#' }
+  ]
+}
+
+/**
+ * Express middleware exposing both lists to every template.
+ *
+ * MOUNTED IN app/routes/v3/index.js, NOT IN app/routes.js — deliberately.
+ * `res.locals.currentUser` is set by the v3 router, which is required near the
+ * foot of routes.js, long after the global middleware runs. Mounted globally
+ * this would read `currentUser` before it exists and every branded page would
+ * fall back to the demo name. It sits with the thing it reads.
+ *
+ * The real service can mount its equivalent globally because its user is on the
+ * context from the start; that is the one place this mirror bends.
+ */
+function navigationMiddleware (req, res, next) {
+  res.locals.navigation = buildNavigation(req)
+  res.locals.accountNavigation = buildAccountNavigation(res.locals.currentUser)
+  next()
+}
+
+module.exports = { navigationMiddleware, buildNavigation, buildAccountNavigation }
