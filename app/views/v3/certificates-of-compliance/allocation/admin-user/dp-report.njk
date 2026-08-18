@@ -1,0 +1,30 @@
+{# The period report, on the admin-user allocation journey.
+
+   Every figure, heading and link comes from main/includes/report-body.njk —
+   the canonical report body. The journey difference is a variable, never a
+   copy of the markup: journeyBase points the spreadsheet download at this
+   journey's export route, and the back link returns to this journey's index. #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Direct producer – CSoC process report – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/certificates-of-compliance/allocation/admin-user/regulator-index"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      {# Set before the include: {% set %} inside an include does not propagate
+         back to the parent scope. #}
+      {% set journeyBase = "/" + version + "/certificates-of-compliance/allocation/admin-user" %}
+      {% set summaryVariant = 'charts' %}
+      {% include version ~ "/certificates-of-compliance/main/includes/report-body.njk" %}
+    </div>
+  </div>
+{% endblock %}

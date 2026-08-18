@@ -13,6 +13,8 @@
 var certificatesData = require('../../data/certificates.json')
 var allSubmissions = require('../../data/submissions.json')
 var cocUtils = require('../../lib/coc-utils')
+var cocReport = require('../../lib/coc-report')
+var reportWorkbook = require('../../lib/report-workbook')
 var teamConfig = require('../../data/team-config.json')
 var formatDisplayDate = require('../../utils/date-utils').formatDisplayDate
 var getObligationStatus = cocUtils.getObligationStatus
@@ -1660,6 +1662,65 @@ function registerM3AllocationRoutes (router) {
     applyPersonaForJourney(req, 'team-lead')
     res.render(version + '/certificates-of-compliance/allocation/admin-user/regulator-index', { version: version })
   })
+
+  // ------------------------------------------
+  // GET /allocation/admin-user/dp-report — the period report
+  // GET|POST /allocation/admin-user/export-report-workbook — its spreadsheet
+  // ------------------------------------------
+  //
+  // The same report main carries, against this journey's certificate array.
+  // The view model is built in lib, so neither the figures nor the page can
+  // drift between the two journeys — only the urls differ.
+  //
+  // The period is resolved to its year-end shape before it is counted: nothing
+  // pending, every submission either accepted, cancelled or still owed. The
+  // list pages keep the live mid-year data.
+  function buildAdminReport (req) {
+    var certs = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    // Direct producers only. A scheme operator submits one certificate for
+    // every member, so its row is not the same unit as a producer's and cannot
+    // share a total, a percentage or a ring with them.
+    var directProducers = certs.filter(function (cert) { return cert.type === 'direct-producer' })
+
+    // Spun to the shape the design is being reviewed at — 390 producers, 20%
+    // of them short. Nothing is written to certificates.json and no other page
+    // sees it; see DEMO SPIN in app/lib/coc-report.js. Delete these two calls
+    // to get the real population back, here and in main-coc.js together.
+    var population = cocReport.spinReportPopulation(directProducers, cocReport.SPIN)
+    var closed = cocReport.spinObligationRatio(cocReport.closeSubmissionWindow(population), cocReport.SPIN)
+
+    var base = journeyBaseFor('admin-user')
+    return cocReport.buildReportViewModel(closed, {
+      complianceYear: COMPLIANCE_YEAR,
+      urlsFor: function (cert) { return submissionUrlsFor(cert, base) },
+      tabUrlFor: function (tab) { return base + '/dp-report?tab=' + tab + '#' + tab }
+    })
+  }
+
+  router.get('/certificates-of-compliance/allocation/admin-user/dp-report', function (req, res) {
+    applyPersonaForJourney(req, 'team-lead')
+    res.render(version + '/certificates-of-compliance/allocation/admin-user/dp-report', {
+      report: buildAdminReport(req),
+      version: version
+    })
+  })
+
+  function buildAdminReportWorkbook (req, res) {
+    reportWorkbook.buildReportWorkbook(buildAdminReport(req), { complianceYear: COMPLIANCE_YEAR })
+      .then(function (file) {
+        res.setHeader('Content-Type',
+          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+        res.setHeader('Content-Disposition', 'attachment; filename="' + file.filename + '"')
+        res.send(file.body)
+      })
+      .catch(function (err) {
+        console.error('Report workbook failed:', err.message)
+        res.status(500).send('The report spreadsheet could not be built.')
+      })
+  }
+
+  router.get('/certificates-of-compliance/allocation/admin-user/export-report-workbook', buildAdminReportWorkbook)
+  router.post('/certificates-of-compliance/allocation/admin-user/export-report-workbook', buildAdminReportWorkbook)
 
   router.get('/certificates-of-compliance/allocation/admin-user/certificates', function (req, res) {
     renderTeamLeadCerts(req, res, version + '/certificates-of-compliance/allocation/admin-user/certificates')
