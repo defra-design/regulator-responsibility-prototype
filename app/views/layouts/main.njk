@@ -25,14 +25,13 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
      Thread those flags through if a branded page ever needs them. #}
   {% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
 
-  {# The bar carries the department and the signed-in person. Signing out is not
-     a place to go, so it sits with the name it belongs to rather than among the
-     navigation links — and it comes with `user` rather than being asked for
-     separately, because a person who is signed in always has a way out. #}
+  {# Two lists, built upstream in lib/navigation.js and put on res.locals — the
+     way the real service builds them in its Nunjucks context rather than in a
+     template. `accountNavigation` is who you are, `navigation` below is where
+     you can go. Both are the same { text, href, current } item shape, so a
+     service builds a second list rather than learning a second param. #}
   {{ defraHeader({
-    user: {
-      name: currentUser.userName | default("Syed Raza")
-    }
+    navigation: accountNavigation
   }) }}
 
   {# The regulator goes in the `end` slot rather than the navigation list: it is
@@ -48,10 +47,7 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
     serviceName: serviceName | default("pEPR: Regulators' Service"),
     serviceUrl: "/" ~ version ~ "/regulator-index",
     navigationId: "service-navigation",
-    navigation: [
-      { href: "#", text: "Search" },
-      { href: "#", text: "Manage account" }
-    ],
+    navigation: navigation,
     slots: { end: regulatorContext }
   }) }}
 {% else %}

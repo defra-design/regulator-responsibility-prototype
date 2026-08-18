@@ -27,7 +27,10 @@
   {{ defraHeader({
     organisationName: "Department for Environment,<br>Food &amp; Rural Affairs",
     homepageUrl: "/",
-    user: { name: "Syed Raza" }
+    navigation: [
+      { text: "Syed Raza", visuallyHiddenText: "Signed in as " },
+      { text: "Sign out", href: "#" }
+    ]
   }) }}
 
   {% set regulatorContext %}
