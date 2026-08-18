@@ -1648,6 +1648,19 @@ function registerM3AllocationRoutes (router) {
     res.render(version + '/certificates-of-compliance/allocation/admin-user/scenario', { version: version })
   })
 
+  // ------------------------------------------
+  // GET /allocation/admin-user/regulator-index — the journey's entry point
+  // ------------------------------------------
+  //
+  // The service index a regulator signs in to, with certificates and the
+  // period report pointing at this journey rather than main's. Routed rather
+  // than left to auto-serve so the persona is set before anything downstream
+  // reads it.
+  router.get('/certificates-of-compliance/allocation/admin-user/regulator-index', function (req, res) {
+    applyPersonaForJourney(req, 'team-lead')
+    res.render(version + '/certificates-of-compliance/allocation/admin-user/regulator-index', { version: version })
+  })
+
   router.get('/certificates-of-compliance/allocation/admin-user/certificates', function (req, res) {
     renderTeamLeadCerts(req, res, version + '/certificates-of-compliance/allocation/admin-user/certificates')
   })
