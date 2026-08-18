@@ -13,12 +13,38 @@
 // Brand: Defra green #00a33b. Typeface: Arial (replacing GDS Transport).
 // =============================================================================
 
+@use "sass:color";
+@use "sass:math";
+
+// govuk-tint() and govuk-shade() exist in GOV.UK Frontend 5 and were REMOVED in
+// 6. Sass does not error on an unknown function — it passes the call through as
+// literal CSS — so calling them straight would build green on 6 and silently
+// drop the two colours below. These are the govuk functions' own bodies (see
+// helpers/_colour.scss): mix toward white, mix toward black, then round the
+// channels the way its private _as-hexadecimal() did. Local means the brand
+// colours stay derived rather than frozen, on either major version.
+@function _defra-internal-round($colour) {
+  @return rgb(
+    math.round(color.channel($colour, "red", $space: rgb)),
+    math.round(color.channel($colour, "green", $space: rgb)),
+    math.round(color.channel($colour, "blue", $space: rgb))
+  );
+}
+
+@function defra-internal-tint($colour, $percentage) {
+  @return _defra-internal-round(color.mix(#ffffff, $colour, $percentage));
+}
+
+@function defra-internal-shade($colour, $percentage) {
+  @return _defra-internal-round(color.mix(#000000, $colour, $percentage));
+}
+
 $defra-internal-brand: #00a33b;
 $defra-internal-footer-link: #3b3b3b;
 
 // The navigation band: the brand green washed out to the lightest tint that
 // still reads as a band rather than an off-white.
-$defra-internal-nav-background: govuk-tint($defra-internal-brand, 92%);
+$defra-internal-nav-background: defra-internal-tint($defra-internal-brand, 92%);
 
 // Green as the interaction colour, one step darker than the brand. The brand
 // green itself is 2.6:1 on that band — nowhere near readable — where GOV.UK's
@@ -29,7 +55,7 @@ $defra-internal-link: govuk-colour("green");
 // link darkens rather than changing hue. govuk-frontend pairs `$govuk-link-colour`
 // with dark-blue; there is no "dark green" in the palette, so it is shaded here
 // by the same order of magnitude.
-$defra-internal-link-hover: govuk-shade($defra-internal-link, 40%);
+$defra-internal-link-hover: defra-internal-shade($defra-internal-link, 40%);
 
 // The crest ships with GOV.UK Frontend. `$govuk-images-path` is re-asserted at
 // the top of application.scss, so the standard helper resolves correctly here.
