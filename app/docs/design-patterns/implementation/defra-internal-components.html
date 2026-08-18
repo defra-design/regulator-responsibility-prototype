@@ -676,6 +676,57 @@ export function buildAccountNavigation(request) {
 
           <p class="govuk-body">Two strings in the account menu are fixed by convention: <strong>Sign out</strong> and the <strong>Signed in as</strong> prefix. They used to be hardcoded in the component, which made that automatic; they are caller data now, so the convention is written down instead. One service should not name the same action two things. The routes are the service's own.</p>
 
+          <h3 class="govuk-heading-m">Porting the components into a service</h3>
+
+          <p class="govuk-body">Three things travel, not one. The Nunjucks on its own renders unstyled.</p>
+
+          <table class="govuk-table">
+            <caption class="govuk-table__caption govuk-table__caption--s">What to copy, and where it goes</caption>
+            <thead class="govuk-table__head">
+              <tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">From the prototype</th>
+                <th scope="col" class="govuk-table__header">Into the service</th>
+              </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><code>app/views/macros/defra-internal/</code></td>
+                <td class="govuk-table__cell"><code>src/server/common/components/defra-internal/</code> — already a Nunjucks root, so it imports as <code>defra-internal/header/macro.njk</code></td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell"><code>app/assets/sass/_defra-internal.scss</code></td>
+                <td class="govuk-table__cell"><code>src/client/stylesheets/</code>, with one line added — see below</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">The font tokens in <code>settings.scss</code></td>
+                <td class="govuk-table__cell">Set before GOV.UK Frontend compiles, or the chrome renders in GDS Transport</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="govuk-body">Then put <code>defra-internal</code> on <code>&lt;body&gt;</code>. Nothing else switches the typeface or the navigation band.</p>
+
+          <h4 class="govuk-heading-s">The SCSS needs one added line</h4>
+
+          <p class="govuk-body">This prototype runs on the GOV.UK Prototype Kit, whose own entry stylesheet uses the legacy <code>@import</code> system and pulls settings, plugins and this project's Sass into one global scope. GOV.UK Frontend's helpers are therefore already in scope here, and the partial does not declare them.</p>
+
+          <p class="govuk-body">A service on the module system does declare them. Add this at the top of the partial, above the existing <code>@use</code> lines:</p>
+
+          <div class="x-code">
+            <div class="x-code__bar">SCSS — <code>_defra-internal.scss</code>, when ported</div>
+            <pre tabindex="0"><code>@use "govuk-frontend/dist/govuk/base" as *;</code></pre>
+          </div>
+
+          <p class="govuk-body"><code>base</code> rather than the package root: it carries the settings, tools and helpers and emits no CSS, so it will not duplicate the stylesheet the service already loads. The line cannot live in the prototype's copy — Sass hard-errors with <em>"This module and the new module both define a variable named <code>$govuk-font-family</code>"</em> when a <code>@use</code>d module meets the same settings already <code>@import</code>ed globally.</p>
+
+          <h4 class="govuk-heading-s">Two functions were removed in GOV.UK Frontend 6</h4>
+
+          <p class="govuk-body"><code>govuk-tint()</code> and <code>govuk-shade()</code> exist in v5 and are gone in v6. Sass does not error on an unknown function — it passes the call through as literal CSS — so a service on v6 builds green and silently loses the green navigation band and the link hover colour.</p>
+
+          <p class="govuk-body">That is why the partial carries its own <code>defra-internal-tint()</code> and <code>defra-internal-shade()</code>: the same implementations, so the brand colours stay derived on either major version. Nothing to change when porting — but do not swap them back.</p>
+
+          <p class="govuk-body">Otherwise the two versions agree. <code>govuk-crest.svg</code> ships in both; every other helper the partial uses exists in both; the <code>govuk-service-navigation__*</code> classes it restyles are unchanged; <code>slots.end</code> still holds the regulator name; and <code>current</code> still maps to <code>aria-current="page"</code>. Colours that shift — the palette green moving from <code>#00703c</code> to <code>#0f7a52</code> — are the 2025 rebrand doing its job, and the hover tracks it automatically.</p>
+
           <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
 
           <h2 class="govuk-heading-l" id="footer">Footer</h2>

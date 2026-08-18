@@ -12,6 +12,12 @@ folder can take Defra chrome while the prototype stays on GOV.UK Frontend.
 They live in `app/views/macros/` rather than `app/views/includes/` because they
 are callable components with a params API, not fragments you paste in.
 
+Each `macro.njk` includes its template with a **relative** path,
+`{%- include "./template.njk" -%}`, the way govuk-frontend's own macros do. So
+the folder can be dropped into a service's components directory and imported
+from there without editing anything. The SCSS needs one line added when it
+travels — see "Porting the components into a service" in the implementation doc.
+
 **For handover to engineers:** the implementation doc at
 `/docs/design-patterns/implementation/defra-internal-components` shows each
 component rendered live, with its Nunjucks, params and SCSS. Previews come from
