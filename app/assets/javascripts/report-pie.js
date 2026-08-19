@@ -26,9 +26,11 @@
 //                                         and the share are read out of the
 //                                         legend, so there is one source of
 //                                         each figure on the page
-//     [data-segment-item="<key>"]         one legend row per segment
-//       .v3-report-donut-legend__count    that segment's count, as text
-//       .v3-report-donut-legend__percent  that segment's share, as text
+//     [data-segment-item="<key>"]         the status cell of one segment's row
+//                                         in the figures table; its <tr> is
+//                                         what gets highlighted, and the
+//                                         count and share are read out of the
+//                                         two cells beside it
 //
 // PROGRESSIVE ENHANCEMENT. The chart is the only thing this file produces.
 // Every figure in it is already on the page as text — the figure in the hole,
@@ -176,14 +178,18 @@
       frame = window.requestAnimationFrame(step)
     }
 
-    var legendEls = root.querySelectorAll('[data-segment-item]')
+    // One entry per segment row: the cell that carries the key and the tab
+    // stop, and the row it sits in, which is what the highlight fills.
+    var rows = [].map.call(root.querySelectorAll('[data-segment-item]'), function (cell) {
+      return { key: cell.getAttribute('data-segment-item'), cell: cell, row: cell.closest('tr') }
+    })
 
-    // The count and the percentage are read out of the legend rather than
-    // repeated in a data attribute — one source on the page, so the chart and
-    // the legend cannot drift apart.
-    function textIn (item, className) {
-      var node = item.querySelector('.' + className)
-      return node ? node.textContent.trim() : ''
+    // The count and the percentage are read out of the row's own cells rather
+    // than repeated in a data attribute — one source on the page, so the chart
+    // and the table cannot drift apart.
+    function cellText (row, index) {
+      var cells = row ? row.querySelectorAll('.govuk-table__cell') : []
+      return cells[index] ? cells[index].textContent.trim() : ''
     }
 
     function highlight (key) {
@@ -191,19 +197,20 @@
         return entry.path.getAttribute('data-segment') === key ? HOVER_RADIUS : OUTER_RADIUS
       }))
 
-      legendEls.forEach(function (item) {
-        var isMatch = item.getAttribute('data-segment-item') === key
-        item.classList.toggle('v3-report-donut-legend__item--muted', !isMatch)
+      rows.forEach(function (entry) {
+        var isMatch = entry.key === key
+        // Filled, not faded. Every other row stays at full contrast.
+        if (entry.row) entry.row.classList.toggle('v3-report-chart-table__row--active', isMatch)
         if (!isMatch) return
-        if (centreNumber) centreNumber.textContent = textIn(item, 'v3-report-donut-legend__count')
-        if (centreLabel) centreLabel.textContent = textIn(item, 'v3-report-donut-legend__percent')
+        if (centreNumber) centreNumber.textContent = cellText(entry.row, 0)
+        if (centreLabel) centreLabel.textContent = cellText(entry.row, 1)
       })
     }
 
     function clear () {
       tweenTo(paths.map(function () { return OUTER_RADIUS }))
-      legendEls.forEach(function (item) {
-        item.classList.remove('v3-report-donut-legend__item--muted')
+      rows.forEach(function (entry) {
+        if (entry.row) entry.row.classList.remove('v3-report-chart-table__row--active')
       })
       if (centreNumber) centreNumber.textContent = restNumber
       if (centreLabel) centreLabel.textContent = restLabel
@@ -215,10 +222,14 @@
       entry.path.addEventListener('mouseleave', clear)
     })
 
-    legendEls.forEach(function (item) {
-      var key = item.getAttribute('data-segment-item')
-      item.addEventListener('mouseenter', function () { highlight(key) })
-      item.addEventListener('mouseleave', clear)
+    // Both directions, and by keyboard as well as by pointer: the status cell
+    // is a tab stop, so focus lights the same row and the same arc.
+    rows.forEach(function (entry) {
+      var target = entry.row || entry.cell
+      target.addEventListener('mouseenter', function () { highlight(entry.key) })
+      target.addEventListener('mouseleave', clear)
+      entry.cell.addEventListener('focus', function () { highlight(entry.key) })
+      entry.cell.addEventListener('blur', clear)
     })
   }
 

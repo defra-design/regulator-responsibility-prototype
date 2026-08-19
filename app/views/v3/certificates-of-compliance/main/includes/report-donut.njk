@@ -15,10 +15,10 @@
   Colour is by segment key, not by position: obligations met is green and not
   met is red on both rings, because they mean the same thing on both.
 
-  Accessibility: the SVG is decorative. Every figure in it is repeated in the
-  legend beside it, and again in the visually hidden table. Colour is never the
+  Accessibility: the SVG is decorative. Every figure in it is in the table
+  beside it, which is the only copy of them on the page. Colour is never the
   only channel — each figure is named and numbered. Without JavaScript the page
-  is unchanged; the hover highlight is the only thing lost.
+  is unchanged; the highlight is the only thing lost.
 
   Requires in the parent scope:
     report            — view model, for the shared geometry in report.donut
@@ -28,15 +28,23 @@
     donutLabel        — what that figure is
     donutTotal        — the ring's whole, the 100% the segments are shares of
     donutTotalLabel   — what that whole is
-    donutCountLabel   — what the count column of the hidden table counts
-    donutTableCaption — caption for the visually hidden data table
+    donutCountLabel   — what the count column of the table counts
+    donutTableCaption — caption for the data table
 
   Optional: donutCentreLabel / donutCentreCount / donutCentrePercent — see
   report-chart-table.njk.
 #}
 
+{# One third and two thirds, not two halves. The chart is 300px wide at most,
+   which a third already holds, and the table needs the rest: at a half each it
+   ran past its column and the longer statuses wrapped onto two lines.
+
+   Side by side from desktop only. Below that a third is narrower than the
+   chart's 300px, so the ring shrank while the figure in its hole did not, and
+   the figure ran out over the arcs. Stacked, the chart keeps its full size and
+   the table gets the whole width. #}
 <div class="govuk-grid-row v3-report-summary-row govuk-!-margin-bottom-8" data-module="app-report-donut">
-  <div class="govuk-grid-column-one-half">
+  <div class="govuk-grid-column-full govuk-grid-column-one-third-from-desktop">
     {# The group is rotated -90deg so the first segment starts at 12 o'clock.
        Type inside is sized in the viewBox's own units — see the SCSS. #}
     <svg class="v3-report-donut" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
@@ -71,9 +79,9 @@
     </svg>
   </div>
 
-  <div class="govuk-grid-column-one-half">
-    {% include version ~ "/certificates-of-compliance/main/includes/report-chart-legend.njk" %}
+  <div class="govuk-grid-column-full govuk-grid-column-two-thirds-from-desktop">
+    {# The figures, as a table, in place of the legend that used to sit here.
+       It is the only copy of them on the page — see report-chart-table.njk. #}
+    {% include version ~ "/certificates-of-compliance/main/includes/report-chart-table.njk" %}
   </div>
 </div>
-
-{% include version ~ "/certificates-of-compliance/main/includes/report-chart-table.njk" %}

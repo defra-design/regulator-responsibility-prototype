@@ -24,11 +24,10 @@
   met is red on both rings, because they mean the same thing on both.
 
   Accessibility: the SVG is decorative and drawn client-side. Every figure in
-  it is in the legend beside it as text, and again in the visually hidden
-  table, both rendered by the server. Without JavaScript the reader loses a
-  picture and no information — the figure in the hole is real text and is there
-  either way. Colour is never the only channel — each figure is named and
-  numbered.
+  it is in the table beside it, which the server renders and which is the only
+  copy of them on the page. Without JavaScript the reader loses a picture and
+  no information — the figure in the hole is real text and is there either way.
+  Colour is never the only channel — each figure is named and numbered.
 
   Requires in the parent scope:
     donutHeading      — what the ring is of
@@ -37,15 +36,23 @@
     donutLabel        — what that figure is
     donutTotal        — the ring's whole, the 100% the segments are shares of
     donutTotalLabel   — what that whole is
-    donutCountLabel   — what the count column of the hidden table counts
-    donutTableCaption — caption for the visually hidden data table
+    donutCountLabel   — what the count column of the table counts
+    donutTableCaption — caption for the data table
 
   Optional: donutCentreLabel / donutCentreCount / donutCentrePercent — see
   report-chart-table.njk.
 #}
 
+{# One third and two thirds, not two halves. The chart is 300px wide at most,
+   which a third already holds, and the table needs the rest: at a half each it
+   ran past its column and the longer statuses wrapped onto two lines.
+
+   Side by side from desktop only. Below that a third is narrower than the
+   chart's 300px, so the ring shrank while the figure in its hole did not, and
+   the figure ran out over the arcs. Stacked, the chart keeps its full size and
+   the table gets the whole width. #}
 <div class="govuk-grid-row v3-report-summary-row govuk-!-margin-bottom-8" data-module="app-report-pie">
-  <div class="govuk-grid-column-one-half">
+  <div class="govuk-grid-column-full govuk-grid-column-one-third-from-desktop">
     <div class="v3-report-pie">
       {# Empty until the chart is drawn into it. It holds its height from the
          SCSS so the page does not jump as the SVG lands. #}
@@ -87,9 +94,9 @@
     ]</script>
   </div>
 
-  <div class="govuk-grid-column-one-half">
-    {% include version ~ "/certificates-of-compliance/main/includes/report-chart-legend.njk" %}
+  <div class="govuk-grid-column-full govuk-grid-column-two-thirds-from-desktop">
+    {# The figures, as a table, in place of the legend that used to sit here.
+       It is the only copy of them on the page — see report-chart-table.njk. #}
+    {% include version ~ "/certificates-of-compliance/main/includes/report-chart-table.njk" %}
   </div>
 </div>
-
-{% include version ~ "/certificates-of-compliance/main/includes/report-chart-table.njk" %}

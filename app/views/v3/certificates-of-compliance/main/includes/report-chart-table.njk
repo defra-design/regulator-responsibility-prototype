@@ -1,16 +1,34 @@
 {#
-  A chart as data, for anyone not reading it.
+  A chart's figures, as a GOV.UK table.
+
+  One table, read by everyone. It sits beside the ring in place of the legend
+  it replaces, and it is also the chart as far as a screen reader is concerned
+  — the SVG is decorative and announces nothing. There is no second, hidden
+  copy of these figures: two tables of the same numbers meant a screen reader
+  heard every one of them twice.
 
   Shared by both drawings of the report's rings — the hand-drawn one in
-  report-donut.njk and the d3-shape one in report-pie.njk. Both SVGs are
-  decorative and announce nothing, so this table is the chart as far as a
-  screen reader is concerned, and it has to say the same thing whichever
-  drawing is on the page.
+  report-donut.njk and the d3-shape one in report-pie.njk — so the two cannot
+  say different things.
 
   The whole comes first, because it is the 100% every figure beneath it is a
-  share of.
+  share of, then the grouping figure where the ring has one, then a row per
+  segment. Only the segment rows carry a swatch, because only they are drawn.
+
+  HIGHLIGHT. Each segment row is tied to its arc: pointing at either one
+  highlights both, and the figure in the ring's hole changes to that segment's.
+  The row is highlighted by filling it, not by fading the others — fading text
+  to 50% drops it below the contrast minimum, and the reader loses the figures
+  they were not pointing at. The fill is joined by a bar down the left edge, so
+  the highlight is a change of shape and not only of colour.
+
+  Each segment row is focusable, so the highlight follows the keyboard as well
+  as the pointer, and takes the Design System's focus state when it does. It
+  carries no action: everything the highlight shows is already in the row, so
+  nothing is lost by not using it.
 
   Requires in the parent scope:
+    donutHeading      — what the ring is of
     donutSegments     — the segments, in ring order
     donutTotal        — the ring's whole, the 100% the segments are shares of
     donutTotalLabel   — what that whole is
@@ -18,39 +36,70 @@
     donutTableCaption — caption for the table
 
   Optional: donutCentreLabel / donutCentreCount / donutCentrePercent add a row
-  for a centre figure that is NOT the ring's whole — the period ring puts what
-  was submitted in its centre but is a ring of every producer obligated. Where
-  the centre IS the whole, leave them unset.
+  for a figure that is NOT the ring's whole — the period ring puts what was
+  submitted in its centre but is a ring of every producer obligated. Where
+  there is no such figure, leave them unset.
 #}
 
-<table class="govuk-table govuk-visually-hidden">
-  <caption class="govuk-table__caption">{{ donutTableCaption }}</caption>
-  <thead class="govuk-table__head">
-    <tr class="govuk-table__row">
-      <th class="govuk-table__header" scope="col">Status</th>
-      <th class="govuk-table__header" scope="col">{{ donutCountLabel }}</th>
-      <th class="govuk-table__header" scope="col">Percentage</th>
-    </tr>
-  </thead>
-  <tbody class="govuk-table__body">
-    <tr class="govuk-table__row">
-      <td class="govuk-table__cell">{{ donutTotalLabel }}</td>
-      <td class="govuk-table__cell">{{ donutTotal }}</td>
-      <td class="govuk-table__cell">100%</td>
-    </tr>
-    {% if donutCentreLabel %}
-      <tr class="govuk-table__row">
-        <td class="govuk-table__cell">{{ donutCentreLabel }}</td>
-        <td class="govuk-table__cell">{{ donutCentreCount }}</td>
-        <td class="govuk-table__cell">{{ donutCentrePercent }}%</td>
-      </tr>
-    {% endif %}
-    {% for segment in donutSegments %}
-      <tr class="govuk-table__row">
-        <td class="govuk-table__cell">{{ segment.label }}</td>
-        <td class="govuk-table__cell">{{ segment.count }}</td>
-        <td class="govuk-table__cell">{{ segment.percent }}%</td>
-      </tr>
-    {% endfor %}
-  </tbody>
-</table>
+{# The heading over the figures, unchanged and where it has always been. It
+   names what the ring is of, and this is where that is read. The caption below
+   it is a placeholder for a content designer, so it is hidden rather than
+   printed twice above the same table. #}
+<h3 class="govuk-heading-s govuk-!-margin-bottom-2">{{ donutHeading }}</h3>
+
+{# Rows are built up first: Nunjucks has no array filters, so the shape of the
+   table is decided here and the macro is called once. #}
+{% set tableRows = [] %}
+
+{# The rows with no segment behind them still carry a swatch-sized space, so
+   every status starts in the same place. Without it the swatched rows sat
+   further right and read as sitting UNDER the row above them — which is true
+   of Obligations met and not met under Accepted, but not of Not submitted, so
+   the indent was telling the reader something that is not so. #}
+{% set spacer = '<span class="v3-report-chart-table__swatch v3-report-chart-table__swatch--none" aria-hidden="true"></span>' %}
+
+{% set _ = tableRows.push([
+  { html: spacer + donutTotalLabel },
+  { text: donutTotal | numComma, format: "numeric" },
+  { text: "100%", format: "numeric" }
+]) %}
+
+{% if donutCentreLabel %}
+  {% set _ = tableRows.push([
+    { html: spacer + donutCentreLabel },
+    { text: donutCentreCount | numComma, format: "numeric" },
+    { text: donutCentrePercent ~ "%", format: "numeric" }
+  ]) %}
+{% endif %}
+
+{% for segment in donutSegments %}
+  {# data-segment-item and the tab stop go on the row's header cell: the
+     govukTable macro takes attributes on a cell but not on a row, and the
+     script highlights the row the cell sits in. #}
+  {% set _ = tableRows.push([
+    {
+      html: '<span class="v3-report-chart-table__swatch v3-report-chart-table__swatch--' + segment.key + '" aria-hidden="true"></span>' + segment.label,
+      classes: "v3-report-chart-table__status",
+      attributes: { "data-segment-item": segment.key, tabindex: "0" }
+    },
+    { text: segment.count | numComma, format: "numeric" },
+    { text: segment.percent ~ "%", format: "numeric" }
+  ]) %}
+{% endfor %}
+
+{# Scrolls inside its own container on a narrow viewport rather than pushing
+   the page sideways, as every table here does. #}
+<div class="v3-table-scroll">
+{{ govukTable({
+  classes: "v3-report-chart-table",
+  caption: donutTableCaption,
+  captionClasses: "govuk-visually-hidden",
+  firstCellIsHeader: true,
+  head: [
+    { text: "Status" },
+    { text: donutCountLabel, format: "numeric" },
+    { text: "Percentage", format: "numeric" }
+  ],
+  rows: tableRows
+}) }}
+</div>

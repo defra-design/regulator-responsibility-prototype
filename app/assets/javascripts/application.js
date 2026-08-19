@@ -583,26 +583,41 @@ window.GOVUKPrototypeKit.documentReady(() => {
     var restLabel = donutLabel ? donutLabel.textContent : ''
 
     var segmentEls = donutEl.querySelectorAll('[data-segment]')
-    var legendEls = donutEl.querySelectorAll('[data-segment-item]')
+
+    // One entry per segment row of the figures table: the status cell, which
+    // carries the key and the tab stop, and the row it sits in, which is what
+    // the highlight fills.
+    var rows = [].map.call(donutEl.querySelectorAll('[data-segment-item]'), function (cell) {
+      return { key: cell.getAttribute('data-segment-item'), cell: cell, row: cell.closest('tr') }
+    })
+
+    // The count and the percentage are read out of the row's own cells rather
+    // than repeated in a data attribute — one source on the page, so the ring
+    // and the table cannot drift apart.
+    var cellText = function (row, index) {
+      var cells = row ? row.querySelectorAll('.govuk-table__cell') : []
+      return cells[index] ? cells[index].textContent.trim() : ''
+    }
 
     var focusSegment = function (key) {
       segmentEls.forEach(function (el) {
         el.classList.toggle('v3-report-donut__segment--active', el.getAttribute('data-segment') === key)
       })
-      legendEls.forEach(function (el) {
-        var isMatch = el.getAttribute('data-segment-item') === key
-        el.classList.toggle('v3-report-donut-legend__item--muted', !isMatch)
+      rows.forEach(function (entry) {
+        var isMatch = entry.key === key
+        // Filled, not faded. Every other row stays at full contrast.
+        if (entry.row) entry.row.classList.toggle('v3-report-chart-table__row--active', isMatch)
         if (!isMatch) return
-        var count = el.querySelector('.v3-report-donut-legend__count')
-        var percent = el.querySelector('.v3-report-donut-legend__percent')
-        if (donutNumber && count) donutNumber.textContent = count.textContent.trim()
-        if (donutLabel && percent) donutLabel.textContent = percent.textContent.trim()
+        if (donutNumber) donutNumber.textContent = cellText(entry.row, 0)
+        if (donutLabel) donutLabel.textContent = cellText(entry.row, 1)
       })
     }
 
     var clearSegment = function () {
       segmentEls.forEach(function (el) { el.classList.remove('v3-report-donut__segment--active') })
-      legendEls.forEach(function (el) { el.classList.remove('v3-report-donut-legend__item--muted') })
+      rows.forEach(function (entry) {
+        if (entry.row) entry.row.classList.remove('v3-report-chart-table__row--active')
+      })
       if (donutNumber) donutNumber.textContent = restNumber
       if (donutLabel) donutLabel.textContent = restLabel
     }
@@ -613,17 +628,14 @@ window.GOVUKPrototypeKit.documentReady(() => {
       el.addEventListener('mouseleave', clearSegment)
     })
 
-    legendEls.forEach(function (el) {
-      var key = el.getAttribute('data-segment-item')
-      el.addEventListener('mouseenter', function () { focusSegment(key) })
-      el.addEventListener('mouseleave', clearSegment)
-      // Keyboard users tab the legend links, so the highlight has to follow
-      // focus as well as the pointer.
-      var link = el.querySelector('a')
-      if (link) {
-        link.addEventListener('focus', function () { focusSegment(key) })
-        link.addEventListener('blur', clearSegment)
-      }
+    // Both directions, and by keyboard as well as by pointer: the status cell
+    // is a tab stop, so focus lights the same row and the same arc.
+    rows.forEach(function (entry) {
+      var target = entry.row || entry.cell
+      target.addEventListener('mouseenter', function () { focusSegment(entry.key) })
+      target.addEventListener('mouseleave', clearSegment)
+      entry.cell.addEventListener('focus', function () { focusSegment(entry.key) })
+      entry.cell.addEventListener('blur', clearSegment)
     })
   })
 

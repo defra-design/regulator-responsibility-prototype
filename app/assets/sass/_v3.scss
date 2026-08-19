@@ -1597,72 +1597,57 @@
     fill: $govuk-secondary-text-colour;
   }
 
-  // Legend — a vertical list of links, one per figure, each opening the list
-  // behind it. Vertical rather than the dashboard's centred row because it sits
-  // beside the chart rather than beneath it.
-  .v3-report-donut-legend {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
+  // The chart's figures, as a GOV.UK table — see report-chart-table.njk. It
+  // replaces the legend that used to sit beside the ring AND the visually
+  // hidden data table that used to sit under it: one table, read by everyone.
+  //
+  // Almost all of it is the govuk-table component. What is here is the swatch,
+  // and the highlight that ties a row to its arc.
 
-  .v3-report-donut-legend__item {
-    border-bottom: 1px solid $govuk-border-colour;
-
-    &:first-child {
-      border-top: 1px solid $govuk-border-colour;
-    }
-  }
-
-  // The row's layout. Not a link any more — the tabs beneath the summary hold
-  // the lists these rows used to lead to, and carry the same counts.
-  .v3-report-donut-legend__link {
-    display: flex;
-    align-items: baseline;
-    gap: govuk-spacing(2);
-    padding: govuk-spacing(3) govuk-spacing(2);
-  }
-
-
-  .v3-report-donut-legend__swatch {
+  // The segment's colour, in the row that names it. Design System colours,
+  // looked up in the palette — the same three lookups the arcs use, so a
+  // swatch cannot end up a different colour from the segment it stands for.
+  .v3-report-chart-table__swatch {
     display: inline-block;
     width: 16px;
     height: 16px;
+    margin-right: govuk-spacing(2);
     border-radius: 2px;
-    flex-shrink: 0;
-    // Nudges the square onto the text baseline it sits beside.
-    transform: translateY(2px);
+    // Nudges the square onto the baseline of the text it sits beside.
+    vertical-align: -2px;
   }
 
-  // Design System colours, looked up in the palette — the same three lookups
-  // the arcs use, so a swatch cannot end up a different colour from the segment
-  // it stands for.
-  .v3-report-donut-legend__swatch--accepted-met     { background-color: govuk-colour("green"); }
-  .v3-report-donut-legend__swatch--accepted-not-met { background-color: govuk-colour("red"); }
-  .v3-report-donut-legend__swatch--not-submitted    { background-color: govuk-colour("dark-grey"); }
+  .v3-report-chart-table__swatch--accepted-met     { background-color: govuk-colour("green"); }
+  .v3-report-chart-table__swatch--accepted-not-met { background-color: govuk-colour("red"); }
+  .v3-report-chart-table__swatch--not-submitted    { background-color: govuk-colour("dark-grey"); }
 
-  .v3-report-donut-legend__label {
-    @include govuk-font($size: 19);
-    flex-grow: 1;
+  // The space a swatch would take, on the rows that have no segment behind
+  // them, so every status starts in the same place.
+  .v3-report-chart-table__swatch--none { background-color: transparent; }
+
+  // A segment row is tied to its arc, so it takes a pointer even though it
+  // carries no action — the cursor is the only thing that says the two move
+  // together before you try it.
+  .v3-report-chart-table__status {
+    cursor: pointer;
   }
 
-  .v3-report-donut-legend__count {
-    @include govuk-font($size: 19, $weight: bold);
-    white-space: nowrap;
+  // The highlight. The row is FILLED rather than the others being faded:
+  // fading text to 50% takes it under the contrast minimum, and it costs the
+  // reader the figures they were not pointing at. Light grey keeps every
+  // figure at full contrast, and the bar down the left edge means the
+  // highlight is a change of shape and not only of colour.
+  .v3-report-chart-table__row--active > * {
+    background-color: govuk-colour("light-grey");
   }
 
-  .v3-report-donut-legend__percent {
-    @include govuk-font($size: 19);
-    color: $govuk-secondary-text-colour;
-    white-space: nowrap;
-    min-width: 3.5em;
-    text-align: right;
+  .v3-report-chart-table__row--active > *:first-child {
+    box-shadow: inset govuk-spacing(1) 0 0 0 $govuk-text-colour;
   }
 
-  // Dimmed while another segment is highlighted, so the active one stands out
-  // in the legend as well as in the ring.
-  .v3-report-donut-legend__item--muted .v3-report-donut-legend__link {
-    opacity: 0.5;
+  // Keyboard users get the same highlight, in the Design System's focus state.
+  .v3-report-chart-table__status:focus {
+    @include govuk-focused-text;
   }
 
   // ============================================
