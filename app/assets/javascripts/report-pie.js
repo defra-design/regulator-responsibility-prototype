@@ -63,14 +63,12 @@
 
   // The ring at rest and the ring under the pointer, as inner and outer radii.
   //
-  // The highlighted arc thins and darkens: it draws in from both edges towards
-  // the same middle, so it stays exactly where it was on the ring, and it takes
-  // a darker shade of its own colour from the SCSS. Neither touches the angle,
-  // so the arc still states the same share of the whole — which growing it
-  // outwards also did, but this reads as the one arc singled out rather than as
-  // the chart changing size.
+  // The highlighted arc grows outwards. Outwards only, so it does not crowd the
+  // figure in the middle, and the angle never changes, so the arc still states
+  // the same share of the whole. Its colour does not change — a thin dark
+  // keyline round it is the rest of the highlight, and that is in the SCSS.
   var REST = { inner: 64, outer: 88 }
-  var HOVER = { inner: 68, outer: 84 }
+  var HOVER = { inner: 64, outer: 97 }
   var TWEEN_MS = 120
 
   var SVG_NS = 'http://www.w3.org/2000/svg'
@@ -212,8 +210,8 @@
         return entry.path.getAttribute('data-segment') === key ? HOVER : REST
       }))
 
-      // The darker shade is a class, so the colour stays in the SCSS with the
-      // rest of the palette rather than being worked out here.
+      // The keyline is a class, so what it looks like stays in the SCSS with
+      // the palette rather than being worked out here.
       paths.forEach(function (entry) {
         entry.path.classList.toggle('v3-report-pie__slice--active',
           entry.path.getAttribute('data-segment') === key)
