@@ -154,15 +154,23 @@ auto-routes `/a/b/c` to the view `a/b/c`, so a URL prefix is effectively a view
 folder.
 
 The middleware in `app/routes.js` resolves the prefix to a brand and exposes
-`brand` and `brandClasses` to every template. `layouts/main.njk` calls the macros
-in place of `govukHeader` and the kit footer. `layouts/v3.njk` and
-`layouts/v3-main.njk` add `defra-internal` to `bodyClasses`. Unbranded URLs render
-as before.
+`brand` and `brandClasses` to every template. It is mounted **above the index
+route**, not beside the version middleware: mounted lower it runs for `/docs`
+but not for `/`, which is how the homepage came to be the last GDS-chromed page
+in the prototype. `layouts/main.njk` calls the macros in place of `govukHeader`
+and the kit footer, and appends `brandClasses` to `bodyClasses` so a page with
+no version layout still gets the typeface. `layouts/v3.njk` and
+`layouts/v3-main.njk` append it to their own scope class as well; the append is
+de-duplicated, so either may run first. Unbranded URLs render as before.
 
 To add another brand: add its `header/` and `footer/` components, register it in
-`BRANDS`, and add one `{% elif %}` in `layouts/main.njk`. For a variant of an
-existing brand rather than a new one, reuse the same components and footer and
-hang the differences off a modifier class in `bodyClasses`.
+`BRANDS`, and add one `{% elif %}` in `layouts/main.njk`.
+
+For a **variant** of an existing brand rather than a new one, keep the same
+components, the same `bodyClasses` and the same styles, and change only the data
+the chrome is handed — `defra-internal-docs` is the worked example. Reach for a
+modifier class only if the variant needs to look different, which that one does
+not.
 
 ### 2. One page, with its own params
 
@@ -230,5 +238,34 @@ chrome used by one caseworking page. This one is the reusable set.
 
 ## Used by
 
-Whatever `BRANDED_PATHS` lists. Currently
-`/v3/branding/regulator-index-defra` and `/v3/caseworking/compliance-checking`.
+Whatever `BRANDED_PATHS` lists. Currently the whole of `/v3`, and the prototype
+shell — the homepage, `/docs` and `/changes` — under the `defra-internal-docs`
+variant. `/v3/branding/regulator-index-gds` carves back out so the GOV.UK
+comparison still works, and v0, v1 and v2 stay on GDS chrome.
+
+### The documentation variant
+
+`defra-internal-docs` is a **variant, not a second brand**: the same two
+components, the same typeface, the same body class. It differs only in the data
+it is handed — no account menu, because nobody is signed in to documentation,
+and no regulator in the navigation's `end` slot, because those pages describe
+the work rather than doing it. The lists come from `buildDocsNavigation` in
+`app/lib/navigation.js`.
+
+Its chrome is written out once in `app/views/includes/defra-chrome/`
+(`docs-header.njk`, `docs-footer.njk`) and rendered **two ways**:
+
+| Rendered by | For |
+| --- | --- |
+| `layouts/main.njk` | pages built in Nunjucks |
+| `app/lib/docs-chrome.js` | the self-contained `.html` artefacts under `app/docs/`, which have no layout |
+
+The artefacts used to carry their own copy of the header and footer markup — 72
+copies, so every chrome change was a 72-file sweep in which the two
+implementations drifted the moment one file was missed. They now carry a
+`<!-- docs-chrome -->` marker and nothing else; an artefact with no marker is
+treated as a fragment and left alone. `app/docs/_template.html` carries the
+marker, so a new artefact copied from it gets the chrome for free.
+
+The doc generators in `scripts/` emit the marker too, or the next run of one
+would put the duplicated markup back.
