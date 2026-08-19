@@ -1,0 +1,31 @@
+{#
+  Defra chrome for the prototype shell — the homepage, the documentation
+  library and the change log — the top half.
+
+  ONE DEFINITION, RENDERED TWO WAYS:
+
+    layouts/main.njk        the pages built in Nunjucks
+    app/lib/docs-chrome.js  injected into the self-contained HTML artefacts
+                            under app/docs/, which have no layout of their own
+
+  The artefacts used to carry their own copy of the header markup, so a change
+  to the chrome meant editing 72 files and the two implementations drifted the
+  moment one was missed. They now carry none, and get this.
+
+  `navigation` is built by docsNavigationMiddleware in lib/navigation.js. There
+  is no account menu — passing no `navigation` to defraHeader renders none —
+  because nobody is signed in to documentation, and no regulator in the
+  navigation's end slot, because these pages describe the work rather than
+  doing it.
+#}
+{% from "macros/defra-internal/header/macro.njk" import defraHeader %}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+
+{{ defraHeader({ homepageUrl: "/" }) }}
+
+{{ govukServiceNavigation({
+  serviceName: "pEPR: Regulator capability",
+  serviceUrl: "/",
+  navigationId: "service-navigation",
+  navigation: navigation
+}) }}

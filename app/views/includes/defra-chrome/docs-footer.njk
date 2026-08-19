@@ -1,0 +1,17 @@
+{#
+  Defra chrome for the prototype shell — the bottom half. Rendered the same two
+  ways as docs-header.njk beside it; see the note there.
+
+  No `getHelp`: that block is the service's contact centre, and a person reading
+  the documentation is not a person who needs to ring it. The support links go
+  the same way — an accessibility statement and a cookie policy belong to the
+  service, not to a prototype's own scaffolding. What is left is the one thing
+  that is useful from any page of the shell.
+#}
+{% from "macros/defra-internal/footer/macro.njk" import defraFooter %}
+
+{{ defraFooter({
+  links: [
+    { href: "/manage-prototype/clear-data", text: "Clear session data" }
+  ]
+}) }}

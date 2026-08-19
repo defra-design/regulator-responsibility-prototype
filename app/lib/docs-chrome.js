@@ -1,0 +1,105 @@
+'use strict'
+
+/**
+ * DOCS CHROME — the Defra header and footer for self-contained HTML artefacts.
+ *
+ * Most docs under app/docs/ are Markdown and render through views/docs.njk, so
+ * they get the layout's chrome for free. The rest are hand-authored `.html`
+ * artefacts served raw, with no layout to inherit from — flow maps, journey
+ * maps, design-option comparisons, audits.
+ *
+ * Those 72 files each carried their own copy of the header and footer markup.
+ * It worked, and it meant every chrome change was a 72-file sweep in which the
+ * two implementations drifted the moment one file was missed. So the artefacts
+ * now carry a `<!-- docs-chrome -->` marker instead, and this injects the real
+ * thing at request time.
+ *
+ * WHAT IT RENDERS IS NOT DEFINED HERE. It renders
+ * views/includes/defra-chrome/docs-header.njk and docs-footer.njk — the same
+ * two files layouts/main.njk includes for the pages built in Nunjucks. One
+ * definition, two ways in, and no way for them to disagree.
+ *
+ * Rendering goes through `res.render` rather than a Nunjucks environment of
+ * this file's own, so the artefacts get the app's view paths, filters and
+ * res.locals — including the `navigation` list that docsNavigationMiddleware
+ * builds, which is what marks the current section in the green band.
+ */
+
+const HEADER_VIEW = 'includes/defra-chrome/docs-header.njk'
+const FOOTER_VIEW = 'includes/defra-chrome/docs-footer.njk'
+
+// Where the header goes. An explicit marker rather than "after the skip link"
+// or "before the first <div>", so an author can see in the file that the chrome
+// is coming and where. app/docs/_template.html carries it, so a new artefact
+// copied from the template gets the chrome without knowing this file exists.
+const MARKER = '<!-- docs-chrome -->'
+
+/**
+ * Does this artefact want the shared chrome?
+ *
+ * Two files under app/docs/ are fragments rather than pages — a diagram partial
+ * and an archived header sample — with no <body> of their own. They have no
+ * marker, so they are left exactly as they are.
+ *
+ * @param {string} html raw file contents
+ * @returns {boolean}
+ */
+function wantsChrome (html) {
+  return html.indexOf(MARKER) !== -1
+}
+
+/**
+ * Add the typeface token to the artefact's <body>.
+ *
+ * The chrome renders in Arial and the page it sits on would not, because
+ * `.defra-internal` is what points $govuk-font-family at the Defra typeface.
+ * Only the first <body> is touched: a couple of artefacts embed HTML samples
+ * that contain the string further down.
+ *
+ * @param {string} html
+ * @returns {string}
+ */
+function addBodyClass (html) {
+  return html.replace(/<body([^>]*)>/, function (match, attrs) {
+    const existing = attrs.match(/\sclass="([^"]*)"/)
+    if (!existing) return '<body' + attrs + ' class="defra-internal">'
+    if (existing[1].split(/\s+/).indexOf('defra-internal') !== -1) return match
+    return match.replace(existing[0], ' class="' + existing[1] + ' defra-internal"')
+  })
+}
+
+/**
+ * Render the chrome and splice it into an artefact.
+ *
+ * `res.render` is callback-based, so this is too. The two renders are nested
+ * rather than run in parallel: there are two of them, they are cached by
+ * Nunjucks after the first request, and sequencing them keeps the error path a
+ * single branch.
+ *
+ * On a render failure the artefact is returned unchanged rather than 500ing.
+ * A doc with no header still reads; a doc that will not load does not.
+ *
+ * @param {object} res Express response, for its view engine and res.locals
+ * @param {string} html raw file contents
+ * @param {function(Error, string)} callback receives the finished html
+ */
+function inject (res, html, callback) {
+  if (!wantsChrome(html)) return callback(null, html)
+
+  res.render(HEADER_VIEW, {}, function (headerErr, header) {
+    if (headerErr) return callback(null, html)
+
+    res.render(FOOTER_VIEW, {}, function (footerErr, footer) {
+      if (footerErr) return callback(null, html)
+
+      let out = addBodyClass(html)
+      out = out.replace(MARKER, header)
+      // Before the closing </body>, which is where a footer goes and where the
+      // artefacts' own footers used to sit.
+      out = out.replace(/<\/body>/, footer + '\n</body>')
+      callback(null, out)
+    })
+  })
+}
+
+module.exports = { inject, wantsChrome, addBodyClass, MARKER }

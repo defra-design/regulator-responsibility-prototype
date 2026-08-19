@@ -18,6 +18,7 @@ const fs = require('fs');
 const path = require('path');
 const { marked } = require('marked');
 const docsEditor = require('./lib/docs-editor');
+const docsChrome = require('./lib/docs-chrome');
 const flowRecorder = require('./lib/flow-recorder');
 const { brandingMiddleware } = require('./lib/branding');
 const { docsNavigationMiddleware } = require('./lib/navigation');
@@ -1026,7 +1027,13 @@ router.get('/docs/:topic/:type/:file', function (req, res) {
         html = docsEditor.injectEditable(html, { topic: topic, type: type, file: file });
       }
     }
-    return res.type('html').send(html);
+    // The shared Defra chrome. AFTER the editor, so the editor only ever scans
+    // and numbers the artefact's own elements — chrome injected first would
+    // shift every index and break a save. See lib/docs-chrome.js.
+    return docsChrome.inject(res, html, function (err, chromed) {
+      if (err) return res.type('html').send(html);
+      return res.type('html').send(chromed);
+    });
   }
   if (fs.existsSync(mdPath)) {
     const markdown = fs.readFileSync(mdPath, 'utf8');
