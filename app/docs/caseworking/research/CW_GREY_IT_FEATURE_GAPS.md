@@ -1,5 +1,7 @@
 # [Research] Grey IT feature gaps
 
+<!-- description: What regulators built for themselves in spreadsheets and side tools, and the RPD feature gaps those workarounds expose. -->
+
 Regulators at Defra have built spreadsheets and tools themselves — "grey IT" — to do their case and compliance work. They created these workarounds because RPD does not do what they need.
 
 This document pulls together findings from research with regulators. Each feature below is based on what regulators told us they do today, what the system should do instead, and why building it matters. Features are cross-referenced against [regulator team pain points](https://defra.sharepoint.com/:p:/r/teams/Team1478/_layouts/15/Doc.aspx?sourcedoc=%7BAAF9D9BE-7F62-484C-BE44-1176DD58AC6F%7D&file=RPD-EPR-Regulators-Research%20Round%201_Nov25.pptx&action=edit&mobileredirect=true) and [Grey IT UR sessions with regulators](https://defra.sharepoint.com/:p:/r/teams/Team1478/_layouts/15/Doc.aspx?sourcedoc=%7BE699BF65-C772-42E0-9B95-6B9FD68D8C8E%7D&file=RPD-EPR-Regulators-Grey%20IT%20mapping%20R1%20Feb26.pptx&action=edit&mobileredirect=true).

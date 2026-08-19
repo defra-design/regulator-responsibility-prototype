@@ -1,5 +1,7 @@
 # [Requirements] Single producer view redesign
 
+<!-- description: The agreed model for the single producer view redesign, signed off on 10 June 2026 and ready to build. -->
+
 **Type:** Requirements · **Date:** 10 June 2026 · **Status:** agreed model, ready to build
 
 A redesign of the regulator [single producer view](/v3/caseworking/producer-view/version-1?orgId=100332) so a caseworker can see **where a producer is at and what needs doing**, then drill into a process for the detail. The model below was agreed with the team on 10 June 2026 and supersedes the earlier draft.
