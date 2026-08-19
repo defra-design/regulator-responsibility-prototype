@@ -858,13 +858,25 @@ function buildDocEntry (topicSlug, typeSlug, file) {
   if (isHtml) {
     const t = content.match(/<title>([\s\S]*?)<\/title>/i);
     title = t ? t[1].trim() : humaniseSlug(base);
-    const d = content.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i);
-    description = d ? d[1] : null;
+    // Match to the same quote the attribute opened with. The old [^"']* class ended
+    // the capture at the first apostrophe, so any description containing one — "the
+    // Environment Agency's checklists" — was cut off mid-sentence on the card.
+    const d = content.match(/<meta\s+name=["']description["']\s+content=(["'])([\s\S]*?)\1/i);
+    description = d ? d[2] : null;
   } else {
     const t = content.match(/^#\s+(.+)$/m);
     title = t ? t[1] : humaniseSlug(base);
-    const d = content.match(/^#\s+.+$\n+([^\n>].*?)(?:\n\n|$)/m);
-    description = d ? d[1].substring(0, 200) : null;
+    // A markdown doc has no <meta description>, so the card fell back to the first
+    // paragraph — which renders raw (`**Type:** ...`) or is missing when the doc
+    // opens on a blockquote. An HTML comment lets a doc state its own card summary
+    // without putting meta-copy on the page.
+    const explicit = content.match(/<!--\s*description:\s*([\s\S]*?)-->/i);
+    if (explicit) {
+      description = explicit[1].trim();
+    } else {
+      const d = content.match(/^#\s+.+$\n+([^\n>].*?)(?:\n\n|$)/m);
+      description = d ? d[1].substring(0, 200) : null;
+    }
   }
   return {
     filename: base,
