@@ -23,10 +23,15 @@ const BRANDS = {
 }
 
 const BRANDED_PATHS = [
-  // Note: /v3/branding also holds regulator-index-gds, the deliberate GDS
-  // comparison page — so brand the Defra page itself, not the folder.
-  ['/v3/branding/regulator-index-defra', 'defra-internal'],
-  ['/v3/caseworking/compliance-checking', 'defra-internal']
+  // v3 is the active version and the one the Defra chrome is being designed
+  // for. v0, v1 and v2 stay on GDS chrome: they are finished work and a record
+  // of what was built at the time, so rebranding them would rewrite it.
+  ['/v3', 'defra-internal'],
+
+  // ...except the deliberate GDS comparison page. It exists to show the same
+  // page in standard GOV.UK chrome next to the Defra one, so branding it would
+  // delete the comparison. Its sibling regulator-index-defra is covered by /v3.
+  ['/v3/branding/regulator-index-gds', null]
 ]
 
 /**

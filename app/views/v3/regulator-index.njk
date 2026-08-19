@@ -1,34 +1,9 @@
 {% extends "layouts/" + version + ".html" %}
 
-{# Enable the new GOV.UK brand (blue) for this page only. Propagates up the
-   extends chain to template.njk, which adds the govuk-template--rebranded class. #}
-{% set govukRebrand = true %}
-
-{# Page-specific header: rebranded GOV.UK header (organisation, signed-in user,
-   Sign out) plus a service navigation carrying the service name and a Manage
-   your account link — matches the 2026-05-29 regulator-index snapshot. Overrides
-   the shared header in layouts/main.njk for this page only.
-   navigationId avoids a duplicate id="navigation" clash with the header's nav. #}
-{% block header %}
-  {{ govukHeader({
-    rebrand: true,
-    homepageUrl: "/",
-    navigation: [
-      { text: "Environment Agency" },
-      { text: "Syed Raza" },
-      { href: "#", html: '<span class="v3-header-signout">Sign out</span>' }
-    ]
-  }) }}
-
-  {{ govukServiceNavigation({
-    serviceName: "pEPR: Regulators' Service",
-    serviceUrl: "/" ~ version ~ "/regulator-index",
-    navigationId: "service-navigation",
-    navigation: [
-      { href: "manage-account/manage-account", text: "Manage your account" }
-    ]
-  }) }}
-{% endblock %}
+{# No {% block header %} here. app/lib/branding.js brands the whole of /v3 with
+   defra-internal, so layouts/main.njk renders the Defra header, the service
+   navigation and the Defra footer. A page that overrides the header block beats
+   the folder brand — that is how a page opts out, and this one no longer does. #}
 
 {% block beforeContent %}
   {% set showBackLink = false %}
