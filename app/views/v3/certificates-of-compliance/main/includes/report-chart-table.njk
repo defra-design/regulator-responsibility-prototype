@@ -13,7 +13,9 @@
 
   The whole comes first, because it is the 100% every figure beneath it is a
   share of, then the grouping figure where the ring has one, then a row per
-  segment. Only the segment rows carry a swatch, because only they are drawn.
+  segment. Only the segment rows are shown: the two above them are there for a
+  screen reader, which has no other way to the denominator, and the ring states
+  the whole in its hole for everyone else.
 
   HIGHLIGHT. Each segment row is tied to its arc: pointing at either one
   highlights both, and the figure in the ring's hole changes to that segment's.
@@ -51,24 +53,33 @@
    table is decided here and the macro is called once. #}
 {% set tableRows = [] %}
 
-{# The rows with no segment behind them still carry a swatch-sized space, so
-   every status starts in the same place. Without it the swatched rows sat
-   further right and read as sitting UNDER the row above them — which is true
-   of Obligations met and not met under Accepted, but not of Not submitted, so
-   the indent was telling the reader something that is not so. #}
-{% set spacer = '<span class="v3-report-chart-table__swatch v3-report-chart-table__swatch--none" aria-hidden="true"></span>' %}
+{# The whole, and the grouping figure where the ring has one, are in the table
+   but not on the screen.
+
+   They are the denominator every percentage below them is read against, so a
+   screen reader cannot do without them — the ring that states the whole is
+   decorative. On screen the ring states it in its hole, right beside the
+   table, so a row saying it again was the same number twice.
+
+   Hidden on the cells, not the row: the govukTable macro takes classes on a
+   cell but not on a row. With every cell of a row out of the flow the row
+   collapses to nothing, and govuk-table draws its rules on the cells rather
+   than the row, so nothing is left behind. The <tr> and its cells stay in the
+   accessibility tree as a row with a row header and two cells — checked, not
+   assumed. Design System class, no styles of our own. #}
+{% set hiddenRow = "govuk-visually-hidden" %}
 
 {% set _ = tableRows.push([
-  { html: spacer + donutTotalLabel },
-  { text: donutTotal | numComma, format: "numeric" },
-  { text: "100%", format: "numeric" }
+  { text: donutTotalLabel, classes: hiddenRow },
+  { text: donutTotal | numComma, format: "numeric", classes: hiddenRow },
+  { text: "100%", format: "numeric", classes: hiddenRow }
 ]) %}
 
 {% if donutCentreLabel %}
   {% set _ = tableRows.push([
-    { html: spacer + donutCentreLabel },
-    { text: donutCentreCount | numComma, format: "numeric" },
-    { text: donutCentrePercent ~ "%", format: "numeric" }
+    { text: donutCentreLabel, classes: hiddenRow },
+    { text: donutCentreCount | numComma, format: "numeric", classes: hiddenRow },
+    { text: donutCentrePercent ~ "%", format: "numeric", classes: hiddenRow }
   ]) %}
 {% endif %}
 
