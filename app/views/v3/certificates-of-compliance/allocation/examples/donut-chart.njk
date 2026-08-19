@@ -13,9 +13,12 @@
 
 {% block pageTitle %}Doughnut chart – component example – GOV.UK{% endblock %}
 
-{# Apply the v3 body class so the v3-scoped SCSS renders exactly as it does on
-   the live page. #}
-{% set bodyClasses = "v3" %}
+{# The v3 body class, so the v3-scoped SCSS renders exactly as it does on the
+   live page, and brandClasses, so it renders in the same typeface. Setting
+   bodyClasses by hand drops whatever lib/branding.js resolved for this URL —
+   without brandClasses the preview comes out in GDS Transport while the page
+   around it is in Arial. #}
+{% set bodyClasses = ("v3 " ~ brandClasses) | trim %}
 
 {# Strip all page chrome — the embed should show only the component. #}
 {% block skipLink %}{% endblock %}
