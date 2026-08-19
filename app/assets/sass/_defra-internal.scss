@@ -70,7 +70,7 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");
 // its own font — the monospace code blocks, the email-client preview — keeps it.
 //
 // Put `defra-internal` on <body> (or any ancestor) to switch a page, a folder
-// or a whole version. Nothing else is needed.
+// or a whole version. Nothing else is needed — except for MoJ Frontend, below.
 // -----------------------------------------------------------------------------
 .defra-internal {
   --app-font-family: arial, sans-serif;
@@ -79,6 +79,42 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");
   // govuk-frontend styles components, never `body`, so unclassed containers
   // would otherwise fall back to the browser default.
   font-family: var(--app-font-family);
+}
+
+// -----------------------------------------------------------------------------
+// MoJ Frontend — the one exception to "setting the token is enough".
+//
+// The token works because govuk-frontend components ask for their font through
+// `$govuk-font-family`, which resolves to `var(--app-font-family, …)`. MoJ
+// Frontend is a Prototype Kit plugin, and plugin stylesheets compile BEFORE
+// this project's own — before `application.scss` re-asserts the token. So MoJ
+// compiled against govuk-frontend's default and baked the literal
+// `"GDS Transport", arial, sans-serif` into 53 of its rules. No custom property
+// to follow, nothing for the re-assert to reach: its components kept GDS
+// Transport on a page where everything else had switched, which is how the
+// documentation topic navigation ended up in the wrong typeface.
+//
+// Matched on the class prefix rather than listed one component at a time. The
+// rule is "every MoJ component takes the Defra typeface", and a list would be a
+// list of the components that happen to be used today — it would go stale the
+// first time someone reached for another one. Two selectors because a class
+// attribute holds the prefix either at the start or after a space.
+//
+// One pair of classes outranks this: `$govuk-font-family` is a variable, so the
+// declaration is a plain one, and MoJ's own two-class selectors
+// (`.moj-button-group .govuk-link`) beat it. None of those components are used
+// here. If one is, add it to this rule rather than reaching for `!important`.
+// -----------------------------------------------------------------------------
+.defra-internal {
+  [class^="moj-"],
+  [class*=" moj-"],
+
+  // MoJ Frontend also ships components under an `app-` prefix. Only the
+  // contents list is used here, in one audit doc.
+  [class^="app-contents-list"],
+  [class*=" app-contents-list"] {
+    font-family: $govuk-font-family;
+  }
 }
 
 // -----------------------------------------------------------------------------
