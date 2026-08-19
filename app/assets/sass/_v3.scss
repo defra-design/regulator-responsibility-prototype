@@ -1728,17 +1728,29 @@
   .v3-report-pie__slice--accepted-not-met { fill: govuk-colour("red"); }
   .v3-report-pie__slice--not-submitted    { fill: govuk-colour("dark-grey"); }
 
-  // The arc under the pointer keeps its colour and takes a thin dark keyline.
-  // One unit of the 200-unit box, so it draws a line round the arc without
-  // reading as a border on it — and thinner than the seam it replaces on that
-  // arc, so it cannot be mistaken for the gap between two segments.
+  // The arc under the pointer keeps its fill and takes a thin keyline in a
+  // darker shade of that same fill. One unit of the 200-unit box, so it draws a
+  // line round the arc without reading as a border on it — and thinner than the
+  // white seam it replaces on that arc, so it cannot be mistaken for the gap
+  // between two segments.
   //
-  // The script grows the same arc at the same time, which is the part that
-  // carries no colour at all: a reader who does not pick up the keyline still
-  // sees the arc stand out from the ring.
+  // Darkened with govuk-shade, the Design System's own function, applied to the
+  // palette colour the arc already uses. Change a colour above and its keyline
+  // follows; there is no fourth hex to keep in step. At 50% the line reads
+  // clearly against the arc it edges and against the white either side of it,
+  // while still belonging to that segment's colour rather than being a black
+  // rule laid over it.
+  //
+  // The script grows the same arc at the same time, and lifts it above the
+  // others so no neighbour's white seam crosses the keyline. Growth is the part
+  // of the highlight that carries no colour at all: a reader who does not pick
+  // up the keyline still sees the arc stand out from the ring.
   .v3-report-pie__slice--active {
-    stroke: $govuk-text-colour;
     stroke-width: 1;
+
+    &.v3-report-pie__slice--accepted-met     { stroke: govuk-shade(govuk-colour("green"), 50); }
+    &.v3-report-pie__slice--accepted-not-met { stroke: govuk-shade(govuk-colour("red"), 50); }
+    &.v3-report-pie__slice--not-submitted    { stroke: govuk-shade(govuk-colour("dark-grey"), 50); }
   }
 
   // Sticky decision panel — sticks to viewport bottom while scrolling,

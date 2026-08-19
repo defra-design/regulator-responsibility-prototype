@@ -65,8 +65,9 @@
   //
   // The highlighted arc grows outwards. Outwards only, so it does not crowd the
   // figure in the middle, and the angle never changes, so the arc still states
-  // the same share of the whole. Its colour does not change — a thin dark
-  // keyline round it is the rest of the highlight, and that is in the SCSS.
+  // the same share of the whole. Its fill does not change — a thin keyline in a
+  // darker shade of that fill is the rest of the highlight, and that is in the
+  // SCSS.
   var REST = { inner: 64, outer: 88 }
   var HOVER = { inner: 64, outer: 97 }
   var TWEEN_MS = 120
@@ -157,6 +158,11 @@
     // text, so losing it costs no information.
 
     var frame = null
+    // Which segment is highlighted, so highlight() and clear() can each be
+    // asked for a state they are already in and do nothing. Without it, moving
+    // the active arc in the DOM (below) can re-run the browser's hit test and
+    // bounce the pointer straight back through mouseleave and mouseenter.
+    var currentKey = null
 
     function draw (targets) {
       paths.forEach(function (entry, index) {
@@ -206,6 +212,9 @@
     }
 
     function highlight (key) {
+      if (currentKey === key) return
+      currentKey = key
+
       tweenTo(paths.map(function (entry) {
         return entry.path.getAttribute('data-segment') === key ? HOVER : REST
       }))
@@ -216,6 +225,16 @@
         entry.path.classList.toggle('v3-report-pie__slice--active',
           entry.path.getAttribute('data-segment') === key)
       })
+
+      // Painted last, so it is on top. SVG has no z-index — what is drawn last
+      // wins — and every arc carries a seam in the page colour that straddles
+      // its edges. Left where it is, the arcs after it in the ring lay their
+      // white seams across the keyline and broke it. Moved to the end of the
+      // group, nothing is painted over it.
+      var active = paths.filter(function (entry) {
+        return entry.path.getAttribute('data-segment') === key
+      })[0]
+      if (active) group.appendChild(active.path)
 
       rows.forEach(function (entry) {
         var isMatch = entry.key === key
@@ -228,10 +247,17 @@
     }
 
     function clear () {
+      if (currentKey === null) return
+      currentKey = null
+
       tweenTo(paths.map(function () { return REST }))
       paths.forEach(function (entry) {
         entry.path.classList.remove('v3-report-pie__slice--active')
       })
+
+      // Back into ring order, so the next arc lifted is lifted off a ring that
+      // looks exactly as it did to begin with.
+      paths.forEach(function (entry) { group.appendChild(entry.path) })
       rows.forEach(function (entry) {
         if (entry.row) entry.row.classList.remove('v3-report-chart-table__row--active')
       })
