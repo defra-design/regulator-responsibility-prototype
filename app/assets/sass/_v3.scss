@@ -1631,15 +1631,11 @@
 
   // The highlight. The row is FILLED rather than the others being faded:
   // fading text to 50% takes it under the contrast minimum, and it costs the
-  // reader the figures they were not pointing at. Light grey keeps every
-  // figure at full contrast, and the bar down the left edge means the
-  // highlight is a change of shape and not only of colour.
+  // reader the figures they were not pointing at. Filling leaves every figure
+  // on the page at full contrast, and the block of colour behind the whole row
+  // is a change of area rather than a change of text colour.
   .v3-report-chart-table__row--active > * {
     background-color: govuk-colour("light-grey");
-  }
-
-  .v3-report-chart-table__row--active > *:first-child {
-    box-shadow: inset govuk-spacing(1) 0 0 0 $govuk-text-colour;
   }
 
   // Keyboard users get the same highlight, in the Design System's focus state.
@@ -1728,15 +1724,6 @@
   //
   // Colour is never the only channel — every segment is named and numbered in
   // the legend, and again in the visually hidden table.
-  // The highlighted arc, outlined in the same dark line as the bar down the
-  // side of its row in the table, so the two read as one highlight. The arc
-  // also grows outwards — the outline is what makes that legible at a glance.
-  // The angle never changes, so the arc still states the same share.
-  .v3-report-pie__slice--active {
-    stroke: $govuk-text-colour;
-    stroke-width: 2;
-  }
-
   .v3-report-pie__slice--accepted-met     { fill: govuk-colour("green"); }
   .v3-report-pie__slice--accepted-not-met { fill: govuk-colour("red"); }
   .v3-report-pie__slice--not-submitted    { fill: govuk-colour("dark-grey"); }

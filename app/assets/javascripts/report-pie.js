@@ -62,9 +62,10 @@
   var CENTRE = VIEWBOX / 2
   var OUTER_RADIUS = 88
   var INNER_RADIUS = 64
-  // How far the highlighted arc grows. Outwards only — growing inwards would
-  // crowd the figure in the middle, and the angle never changes, so the arc
-  // still states the same share of the whole.
+  // How far the highlighted arc grows. Growing is the whole of the arc's
+  // highlight: outwards only, so it does not crowd the figure in the middle,
+  // and the angle never changes, so the arc still states the same share of the
+  // whole. Set well clear of 88 because the growth is all there is to see.
   var HOVER_RADIUS = 97
   var TWEEN_MS = 120
 
@@ -198,15 +199,6 @@
         return entry.path.getAttribute('data-segment') === key ? HOVER_RADIUS : OUTER_RADIUS
       }))
 
-      // The arc is outlined as well as grown. Six units of growth in a
-      // 200-unit box is a small thing to notice at a glance, and the outline
-      // is the same dark line as the bar down the side of the highlighted row,
-      // so the two read as one highlight.
-      paths.forEach(function (entry) {
-        entry.path.classList.toggle('v3-report-pie__slice--active',
-          entry.path.getAttribute('data-segment') === key)
-      })
-
       rows.forEach(function (entry) {
         var isMatch = entry.key === key
         // Filled, not faded. Every other row stays at full contrast.
@@ -219,9 +211,6 @@
 
     function clear () {
       tweenTo(paths.map(function () { return OUTER_RADIUS }))
-      paths.forEach(function (entry) {
-        entry.path.classList.remove('v3-report-pie__slice--active')
-      })
       rows.forEach(function (entry) {
         if (entry.row) entry.row.classList.remove('v3-report-chart-table__row--active')
       })
