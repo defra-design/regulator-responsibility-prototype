@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-19T09:59:33.061Z",
+  "generatedAt": "2026-08-19T10:25:58.129Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -5390,12 +5390,26 @@
     "design-system-branding": [
       {
         "slug": "defra-chrome-across-v3-and-docs",
-        "title": "fix(docs): class the real body tag, not a stylesheet comment about it",
-        "body": "Why nine artefacts have a stylesheet comment that mentions \"<body>\" in\nprose. The typeface token was matching that first occurrence, so those docs\nrewrote the comment and left the real tag untouched — Defra chrome in Arial\non a page still in GDS Transport.\n\nThe search now starts after </head>.",
+        "title": "fix(branding): give MoJ components the Defra typeface",
+        "body": "Why MoJ Frontend is a Prototype Kit plugin, and plugin stylesheets compile\nbefore this project's own — before application.scss re-asserts the typeface\ntoken. MoJ compiled against govuk-frontend's default and baked the literal\n\"GDS Transport\", arial, sans-serif into 53 of its rules, so there was no\ncustom property for the token to reach.\n\nIts components kept GDS Transport on pages where everything else had\nswitched: the documentation topic navigation, the contents list down the\nside of a doc, the sortable tables.\n\nMatched on the class prefix rather than listed component by component, so\nit does not go stale the first time someone reaches for another one. Scoped\nto .defra-internal, so unbranded pages are untouched — checked: v1, v2 and\nthe GOV.UK comparison page still render in GDS Transport, and no element on\nany branded page does.",
         "date": "2026-08-19",
-        "isoDate": "2026-08-19T10:56:50+01:00",
-        "fileCount": 8,
+        "isoDate": "2026-08-19T11:25:54+01:00",
+        "fileCount": 15,
         "commits": [
+          {
+            "sha": "2cc0735727643bad53383b2983043bab953ba43d",
+            "shortSha": "2cc0735",
+            "subject": "fix(branding): give MoJ components the Defra typeface",
+            "isoDate": "2026-08-19T11:25:54+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2cc0735727643bad53383b2983043bab953ba43d"
+          },
+          {
+            "sha": "657de5c69b3956ee12fc0000263d13c69a6f8fbc",
+            "shortSha": "657de5c",
+            "subject": "docs(defra-internal): bring the README in step with where the brand is applied",
+            "isoDate": "2026-08-19T11:00:37+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/657de5c69b3956ee12fc0000263d13c69a6f8fbc"
+          },
           {
             "sha": "1f676fb8aa719a78257f5e18f9e2e949292e7332",
             "shortSha": "1f676fb",
