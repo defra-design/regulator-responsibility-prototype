@@ -2,7 +2,12 @@
    Rationale: Doughnut cards for the summary, reusing the caseworking dashboard
    treatment, so the report reads as the same service as the progress dashboard.
    Trade-offs: More vertical space than the large-format numbers, and each ring
-   is independent rather than a slice of one pie, which takes a moment to read. #}
+   is independent rather than a slice of one pie, which takes a moment to read.
+
+   This is the hand-drawn ring — one circle per segment, its arc cut out with
+   stroke-dasharray, the geometry worked out on the server in coc-report.js.
+   Kept here as a design option. The working report at /dp-report draws the same
+   figures with d3-shape instead. #}
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}

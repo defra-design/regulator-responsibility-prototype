@@ -2069,10 +2069,13 @@ function registerMainCocRoutes (router) {
     }
   }
 
-  // Two summary designs over the same data and the same tables. The doughnut
-  // design is the one the regulator index links to, so it has a url of its own
-  // rather than an option-numbered one.
+  // Three summary designs over the same data and the same tables. dp-report is
+  // the one the regulator index links to, so it has a url of its own rather
+  // than an option-numbered one, and it is the working space the report design
+  // is developed in — it now draws its rings with d3-shape. The hand-drawn ring
+  // it replaced is kept beside it as report--donut so the two can be compared.
   router.get('/certificates-of-compliance/main/report', renderReport('report'))
+  router.get('/certificates-of-compliance/main/report--donut', renderReport('report--donut'))
   router.get('/certificates-of-compliance/main/dp-report', renderReport('dp-report'))
 
   // The designs with no chart of any kind, off the same data as the two above.
