@@ -137,8 +137,13 @@ open('/private/tmp/claude-501/-Users-alexcolbeck-Github-regulator-responsibility
 print(counts, len(H1), len(H2), 'guidance diffs:', len(gdiff))
 
 HEADER = open('app/docs/caseworking/compliance-checks/checklist-cross-analysis.html', encoding='utf-8').read()
+# Borrowed from a sibling doc so this stays in step with them. The docs no
+# longer carry their own header and footer markup — they carry a
+# <!-- docs-chrome --> marker, and app/lib/docs-chrome.js injects the real
+# chrome when the doc is served. So head_boiler picks the marker up with the
+# rest of the opening boilerplate, and there is no footer left to borrow.
 head_boiler = HEADER[HEADER.index('<body class="govuk-template__body">'):HEADER.index('<div class="govuk-width-container">')]
-footer = HEADER[HEADER.index('  <footer class="govuk-footer">'):]
+footer = '</body>\n</html>\n'
 
 doc = '''<!DOCTYPE html>
 <html lang="en" class="govuk-template">
@@ -178,7 +183,7 @@ doc = '''<!DOCTYPE html>
     .num { text-align: right; }
     .value-prop { font-size: 1.25rem; line-height: 1.45; font-weight: 700; border-left: 6px solid #1d70b8; padding-left: 18px; margin: 24px 0; }
     .scroller { overflow-x: auto; }
-    @media print { .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; } }
+    @media print { .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; } }
     .govuk-grid-column-full > section > p, .govuk-grid-column-full > section > ul { max-width: 46em; }
   </style>
 </head>
