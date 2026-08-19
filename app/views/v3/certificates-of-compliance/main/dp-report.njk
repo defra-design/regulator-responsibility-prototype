@@ -1,0 +1,50 @@
+{# Variant: charts-d3
+   Rationale: The same doughnut cards, same figures, same legend and same data
+   table as the /report--donut option — drawn with d3-shape instead of by hand.
+   The arcs come from d3.pie() and d3.arc() in the browser rather than from
+   stroke-dasharray strings worked out on the server, so the geometry is a
+   library's job and the report page is free to grow other chart types.
+   Trade-offs: The chart needs JavaScript. Everything it shows is on the page
+   as text either way — the legend beside it and the data table beneath it are
+   both rendered by the server — so without JavaScript the reader loses a
+   picture and no information.
+
+   This is the working space for the report design. The design it replaced is
+   kept at /report--donut. #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Direct producer – CSoC process report – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/certificates-of-compliance/main/regulator-index"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      {# Every journey difference is a variable, never a branch on folder name.
+         Set before the include: {% set %} inside an include does not propagate
+         back to the parent scope. #}
+      {% set journeyBase = "/" + version + "/certificates-of-compliance/main" %}
+      {# Same file either way — the summary design differs, the data does not. #}
+      {% set exportBase = journeyBase + "/export-report" %}
+      {% set summaryVariant = 'charts-d3' %}
+      {% include version ~ "/certificates-of-compliance/main/includes/report-body.njk" %}
+    </div>
+  </div>
+{% endblock %}
+
+{# Loaded here rather than in application.js: d3 is 33KB and only the pages
+   that draw a chart need it. d3-path first — d3-shape reads it off the global
+   when there is no module loader. #}
+{% block bodyEnd %}
+  {{ super() }}
+  <script src="/public/javascripts/vendor/d3-path.min.js"></script>
+  <script src="/public/javascripts/vendor/d3-shape.min.js"></script>
+  <script src="/public/javascripts/report-pie.js"></script>
+{% endblock %}

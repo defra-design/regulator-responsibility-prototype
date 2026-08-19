@@ -18,7 +18,9 @@
     journeyBase      — journey root, e.g. "/v3/certificates-of-compliance/main"
     exportBase       — journeyBase + "/export-report"
     report           — view model from app/lib/coc-report.js
-    summaryVariant   — 'stats' (large-format numbers) | 'charts' (doughnut cards)
+    summaryVariant   — 'stats'     large-format numbers
+                       'charts'    doughnut cards, hand-drawn (design option)
+                       'charts-d3' the same cards drawn with d3-shape
 
   The period is shown as at the close of the submission window, so nothing is
   pending — see closeSubmissionWindow in app/lib/coc-report.js.
@@ -33,6 +35,12 @@
   <a class="govuk-link" data-module="app-table-download" href="{{ journeyBase }}/export-report-workbook">Download report (spreadsheet)</a>
 </p>
 
+{# Both doughnut designs draw the same figures in the same places, so every
+   branch below asks whether this is a chart design at all, not which one. Only
+   the drawing differs, and that choice is made once, inside the two includes
+   that say what goes in each ring. #}
+{% set isChartVariant = summaryVariant == 'charts' or summaryVariant == 'charts-d3' %}
+
 {# No heading over the summary. The heading above already names the population,
    so a heading underneath repeated the words the reader had just read. The
    class is the crop target for the change-record screenshots. #}
@@ -45,7 +53,7 @@
      Both designs carry the same headings, in the same places, and each sets
      its own — the ring puts it over the legend, where the figures it names are
      read, and the cards put it over the cards. #}
-  {% if summaryVariant == 'charts' %}
+  {% if isChartVariant %}
     {% include version ~ "/certificates-of-compliance/main/includes/report-summary--charts.njk" %}
   {% else %}
     {% include version ~ "/certificates-of-compliance/main/includes/report-summary--stats.njk" %}
@@ -71,9 +79,9 @@
      table design: those two tables already carry a rule under every row, and
      one more across the gap between them was another line in a page made of
      them. The space does the separating there. #}
-  <hr class="govuk-section-break govuk-section-break--xl{{ ' govuk-section-break--visible' if summaryVariant == 'charts' }} govuk-!-margin-bottom-8">
+  <hr class="govuk-section-break govuk-section-break--xl{{ ' govuk-section-break--visible' if isChartVariant }} govuk-!-margin-bottom-8">
 
-  {% if summaryVariant == 'charts' %}
+  {% if isChartVariant %}
     {% include version ~ "/certificates-of-compliance/main/includes/report-cancellations--charts.njk" %}
   {% else %}
     {% include version ~ "/certificates-of-compliance/main/includes/report-cancellations--stats.njk" %}

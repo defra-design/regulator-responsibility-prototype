@@ -1,0 +1,75 @@
+{#
+  One ring, drawn with d3-shape.
+
+  Canonical for every doughnut on the report — the period ring and the
+  cancellations ring beneath it are the same drawing of different figures, so
+  the markup lives here once and the caller sets what goes in it.
+
+  Same variables as report-donut.njk, the hand-drawn ring kept at
+  /report--donut, and the same legend and data table. A page swaps one for the
+  other by changing summaryVariant and nothing else.
+
+  This file writes an empty box and the figures as JSON; report-pie.js draws
+  the SVG into it with d3.pie() and d3.arc(). The server no longer works out
+  any geometry for this ring — it states the counts and the percentages, which
+  is what it is for, and the drawing is done where the drawing library is.
+
+  The whole is whatever the segments add up to, and every member of that whole
+  is in exactly one segment, so the ring cannot misstate the proportion. The
+  percentages are read against that whole and total 100 — each ring has its own
+  denominator, which is why the centre names its figure.
+
+  Colour is by segment key, not by position: obligations met is green and not
+  met is red on both rings, because they mean the same thing on both.
+
+  Accessibility: the SVG is decorative and drawn client-side. Every figure in
+  it is in the legend beside it as text, and again in the visually hidden
+  table, both rendered by the server. Without JavaScript the reader loses a
+  picture and no information. Colour is never the only channel — each figure is
+  named and numbered.
+
+  Requires in the parent scope:
+    donutHeading      — what the ring is of
+    donutSegments     — the segments to draw, in ring order
+    donutNumber       — the figure in the centre
+    donutLabel        — what that figure is
+    donutTotal        — the ring's whole, the 100% the segments are shares of
+    donutTotalLabel   — what that whole is
+    donutCountLabel   — what the count column of the hidden table counts
+    donutTableCaption — caption for the visually hidden data table
+
+  Optional: donutCentreLabel / donutCentreCount / donutCentrePercent — see
+  report-chart-table.njk.
+#}
+
+<div class="govuk-grid-row v3-report-summary-row govuk-!-margin-bottom-8" data-module="app-report-pie">
+  <div class="govuk-grid-column-one-half">
+    {# Empty until the chart is drawn into it. It holds its height from the
+       SCSS so the page does not jump as the SVG lands. #}
+    <div class="v3-report-pie"
+      data-report-pie
+      data-centre-number="{{ donutNumber | numComma }}"
+      data-centre-label="{{ donutLabel }}"></div>
+
+    {# The figures, for the drawing. Written from the same view model the
+       legend and the table are written from, so all three say the same thing.
+
+       A key and a count is the whole of it. The name and the percentage are
+       read out of the legend rather than repeated here — one source on the
+       page, so the ring and the legend cannot drift apart. The view model also
+       still carries the hand-drawn ring's stroke geometry for the design
+       option; d3 works its own out, so none of it is written here. #}
+    <script type="application/json" data-report-pie-data>[
+      {%- for segment in donutSegments -%}
+        {%- if not loop.first %},{% endif -%}
+        {"key": {{ segment.key | dump | safe }}, "count": {{ segment.count }}}
+      {%- endfor -%}
+    ]</script>
+  </div>
+
+  <div class="govuk-grid-column-one-half">
+    {% include version ~ "/certificates-of-compliance/main/includes/report-chart-legend.njk" %}
+  </div>
+</div>
+
+{% include version ~ "/certificates-of-compliance/main/includes/report-chart-table.njk" %}

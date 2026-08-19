@@ -17,7 +17,8 @@
   producers twice. They get their own ring beneath, of the cancelled
   organisations only.
 
-  The drawing is in report-donut.njk. This file only says what goes in it.
+  The drawing is in report-donut.njk or report-pie.njk. This file only says
+  what goes in it.
 
   Requires in the parent scope: report
 #}
@@ -33,4 +34,11 @@
 {% set donutCentrePercent = report.acceptedGroup.percent %}
 {% set donutCountLabel = "Producers" %}
 {% set donutTableCaption = "[Summary table caption]" %}
-{% include version ~ "/certificates-of-compliance/main/includes/report-donut.njk" %}
+{# One of two drawings of the same ring. They take the same variables and
+   produce the same legend and the same data table, so this is the only line
+   that knows which is on the page. #}
+{% if summaryVariant == 'charts-d3' %}
+  {% include version ~ "/certificates-of-compliance/main/includes/report-pie.njk" %}
+{% else %}
+  {% include version ~ "/certificates-of-compliance/main/includes/report-donut.njk" %}
+{% endif %}

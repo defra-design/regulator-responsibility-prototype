@@ -1654,6 +1654,83 @@
     opacity: 0.5;
   }
 
+  // ============================================
+  // REPORT PIE — the same ring, drawn with d3-shape
+  // ============================================
+  //
+  // The working report's chart. d3.pie() and d3.arc() work out the geometry in
+  // the browser and hand back one <path> per segment, so there is nothing here
+  // about angles or arc lengths — only colour, the seam between arcs and the
+  // type in the middle. See report-pie.js and report-pie.njk.
+  //
+  // The legend beside it is the shared .v3-report-donut-legend, and the row is
+  // the shared .v3-report-summary-row, so both drawings sit identically on the
+  // page and can be compared without the layout moving.
+
+  // The box the SVG is drawn into. It holds the chart's own aspect ratio before
+  // anything is drawn, so the page does not jump when the script lands — and
+  // where the script never lands, an empty square is all that is left behind.
+  //
+  // Left aligned, not centred in its column: centred, each ring started at a
+  // different distance from the page edge than everything above and below it,
+  // and the two rings' centre figures did not line up with each other.
+  .v3-report-pie {
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 1 / 1;
+    margin: 0;
+  }
+
+  .v3-report-pie__svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  // The seam. The chart colours were picked to contrast with white, not with
+  // each other — green on dark grey is about 1.1:1 — so two arcs can meet with
+  // no visible edge. A stroke in the page colour straddles the boundary, half
+  // into each neighbour, rather than eating a gap out of one side, so every arc
+  // keeps its true length. d3's padAngle would have shortened them instead.
+  //
+  // No transition: the arc grows by being redrawn at a larger radius, tweened
+  // frame by frame in the script, because there is no interpolating a path's
+  // `d` in CSS.
+  .v3-report-pie__slice {
+    stroke: govuk-colour("white");
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+
+  // Green and red across the obligations split. Meeting a recycling obligation
+  // or missing it is a pass and a fail, so the ring says so. Keyed to the same
+  // segment names as the legend swatches above, so a segment cannot be one
+  // colour in the ring and another beside it.
+  //
+  // Colour is never the only channel — every segment is named and numbered in
+  // the legend, and again in the visually hidden table.
+  .v3-report-pie__slice--accepted-met     { fill: govuk-colour("green"); }
+  .v3-report-pie__slice--accepted-not-met { fill: govuk-colour("red"); }
+  .v3-report-pie__slice--not-submitted    { fill: $v3-chart-dark-grey; }
+
+  // Sized in the SVG's own 200-unit coordinate space against a hole 128 units
+  // across, NOT with govuk-font: a CSS font-size inside an SVG is read in user
+  // units, so govuk-font's 48px would become 48 units of a 200-unit box —
+  // nearly a quarter of the chart — and jam the number against the arc.
+  .v3-report-pie__centre-number {
+    font-family: $govuk-font-family;
+    font-size: 36px;
+    font-weight: 700;
+    fill: $govuk-text-colour;
+  }
+
+  .v3-report-pie__centre-label {
+    font-family: $govuk-font-family;
+    font-size: 16px;
+    fill: $govuk-secondary-text-colour;
+  }
+
   // Sticky decision panel — sticks to viewport bottom while scrolling,
   // unsticks when parent container ends (never overlaps footer).
   .v3-sticky-action-panel {
