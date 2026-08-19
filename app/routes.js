@@ -771,8 +771,7 @@ const DOCS_AREAS = {
         'regulator-checklist-small-direct-registrants',
         'checklist-cross-analysis',
         'compliance-checks-by-subject',
-        'compliance-checking-opportunities',
-        'data-comparison-compliance-evidence-base'
+        'compliance-checking-opportunities'
       ]
     },
     {
