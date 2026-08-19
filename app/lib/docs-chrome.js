@@ -53,19 +53,28 @@ function wantsChrome (html) {
  *
  * The chrome renders in Arial and the page it sits on would not, because
  * `.defra-internal` is what points $govuk-font-family at the Defra typeface.
- * Only the first <body> is touched: a couple of artefacts embed HTML samples
- * that contain the string further down.
+ *
+ * The search starts after </head>, not at the top of the file. Nine artefacts
+ * have a stylesheet comment that mentions "<body>" in prose, and matching the
+ * first occurrence anywhere rewrote the comment and left the real tag alone —
+ * chrome in Arial on a page still in GDS Transport, with nothing in the markup
+ * to show why.
  *
  * @param {string} html
  * @returns {string}
  */
 function addBodyClass (html) {
-  return html.replace(/<body([^>]*)>/, function (match, attrs) {
+  const headEnd = html.search(/<\/head\s*>/i)
+  if (headEnd === -1) return html
+
+  const before = html.slice(0, headEnd)
+  const after = html.slice(headEnd).replace(/<body([^>]*)>/, function (match, attrs) {
     const existing = attrs.match(/\sclass="([^"]*)"/)
     if (!existing) return '<body' + attrs + ' class="defra-internal">'
     if (existing[1].split(/\s+/).indexOf('defra-internal') !== -1) return match
     return match.replace(existing[0], ' class="' + existing[1] + ' defra-internal"')
   })
+  return before + after
 }
 
 /**
