@@ -18,6 +18,8 @@
 //
 //   [data-module="app-report-pie"]        the root, one per chart
 //     [data-report-pie]                   empty box the SVG is drawn into
+//     [data-donut-number]                 the figure in the hole, as text
+//     [data-donut-label]                  what that figure is, as text
 //     [data-report-pie-data]              <script type="application/json">
 //                                         [{ key, count }] — a key and a count
 //                                         is all the drawing needs; the name
@@ -29,11 +31,16 @@
 //       .v3-report-donut-legend__percent  that segment's share, as text
 //
 // PROGRESSIVE ENHANCEMENT. The chart is the only thing this file produces.
-// Every figure in it is already on the page as text — in the legend beside it
-// and in the visually hidden data table beneath it — both rendered by the
-// server. Without JavaScript, or without d3, the reader loses a picture and no
-// information. That is also why the SVG is aria-hidden: a screen reader gets
-// the table, and reading the same numbers twice helps nobody.
+// Every figure in it is already on the page as text — the figure in the hole,
+// the legend beside it and the visually hidden data table beneath it are all
+// rendered by the server. Without JavaScript, or without d3, the reader loses
+// a picture and no information. That is also why the SVG is aria-hidden: a
+// screen reader gets the table, and reading the same numbers twice helps
+// nobody.
+//
+// NO TYPE HERE, AND NONE IN THE SVG. The figure in the hole is real HTML
+// carrying GOV.UK Design System classes, sitting over the chart. This file
+// only swaps its text.
 //
 // TRUE PROPORTIONS. Every arc is drawn at its exact share of the whole, with
 // no minimum. The seam between two arcs is a stroke in the page colour, which
@@ -123,27 +130,15 @@
       return { path: path, datum: datum, radius: OUTER_RADIUS }
     })
 
-    // The figure in the middle, named. Each ring has its own whole, so an
-    // unnamed number here would be ambiguous between them. Both lines are
-    // swapped for the highlighted figure and put back on the way out.
-    var restNumber = mount.getAttribute('data-centre-number') || ''
-    var restLabel = mount.getAttribute('data-centre-label') || ''
-
-    var centreNumber = el('text', {
-      class: 'v3-report-pie__centre-number',
-      x: CENTRE, y: CENTRE - 4, 'text-anchor': 'middle'
-    })
-    centreNumber.textContent = restNumber
-
-    var centreLabel = el('text', {
-      class: 'v3-report-pie__centre-label',
-      x: CENTRE, y: CENTRE + 20, 'text-anchor': 'middle'
-    })
-    centreLabel.textContent = restLabel
-
-    svg.appendChild(centreNumber)
-    svg.appendChild(centreLabel)
     mount.appendChild(svg)
+
+    // The figure in the hole. Rendered by the server and sitting over the
+    // chart as real HTML, so this only ever swaps its text — for the
+    // highlighted figure on the way in, and back again on the way out.
+    var centreNumber = root.querySelector('[data-donut-number]')
+    var centreLabel = root.querySelector('[data-donut-label]')
+    var restNumber = centreNumber ? centreNumber.textContent : ''
+    var restLabel = centreLabel ? centreLabel.textContent : ''
 
     // ----------------------------------------
     // Highlight
@@ -200,8 +195,8 @@
         var isMatch = item.getAttribute('data-segment-item') === key
         item.classList.toggle('v3-report-donut-legend__item--muted', !isMatch)
         if (!isMatch) return
-        centreNumber.textContent = textIn(item, 'v3-report-donut-legend__count')
-        centreLabel.textContent = textIn(item, 'v3-report-donut-legend__percent')
+        if (centreNumber) centreNumber.textContent = textIn(item, 'v3-report-donut-legend__count')
+        if (centreLabel) centreLabel.textContent = textIn(item, 'v3-report-donut-legend__percent')
       })
     }
 
@@ -210,8 +205,8 @@
       legendEls.forEach(function (item) {
         item.classList.remove('v3-report-donut-legend__item--muted')
       })
-      centreNumber.textContent = restNumber
-      centreLabel.textContent = restLabel
+      if (centreNumber) centreNumber.textContent = restNumber
+      if (centreLabel) centreLabel.textContent = restLabel
     }
 
     paths.forEach(function (entry) {

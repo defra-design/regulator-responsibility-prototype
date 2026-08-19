@@ -9,10 +9,11 @@
   /report--donut, and the same legend and data table. A page swaps one for the
   other by changing summaryVariant and nothing else.
 
-  This file writes an empty box and the figures as JSON; report-pie.js draws
-  the SVG into it with d3.pie() and d3.arc(). The server no longer works out
-  any geometry for this ring — it states the counts and the percentages, which
-  is what it is for, and the drawing is done where the drawing library is.
+  This file writes the box, the figure that sits in its hole and the counts as
+  JSON; report-pie.js draws the SVG into the box with d3.pie() and d3.arc().
+  The server no longer works out any geometry for this ring — it states the
+  counts and the percentages, which is what it is for, and the drawing is done
+  where the drawing library is.
 
   The whole is whatever the segments add up to, and every member of that whole
   is in exactly one segment, so the ring cannot misstate the proportion. The
@@ -25,8 +26,9 @@
   Accessibility: the SVG is decorative and drawn client-side. Every figure in
   it is in the legend beside it as text, and again in the visually hidden
   table, both rendered by the server. Without JavaScript the reader loses a
-  picture and no information. Colour is never the only channel — each figure is
-  named and numbered.
+  picture and no information — the figure in the hole is real text and is there
+  either way. Colour is never the only channel — each figure is named and
+  numbered.
 
   Requires in the parent scope:
     donutHeading      — what the ring is of
@@ -44,12 +46,25 @@
 
 <div class="govuk-grid-row v3-report-summary-row govuk-!-margin-bottom-8" data-module="app-report-pie">
   <div class="govuk-grid-column-one-half">
-    {# Empty until the chart is drawn into it. It holds its height from the
-       SCSS so the page does not jump as the SVG lands. #}
-    <div class="v3-report-pie"
-      data-report-pie
-      data-centre-number="{{ donutNumber | numComma }}"
-      data-centre-label="{{ donutLabel }}"></div>
+    <div class="v3-report-pie">
+      {# Empty until the chart is drawn into it. It holds its height from the
+         SCSS so the page does not jump as the SVG lands. #}
+      <div data-report-pie></div>
+
+      {# The figure, named — each ring has its own whole, so an unnamed number
+         in the hole would be ambiguous between them. Both lines are swapped
+         for the highlighted figure and put back on the way out.
+
+         Real HTML, not SVG text, and carrying Design System classes: the font,
+         the colour and the responsive scale are all the Design System's, and
+         it is here before any script runs. Hidden from screen readers because
+         both figures are already in the data table below, and the ring it
+         labels is decorative. #}
+      <div class="v3-report-pie__centre" aria-hidden="true">
+        <p class="govuk-body govuk-!-font-size-36 govuk-!-font-weight-bold govuk-!-margin-bottom-0" data-donut-number>{{ donutNumber | numComma }}</p>
+        <p class="govuk-caption-m" data-donut-label>{{ donutLabel }}</p>
+      </div>
+    </div>
 
     {# The figures, for the drawing. Written from the same view model the
        legend and the table are written from, so all three say the same thing.

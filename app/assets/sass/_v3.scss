@@ -887,13 +887,21 @@
   $v3-red-tint:   #f6d7d2;
   $v3-red-text:   #942514;
 
-  // Chart accent colours — used for arcs, swatches, and gradients
-  $v3-chart-grey:      #b1b4b6;
-  $v3-chart-blue:      #1d70b8;
-  $v3-chart-green:     #00703c;
-  $v3-chart-red:       #d4351c;
-  $v3-chart-orange:    #f47738;
-  $v3-chart-dark-grey: #505a5f;
+  // Chart accent colours — used for arcs, swatches, and gradients.
+  //
+  // Every one of them is a GOV.UK Design System colour, so each is looked up
+  // in the palette rather than written out as a hex. Six hard-coded values
+  // that happened to match the palette are six that could quietly stop
+  // matching it. The names are kept because the call sites read better for
+  // them, and because a chart colour is a role — the palette is where the
+  // value lives.
+  // https://design-system.service.gov.uk/styles/colour/
+  $v3-chart-grey:      govuk-colour("mid-grey");
+  $v3-chart-blue:      govuk-colour("blue");
+  $v3-chart-green:     govuk-colour("green");
+  $v3-chart-red:       govuk-colour("red");
+  $v3-chart-orange:    govuk-colour("orange");
+  $v3-chart-dark-grey: govuk-colour("dark-grey");
 
   .v3-progress-dashboard {
     padding: 0;
@@ -1564,7 +1572,7 @@
   // the legend beside it, and again in the visually hidden table.
   .v3-report-donut__segment--accepted-met     { stroke: govuk-colour("green"); }
   .v3-report-donut__segment--accepted-not-met { stroke: govuk-colour("red"); }
-  .v3-report-donut__segment--not-submitted    { stroke: $v3-chart-dark-grey; }
+  .v3-report-donut__segment--not-submitted    { stroke: govuk-colour("dark-grey"); }
 
   // The chart colours were picked to contrast with white, not with each other
   // — green on dark grey is about 1.1:1 — so two arcs can meet with no visible
@@ -1572,7 +1580,7 @@
   // either arc, which a dasharray gap would do, and would cost the small
   // segment a third of its length.
   .v3-report-donut__divider {
-    stroke: govuk-colour("white");
+    stroke: $govuk-body-background-colour;
     stroke-width: 1.5;
   }
 
@@ -1626,9 +1634,12 @@
     transform: translateY(2px);
   }
 
+  // Design System colours, looked up in the palette — the same three lookups
+  // the arcs use, so a swatch cannot end up a different colour from the segment
+  // it stands for.
   .v3-report-donut-legend__swatch--accepted-met     { background-color: govuk-colour("green"); }
   .v3-report-donut-legend__swatch--accepted-not-met { background-color: govuk-colour("red"); }
-  .v3-report-donut-legend__swatch--not-submitted    { background-color: $v3-chart-dark-grey; }
+  .v3-report-donut-legend__swatch--not-submitted    { background-color: govuk-colour("dark-grey"); }
 
   .v3-report-donut-legend__label {
     @include govuk-font($size: 19);
@@ -1660,76 +1671,84 @@
   //
   // The working report's chart. d3.pie() and d3.arc() work out the geometry in
   // the browser and hand back one <path> per segment, so there is nothing here
-  // about angles or arc lengths — only colour, the seam between arcs and the
-  // type in the middle. See report-pie.js and report-pie.njk.
+  // about angles or arc lengths. What is left is a box to draw into, a way to
+  // sit the figure in the hole, and colour.
+  //
+  // No type. The figure in the middle is real HTML carrying Design System
+  // classes — govuk-body with a size and weight override, and govuk-caption-m
+  // for the line under it — so the font, the colour and the responsive scale
+  // are the Design System's and there is nothing to keep in step here. It used
+  // to be SVG <text>, which cannot take those classes: a CSS font-size inside
+  // an SVG is read in the viewBox's user units, so a 36px rule became 36 units
+  // of a 200-unit box.
   //
   // The legend beside it is the shared .v3-report-donut-legend, and the row is
   // the shared .v3-report-summary-row, so both drawings sit identically on the
   // page and can be compared without the layout moving.
 
-  // The box the SVG is drawn into. It holds the chart's own aspect ratio before
-  // anything is drawn, so the page does not jump when the script lands — and
-  // where the script never lands, an empty square is all that is left behind.
+  // The chart and the figure in its hole, stacked. Square before anything is
+  // drawn, so the page does not jump when the script lands, and so the figure
+  // has a known box to sit in the middle of.
   //
   // Left aligned, not centred in its column: centred, each ring started at a
   // different distance from the page edge than everything above and below it,
-  // and the two rings' centre figures did not line up with each other.
+  // and the two rings' figures did not line up with each other.
   .v3-report-pie {
+    position: relative;
     width: 100%;
     max-width: 300px;
     aspect-ratio: 1 / 1;
-    margin: 0;
   }
 
+  // The SVG carries its own aspect ratio through its viewBox, so it needs a
+  // width and nothing else. Block, or it sits on a text baseline with a gap
+  // underneath it.
   .v3-report-pie__svg {
     display: block;
     width: 100%;
-    height: 100%;
-    overflow: visible;
+  }
+
+  // The figure, in the hole. The hole is 128 units of a 200-unit box — 64% of
+  // the chart — so the inset is the other 36%, half of it each side. Kept to
+  // the hole rather than the whole box: there is room for the Design System's
+  // own type at its own sizes, and a longer figure wraps inside the ring
+  // instead of running out over the arcs.
+  .v3-report-pie__centre {
+    position: absolute;
+    top: 50%;
+    left: 18%;
+    right: 18%;
+    transform: translateY(-50%);
+    text-align: center;
   }
 
   // The seam. The chart colours were picked to contrast with white, not with
   // each other — green on dark grey is about 1.1:1 — so two arcs can meet with
-  // no visible edge. A stroke in the page colour straddles the boundary, half
-  // into each neighbour, rather than eating a gap out of one side, so every arc
-  // keeps its true length. d3's padAngle would have shortened them instead.
+  // no visible edge. A stroke in the page's own background colour straddles the
+  // boundary, half into each neighbour, rather than eating a gap out of one
+  // side, so every arc keeps its true length. d3's padAngle would have
+  // shortened them instead.
   //
   // No transition: the arc grows by being redrawn at a larger radius, tweened
   // frame by frame in the script, because there is no interpolating a path's
   // `d` in CSS.
   .v3-report-pie__slice {
-    stroke: govuk-colour("white");
+    stroke: $govuk-body-background-colour;
     stroke-width: 1.5;
     stroke-linejoin: round;
   }
 
-  // Green and red across the obligations split. Meeting a recycling obligation
-  // or missing it is a pass and a fail, so the ring says so. Keyed to the same
-  // segment names as the legend swatches above, so a segment cannot be one
-  // colour in the ring and another beside it.
+  // Design System colours, looked up in the palette. Green and red across the
+  // obligations split: meeting a recycling obligation or missing it is a pass
+  // and a fail, so the ring says so. Keyed to the same segment names as the
+  // legend swatches above, so a segment cannot be one colour in the ring and
+  // another beside it.
   //
   // Colour is never the only channel — every segment is named and numbered in
   // the legend, and again in the visually hidden table.
   .v3-report-pie__slice--accepted-met     { fill: govuk-colour("green"); }
   .v3-report-pie__slice--accepted-not-met { fill: govuk-colour("red"); }
-  .v3-report-pie__slice--not-submitted    { fill: $v3-chart-dark-grey; }
-
-  // Sized in the SVG's own 200-unit coordinate space against a hole 128 units
-  // across, NOT with govuk-font: a CSS font-size inside an SVG is read in user
-  // units, so govuk-font's 48px would become 48 units of a 200-unit box —
-  // nearly a quarter of the chart — and jam the number against the arc.
-  .v3-report-pie__centre-number {
-    font-family: $govuk-font-family;
-    font-size: 36px;
-    font-weight: 700;
-    fill: $govuk-text-colour;
-  }
-
-  .v3-report-pie__centre-label {
-    font-family: $govuk-font-family;
-    font-size: 16px;
-    fill: $govuk-secondary-text-colour;
-  }
+  .v3-report-pie__slice--not-submitted    { fill: govuk-colour("dark-grey"); }
 
   // Sticky decision panel — sticks to viewport bottom while scrolling,
   // unsticks when parent container ends (never overlaps footer).
