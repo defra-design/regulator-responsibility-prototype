@@ -1,17 +1,31 @@
 {
-  "generatedAt": "2026-08-19T11:46:39.875Z",
+  "generatedAt": "2026-08-19T11:51:50.055Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "index-pages-drop-the-repeated-heading",
-        "title": "feat(v3): drop the repeated heading block from the index pages",
-        "body": "Why the Defra chrome now names the service, the regulator and the signed-in\nperson, so every index page opened by saying all three again.\n\n- The service name stays as the page's h1 but becomes visually hidden. Each\n  page keeps exactly one h1 and the accessible name a screen reader\n  announces, and the list of things to do starts at the top of the page.\n- The \"Regulator Org - Nation 1\" heading and the \"Syed Raza\" caption go. So\n  does the \"Environment Agency\" caption on the three caseworking homepages,\n  which was the same duplication in different markup.\n- 12 pages, all under app/views/v3/. This matches /v3/regulator-index, which\n  was already built this way.\n\nv0 and v1 keep theirs — they have no Defra chrome to repeat.",
+        "title": "fix(v3): point the header's Manage account at the real page",
+        "body": "Why it was a \"#\" placeholder, and the index-page link removed alongside it\nwas the last working route into the four-page manage-account journey.\nRemoving that link only makes it duplication if this one goes somewhere.\n\nThe current-page marker matches on `originalUrl`, not `req.path`. This\nmiddleware runs inside the router setupRouter(\"/v3\") mounts at /v3, and\nExpress strips a mount prefix from `req.path` — so the page saw only\n/manage-account/manage-account and never matched an href that has to carry\nthe prefix to work as a link. Search stays a placeholder.",
         "date": "2026-08-19",
-        "isoDate": "2026-08-19T12:46:19+01:00",
-        "fileCount": 12,
+        "isoDate": "2026-08-19T12:51:18+01:00",
+        "fileCount": 13,
         "commits": [
+          {
+            "sha": "de5efd9636ce16ae5f30fd76ad20be8285a3710b",
+            "shortSha": "de5efd9",
+            "subject": "fix(v3): point the header's Manage account at the real page",
+            "isoDate": "2026-08-19T12:51:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de5efd9636ce16ae5f30fd76ad20be8285a3710b"
+          },
+          {
+            "sha": "98e64485af8cab58137c67e4b8522728259081dc",
+            "shortSha": "98e6448",
+            "subject": "feat(v3): remove Manage your account from the index pages",
+            "isoDate": "2026-08-19T12:51:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/98e64485af8cab58137c67e4b8522728259081dc"
+          },
           {
             "sha": "1c235ac6aea3739aca629663e3d25b3f36e715be",
             "shortSha": "1c235ac",
@@ -1260,12 +1274,26 @@
     "coc-iteration-2": [
       {
         "slug": "index-pages-drop-the-repeated-heading",
-        "title": "feat(v3): drop the repeated heading block from the index pages",
-        "body": "Why the Defra chrome now names the service, the regulator and the signed-in\nperson, so every index page opened by saying all three again.\n\n- The service name stays as the page's h1 but becomes visually hidden. Each\n  page keeps exactly one h1 and the accessible name a screen reader\n  announces, and the list of things to do starts at the top of the page.\n- The \"Regulator Org - Nation 1\" heading and the \"Syed Raza\" caption go. So\n  does the \"Environment Agency\" caption on the three caseworking homepages,\n  which was the same duplication in different markup.\n- 12 pages, all under app/views/v3/. This matches /v3/regulator-index, which\n  was already built this way.\n\nv0 and v1 keep theirs — they have no Defra chrome to repeat.",
+        "title": "fix(v3): point the header's Manage account at the real page",
+        "body": "Why it was a \"#\" placeholder, and the index-page link removed alongside it\nwas the last working route into the four-page manage-account journey.\nRemoving that link only makes it duplication if this one goes somewhere.\n\nThe current-page marker matches on `originalUrl`, not `req.path`. This\nmiddleware runs inside the router setupRouter(\"/v3\") mounts at /v3, and\nExpress strips a mount prefix from `req.path` — so the page saw only\n/manage-account/manage-account and never matched an href that has to carry\nthe prefix to work as a link. Search stays a placeholder.",
         "date": "2026-08-19",
-        "isoDate": "2026-08-19T12:46:19+01:00",
-        "fileCount": 12,
+        "isoDate": "2026-08-19T12:51:18+01:00",
+        "fileCount": 13,
         "commits": [
+          {
+            "sha": "de5efd9636ce16ae5f30fd76ad20be8285a3710b",
+            "shortSha": "de5efd9",
+            "subject": "fix(v3): point the header's Manage account at the real page",
+            "isoDate": "2026-08-19T12:51:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de5efd9636ce16ae5f30fd76ad20be8285a3710b"
+          },
+          {
+            "sha": "98e64485af8cab58137c67e4b8522728259081dc",
+            "shortSha": "98e6448",
+            "subject": "feat(v3): remove Manage your account from the index pages",
+            "isoDate": "2026-08-19T12:51:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/98e64485af8cab58137c67e4b8522728259081dc"
+          },
           {
             "sha": "1c235ac6aea3739aca629663e3d25b3f36e715be",
             "shortSha": "1c235ac",
@@ -2486,12 +2514,26 @@
     "coc-auto-accept": [
       {
         "slug": "index-pages-drop-the-repeated-heading",
-        "title": "feat(v3): drop the repeated heading block from the index pages",
-        "body": "Why the Defra chrome now names the service, the regulator and the signed-in\nperson, so every index page opened by saying all three again.\n\n- The service name stays as the page's h1 but becomes visually hidden. Each\n  page keeps exactly one h1 and the accessible name a screen reader\n  announces, and the list of things to do starts at the top of the page.\n- The \"Regulator Org - Nation 1\" heading and the \"Syed Raza\" caption go. So\n  does the \"Environment Agency\" caption on the three caseworking homepages,\n  which was the same duplication in different markup.\n- 12 pages, all under app/views/v3/. This matches /v3/regulator-index, which\n  was already built this way.\n\nv0 and v1 keep theirs — they have no Defra chrome to repeat.",
+        "title": "fix(v3): point the header's Manage account at the real page",
+        "body": "Why it was a \"#\" placeholder, and the index-page link removed alongside it\nwas the last working route into the four-page manage-account journey.\nRemoving that link only makes it duplication if this one goes somewhere.\n\nThe current-page marker matches on `originalUrl`, not `req.path`. This\nmiddleware runs inside the router setupRouter(\"/v3\") mounts at /v3, and\nExpress strips a mount prefix from `req.path` — so the page saw only\n/manage-account/manage-account and never matched an href that has to carry\nthe prefix to work as a link. Search stays a placeholder.",
         "date": "2026-08-19",
-        "isoDate": "2026-08-19T12:46:19+01:00",
-        "fileCount": 12,
+        "isoDate": "2026-08-19T12:51:18+01:00",
+        "fileCount": 13,
         "commits": [
+          {
+            "sha": "de5efd9636ce16ae5f30fd76ad20be8285a3710b",
+            "shortSha": "de5efd9",
+            "subject": "fix(v3): point the header's Manage account at the real page",
+            "isoDate": "2026-08-19T12:51:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de5efd9636ce16ae5f30fd76ad20be8285a3710b"
+          },
+          {
+            "sha": "98e64485af8cab58137c67e4b8522728259081dc",
+            "shortSha": "98e6448",
+            "subject": "feat(v3): remove Manage your account from the index pages",
+            "isoDate": "2026-08-19T12:51:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/98e64485af8cab58137c67e4b8522728259081dc"
+          },
           {
             "sha": "1c235ac6aea3739aca629663e3d25b3f36e715be",
             "shortSha": "1c235ac",
@@ -2896,12 +2938,26 @@
     "coc-notifications": [
       {
         "slug": "index-pages-drop-the-repeated-heading",
-        "title": "feat(v3): drop the repeated heading block from the index pages",
-        "body": "Why the Defra chrome now names the service, the regulator and the signed-in\nperson, so every index page opened by saying all three again.\n\n- The service name stays as the page's h1 but becomes visually hidden. Each\n  page keeps exactly one h1 and the accessible name a screen reader\n  announces, and the list of things to do starts at the top of the page.\n- The \"Regulator Org - Nation 1\" heading and the \"Syed Raza\" caption go. So\n  does the \"Environment Agency\" caption on the three caseworking homepages,\n  which was the same duplication in different markup.\n- 12 pages, all under app/views/v3/. This matches /v3/regulator-index, which\n  was already built this way.\n\nv0 and v1 keep theirs — they have no Defra chrome to repeat.",
+        "title": "fix(v3): point the header's Manage account at the real page",
+        "body": "Why it was a \"#\" placeholder, and the index-page link removed alongside it\nwas the last working route into the four-page manage-account journey.\nRemoving that link only makes it duplication if this one goes somewhere.\n\nThe current-page marker matches on `originalUrl`, not `req.path`. This\nmiddleware runs inside the router setupRouter(\"/v3\") mounts at /v3, and\nExpress strips a mount prefix from `req.path` — so the page saw only\n/manage-account/manage-account and never matched an href that has to carry\nthe prefix to work as a link. Search stays a placeholder.",
         "date": "2026-08-19",
-        "isoDate": "2026-08-19T12:46:19+01:00",
-        "fileCount": 12,
+        "isoDate": "2026-08-19T12:51:18+01:00",
+        "fileCount": 13,
         "commits": [
+          {
+            "sha": "de5efd9636ce16ae5f30fd76ad20be8285a3710b",
+            "shortSha": "de5efd9",
+            "subject": "fix(v3): point the header's Manage account at the real page",
+            "isoDate": "2026-08-19T12:51:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de5efd9636ce16ae5f30fd76ad20be8285a3710b"
+          },
+          {
+            "sha": "98e64485af8cab58137c67e4b8522728259081dc",
+            "shortSha": "98e6448",
+            "subject": "feat(v3): remove Manage your account from the index pages",
+            "isoDate": "2026-08-19T12:51:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/98e64485af8cab58137c67e4b8522728259081dc"
+          },
           {
             "sha": "1c235ac6aea3739aca629663e3d25b3f36e715be",
             "shortSha": "1c235ac",
@@ -3340,12 +3396,26 @@
     "caseworking-compliance-workflows": [
       {
         "slug": "index-pages-drop-the-repeated-heading",
-        "title": "feat(v3): drop the repeated heading block from the index pages",
-        "body": "Why the Defra chrome now names the service, the regulator and the signed-in\nperson, so every index page opened by saying all three again.\n\n- The service name stays as the page's h1 but becomes visually hidden. Each\n  page keeps exactly one h1 and the accessible name a screen reader\n  announces, and the list of things to do starts at the top of the page.\n- The \"Regulator Org - Nation 1\" heading and the \"Syed Raza\" caption go. So\n  does the \"Environment Agency\" caption on the three caseworking homepages,\n  which was the same duplication in different markup.\n- 12 pages, all under app/views/v3/. This matches /v3/regulator-index, which\n  was already built this way.\n\nv0 and v1 keep theirs — they have no Defra chrome to repeat.",
+        "title": "fix(v3): point the header's Manage account at the real page",
+        "body": "Why it was a \"#\" placeholder, and the index-page link removed alongside it\nwas the last working route into the four-page manage-account journey.\nRemoving that link only makes it duplication if this one goes somewhere.\n\nThe current-page marker matches on `originalUrl`, not `req.path`. This\nmiddleware runs inside the router setupRouter(\"/v3\") mounts at /v3, and\nExpress strips a mount prefix from `req.path` — so the page saw only\n/manage-account/manage-account and never matched an href that has to carry\nthe prefix to work as a link. Search stays a placeholder.",
         "date": "2026-08-19",
-        "isoDate": "2026-08-19T12:46:19+01:00",
-        "fileCount": 12,
+        "isoDate": "2026-08-19T12:51:18+01:00",
+        "fileCount": 13,
         "commits": [
+          {
+            "sha": "de5efd9636ce16ae5f30fd76ad20be8285a3710b",
+            "shortSha": "de5efd9",
+            "subject": "fix(v3): point the header's Manage account at the real page",
+            "isoDate": "2026-08-19T12:51:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de5efd9636ce16ae5f30fd76ad20be8285a3710b"
+          },
+          {
+            "sha": "98e64485af8cab58137c67e4b8522728259081dc",
+            "shortSha": "98e6448",
+            "subject": "feat(v3): remove Manage your account from the index pages",
+            "isoDate": "2026-08-19T12:51:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/98e64485af8cab58137c67e4b8522728259081dc"
+          },
           {
             "sha": "1c235ac6aea3739aca629663e3d25b3f36e715be",
             "shortSha": "1c235ac",
@@ -3852,12 +3922,26 @@
     "caseworking-submission-allocation": [
       {
         "slug": "index-pages-drop-the-repeated-heading",
-        "title": "feat(v3): drop the repeated heading block from the index pages",
-        "body": "Why the Defra chrome now names the service, the regulator and the signed-in\nperson, so every index page opened by saying all three again.\n\n- The service name stays as the page's h1 but becomes visually hidden. Each\n  page keeps exactly one h1 and the accessible name a screen reader\n  announces, and the list of things to do starts at the top of the page.\n- The \"Regulator Org - Nation 1\" heading and the \"Syed Raza\" caption go. So\n  does the \"Environment Agency\" caption on the three caseworking homepages,\n  which was the same duplication in different markup.\n- 12 pages, all under app/views/v3/. This matches /v3/regulator-index, which\n  was already built this way.\n\nv0 and v1 keep theirs — they have no Defra chrome to repeat.",
+        "title": "fix(v3): point the header's Manage account at the real page",
+        "body": "Why it was a \"#\" placeholder, and the index-page link removed alongside it\nwas the last working route into the four-page manage-account journey.\nRemoving that link only makes it duplication if this one goes somewhere.\n\nThe current-page marker matches on `originalUrl`, not `req.path`. This\nmiddleware runs inside the router setupRouter(\"/v3\") mounts at /v3, and\nExpress strips a mount prefix from `req.path` — so the page saw only\n/manage-account/manage-account and never matched an href that has to carry\nthe prefix to work as a link. Search stays a placeholder.",
         "date": "2026-08-19",
-        "isoDate": "2026-08-19T12:46:19+01:00",
-        "fileCount": 12,
+        "isoDate": "2026-08-19T12:51:18+01:00",
+        "fileCount": 13,
         "commits": [
+          {
+            "sha": "de5efd9636ce16ae5f30fd76ad20be8285a3710b",
+            "shortSha": "de5efd9",
+            "subject": "fix(v3): point the header's Manage account at the real page",
+            "isoDate": "2026-08-19T12:51:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de5efd9636ce16ae5f30fd76ad20be8285a3710b"
+          },
+          {
+            "sha": "98e64485af8cab58137c67e4b8522728259081dc",
+            "shortSha": "98e6448",
+            "subject": "feat(v3): remove Manage your account from the index pages",
+            "isoDate": "2026-08-19T12:51:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/98e64485af8cab58137c67e4b8522728259081dc"
+          },
           {
             "sha": "1c235ac6aea3739aca629663e3d25b3f36e715be",
             "shortSha": "1c235ac",
@@ -4876,12 +4960,26 @@
     "caseworking-dashboards": [
       {
         "slug": "index-pages-drop-the-repeated-heading",
-        "title": "feat(v3): drop the repeated heading block from the index pages",
-        "body": "Why the Defra chrome now names the service, the regulator and the signed-in\nperson, so every index page opened by saying all three again.\n\n- The service name stays as the page's h1 but becomes visually hidden. Each\n  page keeps exactly one h1 and the accessible name a screen reader\n  announces, and the list of things to do starts at the top of the page.\n- The \"Regulator Org - Nation 1\" heading and the \"Syed Raza\" caption go. So\n  does the \"Environment Agency\" caption on the three caseworking homepages,\n  which was the same duplication in different markup.\n- 12 pages, all under app/views/v3/. This matches /v3/regulator-index, which\n  was already built this way.\n\nv0 and v1 keep theirs — they have no Defra chrome to repeat.",
+        "title": "fix(v3): point the header's Manage account at the real page",
+        "body": "Why it was a \"#\" placeholder, and the index-page link removed alongside it\nwas the last working route into the four-page manage-account journey.\nRemoving that link only makes it duplication if this one goes somewhere.\n\nThe current-page marker matches on `originalUrl`, not `req.path`. This\nmiddleware runs inside the router setupRouter(\"/v3\") mounts at /v3, and\nExpress strips a mount prefix from `req.path` — so the page saw only\n/manage-account/manage-account and never matched an href that has to carry\nthe prefix to work as a link. Search stays a placeholder.",
         "date": "2026-08-19",
-        "isoDate": "2026-08-19T12:46:19+01:00",
-        "fileCount": 12,
+        "isoDate": "2026-08-19T12:51:18+01:00",
+        "fileCount": 13,
         "commits": [
+          {
+            "sha": "de5efd9636ce16ae5f30fd76ad20be8285a3710b",
+            "shortSha": "de5efd9",
+            "subject": "fix(v3): point the header's Manage account at the real page",
+            "isoDate": "2026-08-19T12:51:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de5efd9636ce16ae5f30fd76ad20be8285a3710b"
+          },
+          {
+            "sha": "98e64485af8cab58137c67e4b8522728259081dc",
+            "shortSha": "98e6448",
+            "subject": "feat(v3): remove Manage your account from the index pages",
+            "isoDate": "2026-08-19T12:51:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/98e64485af8cab58137c67e4b8522728259081dc"
+          },
           {
             "sha": "1c235ac6aea3739aca629663e3d25b3f36e715be",
             "shortSha": "1c235ac",
@@ -5133,12 +5231,26 @@
     "caseworking-historical-certificates": [
       {
         "slug": "index-pages-drop-the-repeated-heading",
-        "title": "feat(v3): drop the repeated heading block from the index pages",
-        "body": "Why the Defra chrome now names the service, the regulator and the signed-in\nperson, so every index page opened by saying all three again.\n\n- The service name stays as the page's h1 but becomes visually hidden. Each\n  page keeps exactly one h1 and the accessible name a screen reader\n  announces, and the list of things to do starts at the top of the page.\n- The \"Regulator Org - Nation 1\" heading and the \"Syed Raza\" caption go. So\n  does the \"Environment Agency\" caption on the three caseworking homepages,\n  which was the same duplication in different markup.\n- 12 pages, all under app/views/v3/. This matches /v3/regulator-index, which\n  was already built this way.\n\nv0 and v1 keep theirs — they have no Defra chrome to repeat.",
+        "title": "fix(v3): point the header's Manage account at the real page",
+        "body": "Why it was a \"#\" placeholder, and the index-page link removed alongside it\nwas the last working route into the four-page manage-account journey.\nRemoving that link only makes it duplication if this one goes somewhere.\n\nThe current-page marker matches on `originalUrl`, not `req.path`. This\nmiddleware runs inside the router setupRouter(\"/v3\") mounts at /v3, and\nExpress strips a mount prefix from `req.path` — so the page saw only\n/manage-account/manage-account and never matched an href that has to carry\nthe prefix to work as a link. Search stays a placeholder.",
         "date": "2026-08-19",
-        "isoDate": "2026-08-19T12:46:19+01:00",
-        "fileCount": 12,
+        "isoDate": "2026-08-19T12:51:18+01:00",
+        "fileCount": 13,
         "commits": [
+          {
+            "sha": "de5efd9636ce16ae5f30fd76ad20be8285a3710b",
+            "shortSha": "de5efd9",
+            "subject": "fix(v3): point the header's Manage account at the real page",
+            "isoDate": "2026-08-19T12:51:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de5efd9636ce16ae5f30fd76ad20be8285a3710b"
+          },
+          {
+            "sha": "98e64485af8cab58137c67e4b8522728259081dc",
+            "shortSha": "98e6448",
+            "subject": "feat(v3): remove Manage your account from the index pages",
+            "isoDate": "2026-08-19T12:51:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/98e64485af8cab58137c67e4b8522728259081dc"
+          },
           {
             "sha": "1c235ac6aea3739aca629663e3d25b3f36e715be",
             "shortSha": "1c235ac",
@@ -5456,6 +5568,37 @@
       }
     ],
     "design-system-branding": [
+      {
+        "slug": "index-pages-drop-the-repeated-heading",
+        "title": "fix(v3): point the header's Manage account at the real page",
+        "body": "Why it was a \"#\" placeholder, and the index-page link removed alongside it\nwas the last working route into the four-page manage-account journey.\nRemoving that link only makes it duplication if this one goes somewhere.\n\nThe current-page marker matches on `originalUrl`, not `req.path`. This\nmiddleware runs inside the router setupRouter(\"/v3\") mounts at /v3, and\nExpress strips a mount prefix from `req.path` — so the page saw only\n/manage-account/manage-account and never matched an href that has to carry\nthe prefix to work as a link. Search stays a placeholder.",
+        "date": "2026-08-19",
+        "isoDate": "2026-08-19T12:51:18+01:00",
+        "fileCount": 13,
+        "commits": [
+          {
+            "sha": "de5efd9636ce16ae5f30fd76ad20be8285a3710b",
+            "shortSha": "de5efd9",
+            "subject": "fix(v3): point the header's Manage account at the real page",
+            "isoDate": "2026-08-19T12:51:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de5efd9636ce16ae5f30fd76ad20be8285a3710b"
+          },
+          {
+            "sha": "98e64485af8cab58137c67e4b8522728259081dc",
+            "shortSha": "98e6448",
+            "subject": "feat(v3): remove Manage your account from the index pages",
+            "isoDate": "2026-08-19T12:51:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/98e64485af8cab58137c67e4b8522728259081dc"
+          },
+          {
+            "sha": "1c235ac6aea3739aca629663e3d25b3f36e715be",
+            "shortSha": "1c235ac",
+            "subject": "feat(v3): drop the repeated heading block from the index pages",
+            "isoDate": "2026-08-19T12:46:19+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1c235ac6aea3739aca629663e3d25b3f36e715be"
+          }
+        ]
+      },
       {
         "slug": "defra-chrome-across-v3-and-docs",
         "title": "fix(branding): give MoJ components the Defra typeface",
@@ -6009,23 +6152,6 @@
             "subject": "Defra header: remove bottom padding from the header row",
             "isoDate": "2026-06-05T13:52:22+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a0dac4ce30062ef7ad88ad7ed2f44e9f83de5c2f"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Defra branding: render the phase banner and language toggle in Arial",
-        "body": "Sets containerClasses to internal-defra so the layout's phase banner and\nlanguage toggle inherit the Defra Arial override, scoped to this page only.",
-        "date": "2026-06-05",
-        "isoDate": "2026-06-05T13:52:19+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "de9b24e034c608d91f61b193aa628adb08074797",
-            "shortSha": "de9b24e",
-            "subject": "Defra branding: render the phase banner and language toggle in Arial",
-            "isoDate": "2026-06-05T13:52:19+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de9b24e034c608d91f61b193aa628adb08074797"
           }
         ]
       }
