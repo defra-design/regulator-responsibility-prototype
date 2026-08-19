@@ -74,6 +74,58 @@ function buildAccountNavigation (currentUser) {
 }
 
 /**
+ * The prototype shell's own links — the green band on the homepage, the
+ * documentation library and the change log.
+ *
+ * These pages are not the service. Nobody is signed in to them, and the places
+ * to go are the prototype's own sections rather than a regulator's work. So
+ * they get their own pair of lists, and `buildAccountNavigation` has no part in
+ * it: an account menu on a documentation page would name a person who is not
+ * there.
+ *
+ * `current` is prefix-match rather than the exact match the service links use,
+ * because these sections have children — /docs/<topic>/<type>/<file> is still
+ * Documentation, and the band should say so.
+ *
+ * @param {object} req Express request
+ * @returns {Array<{text: string, href: string, current: boolean}>}
+ */
+function buildDocsNavigation (req) {
+  const path = (req && req.path) || '/'
+
+  function within (section) {
+    return path === section || path.indexOf(section + '/') === 0
+  }
+
+  return [
+    { text: 'Prototype', href: '/', current: path === '/' },
+    { text: 'Documentation', href: '/docs', current: within('/docs') },
+    { text: "What's changed", href: '/changes', current: within('/changes') }
+  ]
+}
+
+/**
+ * Express middleware for the documentation variant of the Defra chrome.
+ *
+ * MOUNTED GLOBALLY in app/routes.js, beside brandingMiddleware — the opposite
+ * of `navigationMiddleware` below, and for the opposite reason: this one reads
+ * nothing but the request, so it has nothing to wait for.
+ *
+ * It only writes the lists when the brand asks for them, so it cannot reach a
+ * service page and overwrite what the v3 router sets there later.
+ */
+function docsNavigationMiddleware (req, res, next) {
+  if (res.locals.brand === 'defra-internal-docs') {
+    res.locals.navigation = buildDocsNavigation(req)
+    // Explicitly empty, not absent: the header renders no account menu for an
+    // empty list, and saying so here is what makes "nobody is signed in to the
+    // documentation" a decision rather than an omission.
+    res.locals.accountNavigation = []
+  }
+  next()
+}
+
+/**
  * Express middleware exposing both lists to every template.
  *
  * MOUNTED IN app/routes/v3/index.js, NOT IN app/routes.js — deliberately.
@@ -91,4 +143,10 @@ function navigationMiddleware (req, res, next) {
   next()
 }
 
-module.exports = { navigationMiddleware, buildNavigation, buildAccountNavigation }
+module.exports = {
+  navigationMiddleware,
+  docsNavigationMiddleware,
+  buildNavigation,
+  buildAccountNavigation,
+  buildDocsNavigation
+}

@@ -20,6 +20,7 @@ const { marked } = require('marked');
 const docsEditor = require('./lib/docs-editor');
 const flowRecorder = require('./lib/flow-recorder');
 const { brandingMiddleware } = require('./lib/branding');
+const { docsNavigationMiddleware } = require('./lib/navigation');
 
 // Sanitise rendered markdown HTML to prevent XSS
 function sanitiseHtml (html) {
@@ -272,6 +273,22 @@ function getPageList(versionPath) {
   
   return pages;
 }
+
+// ============================================
+// BRANDING — resolve which chrome this URL gets
+// ============================================
+// Mounted here, above every route in this file, because the index route below
+// is a route: mounted lower down it would run for /docs and /changes but not
+// for the homepage, which is exactly how the homepage came to be the one page
+// of the shell still in GDS chrome. `version` decides which layout, `brand`
+// decides which header/footer inside it. Configured in lib/branding.js.
+router.use(brandingMiddleware);
+
+// The lists the documentation variant's chrome renders. Immediately after the
+// brand is resolved, because that is what it reads. The service's own lists are
+// built in app/routes/v3/index.js instead — they need a signed-in user, which
+// does not exist this early. See lib/navigation.js.
+router.use(docsNavigationMiddleware);
 
 // ============================================
 // INDEX PAGE ROUTE
@@ -604,13 +621,6 @@ router.use(function (req, res, next) {
   // Continue to the next middleware/route handler
   next();
 });
-
-// ============================================
-// BRANDING — resolve which chrome this URL gets
-// ============================================
-// Sits alongside the version middleware above: `version` decides which layout,
-// `brand` decides which header/footer inside it. Configured in lib/branding.js.
-router.use(brandingMiddleware);
 
 // ============================================
 // FLOW RECORDER (local only) — inject the recorder control into prototype pages

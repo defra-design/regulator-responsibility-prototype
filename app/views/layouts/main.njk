@@ -8,10 +8,32 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
 {% from "macros/defra-internal/header/macro.njk" import defraHeader %}
 {% from "macros/defra-internal/footer/macro.njk" import defraFooter %}
 
+{# The typeface token, carried on <body>. The version layouts append it to their
+   own scope class, but a page that extends THIS layout directly — the homepage,
+   the documentation library, the change log — has no version layout to do it,
+   and would take the Defra chrome in GDS Transport. Appended and de-duplicated
+   rather than assigned, because either layout may run first. #}
+{% if brandClasses and brandClasses not in (bodyClasses | default("")) %}
+  {% set bodyClasses = ((bodyClasses | default("")) ~ " " ~ brandClasses) | trim %}
+{% endif %}
+
 {# Branded chrome, if lib/branding.js maps this URL to a brand. Otherwise the
    standard GDS header/footer, byte-identical to before. #}
+{# The service name and the link the lock-up goes home to. The two brands share
+   every component below and differ only in the data they are handed, so the
+   difference is gathered here rather than scattered through two near-identical
+   branches. `defra-internal-docs` is the prototype shell — the homepage, the
+   documentation library and the change log — which is not the service. #}
+{% if brand == "defra-internal-docs" %}
+  {% set brandServiceName = "pEPR: Regulator capability" %}
+  {% set brandServiceUrl = "/" %}
+{% else %}
+  {% set brandServiceName = serviceName | default("pEPR: Regulators' Service") %}
+  {% set brandServiceUrl = "/" ~ version ~ "/regulator-index" %}
+{% endif %}
+
 {% block header %}
-{% if brand == "defra-internal" %}
+{% if brand == "defra-internal" or brand == "defra-internal-docs" %}
   {# The Defra bar, then govuk-frontend's service navigation as its sibling —
      the same way the GOV.UK header and service navigation combine on a page.
      See defra-internal/README.md.
@@ -38,14 +60,20 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
      context for every link in the row, not another place to go, and the list
      sits inside the nav landmark. The slot renders beside `__container` in the
      component's width container, which the Defra styles make a flex row so the
-     two sit at opposite ends. #}
+     two sit at opposite ends.
+
+     The documentation variant has no regulator to name — these pages describe
+     the work rather than doing it — so it leaves the slot empty and the service
+     name keeps the row to itself. #}
   {% set regulatorContext %}
-    <p class="defra-internal-service-navigation__context">{{ currentUser.organisation | default("Environment Agency") }}</p>
+    {% if brand != "defra-internal-docs" %}
+      <p class="defra-internal-service-navigation__context">{{ currentUser.organisation | default("Environment Agency") }}</p>
+    {% endif %}
   {% endset %}
 
   {{ govukServiceNavigation({
-    serviceName: serviceName | default("pEPR: Regulators' Service"),
-    serviceUrl: "/" ~ version ~ "/regulator-index",
+    serviceName: brandServiceName,
+    serviceUrl: brandServiceUrl,
     navigationId: "service-navigation",
     navigation: navigation,
     slots: { end: regulatorContext }
@@ -84,7 +112,18 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
 {% endblock %}
 
 {% block footer %}
-  {% if brand == "defra-internal" %}
+  {% if brand == "defra-internal-docs" %}
+    {# No `getHelp`: that block is the service's contact centre, and a person
+       reading the documentation is not a person who needs to ring it. The
+       support links go the same way — an accessibility statement and a cookie
+       policy belong to the service, not to a prototype's own scaffolding. What
+       is left is the one thing that is useful from any page of the shell. #}
+    {{ defraFooter({
+      links: [
+        { href: "/manage-prototype/clear-data", text: "Clear session data" }
+      ]
+    }) }}
+  {% elif brand == "defra-internal" %}
     {{ defraFooter({
       getHelp: {
         email: "eprcustomerservice@defra.gov.uk",

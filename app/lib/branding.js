@@ -18,14 +18,29 @@
 
 // Known brands. Guards against a typo in BRANDED_PATHS half-branding a folder —
 // body class applied, but no matching branch in the layout.
+//
+// `defra-internal-docs` is a VARIANT of `defra-internal`, not a second brand:
+// the same two components, the same typeface, the same body class. It differs
+// only in the data the chrome is given — nobody is signed in to a documentation
+// page, and the places to go are the prototype's own sections rather than a
+// regulator's work. That data is built in lib/navigation.js.
 const BRANDS = {
-  'defra-internal': { bodyClasses: 'defra-internal' }
+  'defra-internal': { bodyClasses: 'defra-internal' },
+  'defra-internal-docs': { bodyClasses: 'defra-internal' }
 }
 
 const BRANDED_PATHS = [
+  // The prototype shell — the homepage, /docs and /changes. Claimed with the
+  // everything-prefix rather than listed one by one, so a new top-level page is
+  // branded the day it is added rather than the day someone remembers.
+  ['/', 'defra-internal-docs'],
+
   // v3 is the active version and the one the Defra chrome is being designed
   // for. v0, v1 and v2 stay on GDS chrome: they are finished work and a record
   // of what was built at the time, so rebranding them would rewrite it.
+  ['/v0', null],
+  ['/v1', null],
+  ['/v2', null],
   ['/v3', 'defra-internal'],
 
   // ...except the deliberate GDS comparison page. It exists to show the same
