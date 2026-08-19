@@ -1,8 +1,11 @@
 {#
-  One ring, its legend and its data table. Canonical for every doughnut on the
-  report — the period ring and the cancellations ring beneath it are the same
-  drawing of different figures, so the markup lives here once and the caller
-  sets what goes in it.
+  One ring, hand-drawn. A circle per segment, its arc cut out with
+  stroke-dasharray and the angles worked out on the server in coc-report.js.
+
+  Kept for the /report--donut design option. The working report at /dp-report
+  draws the same figures with d3-shape instead — see report-pie.njk. The two
+  take the same variables and produce the same legend and the same data table,
+  so a page swaps one for the other by changing summaryVariant and nothing else.
 
   The whole is whatever the segments add up to, and every member of that whole
   is in exactly one segment, so the ring cannot misstate the proportion. The
@@ -13,13 +16,13 @@
   met is red on both rings, because they mean the same thing on both.
 
   Accessibility: the SVG is decorative. Every figure in it is repeated in the
-  legend beside it as a real link to that figure's list, and again in the
-  visually hidden table. Colour is never the only channel — each figure is
-  named and numbered. Without JavaScript the links still work; the hover
-  highlight is the only thing lost.
+  legend beside it, and again in the visually hidden table. Colour is never the
+  only channel — each figure is named and numbered. Without JavaScript the page
+  is unchanged; the hover highlight is the only thing lost.
 
   Requires in the parent scope:
     report            — view model, for the shared geometry in report.donut
+    donutHeading      — what the ring is of
     donutSegments     — the segments to draw, in ring order
     donutNumber       — the figure in the centre
     donutLabel        — what that figure is
@@ -28,10 +31,8 @@
     donutCountLabel   — what the count column of the hidden table counts
     donutTableCaption — caption for the visually hidden data table
 
-  Optional: donutCentreLabel / donutCentreCount / donutCentrePercent add a row
-  to the data table for a centre figure that is NOT the ring's whole — the
-  period ring puts what was submitted in its centre but is a ring of every
-  producer obligated. Where the centre IS the whole, leave them unset.
+  Optional: donutCentreLabel / donutCentreCount / donutCentrePercent — see
+  report-chart-table.njk.
 #}
 
 <div class="govuk-grid-row v3-report-summary-row govuk-!-margin-bottom-8" data-module="app-report-donut">
@@ -71,70 +72,8 @@
   </div>
 
   <div class="govuk-grid-column-one-half">
-    {# The heading sits over the legend rather than over the whole row. It names
-       what the ring is of, and the legend is where that is read — over the row
-       it floated above the chart with the figures it labels off to one side. #}
-    <h3 class="govuk-heading-s govuk-!-margin-bottom-2">{{ donutHeading }}</h3>
-
-    {# One row per segment, all at the same weight. No grouping over the first
-       two: a heading and a gap before the last row were tried and read as more
-       structure than three rows can carry.
-
-       No links either. Each row named a state and led to the tab holding the
-       producers in it, which sent the reader off the summary before they had
-       finished reading it, and back to a page they were already on. The tabs
-       are directly beneath and carry the same counts in their labels. #}
-    <ul class="v3-report-donut-legend">
-      {% for segment in donutSegments %}
-        <li class="v3-report-donut-legend__item" data-segment-item="{{ segment.key }}">
-          <span class="v3-report-donut-legend__link">
-            <span class="v3-report-donut-legend__swatch v3-report-donut-legend__swatch--{{ segment.key }}" aria-hidden="true"></span>
-            <span class="v3-report-donut-legend__label">{{ segment.label }}</span>
-            <span class="v3-report-donut-legend__count">{{ segment.count | numComma }}</span>
-            <span class="v3-report-donut-legend__percent">{{ segment.percent }}%</span>
-          </span>
-        </li>
-      {% endfor %}
-    </ul>
-
-    {# No total row. The whole is the figure in the centre of the ring beside
-       this legend, so a row here repeated it. It is still in the data table
-       below, which is what a screen reader gets — the SVG that states it is
-       decorative and announces nothing. #}
+    {% include version ~ "/certificates-of-compliance/main/includes/report-chart-legend.njk" %}
   </div>
 </div>
 
-{# The chart as data, for anyone not reading the ring. The whole comes first,
-   because it is the 100% every figure beneath it is a share of, and the SVG
-   that draws it is decorative. #}
-<table class="govuk-table govuk-visually-hidden">
-  <caption class="govuk-table__caption">{{ donutTableCaption }}</caption>
-  <thead class="govuk-table__head">
-    <tr class="govuk-table__row">
-      <th class="govuk-table__header" scope="col">Status</th>
-      <th class="govuk-table__header" scope="col">{{ donutCountLabel }}</th>
-      <th class="govuk-table__header" scope="col">Percentage</th>
-    </tr>
-  </thead>
-  <tbody class="govuk-table__body">
-    <tr class="govuk-table__row">
-      <td class="govuk-table__cell">{{ donutTotalLabel }}</td>
-      <td class="govuk-table__cell">{{ donutTotal }}</td>
-      <td class="govuk-table__cell">100%</td>
-    </tr>
-    {% if donutCentreLabel %}
-      <tr class="govuk-table__row">
-        <td class="govuk-table__cell">{{ donutCentreLabel }}</td>
-        <td class="govuk-table__cell">{{ donutCentreCount }}</td>
-        <td class="govuk-table__cell">{{ donutCentrePercent }}%</td>
-      </tr>
-    {% endif %}
-    {% for segment in donutSegments %}
-      <tr class="govuk-table__row">
-        <td class="govuk-table__cell">{{ segment.label }}</td>
-        <td class="govuk-table__cell">{{ segment.count }}</td>
-        <td class="govuk-table__cell">{{ segment.percent }}%</td>
-      </tr>
-    {% endfor %}
-  </tbody>
-</table>
+{% include version ~ "/certificates-of-compliance/main/includes/report-chart-table.njk" %}
