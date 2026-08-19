@@ -1,0 +1,25 @@
+{
+  "slug": "index-pages-drop-the-repeated-heading",
+  "title": "Drop the repeated heading block from the index pages",
+  "type": "change",
+  "categories": ["visual"],
+  "date": "2026-08-19",
+  "why": "Every index page opened by naming the service, the regulator and the signed-in person. The Defra chrome above it already says all three.\n\n**What changed**\n\n- \"pEPR: Regulators' Service\" is no longer shown on the page. It stays as the page's heading in the markup, hidden from view, so a screen reader still announces the page and each page still has exactly one main heading.\n- The \"Regulator Org - Nation 1\" heading and the \"Syed Raza\" caption underneath it are gone.\n- The three caseworking homepages had the same duplication written differently — an \"Environment Agency\" caption above the service name. That has gone too.\n- The list of things a regulator comes to do now starts at the top of the page. Roughly 150 pixels of repeated text came off the top of every index page.\n\n**Also**\n\n- 12 pages, all in v3. This is how /v3/regulator-index was already built, so the rest now match it.\n- v0 and v1 keep theirs. They have no Defra chrome, so nothing is repeated there.\n\n**One to watch**\n\n- The chrome names the regulator \"Environment Agency\", where the page said \"Regulator Org - Nation 1\". Only one of those is now on screen. If the placeholder was standing in for something a regulator needs to see, it needs to come back through the chrome rather than the page.",
+  "milestones": ["coc-iteration-2", "caseworking-end-to-end"],
+  "pages": [
+    { "label": "pEPR: Regulators' Service", "url": "/v3/certificates-of-compliance/main/regulator-index" },
+    { "label": "Caseworking homepage", "url": "/v3/caseworking/homepage/combined" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Certificates index",
+      "before": "changes/index-pages-drop-the-repeated-heading/before--certificates-index.png",
+      "after": "changes/index-pages-drop-the-repeated-heading/after--certificates-index.png"
+    },
+    {
+      "label": "Caseworking homepage",
+      "before": "changes/index-pages-drop-the-repeated-heading/before--caseworking-homepage.png",
+      "after": "changes/index-pages-drop-the-repeated-heading/after--caseworking-homepage.png"
+    }
+  ]
+}
