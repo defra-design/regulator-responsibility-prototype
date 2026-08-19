@@ -1,17 +1,24 @@
 {
-  "generatedAt": "2026-08-19T15:00:33.393Z",
+  "generatedAt": "2026-08-19T15:06:56.735Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "report-summary-d3-charts",
-        "title": "feat(v3): draw the report's rings with d3-shape",
-        "body": "Why the doughnut summary was a chart library written by hand. The server\nworked out each segment's arc as a stroke-dasharray string, offset it\npast the segments before it, and drew a white line across every seam so\ntwo arcs did not merge. It only ever produced one shape, and the next\nchart on a report page would have had to extend it.\n\nd3.pie() turns the counts into angles and d3.arc() turns those into\npaths, in the browser. report-pie.njk writes an empty box and the counts\nas JSON; report-pie.js draws into it. The server states the figures and\nstops there.\n\nThe design is unchanged — same figures, same colours, same geometry, same\nlegend, same hidden data table, and the same highlight on hover. Two\nthings are better for it: every arc is now drawn at its exact share, with\nnone of the minimum-length lifting the dasharray version needed to keep a\nsmall segment visible, and the highlight grows the arc smoothly instead\nof thickening a stroke.\n\nEverything the chart shows is still on the page as text, rendered by the\nserver, so without JavaScript the reader loses a picture and no\ninformation. The SVG stays decorative — the legend and the data table are\nwhat a screen reader gets.",
+        "title": "feat(v3): draw the allocation report's rings with d3-shape too",
+        "body": "Why the admin user's allocation journey carries the same period report as\nmain, off the same canonical body. Leaving it on the hand-drawn ring left\none report drawn two ways depending on which journey a regulator came in\non, which is drift, not a design option.\n\nOne variable — summaryVariant is now charts-d3 — plus the three script\ntags the chart needs. Everything else about the page is untouched: the\nback link and the spreadsheet download still point at this journey's own\nroutes.",
         "date": "2026-08-19",
-        "isoDate": "2026-08-19T15:42:28+01:00",
-        "fileCount": 14,
+        "isoDate": "2026-08-19T16:06:39+01:00",
+        "fileCount": 16,
         "commits": [
+          {
+            "sha": "2943ad859af8e66cc27f9af518cb143389b00c2e",
+            "shortSha": "2943ad8",
+            "subject": "feat(v3): draw the allocation report's rings with d3-shape too",
+            "isoDate": "2026-08-19T16:06:39+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2943ad859af8e66cc27f9af518cb143389b00c2e"
+          },
           {
             "sha": "d357ac071f9b02b9319a5a7e55dde90298e73ec2",
             "shortSha": "d357ac0",
@@ -1287,6 +1294,44 @@
     ],
     "coc-iteration-2": [
       {
+        "slug": "report-summary-d3-charts",
+        "title": "feat(v3): draw the allocation report's rings with d3-shape too",
+        "body": "Why the admin user's allocation journey carries the same period report as\nmain, off the same canonical body. Leaving it on the hand-drawn ring left\none report drawn two ways depending on which journey a regulator came in\non, which is drift, not a design option.\n\nOne variable — summaryVariant is now charts-d3 — plus the three script\ntags the chart needs. Everything else about the page is untouched: the\nback link and the spreadsheet download still point at this journey's own\nroutes.",
+        "date": "2026-08-19",
+        "isoDate": "2026-08-19T16:06:39+01:00",
+        "fileCount": 16,
+        "commits": [
+          {
+            "sha": "2943ad859af8e66cc27f9af518cb143389b00c2e",
+            "shortSha": "2943ad8",
+            "subject": "feat(v3): draw the allocation report's rings with d3-shape too",
+            "isoDate": "2026-08-19T16:06:39+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2943ad859af8e66cc27f9af518cb143389b00c2e"
+          },
+          {
+            "sha": "d357ac071f9b02b9319a5a7e55dde90298e73ec2",
+            "shortSha": "d357ac0",
+            "subject": "feat(v3): draw the report's rings with d3-shape",
+            "isoDate": "2026-08-19T15:42:28+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d357ac071f9b02b9319a5a7e55dde90298e73ec2"
+          },
+          {
+            "sha": "d7e4e5850eb051b202401b78aefa91cf0ee9e272",
+            "shortSha": "d7e4e58",
+            "subject": "refactor(v3): share the chart legend and data table between drawings",
+            "isoDate": "2026-08-19T15:39:12+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d7e4e5850eb051b202401b78aefa91cf0ee9e272"
+          },
+          {
+            "sha": "0307027798fd2b6d6fc07b25e9ad07d4797cff61",
+            "shortSha": "0307027",
+            "subject": "refactor(v3): move the doughnut report to its own design-option url",
+            "isoDate": "2026-08-19T15:36:43+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0307027798fd2b6d6fc07b25e9ad07d4797cff61"
+          }
+        ]
+      },
+      {
         "slug": "index-pages-drop-the-repeated-heading",
         "title": "fix(v3): point the header's Manage account at the real page",
         "body": "Why it was a \"#\" placeholder, and the index-page link removed alongside it\nwas the last working route into the four-page manage-account journey.\nRemoving that link only makes it duplication if this one goes somewhere.\n\nThe current-page marker matches on `originalUrl`, not `req.path`. This\nmiddleware runs inside the router setupRouter(\"/v3\") mounts at /v3, and\nExpress strips a mount prefix from `req.path` — so the page saw only\n/manage-account/manage-account and never matched an href that has to carry\nthe prefix to work as a link. Search stays a placeholder.",
@@ -2504,23 +2549,6 @@
             "subject": "fix(v3 coc): use \"Recycling obligations\" label consistently",
             "isoDate": "2026-07-14T12:03:29+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/157d895700ba2e82b6a050ec54b649392ab16b0f"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "docs(product): rename casework-model page to direct-registrants-workflow",
-        "body": "Rename the standalone diagram page file to direct-registrants-workflow\nand set its title to 'Direct Registrants - workflow' (the docs index\nlabel). Shared partial and H1 unchanged; no inbound links to update.",
-        "date": "2026-07-14",
-        "isoDate": "2026-07-14T09:43:20+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "08ff4e483eeb73739cf62ace381b88f5311db3f0",
-            "shortSha": "08ff4e4",
-            "subject": "docs(product): rename casework-model page to direct-registrants-workflow",
-            "isoDate": "2026-07-14T09:43:20+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/08ff4e483eeb73739cf62ace381b88f5311db3f0"
           }
         ]
       }
