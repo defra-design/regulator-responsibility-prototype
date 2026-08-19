@@ -60,13 +60,17 @@
   // outer 88 and inner 64 make a hole 128 across, 64% of the chart.
   var VIEWBOX = 200
   var CENTRE = VIEWBOX / 2
-  var OUTER_RADIUS = 88
-  var INNER_RADIUS = 64
-  // How far the highlighted arc grows. Growing is the whole of the arc's
-  // highlight: outwards only, so it does not crowd the figure in the middle,
-  // and the angle never changes, so the arc still states the same share of the
-  // whole. Set well clear of 88 because the growth is all there is to see.
-  var HOVER_RADIUS = 97
+
+  // The ring at rest and the ring under the pointer, as inner and outer radii.
+  //
+  // The highlighted arc thins and darkens: it draws in from both edges towards
+  // the same middle, so it stays exactly where it was on the ring, and it takes
+  // a darker shade of its own colour from the SCSS. Neither touches the angle,
+  // so the arc still states the same share of the whole — which growing it
+  // outwards also did, but this reads as the one arc singled out rather than as
+  // the chart changing size.
+  var REST = { inner: 64, outer: 88 }
+  var HOVER = { inner: 68, outer: 84 }
   var TWEEN_MS = 120
 
   var SVG_NS = 'http://www.w3.org/2000/svg'
@@ -120,18 +124,22 @@
     var group = el('g', { transform: 'translate(' + CENTRE + ',' + CENTRE + ')' })
     svg.appendChild(group)
 
-    // One arc generator, asked for a different outer radius each time it is
-    // called. That is what makes the highlight a tween rather than a swap.
-    var arc = window.d3.arc().innerRadius(INNER_RADIUS)
+    // One arc generator, asked for different radii each time it is called.
+    // That is what makes the highlight a tween rather than a swap.
+    var arc = window.d3.arc()
+
+    var shape = function (datum, radii) {
+      return arc.innerRadius(radii.inner).outerRadius(radii.outer)(datum)
+    }
 
     var paths = arcs.map(function (datum) {
       var path = el('path', {
         class: 'v3-report-pie__slice v3-report-pie__slice--' + datum.data.key,
         'data-segment': datum.data.key,
-        d: arc.outerRadius(OUTER_RADIUS)(datum)
+        d: shape(datum, REST)
       })
       group.appendChild(path)
-      return { path: path, datum: datum, radius: OUTER_RADIUS }
+      return { path: path, datum: datum, radii: { inner: REST.inner, outer: REST.outer } }
     })
 
     mount.appendChild(svg)
@@ -154,8 +162,8 @@
 
     function draw (targets) {
       paths.forEach(function (entry, index) {
-        entry.radius = targets[index]
-        entry.path.setAttribute('d', arc.outerRadius(entry.radius)(entry.datum))
+        entry.radii = targets[index]
+        entry.path.setAttribute('d', shape(entry.datum, entry.radii))
       })
     }
 
@@ -163,7 +171,9 @@
       if (frame) window.cancelAnimationFrame(frame)
       if (reducedMotion) return draw(targets)
 
-      var from = paths.map(function (entry) { return entry.radius })
+      var from = paths.map(function (entry) {
+        return { inner: entry.radii.inner, outer: entry.radii.outer }
+      })
       var start = null
 
       var step = function (now) {
@@ -171,8 +181,11 @@
         var progress = Math.min((now - start) / TWEEN_MS, 1)
         // Ease out, so the arc settles rather than stopping dead.
         var eased = 1 - Math.pow(1 - progress, 3)
-        draw(from.map(function (value, index) {
-          return value + (targets[index] - value) * eased
+        draw(from.map(function (radii, index) {
+          return {
+            inner: radii.inner + (targets[index].inner - radii.inner) * eased,
+            outer: radii.outer + (targets[index].outer - radii.outer) * eased
+          }
         }))
         if (progress < 1) frame = window.requestAnimationFrame(step)
       }
@@ -196,8 +209,15 @@
 
     function highlight (key) {
       tweenTo(paths.map(function (entry) {
-        return entry.path.getAttribute('data-segment') === key ? HOVER_RADIUS : OUTER_RADIUS
+        return entry.path.getAttribute('data-segment') === key ? HOVER : REST
       }))
+
+      // The darker shade is a class, so the colour stays in the SCSS with the
+      // rest of the palette rather than being worked out here.
+      paths.forEach(function (entry) {
+        entry.path.classList.toggle('v3-report-pie__slice--active',
+          entry.path.getAttribute('data-segment') === key)
+      })
 
       rows.forEach(function (entry) {
         var isMatch = entry.key === key
@@ -210,7 +230,10 @@
     }
 
     function clear () {
-      tweenTo(paths.map(function () { return OUTER_RADIUS }))
+      tweenTo(paths.map(function () { return REST }))
+      paths.forEach(function (entry) {
+        entry.path.classList.remove('v3-report-pie__slice--active')
+      })
       rows.forEach(function (entry) {
         if (entry.row) entry.row.classList.remove('v3-report-chart-table__row--active')
       })

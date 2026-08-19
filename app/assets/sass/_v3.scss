@@ -1728,6 +1728,22 @@
   .v3-report-pie__slice--accepted-not-met { fill: govuk-colour("red"); }
   .v3-report-pie__slice--not-submitted    { fill: govuk-colour("dark-grey"); }
 
+  // The arc under the pointer, in a darker shade of its own colour. Darkened
+  // with govuk-shade, the Design System's own function, so the shade is derived
+  // from the palette colour rather than being a fourth hex to keep in step —
+  // change the colour above and its highlight follows.
+  //
+  // 30% is enough to read as a different shade beside the arcs either side of
+  // it, and every shade stays well clear of the white behind it. The script
+  // thins the same arc at the same time, which is the part that carries no
+  // colour: a reader who cannot tell the two greens apart still sees an arc
+  // draw in from both edges.
+  .v3-report-pie__slice--active {
+    &.v3-report-pie__slice--accepted-met     { fill: govuk-shade(govuk-colour("green"), 30); }
+    &.v3-report-pie__slice--accepted-not-met { fill: govuk-shade(govuk-colour("red"), 30); }
+    &.v3-report-pie__slice--not-submitted    { fill: govuk-shade(govuk-colour("dark-grey"), 30); }
+  }
+
   // Sticky decision panel — sticks to viewport bottom while scrolling,
   // unsticks when parent container ends (never overlaps footer).
   .v3-sticky-action-panel {
