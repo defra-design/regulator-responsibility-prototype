@@ -4,10 +4,14 @@
   Page not found – pEPR: Regulators' Service – GOV.UK
 {% endblock %}
 
+{# Minimal chrome, deliberately: an error page should not offer service links a
+   person may not be able to use. Overriding the header block beats the folder
+   brand, so the Defra bar is called here directly — with no account menu, which
+   is what passing no `navigation` renders. #}
+{% from "macros/defra-internal/header/macro.njk" import defraHeader %}
+
 {% block header %}
-  {{ govukHeader({
-    homepageUrl: "/"
-  }) }}
+  {{ defraHeader({ homepageUrl: "/" }) }}
 {% endblock %}
 
 {% block main %}
