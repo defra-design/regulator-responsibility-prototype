@@ -1,17 +1,24 @@
 {
-  "generatedAt": "2026-08-19T15:14:20.353Z",
+  "generatedAt": "2026-08-19T15:37:46.295Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "report-summary-d3-charts",
-        "title": "fix(v3): hold the figure in the ring at the size it was drawn",
-        "body": "The figure in the hole was 36 and 16 units of a 200-unit box scaled to\n300px, so it rendered at 54px and 24px. Moving it to the Design System's\n36 and 16 shrank it. 48 and govuk-caption-l are the steps that hold the\noriginal size.",
+        "title": "feat(v3): make the chart's figures a GOV.UK table",
+        "body": "Why the figures beside each ring were a hand-built list, and the same\nfigures sat under it a second time in a visually hidden table so a screen\nreader had something to read. Two copies of one set of numbers, one of\nthem invisible.\n\nNow one govukTable, read by everyone. It is the legend and it is the data\ntable. Around fifty lines of list styling have gone with it, and so has\nthe hidden copy — a screen reader was hearing every figure twice.\n\nIt carries what the hidden table carried: the whole first, then Accepted\nwhere the ring has that grouping, then a row per segment. Only the\nsegment rows take a swatch; the rows above them carry a swatch-sized\nspace so every status starts in the same place, because the indent read\nas a hierarchy that is not there — Not submitted does not sit under\nAccepted.\n\nThe highlight now fills the row rather than fading the others. Fading\ntext to 50% put it under the contrast minimum and cost the reader the\nfigures they were not pointing at; filling leaves every row at full\ncontrast, and a bar down the left edge makes the highlight a change of\nshape and not only of colour. Each segment row is a tab stop, so the\nhighlight follows the keyboard and takes the Design System's focus state\nwhen it does.\n\nChart and table sit side by side from desktop and stack below it. A third\nof the width is narrower than the chart's 300px, so the ring shrank while\nthe figure in its hole did not and ran out over the arcs.\n\nBoth drawings changed together — the d3 report and the hand-drawn design\noption share this table.",
         "date": "2026-08-19",
-        "isoDate": "2026-08-19T16:14:19+01:00",
-        "fileCount": 19,
+        "isoDate": "2026-08-19T16:35:22+01:00",
+        "fileCount": 21,
         "commits": [
+          {
+            "sha": "1da0f110ef159ace8642e3962b5c2a9288e9afd1",
+            "shortSha": "1da0f11",
+            "subject": "feat(v3): make the chart's figures a GOV.UK table",
+            "isoDate": "2026-08-19T16:35:22+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1da0f110ef159ace8642e3962b5c2a9288e9afd1"
+          },
           {
             "sha": "925d6e1122aad294a952a98ef50c434d7abe5813",
             "shortSha": "925d6e1",
@@ -1309,12 +1316,19 @@
     "coc-iteration-2": [
       {
         "slug": "report-summary-d3-charts",
-        "title": "fix(v3): hold the figure in the ring at the size it was drawn",
-        "body": "The figure in the hole was 36 and 16 units of a 200-unit box scaled to\n300px, so it rendered at 54px and 24px. Moving it to the Design System's\n36 and 16 shrank it. 48 and govuk-caption-l are the steps that hold the\noriginal size.",
+        "title": "feat(v3): make the chart's figures a GOV.UK table",
+        "body": "Why the figures beside each ring were a hand-built list, and the same\nfigures sat under it a second time in a visually hidden table so a screen\nreader had something to read. Two copies of one set of numbers, one of\nthem invisible.\n\nNow one govukTable, read by everyone. It is the legend and it is the data\ntable. Around fifty lines of list styling have gone with it, and so has\nthe hidden copy — a screen reader was hearing every figure twice.\n\nIt carries what the hidden table carried: the whole first, then Accepted\nwhere the ring has that grouping, then a row per segment. Only the\nsegment rows take a swatch; the rows above them carry a swatch-sized\nspace so every status starts in the same place, because the indent read\nas a hierarchy that is not there — Not submitted does not sit under\nAccepted.\n\nThe highlight now fills the row rather than fading the others. Fading\ntext to 50% put it under the contrast minimum and cost the reader the\nfigures they were not pointing at; filling leaves every row at full\ncontrast, and a bar down the left edge makes the highlight a change of\nshape and not only of colour. Each segment row is a tab stop, so the\nhighlight follows the keyboard and takes the Design System's focus state\nwhen it does.\n\nChart and table sit side by side from desktop and stack below it. A third\nof the width is narrower than the chart's 300px, so the ring shrank while\nthe figure in its hole did not and ran out over the arcs.\n\nBoth drawings changed together — the d3 report and the hand-drawn design\noption share this table.",
         "date": "2026-08-19",
-        "isoDate": "2026-08-19T16:14:19+01:00",
-        "fileCount": 19,
+        "isoDate": "2026-08-19T16:35:22+01:00",
+        "fileCount": 21,
         "commits": [
+          {
+            "sha": "1da0f110ef159ace8642e3962b5c2a9288e9afd1",
+            "shortSha": "1da0f11",
+            "subject": "feat(v3): make the chart's figures a GOV.UK table",
+            "isoDate": "2026-08-19T16:35:22+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1da0f110ef159ace8642e3962b5c2a9288e9afd1"
+          },
           {
             "sha": "925d6e1122aad294a952a98ef50c434d7abe5813",
             "shortSha": "925d6e1",
