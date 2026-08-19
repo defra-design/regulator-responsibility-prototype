@@ -52,7 +52,6 @@
               <li class="moj-side-navigation__item"><a href="#table">The figures table</a></li>
               <li class="moj-side-navigation__item"><a href="#highlight">The highlight</a></li>
               <li class="moj-side-navigation__item"><a href="#styles">Styles</a></li>
-              <li class="moj-side-navigation__item"><a href="#reuse">A second ring</a></li>
               <li class="moj-side-navigation__item"><a href="#accessibility">Accessibility</a></li>
               <li class="moj-side-navigation__item"><a href="#porting">Building it in the service</a></li>
               <li class="moj-side-navigation__item"><a href="#options">Options</a></li>
@@ -66,7 +65,7 @@
 
           <p class="govuk-body-l">One ring and one table, side by side. The ring shows the shape of a population; the table carries every figure in it. They are one component in two halves — pointing at a row lifts its arc, pointing at an arc fills its row, and the figure in the middle of the ring changes to match.</p>
 
-          <p class="govuk-body">It is on the period report at <a class="govuk-link" href="/v3/certificates-of-compliance/allocation/admin-user/dp-report">Direct producer &ndash; CSoC process report</a>, twice: once for the compliance period and once for the cancellations beneath it. This page is how to build it in <a class="govuk-link" href="https://github.com/DEFRA/waste-packaging-regulators-fe">waste-packaging-regulators-fe</a>. Every code block is written to that repo&rsquo;s conventions, with the prototype file it came from named beside it.</p>
+          <p class="govuk-body">It is on the period report at <a class="govuk-link" href="/v3/certificates-of-compliance/allocation/admin-user/dp-report">Direct producer &ndash; CSoC process report</a> &mdash; one macro, called twice with two different sets of figures. This page is how to build it in <a class="govuk-link" href="https://github.com/DEFRA/waste-packaging-regulators-fe">waste-packaging-regulators-fe</a>. Every code block is written to that repo&rsquo;s conventions, with the prototype file it came from named beside it.</p>
 
           <p class="value-prop">The table is not a caption for the chart. It is the data. The SVG is <code>aria-hidden</code>, drawn client-side, and carries no figure that is not already in the table as text &mdash; so a reader without JavaScript loses a picture and nothing else.</p>
 
@@ -167,7 +166,7 @@ src/server/routes/&lt;route&gt;/report.service.js   builds the view model</code>
 
           <p class="value-prop">Every member of the population is in exactly one segment, and the segments add up to the whole. Nothing else can be in the ring. A ring whose parts overlap, or whose parts do not reach the whole, states a proportion that is not true.</p>
 
-          <p class="govuk-body">That rule is what keeps cancellations out of the ring on the report. A cancellation is not an outcome &mdash; it is something that happens on the way to one. A producer who cancelled in December either resubmitted and was accepted, or still owes a certificate, so they are already counted in one of the three segments. Adding a fourth for cancellations would count them twice. They get <a class="govuk-link" href="#reuse">their own ring</a> instead, with their own whole.</p>
+          <p class="govuk-body">That rule is what keeps cancellations out of the ring on the report. A cancellation is not an outcome &mdash; it is something that happens on the way to one. A producer who cancelled in December either resubmitted and was accepted, or still owes a certificate, so they are already counted in one of the three segments. Adding a fourth for cancellations would count them twice. They are reported separately instead, against their own whole.</p>
 
           <h3 class="govuk-heading-m">Percentages</h3>
 
@@ -882,38 +881,6 @@ rows.forEach((entry) =&gt; {
           </div>
 
           <p class="govuk-body">The colour keys are hard-coded rather than generated, on purpose. Three named states, each meaning something specific, is a palette to be read and argued with &mdash; a loop over an array of hexes hides the decision that green means pass and red means fail.</p>
-
-          <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
-
-          <h2 class="govuk-heading-l" id="reuse">A second ring</h2>
-
-          <p class="govuk-body">The report draws the ring twice. The second is the same component with a different whole: not the 390 obligated producers, but the organisations that cancelled &mdash; and the question is what they did next.</p>
-
-          <div class="x-example">
-            <div class="x-example__bar">
-              <span class="x-example__label">The same drawing, a different whole</span>
-              <a class="govuk-link" href="/v3/certificates-of-compliance/allocation/examples/donut-chart--cancellations" target="_blank" rel="noopener">Open in new tab</a>
-            </div>
-            <iframe class="x-example__frame" src="/v3/certificates-of-compliance/allocation/examples/donut-chart--cancellations" title="The cancellations ring, the same component with different figures" height="350" loading="lazy"></iframe>
-          </div>
-
-          <p class="value-prop">Each ring has its own denominator, which is why the centre names its figure. An unnamed number in the hole is ambiguous between two rings on one page &mdash; and the percentages in one table are not comparable with the percentages in the other.</p>
-
-          <p class="govuk-body">Colour is by segment key, not by position. Green is obligations met on both rings and red is not met on both, because they mean the same thing on both. Where the labels differ &mdash; &ldquo;Obligations met&rdquo; against &ldquo;Re-submitted, obligations met&rdquo; &mdash; the key stays the same, so the colour follows the meaning rather than the wording.</p>
-
-          <div class="x-code x-code--standalone">
-            <div class="x-code__bar">Nunjucks &mdash; the second call</div>
-            <pre tabindex="0"><code>{{ appDonutChart({
-  heading: "Cancelled submissions",
-  segments: report.cancellationSegments,
-  centre: { number: report.cancelledText, label: "Cancelled" },
-  total: { countText: report.cancelledText, label: "Cancelled" },
-  countLabel: "Producers",
-  caption: "Cancelled submissions by what the producer did next"
-}) }}</code></pre>
-          </div>
-
-          <p class="govuk-body">No <code>highlight</code> here: the figure in the hole <em>is</em> the whole, so a second row saying so would be the same number twice.</p>
 
           <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
 

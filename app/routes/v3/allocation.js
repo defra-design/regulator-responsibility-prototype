@@ -2674,27 +2674,18 @@ function registerM3AllocationRoutes (router) {
 
   // ------------------------------------------
   // GET /allocation/examples/donut-chart
-  // GET /allocation/examples/donut-chart--cancellations
-  // Component previews — the report's ring and its figures table, with no page
-  // chrome. Both render the live includes against the live report view model,
-  // so neither preview can drift from the real page. The second is the same
-  // drawing given a different whole, which is the reuse the docs page
-  // describes. Embedded by the docs implementation library.
+  // Component preview — the report's ring and its figures table, with no page
+  // chrome. Renders the live includes against the live report view model, so
+  // the preview cannot drift from the real page. Embedded by the docs
+  // implementation library.
   // ------------------------------------------
-  function renderChartExample (view) {
-    return function (req, res) {
-      applyPersonaForJourney(req, 'team-lead')
-      res.render(version + '/certificates-of-compliance/allocation/examples/' + view, {
-        report: buildAdminReport(req),
-        version: version
-      })
-    }
-  }
-
-  router.get('/certificates-of-compliance/allocation/examples/donut-chart',
-    renderChartExample('donut-chart'))
-  router.get('/certificates-of-compliance/allocation/examples/donut-chart--cancellations',
-    renderChartExample('donut-chart--cancellations'))
+  router.get('/certificates-of-compliance/allocation/examples/donut-chart', function (req, res) {
+    applyPersonaForJourney(req, 'team-lead')
+    res.render(version + '/certificates-of-compliance/allocation/examples/donut-chart', {
+      report: buildAdminReport(req),
+      version: version
+    })
+  })
 
   // ------------------------------------------
   // GET /allocation/examples/team-lead-overview
