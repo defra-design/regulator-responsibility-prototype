@@ -1,9 +1,40 @@
 {
-  "generatedAt": "2026-08-19T13:06:49.500Z",
+  "generatedAt": "2026-08-19T14:44:24.376Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": "report-summary-d3-charts",
+        "title": "feat(v3): draw the report's rings with d3-shape",
+        "body": "Why the doughnut summary was a chart library written by hand. The server\nworked out each segment's arc as a stroke-dasharray string, offset it\npast the segments before it, and drew a white line across every seam so\ntwo arcs did not merge. It only ever produced one shape, and the next\nchart on a report page would have had to extend it.\n\nd3.pie() turns the counts into angles and d3.arc() turns those into\npaths, in the browser. report-pie.njk writes an empty box and the counts\nas JSON; report-pie.js draws into it. The server states the figures and\nstops there.\n\nThe design is unchanged — same figures, same colours, same geometry, same\nlegend, same hidden data table, and the same highlight on hover. Two\nthings are better for it: every arc is now drawn at its exact share, with\nnone of the minimum-length lifting the dasharray version needed to keep a\nsmall segment visible, and the highlight grows the arc smoothly instead\nof thickening a stroke.\n\nEverything the chart shows is still on the page as text, rendered by the\nserver, so without JavaScript the reader loses a picture and no\ninformation. The SVG stays decorative — the legend and the data table are\nwhat a screen reader gets.",
+        "date": "2026-08-19",
+        "isoDate": "2026-08-19T15:42:28+01:00",
+        "fileCount": 14,
+        "commits": [
+          {
+            "sha": "d357ac071f9b02b9319a5a7e55dde90298e73ec2",
+            "shortSha": "d357ac0",
+            "subject": "feat(v3): draw the report's rings with d3-shape",
+            "isoDate": "2026-08-19T15:42:28+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d357ac071f9b02b9319a5a7e55dde90298e73ec2"
+          },
+          {
+            "sha": "d7e4e5850eb051b202401b78aefa91cf0ee9e272",
+            "shortSha": "d7e4e58",
+            "subject": "refactor(v3): share the chart legend and data table between drawings",
+            "isoDate": "2026-08-19T15:39:12+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d7e4e5850eb051b202401b78aefa91cf0ee9e272"
+          },
+          {
+            "sha": "0307027798fd2b6d6fc07b25e9ad07d4797cff61",
+            "shortSha": "0307027",
+            "subject": "refactor(v3): move the doughnut report to its own design-option url",
+            "isoDate": "2026-08-19T15:36:43+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0307027798fd2b6d6fc07b25e9ad07d4797cff61"
+          }
+        ]
+      },
       {
         "slug": "index-pages-drop-the-repeated-heading",
         "title": "fix(v3): point the header's Manage account at the real page",
@@ -1250,23 +1281,6 @@
             "subject": "Regulation 43: show 'No data' instead of 'Not applicable' when not declared",
             "isoDate": "2026-07-10T13:14:27+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3932f54b8a12deae509b231a81208067e1115c40"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Use teal tag for Accepted status across the prototype",
-        "body": "Swap every 'Accepted' status tag from blue/green to govuk-tag--teal, and\ndefine .govuk-tag--teal globally in application.scss (GOV.UK ships this teal\nas 'turquoise'; aliased and styled with the same shade/tint method as the\nbuilt-in tag colours). Covers main, allocation, auto-accept, notifications,\nexploration and the enrolment/packaging/org-view POCs. Filter and select\ncontrols labelled 'Accepted' are untouched — they are not tags.",
-        "date": "2026-07-10",
-        "isoDate": "2026-07-10T12:27:00+01:00",
-        "fileCount": 31,
-        "commits": [
-          {
-            "sha": "06ab58dea6289cc556d8804338f4fe9491cfe7f4",
-            "shortSha": "06ab58d",
-            "subject": "Use teal tag for Accepted status across the prototype",
-            "isoDate": "2026-07-10T12:27:00+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/06ab58dea6289cc556d8804338f4fe9491cfe7f4"
           }
         ]
       }

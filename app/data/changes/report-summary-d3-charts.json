@@ -1,0 +1,20 @@
+{
+  "slug": "report-summary-d3-charts",
+  "title": "Draw the report's doughnut charts with a charting library",
+  "type": "change",
+  "categories": ["visual"],
+  "date": "2026-08-19",
+  "why": "The two doughnut charts on the direct producer report are now drawn by a standard charting library instead of by hand. They look the same.\n\n**What changed**\n\n- The prototype used to work out each slice's shape itself. That was a chart library written by hand, and it only ever made one shape — the next chart on a report page would have had to extend it. The shapes now come from d3, an off-the-shelf library.\n- Same figures, same colours, same order, same words. The list of figures beside each chart, and the table behind it that a screen reader reads, are untouched.\n- Every slice is now drawn at its exact share. The old version stretched any slice below 1.5% so it stayed visible. Nothing in today's figures is that small, but the rule has gone.\n- Hovering a slice, or a row of the list beside it, still swaps the figure in the middle of the chart. The slice now grows smoothly rather than jumping.\n\n**Also**\n\n- The hand-drawn version is kept as design option 2 on the prototype index, at an address of its own, so the two can be opened side by side.\n\n**Worth knowing**\n\n- The chart needs JavaScript. Every figure in it is on the page as text either way, so without JavaScript a reader loses the picture and none of the information.\n- Nothing about what the report says, the figures behind it, or the questions it answers has changed. No requirement should move because of this.",
+  "milestones": ["coc-iteration-1"],
+  "pages": [
+    { "label": "The report", "url": "/v3/certificates-of-compliance/main/dp-report" },
+    { "label": "Design option 2 — the hand-drawn version", "url": "/v3/certificates-of-compliance/main/report--donut" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Report summary",
+      "before": "changes/report-summary-d3-charts/before--report-summary.png",
+      "after": "changes/report-summary-d3-charts/after--report-summary.png"
+    }
+  ]
+}
