@@ -1,4 +1,4 @@
-# Single producer view — redesign requirements
+# [Requirements] Single producer view redesign
 
 **Type:** Requirements · **Date:** 10 June 2026 · **Status:** agreed model, ready to build
 

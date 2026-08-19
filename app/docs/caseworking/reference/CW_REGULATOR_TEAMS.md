@@ -1,4 +1,4 @@
-# Regulator teams
+# [Reference] Regulator teams
 
 Documenting the different teams, pain points and needs for Regulators.
 
