@@ -29,7 +29,10 @@
     /* Quoted checklist question. Carried verbatim, so it keeps the source's own line
        breaks and its own spelling. */
     .q { display: block; color: #383f43; white-space: pre-line; }
-    .q + .side { margin-top: 12px; }
+    /* Space between the Small block and the Large block, which share one cell.
+       This targeted .q + .side, but the quote is followed by its .ref, so the
+       rule never matched and the two blocks sat flush against each other. */
+    .ref + .side, .q + .side { margin-top: 24px; }
     .side { display: block; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #0b0c0c; }
     .ref { display: block; font-size: 0.875em; color: #505a5f; margin-top: 4px; }
 
@@ -205,8 +208,6 @@
 
           <section id="both">
             <h2 class="govuk-heading-l">Checks that run for both small and large</h2>
-            <p class="govuk-body">11 checks appear on both sides. Both wordings are shown because they differ &mdash; the test does not.</p>
-
             <table class="govuk-table check-table">
               <caption class="govuk-table__caption govuk-table__caption--m">Checks on both the small and the large checklists</caption>
               <thead class="govuk-table__head"><tr class="govuk-table__row">
