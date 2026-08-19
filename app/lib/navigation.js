@@ -30,19 +30,32 @@
  * The service links — the green band under the Defra bar.
  *
  * `current` is exact-match on the request path, which is how the real service
- * derives it (`request?.path === '/about'`). Both hrefs are "#" placeholders
- * today so it always resolves false; the comparison is here so the highlight
- * works the moment they become real paths.
+ * derives it (`request?.path === '/about'`). Search is still a "#" placeholder,
+ * so it always resolves false; the comparison is there so the highlight works
+ * the moment it becomes a real path.
+ *
+ * Manage account points at the real page. The index pages used to carry a
+ * "Manage your account" link and it was removed as duplication of this one —
+ * which it only is if this one goes somewhere. It was the last working route
+ * into that four-page journey.
+ *
+ * Matched on `originalUrl`, NOT `req.path`. This middleware runs inside the
+ * router that `setupRouter("/v3")` mounts at /v3, and Express strips a mount
+ * prefix from `req.path` — so a page at /v3/manage-account/manage-account sees
+ * only /manage-account/manage-account, and never matches an href that has to
+ * carry the prefix to be a working link. `originalUrl` keeps the whole path.
  *
  * @param {object} req Express request
+ * @param {string} version the version prefix, from res.locals.version
  * @returns {Array<{text: string, href: string, current: boolean}>}
  */
-function buildNavigation (req) {
-  const path = req && req.path
+function buildNavigation (req, version) {
+  const path = ((req && req.originalUrl) || '').split('?')[0]
+  const account = '/' + (version || 'v3') + '/manage-account/manage-account'
 
   return [
     { text: 'Search', href: '#', current: path === '#' },
-    { text: 'Manage account', href: '#', current: path === '#' }
+    { text: 'Manage account', href: account, current: path === account }
   ]
 }
 
@@ -138,7 +151,7 @@ function docsNavigationMiddleware (req, res, next) {
  * context from the start; that is the one place this mirror bends.
  */
 function navigationMiddleware (req, res, next) {
-  res.locals.navigation = buildNavigation(req)
+  res.locals.navigation = buildNavigation(req, res.locals.version)
   res.locals.accountNavigation = buildAccountNavigation(res.locals.currentUser)
   next()
 }
