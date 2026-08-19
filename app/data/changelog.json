@@ -1,17 +1,24 @@
 {
-  "generatedAt": "2026-08-19T15:44:55.940Z",
+  "generatedAt": "2026-08-19T15:54:12.989Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "report-summary-d3-charts",
-        "title": "change(v3): keep the whole and the subtotal in the table but off the screen",
-        "body": "The Total producers and Accepted rows are now visually hidden. On screen\nthe ring states the whole in its hole, right beside the table, so a row\nsaying it again was the same number twice — and the table is back to the\nthree segments the legend it replaced showed.\n\nThey stay in the table for a screen reader, which has no other route to\nthe denominator every percentage is read against: the ring that states it\nis decorative. Hidden on the cells rather than the row, because the\ngovukTable macro takes classes on a cell but not on a row — with every\ncell out of the flow the row collapses to nothing, and govuk-table rules\nits cells rather than its rows, so nothing is left behind.\n\nChecked in the browser's accessibility tree, not assumed: both rows are\nstill exposed as a row with a row header and two cells, nothing ignored.\ngovuk-visually-hidden alone does it, so this needs no CSS of its own.",
+        "title": "change(v3): drop the dark bar and the dark outline from the highlight",
+        "body": "The highlighted row keeps its light-grey fill and loses the bar down its\nleft edge. The highlighted arc keeps its growth and loses the outline.\n\nBoth were added to give the highlight a channel other than colour. The\nfill still does that — a block of colour behind a whole row is a change\nof area, not a change of text colour — and no row is ever faded, so every\nfigure on the page stays at full contrast either way. The arc's cue is\nquieter for it: growth alone, nine units in a 200-unit box.",
         "date": "2026-08-19",
-        "isoDate": "2026-08-19T16:43:57+01:00",
-        "fileCount": 21,
+        "isoDate": "2026-08-19T16:54:11+01:00",
+        "fileCount": 23,
         "commits": [
+          {
+            "sha": "218d341dda612cb546b9fb39268c6e0a612f2b06",
+            "shortSha": "218d341",
+            "subject": "change(v3): drop the dark bar and the dark outline from the highlight",
+            "isoDate": "2026-08-19T16:54:11+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/218d341dda612cb546b9fb39268c6e0a612f2b06"
+          },
           {
             "sha": "d794eb7c13937f0c17ca1f42db5f3891146fe741",
             "shortSha": "d794eb7",
@@ -1323,12 +1330,19 @@
     "coc-iteration-2": [
       {
         "slug": "report-summary-d3-charts",
-        "title": "change(v3): keep the whole and the subtotal in the table but off the screen",
-        "body": "The Total producers and Accepted rows are now visually hidden. On screen\nthe ring states the whole in its hole, right beside the table, so a row\nsaying it again was the same number twice — and the table is back to the\nthree segments the legend it replaced showed.\n\nThey stay in the table for a screen reader, which has no other route to\nthe denominator every percentage is read against: the ring that states it\nis decorative. Hidden on the cells rather than the row, because the\ngovukTable macro takes classes on a cell but not on a row — with every\ncell out of the flow the row collapses to nothing, and govuk-table rules\nits cells rather than its rows, so nothing is left behind.\n\nChecked in the browser's accessibility tree, not assumed: both rows are\nstill exposed as a row with a row header and two cells, nothing ignored.\ngovuk-visually-hidden alone does it, so this needs no CSS of its own.",
+        "title": "change(v3): drop the dark bar and the dark outline from the highlight",
+        "body": "The highlighted row keeps its light-grey fill and loses the bar down its\nleft edge. The highlighted arc keeps its growth and loses the outline.\n\nBoth were added to give the highlight a channel other than colour. The\nfill still does that — a block of colour behind a whole row is a change\nof area, not a change of text colour — and no row is ever faded, so every\nfigure on the page stays at full contrast either way. The arc's cue is\nquieter for it: growth alone, nine units in a 200-unit box.",
         "date": "2026-08-19",
-        "isoDate": "2026-08-19T16:43:57+01:00",
-        "fileCount": 21,
+        "isoDate": "2026-08-19T16:54:11+01:00",
+        "fileCount": 23,
         "commits": [
+          {
+            "sha": "218d341dda612cb546b9fb39268c6e0a612f2b06",
+            "shortSha": "218d341",
+            "subject": "change(v3): drop the dark bar and the dark outline from the highlight",
+            "isoDate": "2026-08-19T16:54:11+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/218d341dda612cb546b9fb39268c6e0a612f2b06"
+          },
           {
             "sha": "d794eb7c13937f0c17ca1f42db5f3891146fe741",
             "shortSha": "d794eb7",
