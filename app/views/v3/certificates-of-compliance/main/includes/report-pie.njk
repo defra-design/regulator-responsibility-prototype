@@ -59,10 +59,15 @@
          the colour and the responsive scale are all the Design System's, and
          it is here before any script runs. Hidden from screen readers because
          both figures are already in the data table below, and the ring it
-         labels is decorative. #}
+         labels is decorative.
+
+         48 and 24 are the Design System steps that hold the size the figure
+         was drawn at. As SVG text it was 36 and 16 units of a 200-unit box
+         scaled to 300px, so it rendered at 54px and 24px — the plain 36 and 16
+         would have shrunk it. #}
       <div class="v3-report-pie__centre" aria-hidden="true">
-        <p class="govuk-body govuk-!-font-size-36 govuk-!-font-weight-bold govuk-!-margin-bottom-0" data-donut-number>{{ donutNumber | numComma }}</p>
-        <p class="govuk-caption-m" data-donut-label>{{ donutLabel }}</p>
+        <p class="govuk-body govuk-!-font-size-48 govuk-!-font-weight-bold govuk-!-margin-bottom-0" data-donut-number>{{ donutNumber | numComma }}</p>
+        <p class="govuk-caption-l govuk-!-margin-bottom-0" data-donut-label>{{ donutLabel }}</p>
       </div>
     </div>
 
