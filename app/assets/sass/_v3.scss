@@ -1731,6 +1731,15 @@
   //
   // Colour is never the only channel — every segment is named and numbered in
   // the legend, and again in the visually hidden table.
+  // The highlighted arc, outlined in the same dark line as the bar down the
+  // side of its row in the table, so the two read as one highlight. The arc
+  // also grows outwards — the outline is what makes that legible at a glance.
+  // The angle never changes, so the arc still states the same share.
+  .v3-report-pie__slice--active {
+    stroke: $govuk-text-colour;
+    stroke-width: 2;
+  }
+
   .v3-report-pie__slice--accepted-met     { fill: govuk-colour("green"); }
   .v3-report-pie__slice--accepted-not-met { fill: govuk-colour("red"); }
   .v3-report-pie__slice--not-submitted    { fill: govuk-colour("dark-grey"); }
