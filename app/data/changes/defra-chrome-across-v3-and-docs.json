@@ -1,0 +1,53 @@
+{
+  "slug": "defra-chrome-across-v3-and-docs",
+  "title": "Put the whole prototype in Defra chrome",
+  "type": "change",
+  "categories": ["visual"],
+  "date": "2026-08-19",
+  "why": "The Defra header, navigation and footer were on two pages of v3. Everything else was still GOV.UK, so almost any journey switched brand partway through.\n\n**What changed**\n\n- All of v3 now uses the Defra chrome: the departmental lock-up, the green service navigation, the Defra footer and Arial in place of GDS Transport.\n- The prototype homepage, the documentation library and this change log use a documentation version of it. No signed-in name, no regulator, and the green band carries Prototype, Documentation and What's changed instead of the service's links.\n- v1 and v2 are untouched. They are finished work and a record of what was built at the time.\n- The Defra-vs-GOV.UK comparison page keeps GOV.UK chrome, or there would be nothing to compare.\n- The four v3 error pages take the Defra lock-up but stay deliberately bare — no navigation, because an error page should not offer links a person may not be able to use.\n\n**Also**\n\n- The 72 documentation pages each held their own copy of the header and footer markup. They now share one, so the next change to the chrome is one edit rather than 72. 3,337 lines of duplicate markup went with it.\n- The producer view (version 2) keeps its own header but picks up Arial, so its body text now matches its chrome.\n\n**Worth knowing**\n\n- Sign out renders in blue rather than green. That comes from the header component as it already stood and was not introduced here — worth a decision either way.\n- Service contact details are no longer in the footer on documentation pages, only on the service itself."
+  ,
+  "milestones": ["design-system-branding"],
+  "pages": [
+    { "label": "Prototype homepage", "url": "/" },
+    { "label": "Documentation", "url": "/docs" },
+    { "label": "pEPR: Regulators' Service", "url": "/v3/regulator-index" },
+    { "label": "Defra internal branding components", "url": "/docs/design-patterns/implementation/defra-internal-components" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Service header",
+      "before": "changes/defra-chrome-across-v3-and-docs/before--service-header.png",
+      "after": "changes/defra-chrome-across-v3-and-docs/after--service-header.png"
+    },
+    {
+      "label": "Service navigation",
+      "before": "changes/defra-chrome-across-v3-and-docs/before--service-navigation.png",
+      "after": "changes/defra-chrome-across-v3-and-docs/after--service-navigation.png"
+    },
+    {
+      "label": "Service footer",
+      "before": "changes/defra-chrome-across-v3-and-docs/before--service-footer.png",
+      "after": "changes/defra-chrome-across-v3-and-docs/after--service-footer.png"
+    },
+    {
+      "label": "Prototype homepage header",
+      "before": "changes/defra-chrome-across-v3-and-docs/before--prototype-homepage-header.png",
+      "after": "changes/defra-chrome-across-v3-and-docs/after--prototype-homepage-header.png"
+    },
+    {
+      "label": "Documentation header",
+      "before": "changes/defra-chrome-across-v3-and-docs/before--documentation-header.png",
+      "after": "changes/defra-chrome-across-v3-and-docs/after--documentation-header.png"
+    },
+    {
+      "label": "Documentation footer",
+      "before": "changes/defra-chrome-across-v3-and-docs/before--documentation-footer.png",
+      "after": "changes/defra-chrome-across-v3-and-docs/after--documentation-footer.png"
+    },
+    {
+      "label": "Static doc header",
+      "before": "changes/defra-chrome-across-v3-and-docs/before--static-doc-header.png",
+      "after": "changes/defra-chrome-across-v3-and-docs/after--static-doc-header.png"
+    }
+  ]
+}

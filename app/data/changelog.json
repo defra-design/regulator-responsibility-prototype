@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T19:12:39.674Z",
+  "generatedAt": "2026-08-19T09:59:33.061Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -5389,6 +5389,44 @@
     ],
     "design-system-branding": [
       {
+        "slug": "defra-chrome-across-v3-and-docs",
+        "title": "fix(docs): class the real body tag, not a stylesheet comment about it",
+        "body": "Why nine artefacts have a stylesheet comment that mentions \"<body>\" in\nprose. The typeface token was matching that first occurrence, so those docs\nrewrote the comment and left the real tag untouched — Defra chrome in Arial\non a page still in GDS Transport.\n\nThe search now starts after </head>.",
+        "date": "2026-08-19",
+        "isoDate": "2026-08-19T10:56:50+01:00",
+        "fileCount": 8,
+        "commits": [
+          {
+            "sha": "1f676fb8aa719a78257f5e18f9e2e949292e7332",
+            "shortSha": "1f676fb",
+            "subject": "fix(docs): class the real body tag, not a stylesheet comment about it",
+            "isoDate": "2026-08-19T10:56:50+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1f676fb8aa719a78257f5e18f9e2e949292e7332"
+          },
+          {
+            "sha": "6ee0233559a5170a0a020db08180889d46321586",
+            "shortSha": "6ee0233",
+            "subject": "feat(docs): render the documentation chrome from one shared component",
+            "isoDate": "2026-08-19T10:55:14+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6ee0233559a5170a0a020db08180889d46321586"
+          },
+          {
+            "sha": "721f410ae762b5295a562eb6585319b55ee84c36",
+            "shortSha": "721f410",
+            "subject": "feat(branding): put the prototype shell in the Defra documentation chrome",
+            "isoDate": "2026-08-19T10:48:57+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/721f410ae762b5295a562eb6585319b55ee84c36"
+          },
+          {
+            "sha": "ec1f222998cb1b602dddd39daef47e08cda4ee74",
+            "shortSha": "ec1f222",
+            "subject": "feat(v3): brand the whole version with the Defra internal chrome",
+            "isoDate": "2026-08-19T10:46:00+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/ec1f222998cb1b602dddd39daef47e08cda4ee74"
+          }
+        ]
+      },
+      {
         "slug": null,
         "title": "docs(defra-internal): how to port the components into a service",
         "body": "Why the page showed the params and the wiring but not what actually has to\ntravel, so \"copy the template in\" was a reasonable reading and a wrong one.\nThree things move — the component folder, the SCSS partial, the font tokens —\nand one line has to be added on the way.\n\nRecords the two version traps found by testing the port rather than assuming it:\ngovuk-tint/govuk-shade are gone in GOV.UK Frontend 6 and fail silently, and the\npartial needs its own `@use` for GOV.UK Frontend because a service runs the\nmodule system where this kit runs legacy @import. That line cannot live here —\nSass errors on the duplicate settings — so it is documented instead.\n\nAlso notes what is safe: the crest, the helpers, the service-navigation classes,\nslots.end and aria-current are the same on both majors.",
@@ -5470,6 +5508,23 @@
             "subject": "feat(defra-internal): defraHeader takes navigation, not a user object",
             "isoDate": "2026-08-18T10:24:21+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7bf5277fe85f87e6a0476576321787a1e1efa6eb"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(defra-internal): build the chrome's navigation upstream",
+        "body": "Why the real service builds its navigation in the Nunjucks context and passes\nit to the components — build-navigation.js, context.js, page.njk. Nothing is\nassembled in a template. This mirrors that first step so the shape engineers\nbuild against is the shape the prototype demonstrates.\n\nTwo lists, deliberately not interchangeable: `navigation` is where you can go\nand feeds govukServiceNavigation; `accountNavigation` is who you are and feeds\nthe Defra bar. Both use govuk-frontend's { text, href, current } item shape, so\na service builds a second list rather than learning a second param.\n\nMounted on the v3 router rather than beside brandingMiddleware because it reads\n`currentUser`, which the v3 router sets — routes.js requires that router near\nits foot, so a global mount would read the user before it exists.",
+        "date": "2026-08-18",
+        "isoDate": "2026-08-18T10:24:14+01:00",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "b3081f57cc06591eab0ef6e27e7a27dbf89fd5a0",
+            "shortSha": "b3081f5",
+            "subject": "feat(defra-internal): build the chrome's navigation upstream",
+            "isoDate": "2026-08-18T10:24:14+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b3081f57cc06591eab0ef6e27e7a27dbf89fd5a0"
           }
         ]
       },
@@ -5889,40 +5944,6 @@
             "subject": "Defra branding: render the phase banner and language toggle in Arial",
             "isoDate": "2026-06-05T13:52:19+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de9b24e034c608d91f61b193aa628adb08074797"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Defra header: drop the Environment Agency and service-name links, restyle header links to the GOV.UK link colour",
-        "body": "",
-        "date": "2026-06-05",
-        "isoDate": "2026-06-05T13:52:14+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "309c0182644a97a20038d4b93edce181a2363a80",
-            "shortSha": "309c018",
-            "subject": "Defra header: drop the Environment Agency and service-name links, restyle header links to the GOV.UK link colour",
-            "isoDate": "2026-06-05T13:52:14+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/309c0182644a97a20038d4b93edce181a2363a80"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Branding: register gds/defra scenario pages after rename",
-        "body": "Auto-generated scenarios metadata — adds regulator-index-gds and\nregulator-index-defra and flags the old regulator-index as page-removed.",
-        "date": "2026-06-03",
-        "isoDate": "2026-06-03T10:45:38+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "0a6acfed6f703edff770270b18f0c624936595b8",
-            "shortSha": "0a6acfe",
-            "subject": "Branding: register gds/defra scenario pages after rename",
-            "isoDate": "2026-06-03T10:45:38+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0a6acfed6f703edff770270b18f0c624936595b8"
           }
         ]
       }
