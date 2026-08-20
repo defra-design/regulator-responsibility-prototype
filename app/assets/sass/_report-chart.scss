@@ -164,13 +164,13 @@
 // about angles or arc lengths. What is left is a box to draw into, a way to
 // sit the figure in the hole, and colour.
 //
-// No type. The figure in the middle is real HTML carrying Design System
-// classes — govuk-body with a size and weight override, and govuk-caption-m
-// for the line under it — so the font, the colour and the responsive scale
-// are the Design System's and there is nothing to keep in step here. It used
-// to be SVG <text>, which cannot take those classes: a CSS font-size inside
-// an SVG is read in the viewBox's user units, so a 36px rule became 36 units
-// of a 200-unit box.
+// The figure in the middle is real HTML carrying Design System classes —
+// govuk-body and govuk-caption-l — so the font, the colour and the responsive
+// scale are the Design System's. Only its two font sizes are set below, in
+// Design System steps, because they step down where the ring is not full size.
+// It used to be SVG <text>, which cannot take those classes: a CSS font-size
+// inside an SVG is read in the viewBox's user units, so a 36px rule became 36
+// units of a 200-unit box.
 //
 // The figures beside it are the shared .app-report-chart-table, and the row is
 // the shared .app-report-summary-row, so both drawings sit identically on the
@@ -210,6 +210,45 @@
   right: 18%;
   transform: translateY(-50%);
   text-align: center;
+}
+
+// The two lines of the figure. Sized here rather than with the
+// `govuk-!-font-size-*` utilities they used to carry: those hold one size each
+// and this figure needs two, because the ring it sits in is not the same size
+// all the way across the desktop range.
+.app-report-pie__centre-number {
+  @include govuk-font-size($size: 48);
+  font-weight: bold;
+}
+
+// From the desktop breakpoint the ring stops being full size. It shares the
+// row with the figures table and takes a third of it, so it is 216px wide at
+// 769px and only back to its full 300px once the page itself stops growing, at
+// $govuk-page-width plus its two gutters — the same expression
+// govuk-width-container uses to stop centring the page.
+//
+// The figure in the hole does not follow it: the two sizes above are fixed, so
+// across that span the figure is drawn at the size a 300px ring gives it
+// inside a hole a third smaller. "Total producers" wraps and the second line
+// runs out over the arcs.
+//
+// One Design System step down on each line, for that span only. 16 rather than
+// 19 on the label because the hole is a circle and not a box: the label sits
+// below the centre line, where the chord is about 120px rather than the 138px
+// the box is wide, and 19px puts "Total producers" at 130px — measured at the
+// narrowest the ring gets, 216px.
+//
+// Neither end of the range is touched. Below desktop the row is stacked and
+// the ring is already at its full 300px, and above the range it is at full
+// size again.
+@include govuk-media-query($from: desktop, $until: $govuk-page-width + $govuk-gutter * 2) {
+  .app-report-pie__centre-number {
+    @include govuk-font-size($size: 36);
+  }
+
+  .app-report-pie__centre-label {
+    @include govuk-font-size($size: 16);
+  }
 }
 
 // The seam. The chart colours were picked to contrast with white, not with

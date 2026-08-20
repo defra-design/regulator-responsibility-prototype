@@ -69,10 +69,16 @@
          48 and 24 are the Design System steps that hold the size the figure
          was drawn at. As SVG text it was 36 and 16 units of a 200-unit box
          scaled to 300px, so it rendered at 54px and 24px — the plain 36 and 16
-         would have shrunk it. #}
+         would have shrunk it.
+
+         Both sizes are set in the component's own SCSS rather than with the
+         `govuk-!-font-size-*` utilities, because neither line is one fixed
+         size: the ring is fluid across part of the desktop range and the
+         figure has to step down to stay inside the hole. See
+         .app-report-pie__centre-number in _report-chart.scss. #}
       <div class="app-report-pie__centre" aria-hidden="true">
-        <p class="govuk-body govuk-!-font-size-48 govuk-!-font-weight-bold govuk-!-margin-bottom-0" data-donut-number>{{ params.centre.number | numComma }}</p>
-        <p class="govuk-caption-l govuk-!-margin-bottom-0" data-donut-label>{{ params.centre.label }}</p>
+        <p class="govuk-body app-report-pie__centre-number govuk-!-margin-bottom-0" data-donut-number>{{ params.centre.number | numComma }}</p>
+        <p class="govuk-caption-l app-report-pie__centre-label govuk-!-margin-bottom-0" data-donut-label>{{ params.centre.label }}</p>
       </div>
     </div>
 
