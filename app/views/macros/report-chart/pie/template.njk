@@ -49,9 +49,9 @@
    chart's 300px, so the ring shrank while the figure in its hole did not, and
    the figure ran out over the arcs. Stacked, the chart keeps its full size and
    the table gets the whole width. #}
-<div class="govuk-grid-row v3-report-summary-row govuk-!-margin-bottom-8" data-module="app-report-pie">
+<div class="govuk-grid-row app-report-summary-row govuk-!-margin-bottom-8" data-module="app-report-pie">
   <div class="govuk-grid-column-full govuk-grid-column-one-third-from-desktop">
-    <div class="v3-report-pie">
+    <div class="app-report-pie">
       {# Empty until the chart is drawn into it. It holds its height from the
          SCSS so the page does not jump as the SVG lands. #}
       <div data-report-pie></div>
@@ -70,7 +70,7 @@
          was drawn at. As SVG text it was 36 and 16 units of a 200-unit box
          scaled to 300px, so it rendered at 54px and 24px — the plain 36 and 16
          would have shrunk it. #}
-      <div class="v3-report-pie__centre" aria-hidden="true">
+      <div class="app-report-pie__centre" aria-hidden="true">
         <p class="govuk-body govuk-!-font-size-48 govuk-!-font-weight-bold govuk-!-margin-bottom-0" data-donut-number>{{ params.centre.number | numComma }}</p>
         <p class="govuk-caption-l govuk-!-margin-bottom-0" data-donut-label>{{ params.centre.label }}</p>
       </div>

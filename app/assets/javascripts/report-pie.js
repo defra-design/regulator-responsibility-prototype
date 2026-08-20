@@ -114,7 +114,7 @@
     var arcs = layout(drawn)
 
     var svg = el('svg', {
-      class: 'v3-report-pie__svg',
+      class: 'app-report-pie__svg',
       viewBox: '0 0 ' + VIEWBOX + ' ' + VIEWBOX,
       'aria-hidden': 'true',
       focusable: 'false'
@@ -133,7 +133,7 @@
 
     var paths = arcs.map(function (datum) {
       var path = el('path', {
-        class: 'v3-report-pie__slice v3-report-pie__slice--' + datum.data.key,
+        class: 'app-report-pie__slice app-report-pie__slice--' + datum.data.key,
         'data-segment': datum.data.key,
         d: shape(datum, REST)
       })
@@ -222,7 +222,7 @@
       // The keyline is a class, so what it looks like stays in the SCSS with
       // the palette rather than being worked out here.
       paths.forEach(function (entry) {
-        entry.path.classList.toggle('v3-report-pie__slice--active',
+        entry.path.classList.toggle('app-report-pie__slice--active',
           entry.path.getAttribute('data-segment') === key)
       })
 
@@ -239,7 +239,7 @@
       rows.forEach(function (entry) {
         var isMatch = entry.key === key
         // Filled, not faded. Every other row stays at full contrast.
-        if (entry.row) entry.row.classList.toggle('v3-report-chart-table__row--active', isMatch)
+        if (entry.row) entry.row.classList.toggle('app-report-chart-table__row--active', isMatch)
         if (!isMatch) return
         if (centreNumber) centreNumber.textContent = cellText(entry.row, 0)
         if (centreLabel) centreLabel.textContent = cellText(entry.row, 1)
@@ -252,14 +252,14 @@
 
       tweenTo(paths.map(function () { return REST }))
       paths.forEach(function (entry) {
-        entry.path.classList.remove('v3-report-pie__slice--active')
+        entry.path.classList.remove('app-report-pie__slice--active')
       })
 
       // Back into ring order, so the next arc lifted is lifted off a ring that
       // looks exactly as it did to begin with.
       paths.forEach(function (entry) { group.appendChild(entry.path) })
       rows.forEach(function (entry) {
-        if (entry.row) entry.row.classList.remove('v3-report-chart-table__row--active')
+        if (entry.row) entry.row.classList.remove('app-report-chart-table__row--active')
       })
       if (centreNumber) centreNumber.textContent = restNumber
       if (centreLabel) centreLabel.textContent = restLabel

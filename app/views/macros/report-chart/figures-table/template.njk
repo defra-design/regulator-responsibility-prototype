@@ -100,8 +100,8 @@
      script highlights the row the cell sits in. #}
   {% set _ = tableRows.push([
     {
-      html: '<span class="v3-report-chart-table__swatch v3-report-chart-table__swatch--' + segment.key + '" aria-hidden="true"></span>' + segment.label,
-      classes: "v3-report-chart-table__status",
+      html: '<span class="app-report-chart-table__swatch app-report-chart-table__swatch--' + segment.key + '" aria-hidden="true"></span>' + segment.label,
+      classes: "app-report-chart-table__status",
       attributes: { "data-segment-item": segment.key, tabindex: "0" }
     },
     { text: segment.count | numComma, format: "numeric" },
@@ -114,9 +114,9 @@
 
    The component's own wrapper class, not the shared .v3-table-scroll: that one
    is defined inside `.v3`, and this macro is meant to work on any page. #}
-<div class="v3-report-chart-table__scroll">
+<div class="app-report-chart-table__scroll">
 {{ govukTable({
-  classes: "v3-report-chart-table",
+  classes: "app-report-chart-table",
   caption: params.caption,
   captionClasses: "govuk-visually-hidden",
   firstCellIsHeader: true,

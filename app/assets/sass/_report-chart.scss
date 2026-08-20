@@ -12,11 +12,6 @@
 // specificity to one. Nothing in _v3.scss competes for these properties —
 // checked, not assumed.
 //
-// The class names still carry a `v3-` prefix. That is now a misnomer rather
-// than a scope, and renaming them means touching the three macro templates,
-// every selector in report-pie.js and the implementation doc, so it is left
-// as its own change.
-//
 // Imported by application.scss. Uses GOV.UK Frontend Sass helpers throughout.
 // =============================================================================
 
@@ -37,7 +32,7 @@
 // on the row centres the two against each other instead. The columns keep
 // their grid widths — a float is simply ignored inside a flex container — and
 // wrap to full width at mobile as they already did.
-.v3-report-summary-row {
+.app-report-summary-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -46,7 +41,7 @@
 // Left aligned, not centred in its column. Centred, each ring started at a
 // different distance from the page edge than everything above and below it,
 // and the two rings' centre figures did not line up with each other.
-.v3-report-donut {
+.app-report-donut {
   display: block;
   width: 100%;
   max-width: 300px;
@@ -63,7 +58,7 @@
 // govuk-font: a CSS font-size inside an SVG is read in user units, so
 // govuk-font's 48px became 48 units of a 200-unit box — nearly a quarter of
 // the chart — which is what jammed the number against the arc.
-.v3-report-donut__segment {
+.app-report-donut__segment {
   fill: none;
   stroke-width: 24;
   // Square ends, deliberately. Round caps on an arc shorter than its own
@@ -75,7 +70,7 @@
 
 // Lifts the hovered or focused segment without moving the others, so the
 // highlight reads without the chart reflowing.
-.v3-report-donut__segment--active {
+.app-report-donut__segment--active {
   stroke-width: 30;
 }
 
@@ -87,28 +82,28 @@
 //
 // Colour is never the only channel — every segment is named and numbered in
 // the legend beside it, and again in the visually hidden table.
-.v3-report-donut__segment--accepted-met     { stroke: govuk-colour("green"); }
-.v3-report-donut__segment--accepted-not-met { stroke: govuk-colour("red"); }
-.v3-report-donut__segment--not-submitted    { stroke: govuk-colour("dark-grey"); }
+.app-report-donut__segment--accepted-met     { stroke: govuk-colour("green"); }
+.app-report-donut__segment--accepted-not-met { stroke: govuk-colour("red"); }
+.app-report-donut__segment--not-submitted    { stroke: govuk-colour("dark-grey"); }
 
 // The chart colours were picked to contrast with white, not with each other
 // — green on dark grey is about 1.1:1 — so two arcs can meet with no visible
 // edge. This marks the seam in the page colour rather than eating into
 // either arc, which a dasharray gap would do, and would cost the small
 // segment a third of its length.
-.v3-report-donut__divider {
+.app-report-donut__divider {
   stroke: $govuk-body-background-colour;
   stroke-width: 1.5;
 }
 
-.v3-report-donut__centre-number {
+.app-report-donut__centre-number {
   font-family: $govuk-font-family;
   font-size: 36px;
   font-weight: 700;
   fill: $govuk-text-colour;
 }
 
-.v3-report-donut__centre-label {
+.app-report-donut__centre-label {
   font-family: $govuk-font-family;
   font-size: 16px;
   fill: $govuk-secondary-text-colour;
@@ -124,7 +119,7 @@
 // The segment's colour, in the row that names it. Design System colours,
 // looked up in the palette — the same three lookups the arcs use, so a
 // swatch cannot end up a different colour from the segment it stands for.
-.v3-report-chart-table__swatch {
+.app-report-chart-table__swatch {
   display: inline-block;
   width: 16px;
   height: 16px;
@@ -134,15 +129,15 @@
   vertical-align: -2px;
 }
 
-.v3-report-chart-table__swatch--accepted-met     { background-color: govuk-colour("green"); }
-.v3-report-chart-table__swatch--accepted-not-met { background-color: govuk-colour("red"); }
-.v3-report-chart-table__swatch--not-submitted    { background-color: govuk-colour("dark-grey"); }
+.app-report-chart-table__swatch--accepted-met     { background-color: govuk-colour("green"); }
+.app-report-chart-table__swatch--accepted-not-met { background-color: govuk-colour("red"); }
+.app-report-chart-table__swatch--not-submitted    { background-color: govuk-colour("dark-grey"); }
 
 
 // A segment row is tied to its arc, so it takes a pointer even though it
 // carries no action — the cursor is the only thing that says the two move
 // together before you try it.
-.v3-report-chart-table__status {
+.app-report-chart-table__status {
   cursor: pointer;
 }
 
@@ -151,12 +146,12 @@
 // reader the figures they were not pointing at. Filling leaves every figure
 // on the page at full contrast, and the block of colour behind the whole row
 // is a change of area rather than a change of text colour.
-.v3-report-chart-table__row--active > * {
+.app-report-chart-table__row--active > * {
   background-color: govuk-colour("light-grey");
 }
 
 // Keyboard users get the same highlight, in the Design System's focus state.
-.v3-report-chart-table__status:focus {
+.app-report-chart-table__status:focus {
   @include govuk-focused-text;
 }
 
@@ -177,8 +172,8 @@
 // an SVG is read in the viewBox's user units, so a 36px rule became 36 units
 // of a 200-unit box.
 //
-// The figures beside it are the shared .v3-report-chart-table, and the row is
-// the shared .v3-report-summary-row, so both drawings sit identically on the
+// The figures beside it are the shared .app-report-chart-table, and the row is
+// the shared .app-report-summary-row, so both drawings sit identically on the
 // page and can be compared without the layout moving.
 
 // The chart and the figure in its hole, stacked. Square before anything is
@@ -188,7 +183,7 @@
 // Left aligned, not centred in its column: centred, each ring started at a
 // different distance from the page edge than everything above and below it,
 // and the two rings' figures did not line up with each other.
-.v3-report-pie {
+.app-report-pie {
   position: relative;
   width: 100%;
   max-width: 300px;
@@ -198,7 +193,7 @@
 // The SVG carries its own aspect ratio through its viewBox, so it needs a
 // width and nothing else. Block, or it sits on a text baseline with a gap
 // underneath it.
-.v3-report-pie__svg {
+.app-report-pie__svg {
   display: block;
   width: 100%;
 }
@@ -208,7 +203,7 @@
 // the hole rather than the whole box: there is room for the Design System's
 // own type at its own sizes, and a longer figure wraps inside the ring
 // instead of running out over the arcs.
-.v3-report-pie__centre {
+.app-report-pie__centre {
   position: absolute;
   top: 50%;
   left: 18%;
@@ -227,7 +222,7 @@
 // No transition: the arc grows by being redrawn at a larger radius, tweened
 // frame by frame in the script, because there is no interpolating a path's
 // `d` in CSS.
-.v3-report-pie__slice {
+.app-report-pie__slice {
   stroke: $govuk-body-background-colour;
   stroke-width: 1.5;
   stroke-linejoin: round;
@@ -241,9 +236,9 @@
 //
 // Colour is never the only channel — every segment is named and numbered in
 // the legend, and again in the visually hidden table.
-.v3-report-pie__slice--accepted-met     { fill: govuk-colour("green"); }
-.v3-report-pie__slice--accepted-not-met { fill: govuk-colour("red"); }
-.v3-report-pie__slice--not-submitted    { fill: govuk-colour("dark-grey"); }
+.app-report-pie__slice--accepted-met     { fill: govuk-colour("green"); }
+.app-report-pie__slice--accepted-not-met { fill: govuk-colour("red"); }
+.app-report-pie__slice--not-submitted    { fill: govuk-colour("dark-grey"); }
 
 // The arc under the pointer keeps its fill and takes a thin keyline in a
 // darker shade of that same fill. One unit of the 200-unit box, so it draws a
@@ -262,12 +257,12 @@
 // others so no neighbour's white seam crosses the keyline. Growth is the part
 // of the highlight that carries no colour at all: a reader who does not pick
 // up the keyline still sees the arc stand out from the ring.
-.v3-report-pie__slice--active {
+.app-report-pie__slice--active {
   stroke-width: 1;
 
-  &.v3-report-pie__slice--accepted-met     { stroke: govuk-shade(govuk-colour("green"), 50); }
-  &.v3-report-pie__slice--accepted-not-met { stroke: govuk-shade(govuk-colour("red"), 50); }
-  &.v3-report-pie__slice--not-submitted    { stroke: govuk-shade(govuk-colour("dark-grey"), 50); }
+  &.app-report-pie__slice--accepted-met     { stroke: govuk-shade(govuk-colour("green"), 50); }
+  &.app-report-pie__slice--accepted-not-met { stroke: govuk-shade(govuk-colour("red"), 50); }
+  &.app-report-pie__slice--not-submitted    { stroke: govuk-shade(govuk-colour("dark-grey"), 50); }
 }
 
 // The figures table scrolls inside its own container on a narrow viewport
@@ -277,7 +272,7 @@
 // from _v3.scss: that class is defined inside `.v3`, so a chart on a page
 // outside that scope would have had a wrapper with no overflow rule on it and
 // the table would have pushed the page sideways instead.
-.v3-report-chart-table__scroll {
+.app-report-chart-table__scroll {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }

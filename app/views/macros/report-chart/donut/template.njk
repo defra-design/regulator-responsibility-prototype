@@ -41,16 +41,16 @@
    chart's 300px, so the ring shrank while the figure in its hole did not, and
    the figure ran out over the arcs. Stacked, the chart keeps its full size and
    the table gets the whole width. #}
-<div class="govuk-grid-row v3-report-summary-row govuk-!-margin-bottom-8" data-module="app-report-donut">
+<div class="govuk-grid-row app-report-summary-row govuk-!-margin-bottom-8" data-module="app-report-donut">
   <div class="govuk-grid-column-full govuk-grid-column-one-third-from-desktop">
     {# The group is rotated -90deg so the first segment starts at 12 o'clock.
        Type inside is sized in the viewBox's own units — see the SCSS. #}
-    <svg class="v3-report-donut" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+    <svg class="app-report-donut" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
       <g transform="rotate(-90 100 100)">
         {% for segment in params.segments %}
           {% if segment.count > 0 %}
             <circle
-              class="v3-report-donut__segment v3-report-donut__segment--{{ segment.key }}"
+              class="app-report-donut__segment app-report-donut__segment--{{ segment.key }}"
               data-segment="{{ segment.key }}"
               cx="100" cy="100" r="{{ params.geometry.radius }}"
               stroke-dasharray="{{ segment.dashArray }}"
@@ -60,7 +60,7 @@
         {% if params.segments.length > 1 %}
           {% for segment in params.segments %}
             {% if segment.count > 0 %}
-              <line class="v3-report-donut__divider"
+              <line class="app-report-donut__divider"
                 x1="{{ 100 + params.geometry.innerRadius }}" y1="100"
                 x2="{{ 100 + params.geometry.outerRadius }}" y2="100"
                 transform="rotate({{ segment.startAngle }} 100 100)"></line>
@@ -72,8 +72,8 @@
          in the centre would be ambiguous between them. Both lines are swapped
          for the hovered figure and put back on the way out. Decorative, so
          nothing is announced twice. #}
-      <text class="v3-report-donut__centre-number" x="100" y="96" text-anchor="middle" data-donut-number>{{ params.centre.number | numComma }}</text>
-      <text class="v3-report-donut__centre-label" x="100" y="120" text-anchor="middle" data-donut-label>{{ params.centre.label }}</text>
+      <text class="app-report-donut__centre-number" x="100" y="96" text-anchor="middle" data-donut-number>{{ params.centre.number | numComma }}</text>
+      <text class="app-report-donut__centre-label" x="100" y="120" text-anchor="middle" data-donut-label>{{ params.centre.label }}</text>
     </svg>
   </div>
 

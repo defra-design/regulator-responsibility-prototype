@@ -601,12 +601,12 @@ window.GOVUKPrototypeKit.documentReady(() => {
 
     var focusSegment = function (key) {
       segmentEls.forEach(function (el) {
-        el.classList.toggle('v3-report-donut__segment--active', el.getAttribute('data-segment') === key)
+        el.classList.toggle('app-report-donut__segment--active', el.getAttribute('data-segment') === key)
       })
       rows.forEach(function (entry) {
         var isMatch = entry.key === key
         // Filled, not faded. Every other row stays at full contrast.
-        if (entry.row) entry.row.classList.toggle('v3-report-chart-table__row--active', isMatch)
+        if (entry.row) entry.row.classList.toggle('app-report-chart-table__row--active', isMatch)
         if (!isMatch) return
         if (donutNumber) donutNumber.textContent = cellText(entry.row, 0)
         if (donutLabel) donutLabel.textContent = cellText(entry.row, 1)
@@ -614,9 +614,9 @@ window.GOVUKPrototypeKit.documentReady(() => {
     }
 
     var clearSegment = function () {
-      segmentEls.forEach(function (el) { el.classList.remove('v3-report-donut__segment--active') })
+      segmentEls.forEach(function (el) { el.classList.remove('app-report-donut__segment--active') })
       rows.forEach(function (entry) {
-        if (entry.row) entry.row.classList.remove('v3-report-chart-table__row--active')
+        if (entry.row) entry.row.classList.remove('app-report-chart-table__row--active')
       })
       if (donutNumber) donutNumber.textContent = restNumber
       if (donutLabel) donutLabel.textContent = restLabel
