@@ -1,0 +1,21 @@
+{
+  "slug": "donut-centre-figure-at-narrow-desktop",
+  "title": "Shrink the figure inside the report's doughnut charts on a narrow window",
+  "type": "fix",
+  "categories": ["visual"],
+  "date": "2026-08-20",
+  "why": "The figure in the middle of the report's doughnut charts ran out over the coloured ring when the browser window was narrower than about 1020px.\n\n**What was wrong**\n\n- Between about 770px and 1020px wide, the chart shares its row with the figures table and takes a third of it, so it draws at 216px rather than its full 300px.\n- The number and the label under it did not shrink with it. \"Total producers\" wrapped onto two lines and the second line crossed the ring.\n- Laptops, a browser at half a screen, and a tablet held landscape all sit in that band, so it was easy to hit.\n\n**What changed**\n\n- Across that band only, the number drops from 48px to 36px and the label from 24px to 16px. Both are Design System sizes, switched at the Design System's own desktop breakpoint.\n- The label now sits on one line inside the ring, on both charts on the report.\n- Nothing changes above 1020px or below 770px. The chart is already at its full size at both, so the figure is the size it was.\n\n**Also**\n\n- 16px rather than 19px on the label because the hole is a circle, not a box. The label sits below the centre line where there is about 120px of clear width, and 19px needs 130px.",
+  "milestones": ["coc-iteration-1"],
+  "pages": [
+    { "label": "Direct producer – CSoC process report", "url": "/v3/certificates-of-compliance/main/dp-report" },
+    { "label": "The report, admin user's allocation journey", "url": "/v3/certificates-of-compliance/allocation/admin-user/dp-report" },
+    { "label": "The chart on its own — component example", "url": "/v3/certificates-of-compliance/allocation/examples/donut-chart" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Obligated producers ring at 800px",
+      "before": "changes/donut-centre-figure-at-narrow-desktop/before--obligated-producers-ring-at-800px.png",
+      "after": "changes/donut-centre-figure-at-narrow-desktop/after--obligated-producers-ring-at-800px.png"
+    }
+  ]
+}

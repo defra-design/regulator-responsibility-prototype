@@ -1,9 +1,77 @@
 {
-  "generatedAt": "2026-08-19T16:16:40.366Z",
+  "generatedAt": "2026-08-20T13:39:11.021Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": "donut-centre-figure-at-narrow-desktop",
+        "title": "fix(report-chart): step the ring's centre figure down where the ring is smaller",
+        "body": "Why between the desktop breakpoint and the page's own max width the doughnut\nshares its row with the figures table and takes a third of it, so it is 216px\nwide rather than its full 300px — while the figure in its hole stayed at the\nsize a 300px ring gives it. \"Total producers\" wrapped and the second line ran\nout over the arcs.\n\nThe two sizes move out of the govuk-!-font-size-* utilities, which hold one\nsize each, and into the component's own SCSS, where they step down one Design\nSystem size across that span only. Neither end of the range changes.",
+        "date": "2026-08-20",
+        "isoDate": "2026-08-20T14:37:29+01:00",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "b010eeb03c4c74cea81a60219a29a4fc4e3d2e3f",
+            "shortSha": "b010eeb",
+            "subject": "fix(report-chart): step the ring's centre figure down where the ring is smaller",
+            "isoDate": "2026-08-20T14:37:29+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b010eeb03c4c74cea81a60219a29a4fc4e3d2e3f"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "refactor(sass): rename the chart classes from v3- to app-",
+        "body": "The styles came out of the version scope but the class names did not, so an\napp-wide component was still telling anyone who used it to write v3- on a v1\npage. app- matches the data-module attributes these already carry, and the\nservice components in the implementation doc.\n\nFour families renamed across six files: report-summary-row, report-donut,\nreport-pie and report-chart-table. The other v3-report-* families are untouched\n— bars, figure, section-row and summary-table are v3-only and stay that way,\nas does the shared v3-table-scroll.\n\nRendered HTML on all three chart pages is identical once the rename is applied\nto the before copy, and both drawings were re-checked in a browser for arc\ncolour, swatch colour and the hover highlight.",
+        "date": "2026-08-20",
+        "isoDate": "2026-08-20T11:20:33+01:00",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "dce31d7692eee45e7994e9ae35d99fc31be77132",
+            "shortSha": "dce31d7",
+            "subject": "refactor(sass): rename the chart classes from v3- to app-",
+            "isoDate": "2026-08-20T11:20:33+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/dce31d7692eee45e7994e9ae35d99fc31be77132"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "refactor(sass): lift the chart styles out of the v3 scope",
+        "body": "The macros live at app/views/macros/ so any version can import them, but their\nstyles were inside .v3 { } in _v3.scss. The markup would have rendered on a v1\nor v2 page and come out uncoloured and unlaid-out — the macro was portable and\nthe component was not.\n\nMoved to _report-chart.scss, unscoped, imported from application.scss. Every\ndeclaration is unchanged; only the .v3 ancestor is gone, which drops each\nselector by one class of specificity. Nothing in _v3.scss competes for these\nproperties.\n\nThe figures table also borrowed .v3-table-scroll, which is itself defined inside\n.v3, so off a v3 page it would have had a wrapper with no overflow rule and the\ntable would have pushed the page sideways. It now carries its own\n.v3-report-chart-table__scroll in the same partial.\n\nVerified by removing the v3 class from body at runtime: arc fill, swatch colour,\nchart max-width, row flex and table overflow all identical with the scope gone.\nRendered HTML is unchanged apart from that one wrapper class on each table.\n\nThe class names still read v3-. That is a misnomer now rather than a scope, and\nrenaming means touching the macro templates, every selector in report-pie.js and\nthe doc, so it is left as its own change.",
+        "date": "2026-08-20",
+        "isoDate": "2026-08-20T10:20:57+01:00",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "b790d01c9f7930a34ef7bdf344ffa2120fc30627",
+            "shortSha": "b790d01",
+            "subject": "refactor(sass): lift the chart styles out of the v3 scope",
+            "isoDate": "2026-08-20T10:20:57+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b790d01c9f7930a34ef7bdf344ffa2120fc30627"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "refactor(v3): make the report ring a macro instead of an include",
+        "body": "The report draws this ring twice, and the schemes section twice more. With\nincludes that only worked because each caller's {% set %} block ran before its\ninclude and after the previous one — reorder the page and the second ring\nsilently renders the first ring's figures. No error, just wrong numbers.\n\nThree includes become two macros. report-pie, report-donut and\nreport-chart-table move to app/views/macros/report-chart/ as macro + template\npairs, taking one params object. The two caller files go: report-summary--charts\nand report-cancellations--charts were blocks of {% set %} lines naming what one\nring is of, which is an argument list written the long way round, so those lines\nare now the params at the call site in report-body.njk.\n\nfigures-table has to import govukTable even though the Prototype Kit makes it\nglobal. A macro imported with {% from %} renders without the calling template's\ncontext, and the kit's globals arrive through that context. That isolation is\nthe point of the change and also the one thing that bites on the way over.\n\nNo visual change: all seven affected pages render byte-identical HTML\nwhitespace-normalised, and the hover highlight was re-checked on both drawings.",
+        "date": "2026-08-20",
+        "isoDate": "2026-08-20T09:59:50+01:00",
+        "fileCount": 11,
+        "commits": [
+          {
+            "sha": "fa7c00f7c2a388d6b8bb2662abbafd793e048bf6",
+            "shortSha": "fa7c00f",
+            "subject": "refactor(v3): make the report ring a macro instead of an include",
+            "isoDate": "2026-08-20T09:59:50+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fa7c00f7c2a388d6b8bb2662abbafd793e048bf6"
+          }
+        ]
+      },
       {
         "slug": "report-summary-d3-charts",
         "title": "change(v3): drop the dark bar and the dark outline from the highlight",
@@ -1257,77 +1325,77 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/54a0451cb9e50ba6af54e69215e5222419777061"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v3 coc main): rename \"Material obligations\" heading to \"Recycling obligations\"",
-        "body": "Align the historical and cancelled-submission detail pages to the\ncanonical \"Recycling obligations\" heading, completing consistency across\nmain/ and allocation/.",
-        "date": "2026-07-14",
-        "isoDate": "2026-07-14T12:12:30+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "8189f274d48416f147a0b4a017bfe76c3f10e8a8",
-            "shortSha": "8189f27",
-            "subject": "fix(v3 coc main): rename \"Material obligations\" heading to \"Recycling obligations\"",
-            "isoDate": "2026-07-14T12:12:30+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/8189f274d48416f147a0b4a017bfe76c3f10e8a8"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v3 coc): use \"Recycling obligations\" label consistently",
-        "body": "Align remaining stragglers in main/ and allocation/ to the agreed\n\"Recycling obligations\" wording (was \"Obligation status\"): sub-nav and\nsimplified listing columns, allocation search direct-producer column,\nand the summary-list row on historical, cancelled and admin-user\ncertificate detail pages.",
-        "date": "2026-07-14",
-        "isoDate": "2026-07-14T12:03:29+01:00",
-        "fileCount": 6,
-        "commits": [
-          {
-            "sha": "157d895700ba2e82b6a050ec54b649392ab16b0f",
-            "shortSha": "157d895",
-            "subject": "fix(v3 coc): use \"Recycling obligations\" label consistently",
-            "isoDate": "2026-07-14T12:03:29+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/157d895700ba2e82b6a050ec54b649392ab16b0f"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Use govuk-hint instead of custom app-empty-state for secondary text colour",
-        "body": "",
-        "date": "2026-07-10",
-        "isoDate": "2026-07-10T14:09:32+01:00",
-        "fileCount": 17,
-        "commits": [
-          {
-            "sha": "d974acd57ecd519c88562756ec839574dfd9411a",
-            "shortSha": "d974acd",
-            "subject": "Use govuk-hint instead of custom app-empty-state for secondary text colour",
-            "isoDate": "2026-07-10T14:09:32+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d974acd57ecd519c88562756ec839574dfd9411a"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Regulation 43: show 'No data' instead of 'Not applicable' when not declared",
-        "body": "Applies to main/ and allocation/ detail pages, list/search tables, and the\nprevious-certificates table. Non-Reg 43 empty states (submission date, reason)\nare unchanged.",
-        "date": "2026-07-10",
-        "isoDate": "2026-07-10T13:14:27+01:00",
-        "fileCount": 12,
-        "commits": [
-          {
-            "sha": "3932f54b8a12deae509b231a81208067e1115c40",
-            "shortSha": "3932f54",
-            "subject": "Regulation 43: show 'No data' instead of 'Not applicable' when not declared",
-            "isoDate": "2026-07-10T13:14:27+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3932f54b8a12deae509b231a81208067e1115c40"
-          }
-        ]
       }
     ],
     "coc-iteration-2": [
+      {
+        "slug": null,
+        "title": "refactor(v3): make the report ring a macro instead of an include",
+        "body": "The report draws this ring twice, and the schemes section twice more. With\nincludes that only worked because each caller's {% set %} block ran before its\ninclude and after the previous one — reorder the page and the second ring\nsilently renders the first ring's figures. No error, just wrong numbers.\n\nThree includes become two macros. report-pie, report-donut and\nreport-chart-table move to app/views/macros/report-chart/ as macro + template\npairs, taking one params object. The two caller files go: report-summary--charts\nand report-cancellations--charts were blocks of {% set %} lines naming what one\nring is of, which is an argument list written the long way round, so those lines\nare now the params at the call site in report-body.njk.\n\nfigures-table has to import govukTable even though the Prototype Kit makes it\nglobal. A macro imported with {% from %} renders without the calling template's\ncontext, and the kit's globals arrive through that context. That isolation is\nthe point of the change and also the one thing that bites on the way over.\n\nNo visual change: all seven affected pages render byte-identical HTML\nwhitespace-normalised, and the hover highlight was re-checked on both drawings.",
+        "date": "2026-08-20",
+        "isoDate": "2026-08-20T09:59:50+01:00",
+        "fileCount": 11,
+        "commits": [
+          {
+            "sha": "fa7c00f7c2a388d6b8bb2662abbafd793e048bf6",
+            "shortSha": "fa7c00f",
+            "subject": "refactor(v3): make the report ring a macro instead of an include",
+            "isoDate": "2026-08-20T09:59:50+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fa7c00f7c2a388d6b8bb2662abbafd793e048bf6"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "fix(examples): render the chart preview in the Defra typeface",
+        "body": "The preview set bodyClasses by hand, which drops whatever lib/branding.js\nresolved for the URL. Without brandClasses the framed component came out in GDS\nTransport while the docs page around it was in Arial, so the embed did not look\nlike the page it is documenting.",
+        "date": "2026-08-19",
+        "isoDate": "2026-08-19T21:25:30+01:00",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "fb602e386386f03bd2d4e7b096895fc0543a5bde",
+            "shortSha": "fb602e3",
+            "subject": "fix(examples): render the chart preview in the Defra typeface",
+            "isoDate": "2026-08-19T21:25:30+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fb602e386386f03bd2d4e7b096895fc0543a5bde"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "docs(design-patterns): cut the second ring from the chart doc",
+        "body": "The page is about implementing the visualisation as a macro. A second worked\nexample of the same macro with different figures was making the reuse point at\nthe cost of the one it exists to make, so the section, its preview page and its\nroute are gone. The intro now says the report calls the one macro twice, which\nis the same fact in a sentence.",
+        "date": "2026-08-19",
+        "isoDate": "2026-08-19T21:25:30+01:00",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "cc494180e684c136eeea204c838075348be8a03b",
+            "shortSha": "cc49418",
+            "subject": "docs(design-patterns): cut the second ring from the chart doc",
+            "isoDate": "2026-08-19T21:25:30+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/cc494180e684c136eeea204c838075348be8a03b"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "docs(design-patterns): add chart component previews for the implementation doc",
+        "body": "Two chrome-free previews of the report's ring — the period ring and the\ncancellations ring — rendered from the live includes against the live report\nview model, so neither can drift from the real page. The second exists to show\nthe same drawing given a different whole, which is the reuse the doc describes.\n\nThey are embedded by the doughnut chart implementation doc, the same way the\nDefra branding doc embeds app/views/v3/branding/examples/.",
+        "date": "2026-08-19",
+        "isoDate": "2026-08-19T21:12:23+01:00",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "87df1c209619b56e9a11884dd6ab45c3520f89db",
+            "shortSha": "87df1c2",
+            "subject": "docs(design-patterns): add chart component previews for the implementation doc",
+            "isoDate": "2026-08-19T21:12:23+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/87df1c209619b56e9a11884dd6ab45c3520f89db"
+          }
+        ]
+      },
       {
         "slug": "report-summary-d3-charts",
         "title": "change(v3): drop the dark bar and the dark outline from the highlight",
@@ -2551,74 +2619,6 @@
             "subject": "fix(allocation): merge status rows into one Submission status row",
             "isoDate": "2026-07-15T17:23:25+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1f0708800eb397816e96d187f8c265a5d411a2ad"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "now",
-        "body": "",
-        "date": "2026-07-15",
-        "isoDate": "2026-07-15T11:27:00+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "6eeba3da8f5457e643e7d21cae0f6334c4bc3371",
-            "shortSha": "6eeba3d",
-            "subject": "now",
-            "isoDate": "2026-07-15T11:27:00+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6eeba3da8f5457e643e7d21cae0f6334c4bc3371"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v3 coc allocation): rename \"Material obligations\" heading to \"Recycling obligations\"",
-        "body": "Align the materials section heading on all four allocation certificate\ndetail pages (admin-user, basic-user, self-organising, preassigned) to\nthe canonical \"Recycling obligations\" already used on main.",
-        "date": "2026-07-14",
-        "isoDate": "2026-07-14T12:10:59+01:00",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "76681028e26f04357f3c943d7e7a4ce7fad6224a",
-            "shortSha": "7668102",
-            "subject": "fix(v3 coc allocation): rename \"Material obligations\" heading to \"Recycling obligations\"",
-            "isoDate": "2026-07-14T12:10:59+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/76681028e26f04357f3c943d7e7a4ce7fad6224a"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v3 coc allocation): plural \"Recycling obligations\" on direct-producer detail",
-        "body": "The direct-producer branch of the status summary list used singular\n\"Recycling obligation\" on basic-user, self-organising and preassigned\ndetail pages; align to the canonical plural used in main and admin-user.",
-        "date": "2026-07-14",
-        "isoDate": "2026-07-14T12:05:55+01:00",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "fcef0d23c322e6b5b2c54a9fb595a1f22f3cce16",
-            "shortSha": "fcef0d2",
-            "subject": "fix(v3 coc allocation): plural \"Recycling obligations\" on direct-producer detail",
-            "isoDate": "2026-07-14T12:05:55+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fcef0d23c322e6b5b2c54a9fb595a1f22f3cce16"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v3 coc): use \"Recycling obligations\" label consistently",
-        "body": "Align remaining stragglers in main/ and allocation/ to the agreed\n\"Recycling obligations\" wording (was \"Obligation status\"): sub-nav and\nsimplified listing columns, allocation search direct-producer column,\nand the summary-list row on historical, cancelled and admin-user\ncertificate detail pages.",
-        "date": "2026-07-14",
-        "isoDate": "2026-07-14T12:03:29+01:00",
-        "fileCount": 6,
-        "commits": [
-          {
-            "sha": "157d895700ba2e82b6a050ec54b649392ab16b0f",
-            "shortSha": "157d895",
-            "subject": "fix(v3 coc): use \"Recycling obligations\" label consistently",
-            "isoDate": "2026-07-14T12:03:29+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/157d895700ba2e82b6a050ec54b649392ab16b0f"
           }
         ]
       }
@@ -5681,6 +5681,23 @@
     ],
     "design-system-branding": [
       {
+        "slug": "docs-code-copy",
+        "title": "feat(docs): copy to clipboard on every code block",
+        "body": "These pages exist to be copied out of — an implementation doc is written so\nsomeone can take the code to another repo, and dragging a selection through a\nthirty-line box that scrolls sideways is the one awkward part of that.\n\nLoaded from the docs footer include, which is the only file common to both ways\na docs page is built: layouts/main.njk renders it for the Markdown docs, and\nlib/docs-chrome.js splices it into the hand-authored .html artefacts, which have\nno layout to inherit a block from. One script tag reaches every docs page.\n\nThe button is added by script and only where the Clipboard API exists, so a page\nwithout it keeps selectable text and gains nothing that does not work. It sits\nin the grey label bar where a block has one and over the corner of the code\nwhere it does not. It is a real govuk-button so the focus and active states are\nthe Design System's; the fill is white because the secondary button's grey is\nthe same grey as the bar it sits in, and at rest it read as a bold word rather\nthan a control.",
+        "date": "2026-08-20",
+        "isoDate": "2026-08-20T09:32:42+01:00",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "78d05c65660af0bebfe1d21a67acd4f115545390",
+            "shortSha": "78d05c6",
+            "subject": "feat(docs): copy to clipboard on every code block",
+            "isoDate": "2026-08-20T09:32:42+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/78d05c65660af0bebfe1d21a67acd4f115545390"
+          }
+        ]
+      },
+      {
         "slug": "index-pages-drop-the-repeated-heading",
         "title": "fix(v3): point the header's Manage account at the real page",
         "body": "Why it was a \"#\" placeholder, and the index-page link removed alongside it\nwas the last working route into the four-page manage-account journey.\nRemoving that link only makes it duplication if this one goes somewhere.\n\nThe current-page marker matches on `originalUrl`, not `req.path`. This\nmiddleware runs inside the router setupRouter(\"/v3\") mounts at /v3, and\nExpress strips a mount prefix from `req.path` — so the page saw only\n/manage-account/manage-account and never matched an href that has to carry\nthe prefix to work as a link. Search stays a placeholder.",
@@ -6247,23 +6264,6 @@
             "subject": "refactor(caseworking): consolidate all caseworking-tab explorations under /v3/caseworking",
             "isoDate": "2026-06-18T09:25:56+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9c23798f118fa6f1efec143158ad15cfd82be023"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Defra header: remove bottom padding from the header row",
-        "body": "",
-        "date": "2026-06-05",
-        "isoDate": "2026-06-05T13:52:22+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "a0dac4ce30062ef7ad88ad7ed2f44e9f83de5c2f",
-            "shortSha": "a0dac4c",
-            "subject": "Defra header: remove bottom padding from the header row",
-            "isoDate": "2026-06-05T13:52:22+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a0dac4ce30062ef7ad88ad7ed2f44e9f83de5c2f"
           }
         ]
       }
