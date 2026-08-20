@@ -110,8 +110,11 @@
 {% endfor %}
 
 {# Scrolls inside its own container on a narrow viewport rather than pushing
-   the page sideways, as every table here does. #}
-<div class="v3-table-scroll">
+   the page sideways, as every table here does.
+
+   The component's own wrapper class, not the shared .v3-table-scroll: that one
+   is defined inside `.v3`, and this macro is meant to work on any page. #}
+<div class="v3-report-chart-table__scroll">
 {{ govukTable({
   classes: "v3-report-chart-table",
   caption: params.caption,

@@ -156,6 +156,14 @@ saying in the body what decided macro over include.
   nothing but `{% set %}` lines.
 - `grep` the old include path across `app/views` and `app/routes` — a file that
   is dead today still breaks whoever revives it.
-- If the component's SCSS sits inside a version scope (`.v3 { ... }` in
-  `_v3.scss`) and the macro is meant to be reusable app-wide, say so. The macro
-  will import anywhere; the styles will not follow it.
+- **Check where the styles live.** A macro at `app/views/macros/` imports from
+  anywhere, but SCSS inside a version scope (`.v3 { ... }` in `_v3.scss`) does
+  not follow it — the markup renders on a v1 page and comes out unstyled. Lift
+  the component's rules into their own unscoped partial and `@import` it from
+  `application.scss`. Dropping the `.v3` ancestor lowers each selector by one
+  class of specificity, so grep the version file first for rules that compete
+  for the same properties.
+- **Do not let the component borrow a version-scoped utility.** The report ring
+  wrapped its table in `.v3-table-scroll`, which is defined inside `.v3`; off
+  that page the wrapper had no overflow rule and the table pushed the page
+  sideways. Give the component its own class in its own partial.
