@@ -505,7 +505,7 @@ describe('Donut chart component', () =&gt; {
 
           <p class="govuk-body">A <code>govukTable</code>, and almost nothing of our own. What is added is a colour swatch in the status cell, a count on that cell for the chart to read, and a tab stop so the highlight follows the keyboard.</p>
 
-          <p class="value-prop">One table, read by everyone. Do not add a separate visually hidden data table: two tables of the same numbers make a screen reader announce every figure twice.</p>
+          <p class="value-prop">This table is the only copy of the figures, for every reader. Do not add a separate visually hidden data table: two tables of the same numbers make a screen reader announce every figure twice.</p>
 
           <p class="govuk-body">Row order: the whole, then the grouping figure if there is one, then a row per segment. The first two are visually hidden &mdash; a screen reader has no other route to the denominator, and the ring states the whole in its hole for everyone else.</p>
 
@@ -1065,7 +1065,7 @@ initDonutCharts()                                     // add</code></pre>
 
           <ul class="govuk-list govuk-list--bullet">
             <li><strong>No inline styles.</strong> Everything in this component is in a stylesheet already, including the box that holds the chart&rsquo;s shape before it is drawn. Do not set the height inline.</li>
-            <li><strong>No inline scripts.</strong> The prototype passes the counts to the browser in a <code>&lt;script type="application/json"&gt;</code> data block. A data block is never executed, so <code>script-src</code> does not apply to it. Read the counts off <code>data-count</code> on the table cells instead, as the code here does: one copy of each figure on the page.</li>
+            <li><strong>No inline scripts.</strong> Read the counts off <code>data-count</code> on the table cells, as the code here does. That also keeps one copy of each figure on the page.</li>
           </ul>
 
           <h3 class="govuk-heading-m">Check these against the installed versions</h3>
