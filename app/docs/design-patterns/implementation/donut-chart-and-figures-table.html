@@ -937,6 +937,8 @@ rows.forEach((entry) =&gt; {
 
           <p class="govuk-body">The differences that change the code.</p>
 
+          <p class="value-prop">The prototype column is a limitation, not a choice. The GOV.UK Prototype Kit pins <code>govuk-frontend</code> to 5.11.0 and the latest kit still does, and MoJ Frontend 9 requires <code>govuk-frontend</code> 6 &mdash; so neither can be upgraded while the prototype runs on the kit. Build against the service&rsquo;s versions. Take markup and behaviour from the prototype; take API from your own <code>node_modules</code>.</p>
+
           <table class="govuk-table">
             <caption class="govuk-table__caption govuk-visually-hidden">Differences between the prototype and the service</caption>
             <thead class="govuk-table__head">
