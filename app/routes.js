@@ -780,9 +780,7 @@ const DOCS_AREAS = {
         'problem-statement-compliance-checks-off-the-system',
         'regulator-checklist-direct-registrants',
         'regulator-checklist-small-direct-registrants',
-        'checklist-cross-analysis',
-        'compliance-checks-by-subject',
-        'compliance-checking-opportunities'
+        'checklist-cross-analysis'
       ]
     },
     {
