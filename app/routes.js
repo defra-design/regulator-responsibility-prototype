@@ -777,7 +777,6 @@ const DOCS_AREAS = {
     {
       title: 'Compliance checks',
       docs: [
-        'problem-statement-compliance-checks-off-the-system',
         'regulator-checklist-direct-registrants',
         'regulator-checklist-small-direct-registrants',
         'checklist-cross-analysis'
