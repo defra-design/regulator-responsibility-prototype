@@ -206,7 +206,7 @@ src/server/routes/&lt;route&gt;/report.service.js   builds the view model</code>
 
           <h3 class="govuk-heading-m">Very small segments</h3>
 
-          <p class="govuk-body">Draw every arc at its true share, with no minimum. The seam between two arcs is 1.5 units of a 200-unit box, so a segment below roughly 1% is thinner than the seam and effectively invisible. The prototype does carry a 1.5% floor in its view model for that case, set below where the data actually sits, so it never engages today.</p>
+          <p class="govuk-body">Draw every arc at its true share, with no minimum. The seam between two arcs is 1.5 units of a 200-unit box, so a segment below roughly 1% is thinner than the seam and effectively invisible.</p>
 
           <p class="govuk-body">Leave the floor out until the data needs one. If you add it, say so in the code: it breaks the one-to-one map between an arc and its value.</p>
 
@@ -252,7 +252,7 @@ src/server/routes/&lt;route&gt;/report.service.js   builds the view model</code>
   caption: "Producers by outcome, compliance period 2026"
 }) }}</code></pre>
               </div>
-              <p class="govuk-body">One call renders both halves &mdash; the chart calls the figures table itself, because the two share a grid row and the highlight wiring only works when they are inside the same root.</p>
+              <p class="govuk-body">One call renders both halves &mdash; the chart calls the figures table itself, because the highlight wiring only works when the two are inside the same root.</p>
               <p class="govuk-body"><code>highlight</code> is optional. It adds a row for a figure that is neither the whole nor a segment: on the report&rsquo;s period ring it is &ldquo;Accepted&rdquo;, which groups two of the three segments. Leave it unset where there is no such figure.</p>
               <p class="govuk-body">Always set <code>centre.label</code>. Two rings on one page have two different denominators, and an unlabelled number in the middle does not say which it belongs to.</p>
             </div>
@@ -831,7 +831,7 @@ rows.forEach((entry) =&gt; {
 }</code></pre>
           </div>
 
-          <p class="govuk-body">The row that holds the two halves is a flex container. The table is much shorter than the chart, so on the grid&rsquo;s default the two sat top-aligned and the chart ran on below the table. The columns keep their grid widths, because a float is ignored inside a flex container, and still wrap to full width on mobile.</p>
+          <p class="govuk-body">The row that holds the two halves is a flex container, so the shorter table centres against the chart instead of sitting at the top of the row. The columns keep their grid widths, because a float is ignored inside a flex container, and still wrap to full width on mobile.</p>
 
           <div class="x-code x-code--standalone">
             <div class="x-code__bar">SCSS &mdash; <code>chart-figures-table/_chart-figures-table.scss</code></div>
@@ -894,7 +894,7 @@ rows.forEach((entry) =&gt; {
             <tbody class="govuk-table__body">
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell">The SVG is <code>aria-hidden="true"</code> and <code>focusable="false"</code></td>
-                <td class="govuk-table__cell">A screen reader gets the table. Reading the same figures twice helps nobody.</td>
+                <td class="govuk-table__cell">A screen reader gets the table. Duplicating the figures would announce every one twice.</td>
               </tr>
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell">The figure in the hole is <code>aria-hidden</code> too</td>
@@ -902,7 +902,7 @@ rows.forEach((entry) =&gt; {
               </tr>
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell">One table, not a legend plus a hidden table</td>
-                <td class="govuk-table__cell">Every figure was otherwise announced twice.</td>
+                <td class="govuk-table__cell">Two copies of the same figures are announced twice.</td>
               </tr>
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell">The whole and the grouping figure are visually hidden rows</td>
@@ -997,7 +997,7 @@ rows.forEach((entry) =&gt; {
             <pre tabindex="0"><code>npm install d3-shape</code></pre>
           </div>
 
-          <p class="govuk-body">A static <code>import</code> puts it in the shared <code>application.js</code> bundle, which every page downloads. If the chart is on one page out of many, load it on demand instead &mdash; Vite splits it into its own chunk and only the pages with a chart on them fetch it.</p>
+          <p class="govuk-body">A static <code>import</code> puts it in the shared <code>application.js</code> bundle. If the chart is on one page out of many, load it on demand instead: Vite splits it into its own chunk, so only the pages with a chart fetch it.</p>
 
           <div class="x-code x-code--standalone">
             <div class="x-code__bar">JavaScript &mdash; loading d3 only where it is used</div>
