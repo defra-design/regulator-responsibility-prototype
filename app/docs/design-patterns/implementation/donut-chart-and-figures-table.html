@@ -126,7 +126,15 @@
             </tbody>
           </table>
 
-          <p class="govuk-body">In the service each of these has an obvious home. Two components under <code>src/server/common/components/</code>, one client module, and a service function that builds the view model beside the controller that needs it.</p>
+          <h3 class="govuk-heading-m">Build it as a macro, not an include</h3>
+
+          <p class="govuk-body">The prototype files are <code>{% include %}</code>s. The caller sets a run of loose variables with <code>{% set %}</code>, and the include reads them out of the surrounding scope. It works, and it is the older shape. Do not copy it.</p>
+
+          <p class="value-prop">An include has no parameters. What it needs is a list in a comment at the top of the file, and nothing checks it &mdash; miss one and the page renders with a gap in it rather than an error. A macro takes named params and has its own scope, so the contract is in the signature, two calls on one page cannot overwrite each other&rsquo;s variables, and the component can be rendered on its own in a test.</p>
+
+          <p class="govuk-body">That last point is the one that decides it here. The report puts two of these on a page, and with includes the second call&rsquo;s <code>{% set %}</code> lines quietly replace the first&rsquo;s &mdash; safe only for as long as nobody reorders the page. It is also why the service&rsquo;s own components are all macro plus template: <code>heading</code>, <code>status-tag</code> and <code>sorting-column-header</code> are the shape to follow.</p>
+
+          <p class="govuk-body">In the service each part has an obvious home. Two components under <code>src/server/common/components/</code>, one client module, and a service function that builds the view model beside the controller that needs it.</p>
 
           <div class="x-code x-code--standalone">
             <div class="x-code__bar">Files to add &mdash; <code>waste-packaging-regulators-fe</code></div>
@@ -260,6 +268,7 @@ src/server/routes/&lt;route&gt;/report.service.js   builds the view model</code>
               </div>
               <p class="govuk-body">One call renders both halves &mdash; the chart calls the figures table itself, because the two share a grid row and the highlight wiring only works when they are inside the same root.</p>
               <p class="govuk-body"><code>highlight</code> is optional. It adds a row for a figure that is neither the whole nor a segment: on the report&rsquo;s period ring it is &ldquo;Accepted&rdquo;, which groups two of the three segments. The ring already draws those two parts, so grouping them is a fact about the figures rather than a fourth slice. Leave it unset where there is no such figure.</p>
+              <p class="govuk-body">Name the figure in the hole. Each ring is a share of its own whole, so a page with two rings on it has two different denominators &mdash; and a bare number in the middle does not say which one it belongs to. The report calls this macro twice, once for the compliance period and once for the cancellations underneath, and the labels are how a reader tells them apart.</p>
             </div>
 
             <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="chart-template">
@@ -749,6 +758,8 @@ rows.forEach((entry) =&gt; {
           <h2 class="govuk-heading-l" id="styles">Styles</h2>
 
           <p class="govuk-body">There is no type in the chart SCSS and no geometry either. What is left is a box to draw into, a way to sit the figure in the hole, and colour &mdash; all of it from the Design System&rsquo;s own palette and helpers.</p>
+
+          <p class="govuk-body">Colour is set by segment key, never by position. Green means obligations met wherever it appears, red means not met, and that holds on a second ring whose labels read &ldquo;Re-submitted, obligations met&rdquo; instead. Colour follows the meaning, not the wording and not the order.</p>
 
           <div class="x-code x-code--standalone">
             <div class="x-code__bar">SCSS &mdash; <code>donut-chart/_donut-chart.scss</code></div>
