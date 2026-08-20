@@ -15,3 +15,19 @@
     { href: "/manage-prototype/clear-data", text: "Clear session data" }
   ]
 }) }}
+
+{#
+  The scripts every documentation page wants, at the bottom of the page, which
+  is where they belong.
+
+  They live in the footer include rather than in a layout block because a docs
+  page is built two ways and only this file is common to both: layouts/main.njk
+  includes it for the Markdown docs, and lib/docs-chrome.js splices it in for
+  the hand-authored .html artefacts, which have no layout to inherit a block
+  from. One definition, two ways in, and no way for them to disagree — the same
+  reason the header and footer markup moved here.
+
+  Copy to clipboard on every code block. It adds nothing to a page with no code
+  on it, and nothing at all where the Clipboard API is missing.
+#}
+<script src="/public/javascripts/docs-code-copy.js"></script>

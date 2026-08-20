@@ -288,7 +288,14 @@
     border-top: 0;
 
     &__bar {
-      padding: govuk-spacing(2) 15px;
+      // The copy button is positioned against this, at the right-hand end, the
+      // way the example frames put "Open in new tab" there. Absolute rather
+      // than flex: a bar's label is a run of text with a <code> in it, and flex
+      // would make each of those a separate item and space them out.
+      position: relative;
+      // Room for the button. It is only ever the one word, so a fixed clearance
+      // is enough and the label wraps above it rather than running underneath.
+      padding: govuk-spacing(2) 7.5em govuk-spacing(2) 15px;
       border-bottom: 1px solid govuk-colour("mid-grey");
       background: govuk-colour("light-grey");
       color: govuk-colour("dark-grey");
@@ -436,5 +443,75 @@
     .moj-side-navigation {
       display: none;
     }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Copy to clipboard
+// ---------------------------------------------------------------------------
+// Added by javascripts/docs-code-copy.js, never by the markup — there is no
+// button at all unless the Clipboard API is there to back it.
+//
+// Top level, not inside .app-doc. A docs page is built two ways and only the
+// hand-authored artefacts carry that body class; the Markdown docs render into
+// .docs-content instead. The script serves both, so its styles cannot live
+// under either one. These class names exist nowhere else — the script is the
+// only thing that writes them — so there is nothing for them to collide with.
+//
+// A real govuk-button, secondary, so it keeps the Design System's focus and
+// active states and reads as the control it is. Two things are overridden.
+//
+// Size: the full-size button is taller than the label bar it sits in.
+//
+// Fill: the secondary button's grey IS the label bar's grey, so at rest the
+// button read as a bold word rather than something to press. White with a
+// keyline separates it from the bar, and from the black code block it sits
+// over on a Markdown page. The focus and active states are the Design
+// System's, untouched.
+.x-copy {
+  position: absolute;
+  top: govuk-spacing(1);
+  right: govuk-spacing(2);
+  margin: 0;
+  padding: 2px govuk-spacing(2);
+  // Holds its width across "Copy" and "Copied" so the bar does not twitch
+  // when the label changes.
+  min-width: 5.5em;
+  text-transform: none;
+  letter-spacing: normal;
+  @include govuk-font($size: 16, $weight: bold);
+
+  background-color: govuk-colour("white");
+  border: 1px solid govuk-colour("mid-grey");
+
+  // The Design System's 2px drop shadow is what a button presses against. At
+  // this size it reads as a misaligned second border, so the button sits flat
+  // and the active state moves it by the same amount instead.
+  //
+  // Moved with `transform`, not the Design System's `top`: `top` is holding
+  // this button's position, so pressing it would fling it to the corner.
+  box-shadow: none;
+
+  &:hover {
+    background-color: govuk-colour("light-grey");
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+// A Markdown code block has no label bar, so the button goes over the corner
+// of the code. The wrapper is what its position is measured against: the
+// <pre> itself cannot be, because it scrolls sideways and the button would
+// travel with the code.
+.x-copy-wrapper {
+  position: relative;
+}
+
+// Not on paper.
+@include govuk-media-query($media-type: print) {
+  .x-copy {
+    display: none;
   }
 }
