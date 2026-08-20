@@ -134,6 +134,8 @@
 
           <p class="govuk-body">Scope is what decides it here. The report puts two of these on one page, and with includes the second block of <code>{% set %}</code> lines quietly overwrites the first &mdash; safe only for as long as nobody reorders the page. The service&rsquo;s own components are macro plus template for the same reason: <code>heading</code>, <code>status-tag</code> and <code>sorting-column-header</code> are the shape to follow.</p>
 
+          <p class="govuk-body">Not all three template files survive the move, which is why the list below has two components in it and not three. The caller is not a component. It is a block of <code>{% set %}</code> lines naming what one ring is of &mdash; a heading, some segments, a figure for the hole &mdash; and that is an argument list written the long way round. As a macro call those lines become the params at the call site, and the file has nothing left to do.</p>
+
           <p class="govuk-body">In the service each part has an obvious home. Two components under <code>src/server/common/components/</code>, one client module, and a service function that builds the view model beside the controller that needs it.</p>
 
           <div class="x-code x-code--standalone">
