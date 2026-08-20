@@ -1,12 +1,14 @@
 {% extends "layouts/main.html" %}
 
 {% block beforeContent %}
+  {# See docs-wip-tag.njk — every page in the library carries it. #}
+  {% set wipTag %}{% include "includes/defra-chrome/docs-wip-tag.njk" %}{% endset %}
   {{ govukPhaseBanner({
       tag: {
       html: "Documentation",
       classes: 'govuk-tag--blue'
   },
-  text: 'Documentation for the prototype.'
+  html: wipTag + 'Documentation for the prototype.'
   }) }}
 {% endblock %}
 

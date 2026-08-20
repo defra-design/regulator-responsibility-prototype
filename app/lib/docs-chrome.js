@@ -15,9 +15,10 @@
  * thing at request time.
  *
  * WHAT IT RENDERS IS NOT DEFINED HERE. It renders
- * views/includes/defra-chrome/docs-header.njk and docs-footer.njk — the same
- * two files layouts/main.njk includes for the pages built in Nunjucks. One
- * definition, two ways in, and no way for them to disagree.
+ * views/includes/defra-chrome/docs-header.njk, docs-footer.njk and
+ * docs-wip-tag.njk — the same files layouts/main.njk and views/docs.njk use for
+ * the pages built in Nunjucks. One definition, two ways in, and no way for them
+ * to disagree.
  *
  * Rendering goes through `res.render` rather than a Nunjucks environment of
  * this file's own, so the artefacts get the app's view paths, filters and
@@ -27,6 +28,7 @@
 
 const HEADER_VIEW = 'includes/defra-chrome/docs-header.njk'
 const FOOTER_VIEW = 'includes/defra-chrome/docs-footer.njk'
+const WIP_VIEW = 'includes/defra-chrome/docs-wip-tag.njk'
 
 // Where the header goes. An explicit marker rather than "after the skip link"
 // or "before the first <div>", so an author can see in the file that the chrome
@@ -78,12 +80,41 @@ function addBodyClass (html) {
 }
 
 /**
+ * Add the "Work in progress" tag to an artefact's phase banner.
+ *
+ * Every chromed artefact opens with the same banner — a blue "Documentation"
+ * tag, then a text span that may or may not carry a subtitle. The WIP tag goes
+ * in beside the "Documentation" tag rather than in a strip of its own, so the
+ * page gains a tag rather than a row, and the Markdown docs and the index can
+ * render the identical markup from the same include.
+ *
+ * The match is on the phase-banner tag class, not on the word "Documentation":
+ * the tag is what every one of these files has in common, and the class is
+ * what makes it the banner's tag rather than a tag in the body. Only the first
+ * occurrence is replaced — the banner is the first thing in the page, and a
+ * tag further down belongs to the content.
+ *
+ * An artefact with no phase banner (a fragment, or a hand-rolled page) is
+ * returned unchanged rather than guessed at.
+ *
+ * @param {string} html
+ * @param {string} tag rendered markup from WIP_VIEW
+ * @returns {string}
+ */
+function addWipTag (html, tag) {
+  return html.replace(
+    /<strong class="govuk-tag govuk-phase-banner__content__tag[^"]*">[\s\S]*?<\/strong>/,
+    function (match) { return match + '\n        ' + tag.trim() }
+  )
+}
+
+/**
  * Render the chrome and splice it into an artefact.
  *
- * `res.render` is callback-based, so this is too. The two renders are nested
- * rather than run in parallel: there are two of them, they are cached by
- * Nunjucks after the first request, and sequencing them keeps the error path a
- * single branch.
+ * `res.render` is callback-based, so this is too. The renders are nested rather
+ * than run in parallel: there are three of them, they are cached by Nunjucks
+ * after the first request, and sequencing them keeps the error path a single
+ * branch.
  *
  * On a render failure the artefact is returned unchanged rather than 500ing.
  * A doc with no header still reads; a doc that will not load does not.
@@ -101,14 +132,19 @@ function inject (res, html, callback) {
     res.render(FOOTER_VIEW, {}, function (footerErr, footer) {
       if (footerErr) return callback(null, html)
 
-      let out = addBodyClass(html)
-      out = out.replace(MARKER, header)
-      // Before the closing </body>, which is where a footer goes and where the
-      // artefacts' own footers used to sit.
-      out = out.replace(/<\/body>/, footer + '\n</body>')
-      callback(null, out)
+      res.render(WIP_VIEW, {}, function (wipErr, wip) {
+        let out = addBodyClass(html)
+        out = out.replace(MARKER, header)
+        // Before the closing </body>, which is where a footer goes and where
+        // the artefacts' own footers used to sit.
+        out = out.replace(/<\/body>/, footer + '\n</body>')
+        // The tag is the one piece that can fail on its own without costing the
+        // reader the page, so a render error here drops it and serves the doc.
+        if (!wipErr) out = addWipTag(out, wip)
+        callback(null, out)
+      })
     })
   })
 }
 
-module.exports = { inject, wantsChrome, addBodyClass, MARKER }
+module.exports = { inject, wantsChrome, addBodyClass, addWipTag, MARKER }

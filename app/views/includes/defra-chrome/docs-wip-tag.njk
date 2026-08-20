@@ -1,0 +1,18 @@
+{#
+  The "Work in progress" tag carried by every page in the documentation
+  library — every doc is a draft that will keep moving, and a reader arriving
+  from a link needs to see that before they read the first line.
+
+  ONE DEFINITION, RENDERED THREE WAYS, the same way the docs header and footer
+  are (see docs-header.njk):
+
+    views/docs.njk          the Markdown docs
+    views/docs-index.njk    the library index
+    app/lib/docs-chrome.js  spliced into the phase banner of the self-contained
+                            HTML artefacts under app/docs/, which have no
+                            layout of their own
+
+  It renders as a second tag inside the existing "Documentation" phase banner
+  rather than as a banner of its own, so no page gains a second strip.
+#}
+<strong class="govuk-tag govuk-tag--orange govuk-phase-banner__content__tag">Work in progress</strong>

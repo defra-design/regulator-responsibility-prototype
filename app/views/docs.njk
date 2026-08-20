@@ -5,11 +5,16 @@
 {% endblock %}
 
 {% block beforeContent %}
+  {# The library-wide "Work in progress" tag, shared with the index and with the
+     HTML artefacts. It sits in the banner's text slot because govukPhaseBanner
+     takes a single `tag`. #}
+  {% set wipTag %}{% include "includes/defra-chrome/docs-wip-tag.njk" %}{% endset %}
   {{ govukPhaseBanner({
       tag: {
       html: "Documentation",
       classes: 'govuk-tag--blue'
-  }
+  },
+  html: wipTag
   }) }}
 {% endblock %}
 
