@@ -211,7 +211,7 @@ When the user gives design feedback (spacing, font size, margins, tag colours), 
 
 Full detail in `CLAUDE-AGENTS.md` — read it before spawning an agent, starting a version, or opening a PR. Headlines:
 
-- **Human-facing deliverables → self-contained HTML in the docs library.** Plans, flow maps, design-option comparisons, audits, QA/research reports. Copy `app/docs/_template.html` into `app/docs/<topic>/<type>/` and tell the user the URL. Short answers and quick edits stay as chat; CLAUDE.md and `.planning/` stay Markdown. See "Documentation library".
+- **Human-facing deliverables → self-contained HTML in the notes and thinking library.** Plans, flow maps, design-option comparisons, audits, QA/research reports. Copy `app/docs/_template.html` into `app/docs/<topic>/<type>/` and tell the user the URL. Short answers and quick edits stay as chat; CLAUDE.md and `.planning/` stay Markdown. See "Notes and thinking library".
 - **Exploring a design challenge → a design options doc by default** — one running record per design area, visual/UX/UI only (no code or technical detail). See "Design options docs".
 - **Quality agents auto-spawn** on file-change triggers (`.njk` → `design-reviewer` + `content-designer`, route → `route-checker`, main → `cross-folder-consistency-checker`). Run in background, don't ask permission. Full trigger table in `CLAUDE-AGENTS.md`.
 - **Always run `content-designer`** on any copy you write or have explicit permission to change, and when building design concepts. This does **not** override "never change existing prototype copy without permission".
@@ -255,9 +255,11 @@ This supersedes the ad-hoc before/after audit as a temp HTML doc — same inform
 
 ---
 
-## Documentation
+## Notes and thinking
 
-- All docs + artefacts live under `app/docs/<topic>/<type>/` (topics: `certificates-of-compliance`, `caseworking`, `shared`; types: `overview`, `requirements`, `design-options`, `audits`, `research`, `reference`, `guidance`). Markdown is rendered via `marked`; self-contained `.html` artefacts are served raw. See `CLAUDE-AGENTS.md` "Documentation library".
+The library at `/docs` is called **"Notes and thinking"** — a place to write ideas, concepts and analysis down and make sense of them, not finalised polished documentation. Nothing in it is signed off or approved by the team, and the index says so.
+
+- All docs + artefacts live under `app/docs/<topic>/<type>/` (topics: `certificates-of-compliance`, `caseworking`, `shared`; types: `overview`, `requirements`, `design-options`, `audits`, `research`, `reference`, `guidance`). Markdown is rendered via `marked`; self-contained `.html` artefacts are served raw. See `CLAUDE-AGENTS.md` "Notes and thinking library".
 - Served at `/docs/<topic>/<type>/<file>` (no extension). Inter-doc links should use this full path. Legacy `/artifacts` and flat `/docs/<file>` URLs 301-redirect into the tree.
 - The index groups most topics by type, but **caseworking groups by work area** (compliance checks, organisation single view, …) via `DOCS_AREAS` in `app/routes.js` — add a new caseworking doc to an area, or it lists under "Not yet placed in a work area". Retired docs go in `<topic>/archive/` and show in a details at the foot of the index.
 - **Always include inline source links** — link each insight or claim to where it specifically came from (exact file-spec section, research deck + observation number, or guidance page), not just a general "Sources" list. In provenance columns, distinguish grounded (file spec / GOV.UK guidance / research) from inferred, and flag inferences explicitly. Verify primary sources rather than assuming.

@@ -4,9 +4,11 @@ Process-side detail extracted from CLAUDE.md so the main rules file stays light.
 
 ---
 
-## Documentation library (docs + artefacts, unified)
+## Notes and thinking library (docs + artefacts, unified)
 
-All human-facing documentation — markdown reference docs **and** rich HTML artefacts (plans, flow maps, design-option comparisons, audits, QA/test reports, research) — lives under one tree:
+The library is called **"Notes and thinking"** everywhere a reader sees it — the service navigation, the `/docs` heading, the tag on every page. It is where ideas, concepts and analysis get written down and made sense of; it is not finished work, and nothing in it is signed off. Write to get the thinking and the considerations down, not to produce a polished deliverable. That does not lower the bar on evidence — claims still carry their sources.
+
+All of it — markdown reference docs **and** rich HTML artefacts (plans, flow maps, design-option comparisons, audits, QA/test reports, research) — lives under one tree:
 
 ```
 app/docs/<topic>/<type>/
