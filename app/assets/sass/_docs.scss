@@ -390,6 +390,44 @@
     word-break: break-word;
   }
 
+  // ---------------------------------------------------------------------------
+  // Sticky contents
+  // ---------------------------------------------------------------------------
+  // These pages are long and every one of them opens with a contents list. Left
+  // where it was, the list scrolled away with the first section and the only way
+  // back to it was to scroll to the top.
+  //
+  // `position: sticky` is measured against the element's own containing block,
+  // and a floated grid column is only as tall as what is in it — so on the
+  // default float layout the nav had nowhere to travel and stuck to nothing.
+  // Flex on the row stretches both columns to the same height, which gives it
+  // the whole page to move down. The columns keep their grid widths; a float is
+  // simply ignored inside a flex container.
+  //
+  // Scoped with :has() so it reaches the row that holds a contents list and no
+  // other row on the page. Where :has() is not supported nothing matches and
+  // the page behaves as it did before.
+  //
+  // From tablet only. Below that the columns are stacked full width, where the
+  // contents list is a block at the top of the page rather than a sidebar, and
+  // pinning it would eat the screen.
+  @include govuk-media-query($from: tablet) {
+    .govuk-grid-row:has(.moj-side-navigation) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+    }
+
+    .moj-side-navigation {
+      position: sticky;
+      top: govuk-spacing(4);
+      // Its own scrollbar if the list is ever taller than the screen, so the
+      // last item stays reachable instead of being cut off.
+      max-height: calc(100vh - #{govuk-spacing(8)});
+      overflow-y: auto;
+    }
+  }
+
   @include govuk-media-query($media-type: print) {
     .govuk-header,
     .govuk-phase-banner,
