@@ -101,17 +101,17 @@
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell">Caller</td>
                 <td class="govuk-table__cell">Says what this ring is of &mdash; heading, segments, the figure in the hole</td>
-                <td class="govuk-table__cell"><code>includes/report-summary--charts.njk</code></td>
+                <td class="govuk-table__cell">The params at the call site, in <code>includes/report-body.njk</code></td>
               </tr>
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell">Chart</td>
                 <td class="govuk-table__cell">The box, the figure over it, and the data for the drawing</td>
-                <td class="govuk-table__cell"><code>includes/report-pie.njk</code></td>
+                <td class="govuk-table__cell"><code>macros/report-chart/pie/</code></td>
               </tr>
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell">Figures table</td>
                 <td class="govuk-table__cell">Every figure, as a <code>govukTable</code></td>
-                <td class="govuk-table__cell"><code>includes/report-chart-table.njk</code></td>
+                <td class="govuk-table__cell"><code>macros/report-chart/figures-table/</code></td>
               </tr>
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell">Script</td>
@@ -128,7 +128,7 @@
 
           <h3 class="govuk-heading-m">Build it as a macro, not an include</h3>
 
-          <p class="govuk-body">The prototype files are <code>{% include %}</code>s. The caller sets a run of variables with <code>{% set %}</code> and the include reads them from the surrounding scope. It works, and it is the older shape. Do not copy it.</p>
+          <p class="govuk-body">The prototype used to be <code>{% include %}</code>s, with the caller setting a run of variables through <code>{% set %}</code> and the include reading them out of the surrounding scope. It has since been converted to macros for the reasons below, so the two repos now agree. If you meet the old shape anywhere, do not copy it.</p>
 
           <p class="value-prop">An include has no parameters. What it expects is a list in a comment at the top of the file, and nothing checks that list: miss one and the page renders with a gap in it rather than an error. A macro takes named params and has its own scope. The contract is in the signature, two calls on one page cannot overwrite each other&rsquo;s variables, and the component can be rendered on its own in a test.</p>
 
@@ -1155,7 +1155,7 @@ initDonutCharts()                                     // add</code></pre>
           <p class="govuk-body">Segment keys are not free text. Each one needs a colour in both stylesheets, a <code>__slice--&lt;key&gt;</code> fill and a <code>__swatch--&lt;key&gt;</code> background. Add a key without adding both and you get an uncoloured arc and an uncoloured swatch.</p>
 
           <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
-          <p class="govuk-body-s">Source: <code>app/lib/coc-report.js</code>, <code>app/views/v3/certificates-of-compliance/main/includes/report-pie.njk</code>, <code>report-chart-table.njk</code>, <code>app/assets/javascripts/report-pie.js</code> and <code>app/assets/sass/_v3.scss</code>. Component previews render from <code>app/views/v3/certificates-of-compliance/allocation/examples/</code>. Target-repo conventions read from <code>waste-packaging-regulators-fe</code> at <code>package.json</code>, <code>vite.config.js</code>, <code>src/config/nunjucks/nunjucks.js</code>, <code>src/server/plugins/content-security-policy.js</code>, <code>src/server/common/components/heading/</code> and <code>src/client/</code>.</p>
+          <p class="govuk-body-s">Source: <code>app/lib/coc-report.js</code>, <code>app/views/macros/report-chart/</code>, <code>app/assets/javascripts/report-pie.js</code> and <code>app/assets/sass/_v3.scss</code>. Component previews render from <code>app/views/v3/certificates-of-compliance/allocation/examples/</code>. Target-repo conventions read from <code>waste-packaging-regulators-fe</code> at <code>package.json</code>, <code>vite.config.js</code>, <code>src/config/nunjucks/nunjucks.js</code>, <code>src/server/plugins/content-security-policy.js</code>, <code>src/server/common/components/heading/</code> and <code>src/client/</code>.</p>
 
         </div>
       </div>
