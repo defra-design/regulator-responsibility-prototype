@@ -65,7 +65,7 @@
 
           <p class="govuk-body-l">One ring and one table, side by side. The ring shows the shape of a population; the table carries every figure in it. They are one component in two halves — pointing at a row lifts its arc, pointing at an arc fills its row, and the figure in the middle of the ring changes to match.</p>
 
-          <p class="govuk-body">It is on the period report at <a class="govuk-link" href="/v3/certificates-of-compliance/allocation/admin-user/dp-report">Direct producer &ndash; CSoC process report</a> &mdash; one macro, called twice with two different sets of figures. This page is how to build it in <a class="govuk-link" href="https://github.com/DEFRA/waste-packaging-regulators-fe">waste-packaging-regulators-fe</a>. Every code block is written to that repo&rsquo;s conventions, with the prototype file it came from named beside it.</p>
+          <p class="govuk-body">You can see it on the period report at <a class="govuk-link" href="/v3/certificates-of-compliance/allocation/admin-user/dp-report">Direct producer &ndash; CSoC process report</a>, which calls it twice with two different sets of figures. This page is how to build it in <a class="govuk-link" href="https://github.com/DEFRA/waste-packaging-regulators-fe">waste-packaging-regulators-fe</a>: every code block is written to that repo&rsquo;s conventions, with the prototype file it came from named beside it.</p>
 
           <p class="value-prop">The table is not a caption for the chart. It is the data. The SVG is <code>aria-hidden</code>, drawn client-side, and carries no figure that is not already in the table as text &mdash; so a reader without JavaScript loses a picture and nothing else.</p>
 
@@ -81,7 +81,7 @@
 
           <h2 class="govuk-heading-l" id="parts">The parts</h2>
 
-          <p class="govuk-body">Four files, and a fifth that decides what goes in them. The split matters: the thing that says <em>what the ring is of</em> is not the thing that draws it, which is why the same drawing carries two different rings on one page.</p>
+          <p class="govuk-body">Six parts, and the split that matters is between the first two. The caller decides <em>what a ring is of</em>; the component only draws it. That is what lets one component draw both rings on the report.</p>
 
           <table class="govuk-table">
             <caption class="govuk-table__caption govuk-visually-hidden">The parts of the component and where they live</caption>
@@ -132,7 +132,7 @@
 
           <p class="value-prop">An include has no parameters. What it needs is a list in a comment at the top of the file, and nothing checks it &mdash; miss one and the page renders with a gap in it rather than an error. A macro takes named params and has its own scope, so the contract is in the signature, two calls on one page cannot overwrite each other&rsquo;s variables, and the component can be rendered on its own in a test.</p>
 
-          <p class="govuk-body">That last point is the one that decides it here. The report puts two of these on a page, and with includes the second call&rsquo;s <code>{% set %}</code> lines quietly replace the first&rsquo;s &mdash; safe only for as long as nobody reorders the page. It is also why the service&rsquo;s own components are all macro plus template: <code>heading</code>, <code>status-tag</code> and <code>sorting-column-header</code> are the shape to follow.</p>
+          <p class="govuk-body">Scope is what decides it here. The report puts two of these on one page, and with includes the second block of <code>{% set %}</code> lines quietly overwrites the first &mdash; safe only for as long as nobody reorders the page. The service&rsquo;s own components are macro plus template for the same reason: <code>heading</code>, <code>status-tag</code> and <code>sorting-column-header</code> are the shape to follow.</p>
 
           <p class="govuk-body">In the service each part has an obvious home. Two components under <code>src/server/common/components/</code>, one client module, and a service function that builds the view model beside the controller that needs it.</p>
 
@@ -161,7 +161,7 @@ src/server/routes/&lt;route&gt;/report.service.js   builds the view model</code>
 
           <h2 class="govuk-heading-l" id="view-model">What the server produces</h2>
 
-          <p class="govuk-body">One array. Each entry is a segment: a stable key, a label, a count and a percentage. The key is the only thing that colour is hung on, and it is the same key in the arc, the swatch and the row, so a segment cannot be one colour in the ring and another beside it.</p>
+          <p class="govuk-body">One array. Each entry is a segment: a stable key, a label, a count and a percentage. The key is what colour hangs on. The same key names the arc, the swatch and the row, so a segment cannot be one colour in the ring and another beside it.</p>
 
           <div class="x-code x-code--standalone">
             <div class="x-code__bar">The segment contract</div>
@@ -203,7 +203,7 @@ src/server/routes/&lt;route&gt;/report.service.js   builds the view model</code>
 
           <h3 class="govuk-heading-m">Formatting</h3>
 
-          <p class="govuk-body">The service has three Nunjucks filters &mdash; <code>assign</code>, <code>formatDate</code> and <code>formatCurrency</code> &mdash; and no thousands-separator filter. Format the counts in the view model rather than adding one, and keep the raw number alongside for the drawing.</p>
+          <p class="govuk-body">The service has three Nunjucks filters: <code>assign</code>, <code>formatDate</code> and <code>formatCurrency</code>. There is no thousands-separator filter. Format the counts in the view model rather than adding one, and keep the raw number alongside for the chart.</p>
 
           <div class="x-code x-code--standalone">
             <div class="x-code__bar">JavaScript &mdash; <code>report.service.js</code></div>
@@ -218,7 +218,7 @@ src/server/routes/&lt;route&gt;/report.service.js   builds the view model</code>
 
           <h3 class="govuk-heading-m">Very small segments</h3>
 
-          <p class="govuk-body">Arcs are drawn at their true share, with no minimum. The seam between two arcs is 1.5 units of a 200-unit box, so a segment below roughly 1% is thinner than the seam and effectively invisible. The prototype carries a 1.5% floor in the view model for that case, set below where the data actually sits so it never engages today.</p>
+          <p class="govuk-body">Draw every arc at its true share, with no minimum. The seam between two arcs is 1.5 units of a 200-unit box, so a segment below roughly 1% is thinner than the seam and effectively invisible. The prototype does carry a 1.5% floor in its view model for that case, set below where the data actually sits, so it never engages today.</p>
 
           <p class="govuk-body">Any floor breaks the one-to-one map between an arc and its value, which is only defensible because the exact figure is always in the table. Leave it out until the data needs it, and if you add it, say so in the code where it is added.</p>
 
@@ -268,7 +268,7 @@ src/server/routes/&lt;route&gt;/report.service.js   builds the view model</code>
               </div>
               <p class="govuk-body">One call renders both halves &mdash; the chart calls the figures table itself, because the two share a grid row and the highlight wiring only works when they are inside the same root.</p>
               <p class="govuk-body"><code>highlight</code> is optional. It adds a row for a figure that is neither the whole nor a segment: on the report&rsquo;s period ring it is &ldquo;Accepted&rdquo;, which groups two of the three segments. The ring already draws those two parts, so grouping them is a fact about the figures rather than a fourth slice. Leave it unset where there is no such figure.</p>
-              <p class="govuk-body">Name the figure in the hole. Each ring is a share of its own whole, so a page with two rings on it has two different denominators &mdash; and a bare number in the middle does not say which one it belongs to. The report calls this macro twice, once for the compliance period and once for the cancellations underneath, and the labels are how a reader tells them apart.</p>
+              <p class="govuk-body">Always name the figure in the hole. Each ring is a share of its own whole, so two rings on one page have two different denominators, and a bare number in the middle does not say which it belongs to. On the report the labels are what tell the compliance period ring from the cancellations ring below it.</p>
             </div>
 
             <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="chart-template">
@@ -412,7 +412,7 @@ export function initDonutCharts() {
     .forEach(initDonutChart)
 }</code></pre>
               </div>
-              <p class="govuk-body">Every chart on the page is wired independently. The report draws two, and highlighting one must not disturb the other.</p>
+              <p class="govuk-body">Each chart is wired on its own, so lighting an arc in one ring leaves the other alone.</p>
             </div>
 
             <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="chart-test">
@@ -511,7 +511,7 @@ describe('Donut chart component', () =&gt; {
             </tbody>
           </table>
 
-          <p class="value-prop">Use a stroke for the seam, not <code>padAngle</code>. The palette colours were picked to contrast with white, not with each other &mdash; green on dark grey is about 1.1:1 &mdash; so two arcs can meet with no visible edge. <code>padAngle</code> shortens the arcs to make the gap, which costs a small segment a real part of its length. A stroke in the page&rsquo;s background colour sits half in each neighbour and every arc keeps its true length.</p>
+          <p class="value-prop">Use a stroke for the seam, not <code>padAngle</code>. The palette colours were picked to contrast with white, not with each other: green on dark grey is about 1.1:1, so two arcs can meet with no visible edge between them. <code>padAngle</code> makes that gap by shortening the arcs, which costs a small segment a real part of its length. A stroke in the page&rsquo;s background colour sits half in each neighbour instead, so every arc keeps its true length.</p>
 
           <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
 
@@ -743,15 +743,15 @@ rows.forEach((entry) =&gt; {
 })</code></pre>
           </div>
 
-          <h3 class="govuk-heading-m">Three things that will bite</h3>
+          <h3 class="govuk-heading-m">Three things that go wrong</h3>
 
           <ul class="govuk-list govuk-list--bullet">
-            <li><strong>SVG has no z-index.</strong> Paint order is document order. The highlighted arc has to be moved to the end of the group or its neighbours&rsquo; seams cut across its keyline &mdash; and moved back on the way out, or the ring&rsquo;s paint order drifts with every hover.</li>
+            <li><strong>SVG has no z-index.</strong> Paint order is document order, so the highlighted arc has to be moved to the end of the group or its neighbours&rsquo; seams cut across its keyline. Move it back on the way out, or the ring&rsquo;s paint order drifts with every hover.</li>
             <li><strong>Moving the arc re-runs the hit test.</strong> Appending the element the pointer is over fires <code>mouseleave</code> then <code>mouseenter</code> again, and the highlight flickers. The <code>currentKey</code> guard makes both functions idempotent, which stops it.</li>
             <li><strong>Fill the row, do not fade the others.</strong> Fading text to 50% takes it under the contrast minimum and costs the reader every figure they were not pointing at. A block of colour behind one row is a change of area, not a change of text colour, and leaves the whole table readable.</li>
           </ul>
 
-          <p class="govuk-body">Motion is respected: <code>prefers-reduced-motion</code> skips the tween and draws the target radii straight away, so the highlight still happens and nothing moves gradually.</p>
+          <p class="govuk-body">Under <code>prefers-reduced-motion</code> the script skips the tween and draws the new radii straight away, so the highlight arrives rather than travels.</p>
 
           <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
 
@@ -759,7 +759,7 @@ rows.forEach((entry) =&gt; {
 
           <p class="govuk-body">There is no type in the chart SCSS and no geometry either. What is left is a box to draw into, a way to sit the figure in the hole, and colour &mdash; all of it from the Design System&rsquo;s own palette and helpers.</p>
 
-          <p class="govuk-body">Colour is set by segment key, never by position. Green means obligations met wherever it appears, red means not met, and that holds on a second ring whose labels read &ldquo;Re-submitted, obligations met&rdquo; instead. Colour follows the meaning, not the wording and not the order.</p>
+          <p class="govuk-body">Colour is set by segment key, never by position. Green means obligations met everywhere it appears and red means not met, including on a second ring whose labels read &ldquo;Re-submitted, obligations met&rdquo;. Colour follows the meaning, not the wording and not the order.</p>
 
           <div class="x-code x-code--standalone">
             <div class="x-code__bar">SCSS &mdash; <code>donut-chart/_donut-chart.scss</code></div>
@@ -891,13 +891,13 @@ rows.forEach((entry) =&gt; {
 }</code></pre>
           </div>
 
-          <p class="govuk-body">The colour keys are hard-coded rather than generated, on purpose. Three named states, each meaning something specific, is a palette to be read and argued with &mdash; a loop over an array of hexes hides the decision that green means pass and red means fail.</p>
+          <p class="govuk-body">The colour keys are hard-coded rather than generated, on purpose. Three named states, each written out, is a decision someone can read and challenge. A loop over an array of hexes hides it.</p>
 
           <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
 
           <h2 class="govuk-heading-l" id="accessibility">Accessibility</h2>
 
-          <p class="govuk-body">The picture is decorative. Everything in it is on the page as text before any script runs.</p>
+          <p class="govuk-body">The ring is decorative. Everything in it is on the page as text before any script runs.</p>
 
           <table class="govuk-table">
             <caption class="govuk-table__caption govuk-visually-hidden">Accessibility decisions and the reason for each</caption>
@@ -918,7 +918,7 @@ rows.forEach((entry) =&gt; {
               </tr>
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell">One table, not a legend plus a hidden table</td>
-                <td class="govuk-table__cell">Two copies of the same numbers meant every figure was announced twice.</td>
+                <td class="govuk-table__cell">Every figure was otherwise announced twice.</td>
               </tr>
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell">The whole and the grouping figure are visually hidden rows</td>
@@ -938,7 +938,7 @@ rows.forEach((entry) =&gt; {
               </tr>
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell"><code>prefers-reduced-motion</code> skips the tween</td>
-                <td class="govuk-table__cell">The highlight still happens; it just arrives rather than travels.</td>
+                <td class="govuk-table__cell">The highlight still happens, without the movement.</td>
               </tr>
             </tbody>
           </table>
@@ -1006,7 +1006,7 @@ rows.forEach((entry) =&gt; {
 
           <h3 class="govuk-heading-m">The dependency</h3>
 
-          <p class="govuk-body">Only <code>d3-shape</code>. It is about 30KB unminified and brings <code>d3-path</code> with it; the full <code>d3</code> package is not needed and should not be installed.</p>
+          <p class="govuk-body">Only <code>d3-shape</code>. It is about 30KB unminified and brings <code>d3-path</code> with it. Do not install the full <code>d3</code> package.</p>
 
           <div class="x-code x-code--standalone">
             <div class="x-code__bar">Shell</div>
@@ -1080,8 +1080,8 @@ initDonutCharts()                                     // add</code></pre>
           <p class="govuk-body">Blankie is configured with <code>script-src 'self'</code> plus a single hash for a GOV.UK Frontend inline snippet, <code>style-src 'self'</code>, and <code>generateNonces: false</code>. Two things follow.</p>
 
           <ul class="govuk-list govuk-list--bullet">
-            <li><strong>No inline styles.</strong> Everything in this component is in a stylesheet already, including the box that holds the chart&rsquo;s shape before it is drawn. Do not be tempted to set the height inline.</li>
-            <li><strong>No inline scripts.</strong> The prototype passes the counts to the browser in a <code>&lt;script type="application/json"&gt;</code> data block. A data block is not executed, so <code>script-src</code> does not apply to it &mdash; but the version here sidesteps the question entirely by reading the counts off <code>data-count</code> on the table cells, which is a better shape anyway: one copy of each figure on the page, so the chart and the table cannot disagree.</li>
+            <li><strong>No inline styles.</strong> Everything in this component is in a stylesheet already, including the box that holds the chart&rsquo;s shape before it is drawn. Do not set the height inline.</li>
+            <li><strong>No inline scripts.</strong> The prototype passes the counts to the browser in a <code>&lt;script type="application/json"&gt;</code> data block. A data block is never executed, so <code>script-src</code> does not apply to it. The version here avoids the question anyway by reading the counts off <code>data-count</code> on the table cells &mdash; the better shape regardless, because it leaves one copy of each figure on the page.</li>
           </ul>
 
           <h3 class="govuk-heading-m">Check these against the installed versions</h3>
