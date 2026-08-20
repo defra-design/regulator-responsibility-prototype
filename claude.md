@@ -216,6 +216,7 @@ Full detail in `CLAUDE-AGENTS.md` — read it before spawning an agent, starting
 - **Quality agents auto-spawn** on file-change triggers (`.njk` → `design-reviewer` + `content-designer`, route → `route-checker`, main → `cross-folder-consistency-checker`). Run in background, don't ask permission. Full trigger table in `CLAUDE-AGENTS.md`.
 - **Always run `content-designer`** on any copy you write or have explicit permission to change, and when building design concepts. This does **not** override "never change existing prototype copy without permission".
 - **Before working in a version**, read `app/views/{version}/VERSION.md`.
+- **Building a reusable fragment → invoke the `include-or-macro` skill.** It decides include vs macro on the evidence, confirms with you, then builds it to the govuk-frontend shape and proves the rendered HTML did not change. Anything rendered twice on one page must be a macro: with includes the second caller's `{% set %}` block overwrites the first's and the second render shows the first's data, silently.
 - **Before replacing a user-facing design**, record it — invoke the **`record-a-change`** skill *before* editing. See "Recording changes".
 - **Commit directly to main** in small, feature-scoped increments — do **not** create feature branches (parallel sessions share one working tree). To share a change, `npm run screenshot-page <url>` and attach the screenshot.
 - **Analysing screenshots to build flows**: identify → sequence → routes → flow plan; confirm with the user before coding. Detail in `CLAUDE-REFERENCE.md`.
