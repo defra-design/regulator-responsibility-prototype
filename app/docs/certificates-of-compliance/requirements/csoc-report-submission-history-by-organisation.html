@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0b0c0c">
+
+    <title>CSoC report — submission history by organisation</title>
+    <meta name="description" content="Requirements for showing a producer's submission journey — cancelled then accepted, and back again — in the CSoC process report.">
+    <meta name="artifact-type" content="guide">
+    <meta name="artifact-date" content="2026-08-20">
+
+    <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+    <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+    <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+    <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+    <style>
+      body {
+        font-family: "GDS Transport", arial, sans-serif;
+      }
+
+      .value-prop {
+        border-left: 8px solid #1d70b8;
+        padding: 10px 0 10px 22px;
+        margin: 24px 0 32px;
+      }
+      .value-prop p {
+        font-size: 1.4rem;
+        line-height: 1.4;
+        font-weight: 700;
+        margin: 0;
+      }
+
+      .source {
+        font-size: 1rem;
+        color: #505a5f;
+      }
+
+      @media print {
+        .govuk-back-link,
+        .govuk-footer,
+        .govuk-header,
+        .govuk-phase-banner {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body class="govuk-template__body">
+    <script>
+      document.body.className += ' js-enabled' + (
+        'noModule' in HTMLScriptElement.prototype
+        ? ' govuk-frontend-supported'
+        : '');
+    </script>
+
+    <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+    <!-- docs-chrome -->
+
+    <div class="govuk-width-container">
+      <div class="govuk-phase-banner">
+        <p class="govuk-phase-banner__content">
+          <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+          <span class="govuk-phase-banner__text">Requirements</span>
+        </p>
+      </div>
+
+      <a href="/docs" class="govuk-back-link">&larr; All notes and thinking</a>
+
+      <main class="govuk-main-wrapper" id="main-content">
+        <div class="govuk-grid-row">
+          <div class="govuk-grid-column-two-thirds">
+
+            <span class="govuk-caption-xl">Certificates of compliance &middot; CSoC process report</span>
+            <h1 class="govuk-heading-xl">Submission history by organisation</h1>
+
+            <div class="value-prop">
+              <p>Where a certificate was cancelled and then accepted &mdash; or accepted and then cancelled &mdash; the regulator needs to see that by organisation, as one submission history rather than as separate figures in a summary.</p>
+            </div>
+
+            <p class="govuk-body">Requirements taken from a conversation between Kate Larkin and Alex Colbeck on 20 August 2026, reviewing the CSoC reporting charts. Kate was relaying a request from the business. Nothing here is agreed &mdash; the last thing the conversation settled was to take the two options to the business and let them pick.</p>
+
+            <h2 class="govuk-heading-l" id="contents">Contents</h2>
+            <ul class="govuk-list">
+              <li><a class="govuk-link" href="#ask">What was asked for</a></li>
+              <li><a class="govuk-link" href="#today">What the report does today</a></li>
+              <li><a class="govuk-link" href="#requirements">Requirements</a></li>
+              <li><a class="govuk-link" href="#options">Two options to put to the business</a></li>
+              <li><a class="govuk-link" href="#questions">Questions for the meeting</a></li>
+              <li><a class="govuk-link" href="#user-needs">User needs</a></li>
+              <li><a class="govuk-link" href="#sources">Sources</a></li>
+            </ul>
+
+            <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+            <h2 class="govuk-heading-l" id="ask">What was asked for</h2>
+
+            <p class="govuk-body">The charts themselves were not challenged. The request is for something the charts cannot carry: the sequence of what happened to one organisation over the period.</p>
+
+            <ul class="govuk-list govuk-list--bullet">
+              <li>If an organisation was cancelled and then accepted, or accepted and then cancelled, the regulator wants to see that <strong>by organisation</strong> &mdash; the submission journey or history for that producer.</li>
+              <li>The summary is doing its job and stays. This is an addition to it, not a replacement.</li>
+              <li>Two shapes were discussed: a count of organisations with more than one change of state, which the regulator opens to see what those changes were; or a sheet in the spreadsheet listing every organisation in alphabetical order with its statuses, everything on one tab.</li>
+            </ul>
+
+            <p class="govuk-body">The two are not exclusive. The count answers &ldquo;how many are there&rdquo;; the story answers &ldquo;what happened to this one&rdquo;. The spreadsheet tab answers both at once for a reader who would rather filter a list than click through pages.</p>
+
+            <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+            <h2 class="govuk-heading-l" id="today">What the report does today</h2>
+
+            <p class="govuk-body">The report already counts review <em>events</em> rather than certificates, so the underlying data holds the sequence &mdash; a producer cancelled in December and accepted in January is two decisions, and both are in the model (<span class="source">app/lib/coc-report.js</span>). What is missing is a view that puts one organisation's events together.</p>
+
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--s">Current state against the ask</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">What exists</th>
+                  <th scope="col" class="govuk-table__header">Where</th>
+                  <th scope="col" class="govuk-table__header">Against the ask</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">The cancellations ring splits cancelled organisations into re-submitted with obligations met, re-submitted with obligations not met, and not re-submitted.</td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/dp-report">The report</a></td>
+                  <td class="govuk-table__cell">Answers what happened next in aggregate. Names no organisation.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">The Cancelled sheet carries a Re-submitted yes/no column against each cancellation.</td>
+                  <td class="govuk-table__cell">Report spreadsheet <span class="source">(app/lib/report-workbook.js)</span></td>
+                  <td class="govuk-table__cell">One row per cancellation, not per organisation. It says a producer re-submitted but not when, or what the second decision was.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Four sheets, one per outcome: obligations met, obligations not met, not submitted, cancelled.</td>
+                  <td class="govuk-table__cell">Report spreadsheet</td>
+                  <td class="govuk-table__cell">An organisation with two decisions appears on two sheets, with nothing tying the rows together.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">A submission history table on the certificate &mdash; date, action, who, reason, and a link to the submission each decision was taken on.</td>
+                  <td class="govuk-table__cell">Certificate details, activity <span class="source">(main/includes/detail-submission-history.njk)</span></td>
+                  <td class="govuk-table__cell">This is the story, and it is already built. It is reached one certificate at a time and is not linked from the report.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Each event knows its place in the organisation's sequence &mdash; &ldquo;1 of 2&rdquo;, &ldquo;2 of 2&rdquo;.</td>
+                  <td class="govuk-table__cell">Report view model <span class="source">(coc-report.js, toRow)</span></td>
+                  <td class="govuk-table__cell">Built but not surfaced anywhere. It is the flag that identifies an organisation with more than one decision.</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p class="govuk-body">The gap, in one line: everything needed to group by organisation is in the data, and nothing in the report or the spreadsheet groups by organisation.</p>
+
+            <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+            <h2 class="govuk-heading-l" id="requirements">Requirements</h2>
+
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--s">Requirements from the conversation</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Requirement</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">SH-01</th><td class="govuk-table__cell">The regulator can see how many organisations changed submission state more than once in the period</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Not met</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">SH-02</th><td class="govuk-table__cell">From that figure, the regulator can reach the list of those organisations</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Not met</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">SH-03</th><td class="govuk-table__cell">For one organisation, the regulator can see every submission event in the period in order &mdash; date, action, who took it, and the reason where there is one</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Partly</strong> &mdash; exists on the certificate, not reachable from the report</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">SH-04</th><td class="govuk-table__cell">An organisation appears once in a by-organisation view, whatever number of decisions sits behind it</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Not met</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">SH-05</th><td class="govuk-table__cell">The history reads in both directions &mdash; cancelled then accepted, and accepted then cancelled</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Not met</strong> &mdash; see question 4</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">SH-06</th><td class="govuk-table__cell">The spreadsheet carries a sheet of every obligated organisation in alphabetical order, one row each, showing its statuses</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Not met</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">SH-07</th><td class="govuk-table__cell">That row shows what the organisation ended the period on and the decisions it took to get there, so a reader does not have to cross-reference sheets</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Not met</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">SH-08</th><td class="govuk-table__cell">The existing summary charts stay as they are, and the by-organisation view is reached from them</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Agreed in the conversation</strong></td></tr>
+              </tbody>
+            </table>
+
+            <p class="govuk-body">SH-01 and SH-02 are the on-screen route. SH-06 and SH-07 are the spreadsheet route. SH-03 to SH-05 are needed by either.</p>
+
+            <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+            <h2 class="govuk-heading-l" id="options">Two options to put to the business</h2>
+
+            <h3 class="govuk-heading-m">Option 1 &mdash; count, then open</h3>
+            <p class="govuk-body">A figure on the report for organisations with more than one decision in the period. Opening it gives the list of those organisations; opening one of those gives its submission history in order. The summary answers how many, and the reader goes to the story only for the ones they care about.</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Keeps the report a summary, which is what it is for.</li>
+              <li>Reuses the submission history table already built on the certificate.</li>
+              <li>Reading twenty of them means twenty page loads.</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">Option 2 &mdash; one sheet, every organisation</h3>
+            <p class="govuk-body">A sheet in the report spreadsheet with every obligated organisation in alphabetical order, one row each, carrying its statuses. Nothing to click through, and the reader filters and sorts it themselves.</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>The whole population in one place, which is how the current spreadsheets are worked.</li>
+              <li>A row can only summarise a sequence &mdash; number of submissions, whether it was cancelled, what it ended on. The full order of events does not fit a row.</li>
+              <li>Sits alongside the four outcome sheets rather than replacing them.</li>
+            </ul>
+
+            <p class="govuk-body">Both can be built. The question for the business is which one they would actually use, and the answer decides which is built first.</p>
+
+            <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+            <h2 class="govuk-heading-l" id="questions">Questions for the meeting</h2>
+            <ol class="govuk-list govuk-list--number">
+              <li>What counts as a history worth reporting? Any organisation with more than one decision, only cancelled-then-accepted, or cancelled and never re-submitted as well?</li>
+              <li>Is this a period report question or a producer record question? The same history could sit on the producer's record and be linked from the report, rather than living in the report.</li>
+              <li>One relevant year, or across years? The report is scoped to a compliance year, and a producer's pattern across years is a different question.</li>
+              <li>Can a certificate be accepted and then cancelled? The request says &ldquo;or vice versa&rdquo;. The design supports the sequence, but whether the process allows a decision to be reopened needs confirming before the report claims to show it.</li>
+              <li>Does the by-organisation view need the producer's contact details, as the Not submitted and Cancelled sheets do, or is it read rather than acted on?</li>
+            </ol>
+
+            <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+            <h2 class="govuk-heading-l" id="user-needs">User needs</h2>
+            <p class="govuk-body">From the <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">regulator user needs log</a>.</p>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--s">Needs this would meet</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">I need&hellip;</th>
+                  <th scope="col" class="govuk-table__header">Requirements</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AI-4</th><td class="govuk-table__cell">to be able to see the history of a producer's system activity and notes</td><td class="govuk-table__cell">SH-03, SH-04, SH-05</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AI-3</th><td class="govuk-table__cell">to see how a producer is progressing with submissions within a relevant year</td><td class="govuk-table__cell">SH-03, SH-06, SH-07</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AI-2</th><td class="govuk-table__cell">to see all information on a producer in one place</td><td class="govuk-table__cell">SH-04, SH-07</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">MA-2</th><td class="govuk-table__cell">to see differences in data comparisons across the programme</td><td class="govuk-table__cell">SH-01, SH-02</td></tr>
+              </tbody>
+            </table>
+            <p class="govuk-body">AI-4 is the closest match and is logged as only partly met. MA-2 is the weaker of the four &mdash; it is about identifying patterns and risk across the programme, which is what a count of organisations with repeated decisions gives, but the need was written about data comparison rather than about submission history. Treat that mapping as inferred.</p>
+
+            <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+            <h2 class="govuk-heading-l" id="sources">Sources</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>The request</strong> &mdash; Kate Larkin and Alex Colbeck, 20 August 2026, 16:18&ndash;16:28. Kate relaying a request from the business after reviewing the CSoC reporting charts. Everything in &ldquo;What was asked for&rdquo; and the two options comes from this exchange.</li>
+              <li><strong>What exists today</strong> &mdash; read from the prototype: <span class="source">app/lib/coc-report.js</span> (event grain, cancellations ring, the &ldquo;1 of 2&rdquo; sequence), <span class="source">app/lib/report-workbook.js</span> (the four sheets and their columns), <span class="source">app/views/v3/certificates-of-compliance/main/includes/detail-submission-history.njk</span> (the submission history table).</li>
+              <li><strong>The report as designed</strong> &mdash; <a class="govuk-link" href="/changes/csoc-period-report">the change record</a> and <a class="govuk-link" href="/v3/certificates-of-compliance/main/dp-report">the report itself</a>. It is a design under review; none of it is implemented.</li>
+              <li><strong>User needs</strong> &mdash; <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">regulator user needs log</a>, needs AI-2, AI-3, AI-4 and MA-2.</li>
+            </ul>
+
+          </div>
+        </div>
+      </main>
+    </div>
+
+  </body>
+</html>
