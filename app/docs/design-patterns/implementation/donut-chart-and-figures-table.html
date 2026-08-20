@@ -128,9 +128,9 @@
 
           <h3 class="govuk-heading-m">Build it as a macro, not an include</h3>
 
-          <p class="govuk-body">The prototype files are <code>{% include %}</code>s. The caller sets a run of loose variables with <code>{% set %}</code>, and the include reads them out of the surrounding scope. It works, and it is the older shape. Do not copy it.</p>
+          <p class="govuk-body">The prototype files are <code>{% include %}</code>s. The caller sets a run of variables with <code>{% set %}</code> and the include reads them from the surrounding scope. It works, and it is the older shape. Do not copy it.</p>
 
-          <p class="value-prop">An include has no parameters. What it needs is a list in a comment at the top of the file, and nothing checks it &mdash; miss one and the page renders with a gap in it rather than an error. A macro takes named params and has its own scope, so the contract is in the signature, two calls on one page cannot overwrite each other&rsquo;s variables, and the component can be rendered on its own in a test.</p>
+          <p class="value-prop">An include has no parameters. What it expects is a list in a comment at the top of the file, and nothing checks that list: miss one and the page renders with a gap in it rather than an error. A macro takes named params and has its own scope. The contract is in the signature, two calls on one page cannot overwrite each other&rsquo;s variables, and the component can be rendered on its own in a test.</p>
 
           <p class="govuk-body">Scope is what decides it here. The report puts two of these on one page, and with includes the second block of <code>{% set %}</code> lines quietly overwrites the first &mdash; safe only for as long as nobody reorders the page. The service&rsquo;s own components are macro plus template for the same reason: <code>heading</code>, <code>status-tag</code> and <code>sorting-column-header</code> are the shape to follow.</p>
 
@@ -267,7 +267,7 @@ src/server/routes/&lt;route&gt;/report.service.js   builds the view model</code>
 }) }}</code></pre>
               </div>
               <p class="govuk-body">One call renders both halves &mdash; the chart calls the figures table itself, because the two share a grid row and the highlight wiring only works when they are inside the same root.</p>
-              <p class="govuk-body"><code>highlight</code> is optional. It adds a row for a figure that is neither the whole nor a segment: on the report&rsquo;s period ring it is &ldquo;Accepted&rdquo;, which groups two of the three segments. The ring already draws those two parts, so grouping them is a fact about the figures rather than a fourth slice. Leave it unset where there is no such figure.</p>
+              <p class="govuk-body"><code>highlight</code> is optional. It adds a row for a figure that is neither the whole nor a segment: on the report&rsquo;s period ring it is &ldquo;Accepted&rdquo;, which groups two of the three segments. The ring already draws those two parts, so the highlight labels a group that is there rather than adding a fourth segment. Leave it unset where there is no such figure.</p>
               <p class="govuk-body">Always name the figure in the hole. Each ring is a share of its own whole, so two rings on one page have two different denominators, and a bare number in the middle does not say which it belongs to. On the report the labels are what tell the compliance period ring from the cancellations ring below it.</p>
             </div>
 
@@ -319,8 +319,8 @@ src/server/routes/&lt;route&gt;/report.service.js   builds the view model</code>
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
               </div>
-              <p class="govuk-body">One third and two thirds, not two halves. The chart is 300px at most, which a third already holds, and the table needs the rest &mdash; at a half each the longer status labels wrapped onto two lines.</p>
-              <p class="govuk-body">Side by side from desktop only. Below that a third is narrower than 300px, so the ring shrank while the figure in its hole did not, and the figure ran out over the arcs. Stacked, the chart keeps its full size and the table gets the whole width.</p>
+              <p class="govuk-body">One third and two thirds, not two halves. The chart is 300px at most, which a third already holds. The table needs the rest: at a half each, the longer status labels wrapped onto two lines.</p>
+              <p class="govuk-body">Side by side from desktop only. Below that a third of the row is narrower than 300px, so the ring shrank and the figure in its hole did not, and the figure ran out over the arcs. Stacked, the chart keeps its full size and the table gets the whole width.</p>
             </div>
 
             <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="chart-script">
@@ -845,7 +845,7 @@ rows.forEach((entry) =&gt; {
 }</code></pre>
           </div>
 
-          <p class="govuk-body">The row that holds the two halves is a flex container. The table is much shorter than the chart, so left to the grid&rsquo;s default it sat against the top of the row with the chart running on beneath it. The columns keep their grid widths &mdash; a float is ignored inside a flex container &mdash; and still wrap to full width on mobile.</p>
+          <p class="govuk-body">The row that holds the two halves is a flex container. The table is much shorter than the chart, so on the grid&rsquo;s default the two sat top-aligned and the chart ran on below the table. The columns keep their grid widths, because a float is ignored inside a flex container, and still wrap to full width on mobile.</p>
 
           <div class="x-code x-code--standalone">
             <div class="x-code__bar">SCSS &mdash; <code>chart-figures-table/_chart-figures-table.scss</code></div>
@@ -943,7 +943,7 @@ rows.forEach((entry) =&gt; {
             </tbody>
           </table>
 
-          <p class="govuk-body">Turn JavaScript off and the page keeps the heading, the figure in the hole, every row of the table and the whole in its hidden row. What is lost is the ring and the highlight. That is the test to run before shipping this: load the page with scripting disabled and check nothing has gone missing.</p>
+          <p class="govuk-body">Turn JavaScript off and the page keeps the heading, the figure in the hole, every row of the table and the whole in its hidden row. Only the ring and the highlight are lost. Run that test before shipping: load the page with scripting disabled and check nothing has gone missing.</p>
 
           <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
 
@@ -1048,7 +1048,7 @@ rows.forEach((entry) =&gt; {
 {% from "donut-chart/macro.njk" import appDonutChart %}   {# add #}</code></pre>
           </div>
 
-          <p class="govuk-body">The Nunjucks environment lists <code>src/server/common/components</code> as a search path, so <code>"donut-chart/macro.njk"</code> resolves from any template. <code>appChartFiguresTable</code> does not need importing here &mdash; the chart template imports it itself.</p>
+          <p class="govuk-body">The Nunjucks environment lists <code>src/server/common/components</code> as a search path, so <code>"donut-chart/macro.njk"</code> resolves from any template. Leave <code>appChartFiguresTable</code> out: the chart template imports it.</p>
 
           <div class="x-code x-code--standalone">
             <div class="x-code__bar">JavaScript &mdash; <code>src/client/javascripts/application.js</code></div>
@@ -1150,7 +1150,7 @@ initDonutCharts()                                     // add</code></pre>
             </tbody>
           </table>
 
-          <p class="govuk-body">Segment keys are not free text. Each one needs a colour in both stylesheets &mdash; a <code>__slice--&lt;key&gt;</code> fill and a <code>__swatch--&lt;key&gt;</code> background &mdash; and adding a key without adding both gives an uncoloured arc beside an uncoloured square.</p>
+          <p class="govuk-body">Segment keys are not free text. Each one needs a colour in both stylesheets, a <code>__slice--&lt;key&gt;</code> fill and a <code>__swatch--&lt;key&gt;</code> background. Add a key without adding both and you get an uncoloured arc and an uncoloured swatch.</p>
 
           <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
           <p class="govuk-body-s">Source: <code>app/lib/coc-report.js</code>, <code>app/views/v3/certificates-of-compliance/main/includes/report-pie.njk</code>, <code>report-chart-table.njk</code>, <code>app/assets/javascripts/report-pie.js</code> and <code>app/assets/sass/_v3.scss</code>. Component previews render from <code>app/views/v3/certificates-of-compliance/allocation/examples/</code>. Target-repo conventions read from <code>waste-packaging-regulators-fe</code> at <code>package.json</code>, <code>vite.config.js</code>, <code>src/config/nunjucks/nunjucks.js</code>, <code>src/server/plugins/content-security-policy.js</code>, <code>src/server/common/components/heading/</code> and <code>src/client/</code>.</p>
