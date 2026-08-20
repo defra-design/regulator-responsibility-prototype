@@ -7,9 +7,8 @@
   copy of these figures: two tables of the same numbers meant a screen reader
   heard every one of them twice.
 
-  Shared by both drawings of the report's rings — the hand-drawn one in
-  report-donut.njk and the d3-shape one in report-pie.njk — so the two cannot
-  say different things.
+  Shared by both drawings of a ring — the hand-drawn one in ../donut and the
+  d3-shape one in ../pie — so the two cannot say different things.
 
   The whole comes first, because it is the 100% every figure beneath it is a
   share of, then the grouping figure where the ring has one, then a row per
@@ -30,25 +29,36 @@
   carries no action: everything the highlight shows is already in the row, so
   nothing is lost by not using it.
 
-  Requires in the parent scope:
-    donutHeading      — what the ring is of
-    donutSegments     — the segments, in ring order
-    donutTotal        — the ring's whole, the 100% the segments are shares of
-    donutTotalLabel   — what that whole is
-    donutCountLabel   — what the count column counts
-    donutTableCaption — caption for the table
+  Params:
+    heading    — what the ring is of
+    segments   — the segments, in ring order
+    total      — { count, label } the ring's whole, the 100% the segments are
+                 shares of
+    countLabel — what the count column counts
+    caption    — caption for the table
 
-  Optional: donutCentreLabel / donutCentreCount / donutCentrePercent add a row
-  for a figure that is NOT the ring's whole — the period ring puts what was
-  submitted in its centre but is a ring of every producer obligated. Where
-  there is no such figure, leave them unset.
+  Optional: highlight — { label, count, percent } adds a row for a figure that
+  is NOT the ring's whole and NOT a segment. The period ring uses it for
+  "Accepted", which groups two of its three segments. Omit it where there is no
+  such figure.
 #}
+{#
+  govukTable has to be imported, even though the Prototype Kit makes it global
+  on every page. A macro brought in with `{% from %}` renders WITHOUT the
+  calling template's context, and the kit's global macros arrive through that
+  context — so inside here it is undefined and the page 500s.
+
+  That isolation is the whole point of using a macro. It is also the one thing
+  that bites on the way over from an include, which sees everything the caller
+  can see.
+#}
+{% from "govuk/components/table/macro.njk" import govukTable %}
 
 {# The heading over the figures, unchanged and where it has always been. It
    names what the ring is of, and this is where that is read. The caption below
    it is a placeholder for a content designer, so it is hidden rather than
    printed twice above the same table. #}
-<h3 class="govuk-heading-s govuk-!-margin-bottom-2">{{ donutHeading }}</h3>
+<h3 class="govuk-heading-s govuk-!-margin-bottom-2">{{ params.heading }}</h3>
 
 {# Rows are built up first: Nunjucks has no array filters, so the shape of the
    table is decided here and the macro is called once. #}
@@ -71,20 +81,20 @@
 {% set hiddenRow = "govuk-visually-hidden" %}
 
 {% set _ = tableRows.push([
-  { text: donutTotalLabel, classes: hiddenRow },
-  { text: donutTotal | numComma, format: "numeric", classes: hiddenRow },
+  { text: params.total.label, classes: hiddenRow },
+  { text: params.total.count | numComma, format: "numeric", classes: hiddenRow },
   { text: "100%", format: "numeric", classes: hiddenRow }
 ]) %}
 
-{% if donutCentreLabel %}
+{% if params.highlight and params.highlight.label %}
   {% set _ = tableRows.push([
-    { text: donutCentreLabel, classes: hiddenRow },
-    { text: donutCentreCount | numComma, format: "numeric", classes: hiddenRow },
-    { text: donutCentrePercent ~ "%", format: "numeric", classes: hiddenRow }
+    { text: params.highlight.label, classes: hiddenRow },
+    { text: params.highlight.count | numComma, format: "numeric", classes: hiddenRow },
+    { text: params.highlight.percent ~ "%", format: "numeric", classes: hiddenRow }
   ]) %}
 {% endif %}
 
-{% for segment in donutSegments %}
+{% for segment in params.segments %}
   {# data-segment-item and the tab stop go on the row's header cell: the
      govukTable macro takes attributes on a cell but not on a row, and the
      script highlights the row the cell sits in. #}
@@ -104,12 +114,12 @@
 <div class="v3-table-scroll">
 {{ govukTable({
   classes: "v3-report-chart-table",
-  caption: donutTableCaption,
+  caption: params.caption,
   captionClasses: "govuk-visually-hidden",
   firstCellIsHeader: true,
   head: [
     { text: "Status" },
-    { text: donutCountLabel, format: "numeric" },
+    { text: params.countLabel, format: "numeric" },
     { text: "Percentage", format: "numeric" }
   ],
   rows: tableRows

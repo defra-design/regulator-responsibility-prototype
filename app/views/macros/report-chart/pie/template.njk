@@ -1,19 +1,19 @@
 {#
   One ring, drawn with d3-shape.
 
-  Canonical for every doughnut on the report — the period ring and the
+  Canonical for every doughnut on a report — the period ring and the
   cancellations ring beneath it are the same drawing of different figures, so
-  the markup lives here once and the caller sets what goes in it.
+  the markup lives here once and the caller says what goes in it.
 
-  Same variables as report-donut.njk, the hand-drawn ring kept at
-  /report--donut, and the same legend and data table. A page swaps one for the
-  other by changing summaryVariant and nothing else.
+  Same params as ../donut, the hand-drawn ring kept at /report--donut, and the
+  same figures table. A page swaps one for the other by calling the other
+  macro and changing nothing else.
 
   This file writes the box, the figure that sits in its hole and the counts as
   JSON; report-pie.js draws the SVG into the box with d3.pie() and d3.arc().
-  The server no longer works out any geometry for this ring — it states the
-  counts and the percentages, which is what it is for, and the drawing is done
-  where the drawing library is.
+  The server works out no geometry for this ring — it states the counts and the
+  percentages, which is what it is for, and the drawing is done where the
+  drawing library is.
 
   The whole is whatever the segments add up to, and every member of that whole
   is in exactly one segment, so the ring cannot misstate the proportion. The
@@ -21,7 +21,7 @@
   denominator, which is why the centre names its figure.
 
   Colour is by segment key, not by position: obligations met is green and not
-  met is red on both rings, because they mean the same thing on both.
+  met is red on every ring, because they mean the same thing on every ring.
 
   Accessibility: the SVG is decorative and drawn client-side. Every figure in
   it is in the table beside it, which the server renders and which is the only
@@ -29,19 +29,17 @@
   no information — the figure in the hole is real text and is there either way.
   Colour is never the only channel — each figure is named and numbered.
 
-  Requires in the parent scope:
-    donutHeading      — what the ring is of
-    donutSegments     — the segments to draw, in ring order
-    donutNumber       — the figure in the centre
-    donutLabel        — what that figure is
-    donutTotal        — the ring's whole, the 100% the segments are shares of
-    donutTotalLabel   — what that whole is
-    donutCountLabel   — what the count column of the table counts
-    donutTableCaption — caption for the data table
+  Params:
+    heading    — what the ring is of
+    segments   — the segments to draw, in ring order
+    centre     — { number, label } the figure in the hole, and what it is
+    total      — { count, label } the ring's whole
+    countLabel — what the count column of the table counts
+    caption    — caption for the data table
 
-  Optional: donutCentreLabel / donutCentreCount / donutCentrePercent — see
-  report-chart-table.njk.
+  Optional: highlight — see ../figures-table.
 #}
+{% from "macros/report-chart/figures-table/macro.njk" import reportChartTable %}
 
 {# One third and two thirds, not two halves. The chart is 300px wide at most,
    which a third already holds, and the table needs the rest: at a half each it
@@ -73,21 +71,19 @@
          scaled to 300px, so it rendered at 54px and 24px — the plain 36 and 16
          would have shrunk it. #}
       <div class="v3-report-pie__centre" aria-hidden="true">
-        <p class="govuk-body govuk-!-font-size-48 govuk-!-font-weight-bold govuk-!-margin-bottom-0" data-donut-number>{{ donutNumber | numComma }}</p>
-        <p class="govuk-caption-l govuk-!-margin-bottom-0" data-donut-label>{{ donutLabel }}</p>
+        <p class="govuk-body govuk-!-font-size-48 govuk-!-font-weight-bold govuk-!-margin-bottom-0" data-donut-number>{{ params.centre.number | numComma }}</p>
+        <p class="govuk-caption-l govuk-!-margin-bottom-0" data-donut-label>{{ params.centre.label }}</p>
       </div>
     </div>
 
-    {# The figures, for the drawing. Written from the same view model the
-       legend and the table are written from, so all three say the same thing.
+    {# The figures, for the drawing. Written from the same params the table is
+       written from, so the two say the same thing.
 
        A key and a count is the whole of it. The name and the percentage are
-       read out of the legend rather than repeated here — one source on the
-       page, so the ring and the legend cannot drift apart. The view model also
-       still carries the hand-drawn ring's stroke geometry for the design
-       option; d3 works its own out, so none of it is written here. #}
+       read out of the table rather than repeated here — one source on the
+       page, so the ring and the table cannot drift apart. #}
     <script type="application/json" data-report-pie-data>[
-      {%- for segment in donutSegments -%}
+      {%- for segment in params.segments -%}
         {%- if not loop.first %},{% endif -%}
         {"key": {{ segment.key | dump | safe }}, "count": {{ segment.count }}}
       {%- endfor -%}
@@ -96,7 +92,7 @@
 
   <div class="govuk-grid-column-full govuk-grid-column-two-thirds-from-desktop">
     {# The figures, as a table, in place of the legend that used to sit here.
-       It is the only copy of them on the page — see report-chart-table.njk. #}
-    {% include version ~ "/certificates-of-compliance/main/includes/report-chart-table.njk" %}
+       It is the only copy of them on the page — see ../figures-table. #}
+    {{ reportChartTable(params) }}
   </div>
 </div>

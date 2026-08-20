@@ -3,9 +3,9 @@
   stroke-dasharray and the angles worked out on the server in coc-report.js.
 
   Kept for the /report--donut design option. The working report at /dp-report
-  draws the same figures with d3-shape instead — see report-pie.njk. The two
-  take the same variables and produce the same legend and the same data table,
-  so a page swaps one for the other by changing summaryVariant and nothing else.
+  draws the same figures with d3-shape instead — see ../pie. The two take the
+  same params and produce the same figures table, so a page swaps one for the
+  other by calling the other macro and changing nothing else.
 
   The whole is whatever the segments add up to, and every member of that whole
   is in exactly one segment, so the ring cannot misstate the proportion. The
@@ -13,27 +13,25 @@
   denominator, which is why the centre names its figure.
 
   Colour is by segment key, not by position: obligations met is green and not
-  met is red on both rings, because they mean the same thing on both.
+  met is red on every ring, because they mean the same thing on every ring.
 
   Accessibility: the SVG is decorative. Every figure in it is in the table
   beside it, which is the only copy of them on the page. Colour is never the
   only channel — each figure is named and numbered. Without JavaScript the page
   is unchanged; the highlight is the only thing lost.
 
-  Requires in the parent scope:
-    report            — view model, for the shared geometry in report.donut
-    donutHeading      — what the ring is of
-    donutSegments     — the segments to draw, in ring order
-    donutNumber       — the figure in the centre
-    donutLabel        — what that figure is
-    donutTotal        — the ring's whole, the 100% the segments are shares of
-    donutTotalLabel   — what that whole is
-    donutCountLabel   — what the count column of the table counts
-    donutTableCaption — caption for the data table
+  Params:
+    heading    — what the ring is of
+    segments   — the segments to draw, in ring order
+    centre     — { number, label } the figure in the centre, and what it is
+    total      — { count, label } the ring's whole
+    countLabel — what the count column of the table counts
+    caption    — caption for the data table
+    geometry   — the shared ring geometry, report.donut from coc-report.js
 
-  Optional: donutCentreLabel / donutCentreCount / donutCentrePercent — see
-  report-chart-table.njk.
+  Optional: highlight — see ../figures-table.
 #}
+{% from "macros/report-chart/figures-table/macro.njk" import reportChartTable %}
 
 {# One third and two thirds, not two halves. The chart is 300px wide at most,
    which a third already holds, and the table needs the rest: at a half each it
@@ -49,22 +47,22 @@
        Type inside is sized in the viewBox's own units — see the SCSS. #}
     <svg class="v3-report-donut" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
       <g transform="rotate(-90 100 100)">
-        {% for segment in donutSegments %}
+        {% for segment in params.segments %}
           {% if segment.count > 0 %}
             <circle
               class="v3-report-donut__segment v3-report-donut__segment--{{ segment.key }}"
               data-segment="{{ segment.key }}"
-              cx="100" cy="100" r="{{ report.donut.radius }}"
+              cx="100" cy="100" r="{{ params.geometry.radius }}"
               stroke-dasharray="{{ segment.dashArray }}"
               stroke-dashoffset="{{ segment.dashOffset }}"></circle>
           {% endif %}
         {% endfor %}
-        {% if donutSegments.length > 1 %}
-          {% for segment in donutSegments %}
+        {% if params.segments.length > 1 %}
+          {% for segment in params.segments %}
             {% if segment.count > 0 %}
               <line class="v3-report-donut__divider"
-                x1="{{ 100 + report.donut.innerRadius }}" y1="100"
-                x2="{{ 100 + report.donut.outerRadius }}" y2="100"
+                x1="{{ 100 + params.geometry.innerRadius }}" y1="100"
+                x2="{{ 100 + params.geometry.outerRadius }}" y2="100"
                 transform="rotate({{ segment.startAngle }} 100 100)"></line>
             {% endif %}
           {% endfor %}
@@ -74,14 +72,14 @@
          in the centre would be ambiguous between them. Both lines are swapped
          for the hovered figure and put back on the way out. Decorative, so
          nothing is announced twice. #}
-      <text class="v3-report-donut__centre-number" x="100" y="96" text-anchor="middle" data-donut-number>{{ donutNumber | numComma }}</text>
-      <text class="v3-report-donut__centre-label" x="100" y="120" text-anchor="middle" data-donut-label>{{ donutLabel }}</text>
+      <text class="v3-report-donut__centre-number" x="100" y="96" text-anchor="middle" data-donut-number>{{ params.centre.number | numComma }}</text>
+      <text class="v3-report-donut__centre-label" x="100" y="120" text-anchor="middle" data-donut-label>{{ params.centre.label }}</text>
     </svg>
   </div>
 
   <div class="govuk-grid-column-full govuk-grid-column-two-thirds-from-desktop">
     {# The figures, as a table, in place of the legend that used to sit here.
-       It is the only copy of them on the page — see report-chart-table.njk. #}
-    {% include version ~ "/certificates-of-compliance/main/includes/report-chart-table.njk" %}
+       It is the only copy of them on the page — see ../figures-table. #}
+    {{ reportChartTable(params) }}
   </div>
 </div>

@@ -1,6 +1,6 @@
 {# ============================================================
    Component preview — doughnut chart and figures table, in isolation.
-   Renders ONLY report-summary--charts.njk: the period ring drawn with
+   Renders ONLY the reportPie macro: the period ring drawn with
    d3-shape, the figure in its hole, and the figures table beside it. This is
    the same include the live report renders, against the same view model the
    live route builds, so the preview cannot drift from the real page.
@@ -10,6 +10,7 @@
    Embedded by: /docs/design-patterns/implementation/donut-chart-and-figures-table
    ============================================================ #}
 {% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
+{% from "macros/report-chart/pie/macro.njk" import reportPie %}
 
 {% block pageTitle %}Doughnut chart – component example – GOV.UK{% endblock %}
 
@@ -29,10 +30,22 @@
 {% block content %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
-      {# The drawing on the live report. Set before the include: {% set %}
-         inside an include does not propagate back to the parent scope. #}
-      {% set summaryVariant = 'charts-d3' %}
-      {% include version ~ "/certificates-of-compliance/main/includes/report-summary--charts.njk" %}
+      {# The period ring off the live report, called with the same params the
+         report calls it with. A macro, so this preview passes its own figures
+         in rather than having to reproduce the report's variable scope. #}
+      {{ reportPie({
+        heading: "Obligated producers",
+        segments: report.segments,
+        centre: { number: report.totals.totalProducers, label: "Total producers" },
+        total: { count: report.totals.totalProducers, label: "Total producers" },
+        highlight: {
+          label: report.acceptedGroup.label,
+          count: report.acceptedGroup.count,
+          percent: report.acceptedGroup.percent
+        },
+        countLabel: "Producers",
+        caption: "[Summary table caption]"
+      }) }}
     </div>
   </div>
 {% endblock %}

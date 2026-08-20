@@ -18,6 +18,7 @@
     schemeReport   — view model from buildSchemeReportViewModel
     summaryVariant — 'stats' (figures and bars) | 'charts' (doughnut rings)
 #}
+{% from "macros/report-chart/donut/macro.njk" import reportDonut %}
 
 {# No heading over these figures. The sub-navigation above already names the
    population, with the current item marked, and the download sits directly
@@ -36,29 +37,27 @@
   {# No centre figure that is not the whole. The producers ring puts what was
      submitted in its centre because it is a ring of every producer obligated;
      a scheme's ring centre IS its whole, so the extra row is left unset. #}
-  {% set donutHeading = "[Compliance schemes table heading]" %}
-  {% set donutSegments = schemeReport.segments %}
-  {% set donutNumber = schemeReport.totals.totalSchemes %}
-  {% set donutLabel = "Total schemes" %}
-  {% set donutTotal = schemeReport.totals.totalSchemes %}
-  {% set donutTotalLabel = "Total schemes" %}
-  {% set donutCentreLabel = "" %}
-  {% set donutCountLabel = "Schemes" %}
-  {% set donutTableCaption = "[Schemes summary table caption]" %}
-  {% include version ~ "/certificates-of-compliance/main/includes/report-donut.njk" %}
+  {{ reportDonut({
+    heading: "[Compliance schemes table heading]",
+    segments: schemeReport.segments,
+    centre: { number: schemeReport.totals.totalSchemes, label: "Total schemes" },
+    total: { count: schemeReport.totals.totalSchemes, label: "Total schemes" },
+    countLabel: "Schemes",
+    caption: "[Schemes summary table caption]",
+    geometry: report.donut
+  }) }}
 
   <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible govuk-!-margin-bottom-8">
 
-  {% set donutHeading = "[Cancelled schemes heading]" %}
-  {% set donutSegments = schemeReport.cancellationSegments %}
-  {% set donutNumber = schemeReport.cancellations.organisations %}
-  {% set donutLabel = "Cancelled" %}
-  {% set donutTotal = schemeReport.cancellations.organisations %}
-  {% set donutTotalLabel = "Cancelled" %}
-  {% set donutCentreLabel = "" %}
-  {% set donutCountLabel = "Schemes" %}
-  {% set donutTableCaption = "[Schemes cancellations table caption]" %}
-  {% include version ~ "/certificates-of-compliance/main/includes/report-donut.njk" %}
+  {{ reportDonut({
+    heading: "[Cancelled schemes heading]",
+    segments: schemeReport.cancellationSegments,
+    centre: { number: schemeReport.cancellations.organisations, label: "Cancelled" },
+    total: { count: schemeReport.cancellations.organisations, label: "Cancelled" },
+    countLabel: "Schemes",
+    caption: "[Schemes cancellations table caption]",
+    geometry: report.donut
+  }) }}
 
 {% else %}
 

@@ -25,6 +25,9 @@
   The period is shown as at the close of the submission window, so nothing is
   pending — see closeSubmissionWindow in app/lib/coc-report.js.
 #}
+{% from "macros/report-chart/pie/macro.njk" import reportPie %}
+{% from "macros/report-chart/donut/macro.njk" import reportDonut %}
+
 
 <span class="govuk-caption-l">{{ report.periodLabel }} relevant year</span>
 <h1 class="govuk-heading-xl">Direct producer – CSoC process report</h1>
@@ -53,8 +56,46 @@
      Both designs carry the same headings, in the same places, and each sets
      its own — the ring puts it over the legend, where the figures it names are
      read, and the cards put it over the cards. #}
+  {#
+    The period ring. The whole is every producer obligated to send a
+    certificate, and each one ends the period in exactly one of these states —
+    295 plus 78 plus 17 is the 390 obligated — so the ring cannot misstate the
+    proportion. The centre states that whole, because that is what the ring is
+    of and what every percentage in the table is a share of.
+
+    Obligations met is green and not met red: meeting a recycling obligation or
+    missing it is a pass and a fail, so the ring says so.
+
+    `highlight` is the Accepted grouping. It is not a segment — the ring
+    already draws its two parts — so it is a row in the table and nothing else.
+
+    Cancelled is not here. A cancellation is not an outcome, it is something
+    that happens on the way to one: a producer cancelled in December either
+    resubmitted and was accepted, or still owes a certificate, so they are
+    already counted in one of the segments. Putting cancellations in the ring
+    would count those producers twice. They get their own ring beneath, of the
+    cancelled organisations only.
+  #}
   {% if isChartVariant %}
-    {% include version ~ "/certificates-of-compliance/main/includes/report-summary--charts.njk" %}
+    {% set periodChart = {
+      heading: "Obligated producers",
+      segments: report.segments,
+      centre: { number: report.totals.totalProducers, label: "Total producers" },
+      total: { count: report.totals.totalProducers, label: "Total producers" },
+      highlight: {
+        label: report.acceptedGroup.label,
+        count: report.acceptedGroup.count,
+        percent: report.acceptedGroup.percent
+      },
+      countLabel: "Producers",
+      caption: "[Summary table caption]",
+      geometry: report.donut
+    } %}
+    {% if summaryVariant == 'charts-d3' %}
+      {{ reportPie(periodChart) }}
+    {% else %}
+      {{ reportDonut(periodChart) }}
+    {% endif %}
   {% else %}
     {% include version ~ "/certificates-of-compliance/main/includes/report-summary--stats.njk" %}
   {% endif %}
@@ -81,8 +122,38 @@
      them. The space does the separating there. #}
   <hr class="govuk-section-break govuk-section-break--xl{{ ' govuk-section-break--visible' if isChartVariant }} govuk-!-margin-bottom-8">
 
+  {#
+    A different question from the ring above, so a different whole. The whole
+    here is the organisations that cancelled, not the 350 obligated, and it asks
+    what the producer did about it: put it right, or not. Where they did, the
+    ring goes on to say whether the certificate they sent instead met their
+    obligations — which is the point of the breakdown. A resubmission that still
+    misses the obligation is not the same result as one that meets it.
+
+    One entry per organisation, not per cancellation: a producer that cancelled
+    twice and then resubmitted put it right once.
+
+    The colours carry over from the ring above and mean the same thing on both:
+    green for obligations met, red for not met, dark grey for the absence.
+
+    No `highlight`: the figure in the centre IS this ring's whole, so a row
+    saying so again would be the same number twice.
+  #}
   {% if isChartVariant %}
-    {% include version ~ "/certificates-of-compliance/main/includes/report-cancellations--charts.njk" %}
+    {% set cancellationsChart = {
+      heading: "Cancelled submissions",
+      segments: report.cancellationSegments,
+      centre: { number: report.cancellations.organisations, label: "Cancelled" },
+      total: { count: report.cancellations.organisations, label: "Cancelled" },
+      countLabel: "Producers",
+      caption: "[Cancellations table caption]",
+      geometry: report.donut
+    } %}
+    {% if summaryVariant == 'charts-d3' %}
+      {{ reportPie(cancellationsChart) }}
+    {% else %}
+      {{ reportDonut(cancellationsChart) }}
+    {% endif %}
   {% else %}
     {% include version ~ "/certificates-of-compliance/main/includes/report-cancellations--stats.njk" %}
   {% endif %}
