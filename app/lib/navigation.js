@@ -98,7 +98,7 @@ function buildAccountNavigation (currentUser) {
  *
  * `current` is prefix-match rather than the exact match the service links use,
  * because these sections have children — /docs/<topic>/<type>/<file> is still
- * Documentation, and the band should say so.
+ * Notes and thinking, and the band should say so.
  *
  * @param {object} req Express request
  * @returns {Array<{text: string, href: string, current: boolean}>}
@@ -112,7 +112,7 @@ function buildDocsNavigation (req) {
 
   return [
     { text: 'Prototype', href: '/', current: path === '/' },
-    { text: 'Documentation', href: '/docs', current: within('/docs') },
+    { text: 'Notes and thinking', href: '/docs', current: within('/docs') },
     { text: "What's changed", href: '/changes', current: within('/changes') }
   ]
 }

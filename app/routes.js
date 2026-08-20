@@ -1041,7 +1041,7 @@ router.get('/docs/:topic/:type/:file', function (req, res) {
       title: title,
       content: html,
       backLink: '/docs',
-      backLinkText: 'Documentation'
+      backLinkText: 'notes and thinking'
     });
   }
   // Archiving a doc moves it between type folders, so an older link points at a
@@ -1061,8 +1061,8 @@ router.get('/docs/:topic/:type/:file', function (req, res) {
   if (moved) return res.redirect(301, moved.href);
 
   return res.status(404).render('error', {
-    error: 'Documentation not found',
-    message: 'The documentation file could not be found.'
+    error: 'Page not found',
+    message: 'This page could not be found.'
   });
 });
 
@@ -1124,8 +1124,8 @@ router.get('/docs/:filename', function (req, res) {
     return res.redirect(301, hit.href);
   }
   return res.status(404).render('error', {
-    error: 'Documentation not found',
-    message: 'The documentation file "' + filename + '" could not be found.'
+    error: 'Page not found',
+    message: 'The page "' + filename + '" could not be found.'
   });
 });
 

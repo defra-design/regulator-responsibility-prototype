@@ -3,10 +3,10 @@
 {% block beforeContent %}
   {{ govukPhaseBanner({
       tag: {
-      html: "Documentation",
+      html: "Notes and thinking",
       classes: 'govuk-tag--blue'
   },
-  text: 'Documentation for the prototype.'
+  text: 'Notes and thinking for the prototype.'
   }) }}
 {% endblock %}
 
@@ -15,14 +15,14 @@
     <div class="govuk-grid-column-full">
       {# See docs-wip-tag.njk — every page in the library carries it. #}
       {% include "includes/defra-chrome/docs-wip-tag.njk" %}
-      <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Documentation</h1>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Notes and thinking</h1>
 
       {# Said once, here, rather than repeated on all 92 docs: the tag on each
          page is the reminder, this is the explanation behind it. Held to two
          thirds because the grid column below it is full width. #}
       <p class="govuk-body-l govuk-!-width-two-thirds">This documentation has been created to support the creation of prototype concepts and help make sense of product direction and strategy. None of this work is signed off or approved by the team. Think of this as a place to store ideas and thinking rather than final documentation.</p>
 
-      <nav class="moj-sub-navigation govuk-!-margin-bottom-6" aria-label="Documentation topics">
+      <nav class="moj-sub-navigation govuk-!-margin-bottom-6" aria-label="Notes and thinking topics">
         <ul class="moj-sub-navigation__list">
           {% for topic in topics %}
             <li class="moj-sub-navigation__item">
