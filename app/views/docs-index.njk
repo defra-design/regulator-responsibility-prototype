@@ -1,20 +1,20 @@
 {% extends "layouts/main.html" %}
 
 {% block beforeContent %}
-  {# See docs-wip-tag.njk — every page in the library carries it. #}
-  {% set wipTag %}{% include "includes/defra-chrome/docs-wip-tag.njk" %}{% endset %}
   {{ govukPhaseBanner({
       tag: {
       html: "Documentation",
       classes: 'govuk-tag--blue'
   },
-  html: wipTag + 'Documentation for the prototype.'
+  text: 'Documentation for the prototype.'
   }) }}
 {% endblock %}
 
 {% block content %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
+      {# See docs-wip-tag.njk — every page in the library carries it. #}
+      {% include "includes/defra-chrome/docs-wip-tag.njk" %}
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Documentation</h1>
 
       <nav class="moj-sub-navigation govuk-!-margin-bottom-6" aria-label="Documentation topics">

@@ -5,22 +5,22 @@
 {% endblock %}
 
 {% block beforeContent %}
-  {# The library-wide "Work in progress" tag, shared with the index and with the
-     HTML artefacts. It sits in the banner's text slot because govukPhaseBanner
-     takes a single `tag`. #}
-  {% set wipTag %}{% include "includes/defra-chrome/docs-wip-tag.njk" %}{% endset %}
   {{ govukPhaseBanner({
       tag: {
       html: "Documentation",
       classes: 'govuk-tag--blue'
-  },
-  html: wipTag
+  }
   }) }}
 {% endblock %}
 
 {% block content %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
+
+      {# The library-wide "Work in progress" tag, above the doc's own <h1> —
+         Markdown renders the heading as the first thing in `content`, so this
+         goes immediately before it. #}
+      {% include "includes/defra-chrome/docs-wip-tag.njk" %}
 
       <div class="govuk-body docs-content">
         {{ content | safe }}

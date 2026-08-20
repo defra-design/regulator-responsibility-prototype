@@ -80,32 +80,40 @@ function addBodyClass (html) {
 }
 
 /**
- * Add the "Work in progress" tag to an artefact's phase banner.
+ * Add the "Work in progress" tag above an artefact's heading caption.
  *
- * Every chromed artefact opens with the same banner — a blue "Documentation"
- * tag, then a text span that may or may not carry a subtitle. The WIP tag goes
- * in beside the "Documentation" tag rather than in a strip of its own, so the
- * page gains a tag rather than a row, and the Markdown docs and the index can
- * render the identical markup from the same include.
+ * A line of its own, immediately above the caption where the page has one and
+ * above the <h1> where it does not — the same place views/docs.njk and
+ * views/docs-index.njk put it, so the tag lands in one spot across the whole
+ * library whether or not a given page captions its heading.
  *
- * The match is on the phase-banner tag class, not on the word "Documentation":
- * the tag is what every one of these files has in common, and the class is
- * what makes it the banner's tag rather than a tag in the body. Only the first
- * occurrence is replaced — the banner is the first thing in the page, and a
- * tag further down belongs to the content.
- *
- * An artefact with no phase banner (a fragment, or a hand-rolled page) is
- * returned unchanged rather than guessed at.
+ * The caption is matched only where it sits immediately before the first <h1>,
+ * so a caption used lower down as a section label is left alone. An artefact
+ * with no <h1> is returned unchanged rather than guessed at.
  *
  * @param {string} html
  * @param {string} tag rendered markup from WIP_VIEW
  * @returns {string}
  */
 function addWipTag (html, tag) {
-  return html.replace(
-    /<strong class="govuk-tag govuk-phase-banner__content__tag[^"]*">[\s\S]*?<\/strong>/,
-    function (match) { return match + '\n        ' + tag.trim() }
-  )
+  const headingAt = html.search(/<h1[\s>]/i)
+  if (headingAt === -1) return html
+
+  const before = html.slice(0, headingAt)
+  const after = html.slice(headingAt)
+  const trimmed = tag.trim()
+
+  // Anchored to the end of `before`, i.e. to the h1 itself, give or take the
+  // whitespace between the two.
+  const caption = /<span class="govuk-caption-[a-z]+"[^>]*>[\s\S]*?<\/span>(\s*)$/
+
+  const match = before.match(caption)
+  if (match) {
+    const at = before.length - match[0].length
+    return before.slice(0, at) + trimmed + '\n          ' + before.slice(at) + after
+  }
+
+  return before + trimmed + '\n          ' + after
 }
 
 /**
