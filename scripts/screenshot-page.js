@@ -22,6 +22,9 @@
  *
  *   node scripts/screenshot-page.js /v3/.../certificates ./before.png
  *   # → writes ./before.png
+ *
+ *   SCREENSHOT_WIDTH=800 node scripts/screenshot-page.js /v3/.../report
+ *   # → captures at an 800px viewport rather than the 1280px default
  */
 
 const path = require('path')
@@ -30,7 +33,11 @@ const os = require('os')
 const { chromium } = require('playwright')
 
 const SERVER_URL = process.env.PROTOTYPE_URL || 'http://localhost:3000'
-const VIEWPORT_WIDTH = 1280
+// A change that only shows at one breakpoint cannot be captured at the default
+// desktop width — before and after come out identical. SCREENSHOT_WIDTH sets
+// the viewport instead, and passes through capture-change.js unchanged, so the
+// same width can be used for both halves of a pair.
+const VIEWPORT_WIDTH = Number(process.env.SCREENSHOT_WIDTH) || 1280
 const VIEWPORT_HEIGHT = 900
 // Retina by default, for dragging into a PR or a doc. capture-change.js drops
 // this to 1 — before/after shots are committed to the repo and only need to be
