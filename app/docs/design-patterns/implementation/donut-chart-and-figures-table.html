@@ -729,7 +729,9 @@ rows.forEach((entry) =&gt; {
 })</code></pre>
           </div>
 
-          <h3 class="govuk-heading-m">Three things that go wrong</h3>
+          <h3 class="govuk-heading-m">Three traps</h3>
+
+          <p class="govuk-body">The code above handles all three. They are listed because each is invisible until you hit it, and each looks like a redundant line someone could tidy away.</p>
 
           <ul class="govuk-list govuk-list--bullet">
             <li><strong>SVG has no z-index.</strong> Paint order is document order, so the highlighted arc has to be moved to the end of the group or its neighbours&rsquo; seams cut across its keyline. Move it back on the way out, or the ring&rsquo;s paint order drifts with every hover.</li>
