@@ -308,6 +308,41 @@
   &.app-report-pie__slice--not-submitted    { stroke: govuk-shade(govuk-colour("dark-grey"), 50); }
 }
 
+
+// The cancellation-reason ring. Its groups are not a pass and a fail the way
+// the obligations split is — they are just different reasons — so the colours
+// carry no meaning of their own and are a plain categorical set, chosen from
+// the Design System palette for separation from each other rather than for
+// what they say.
+//
+// Keyed by the group's RANK, largest first, so the stylesheet holds a fixed
+// set of colours and a reason worded differently tomorrow does not need a new
+// one. Eight is well past the four reasons the data has; a ninth group would
+// draw with no fill, which is why the figures table names every group and the
+// ring is never the only place a reason appears.
+$app-report-reason-colours: "blue", "turquoise", "purple", "orange", "pink",
+  "brown", "light-purple", "dark-blue";
+
+@each $colour in $app-report-reason-colours {
+  $i: index($app-report-reason-colours, $colour);
+
+  .app-report-chart-table__swatch--reason-#{$i} {
+    background-color: govuk-colour($colour);
+  }
+
+  .app-report-pie__slice--reason-#{$i} {
+    fill: govuk-colour($colour);
+  }
+
+  .app-report-donut__segment--reason-#{$i} {
+    stroke: govuk-colour($colour);
+  }
+
+  .app-report-pie__slice--active.app-report-pie__slice--reason-#{$i} {
+    stroke: govuk-shade(govuk-colour($colour), 50);
+  }
+}
+
 // The figures table scrolls inside its own container on a narrow viewport
 // rather than pushing the page sideways, as every table in this prototype does.
 //

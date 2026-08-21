@@ -36,6 +36,10 @@ const REASON_ALIASES = {
   'Data issue': 'Recycling obligations changed'
 }
 
+// A cancellation with no reason recorded still has to sit in the reason ring,
+// or the groups stop adding up to the cancellations they are a breakdown of.
+const NO_REASON_LABEL = 'No reason given'
+
 function normaliseReason (reason) {
   if (!reason) return null
   return REASON_ALIASES[reason] || reason
@@ -525,14 +529,11 @@ function buildSubmissionHistoryRows (eventsByOrgId) {
       endedOn: putRight
         ? (met ? 'Accepted: Met' : 'Accepted: Not met')
         : 'Not submitted',
-      // The same state, split so the table can tag it: the words that go
-      // before the tag, then the tag's text and colour. These are the three
-      // states the ring is of, named the way the submissions list names them,
-      // so a producer's outcome is the same word and the same colour wherever
-      // the regulator meets it. Follows the displayStatus / displayStatusClass
-      // convention the certificate lists already use.
-      endedOnPrefix: putRight ? 'Accepted:' : null,
-      endedOnTag: putRight ? (met ? 'Met' : 'Not met') : 'Not submitted',
+      // The colour that state takes as a tag. endedOn above is the tag's whole
+      // text — "Accepted:" is inside the tag rather than sitting in front of
+      // it, so the state is one object on the page rather than a label and a
+      // tag the reader has to put together. The pair follows the displayStatus
+      // / displayStatusClass convention the certificate lists already use.
       endedOnTagClass: putRight
         ? (met ? 'govuk-tag--green' : 'govuk-tag--red')
         : 'govuk-tag--grey',
@@ -898,6 +899,35 @@ function buildReportViewModel (certs, opts) {
     { key: 'not-submitted', label: 'Not re-submitted', count: cancellations.outstanding, tab: 'cancelled' }
   ], { tabUrlFor: options.tabUrlFor })
 
+  // Every cancellation grouped by the reason the regulator gave, largest group
+  // first. The whole is the CANCELLATIONS, not the organisations: a producer
+  // cancelled twice for two different reasons is counted under both, and only
+  // counting the events lets the groups add back up to the 23 the tab beside
+  // the ring is of.
+  //
+  // The key is the group's rank rather than the reason itself, so the colours
+  // are a fixed set the stylesheet can hold and a reason worded differently
+  // tomorrow does not need a new one. The reason is the label, and the figures
+  // table beside the ring names every group, so nothing depends on the colour.
+  const reasonCounts = {}
+  cancellationEvents.forEach(function (event) {
+    const reason = event.reason || NO_REASON_LABEL
+    reasonCounts[reason] = (reasonCounts[reason] || 0) + 1
+  })
+  const cancellationReasonSegments = buildDonutSegments(
+    Object.keys(reasonCounts)
+      // Largest first, and alphabetically where two groups are the same size,
+      // so the ring does not reorder itself between requests.
+      .sort(function (a, b) { return reasonCounts[b] - reasonCounts[a] || a.localeCompare(b) })
+      .map(function (reason, index) {
+        return {
+          key: 'reason-' + (index + 1),
+          label: reason,
+          count: reasonCounts[reason]
+        }
+      })
+  )
+
   // Each cancelled row says whether that organisation went on to submit again.
   // Per organisation, not per cancellation: a producer that cancelled twice and
   // then resubmitted put both of them right with the one certificate.
@@ -967,6 +997,7 @@ function buildReportViewModel (certs, opts) {
     acceptedGroup: acceptedGroup,
     cancellations: cancellations,
     cancellationSegments: cancellationSegments,
+    cancellationReasonSegments: cancellationReasonSegments,
     donut: DONUT,
     totals: {
       received: received,

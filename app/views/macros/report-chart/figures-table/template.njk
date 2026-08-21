@@ -37,6 +37,9 @@
     countLabel — what the count column counts
     caption    — caption for the table
 
+  Optional: statusLabel — the first column's heading, "Status" by default. Set
+  it where the segments are not states.
+
   Optional: headingLevel — the heading's level, 2 by default. Set it to sit
   correctly under whatever heading the calling page puts above the chart. The
   size does not follow the level: govuk-heading-s is set here whatever it is.
@@ -156,8 +159,11 @@
 
    The component's own wrapper class, not the shared .v3-table-scroll: that one
    is defined inside `.v3`, and this macro is meant to work on any page. #}
+{# What the first column holds. "Status" for a ring of states, which is every
+   ring but one; the cancellation-reason ring groups by reason, and calling a
+   reason a status named it wrongly in the only column that names it at all. #}
 {% set tableHead = [
-  { text: "Status" },
+  { text: params.statusLabel | default("Status") },
   { text: params.countLabel, format: "numeric" }
 ] %}
 {% if params.subCountLabel %}

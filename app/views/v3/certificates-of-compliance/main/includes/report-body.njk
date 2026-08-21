@@ -105,6 +105,51 @@
 
 </section>
 
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible govuk-!-margin-bottom-8">
+
+{# WHY the regulator cancelled, as a ring of its own.
+
+   The period ring above is of PRODUCERS and each one is in exactly one state.
+   This ring is of CANCELLATIONS — all 23 of them — because a reason belongs to
+   a decision rather than to an organisation, and a producer cancelled twice for
+   two different reasons has to appear under both. The two rings are therefore
+   read against two different wholes, and each states its own in its centre.
+
+   It sits above the lists rather than below them because it is the summary
+   those lists are of: the reasons ring says what the regulator has been
+   cancelling for, and the tabs underneath name the producers and the
+   cancellations behind it. It also puts the reason back on the page, which the
+   producers table dropped as a column.
+
+   The colours mean nothing here. These are reasons, not a pass and a fail, so
+   they take a plain categorical set and every group is named in the table
+   beside the ring. #}
+<section class="v3-report-reasons">
+  {% set reasonChart = {
+    heading: "Cancellations by reason",
+    statusLabel: "Reason",
+    segments: report.cancellationReasonSegments,
+    centre: { number: report.cancelledBreakdown.cancellations, label: "Cancellations" },
+    total: { count: report.cancelledBreakdown.cancellations, label: "Cancellations" },
+    countLabel: "Cancellations",
+    caption: "Every cancellation grouped by the reason the regulator gave",
+    geometry: report.donut
+  } %}
+  {% if summaryVariant == 'charts-d3' %}
+    {{ reportPie(reasonChart) }}
+  {% elif summaryVariant == 'charts' %}
+    {{ reportDonut(reasonChart) }}
+  {% else %}
+    {% set tableHeading = reasonChart.heading %}
+    {% set tableSegments = report.cancellationReasonSegments %}
+    {% set tableTotal = report.cancelledBreakdown.cancellations %}
+    {% set tableTotalLabel = "Cancellations" %}
+    {% set tableCountLabel = "Cancellations" %}
+    {% set tableCaption = reasonChart.caption %}
+    {% include version ~ "/certificates-of-compliance/main/includes/report-table.njk" %}
+  {% endif %}
+</section>
+
 {# The organisations behind the Cancelled column, in the order things happened
    to them. This replaced the cancellations ring that used to sit here: the ring
    counted how many cancelled organisations came back, and this names them, so
