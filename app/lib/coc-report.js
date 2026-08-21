@@ -1214,9 +1214,11 @@ const REPORT_COLUMNS = {
 const SUBMISSION_HISTORY_COLUMNS = [
   { label: 'Organisation name', value: function (r) { return r.orgName } },
   { label: 'Organisation ID', value: function (r) { return r.orgId } },
-  // The last cancellation's date, kept so the sheet can be sorted by how
-  // recently a producer was cancelled without reading across the decisions.
-  { label: 'Cancelled date', value: function (r) { return r.date || 'No data' } },
+  // Kept so the sheet can be sorted by how recently a producer was cancelled
+  // without reading across the decisions. Named for WHICH cancellation it is:
+  // five of these producers have more than one, and "Cancelled date" did not
+  // say which of them the column held.
+  { label: 'Most recent cancellation', value: function (r) { return r.date || 'No data' } },
   { label: 'Count', value: function (r) { return r.cancellations } },
   { label: 'Ended on', value: function (r) { return r.endedOn } }
 ].concat(CONTACT_COLUMNS)

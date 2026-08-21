@@ -71,6 +71,7 @@ const COLUMN_WIDTHS = {
   'Accepted date': 18,
   'Cancelled by': 20,
   'Cancelled date': 18,
+  'Most recent cancellation': 26,
   'Cancelled reason': 38,
   'Re-submitted': 14,
   'Contact name': 24,
