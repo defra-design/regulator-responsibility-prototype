@@ -1,17 +1,45 @@
 {
-  "generatedAt": "2026-08-21T13:59:46.697Z",
+  "generatedAt": "2026-08-21T14:09:57.441Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "report-status-tags-and-accepted-prefix",
-        "title": "feat(report): split the cancelled producers section into two tabs",
-        "body": "Why the section was one table with two figures above it — 17 producers, 23\ncancelled submissions — and only the 17 had a list. The second figure had\nnothing behind it, and the reader had no way to see the cancellations\nthemselves.\n\nTwo tabs over the same cancellations, each carrying its own count in its\nlabel so the difference between them reads without opening either:\n\n- Total producers (17) — one row per organisation, as before.\n- Total cancelled submissions (23) — one row per cancellation, newest\n  first, with who cancelled and why. A producer cancelled three times is\n  three rows here and one row beside it.\n\nBoth tables gain Organisation ID and Cancelled reason, wording and empty\nstate taken from the Cancelled table so the two cannot drift. Ended on now\ncarries its tag. Every panel renders, so a static capture and a reader\nwith no JavaScript both get the whole section.\n\nThe producers table is now 1102px against a 918px column and scrolls\ninside its container. Its column widths need a look.",
+        "title": "feat(report): drop the Cancelled column from the obligated producers ring",
+        "body": "Why the cancellations now have a ring and two tabs of their own further\ndown the page. A Cancelled column up here was a fourth reading of the same\n23 events, sitting against the one whole they are not a share of — and the\nreader had to work out which of the two rings a figure belonged to.\n\nThe obligated producers ring is of producers and their states, nothing\nelse. The cancellations are reported where they are reported.",
         "date": "2026-08-21",
-        "isoDate": "2026-08-21T14:59:06+01:00",
-        "fileCount": 3,
+        "isoDate": "2026-08-21T15:09:41+01:00",
+        "fileCount": 5,
         "commits": [
+          {
+            "sha": "072ef36fb334f383d97f885b32d927a48b11367d",
+            "shortSha": "072ef36",
+            "subject": "feat(report): drop the Cancelled column from the obligated producers ring",
+            "isoDate": "2026-08-21T15:09:41+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/072ef36fb334f383d97f885b32d927a48b11367d"
+          },
+          {
+            "sha": "1fb6bfd17e0018956c9136d9e2563681251983b2",
+            "shortSha": "1fb6bfd",
+            "subject": "feat(report): drop Cancelled reason from the producers table",
+            "isoDate": "2026-08-21T15:07:57+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1fb6bfd17e0018956c9136d9e2563681251983b2"
+          },
+          {
+            "sha": "fe2fff2660848dc89af1dacf549e14b1ca2a5168",
+            "shortSha": "fe2fff2",
+            "subject": "feat(report): break the cancellations down by reason, as a ring",
+            "isoDate": "2026-08-21T15:07:57+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fe2fff2660848dc89af1dacf549e14b1ca2a5168"
+          },
+          {
+            "sha": "a3de2371312693a366288c8ca694ae84db11b81e",
+            "shortSha": "a3de237",
+            "subject": "feat(report): merge Journey and Ended on into one column",
+            "isoDate": "2026-08-21T15:02:53+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a3de2371312693a366288c8ca694ae84db11b81e"
+          },
           {
             "sha": "f7f906467a3619a9897227d0730a4f330e81b51d",
             "shortSha": "f7f9064",
