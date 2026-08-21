@@ -1,17 +1,24 @@
 {
-  "generatedAt": "2026-08-21T14:27:07.379Z",
+  "generatedAt": "2026-08-21T14:46:41.650Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "report-status-tags-and-accepted-prefix",
-        "title": "feat(report): name the spreadsheet's sheets for their states, and add a  sheet per cancellation",
-        "body": "Why the sheet tabs still read \"Obligations met\" while the page had moved to\nAccepted: Met, and the file had no answer to \"what did we cancel, and why\"\n— its Cancelled sheet is one row per producer, so a producer cancelled\nthree times has three reasons and one row.\n\nThe tabs are now Accepted - Met and Accepted - Not met. A dash, not the\npage's colon: exceljs rejects a colon in a sheet name outright, so a\nfaithful tab would 500 the download rather than look odd. Checked, not\nassumed.\n\nCancelled becomes Cancelled (by producer), and a new Cancelled (by\nsubmission) sits beside it — 23 rows against the 17, one per cancellation,\nwith the date, who made it and the reason on its own row. Its reason\ntotals are the reasons ring on the page: 8, 7, 5, 3.\n\nA Cancellation column says which of a producer's cancellations each row is,\n\"2 of 3\", numbered oldest first. It is not toRow's count, which is the\nDECISION's place in the whole sequence — a producer accepted, cancelled and\naccepted again has one cancellation and that count calls it \"2 of 3\".\n\nThe same list is available as CSV at ?section=cancellations. It is not in\nthe combined file, which stays one row per obligated producer.",
+        "title": "feat(report): give every acceptance in a journey its obligation outcome",
+        "body": "Why a journey could read \"Accepted → Cancelled → Accepted: Met\". Only the\nlast acceptance said what it came to; the earlier one was a bare\n\"Accepted\", which does not say whether the producer met its recycling\nobligations — the question the certificate exists to answer.\n\nEvery acceptance now carries its outcome, and takes that outcome's colour:\ngreen met, red not met, yellow cancelled, grey not submitted. Teal is gone\nfrom the column. It had marked an acceptance as a DECISION while the\nclosing tag used green for the STATE, which put the same words in two\ncolours on one row with nothing to say what the difference meant.\n\nINVENTED, and worth knowing: the prototype records one obligation status\nper producer, and a producer whose acceptance was later cancelled has\nnone — the regulator revoked it, so no verdict was ever recorded. Four\njourneys pass through such an acceptance and their outcomes are made up,\non the same one-in-three split and the same hash closeSubmissionWindow\nalready uses for the final one, so they are stable between requests.\n\nThey move no figure. The rings count producers by the state they ENDED in;\nthis only names states a producer passed through. The final acceptance\nkeeps its existing hash seed untouched, so the spread spinObligationRatio\nis built around is unchanged — 287, 82, 21 before and after.\n\nThe spreadsheet's Decision columns take the same words, so the sheet and\nthe page's journey cannot describe one decision differently.",
         "date": "2026-08-21",
-        "isoDate": "2026-08-21T15:26:24+01:00",
-        "fileCount": 9,
+        "isoDate": "2026-08-21T15:45:58+01:00",
+        "fileCount": 10,
         "commits": [
+          {
+            "sha": "3935864771dcafdcb81314779b727ee5f563ed3c",
+            "shortSha": "3935864",
+            "subject": "feat(report): give every acceptance in a journey its obligation outcome",
+            "isoDate": "2026-08-21T15:45:58+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3935864771dcafdcb81314779b727ee5f563ed3c"
+          },
           {
             "sha": "3329a259180aaff5ebe247da2ff8cf1733770d32",
             "shortSha": "3329a25",
