@@ -1,9 +1,47 @@
 {
-  "generatedAt": "2026-08-21T13:25:34.816Z",
+  "generatedAt": "2026-08-21T13:59:46.697Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": "report-status-tags-and-accepted-prefix",
+        "title": "feat(report): split the cancelled producers section into two tabs",
+        "body": "Why the section was one table with two figures above it — 17 producers, 23\ncancelled submissions — and only the 17 had a list. The second figure had\nnothing behind it, and the reader had no way to see the cancellations\nthemselves.\n\nTwo tabs over the same cancellations, each carrying its own count in its\nlabel so the difference between them reads without opening either:\n\n- Total producers (17) — one row per organisation, as before.\n- Total cancelled submissions (23) — one row per cancellation, newest\n  first, with who cancelled and why. A producer cancelled three times is\n  three rows here and one row beside it.\n\nBoth tables gain Organisation ID and Cancelled reason, wording and empty\nstate taken from the Cancelled table so the two cannot drift. Ended on now\ncarries its tag. Every panel renders, so a static capture and a reader\nwith no JavaScript both get the whole section.\n\nThe producers table is now 1102px against a 918px column and scrolls\ninside its container. Its column widths need a look.",
+        "date": "2026-08-21",
+        "isoDate": "2026-08-21T14:59:06+01:00",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "f7f906467a3619a9897227d0730a4f330e81b51d",
+            "shortSha": "f7f9064",
+            "subject": "feat(report): split the cancelled producers section into two tabs",
+            "isoDate": "2026-08-21T14:59:06+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f7f906467a3619a9897227d0730a4f330e81b51d"
+          },
+          {
+            "sha": "94f32cff83221f8047f4f9446f83d275e354133d",
+            "shortSha": "94f32cf",
+            "subject": "feat(report): move the tag off the chart and onto the state in the table",
+            "isoDate": "2026-08-21T14:59:06+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/94f32cff83221f8047f4f9446f83d275e354133d"
+          },
+          {
+            "sha": "9324c2b65adb3e14dfaa90bc3c09c5da50639c9b",
+            "shortSha": "9324c2b",
+            "subject": "content(report): match the file's Status column to the words on the page",
+            "isoDate": "2026-08-21T14:51:19+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9324c2b65adb3e14dfaa90bc3c09c5da50639c9b"
+          },
+          {
+            "sha": "a3c895b3aceac7d54a07c4bac0470d49f14c1bc4",
+            "shortSha": "a3c895b",
+            "subject": "feat(report): name the report's states the way the rest of the journey does",
+            "isoDate": "2026-08-21T14:42:55+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a3c895b3aceac7d54a07c4bac0470d49f14c1bc4"
+          }
+        ]
+      },
       {
         "slug": "cancelled-producers-table-accessibility",
         "title": "content(report): give the report's two tables a real caption",
@@ -1446,23 +1484,6 @@
             "subject": "refactor(certificate-details): extract Submission status row into shared include",
             "isoDate": "2026-07-15T17:15:05+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/cf615d13648de302d15ea8a0203e2eb66328abfd"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(certificate-details): merge status rows into one Submission status row",
-        "body": "The status row was labelled three different ways depending on state:\nabsent for Pending, \"Certificate status\"/\"Statement status\" for\nAccepted and Cancelled, \"Submission status\" for Not submitted.\n\nEvery state now renders one unconditional \"Submission status\" row in\nthe same slot, following the pattern already in place for Not\nsubmitted. Tag texts and colours are reused from the listing tabs:\nPending blue, Accepted teal, Cancelled grey, Not submitted grey.\n\nScoped to main/ only — the sibling certificate-details pages still\ncarry the old pattern and follow once this is signed off.",
-        "date": "2026-07-15",
-        "isoDate": "2026-07-15T17:04:44+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "7b7a20cad273bd124ba3f31ad04c3aca99afd0d3",
-            "shortSha": "7b7a20c",
-            "subject": "fix(certificate-details): merge status rows into one Submission status row",
-            "isoDate": "2026-07-15T17:04:44+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7b7a20cad273bd124ba3f31ad04c3aca99afd0d3"
           }
         ]
       }
