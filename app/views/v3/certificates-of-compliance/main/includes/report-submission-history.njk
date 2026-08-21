@@ -1,20 +1,21 @@
 {#
-  Submission history — the producers that took more than one decision.
+  The organisations behind the Cancelled column on the summary above, as two
+  lists over the same cancellations.
 
-  The organisations behind the Cancelled column on the summary above, with each
-  one's decisions in the order they happened.
+  TOTAL PRODUCERS — one row per organisation, with its decisions in the order
+  they happened. A cancellation is not a state a producer ends in: they either
+  came back and were accepted, or they still owe a certificate. The summary
+  counts them under the state they ended in and this says how they got there,
+  so Ended on adds back up to the column above — four met, four not met, nine
+  not submitted.
 
-  A cancellation is not a state a producer ends in — they either came back and
-  were accepted, or they still owe a certificate — so the summary counts them
-  under the state they ended in and this says how they got there. Ended on is
-  that state, which means the rows here add back up to the column above: four
-  met, four not met, nine not submitted.
+  TOTAL CANCELLED SUBMISSIONS — one row per cancellation, newest first. Always
+  the longer of the two, because five of these producers were cancelled more
+  than once. This is the list the 23 in the summary is a count of.
 
-  It replaced a second ring, of the cancelled organisations only, which said how
-  many of them came back. That is a figure this list already carries.
-
-  One row per organisation. A producer with a single decision has no sequence to
-  read and is not here.
+  The two figures used to sit above one table as a summary list. Each has a
+  list behind it, and the difference between them is what those lists are OF,
+  so they are the tabs and each carries its own count.
 
   Requires in the parent scope:
     report — view model from app/lib/coc-report.js
@@ -31,21 +32,11 @@
      counts, and the number of cancellations the regulator actually made. Five
      of these producers were cancelled more than once.
 
-     A summary list rather than a sentence — each figure is labelled and sits in
-     its own row, so neither has to be picked out of prose. #}
-  {{ govukSummaryList({
-    classes: "govuk-summary-list--no-border govuk-!-margin-bottom-6",
-    rows: [
-      {
-        key: { text: "Total producers" },
-        value: { text: report.submissionHistoryTotal | numComma }
-      },
-      {
-        key: { text: "Total cancelled submissions" },
-        value: { text: report.cancelledBreakdown.cancellations | numComma }
-      }
-    ]
-  }) }}
+     They were a summary list above one table. They are now the two tabs, each
+     carrying its figure in its own label, because each figure has a list
+     behind it and the difference between them is what those lists are of — 17
+     producers, 23 cancellations. A count beside a tab is also the only way to
+     see the second figure without opening the tab. #}
 
   {% set historyRows = [] %}
   {% for row in report.submissionHistoryRows %}
@@ -86,6 +77,25 @@
       <a class="govuk-link govuk-link--no-visited-state" href="{{ row.viewUrl }}">{{ row.orgName }}</a>
     {% endset %}
 
+    {# Where the sequence left the producer, tagged the way the submissions
+       list tags it — the same three states the ring above is of, in the same
+       words and the same colours. The prefix stays as text: Met and Not met
+       are the tag, and "Accepted:" says which of the two things the tag is
+       stating. Not submitted is the whole of its own tag and takes no prefix,
+       because there is no certificate to have accepted. #}
+    {% set endedOnHtml %}
+      {%- if row.endedOnPrefix %}{{ row.endedOnPrefix }} {% endif -%}
+      {{ govukTag({ text: row.endedOnTag, classes: row.endedOnTagClass + " govuk-!-font-size-16" }) }}
+    {% endset %}
+
+    {# Why the regulator cancelled. Where a producer was cancelled more than
+       once this is the most recent cancellation's reason, which is the same
+       one the Cancelled table and the spreadsheet describe the row by. Wording
+       and empty state copied from that table so the two cannot drift. #}
+    {% set reasonHtml %}
+      {% if row.reason %}{{ row.reason }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
+    {% endset %}
+
     {# Every cell carries data-sort-value. A cell holding a link sorts by its
        href without one, so Organisation would sort by URL; the others hold
        markup or a number the sort would read as text. firstCellIsHeader keeps
@@ -94,12 +104,15 @@
        sorting nothing. #}
     {% set historyRows = (historyRows.push([
       { html: orgHtml, classes: "govuk-body-s", attributes: { "data-sort-value": row.orgName } },
+      { text: row.orgId, classes: "govuk-body-s", attributes: { "data-sort-value": row.orgId } },
       { text: row.cancellations, format: "numeric", classes: "govuk-body-s", attributes: { "data-sort-value": row.cancellations } },
       { html: journeyHtml, classes: "govuk-body-s", attributes: { "data-sort-value": row.journeyLabel } },
-      { text: row.endedOn, classes: "govuk-body-s", attributes: { "data-sort-value": row.endedOn } }
+      { html: endedOnHtml, classes: "govuk-body-s", attributes: { "data-sort-value": row.endedOn } },
+      { html: reasonHtml, classes: "govuk-body-s", attributes: { "data-sort-value": row.reason } }
     ]), historyRows) %}
   {% endfor %}
 
+  {% set producersPanel %}
   {# Organisation opens sorted ascending, which is the order the rows arrive in,
      so the header says which column the table is sorted on rather than leaving
      the reader to work it out. A Nunjucks comment cannot sit inside the object
@@ -137,6 +150,11 @@
           attributes: { "aria-sort": "ascending" }
         },
         {
+          text: "Organisation ID",
+          classes: "govuk-body-s",
+          attributes: { "aria-sort": "none" }
+        },
+        {
           text: "Cancellations",
           format: "numeric",
           classes: "govuk-body-s",
@@ -151,10 +169,114 @@
           text: "Ended on",
           classes: "govuk-body-s",
           attributes: { "aria-sort": "none" }
+        },
+        {
+          text: "Cancelled reason",
+          classes: "govuk-body-s",
+          attributes: { "aria-sort": "none" }
         }
       ],
       rows: historyRows
     }) }}
   </div>
+  {% endset %}
+
+  {# One row per cancellation rather than per organisation, which is what makes
+     this list the longer of the two: a producer cancelled three times is three
+     rows here and one row in the tab beside it.
+
+     Newest first, because the question this list answers is what the regulator
+     has been cancelling and why — the reasons are the point of it, and the
+     recent ones are the ones worth reading. The view model already sorts the
+     events that way.
+
+     No Journey and no Ended on. Both describe an organisation's whole period,
+     and a row here is one decision inside it; they are in the producers tab,
+     where there is one row to hang them on. #}
+  {% set cancellationRows = [] %}
+  {% for row in report.cancellationEvents %}
+    {% set eventOrgHtml %}
+      <a class="govuk-link govuk-link--no-visited-state" href="{{ row.viewUrl }}">{{ row.orgName }}</a>
+    {% endset %}
+    {% set eventByHtml %}
+      {% if row.by %}{{ row.by }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
+    {% endset %}
+    {% set eventDateHtml %}
+      {% if row.date %}{{ row.date }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
+    {% endset %}
+    {% set eventReasonHtml %}
+      {% if row.reason %}{{ row.reason }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
+    {% endset %}
+    {# The date sorts on dateIso, not on the words. "14 January 2027" sorted as
+       text puts April before January and 2027 among 2026. #}
+    {% set cancellationRows = (cancellationRows.push([
+      { html: eventOrgHtml, classes: "govuk-body-s", attributes: { "data-sort-value": row.orgName } },
+      { text: row.orgId, classes: "govuk-body-s", attributes: { "data-sort-value": row.orgId } },
+      { html: eventDateHtml, classes: "govuk-body-s", attributes: { "data-sort-value": row.dateIso } },
+      { html: eventByHtml, classes: "govuk-body-s", attributes: { "data-sort-value": row.by } },
+      { html: eventReasonHtml, classes: "govuk-body-s", attributes: { "data-sort-value": row.reason } }
+    ]), cancellationRows) %}
+  {% endfor %}
+
+  {% set submissionsPanel %}
+  <div class="v3-table-scroll">
+    {{ govukTable({
+      caption: "Every cancellation, newest first, with who made it and why",
+      captionClasses: "govuk-visually-hidden",
+      attributes: { "data-module": "moj-sortable-table" },
+      firstCellIsHeader: true,
+      head: [
+        {
+          text: "Organisation",
+          classes: "govuk-body-s govuk-!-width-one-quarter",
+          attributes: { "aria-sort": "none" }
+        },
+        {
+          text: "Organisation ID",
+          classes: "govuk-body-s",
+          attributes: { "aria-sort": "none" }
+        },
+        {
+          text: "Cancelled date",
+          classes: "govuk-body-s",
+          attributes: { "aria-sort": "descending", "data-type": "date" }
+        },
+        {
+          text: "Cancelled by",
+          classes: "govuk-body-s",
+          attributes: { "aria-sort": "none" }
+        },
+        {
+          text: "Cancelled reason",
+          classes: "govuk-body-s",
+          attributes: { "aria-sort": "none" }
+        }
+      ],
+      rows: cancellationRows
+    }) }}
+  </div>
+  {% endset %}
+
+  {# The figures are in the labels, so the difference between the two lists is
+     readable without opening either. govukTabs renders every panel and hides
+     the inactive one with a class, so a static capture and a reader with no
+     JavaScript both get the whole section. #}
+  {% set producersTab = "Total producers (" + (report.submissionHistoryTotal | numComma) + ")" %}
+  {% set submissionsTab = "Total cancelled submissions (" + (report.cancelledBreakdown.cancellations | numComma) + ")" %}
+
+  {{ govukTabs({
+    items: [
+      {
+        label: producersTab,
+        id: "cancelled-producers",
+        panel: { html: producersPanel }
+      },
+      {
+        label: submissionsTab,
+        id: "cancelled-submissions",
+        panel: { html: submissionsPanel }
+      }
+    ]
+  }) }}
 
 </section>
