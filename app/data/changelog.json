@@ -1,17 +1,24 @@
 {
-  "generatedAt": "2026-08-21T14:16:30.283Z",
+  "generatedAt": "2026-08-21T14:27:07.379Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "report-status-tags-and-accepted-prefix",
-        "title": "feat(report): open the cancelled submissions tab sorted by organisation",
-        "body": "Why it opened sorted on Cancelled date while the producers tab beside it\nopened on Organisation, so switching tabs reordered the names underneath.\n\nSorted on Organisation now, in the view model rather than only in the\nheader, because the rows have to arrive in that order for aria-sort to be\ntelling the truth. Within a producer its cancellations still read newest\nfirst, so a producer cancelled twice still shows its own sequence.\n\nAlso drops the rule above \"Producers with a cancelled certificate\". The\ntabs draw their own line a few pixels below where it sat, and two\nhorizontal rules that close together read as a mistake. The spacing it\ncarried moves onto the section, and the heading gains room above the tabs.",
+        "title": "feat(report): name the spreadsheet's sheets for their states, and add a  sheet per cancellation",
+        "body": "Why the sheet tabs still read \"Obligations met\" while the page had moved to\nAccepted: Met, and the file had no answer to \"what did we cancel, and why\"\n— its Cancelled sheet is one row per producer, so a producer cancelled\nthree times has three reasons and one row.\n\nThe tabs are now Accepted - Met and Accepted - Not met. A dash, not the\npage's colon: exceljs rejects a colon in a sheet name outright, so a\nfaithful tab would 500 the download rather than look odd. Checked, not\nassumed.\n\nCancelled becomes Cancelled (by producer), and a new Cancelled (by\nsubmission) sits beside it — 23 rows against the 17, one per cancellation,\nwith the date, who made it and the reason on its own row. Its reason\ntotals are the reasons ring on the page: 8, 7, 5, 3.\n\nA Cancellation column says which of a producer's cancellations each row is,\n\"2 of 3\", numbered oldest first. It is not toRow's count, which is the\nDECISION's place in the whole sequence — a producer accepted, cancelled and\naccepted again has one cancellation and that count calls it \"2 of 3\".\n\nThe same list is available as CSV at ?section=cancellations. It is not in\nthe combined file, which stays one row per obligated producer.",
         "date": "2026-08-21",
-        "isoDate": "2026-08-21T15:16:15+01:00",
-        "fileCount": 7,
+        "isoDate": "2026-08-21T15:26:24+01:00",
+        "fileCount": 9,
         "commits": [
+          {
+            "sha": "3329a259180aaff5ebe247da2ff8cf1733770d32",
+            "shortSha": "3329a25",
+            "subject": "feat(report): name the spreadsheet's sheets for their states, and add a  sheet per cancellation",
+            "isoDate": "2026-08-21T15:26:24+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3329a259180aaff5ebe247da2ff8cf1733770d32"
+          },
           {
             "sha": "5e9e184444661226c846540aa006e5a58c8b188a",
             "shortSha": "5e9e184",
