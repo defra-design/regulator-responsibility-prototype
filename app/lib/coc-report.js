@@ -505,7 +505,14 @@ function buildSubmissionHistoryRows (eventsByOrgId) {
         }
       }),
       journeyLabel: events.map(function (event) { return event.action }).join(' \u2192 '),
-      endedOn: putRight ? (met ? 'Obligations met' : 'Obligations not met') : 'Cancelled',
+      // Named the way the cancellations ring above names the same three states,
+      // so a reader moving from one to the other is not asked to work out that
+      // they mean the same thing. A cancellation leaves the producer owing a
+      // submission that has not arrived, so it ends the period not submitted —
+      // "Cancelled" described the decision rather than where it left them.
+      endedOn: putRight
+        ? (met ? 'Re-submitted, obligations met' : 'Re-submitted, obligations not met')
+        : 'Not submitted',
       endedOnKey: putRight ? (met ? 'met' : 'not-met') : 'cancelled',
       contact: last.contact || null,
       viewUrl: last.viewUrl
