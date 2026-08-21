@@ -54,6 +54,11 @@
        certificate's own history table uses, so a decision is the same colour
        wherever the regulator meets it. #}
     {% set journeyHtml %}
+      {# Naming the column inside the cell. A screen reader reading the page in
+         browse mode rather than table mode never hears the column header, so
+         without this the cell opens on a bare tag and the reader has no idea
+         what the word is doing there. #}
+      <span class="govuk-visually-hidden">Journey:</span>
       {# role="list" is not redundant here. Safari drops the list role from any
          list styled with list-style: none, so without it VoiceOver reads the
          tags as loose text and the reader loses the one thing this column is
@@ -61,6 +66,11 @@
       <ol class="v3-journey" role="list">
         {% for step in row.journey %}
           <li class="v3-journey__step">
+            {# The arrow between two tags is a CSS pseudo-element, and a sighted
+               reader gets the sequence from it. "then" is that arrow in words,
+               so the sequence reads as one sentence — "Journey: Cancelled, then
+               Cancelled, then Accepted" — rather than as a run of loose tags. #}
+            {% if not loop.first %}<span class="govuk-visually-hidden">then </span>{% endif %}
             {{ govukTag({
               text: step.action,
               classes: "govuk-tag--yellow" if step.action == "Cancelled" else "govuk-tag--teal"

@@ -55,6 +55,12 @@
 
   .v3-journey__step + .v3-journey__step::before {
     content: "\2192";
+    // The same arrow, declared again with empty alternative text, so a screen
+    // reader that reads generated content does not announce "right arrow"
+    // between every pair of tags — the cell already says "then" in visually
+    // hidden text. A browser that does not support the alt syntax drops this
+    // line as invalid and keeps the arrow from the one above.
+    content: "\2192" / "";
     color: $govuk-secondary-text-colour;
   }
 
