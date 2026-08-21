@@ -38,6 +38,14 @@
     gap: govuk-spacing(1);
   }
 
+  // A tag is 19px on desktop, which sat a size above the govuk-body-s cells
+  // around it and made a row of them read as the loudest thing in the table.
+  // The 16px step of the same scale, so the tags track the cell text at both
+  // breakpoints rather than only matching it on desktop.
+  .v3-journey .govuk-tag {
+    @include govuk-font($size: 16);
+  }
+
   .v3-journey__step + .v3-journey__step::before {
     content: "\2192";
     color: $govuk-secondary-text-colour;
