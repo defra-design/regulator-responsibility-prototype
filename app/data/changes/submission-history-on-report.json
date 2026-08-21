@@ -1,6 +1,6 @@
 {
   "slug": "submission-history-on-report",
-  "title": "Show a producer's submission history on the report",
+  "title": "Report a producer's submission history, and make the chart add up",
   "type": "new",
   "categories": [
     "visual",
@@ -8,7 +8,7 @@
     "data"
   ],
   "date": "2026-08-21",
-  "why": "The report counted decisions, so a producer that was cancelled and then accepted read as two unrelated figures with no way to see it was one organisation.\n\n**What changed**\n\n- A “Producers with multiple changes in state” table under the chart, saying how many there are. One row per producer with more than one decision in the period.\n- Each row shows the decisions in the order they happened, and where they left the producer — accepted with obligations met, accepted with obligations not met, or not submitted.\n- The organisation name opens the submission the last decision was taken on, which carries the full history.\n- A fifth sheet in the report spreadsheet: the same producers, one row each, with every decision's date, who took it and why.\n- The cancelled submissions chart is gone. It counted how many cancelled organisations came back; the table names them and says in what order.\n\n**A defect this found**\n\n- That chart counted an organisation as having put it right if an acceptance appeared anywhere in its sequence, so a producer accepted in December and cancelled in January read as resolved when it still owes a certificate. The last decision now decides.\n\n**Before demoing**\n\n- The twelve producers are made up. Their sequences, dates and reviewers are not real.\n- The table caption is a placeholder, and it is the table's accessible name — a screen reader reads the placeholder text out.\n- Five producers cancelled once and never seen again are not in the table, which lists only producers with more than one decision. The chart counts them as not submitted, but nothing on the page now says they were cancelled.\n\n**Still open**\n\n- The other option the business is being offered — one sheet listing every organisation alphabetically, not only those with a history — is not built.",
+  "why": "The report counted the decisions the regulator took rather than the producers they were taken on, so its chart claimed 394 producers against a whole of 390, and a producer cancelled and then accepted read as two unrelated figures.\n\n**The chart**\n\n- Four states now, one row per organisation, and every obligated producer is in exactly one: obligations met 287, obligations not met 82, cancelled 9, not submitted 12. That is 390.\n- Cancelled is its own segment rather than folded into not submitted. Both owe a certificate; one producer has never engaged, the other sent something that was rejected and has not tried again.\n- The cancelled submissions chart underneath is gone. It counted how many cancelled organisations came back, which the new table says by name.\n\n**Producers with multiple changes in state**\n\n- A table under the chart listing the twelve producers that took more than one decision, with those decisions in the order they happened and where they left the producer.\n- The organisation name opens the submission the last decision was taken on, which carries the full history.\n\n**The spreadsheet**\n\n- Five sheets. The four outcome sheets are one row per organisation and come to 390, so each is the length of its segment. The fifth revisits the twelve, with every decision's date, who took it and why.\n- The Cancelled sheet lost its Re-submitted column — it lists the producers that did not come back, so it could only say No.\n\n**Before demoing**\n\n- The twelve producers are made up. Their sequences, dates and reviewers are not real.\n- The table caption is a placeholder, and it is the table's accessible name.\n- The other option the business is being offered, one sheet listing every organisation alphabetically, is not built.",
   "milestones": [
     "coc-iteration-1",
     "coc-iteration-2"
@@ -28,6 +28,11 @@
     }
   ],
   "beforeAfter": [
+    {
+      "label": "The obligated producers ring",
+      "before": "changes/submission-history-on-report/before--the-obligated-producers-ring.png",
+      "after": "changes/submission-history-on-report/after--the-obligated-producers-ring.png"
+    },
     {
       "label": "The cancelled submissions chart, and the table that replaced it",
       "before": "changes/submission-history-on-report/before--the-report-cancelled-submissions.png",

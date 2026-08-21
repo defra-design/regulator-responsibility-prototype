@@ -1,17 +1,31 @@
 {
-  "generatedAt": "2026-08-21T09:12:40.136Z",
+  "generatedAt": "2026-08-21T09:25:48.579Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "submission-history-on-report",
-        "title": "content(report): say where a producer's history left them, not what the last decision was",
-        "body": "Why \"Cancelled\" named the decision rather than the state it leaves behind — a\ncancellation leaves the producer owing a submission that has not arrived, so\nthe period ends with them not submitted. Accepted rows now say re-submitted\nbefore the obligation outcome.\n\nThe three values match the cancellations chart above, so a reader moving\nbetween them is not asked to work out that they mean the same thing.",
+        "title": "fix(report): make the obligated producers ring add up",
+        "body": "Why the ring counted the decisions the regulator took, not the producers they\nwere taken on, so its segments came to 394 against a whole of 390. A producer\naccepted, cancelled and accepted again added two to the accepted segment; a\nproducer accepted in December and cancelled in January added one to accepted\nwhile still owing a certificate.\n\nThe ring is now four states, one row per organisation, and every obligated\nproducer is in exactly one of them:\n\n- Obligations met 287\n- Obligations not met 82\n- Cancelled 9\n- Not submitted 12\n\nThat is 390, and each segment's list is the same length as the segment. The\nspreadsheet's four outcome sheets follow, so they also come to 390.\n\nCancelled is its own state rather than folded into not submitted. Both owe a\ncertificate; one producer has never engaged, the other sent something that was\nrejected and has not tried again.\n\nNo decision is lost. Every cancellation is still counted in the supplementary\ncancellation figures, and any producer with more than one decision has its\nwhole sequence in the submission history list.",
         "date": "2026-08-21",
-        "isoDate": "2026-08-21T09:56:17+01:00",
-        "fileCount": 10,
+        "isoDate": "2026-08-21T10:23:00+01:00",
+        "fileCount": 12,
         "commits": [
+          {
+            "sha": "caa49e91e0223231a5344e70d2bb0d538674bfb3",
+            "shortSha": "caa49e9",
+            "subject": "fix(report): make the obligated producers ring add up",
+            "isoDate": "2026-08-21T10:23:00+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/caa49e91e0223231a5344e70d2bb0d538674bfb3"
+          },
+          {
+            "sha": "9cfdeaec673bbd15392df49407096b400b848bf0",
+            "shortSha": "9cfdeae",
+            "subject": "feat(report): drop the cancelled submissions chart",
+            "isoDate": "2026-08-21T10:12:40+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9cfdeaec673bbd15392df49407096b400b848bf0"
+          },
           {
             "sha": "b55b2483f05f9b13ab5c9176c68bf295afad6883",
             "shortSha": "b55b248",
