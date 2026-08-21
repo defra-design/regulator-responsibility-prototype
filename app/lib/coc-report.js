@@ -886,8 +886,8 @@ function buildReportViewModel (certs, opts) {
   // percentages total 100 and are read against that whole — NOT against the
   // 350 the ring above is read against.
   const cancellationSegments = buildDonutSegments([
-    { key: 'accepted-met', label: 'Re-submitted, obligations met', count: cancelledResubmittedMet, tab: 'cancelled' },
-    { key: 'accepted-not-met', label: 'Re-submitted, obligations not met', count: cancelledResubmitted - cancelledResubmittedMet, tab: 'cancelled' },
+    { key: 'accepted-met', label: 'Re-submitted: Met', count: cancelledResubmittedMet, tab: 'cancelled' },
+    { key: 'accepted-not-met', label: 'Re-submitted: Not met', count: cancelledResubmitted - cancelledResubmittedMet, tab: 'cancelled' },
     { key: 'not-submitted', label: 'Not re-submitted', count: cancellations.outstanding, tab: 'cancelled' }
   ], { tabUrlFor: options.tabUrlFor })
 
@@ -1263,6 +1263,9 @@ function submissionHistoryColumns (rows) {
   return columns
 }
 
+// What each list is CALLED, for the sheet tab and for the title row above the
+// header. Both name the list rather than the state in it, and both read as
+// prose — "Obligations met certificates and statements of compliance 2026".
 const SECTION_LABELS = {
   'obligations-met': 'Obligations met',
   'obligations-not-met': 'Obligations not met',
@@ -1270,6 +1273,15 @@ const SECTION_LABELS = {
   'not-submitted': 'Not submitted',
   'submission-history': 'Producers with multiple changes in state'
 }
+
+// What the STATE is called, for the Status column beside each organisation.
+// The page's words, so a row in the file says what the same row says on
+// screen. Separate from the names above because a sheet tab cannot carry them:
+// Excel rejects a colon in a sheet name outright and will not open the file.
+const STATUS_LABELS = Object.assign({}, SECTION_LABELS, {
+  'obligations-met': 'Accepted: Met',
+  'obligations-not-met': 'Accepted: Not met'
+})
 
 // The whole report as one file. Every list has a different shape, so the
 // columns are the union of all four and a Status column says which list each
@@ -1303,6 +1315,7 @@ function needsChasing (row) {
 
 REPORT_COLUMNS.all = COMBINED_COLUMNS
 SECTION_LABELS.all = 'All'
+STATUS_LABELS.all = 'All'
 
 /**
  * Every list in the report as one array, tagged with which list each row came
@@ -1318,7 +1331,7 @@ function buildCombinedReportRows (report) {
   const out = []
   const add = function (rows, key) {
     ;(rows || []).forEach(function (row) {
-      out.push(Object.assign({}, row, { statusKey: key, statusLabel: SECTION_LABELS[key] }))
+      out.push(Object.assign({}, row, { statusKey: key, statusLabel: STATUS_LABELS[key] }))
     })
   }
 
