@@ -22,6 +22,9 @@
 
   Requires in the parent scope:
     tableHeading    — what this set is of
+
+  Optional: tableHeadingLevel — the heading's level, 2 by default. The size
+  does not follow the level: govuk-heading-m is set here whatever it is.
     tableSegments   — the rows, in the ring's order
     tableCaption    — caption for the table
     tableCountLabel — what the count column counts, named by the caller because
@@ -34,7 +37,13 @@
   it added up — that figure belongs in the heading, where the caller puts it.
 #}
 
-<h3 class="govuk-heading-m govuk-!-margin-bottom-2">{{ tableHeading }}</h3>
+{# The level is the caller's, because only the caller knows what sits above
+   this table. It was a fixed h3, which on every page that uses it put an h3
+   directly under the h1 and skipped a level. Two by default, which is right
+   for a set of figures placed straight under a page heading, and the size
+   class is set here either way, so the level never changes how it looks. #}
+{% set tableHeadingLevel = tableHeadingLevel | default(2) %}
+<h{{ tableHeadingLevel }} class="govuk-heading-m govuk-!-margin-bottom-2">{{ tableHeading }}</h{{ tableHeadingLevel }}>
 
 <table class="govuk-table v3-report-bars govuk-!-margin-bottom-6">
   <caption class="govuk-table__caption govuk-visually-hidden">{{ tableCaption }}</caption>

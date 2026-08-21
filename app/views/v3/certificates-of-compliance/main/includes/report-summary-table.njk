@@ -21,7 +21,12 @@
 {% if tableHeading %}
   {# govuk-heading-s. Both tables in a tab now carry a heading, and at -m two of
      them competed with the tab label above them for the same job. #}
-  <h3 class="govuk-heading-s govuk-!-margin-bottom-2">{{ tableHeading }}</h3>
+  {# The level is the caller's, because only the caller knows what sits above
+   this table. It was a fixed h3, which put an h3 directly under the page h1
+   and skipped a level. The size class is set here either way, so the level
+   never changes how it looks. #}
+{% set tableHeadingLevel = tableHeadingLevel | default(2) %}
+<h{{ tableHeadingLevel }} class="govuk-heading-s govuk-!-margin-bottom-2">{{ tableHeading }}</h{{ tableHeadingLevel }}>
 {% endif %}
 
 {# margin-bottom-9, not -6. Two of these sit one under the other in a tab, and
