@@ -29,8 +29,23 @@
   {# Two figures, because they are two different questions and the second is
      always the larger: the same organisations the Cancelled column above
      counts, and the number of cancellations the regulator actually made. Five
-     of these producers were cancelled more than once. #}
-  <p class="govuk-body govuk-!-margin-bottom-6">{{ report.submissionHistoryTotal }} producers had a certificate cancelled during the period, {{ report.cancelledBreakdown.cancellations }} times between them.</p>
+     of these producers were cancelled more than once.
+
+     A summary list rather than a sentence — each figure is labelled and sits in
+     its own row, so neither has to be picked out of prose. #}
+  {{ govukSummaryList({
+    classes: "govuk-summary-list--no-border govuk-!-margin-bottom-6",
+    rows: [
+      {
+        key: { text: "Total producers" },
+        value: { text: report.submissionHistoryTotal | numComma }
+      },
+      {
+        key: { text: "Total cancelled submissions" },
+        value: { text: report.cancelledBreakdown.cancellations | numComma }
+      }
+    ]
+  }) }}
 
   {% set historyRows = [] %}
   {% for row in report.submissionHistoryRows %}
