@@ -863,10 +863,22 @@ window.GOVUKPrototypeKit.documentReady(() => {
   }
 
   var scrollerResize
-  window.addEventListener('resize', function () {
+  function syncScrollersSoon () {
     window.clearTimeout(scrollerResize)
     scrollerResize = window.setTimeout(syncScrollers, 150)
+  }
+  window.addEventListener('resize', syncScrollersSoon)
+
+  // A table in a tab panel that is not showing has no width to measure, so it
+  // never looks like it overflows and never gets its tab stop. Re-measuring
+  // when a tab is opened catches it. Delegated on the document, because the
+  // tabs are the Design System's and emit no event of their own — and on the
+  // hash too, which is how a tab is opened from a link or the back button.
+  document.addEventListener('click', function (event) {
+    if (event.target.closest('.govuk-tabs__tab, .moj-sub-navigation__link')) syncScrollersSoon()
   })
+  window.addEventListener('hashchange', syncScrollersSoon)
+
   syncScrollers()
 
 })
