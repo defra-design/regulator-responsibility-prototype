@@ -501,7 +501,13 @@ function buildSubmissionHistoryRows (eventsByOrgId) {
     rows.push({
       orgName: last.orgName,
       orgId: orgId,
+      typeLabel: last.typeLabel || null,
       decisions: events.length,
+      // How many times this producer was cancelled, which is not the same as
+      // its number of decisions: one cancelled three times and then accepted
+      // took four decisions and was cancelled three times. This column is what
+      // adds up to the period's total cancellations.
+      cancellations: cancellations.length,
       journey: events.map(function (event) {
         return {
           action: event.action,
@@ -890,10 +896,20 @@ function buildReportViewModel (certs, opts) {
   // cancelled ends the period in one of the three states above, so this is a
   // breakdown of the ring rather than a figure beside it — the three counts add
   // up to the number of organisations that were cancelled at all.
-  acceptedRows.forEach(function (row) { row.cancelled = Boolean(cancelledOrgIds[row.orgId]) })
+  acceptedRows.forEach(function (row) {
+    row.cancelled = Boolean(cancelledOrgIds[row.orgId])
+    // How many times this organisation was accepted in the period. Nearly
+    // always one; a producer accepted, cancelled and accepted again was
+    // accepted twice.
+    const events = eventsByOrgId[row.orgId] || []
+    row.acceptances = events.filter(function (event) { return event.action === 'Accepted' }).length
+  })
 
   const cancelledBreakdown = {
     organisations: Object.keys(cancelledOrgIds).length,
+    // Every cancellation the regulator made, which is larger than the number of
+    // organisations — five producers were cancelled more than once.
+    cancellations: cancellationEvents.length,
     acceptedMet: acceptedRows.filter(function (row) {
       return row.cancelled && row.obligationStatus === 'met'
     }).length,
@@ -1134,11 +1150,16 @@ const CONTACT_COLUMNS = [
   { label: 'Contact email', value: function (r) { return (r.contact || {}).email || 'No data' } }
 ]
 
+// The requirement's field list for the accepted lists, in its order. Count is
+// how many times the organisation was accepted in the period — nearly always
+// one, and two for a producer accepted, cancelled and accepted again.
 const ACCEPTED_COLUMNS = [
   { label: 'Organisation name', value: function (r) { return r.orgName } },
   { label: 'Organisation ID', value: function (r) { return r.orgId } },
   { label: 'Accepted by', value: function (r) { return r.by || 'No data' } },
-  { label: 'Accepted date', value: function (r) { return r.date || 'No data' } }
+  { label: 'Accepted date', value: function (r) { return r.date || 'No data' } },
+  { label: 'Count', value: function (r) { return r.acceptances || 1 } },
+  { label: 'User type', value: function (r) { return r.typeLabel || 'No data' } }
 ]
 
 const REPORT_COLUMNS = {
@@ -1158,7 +1179,8 @@ const REPORT_COLUMNS = {
   ].concat(CONTACT_COLUMNS),
   'not-submitted': [
     { label: 'Organisation name', value: function (r) { return r.orgName } },
-    { label: 'Organisation ID', value: function (r) { return r.orgId } }
+    { label: 'Organisation ID', value: function (r) { return r.orgId } },
+    { label: 'User type', value: function (r) { return r.typeLabel || 'No data' } }
   ].concat(CONTACT_COLUMNS)
 }
 
@@ -1170,10 +1192,21 @@ const REPORT_COLUMNS = {
 // list, so the columns are built from the rows rather than declared once. A
 // producer cancelled three times before it got its certificate right needs four
 // sets; most need two, and their later columns are blank.
+// The requirement's field list for the cancelled list first, in its order, then
+// the three the design adds: the sequence, where it left the producer, and the
+// contact to chase.
+//
+// Cancelled by, date and reason describe the producer's LAST cancellation. One
+// cancelled three times is one row with a Count of 3, and each of those three
+// is spelled out in the decision columns further along.
 const SUBMISSION_HISTORY_COLUMNS = [
   { label: 'Organisation name', value: function (r) { return r.orgName } },
   { label: 'Organisation ID', value: function (r) { return r.orgId } },
-  { label: 'Decisions', value: function (r) { return r.decisions } },
+  { label: 'Cancelled by', value: function (r) { return r.by || 'No data' } },
+  { label: 'Cancelled date', value: function (r) { return r.date || 'No data' } },
+  { label: 'Cancelled reason', value: function (r) { return r.reason || 'No data' } },
+  { label: 'Count', value: function (r) { return r.cancellations } },
+  { label: 'User type', value: function (r) { return r.typeLabel || 'No data' } },
   { label: 'Journey', value: function (r) { return r.journeyLabel } },
   { label: 'Ended on', value: function (r) { return r.endedOn } }
 ].concat(CONTACT_COLUMNS)

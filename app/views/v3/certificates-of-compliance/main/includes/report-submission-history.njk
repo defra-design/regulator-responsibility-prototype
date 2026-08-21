@@ -26,9 +26,11 @@
 
   <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Producers with a cancelled certificate</h2>
 
-  {# The same figure as the Cancelled column above, and the same organisations,
-     so the summary and the list cannot disagree. #}
-  <p class="govuk-body govuk-!-margin-bottom-6">{{ report.submissionHistoryTotal }} producers had a certificate cancelled during the period.</p>
+  {# Two figures, because they are two different questions and the second is
+     always the larger: the same organisations the Cancelled column above
+     counts, and the number of cancellations the regulator actually made. Five
+     of these producers were cancelled more than once. #}
+  <p class="govuk-body govuk-!-margin-bottom-6">{{ report.submissionHistoryTotal }} producers had a certificate cancelled during the period, {{ report.cancelledBreakdown.cancellations }} times between them.</p>
 
   {% set historyRows = [] %}
   {% for row in report.submissionHistoryRows %}
@@ -64,7 +66,7 @@
        markup or a number the sort would read as text. #}
     {% set historyRows = (historyRows.push([
       { html: orgHtml, classes: "govuk-body-s", attributes: { "data-sort-value": row.orgName } },
-      { text: row.decisions, format: "numeric", classes: "govuk-body-s", attributes: { "data-sort-value": row.decisions } },
+      { text: row.cancellations, format: "numeric", classes: "govuk-body-s", attributes: { "data-sort-value": row.cancellations } },
       { html: journeyHtml, classes: "govuk-body-s", attributes: { "data-sort-value": row.journeyLabel } },
       { text: row.endedOn, classes: "govuk-body-s", attributes: { "data-sort-value": row.endedOn } }
     ]), historyRows) %}
@@ -75,10 +77,19 @@
      the reader to work it out. A Nunjucks comment cannot sit inside the object
      literals below, so the notes are here.
 
-     Journey takes half the table. A producer cancelled three times before it
-     was accepted is four tags and three arrows, and the column has to hold all
-     of them on one line. A Nunjucks comment cannot sit inside the array below,
-     so the note is here. #}
+     Cancellations counts this producer's cancellations, not its decisions: one
+     cancelled three times and then accepted took four decisions and was
+     cancelled three times, and the column has to add up to the total in the
+     line above. The journey beside it shows the decisions in full.
+
+     Journey carries no width of its own. Its tags cannot wrap and neither can
+     the list they sit in, so the column claims the width of the longest
+     journey unaided — a producer cancelled three times before it was accepted
+     is four tags and three arrows, and it gets that much. Setting a width as
+     well only took room from Ended on, which then wrapped to three lines.
+
+     A Nunjucks comment cannot sit inside the arrays and object literals below,
+     so the notes are here. #}
   <div class="v3-table-scroll">
     {{ govukTable({
       caption: "[Submission history table caption]",
@@ -91,14 +102,14 @@
           attributes: { "aria-sort": "ascending" }
         },
         {
-          text: "Decisions",
+          text: "Cancellations",
           format: "numeric",
           classes: "govuk-body-s",
           attributes: { "aria-sort": "none", "data-type": "numeric" }
         },
         {
           text: "Journey",
-          classes: "govuk-body-s govuk-!-width-one-half",
+          classes: "govuk-body-s",
           attributes: { "aria-sort": "none" }
         },
         {

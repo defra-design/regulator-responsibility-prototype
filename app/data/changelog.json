@@ -1,17 +1,31 @@
 {
-  "generatedAt": "2026-08-21T09:42:08.389Z",
+  "generatedAt": "2026-08-21T10:06:42.543Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "submission-history-on-report",
-        "title": "fix(report): make the obligated producers ring add up",
-        "body": "Why the ring counted the decisions the regulator took, not the producers they\nwere taken on, so its segments came to 394 against a whole of 390. A producer\naccepted, cancelled and accepted again added two to the accepted segment; a\nproducer accepted in December and cancelled in January added one to accepted\nwhile still owing a certificate.\n\nThe ring is now four states, one row per organisation, and every obligated\nproducer is in exactly one of them:\n\n- Obligations met 287\n- Obligations not met 82\n- Cancelled 9\n- Not submitted 12\n\nThat is 390, and each segment's list is the same length as the segment. The\nspreadsheet's four outcome sheets follow, so they also come to 390.\n\nCancelled is its own state rather than folded into not submitted. Both owe a\ncertificate; one producer has never engaged, the other sent something that was\nrejected and has not tried again.\n\nNo decision is lost. Every cancellation is still counted in the supplementary\ncancellation figures, and any producer with more than one decision has its\nwhole sequence in the submission history list.",
+        "title": "feat(report): make the cancelled producers table sortable",
+        "body": "Why seventeen rows is enough that a reader wants them by decisions or by the\nstate they ended in, not only by name. MoJ sortable headings on all four\ncolumns, opening on Organisation ascending, which is the order the rows\nalready arrive in.\n\nEvery cell carries a data-sort-value: a cell holding a link sorts by its href\nwithout one, and the journey cell holds markup rather than text.",
         "date": "2026-08-21",
-        "isoDate": "2026-08-21T10:23:00+01:00",
-        "fileCount": 12,
+        "isoDate": "2026-08-21T10:48:19+01:00",
+        "fileCount": 16,
         "commits": [
+          {
+            "sha": "cd05780f8cec0a68f0ab160ee8e35c080de3aac0",
+            "shortSha": "cd05780",
+            "subject": "feat(report): make the cancelled producers table sortable",
+            "isoDate": "2026-08-21T10:48:19+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/cd05780f8cec0a68f0ab160ee8e35c080de3aac0"
+          },
+          {
+            "sha": "e3bf35ea411baa547c0d66a670cc69ec0938d169",
+            "shortSha": "e3bf35e",
+            "subject": "fix(report): make cancelled a breakdown of the three states, not a fourth",
+            "isoDate": "2026-08-21T10:42:19+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e3bf35ea411baa547c0d66a670cc69ec0938d169"
+          },
           {
             "sha": "caa49e91e0223231a5344e70d2bb0d538674bfb3",
             "shortSha": "caa49e9",
