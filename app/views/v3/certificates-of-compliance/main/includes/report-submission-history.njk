@@ -1,0 +1,74 @@
+{#
+  Submission history — the producers that took more than one decision.
+
+  The two rings above count decisions. This counts organisations, and puts each
+  one's decisions back in the order they happened: a producer cancelled in
+  December and accepted in January reads as one row here, where the report's own
+  lists have it on two.
+
+  It sits under the cancellations ring because that is what it follows on from —
+  the ring says how many cancelled organisations put it right, and this says
+  what the sequence actually was, including the case the ring cannot show: a
+  certificate accepted first and cancelled afterwards.
+
+  One row per organisation. A producer with a single decision has no sequence to
+  read and is not here.
+
+  Requires in the parent scope:
+    report — view model from app/lib/coc-report.js
+#}
+
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible govuk-!-margin-bottom-8">
+
+<section class="v3-report-history">
+
+  <h2 class="govuk-heading-m">Submission history</h2>
+
+  {% set historyRows = [] %}
+  {% for row in report.submissionHistoryRows %}
+
+    {# The sequence, read left to right. The tag colours are the ones the
+       certificate's own history table uses, so a decision is the same colour
+       wherever the regulator meets it. #}
+    {% set journeyHtml %}
+      <ol class="v3-journey">
+        {% for step in row.journey %}
+          <li class="v3-journey__step">
+            {{ govukTag({
+              text: step.action,
+              classes: "govuk-tag--yellow" if step.action == "Cancelled" else "govuk-tag--teal"
+            }) }}
+          </li>
+        {% endfor %}
+      </ol>
+    {% endset %}
+
+    {# The organisation name is the way into the story — it opens the submission
+       the last decision was taken on, which carries the full history table. #}
+    {% set orgHtml %}
+      <a class="govuk-link govuk-link--no-visited-state" href="{{ row.viewUrl }}">{{ row.orgName }}</a>
+    {% endset %}
+
+    {% set historyRows = (historyRows.push([
+      { html: orgHtml },
+      { text: row.decisions, format: "numeric" },
+      { html: journeyHtml },
+      { text: row.endedOn }
+    ]), historyRows) %}
+  {% endfor %}
+
+  <div class="v3-table-scroll">
+    {{ govukTable({
+      caption: "[Submission history table caption]",
+      captionClasses: "govuk-visually-hidden",
+      head: [
+        { text: "Organisation" },
+        { text: "Decisions", format: "numeric" },
+        { text: "Journey" },
+        { text: "Ended on" }
+      ],
+      rows: historyRows
+    }) }}
+  </div>
+
+</section>

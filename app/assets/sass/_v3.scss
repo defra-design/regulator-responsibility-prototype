@@ -19,6 +19,30 @@
     -webkit-overflow-scrolling: touch;
   }
 
+  // Report — a producer's decisions in the order they happened, as a row of
+  // tags with an arrow between each. A list rather than a sentence, so a screen
+  // reader reads it as the sequence it is.
+  .v3-journey {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: govuk-spacing(1);
+  }
+
+  .v3-journey__step {
+    display: flex;
+    align-items: center;
+    gap: govuk-spacing(1);
+  }
+
+  .v3-journey__step + .v3-journey__step::before {
+    content: "\2192";
+    color: $govuk-secondary-text-colour;
+  }
+
   // Compact table rows: only on list pages with .v3-compact-table
   .v3-compact-table .govuk-table__body .govuk-table__cell {
     font-size: 1rem;
