@@ -1,17 +1,24 @@
 {
-  "generatedAt": "2026-08-21T14:09:57.441Z",
+  "generatedAt": "2026-08-21T14:11:57.525Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "report-status-tags-and-accepted-prefix",
-        "title": "feat(report): drop the Cancelled column from the obligated producers ring",
-        "body": "Why the cancellations now have a ring and two tabs of their own further\ndown the page. A Cancelled column up here was a fourth reading of the same\n23 events, sitting against the one whole they are not a share of — and the\nreader had to work out which of the two rings a figure belonged to.\n\nThe obligated producers ring is of producers and their states, nothing\nelse. The cancellations are reported where they are reported.",
+        "title": "fix(report): let the caller set the figures heading level on both tables",
+        "body": "Why the two table includes carried a fixed h3, the same defect already\nfixed in the chart's figures table. On every report design that uses them\nthat put an h3 straight under the page h1 and skipped a level, so anyone\nnavigating by heading landed on a level with no parent.\n\ntableHeadingLevel is now a variable, 2 by default. The size class is set\ninside each include, so the level moves without the heading changing size.\nreport--tables, report--tables-stacked and reporting now read h1 then h2s.",
         "date": "2026-08-21",
-        "isoDate": "2026-08-21T15:09:41+01:00",
-        "fileCount": 5,
+        "isoDate": "2026-08-21T15:11:57+01:00",
+        "fileCount": 7,
         "commits": [
+          {
+            "sha": "e52598fd6a33fbfb27f4bb2d261a008c70f147d4",
+            "shortSha": "e52598f",
+            "subject": "fix(report): let the caller set the figures heading level on both tables",
+            "isoDate": "2026-08-21T15:11:57+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e52598fd6a33fbfb27f4bb2d261a008c70f147d4"
+          },
           {
             "sha": "072ef36fb334f383d97f885b32d927a48b11367d",
             "shortSha": "072ef36",
