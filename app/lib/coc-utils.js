@@ -500,7 +500,11 @@ function buildEventLog (cert, urls) {
       orgName: cert.orgName,
       type: cert.type,
       typeLabel: cert.typeLabel,
-      obligationStatus: cert.obligationStatus || null,
+      // The entry's OWN outcome where it has one — a producer accepted,
+      // cancelled and accepted again has an outcome per acceptance, and the
+      // certificate-level value is only the last of them. Falls back to the
+      // certificate so a history with no per-entry outcome behaves as before.
+      obligationStatus: entry.obligationStatus || cert.obligationStatus || null,
       action: entry.action,
       // Display form stays whatever the source held — the static JSON already
       // carries '2 November 2026' and reformatting it would be a no-op.

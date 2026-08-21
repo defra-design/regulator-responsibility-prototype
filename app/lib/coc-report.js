@@ -234,6 +234,28 @@ function closeSubmissionWindow (certs, opts) {
       const locked = last.action === 'Accepted'
         ? (hashOf(cert.orgId + '-history-obligation') % 3 === 0 ? 'not-met' : 'met')
         : null
+
+      // INVENTED. Every acceptance carries an outcome, not just the last one,
+      // because "Accepted" on its own does not say whether the producer met
+      // its recycling obligations — which is the question the certificate
+      // exists to answer.
+      //
+      // The data has no verdict for a SUPERSEDED acceptance and never did: a
+      // certificate the regulator went on to cancel had its acceptance
+      // revoked, so nothing was ever recorded against it. These outcomes are
+      // made up, on the same one-in-three split and the same hash the line
+      // above uses, so they are stable between requests.
+      //
+      // They move no figure on the report. The rings count producers by the
+      // state they ENDED in, and this only names states a producer passed
+      // through. The final acceptance keeps the seed above untouched, so the
+      // spread the ratio spin is built around is unchanged.
+      history.forEach(function (entry, step) {
+        if (entry.action !== 'Accepted') return
+        entry.obligationStatus = (locked && step === history.length - 1)
+          ? locked
+          : (hashOf(cert.orgId + '-superseded-obligation-' + step) % 3 === 0 ? 'not-met' : 'met')
+      })
       // The submission the last decision was taken on. Dated just before it,
       // not at the top of the window — by then the producer has re-sent.
       const lastSent = new Date(when.getTime() - (2 + h % 6) * 86400000)
@@ -515,13 +537,27 @@ function buildSubmissionHistoryRows (eventsByOrgId) {
       journey: events.map(function (event) {
         return {
           action: event.action,
+          // What the tag says and what colour it takes. An acceptance carries
+          // its obligation outcome — Met and Not met are the words the
+          // submissions list and the certificate itself use — so the sequence
+          // says what each decision came to rather than only that it happened.
+          //
+          // The colours are the outcome's, not the decision's: green met, red
+          // not met, yellow cancelled. An earlier design gave acceptances a
+          // teal "decision" colour, which put the same words in two colours on
+          // one row once the closing state tag was added.
+          label: event.action === 'Accepted'
+            ? (event.obligationStatus === 'met' ? 'Accepted: Met' : 'Accepted: Not met')
+            : event.action,
+          tagClass: event.action === 'Accepted'
+            ? (event.obligationStatus === 'met' ? 'govuk-tag--green' : 'govuk-tag--red')
+            : 'govuk-tag--yellow',
           date: event.date,
           by: event.by,
           reason: normaliseReason(event.reason),
           viewUrl: event.viewUrl
         }
       }),
-      journeyLabel: events.map(function (event) { return event.action }).join(' \u2192 '),
       // Where the sequence left the producer, not what the last decision was. A
       // cancellation leaves them owing a submission that has not arrived, so the
       // period ends with them not submitted — "Cancelled" named the decision
@@ -544,7 +580,11 @@ function buildSubmissionHistoryRows (eventsByOrgId) {
       // was Accepted ends "Accepted: Met", and printing both would say
       // Accepted twice.
       journeyEndedLabel: (putRight ? events.slice(0, -1) : events)
-        .map(function (event) { return event.action })
+        .map(function (event) {
+          return event.action === 'Accepted'
+            ? (event.obligationStatus === 'met' ? 'Accepted: Met' : 'Accepted: Not met')
+            : event.action
+        })
         .concat(putRight ? (met ? 'Accepted: Met' : 'Accepted: Not met') : 'Not submitted')
         .join(' \u2192 '),
       contact: last.contact || null,
@@ -1345,7 +1385,9 @@ function submissionHistoryColumns (rows) {
     const at = step
     const label = 'Decision ' + (step + 1)
     const decision = function (row) { return row.journey[at] || {} }
-    columns.push({ label: label, value: function (r) { return decision(r).action || '' } })
+    // The decision as the page names it — "Accepted: Met", not "Accepted" —
+    // so the sheet and the journey column on the page say the same words.
+    columns.push({ label: label, value: function (r) { return decision(r).label || decision(r).action || '' } })
     columns.push({ label: label + ' date', value: function (r) { return decision(r).date || '' } })
     columns.push({ label: label + ' by', value: function (r) { return decision(r).by || '' } })
     // Only a cancellation has a reason, so the cell is blank on an acceptance

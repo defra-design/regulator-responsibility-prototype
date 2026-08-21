@@ -61,10 +61,16 @@
        decision before it — instead of a loose word and a tag the reader has to
        put together.
 
-       Two tag vocabularies in one line, which is the point: yellow and teal
-       are the DECISIONS the regulator took, green, red and grey the STATE the
-       period left the producer in. They are the certificate's own colours
-       either way, so a tag means the same thing wherever it is met. #}
+       One vocabulary, the certificate's own: green met, red not met, yellow
+       cancelled, grey not submitted. An acceptance carries its outcome —
+       "Accepted: Met" — because "Accepted" alone does not say whether the
+       producer met its recycling obligations, which is the question the
+       certificate exists to answer.
+
+       An earlier design gave acceptances a teal decision colour and kept
+       green and red for the closing state. That put the same words in two
+       colours on one row, with nothing to tell the reader what the difference
+       meant. #}
     {% set journeyHtml %}
       {# Naming the column inside the cell. A screen reader reading the page in
          browse mode rather than table mode never hears the column header, so
@@ -89,10 +95,7 @@
                  Cancelled, then Cancelled, then Accepted: Not met" — rather
                  than as a run of loose tags. #}
               {% if not loop.first %}<span class="govuk-visually-hidden">then </span>{% endif %}
-              {{ govukTag({
-                text: step.action,
-                classes: "govuk-tag--yellow" if step.action == "Cancelled" else "govuk-tag--teal"
-              }) }}
+              {{ govukTag({ text: step.label, classes: step.tagClass }) }}
             </li>
           {% endif %}
         {% endfor %}
