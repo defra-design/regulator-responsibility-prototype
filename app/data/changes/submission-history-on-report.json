@@ -1,0 +1,45 @@
+{
+  "slug": "submission-history-on-report",
+  "title": "Show a producer's submission history on the report",
+  "type": "new",
+  "categories": [
+    "visual",
+    "logic",
+    "data"
+  ],
+  "date": "2026-08-21",
+  "why": "The report counted decisions, so a producer that was cancelled and then accepted read as two unrelated figures with no way to see it was one organisation.\n\n**What changed**\n\n- A Submission history table under the two charts. One row per producer with more than one decision in the period.\n- Each row shows the decisions in the order they happened, and what the producer ended the period on — obligations met, obligations not met, or cancelled.\n- The organisation name opens the submission the last decision was taken on, which carries the full history table.\n- A fifth sheet in the report spreadsheet, Submission history. The same producers, one row each, with every decision's date, who took it and the reason. How many decision columns there are follows the longest journey in the list.\n\n**A defect this found**\n\n- The cancelled submissions chart counted an organisation as having put it right if an acceptance appeared anywhere in its sequence. A producer accepted in December and cancelled in January was reported as resolved when it still owes a certificate.\n- The last decision now decides. The chart's figures move with it: 17 cancelled organisations, 8 re-submitted, 9 not.\n\n**Before demoing**\n\n- The twelve producers are made up for this experiment. Their decision sequences, dates and reviewers are not real.\n- The table caption is a placeholder.\n\n**Still open**\n\n- The other option the business is being offered — one sheet listing every organisation alphabetically, not only those with a history — is not built.",
+  "milestones": [
+    "coc-iteration-1",
+    "coc-iteration-2"
+  ],
+  "pages": [
+    {
+      "label": "The report",
+      "url": "/v3/certificates-of-compliance/main/dp-report"
+    },
+    {
+      "label": "The report, admin user's allocation journey",
+      "url": "/v3/certificates-of-compliance/allocation/admin-user/dp-report"
+    },
+    {
+      "label": "The requirements this came from",
+      "url": "/docs/certificates-of-compliance/requirements/csoc-report-submission-history-by-organisation"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "The foot of the report",
+      "before": "changes/submission-history-on-report/before--the-report-cancelled-submissions.png",
+      "after": "changes/submission-history-on-report/after--the-report-submission-history.png"
+    }
+  ],
+  "samples": [
+    {
+      "label": "Submission history sheet",
+      "caption": "One row per producer, then a set of columns per decision. Four sets here, because the longest journey in the list is four decisions.",
+      "alt": "The submission history sheet, with columns for organisation name, organisation ID, decisions, journey, ended on, contact name, contact email, and then for each of four decisions its action, date, who took it and the reason.",
+      "image": "changes/submission-history-on-report/csv--submission-history-sheet.png"
+    }
+  ]
+}

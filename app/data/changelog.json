@@ -1,9 +1,40 @@
 {
-  "generatedAt": "2026-08-20T13:39:11.021Z",
+  "generatedAt": "2026-08-21T08:13:25.170Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": "submission-history-on-report",
+        "title": "feat(report): show submission history under the charts",
+        "body": "Why the charts count decisions and cannot show a sequence, so a producer\ncancelled and then accepted read as two unrelated figures. A table under them\nlists those producers one row each, with the decisions in order as tags and\nwhat the producer ended the period on.\n\nThe table caption is a placeholder.",
+        "date": "2026-08-21",
+        "isoDate": "2026-08-21T09:12:31+01:00",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "477f52abbfac017865071ba3102419a86681d3cc",
+            "shortSha": "477f52a",
+            "subject": "feat(report): show submission history under the charts",
+            "isoDate": "2026-08-21T09:12:31+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/477f52abbfac017865071ba3102419a86681d3cc"
+          },
+          {
+            "sha": "826c75a74309cbd3e7c80dbc45daabb0ce8221fd",
+            "shortSha": "826c75a",
+            "subject": "feat(report): add a submission history sheet to the report spreadsheet",
+            "isoDate": "2026-08-21T09:12:24+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/826c75a74309cbd3e7c80dbc45daabb0ce8221fd"
+          },
+          {
+            "sha": "482c678fe6a307f1af8d0bc0624dd48e95565c7a",
+            "shortSha": "482c678",
+            "subject": "feat(report): build the submission history from twelve patterned producers",
+            "isoDate": "2026-08-21T09:12:14+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/482c678fe6a307f1af8d0bc0624dd48e95565c7a"
+          }
+        ]
+      },
       {
         "slug": "donut-centre-figure-at-narrow-desktop",
         "title": "fix(report-chart): step the ring's centre figure down where the ring is smaller",
@@ -1306,23 +1337,6 @@
             "subject": "fix(v3 coc main): normalise submission-status tag colours to the shared mapping",
             "isoDate": "2026-07-14T12:36:23+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/dabf85d05bd3162fef2680c6b8164b96019fcf8a"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v3 coc main): match search-result status tags to allocation",
-        "body": "The main certificates search results rendered Pending as dark-grey and\nAccepted as blue, unlike the allocation listings (Pending blue, Accepted\nteal). Align to the allocation scheme so the Pending tag matches and\nAccepted stays distinguishable from Pending.",
-        "date": "2026-07-14",
-        "isoDate": "2026-07-14T12:32:12+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "54a0451cb9e50ba6af54e69215e5222419777061",
-            "shortSha": "54a0451",
-            "subject": "fix(v3 coc main): match search-result status tags to allocation",
-            "isoDate": "2026-07-14T12:32:12+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/54a0451cb9e50ba6af54e69215e5222419777061"
           }
         ]
       }
@@ -5681,6 +5695,74 @@
     ],
     "design-system-branding": [
       {
+        "slug": null,
+        "title": "revert(docs): drop the \"Work in progress\" tag from the doc pages",
+        "body": "Why the library is now called \"Notes and thinking\" and the index says plainly\nthat none of this is signed off, so a tag on every page repeats what the name\nalready carries.\n\nRemoves the tag, its include, and the injection step in lib/docs-chrome.js,\nwhich is back to rendering the header and the footer. Recoverable from\n7bd50006 if it is wanted again.",
+        "date": "2026-08-20",
+        "isoDate": "2026-08-20T17:44:02+01:00",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "454563948654b55149b370fd25d5364a2c2a6bbf",
+            "shortSha": "4545639",
+            "subject": "revert(docs): drop the \"Work in progress\" tag from the doc pages",
+            "isoDate": "2026-08-20T17:44:02+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/454563948654b55149b370fd25d5364a2c2a6bbf"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "content(docs): rename the library from \"Documentation\" to \"Notes and thinking\"",
+        "body": "Why \"documentation\" reads as a settled record, and this is where ideas,\nconcepts and analysis get written down before anyone has agreed them. The name\nnow says what the library is for.\n\nRenamed everywhere it is read: the service navigation item, the index heading\nand its banner, the \"View documentation\" link on the prototype homepage, the\nblue tag on all 69 artefacts and the Markdown docs, and the 50 back links into\nthe library. The two not-found messages drop the word rather than take the new\nname — \"Page not found\" reads better than a library name in an error. The /docs\nURL is unchanged, so no link anywhere breaks.\n\nThe orange \"Work in progress\" tag stays alongside the renamed blue one.",
+        "date": "2026-08-20",
+        "isoDate": "2026-08-20T17:41:47+01:00",
+        "fileCount": 79,
+        "commits": [
+          {
+            "sha": "46352fd9df8fe014c46d787832fcf2f3134ac4e0",
+            "shortSha": "46352fd",
+            "subject": "content(docs): rename the library from \"Documentation\" to \"Notes and thinking\"",
+            "isoDate": "2026-08-20T17:41:47+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/46352fd9df8fe014c46d787832fcf2f3134ac4e0"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "refactor(docs): move the work-in-progress tag above the heading caption",
+        "body": "Why in the phase banner the tag read as a label on the library rather than on\nthe page, and the banner already carries the \"Documentation\" tag.\n\nIt now sits on a line of its own directly above the heading caption — above the\n<h1> on the pages that have no caption — so it reads as the status of the doc\nyou are about to read, in the same place on every page.",
+        "date": "2026-08-20",
+        "isoDate": "2026-08-20T16:42:11+01:00",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "7bd50006841cb11028ac71aef45b9e20a001eb09",
+            "shortSha": "7bd5000",
+            "subject": "refactor(docs): move the work-in-progress tag above the heading caption",
+            "isoDate": "2026-08-20T16:42:11+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7bd50006841cb11028ac71aef45b9e20a001eb09"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(docs): tag every documentation page as work in progress",
+        "body": "Why nothing on a doc page said the documentation is still moving, so a reader\narriving from a link had no way to tell a settled decision from a draft.\n\nA \"Work in progress\" tag now sits beside the \"Documentation\" tag in the phase\nbanner on every page in the library — the Markdown docs, the library index and\nthe 73 self-contained HTML artefacts. It is defined once, in\nviews/includes/defra-chrome/docs-wip-tag.njk, and reaches the artefacts the way\nthe header and footer already do: spliced in at request time by\nlib/docs-chrome.js, so no artefact carries its own copy to drift.",
+        "date": "2026-08-20",
+        "isoDate": "2026-08-20T16:37:23+01:00",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "5e302ae2d405a80beff8331160146831aaa65e61",
+            "shortSha": "5e302ae",
+            "subject": "feat(docs): tag every documentation page as work in progress",
+            "isoDate": "2026-08-20T16:37:23+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5e302ae2d405a80beff8331160146831aaa65e61"
+          }
+        ]
+      },
+      {
         "slug": "docs-code-copy",
         "title": "feat(docs): copy to clipboard on every code block",
         "body": "These pages exist to be copied out of — an implementation doc is written so\nsomeone can take the code to another repo, and dragging a selection through a\nthirty-line box that scrolls sideways is the one awkward part of that.\n\nLoaded from the docs footer include, which is the only file common to both ways\na docs page is built: layouts/main.njk renders it for the Markdown docs, and\nlib/docs-chrome.js splices it into the hand-authored .html artefacts, which have\nno layout to inherit a block from. One script tag reaches every docs page.\n\nThe button is added by script and only where the Clipboard API exists, so a page\nwithout it keeps selectable text and gains nothing that does not work. It sits\nin the grey label bar where a block has one and over the corner of the code\nwhere it does not. It is a real govuk-button so the focus and active states are\nthe Design System's; the fill is white because the secondary button's grey is\nthe same grey as the bar it sits in, and at rest it read as a bold word rather\nthan a control.",
@@ -6196,74 +6278,6 @@
             "subject": "refactor(branding): make the Defra chrome reusable macros applied per folder",
             "isoDate": "2026-08-13T15:32:59+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fb5a08fbb0f4cc56e87b8796ca39522ff8f2cc58"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(branding): bring the Defra footer to parity and reuse GDS styles",
-        "body": "Footer now carries the same information as the v1 GDS footer — the get help\ncontact details alongside the existing support links — leaving out the Crown\ncopyright, the Open Government Licence lock-up and the prototype tools panel.\n\nHeader and footer both sit on the standard `govuk-width-container`, replacing\nthe doubled width container in the footer and the unstyled `hods-width-container`\nclass. The footer sticks to the bottom of the viewport on short pages, done with\n`position: sticky` rather than a flex body — flexing the body suppresses the\ncross-axis stretch on `.govuk-width-container` and knocks the page content out\nof line with the chrome. Header keyline drops from 10px to 8px.\n\nReuse: the footer's inline list, headings, body copy and link behaviour now come\nfrom `govuk-footer__inline-list`, `govuk-heading-s`, `govuk-body-s`, the spacing\noverrides and `govuk-link-common`. Only the Defra link grey remains bespoke.\n\nAccessibility:\n- footer links declare their own focus state instead of relying on the global\n  `a:focus` that the DWP frontend plugin happens to ship\n- account menu separator is a border rather than a `content: \"|\"` pseudo-element\n  that screen readers announce as a stray character\n- the organisation lock-up links to the homepage, matching the GOV.UK header\n- account menu gains visually hidden \"Signed in as\" / \"Organisation:\" context\n- dropped `user-select: none` from the organisation name",
-        "date": "2026-08-13",
-        "isoDate": "2026-08-13T13:15:15+01:00",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "33cc4aa5bd53cfcc9df5b88667dc93723269aad0",
-            "shortSha": "33cc4aa",
-            "subject": "feat(branding): bring the Defra footer to parity and reuse GDS styles",
-            "isoDate": "2026-08-13T13:15:15+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/33cc4aa5bd53cfcc9df5b88667dc93723269aad0"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Move caseworking-patterns library under includes",
-        "body": "Nest the self-contained Defra caseworking chrome library from\napp/views/caseworking-patterns/ into app/views/includes/caseworking-patterns/\nand update the include paths, README, and comment references. SCSS partial\nand .caseworking-patterns class names are unchanged.",
-        "date": "2026-07-10",
-        "isoDate": "2026-07-10T12:47:15+01:00",
-        "fileCount": 7,
-        "commits": [
-          {
-            "sha": "e04ec223b7d5e1f02493d5b934b3d4b1e41c3c12",
-            "shortSha": "e04ec22",
-            "subject": "Move caseworking-patterns library under includes",
-            "isoDate": "2026-07-10T12:47:15+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e04ec223b7d5e1f02493d5b934b3d4b1e41c3c12"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(v3): move branding exploration from caseworking/ to v3 root",
-        "body": "Branding is a cross-cutting design-system exploration, not a caseworking\nfeature. Drops its unused empty scenario stubs and removes it from the\nscenario scaffolder's caseworking feature set.",
-        "date": "2026-07-02",
-        "isoDate": "2026-07-02T20:53:10+01:00",
-        "fileCount": 8,
-        "commits": [
-          {
-            "sha": "69856727784a836c4275722329c30110e196cd9c",
-            "shortSha": "6985672",
-            "subject": "refactor(v3): move branding exploration from caseworking/ to v3 root",
-            "isoDate": "2026-07-02T20:53:10+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/69856727784a836c4275722329c30110e196cd9c"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(caseworking): consolidate all caseworking-tab explorations under /v3/caseworking",
-        "body": "Move every exploration linked from the index Caseworking tab under a single\nroot: views to app/views/v3/caseworking/<feature>/ and URLs to /v3/caseworking/...\n\n- casework, data-comparison, org-single-view, org-single-view-poc\n- registration + packaging submission allocation\n- dashboard, branding, historical-certificates (pulled out of certificates-of-compliance/)\n\nRoute files keep their names/location in app/routes/v3/; only mount paths and\nrender paths changed. Data files stay in app/data/. The scenario scaffolder and\nscenarios.js were generalized with a CASEWORKING_FEATURES allowlist so the moved\ndashboard/branding/historical trio keep their 'About this scenario' overlay;\ntheir old /scenario URLs now redirect to the regulator index. Frozen snapshots\nleft unedited. index.njk, VERSION.md and doc cross-links re-pointed.\n\nBundles related in-progress caseworking exploration already in the working tree\n(data-comparison POC, problem statements, compare-submissions table) per request.",
-        "date": "2026-06-18",
-        "isoDate": "2026-06-18T09:25:56+01:00",
-        "fileCount": 189,
-        "commits": [
-          {
-            "sha": "9c23798f118fa6f1efec143158ad15cfd82be023",
-            "shortSha": "9c23798",
-            "subject": "refactor(caseworking): consolidate all caseworking-tab explorations under /v3/caseworking",
-            "isoDate": "2026-06-18T09:25:56+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9c23798f118fa6f1efec143158ad15cfd82be023"
           }
         ]
       }
