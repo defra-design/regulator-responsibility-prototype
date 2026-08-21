@@ -54,6 +54,11 @@
        decision was a cancellation ends Not submitted, which is not that
        decision restated, so the cancellation stays and the state follows it.
 
+       "Accepted:" is inside the closing tag rather than in front of it, so the
+       state is one object at the end of the sequence — the same shape as every
+       decision before it — instead of a loose word and a tag the reader has to
+       put together.
+
        Two tag vocabularies in one line, which is the point: yellow and teal
        are the DECISIONS the regulator took, green, red and grey the STATE the
        period left the producer in. They are the certificate's own colours
@@ -70,7 +75,11 @@
          for — that these are a sequence, and which position each is in. #}
       <ol class="v3-journey" role="list">
         {% for step in row.journey %}
-          {% if not (loop.last and row.endedOnPrefix) %}
+          {# endedOnKey is 'cancelled' only where the last decision was a
+             cancellation. Anywhere else the producer ended accepted, and the
+             state below carries that acceptance, so the decision is dropped
+             here rather than drawn twice. #}
+          {% if not (loop.last and row.endedOnKey != 'cancelled') %}
             <li class="v3-journey__step">
               {# The arrow between two tags is a CSS pseudo-element, and a
                  sighted reader gets the sequence from it. "then" is that arrow
@@ -90,8 +99,7 @@
            cancelled at least once — so it always takes the "then". #}
         <li class="v3-journey__step">
           <span class="govuk-visually-hidden">then </span>
-          {%- if row.endedOnPrefix %}{{ row.endedOnPrefix }} {% endif -%}
-          {{ govukTag({ text: row.endedOnTag, classes: row.endedOnTagClass }) }}
+          {{ govukTag({ text: row.endedOn, classes: row.endedOnTagClass }) }}
         </li>
       </ol>
     {% endset %}
@@ -100,14 +108,6 @@
        the last decision was taken on, which carries the full history table. #}
     {% set orgHtml %}
       <a class="govuk-link govuk-link--no-visited-state" href="{{ row.viewUrl }}">{{ row.orgName }}</a>
-    {% endset %}
-
-    {# Why the regulator cancelled. Where a producer was cancelled more than
-       once this is the most recent cancellation's reason, which is the same
-       one the Cancelled table and the spreadsheet describe the row by. Wording
-       and empty state copied from that table so the two cannot drift. #}
-    {% set reasonHtml %}
-      {% if row.reason %}{{ row.reason }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
     {% endset %}
 
     {# Every cell carries data-sort-value. A cell holding a link sorts by its
@@ -120,8 +120,7 @@
       { html: orgHtml, classes: "govuk-body-s", attributes: { "data-sort-value": row.orgName } },
       { text: row.orgId, classes: "govuk-body-s", attributes: { "data-sort-value": row.orgId } },
       { text: row.cancellations, format: "numeric", classes: "govuk-body-s", attributes: { "data-sort-value": row.cancellations } },
-      { html: journeyHtml, classes: "govuk-body-s", attributes: { "data-sort-value": row.journeyEndedLabel } },
-      { html: reasonHtml, classes: "govuk-body-s", attributes: { "data-sort-value": row.reason } }
+      { html: journeyHtml, classes: "govuk-body-s", attributes: { "data-sort-value": row.journeyEndedLabel } }
     ]), historyRows) %}
   {% endfor %}
 
@@ -177,11 +176,6 @@
           text: "Journey",
           classes: "govuk-body-s",
           attributes: { "aria-sort": "none" }
-        },
-        {
-          text: "Cancelled reason",
-          classes: "govuk-body-s",
-          attributes: { "aria-sort": "none" }
         }
       ],
       rows: historyRows
@@ -189,7 +183,12 @@
   </div>
   {% endset %}
 
-  {# One row per cancellation rather than per organisation, which is what makes
+  {# Cancelled reason is not a column here. A producer cancelled three times
+     has three reasons and one row, so the column could only ever show the most
+     recent — and the ring above now breaks every cancellation down by reason,
+     with the tab beside this one carrying a reason against each cancellation.
+
+     One row per cancellation rather than per organisation, which is what makes
      this list the longer of the two: a producer cancelled three times is three
      rows here and one row in the tab beside it.
 
