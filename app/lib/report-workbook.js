@@ -30,7 +30,17 @@ const SHEETS = [
   { section: 'obligations-met', name: 'Obligations met', rows: function (r) { return r.obligationsMetRows } },
   { section: 'obligations-not-met', name: 'Obligations not met', rows: function (r) { return r.obligationsNotMetRows } },
   { section: 'not-submitted', name: 'Not submitted', rows: function (r) { return r.notSubmittedRows } },
-  { section: 'cancelled', name: 'Cancelled', rows: function (r) { return r.cancelledRows } }
+  { section: 'cancelled', name: 'Cancelled', rows: function (r) { return r.cancelledRows } },
+  // Last, because it is the only sheet that cuts across the other four rather
+  // than holding a population of its own. Its organisations are already on the
+  // sheets above, split across them a decision at a time; this puts each one's
+  // decisions back in order under a single row.
+  {
+    section: 'submission-history',
+    name: 'Submission history',
+    rows: function (r) { return r.submissionHistoryRows },
+    columns: cocReport.submissionHistoryColumns
+  }
 ]
 
 // The schemes file, on the same four columns sets. A scheme is judged under
@@ -59,7 +69,20 @@ const COLUMN_WIDTHS = {
   'Cancelled reason': 38,
   'Re-submitted': 14,
   'Contact name': 24,
-  'Contact email': 36
+  'Contact email': 36,
+  Journey: 34,
+  'Ended on': 20,
+  Decisions: 12
+}
+
+// The per-decision columns are numbered, so they cannot be listed by name.
+// Reason is the one that runs long.
+function widthFor (label) {
+  if (COLUMN_WIDTHS[label]) return COLUMN_WIDTHS[label]
+  if (/^Decision \d+ reason$/.test(label)) return 38
+  if (/^Decision \d+ (date|by)$/.test(label)) return 18
+  if (/^Decision \d+$/.test(label)) return 14
+  return 20
 }
 
 /**
@@ -79,15 +102,17 @@ async function buildWorkbook (sheets, report, opts) {
   workbook.created = downloadedOn
 
   sheets.forEach(function (sheet) {
-    const columns = cocReport.REPORT_COLUMNS[sheet.section]
     const rows = sheet.rows(report) || []
+    // A sheet whose columns depend on its rows builds its own; the rest take
+    // the shared definitions the CSV uses.
+    const columns = sheet.columns ? sheet.columns(rows) : cocReport.REPORT_COLUMNS[sheet.section]
     // The tab label carries its count, as it does on the page, so the shape of
     // the period is readable from the sheet tabs alone.
     const worksheet = workbook.addWorksheet(
       (sheet.name + ' (' + rows.length + ')').slice(0, MAX_SHEET_NAME))
 
     worksheet.columns = columns.map(function (col) {
-      return { header: col.label, key: col.label, width: COLUMN_WIDTHS[col.label] || 20 }
+      return { header: col.label, key: col.label, width: widthFor(col.label) }
     })
 
     rows.forEach(function (row) {
