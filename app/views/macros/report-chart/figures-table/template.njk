@@ -65,7 +65,6 @@
   can see.
 #}
 {% from "govuk/components/table/macro.njk" import govukTable %}
-{% from "govuk/components/tag/macro.njk" import govukTag %}
 
 {# The heading over the figures, unchanged and where it has always been. It
    names what the ring is of, and this is where that is read. The caption below
@@ -123,24 +122,15 @@
 {% endif %}
 
 {% for segment in params.segments %}
-  {# The state, named twice over: the swatch is the arc's exact colour and ties
-     the row to its slice, the tag is the one the submissions list and the
-     certificate itself put on that state. The swatch cannot be dropped in
-     favour of the tag — a tag is a pale fill and the arc is a solid one, so a
-     green tag beside a green arc is not the same green and stops reading as a
-     key to the ring.
+  {# The state, named in the words the rest of the journey uses, with the
+     swatch beside it. No tag: the swatch is already the arc's exact colour and
+     is doing the colour's work here, and a tag on every row of a three-row
+     table put a second, paler block of the same colour beside the first.
 
-     A segment with no tag falls back to its label. The compliance scheme
-     report names its states in prose ("Regulation 43 compliant"), which is not
-     a tag anywhere in the journey. #}
+     The tables elsewhere in the report do carry the tag — they have no swatch
+     and no ring to key to. #}
   {% set statusHtml %}
-    <span class="app-report-chart-table__swatch app-report-chart-table__swatch--{{ segment.key }}" aria-hidden="true"></span>
-    {%- if segment.tag -%}
-      {%- if segment.prefix %}{{ segment.prefix }} {% endif -%}
-      {{ govukTag({ text: segment.tag, classes: segment.tagClass }) }}
-    {%- else -%}
-      {{ segment.label }}
-    {%- endif -%}
+    <span class="app-report-chart-table__swatch app-report-chart-table__swatch--{{ segment.key }}" aria-hidden="true"></span>{{ segment.label }}
   {% endset %}
 
   {# data-segment-item and the tab stop go on the row's header cell: the

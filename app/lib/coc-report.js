@@ -523,8 +523,19 @@ function buildSubmissionHistoryRows (eventsByOrgId) {
       // period ends with them not submitted — "Cancelled" named the decision
       // rather than the state.
       endedOn: putRight
-        ? (met ? 'Accepted, obligations met' : 'Accepted, obligations not met')
+        ? (met ? 'Accepted: Met' : 'Accepted: Not met')
         : 'Not submitted',
+      // The same state, split so the table can tag it: the words that go
+      // before the tag, then the tag's text and colour. These are the three
+      // states the ring is of, named the way the submissions list names them,
+      // so a producer's outcome is the same word and the same colour wherever
+      // the regulator meets it. Follows the displayStatus / displayStatusClass
+      // convention the certificate lists already use.
+      endedOnPrefix: putRight ? 'Accepted:' : null,
+      endedOnTag: putRight ? (met ? 'Met' : 'Not met') : 'Not submitted',
+      endedOnTagClass: putRight
+        ? (met ? 'govuk-tag--green' : 'govuk-tag--red')
+        : 'govuk-tag--grey',
       endedOnKey: putRight ? (met ? 'met' : 'not-met') : 'cancelled',
       contact: last.contact || null,
       viewUrl: last.viewUrl,
@@ -642,14 +653,6 @@ function buildDonutSegments (parts, opts) {
     const segment = {
       key: part.key,
       label: part.label,
-      // How the figures table names this state: the words before the tag, the
-      // tag's text and the tag's colour. Carried through rather than derived,
-      // because only the caller knows what its states are called. Absent on a
-      // caller that names its states in prose, and the table falls back to the
-      // label.
-      prefix: part.prefix || null,
-      tag: part.tag || null,
-      tagClass: part.tagClass || null,
       count: part.count,
       percent: percents[index],
       url: tabUrlFor(part.tab),
@@ -813,19 +816,14 @@ function buildReportViewModel (certs, opts) {
   //
   // Each state is named the way the rest of the journey names it. Met and Not
   // met are the words on the certificate itself and on the submissions list,
-  // so a state is the same word wherever the regulator meets it, and each
-  // carries the tag that list gives it. The prefix says which of the two
-  // things a row is stating: Met and Not met are obligation outcomes, and only
-  // an accepted certificate has one. Not submitted has no prefix because there
-  // is no certificate to have accepted.
-  //
-  // tag and tagClass follow the displayStatus / displayStatusClass convention
-  // the certificate lists already use. A segment without them falls back to its
-  // label, which is what the compliance scheme report does.
+  // so a state is the same word wherever the regulator meets it. The prefix
+  // says which of the two things a row is stating: Met and Not met are
+  // obligation outcomes, and only an accepted certificate has one. Not
+  // submitted takes no prefix — there is no certificate to have accepted.
   const segments = buildDonutSegments([
-    { key: 'accepted-met', label: 'Accepted: Met', prefix: 'Accepted:', tag: 'Met', tagClass: 'govuk-tag--green', count: acceptedMet, tab: 'obligations-met' },
-    { key: 'accepted-not-met', label: 'Accepted: Not met', prefix: 'Accepted:', tag: 'Not met', tagClass: 'govuk-tag--red', count: acceptedNotMet, tab: 'obligations-not-met' },
-    { key: 'not-submitted', label: 'Not submitted', tag: 'Not submitted', tagClass: 'govuk-tag--grey', count: notSubmitted, tab: 'not-submitted' }
+    { key: 'accepted-met', label: 'Accepted: Met', count: acceptedMet, tab: 'obligations-met' },
+    { key: 'accepted-not-met', label: 'Accepted: Not met', count: acceptedNotMet, tab: 'obligations-not-met' },
+    { key: 'not-submitted', label: 'Not submitted', count: notSubmitted, tab: 'not-submitted' }
   ], { tabUrlFor: options.tabUrlFor })
 
   // Derived from the segments rather than rounded again, so the headline
