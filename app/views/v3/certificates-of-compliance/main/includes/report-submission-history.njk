@@ -21,11 +21,13 @@
     report — view model from app/lib/coc-report.js
 #}
 
-<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible govuk-!-margin-bottom-8">
+{# No rule above this section. The tabs draw their own line across the page a
+   few pixels below where one would sit, and two horizontal lines that close
+   together read as a mistake. The spacing the rule carried is kept on the
+   section itself so the break is still there to the eye. #}
+<section class="v3-report-history govuk-!-margin-top-9">
 
-<section class="v3-report-history">
-
-  <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Producers with a cancelled certificate</h2>
+  <h2 class="govuk-heading-m govuk-!-margin-bottom-6">Producers with a cancelled certificate</h2>
 
   {# Two figures, because they are two different questions and the second is
      always the larger: the same organisations the Cancelled column above
@@ -192,10 +194,11 @@
      this list the longer of the two: a producer cancelled three times is three
      rows here and one row in the tab beside it.
 
-     Newest first, because the question this list answers is what the regulator
-     has been cancelling and why — the reasons are the point of it, and the
-     recent ones are the ones worth reading. The view model already sorts the
-     events that way.
+     Organisation ascending, as the producers tab opens, so switching between
+     the tabs does not reorder the names underneath. Within a producer the
+     cancellations read newest first, so its own sequence still tells a story.
+     The view model sorts them that way, which is what lets the header claim
+     the sort.
 
      No Journey and no Ended on. Both describe an organisation's whole period,
      and a row here is one decision inside it; they are in the producers tab,
@@ -228,7 +231,7 @@
   {% set submissionsPanel %}
   <div class="v3-table-scroll">
     {{ govukTable({
-      caption: "Every cancellation, newest first, with who made it and why",
+      caption: "Every cancelled submission, with who cancelled it and why",
       captionClasses: "govuk-visually-hidden",
       attributes: { "data-module": "moj-sortable-table" },
       firstCellIsHeader: true,
@@ -236,7 +239,7 @@
         {
           text: "Organisation",
           classes: "govuk-body-s govuk-!-width-one-quarter",
-          attributes: { "aria-sort": "none" }
+          attributes: { "aria-sort": "ascending" }
         },
         {
           text: "Organisation ID",
@@ -246,7 +249,7 @@
         {
           text: "Cancelled date",
           classes: "govuk-body-s",
-          attributes: { "aria-sort": "descending", "data-type": "date" }
+          attributes: { "aria-sort": "none", "data-type": "date" }
         },
         {
           text: "Cancelled by",

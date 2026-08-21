@@ -802,7 +802,17 @@ function buildReportViewModel (certs, opts) {
 
   acceptedRows.sort(byNewest)
   endedCancelledRows.sort(byNewest)
-  cancellationEvents.sort(byNewest)
+  // Organisation first, and newest first within a producer. The table this
+  // renders opens sorted on Organisation, as the producers tab beside it does,
+  // so the rows have to ARRIVE in that order for the header's aria-sort to be
+  // telling the truth rather than claiming a sort the rows do not have. Same
+  // comparator as the producers list, so the two tabs order the same names the
+  // same way. A producer's own cancellations still read newest first inside
+  // its block.
+  cancellationEvents.sort(function (a, b) {
+    if (a.orgName !== b.orgName) return a.orgName.localeCompare(b.orgName)
+    return byNewest(a, b)
+  })
   notSubmittedRows.sort(function (a, b) { return a.orgName.localeCompare(b.orgName) })
 
   const notSubmitted = notSubmittedRows.length
