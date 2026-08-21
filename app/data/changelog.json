@@ -1,17 +1,31 @@
 {
-  "generatedAt": "2026-08-21T14:11:57.525Z",
+  "generatedAt": "2026-08-21T14:16:30.283Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "report-status-tags-and-accepted-prefix",
-        "title": "fix(report): let the caller set the figures heading level on both tables",
-        "body": "Why the two table includes carried a fixed h3, the same defect already\nfixed in the chart's figures table. On every report design that uses them\nthat put an h3 straight under the page h1 and skipped a level, so anyone\nnavigating by heading landed on a level with no parent.\n\ntableHeadingLevel is now a variable, 2 by default. The size class is set\ninside each include, so the level moves without the heading changing size.\nreport--tables, report--tables-stacked and reporting now read h1 then h2s.",
+        "title": "feat(report): open the cancelled submissions tab sorted by organisation",
+        "body": "Why it opened sorted on Cancelled date while the producers tab beside it\nopened on Organisation, so switching tabs reordered the names underneath.\n\nSorted on Organisation now, in the view model rather than only in the\nheader, because the rows have to arrive in that order for aria-sort to be\ntelling the truth. Within a producer its cancellations still read newest\nfirst, so a producer cancelled twice still shows its own sequence.\n\nAlso drops the rule above \"Producers with a cancelled certificate\". The\ntabs draw their own line a few pixels below where it sat, and two\nhorizontal rules that close together read as a mistake. The spacing it\ncarried moves onto the section, and the heading gains room above the tabs.",
         "date": "2026-08-21",
-        "isoDate": "2026-08-21T15:11:57+01:00",
+        "isoDate": "2026-08-21T15:16:15+01:00",
         "fileCount": 7,
         "commits": [
+          {
+            "sha": "5e9e184444661226c846540aa006e5a58c8b188a",
+            "shortSha": "5e9e184",
+            "subject": "feat(report): open the cancelled submissions tab sorted by organisation",
+            "isoDate": "2026-08-21T15:16:15+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5e9e184444661226c846540aa006e5a58c8b188a"
+          },
+          {
+            "sha": "314a6b30f910a41f2a699496ac1815b2d32fc6d2",
+            "shortSha": "314a6b3",
+            "subject": "content(report): call the reasons ring Cancelled submissions",
+            "isoDate": "2026-08-21T15:16:15+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/314a6b30f910a41f2a699496ac1815b2d32fc6d2"
+          },
           {
             "sha": "e52598fd6a33fbfb27f4bb2d261a008c70f147d4",
             "shortSha": "e52598f",
