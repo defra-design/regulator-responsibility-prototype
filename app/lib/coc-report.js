@@ -813,6 +813,29 @@ function buildReportViewModel (certs, opts) {
     if (a.orgName !== b.orgName) return a.orgName.localeCompare(b.orgName)
     return byNewest(a, b)
   })
+
+  // Which of this producer's cancellations each one is — "2 of 3" — numbered
+  // OLDEST first, so the number follows the order they happened rather than
+  // the order a table happens to be sorted in.
+  //
+  // toRow already carries a count, and it is the wrong one here: that is the
+  // decision's position in the producer's whole sequence, so a producer
+  // accepted, cancelled and accepted again has one cancellation and toRow
+  // calls it "2 of 3". On a list of cancellations only, that reads as a
+  // cancellation number and is wrong.
+  const cancellationsByOrg = {}
+  cancellationEvents.forEach(function (row) {
+    cancellationsByOrg[row.orgId] = cancellationsByOrg[row.orgId] || []
+    cancellationsByOrg[row.orgId].push(row)
+  })
+  Object.keys(cancellationsByOrg).forEach(function (orgId) {
+    const group = cancellationsByOrg[orgId].slice().sort(function (a, b) {
+      return String(a.dateIso || '').localeCompare(String(b.dateIso || ''))
+    })
+    group.forEach(function (row, index) {
+      row.cancellationLabel = (index + 1) + ' of ' + group.length
+    })
+  })
   notSubmittedRows.sort(function (a, b) { return a.orgName.localeCompare(b.orgName) })
 
   const notSubmitted = notSubmittedRows.length
@@ -1230,6 +1253,27 @@ const ACCEPTED_COLUMNS = [
   { label: 'User type', value: function (r) { return r.typeLabel || 'No data' } }
 ]
 
+// One row per CANCELLATION rather than per organisation. The sheet beside it
+// is one row per producer and answers who was cancelled; this one answers what
+// was cancelled and why, which is a different question with a different number
+// of answers — 23 against 17, because five producers were cancelled more than
+// once.
+//
+// Every column here describes the single cancellation the row IS, so there is
+// nothing to summarise: Cancelled by and Cancelled reason mean exactly one
+// thing each. That is precisely why the per-producer sheet cannot carry them,
+// and why this sheet exists.
+const CANCELLATION_COLUMNS = [
+  { label: 'Organisation name', value: function (r) { return r.orgName } },
+  { label: 'Organisation ID', value: function (r) { return r.orgId } },
+  // Which of this producer's cancellations this row is — "2 of 3". Without it
+  // a producer appearing three times reads as the same row copied out.
+  { label: 'Cancellation', value: function (r) { return r.cancellationLabel } },
+  { label: 'Cancelled date', value: function (r) { return r.date || 'No data' } },
+  { label: 'Cancelled by', value: function (r) { return r.by || 'No data' } },
+  { label: 'Cancelled reason', value: function (r) { return r.reason || 'No data' } }
+]
+
 const REPORT_COLUMNS = {
   // The two accepted lists carry no Recycling obligations column. Which tab you
   // are in IS the obligation outcome now, so a column repeating it would say
@@ -1317,7 +1361,11 @@ function submissionHistoryColumns (rows) {
 const SECTION_LABELS = {
   'obligations-met': 'Obligations met',
   'obligations-not-met': 'Obligations not met',
-  cancelled: 'Cancelled',
+  // Two cancelled lists now, over the same cancellations counted two ways, so
+  // each says which of the two it is. Neither can take the page's colon:
+  // exceljs throws on a colon in a sheet name and the download 500s.
+  cancelled: 'Cancelled (by producer)',
+  cancellations: 'Cancelled (by submission)',
   'not-submitted': 'Not submitted',
   'submission-history': 'Producers with multiple changes in state'
 }
@@ -1361,6 +1409,7 @@ function needsChasing (row) {
   return row.statusKey !== 'obligations-met'
 }
 
+REPORT_COLUMNS.cancellations = CANCELLATION_COLUMNS
 REPORT_COLUMNS.all = COMBINED_COLUMNS
 SECTION_LABELS.all = 'All'
 STATUS_LABELS.all = 'All'

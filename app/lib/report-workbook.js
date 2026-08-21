@@ -3,7 +3,7 @@
 // ============================================
 //
 // The report as an .xlsx with one sheet per tab, so the file opens the same
-// shape the page has: four lists, each named, each with its own columns.
+// shape the page has: five lists, each named, each with its own columns.
 //
 // A CSV cannot do this. It is one table of plain text — no sheets, no column
 // widths, no header formatting — so the whole report in one CSV meant stacking
@@ -26,9 +26,14 @@ const ExcelJS = require('exceljs')
 const cocReport = require('./coc-report')
 
 // One sheet per tab, in the order the tabs appear on the page.
+//
+// The two accepted sheets are named for the state they hold, as the page names
+// it — with a dash where the page has a colon. That is not a style choice:
+// exceljs rejects a colon in a sheet name outright and the download 500s
+// rather than producing an odd-looking file.
 const SHEETS = [
-  { section: 'obligations-met', name: 'Obligations met', rows: function (r) { return r.obligationsMetRows } },
-  { section: 'obligations-not-met', name: 'Obligations not met', rows: function (r) { return r.obligationsNotMetRows } },
+  { section: 'obligations-met', name: 'Accepted - Met', rows: function (r) { return r.obligationsMetRows } },
+  { section: 'obligations-not-met', name: 'Accepted - Not met', rows: function (r) { return r.obligationsNotMetRows } },
   { section: 'not-submitted', name: 'Not submitted', rows: function (r) { return r.notSubmittedRows } },
   // Last, and the only sheet that cuts across the others rather than holding a
   // population of its own. The three above are one row per organisation and
@@ -42,9 +47,22 @@ const SHEETS = [
   // on the page.
   {
     section: 'cancelled',
-    name: 'Cancelled',
+    name: 'Cancelled (by producer)',
     rows: function (r) { return r.cancelledRows },
     columns: cocReport.submissionHistoryColumns
+  },
+  // The same cancellations counted the other way: one row per CANCELLATION,
+  // not per organisation, so it is 23 rows against the 17 above. Five
+  // producers were cancelled more than once and appear once per cancellation.
+  //
+  // It is the sheet the reasons ring on the page is a picture of. The sheet
+  // above cannot answer "why" — a producer with three cancellations has three
+  // reasons and one row there — so the reason lives here, one per row, with
+  // nothing summarised away.
+  {
+    section: 'cancellations',
+    name: 'Cancelled (by submission)',
+    rows: function (r) { return r.cancellationEvents }
   }
 ]
 
@@ -72,6 +90,7 @@ const COLUMN_WIDTHS = {
   'Cancelled by': 20,
   'Cancelled date': 18,
   'Most recent cancellation': 26,
+  Cancellation: 14,
   'Cancelled reason': 38,
   'Re-submitted': 14,
   'Contact name': 24,

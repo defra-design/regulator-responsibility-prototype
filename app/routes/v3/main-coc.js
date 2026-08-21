@@ -2143,7 +2143,7 @@ function registerMainCocRoutes (router) {
     // per-tab section is still honoured for anything linking straight to one.
     // Submission history is not one of the tabs — it is the section under the
     // charts — so it is allowed here alongside them rather than in REPORT_TABS.
-    var EXPORT_SECTIONS = REPORT_TABS.concat(['submission-history'])
+    var EXPORT_SECTIONS = REPORT_TABS.concat(['submission-history', 'cancellations'])
     var section = EXPORT_SECTIONS.indexOf(req.query.section) > -1 ? req.query.section : 'all'
     var rowsBySection = {
       all: cocReport.buildCombinedReportRows(report),
@@ -2151,7 +2151,10 @@ function registerMainCocRoutes (router) {
       'obligations-not-met': report.obligationsNotMetRows,
       cancelled: report.cancelledRows,
       'not-submitted': report.notSubmittedRows,
-      'submission-history': report.submissionHistoryRows
+      'submission-history': report.submissionHistoryRows,
+      // One row per cancellation rather than per producer — the list behind
+      // the reasons ring, and the only place a reason sits on its own row.
+      cancellations: report.cancellationEvents
     }
 
     var file = cocReport.buildReportCsv(rowsBySection[section], section, { complianceYear: COMPLIANCE_YEAR })
