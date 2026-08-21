@@ -301,7 +301,81 @@
 <td class="govuk-table__cell">Analytics requirements</td>
 <td class="govuk-table__cell">No</td>
 </tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">29</td>
+<td class="govuk-table__cell">
+<p class="govuk-body">As a regulator, I want to access a &#39;report&#39; that displays the CSoC stats for the period, including:</p>
+<p class="govuk-body"><strong>Summary</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li>Total number received for the period</li>
+<li>Total number Accepted</li>
+<li>Total number Cancelled</li>
+</ul>
+<p class="govuk-body"><strong>For Accepted</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li>Organisation name</li>
+<li>Organisation ID</li>
+<li>Accepted by</li>
+<li>Accepted date</li>
+<li>Count</li>
+<li>User type (Prod/CS)</li>
+</ul>
+<p class="govuk-body"><strong>For Cancelled</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li>Organisation name</li>
+<li>Organisation ID</li>
+<li>Cancelled by</li>
+<li>Cancelled date</li>
+<li>Cancelled reason</li>
+<li>Count</li>
+<li>User type (Prod/CS)</li>
+</ul>
+<p class="govuk-body">NB, if a submission is cancelled, resubmitted then accepted, the report should show both entries</p>
+</td>
+<td class="govuk-table__cell">Partly &mdash; see <a class="govuk-link" href="#reporting-29">what the prototype does</a></td>
+</tr>
 </tbody></table>
+
+<h4 id="reporting-29" class="govuk-heading-s">Requirement 29 &mdash; what the prototype does</h4>
+<p class="govuk-body">The <a class="govuk-link" href="/v3/certificates-of-compliance/main/dp-report">CSoC process report</a> is a design under review, not implemented. It answers the requirement in part and departs from it in four places, all of them deliberate and all open to be argued back.</p>
+<table class="govuk-table">
+<caption class="govuk-table__caption govuk-table__caption--s">Requirement 29 against the prototype</caption>
+<thead class="govuk-table__head">
+<tr class="govuk-table__row">
+<th class="govuk-table__header" scope="col">Asked for</th>
+<th class="govuk-table__header" scope="col">In the prototype</th>
+</tr>
+</thead>
+<tbody class="govuk-table__body">
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">Summary: total received, total accepted, total cancelled</td>
+<td class="govuk-table__cell">The summary is a chart of the three states a producer can end the period in &mdash; obligations met, obligations not met, not submitted &mdash; with a Cancelled column beside them. Accepted and cancelled are there; total received is held but not shown.</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">Accepted list: organisation name, organisation ID, accepted by, accepted date, count</td>
+<td class="govuk-table__cell">All but count, in the spreadsheet. The page shows the figures and the download carries the organisations.</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">Cancelled list: organisation name, organisation ID, cancelled by, cancelled date, cancelled reason, count</td>
+<td class="govuk-table__cell">All but count. On the page as well as in the spreadsheet, with each producer&#39;s decisions in the order they happened.</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">User type (Prod/CS)</td>
+<td class="govuk-table__cell">Not a column. Direct producers and compliance schemes have a report each, because a scheme is judged under Regulation 43 rather than against recycling obligations and the two cannot share a total.</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">Cancelled, resubmitted then accepted shows both entries</td>
+<td class="govuk-table__cell">Not as two rows. The lists are one row per organisation so that each list is the length of the figure above it; the two decisions show as a sequence on that one row. See the open question below.</td>
+</tr>
+</tbody>
+</table>
+<h4 class="govuk-heading-s">Open question on requirement 29</h4>
+<p class="govuk-body">The requirement asks for a row per decision. The prototype has a row per organisation. Both cannot hold at once, and the choice decides what the report is counting.</p>
+<ul class="govuk-list govuk-list--bullet">
+<li><strong>A row per decision</strong> answers &ldquo;what did the regulator do this period&rdquo;. A Count column then says which decision in that organisation&#39;s sequence a row is. This is what the requirement describes.</li>
+<li><strong>A row per organisation</strong> answers &ldquo;where did each producer end up&rdquo;. It is what makes the figures add up: with a row per decision the summary counted 394 producers against a population of 390, because a producer accepted, cancelled and accepted again was counted twice.</li>
+</ul>
+<p class="govuk-body">The prototype can carry both &mdash; the summary counting organisations, and the accepted and cancelled lists a decision at a time as the requirement asks. That is a change to make once the business has said which the report is for.</p>
 </div>
 
 <h2 id="business-rules" class="govuk-heading-l">Business rules</h2><table class="govuk-table">
