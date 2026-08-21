@@ -37,6 +37,10 @@
     countLabel — what the count column counts
     caption    — caption for the table
 
+  Optional: headingLevel — the heading's level, 2 by default. Set it to sit
+  correctly under whatever heading the calling page puts above the chart. The
+  size does not follow the level: govuk-heading-s is set here whatever it is.
+
   Optional: highlight — { label, count, percent } adds a row for a figure that
   is NOT the ring's whole and NOT a segment. The period ring uses it for
   "Accepted", which groups two of its three segments. Omit it where there is no
@@ -65,8 +69,15 @@
 {# The heading over the figures, unchanged and where it has always been. It
    names what the ring is of, and this is where that is read. The caption below
    it is a placeholder for a content designer, so it is hidden rather than
-   printed twice above the same table. #}
-<h3 class="govuk-heading-s govuk-!-margin-bottom-2">{{ params.heading }}</h3>
+   printed twice above the same table.
+
+   The level is the caller's to set, because only the caller knows what sits
+   above the chart. It was a fixed h3, which on the report put an h3 directly
+   under the h1 and skipped a level. Two so that the default is right for a
+   chart placed straight under a page heading, and the size class is set here
+   either way, so changing the level never changes how it looks. #}
+{% set headingLevel = params.headingLevel | default(2) %}
+<h{{ headingLevel }} class="govuk-heading-s govuk-!-margin-bottom-2">{{ params.heading }}</h{{ headingLevel }}>
 
 {# Rows are built up first: Nunjucks has no array filters, so the shape of the
    table is decided here and the macro is called once. #}
