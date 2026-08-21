@@ -642,6 +642,14 @@ function buildDonutSegments (parts, opts) {
     const segment = {
       key: part.key,
       label: part.label,
+      // How the figures table names this state: the words before the tag, the
+      // tag's text and the tag's colour. Carried through rather than derived,
+      // because only the caller knows what its states are called. Absent on a
+      // caller that names its states in prose, and the table falls back to the
+      // label.
+      prefix: part.prefix || null,
+      tag: part.tag || null,
+      tagClass: part.tagClass || null,
       count: part.count,
       percent: percents[index],
       url: tabUrlFor(part.tab),
@@ -802,10 +810,22 @@ function buildReportViewModel (certs, opts) {
   // not submitted. Either way they are already counted in one of these three,
   // and a fourth segment would count them twice. Where the cancellations fall
   // across the three is reported underneath.
+  //
+  // Each state is named the way the rest of the journey names it. Met and Not
+  // met are the words on the certificate itself and on the submissions list,
+  // so a state is the same word wherever the regulator meets it, and each
+  // carries the tag that list gives it. The prefix says which of the two
+  // things a row is stating: Met and Not met are obligation outcomes, and only
+  // an accepted certificate has one. Not submitted has no prefix because there
+  // is no certificate to have accepted.
+  //
+  // tag and tagClass follow the displayStatus / displayStatusClass convention
+  // the certificate lists already use. A segment without them falls back to its
+  // label, which is what the compliance scheme report does.
   const segments = buildDonutSegments([
-    { key: 'accepted-met', label: 'Obligations met', count: acceptedMet, tab: 'obligations-met' },
-    { key: 'accepted-not-met', label: 'Obligations not met', count: acceptedNotMet, tab: 'obligations-not-met' },
-    { key: 'not-submitted', label: 'Not submitted', count: notSubmitted, tab: 'not-submitted' }
+    { key: 'accepted-met', label: 'Accepted: Met', prefix: 'Accepted:', tag: 'Met', tagClass: 'govuk-tag--green', count: acceptedMet, tab: 'obligations-met' },
+    { key: 'accepted-not-met', label: 'Accepted: Not met', prefix: 'Accepted:', tag: 'Not met', tagClass: 'govuk-tag--red', count: acceptedNotMet, tab: 'obligations-not-met' },
+    { key: 'not-submitted', label: 'Not submitted', tag: 'Not submitted', tagClass: 'govuk-tag--grey', count: notSubmitted, tab: 'not-submitted' }
   ], { tabUrlFor: options.tabUrlFor })
 
   // Derived from the segments rather than rounded again, so the headline
