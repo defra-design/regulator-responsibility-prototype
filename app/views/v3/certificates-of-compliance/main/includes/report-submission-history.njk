@@ -88,7 +88,10 @@
 
     {# Every cell carries data-sort-value. A cell holding a link sorts by its
        href without one, so Organisation would sort by URL; the others hold
-       markup or a number the sort would read as text. #}
+       markup or a number the sort would read as text. firstCellIsHeader keeps
+       both classes and attributes on the cell it turns into a th, and MoJ's
+       sort reads "td, th", so making Organisation a row header costs the
+       sorting nothing. #}
     {% set historyRows = (historyRows.push([
       { html: orgHtml, classes: "govuk-body-s", attributes: { "data-sort-value": row.orgName } },
       { text: row.cancellations, format: "numeric", classes: "govuk-body-s", attributes: { "data-sort-value": row.cancellations } },
@@ -107,6 +110,12 @@
      cancelled three times, and the column has to add up to the total in the
      line above. The journey beside it shows the decisions in full.
 
+     Organisation is the row header — firstCellIsHeader — because it is what
+     every other cell in the row is about. Reading across in a screen reader,
+     each cell is then announced against the producer it belongs to instead of
+     against a column heading alone. It renders bold, which is what a row
+     header looks like in the Design System.
+
      Journey carries no width of its own. Its tags cannot wrap and neither can
      the list they sit in, so the column claims the width of the longest
      journey unaided — a producer cancelled three times before it was accepted
@@ -120,6 +129,7 @@
       caption: "[Submission history table caption]",
       captionClasses: "govuk-visually-hidden",
       attributes: { "data-module": "moj-sortable-table" },
+      firstCellIsHeader: true,
       head: [
         {
           text: "Organisation",
