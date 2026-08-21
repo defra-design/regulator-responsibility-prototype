@@ -22,7 +22,12 @@
 
 <section class="v3-report-history">
 
-  <h2 class="govuk-heading-m">Submission history</h2>
+  <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Submission history</h2>
+
+  {# How many producers took more than one decision. The regulator asked how
+     many there are before asking what they were, and the list is long enough
+     that counting it by eye is a chore. #}
+  <p class="govuk-body govuk-!-margin-bottom-6">{{ report.submissionHistoryTotal }} producers</p>
 
   {% set historyRows = [] %}
   {% for row in report.submissionHistoryRows %}
