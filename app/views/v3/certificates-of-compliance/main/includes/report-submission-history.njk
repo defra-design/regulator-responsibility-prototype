@@ -36,7 +36,11 @@
        certificate's own history table uses, so a decision is the same colour
        wherever the regulator meets it. #}
     {% set journeyHtml %}
-      <ol class="v3-journey">
+      {# role="list" is not redundant here. Safari drops the list role from any
+         list styled with list-style: none, so without it VoiceOver reads the
+         tags as loose text and the reader loses the one thing this column is
+         for — that these are a sequence, and which position each is in. #}
+      <ol class="v3-journey" role="list">
         {% for step in row.journey %}
           <li class="v3-journey__step">
             {{ govukTag({
