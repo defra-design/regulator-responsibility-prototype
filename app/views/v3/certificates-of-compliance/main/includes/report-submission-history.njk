@@ -66,14 +66,18 @@
     ]), historyRows) %}
   {% endfor %}
 
+  {# Journey takes half the table. A producer cancelled three times before it
+     was accepted is four tags and three arrows, and the column has to hold all
+     of them on one line. A Nunjucks comment cannot sit inside the array below,
+     so the note is here. #}
   <div class="v3-table-scroll">
     {{ govukTable({
       caption: "[Submission history table caption]",
       captionClasses: "govuk-visually-hidden",
       head: [
-        { text: "Organisation", classes: "govuk-body-s" },
+        { text: "Organisation", classes: "govuk-body-s govuk-!-width-one-quarter" },
         { text: "Decisions", format: "numeric", classes: "govuk-body-s" },
-        { text: "Journey", classes: "govuk-body-s" },
+        { text: "Journey", classes: "govuk-body-s govuk-!-width-one-half" },
         { text: "Ended on", classes: "govuk-body-s" }
       ],
       rows: historyRows

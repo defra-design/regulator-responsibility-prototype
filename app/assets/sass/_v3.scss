@@ -27,7 +27,11 @@
     margin: 0;
     padding: 0;
     display: flex;
-    flex-wrap: wrap;
+    // Never wrapped. A sequence broken across two lines puts an arrow at the
+    // start of the second one, pointing at nothing the eye has just left. The
+    // column is sized to hold the longest journey, and below that width the
+    // table scrolls inside .v3-table-scroll rather than the sequence folding.
+    flex-wrap: nowrap;
     align-items: center;
     gap: govuk-spacing(1);
   }
@@ -44,6 +48,9 @@
   // breakpoints rather than only matching it on desktop.
   .v3-journey .govuk-tag {
     @include govuk-font($size: 16);
+    // A tag is one word here, and breaking it would defeat the line above.
+    max-width: none;
+    white-space: nowrap;
   }
 
   .v3-journey__step + .v3-journey__step::before {
