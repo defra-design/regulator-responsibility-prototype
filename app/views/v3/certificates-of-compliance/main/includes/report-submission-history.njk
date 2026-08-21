@@ -59,15 +59,23 @@
       <a class="govuk-link govuk-link--no-visited-state" href="{{ row.viewUrl }}">{{ row.orgName }}</a>
     {% endset %}
 
+    {# Every cell carries data-sort-value. A cell holding a link sorts by its
+       href without one, so Organisation would sort by URL; the others hold
+       markup or a number the sort would read as text. #}
     {% set historyRows = (historyRows.push([
-      { html: orgHtml, classes: "govuk-body-s" },
-      { text: row.decisions, format: "numeric", classes: "govuk-body-s" },
-      { html: journeyHtml, classes: "govuk-body-s" },
-      { text: row.endedOn, classes: "govuk-body-s" }
+      { html: orgHtml, classes: "govuk-body-s", attributes: { "data-sort-value": row.orgName } },
+      { text: row.decisions, format: "numeric", classes: "govuk-body-s", attributes: { "data-sort-value": row.decisions } },
+      { html: journeyHtml, classes: "govuk-body-s", attributes: { "data-sort-value": row.journeyLabel } },
+      { text: row.endedOn, classes: "govuk-body-s", attributes: { "data-sort-value": row.endedOn } }
     ]), historyRows) %}
   {% endfor %}
 
-  {# Journey takes half the table. A producer cancelled three times before it
+  {# Organisation opens sorted ascending, which is the order the rows arrive in,
+     so the header says which column the table is sorted on rather than leaving
+     the reader to work it out. A Nunjucks comment cannot sit inside the object
+     literals below, so the notes are here.
+
+     Journey takes half the table. A producer cancelled three times before it
      was accepted is four tags and three arrows, and the column has to hold all
      of them on one line. A Nunjucks comment cannot sit inside the array below,
      so the note is here. #}
@@ -75,11 +83,29 @@
     {{ govukTable({
       caption: "[Submission history table caption]",
       captionClasses: "govuk-visually-hidden",
+      attributes: { "data-module": "moj-sortable-table" },
       head: [
-        { text: "Organisation", classes: "govuk-body-s govuk-!-width-one-quarter" },
-        { text: "Decisions", format: "numeric", classes: "govuk-body-s" },
-        { text: "Journey", classes: "govuk-body-s govuk-!-width-one-half" },
-        { text: "Ended on", classes: "govuk-body-s" }
+        {
+          text: "Organisation",
+          classes: "govuk-body-s govuk-!-width-one-quarter",
+          attributes: { "aria-sort": "ascending" }
+        },
+        {
+          text: "Decisions",
+          format: "numeric",
+          classes: "govuk-body-s",
+          attributes: { "aria-sort": "none", "data-type": "numeric" }
+        },
+        {
+          text: "Journey",
+          classes: "govuk-body-s govuk-!-width-one-half",
+          attributes: { "aria-sort": "none" }
+        },
+        {
+          text: "Ended on",
+          classes: "govuk-body-s",
+          attributes: { "aria-sort": "none" }
+        }
       ],
       rows: historyRows
     }) }}
