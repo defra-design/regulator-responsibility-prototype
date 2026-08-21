@@ -41,9 +41,23 @@
   {% set historyRows = [] %}
   {% for row in report.submissionHistoryRows %}
 
-    {# The sequence, read left to right. The tag colours are the ones the
-       certificate's own history table uses, so a decision is the same colour
-       wherever the regulator meets it. #}
+    {# The sequence and the state it ended in, as one run of tags.
+
+       They were two columns, and the second only ever restated where the first
+       one stopped. Together they read as one sentence — cancelled, then
+       accepted, and the obligations were not met — and the row is a column
+       narrower for it.
+
+       The last decision is dropped where the state elaborates it. A producer
+       whose last decision was Accepted ends "Accepted: Met", and drawing the
+       Accepted tag as well said Accepted twice in a row. A producer whose last
+       decision was a cancellation ends Not submitted, which is not that
+       decision restated, so the cancellation stays and the state follows it.
+
+       Two tag vocabularies in one line, which is the point: yellow and teal
+       are the DECISIONS the regulator took, green, red and grey the STATE the
+       period left the producer in. They are the certificate's own colours
+       either way, so a tag means the same thing wherever it is met. #}
     {% set journeyHtml %}
       {# Naming the column inside the cell. A screen reader reading the page in
          browse mode rather than table mode never hears the column header, so
@@ -56,18 +70,29 @@
          for — that these are a sequence, and which position each is in. #}
       <ol class="v3-journey" role="list">
         {% for step in row.journey %}
-          <li class="v3-journey__step">
-            {# The arrow between two tags is a CSS pseudo-element, and a sighted
-               reader gets the sequence from it. "then" is that arrow in words,
-               so the sequence reads as one sentence — "Journey: Cancelled, then
-               Cancelled, then Accepted" — rather than as a run of loose tags. #}
-            {% if not loop.first %}<span class="govuk-visually-hidden">then </span>{% endif %}
-            {{ govukTag({
-              text: step.action,
-              classes: "govuk-tag--yellow" if step.action == "Cancelled" else "govuk-tag--teal"
-            }) }}
-          </li>
+          {% if not (loop.last and row.endedOnPrefix) %}
+            <li class="v3-journey__step">
+              {# The arrow between two tags is a CSS pseudo-element, and a
+                 sighted reader gets the sequence from it. "then" is that arrow
+                 in words, so the sequence reads as one sentence — "Journey:
+                 Cancelled, then Cancelled, then Accepted: Not met" — rather
+                 than as a run of loose tags. #}
+              {% if not loop.first %}<span class="govuk-visually-hidden">then </span>{% endif %}
+              {{ govukTag({
+                text: step.action,
+                classes: "govuk-tag--yellow" if step.action == "Cancelled" else "govuk-tag--teal"
+              }) }}
+            </li>
+          {% endif %}
         {% endfor %}
+        {# Where the period left the producer, closing the sequence. Always
+           preceded by at least one decision — every producer in this list was
+           cancelled at least once — so it always takes the "then". #}
+        <li class="v3-journey__step">
+          <span class="govuk-visually-hidden">then </span>
+          {%- if row.endedOnPrefix %}{{ row.endedOnPrefix }} {% endif -%}
+          {{ govukTag({ text: row.endedOnTag, classes: row.endedOnTagClass }) }}
+        </li>
       </ol>
     {% endset %}
 
@@ -75,17 +100,6 @@
        the last decision was taken on, which carries the full history table. #}
     {% set orgHtml %}
       <a class="govuk-link govuk-link--no-visited-state" href="{{ row.viewUrl }}">{{ row.orgName }}</a>
-    {% endset %}
-
-    {# Where the sequence left the producer, tagged the way the submissions
-       list tags it — the same three states the ring above is of, in the same
-       words and the same colours. The prefix stays as text: Met and Not met
-       are the tag, and "Accepted:" says which of the two things the tag is
-       stating. Not submitted is the whole of its own tag and takes no prefix,
-       because there is no certificate to have accepted. #}
-    {% set endedOnHtml %}
-      {%- if row.endedOnPrefix %}{{ row.endedOnPrefix }} {% endif -%}
-      {{ govukTag({ text: row.endedOnTag, classes: row.endedOnTagClass + " govuk-!-font-size-16" }) }}
     {% endset %}
 
     {# Why the regulator cancelled. Where a producer was cancelled more than
@@ -106,8 +120,7 @@
       { html: orgHtml, classes: "govuk-body-s", attributes: { "data-sort-value": row.orgName } },
       { text: row.orgId, classes: "govuk-body-s", attributes: { "data-sort-value": row.orgId } },
       { text: row.cancellations, format: "numeric", classes: "govuk-body-s", attributes: { "data-sort-value": row.cancellations } },
-      { html: journeyHtml, classes: "govuk-body-s", attributes: { "data-sort-value": row.journeyLabel } },
-      { html: endedOnHtml, classes: "govuk-body-s", attributes: { "data-sort-value": row.endedOn } },
+      { html: journeyHtml, classes: "govuk-body-s", attributes: { "data-sort-value": row.journeyEndedLabel } },
       { html: reasonHtml, classes: "govuk-body-s", attributes: { "data-sort-value": row.reason } }
     ]), historyRows) %}
   {% endfor %}
@@ -162,11 +175,6 @@
         },
         {
           text: "Journey",
-          classes: "govuk-body-s",
-          attributes: { "aria-sort": "none" }
-        },
-        {
-          text: "Ended on",
           classes: "govuk-body-s",
           attributes: { "aria-sort": "none" }
         },

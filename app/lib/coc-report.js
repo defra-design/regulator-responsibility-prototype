@@ -537,6 +537,15 @@ function buildSubmissionHistoryRows (eventsByOrgId) {
         ? (met ? 'govuk-tag--green' : 'govuk-tag--red')
         : 'govuk-tag--grey',
       endedOnKey: putRight ? (met ? 'met' : 'not-met') : 'cancelled',
+      // The sequence and the state it ended in, as one string, so the merged
+      // Journey column sorts on what it actually shows. The last decision is
+      // dropped where the state elaborates it: a producer whose last decision
+      // was Accepted ends "Accepted: Met", and printing both would say
+      // Accepted twice.
+      journeyEndedLabel: (putRight ? events.slice(0, -1) : events)
+        .map(function (event) { return event.action })
+        .concat(putRight ? (met ? 'Accepted: Met' : 'Accepted: Not met') : 'Not submitted')
+        .join(' \u2192 '),
       contact: last.contact || null,
       viewUrl: last.viewUrl,
       // The cancellation that this producer's row is here for — its most recent
