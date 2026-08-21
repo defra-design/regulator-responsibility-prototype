@@ -319,3 +319,10 @@
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
+
+// application.js makes this container focusable while it actually overflows,
+// so a keyboard can reach the columns past its edge. Focusable means it takes
+// the Design System's focus state rather than the browser's default outline.
+.app-report-chart-table__scroll:focus {
+  @include govuk-focused-box;
+}

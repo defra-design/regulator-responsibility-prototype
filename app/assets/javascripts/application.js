@@ -808,4 +808,65 @@ window.GOVUKPrototypeKit.documentReady(() => {
     note.insertAdjacentElement('afterend', toggle)
   })
 
+  // --------------------------------------------
+  // Keyboard access to horizontally scrolling tables
+  //
+  // Wide tables sit in an overflow-x: auto container so they scroll inside
+  // themselves rather than pushing the page sideways. A container that scrolls
+  // but cannot be focused is a WCAG 2.1.1 failure: a pointer can drag it, a
+  // keyboard has no way to reach the columns past the edge.
+  //
+  // Focusable only while it actually overflows. The same table fits on a wide
+  // window and does not on a narrow one, and a tab stop on a container with
+  // nothing hidden is a stop that does nothing — so this re-runs on resize and
+  // takes the attributes off again when the overflow goes.
+  //
+  // role="region" so the stop announces itself as something rather than as a
+  // bare group, named from the table's own caption where it has one, and from
+  // the heading above it where it does not.
+  // --------------------------------------------
+  var SCROLLERS = '.v3-table-scroll, .app-report-chart-table__scroll'
+
+  function labelScroller (scroller, index) {
+    if (scroller.hasAttribute('aria-labelledby') || scroller.hasAttribute('aria-label')) return
+
+    // The caption is the table's own name, so it is the first choice — and it
+    // is referenced rather than copied, so the two cannot drift apart.
+    var caption = scroller.querySelector('.govuk-table__caption')
+    var label = caption || scroller.previousElementSibling
+
+    // Only a heading qualifies as the fallback. The element before a scroller
+    // is often a paragraph or a rule, which names nothing.
+    if (!caption && (!label || !/^H[1-6]$/.test(label.tagName))) label = null
+
+    if (!label) {
+      scroller.setAttribute('aria-label', 'Table')
+      return
+    }
+    if (!label.id) label.id = 'v3-table-scroll-label-' + index
+    scroller.setAttribute('aria-labelledby', label.id)
+  }
+
+  function syncScrollers () {
+    document.querySelectorAll(SCROLLERS).forEach(function (scroller, i) {
+      // A pixel of slack: sub-pixel layout rounding reports a scrollWidth a
+      // fraction over the clientWidth on tables that visibly fit.
+      if (scroller.scrollWidth - scroller.clientWidth > 1) {
+        labelScroller(scroller, i)
+        scroller.setAttribute('role', 'region')
+        scroller.setAttribute('tabindex', '0')
+      } else {
+        scroller.removeAttribute('role')
+        scroller.removeAttribute('tabindex')
+      }
+    })
+  }
+
+  var scrollerResize
+  window.addEventListener('resize', function () {
+    window.clearTimeout(scrollerResize)
+    scrollerResize = window.setTimeout(syncScrollers, 150)
+  })
+  syncScrollers()
+
 })
