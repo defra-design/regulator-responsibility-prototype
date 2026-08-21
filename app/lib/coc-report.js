@@ -1198,22 +1198,26 @@ const REPORT_COLUMNS = {
 // list, so the columns are built from the rows rather than declared once. A
 // producer cancelled three times before it got its certificate right needs four
 // sets; most need two, and their later columns are blank.
-// The requirement's field list for the cancelled list first, in its order, then
-// the three the design adds: the sequence, where it left the producer, and the
-// contact to chase.
+// The cancelled sheet. One row per organisation, then its decisions in order.
 //
-// Cancelled by, date and reason describe the producer's LAST cancellation. One
-// cancelled three times is one row with a Count of 3, and each of those three
-// is spelled out in the decision columns further along.
+// It carries no Cancelled by and no Cancelled reason. Those described the
+// producer's LAST cancellation only, and a producer cancelled three times has
+// three of each — every one of them is in the decision columns further along,
+// so a single summarising column could only ever be the last of three answers
+// to a question with three answers.
+//
+// No Journey either: the decision columns spell the sequence out a decision at
+// a time, which is the same thing said longer.
+//
+// No User type: the producers file and the schemes file are separate downloads,
+// so the column said the same thing on every row of each.
 const SUBMISSION_HISTORY_COLUMNS = [
   { label: 'Organisation name', value: function (r) { return r.orgName } },
   { label: 'Organisation ID', value: function (r) { return r.orgId } },
-  { label: 'Cancelled by', value: function (r) { return r.by || 'No data' } },
+  // The last cancellation's date, kept so the sheet can be sorted by how
+  // recently a producer was cancelled without reading across the decisions.
   { label: 'Cancelled date', value: function (r) { return r.date || 'No data' } },
-  { label: 'Cancelled reason', value: function (r) { return r.reason || 'No data' } },
   { label: 'Count', value: function (r) { return r.cancellations } },
-  { label: 'User type', value: function (r) { return r.typeLabel || 'No data' } },
-  { label: 'Journey', value: function (r) { return r.journeyLabel } },
   { label: 'Ended on', value: function (r) { return r.endedOn } }
 ].concat(CONTACT_COLUMNS)
 
