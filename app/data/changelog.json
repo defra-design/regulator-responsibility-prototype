@@ -1,17 +1,69 @@
 {
-  "generatedAt": "2026-08-21T10:24:25.621Z",
+  "generatedAt": "2026-08-21T13:24:28.300Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
-        "slug": "submission-history-on-report",
-        "title": "feat(report): cut the summarising columns from the cancelled sheet",
-        "body": "Why cancelled by and cancelled reason described the last cancellation only. A\nproducer cancelled three times has three of each, all of them already on the\nrow a decision at a time, so the summary column could only ever be the last of\nthree answers to a question with three.\n\nJourney goes for the same reason: the decision columns spell out the sequence\nit was restating. User type goes because producers and schemes are separate\ndownloads, so it said the same thing on every row.\n\nCancelled date stays, so the sheet can be sorted by how recently a producer\nwas cancelled without reading across the decisions. It has the same redundancy\nas the two that went, so say if it should follow them.",
+        "slug": "cancelled-producers-table-accessibility",
+        "title": "content(report): give the report's two tables a real caption",
+        "body": "Why both captions were bracketed placeholders. A caption is visually\nhidden, so nobody saw them — but a screen reader reads the caption out,\nand it was reading \"[Summary table caption]\" and \"[Submission history\ntable caption]\" aloud.\n\nBoth now describe their columns: \"Obligated producers in each state, with\ncancellations and percentages\" and \"Cancellations, decisions in order, and\nwhere each producer ended\". Neither repeats the heading above it.\n\nFor a content designer to review — this replaces a placeholder rather than\ncopy anyone signed off. Placeholder captions remain on the report design\nvariants, which use the same \"[Summary table caption]\" string for a\ndifferent table.",
         "date": "2026-08-21",
-        "isoDate": "2026-08-21T11:18:55+01:00",
+        "isoDate": "2026-08-21T14:21:50+01:00",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "de7d6d1247998e068869d24b0e9d52195638942d",
+            "shortSha": "de7d6d1",
+            "subject": "content(report): give the report's two tables a real caption",
+            "isoDate": "2026-08-21T14:21:50+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de7d6d1247998e068869d24b0e9d52195638942d"
+          },
+          {
+            "sha": "7633d2990e55356545b77bef1fee1f3166925489",
+            "shortSha": "7633d29",
+            "subject": "fix(tables): let a keyboard reach a scrolling table's hidden columns",
+            "isoDate": "2026-08-21T14:20:34+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7633d2990e55356545b77bef1fee1f3166925489"
+          },
+          {
+            "sha": "5bfc367f3cd323fcf34fbdf3d13b8095f384bc74",
+            "shortSha": "5bfc367",
+            "subject": "fix(report-chart): let the caller set the figures heading level",
+            "isoDate": "2026-08-21T14:18:54+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5bfc367f3cd323fcf34fbdf3d13b8095f384bc74"
+          },
+          {
+            "sha": "fdab8d017efef5d31abd5007a95deacb33082132",
+            "shortSha": "fdab8d0",
+            "subject": "fix(report): make the organisation the row header on the cancelled table",
+            "isoDate": "2026-08-21T14:18:23+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fdab8d017efef5d31abd5007a95deacb33082132"
+          },
+          {
+            "sha": "c973b2786d4a3c41298a4f1a9dc6fcc72b08601f",
+            "shortSha": "c973b27",
+            "subject": "fix(report): say the journey sequence out loud for screen readers",
+            "isoDate": "2026-08-21T11:47:29+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c973b2786d4a3c41298a4f1a9dc6fcc72b08601f"
+          }
+        ]
+      },
+      {
+        "slug": "submission-history-on-report",
+        "title": "content(report): name which cancellation the date column holds",
+        "body": "Why \"Cancelled date\" did not say which cancellation it was the date of, and\nfive of the seventeen producers on the sheet have more than one. It is the\nlatest, so the column is now \"Most recent cancellation\" — the earlier ones are\nalong the row in the decision columns.",
+        "date": "2026-08-21",
+        "isoDate": "2026-08-21T11:24:25+01:00",
         "fileCount": 19,
         "commits": [
+          {
+            "sha": "c523acb79bce716d122da122121bd6a106db6eb4",
+            "shortSha": "c523acb",
+            "subject": "content(report): name which cancellation the date column holds",
+            "isoDate": "2026-08-21T11:24:25+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c523acb79bce716d122da122121bd6a106db6eb4"
+          },
           {
             "sha": "5165565cef98aae2e81384bb1b09c882e8a8c94e",
             "shortSha": "5165565",
@@ -1411,23 +1463,6 @@
             "subject": "fix(certificate-details): merge status rows into one Submission status row",
             "isoDate": "2026-07-15T17:04:44+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7b7a20cad273bd124ba3f31ad04c3aca99afd0d3"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v3 coc main): normalise submission-status tag colours to the shared mapping",
-        "body": "Bring every main listing/search path onto the same scheme as allocation\n(Accepted teal, Pending blue, Not submitted/Cancelled grey): Accepted was\nblue in getCertificatesRenderData and getSubNavData; Pending was dark-grey\nin two route blocks and light-blue in the tab, simplified and sub-nav\ntable includes.",
-        "date": "2026-07-14",
-        "isoDate": "2026-07-14T12:36:23+01:00",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "dabf85d05bd3162fef2680c6b8164b96019fcf8a",
-            "shortSha": "dabf85d",
-            "subject": "fix(v3 coc main): normalise submission-status tag colours to the shared mapping",
-            "isoDate": "2026-07-14T12:36:23+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/dabf85d05bd3162fef2680c6b8164b96019fcf8a"
           }
         ]
       }
