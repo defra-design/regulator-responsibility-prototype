@@ -1,6 +1,6 @@
 {
   "slug": "submission-history-on-report",
-  "title": "Report a producer's submission history, and make the chart add up",
+  "title": "Report which producers had a certificate cancelled, and make the chart add up",
   "type": "new",
   "categories": [
     "visual",
@@ -8,7 +8,7 @@
     "data"
   ],
   "date": "2026-08-21",
-  "why": "The report counted the decisions the regulator took rather than the producers they were taken on, so its chart claimed 394 producers against a whole of 390, and a producer cancelled and then accepted read as two unrelated figures.\n\n**The chart**\n\n- Four states now, one row per organisation, and every obligated producer is in exactly one: obligations met 287, obligations not met 82, cancelled 9, not submitted 12. That is 390.\n- Cancelled is its own segment rather than folded into not submitted. Both owe a certificate; one producer has never engaged, the other sent something that was rejected and has not tried again.\n- The cancelled submissions chart underneath is gone. It counted how many cancelled organisations came back, which the new table says by name.\n\n**Producers with multiple changes in state**\n\n- A table under the chart listing the twelve producers that took more than one decision, with those decisions in the order they happened and where they left the producer.\n- The organisation name opens the submission the last decision was taken on, which carries the full history.\n\n**The spreadsheet**\n\n- Five sheets. The four outcome sheets are one row per organisation and come to 390, so each is the length of its segment. The fifth revisits the twelve, with every decision's date, who took it and why.\n- The Cancelled sheet lost its Re-submitted column — it lists the producers that did not come back, so it could only say No.\n\n**Before demoing**\n\n- The twelve producers are made up. Their sequences, dates and reviewers are not real.\n- The table caption is a placeholder, and it is the table's accessible name.\n- The other option the business is being offered, one sheet listing every organisation alphabetically, is not built.",
+  "why": "The report counted the decisions the regulator took rather than the producers they were taken on, so its chart claimed 394 producers against a whole of 390, and a producer cancelled and then accepted read as two unrelated figures.\n\n**The chart**\n\n- Three states, one row per organisation, and every obligated producer is in exactly one: obligations met 287, obligations not met 82, not submitted 21. That is 390.\n- A Cancelled column beside them, not a segment of its own. A cancellation is something that happens on the way to a state rather than a state: the producer either came back and was accepted, or still owes a certificate. 4 met their obligations in the end, 4 did not, 9 have not submitted — 17 in all.\n- The cancelled submissions chart underneath is gone. It counted how many cancelled organisations came back, which the new list says by name.\n\n**Producers with a cancelled certificate**\n\n- A table under the chart listing those 17, with each one's decisions in the order they happened and the state it ended in. The same organisations the Cancelled column counts, so the two cannot disagree.\n- The organisation name opens the submission the last decision was taken on, which carries the full history.\n\n**The spreadsheet**\n\n- Four sheets. The three outcome sheets are one row per organisation and come to 390, so each is the length of its segment. The Cancelled sheet is the 17, with every decision's date, who took it and why.\n\n**Before demoing**\n\n- Twelve of the seventeen are made up for this experiment. Their sequences, dates and reviewers are not real.\n- The table caption is a placeholder, and it is the table's accessible name.",
   "milestones": [
     "coc-iteration-1",
     "coc-iteration-2"
@@ -34,16 +34,16 @@
       "after": "changes/submission-history-on-report/after--the-obligated-producers-ring.png"
     },
     {
-      "label": "The cancelled submissions chart, and the table that replaced it",
+      "label": "The cancelled submissions chart, and the list that replaced it",
       "before": "changes/submission-history-on-report/before--the-report-cancelled-submissions.png",
       "after": "changes/submission-history-on-report/after--the-report-submission-history.png"
     }
   ],
   "samples": [
     {
-      "label": "Submission history sheet",
-      "caption": "One row per producer, then a set of columns per decision. Four sets here, because the longest journey in the list is four decisions.",
-      "alt": "The submission history sheet, with columns for organisation name, organisation ID, decisions, journey, ended on, contact name, contact email, and then for each of four decisions its action, date, who took it and the reason.",
+      "label": "Cancelled sheet",
+      "caption": "One row per organisation, its decisions in order, and the state it ended in. Four sets of decision columns, because the longest journey in the list is four.",
+      "alt": "The cancelled sheet, with columns for organisation name, organisation ID, decisions, journey, ended on, contact name, contact email, and then for each of four decisions its action, date, who took it and the reason.",
       "image": "changes/submission-history-on-report/csv--submission-history-sheet.png"
     }
   ]

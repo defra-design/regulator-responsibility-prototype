@@ -462,7 +462,7 @@ function toRow (event) {
 // ============================================
 
 /**
- * The organisations that took more than one decision to resolve, one row each.
+ * The organisations that had a certificate cancelled, one row each.
  *
  * The report's lists are one row per decision, which is right for counting what
  * the regulator did and wrong for reading what happened to a producer: an
@@ -470,9 +470,12 @@ function toRow (event) {
  * different lists with nothing tying the rows together. This puts its decisions
  * back in order under one row.
  *
- * One row per organisation, whatever number of decisions sits behind it.
- * Organisations with a single decision are not here — there is no sequence to
- * read.
+ * The list is every organisation with a cancellation in its sequence, not only
+ * the ones with more than one decision. Those two are nearly the same set and
+ * not quite: a producer cancelled once and never seen again has a single
+ * decision, and is exactly the producer the regulator most needs to see. Taking
+ * the cancellation as the test also makes this list the one the Cancelled
+ * figures count, so the page reconciles.
  *
  * @param {Object} eventsByOrgId - each organisation's events, oldest first
  * @returns {Array} rows in alphabetical order
@@ -482,7 +485,8 @@ function buildSubmissionHistoryRows (eventsByOrgId) {
 
   Object.keys(eventsByOrgId).forEach(function (orgId) {
     const events = eventsByOrgId[orgId]
-    if (events.length < 2) return
+    const cancelled = events.some(function (event) { return event.action === 'Cancelled' })
+    if (!cancelled) return
 
     const last = events[events.length - 1]
     // Where the organisation ended the period. An acceptance last means it has
@@ -490,6 +494,9 @@ function buildSubmissionHistoryRows (eventsByOrgId) {
     // came before.
     const putRight = last.action === 'Accepted'
     const met = putRight && last.obligationStatus === 'met'
+
+    const cancellations = events.filter(function (event) { return event.action === 'Cancelled' })
+    const lastCancellation = cancellations[cancellations.length - 1]
 
     rows.push({
       orgName: last.orgName,
@@ -514,7 +521,14 @@ function buildSubmissionHistoryRows (eventsByOrgId) {
         : 'Not submitted',
       endedOnKey: putRight ? (met ? 'met' : 'not-met') : 'cancelled',
       contact: last.contact || null,
-      viewUrl: last.viewUrl
+      viewUrl: last.viewUrl,
+      // The cancellation that this producer's row is here for — its most recent
+      // one. The Cancelled table and sheet show these columns, and a producer
+      // cancelled three times is described by the last of them.
+      by: lastCancellation.by || null,
+      date: lastCancellation.date || null,
+      dateIso: lastCancellation.dateIso || null,
+      reason: normaliseReason(lastCancellation.reason)
     })
   })
 
@@ -685,7 +699,7 @@ function buildReportViewModel (certs, opts) {
   // cancellationEvents below, and any producer with more than one decision has
   // its whole sequence in the submission history list.
   const acceptedRows = []
-  const cancelledRows = []
+  const endedCancelledRows = []
   const notSubmittedRows = []
   const cancellationEvents = []
   const eventsByOrgId = {}
@@ -726,6 +740,7 @@ function buildReportViewModel (certs, opts) {
         orgId: cert.orgId,
         typeLabel: cert.typeLabel,
         contact: cert.contact || null,
+        cancelled: false,
         viewUrl: urls.detailsUrl
       })
       return
@@ -736,17 +751,30 @@ function buildReportViewModel (certs, opts) {
       return
     }
 
-    // Ended cancelled. The cancellation closed the producer's submission and
-    // the replacement never arrived, so this is where the period left them.
-    // resubmitted is false by definition here — the list is the producers who
-    // did not come back.
+    // Ended cancelled, which is not a state of its own: the cancellation closed
+    // the producer's submission and the replacement never arrived, so at the
+    // close of the period they have not submitted. They go in that list, marked
+    // as having been cancelled on the way there.
+    //
+    // endedCancelledRows keeps them as a group as well, because "how many
+    // cancellations were never put right" is a question the regulator asks —
+    // but it is a breakdown of the three states, never a fourth one beside
+    // them.
     const cancelled = toRow(last)
     cancelled.resubmitted = false
-    cancelledRows.push(cancelled)
+    endedCancelledRows.push(cancelled)
+    notSubmittedRows.push({
+      orgName: cert.orgName,
+      orgId: cert.orgId,
+      typeLabel: cert.typeLabel,
+      contact: cert.contact || null,
+      cancelled: true,
+      viewUrl: last.viewUrl
+    })
   })
 
   acceptedRows.sort(byNewest)
-  cancelledRows.sort(byNewest)
+  endedCancelledRows.sort(byNewest)
   cancellationEvents.sort(byNewest)
   notSubmittedRows.sort(function (a, b) { return a.orgName.localeCompare(b.orgName) })
 
@@ -759,17 +787,18 @@ function buildReportViewModel (certs, opts) {
   const acceptedMet = acceptedRows.filter(function (row) { return row.obligationStatus === 'met' }).length
   const acceptedNotMet = acceptedRows.length - acceptedMet
 
-  // Four states, and every obligated producer is in exactly one of them, so the
-  // segments add up to the figure in the centre of the ring.
+  // Three states, and every obligated producer is in exactly one of them, so
+  // the segments add up to the figure in the centre of the ring.
   //
-  // Cancelled is its own state now rather than folded into not submitted. Both
-  // owe the regulator a certificate, but they got there differently and the
-  // regulator does different things about them: one producer has never engaged,
-  // the other sent something that was rejected and has not tried again.
+  // Cancelled is not among them. A cancellation is something that happens on
+  // the way to a state, not a state: a producer cancelled in December either
+  // came back and was accepted, or still owes a certificate and has therefore
+  // not submitted. Either way they are already counted in one of these three,
+  // and a fourth segment would count them twice. Where the cancellations fall
+  // across the three is reported underneath.
   const segments = buildDonutSegments([
     { key: 'accepted-met', label: 'Obligations met', count: acceptedMet, tab: 'obligations-met' },
     { key: 'accepted-not-met', label: 'Obligations not met', count: acceptedNotMet, tab: 'obligations-not-met' },
-    { key: 'cancelled', label: 'Cancelled', count: cancelledRows.length, tab: 'cancelled' },
     { key: 'not-submitted', label: 'Not submitted', count: notSubmitted, tab: 'not-submitted' }
   ], { tabUrlFor: options.tabUrlFor })
 
@@ -857,7 +886,37 @@ function buildReportViewModel (certs, opts) {
     url: options.tabUrlFor ? options.tabUrlFor('accepted') : null
   }
 
+  // Where the cancellations landed. Every organisation that had a certificate
+  // cancelled ends the period in one of the three states above, so this is a
+  // breakdown of the ring rather than a figure beside it — the three counts add
+  // up to the number of organisations that were cancelled at all.
+  acceptedRows.forEach(function (row) { row.cancelled = Boolean(cancelledOrgIds[row.orgId]) })
+
+  const cancelledBreakdown = {
+    organisations: Object.keys(cancelledOrgIds).length,
+    acceptedMet: acceptedRows.filter(function (row) {
+      return row.cancelled && row.obligationStatus === 'met'
+    }).length,
+    acceptedNotMet: acceptedRows.filter(function (row) {
+      return row.cancelled && row.obligationStatus !== 'met'
+    }).length,
+    notSubmitted: endedCancelledRows.length
+  }
+
+  // The organisations behind the Cancelled figures, one row each. The same list
+  // the page shows and the same list the Cancelled sheet holds — there is one
+  // of it, so the figures and the names cannot come apart.
   const submissionHistoryRows = buildSubmissionHistoryRows(eventsByOrgId)
+
+  // The subset of each state that was cancelled on the way there, hung off the
+  // segment it is a subset of. Not a segment: these producers are already
+  // counted in the one they sit under.
+  const subCountFor = {
+    'accepted-met': cancelledBreakdown.acceptedMet,
+    'accepted-not-met': cancelledBreakdown.acceptedNotMet,
+    'not-submitted': cancelledBreakdown.notSubmitted
+  }
+  segments.forEach(function (segment) { segment.subCount = subCountFor[segment.key] || 0 })
 
   return {
     periodLabel: complianceYear ? String(complianceYear) : null,
@@ -871,7 +930,7 @@ function buildReportViewModel (certs, opts) {
       accepted: acceptedRows.length,
       acceptedMet: acceptedMet,
       acceptedNotMet: acceptedNotMet,
-      cancelled: cancelledRows.length,
+      cancelled: endedCancelledRows.length,
       pending: pending,
       notSubmitted: notSubmitted,
       totalSubmissions: totalSubmissions,
@@ -889,19 +948,21 @@ function buildReportViewModel (certs, opts) {
       acceptedPercent: acceptedPercent,
       acceptedOf: inPeriod.length,
       acceptedMetPercent: percentFor('accepted-met'),
-      acceptedNotMetPercent: percentFor('accepted-not-met'),
-      cancelledPercent: percentFor('cancelled')
+      acceptedNotMetPercent: percentFor('accepted-not-met')
     },
     acceptedRows: acceptedRows,
     obligationsMetRows: obligationsMetRows,
     obligationsNotMetRows: obligationsNotMetRows,
-    cancelledRows: cancelledRows,
+    // One list, two names: the Cancelled tab and the submission history section
+    // are the same organisations, and keeping two would let them drift.
+    cancelledRows: submissionHistoryRows,
+    cancelledBreakdown: cancelledBreakdown,
     cancellationEvents: cancellationEvents,
     notSubmittedRows: notSubmittedRows,
     acceptedTotal: acceptedRows.length,
     obligationsMetTotal: obligationsMetRows.length,
     obligationsNotMetTotal: obligationsNotMetRows.length,
-    cancelledTotal: cancelledRows.length,
+    cancelledTotal: submissionHistoryRows.length,
     notSubmittedTotal: notSubmitted,
     submissionHistoryRows: submissionHistoryRows,
     submissionHistoryTotal: submissionHistoryRows.length
@@ -1181,9 +1242,8 @@ SECTION_LABELS.all = 'All'
  * Every list in the report as one array, tagged with which list each row came
  * from. In the tabs' order, so the file reads down the page.
  *
- * A producer cancelled in December and accepted in January is two decisions and
- * appears twice, once under its obligation outcome and once under Cancelled —
- * the same as on screen.
+ * One row per organisation and every obligated producer exactly once, so the
+ * file is as long as the population the report is of.
  *
  * @param {Object} report - the view model
  * @returns {Array} rows, each carrying statusKey and statusLabel
@@ -1199,7 +1259,10 @@ function buildCombinedReportRows (report) {
   add(report.obligationsMetRows, 'obligations-met')
   add(report.obligationsNotMetRows, 'obligations-not-met')
   add(report.notSubmittedRows, 'not-submitted')
-  add(report.cancelledRows, 'cancelled')
+  // The cancelled list is deliberately not here. It is a subset of the three
+  // above rather than a fourth population, so adding it would put seventeen
+  // organisations in the file twice and stop the row count being the number of
+  // obligated producers. It has a sheet and a file of its own.
   return out
 }
 
@@ -1215,9 +1278,10 @@ function buildReportCsv (rows, section, opts) {
   const options = opts || {}
   const known = REPORT_COLUMNS[section] || section === 'submission-history'
   const key = known ? section : 'obligations-met'
-  // The submission history list is the one whose columns depend on its rows —
-  // how many decision columns it needs is however many the longest journey has.
-  const columns = key === 'submission-history'
+  // The cancelled list is the one whose columns depend on its rows — how many
+  // decision columns it needs is however many the longest journey has. Its two
+  // section names are the same list under the two places it is reached from.
+  const columns = (key === 'cancelled' || key === 'submission-history')
     ? submissionHistoryColumns(rows)
     : REPORT_COLUMNS[key]
   const complianceYear = options.complianceYear || ''

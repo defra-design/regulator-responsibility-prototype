@@ -1,15 +1,17 @@
 {#
   Submission history — the producers that took more than one decision.
 
-  The ring above counts decisions. This counts organisations, and puts each
-  one's decisions back in the order they happened: a producer cancelled in
-  December and accepted in January reads as one row here, where the report's own
-  lists have it on two.
+  The organisations behind the Cancelled column on the summary above, with each
+  one's decisions in the order they happened.
+
+  A cancellation is not a state a producer ends in — they either came back and
+  were accepted, or they still owe a certificate — so the summary counts them
+  under the state they ended in and this says how they got there. Ended on is
+  that state, which means the rows here add back up to the column above: four
+  met, four not met, nine not submitted.
 
   It replaced a second ring, of the cancelled organisations only, which said how
-  many of them came back. That is a figure this list already carries — and it
-  carries the case the ring could not show, a certificate accepted first and
-  cancelled afterwards.
+  many of them came back. That is a figure this list already carries.
 
   One row per organisation. A producer with a single decision has no sequence to
   read and is not here.
@@ -22,12 +24,11 @@
 
 <section class="v3-report-history">
 
-  <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Producers with multiple changes in state</h2>
+  <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Producers with a cancelled certificate</h2>
 
-  {# What the list is, and how many are in it. The regulator asked how many
-     there are before asking what they were, and the list is long enough that
-     counting it by eye is a chore. #}
-  <p class="govuk-body govuk-!-margin-bottom-6">{{ report.submissionHistoryTotal }} producers had more than one change in state during the period.</p>
+  {# The same figure as the Cancelled column above, and the same organisations,
+     so the summary and the list cannot disagree. #}
+  <p class="govuk-body govuk-!-margin-bottom-6">{{ report.submissionHistoryTotal }} producers had a certificate cancelled during the period.</p>
 
   {% set historyRows = [] %}
   {% for row in report.submissionHistoryRows %}

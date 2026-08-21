@@ -30,21 +30,20 @@ const SHEETS = [
   { section: 'obligations-met', name: 'Obligations met', rows: function (r) { return r.obligationsMetRows } },
   { section: 'obligations-not-met', name: 'Obligations not met', rows: function (r) { return r.obligationsNotMetRows } },
   { section: 'not-submitted', name: 'Not submitted', rows: function (r) { return r.notSubmittedRows } },
-  { section: 'cancelled', name: 'Cancelled', rows: function (r) { return r.cancelledRows } },
-  // Last, because it is the only sheet that cuts across the other four rather
-  // than holding a population of its own. The four above are one row per
-  // organisation and between them hold every obligated producer exactly once,
-  // so each sheet's length is the figure the ring shows. This one revisits the
-  // producers that took more than one decision to get there, and puts those
-  // decisions back in the order they happened.
+  // Last, and the only sheet that cuts across the others rather than holding a
+  // population of its own. The three above are one row per organisation and
+  // between them hold every obligated producer exactly once, so each sheet's
+  // length is the figure the ring shows.
+  //
+  // This one is a subset of those three, not a fourth alongside them: every
+  // organisation on it is also on one of them, under the state its cancellation
+  // left it in. It carries each producer's decisions in the order they happened
+  // and the state it ended in, so the sheet reconciles to the Cancelled column
+  // on the page.
   {
-    section: 'submission-history',
-    // Named for the on-page section it belongs to. Excel rejects a sheet name
-    // over 31 characters outright, and "Producers with multiple changes in
-    // state" plus its count is well past that, so the sheet takes the tail of
-    // the heading.
-    name: 'Multiple changes in state',
-    rows: function (r) { return r.submissionHistoryRows },
+    section: 'cancelled',
+    name: 'Cancelled',
+    rows: function (r) { return r.cancelledRows },
     columns: cocReport.submissionHistoryColumns
   }
 ]

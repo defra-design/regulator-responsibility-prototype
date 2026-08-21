@@ -41,6 +41,14 @@
   is NOT the ring's whole and NOT a segment. The period ring uses it for
   "Accepted", which groups two of its three segments. Omit it where there is no
   such figure.
+
+  Optional: subCountLabel — adds a column between the count and the percentage,
+  reading segment.subCount on each segment and subTotal on the params. It is
+  for a figure that is a SUBSET of each segment rather than a share of the
+  whole: the period ring uses it for the producers in each state that had a
+  certificate cancelled on the way there. A subset does not belong in the ring
+  — it would count those producers twice — but it belongs beside the segment it
+  is a subset of. Omit it where there is no such figure.
 #}
 {#
   govukTable has to be imported, even though the Prototype Kit makes it global
@@ -80,33 +88,45 @@
    assumed. Design System class, no styles of our own. #}
 {% set hiddenRow = "govuk-visually-hidden" %}
 
-{% set _ = tableRows.push([
+{% set totalRow = [
   { text: params.total.label, classes: hiddenRow },
-  { text: params.total.count | numComma, format: "numeric", classes: hiddenRow },
-  { text: "100%", format: "numeric", classes: hiddenRow }
-]) %}
+  { text: params.total.count | numComma, format: "numeric", classes: hiddenRow }
+] %}
+{% if params.subCountLabel %}
+  {% set _ = totalRow.push({ text: params.subTotal | numComma, format: "numeric", classes: hiddenRow }) %}
+{% endif %}
+{% set _ = totalRow.push({ text: "100%", format: "numeric", classes: hiddenRow }) %}
+{% set _ = tableRows.push(totalRow) %}
 
 {% if params.highlight and params.highlight.label %}
-  {% set _ = tableRows.push([
+  {% set highlightRow = [
     { text: params.highlight.label, classes: hiddenRow },
-    { text: params.highlight.count | numComma, format: "numeric", classes: hiddenRow },
-    { text: params.highlight.percent ~ "%", format: "numeric", classes: hiddenRow }
-  ]) %}
+    { text: params.highlight.count | numComma, format: "numeric", classes: hiddenRow }
+  ] %}
+  {% if params.subCountLabel %}
+    {% set _ = highlightRow.push({ text: "", classes: hiddenRow }) %}
+  {% endif %}
+  {% set _ = highlightRow.push({ text: params.highlight.percent ~ "%", format: "numeric", classes: hiddenRow }) %}
+  {% set _ = tableRows.push(highlightRow) %}
 {% endif %}
 
 {% for segment in params.segments %}
   {# data-segment-item and the tab stop go on the row's header cell: the
      govukTable macro takes attributes on a cell but not on a row, and the
      script highlights the row the cell sits in. #}
-  {% set _ = tableRows.push([
+  {% set segmentRow = [
     {
       html: '<span class="app-report-chart-table__swatch app-report-chart-table__swatch--' + segment.key + '" aria-hidden="true"></span>' + segment.label,
       classes: "app-report-chart-table__status",
       attributes: { "data-segment-item": segment.key, tabindex: "0" }
     },
-    { text: segment.count | numComma, format: "numeric" },
-    { text: segment.percent ~ "%", format: "numeric" }
-  ]) %}
+    { text: segment.count | numComma, format: "numeric" }
+  ] %}
+  {% if params.subCountLabel %}
+    {% set _ = segmentRow.push({ text: segment.subCount | numComma, format: "numeric" }) %}
+  {% endif %}
+  {% set _ = segmentRow.push({ text: segment.percent ~ "%", format: "numeric" }) %}
+  {% set _ = tableRows.push(segmentRow) %}
 {% endfor %}
 
 {# Scrolls inside its own container on a narrow viewport rather than pushing
@@ -114,17 +134,22 @@
 
    The component's own wrapper class, not the shared .v3-table-scroll: that one
    is defined inside `.v3`, and this macro is meant to work on any page. #}
+{% set tableHead = [
+  { text: "Status" },
+  { text: params.countLabel, format: "numeric" }
+] %}
+{% if params.subCountLabel %}
+  {% set _ = tableHead.push({ text: params.subCountLabel, format: "numeric" }) %}
+{% endif %}
+{% set _ = tableHead.push({ text: "Percentage", format: "numeric" }) %}
+
 <div class="app-report-chart-table__scroll">
 {{ govukTable({
   classes: "app-report-chart-table",
   caption: params.caption,
   captionClasses: "govuk-visually-hidden",
   firstCellIsHeader: true,
-  head: [
-    { text: "Status" },
-    { text: params.countLabel, format: "numeric" },
-    { text: "Percentage", format: "numeric" }
-  ],
+  head: tableHead,
   rows: tableRows
 }) }}
 </div>

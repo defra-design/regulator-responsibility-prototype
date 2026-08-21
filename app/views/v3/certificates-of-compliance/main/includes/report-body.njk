@@ -73,8 +73,9 @@
     that happens on the way to one: a producer cancelled in December either
     resubmitted and was accepted, or still owes a certificate, so they are
     already counted in one of the segments. Putting cancellations in the ring
-    would count those producers twice. Where a cancellation left a producer is
-    in the submission history table beneath.
+    would count those producers twice. It is a column beside the segments
+    instead — a subset of each state rather than a state of its own — and the
+    organisations behind it are in the table beneath.
   #}
   {% if isChartVariant %}
     {% set periodChart = {
@@ -88,6 +89,8 @@
         percent: report.acceptedGroup.percent
       },
       countLabel: "Producers",
+      subCountLabel: "Cancelled",
+      subTotal: report.cancelledBreakdown.organisations,
       caption: "[Summary table caption]",
       geometry: report.donut
     } %}
@@ -102,8 +105,8 @@
 
 </section>
 
-{# The producers that took more than one decision. This replaced the
-   cancellations ring that used to sit here: the ring counted how many cancelled
-   organisations came back, and this names them and says what happened in what
-   order, so the two were the same figures twice. #}
+{# The organisations behind the Cancelled column, in the order things happened
+   to them. This replaced the cancellations ring that used to sit here: the ring
+   counted how many cancelled organisations came back, and this names them, so
+   the two were the same figures twice. #}
 {% include version ~ "/certificates-of-compliance/main/includes/report-submission-history.njk" %}
