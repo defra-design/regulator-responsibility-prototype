@@ -1166,8 +1166,14 @@ const REPORT_COLUMNS = {
   // The two accepted lists carry no Recycling obligations column. Which tab you
   // are in IS the obligation outcome now, so a column repeating it would say
   // the same thing on every row of the file.
+  //
+  // Only one of them carries a contact. An accepted certificate that met its
+  // obligations is finished business and there is nobody to ring about it; one
+  // that missed them is a producer the regulator has to take up, so the row
+  // ends with a way to reach them — the same rule the Not submitted and
+  // Cancelled sheets follow.
   'obligations-met': ACCEPTED_COLUMNS,
-  'obligations-not-met': ACCEPTED_COLUMNS,
+  'obligations-not-met': ACCEPTED_COLUMNS.concat(CONTACT_COLUMNS),
   cancelled: [
     { label: 'Organisation name', value: function (r) { return r.orgName } },
     { label: 'Organisation ID', value: function (r) { return r.orgId } },
@@ -1257,15 +1263,16 @@ const COMBINED_COLUMNS = [
   { label: 'Cancelled by', value: function (r) { return r.statusKey === 'cancelled' ? (r.by || 'No data') : '' } },
   { label: 'Cancelled date', value: function (r) { return r.statusKey === 'cancelled' ? (r.date || 'No data') : '' } },
   { label: 'Cancelled reason', value: function (r) { return r.statusKey === 'cancelled' ? (r.reason || 'No data') : '' } },
-  // Blank on an accepted row, on the same rule the sheets follow — the contact
-  // is not missing there, it is not a column that list carries.
+  // Blank on a row that met its obligations, on the same rule the sheets follow
+  // — the contact is not missing there, it is not a column that list carries.
   { label: 'Contact name', value: function (r) { return needsChasing(r) ? ((r.contact || {}).name || 'No data') : '' } },
   { label: 'Contact email', value: function (r) { return needsChasing(r) ? ((r.contact || {}).email || 'No data') : '' } }
 ]
 
-// The lists whose rows carry contacts: everything but the two accepted ones.
+// The lists whose rows carry contacts: everything but the one list with nothing
+// left to do about it.
 function needsChasing (row) {
-  return row.statusKey.indexOf('obligations-') !== 0
+  return row.statusKey !== 'obligations-met'
 }
 
 REPORT_COLUMNS.all = COMBINED_COLUMNS
