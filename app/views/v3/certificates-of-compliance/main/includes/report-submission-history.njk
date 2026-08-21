@@ -22,12 +22,12 @@
 
 <section class="v3-report-history">
 
-  <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Submission history</h2>
+  <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Producers with multiple changes in state</h2>
 
-  {# How many producers took more than one decision. The regulator asked how
-     many there are before asking what they were, and the list is long enough
-     that counting it by eye is a chore. #}
-  <p class="govuk-body govuk-!-margin-bottom-6">{{ report.submissionHistoryTotal }} producers</p>
+  {# What the list is, and how many are in it. The regulator asked how many
+     there are before asking what they were, and the list is long enough that
+     counting it by eye is a chore. #}
+  <p class="govuk-body govuk-!-margin-bottom-6">{{ report.submissionHistoryTotal }} producers had more than one change in state during the period.</p>
 
   {% set historyRows = [] %}
   {% for row in report.submissionHistoryRows %}
@@ -55,10 +55,10 @@
     {% endset %}
 
     {% set historyRows = (historyRows.push([
-      { html: orgHtml },
-      { text: row.decisions, format: "numeric" },
-      { html: journeyHtml },
-      { text: row.endedOn }
+      { html: orgHtml, classes: "govuk-body-s" },
+      { text: row.decisions, format: "numeric", classes: "govuk-body-s" },
+      { html: journeyHtml, classes: "govuk-body-s" },
+      { text: row.endedOn, classes: "govuk-body-s" }
     ]), historyRows) %}
   {% endfor %}
 
@@ -67,10 +67,10 @@
       caption: "[Submission history table caption]",
       captionClasses: "govuk-visually-hidden",
       head: [
-        { text: "Organisation" },
-        { text: "Decisions", format: "numeric" },
-        { text: "Journey" },
-        { text: "Ended on" }
+        { text: "Organisation", classes: "govuk-body-s" },
+        { text: "Decisions", format: "numeric", classes: "govuk-body-s" },
+        { text: "Journey", classes: "govuk-body-s" },
+        { text: "Ended on", classes: "govuk-body-s" }
       ],
       rows: historyRows
     }) }}
