@@ -5,9 +5,9 @@
   next. All markup and all copy live here once — a journey difference is a
   variable set by the wrapper, never a branch on folder name.
 
-  Two summary designs over the same figures. The summary is the whole page —
-  the organisations behind each figure are in the workbook the download links
-  to, not in a list underneath.
+  Two summary designs over the same figures. The organisations behind each
+  figure are in the workbook the download links to, apart from the producers
+  with more than one decision, who are listed underneath.
 
   Direct producers only. Compliance schemes are a population of fourteen, which
   is a list to read rather than a period to report on, so the report does not
@@ -73,8 +73,8 @@
     that happens on the way to one: a producer cancelled in December either
     resubmitted and was accepted, or still owes a certificate, so they are
     already counted in one of the segments. Putting cancellations in the ring
-    would count those producers twice. They get their own ring beneath, of the
-    cancelled organisations only.
+    would count those producers twice. Where a cancellation left a producer is
+    in the submission history table beneath.
   #}
   {% if isChartVariant %}
     {% set periodChart = {
@@ -100,65 +100,10 @@
     {% include version ~ "/certificates-of-compliance/main/includes/report-summary--stats.njk" %}
   {% endif %}
 
-  {# Supplementary, and deliberately outside the chart above. A cancellation is
-     not an outcome — it is something that happens on the way to one. Every
-     producer cancelled here is already counted in the chart, either as accepted
-     because they resubmitted, or as not submitted because they have not. Adding
-     cancellations to the ring would count those producers twice.
-
-     Both designs break it down the same way — what the producer did next, and
-     where they put it right, whether the certificate they sent instead met
-     their obligations — so the two options differ only in how those figures are
-     drawn. Either way the detail is a click away in the Cancelled tab directly
-     beneath.
-
-     Two sets of different wholes, one under the other. Space alone was not
-     enough to stop the second reading as a continuation of the first, so there
-     is a rule across the gap: they are separate figures, and adding one to the
-     other is exactly the mistake to head off. #}
-  {# Drawn on the ring design, where the gap has nothing else in it. Not on the
-     table design: those two tables already carry a rule under every row, and
-     one more across the gap between them was another line in a page made of
-     them. The space does the separating there. #}
-  <hr class="govuk-section-break govuk-section-break--xl{{ ' govuk-section-break--visible' if isChartVariant }} govuk-!-margin-bottom-8">
-
-  {#
-    A different question from the ring above, so a different whole. The whole
-    here is the organisations that cancelled, not the 350 obligated, and it asks
-    what the producer did about it: put it right, or not. Where they did, the
-    ring goes on to say whether the certificate they sent instead met their
-    obligations — which is the point of the breakdown. A resubmission that still
-    misses the obligation is not the same result as one that meets it.
-
-    One entry per organisation, not per cancellation: a producer that cancelled
-    twice and then resubmitted put it right once.
-
-    The colours carry over from the ring above and mean the same thing on both:
-    green for obligations met, red for not met, dark grey for the absence.
-
-    No `highlight`: the figure in the centre IS this ring's whole, so a row
-    saying so again would be the same number twice.
-  #}
-  {% if isChartVariant %}
-    {% set cancellationsChart = {
-      heading: "Cancelled submissions",
-      segments: report.cancellationSegments,
-      centre: { number: report.cancellations.organisations, label: "Cancelled" },
-      total: { count: report.cancellations.organisations, label: "Cancelled" },
-      countLabel: "Producers",
-      caption: "[Cancellations table caption]",
-      geometry: report.donut
-    } %}
-    {% if summaryVariant == 'charts-d3' %}
-      {{ reportPie(cancellationsChart) }}
-    {% else %}
-      {{ reportDonut(cancellationsChart) }}
-    {% endif %}
-  {% else %}
-    {% include version ~ "/certificates-of-compliance/main/includes/report-cancellations--stats.njk" %}
-  {% endif %}
 </section>
 
-{# The producers that took more than one decision. Under both rings, because it
-   reads the sequence they each count one end of. #}
+{# The producers that took more than one decision. This replaced the
+   cancellations ring that used to sit here: the ring counted how many cancelled
+   organisations came back, and this names them and says what happened in what
+   order, so the two were the same figures twice. #}
 {% include version ~ "/certificates-of-compliance/main/includes/report-submission-history.njk" %}
