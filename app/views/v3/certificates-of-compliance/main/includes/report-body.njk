@@ -130,13 +130,13 @@
    beside the ring. #}
 <section class="v3-report-reasons">
   {% set reasonChart = {
-    heading: "Cancellations by reason",
+    heading: "Cancelled submissions",
     statusLabel: "Reason",
     segments: report.cancellationReasonSegments,
-    centre: { number: report.cancelledBreakdown.cancellations, label: "Cancellations" },
-    total: { count: report.cancelledBreakdown.cancellations, label: "Cancellations" },
-    countLabel: "Cancellations",
-    caption: "Every cancellation grouped by the reason the regulator gave",
+    centre: { number: report.cancelledBreakdown.cancellations, label: "Cancelled submissions" },
+    total: { count: report.cancelledBreakdown.cancellations, label: "Cancelled submissions" },
+    countLabel: "Submissions",
+    caption: "Every cancelled submission grouped by the reason the regulator gave",
     geometry: report.donut
   } %}
   {% if summaryVariant == 'charts-d3' %}
@@ -147,8 +147,8 @@
     {% set tableHeading = reasonChart.heading %}
     {% set tableSegments = report.cancellationReasonSegments %}
     {% set tableTotal = report.cancelledBreakdown.cancellations %}
-    {% set tableTotalLabel = "Cancellations" %}
-    {% set tableCountLabel = "Cancellations" %}
+    {% set tableTotalLabel = "Cancelled submissions" %}
+    {% set tableCountLabel = "Submissions" %}
     {% set tableCaption = reasonChart.caption %}
     {% include version ~ "/certificates-of-compliance/main/includes/report-table.njk" %}
   {% endif %}
