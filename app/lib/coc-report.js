@@ -56,7 +56,12 @@ function normaliseReason (reason) {
 const CLOSED_WINDOW = {
   neverSubmitted: 12,
   cancelledTerminal: 5,
-  cancelledThenAccepted: 5,
+  // Nil for producers: HISTORY_PATTERNS below hands out cancel-then-accept as
+  // one of its twelve sequences, so a bucket doing the same thing on top of it
+  // put five more producers into the submission history list than the twelve
+  // being designed for. Kept as a bucket because the schemes window still uses
+  // it and has no patterns of its own.
+  cancelledThenAccepted: 0,
   reviewers: ['Rachel Thompson', 'James Walker', 'Mark Anderson', 'Emily Chen', 'David Wilson', 'Ben Taylor'],
   reasons: [
     'Not signed by correct person',
@@ -66,13 +71,47 @@ const CLOSED_WINDOW = {
   ]
 }
 
+// Producers with more than one decision in the period.
+//
+// The report says how many certificates were accepted and how many cancelled.
+// It does not say what happened to a producer that was cancelled and then
+// accepted, or accepted and then cancelled — and that sequence is what the
+// regulator asked to see. A window built from single decisions has none to
+// show, so twelve producers are given one each.
+//
+// Made up for this experiment. Each pattern is the order the decisions
+// happened in, and the producer ends the period on the last of them. Between
+// them they cover both orders, two three and four decisions, and both terminal
+// states, so every shape the section has to render is on the page.
+const HISTORY_PATTERNS = [
+  { key: 'cancelled-accepted', actions: ['Cancelled', 'Accepted'], count: 4 },
+  { key: 'accepted-cancelled', actions: ['Accepted', 'Cancelled'], count: 2 },
+  { key: 'cancelled-twice-accepted', actions: ['Cancelled', 'Cancelled', 'Accepted'], count: 2 },
+  { key: 'cancelled-twice', actions: ['Cancelled', 'Cancelled'], count: 1 },
+  { key: 'accepted-cancelled-accepted', actions: ['Accepted', 'Cancelled', 'Accepted'], count: 1 },
+  { key: 'cancelled-accepted-cancelled', actions: ['Cancelled', 'Accepted', 'Cancelled'], count: 1 },
+  { key: 'cancelled-three-accepted', actions: ['Cancelled', 'Cancelled', 'Cancelled', 'Accepted'], count: 1 }
+]
+
+// The patterns as one per producer, in the order they are handed out.
+function expandHistoryPatterns () {
+  const out = []
+  HISTORY_PATTERNS.forEach(function (pattern) {
+    for (let i = 0; i < pattern.count; i++) out.push(pattern)
+  })
+  return out
+}
+
 // The same window, closed over the 14 compliance schemes. The bucket sizes are
 // counts, not shares, so the producer config applied to 14 schemes would leave
 // 12 of them never submitting. Scaled to the population instead.
 const CLOSED_WINDOW_SCHEMES = {
   neverSubmitted: 2,
   cancelledTerminal: 1,
-  cancelledThenAccepted: 2
+  cancelledThenAccepted: 2,
+  // Twelve patterned producers across fourteen schemes would leave almost
+  // nothing else. The submission history section is the producers' report.
+  historyPatterns: false
 }
 
 function hashOf (seed) {
@@ -115,7 +154,12 @@ function closeSubmissionWindow (certs, opts) {
 
   const neverEnd = config.neverSubmitted
   const terminalEnd = neverEnd + config.cancelledTerminal
-  const resubmittedEnd = terminalEnd + config.cancelledThenAccepted
+  // The patterned producers sit between the single-cancellation ones and the
+  // straightforward cancel-then-accept ones, so every bucket below keeps its
+  // size and only the block boundaries move.
+  const patterned = config.historyPatterns === false ? [] : expandHistoryPatterns()
+  const historyEnd = terminalEnd + patterned.length
+  const resubmittedEnd = historyEnd + config.cancelledThenAccepted
 
   return ordered.map(function (cert, index) {
     const h = hashOf(cert.orgId)
@@ -155,6 +199,50 @@ function closeSubmissionWindow (certs, opts) {
           by: reviewer,
           reason: reason
         }]
+      })
+    }
+
+    // A sequence of decisions rather than one. Everything the submission
+    // history section reports comes from these twelve.
+    if (index < historyEnd) {
+      const pattern = patterned[index - terminalEnd]
+      let when = new Date(sent.getTime())
+      const history = pattern.actions.map(function (action, step) {
+        when = new Date(when.getTime() + (4 + (h + step * 5) % 14) * 86400000)
+        const entry = {
+          action: action,
+          date: displayDate(when),
+          time: clockTime(h + step),
+          by: config.reviewers[(h + step) % config.reviewers.length]
+        }
+        if (action === 'Cancelled') {
+          entry.reason = config.reasons[hashOf(cert.orgId + '-why-' + step) % config.reasons.length]
+        }
+        return entry
+      })
+
+      const last = history[history.length - 1]
+      // The obligation outcome is fixed here rather than left to the ratio spin
+      // below, so the submission history list shows a producer that re-submitted
+      // and still missed its obligations. Without it every accepted sequence
+      // happened to land on met, and the section showed two of its three end
+      // states.
+      const locked = last.action === 'Accepted'
+        ? (hashOf(cert.orgId + '-history-obligation') % 3 === 0 ? 'not-met' : 'met')
+        : null
+      // The submission the last decision was taken on. Dated just before it,
+      // not at the top of the window — by then the producer has re-sent.
+      const lastSent = new Date(when.getTime() - (2 + h % 6) * 86400000)
+      return Object.assign({}, cert, {
+        submissionStatus: 'Submitted',
+        reviewStatus: last.action,
+        submissionDate: displayDate(lastSent),
+        reviewDate: last.date,
+        reviewedBy: last.by,
+        cancelReason: last.action === 'Cancelled' ? last.reason : undefined,
+        obligationLocked: locked,
+        obligationStatus: locked || cert.obligationStatus,
+        submissionHistory: history
       })
     }
 
@@ -334,6 +422,11 @@ function spinObligationRatio (certs, opts) {
 
   return certs.map(function (cert) {
     if (cert.reviewStatus !== 'Accepted') return cert
+    // A producer whose outcome was fixed with its history keeps it. The ratio
+    // is drawn across a population of 390; these twelve are the ones the
+    // submission history section has to show, and a reassignment here would
+    // undo the spread that was set deliberately.
+    if (cert.obligationLocked) return cert
     return Object.assign({}, cert, { obligationStatus: missing[cert.orgId] ? 'not-met' : 'met' })
   })
 }
@@ -362,6 +455,64 @@ function toRow (event) {
     contact: event.contact || null,
     viewUrl: event.viewUrl
   }
+}
+
+// ============================================
+// SUBMISSION HISTORY
+// ============================================
+
+/**
+ * The organisations that took more than one decision to resolve, one row each.
+ *
+ * The report's lists are one row per decision, which is right for counting what
+ * the regulator did and wrong for reading what happened to a producer: an
+ * organisation cancelled in December and accepted in January sits on two
+ * different lists with nothing tying the rows together. This puts its decisions
+ * back in order under one row.
+ *
+ * One row per organisation, whatever number of decisions sits behind it.
+ * Organisations with a single decision are not here — there is no sequence to
+ * read.
+ *
+ * @param {Object} eventsByOrgId - each organisation's events, oldest first
+ * @returns {Array} rows in alphabetical order
+ */
+function buildSubmissionHistoryRows (eventsByOrgId) {
+  const rows = []
+
+  Object.keys(eventsByOrgId).forEach(function (orgId) {
+    const events = eventsByOrgId[orgId]
+    if (events.length < 2) return
+
+    const last = events[events.length - 1]
+    // Where the organisation ended the period. An acceptance last means it has
+    // its certificate; a cancellation last means it still owes one, whatever
+    // came before.
+    const putRight = last.action === 'Accepted'
+    const met = putRight && last.obligationStatus === 'met'
+
+    rows.push({
+      orgName: last.orgName,
+      orgId: orgId,
+      decisions: events.length,
+      journey: events.map(function (event) {
+        return {
+          action: event.action,
+          date: event.date,
+          by: event.by,
+          reason: normaliseReason(event.reason),
+          viewUrl: event.viewUrl
+        }
+      }),
+      journeyLabel: events.map(function (event) { return event.action }).join(' \u2192 '),
+      endedOn: putRight ? (met ? 'Obligations met' : 'Obligations not met') : 'Cancelled',
+      endedOnKey: putRight ? (met ? 'met' : 'not-met') : 'cancelled',
+      contact: last.contact || null,
+      viewUrl: last.viewUrl
+    })
+  })
+
+  return rows.sort(function (a, b) { return a.orgName.localeCompare(b.orgName) })
 }
 
 // ============================================
@@ -513,6 +664,7 @@ function buildReportViewModel (certs, opts) {
   const acceptedRows = []
   const cancelledRows = []
   const notSubmittedRows = []
+  const eventsByOrgId = {}
   let received = 0
   let pending = 0
 
@@ -539,10 +691,16 @@ function buildReportViewModel (certs, opts) {
       if (submission.status === 'Pending') pending++
     })
 
-    cocUtils.buildEventLog(cert, urls).forEach(function (event) {
+    const events = cocUtils.buildEventLog(cert, urls)
+    events.forEach(function (event) {
       if (event.action === 'Accepted') acceptedRows.push(toRow(event))
       if (event.action === 'Cancelled') cancelledRows.push(toRow(event))
     })
+    // Oldest first, so the last entry is where the organisation ended the
+    // period. Kept per organisation because two questions below need the
+    // sequence rather than the separate events: whether a cancellation was put
+    // right, and what the submission history section reports.
+    if (events.length) eventsByOrgId[cert.orgId] = events
   })
 
   acceptedRows.sort(byNewest)
@@ -582,15 +740,25 @@ function buildReportViewModel (certs, opts) {
   // cancellations happened and how many of them the producer put right.
   const cancelledOrgIds = {}
   cancelledRows.forEach(function (row) { cancelledOrgIds[row.orgId] = true })
-  const acceptedByOrgId = {}
-  acceptedRows.forEach(function (row) { acceptedByOrgId[row.orgId] = row })
+
+  // Did the organisation end the period on an accepted certificate? Its LAST
+  // decision, not whether an acceptance appears anywhere in the sequence — a
+  // producer accepted in December and cancelled in January has an acceptance
+  // behind it and still owes a certificate, so counting the acceptance would
+  // report it as put right when it is the case the regulator is chasing.
+  const putRightByOrgId = {}
+  Object.keys(eventsByOrgId).forEach(function (orgId) {
+    const events = eventsByOrgId[orgId]
+    const last = events[events.length - 1]
+    if (last.action === 'Accepted') putRightByOrgId[orgId] = last
+  })
 
   // Where each cancelled organisation ended the period. One entry per
   // organisation, not per cancellation: a producer that cancelled twice and
   // then resubmitted put it right once, and would otherwise be counted twice
   // in a ring whose whole has to be the organisations.
   const cancelledOutcomes = Object.keys(cancelledOrgIds).map(function (orgId) {
-    return acceptedByOrgId[orgId] || null
+    return putRightByOrgId[orgId] || null
   })
   const cancelledResubmitted = cancelledOutcomes.filter(Boolean).length
   const cancelledResubmittedMet = cancelledOutcomes.filter(function (row) {
@@ -621,7 +789,7 @@ function buildReportViewModel (certs, opts) {
   // Per organisation, not per cancellation: a producer that cancelled twice and
   // then resubmitted put both of them right with the one certificate.
   cancelledRows.forEach(function (row) {
-    row.resubmitted = Boolean(acceptedByOrgId[row.orgId])
+    row.resubmitted = Boolean(putRightByOrgId[row.orgId])
   })
 
   // The accepted list, split the way the summary above it splits: a tab per
@@ -637,6 +805,8 @@ function buildReportViewModel (certs, opts) {
     percent: acceptedPercent,
     url: options.tabUrlFor ? options.tabUrlFor('accepted') : null
   }
+
+  const submissionHistoryRows = buildSubmissionHistoryRows(eventsByOrgId)
 
   return {
     periodLabel: complianceYear ? String(complianceYear) : null,
@@ -678,7 +848,9 @@ function buildReportViewModel (certs, opts) {
     obligationsMetTotal: obligationsMetRows.length,
     obligationsNotMetTotal: obligationsNotMetRows.length,
     cancelledTotal: cancelledRows.length,
-    notSubmittedTotal: notSubmitted
+    notSubmittedTotal: notSubmitted,
+    submissionHistoryRows: submissionHistoryRows,
+    submissionHistoryTotal: submissionHistoryRows.length
   }
 }
 
@@ -874,11 +1046,48 @@ const REPORT_COLUMNS = {
   ].concat(CONTACT_COLUMNS)
 }
 
+// The submission history sheet. One row per organisation, then its decisions
+// in order — the sequence is the point of the list, so it is spelled out a
+// column set at a time rather than summarised into one cell.
+//
+// How many decision columns there are depends on the longest journey in the
+// list, so the columns are built from the rows rather than declared once. A
+// producer cancelled three times before it got its certificate right needs four
+// sets; most need two, and their later columns are blank.
+const SUBMISSION_HISTORY_COLUMNS = [
+  { label: 'Organisation name', value: function (r) { return r.orgName } },
+  { label: 'Organisation ID', value: function (r) { return r.orgId } },
+  { label: 'Decisions', value: function (r) { return r.decisions } },
+  { label: 'Journey', value: function (r) { return r.journeyLabel } },
+  { label: 'Ended on', value: function (r) { return r.endedOn } }
+].concat(CONTACT_COLUMNS)
+
+function submissionHistoryColumns (rows) {
+  const longest = (rows || []).reduce(function (most, row) {
+    return Math.max(most, row.journey.length)
+  }, 0)
+
+  const columns = SUBMISSION_HISTORY_COLUMNS.slice()
+  for (let step = 0; step < longest; step++) {
+    const at = step
+    const label = 'Decision ' + (step + 1)
+    const decision = function (row) { return row.journey[at] || {} }
+    columns.push({ label: label, value: function (r) { return decision(r).action || '' } })
+    columns.push({ label: label + ' date', value: function (r) { return decision(r).date || '' } })
+    columns.push({ label: label + ' by', value: function (r) { return decision(r).by || '' } })
+    // Only a cancellation has a reason, so the cell is blank on an acceptance
+    // rather than "No data" — the same rule the other sheets follow.
+    columns.push({ label: label + ' reason', value: function (r) { return decision(r).reason || '' } })
+  }
+  return columns
+}
+
 const SECTION_LABELS = {
   'obligations-met': 'Obligations met',
   'obligations-not-met': 'Obligations not met',
   cancelled: 'Cancelled',
-  'not-submitted': 'Not submitted'
+  'not-submitted': 'Not submitted',
+  'submission-history': 'Submission history'
 }
 
 // The whole report as one file. Every list has a different shape, so the
@@ -950,8 +1159,13 @@ function buildCombinedReportRows (report) {
  */
 function buildReportCsv (rows, section, opts) {
   const options = opts || {}
-  const key = REPORT_COLUMNS[section] ? section : 'obligations-met'
-  const columns = REPORT_COLUMNS[key]
+  const known = REPORT_COLUMNS[section] || section === 'submission-history'
+  const key = known ? section : 'obligations-met'
+  // The submission history list is the one whose columns depend on its rows —
+  // how many decision columns it needs is however many the longest journey has.
+  const columns = key === 'submission-history'
+    ? submissionHistoryColumns(rows)
+    : REPORT_COLUMNS[key]
   const complianceYear = options.complianceYear || ''
   const downloadedOn = options.downloadedOn || new Date()
 
@@ -988,6 +1202,7 @@ module.exports = {
   spinReportPopulation,
   spinObligationRatio,
   REPORT_COLUMNS,
+  submissionHistoryColumns,
   CLOSED_WINDOW_SCHEMES,
   SPIN
 }
