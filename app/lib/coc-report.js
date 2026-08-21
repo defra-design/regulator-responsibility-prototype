@@ -667,12 +667,31 @@ function buildReportViewModel (certs, opts) {
     ? certs.filter(function (cert) { return String(cert.complianceYear) === String(complianceYear) })
     : certs
 
+  // ONE ROW PER ORGANISATION.
+  //
+  // These four lists are what the ring is drawn from, so between them they hold
+  // every obligated producer exactly once. That is not a tidiness point: a ring
+  // whose segments do not add up to the number in its centre is telling the
+  // reader something false.
+  //
+  // It was drawn from the event log before, which counted the decisions the
+  // regulator took rather than the producers they were taken on — so a producer
+  // accepted, cancelled and accepted again added two to the accepted segment,
+  // and a producer accepted in December and cancelled in January added one to
+  // accepted while also owing a certificate. The segments came to 394 against a
+  // whole of 390.
+  //
+  // The decisions themselves are not lost. Every cancellation is in
+  // cancellationEvents below, and any producer with more than one decision has
+  // its whole sequence in the submission history list.
   const acceptedRows = []
   const cancelledRows = []
   const notSubmittedRows = []
+  const cancellationEvents = []
   const eventsByOrgId = {}
   let received = 0
   let pending = 0
+  let outstanding = 0
 
   inPeriod.forEach(function (cert) {
     const urls = urlsFor(cert)
@@ -683,48 +702,74 @@ function buildReportViewModel (certs, opts) {
     // number of producers: a producer who was cancelled and resubmitted has
     // sent the regulator two.
     cocUtils.buildCurrentYearSubmissions(cert, urls).forEach(function (submission) {
-      if (submission.status === 'Not submitted') {
-        notSubmittedRows.push({
-          orgName: cert.orgName,
-          orgId: cert.orgId,
-          typeLabel: cert.typeLabel,
-          contact: cert.contact || null,
-          viewUrl: submission.viewUrl
-        })
-        return
-      }
+      if (submission.status === 'Not submitted') { outstanding++; return }
       received++
       if (submission.status === 'Pending') pending++
     })
 
-    const events = cocUtils.buildEventLog(cert, urls)
-    events.forEach(function (event) {
-      if (event.action === 'Accepted') acceptedRows.push(toRow(event))
-      if (event.action === 'Cancelled') cancelledRows.push(toRow(event))
-    })
     // Oldest first, so the last entry is where the organisation ended the
-    // period. Kept per organisation because two questions below need the
-    // sequence rather than the separate events: whether a cancellation was put
-    // right, and what the submission history section reports.
+    // period.
+    const events = cocUtils.buildEventLog(cert, urls)
     if (events.length) eventsByOrgId[cert.orgId] = events
+
+    events.forEach(function (event) {
+      if (event.action === 'Cancelled') cancellationEvents.push(toRow(event))
+    })
+
+    const last = events[events.length - 1]
+
+    // Never submitted. No decision was ever taken, so there is no event to
+    // build a row from.
+    if (!last) {
+      notSubmittedRows.push({
+        orgName: cert.orgName,
+        orgId: cert.orgId,
+        typeLabel: cert.typeLabel,
+        contact: cert.contact || null,
+        viewUrl: urls.detailsUrl
+      })
+      return
+    }
+
+    if (last.action === 'Accepted') {
+      acceptedRows.push(toRow(last))
+      return
+    }
+
+    // Ended cancelled. The cancellation closed the producer's submission and
+    // the replacement never arrived, so this is where the period left them.
+    // resubmitted is false by definition here — the list is the producers who
+    // did not come back.
+    const cancelled = toRow(last)
+    cancelled.resubmitted = false
+    cancelledRows.push(cancelled)
   })
 
   acceptedRows.sort(byNewest)
   cancelledRows.sort(byNewest)
+  cancellationEvents.sort(byNewest)
   notSubmittedRows.sort(function (a, b) { return a.orgName.localeCompare(b.orgName) })
 
   const notSubmitted = notSubmittedRows.length
   // Every submission the period expected: the ones sent, plus the ones still
-  // owed. Each figure on the page is a share of this one number, so the
-  // percentages can be read against each other.
-  const totalSubmissions = received + notSubmitted
+  // owed. Owed covers both a producer that never sent anything and one whose
+  // certificate was cancelled, so it is larger than the not-submitted segment.
+  const totalSubmissions = received + outstanding
 
   const acceptedMet = acceptedRows.filter(function (row) { return row.obligationStatus === 'met' }).length
   const acceptedNotMet = acceptedRows.length - acceptedMet
 
+  // Four states, and every obligated producer is in exactly one of them, so the
+  // segments add up to the figure in the centre of the ring.
+  //
+  // Cancelled is its own state now rather than folded into not submitted. Both
+  // owe the regulator a certificate, but they got there differently and the
+  // regulator does different things about them: one producer has never engaged,
+  // the other sent something that was rejected and has not tried again.
   const segments = buildDonutSegments([
     { key: 'accepted-met', label: 'Obligations met', count: acceptedMet, tab: 'obligations-met' },
     { key: 'accepted-not-met', label: 'Obligations not met', count: acceptedNotMet, tab: 'obligations-not-met' },
+    { key: 'cancelled', label: 'Cancelled', count: cancelledRows.length, tab: 'cancelled' },
     { key: 'not-submitted', label: 'Not submitted', count: notSubmitted, tab: 'not-submitted' }
   ], { tabUrlFor: options.tabUrlFor })
 
@@ -738,14 +783,14 @@ function buildReportViewModel (certs, opts) {
 
   // What the period expected, split into what arrived and what did not. These
   // two are the whole, so they are rounded together and total 100.
-  const expectedSplit = roundToHundred([received, notSubmitted], totalSubmissions)
+  const expectedSplit = roundToHundred([received, outstanding], totalSubmissions)
 
   // Cancellations are events, not outcomes, so they are counted on their own
   // rather than against the ring. A producer cancelled and then accepted is
   // already inside the accepted segment; the interest here is how many
   // cancellations happened and how many of them the producer put right.
   const cancelledOrgIds = {}
-  cancelledRows.forEach(function (row) { cancelledOrgIds[row.orgId] = true })
+  cancellationEvents.forEach(function (row) { cancelledOrgIds[row.orgId] = true })
 
   // Did the organisation end the period on an accepted certificate? Its LAST
   // decision, not whether an acceptance appears anywhere in the sequence — a
@@ -772,7 +817,7 @@ function buildReportViewModel (certs, opts) {
   }).length
 
   const cancellations = {
-    total: cancelledRows.length,
+    total: cancellationEvents.length,
     organisations: Object.keys(cancelledOrgIds).length,
     resubmitted: cancelledResubmitted,
     outstanding: Object.keys(cancelledOrgIds).length - cancelledResubmitted,
@@ -794,7 +839,7 @@ function buildReportViewModel (certs, opts) {
   // Each cancelled row says whether that organisation went on to submit again.
   // Per organisation, not per cancellation: a producer that cancelled twice and
   // then resubmitted put both of them right with the one certificate.
-  cancelledRows.forEach(function (row) {
+  cancellationEvents.forEach(function (row) {
     row.resubmitted = Boolean(putRightByOrgId[row.orgId])
   })
 
@@ -837,18 +882,21 @@ function buildReportViewModel (certs, opts) {
       // reader is never left guessing which whole a percentage refers to.
       receivedPercent: expectedSplit[0],
       receivedOf: totalSubmissions,
+      outstanding: outstanding,
       notSubmittedPercent: expectedSplit[1],
       notSubmittedOf: totalSubmissions,
       totalProducers: inPeriod.length,
       acceptedPercent: acceptedPercent,
       acceptedOf: inPeriod.length,
       acceptedMetPercent: percentFor('accepted-met'),
-      acceptedNotMetPercent: percentFor('accepted-not-met')
+      acceptedNotMetPercent: percentFor('accepted-not-met'),
+      cancelledPercent: percentFor('cancelled')
     },
     acceptedRows: acceptedRows,
     obligationsMetRows: obligationsMetRows,
     obligationsNotMetRows: obligationsNotMetRows,
     cancelledRows: cancelledRows,
+    cancellationEvents: cancellationEvents,
     notSubmittedRows: notSubmittedRows,
     acceptedTotal: acceptedRows.length,
     obligationsMetTotal: obligationsMetRows.length,
@@ -1043,8 +1091,9 @@ const REPORT_COLUMNS = {
     { label: 'Organisation ID', value: function (r) { return r.orgId } },
     { label: 'Cancelled by', value: function (r) { return r.by || 'No data' } },
     { label: 'Cancelled date', value: function (r) { return r.date || 'No data' } },
-    { label: 'Cancelled reason', value: function (r) { return r.reason || 'No data' } },
-    { label: 'Re-submitted', value: function (r) { return r.resubmitted ? 'Yes' : 'No' } }
+    { label: 'Cancelled reason', value: function (r) { return r.reason || 'No data' } }
+    // No Re-submitted column. The list is the producers that did not come back,
+    // so it could only ever say No on every row.
   ].concat(CONTACT_COLUMNS),
   'not-submitted': [
     { label: 'Organisation name', value: function (r) { return r.orgName } },
@@ -1093,7 +1142,7 @@ const SECTION_LABELS = {
   'obligations-not-met': 'Obligations not met',
   cancelled: 'Cancelled',
   'not-submitted': 'Not submitted',
-  'submission-history': 'Submission history'
+  'submission-history': 'Producers with multiple changes in state'
 }
 
 // The whole report as one file. Every list has a different shape, so the
@@ -1114,7 +1163,6 @@ const COMBINED_COLUMNS = [
   { label: 'Cancelled by', value: function (r) { return r.statusKey === 'cancelled' ? (r.by || 'No data') : '' } },
   { label: 'Cancelled date', value: function (r) { return r.statusKey === 'cancelled' ? (r.date || 'No data') : '' } },
   { label: 'Cancelled reason', value: function (r) { return r.statusKey === 'cancelled' ? (r.reason || 'No data') : '' } },
-  { label: 'Re-submitted', value: function (r) { return r.statusKey === 'cancelled' ? (r.resubmitted ? 'Yes' : 'No') : '' } },
   // Blank on an accepted row, on the same rule the sheets follow — the contact
   // is not missing there, it is not a column that list carries.
   { label: 'Contact name', value: function (r) { return needsChasing(r) ? ((r.contact || {}).name || 'No data') : '' } },

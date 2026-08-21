@@ -164,11 +164,12 @@
               <th class="govuk-table__header" scope="col" aria-sort="none">Organisation ID</th>
               <th class="govuk-table__header" scope="col" aria-sort="none">Cancelled by</th>
               <th class="govuk-table__header" scope="col" aria-sort="descending" data-type="date">Cancelled date</th>
+              {# No Re-submitted column. This list is the organisations that
+                 ended the period cancelled, so it could only say No on every
+                 row. A producer that cancelled and then came back is in its
+                 obligation outcome list, with its sequence in the submission
+                 history one. #}
               <th class="govuk-table__header" scope="col" aria-sort="none">Cancelled reason</th>
-              {# What the producer did next. Per organisation, not per
-                 cancellation: one that cancelled twice and then resubmitted put
-                 both right with the one certificate, so both rows say Yes. #}
-              <th class="govuk-table__header" scope="col" aria-sort="none">Re-submitted</th>
             </tr>
           </thead>
           <tbody class="govuk-table__body">
@@ -186,9 +187,6 @@
                 </td>
                 <td class="govuk-table__cell" data-sort-value="{{ row.reason }}">
                   {% if row.reason %}{{ row.reason }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
-                </td>
-                <td class="govuk-table__cell" data-sort-value="{{ '1' if row.resubmitted else '0' }}">
-                  {{ "Yes" if row.resubmitted else "No" }}
                 </td>
               </tr>
             {% endfor %}

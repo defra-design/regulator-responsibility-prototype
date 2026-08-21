@@ -32,12 +32,18 @@ const SHEETS = [
   { section: 'not-submitted', name: 'Not submitted', rows: function (r) { return r.notSubmittedRows } },
   { section: 'cancelled', name: 'Cancelled', rows: function (r) { return r.cancelledRows } },
   // Last, because it is the only sheet that cuts across the other four rather
-  // than holding a population of its own. Its organisations are already on the
-  // sheets above, split across them a decision at a time; this puts each one's
-  // decisions back in order under a single row.
+  // than holding a population of its own. The four above are one row per
+  // organisation and between them hold every obligated producer exactly once,
+  // so each sheet's length is the figure the ring shows. This one revisits the
+  // producers that took more than one decision to get there, and puts those
+  // decisions back in the order they happened.
   {
     section: 'submission-history',
-    name: 'Submission history',
+    // Named for the on-page section it belongs to. Excel rejects a sheet name
+    // over 31 characters outright, and "Producers with multiple changes in
+    // state" plus its count is well past that, so the sheet takes the tail of
+    // the heading.
+    name: 'Multiple changes in state',
     rows: function (r) { return r.submissionHistoryRows },
     columns: cocReport.submissionHistoryColumns
   }
