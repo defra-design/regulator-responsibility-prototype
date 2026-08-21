@@ -1,0 +1,40 @@
+{
+  "slug": "report-status-tags-and-accepted-prefix",
+  "title": "Name the report's states the way the journey does, and split the cancellations into two tabs",
+  "type": "change",
+  "categories": [
+    "content",
+    "visual"
+  ],
+  "date": "2026-08-21",
+  "why": "The report called its three states different words from the rest of the service — \"Obligations met\", where the submissions list and the certificate itself say \"Met\".\n\n**What the states are called now**\n\n- Accepted: Met, Accepted: Not met, Not submitted — the same three words everywhere on the report.\n- \"Accepted:\" says which of the two things a row is stating. Met and Not met are obligation outcomes and only an accepted certificate has one, so Not submitted takes no prefix.\n- The chart's figures state them as text beside the colour swatch. The swatch is the arc's exact colour and is what keys a row to its slice; a tag there is a second, paler block of the same colour doing the same job worse.\n- Ended on, in the table below, carries the tag instead — no swatch there, and no ring to key to.\n\n**The cancelled producers section is now two tabs**\n\n- Total producers (17) — one row per organisation, as before.\n- Total cancelled submissions (23) — one row per cancellation, newest first, with who cancelled and why. A producer cancelled three times is three rows here and one row beside it.\n- The two figures used to sit above one table as a summary list, and only the 17 had a list behind it. The counts are now in the tab labels, so the difference between them reads without opening either.\n- Both tables gain Organisation ID and Cancelled reason, taking their wording and their \"No data\" empty state from the Cancelled table.\n- Not finished: the producers table is 1102px wide against a 918px column, so it scrolls sideways inside its own box. Its column widths are being looked at.\n\n**The spreadsheet**\n\n- Each row's Status column takes the page's words, so a row in the file says what the same row says on screen.\n- The sheet tabs still read \"Obligations met\". Excel rejects a colon in a sheet name outright and will not open the file, so a tab cannot carry these words.",
+  "milestones": [
+    "coc-iteration-1"
+  ],
+  "pages": [
+    {
+      "label": "Direct producer – CSoC process report",
+      "url": "/v3/certificates-of-compliance/main/dp-report"
+    },
+    {
+      "label": "The report, admin user's allocation journey",
+      "url": "/v3/certificates-of-compliance/allocation/admin-user/dp-report"
+    },
+    {
+      "label": "The submissions list the tags come from",
+      "url": "/v3/certificates-of-compliance/main/certificates?mvp-coc-tab=submitted"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Obligated producers figures",
+      "before": "changes/report-status-tags-and-accepted-prefix/before--obligated-producers-figures.png",
+      "after": "changes/report-status-tags-and-accepted-prefix/after--obligated-producers-figures.png"
+    },
+    {
+      "label": "Producers with a cancelled certificate",
+      "before": "changes/report-status-tags-and-accepted-prefix/before--producers-with-a-cancelled-certificate.png",
+      "after": "changes/report-status-tags-and-accepted-prefix/after--producers-with-a-cancelled-certificate.png"
+    }
+  ]
+}
