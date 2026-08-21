@@ -69,13 +69,19 @@
     `highlight` is the Accepted grouping. It is not a segment — the ring
     already draws its two parts — so it is a row in the table and nothing else.
 
-    Cancelled is not here. A cancellation is not an outcome, it is something
-    that happens on the way to one: a producer cancelled in December either
-    resubmitted and was accepted, or still owes a certificate, so they are
-    already counted in one of the segments. Putting cancellations in the ring
-    would count those producers twice. It is a column beside the segments
-    instead — a subset of each state rather than a state of its own — and the
-    organisations behind it are in the table beneath.
+    Cancelled is not here at all. A cancellation is not an outcome, it is
+    something that happens on the way to one: a producer cancelled in December
+    either resubmitted and was accepted, or still owes a certificate, so they
+    are already counted in one of the segments. Putting cancellations in the
+    ring would count those producers twice.
+
+    It was a column beside the segments — a subset of each state — until the
+    cancellations got a ring and two tabs of their own further down the page.
+    With those there, a Cancelled column here was a fourth reading of the same
+    23 events, against the one whole they are NOT a share of, and the reader
+    had to work out which of the two rings a figure belonged to. The
+    cancellations are reported where they are reported, and this ring is of
+    producers and their states only.
   #}
   {% if isChartVariant %}
     {% set periodChart = {
@@ -89,9 +95,7 @@
         percent: report.acceptedGroup.percent
       },
       countLabel: "Producers",
-      subCountLabel: "Cancelled",
-      subTotal: report.cancelledBreakdown.organisations,
-      caption: "Obligated producers in each state, with cancellations and percentages",
+      caption: "Obligated producers in each state, with counts and percentages",
       geometry: report.donut
     } %}
     {% if summaryVariant == 'charts-d3' %}
