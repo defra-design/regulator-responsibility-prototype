@@ -1,17 +1,24 @@
 {
-  "generatedAt": "2026-08-21T10:06:42.543Z",
+  "generatedAt": "2026-08-21T10:07:07.286Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "submission-history-on-report",
-        "title": "feat(report): make the cancelled producers table sortable",
-        "body": "Why seventeen rows is enough that a reader wants them by decisions or by the\nstate they ended in, not only by name. MoJ sortable headings on all four\ncolumns, opening on Organisation ascending, which is the order the rows\nalready arrive in.\n\nEvery cell carries a data-sort-value: a cell holding a link sorts by its href\nwithout one, and the journey cell holds markup rather than text.",
+        "title": "feat(report): count the cancellations, not only the producers cancelled",
+        "body": "Why the page said seventeen producers were cancelled and never how many\ncancellations that was. Five of them were cancelled more than once, so the two\nfigures are twenty-three and seventeen and only one of them was on the page.\n\n- The line under the heading carries both: \"17 producers had a certificate\n  cancelled during the period, 23 times between them.\"\n- The table's Decisions column becomes Cancellations, which is that producer's\n  own count and adds up to the 23. It sorts, so the repeat cancellations are\n  one click away.\n- The spreadsheet takes the fields requirement 29 asks for: Count and User type\n  on the accepted sheets, and Cancelled by, date, reason, Count and User type\n  on the cancelled one. Count is times cancelled, so the column sums to 23\n  while the sheet is still 17 rows.\n\nJourney also gives up its width. Its tags cannot wrap, so it claims what the\nlongest journey needs on its own, and the width was only taking room from\nEnded on.",
         "date": "2026-08-21",
-        "isoDate": "2026-08-21T10:48:19+01:00",
-        "fileCount": 16,
+        "isoDate": "2026-08-21T11:06:42+01:00",
+        "fileCount": 17,
         "commits": [
+          {
+            "sha": "f5fa7e5bca50bb71846aa49467a2d1151b48d4ff",
+            "shortSha": "f5fa7e5",
+            "subject": "feat(report): count the cancellations, not only the producers cancelled",
+            "isoDate": "2026-08-21T11:06:42+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f5fa7e5bca50bb71846aa49467a2d1151b48d4ff"
+          },
           {
             "sha": "cd05780f8cec0a68f0ab160ee8e35c080de3aac0",
             "shortSha": "cd05780",
