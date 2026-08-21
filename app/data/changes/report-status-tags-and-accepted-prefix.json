@@ -1,13 +1,14 @@
 {
   "slug": "report-status-tags-and-accepted-prefix",
-  "title": "Name the report's states the way the journey does, and split the cancellations into two tabs",
+  "title": "Rework the report's cancellations: a reasons ring, two tabs, and the journey's states named once",
   "type": "change",
   "categories": [
+    "visual",
     "content",
-    "visual"
+    "logic"
   ],
   "date": "2026-08-21",
-  "why": "The report called its three states different words from the rest of the service — \"Obligations met\", where the submissions list and the certificate itself say \"Met\".\n\n**What the states are called now**\n\n- Accepted: Met, Accepted: Not met, Not submitted — the same three words everywhere on the report.\n- \"Accepted:\" says which of the two things a row is stating. Only an accepted certificate has an obligation outcome, so Not submitted takes no prefix.\n- The chart states them as text beside its colour swatch, which is the arc's exact colour and is what keys a row to its slice. The tag goes on Ended on in the table below, where there is no swatch and no ring to key to.\n\n**The cancellations are now two tabs**\n\n- Total producers (17) — one row per organisation, as before.\n- Total cancelled submissions (23) — one row per cancellation, newest first, with who cancelled and why. A producer cancelled three times is three rows here and one row beside it.\n- The two figures were a summary list above one table, and only the 17 had a list behind it. The counts are now in the tab labels, so the difference reads without opening either.\n- Both tables gain Organisation ID and Cancelled reason, taking their wording and their \"No data\" empty state from the Cancelled table.\n- Not finished: the producers table is 1102px against a 918px column and scrolls sideways. Its column widths are being looked at.\n\n**The spreadsheet**\n\n- Each row's Status column takes the page's words. The sheet tabs still read \"Obligations met\": Excel rejects a colon in a sheet name outright and will not open the file.",
+  "why": "The report named its three states differently from the rest of the service, and the cancellations behind them were one crowded table that never said what the regulator had been cancelling for.\n\n**The states are named once now**\n\n- Accepted: Met, Accepted: Not met, Not submitted — the words the submissions list and the certificate already use.\n- The chart states them as text beside its colour swatch, which is the arc's exact colour and is what keys a row to its slice.\n- Journey and Ended on were two columns saying one thing. They are now one sequence ending in a tag: Cancelled → Cancelled → Accepted: Not met.\n- The ring has lost its Cancelled column. It is a ring of producers and their states; the cancellations are reported below, and a figure in both places left the reader working out which ring it belonged to.\n\n**A ring for the reasons, above the lists**\n\n- Producer requested to cancel 8, Not signed by correct person 7, Recycling obligations changed 5, Producer can meet recycling obligations 3.\n- Its whole is the 23 cancellations, not the 17 producers — a reason belongs to a decision, so a producer cancelled twice for two reasons is under both. It states that whole in its centre.\n- It replaces Cancelled reason as a column, which could only ever show a producer's most recent reason. \"Cancellations by reason\" and its caption are new copy nobody has signed off.\n\n**Two tabs under it**\n\n- Total producers (17), one row per organisation. Total cancelled submissions (23), one row per cancellation, newest first, with who cancelled and why.\n- The figures were a summary list above one table and only the 17 had a list behind it. They are now the tab labels. Both tables gained Organisation ID.\n- In the spreadsheet, each row's Status column takes the page's words. Sheet tabs still read \"Obligations met\": Excel rejects a colon in a sheet name.",
   "milestones": [
     "coc-iteration-1"
   ],
@@ -35,6 +36,16 @@
       "label": "Producers with a cancelled certificate",
       "before": "changes/report-status-tags-and-accepted-prefix/before--producers-with-a-cancelled-certificate.png",
       "after": "changes/report-status-tags-and-accepted-prefix/after--producers-with-a-cancelled-certificate.png"
+    }
+  ],
+  "samples": [
+    {
+      "label": "Cancellations by reason",
+      "image": "changes/report-status-tags-and-accepted-prefix/sample--cancellations-by-reason.png",
+      "caption": "New on the report. The whole is the 23 cancellations, not the 17 producers.",
+      "alt": "A doughnut chart headed Cancellations by reason with 23 in its centre, beside a table with columns Reason, Cancellations and Percentage: Producer requested to cancel 8 and 35%, Not signed by correct person 7 and 30%, Recycling obligations changed 5 and 22%, Producer can meet recycling obligations 3 and 13%.",
+      "url": "/v3/certificates-of-compliance/main/dp-report",
+      "fit": true
     }
   ]
 }
