@@ -1008,6 +1008,13 @@ function registerDirectRegistrantsRegistrationRoutes (router) {
   // EA TEAM LEAD JOURNEY
   // ============================================
 
+  // Journey entry point — the regulator service picker. Applies the admin
+  // persona so everything downstream renders as the admin user.
+  router.get('/direct-registrants/registration/admin-user/regulator-index', function (req, res) {
+    applyPersonaForJourney(req, 'admin-user')
+    res.render(VIEW + '/admin-user/regulator-index', { version: version })
+  })
+
   router.get('/direct-registrants/registration/admin-user/scenario', function (req, res) {
     applyPersonaForJourney(req, 'admin-user')
     res.render(VIEW + '/admin-user/scenario', { version: version })
