@@ -406,6 +406,19 @@ function seedAllocationsIfEmpty (req) {
     allocations[reg.orgId] = caseworkers[idx % caseworkers.length].id
   })
 
+  // Granted and refused submissions stay assigned to whoever reviewed them,
+  // so the basic-user Completed tab and the workload table's Granted /
+  // Refused columns have content — mirrors the CoC allocation seed, which
+  // keeps accepted certificates assigned. Round-robin from cs-cw-01 so the
+  // signed-in basic-user persona holds completed work too.
+  var completed = enrichRegistrations({}).filter(function (r) {
+    return r.registrationStatus === 'Granted' || r.registrationStatus === 'Refused'
+  }).sort(function (a, b) { return a.orgName.localeCompare(b.orgName) })
+  completed.forEach(function (reg, idx) {
+    if (idx % 2 === 1) return
+    allocations[reg.orgId] = caseworkers[(idx / 2) % caseworkers.length].id
+  })
+
   // Give the admin user (cs-tl-01) a small caseload of their own so the
   // "Assigned to me" row in the Team workload table has content — mirrors
   // the CoC allocation seed.
