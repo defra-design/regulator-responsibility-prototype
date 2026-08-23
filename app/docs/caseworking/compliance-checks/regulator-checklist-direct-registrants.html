@@ -58,7 +58,10 @@
     .check-table .status { white-space: normal; }
 
     /* Differences table — each cell pairs a verbatim quote with a note under it.
-       The note needs room, or the two read as one run of text. */
+       The note needs room, or the two read as one run of text. Both halves are
+       wrapped: a text node is not an element, so a quote carrying no <strong>
+       would leave the note as the cell's first element child and lose its
+       margin. */
     .diff-table td, .diff-table th { padding-top: 14px; padding-bottom: 14px; }
     .diff-table .diff-quote { display: block; }
     .diff-table .diff-note { display: block; color: #505a5f; }
