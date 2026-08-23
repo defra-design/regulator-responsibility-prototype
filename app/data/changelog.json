@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-21T14:46:41.650Z",
+  "generatedAt": "2026-08-23T21:28:04.471Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -4257,6 +4257,23 @@
     ],
     "caseworking-submission-allocation": [
       {
+        "slug": null,
+        "title": "fix(caseworking): repair broken Nunjucks in the team-lead list body",
+        "body": "Why the manage-registration allocation team-lead page has been returning\na 500. An earlier edit left the self-assign success banner without its\nclosing braces and dropped the } from an elif tag, so the template no\nlonger parsed.",
+        "date": "2026-08-23",
+        "isoDate": "2026-08-23T22:15:09+01:00",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "a9416033114d44e07911d3b12b068f8124aec1a1",
+            "shortSha": "a941603",
+            "subject": "fix(caseworking): repair broken Nunjucks in the team-lead list body",
+            "isoDate": "2026-08-23T22:15:09+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a9416033114d44e07911d3b12b068f8124aec1a1"
+          }
+        ]
+      },
+      {
         "slug": "index-pages-drop-the-repeated-heading",
         "title": "fix(v3): point the header's Manage account at the real page",
         "body": "Why it was a \"#\" placeholder, and the index-page link removed alongside it\nwas the last working route into the four-page manage-account journey.\nRemoving that link only makes it duplication if this one goes somewhere.\n\nThe current-page marker matches on `originalUrl`, not `req.path`. This\nmiddleware runs inside the router setupRouter(\"/v3\") mounts at /v3, and\nExpress strips a mount prefix from `req.path` — so the page saw only\n/manage-account/manage-account and never matched an href that has to carry\nthe prefix to work as a link. Search stays a placeholder.",
@@ -4760,23 +4777,6 @@
             "subject": "refactor(caseworking): nest org-single-view iterations under producer-view/",
             "isoDate": "2026-07-02T20:57:29+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/76d3c6839ade24c16d4ff5eb5fb5b38749f7beae"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(32-01): add casework-allocation pure functions + Jest tests (ALLOC-01..04)",
-        "body": "- Create app/lib/casework-allocation.js with six exported pure functions:\n  applyAssignment, applyUnassign, validCaseworker, filterKnownKeys,\n  stripUnchecked, pickerLocalsFor\n- Assignment value object is exactly { caseworkerId, caseworkerName } (ALLOC-03)\n- applyAssignment/applyUnassign clone input map, never mutate (caller controls persistence)\n- validCaseworker whitelists assign-to field against roster (T-32-01)\n- filterKnownKeys drops injected case keys not produced by engine (T-32-02)\n- stripUnchecked removes Prototype Kit _unchecked sentinel (ALLOC-04, CLAUDE.md hard rule)\n- Create tests/lib/casework-allocation.test.js — 25 passing tests covering ALLOC-01..04",
-        "date": "2026-07-01",
-        "isoDate": "2026-07-01T12:32:08+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "9611865569c4e0d64c2c7f5b19ff5fed9609692c",
-            "shortSha": "9611865",
-            "subject": "feat(32-01): add casework-allocation pure functions + Jest tests (ALLOC-01..04)",
-            "isoDate": "2026-07-01T12:32:08+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9611865569c4e0d64c2c7f5b19ff5fed9609692c"
           }
         ]
       }
@@ -5903,7 +5903,109 @@
         ]
       }
     ],
+    "direct-registrants-registration": [
+      {
+        "slug": "direct-registrants-registration",
+        "title": "fix(direct-registrants): keep the filter panel visible, drop the dead toggle",
+        "body": "Why MoJ v8's initAll does not include FilterToggleButton, so the\ndata-module attribute never attached — and in desktop big mode the\ncomponent shows the panel anyway. The always-visible panel matches the\nrepo's existing MoJ-filter page.",
+        "date": "2026-08-23",
+        "isoDate": "2026-08-23T22:27:36+01:00",
+        "fileCount": 31,
+        "commits": [
+          {
+            "sha": "2c0df6ef6098ed6a2330784c9ebcc74dc816cbb7",
+            "shortSha": "2c0df6e",
+            "subject": "fix(direct-registrants): keep the filter panel visible, drop the dead toggle",
+            "isoDate": "2026-08-23T22:27:36+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2c0df6ef6098ed6a2330784c9ebcc74dc816cbb7"
+          },
+          {
+            "sha": "adf14b8cb71dfa1094626084f2df83c02e24b408",
+            "shortSha": "adf14b8",
+            "subject": "feat(index): fill the Direct registrants card and add its milestone",
+            "isoDate": "2026-08-23T22:26:13+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/adf14b8cb71dfa1094626084f2df83c02e24b408"
+          },
+          {
+            "sha": "519046f7a5720aae47a983b9784e5f6432086208",
+            "shortSha": "519046f",
+            "subject": "feat(direct-registrants): replace the v1 filter with a reduced MoJ filter",
+            "isoDate": "2026-08-23T22:24:28+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/519046f7a5720aae47a983b9784e5f6432086208"
+          },
+          {
+            "sha": "676abfa57ff3fee1513987b2adef3f7ee426286c",
+            "shortSha": "676abfa",
+            "subject": "fix(direct-registrants): point the admin list's journeyBase at admin-user",
+            "isoDate": "2026-08-23T22:24:27+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/676abfa57ff3fee1513987b2adef3f7ee426286c"
+          },
+          {
+            "sha": "05a654b0a5d85e8b87566b56df3bdb50b1edc26d",
+            "shortSha": "05a654b",
+            "subject": "feat(direct-registrants): match the v1 registration list columns and pool",
+            "isoDate": "2026-08-23T22:21:00+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/05a654b0a5d85e8b87566b56df3bdb50b1edc26d"
+          },
+          {
+            "sha": "9ebe46289037b9667f18d75c50e4a928fb9a8626",
+            "shortSha": "9ebe462",
+            "subject": "feat(direct-registrants): key cases by organisation ID and drop reference numbers",
+            "isoDate": "2026-08-23T22:19:27+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9ebe46289037b9667f18d75c50e4a928fb9a8626"
+          },
+          {
+            "sha": "53d0849f40cc55df1adf4e770fdae6189768c268",
+            "shortSha": "53d0849",
+            "subject": "feat(direct-registrants): add the admin-user regulator-index entry page",
+            "isoDate": "2026-08-23T22:15:55+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/53d0849f40cc55df1adf4e770fdae6189768c268"
+          },
+          {
+            "sha": "5aab68efd615fb690fe821536aa7617e6c00363d",
+            "shortSha": "5aab68e",
+            "subject": "feat(direct-registrants): scaffold the registration allocation journey",
+            "isoDate": "2026-08-23T22:15:09+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5aab68efd615fb690fe821536aa7617e6c00363d"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "chore(v3): scaffold direct-registrants folder for direct-registrant team work",
+        "body": "",
+        "date": "2026-07-02",
+        "isoDate": "2026-07-02T21:05:58+01:00",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "edb47b86a6f07bc8ead3a87d8aacda75a9e42542",
+            "shortSha": "edb47b8",
+            "subject": "chore(v3): scaffold direct-registrants folder for direct-registrant team work",
+            "isoDate": "2026-07-02T21:05:58+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/edb47b86a6f07bc8ead3a87d8aacda75a9e42542"
+          }
+        ]
+      }
+    ],
     "design-system-branding": [
+      {
+        "slug": null,
+        "title": "style(docs): run every table in the docs library at 16px",
+        "body": "Why docs are dense reference material read by scanning, and table sizing\nhad drifted — most artefacts already set 16px in their own <style>, the\nMarkdown path ran headers at 19px against 16px cells, and anything with\nno local rule fell back to the 19px GDS default.\n\nOne rule covers it. docs-chrome.js already adds a body class to every\nartefact it serves, so it now adds `docs-page` alongside `defra-internal`\n— a docs-only hook, because the prototype's own pages wear\n`defra-internal` too and must keep the default size. Component examples\ninside a `.x-example` keep 19px, so a pattern is still shown at its real\nsize.",
+        "date": "2026-08-23",
+        "isoDate": "2026-08-23T19:26:17+01:00",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "1a6e4fd1e7a01df755d6e0f7aaf3974380eee765",
+            "shortSha": "1a6e4fd",
+            "subject": "style(docs): run every table in the docs library at 16px",
+            "isoDate": "2026-08-23T19:26:17+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1a6e4fd1e7a01df755d6e0f7aaf3974380eee765"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "revert(docs): drop the \"Work in progress\" tag from the doc pages",
@@ -6471,23 +6573,6 @@
             "subject": "feat(branding): add isolated component previews for the Defra chrome",
             "isoDate": "2026-08-13T15:34:52+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/950f0103fe4c78468e0f2a1f3385d6c5d19d5c58"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(branding): make the Defra chrome reusable macros applied per folder",
-        "body": "Turns the one-off Defra header/footer into components that can be switched on\nfor a folder, a version or the whole prototype from one line of config, and\nfixes the accessibility and containment problems found auditing them.\n\nComponents\n- app/views/macros/internal-defra/{header,footer}/ — macro.njk + template.njk,\n  laid out like GOV.UK Frontend's own components, every param optional\n- moved out of app/views/includes/: these are callable components with a params\n  API, not fragments to paste in\n\nApplying them\n- app/lib/branding.js maps URL prefixes to a brand, longest prefix wins, so a\n  subtree opts back out with null. '/' brands everything\n- layouts/main.njk calls the macros; v0-v3 layouts append the brand's body class\n- the two pages that used the chrome carry no branding code at all now\n- measured: branding everything except v1/v2 takes 4 config lines and brands\n  180 of 191 pages with no page edits\n\nTypeface\n- app/assets/sass/settings.scss routes $govuk-font-family through a custom\n  property, so `app-brand-defra` switches the font for every GOV.UK, MoJ and DWP\n  component — replacing the `* { font-family: … !important }` rule\n- $moj-font-family must be set too: MoJ Frontend re-forwards govuk-frontend with\n  $govuk-font-family: $moj-font-family, resetting the token after the plugins\n- $govuk-include-default-font-face must be set by hand, since govuk-frontend\n  infers it with index() which cannot see inside a var()\n\nAccessibility\n- header wraps below ~390px instead of forcing horizontal scroll (WCAG 1.4.10);\n  the signed-in user and organisation were being clipped at 320px\n- crest drawn as a currentcolor mask so it survives dark forced-colours mode,\n  matching how govuk-frontend draws the same asset\n- account menu gains visually hidden \"Signed in as\" / \"Organisation:\" context\n\nReuse and containment\n- footer built from govuk-heading-s, govuk-body-s, govuk-footer__inline-list,\n  the spacing overrides and govuk-link-common\n- dropped dead rules and the unstyled hods-width-container class\n- .app-organisation-logo scoped under .hods-header",
-        "date": "2026-08-13",
-        "isoDate": "2026-08-13T15:32:59+01:00",
-        "fileCount": 21,
-        "commits": [
-          {
-            "sha": "fb5a08fbb0f4cc56e87b8796ca39522ff8f2cc58",
-            "shortSha": "fb5a08f",
-            "subject": "refactor(branding): make the Defra chrome reusable macros applied per folder",
-            "isoDate": "2026-08-13T15:32:59+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fb5a08fbb0f4cc56e87b8796ca39522ff8f2cc58"
           }
         ]
       }
