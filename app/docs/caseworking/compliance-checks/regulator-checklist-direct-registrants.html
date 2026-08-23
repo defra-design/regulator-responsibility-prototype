@@ -58,10 +58,7 @@
     .check-table .status { white-space: normal; }
 
     /* Differences table — each cell pairs a verbatim quote with a note under it.
-       The note needs room, or the two read as one run of text. Both halves are
-       wrapped: a text node is not an element, so a quote carrying no <strong>
-       would leave the note as the cell's first element child and lose its
-       margin. */
+       The note needs room, or the two read as one run of text. */
     .diff-table td, .diff-table th { padding-top: 14px; padding-bottom: 14px; }
     .diff-table .diff-quote { display: block; }
     .diff-table .diff-note { display: block; color: #505a5f; }
@@ -173,6 +170,7 @@
             </ul>
             <p class="govuk-body-s">In this sample the <code>approved_person_*</code> and <code>delegated_person_*</code> columns are empty &mdash; the file carries a primary contact (Ted Tester) instead. The two approved/delegated person checks therefore have nothing to match here; they fire on a file where those fields are populated.</p>
             <p class="govuk-body-s">In this sample the <code>ram_rag_rating</code> and <code>packaging_material_units</code> columns are empty throughout, and there are no household drinks containers. The RAM and units checks have nothing to assess here &mdash; consistent with the checklist itself flagging RAM as having <span class="status status--gap">no validation in place</span>.</p>
+            <p class="govuk-body-s">There is no H1 packaging sample, so the H1 checks are cross-referenced against the H2 file. The two share a schema &mdash; <code>submission_period</code> is the only field that differs &mdash; so the field references hold, but nothing period-specific can be shown here: the Jan&ndash;Jun to Jul&ndash;Dec comparison, or an H1 file arriving alongside the registration.</p>
 
           </section>
 
