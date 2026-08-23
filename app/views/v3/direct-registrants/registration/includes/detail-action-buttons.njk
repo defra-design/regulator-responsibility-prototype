@@ -18,7 +18,7 @@
   {% if submission.displayStatus !== "Granted" or (submission.displayStatus === "Granted" and submission.resubmissionStatus and submission.resubmissionStatus !== "Accepted") %}
     {{ govukButton({
       text: "Grant registration",
-      href: journeyBase + "/grant-registration?ref=" + submission.refNumber
+      href: journeyBase + "/grant-registration?orgId=" + submission.orgId
     }) }}
   {% endif %}
 
@@ -32,7 +32,7 @@
     {{ govukButton({
       text: "Refuse registration",
       classes: "govuk-button--warning",
-      href: journeyBase + "/refuse-registration?ref=" + submission.refNumber
+      href: journeyBase + "/refuse-registration?orgId=" + submission.orgId
     }) }}
   {% endif %}
 </div>

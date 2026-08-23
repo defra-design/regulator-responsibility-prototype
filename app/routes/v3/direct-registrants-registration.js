@@ -20,8 +20,8 @@ var version = 'v3'
 
 // Use the RAW submissions data, not data-loader's loadSubmissions():
 // the loader flattens each compliance scheme into two per-producer-size
-// rows that share one refNumber. Allocation is one case per registration
-// submission, keyed by refNumber, so the raw one-row-per-scheme records
+// rows that share one orgId. Allocation is one case per registration
+// submission, keyed by orgId, so the raw one-row-per-scheme records
 // are the right shape here.
 var allSubmissions = require('../../data/submissions.json')
 
@@ -55,14 +55,14 @@ var VIEW = version + '/direct-registrants/registration'
 // The allocation pool is the registration submissions only — compliance
 // schemes plus large/small producers. The Companies House / sole-trader
 // records in submissions.json belong to other explorations and are
-// excluded. Submissions are keyed by refNumber (unique per registration).
+// excluded. Submissions are keyed by orgId (unique per registration).
 
 var REGISTRATION_TYPE_LABELS = ['Compliance scheme', 'Large producer', 'Small producer']
 
-function _findSubmissionRaw (refNumber) {
-  if (!refNumber) return null
+function _findSubmissionRaw (orgId) {
+  if (!orgId) return null
   return allSubmissions.find(function (s) {
-    return s.refNumber === refNumber && REGISTRATION_TYPE_LABELS.indexOf(s.typeLabel) !== -1
+    return s.orgId === orgId && REGISTRATION_TYPE_LABELS.indexOf(s.typeLabel) !== -1
   }) || null
 }
 
@@ -101,7 +101,7 @@ function enrichRegistrations (sessionOverrides) {
   return allSubmissions
     .filter(function (s) { return REGISTRATION_TYPE_LABELS.indexOf(s.typeLabel) !== -1 })
     .map(function (s) {
-      var override = overrides[s.refNumber]
+      var override = overrides[s.orgId]
       var status = (override && override.registrationStatus) || s.registrationStatus || 'Pending'
       return Object.assign({}, s, {
         producerType: _producerTypeFor(s),
@@ -125,14 +125,14 @@ function enrichRegistrations (sessionOverrides) {
 // a history entry so the activity timeline can show who actioned the
 // submission and when.
 
-function _applyOverride (req, refNumber, action, reason) {
-  var sub = _findSubmissionRaw(refNumber)
+function _applyOverride (req, orgId, action, reason) {
+  var sub = _findSubmissionRaw(orgId)
   if (!sub) return false
   var currentUser = req.session.data['currentUser'] || {}
   if (!req.session.data[SESSION_KEYS.STATUS_OVERRIDES]) {
     req.session.data[SESSION_KEYS.STATUS_OVERRIDES] = {}
   }
-  var existingOverride = req.session.data[SESSION_KEYS.STATUS_OVERRIDES][refNumber]
+  var existingOverride = req.session.data[SESSION_KEYS.STATUS_OVERRIDES][orgId]
   var now = new Date()
   var actionDateDisplay = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
   var actionTimeDisplay = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
@@ -146,7 +146,7 @@ function _applyOverride (req, refNumber, action, reason) {
   }
   if (reason) entry.reason = reason
   existingHistory = existingHistory.concat([entry])
-  req.session.data[SESSION_KEYS.STATUS_OVERRIDES][refNumber] = {
+  req.session.data[SESSION_KEYS.STATUS_OVERRIDES][orgId] = {
     registrationStatus: action,
     actionedBy: userName,
     actionDate: now.toISOString(),
@@ -157,40 +157,40 @@ function _applyOverride (req, refNumber, action, reason) {
   return true
 }
 
-function applyGrantOverride (req, refNumber) {
-  return _applyOverride(req, refNumber, 'Granted', null)
+function applyGrantOverride (req, orgId) {
+  return _applyOverride(req, orgId, 'Granted', null)
 }
 
-function applyRefuseOverride (req, refNumber, reason) {
-  return _applyOverride(req, refNumber, 'Refused', reason)
+function applyRefuseOverride (req, orgId, reason) {
+  return _applyOverride(req, orgId, 'Refused', reason)
 }
 
 // ============================================
 // HELPER: Case comments (shared across both personas)
 // ============================================
 //
-// Append-only log of case notes per refNumber. Visible to both personas.
+// Append-only log of case notes per orgId. Visible to both personas.
 // Each entry: { id, author, roleLabel, teamLabel, region, timestamp, text }
 
-function getCommentsFor (req, refNumber) {
+function getCommentsFor (req, orgId) {
   var bag = req.session.data[SESSION_KEYS.COMMENTS] || {}
-  var list = bag[refNumber] || []
+  var list = bag[orgId] || []
   // Newest first for display.
   return list.slice().sort(function (a, b) {
     return new Date(b.timestamp) - new Date(a.timestamp)
   })
 }
 
-function addCommentForUser (req, refNumber, text, currentUser) {
+function addCommentForUser (req, orgId, text, currentUser) {
   var trimmed = (text || '').trim()
-  if (!trimmed || !refNumber) return false
+  if (!trimmed || !orgId) return false
   var bag = req.session.data[SESSION_KEYS.COMMENTS] || {}
-  if (!bag[refNumber]) bag[refNumber] = []
+  if (!bag[orgId]) bag[orgId] = []
   // Stamp the note just after the most recent activity on the case so it
   // sorts to the top of the newest-first timeline (the seeded submission
   // dates can sit ahead of the prototype's wall clock).
-  var stampMs = Math.max(Date.now(), _latestActivityMs(req, refNumber) + 60000)
-  bag[refNumber].push({
+  var stampMs = Math.max(Date.now(), _latestActivityMs(req, orgId) + 60000)
+  bag[orgId].push({
     id: 'c-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8),
     author: currentUser.name || 'Unknown user',
     roleLabel: currentUser.roleLabel || '',
@@ -226,33 +226,33 @@ function _activitySortTime (dateText, timeText) {
   return new Date((dateText || '') + ' ' + (timeText || '')).getTime() || 0
 }
 
-function _latestActivityMs (req, refNumber) {
+function _latestActivityMs (req, orgId) {
   var max = 0
   function bump (t) { if (t > max) max = t }
-  var sub = _findSubmissionRaw(refNumber)
+  var sub = _findSubmissionRaw(orgId)
   if (sub) bump(_activitySortTime(sub.date, sub.time))
   var overrides = req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}
-  var override = overrides[refNumber]
+  var override = overrides[orgId]
   ;((override && override.historyEntries) || []).forEach(function (e) {
     bump(_activitySortTime(e.date, e.time))
   })
   var bag = req.session.data[SESSION_KEYS.COMMENTS] || {}
-  ;(bag[refNumber] || []).forEach(function (c) { bump(new Date(c.timestamp).getTime() || 0) })
+  ;(bag[orgId] || []).forEach(function (c) { bump(new Date(c.timestamp).getTime() || 0) })
   var ub = req.session.data[SESSION_KEYS.UNASSIGN_EVENTS] || {}
-  ;(ub[refNumber] || []).forEach(function (e) { bump(_activitySortTime(e.date, e.time)) })
+  ;(ub[orgId] || []).forEach(function (e) { bump(_activitySortTime(e.date, e.time)) })
   return max
 }
 
 // Record an unassign event on the case timeline.
-function recordUnassignEvent (req, refNumber, byName) {
-  if (!refNumber) return
-  var stampMs = Math.max(Date.now(), _latestActivityMs(req, refNumber) + 60000)
+function recordUnassignEvent (req, orgId, byName) {
+  if (!orgId) return
+  var stampMs = Math.max(Date.now(), _latestActivityMs(req, orgId) + 60000)
   var d = new Date(stampMs)
   var dateStr = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
   var timeStr = (d.getHours() < 10 ? '0' : '') + d.getHours() + ':' + (d.getMinutes() < 10 ? '0' : '') + d.getMinutes()
   var bag = req.session.data[SESSION_KEYS.UNASSIGN_EVENTS] || {}
-  if (!bag[refNumber]) bag[refNumber] = []
-  bag[refNumber].push({ by: byName || 'Unknown user', date: dateStr, time: timeStr })
+  if (!bag[orgId]) bag[orgId] = []
+  bag[orgId].push({ by: byName || 'Unknown user', date: dateStr, time: timeStr })
   req.session.data[SESSION_KEYS.UNASSIGN_EVENTS] = bag
 }
 
@@ -284,7 +284,7 @@ function _systemActivityItem (event, e) {
   }
 }
 
-function buildActivityFor (req, refNumber, sub) {
+function buildActivityFor (req, orgId, sub) {
   var items = []
 
   // Submitted event from the record itself.
@@ -294,19 +294,19 @@ function buildActivityFor (req, refNumber, sub) {
 
   // Granted / Refused events from the session override history.
   var overrides = req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}
-  var override = overrides[refNumber]
+  var override = overrides[orgId]
   ;((override && override.historyEntries) || []).forEach(function (e) {
     items.push(_systemActivityItem((e.action || '').toLowerCase(), e))
   })
 
   // Live unassign events (session).
   var unassignBag = req.session.data[SESSION_KEYS.UNASSIGN_EVENTS] || {}
-  ;(unassignBag[refNumber] || []).forEach(function (e) {
+  ;(unassignBag[orgId] || []).forEach(function (e) {
     items.push(_systemActivityItem('unassigned', e))
   })
 
   // Live case notes (session).
-  getCommentsFor(req, refNumber).forEach(function (c) {
+  getCommentsFor(req, orgId).forEach(function (c) {
     items.push({
       kind: 'note',
       author: c.author || 'Unknown user',
@@ -338,7 +338,7 @@ function addAllocationData (regs, allocations, teamMembers) {
   })
 
   return regs.map(function (reg) {
-    var memberId = allocations[reg.refNumber] || null
+    var memberId = allocations[reg.orgId] || null
     return Object.assign({}, reg, {
       allocatedTo: memberId,
       allocatedToName: memberId ? (memberLookup[memberId] || null) : null
@@ -394,7 +394,7 @@ function seedAllocationsIfEmpty (req) {
     var target = assignedSoFar < 10
       ? caseworkers[0]
       : (others.length > 0 ? others[(assignedSoFar - 10) % others.length] : caseworkers[0])
-    allocations[reg.refNumber] = target.id
+    allocations[reg.orgId] = target.id
     assignedSoFar++
   })
 
@@ -407,7 +407,7 @@ function seedAllocationsIfEmpty (req) {
     return r.registrationStatus === 'Queried'
   }).sort(function (a, b) { return a.orgName.localeCompare(b.orgName) })
   queried.forEach(function (reg, idx) {
-    allocations[reg.refNumber] = caseworkers[idx % caseworkers.length].id
+    allocations[reg.orgId] = caseworkers[idx % caseworkers.length].id
   })
 
   // Give the admin user (cs-tl-01) a small caseload of their own so the
@@ -415,9 +415,9 @@ function seedAllocationsIfEmpty (req) {
   // the CoC allocation seed.
   var adminId = (teamConfig.teams['compliance-schemes'].members['team-lead'] || [{}])[0].id
   if (adminId) {
-    regs.filter(function (reg) { return !allocations[reg.refNumber] })
+    regs.filter(function (reg) { return !allocations[reg.orgId] })
       .slice(0, 3)
-      .forEach(function (reg) { allocations[reg.refNumber] = adminId })
+      .forEach(function (reg) { allocations[reg.orgId] = adminId })
   }
 
   req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
@@ -430,7 +430,7 @@ function seedAllocationsIfEmpty (req) {
 function getWorkloadBreakdown (regs, allocations, teamMembers) {
   return teamMembers.map(function (member) {
     var allocated = regs.filter(function (r) {
-      return allocations[r.refNumber] === member.id
+      return allocations[r.orgId] === member.id
     })
 
     var awaitingReview = allocated.filter(function (r) {
@@ -466,9 +466,9 @@ function getWorkloadBreakdown (regs, allocations, teamMembers) {
 // HELPER: Distribute by custom per-person counts
 // ============================================
 
-function distributeByCustomCounts (unallocatedRefs, teamMembers, customCounts) {
+function distributeByCustomCounts (unallocatedOrgIds, teamMembers, customCounts) {
   var result = {}
-  var pool = unallocatedRefs.slice()
+  var pool = unallocatedOrgIds.slice()
   var poolIndex = 0
 
   for (var i = 0; i < teamMembers.length; i++) {
@@ -650,8 +650,7 @@ function buildSearchVars (req, scopedRegs) {
     var q = searchTerm.toLowerCase()
     searchResults = scopedRegs.filter(function (reg) {
       return String(reg.orgName || '').toLowerCase().indexOf(q) !== -1 ||
-             String(reg.orgId || '').toLowerCase().indexOf(q) !== -1 ||
-             String(reg.refNumber || '').toLowerCase().indexOf(q) !== -1
+             String(reg.orgId || '').toLowerCase().indexOf(q) !== -1
     })
   }
   return { searchTerm: searchTerm, searchResults: searchResults }
@@ -848,11 +847,11 @@ function registerDirectRegistrantsRegistrationRoutes (router) {
   // Shared renderer for both detail pages.
   function renderDetailsPage (req, res, personaKey) {
     applyPersonaForJourney(req, personaKey)
-    var refNumber = req.query.ref
+    var orgId = req.query.orgId
     var currentUser = req.session.data['currentUser'] || {}
     var allRegs = loadRegs(req)
 
-    var sub = allRegs.find(function (r) { return r.refNumber === refNumber })
+    var sub = allRegs.find(function (r) { return r.orgId === orgId })
     if (!sub) {
       return res.redirect(BASE + '/' + personaKey + '/registrations')
     }
@@ -860,7 +859,7 @@ function registerDirectRegistrantsRegistrationRoutes (router) {
     formatRegistrationFees(sub)
 
     // Generate file names if not present (mirrors manage-registration.js).
-    var orgIdShort = sub.orgId || sub.refNumber || 'unknown'
+    var orgIdShort = sub.orgId || sub.orgId || 'unknown'
     var submissionPeriodFormatted = (sub.SubmissionPeriod || '')
       .replace(/\s+/g, '-')
       .replace(/to/g, '-')
@@ -878,8 +877,8 @@ function registerDirectRegistrantsRegistrationRoutes (router) {
     var isUnallocated = !sub.allocatedTo
 
     // One-time banners after the grant / refuse actions.
-    var grantSuccess = req.session.data[SESSION_KEYS.GRANT_SUCCESS] === refNumber
-    var refuseSuccess = req.session.data[SESSION_KEYS.REFUSE_SUCCESS] === refNumber
+    var grantSuccess = req.session.data[SESSION_KEYS.GRANT_SUCCESS] === orgId
+    var refuseSuccess = req.session.data[SESSION_KEYS.REFUSE_SUCCESS] === orgId
     if (grantSuccess) delete req.session.data[SESSION_KEYS.GRANT_SUCCESS]
     if (refuseSuccess) delete req.session.data[SESSION_KEYS.REFUSE_SUCCESS]
 
@@ -896,8 +895,8 @@ function registerDirectRegistrantsRegistrationRoutes (router) {
       canCompare: canCompare,
       compareUrl: compareUrl,
       journeyBase: BASE + '/' + personaKey,
-      comments: getCommentsFor(req, refNumber),
-      activity: buildActivityFor(req, refNumber, sub),
+      comments: getCommentsFor(req, orgId),
+      activity: buildActivityFor(req, orgId, sub),
       commentError: takeCommentError(req),
       addCommentUrl: BASE + '/' + personaKey + '/add-note',
       version: version
@@ -918,26 +917,26 @@ function registerDirectRegistrantsRegistrationRoutes (router) {
 
     router.get(routeBase + '/grant-registration', function (req, res) {
       applyPersonaForJourney(req, personaKey)
-      var sub = _findSubmissionRaw(req.query.ref)
+      var sub = _findSubmissionRaw(req.query.orgId)
       if (!sub) return res.redirect(journeyBase + '/registrations')
       res.render(VIEW + '/grant-registration', {
         submission: sub,
-        ref: sub.refNumber,
+        orgId: sub.orgId,
         journeyBase: journeyBase,
         version: version
       })
     })
 
     router.post(routeBase + '/grant-registration', function (req, res) {
-      var refNumber = req.body.ref
-      var sub = _findSubmissionRaw(refNumber)
+      var orgId = req.body.orgId
+      var sub = _findSubmissionRaw(orgId)
       if (!sub) return res.redirect(journeyBase + '/registrations')
       var choice = req.body['confirm-grant']
       if (choice !== 'yes' && choice !== 'no') {
         var errText = 'Select yes or no'
         return res.render(VIEW + '/grant-registration', {
           submission: sub,
-          ref: sub.refNumber,
+          orgId: sub.orgId,
           journeyBase: journeyBase,
           version: version,
           errors: {
@@ -947,35 +946,35 @@ function registerDirectRegistrantsRegistrationRoutes (router) {
         })
       }
       if (choice !== 'yes') {
-        return res.redirect(journeyBase + '/registration-details?ref=' + encodeURIComponent(refNumber))
+        return res.redirect(journeyBase + '/registration-details?orgId=' + encodeURIComponent(orgId))
       }
-      applyGrantOverride(req, refNumber)
-      req.session.data[SESSION_KEYS.GRANT_SUCCESS] = refNumber
-      res.redirect(journeyBase + '/registration-details?ref=' + encodeURIComponent(refNumber))
+      applyGrantOverride(req, orgId)
+      req.session.data[SESSION_KEYS.GRANT_SUCCESS] = orgId
+      res.redirect(journeyBase + '/registration-details?orgId=' + encodeURIComponent(orgId))
     })
 
     router.get(routeBase + '/refuse-registration', function (req, res) {
       applyPersonaForJourney(req, personaKey)
-      var sub = _findSubmissionRaw(req.query.ref)
+      var sub = _findSubmissionRaw(req.query.orgId)
       if (!sub) return res.redirect(journeyBase + '/registrations')
       res.render(VIEW + '/refuse-registration', {
         submission: sub,
-        ref: sub.refNumber,
+        orgId: sub.orgId,
         journeyBase: journeyBase,
         version: version
       })
     })
 
     router.post(routeBase + '/refuse-registration', function (req, res) {
-      var refNumber = req.body.ref
-      var sub = _findSubmissionRaw(refNumber)
+      var orgId = req.body.orgId
+      var sub = _findSubmissionRaw(orgId)
       if (!sub) return res.redirect(journeyBase + '/registrations')
       var reason = (req.body['refuse-reason'] || '').trim()
       if (!reason) {
         var errText = 'Enter why you are refusing this registration'
         return res.render(VIEW + '/refuse-registration', {
           submission: sub,
-          ref: sub.refNumber,
+          orgId: sub.orgId,
           journeyBase: journeyBase,
           version: version,
           errors: {
@@ -984,22 +983,22 @@ function registerDirectRegistrantsRegistrationRoutes (router) {
           }
         })
       }
-      applyRefuseOverride(req, refNumber, reason)
-      req.session.data[SESSION_KEYS.REFUSE_SUCCESS] = refNumber
-      res.redirect(journeyBase + '/registration-details?ref=' + encodeURIComponent(refNumber))
+      applyRefuseOverride(req, orgId, reason)
+      req.session.data[SESSION_KEYS.REFUSE_SUCCESS] = orgId
+      res.redirect(journeyBase + '/registration-details?orgId=' + encodeURIComponent(orgId))
     })
 
     // Add-note POST for the activity timeline.
     router.post(routeBase + '/add-note', function (req, res) {
-      var refNumber = req.body.ref
+      var orgId = req.body.orgId
       var text = req.body['comment-text']
       var currentUser = req.session.data['currentUser'] || {}
-      var detailsUrl = journeyBase + '/registration-details?ref=' + encodeURIComponent(refNumber)
+      var detailsUrl = journeyBase + '/registration-details?orgId=' + encodeURIComponent(orgId)
       if (!text || !text.trim()) {
         req.session.data[SESSION_KEYS.COMMENT_ERROR] = true
         return res.redirect(detailsUrl + '#case-notes')
       }
-      addCommentForUser(req, refNumber, text, currentUser)
+      addCommentForUser(req, orgId, text, currentUser)
       res.redirect(detailsUrl + '#case-notes')
     })
   }
@@ -1030,13 +1029,13 @@ function registerDirectRegistrantsRegistrationRoutes (router) {
 
   // ------------------------------------------
   // Multi-select assign-to-basic-user flow (two steps, mirrors CoC):
-  //   POST /assign-to-basic-user          — stash selected refs in session
+  //   POST /assign-to-basic-user          — stash selected org IDs in session
   //   GET  /assign-to-basic-user          — render the caseworker radio picker
   //   POST /assign-to-basic-user/confirm  — apply allocations, banner, redirect
   // ------------------------------------------
 
   router.post('/direct-registrants/registration/admin-user/assign-to-basic-user', function (req, res) {
-    var selected = cleanSelection(req.body['selected-refs'])
+    var selected = cleanSelection(req.body['selected-orgs'])
     var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
     var listUrl = BASE + '/admin-user/registrations?producer-type=' + producerType + '&tab=pending'
 
@@ -1048,13 +1047,13 @@ function registerDirectRegistrantsRegistrationRoutes (router) {
     // Block if any selected case already has a caseworker — it must be
     // unassigned before it can be assigned to a different caseworker.
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
-    var alreadyAssigned = selected.filter(function (ref) { return !!allocations[ref] })
+    var alreadyAssigned = selected.filter(function (orgId) { return !!allocations[orgId] })
     if (alreadyAssigned.length > 0) {
       req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'assign-caseworker', problem: 'already-assigned', count: alreadyAssigned.length }
       return res.redirect(listUrl)
     }
 
-    req.session.data[SESSION_KEYS.PENDING_ASSIGN] = { refs: selected, producerType: producerType }
+    req.session.data[SESSION_KEYS.PENDING_ASSIGN] = { orgIds: selected, producerType: producerType }
     res.redirect(BASE + '/admin-user/assign-to-basic-user')
   })
 
@@ -1062,14 +1061,14 @@ function registerDirectRegistrantsRegistrationRoutes (router) {
   // error-path re-render. Returns null if there's nothing pending.
   function buildAssignPickerLocals (req) {
     var pending = req.session.data[SESSION_KEYS.PENDING_ASSIGN]
-    if (!pending || !pending.refs || pending.refs.length === 0) return null
+    if (!pending || !pending.orgIds || pending.orgIds.length === 0) return null
 
     var members = getTeamMembers()
     var enrichedRegs = loadRegs(req)
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
 
-    var selectedRegs = pending.refs
-      .map(function (ref) { return enrichedRegs.find(function (r) { return r.refNumber === ref }) })
+    var selectedRegs = pending.orgIds
+      .map(function (orgId) { return enrichedRegs.find(function (r) { return r.orgId === orgId }) })
       .filter(Boolean)
 
     var workload = getWorkloadBreakdown(enrichedRegs, allocations, members)
@@ -1108,7 +1107,7 @@ function registerDirectRegistrantsRegistrationRoutes (router) {
   router.post('/direct-registrants/registration/admin-user/assign-to-basic-user/confirm', function (req, res) {
     var pending = req.session.data[SESSION_KEYS.PENDING_ASSIGN]
     var memberId = req.body['assign-to']
-    if (!pending || !pending.refs || pending.refs.length === 0) {
+    if (!pending || !pending.orgIds || pending.orgIds.length === 0) {
       return res.redirect(BASE + '/admin-user/assign-to-basic-user')
     }
 
@@ -1129,7 +1128,7 @@ function registerDirectRegistrantsRegistrationRoutes (router) {
     }
 
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
-    pending.refs.forEach(function (ref) { allocations[ref] = memberId })
+    pending.orgIds.forEach(function (orgId) { allocations[orgId] = memberId })
     req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
 
     var memberName = memberId
@@ -1137,7 +1136,7 @@ function registerDirectRegistrantsRegistrationRoutes (router) {
 
     req.session.data[SESSION_KEYS.SUCCESS_BANNER] = {
       type: 'assign',
-      count: pending.refs.length,
+      count: pending.orgIds.length,
       memberName: memberName
     }
     delete req.session.data[SESSION_KEYS.PENDING_ASSIGN]
@@ -1149,7 +1148,7 @@ function registerDirectRegistrantsRegistrationRoutes (router) {
   // POST /admin-user/unassign — bulk unassign back to the pool.
   // ------------------------------------------
   router.post('/direct-registrants/registration/admin-user/unassign', function (req, res) {
-    var selected = cleanSelection(req.body['selected-refs'])
+    var selected = cleanSelection(req.body['selected-orgs'])
     var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
     var listUrl = BASE + '/admin-user/registrations?producer-type=' + producerType + '&tab=pending'
 
@@ -1160,7 +1159,7 @@ function registerDirectRegistrantsRegistrationRoutes (router) {
 
     // Only cases that currently have a caseworker can be unassigned.
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
-    var assignable = selected.filter(function (ref) { return !!allocations[ref] })
+    var assignable = selected.filter(function (orgId) { return !!allocations[orgId] })
     if (assignable.length === 0) {
       req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'unassign', problem: 'already-unassigned', count: selected.length }
       return res.redirect(listUrl)
@@ -1256,7 +1255,7 @@ function registerDirectRegistrantsRegistrationRoutes (router) {
     var pool = unallocatedForStatus(loadRegs(req).filter(function (r) { return r.producerType === producerType }), 'pending')
     var assigned = Math.min(count, pool.length)
     for (var i = 0; i < assigned; i++) {
-      allocations[pool[i].refNumber] = memberId
+      allocations[pool[i].orgId] = memberId
     }
     req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
 
@@ -1298,7 +1297,7 @@ function registerDirectRegistrantsRegistrationRoutes (router) {
       return res.redirect('/')
     }
 
-    var selected = cleanSelection(req.body['selected-refs'])
+    var selected = cleanSelection(req.body['selected-orgs'])
     var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
     var listUrl = BASE + '/' + personaKey + '/registrations?producer-type=' + producerType + '&tab=pending'
 
@@ -1384,10 +1383,10 @@ function registerDirectRegistrantsRegistrationRoutes (router) {
 
     var allRegs = loadRegs(req)
     var status = normaliseBulkAssignStatus(req.session.data[SESSION_KEYS.BULK_STATUS])
-    var unallocatedRefs = unallocatedForStatus(allRegs, status)
-      .map(function (r) { return r.refNumber })
+    var unallocatedOrgIds = unallocatedForStatus(allRegs, status)
+      .map(function (r) { return r.orgId })
 
-    var proposed = distributeByCustomCounts(unallocatedRefs, members, customCounts)
+    var proposed = distributeByCustomCounts(unallocatedOrgIds, members, customCounts)
     req.session.data[SESSION_KEYS.PROPOSED] = proposed
     req.session.data[SESSION_KEYS.CUSTOM_COUNTS] = customCounts
 
@@ -1454,14 +1453,14 @@ function getCaseworkerActiveItems (req, currentUserId, ver) {
         process: 'Registration',
         orgName: r.orgName,
         orgId: r.orgId || '',
-        reference: r.refNumber || '',
+        reference: r.orgId || '',
         subType: r.typeLabel || '',
         status: r.displayStatus,
         statusClass: r.displayStatusClass || 'govuk-tag--blue',
         dateLabel: r.date || '',
         dateIso: r.submissionDateIso || '',
         dateHeader: 'Date submitted',
-        detailHref: '/' + ver + '/direct-registrants/registration/basic-user/registration-details?ref=' + encodeURIComponent(r.refNumber)
+        detailHref: '/' + ver + '/direct-registrants/registration/basic-user/registration-details?orgId=' + encodeURIComponent(r.orgId)
       }
     })
 }

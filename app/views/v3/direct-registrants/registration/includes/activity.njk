@@ -9,7 +9,7 @@
                       note:   author, roleLabel, teamLabel, region, text,
                               timestamp, timeText
      addCommentUrl  POST endpoint for the add-note form
-     submission     The registration submission (we only use refNumber)
+     submission     The registration submission (we only use orgId)
    Behaviour: append-only. Anyone with access to the page can add a note.
    No edit/delete in the prototype.
    ───────────────────────────────────────────────────────────────────── #}
@@ -26,7 +26,7 @@
 {% endif %}
 
 <form method="post" action="{{ addCommentUrl }}" novalidate>
-  <input type="hidden" name="ref" value="{{ submission.refNumber }}">
+  <input type="hidden" name="orgId" value="{{ submission.orgId }}">
   {{ govukTextarea({
     name: "comment-text",
     id: "comment-text",

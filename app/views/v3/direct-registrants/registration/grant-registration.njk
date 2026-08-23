@@ -3,7 +3,7 @@
    Used by both persona journeys.
    Inputs:
      submission   — the registration submission
-     ref          — submission.refNumber, also rendered as a hidden field
+     orgId        — submission.orgId, also rendered as a hidden field
      journeyBase  — e.g. "/v3/direct-registrants/registration/caseworker"
    Mirrors manage-registration/grant-reg.njk but with persona-specific
    URLs so the journey stays inside the allocation experience.
@@ -18,7 +18,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: journeyBase + "/registration-details?ref=" + ref
+    href: journeyBase + "/registration-details?orgId=" + orgId
   }) }}
 {% endblock %}
 
@@ -34,7 +34,7 @@
       {% endif %}
 
       <form method="post" action="grant-registration">
-        <input type="hidden" name="ref" value="{{ ref }}">
+        <input type="hidden" name="orgId" value="{{ orgId }}">
 
         {{ govukRadios({
           name: "confirm-grant",

@@ -66,7 +66,6 @@
             <tr class="govuk-table__row">
               <th class="govuk-table__header" scope="col">Organisation name</th>
               <th class="govuk-table__header" scope="col">Organisation ID</th>
-              <th class="govuk-table__header" scope="col">Reference number</th>
               <th class="govuk-table__header" scope="col">Submission status</th>
             </tr>
           </thead>
@@ -74,10 +73,9 @@
             {% for reg in searchResults %}
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell">
-                  <a href="{{ detailBasePath }}?ref={{ reg.refNumber }}" class="govuk-link govuk-link--no-visited-state">{{ reg.orgName }}</a>
+                  <a href="{{ detailBasePath }}?orgId={{ reg.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ reg.orgName }}</a>
                 </td>
                 <td class="govuk-table__cell">{{ reg.orgId }}</td>
-                <td class="govuk-table__cell">{{ reg.refNumber }}</td>
                 <td class="govuk-table__cell">
                   {{ govukTag({ text: reg.displayStatus, classes: reg.displayStatusClass + " govuk-!-font-size-16" }) }}
                 </td>
