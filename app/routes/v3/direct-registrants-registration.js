@@ -887,7 +887,7 @@ function registerDirectRegistrantsRegistrationRoutes (router) {
     formatRegistrationFees(sub)
 
     // Generate file names if not present (mirrors manage-registration.js).
-    var orgIdShort = sub.orgId || sub.orgId || 'unknown'
+    var orgIdShort = sub.orgId || 'unknown'
     var submissionPeriodFormatted = (sub.SubmissionPeriod || '')
       .replace(/\s+/g, '-')
       .replace(/to/g, '-')
