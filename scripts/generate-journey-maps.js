@@ -79,6 +79,13 @@ function crossItems (items) {
 }
 
 for (const t of teams) {
+  // An archived map's HTML lives in the topic's archive folder, not here.
+  // Regenerating it would write a second copy back into the live flows folder
+  // and un-archive it, so skip it. Drop the flag to bring the map back.
+  if (t.archived) {
+    console.log('Skipped ' + t.key + ' (archived)')
+    continue
+  }
   const m = t.model
   const n = m.stages.length
   const gridStyle = 'grid-template-columns: 130px repeat(' + n + ', minmax(280px, 1fr)); min-width: ' + (130 + n * 280) + 'px;'
@@ -334,7 +341,7 @@ for (const t of teams) {
     <div class="govuk-phase-banner">
       <p class="govuk-phase-banner__content">
         <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
-          Documentation
+          Notes and thinking
         </strong>
         <span class="govuk-phase-banner__text"></span>
       </p>

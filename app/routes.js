@@ -786,14 +786,7 @@ const DOCS_AREAS = {
       title: 'How the teams work today',
       docs: [
         'CW_REGULATOR_TEAMS',
-        'direct-registration-journey-map',
-        'schemes-journey-map',
-        'enrolments-journey-map',
-        'compliance-journey-map',
-        'data-risk-profiling-journey-map',
-        'audit-journey-map',
-        'civil-sanctions-journey-map',
-        'it-support-journey-map'
+        'direct-registration-journey-map'
       ]
     },
     {
