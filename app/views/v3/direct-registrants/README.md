@@ -17,4 +17,6 @@ Follows the same structure as `app/views/v3/caseworking/`:
 
 ## Features
 
-None yet.
+- **`registration/`** — registration allocation and review, mirroring the
+  CoC allocation working model (Admin user / Basic user personas, Team
+  workload panel, status tabs, reduced MoJ filter). See its README.

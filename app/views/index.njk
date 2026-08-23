@@ -364,9 +364,16 @@
         {# ── Direct registrants ──────────────────────── #}
         <div class="index__card--milestone govuk-!-margin-top-4">
           <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-            [Heading]
+            Manage registration submissions
           </h3>
-          <p class="govuk-body govuk-!-margin-bottom-0">[Content to go here]</p>
+          <p class="govuk-body govuk-!-margin-bottom-4">Registration allocation and review for the direct-registrants team, built on the CoC allocation working model.</p>
+
+          <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-2">
+            <li><a href="/v3/direct-registrants/registration/admin-user/scenario" class="govuk-link">Admin user</a></li>
+            <li><a href="/v3/direct-registrants/registration/basic-user/scenario" class="govuk-link">Basic user</a></li>
+          </ul>
+
+          {{ milestoneChanges(changesByMilestone, "direct-registrants-registration") }}
         </div>
 
         {% endif %}

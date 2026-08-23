@@ -1,127 +1,66 @@
-# Registration allocation — two regulator personas
+# Registration — direct-registrants team
 
 **Status:** Active
 
 **Entry points:**
-- `/v3/direct-registrants/registration/admin-user/registrations` — team-lead list with the allocation-first overview panel (to assign / in progress headline figures + caseworker active-caseload breakdown, with per-caseworker Assign and a Bulk assign button).
-- `/v3/direct-registrants/registration/basic-user/registrations` — caseworker "Your tasks" list (own caseload split into Submissions to action / Completed submissions; allocation is managed by the team lead).
-- `/v3/direct-registrants/registration/admin-user/scenario` and `/v3/direct-registrants/registration/basic-user/scenario` — "About this scenario" interstitials.
+- `/v3/direct-registrants/registration/admin-user/scenario` — Admin user "About this scenario" interstitial → regulator-index → registrations list.
+- `/v3/direct-registrants/registration/admin-user/regulator-index` — the journey's service picker; the live link opens the admin list on its Pending tab.
+- `/v3/direct-registrants/registration/admin-user/registrations` — admin list with the allocation-first overview (To assign / Assigned figures + Team workload table), search, producer-type sub-nav, reduced filter, and the status tabs.
+- `/v3/direct-registrants/registration/basic-user/registrations` — basic user "Your tasks" list (own caseload split into to-action / completed; allocation is managed by the admin user).
 
-**Route file:** `app/routes/v3/manage-registration-allocation.js`
+**Route file:** `app/routes/v3/direct-registrants-registration.js`
 
 ## What this folder explores
 
 Applies the CoC allocation working model (iteration 2 — see
-`app/views/v3/certificates-of-compliance/allocation/README.md`) to the
-**registration** process. How allocation works between a team lead
-(oversight, distributes work) and a caseworker (reviews the cases
-assigned to them) when the work items are registration submissions
-rather than certificates of compliance. Both personas operate against the
-same dataset and the same allocation state — the difference is what they
-can do.
+`app/views/v3/certificates-of-compliance/allocation/README.md`) to
+**registration** submissions for the direct-registrants team, using the same
+data the v1 manage-registration list shows. Started as a copy of the
+manage-registration allocation mirror
+(`app/views/v3/caseworking/manage-registration/allocation/`), then tailored:
+
+- **Admin user / Basic user personas** (CoC allocation naming), with the CoC
+  Team workload panel: To assign / Assigned headline figures plus a
+  per-basic-user Queried / Pending / Granted / Refused breakdown, an
+  Assigned to me row and column totals.
+- **Keyed by organisation ID, not reference number.** orgId is unique per
+  registration submission; reference numbers are not shown anywhere.
+- **Producer-type sub-nav** splits direct producers from compliance schemes
+  instead of a type label in one list.
+- **v1 list columns**: Organisation name, Organisation ID, Date submitted,
+  Relevant year, Status (mixed-status tabs only), Resubmission status,
+  Assigned to.
+- **Reduced filter** — the v1 filter's seven groups collapse to one
+  (resubmission status) in an MoJ filter panel behind a Show filter toggle:
+  organisation name/ID are the search box, registration type is the sub-nav,
+  submission status is the tabs, and producer size and relevant year are
+  dropped (sortable columns cover ordering).
 
 | Persona | Sub-folder | Model |
 |---------|------------|-------|
-| **Team lead** | `team-lead/` | Oversees the queue. Bulk distribute work to caseworkers and bulk-unassign cases back into the pot. Top of list shows submission progress + allocation split by status. |
-| **Caseworker** | `caseworker/` | Reviews the cases assigned to them, split into Submissions to action and Completed submissions. No self-allocation — the team lead manages allocation. Grant/refuse registrations. |
+| **Admin user** | `admin-user/` | Oversees the queue. Assign (two-step picker), Unassign and Assign to me on multi-select; bulk distribute; quick allocate-by-count per basic user. |
+| **Basic user** | `basic-user/` | Reviews the cases assigned to them, split into to-action and completed. No self-allocation. Grants/refuses registrations. |
 
-The devolved-nations **self-organising** and **allocate-by-preassigned-list**
-journeys from the CoC allocation folder are NOT mirrored here — the
-devolved-nations team only handles CoC work (`team-config.json` taskTypes),
-so registration allocation is an EA team-lead/caseworker concern.
+## Tabs (admin)
 
-## CoC → registration mapping
+Assigned to me / Queried / Pending / Granted / Refused, with Pending the
+default. Cancelled submissions are historical records and sit outside the
+tabs (they still appear on Assigned to me if assigned) — the same model as
+the manage-registration mirror.
 
-| CoC allocation | Registration allocation |
-|---|---|
-| Certificate / statement, keyed by `orgId` | Registration submission, keyed by `refNumber` |
-| Tabs: Assigned to me / Not submitted / Pending / Accepted | Tabs: Assigned to me / Queried / Pending / Granted / Refused |
-| Pending = submitted + awaiting review | Pending tab = `registrationStatus` Pending (awaiting regulator review) |
-| Not submitted = chase bucket, bulk-assignable | Queried = waiting on the producer, bulk-assignable (assign a caseworker to chase/monitor) |
-| Accepted — individual assignment only | Granted — individual assignment only |
-| Cancelled = history, outside the tabs | Cancelled = history, outside the tabs (still shows on "Assigned to me" if assigned) |
-| Accept / Cancel actions (`mvp-coc-status-overrides`) | Grant / Refuse actions (own `dr3-reg-status-overrides` bag) — reuses the existing grant-reg / refuse-reg page content |
+## Session keys (all `dr3-*`)
 
-**Queried submissions always stay assigned** to the caseworker they were
-originally assigned to — a query is raised by whoever is reviewing the case.
-The seed assigns every queried submission, so the queried pool never holds
-unassigned work.
+`dr3-allocations` (orgId → memberId), `dr3-reg-status-overrides`,
+`dr3-allocation-success`, `dr3-assign-error`, `dr3-case-comments`,
+`dr3-unassign-events`, `dr3-grant-success`, `dr3-refuse-success`,
+`dr3-bulk-assign-status`, `dr3-custom-counts`, `dr3-proposed-allocations`,
+`dr3-comment-error`, `dr3-team-lead-pending-assignment`, and
+`dr3-filter-resubmission` (the reduced filter). Fully isolated from the
+CoC (`m3-*`) and manage-registration (`mr3-*`) allocation features.
 
-The data pool is the 76 registration submissions in
-`app/data/submissions.json` (Compliance scheme, Large producer, Small
-producer). The Companies House / sole-trader records belong to other
-explorations and are excluded. The producer-type sub-nav splits direct
-producers (large + small) from compliance schemes, mirroring the CoC
-pattern.
+## Data
 
-## Persona switching
-
-Each journey route auto-applies its persona on entry — same mechanism and
-same people as the CoC allocation journeys:
-
-| Persona | `currentUser.id` | Name |
-|---------|------------------|------|
-| `team-lead`  | `cs-tl-01` | Rachel Adams |
-| `caseworker` | `cs-cw-01` | Sarah Sheridan |
-
-## Folder structure
-
-```
-allocation/
-├── team-lead/                       List + details + assign-to-basic-user picker + scenario
-├── caseworker/                      List + details + scenario
-├── grant-registration.njk           Grant journey (yes/no confirm, shared by both personas)
-├── refuse-registration.njk          Refuse journey (reason, shared by both personas)
-├── distribute-settings.njk          Team-lead bulk distribute (step 1)
-├── distribute-review.njk            Team-lead bulk distribute (step 2)
-└── includes/
-    ├── team-lead-list-body.njk          Shared body for the team-lead list page
-    ├── registration-details-body.njk    Shared body for both detail pages
-    ├── producer-type-sub-nav.njk        Direct producers / Compliance schemes tabs
-    ├── activity.njk                     Activity timeline — system events + append-only case notes
-    ├── detail-action-buttons.njk        Grant / Query / Refuse buttons (allocation flow)
-    ├── allocation-panel-block--by-status.njk  Progress + status × allocation table
-    ├── caseworker-allocation-details.njk      Allocation-by-caseworker details component
-    ├── search-panel.njk                 Organisation search (server-side)
-    └── registrations-tabs--allocation.njk  Tabs with "Assigned to" column + checkboxes
-```
-
-## Session keys (all isolated to this folder)
-
-| Key | Notes |
-|-----|-------|
-| `dr3-allocations`         | `{ refNumber: memberId }` allocation map |
-| `dr3-allocation-success`  | One-time banner ({ type, count, ref, memberName }) |
-| `dr3-assign-error`        | One-time validation error for assign/unassign actions |
-| `dr3-proposed-allocations`| Bulk-distribute staging |
-| `dr3-custom-counts` / `dr3-bulk-assign-status` | Bulk-distribute form state |
-| `dr3-team-lead-pending-assignment` | Assign-to-caseworker picker staging |
-| `dr3-case-comments`       | `{ refNumber: [comment, …] }` append-only log |
-| `dr3-unassign-events`     | `{ refNumber: [event, …] }` for the activity timeline |
-| `dr3-reg-status-overrides`| Grant/refuse status overrides — this feature's own bag, NOT shared with the main manage-registration pages or any CoC folder |
-| `dr3-grant-success` / `dr3-refuse-success` | One-time flags for the grant/refuse banners |
-| `dr3-comment-error`       | One-time "empty note" error flag |
-
-## Grant and refuse
-
-The allocation pages have their own grant/refuse routes (under
-`/allocation/<persona>/...`) so the journey stays inside the allocation
-experience. They reuse the existing `grant-reg.njk` / `refuse-reg.njk`
-content but write into this feature's own `dr3-reg-status-overrides` bag —
-deliberately NOT the main pages' `justGrantedRef` / `justRefusedRef` flow,
-so demoing this folder never disturbs the main manage-registration journey.
-
-## Caseworker list page — tab structure and default sorts
-
-| Tab | Source data | Default sort | Action button |
-|---|---|---|---|
-| **Assigned to me** | All my cases at any status | Status: Pending → Queried → Granted → Refused → Cancelled. Within Pending, oldest submission date first. | Team lead only: "Unassign cases" |
-| **Queried** | Queried across the whole producer-type pool | Submission date, oldest first | "Assign to me" |
-| **Pending** | Pending across the pool | Unallocated first (oldest date), then allocated (by assignee name, oldest date) | "Assign to me" |
-| **Granted** | All granted | Submission date, oldest first | "Assign to me" |
-| **Refused** | All refused | Submission date, oldest first | "Assign to me" |
-
-Sort keys are computed server-side in `buildListPageData`
-(`app/routes/v3/manage-registration-allocation.js`) and exposed per-row as
-`reg.<tab>SortKey` so the moj-sortable-table client-side re-sort mirrors
-the server order.
+Raw `app/data/submissions.json` (not the flattening loader) — every
+registration submission the v1 list shows: 103 direct producers and 22
+compliance schemes. Rendered against the EA compliance-schemes roster in
+`app/data/team-config.json`.
