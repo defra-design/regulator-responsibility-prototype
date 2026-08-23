@@ -41,6 +41,7 @@ const { registerDataComparisonRoutes } = require('./data-comparison');
 const { registerComplianceCheckingRoutes } = require('./compliance-checking');
 const { registerBasicUserHomepageRoutes } = require('./basic-user-homepage');
 const { registerSubmissionFilesRoutes } = require('./submission-files');
+const { registerDirectRegistrantsRegistrationRoutes } = require('./direct-registrants-registration');
 
 // Set default currentUser in session for v3 so assign/activity log works
 router.use(function (req, res, next) {
@@ -107,5 +108,6 @@ registerDataComparisonRoutes(router);
 registerComplianceCheckingRoutes(router);
 registerBasicUserHomepageRoutes(router);
 registerSubmissionFilesRoutes(router);
+registerDirectRegistrantsRegistrationRoutes(router);
 
 module.exports = router;

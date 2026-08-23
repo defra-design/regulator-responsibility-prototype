@@ -1,0 +1,90 @@
+{# ─────────────────────────────────────────────────────────────────────
+   Activity — combined timeline of system events and case notes.
+   Mirrors the CoC allocation activity component for registration
+   submissions.
+   Inputs:
+     activity       Array of items, newest-first, built by buildActivityFor.
+                    Each item: { kind: 'system' | 'note', ... }
+                      system: event, by, reason, dateText, timeText
+                      note:   author, roleLabel, teamLabel, region, text,
+                              timestamp, timeText
+     addCommentUrl  POST endpoint for the add-note form
+     submission     The registration submission (we only use refNumber)
+   Behaviour: append-only. Anyone with access to the page can add a note.
+   No edit/delete in the prototype.
+   ───────────────────────────────────────────────────────────────────── #}
+
+<h2 class="govuk-heading-m" id="case-notes">Submission history</h2>
+
+{% if commentError %}
+  {{ govukErrorSummary({
+    titleText: "There is a problem",
+    errorList: [
+      { text: "Enter a note", href: "#comment-text" }
+    ]
+  }) }}
+{% endif %}
+
+<form method="post" action="{{ addCommentUrl }}" novalidate>
+  <input type="hidden" name="ref" value="{{ submission.refNumber }}">
+  {{ govukTextarea({
+    name: "comment-text",
+    id: "comment-text",
+    label: {
+      text: "Add a note",
+      classes: "govuk-label--s"
+    },
+    rows: 4,
+    errorMessage: { text: "Enter a note" } if commentError else null
+  }) }}
+  {{ govukButton({
+    text: "Add note",
+    classes: "govuk-button--secondary"
+  }) }}
+</form>
+
+{% if activity and activity.length > 0 %}
+  {% set activityRows = [] %}
+  {% for item in activity %}
+
+    {% if item.kind == 'system' %}
+      {% set sysLead %}
+        {%- if item.event == 'submitted' -%}Registration submitted
+        {%- elif item.event == 'assigned' -%}Assigned to {{ item.to }}
+        {%- elif item.event == 'unassigned' -%}Unassigned
+        {%- elif item.event == 'granted' -%}Granted registration
+        {%- elif item.event == 'refused' -%}Refused registration
+        {%- endif -%}
+      {% endset %}
+      {% set descHtml %}
+        <span class="govuk-!-font-weight-bold">{{ sysLead | trim }}</span>{% if item.by and item.event != 'submitted' %} by {{ item.by }}{% endif %}
+        {% if item.reason %}<br><span class="govuk-hint govuk-!-margin-bottom-0">Reason: {{ item.reason }}</span>{% endif %}
+      {% endset %}
+      {% set dateHtml %}{{ item.dateText }}{% if item.timeText %}<br><span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">at {{ item.timeText }}</span>{% endif %}{% endset %}
+    {% else %}
+      {% set noteDate = item.dateText if item.dateText else (item.timestamp | displayDate) %}
+      {% set descHtml %}
+        <span class="govuk-!-font-weight-bold">Case note added</span> by {{ item.author }}
+        <br><span class="v3-note-text" data-module="v3-note-truncate" style="white-space: pre-wrap;">{{ item.text }}</span>
+      {% endset %}
+      {% set dateHtml %}{{ noteDate }}{% if item.timeText %}<br><span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">at {{ item.timeText }}</span>{% endif %}{% endset %}
+    {% endif %}
+
+    {% set activityRows = (activityRows.push([
+      { html: dateHtml },
+      { html: descHtml }
+    ]), activityRows) %}
+  {% endfor %}
+
+  {{ govukTable({
+    caption: "Activity",
+    captionClasses: "govuk-visually-hidden",
+    head: [
+      { text: "Date", classes: "govuk-!-width-one-quarter" },
+      { text: "Description" }
+    ],
+    rows: activityRows
+  }) }}
+{% else %}
+  <p class="govuk-body govuk-hint">No data</p>
+{% endif %}
