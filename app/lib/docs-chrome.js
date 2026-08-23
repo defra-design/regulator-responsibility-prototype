@@ -48,8 +48,13 @@ function wantsChrome (html) {
   return html.indexOf(MARKER) !== -1
 }
 
+// `defra-internal` points $govuk-font-family at the Defra typeface. `docs-page`
+// is the docs-only hook for rules that must not reach the prototype, which
+// wears `defra-internal` too — see the `.docs-page` block in _docs.scss.
+const BODY_CLASSES = ['defra-internal', 'docs-page']
+
 /**
- * Add the typeface token to the artefact's <body>.
+ * Add the typeface and docs tokens to the artefact's <body>.
  *
  * The chrome renders in Arial and the page it sits on would not, because
  * `.defra-internal` is what points $govuk-font-family at the Defra typeface.
@@ -70,9 +75,11 @@ function addBodyClass (html) {
   const before = html.slice(0, headEnd)
   const after = html.slice(headEnd).replace(/<body([^>]*)>/, function (match, attrs) {
     const existing = attrs.match(/\sclass="([^"]*)"/)
-    if (!existing) return '<body' + attrs + ' class="defra-internal">'
-    if (existing[1].split(/\s+/).indexOf('defra-internal') !== -1) return match
-    return match.replace(existing[0], ' class="' + existing[1] + ' defra-internal"')
+    if (!existing) return '<body' + attrs + ' class="' + BODY_CLASSES.join(' ') + '">'
+    const has = existing[1].split(/\s+/)
+    const add = BODY_CLASSES.filter(function (c) { return has.indexOf(c) === -1 })
+    if (!add.length) return match
+    return match.replace(existing[0], ' class="' + existing[1] + ' ' + add.join(' ') + '"')
   })
   return before + after
 }

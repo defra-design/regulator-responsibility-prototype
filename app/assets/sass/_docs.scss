@@ -162,7 +162,7 @@
       background-color: govuk-colour("light-grey");
 
       th {
-        @include govuk-font($size: 19, $weight: bold);
+        @include govuk-font($size: 16, $weight: bold);
         padding: govuk-spacing(2) govuk-spacing(3);
         text-align: left;
         border-bottom: 2px solid govuk-colour("black");
@@ -209,6 +209,49 @@
       }
     }
   }
+// -----------------------------------------------------------------------------
+// Tables across the docs library
+// -----------------------------------------------------------------------------
+// Docs are dense reference material, read by scanning rather than reading
+// through, so every table runs at 16px instead of the 19px GDS default.
+//
+// docs-chrome.js puts `docs-page` on the <body> of every artefact it serves, so
+// one rule reaches all of the self-contained HTML; the Markdown path is covered
+// by the `table` rules under `.docs-content` above. Scoped to `docs-page` and
+// not `defra-internal`, which the prototype's own pages wear as well.
+.docs-page {
+
+  .govuk-table,
+  table {
+    @include govuk-font($size: 16);
+
+    th {
+      @include govuk-font($size: 16, $weight: bold);
+    }
+
+    td {
+      @include govuk-font($size: 16);
+    }
+  }
+
+  // A component example shows the real pattern at its real size, so a table
+  // inside one keeps the GDS default.
+  .x-example {
+    .govuk-table,
+    table {
+      @include govuk-font($size: 19);
+
+      th {
+        @include govuk-font($size: 19, $weight: bold);
+      }
+
+      td {
+        @include govuk-font($size: 19);
+      }
+    }
+  }
+}
+
 // -----------------------------------------------------------------------------
 // Standalone documentation pages
 // -----------------------------------------------------------------------------
