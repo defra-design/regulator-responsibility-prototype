@@ -751,10 +751,28 @@ function registerDirectRegistrantsRegistrationRoutes (router) {
     var complianceSchemeCount = allRegs.filter(function (r) { return r.producerType === 'compliance-scheme' }).length
     var typeFilteredRegs = allRegs.filter(function (r) { return r.producerType === producerType })
 
-    var data = buildListPageData(typeFilteredRegs, currentUser.id)
+    // Reduced filter (admin list only): resubmission status. The Prototype
+    // Kit's auto-store writes the checkbox group straight into session on
+    // POST — strip the _unchecked sentinel before using it.
+    var resubmissionFilter = []
+    if (personaKey === 'admin-user') {
+      var rawResub = req.session.data['dr3-filter-resubmission']
+      resubmissionFilter = (Array.isArray(rawResub) ? rawResub : [rawResub].filter(Boolean))
+        .filter(function (v) { return v && v !== '_unchecked' })
+    }
+    var tabRegs = resubmissionFilter.length
+      ? typeFilteredRegs.filter(function (r) { return resubmissionFilter.indexOf(r.resubmissionStatus) !== -1 })
+      : typeFilteredRegs
+
+    var data = buildListPageData(tabRegs, currentUser.id)
+    if (resubmissionFilter.length) {
+      // The allocation panel always reflects the whole pool — filtering the
+      // team's workload figures by resubmission status would misstate them.
+      data.allocationStats = buildListPageData(typeFilteredRegs, currentUser.id).allocationStats
+    }
 
     // "Assigned to me" tab — full pile across all statuses.
-    var mineRegs = buildMineTab(typeFilteredRegs, currentUser.id)
+    var mineRegs = buildMineTab(tabRegs, currentUser.id)
     data.mineTab = { data: mineRegs, count: mineRegs.length }
     data.mineCount = mineRegs.length
 
@@ -836,6 +854,7 @@ function registerDirectRegistrantsRegistrationRoutes (router) {
       complianceSchemeCount: complianceSchemeCount,
       successBanner: successBanner,
       assignError: assignError,
+      resubmissionFilter: resubmissionFilter,
       version: version
     }))
   }
@@ -1002,6 +1021,33 @@ function registerDirectRegistrantsRegistrationRoutes (router) {
   // ============================================
   // EA TEAM LEAD JOURNEY
   // ============================================
+
+  // Apply filters — auto-store has already written the checkbox group into
+  // session from the POST body; just redirect back to the same view.
+  router.post('/direct-registrants/registration/admin-user/registrations', function (req, res) {
+    var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+    var tab = req.body.tab || 'pending'
+    res.redirect(BASE + '/admin-user/registrations?producer-type=' + producerType + '&tab=' + encodeURIComponent(tab))
+  })
+
+  // Clear filters — the whole group, or one value via ?remove=.
+  router.get('/direct-registrants/registration/admin-user/registrations-clear-filters', function (req, res) {
+    var producerType = req.query['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+    var tab = req.query.tab || 'pending'
+    if (req.query.remove) {
+      var raw = req.session.data['dr3-filter-resubmission']
+      var values = (Array.isArray(raw) ? raw : [raw].filter(Boolean))
+        .filter(function (v) { return v && v !== '_unchecked' && v !== req.query.remove })
+      if (values.length) {
+        req.session.data['dr3-filter-resubmission'] = values
+      } else {
+        delete req.session.data['dr3-filter-resubmission']
+      }
+    } else {
+      delete req.session.data['dr3-filter-resubmission']
+    }
+    res.redirect(BASE + '/admin-user/registrations?producer-type=' + producerType + '&tab=' + encodeURIComponent(tab))
+  })
 
   // Journey entry point — the regulator service picker. Applies the admin
   // persona so everything downstream renders as the admin user.

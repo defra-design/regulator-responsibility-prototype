@@ -4,7 +4,7 @@
    team-lead list body.
 
    Inputs (set in the calling template before {% include %}):
-     journeyBase           e.g. "/v3/direct-registrants/registration/team-lead"
+     journeyBase           e.g. "/v3/direct-registrants/registration/admin-user"
                            — used to build pagePath / detailBasePath / button hrefs
      dataSourceId          unique scope for the search input
      showDistributeButton  true to render the per-row "Bulk assign" links
@@ -91,6 +91,9 @@
 
     <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
     <h2 class="govuk-heading-m govuk-!-margin-bottom-4">All submissions</h2>
+
+    {# ── Reduced filter — resubmission status only ──── #}
+    {% include "v3/direct-registrants/registration/includes/filter-panel.njk" %}
 
     {# ── Submissions tabs — multi-select assigns to caseworker.
          "Assign" is the primary (green) action; "Unassign"
