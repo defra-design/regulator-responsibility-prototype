@@ -843,7 +843,13 @@ function registerDirectRegistrantsRegistrationRoutes (router) {
       data.allocationStats.inProgress = data.allocationStats.pendingAssigned
     }
 
-    var search = buildSearchVars(req, typeFilteredRegs)
+    // The basic user's search only covers their own caseload — allocation is
+    // the gate, so cases held by others or the pool never surface (mirrors
+    // the CoC allocation model's scoped basic-user search).
+    var searchScope = personaKey === 'basic-user'
+      ? typeFilteredRegs.filter(function (r) { return r.allocatedTo === currentUser.id })
+      : typeFilteredRegs
+    var search = buildSearchVars(req, searchScope)
 
     var successBanner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
     delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
@@ -1399,6 +1405,7 @@ function registerDirectRegistrantsRegistrationRoutes (router) {
   // ============================================
 
   router.get('/direct-registrants/registration/distribute-settings', function (req, res) {
+    applyPersonaForJourney(req, 'admin-user')
     var allRegs = loadRegs(req)
 
     // Which status pool are we bulk assigning? Remember it for the POST
@@ -1430,6 +1437,7 @@ function registerDirectRegistrantsRegistrationRoutes (router) {
   })
 
   router.post('/direct-registrants/registration/distribute-settings', function (req, res) {
+    applyPersonaForJourney(req, 'admin-user')
     var members = getTeamMembers()
     var customCounts = {}
     for (var i = 0; i < members.length; i++) {
@@ -1449,6 +1457,7 @@ function registerDirectRegistrantsRegistrationRoutes (router) {
   })
 
   router.get('/direct-registrants/registration/distribute-review', function (req, res) {
+    applyPersonaForJourney(req, 'admin-user')
     var customCounts = req.session.data[SESSION_KEYS.CUSTOM_COUNTS] || {}
     var members = getTeamMembers()
 
@@ -1472,6 +1481,7 @@ function registerDirectRegistrantsRegistrationRoutes (router) {
   })
 
   router.post('/direct-registrants/registration/distribute-review', function (req, res) {
+    applyPersonaForJourney(req, 'admin-user')
     var proposed = req.session.data[SESSION_KEYS.PROPOSED] || {}
     var existing = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
     Object.assign(existing, proposed)
