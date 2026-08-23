@@ -783,23 +783,8 @@ const DOCS_AREAS = {
       ]
     },
     {
-      title: 'Single producer view',
-      docs: [
-        'problem-statement-single-view-of-a-producer',
-        'org-single-view-redesign-requirements'
-      ]
-    },
-    {
-      title: 'Managing and allocating casework',
-      docs: [
-        'problem-statement-case-allocation',
-        'problem-statement-knowing-what-needs-attention'
-      ]
-    },
-    {
       title: 'How the teams work today',
       docs: [
-        'problem-statement-team-size-ways-of-working',
         'CW_REGULATOR_TEAMS',
         'direct-registration-journey-map',
         'schemes-journey-map',
