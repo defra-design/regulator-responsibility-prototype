@@ -46,7 +46,6 @@
      aria-sort="ascending"|"descending" on init, so the server-rendered order
      must match this direction. Defaults to ascending. #}
   {% set _sortDir = sortDir or 'ascending' %}
-  {% set isCs = (producerType == 'compliance-scheme') %}
   {# Only render the checkbox column when this panel actually allows selection. #}
   {% set _showSelectCol = multiSelect and selectable != 'none' %}
   {# "Own work" panels show only the current user's cases, so the "Assigned to"
@@ -122,13 +121,12 @@
             {% endif %}
             <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="none">Organisation name</th>
             <th class="govuk-table__header" scope="col" aria-sort="none">Organisation ID</th>
-            {% if not isCs %}
-              <th class="govuk-table__header" scope="col" aria-sort="none">Registration type</th>
-            {% endif %}
             <th class="govuk-table__header" scope="col" aria-sort="{{ _sortDir if _sortCol == 'date' else 'none' }}" data-type="date">Date submitted</th>
+            <th class="govuk-table__header" scope="col" aria-sort="none">Relevant year</th>
             {% if includeStatusColumn %}
               <th class="govuk-table__header" scope="col" aria-sort="{{ _sortDir if _sortCol == 'status' else 'none' }}">Status</th>
             {% endif %}
+            <th class="govuk-table__header" scope="col" aria-sort="none">Resubmission status</th>
             {# "Assigned to" is hidden on own-work panels — every row there is the current user's. #}
             {% if not _ownWork %}
               <th class="govuk-table__header" scope="col" aria-sort="{{ _sortDir if _sortCol == 'assigned-to' else 'none' }}">Assigned to</th>
@@ -164,17 +162,20 @@
                 <a href="{{ detailBasePath }}?orgId={{ reg.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ reg.orgName }}</a>
               </td>
               <td class="govuk-table__cell">{{ reg.orgId }}</td>
-              {% if not isCs %}
-                <td class="govuk-table__cell" data-sort-value="{{ reg.typeLabel }}">{{ reg.typeLabel }}</td>
-              {% endif %}
               <td class="govuk-table__cell" data-sort-value="{{ reg.dateSortKey if _sortCol == 'date' and reg.dateSortKey else (reg.grantedSortKey if _sortCol == 'date' and reg.grantedSortKey else (reg.queriedSortKey if _sortCol == 'date' and reg.queriedSortKey else (reg.refusedSortKey if _sortCol == 'date' and reg.refusedSortKey else reg.submissionDateIso))) }}">
                 {{ reg.date or '—' }}
               </td>
+              <td class="govuk-table__cell" data-sort-value="{{ reg.year }}">{{ reg.year }}</td>
               {% if includeStatusColumn %}
                 <td class="govuk-table__cell" data-sort-value="{{ reg.displayStatusSortKey or reg.displayStatus }}">
                   {{ govukTag({ text: reg.displayStatus, classes: reg.displayStatusClass + ' govuk-!-font-size-16' }) }}
                 </td>
               {% endif %}
+              <td class="govuk-table__cell" data-sort-value="{{ reg.resubmissionStatus or '!' }}">
+                {% if reg.resubmissionStatus %}
+                  <strong class="govuk-tag govuk-tag--{{ reg.resubmissionStatusColour }} govuk-!-font-size-16">{{ reg.resubmissionStatus }}</strong>
+                {% endif %}
+              </td>
               {% if not _ownWork %}
                 <td class="govuk-table__cell" data-sort-value="{{ reg.pendingSortKey if _sortCol == 'assigned-to' and reg.pendingSortKey else (reg.allocatedToName or '!') }}">
                   {% if reg.allocatedToName %}

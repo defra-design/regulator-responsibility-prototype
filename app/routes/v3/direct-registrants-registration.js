@@ -52,17 +52,14 @@ var VIEW = version + '/direct-registrants/registration'
 // HELPERS: Registration pool
 // ============================================
 //
-// The allocation pool is the registration submissions only — compliance
-// schemes plus large/small producers. The Companies House / sole-trader
-// records in submissions.json belong to other explorations and are
-// excluded. Submissions are keyed by orgId (unique per registration).
-
-var REGISTRATION_TYPE_LABELS = ['Compliance scheme', 'Large producer', 'Small producer']
+// The allocation pool is every registration submission — the same records
+// the v1 manage-registration list shows. Submissions are keyed by orgId
+// (unique per registration submission).
 
 function _findSubmissionRaw (orgId) {
   if (!orgId) return null
   return allSubmissions.find(function (s) {
-    return s.orgId === orgId && REGISTRATION_TYPE_LABELS.indexOf(s.typeLabel) !== -1
+    return s.orgId === orgId
   }) || null
 }
 
@@ -99,7 +96,6 @@ var STATUS_TAG_CLASSES = {
 function enrichRegistrations (sessionOverrides) {
   var overrides = sessionOverrides || {}
   return allSubmissions
-    .filter(function (s) { return REGISTRATION_TYPE_LABELS.indexOf(s.typeLabel) !== -1 })
     .map(function (s) {
       var override = overrides[s.orgId]
       var status = (override && override.registrationStatus) || s.registrationStatus || 'Pending'
