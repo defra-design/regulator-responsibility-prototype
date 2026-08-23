@@ -9,10 +9,10 @@
      producer size, relevant year → dropped (the sortable columns cover
                                     ordering by year)
 
-   data-module="moj-filter" is MoJ v8's FilterToggleButton: it hides the
-   panel on load and injects a Show filter / Hide filter button into
-   .moj-action-bar__filter — both containers must exist, or the module
-   bails out and the panel just stays visible.
+   The panel is always visible, matching MoJ v8's own desktop behaviour
+   (FilterToggleButton shows the panel in big mode regardless) and the
+   repo's existing MoJ-filter page — the toggle module is not in MoJ's
+   initAll, so no data-module is set.
 
    Applying uses POST + redirect: the Prototype Kit's auto-store writes the
    checkbox group into session (with its _unchecked sentinel), and the
@@ -22,11 +22,7 @@
    of currently applied values, already stripped of _unchecked)
    ============================================================ #}
 
-<div class="moj-action-bar govuk-!-margin-bottom-2">
-  <div class="moj-action-bar__filter"></div>
-</div>
-
-<div class="moj-filter govuk-!-margin-bottom-4" data-module="moj-filter">
+<div class="moj-filter govuk-!-margin-bottom-4">
   <div class="moj-filter__header">
     <div class="moj-filter__header-title">
       <h2 class="govuk-heading-m">Filter</h2>
