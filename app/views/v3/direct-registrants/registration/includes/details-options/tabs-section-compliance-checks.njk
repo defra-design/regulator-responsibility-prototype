@@ -1,0 +1,69 @@
+{# ============================================================
+   DESIGN OPTION 1 — "Compliance checks" section. Net-new, read-only
+   view of the registration submission's "details" part checks from
+   the compliance-checking POC (app/data/compliance-checking.json),
+   grouped into the same three bands that POC uses. No Companies
+   House lookups are run — outcomes are the JSON's stored values.
+
+   Tag copy and classes carried verbatim from
+   v3/caseworking/compliance-checking/includes/submission-checklist.njk:
+     system  — Pass (green) / Not applicable (grey) /
+               Needs action (red) / Could not check (grey)
+     flags   — Green / Amber / Red
+     manual  — To do (blue)
+   Items carry no href — this view is read-only, no toggling.
+
+   Inputs: complianceGroups { system, flags, manual }
+   ============================================================ #}
+
+{% set ragClass = { green: 'govuk-tag--green', amber: 'govuk-tag--yellow', red: 'govuk-tag--red' } %}
+{% set ragLabel = { green: 'Green', amber: 'Amber', red: 'Red' } %}
+
+<h2 class="govuk-heading-l">Compliance checks</h2>
+
+<h3 class="govuk-heading-m">Checked by the system</h3>
+{% set systemItems = [] %}
+{% for check in complianceGroups.system %}
+  {% if check.result.outcome == "pass" %}
+    {% set statusObj = { tag: { text: "Pass", classes: "govuk-tag--green" } } %}
+    {% set hintObj = null %}
+  {% elif check.result.outcome == "na" %}
+    {% set statusObj = { tag: { text: "Not applicable", classes: "govuk-tag--grey" } } %}
+    {% set hintObj = null %}
+  {% elif check.result.outcome == "fail" %}
+    {% set statusObj = { tag: { text: "Needs action", classes: "govuk-tag--red" } } %}
+    {% set hintObj = { text: check.result.reason } if check.result.reason else null %}
+  {% else %}
+    {% set statusObj = { tag: { text: "Could not check", classes: "govuk-tag--grey" } } %}
+    {% set hintObj = { text: check.result.reason } if check.result.reason else null %}
+  {% endif %}
+  {% set systemItems = (systemItems.push({
+    title: { text: check.title },
+    hint: hintObj,
+    status: statusObj
+  }), systemItems) %}
+{% endfor %}
+{{ govukTaskList({ items: systemItems, idPrefix: "tabs-system-checks" }) }}
+
+<h3 class="govuk-heading-m">Flags to review</h3>
+{% set flagItems = [] %}
+{% for check in complianceGroups.flags %}
+  {% set statusObj = { tag: { text: ragLabel[check.rag.rating], classes: ragClass[check.rag.rating] } } %}
+  {% set hintObj = { text: check.rag.reason } if check.rag.rating != "green" else null %}
+  {% set flagItems = (flagItems.push({
+    title: { text: check.title },
+    hint: hintObj,
+    status: statusObj
+  }), flagItems) %}
+{% endfor %}
+{{ govukTaskList({ items: flagItems, idPrefix: "tabs-flag-checks" }) }}
+
+<h3 class="govuk-heading-m">Checks to do</h3>
+{% set manualItems = [] %}
+{% for check in complianceGroups.manual %}
+  {% set manualItems = (manualItems.push({
+    title: { text: check.title },
+    status: { tag: { text: "To do", classes: "govuk-tag--blue" } }
+  }), manualItems) %}
+{% endfor %}
+{{ govukTaskList({ items: manualItems, idPrefix: "tabs-manual-checks" }) }}

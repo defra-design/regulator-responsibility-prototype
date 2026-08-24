@@ -1,0 +1,157 @@
+{# ============================================================
+   DESIGN OPTION 1 — sectioned registration details body.
+   Org overview + action buttons stay above a MoJ sub-navigation;
+   everything else the canonical page shows in one long scroll
+   (submission details, compliance checks, payment details,
+   submission history) is split into one section per nav item,
+   driven server-side by ?section=.
+
+   Copy for the org overview, submission details, payment details
+   and submission history sections is carried verbatim from
+   registration-details-body.njk. The compliance checks section is
+   net-new — see tabs.js buildComplianceGroups.
+
+   Inputs (from the route):
+     submission      enriched registration submission (displayStatus applied)
+     section         'submission-details' | 'compliance-checks' |
+                      'payment-details' | 'submission-history'
+     journeyBase      "/v3/direct-registrants/registration/admin-user"
+     isTeamLead
+     grantSuccess, refuseSuccess
+     canCompare, compareUrl
+     complianceGroups  { system, flags, manual } — see tabs.js
+     activity, addCommentUrl, commentError
+   ============================================================ #}
+
+{% set submissionStatusHtml %}
+<strong class="govuk-tag {{ submission.displayStatusClass }}">
+  {{ submission.displayStatus }}</strong>{% endset %}
+{% set submissionDateHtml %}
+  {% if submission.time and submission.date %}
+    {{ submission.time }} on {{ submission.date }}
+  {% elif submission.date %}
+    {{ submission.date }}
+  {% else %}
+    Not provided
+  {% endif %}
+{% endset %}
+{% set resubmissionStatusHtml %}
+<strong class="govuk-tag govuk-tag--{{ submission.resubmissionStatusColour }} govuk-!-margin-bottom-1">
+  {{ submission.resubmissionStatus }}</strong><br>21 December 2025 11:25:15{% endset %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    {# One-time success banners.
+       grantSuccess  — after the allocation grant journey
+       refuseSuccess — after the allocation refuse journey #}
+    {% if grantSuccess %}
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          {% set grantBannerHtml %}
+            <h3 class="govuk-notification-banner__heading">
+              {{ submission.orgName }}'s submission has been granted
+            </h3>
+            <p class="govuk-body">The organisation has been notified by email.</p>
+          {% endset %}
+          {{ govukNotificationBanner({
+            html: grantBannerHtml,
+            type: "success",
+            titleText: "Submission has been granted"
+          }) }}
+        </div>
+      </div>
+    {% elif refuseSuccess %}
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          {% set refuseBannerHtml %}
+            <h3 class="govuk-notification-banner__heading">
+              {{ submission.orgName }}'s registrationsubmission has been refused
+            </h3>
+            <p class="govuk-body">The organisation has been notified by email.</p>
+          {% endset %}
+          {{ govukNotificationBanner({
+            html: refuseBannerHtml,
+            type: "error",
+            titleText: "Submission has been refused"
+          }) }}
+        </div>
+      </div>
+    {% endif %}
+
+    <span class="govuk-caption-xl">Manage registration submissions</span>
+    <h1 class="govuk-heading-xl">{{ submission.orgName }}</h1>
+
+    {# Organisation details — first row links to the producer view. Points at
+       the POC single view, which renders one fixed mock organisation (it
+       takes no orgId), so every case links to the same POC page for now.
+       See design options:
+       /docs/caseworking/archive/registration-producer-view-links #}
+    {{ govukSummaryList({
+        rows: [
+            {
+                key: {
+                    text: "Organisation record"
+                },
+                value: {
+                    html: 'To see the organisation\'s history, people and submissions, <a href="/' + version + '/caseworking/producer-view/version-2" class="govuk-link govuk-link--no-visited-state">view the organisation</a>.'
+                }
+            },
+            {
+                key: {
+                    text: "Registration type"
+                },
+                value: {
+                    text: submission.typeLabel or "Not provided"
+                }
+            },
+            {
+                key: {
+                    text: "Organisation ID"
+                },
+                value: {
+                    text: submission.orgId or "Not provided"
+                }
+            },
+            {
+                key: {
+                    text: "Registered address"
+                },
+                value: {
+                    html: submission.registeredAddress if submission.registeredAddress else "Not provided"
+                }
+            },
+            {
+                key: {
+                    text: "Companies House number"
+                },
+                value: {
+                    html: (submission.companiesHouseNumber if submission.companiesHouseNumber else "Not listed") + ('<br><a href="https://find-and-update.company-information.service.gov.uk/company/' + submission.companiesHouseNumber + '" class="govuk-link govuk-link--no-visited-state">View on Companies House register</a>' if submission.companiesHouseNumber else '')
+                }
+            }
+        ]
+    }) }}
+
+    {# Action buttons (Grant / Query / Refuse) — allocation flow. #}
+    {% if isTeamLead %}
+      {% include "v3/direct-registrants/registration/includes/detail-action-buttons.njk" %}
+    {% endif %}
+
+    {% include "v3/direct-registrants/registration/includes/details-options/tabs-sub-nav.njk" %}
+
+    {% if section == 'submission-details' %}
+      {% include "v3/direct-registrants/registration/includes/details-options/tabs-section-submission-details.njk" %}
+    {% elif section == 'compliance-checks' %}
+      {% include "v3/direct-registrants/registration/includes/details-options/tabs-section-compliance-checks.njk" %}
+    {% elif section == 'payment-details' %}
+      <h2 class="govuk-heading-l">Payment details</h2>
+      {% include "v3/direct-registrants/registration/includes/payment-details-list.njk" %}
+    {% elif section == 'submission-history' %}
+      {% include "v3/direct-registrants/registration/includes/activity.njk" %}
+    {% endif %}
+
+    <p class="govuk-body govuk-!-margin-top-6">
+      <a href="{{ journeyBase }}/registrations" class="govuk-link">Go back to all submissions</a>
+    </p>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+{# ============================================================
+   DESIGN OPTION 1 — sectioned registration details using MoJ
+   sub-navigation. Exploration variant of registration-details.njk;
+   the canonical page is untouched.
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  {{ submission.orgName }} – Manage registration submissions – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back to all submissions",
+    href: "/" + version + "/direct-registrants/registration/admin-user/registrations"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  {% include "v3/direct-registrants/registration/includes/details-options/tabs-body.njk" %}
+{% endblock %}

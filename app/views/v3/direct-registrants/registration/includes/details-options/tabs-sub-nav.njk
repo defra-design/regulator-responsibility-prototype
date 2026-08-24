@@ -1,0 +1,28 @@
+{# ============================================================
+   DESIGN OPTION 1 — MoJ sub-navigation for the sectioned details
+   page. Section driven by ?section=, preserving orgId. Pattern
+   reference: v3/caseworking/producer-view/version-1/includes/sub-nav.njk
+
+   Inputs: submission (for orgId), section (active key)
+   ============================================================ #}
+
+{% set _tabsSections = [
+  { key: 'submission-details', label: 'Submission details' },
+  { key: 'compliance-checks',  label: 'Compliance checks' },
+  { key: 'payment-details',    label: 'Payment details' },
+  { key: 'submission-history', label: 'Submission history' }
+] %}
+
+<nav class="moj-sub-navigation govuk-!-margin-top-6 govuk-!-margin-bottom-6" aria-label="Registration submission sections">
+  <ul class="moj-sub-navigation__list">
+    {% for _tabsSection in _tabsSections %}
+      <li class="moj-sub-navigation__item">
+        <a class="moj-sub-navigation__link govuk-link govuk-link--no-visited-state"
+          {% if section == _tabsSection.key %}aria-current="page"{% endif %}
+          href="?orgId={{ submission.orgId }}&section={{ _tabsSection.key }}">
+          {{ _tabsSection.label }}
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</nav>
