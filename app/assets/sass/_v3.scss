@@ -1904,14 +1904,18 @@ body:has(.v3-sticky-actions) {
   }
 
   // Registration details (tabs design option) — organisation header band.
-  // Separates the org identity (caption, name, overview list) from the
-  // sectioned content below the sub-navigation.
+  // Full-bleed: the band runs the full width of the viewport and its inner
+  // .govuk-width-container keeps the content aligned with the sections below,
+  // so the padding here is vertical only. Separates the org identity (back
+  // link, caption, name, overview list) from the sectioned content under the
+  // sub-navigation.
   .v3-detail-header {
     background-color: govuk-colour("light-grey");
     border-bottom: 1px solid $govuk-border-colour;
-    padding: govuk-spacing(4) govuk-spacing(4) govuk-spacing(2);
+    padding-top: govuk-spacing(2);
+    padding-bottom: govuk-spacing(2);
 
-    > :last-child {
+    .govuk-width-container > :last-child {
       margin-bottom: 0;
     }
   }

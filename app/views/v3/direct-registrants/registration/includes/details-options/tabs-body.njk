@@ -1,6 +1,7 @@
 {# ============================================================
    DESIGN OPTION 1 — sectioned registration details body.
-   Org overview stays above a MoJ sub-navigation in a header band;
+   Org overview sits above a MoJ sub-navigation in a full-bleed header
+   band, with the back link inside it;
    everything else the canonical page shows in one long scroll
    (submission details, compliance checks, payment details,
    submission history) is split into one section per nav item,
@@ -41,12 +42,11 @@
 <strong class="govuk-tag govuk-tag--{{ submission.resubmissionStatusColour }} govuk-!-margin-bottom-1">
   {{ submission.resubmissionStatus }}</strong><br>21 December 2025 11:25:15{% endset %}
 
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-full">
-
-    {# One-time success banners.
-       grantSuccess  — after the allocation grant journey
-       refuseSuccess — after the allocation refuse journey #}
+{# One-time success banners.
+   grantSuccess  — after the allocation grant journey
+   refuseSuccess — after the allocation refuse journey #}
+{% if grantSuccess or refuseSuccess %}
+  <div class="govuk-width-container">
     {% if grantSuccess %}
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
@@ -80,8 +80,18 @@
         </div>
       </div>
     {% endif %}
+  </div>
+{% endif %}
 
-    <div class="v3-detail-header">
+{# Full-bleed organisation header band. The band runs the full width of the
+   viewport; its inner width container keeps the content lined up with the
+   sections below. The back link sits inside it. #}
+<div class="v3-detail-header">
+  <div class="govuk-width-container">
+    {{ govukBackLink({
+      text: "Back to all submissions",
+      href: journeyBase + "/registrations"
+    }) }}
 
     <span class="govuk-caption-xl">Manage registration submissions</span>
     <h1 class="govuk-heading-xl">{{ submission.orgName }}</h1>
@@ -135,8 +145,12 @@
             }
         ]
     }) }}
+  </div>
+</div>
 
-    </div>
+<div class="govuk-width-container">
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
 
     {% include "v3/direct-registrants/registration/includes/details-options/tabs-sub-nav.njk" %}
 
@@ -157,8 +171,9 @@
       {% endif %}
     {% endif %}
 
-    <p class="govuk-body govuk-!-margin-top-6">
-      <a href="{{ journeyBase }}/registrations" class="govuk-link">Go back to all submissions</a>
-    </p>
+      <p class="govuk-body govuk-!-margin-top-6">
+        <a href="{{ journeyBase }}/registrations" class="govuk-link">Go back to all submissions</a>
+      </p>
+    </div>
   </div>
 </div>
