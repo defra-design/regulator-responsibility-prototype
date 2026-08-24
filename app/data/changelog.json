@@ -1,9 +1,40 @@
 {
-  "generatedAt": "2026-08-24T16:11:03.839Z",
+  "generatedAt": "2026-08-24T16:18:40.255Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": "manage-your-account-back-on-the-index",
+        "title": "docs(defra-internal): say the service navigation is empty and why",
+        "body": "Why the component reference and the macro README both described a band\ncarrying Search and Manage account, and it now carries neither.\n\nBoth say what went, why, and that buildNavigation is kept rather than\nreplaced by an empty array. The component examples keep their two links —\nthe component is what those are showing, and an empty one shows nothing.\n\nThe manage-account page's comment justified its back link by \"the service\nnavigation now offers Manage account from every page\". It no longer does.\nThe back link is unchanged — history.back() returns to the index, which is\nagain the only way in — but the reason is rewritten.",
+        "date": "2026-08-24",
+        "isoDate": "2026-08-24T17:15:43+01:00",
+        "fileCount": 16,
+        "commits": [
+          {
+            "sha": "d05e6b7fc9a6a648f99904cb35d5d7f0fdcbea72",
+            "shortSha": "d05e6b7",
+            "subject": "docs(defra-internal): say the service navigation is empty and why",
+            "isoDate": "2026-08-24T17:15:43+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d05e6b7fc9a6a648f99904cb35d5d7f0fdcbea72"
+          },
+          {
+            "sha": "1679cf89187d3795c1939c3cca9a7c47447c99d7",
+            "shortSha": "1679cf8",
+            "subject": "change(v3): put Manage your account back on the index pages",
+            "isoDate": "2026-08-24T17:14:29+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1679cf89187d3795c1939c3cca9a7c47447c99d7"
+          },
+          {
+            "sha": "e535dd09209fc807ef64532411bb2123f303ca64",
+            "shortSha": "e535dd0",
+            "subject": "change(v3): empty the service navigation",
+            "isoDate": "2026-08-24T17:14:21+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e535dd09209fc807ef64532411bb2123f303ca64"
+          }
+        ]
+      },
       {
         "slug": "csoc-report-both-populations",
         "title": "fix(allocation): give the admin report the second population and both downloads",
@@ -1553,26 +1584,40 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/20b5675708f0a9394cb0d327ff86eb4ce20c6ade"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(coc): share the whole status + org details block across six pages",
-        "body": "Replace the per-page copies of the status summary list and organisation\ndetails list with one include, main/includes/detail-status-block.njk.\nSupersedes the narrower detail-status-row include, now removed.\n\nRemoves ~590 duplicated lines across main, the four allocation personas\nand auto-accept — the duplication is what let the labelling drift apart\nin the first place.\n\nVerified by capturing rendered HTML for all 36 page-and-state\ncombinations before and after. Comparing normalised HTML (whitespace\ncollapsed, as a browser renders it), 31 of 36 are byte-identical: main\nand all four allocation personas are untouched.\n\nThe 5 that changed are all auto-accept, all intended:\n- \"Certificate status\" becomes \"Submission status\", and Pending gains\n  the row for the first time\n- compliance schemes gain a Regulation 43 row, which they never had\n  despite the route accepting schemes\n- the dynamic \"Approved person\" signer label becomes \"Name on account\"",
-        "date": "2026-07-15",
-        "isoDate": "2026-07-15T17:33:13+01:00",
-        "fileCount": 8,
-        "commits": [
-          {
-            "sha": "816c4dc4f9036e0d1a98c42313768196d672584d",
-            "shortSha": "816c4dc",
-            "subject": "refactor(coc): share the whole status + org details block across six pages",
-            "isoDate": "2026-07-15T17:33:13+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/816c4dc4f9036e0d1a98c42313768196d672584d"
-          }
-        ]
       }
     ],
     "coc-iteration-2": [
+      {
+        "slug": "manage-your-account-back-on-the-index",
+        "title": "docs(defra-internal): say the service navigation is empty and why",
+        "body": "Why the component reference and the macro README both described a band\ncarrying Search and Manage account, and it now carries neither.\n\nBoth say what went, why, and that buildNavigation is kept rather than\nreplaced by an empty array. The component examples keep their two links —\nthe component is what those are showing, and an empty one shows nothing.\n\nThe manage-account page's comment justified its back link by \"the service\nnavigation now offers Manage account from every page\". It no longer does.\nThe back link is unchanged — history.back() returns to the index, which is\nagain the only way in — but the reason is rewritten.",
+        "date": "2026-08-24",
+        "isoDate": "2026-08-24T17:15:43+01:00",
+        "fileCount": 16,
+        "commits": [
+          {
+            "sha": "d05e6b7fc9a6a648f99904cb35d5d7f0fdcbea72",
+            "shortSha": "d05e6b7",
+            "subject": "docs(defra-internal): say the service navigation is empty and why",
+            "isoDate": "2026-08-24T17:15:43+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d05e6b7fc9a6a648f99904cb35d5d7f0fdcbea72"
+          },
+          {
+            "sha": "1679cf89187d3795c1939c3cca9a7c47447c99d7",
+            "shortSha": "1679cf8",
+            "subject": "change(v3): put Manage your account back on the index pages",
+            "isoDate": "2026-08-24T17:14:29+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1679cf89187d3795c1939c3cca9a7c47447c99d7"
+          },
+          {
+            "sha": "e535dd09209fc807ef64532411bb2123f303ca64",
+            "shortSha": "e535dd0",
+            "subject": "change(v3): empty the service navigation",
+            "isoDate": "2026-08-24T17:14:21+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e535dd09209fc807ef64532411bb2123f303ca64"
+          }
+        ]
+      },
       {
         "slug": "csoc-report-both-populations",
         "title": "fix(allocation): give the admin report the second population and both downloads",
@@ -2870,26 +2915,40 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/816c4dc4f9036e0d1a98c42313768196d672584d"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "fix(coc): finish the Regulation 43 rename missed on 19 May",
-        "body": "Commit 1f12b58 shortened \"Regulation 43 requirements\" to \"Regulation 43\"\nin caseworker (now basic-user), the allocation tabs header and mvp (now\nmain), but missed four files, which have contradicted the rest of the UI\nsince:\n\n- allocation/admin-user/certificate-details.njk (then team-lead)\n- allocation/includes/search-panel.njk (live table header)\n- main/historical-certificate-details.njk\n- main/cancelled-submission.njk\n\nNo user-facing \"Regulation 43 requirements\" now remains. Dated snapshots\nare left untouched — they are frozen records of the design on their date.",
-        "date": "2026-07-15",
-        "isoDate": "2026-07-15T17:24:19+01:00",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "dd446e9206aae8761c64165de4626a195392dba4",
-            "shortSha": "dd446e9",
-            "subject": "fix(coc): finish the Regulation 43 rename missed on 19 May",
-            "isoDate": "2026-07-15T17:24:19+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/dd446e9206aae8761c64165de4626a195392dba4"
-          }
-        ]
       }
     ],
     "coc-auto-accept": [
+      {
+        "slug": "manage-your-account-back-on-the-index",
+        "title": "docs(defra-internal): say the service navigation is empty and why",
+        "body": "Why the component reference and the macro README both described a band\ncarrying Search and Manage account, and it now carries neither.\n\nBoth say what went, why, and that buildNavigation is kept rather than\nreplaced by an empty array. The component examples keep their two links —\nthe component is what those are showing, and an empty one shows nothing.\n\nThe manage-account page's comment justified its back link by \"the service\nnavigation now offers Manage account from every page\". It no longer does.\nThe back link is unchanged — history.back() returns to the index, which is\nagain the only way in — but the reason is rewritten.",
+        "date": "2026-08-24",
+        "isoDate": "2026-08-24T17:15:43+01:00",
+        "fileCount": 16,
+        "commits": [
+          {
+            "sha": "d05e6b7fc9a6a648f99904cb35d5d7f0fdcbea72",
+            "shortSha": "d05e6b7",
+            "subject": "docs(defra-internal): say the service navigation is empty and why",
+            "isoDate": "2026-08-24T17:15:43+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d05e6b7fc9a6a648f99904cb35d5d7f0fdcbea72"
+          },
+          {
+            "sha": "1679cf89187d3795c1939c3cca9a7c47447c99d7",
+            "shortSha": "1679cf8",
+            "subject": "change(v3): put Manage your account back on the index pages",
+            "isoDate": "2026-08-24T17:14:29+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1679cf89187d3795c1939c3cca9a7c47447c99d7"
+          },
+          {
+            "sha": "e535dd09209fc807ef64532411bb2123f303ca64",
+            "shortSha": "e535dd0",
+            "subject": "change(v3): empty the service navigation",
+            "isoDate": "2026-08-24T17:14:21+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e535dd09209fc807ef64532411bb2123f303ca64"
+          }
+        ]
+      },
       {
         "slug": "index-pages-drop-the-repeated-heading",
         "title": "fix(v3): point the header's Manage account at the real page",
@@ -3314,6 +3373,37 @@
       }
     ],
     "coc-notifications": [
+      {
+        "slug": "manage-your-account-back-on-the-index",
+        "title": "docs(defra-internal): say the service navigation is empty and why",
+        "body": "Why the component reference and the macro README both described a band\ncarrying Search and Manage account, and it now carries neither.\n\nBoth say what went, why, and that buildNavigation is kept rather than\nreplaced by an empty array. The component examples keep their two links —\nthe component is what those are showing, and an empty one shows nothing.\n\nThe manage-account page's comment justified its back link by \"the service\nnavigation now offers Manage account from every page\". It no longer does.\nThe back link is unchanged — history.back() returns to the index, which is\nagain the only way in — but the reason is rewritten.",
+        "date": "2026-08-24",
+        "isoDate": "2026-08-24T17:15:43+01:00",
+        "fileCount": 16,
+        "commits": [
+          {
+            "sha": "d05e6b7fc9a6a648f99904cb35d5d7f0fdcbea72",
+            "shortSha": "d05e6b7",
+            "subject": "docs(defra-internal): say the service navigation is empty and why",
+            "isoDate": "2026-08-24T17:15:43+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d05e6b7fc9a6a648f99904cb35d5d7f0fdcbea72"
+          },
+          {
+            "sha": "1679cf89187d3795c1939c3cca9a7c47447c99d7",
+            "shortSha": "1679cf8",
+            "subject": "change(v3): put Manage your account back on the index pages",
+            "isoDate": "2026-08-24T17:14:29+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1679cf89187d3795c1939c3cca9a7c47447c99d7"
+          },
+          {
+            "sha": "e535dd09209fc807ef64532411bb2123f303ca64",
+            "shortSha": "e535dd0",
+            "subject": "change(v3): empty the service navigation",
+            "isoDate": "2026-08-24T17:14:21+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e535dd09209fc807ef64532411bb2123f303ca64"
+          }
+        ]
+      },
       {
         "slug": "index-pages-drop-the-repeated-heading",
         "title": "fix(v3): point the header's Manage account at the real page",
@@ -3772,6 +3862,37 @@
       }
     ],
     "caseworking-compliance-workflows": [
+      {
+        "slug": "manage-your-account-back-on-the-index",
+        "title": "docs(defra-internal): say the service navigation is empty and why",
+        "body": "Why the component reference and the macro README both described a band\ncarrying Search and Manage account, and it now carries neither.\n\nBoth say what went, why, and that buildNavigation is kept rather than\nreplaced by an empty array. The component examples keep their two links —\nthe component is what those are showing, and an empty one shows nothing.\n\nThe manage-account page's comment justified its back link by \"the service\nnavigation now offers Manage account from every page\". It no longer does.\nThe back link is unchanged — history.back() returns to the index, which is\nagain the only way in — but the reason is rewritten.",
+        "date": "2026-08-24",
+        "isoDate": "2026-08-24T17:15:43+01:00",
+        "fileCount": 16,
+        "commits": [
+          {
+            "sha": "d05e6b7fc9a6a648f99904cb35d5d7f0fdcbea72",
+            "shortSha": "d05e6b7",
+            "subject": "docs(defra-internal): say the service navigation is empty and why",
+            "isoDate": "2026-08-24T17:15:43+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d05e6b7fc9a6a648f99904cb35d5d7f0fdcbea72"
+          },
+          {
+            "sha": "1679cf89187d3795c1939c3cca9a7c47447c99d7",
+            "shortSha": "1679cf8",
+            "subject": "change(v3): put Manage your account back on the index pages",
+            "isoDate": "2026-08-24T17:14:29+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1679cf89187d3795c1939c3cca9a7c47447c99d7"
+          },
+          {
+            "sha": "e535dd09209fc807ef64532411bb2123f303ca64",
+            "shortSha": "e535dd0",
+            "subject": "change(v3): empty the service navigation",
+            "isoDate": "2026-08-24T17:14:21+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e535dd09209fc807ef64532411bb2123f303ca64"
+          }
+        ]
+      },
       {
         "slug": "index-pages-drop-the-repeated-heading",
         "title": "fix(v3): point the header's Manage account at the real page",
@@ -4276,23 +4397,6 @@
             "subject": "Apply design-review fixes to the locked state and team-lead hint",
             "isoDate": "2026-07-07T09:51:10+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7035e571d60775048066d79a80e6296f8a6b464a"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Show packaging data by period with its origin, not H1 as a submission",
-        "body": "The packaging tab's table becomes 'All packaging data': every period\nwith data is a row with an Origin cell distinguishing true data\nsubmissions (H2s) from data that arrived inside a registration (H1s).\nThe current registration's H1 row links to the in-system data viewer —\nits checks live on the registration case. The team-lead overview notes\nthat the registration includes the H1 packaging data checks.",
-        "date": "2026-07-07",
-        "isoDate": "2026-07-07T09:47:01+01:00",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "372081dfeccc8ab9535bdad9f258642bf8f5cc07",
-            "shortSha": "372081d",
-            "subject": "Show packaging data by period with its origin, not H1 as a submission",
-            "isoDate": "2026-07-07T09:47:01+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/372081dfeccc8ab9535bdad9f258642bf8f5cc07"
           }
         ]
       }
@@ -5463,6 +5567,37 @@
     ],
     "caseworking-dashboards": [
       {
+        "slug": "manage-your-account-back-on-the-index",
+        "title": "docs(defra-internal): say the service navigation is empty and why",
+        "body": "Why the component reference and the macro README both described a band\ncarrying Search and Manage account, and it now carries neither.\n\nBoth say what went, why, and that buildNavigation is kept rather than\nreplaced by an empty array. The component examples keep their two links —\nthe component is what those are showing, and an empty one shows nothing.\n\nThe manage-account page's comment justified its back link by \"the service\nnavigation now offers Manage account from every page\". It no longer does.\nThe back link is unchanged — history.back() returns to the index, which is\nagain the only way in — but the reason is rewritten.",
+        "date": "2026-08-24",
+        "isoDate": "2026-08-24T17:15:43+01:00",
+        "fileCount": 16,
+        "commits": [
+          {
+            "sha": "d05e6b7fc9a6a648f99904cb35d5d7f0fdcbea72",
+            "shortSha": "d05e6b7",
+            "subject": "docs(defra-internal): say the service navigation is empty and why",
+            "isoDate": "2026-08-24T17:15:43+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d05e6b7fc9a6a648f99904cb35d5d7f0fdcbea72"
+          },
+          {
+            "sha": "1679cf89187d3795c1939c3cca9a7c47447c99d7",
+            "shortSha": "1679cf8",
+            "subject": "change(v3): put Manage your account back on the index pages",
+            "isoDate": "2026-08-24T17:14:29+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1679cf89187d3795c1939c3cca9a7c47447c99d7"
+          },
+          {
+            "sha": "e535dd09209fc807ef64532411bb2123f303ca64",
+            "shortSha": "e535dd0",
+            "subject": "change(v3): empty the service navigation",
+            "isoDate": "2026-08-24T17:14:21+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e535dd09209fc807ef64532411bb2123f303ca64"
+          }
+        ]
+      },
+      {
         "slug": "index-pages-drop-the-repeated-heading",
         "title": "fix(v3): point the header's Manage account at the real page",
         "body": "Why it was a \"#\" placeholder, and the index-page link removed alongside it\nwas the last working route into the four-page manage-account journey.\nRemoving that link only makes it duplication if this one goes somewhere.\n\nThe current-page marker matches on `originalUrl`, not `req.path`. This\nmiddleware runs inside the router setupRouter(\"/v3\") mounts at /v3, and\nExpress strips a mount prefix from `req.path` — so the page saw only\n/manage-account/manage-account and never matched an href that has to carry\nthe prefix to work as a link. Search stays a placeholder.",
@@ -5733,6 +5868,37 @@
       }
     ],
     "caseworking-historical-certificates": [
+      {
+        "slug": "manage-your-account-back-on-the-index",
+        "title": "docs(defra-internal): say the service navigation is empty and why",
+        "body": "Why the component reference and the macro README both described a band\ncarrying Search and Manage account, and it now carries neither.\n\nBoth say what went, why, and that buildNavigation is kept rather than\nreplaced by an empty array. The component examples keep their two links —\nthe component is what those are showing, and an empty one shows nothing.\n\nThe manage-account page's comment justified its back link by \"the service\nnavigation now offers Manage account from every page\". It no longer does.\nThe back link is unchanged — history.back() returns to the index, which is\nagain the only way in — but the reason is rewritten.",
+        "date": "2026-08-24",
+        "isoDate": "2026-08-24T17:15:43+01:00",
+        "fileCount": 16,
+        "commits": [
+          {
+            "sha": "d05e6b7fc9a6a648f99904cb35d5d7f0fdcbea72",
+            "shortSha": "d05e6b7",
+            "subject": "docs(defra-internal): say the service navigation is empty and why",
+            "isoDate": "2026-08-24T17:15:43+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d05e6b7fc9a6a648f99904cb35d5d7f0fdcbea72"
+          },
+          {
+            "sha": "1679cf89187d3795c1939c3cca9a7c47447c99d7",
+            "shortSha": "1679cf8",
+            "subject": "change(v3): put Manage your account back on the index pages",
+            "isoDate": "2026-08-24T17:14:29+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1679cf89187d3795c1939c3cca9a7c47447c99d7"
+          },
+          {
+            "sha": "e535dd09209fc807ef64532411bb2123f303ca64",
+            "shortSha": "e535dd0",
+            "subject": "change(v3): empty the service navigation",
+            "isoDate": "2026-08-24T17:14:21+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e535dd09209fc807ef64532411bb2123f303ca64"
+          }
+        ]
+      },
       {
         "slug": "index-pages-drop-the-repeated-heading",
         "title": "fix(v3): point the header's Manage account at the real page",
@@ -6073,6 +6239,37 @@
     ],
     "direct-registrants-registration": [
       {
+        "slug": "manage-your-account-back-on-the-index",
+        "title": "docs(defra-internal): say the service navigation is empty and why",
+        "body": "Why the component reference and the macro README both described a band\ncarrying Search and Manage account, and it now carries neither.\n\nBoth say what went, why, and that buildNavigation is kept rather than\nreplaced by an empty array. The component examples keep their two links —\nthe component is what those are showing, and an empty one shows nothing.\n\nThe manage-account page's comment justified its back link by \"the service\nnavigation now offers Manage account from every page\". It no longer does.\nThe back link is unchanged — history.back() returns to the index, which is\nagain the only way in — but the reason is rewritten.",
+        "date": "2026-08-24",
+        "isoDate": "2026-08-24T17:15:43+01:00",
+        "fileCount": 16,
+        "commits": [
+          {
+            "sha": "d05e6b7fc9a6a648f99904cb35d5d7f0fdcbea72",
+            "shortSha": "d05e6b7",
+            "subject": "docs(defra-internal): say the service navigation is empty and why",
+            "isoDate": "2026-08-24T17:15:43+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d05e6b7fc9a6a648f99904cb35d5d7f0fdcbea72"
+          },
+          {
+            "sha": "1679cf89187d3795c1939c3cca9a7c47447c99d7",
+            "shortSha": "1679cf8",
+            "subject": "change(v3): put Manage your account back on the index pages",
+            "isoDate": "2026-08-24T17:14:29+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1679cf89187d3795c1939c3cca9a7c47447c99d7"
+          },
+          {
+            "sha": "e535dd09209fc807ef64532411bb2123f303ca64",
+            "shortSha": "e535dd0",
+            "subject": "change(v3): empty the service navigation",
+            "isoDate": "2026-08-24T17:14:21+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e535dd09209fc807ef64532411bb2123f303ca64"
+          }
+        ]
+      },
+      {
         "slug": "registration-tabs-header-and-actions",
         "title": "fix(direct-registrants): space the grant and refuse banners off the phase banner",
         "body": "Why the main wrapper lost its top padding when the header band became\nfull bleed, so a success banner sat flush against the phase banner.",
@@ -6341,6 +6538,37 @@
       }
     ],
     "design-system-branding": [
+      {
+        "slug": "manage-your-account-back-on-the-index",
+        "title": "docs(defra-internal): say the service navigation is empty and why",
+        "body": "Why the component reference and the macro README both described a band\ncarrying Search and Manage account, and it now carries neither.\n\nBoth say what went, why, and that buildNavigation is kept rather than\nreplaced by an empty array. The component examples keep their two links —\nthe component is what those are showing, and an empty one shows nothing.\n\nThe manage-account page's comment justified its back link by \"the service\nnavigation now offers Manage account from every page\". It no longer does.\nThe back link is unchanged — history.back() returns to the index, which is\nagain the only way in — but the reason is rewritten.",
+        "date": "2026-08-24",
+        "isoDate": "2026-08-24T17:15:43+01:00",
+        "fileCount": 16,
+        "commits": [
+          {
+            "sha": "d05e6b7fc9a6a648f99904cb35d5d7f0fdcbea72",
+            "shortSha": "d05e6b7",
+            "subject": "docs(defra-internal): say the service navigation is empty and why",
+            "isoDate": "2026-08-24T17:15:43+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d05e6b7fc9a6a648f99904cb35d5d7f0fdcbea72"
+          },
+          {
+            "sha": "1679cf89187d3795c1939c3cca9a7c47447c99d7",
+            "shortSha": "1679cf8",
+            "subject": "change(v3): put Manage your account back on the index pages",
+            "isoDate": "2026-08-24T17:14:29+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1679cf89187d3795c1939c3cca9a7c47447c99d7"
+          },
+          {
+            "sha": "e535dd09209fc807ef64532411bb2123f303ca64",
+            "shortSha": "e535dd0",
+            "subject": "change(v3): empty the service navigation",
+            "isoDate": "2026-08-24T17:14:21+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e535dd09209fc807ef64532411bb2123f303ca64"
+          }
+        ]
+      },
       {
         "slug": "regulator-in-header-account-in-navigation",
         "title": "docs(branding): update the component docs for the swapped bars",
@@ -6929,23 +7157,6 @@
             "subject": "refactor(branding): rename the Defra chrome classes off the Home Office prefix",
             "isoDate": "2026-08-13T16:48:52+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/152fe0993fb32656a259042ba9683bc23be044de"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "docs(branding): point the component README at the implementation doc",
-        "body": "Why someone arriving at the macros needs to know the handover page exists,\nand that the previews it embeds live in a folder the README does not\notherwise mention.",
-        "date": "2026-08-13",
-        "isoDate": "2026-08-13T15:43:10+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "588796a5e1916135338d8dc3a97e49362c3873a8",
-            "shortSha": "588796a",
-            "subject": "docs(branding): point the component README at the implementation doc",
-            "isoDate": "2026-08-13T15:43:10+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/588796a5e1916135338d8dc3a97e49362c3873a8"
           }
         ]
       }
