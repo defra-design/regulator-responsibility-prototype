@@ -58,6 +58,10 @@ Example: 2025 obligations are based on 2024 packaging data, certified by 31 Janu
 - Overall obligation status "Not met" ⇒ **at least one** material-level row must be "Not met".
 - Mixed per-material states can never sit under a "Met" overall status. When mocking historical/synthetic data, enforce this before rendering.
 
+**Status vocabularies — registration vs CSoC submissions (keep them distinct, never blur):**
+- **Registration submissions** (`submissions.json`, top-level and nested scheme rows): statuses are **Pending, Queried, Granted, Refused** — Cancelled is NOT a registration status, and Accepted/Rejected do not exist here. Resubmission statuses use the same four-value set, constrained per row: Pending → anything except Granted; Queried → nothing or Queried; Granted → nothing or Granted; Refused → nothing or Refused.
+- **CSoC submissions** (`certificates.json`): statuses are **Pending, Accepted, Cancelled, Not submitted** (reject and cancel are the same action). Cancelled certificates are historical records that sit outside the status tabs and leave a re-submission in the pot.
+
 ---
 
 ## Tech stack / constraints
