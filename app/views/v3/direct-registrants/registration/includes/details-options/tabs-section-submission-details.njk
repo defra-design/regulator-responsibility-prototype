@@ -173,13 +173,3 @@
 
 <h2 class="govuk-heading-l">Submission details</h2>
 {{ govukSummaryList({ rows: summaryRows }) }}
-
-{# Compare data — deep-links to the data comparison POC for this producer.
-   Only shown when comparison history is held for the org. #}
-{% if canCompare %}
-  <p class="govuk-body">Compare this submission with previous periods to spot changes that need checking.</p>
-  {{ govukButton({
-    text: "Compare data",
-    href: compareUrl
-  }) }}
-{% endif %}
