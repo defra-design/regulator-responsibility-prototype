@@ -96,6 +96,22 @@ function parseCommits (stdout) {
     .filter(Boolean)
 }
 
+// Slugs whose record was merged into another one, mapped old -> new.
+//
+// Records get merged: a change is superseded within the same piece of work, the
+// older record is folded into the newer, and the reader should see one entry
+// rather than two describing a state that lasted an hour. The record can be
+// deleted; the commits carrying its `Change:` trailer cannot be retagged,
+// because this repo commits straight to a shared main. Without this map those
+// commits regroup under a slug with no record and the card falls back to their
+// subject lines — which is the superseded design, back on the card.
+//
+// Add a line here whenever the record-a-change skill's "merge" or "remove"
+// route is taken. Never delete a line: the commits it names are permanent.
+const MERGED_SLUGS = {
+  'regulator-context-right-aligned-on-mobile': 'regulator-in-header-account-in-navigation'
+}
+
 // "Change: my-slug" groups several commits into one piece of work.
 function readTrailer (rawBody, name) {
   const lines = rawBody.split('\n')
@@ -182,7 +198,8 @@ function build (since) {
     const ids = matchMilestones(commit.files, milestones)
     if (ids.length === 0) return
 
-    const slug = readTrailer(commit.rawBody, 'Change')
+    const tagged = readTrailer(commit.rawBody, 'Change')
+    const slug = (tagged && MERGED_SLUGS[tagged]) || tagged
 
     if (slug && groupsBySlug[slug]) {
       const group = groupsBySlug[slug]
