@@ -1,0 +1,36 @@
+{
+  "slug": "task-list-sub-nav",
+  "title": "Split the task list page into submission details and checklist",
+  "type": "change",
+  "categories": [
+    "visual"
+  ],
+  "date": "2026-08-24",
+  "why": "On the task list registration details page (design option 2), the submission details and the compliance checklist sat in one long scroll, so the checklist — the real work of a review — started well below the fold.\n\n**What changed**\n\n- A sub-navigation splits the page into two sections: submission details and compliance checklist. Submission details is what opens first.\n- The individual check pages now return to the checklist rather than dropping the caseworker back on submission details after a check is marked reviewed.\n- The same sub-navigation pattern as the sibling tabbed option, so the two designs stay comparable.\n\n**To note**\n\n- Which section should open first is still open — the checklist is the work, but the details give the context for it.",
+  "needs": [
+    "CM-2.1"
+  ],
+  "pages": [
+    {
+      "label": "Task list registration details (design option 2)",
+      "url": "/v3/direct-registrants/registration/admin-user/registration-details--task-list?orgId=212223"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Task list page",
+      "before": "changes/task-list-sub-nav/before--task-list-page.png",
+      "after": "changes/task-list-sub-nav/after--task-list-page.png"
+    }
+  ],
+  "samples": [
+    {
+      "label": "Compliance checklist section",
+      "image": "changes/task-list-sub-nav/after--compliance-checklist-section.png",
+      "caption": "The checklist on its own section, reached from the sub-navigation.",
+      "alt": "Compliance checklist section with task groups for background checks, thresholds, org ID check, approved and delegated person check, general information, packaging functions and decision, each task carrying a Verified, Review, Not applicable or Cannot start yet tag.",
+      "url": "/v3/direct-registrants/registration/admin-user/registration-details--task-list?orgId=212223&section=compliance-checklist",
+      "fit": true
+    }
+  ]
+}
