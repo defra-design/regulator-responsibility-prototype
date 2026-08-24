@@ -320,7 +320,7 @@
          version, multiSelect, detailBasePath, currentUserId,
          _mineSelectable, activeTab,
          _mineButton,
-         _mineFormAction, true, 'status', actionButtonSecondary, producerType,
+         _mineFormAction, true, 'date', actionButtonSecondary, producerType,
          null, null, showSelectAll,
          null, null) }}
   {% endif %}
@@ -332,14 +332,14 @@
        version, multiSelect, detailBasePath, currentUserId, _selectable, activeTab,
        actionButtonText, null, false, 'date', actionButtonSecondary, producerType,
        secondaryButtonText, secondaryButtonFormAction, showSelectAll,
-       tertiaryButtonText, tertiaryButtonFormAction) }}
+       tertiaryButtonText, tertiaryButtonFormAction, 'descending') }}
 
   {{ renderTabPanel('pending', pendingTab,
        'pending submission{n_s}' | replace("{n_s}", "s" if pendingTab.count != 1 else ""),
        'Pending submissions',
        'No pending submissions.',
        version, multiSelect, detailBasePath, currentUserId, _selectable, activeTab,
-       actionButtonText, null, false, 'assigned-to', actionButtonSecondary, producerType,
+       actionButtonText, null, false, 'date', actionButtonSecondary, producerType,
        secondaryButtonText, secondaryButtonFormAction, showSelectAll,
        tertiaryButtonText, tertiaryButtonFormAction) }}
 
@@ -350,7 +350,7 @@
        version, multiSelect, detailBasePath, currentUserId, _selectable, activeTab,
        actionButtonText, null, false, 'date', actionButtonSecondary, producerType,
        secondaryButtonText, secondaryButtonFormAction, showSelectAll,
-       tertiaryButtonText, tertiaryButtonFormAction) }}
+       tertiaryButtonText, tertiaryButtonFormAction, 'descending') }}
 
   {{ renderTabPanel('refused', refusedTab,
        'refused submission{n_s}' | replace("{n_s}", "s" if refusedTab.count != 1 else ""),
@@ -359,7 +359,7 @@
        version, multiSelect, detailBasePath, currentUserId, _selectable, activeTab,
        actionButtonText, null, false, 'date', actionButtonSecondary, producerType,
        secondaryButtonText, secondaryButtonFormAction, showSelectAll,
-       tertiaryButtonText, tertiaryButtonFormAction) }}
+       tertiaryButtonText, tertiaryButtonFormAction, 'descending') }}
 
 </div>
 {% endif %}

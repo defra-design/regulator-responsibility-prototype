@@ -405,17 +405,15 @@ function seedAllocationsIfEmpty (req) {
     allocations[reg.orgId] = caseworkers[idx % caseworkers.length].id
   })
 
-  // Granted and refused submissions stay assigned to whoever reviewed them,
-  // so the basic-user Completed tab and the workload table's Granted /
-  // Refused columns have content — mirrors the CoC allocation seed, which
-  // keeps accepted certificates assigned. Round-robin from cs-cw-01 so the
-  // signed-in basic-user persona holds completed work too.
+  // Every granted and refused submission stays assigned to whoever reviewed
+  // it — a completed review always has a reviewer, so neither pool ever
+  // holds unassigned work. Round-robin from cs-cw-01 so the signed-in
+  // basic-user persona holds completed work too.
   var completed = enrichRegistrations({}).filter(function (r) {
     return r.registrationStatus === 'Granted' || r.registrationStatus === 'Refused'
   }).sort(function (a, b) { return a.orgName.localeCompare(b.orgName) })
   completed.forEach(function (reg, idx) {
-    if (idx % 2 === 1) return
-    allocations[reg.orgId] = caseworkers[(idx / 2) % caseworkers.length].id
+    allocations[reg.orgId] = caseworkers[idx % caseworkers.length].id
   })
 
   // Give the admin user (cs-tl-01) a small caseload of their own so the
@@ -530,49 +528,47 @@ function normaliseBulkAssignStatus (value) {
 var STATUS_SORT_ORDER = { 'Pending': 1, 'Queried': 2, 'Granted': 3, 'Refused': 4 }
 
 function buildListPageData (allRegs, currentUserId) {
-  // Each tab has its own default sort.
-  //   Pending  → unallocated first, then oldest submission date first
-  //   Queried  → oldest submission date first
-  //   Granted  → oldest submission date first
-  //   Refused  → oldest submission date first
-  // Sort keys are computed per-row and exposed as reg.<tab>SortKey so the
-  // moj-sortable-table data-sort-value can mirror the server-side order.
-
-  var pending = allRegs.filter(function (r) {
-    return r.registrationStatus === 'Pending'
-  }).map(function (reg) {
-    var iso = reg.submissionDateIso || 'zzzz'
-    // Compound key on the "Assigned to" column: unallocated rows (rank 0)
-    // surface first sorted by oldest submission date; allocated rows
-    // (rank 1) sort by assignee name then date.
-    var key = reg.allocatedTo
-      ? '1-' + String(reg.allocatedToName || '').toLowerCase() + '-' + iso + '-' + reg.orgName
-      : '0-' + iso + '-' + reg.orgName
-    return Object.assign({}, reg, {
-      pendingSortKey: key,
-      displayStatusSortKey: (STATUS_SORT_ORDER[reg.displayStatus] || 9) + '-' + iso + '-' + reg.orgName
-    })
-  }).sort(function (a, b) { return a.pendingSortKey.localeCompare(b.pendingSortKey) })
+  // Each tab defaults to a Date submitted sort:
+  //   Pending  → oldest first (clear the most overdue work first)
+  //   Queried  → most recent first
+  //   Granted  → most recent first (a record of what was decided last)
+  //   Refused  → most recent first
+  // Sort keys are computed per-row and exposed as reg.<tab>SortKey /
+  // reg.dateSortKey so the moj-sortable-table data-sort-value can mirror
+  // the server-side order.
 
   var byDate = function (tabKeyName) {
     return function (reg) {
       var patch = {}
       patch[tabKeyName] = (reg.submissionDateIso || 'zzzz') + '-' + reg.orgName
+      patch.dateSortKey = patch[tabKeyName]
       return Object.assign({}, reg, patch)
     }
   }
-  var sortByKey = function (tabKeyName) {
+  var oldestFirst = function (tabKeyName) {
     return function (a, b) { return a[tabKeyName].localeCompare(b[tabKeyName]) }
   }
+  var newestFirst = function (tabKeyName) {
+    return function (a, b) { return b[tabKeyName].localeCompare(a[tabKeyName]) }
+  }
+
+  var pending = allRegs.filter(function (r) {
+    return r.registrationStatus === 'Pending'
+  }).map(byDate('pendingSortKey')).map(function (reg) {
+    var iso = reg.submissionDateIso || 'zzzz'
+    return Object.assign({}, reg, {
+      displayStatusSortKey: (STATUS_SORT_ORDER[reg.displayStatus] || 9) + '-' + iso + '-' + reg.orgName
+    })
+  }).sort(oldestFirst('pendingSortKey'))
 
   var queried = allRegs.filter(function (r) { return r.registrationStatus === 'Queried' })
-    .map(byDate('queriedSortKey')).sort(sortByKey('queriedSortKey'))
+    .map(byDate('queriedSortKey')).sort(newestFirst('queriedSortKey'))
 
   var granted = allRegs.filter(function (r) { return r.registrationStatus === 'Granted' })
-    .map(byDate('grantedSortKey')).sort(sortByKey('grantedSortKey'))
+    .map(byDate('grantedSortKey')).sort(newestFirst('grantedSortKey'))
 
   var refused = allRegs.filter(function (r) { return r.registrationStatus === 'Refused' })
-    .map(byDate('refusedSortKey')).sort(sortByKey('refusedSortKey'))
+    .map(byDate('refusedSortKey')).sort(newestFirst('refusedSortKey'))
 
   // Allocation stats — three status buckets plus a live "total assigned".
   var pendingStatCount = pending.length
@@ -628,16 +624,16 @@ function filterToMine (allRegs, currentUserId) {
 // (oldest pending first). Each row carries displayStatusSortKey so the
 // status-column tag and client-side re-sort line up with the server.
 function buildMineTab (allRegs, currentUserId) {
+  // Oldest submission first — the longest-waiting case surfaces at the top,
+  // matching the Pending tab's default sort.
   return filterToMine(allRegs, currentUserId).map(function (reg) {
-    var rank = STATUS_SORT_ORDER[reg.displayStatus] || 9
-    var secondary = reg.displayStatus === 'Pending'
-      ? (reg.submissionDateIso || 'zzzz')
-      : 'zzzz'
+    var iso = reg.submissionDateIso || 'zzzz'
     return Object.assign({}, reg, {
-      displayStatusSortKey: rank + '-' + secondary + '-' + reg.orgName
+      dateSortKey: iso + '-' + reg.orgName,
+      displayStatusSortKey: (STATUS_SORT_ORDER[reg.displayStatus] || 9) + '-' + iso + '-' + reg.orgName
     })
   }).sort(function (a, b) {
-    return a.displayStatusSortKey.localeCompare(b.displayStatusSortKey)
+    return a.dateSortKey.localeCompare(b.dateSortKey)
   })
 }
 
