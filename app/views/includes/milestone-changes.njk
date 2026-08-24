@@ -6,6 +6,9 @@
    Data comes from app/utils/find-changes.js via changesByMilestone on the
    index route; milestone ids are defined in app/data/milestones.json.
 
+   Collapsed into a details, like the card's other supporting lists, so a page
+   of cards reads as a list of milestones rather than a wall of change history.
+
    Usage in index.njk, once per card:
      {% from "includes/milestone-changes.njk" import milestoneChanges %}
      {{ milestoneChanges(changesByMilestone, "coc-iteration-1") }}
@@ -14,32 +17,37 @@
    new card degrades quietly rather than showing an empty block.
    ============================================================ #}
 
+{# The kit's global macros are not in scope inside an imported macro, so
+   govukDetails has to be imported here by path. #}
+{% from "govuk/components/details/macro.njk" import govukDetails %}
+
 {% macro milestoneChanges(changesByMilestone, milestoneId) %}
-  {# Type prefix shown before a change title: [Bug] (a data or logic defect),
-     [Fix] (a smaller correction or consistency tidy-up), [Change] (an
-     adjustment to existing design) or [New] (new functionality). Defined
-     inside the macro because an imported macro cannot reach the importing
-     template's variables. #}
+  {# Type tag shown above a change title: Bug (a data or logic defect), Fix (a
+     smaller correction or consistency tidy-up), Change (an adjustment to
+     existing design) or New (new functionality). This is the only tag axis
+     shown — the design-type categories a record can carry (visual, logic,
+     content, data) are recorded but not rendered, because three grey tags per
+     row buried the one tag that tells a reader what kind of change it is.
+     Defined inside the macro because an imported macro cannot reach the
+     importing template's variables. #}
   {% set _typeLabels = { bug: "Bug", fix: "Fix", change: "Change", new: "New" } %}
   {% set _typeColours = { bug: "govuk-tag--red", fix: "govuk-tag--blue", change: "govuk-tag--yellow", new: "govuk-tag--green" } %}
-  {# Design-type categories — the nature of the change, as grey tags alongside
-     the coloured type tag. A change can carry more than one. #}
-  {% set _categoryLabels = { visual: "Visual", logic: "Logic", content: "Content" } %}
   {% set changes = changesByMilestone[milestoneId] %}
   {% if changes and changes.length %}
     <div class="index__changes">
-      <h4 class="govuk-heading-s govuk-!-margin-bottom-2">Latest changes</h4>
-      <ul class="govuk-list govuk-!-margin-bottom-2">
-        {% for change in changes %}
-          <li class="govuk-!-margin-bottom-2">
-            <span class="govuk-body-s govuk-!-font-weight-bold">{{ change.date | displayDate }}</span><br>
-            {% if (change.type and _typeLabels[change.type]) or (change.categories and change.categories.length) %}<span class="govuk-!-display-inline-block govuk-!-margin-bottom-1">{% if change.type and _typeLabels[change.type] %}<strong class="govuk-tag {{ _typeColours[change.type] }} govuk-!-font-size-14">{{ _typeLabels[change.type] }}</strong> {% endif %}{% for cat in change.categories %}{% if _categoryLabels[cat] %}<strong class="govuk-tag govuk-tag--grey govuk-!-font-size-14">{{ _categoryLabels[cat] }}</strong> {% endif %}{% endfor %}</span><br>{% endif %}{% if change.hasRecord %}<a class="govuk-link" href="/changes/{{ change.slug }}">{{ change.title }}</a>{% else %}<span class="govuk-body-s">{{ change.title }}</span>{% endif %}
-          </li>
-        {% endfor %}
-      </ul>
-      <p class="govuk-body-s govuk-!-margin-bottom-0">
-        <a class="govuk-link" href="/changes?milestone={{ milestoneId }}">View all changes</a>
-      </p>
+      {% call govukDetails({ summaryText: "Latest changes (" + changes.length + ")" }) %}
+        <ul class="govuk-list govuk-!-margin-bottom-2">
+          {% for change in changes %}
+            <li class="govuk-!-margin-bottom-2">
+              <span class="govuk-body-s govuk-!-font-weight-bold">{{ change.date | displayDate }}</span><br>
+              {% if change.type and _typeLabels[change.type] %}<span class="govuk-!-display-inline-block govuk-!-margin-bottom-1"><strong class="govuk-tag {{ _typeColours[change.type] }} govuk-!-font-size-14">{{ _typeLabels[change.type] }}</strong></span><br>{% endif %}{% if change.hasRecord %}<a class="govuk-link" href="/changes/{{ change.slug }}">{{ change.title }}</a>{% else %}<span class="govuk-body-s">{{ change.title }}</span>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+        <p class="govuk-body-s govuk-!-margin-bottom-0">
+          <a class="govuk-link" href="/changes?milestone={{ milestoneId }}">View all changes</a>
+        </p>
+      {% endcall %}
     </div>
   {% endif %}
 {% endmacro %}
