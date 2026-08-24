@@ -1,0 +1,48 @@
+{
+  "slug": "registration-details-design-options",
+  "title": "Explore two designs for the registration details page",
+  "type": "new",
+  "categories": ["visual", "logic"],
+  "date": "2026-08-24",
+  "why": "The registration details page is one long scroll, and it holds no compliance-checking support — the real work of a registration review. Two design options explore how to fix that; the current page is unchanged and both options are built alongside it.\n\n**Option 1 — sectioned details**\n\n- The page splits into four sections behind a sub-navigation: submission details, compliance checks, payment details and submission history.\n- The organisation overview and the grant, query and refuse actions sit above the navigation, always visible.\n- The compliance checks section is a read-only view of the registration checklist's three bands: checked by the system, flags to review and checks to do.\n\n**Option 2 — task list**\n\n- The compliance checklist becomes the page: the real EA registration checklist's 28 checks, organised into the source checklist's own groupings, with a compact submission-details overview above it.\n- Each task opens a check page carrying the verbatim check text and the submission data that check reads.\n- Automated checks run for real against Companies House — company name, number, type, registered address, and whether each approved and delegated person is a current officer. Passing tasks show a green tick Verified tag; judgement checks carry a Review tag with a mark-as-reviewed action; group and subsidiary checks resolve Not applicable for non-group producers.\n- The final Decision task (grant or refuse) cannot start until every task is verified, reviewed or not applicable.\n\n**Open questions**\n\n- Which rollup rule for a task's Verified tag: all checks on the page must verify (built), or a looser rule so more rows read as automated?\n- Turnover, tonnage, SIC code and several address fields do not exist in the prototype data yet, so those checks always show Review.",
+  "needs": ["MA-3", "CM-2.1", "CM-2.3"],
+  "pages": [
+    { "label": "Current details page", "url": "/v3/direct-registrants/registration/admin-user/registration-details?orgId=212223" },
+    { "label": "Option 1 — sectioned details", "url": "/v3/direct-registrants/registration/admin-user/registration-details--tabs?orgId=212223" },
+    { "label": "Option 2 — task list", "url": "/v3/direct-registrants/registration/admin-user/registration-details--task-list?orgId=212223" }
+  ],
+  "samples": [
+    {
+      "label": "Option 1 — sectioned details",
+      "image": "changes/registration-details-design-options/after--option-1-sectioned-details.png",
+      "caption": "Org overview and actions above a four-section sub-navigation; submission details is the default section.",
+      "alt": "Registration details page with organisation overview, grant, query and refuse buttons, then sub-navigation with submission details, compliance checks, payment details and submission history sections.",
+      "url": "/v3/direct-registrants/registration/admin-user/registration-details--tabs?orgId=212223",
+      "fit": true
+    },
+    {
+      "label": "Option 1 — compliance checks section",
+      "image": "changes/registration-details-design-options/after--option-1-compliance-checks-section.png",
+      "caption": "The registration checklist's three bands, read only.",
+      "alt": "Compliance checks section showing three task lists: checked by the system, flags to review and checks to do, each check with its outcome tag.",
+      "url": "/v3/direct-registrants/registration/admin-user/registration-details--tabs?orgId=212223&section=compliance-checks",
+      "fit": true
+    },
+    {
+      "label": "Option 2 — task list",
+      "image": "changes/registration-details-design-options/after--option-2-task-list.png",
+      "caption": "Compact overview, then the checklist as a task list grouped by the source checklist's own sections, with Verified, Review and Not applicable statuses and a gated Decision task.",
+      "alt": "Task list page with compact submission details, then sections for background checks, thresholds, org ID check, approved and delegated person check, general information, packaging functions and decision; Companies House checks, approved and delegated person check and supporting files show green tick Verified tags.",
+      "url": "/v3/direct-registrants/registration/admin-user/registration-details--task-list?orgId=212223",
+      "fit": true
+    },
+    {
+      "label": "Option 2 — Companies House check page",
+      "image": "changes/registration-details-design-options/after--option-2-companies-house-check-page.png",
+      "caption": "Four reference checks on one page, each showing declared versus Companies House with a computed result.",
+      "alt": "Companies House checks page: company name, registered office address, company number and organisation type, each with submitted value, Companies House value and a green Matches Companies House result tag, and a closing line saying no action is needed.",
+      "url": "/v3/direct-registrants/registration/admin-user/registration-check?orgId=212223&task=companies-house-checks",
+      "fit": true
+    }
+  ]
+}
