@@ -2,23 +2,31 @@
   The organisations behind the Cancelled column on the summary above, as two
   lists over the same cancellations.
 
-  TOTAL PRODUCERS — one row per organisation, with its decisions in the order
-  they happened. A cancellation is not a state a producer ends in: they either
-  came back and were accepted, or they still owe a certificate. The summary
-  counts them under the state they ended in and this says how they got there,
-  so Ended on adds back up to the column above — four met, four not met, nine
-  not submitted.
+  THE ORGANISATIONS TAB — one row per organisation, with its decisions in the
+  order they happened. A cancellation is not a state an organisation ends in:
+  they either came back and were accepted, or they still owe a certificate. The
+  summary counts them under the state they ended in and this says how they got
+  there, so Ended on adds back up to the column above.
 
-  TOTAL CANCELLED SUBMISSIONS — one row per cancellation, newest first. Always
-  the longer of the two, because five of these producers were cancelled more
-  than once. This is the list the 23 in the summary is a count of.
+  TOTAL CANCELLED SUBMISSIONS — one row per cancellation, newest first. Never
+  shorter than the tab beside it, and longer wherever an organisation was
+  cancelled more than once. This is the list the cancellations figure in the
+  summary is a count of.
 
   The two figures used to sit above one table as a summary list. Each has a
   list behind it, and the difference between them is what those lists are OF,
   so they are the tabs and each carries its own count.
 
+  Both populations render this. The producers and the compliance schemes have
+  the same shape of history — decisions in order, a state at the end — so the
+  section is one file taking a view model rather than two files drifting apart.
+
   Requires in the parent scope:
-    report — view model from app/lib/coc-report.js
+    historyReport      — the half of the view model to read: `report` for the
+                         producers, `schemeReport` for the compliance schemes
+    historyHeading     — the H2 over the section
+    historyOrgTabLabel — what one row of the first tab is, e.g. "Total
+                         producers". The count is appended here.
 #}
 
 {# No rule above this section. The tabs draw their own line across the page a
@@ -27,7 +35,7 @@
    section itself so the break is still there to the eye. #}
 <section class="v3-report-history govuk-!-margin-top-9">
 
-  <h2 class="govuk-heading-m govuk-!-margin-bottom-6">Producers with a cancelled certificate</h2>
+  <h2 class="govuk-heading-m govuk-!-margin-bottom-6">{{ historyHeading }}</h2>
 
   {# Two figures, because they are two different questions and the second is
      always the larger: the same organisations the Cancelled column above
@@ -36,12 +44,12 @@
 
      They were a summary list above one table. They are now the two tabs, each
      carrying its figure in its own label, because each figure has a list
-     behind it and the difference between them is what those lists are of — 17
-     producers, 23 cancellations. A count beside a tab is also the only way to
-     see the second figure without opening the tab. #}
+     behind it and the difference between them is what those lists are of. A
+     count beside a tab is also the only way to see the second figure without
+     opening the tab. #}
 
   {% set historyRows = [] %}
-  {% for row in report.submissionHistoryRows %}
+  {% for row in historyReport.submissionHistoryRows %}
 
     {# The sequence and the state it ended in, as one run of tags.
 
@@ -207,7 +215,7 @@
      and a row here is one decision inside it; they are in the producers tab,
      where there is one row to hang them on. #}
   {% set cancellationRows = [] %}
-  {% for row in report.cancellationEvents %}
+  {% for row in historyReport.cancellationEvents %}
     {% set eventOrgHtml %}
       <a class="govuk-link govuk-link--no-visited-state" href="{{ row.viewUrl }}">{{ row.orgName }}</a>
     {% endset %}
@@ -274,8 +282,8 @@
      readable without opening either. govukTabs renders every panel and hides
      the inactive one with a class, so a static capture and a reader with no
      JavaScript both get the whole section. #}
-  {% set producersTab = "Total producers (" + (report.submissionHistoryTotal | numComma) + ")" %}
-  {% set submissionsTab = "Total cancelled submissions (" + (report.cancelledBreakdown.cancellations | numComma) + ")" %}
+  {% set producersTab = historyOrgTabLabel + " (" + (historyReport.submissionHistoryTotal | numComma) + ")" %}
+  {% set submissionsTab = "Total cancelled submissions (" + (historyReport.cancelledBreakdown.cancellations | numComma) + ")" %}
 
   {{ govukTabs({
     items: [

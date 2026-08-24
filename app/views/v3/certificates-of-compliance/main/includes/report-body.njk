@@ -6,18 +6,23 @@
   variable set by the wrapper, never a branch on folder name.
 
   Two summary designs over the same figures. The organisations behind each
-  figure are in the workbook the download links to, apart from the producers
-  with more than one decision, who are listed underneath.
+  figure are in the workbook the download links to, apart from the ones with
+  more than one decision, who are listed underneath.
 
-  Direct producers only. Compliance schemes are a population of fourteen, which
-  is a list to read rather than a period to report on, so the report does not
-  carry them and there is no population sub-navigation to choose between them.
+  TWO POPULATIONS, one at a time. Direct producers send a certificate of
+  compliance and are judged against their recycling obligations; compliance
+  schemes send a statement and are judged under Regulation 43. They are two
+  sets of wholes that are never added together, so the page reports one and
+  then the other behind a sub-navigation rather than stacking them — the same
+  choice, and the same component, the certificates list makes.
 
   Requires in the parent scope:
     version          — 'v3'
     journeyBase      — journey root, e.g. "/v3/certificates-of-compliance/main"
     exportBase       — journeyBase + "/export-report"
-    report           — view model from app/lib/coc-report.js
+    report           — producer view model from app/lib/coc-report.js
+    schemeReport     — scheme view model from app/lib/coc-report.js
+    producerType     — 'direct-producer' | 'compliance-scheme', the half shown
     summaryVariant   — 'stats'     large-format numbers
                        'charts'    doughnut cards, hand-drawn (design option)
                        'charts-d3' the same cards drawn with d3-shape
@@ -30,12 +35,60 @@
 
 
 <span class="govuk-caption-l">{{ report.periodLabel }} relevant year</span>
-<h1 class="govuk-heading-xl">Direct producer – CSoC process report</h1>
+<h1 class="govuk-heading-xl">CSoC process report</h1>
 
+{# ============================================================ #}
+{# Population sub-navigation                                     #}
+{# ============================================================ #}
+{# The heading no longer names the population, because the page carries both.
+   This does instead: the current item is which half is on the page, so the
+   sub-navigation reads as the report's own sub-headings rather than as a
+   filter over one list.
+
+   Same component, same markup and the same query parameter as the certificates
+   list, so moving between the two pages does not change how the population is
+   chosen. #}
+<nav class="moj-sub-navigation govuk-!-margin-bottom-7" aria-label="Report population">
+  <ul class="moj-sub-navigation__list">
+    <li class="moj-sub-navigation__item">
+      <a class="moj-sub-navigation__link"
+        {% if producerType != 'compliance-scheme' %}aria-current="page"{% endif %}
+        href="?producer-type=direct-producer">Direct producers</a>
+    </li>
+    <li class="moj-sub-navigation__item">
+      <a class="moj-sub-navigation__link"
+        {% if producerType == 'compliance-scheme' %}aria-current="page"{% endif %}
+        href="?producer-type=compliance-scheme">Compliance schemes</a>
+    </li>
+  </ul>
+</nav>
+
+{# ============================================================ #}
+{# Compliance schemes                                            #}
+{# ============================================================ #}
+{% if producerType == 'compliance-scheme' %}
+
+  {# The schemes half is the same three parts in the same order, over its own
+     population and its own test. Told that the sub-navigation above is already
+     naming the population, so it does not print its own download heading. #}
+  {% set populationNav = true %}
+  {% include version ~ "/certificates-of-compliance/main/includes/report-schemes.njk" %}
+
+{% else %}
+
+{# ============================================================ #}
+{# Direct producers                                              #}
+{# ============================================================ #}
 {# The only route to the organisations behind a figure, so it goes where it is
-   read rather than where it is scrolled to. #}
+   read rather than where it is scrolled to.
+
+   Two files, not one. The workbook is the report as the page has it — a sheet
+   per list, each with only the columns its list needs. The single sheet is the
+   same period flattened to one row per producer, for a reader who wants to
+   filter rather than to read. #}
 <p class="govuk-body govuk-!-margin-bottom-8">
-  <a class="govuk-link" data-module="app-table-download" href="{{ journeyBase }}/export-report-workbook">Download report (spreadsheet)</a>
+  <a class="govuk-link" data-module="app-table-download" href="{{ journeyBase }}/export-report-workbook">Download report (spreadsheet)</a><br>
+  <a class="govuk-link" data-module="app-table-download" href="{{ journeyBase }}/export-report-flat">Download report as a single sheet (CSV)</a>
 </p>
 
 {# Both doughnut designs draw the same figures in the same places, so every
@@ -158,4 +211,9 @@
    to them. This replaced the cancellations ring that used to sit here: the ring
    counted how many cancelled organisations came back, and this names them, so
    the two were the same figures twice. #}
+{% set historyReport = report %}
+{% set historyHeading = "Producers with a cancelled certificate" %}
+{% set historyOrgTabLabel = "Total producers" %}
 {% include version ~ "/certificates-of-compliance/main/includes/report-submission-history.njk" %}
+
+{% endif %}

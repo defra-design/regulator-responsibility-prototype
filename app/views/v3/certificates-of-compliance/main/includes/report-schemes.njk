@@ -7,18 +7,27 @@
   share a total, a percentage or a chart with the producers — this is a second
   set of wholes, never added to the first.
 
-  Two sets, as the producers have: every scheme the period expected a
-  certificate from, then the ones that cancelled. Counts only, and the
-  organisations behind them in the download — the same treatment the plain-table
-  design gives them.
+  The same three parts the producers half has, in the same order: the period,
+  why the regulator cancelled, and the schemes it cancelled. Two cancellations
+  across fourteen schemes, so every one of them is on the page — see
+  CLOSED_WINDOW_SCHEMES in app/lib/coc-report.js.
 
   Requires in the parent scope:
     version        — 'v3'
     journeyBase    — journey root
     schemeReport   — view model from buildSchemeReportViewModel
-    summaryVariant — 'stats' (figures and bars) | 'charts' (doughnut rings)
+    summaryVariant — 'stats'     figures and bars
+                     'charts'    doughnut rings, hand-drawn
+                     'charts-d3' the same rings drawn with d3-shape
+    populationNav  — true where a sub-navigation above already names the
+                     population, so this does not print its own download line
 #}
+{% from "macros/report-chart/pie/macro.njk" import reportPie %}
 {% from "macros/report-chart/donut/macro.njk" import reportDonut %}
+
+{# Both ring designs draw the same figures in the same places, so the branches
+   below ask whether this is a chart design at all, not which one. #}
+{% set isSchemeChart = summaryVariant == 'charts' or summaryVariant == 'charts-d3' %}
 
 {# No heading over these figures. The sub-navigation above already names the
    population, with the current item marked, and the download sits directly
@@ -30,14 +39,21 @@
   <p class="govuk-body govuk-!-margin-bottom-8">
     <a class="govuk-link" data-module="app-table-download" href="{{ journeyBase }}/export-scheme-report-workbook">Download compliance schemes report (spreadsheet)</a>
   </p>
+{% else %}
+  <p class="govuk-body govuk-!-margin-bottom-8">
+    <a class="govuk-link" data-module="app-table-download" href="{{ journeyBase }}/export-scheme-report-workbook">Download report (spreadsheet)</a><br>
+    <a class="govuk-link" data-module="app-table-download" href="{{ journeyBase }}/export-scheme-report-flat">Download report as a single sheet (CSV)</a>
+  </p>
 {% endif %}
 
-{% if summaryVariant == 'charts' %}
-
+{# ============================================================ #}
+{# The period                                                    #}
+{# ============================================================ #}
+<section class="v3-report-summary">
   {# No centre figure that is not the whole. The producers ring puts what was
      submitted in its centre because it is a ring of every producer obligated;
      a scheme's ring centre IS its whole, so the extra row is left unset. #}
-  {{ reportDonut({
+  {% set schemePeriodChart = {
     heading: "[Compliance schemes table heading]",
     segments: schemeReport.segments,
     centre: { number: schemeReport.totals.totalSchemes, label: "Total schemes" },
@@ -45,36 +61,60 @@
     countLabel: "Schemes",
     caption: "[Schemes summary table caption]",
     geometry: report.donut
-  }) }}
+  } %}
+  {% if summaryVariant == 'charts-d3' %}
+    {{ reportPie(schemePeriodChart) }}
+  {% elif summaryVariant == 'charts' %}
+    {{ reportDonut(schemePeriodChart) }}
+  {% else %}
+    {% set tableHeading = schemePeriodChart.heading %}
+    {% set tableSegments = schemeReport.segments %}
+    {% set tableTotal = schemeReport.totals.totalSchemes %}
+    {% set tableTotalLabel = "Total" %}
+    {% set tableCountLabel = "Schemes" %}
+    {% set tableCaption = schemePeriodChart.caption %}
+    {% include version ~ "/certificates-of-compliance/main/includes/report-table.njk" %}
+  {% endif %}
+</section>
 
-  <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible govuk-!-margin-bottom-8">
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible govuk-!-margin-bottom-8">
 
-  {{ reportDonut({
-    heading: "[Cancelled schemes heading]",
-    segments: schemeReport.cancellationSegments,
-    centre: { number: schemeReport.cancellations.organisations, label: "Cancelled" },
-    total: { count: schemeReport.cancellations.organisations, label: "Cancelled" },
-    countLabel: "Schemes",
-    caption: "[Schemes cancellations table caption]",
+{# ============================================================ #}
+{# Why the regulator cancelled                                   #}
+{# ============================================================ #}
+{# The producers' reasons ring, over the schemes. Read against a different
+   whole from the ring above: that one is of SCHEMES and each is in exactly one
+   state, this one is of CANCELLATIONS, so each states its own centre. #}
+<section class="v3-report-reasons">
+  {% set schemeReasonChart = {
+    heading: "Cancelled submissions",
+    statusLabel: "Reason",
+    segments: schemeReport.cancellationReasonSegments,
+    centre: { number: schemeReport.cancelledBreakdown.cancellations, label: "Cancelled submissions" },
+    total: { count: schemeReport.cancelledBreakdown.cancellations, label: "Cancelled submissions" },
+    countLabel: "Submissions",
+    caption: "Every cancelled submission grouped by the reason the regulator gave",
     geometry: report.donut
-  }) }}
+  } %}
+  {% if summaryVariant == 'charts-d3' %}
+    {{ reportPie(schemeReasonChart) }}
+  {% elif summaryVariant == 'charts' %}
+    {{ reportDonut(schemeReasonChart) }}
+  {% else %}
+    {% set tableHeading = schemeReasonChart.heading %}
+    {% set tableSegments = schemeReport.cancellationReasonSegments %}
+    {% set tableTotal = schemeReport.cancelledBreakdown.cancellations %}
+    {% set tableTotalLabel = "Cancelled submissions" %}
+    {% set tableCountLabel = "Submissions" %}
+    {% set tableCaption = schemeReasonChart.caption %}
+    {% include version ~ "/certificates-of-compliance/main/includes/report-table.njk" %}
+  {% endif %}
+</section>
 
-{% else %}
-
-  {% set tableHeading = "[Compliance schemes table heading]" %}
-  {% set tableSegments = schemeReport.segments %}
-  {% set tableTotal = schemeReport.totals.totalSchemes %}
-  {% set tableTotalLabel = "Total" %}
-  {% set tableCountLabel = "Schemes" %}
-  {% set tableCaption = "[Schemes summary table caption]" %}
-  {% include version ~ "/certificates-of-compliance/main/includes/report-table.njk" %}
-
-  {% set tableHeading = "[Cancelled schemes heading]" %}
-  {% set tableSegments = schemeReport.cancellationSegments %}
-  {% set tableTotal = schemeReport.cancellations.organisations %}
-  {% set tableTotalLabel = "Total" %}
-  {% set tableCountLabel = "Schemes" %}
-  {% set tableCaption = "[Schemes cancellations table caption]" %}
-  {% include version ~ "/certificates-of-compliance/main/includes/report-table.njk" %}
-
-{% endif %}
+{# ============================================================ #}
+{# The schemes behind the cancellations                          #}
+{# ============================================================ #}
+{% set historyReport = schemeReport %}
+{% set historyHeading = "Schemes with a cancelled statement" %}
+{% set historyOrgTabLabel = "Total schemes" %}
+{% include version ~ "/certificates-of-compliance/main/includes/report-submission-history.njk" %}
