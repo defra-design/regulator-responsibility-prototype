@@ -7,9 +7,9 @@
 
   <!-- Index metadata — read by the /docs listing. Keep these accurate. -->
   <title>Header and service navigation</title>
-  <meta name="description" content="How the Defra header and the service navigation stack as a pair, and what each one carries. The bar names the two organisations; the band names the service and the person signed in.">
+  <meta name="description" content="How the Defra header and the service navigation stack as a pair, and what each one carries. The bar names the two organisations; the band names the service and the person signed in, and holds no tasks.">
   <meta name="artifact-type" content="reference">
-  <meta name="artifact-date" content="2026-08-17">
+  <meta name="artifact-date" content="2026-08-24">
 
   <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
   <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
@@ -62,7 +62,9 @@
           <p class="govuk-body-l">What every branded page actually renders: the header and the service navigation stacked as a pair.</p>
 
           <h2 class="govuk-heading-l" id="the-pair">The pair</h2>
-          <p class="govuk-body">The bar names two organisations: the department that owns the service, and the regulator the signed-in person works for. The band below names the service, carries its links, and ends with the person signed in and their way out.</p>
+          <p class="govuk-body">The bar names two organisations: the department that owns the service, and the regulator the signed-in person works for. The band below names the service and ends with the person signed in and their way out.</p>
+          <p class="govuk-body">Between the two, the band can carry sub navigation links. It carries none today. It answers where you are and who you are; what a regulator comes to <em>do</em> is on the index page. It held Search, which went nowhere, and Manage account, which is a task like any other &mdash; that one is now &quot;Manage your account&quot; at the top of the index list. Neither returns to the band until it has been designed.</p>
+          <p class="govuk-body"><strong>Sub navigation links can be added to either page whenever one earns its place.</strong> They are data rather than markup, so adding one puts it on every branded page at once &mdash; see the <a class="govuk-link" href="/docs/design-patterns/implementation/defra-internal-components#together">implementation notes</a>. Keep the list short, and keep it to things that apply across the whole service.</p>
           <div class="x-example">
             <div class="x-example__bar">
               <span class="x-example__label">Header and service navigation</span>
@@ -79,6 +81,7 @@
             <li>organisations go in the bar and people go in the band, so which regulator you are in is read before anything else on the page</li>
             <li>the green keyline always closes the bar, so either component works alone or as a pair</li>
             <li>the navigation is govuk-frontend's own component &mdash; only its colours change</li>
+            <li>identity and place go in the chrome, tasks go on the page &mdash; a link only earns a place in the band if every page needs it</li>
           </ul>
 
           <div class="govuk-inset-text">

@@ -7,6 +7,11 @@
    so neither component needs a rule about the other — see the
    `.defra-internal .govuk-service-navigation` rules in _defra-internal.scss.
 
+   The navigation list is empty, because the service's is. The band names the
+   service and the person signed in; the regulator's tasks are on the index
+   page, not in the chrome. To see the links themselves, the service-navigation
+   example next door carries two.
+
    Rendered by: GET /v3/branding/examples/header-with-navigation
    Embedded by: /docs/design-patterns/implementation/defra-internal-components
    ============================================================ #}
@@ -44,10 +49,7 @@
     serviceName: "pEPR: Regulators' Service",
     serviceUrl: "/v3/regulator-index",
     navigationId: "service-navigation",
-    navigation: [
-      { href: "#", text: "Search" },
-      { href: "#", text: "Manage account" }
-    ],
+    navigation: [],
     slots: { end: accountMenu }
   }) }}
 {% endblock %}

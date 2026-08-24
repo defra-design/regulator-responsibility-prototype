@@ -600,6 +600,10 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
 
           <p class="govuk-body">This is what every branded page renders: the Defra header, then the service navigation as its sibling. Both sit in the layout's <code>header</code> block, in that order.</p>
 
+          <p class="govuk-body">The example shows the pair as the service currently renders it, with <strong>no sub navigation links</strong>. <code>navigation</code> is an empty list: the band names the service and the person signed in, and what a regulator comes to <em>do</em> is on the index page. Two links sat there before — Search, which went nowhere, and Manage account, which is a task like any other. Neither comes back until it has been designed.</p>
+
+          <p class="govuk-body"><strong>Sub navigation links can be added to either page at any time.</strong> They are data, not markup: add <code>{ text, href, current }</code> items to the array <code>buildNavigation</code> returns in <code>app/lib/navigation.js</code>, and every branded page picks them up — no template changes anywhere. The builder is kept rather than replaced by an empty array for exactly that reason. Keep the list short: it is for the few things that apply across the whole service, not for tasks.</p>
+
           <p class="govuk-body">The green keyline always closes the bar, paired or not. So the header and the navigation each work alone or together, and neither needs a rule that knows about the other.</p>
 
           <div class="x-example">
