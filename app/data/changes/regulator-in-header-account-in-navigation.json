@@ -1,0 +1,36 @@
+{
+  "slug": "regulator-in-header-account-in-navigation",
+  "title": "Swap the regulator and the account menu between the two bars",
+  "type": "change",
+  "categories": ["visual"],
+  "date": "2026-08-24",
+  "milestones": ["design-system-branding"],
+  "pages": [
+    { "label": "Defra header and service navigation", "url": "/v3/branding/examples/header-with-navigation" },
+    { "label": "pEPR: Regulators' Service", "url": "/v3/regulator-index" },
+    { "label": "Defra internal branding components", "url": "/docs/design-patterns/implementation/defra-internal-components" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Header",
+      "before": "changes/regulator-in-header-account-in-navigation/before--header.png",
+      "after": "changes/regulator-in-header-account-in-navigation/after--header.png"
+    },
+    {
+      "label": "Service navigation",
+      "before": "changes/regulator-in-header-account-in-navigation/before--service-navigation.png",
+      "after": "changes/regulator-in-header-account-in-navigation/after--service-navigation.png"
+    },
+    {
+      "label": "Header at 400px",
+      "before": "changes/regulator-in-header-account-in-navigation/before--header-at-400px.png",
+      "after": "changes/regulator-in-header-account-in-navigation/after--header-at-400px.png"
+    },
+    {
+      "label": "Service navigation at 400px",
+      "before": "changes/regulator-in-header-account-in-navigation/before--service-navigation-at-400px.png",
+      "after": "changes/regulator-in-header-account-in-navigation/after--service-navigation-at-400px.png"
+    }
+  ],
+  "why": "The white bar named the department and then a person, and the green band below named the service and then the regulator. So the two organisations a page belongs to were split across two bars with a person's name in between them.\n\n**What changed**\n\n- The white bar now names both organisations: the department lock-up on the left, and the regulator the signed-in person works for on the right.\n- The signed-in person and Sign out move to the right-hand end of the green band, alongside the service links, with a vertical rule between them.\n- Sign out takes the band's green like every other link in it. Until now it was the one blue thing on every page.\n\n**On a phone**\n\n- Both keep to the right edge of the screen rather than stacking left-aligned underneath what they sit beside.\n- The account menu holds the service name's line however many rows the links below it take.\n- Below about 390px the regulator drops onto its own row under the lock-up, so the bar never pushes the page sideways.\n\n**Also**\n\n- The header component takes the regulator as plain text in place of the account list, so a page passes a name rather than building a second menu.\n- Documentation pages pass neither, and their chrome is unchanged."
+}

@@ -1,0 +1,25 @@
+{
+  "slug": "changelog-tags-and-collapsed-changes",
+  "title": "Show one tag per change and fold the card lists away",
+  "type": "change",
+  "date": "2026-08-24",
+  "why": "Every change carried up to four tags, and the change history sat open on every milestone card — so the index read as a wall of dates and grey tags rather than a list of milestones.\n\n**What changed**\n\n- A change now shows one tag: Bug, Fix, Change or New.\n- The grey Visual, Logic, Content and Data tags are gone from the card lists, from `/changes` and from the record page.\n- Those categories are still recorded against each change. They are just not shown — they repeated on nearly every row, so they crowded out the tag that says what kind of change it is.\n- Each milestone card's changes now sit behind a closed \"Latest changes (n)\", matching the \"Design options (n)\" details already on those cards.\n\n**What this does not change**\n\n- Nothing is dropped from the history. The same three changes per card, and the same full list at `/changes`.\n- The date, title and link on each change are unchanged.\n\n**Open question**\n\nIf nobody wants the categories back, the `categories` field can come out of the record format. Leaving it in costs nothing and keeps the option open.",
+  "milestones": [],
+  "pages": [
+    { "label": "Prototype index — cards with the changes folded away", "url": "/" },
+    { "label": "What's changed — the full list", "url": "/changes" },
+    { "label": "One change record", "url": "/changes/direct-registrants-registration" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Milestone card latest changes",
+      "before": "changes/changelog-tags-and-collapsed-changes/before--milestone-card-latest-changes.png",
+      "after": "changes/changelog-tags-and-collapsed-changes/after--milestone-card-latest-changes.png"
+    },
+    {
+      "label": "Changes list tags",
+      "before": "changes/changelog-tags-and-collapsed-changes/before--changes-list-tags.png",
+      "after": "changes/changelog-tags-and-collapsed-changes/after--changes-list-tags.png"
+    }
+  ]
+}
