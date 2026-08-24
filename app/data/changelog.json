@@ -1,9 +1,40 @@
 {
-  "generatedAt": "2026-08-24T14:25:11.397Z",
+  "generatedAt": "2026-08-24T16:08:45.841Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": "csoc-report-both-populations",
+        "title": "new(coc-report): download the period as one filterable sheet",
+        "body": "Why the workbook is a sheet per list, which is the shape to read and the wrong\nshape to filter: \"every organisation cancelled that still owes a submission\"\nmeant opening two sheets and matching them up by hand.\n\nOne row per organisation, every obligated organisation exactly once, so the row\ncount is the figure in the middle of the ring and a filter on Final state\nreproduces its segments. Cancellations are columns rather than extra rows —\nwhether it happened, what happened next, and why — with the decisions in order\nat the far right. Both populations get one.",
+        "date": "2026-08-24",
+        "isoDate": "2026-08-24T16:03:19+01:00",
+        "fileCount": 7,
+        "commits": [
+          {
+            "sha": "31d3034bfe97f99f97cc0b5b046dc667af6cf40c",
+            "shortSha": "31d3034",
+            "subject": "new(coc-report): download the period as one filterable sheet",
+            "isoDate": "2026-08-24T16:03:19+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/31d3034bfe97f99f97cc0b5b046dc667af6cf40c"
+          },
+          {
+            "sha": "7a96eb5b284d34a8f83711b86b2099104388710e",
+            "shortSha": "7a96eb5",
+            "subject": "change(coc-report): report both populations behind a sub-navigation",
+            "isoDate": "2026-08-24T16:03:09+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7a96eb5b284d34a8f83711b86b2099104388710e"
+          },
+          {
+            "sha": "959b6be161db10aa14c25d64ef14fa01802fd2c7",
+            "shortSha": "959b6be",
+            "subject": "change(coc-report): eight producer cancellations, two for the schemes",
+            "isoDate": "2026-08-24T16:03:09+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/959b6be161db10aa14c25d64ef14fa01802fd2c7"
+          }
+        ]
+      },
       {
         "slug": "report-organisation-name-column",
         "title": "change(reporting): name the organisation column \"Organisation name\"",
@@ -1530,23 +1561,6 @@
             "subject": "refactor(coc): share the whole status + org details block across six pages",
             "isoDate": "2026-07-15T17:33:13+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/816c4dc4f9036e0d1a98c42313768196d672584d"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(coc): finish the Regulation 43 rename missed on 19 May",
-        "body": "Commit 1f12b58 shortened \"Regulation 43 requirements\" to \"Regulation 43\"\nin caseworker (now basic-user), the allocation tabs header and mvp (now\nmain), but missed four files, which have contradicted the rest of the UI\nsince:\n\n- allocation/admin-user/certificate-details.njk (then team-lead)\n- allocation/includes/search-panel.njk (live table header)\n- main/historical-certificate-details.njk\n- main/cancelled-submission.njk\n\nNo user-facing \"Regulation 43 requirements\" now remains. Dated snapshots\nare left untouched — they are frozen records of the design on their date.",
-        "date": "2026-07-15",
-        "isoDate": "2026-07-15T17:24:19+01:00",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "dd446e9206aae8761c64165de4626a195392dba4",
-            "shortSha": "dd446e9",
-            "subject": "fix(coc): finish the Regulation 43 rename missed on 19 May",
-            "isoDate": "2026-07-15T17:24:19+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/dd446e9206aae8761c64165de4626a195392dba4"
           }
         ]
       }
