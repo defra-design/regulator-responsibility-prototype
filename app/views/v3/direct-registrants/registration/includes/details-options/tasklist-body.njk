@@ -8,6 +8,8 @@
                   file names synthesised)
      sections     [{ heading, items: [govukTaskList item, ...] }, ...] —
                   fully built by the route, including computed status tags
+     section      'submission-details' | 'compliance-checklist' — which
+                  sub-navigation section to render
      journeyBase  e.g. "/v3/direct-registrants/registration/admin-user"
    ============================================================ #}
 
@@ -20,6 +22,10 @@
 
     <span class="govuk-caption-xl">Manage registration submissions</span>
     <h1 class="govuk-heading-xl">{{ submission.orgName }}</h1>
+
+    {% include "v3/direct-registrants/registration/includes/details-options/tasklist-sub-nav.njk" %}
+
+    {% if section == 'submission-details' %}
 
     {# ── Compact overview — deliberately secondary; the checklist below is
           where the work happens. ────────────────────────────────────────── #}
@@ -59,16 +65,20 @@
       }) %}
     {% endif %}
 
-    <h2 class="govuk-heading-l govuk-!-margin-top-6">Submission details</h2>
+    <h2 class="govuk-heading-l">Submission details</h2>
     {{ govukSummaryList({ rows: overviewRows }) }}
 
-    {# ── The compliance checklist — the real work. ──────────────────────── #}
-    <h2 class="govuk-heading-l govuk-!-margin-top-8">Compliance checklist</h2>
+    {% else %}
 
-    {% for section in sections %}
-      <h3 class="govuk-heading-m govuk-!-margin-top-6">{{ section.heading }}</h3>
-      {{ govukTaskList({ items: section.items, idPrefix: "tasklist-section-" + loop.index }) }}
+    {# ── The compliance checklist — the real work. ──────────────────────── #}
+    <h2 class="govuk-heading-l">Compliance checklist</h2>
+
+    {% for checklistSection in sections %}
+      <h3 class="govuk-heading-m govuk-!-margin-top-6">{{ checklistSection.heading }}</h3>
+      {{ govukTaskList({ items: checklistSection.items, idPrefix: "tasklist-section-" + loop.index }) }}
     {% endfor %}
+
+    {% endif %}
 
   </div>
 </div>

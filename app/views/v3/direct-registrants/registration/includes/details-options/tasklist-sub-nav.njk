@@ -1,0 +1,27 @@
+{# ============================================================
+   DESIGN OPTION 2 — MoJ sub-navigation for the task-list details
+   page, splitting the submission details from the compliance
+   checklist. Section driven by ?section=, preserving orgId. Same
+   pattern as the sibling tabbed option's tabs-sub-nav.njk.
+
+   Inputs: submission (for orgId), section (active key)
+   ============================================================ #}
+
+{% set _tasklistSections = [
+  { key: 'submission-details',   label: 'Submission details' },
+  { key: 'compliance-checklist', label: 'Compliance checklist' }
+] %}
+
+<nav class="moj-sub-navigation govuk-!-margin-top-6 govuk-!-margin-bottom-6" aria-label="Registration submission sections">
+  <ul class="moj-sub-navigation__list">
+    {% for _tasklistSection in _tasklistSections %}
+      <li class="moj-sub-navigation__item">
+        <a class="moj-sub-navigation__link govuk-link govuk-link--no-visited-state"
+          {% if section == _tasklistSection.key %}aria-current="page"{% endif %}
+          href="?orgId={{ submission.orgId }}&section={{ _tasklistSection.key }}">
+          {{ _tasklistSection.label }}
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</nav>

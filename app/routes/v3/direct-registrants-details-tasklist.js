@@ -43,6 +43,10 @@ var SESSION_KEYS = {
   STATUS_OVERRIDES: 'dr3-reg-status-overrides'
 }
 
+// Sub-navigation sections on the details page, driven by ?section=.
+// Named apart from SECTIONS below, which is the checklist's task structure.
+var NAV_SECTIONS = ['submission-details', 'compliance-checklist']
+
 // This design option renders only as the admin user (team lead) persona.
 var ADMIN_PERSONA = {
   id: 'cs-tl-01',
@@ -569,10 +573,12 @@ function registerDirectRegistrantsDetailsTasklistRoutes (router) {
 
     var checkStates = req.session.data[SESSION_KEYS.TL_CHECK_STATES] || {}
     var sections = buildSections(orgId, checkResults, checkStates)
+    var navSection = NAV_SECTIONS.indexOf(req.query.section) !== -1 ? req.query.section : 'submission-details'
 
     res.render(VIEW + '/admin-user/registration-details--task-list', {
       submission: sub,
       sections: sections,
+      section: navSection,
       journeyBase: BASE + '/admin-user',
       version: version
     })
@@ -586,7 +592,7 @@ function registerDirectRegistrantsDetailsTasklistRoutes (router) {
 
     var raw = findSubmissionRaw(orgId)
     if (!raw || !task) {
-      return res.redirect(BASE + '/admin-user/registration-details--task-list?orgId=' + encodeURIComponent(orgId || ''))
+      return res.redirect(BASE + '/admin-user/registration-details--task-list?orgId=' + encodeURIComponent(orgId || '') + '&section=compliance-checklist')
     }
 
     var sub = enrichSubmission(raw, req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
@@ -617,7 +623,7 @@ function registerDirectRegistrantsDetailsTasklistRoutes (router) {
       reviewed: reviewed,
       autoState: autoState,
       journeyBase: BASE + '/admin-user',
-      taskListUrl: BASE + '/admin-user/registration-details--task-list?orgId=' + encodeURIComponent(orgId),
+      taskListUrl: BASE + '/admin-user/registration-details--task-list?orgId=' + encodeURIComponent(orgId) + '&section=compliance-checklist',
       version: version
     })
   })
@@ -638,7 +644,7 @@ function registerDirectRegistrantsDetailsTasklistRoutes (router) {
       req.session.data[SESSION_KEYS.TL_CHECK_STATES] = checkStates
     }
     // Marking as reviewed returns to the task list, per the design brief.
-    res.redirect(BASE + '/admin-user/registration-details--task-list?orgId=' + encodeURIComponent(orgId || ''))
+    res.redirect(BASE + '/admin-user/registration-details--task-list?orgId=' + encodeURIComponent(orgId || '') + '&section=compliance-checklist')
   })
 }
 
