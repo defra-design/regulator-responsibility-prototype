@@ -268,7 +268,13 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");
   // still belongs beside it rather than under it, hard against the right edge.
   > .govuk-width-container {
     display: flex;
-    align-items: center;
+    // Baseline, not centre. The navigation stacks into a column at narrow
+    // widths and again wherever the links overflow their row, and a centred
+    // regulator then floats in the gap between the service name and the links,
+    // tied to neither. A flex container takes its baseline from its first item,
+    // so this puts the regulator on the same line as the service name and
+    // keeps it there however many rows the links below it take.
+    align-items: baseline;
   }
 
   .govuk-service-navigation__container {
