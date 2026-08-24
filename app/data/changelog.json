@@ -1,17 +1,24 @@
 {
-  "generatedAt": "2026-08-24T16:18:40.255Z",
+  "generatedAt": "2026-08-24T16:29:43.592Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "manage-your-account-back-on-the-index",
-        "title": "docs(defra-internal): say the service navigation is empty and why",
-        "body": "Why the component reference and the macro README both described a band\ncarrying Search and Manage account, and it now carries neither.\n\nBoth say what went, why, and that buildNavigation is kept rather than\nreplaced by an empty array. The component examples keep their two links —\nthe component is what those are showing, and an empty one shows nothing.\n\nThe manage-account page's comment justified its back link by \"the service\nnavigation now offers Manage account from every page\". It no longer does.\nThe back link is unchanged — history.back() returns to the index, which is\nagain the only way in — but the reason is rewritten.",
+        "title": "docs(design-patterns): bring the header pattern in line with the empty band",
+        "body": "Why the pattern page and the implementation notes both described a band\ncarrying links, and embedded a live example that still rendered two.\n\nThe example at /v3/branding/examples/header-with-navigation now passes an\nempty navigation list, which is what every branded page renders. The\nservice-navigation example next door keeps its two links — the component\nis what that one is showing.\n\nBoth pages say the band answers where you are and who you are, that a\ntask belongs on the index page rather than in the chrome, and that sub\nnavigation links can be added to either page whenever one earns its\nplace: they are data on res.locals, so one entry in buildNavigation puts\na link on every branded page with no template change.\n\nThe service-navigation pattern page offered \"managing an account\" as its\nexample of a service-wide link, which is now the counter-example. That\nbullet is reworded and a \"when not to use\" bullet says so outright.",
         "date": "2026-08-24",
-        "isoDate": "2026-08-24T17:15:43+01:00",
-        "fileCount": 16,
+        "isoDate": "2026-08-24T17:29:34+01:00",
+        "fileCount": 19,
         "commits": [
+          {
+            "sha": "943868ff610d2329245e2d8f7e5cb5e16dd30533",
+            "shortSha": "943868f",
+            "subject": "docs(design-patterns): bring the header pattern in line with the empty band",
+            "isoDate": "2026-08-24T17:29:34+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/943868ff610d2329245e2d8f7e5cb5e16dd30533"
+          },
           {
             "sha": "d05e6b7fc9a6a648f99904cb35d5d7f0fdcbea72",
             "shortSha": "d05e6b7",
@@ -1589,12 +1596,19 @@
     "coc-iteration-2": [
       {
         "slug": "manage-your-account-back-on-the-index",
-        "title": "docs(defra-internal): say the service navigation is empty and why",
-        "body": "Why the component reference and the macro README both described a band\ncarrying Search and Manage account, and it now carries neither.\n\nBoth say what went, why, and that buildNavigation is kept rather than\nreplaced by an empty array. The component examples keep their two links —\nthe component is what those are showing, and an empty one shows nothing.\n\nThe manage-account page's comment justified its back link by \"the service\nnavigation now offers Manage account from every page\". It no longer does.\nThe back link is unchanged — history.back() returns to the index, which is\nagain the only way in — but the reason is rewritten.",
+        "title": "docs(design-patterns): bring the header pattern in line with the empty band",
+        "body": "Why the pattern page and the implementation notes both described a band\ncarrying links, and embedded a live example that still rendered two.\n\nThe example at /v3/branding/examples/header-with-navigation now passes an\nempty navigation list, which is what every branded page renders. The\nservice-navigation example next door keeps its two links — the component\nis what that one is showing.\n\nBoth pages say the band answers where you are and who you are, that a\ntask belongs on the index page rather than in the chrome, and that sub\nnavigation links can be added to either page whenever one earns its\nplace: they are data on res.locals, so one entry in buildNavigation puts\na link on every branded page with no template change.\n\nThe service-navigation pattern page offered \"managing an account\" as its\nexample of a service-wide link, which is now the counter-example. That\nbullet is reworded and a \"when not to use\" bullet says so outright.",
         "date": "2026-08-24",
-        "isoDate": "2026-08-24T17:15:43+01:00",
-        "fileCount": 16,
+        "isoDate": "2026-08-24T17:29:34+01:00",
+        "fileCount": 19,
         "commits": [
+          {
+            "sha": "943868ff610d2329245e2d8f7e5cb5e16dd30533",
+            "shortSha": "943868f",
+            "subject": "docs(design-patterns): bring the header pattern in line with the empty band",
+            "isoDate": "2026-08-24T17:29:34+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/943868ff610d2329245e2d8f7e5cb5e16dd30533"
+          },
           {
             "sha": "d05e6b7fc9a6a648f99904cb35d5d7f0fdcbea72",
             "shortSha": "d05e6b7",
@@ -2920,12 +2934,19 @@
     "coc-auto-accept": [
       {
         "slug": "manage-your-account-back-on-the-index",
-        "title": "docs(defra-internal): say the service navigation is empty and why",
-        "body": "Why the component reference and the macro README both described a band\ncarrying Search and Manage account, and it now carries neither.\n\nBoth say what went, why, and that buildNavigation is kept rather than\nreplaced by an empty array. The component examples keep their two links —\nthe component is what those are showing, and an empty one shows nothing.\n\nThe manage-account page's comment justified its back link by \"the service\nnavigation now offers Manage account from every page\". It no longer does.\nThe back link is unchanged — history.back() returns to the index, which is\nagain the only way in — but the reason is rewritten.",
+        "title": "docs(design-patterns): bring the header pattern in line with the empty band",
+        "body": "Why the pattern page and the implementation notes both described a band\ncarrying links, and embedded a live example that still rendered two.\n\nThe example at /v3/branding/examples/header-with-navigation now passes an\nempty navigation list, which is what every branded page renders. The\nservice-navigation example next door keeps its two links — the component\nis what that one is showing.\n\nBoth pages say the band answers where you are and who you are, that a\ntask belongs on the index page rather than in the chrome, and that sub\nnavigation links can be added to either page whenever one earns its\nplace: they are data on res.locals, so one entry in buildNavigation puts\na link on every branded page with no template change.\n\nThe service-navigation pattern page offered \"managing an account\" as its\nexample of a service-wide link, which is now the counter-example. That\nbullet is reworded and a \"when not to use\" bullet says so outright.",
         "date": "2026-08-24",
-        "isoDate": "2026-08-24T17:15:43+01:00",
-        "fileCount": 16,
+        "isoDate": "2026-08-24T17:29:34+01:00",
+        "fileCount": 19,
         "commits": [
+          {
+            "sha": "943868ff610d2329245e2d8f7e5cb5e16dd30533",
+            "shortSha": "943868f",
+            "subject": "docs(design-patterns): bring the header pattern in line with the empty band",
+            "isoDate": "2026-08-24T17:29:34+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/943868ff610d2329245e2d8f7e5cb5e16dd30533"
+          },
           {
             "sha": "d05e6b7fc9a6a648f99904cb35d5d7f0fdcbea72",
             "shortSha": "d05e6b7",
@@ -3375,12 +3396,19 @@
     "coc-notifications": [
       {
         "slug": "manage-your-account-back-on-the-index",
-        "title": "docs(defra-internal): say the service navigation is empty and why",
-        "body": "Why the component reference and the macro README both described a band\ncarrying Search and Manage account, and it now carries neither.\n\nBoth say what went, why, and that buildNavigation is kept rather than\nreplaced by an empty array. The component examples keep their two links —\nthe component is what those are showing, and an empty one shows nothing.\n\nThe manage-account page's comment justified its back link by \"the service\nnavigation now offers Manage account from every page\". It no longer does.\nThe back link is unchanged — history.back() returns to the index, which is\nagain the only way in — but the reason is rewritten.",
+        "title": "docs(design-patterns): bring the header pattern in line with the empty band",
+        "body": "Why the pattern page and the implementation notes both described a band\ncarrying links, and embedded a live example that still rendered two.\n\nThe example at /v3/branding/examples/header-with-navigation now passes an\nempty navigation list, which is what every branded page renders. The\nservice-navigation example next door keeps its two links — the component\nis what that one is showing.\n\nBoth pages say the band answers where you are and who you are, that a\ntask belongs on the index page rather than in the chrome, and that sub\nnavigation links can be added to either page whenever one earns its\nplace: they are data on res.locals, so one entry in buildNavigation puts\na link on every branded page with no template change.\n\nThe service-navigation pattern page offered \"managing an account\" as its\nexample of a service-wide link, which is now the counter-example. That\nbullet is reworded and a \"when not to use\" bullet says so outright.",
         "date": "2026-08-24",
-        "isoDate": "2026-08-24T17:15:43+01:00",
-        "fileCount": 16,
+        "isoDate": "2026-08-24T17:29:34+01:00",
+        "fileCount": 19,
         "commits": [
+          {
+            "sha": "943868ff610d2329245e2d8f7e5cb5e16dd30533",
+            "shortSha": "943868f",
+            "subject": "docs(design-patterns): bring the header pattern in line with the empty band",
+            "isoDate": "2026-08-24T17:29:34+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/943868ff610d2329245e2d8f7e5cb5e16dd30533"
+          },
           {
             "sha": "d05e6b7fc9a6a648f99904cb35d5d7f0fdcbea72",
             "shortSha": "d05e6b7",
@@ -3864,12 +3892,19 @@
     "caseworking-compliance-workflows": [
       {
         "slug": "manage-your-account-back-on-the-index",
-        "title": "docs(defra-internal): say the service navigation is empty and why",
-        "body": "Why the component reference and the macro README both described a band\ncarrying Search and Manage account, and it now carries neither.\n\nBoth say what went, why, and that buildNavigation is kept rather than\nreplaced by an empty array. The component examples keep their two links —\nthe component is what those are showing, and an empty one shows nothing.\n\nThe manage-account page's comment justified its back link by \"the service\nnavigation now offers Manage account from every page\". It no longer does.\nThe back link is unchanged — history.back() returns to the index, which is\nagain the only way in — but the reason is rewritten.",
+        "title": "docs(design-patterns): bring the header pattern in line with the empty band",
+        "body": "Why the pattern page and the implementation notes both described a band\ncarrying links, and embedded a live example that still rendered two.\n\nThe example at /v3/branding/examples/header-with-navigation now passes an\nempty navigation list, which is what every branded page renders. The\nservice-navigation example next door keeps its two links — the component\nis what that one is showing.\n\nBoth pages say the band answers where you are and who you are, that a\ntask belongs on the index page rather than in the chrome, and that sub\nnavigation links can be added to either page whenever one earns its\nplace: they are data on res.locals, so one entry in buildNavigation puts\na link on every branded page with no template change.\n\nThe service-navigation pattern page offered \"managing an account\" as its\nexample of a service-wide link, which is now the counter-example. That\nbullet is reworded and a \"when not to use\" bullet says so outright.",
         "date": "2026-08-24",
-        "isoDate": "2026-08-24T17:15:43+01:00",
-        "fileCount": 16,
+        "isoDate": "2026-08-24T17:29:34+01:00",
+        "fileCount": 19,
         "commits": [
+          {
+            "sha": "943868ff610d2329245e2d8f7e5cb5e16dd30533",
+            "shortSha": "943868f",
+            "subject": "docs(design-patterns): bring the header pattern in line with the empty band",
+            "isoDate": "2026-08-24T17:29:34+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/943868ff610d2329245e2d8f7e5cb5e16dd30533"
+          },
           {
             "sha": "d05e6b7fc9a6a648f99904cb35d5d7f0fdcbea72",
             "shortSha": "d05e6b7",
@@ -5568,12 +5603,19 @@
     "caseworking-dashboards": [
       {
         "slug": "manage-your-account-back-on-the-index",
-        "title": "docs(defra-internal): say the service navigation is empty and why",
-        "body": "Why the component reference and the macro README both described a band\ncarrying Search and Manage account, and it now carries neither.\n\nBoth say what went, why, and that buildNavigation is kept rather than\nreplaced by an empty array. The component examples keep their two links —\nthe component is what those are showing, and an empty one shows nothing.\n\nThe manage-account page's comment justified its back link by \"the service\nnavigation now offers Manage account from every page\". It no longer does.\nThe back link is unchanged — history.back() returns to the index, which is\nagain the only way in — but the reason is rewritten.",
+        "title": "docs(design-patterns): bring the header pattern in line with the empty band",
+        "body": "Why the pattern page and the implementation notes both described a band\ncarrying links, and embedded a live example that still rendered two.\n\nThe example at /v3/branding/examples/header-with-navigation now passes an\nempty navigation list, which is what every branded page renders. The\nservice-navigation example next door keeps its two links — the component\nis what that one is showing.\n\nBoth pages say the band answers where you are and who you are, that a\ntask belongs on the index page rather than in the chrome, and that sub\nnavigation links can be added to either page whenever one earns its\nplace: they are data on res.locals, so one entry in buildNavigation puts\na link on every branded page with no template change.\n\nThe service-navigation pattern page offered \"managing an account\" as its\nexample of a service-wide link, which is now the counter-example. That\nbullet is reworded and a \"when not to use\" bullet says so outright.",
         "date": "2026-08-24",
-        "isoDate": "2026-08-24T17:15:43+01:00",
-        "fileCount": 16,
+        "isoDate": "2026-08-24T17:29:34+01:00",
+        "fileCount": 19,
         "commits": [
+          {
+            "sha": "943868ff610d2329245e2d8f7e5cb5e16dd30533",
+            "shortSha": "943868f",
+            "subject": "docs(design-patterns): bring the header pattern in line with the empty band",
+            "isoDate": "2026-08-24T17:29:34+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/943868ff610d2329245e2d8f7e5cb5e16dd30533"
+          },
           {
             "sha": "d05e6b7fc9a6a648f99904cb35d5d7f0fdcbea72",
             "shortSha": "d05e6b7",
@@ -5870,12 +5912,19 @@
     "caseworking-historical-certificates": [
       {
         "slug": "manage-your-account-back-on-the-index",
-        "title": "docs(defra-internal): say the service navigation is empty and why",
-        "body": "Why the component reference and the macro README both described a band\ncarrying Search and Manage account, and it now carries neither.\n\nBoth say what went, why, and that buildNavigation is kept rather than\nreplaced by an empty array. The component examples keep their two links —\nthe component is what those are showing, and an empty one shows nothing.\n\nThe manage-account page's comment justified its back link by \"the service\nnavigation now offers Manage account from every page\". It no longer does.\nThe back link is unchanged — history.back() returns to the index, which is\nagain the only way in — but the reason is rewritten.",
+        "title": "docs(design-patterns): bring the header pattern in line with the empty band",
+        "body": "Why the pattern page and the implementation notes both described a band\ncarrying links, and embedded a live example that still rendered two.\n\nThe example at /v3/branding/examples/header-with-navigation now passes an\nempty navigation list, which is what every branded page renders. The\nservice-navigation example next door keeps its two links — the component\nis what that one is showing.\n\nBoth pages say the band answers where you are and who you are, that a\ntask belongs on the index page rather than in the chrome, and that sub\nnavigation links can be added to either page whenever one earns its\nplace: they are data on res.locals, so one entry in buildNavigation puts\na link on every branded page with no template change.\n\nThe service-navigation pattern page offered \"managing an account\" as its\nexample of a service-wide link, which is now the counter-example. That\nbullet is reworded and a \"when not to use\" bullet says so outright.",
         "date": "2026-08-24",
-        "isoDate": "2026-08-24T17:15:43+01:00",
-        "fileCount": 16,
+        "isoDate": "2026-08-24T17:29:34+01:00",
+        "fileCount": 19,
         "commits": [
+          {
+            "sha": "943868ff610d2329245e2d8f7e5cb5e16dd30533",
+            "shortSha": "943868f",
+            "subject": "docs(design-patterns): bring the header pattern in line with the empty band",
+            "isoDate": "2026-08-24T17:29:34+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/943868ff610d2329245e2d8f7e5cb5e16dd30533"
+          },
           {
             "sha": "d05e6b7fc9a6a648f99904cb35d5d7f0fdcbea72",
             "shortSha": "d05e6b7",
@@ -6240,12 +6289,19 @@
     "direct-registrants-registration": [
       {
         "slug": "manage-your-account-back-on-the-index",
-        "title": "docs(defra-internal): say the service navigation is empty and why",
-        "body": "Why the component reference and the macro README both described a band\ncarrying Search and Manage account, and it now carries neither.\n\nBoth say what went, why, and that buildNavigation is kept rather than\nreplaced by an empty array. The component examples keep their two links —\nthe component is what those are showing, and an empty one shows nothing.\n\nThe manage-account page's comment justified its back link by \"the service\nnavigation now offers Manage account from every page\". It no longer does.\nThe back link is unchanged — history.back() returns to the index, which is\nagain the only way in — but the reason is rewritten.",
+        "title": "docs(design-patterns): bring the header pattern in line with the empty band",
+        "body": "Why the pattern page and the implementation notes both described a band\ncarrying links, and embedded a live example that still rendered two.\n\nThe example at /v3/branding/examples/header-with-navigation now passes an\nempty navigation list, which is what every branded page renders. The\nservice-navigation example next door keeps its two links — the component\nis what that one is showing.\n\nBoth pages say the band answers where you are and who you are, that a\ntask belongs on the index page rather than in the chrome, and that sub\nnavigation links can be added to either page whenever one earns its\nplace: they are data on res.locals, so one entry in buildNavigation puts\na link on every branded page with no template change.\n\nThe service-navigation pattern page offered \"managing an account\" as its\nexample of a service-wide link, which is now the counter-example. That\nbullet is reworded and a \"when not to use\" bullet says so outright.",
         "date": "2026-08-24",
-        "isoDate": "2026-08-24T17:15:43+01:00",
-        "fileCount": 16,
+        "isoDate": "2026-08-24T17:29:34+01:00",
+        "fileCount": 19,
         "commits": [
+          {
+            "sha": "943868ff610d2329245e2d8f7e5cb5e16dd30533",
+            "shortSha": "943868f",
+            "subject": "docs(design-patterns): bring the header pattern in line with the empty band",
+            "isoDate": "2026-08-24T17:29:34+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/943868ff610d2329245e2d8f7e5cb5e16dd30533"
+          },
           {
             "sha": "d05e6b7fc9a6a648f99904cb35d5d7f0fdcbea72",
             "shortSha": "d05e6b7",
@@ -6540,12 +6596,19 @@
     "design-system-branding": [
       {
         "slug": "manage-your-account-back-on-the-index",
-        "title": "docs(defra-internal): say the service navigation is empty and why",
-        "body": "Why the component reference and the macro README both described a band\ncarrying Search and Manage account, and it now carries neither.\n\nBoth say what went, why, and that buildNavigation is kept rather than\nreplaced by an empty array. The component examples keep their two links —\nthe component is what those are showing, and an empty one shows nothing.\n\nThe manage-account page's comment justified its back link by \"the service\nnavigation now offers Manage account from every page\". It no longer does.\nThe back link is unchanged — history.back() returns to the index, which is\nagain the only way in — but the reason is rewritten.",
+        "title": "docs(design-patterns): bring the header pattern in line with the empty band",
+        "body": "Why the pattern page and the implementation notes both described a band\ncarrying links, and embedded a live example that still rendered two.\n\nThe example at /v3/branding/examples/header-with-navigation now passes an\nempty navigation list, which is what every branded page renders. The\nservice-navigation example next door keeps its two links — the component\nis what that one is showing.\n\nBoth pages say the band answers where you are and who you are, that a\ntask belongs on the index page rather than in the chrome, and that sub\nnavigation links can be added to either page whenever one earns its\nplace: they are data on res.locals, so one entry in buildNavigation puts\na link on every branded page with no template change.\n\nThe service-navigation pattern page offered \"managing an account\" as its\nexample of a service-wide link, which is now the counter-example. That\nbullet is reworded and a \"when not to use\" bullet says so outright.",
         "date": "2026-08-24",
-        "isoDate": "2026-08-24T17:15:43+01:00",
-        "fileCount": 16,
+        "isoDate": "2026-08-24T17:29:34+01:00",
+        "fileCount": 19,
         "commits": [
+          {
+            "sha": "943868ff610d2329245e2d8f7e5cb5e16dd30533",
+            "shortSha": "943868f",
+            "subject": "docs(design-patterns): bring the header pattern in line with the empty band",
+            "isoDate": "2026-08-24T17:29:34+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/943868ff610d2329245e2d8f7e5cb5e16dd30533"
+          },
           {
             "sha": "d05e6b7fc9a6a648f99904cb35d5d7f0fdcbea72",
             "shortSha": "d05e6b7",
