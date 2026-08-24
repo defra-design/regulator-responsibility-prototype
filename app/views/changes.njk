@@ -18,15 +18,14 @@
   }) }}
 {% endblock %}
 
-{# A row of compact (14px) tags sits above each change title: the type — Bug
-   (a data or logic defect), Fix (a smaller correction), Change (an adjustment
-   to existing design) or New (new functionality), coloured by type — followed
-   by the design-type categories (the NATURE of the change: how it looks /
-   behaves / reads / what data it holds), a separate axis. A change can carry
-   more than one category. #}
+{# One compact (14px) tag sits above each change title: the type — Bug (a data
+   or logic defect), Fix (a smaller correction), Change (an adjustment to
+   existing design) or New (new functionality), coloured by type. The
+   design-type categories a record can carry (visual, logic, content, data) are
+   recorded but not rendered — three grey tags per row buried the one tag that
+   tells a reader what kind of change it is. #}
 {% set _changeTypeLabels = { bug: "Bug", fix: "Fix", change: "Change", new: "New" } %}
 {% set _changeTypeColours = { bug: "govuk-tag--red", fix: "govuk-tag--blue", change: "govuk-tag--yellow", new: "govuk-tag--green" } %}
-{% set _changeCategoryLabels = { visual: "Visual", logic: "Logic", content: "Content" } %}
 
 {% block content %}
   <div class="govuk-grid-row">
@@ -85,19 +84,10 @@
         {% set rows = [] %}
         {% for change in changes %}
 
-          {# A compact tag row above the title: coloured type tag, then grey
-             category tags. #}
+          {# The coloured type tag above the title. #}
           {% set tagsHtml = '' %}
           {% if change.type and _changeTypeLabels[change.type] %}
-            {% set tagsHtml = tagsHtml + '<strong class="govuk-tag ' + _changeTypeColours[change.type] + ' govuk-!-font-size-14">' + _changeTypeLabels[change.type] + '</strong> ' %}
-          {% endif %}
-          {% for cat in change.categories %}
-            {% if _changeCategoryLabels[cat] %}
-              {% set tagsHtml = tagsHtml + '<strong class="govuk-tag govuk-tag--grey govuk-!-font-size-14">' + _changeCategoryLabels[cat] + '</strong> ' %}
-            {% endif %}
-          {% endfor %}
-          {% if tagsHtml %}
-            {% set tagsHtml = '<div class="govuk-!-margin-bottom-1">' + tagsHtml + '</div>' %}
+            {% set tagsHtml = '<div class="govuk-!-margin-bottom-1"><strong class="govuk-tag ' + _changeTypeColours[change.type] + ' govuk-!-font-size-14">' + _changeTypeLabels[change.type] + '</strong></div>' %}
           {% endif %}
 
           {# Only a curated record has somewhere to link to. A bare commit

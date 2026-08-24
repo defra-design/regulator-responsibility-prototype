@@ -22,16 +22,15 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <span class="govuk-caption-l">{{ change.date | displayDate }}</span>
-      {# A compact tag row above the title: coloured type tag, then grey
-         category tags (the nature of the change — how it looks / behaves /
-         reads / what data it holds). #}
+      {# The coloured type tag above the title. The design-type categories a
+         record can carry (visual, logic, content, data) are recorded but not
+         rendered anywhere in the changelog — they crowded out the one tag that
+         tells a reader what kind of change it is. #}
       {% set _changeTypeLabels = { bug: "Bug", fix: "Fix", change: "Change", new: "New" } %}
       {% set _changeTypeColours = { bug: "govuk-tag--red", fix: "govuk-tag--blue", change: "govuk-tag--yellow", new: "govuk-tag--green" } %}
-      {% set _changeCategoryLabels = { visual: "Visual", logic: "Logic", content: "Content" } %}
-      {% if (change.type and _changeTypeLabels[change.type]) or (change.categories and change.categories.length) %}
+      {% if change.type and _changeTypeLabels[change.type] %}
         <p class="govuk-!-margin-bottom-2">
-          {% if change.type and _changeTypeLabels[change.type] %}<strong class="govuk-tag {{ _changeTypeColours[change.type] }} govuk-!-font-size-14">{{ _changeTypeLabels[change.type] }}</strong> {% endif %}
-          {% for cat in change.categories %}{% if _changeCategoryLabels[cat] %}<strong class="govuk-tag govuk-tag--grey govuk-!-font-size-14">{{ _changeCategoryLabels[cat] }}</strong> {% endif %}{% endfor %}
+          <strong class="govuk-tag {{ _changeTypeColours[change.type] }} govuk-!-font-size-14">{{ _changeTypeLabels[change.type] }}</strong>
         </p>
       {% endif %}
       <h1 class="govuk-heading-l">{{ change.title }}</h1>
