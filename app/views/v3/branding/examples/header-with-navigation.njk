@@ -27,14 +27,17 @@
   {{ defraHeader({
     organisationName: "Department for Environment,<br>Food &amp; Rural Affairs",
     homepageUrl: "/",
-    navigation: [
-      { text: "Syed Raza", visuallyHiddenText: "Signed in as " },
-      { text: "Sign out", href: "#" }
-    ]
+    organisation: "Environment Agency"
   }) }}
 
-  {% set regulatorContext %}
-    <p class="defra-internal-service-navigation__context">Environment Agency</p>
+  {# The signed-in person and Sign out go in the `end` slot rather than the
+     navigation list: neither is a place to go, and the list sits inside the
+     nav landmark. #}
+  {% set accountMenu %}
+    <ul class="defra-internal-service-navigation__account">
+      <li><span class="govuk-visually-hidden">Signed in as </span>Syed Raza</li>
+      <li><a href="#">Sign out</a></li>
+    </ul>
   {% endset %}
 
   {{ govukServiceNavigation({
@@ -45,7 +48,7 @@
       { href: "#", text: "Search" },
       { href: "#", text: "Manage account" }
     ],
-    slots: { end: regulatorContext }
+    slots: { end: accountMenu }
   }) }}
 {% endblock %}
 

@@ -40,22 +40,34 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
      Thread those flags through if a branded page ever needs them. #}
   {% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
 
-  {# Two lists, built upstream in lib/navigation.js and put on res.locals — the
-     way the real service builds them in its Nunjucks context rather than in a
-     template. `accountNavigation` is who you are, `navigation` below is where
-     you can go. Both are the same { text, href, current } item shape, so a
-     service builds a second list rather than learning a second param. #}
+  {# The bar names two organisations: the department that owns the service, and
+     the regulator the signed-in person works for. Which regulator you are in
+     changes what every page below means, so it is read before anything else. #}
   {{ defraHeader({
-    navigation: accountNavigation
+    organisation: currentUser.organisation | default("Environment Agency")
   }) }}
 
-  {# The regulator goes in the `end` slot rather than the navigation list: it is
-     context for every link in the row, not another place to go, and the list
-     sits inside the nav landmark. The slot renders beside `__container` in the
-     component's width container, which the Defra styles make a flex row so the
-     two sit at opposite ends. #}
-  {% set regulatorContext %}
-    <p class="defra-internal-service-navigation__context">{{ currentUser.organisation | default("Environment Agency") }}</p>
+  {# The account menu goes in the `end` slot rather than the navigation list:
+     the signed-in person is not a place to go, and the list sits inside the nav
+     landmark. The slot renders beside `__container` in the component's width
+     container, which the Defra styles make a flex row so the two sit at
+     opposite ends.
+
+     `accountNavigation` is built upstream in lib/navigation.js and put on
+     res.locals — the way the real service builds it in its Nunjucks context
+     rather than in a template. It shares the { text, href, current } item shape
+     with `navigation` below, so a service builds a second list rather than
+     learning a second shape. An item with no `href` renders as plain text,
+     which is how the person's name is shown. #}
+  {% set accountMenu %}
+    {% if accountNavigation.length %}
+      <ul class="defra-internal-service-navigation__account">
+        {% for item in accountNavigation %}
+          {%- set itemContent %}{% if item.visuallyHiddenText %}<span class="govuk-visually-hidden">{{ item.visuallyHiddenText }}</span>{% endif %}{{ item.text }}{% endset -%}
+          <li>{% if item.href %}<a href="{{ item.href }}"{% if item.current %} aria-current="page"{% endif %}>{{ itemContent | safe }}</a>{% else %}{{ itemContent | safe }}{% endif %}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
   {% endset %}
 
   {{ govukServiceNavigation({
@@ -63,7 +75,7 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
     serviceUrl: "/" ~ version ~ "/regulator-index",
     navigationId: "service-navigation",
     navigation: navigation,
-    slots: { end: regulatorContext }
+    slots: { end: accountMenu }
   }) }}
 {% else %}
   {% from "govuk/components/header/macro.njk" import govukHeader %}

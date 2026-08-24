@@ -13,10 +13,10 @@
   moment one was missed. They now carry none, and get this.
 
   `navigation` is built by docsNavigationMiddleware in lib/navigation.js. There
-  is no account menu — passing no `navigation` to defraHeader renders none —
-  because nobody is signed in to documentation, and no regulator in the
-  navigation's end slot, because these pages describe the work rather than
-  doing it.
+  is no regulator in the bar — passing no `organisation` to defraHeader renders
+  none — because these pages describe the work rather than doing it, and no
+  account menu in the navigation's end slot, because nobody is signed in to
+  documentation.
 #}
 {% from "macros/defra-internal/header/macro.njk" import defraHeader %}
 {% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}

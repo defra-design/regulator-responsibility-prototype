@@ -16,15 +16,19 @@
 //
 // THERE ARE TWO LISTS, AND THEY ARE NOT INTERCHANGEABLE:
 //
-//   navigation         places to go   -> govukServiceNavigation, the green band
-//   accountNavigation  who you are    -> defraHeader, the Defra bar above it
+//   navigation         places to go   -> govukServiceNavigation's own list
+//   accountNavigation  who you are    -> govukServiceNavigation's `end` slot
 //
-// Both use the item shape govuk-frontend's service navigation defines —
-// { text, href, current } — because a list of links is a list of links, and one
-// shape means a service builds a second array rather than learning a second
-// param. `defraHeader`'s param is called `navigation` for the same reason: it
-// is that component's navigation. The distinction lives in the variable names
-// at the call site, which is where a reader can see both at once.
+// Both go to the green band, at opposite ends of it, and both use the item
+// shape govuk-frontend's service navigation defines — { text, href, current } —
+// because a list of links is a list of links, and one shape means a service
+// builds a second array rather than learning a second param. The distinction
+// lives in the variable names at the call site, which is where a reader can see
+// both at once.
+//
+// Neither goes to `defraHeader`. That bar names two organisations — the
+// department and the regulator the signed-in person works for — and takes the
+// regulator as a plain string, not a list.
 
 /**
  * The service links — the green band under the Defra bar.
@@ -60,19 +64,21 @@ function buildNavigation (req, version) {
 }
 
 /**
- * The account menu — the signed-in person and the way out, top right.
+ * The account menu — the signed-in person and the way out, at the right-hand
+ * end of the green band.
  *
- * The name has no `href`, so the macro renders it as plain text rather than a
- * link. `visuallyHiddenText` is the only key beyond the real service's shape:
- * without it a screen reader hears "Syed Raza" with nothing to say it is the
- * person signed in. A plain { text, href, current } array simply omits it.
+ * The name has no `href`, so it renders as plain text rather than a link.
+ * `visuallyHiddenText` is the only key beyond the real service's shape: without
+ * it a screen reader hears "Syed Raza" with nothing to say it is the person
+ * signed in. A plain { text, href, current } array simply omits it.
  *
  * Signing out sits here rather than among the service links: it is not a place
  * to go, and a person who is signed in always has a way out.
  *
- * The real service would return [] when nobody is signed in — the macro renders
- * no account menu for an empty list. This keeps the demo name so every branded
- * page has someone in the bar, the same fallback the layout used to carry.
+ * The real service would return [] when nobody is signed in — the layout
+ * renders no account menu for an empty list. This keeps the demo name so every
+ * branded page has someone in the band, the same fallback the layout used to
+ * carry.
  *
  * @param {object} currentUser res.locals.currentUser, set by the v3 router
  * @returns {Array<object>} account items in service-navigation item shape
@@ -130,8 +136,8 @@ function buildDocsNavigation (req) {
 function docsNavigationMiddleware (req, res, next) {
   if (res.locals.brand === 'defra-internal-docs') {
     res.locals.navigation = buildDocsNavigation(req)
-    // Explicitly empty, not absent: the header renders no account menu for an
-    // empty list, and saying so here is what makes "nobody is signed in to the
+    // Explicitly empty, not absent: no account menu renders for an empty list,
+    // and saying so here is what makes "nobody is signed in to the
     // documentation" a decision rather than an omission.
     res.locals.accountNavigation = []
   }

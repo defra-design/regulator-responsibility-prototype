@@ -205,9 +205,9 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");
     @include govuk-responsive-padding(4, "top");
     @include govuk-responsive-padding(4, "bottom");
     display: flex;
-    // Below ~390px the lock-up and the account menu cannot share a row without
+    // Below ~390px the lock-up and the regulator cannot share a row without
     // pushing the page into horizontal scroll (WCAG 1.4.10 Reflow). Let the
-    // account menu drop onto its own row instead; `margin-left: auto` keeps it
+    // regulator drop onto its own row instead; `margin-left: auto` keeps it
     // right-aligned either way.
     flex-wrap: wrap;
     align-items: center;
@@ -219,28 +219,18 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");
     flex-shrink: 0;
   }
 
-  &__account-menu {
+  // The organisation the signed-in person works for, opposite the lock-up.
+  // Stated, not linked: it says which regulator you are in, and that is not
+  // somewhere to go.
+  &__organisation {
     // Same type as `govuk-body-s`, which is govuk-font($size: 16). Set through
     // the mixin rather than by putting the class on the markup, because the
-    // class also carries margins that would break the flex row below.
+    // class also carries margins that would break the flex row above.
     @include govuk-font($size: 16);
-    margin-left: auto;
-
-    ul {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-    }
-
-    // No divider between them. The menu is a name and an action, and those
-    // already read as different things — a rule between them only makes the
-    // pair look like a menu of two links.
-    li + li {
-      margin-left: govuk-spacing(4);
-    }
+    margin: 0 0 0 auto;
+    // Where the name is too long for the space it wraps, and the ragged edge
+    // belongs on the inside, facing the lock-up.
+    text-align: right;
   }
 }
 
@@ -261,19 +251,20 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");
   background-color: $defra-internal-nav-background;
   border: 0;
 
-  // Anything in the component's `end` slot — the regulator — sits opposite the
-  // navigation rather than under it. The width container is the only ancestor
-  // the two share, so it becomes the flex row. At every width, not from tablet
-  // up: below tablet the navigation stacks into a column, but the regulator
-  // still belongs beside it rather than under it, hard against the right edge.
+  // Anything in the component's `end` slot — the account menu — sits opposite
+  // the navigation rather than under it. The width container is the only
+  // ancestor the two share, so it becomes the flex row. At every width, not
+  // from tablet up: below tablet the navigation stacks into a column, but the
+  // account menu still belongs beside it rather than under it, hard against
+  // the right edge.
   > .govuk-width-container {
     display: flex;
     // Baseline, not centre. The navigation stacks into a column at narrow
     // widths and again wherever the links overflow their row, and a centred
-    // regulator then floats in the gap between the service name and the links,
-    // tied to neither. A flex container takes its baseline from its first item,
-    // so this puts the regulator on the same line as the service name and
-    // keeps it there however many rows the links below it take.
+    // account menu then floats in the gap between the service name and the
+    // links, tied to neither. A flex container takes its baseline from its
+    // first item, so this puts the account menu on the same line as the
+    // service name and keeps it there however many rows the links take.
     align-items: baseline;
   }
 
@@ -312,22 +303,70 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");
   }
 }
 
-// The regulator the signed-in user works for, in the navigation's `end` slot.
-// Stated, not linked: it is context for everything in the navigation, not
-// another place to go.
-.defra-internal-service-navigation__context {
+// The signed-in person and the way out, in the navigation's `end` slot.
+//
+// Here rather than in the bar above because the bar names two organisations —
+// the department and the regulator — and a person's name among them reads as a
+// third. Signing out is not a place to go either, so it sits at the end of the
+// row of links rather than among them.
+//
+// An inline list rather than a flex row: the two items and the rule between
+// them wrap as one run of text, so a narrow viewport breaks the line where the
+// words run out instead of stranding the divider at the end of a row.
+.defra-internal-service-navigation__account {
   @include govuk-font($size: 16);
-  // Black, not the band's green: green marks the things you can act on, and
-  // this is the one item in the row that does nothing. Stated rather than
-  // inherited — the DWP frontend plugin styles bare `p`, and a declaration that
-  // matches the element beats an inherited value whatever its specificity.
+  // Black, not the band's green: the name is the one item in the row that does
+  // nothing. Stated rather than inherited — the DWP frontend plugin styles bare
+  // `p` and `li`, and a declaration that matches the element beats an inherited
+  // value whatever its specificity.
   @include govuk-text-colour;
   margin: 0 0 0 govuk-spacing(4);
+  padding: 0;
+  list-style: none;
 
-  // Right-aligned, not just pushed right. Below tablet the name is narrow
+  // Right-aligned, not just pushed right. Below tablet the row is narrow
   // enough to wrap, and a ragged left edge against the viewport edge reads as
   // a mistake — the ragged edge belongs on the inside, facing the navigation.
   text-align: right;
+
+  li {
+    display: inline;
+  }
+
+  // The divider the design asks for, drawn as generated content so it is
+  // punctuation between two items rather than a third thing in the list.
+  //
+  // Hung off the END of the item before, not the start of the item after. The
+  // only place the run of text can break is the whitespace between the two
+  // list items, so a leading divider wraps to the next line on its own and
+  // reads as a bullet — "Syed Raza" then "| Sign out". This way the break falls
+  // after it.
+  //
+  // The right margin is the smaller of the two because that same whitespace
+  // renders as a space and makes up the difference; the left has nothing to
+  // add to it.
+  li:not(:last-child)::after {
+    content: "|";
+    margin: 0 govuk-spacing(1) 0 govuk-spacing(2);
+  }
+
+  // Sign out takes the band's green, the same as every other link in the row.
+  // In the bar above it was the one blue thing on the page; down here it is
+  // simply one of the links, and the resting/hover pair below is the same one
+  // `.govuk-service-navigation__link` gets.
+  a {
+    @include govuk-link-common;
+    @include govuk-link-style-no-visited-state;
+    @include govuk-link-style-no-underline;
+
+    &:not(:hover):not(:focus) {
+      color: $defra-internal-link;
+    }
+
+    &:hover {
+      color: $defra-internal-link-hover;
+    }
+  }
 
   @include govuk-media-query($from: tablet) {
     margin-left: govuk-spacing(6);
@@ -335,9 +374,9 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");
 
     // From tablet the navigation is a wrapping row, so it can give way and
     // there is always somewhere for a long list of links to go. Hold the
-    // regulator on one line and let the navigation wrap instead — without this
-    // the navigation's min-content width squeezes the regulator into two lines
-    // at widths where the band is half empty. Below tablet the shrink is left
+    // account menu on one line and let the navigation wrap instead — without
+    // this the navigation's min-content width squeezes it into two lines at
+    // widths where the band is half empty. Below tablet the shrink is left
     // alone: at 320px something has to give, and it is this.
     flex-shrink: 0;
   }
