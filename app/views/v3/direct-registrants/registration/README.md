@@ -5,7 +5,7 @@
 **Entry points:**
 - `/v3/direct-registrants/registration/admin-user/scenario` — Admin user "About this scenario" interstitial → regulator-index → registrations list.
 - `/v3/direct-registrants/registration/admin-user/regulator-index` — the journey's service picker; the live link opens the admin list on its Pending tab.
-- `/v3/direct-registrants/registration/admin-user/registrations` — admin list with the allocation-first overview (To assign / Assigned figures + Team workload table), search, producer-type sub-nav, reduced filter, and the status tabs.
+- `/v3/direct-registrants/registration/admin-user/registrations` — admin list with the allocation-first overview (To assign / Assigned figures + Team workload table), search, producer-type sub-nav, and the status tabs.
 - `/v3/direct-registrants/registration/basic-user/registrations` — basic user "Your tasks" list (own caseload split into to-action / completed; allocation is managed by the admin user).
 
 **Route file:** `app/routes/v3/direct-registrants-registration.js`
@@ -30,11 +30,12 @@ manage-registration allocation mirror
 - **v1 list columns**: Organisation name, Organisation ID, Date submitted,
   Relevant year, Status (mixed-status tabs only), Resubmission status,
   Assigned to.
-- **Reduced filter** — the v1 filter's seven groups collapse to one
-  (resubmission status) in an MoJ filter panel behind a Show filter toggle:
-  organisation name/ID are the search box, registration type is the sub-nav,
-  submission status is the tabs, and producer size and relevant year are
-  dropped (sortable columns cover ordering).
+- **No filter panel** — the v1 filter's seven groups are all expressed
+  elsewhere: organisation name/ID are the search box, registration type is
+  the sub-nav, submission status is the tabs, producer size and relevant
+  year are dropped (sortable columns cover ordering), and resubmission
+  statuses use the registration vocabulary (Pending, Queried, Granted,
+  Refused) so they match the tabs too.
 
 | Persona | Sub-folder | Model |
 |---------|------------|-------|
@@ -54,8 +55,8 @@ the manage-registration mirror.
 `dr3-allocation-success`, `dr3-assign-error`, `dr3-case-comments`,
 `dr3-unassign-events`, `dr3-grant-success`, `dr3-refuse-success`,
 `dr3-bulk-assign-status`, `dr3-custom-counts`, `dr3-proposed-allocations`,
-`dr3-comment-error`, `dr3-team-lead-pending-assignment`, and
-`dr3-filter-resubmission` (the reduced filter). Fully isolated from the
+`dr3-comment-error` and `dr3-team-lead-pending-assignment`. Fully
+isolated from the
 CoC (`m3-*`) and manage-registration (`mr3-*`) allocation features.
 
 ## Data
