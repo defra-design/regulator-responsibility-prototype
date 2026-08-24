@@ -16,7 +16,7 @@
 {# The action buttons (Grant / Query / Refuse) only render for the admin
    user, so their section only appears in the nav for the admin user too. #}
 {% if isTeamLead %}
-  {% set _ = _tabsSections.push({ key: 'take-action', label: 'Take action' }) %}
+  {% set _ = _tabsSections.push({ key: 'decision', label: 'Decision' }) %}
 {% endif %}
 
 <nav class="moj-sub-navigation govuk-!-margin-top-6 govuk-!-margin-bottom-6" aria-label="Registration submission sections">

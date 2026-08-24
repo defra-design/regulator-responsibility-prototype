@@ -5,7 +5,7 @@
    (submission details, compliance checks, payment details,
    submission history) is split into one section per nav item,
    driven server-side by ?section=. The action buttons have their
-   own "Take action" section, admin user only.
+   own "Decision" section, admin user only.
 
    Copy for the org overview, submission details, payment details
    and submission history sections is carried verbatim from
@@ -16,7 +16,7 @@
      submission      enriched registration submission (displayStatus applied)
      section         'submission-details' | 'compliance-checks' |
                       'payment-details' | 'submission-history' |
-                      'take-action'
+                      'decision'
      journeyBase      "/v3/direct-registrants/registration/admin-user"
      isTeamLead
      grantSuccess, refuseSuccess
@@ -149,8 +149,8 @@
       {% include "v3/direct-registrants/registration/includes/payment-details-list.njk" %}
     {% elif section == 'submission-history' %}
       {% include "v3/direct-registrants/registration/includes/activity.njk" %}
-    {% elif section == 'take-action' %}
-      <h2 class="govuk-heading-l">Take action</h2>
+    {% elif section == 'decision' %}
+      <h2 class="govuk-heading-l">Decision</h2>
       {# Action buttons (Grant / Query / Refuse) — allocation flow. #}
       {% if isTeamLead %}
         {% include "v3/direct-registrants/registration/includes/detail-action-buttons.njk" %}
