@@ -59,12 +59,11 @@ function normaliseReason (reason) {
 // is what the rest of the prototype is for.
 const CLOSED_WINDOW = {
   neverSubmitted: 12,
-  cancelledTerminal: 5,
+  cancelledTerminal: 2,
   // Nil for producers: HISTORY_PATTERNS below hands out cancel-then-accept as
-  // one of its twelve sequences, so a bucket doing the same thing on top of it
-  // put five more producers into the submission history list than the twelve
-  // being designed for. Kept as a bucket because the schemes window still uses
-  // it and has no patterns of its own.
+  // one of its sequences, so a bucket doing the same thing on top of it put
+  // more producers into the submission history list than the patterns being
+  // designed for. Kept as a bucket because a population can still ask for it.
   cancelledThenAccepted: 0,
   reviewers: ['Rachel Thompson', 'James Walker', 'Mark Anderson', 'Emily Chen', 'David Wilson', 'Ben Taylor'],
   reasons: [
@@ -81,26 +80,35 @@ const CLOSED_WINDOW = {
 // It does not say what happened to a producer that was cancelled and then
 // accepted, or accepted and then cancelled — and that sequence is what the
 // regulator asked to see. A window built from single decisions has none to
-// show, so twelve producers are given one each.
+// show, so a handful of producers are given one each.
+//
+// THE CANCELLATION BUDGET IS EIGHT. The period reports eight cancelled
+// submissions, and every one of them is either a `Cancelled` action below or
+// one of the `cancelledTerminal` producers above. So the two have to be read
+// together: six cancellations across these five sequences, plus the two
+// terminal ones, is the eight the reasons ring and its tabs are of. Change a
+// count here and the figure on the page moves.
 //
 // Made up for this experiment. Each pattern is the order the decisions
 // happened in, and the producer ends the period on the last of them. Between
-// them they cover both orders, two three and four decisions, and both terminal
-// states, so every shape the section has to render is on the page.
+// them they cover both orders, two and three decisions, and both terminal
+// states, so every shape the section has to render is on the page. The
+// four-decision sequence the old twenty-three-cancellation window carried does
+// not fit in eight and is gone.
 const HISTORY_PATTERNS = [
-  { key: 'cancelled-accepted', actions: ['Cancelled', 'Accepted'], count: 4 },
-  { key: 'accepted-cancelled', actions: ['Accepted', 'Cancelled'], count: 2 },
-  { key: 'cancelled-twice-accepted', actions: ['Cancelled', 'Cancelled', 'Accepted'], count: 2 },
-  { key: 'cancelled-twice', actions: ['Cancelled', 'Cancelled'], count: 1 },
-  { key: 'accepted-cancelled-accepted', actions: ['Accepted', 'Cancelled', 'Accepted'], count: 1 },
-  { key: 'cancelled-accepted-cancelled', actions: ['Cancelled', 'Accepted', 'Cancelled'], count: 1 },
-  { key: 'cancelled-three-accepted', actions: ['Cancelled', 'Cancelled', 'Cancelled', 'Accepted'], count: 1 }
+  { key: 'cancelled-accepted', actions: ['Cancelled', 'Accepted'], count: 2 },
+  { key: 'accepted-cancelled', actions: ['Accepted', 'Cancelled'], count: 1 },
+  { key: 'cancelled-twice-accepted', actions: ['Cancelled', 'Cancelled', 'Accepted'], count: 1 },
+  { key: 'accepted-cancelled-accepted', actions: ['Accepted', 'Cancelled', 'Accepted'], count: 1 }
 ]
 
-// The patterns as one per producer, in the order they are handed out.
-function expandHistoryPatterns () {
+// The patterns as one per organisation, in the order they are handed out.
+//
+// Takes the list so a population can bring its own — the schemes window does,
+// because fourteen schemes cannot carry the producers' sequences.
+function expandHistoryPatterns (patterns) {
   const out = []
-  HISTORY_PATTERNS.forEach(function (pattern) {
+  ;(patterns || HISTORY_PATTERNS).forEach(function (pattern) {
     for (let i = 0; i < pattern.count; i++) out.push(pattern)
   })
   return out
@@ -109,14 +117,29 @@ function expandHistoryPatterns () {
 // The same window, closed over the 14 compliance schemes. The bucket sizes are
 // counts, not shares, so the producer config applied to 14 schemes would leave
 // 12 of them never submitting. Scaled to the population instead.
+//
+// THE SCHEME CANCELLATION BUDGET IS TWO. Fourteen schemes is a list to read
+// rather than a period to report on, and a third of it cancelling would say
+// something about the population that is not true. Both cancellations are in
+// the sequences below and none is terminal, so the two figures to keep in step
+// are this comment and SCHEME_HISTORY_PATTERNS.
 const CLOSED_WINDOW_SCHEMES = {
   neverSubmitted: 2,
-  cancelledTerminal: 1,
-  cancelledThenAccepted: 2,
-  // Twelve patterned producers across fourteen schemes would leave almost
-  // nothing else. The submission history section is the producers' report.
-  historyPatterns: false
+  // Nil, and the cancellations come from the sequences instead. With only two
+  // to spend, a terminal cancellation would buy one row that says nothing more
+  // than "still owes one" — which the sequence ending in Cancelled already
+  // says, while also showing what came before it.
+  cancelledTerminal: 0,
+  cancelledThenAccepted: 0,
+  historyPatterns: [
+    { key: 'cancelled-accepted', actions: ['Cancelled', 'Accepted'], count: 1 },
+    { key: 'accepted-cancelled', actions: ['Accepted', 'Cancelled'], count: 1 }
+  ]
 }
+
+// Named for the schemes window above, so the two cancellations it spends can be
+// found from either end.
+const SCHEME_HISTORY_PATTERNS = CLOSED_WINDOW_SCHEMES.historyPatterns
 
 function hashOf (seed) {
   let h = 0
@@ -161,7 +184,9 @@ function closeSubmissionWindow (certs, opts) {
   // The patterned producers sit between the single-cancellation ones and the
   // straightforward cancel-then-accept ones, so every bucket below keeps its
   // size and only the block boundaries move.
-  const patterned = config.historyPatterns === false ? [] : expandHistoryPatterns()
+  const patterned = config.historyPatterns === false
+    ? []
+    : expandHistoryPatterns(Array.isArray(config.historyPatterns) ? config.historyPatterns : null)
   const historyEnd = terminalEnd + patterned.length
   const resubmittedEnd = historyEnd + config.cancelledThenAccepted
 
@@ -207,7 +232,7 @@ function closeSubmissionWindow (certs, opts) {
     }
 
     // A sequence of decisions rather than one. Everything the submission
-    // history section reports comes from these twelve.
+    // history section reports comes from these.
     if (index < historyEnd) {
       const pattern = patterned[index - terminalEnd]
       let when = new Date(sent.getTime())
@@ -506,6 +531,42 @@ function toRow (event) {
  * @param {Object} eventsByOrgId - each organisation's events, oldest first
  * @returns {Array} rows in alphabetical order
  */
+/**
+ * Group cancellation events by the reason the regulator gave, largest first.
+ *
+ * The whole is the CANCELLATIONS, not the organisations: an organisation
+ * cancelled twice for two different reasons is counted under both, and only
+ * counting the events lets the groups add back up to the figure the tab beside
+ * the ring is of.
+ *
+ * The key is the group's rank rather than the reason itself, so the colours are
+ * a fixed set the stylesheet can hold and a reason worded differently tomorrow
+ * does not need a new one. The reason is the label, and the figures table
+ * beside the ring names every group, so nothing depends on the colour.
+ *
+ * Shared by both populations — the schemes ring is the same ring over a smaller
+ * set of events, and two copies of this would be two ways to group one thing.
+ *
+ * @param {Array} cancellationEvents - one row per cancellation
+ * @returns {Array} donut segments
+ */
+function buildReasonSegments (cancellationEvents) {
+  const counts = {}
+  ;(cancellationEvents || []).forEach(function (event) {
+    const reason = event.reason || NO_REASON_LABEL
+    counts[reason] = (counts[reason] || 0) + 1
+  })
+  return buildDonutSegments(
+    Object.keys(counts)
+      // Largest first, and alphabetically where two groups are the same size,
+      // so the ring does not reorder itself between requests.
+      .sort(function (a, b) { return counts[b] - counts[a] || a.localeCompare(b) })
+      .map(function (reason, index) {
+        return { key: 'reason-' + (index + 1), label: reason, count: counts[reason] }
+      })
+  )
+}
+
 function buildSubmissionHistoryRows (eventsByOrgId) {
   const rows = []
 
@@ -982,24 +1043,7 @@ function buildReportViewModel (certs, opts) {
   // are a fixed set the stylesheet can hold and a reason worded differently
   // tomorrow does not need a new one. The reason is the label, and the figures
   // table beside the ring names every group, so nothing depends on the colour.
-  const reasonCounts = {}
-  cancellationEvents.forEach(function (event) {
-    const reason = event.reason || NO_REASON_LABEL
-    reasonCounts[reason] = (reasonCounts[reason] || 0) + 1
-  })
-  const cancellationReasonSegments = buildDonutSegments(
-    Object.keys(reasonCounts)
-      // Largest first, and alphabetically where two groups are the same size,
-      // so the ring does not reorder itself between requests.
-      .sort(function (a, b) { return reasonCounts[b] - reasonCounts[a] || a.localeCompare(b) })
-      .map(function (reason, index) {
-        return {
-          key: 'reason-' + (index + 1),
-          label: reason,
-          count: reasonCounts[reason]
-        }
-      })
-  )
+  const cancellationReasonSegments = buildReasonSegments(cancellationEvents)
 
   // Each cancelled row says whether that organisation went on to submit again.
   // Per organisation, not per cancellation: a producer that cancelled twice and
@@ -1185,10 +1229,14 @@ function buildSchemeReportViewModel (certs, opts) {
   const reg43NotCompliantRows = []
   const schemeNotSubmittedRows = []
   const schemeCancelledRows = []
+  // Keyed the same way the producer half keys it, because the submission
+  // history list is built by the same function off the same shape.
+  const eventsByOrgId = {}
 
   inPeriod.forEach(function (cert) {
     const urls = urlsFor(cert)
     const events = cocUtils.buildEventLog(cert, urls)
+    if (events.length) eventsByOrgId[cert.orgId] = events
 
     events.forEach(function (event) {
       if (event.action !== 'Cancelled') return
@@ -1234,13 +1282,36 @@ function buildSchemeReportViewModel (certs, opts) {
   schemeCancelledRows.sort(byNewest)
   schemeNotSubmittedRows.sort(function (a, b) { return a.orgName.localeCompare(b.orgName) })
 
+  // The same three parts the producers' half carries, over the schemes.
+  //
+  // The report page renders one body for both populations, so the scheme view
+  // model has to answer the same questions the producer one does: why the
+  // regulator cancelled, and what happened to the schemes it cancelled. Built
+  // from the shared helpers rather than copies of them — a second way to group
+  // a reason is a second answer to the same question.
+  const schemeHistoryRows = buildSubmissionHistoryRows(eventsByOrgId)
+
   return {
     segments: segments,
     cancellationSegments: cancellationSegments,
+    cancellationReasonSegments: buildReasonSegments(schemeCancelledRows),
     reg43CompliantRows: reg43CompliantRows,
     reg43NotCompliantRows: reg43NotCompliantRows,
     notSubmittedRows: schemeNotSubmittedRows,
-    cancelledRows: schemeCancelledRows,
+    // One row per SCHEME, matching the producers' `cancelledRows`, so the
+    // workbook and the page read the two populations the same way.
+    cancelledRows: schemeHistoryRows,
+    // One row per CANCELLATION, which is what the reasons ring is a picture of.
+    cancellationEvents: schemeCancelledRows,
+    submissionHistoryRows: schemeHistoryRows,
+    submissionHistoryTotal: schemeHistoryRows.length,
+    cancelledBreakdown: {
+      organisations: cancelledOrgs.length,
+      cancellations: schemeCancelledRows.length,
+      acceptedMet: resubmittedCompliant,
+      acceptedNotMet: resubmitted.length - resubmittedCompliant,
+      notSubmitted: cancelledOrgs.length - resubmitted.length
+    },
     cancellations: {
       organisations: cancelledOrgs.length,
       resubmitted: resubmitted.length,
@@ -1478,9 +1549,34 @@ function buildCombinedReportRows (report) {
   add(report.obligationsNotMetRows, 'obligations-not-met')
   add(report.notSubmittedRows, 'not-submitted')
   // The cancelled list is deliberately not here. It is a subset of the three
-  // above rather than a fourth population, so adding it would put seventeen
+  // above rather than a fourth population, so adding it would put the cancelled
   // organisations in the file twice and stop the row count being the number of
   // obligated producers. It has a sheet and a file of its own.
+  return out
+}
+
+/**
+ * The same three lists for the compliance schemes.
+ *
+ * A scheme is judged under Regulation 43 rather than against a recycling
+ * obligation, so the two outcome lists are different lists with different
+ * labels — but they partition the population the same way the producers' do,
+ * which is what the single-sheet file needs.
+ *
+ * @param {Object} schemeReport - the view model
+ * @returns {Array} rows, each carrying statusKey and statusLabel
+ */
+function buildCombinedSchemeRows (schemeReport) {
+  const out = []
+  const add = function (rows, key, label) {
+    ;(rows || []).forEach(function (row) {
+      out.push(Object.assign({}, row, { statusKey: key, statusLabel: label }))
+    })
+  }
+
+  add(schemeReport.reg43CompliantRows, 'obligations-met', 'Regulation 43 compliant')
+  add(schemeReport.reg43NotCompliantRows, 'obligations-not-met', 'Regulation 43 not compliant')
+  add(schemeReport.notSubmittedRows, 'not-submitted', 'Not submitted')
   return out
 }
 
@@ -1529,11 +1625,198 @@ function buildReportCsv (rows, section, opts) {
   }
 }
 
+// ============================================
+// THE PERIOD AS ONE SHEET
+// ============================================
+//
+// The workbook is the report as the PAGE has it: a sheet per list, each with
+// only the columns its list needs. That is the right shape to read and the
+// wrong shape to filter — the four lists are four tables, so "show me every
+// organisation that was cancelled and still owes a certificate" means opening
+// two sheets and matching them up by hand.
+//
+// This is the same period as ONE table, for filtering rather than reading.
+//
+// ONE ROW PER ORGANISATION, and every obligated organisation exactly once. That
+// is the whole design. The row count is the figure in the middle of the ring,
+// so a filter on Final state reproduces the ring's segments exactly and a
+// filter on Cancelled in period reproduces the cancellations tab. A file that
+// mixed grains — a row per organisation here, a row per cancellation there —
+// would double-count the moment anyone filtered it, which is what the existing
+// `all` CSV does by stacking the lists.
+//
+// The cancellations therefore become COLUMNS, never extra rows. Three questions
+// the regulator asks of a cancelled organisation, each its own filterable
+// column rather than something to read out of a sequence:
+//
+//   Cancelled in period   did this happen at all          Yes / No
+//   After cancellation    what happened next              re-submitted / still owes
+//   Latest cancellation reason  why the regulator did it  the reason vocabulary
+//
+// Then the decisions in order, four columns each, as far as the longest journey
+// in the population goes. Those are for reading a single row once it has been
+// filtered down to; the columns above are for getting to it.
+//
+// Column order is filter-first: who they are, where they ended, the
+// cancellation flags, how to reach them, and the variable-width decision block
+// last so it never sits between two columns anyone filters on.
+
+// Not applicable, not "No data": a producer that was never cancelled has no
+// cancellation reason to be missing. The distinction is the one the pages make
+// — see .app-empty-state in _v3.scss — and it matters more in a file, where a
+// filter on "No data" should return the rows where something IS missing.
+const NOT_APPLICABLE = 'Not applicable'
+
+function flatDecisionColumns (rows) {
+  const longest = (rows || []).reduce(function (most, row) {
+    return Math.max(most, (row.journey || []).length)
+  }, 0)
+
+  const columns = []
+  for (let step = 0; step < longest; step++) {
+    const at = step
+    const label = 'Decision ' + (step + 1)
+    const decision = function (row) { return (row.journey || [])[at] || {} }
+    columns.push({ label: label, value: function (r) { return decision(r).label || decision(r).action || '' } })
+    columns.push({ label: label + ' date', value: function (r) { return decision(r).date || '' } })
+    columns.push({ label: label + ' by', value: function (r) { return decision(r).by || '' } })
+    // Only a cancellation carries a reason, so this is blank on an acceptance
+    // rather than "Not applicable" — a blank reads as "this decision has none"
+    // and keeps the block scannable across a wide row.
+    columns.push({ label: label + ' reason', value: function (r) { return decision(r).reason || '' } })
+  }
+  return columns
+}
+
+// The fixed columns, in filter order. `stateLabel` is what the population calls
+// its outcome — recycling obligations for producers, Regulation 43 for schemes
+// — so the two files differ in their values and not in their shape.
+const FLAT_COLUMNS = [
+  { label: 'Organisation name', value: function (r) { return r.orgName } },
+  { label: 'Organisation ID', value: function (r) { return r.orgId } },
+  { label: 'User type', value: function (r) { return r.typeLabel || 'No data' } },
+  // The state the organisation ENDED the period in, which is what the ring
+  // counts. One value per row and every row has one, so filtering this column
+  // splits the population into the ring's segments and nothing else.
+  { label: 'Final state', value: function (r) { return r.statusLabel } },
+  // What the last decision WAS, which is not the same thing: an organisation
+  // whose last decision was a cancellation ends the period not submitted.
+  { label: 'Final decision', value: function (r) { return r.finalDecision || NOT_APPLICABLE } },
+  { label: 'Final decision date', value: function (r) { return r.finalDecisionDate || NOT_APPLICABLE } },
+  { label: 'Final decision by', value: function (r) { return r.finalDecisionBy || NOT_APPLICABLE } },
+  // The three cancellation questions, together, so they filter as a block.
+  { label: 'Cancelled in period', value: function (r) { return r.wasCancelled ? 'Yes' : 'No' } },
+  { label: 'Cancellations', value: function (r) { return r.cancellationCount } },
+  { label: 'Decisions', value: function (r) { return r.decisionCount } },
+  { label: 'After cancellation', value: function (r) { return r.afterCancellation || NOT_APPLICABLE } },
+  { label: 'Latest cancellation date', value: function (r) { return r.latestCancellationDate || NOT_APPLICABLE } },
+  { label: 'Latest cancellation reason', value: function (r) { return r.latestCancellationReason || NOT_APPLICABLE } },
+  // The sequence as one cell, for reading a row rather than filtering it. The
+  // same string the Journey column shows on the page.
+  { label: 'Journey', value: function (r) { return r.journeyLabel || r.statusLabel } },
+  // Every row carries a contact here, unlike the per-list sheets. Those leave
+  // it off the met list because there is nothing to chase; in one table that
+  // would be a column blank on three quarters of the rows for a reason the
+  // reader cannot see, and the point of this file is that any row can be
+  // filtered to.
+  { label: 'Contact name', value: function (r) { return (r.contact || {}).name || 'No data' } },
+  { label: 'Contact email', value: function (r) { return (r.contact || {}).email || 'No data' } }
+]
+
+/**
+ * Join the report's outcome lists and its cancellation histories into one row
+ * per organisation.
+ *
+ * @param {Object} report - a producer or scheme view model
+ * @param {Array} outcomeRows - the lists, already tagged with statusLabel
+ * @returns {Array} one row per organisation
+ */
+function buildFlatReportRows (report, outcomeRows) {
+  // The histories, reachable by organisation. Only the organisations that were
+  // cancelled have one; everyone else takes the defaults below.
+  const historyByOrgId = {}
+  ;(report.submissionHistoryRows || []).forEach(function (row) {
+    historyByOrgId[row.orgId] = row
+  })
+
+  return outcomeRows.map(function (row) {
+    const history = historyByOrgId[row.orgId]
+    const journey = history ? history.journey : null
+    const last = journey ? journey[journey.length - 1] : null
+
+    // An organisation with no cancellation has at most one decision, and the
+    // outcome row it came from already carries it.
+    const single = row.statusKey === 'not-submitted'
+      ? null
+      : { label: row.statusLabel, date: row.date || null, by: row.by || null, action: 'Accepted' }
+
+    return Object.assign({}, row, {
+      wasCancelled: Boolean(history),
+      cancellationCount: history ? history.cancellations : 0,
+      decisionCount: history ? history.decisions : (single ? 1 : 0),
+      finalDecision: last ? (last.action || null) : (single ? 'Accepted' : null),
+      finalDecisionDate: last ? last.date : (single ? single.date : null),
+      finalDecisionBy: last ? last.by : (single ? single.by : null),
+      // Where the cancellation left them. The page draws this as the closing
+      // tag on the journey; here it is a value anyone can filter on.
+      afterCancellation: history
+        ? (history.endedOn === 'Not submitted'
+            ? 'Still owes a submission'
+            : 'Re-submitted and accepted')
+        : null,
+      latestCancellationDate: history ? history.date : null,
+      latestCancellationReason: history ? history.reason : null,
+      journeyLabel: history ? history.journeyEndedLabel : null,
+      journey: journey || (single ? [single] : []),
+      contact: row.contact || (history ? history.contact : null)
+    })
+  })
+}
+
+/**
+ * The whole period as a single CSV, one row per organisation.
+ *
+ * @param {Object} report - a producer or scheme view model
+ * @param {Array} outcomeRows - the outcome lists, tagged with statusLabel
+ * @param {Object} opts - { complianceYear, downloadedOn, population, filePrefix }
+ * @returns {Object} { filename, body }
+ */
+function buildFlatReportCsv (report, outcomeRows, opts) {
+  const options = opts || {}
+  const complianceYear = options.complianceYear || ''
+  const downloadedOn = options.downloadedOn || new Date()
+  const rows = buildFlatReportRows(report, outcomeRows)
+  const columns = FLAT_COLUMNS.concat(flatDecisionColumns(rows))
+
+  const titleDate = downloadedOn.toLocaleDateString('en-GB', {
+    weekday: 'long', day: 'numeric', month: 'long'
+  })
+  const lines = [csvEscape((options.population || 'All organisations') +
+    ' — certificates and statements of compliance ' + complianceYear + ', ' + titleDate)]
+  lines.push(columns.map(function (col) { return csvEscape(col.label) }).join(','))
+  rows.forEach(function (row) {
+    lines.push(columns.map(function (col) { return csvEscape(col.value(row)) }).join(','))
+  })
+
+  const pad = function (n) { return String(n).padStart(2, '0') }
+  const fileDate = pad(downloadedOn.getDate()) + '-' + pad(downloadedOn.getMonth() + 1) +
+    '-' + downloadedOn.getFullYear()
+
+  return {
+    filename: complianceYear + '-csoc-report-' + (options.filePrefix || 'all') +
+      '-single-sheet-' + fileDate + '.csv',
+    body: lines.join('\n')
+  }
+}
+
 module.exports = {
   buildReportViewModel,
   buildSchemeReportViewModel,
   buildReportCsv,
   buildCombinedReportRows,
+  buildCombinedSchemeRows,
+  buildFlatReportCsv,
+  buildFlatReportRows,
   closeSubmissionWindow,
   spinReportPopulation,
   spinObligationRatio,

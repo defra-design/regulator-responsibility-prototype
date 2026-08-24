@@ -52,8 +52,8 @@ const SHEETS = [
     columns: cocReport.submissionHistoryColumns
   },
   // The same cancellations counted the other way: one row per CANCELLATION,
-  // not per organisation, so it is 23 rows against the 17 above. Five
-  // producers were cancelled more than once and appear once per cancellation.
+  // not per organisation, so it is never shorter than the sheet above and is
+  // longer wherever a producer was cancelled more than once.
   //
   // It is the sheet the reasons ring on the page is a picture of. The sheet
   // above cannot answer "why" — a producer with three cancellations has three
@@ -66,14 +66,25 @@ const SHEETS = [
   }
 ]
 
-// The schemes file, on the same four columns sets. A scheme is judged under
-// Regulation 43 rather than against recycling obligations, so only the two
-// outcome sheets are named differently — what they hold is the same shape.
+// The schemes file, sheet for sheet the same as the producers' above. A scheme
+// is judged under Regulation 43 rather than against recycling obligations, so
+// only the two outcome sheets are named differently — what they hold is the
+// same shape, including the two ways of counting a cancellation.
 const SCHEME_SHEETS = [
   { section: 'obligations-met', name: 'Regulation 43 compliant', rows: function (r) { return r.reg43CompliantRows } },
   { section: 'obligations-not-met', name: 'Regulation 43 not compliant', rows: function (r) { return r.reg43NotCompliantRows } },
   { section: 'not-submitted', name: 'Not submitted', rows: function (r) { return r.notSubmittedRows } },
-  { section: 'cancelled', name: 'Cancelled', rows: function (r) { return r.cancelledRows } }
+  {
+    section: 'cancelled',
+    name: 'Cancelled (by scheme)',
+    rows: function (r) { return r.cancelledRows },
+    columns: cocReport.submissionHistoryColumns
+  },
+  {
+    section: 'cancellations',
+    name: 'Cancelled (by submission)',
+    rows: function (r) { return r.cancellationEvents }
+  }
 ]
 
 // Excel rejects a sheet name over 31 characters outright — the file will not
