@@ -2207,6 +2207,54 @@ function registerMainCocRoutes (router) {
   router.post('/certificates-of-compliance/main/export-report-workbook', buildReportWorkbookExport)
   router.get('/certificates-of-compliance/main/export-scheme-report-workbook', buildSchemeReportWorkbookExport)
   router.post('/certificates-of-compliance/main/export-scheme-report-workbook', buildSchemeReportWorkbookExport)
+
+  // ------------------------------------------
+  // GET|POST /main/export-report-flat — the period as ONE sheet
+  // GET|POST /main/export-scheme-report-flat — the schemes, the same way
+  // ------------------------------------------
+  //
+  // The other half of the same report. The workbook is a sheet per list, which
+  // is the shape the page has and the shape to read; this is one row per
+  // organisation, which is the shape to filter. See "THE PERIOD AS ONE SHEET"
+  // in app/lib/coc-report.js for what each column is for.
+  //
+  // A CSV rather than a workbook because there is one table in it. The reason
+  // the report needed a workbook was four differently-shaped lists; one table
+  // has no sheets to keep apart, and a CSV opens anywhere.
+  function sendCsv (res, file) {
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8')
+    res.setHeader('Content-Disposition', 'attachment; filename="' + file.filename + '"')
+    res.send(file.body)
+  }
+
+  function buildFlatReportExport (req, res) {
+    var report = buildReport(req)
+    sendCsv(res, cocReport.buildFlatReportCsv(
+      report,
+      cocReport.buildCombinedReportRows(report),
+      {
+        complianceYear: COMPLIANCE_YEAR,
+        population: 'Direct producers',
+        filePrefix: 'direct-producers'
+      }))
+  }
+
+  function buildFlatSchemeReportExport (req, res) {
+    var report = buildSchemeReport(req)
+    sendCsv(res, cocReport.buildFlatReportCsv(
+      report,
+      cocReport.buildCombinedSchemeRows(report),
+      {
+        complianceYear: COMPLIANCE_YEAR,
+        population: 'Compliance schemes',
+        filePrefix: 'compliance-schemes'
+      }))
+  }
+
+  router.get('/certificates-of-compliance/main/export-report-flat', buildFlatReportExport)
+  router.post('/certificates-of-compliance/main/export-report-flat', buildFlatReportExport)
+  router.get('/certificates-of-compliance/main/export-scheme-report-flat', buildFlatSchemeReportExport)
+  router.post('/certificates-of-compliance/main/export-scheme-report-flat', buildFlatSchemeReportExport)
 }
 
 module.exports = { registerMainCocRoutes }
