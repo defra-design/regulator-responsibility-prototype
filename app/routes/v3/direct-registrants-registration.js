@@ -85,8 +85,7 @@ var STATUS_TAG_CLASSES = {
   'Pending': 'govuk-tag--blue',
   'Queried': 'govuk-tag--purple',
   'Granted': 'govuk-tag--green',
-  'Refused': 'govuk-tag--red',
-  'Cancelled': 'govuk-tag--yellow'
+  'Refused': 'govuk-tag--red'
 }
 
 // ============================================
@@ -528,10 +527,7 @@ function normaliseBulkAssignStatus (value) {
 //   Queried   registrationStatus Queried (waiting on the producer)
 //   Granted   registrationStatus Granted
 //   Refused   registrationStatus Refused
-// Cancelled submissions are historical records and sit outside the tabs
-// (they still appear on the "Assigned to me" tab if assigned).
-
-var STATUS_SORT_ORDER = { 'Pending': 1, 'Queried': 2, 'Granted': 3, 'Refused': 4, 'Cancelled': 5 }
+var STATUS_SORT_ORDER = { 'Pending': 1, 'Queried': 2, 'Granted': 3, 'Refused': 4 }
 
 function buildListPageData (allRegs, currentUserId) {
   // Each tab has its own default sort.
@@ -628,7 +624,7 @@ function filterToMine (allRegs, currentUserId) {
 }
 
 // Build the "Assigned to me" tab: the user's full pile across all statuses,
-// sorted Pending → Queried → Granted → Refused → Cancelled
+// sorted Pending → Queried → Granted → Refused
 // (oldest pending first). Each row carries displayStatusSortKey so the
 // status-column tag and client-side re-sort line up with the server.
 function buildMineTab (allRegs, currentUserId) {

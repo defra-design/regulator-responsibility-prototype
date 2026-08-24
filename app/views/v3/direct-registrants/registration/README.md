@@ -45,9 +45,9 @@ manage-registration allocation mirror
 ## Tabs (admin)
 
 Assigned to me / Queried / Pending / Granted / Refused, with Pending the
-default. Cancelled submissions are historical records and sit outside the
-tabs (they still appear on Assigned to me if assigned) — the same model as
-the manage-registration mirror.
+default. Every registration submission sits in exactly one status tab —
+Cancelled is not a registration status (it belongs to the CSoC process),
+so there is no out-of-tabs bucket.
 
 ## Session keys (all `dr3-*`)
 

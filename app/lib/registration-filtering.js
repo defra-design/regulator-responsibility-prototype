@@ -206,7 +206,7 @@ function filterRegistrationSubmissions(submissions, filterValues) {
   // FILTER 5: Submission Status (OR logic within group)
   // ============================================
   // Matches ANY selected status
-  // Statuses: Pending, Granted, Refused, Queried, Cancelled
+  // Statuses: Pending, Granted, Refused, Queried
   if (selectedStatuses && selectedStatuses.length > 0) {
     const selectedStatusesArray = normaliseToArray(selectedStatuses)
     
@@ -400,8 +400,7 @@ function getStatusUrls(version) {
     "Pending": baseUrl,
     "Granted": baseUrl,
     "Refused": baseUrl,
-    "Queried": baseUrl,
-    "Cancelled": baseUrl
+    "Queried": baseUrl
   }
 }
 
