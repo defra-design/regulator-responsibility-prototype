@@ -136,9 +136,11 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
 
           <h2 class="govuk-heading-l" id="header">Header</h2>
 
-          <p class="govuk-body">The Defra top bar. A Defra logo replaces the GOV.UK logo: text with the GOV.UK crest and a green keyline. The signed-in user's name and organisation sit on the right.</p>
+          <p class="govuk-body">The Defra top bar. A Defra logo replaces the GOV.UK logo: text with the GOV.UK crest and a green keyline. The organisation the signed-in person works for sits opposite it.</p>
 
-          <p class="govuk-body">The service name and its links are not part of this component. They are <a class="govuk-link" href="#service-navigation">govuk-frontend's service navigation</a>, rendered next to it. GOV.UK combines its own header and service navigation the same way. See <a class="govuk-link" href="#together">using them together</a>.</p>
+          <p class="govuk-body">Two organisations, and the pair is the point. The lock-up is the department that owns the service; the name opposite it is the regulator using it. A person who works across regulators needs to see which one they are in before they read anything else on the page, so it sits in the identity bar rather than in the navigation below.</p>
+
+          <p class="govuk-body">The service name, its links, the signed-in person and Sign out are not part of this component. They are <a class="govuk-link" href="#service-navigation">govuk-frontend's service navigation</a>, rendered next to it. GOV.UK combines its own header and service navigation the same way. See <a class="govuk-link" href="#together">using them together</a>.</p>
 
           <div class="x-example">
             <div class="x-example__bar">
@@ -168,7 +170,7 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
 {{ defraHeader({
   organisationName: "Department for Environment,&lt;br&gt;Food &amp;amp; Rural Affairs",
   homepageUrl: "/",
-  navigation: accountNavigation
+  organisation: "Environment Agency"
 }) }}</code></pre>
           </div>
             </div>
@@ -178,41 +180,30 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
               <pre tabindex="0"><code>{#
   defra-internal — header
 
-  The Defra top bar: the organisation lock-up, the signed-in person and the way
-  out.
+  The Defra top bar: the organisation lock-up on the left, and on the right the
+  organisation the signed-in person works for.
+
+  Two organisations, and the pair is the point. The lock-up is the department
+  that owns the service; the name opposite it is the regulator using it. A
+  person who works across regulators needs to see which one they are in before
+  they read anything else on the page, so it sits in the identity bar rather
+  than in the navigation below.
 
   It pairs with govuk-frontend's own service navigation, rendered next to this
   one rather than inside it — the same way the GOV.UK header and service
   navigation are two components combined on the page. The service name, the
-  links and the regulator the person works for all belong to that component,
-  not to this one.
-
-  The account menu is a list, not a bespoke user object, so it takes the shape a
-  service already builds for the service navigation: { text, href, current }. An
-  item with an `href` is a link; one without is plain text, which is how the
-  signed-in person's name renders. Pass nothing and no menu renders, which is
-  what a signed-out page needs. There is no sign-in param: this header belongs
-  to pages you are already on, so signing in belongs on a page, not the chrome.
-
-  The param is `navigation` because that is what this shape is called
-  everywhere. A service that already has a `navigation` feeding
-  govukServiceNavigation builds a SECOND list for this one — call it
-  `accountNavigation` — and passes `navigation: accountNavigation`. Two lists,
-  because they are two things: places to go, and who you are. Worked example in
-  app/lib/navigation.js.
-
-  There is no `html` key beside `text`. Nothing in an account menu is markup.
+  links, the signed-in person and Sign out all belong to that component, not to
+  this one.
 
   params:
     organisationName  {string}  logo lock-up text; use &lt;br&gt; to control wrapping
     homepageUrl       {string}  where the lock-up links to (default "/")
-    navigation        {array}   [{ text, href, current, visuallyHiddenText }]
-                                shown top right; omit on a signed-out page to
-                                hide the account menu. No `href` renders plain
-                                text. `current` sets aria-current="page", the
-                                same as govuk-frontend. `visuallyHiddenText` is
-                                an optional screen-reader prefix, e.g.
-                                "Signed in as " before a person's name.
+    organisation      {string}  the organisation the signed-in person works
+                                for, shown top right. Plain text, not a link —
+                                it says where you are, it is not somewhere to
+                                go. Omit it and nothing renders, which is what
+                                a signed-out page and a documentation page
+                                need.
 
   Styles: app/assets/sass/_defra-internal.scss
 #}
@@ -226,20 +217,8 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
           {{ params.organisationName | default("Department for Environment,&lt;br&gt;Food &amp;amp; Rural Affairs") | safe }}
         &lt;/a&gt;
       &lt;/div&gt;
-      {# A div, not a nav. The GOV.UK header marks its navigation up as `nav`
-         because it is a set of destinations; a name and one action is not. #}
-      {% if params.navigation.length %}
-        &lt;div class="defra-internal-header__account-menu"&gt;
-          &lt;ul&gt;
-            {% for item in params.navigation %}
-              {# Captured once and used in both branches, the way govuk-frontend's
-                 own service navigation builds its items. `safe` on output only
-                 prevents double-escaping — both values are escaped at capture. #}
-              {%- set itemContent %}{% if item.visuallyHiddenText %}&lt;span class="govuk-visually-hidden"&gt;{{ item.visuallyHiddenText }}&lt;/span&gt;{% endif %}{{ item.text }}{% endset -%}
-              &lt;li&gt;{% if item.href %}&lt;a href="{{ item.href }}"{% if item.current %} aria-current="page"{% endif %}&gt;{{ itemContent | safe }}&lt;/a&gt;{% else %}{{ itemContent | safe }}{% endif %}&lt;/li&gt;
-            {% endfor %}
-          &lt;/ul&gt;
-        &lt;/div&gt;
+      {% if params.organisation %}
+        &lt;p class="defra-internal-header__organisation"&gt;{{ params.organisation }}&lt;/p&gt;
       {% endif %}
     &lt;/div&gt;
   &lt;/div&gt;
@@ -337,9 +316,9 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
     @include govuk-responsive-padding(4, "top");
     @include govuk-responsive-padding(4, "bottom");
     display: flex;
-    // Below ~390px the lock-up and the account menu cannot share a row without
+    // Below ~390px the lock-up and the regulator cannot share a row without
     // pushing the page into horizontal scroll (WCAG 1.4.10 Reflow). Let the
-    // account menu drop onto its own row instead; `margin-left: auto` keeps it
+    // regulator drop onto its own row instead; `margin-left: auto` keeps it
     // right-aligned either way.
     flex-wrap: wrap;
     align-items: center;
@@ -351,28 +330,18 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
     flex-shrink: 0;
   }
 
-  &amp;__account-menu {
+  // The organisation the signed-in person works for, opposite the lock-up.
+  // Stated, not linked: it says which regulator you are in, and that is not
+  // somewhere to go.
+  &amp;__organisation {
     // Same type as `govuk-body-s`, which is govuk-font($size: 16). Set through
     // the mixin rather than by putting the class on the markup, because the
-    // class also carries margins that would break the flex row below.
+    // class also carries margins that would break the flex row above.
     @include govuk-font($size: 16);
-    margin-left: auto;
-
-    ul {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-    }
-
-    // No divider between them. The menu is a name and an action, and those
-    // already read as different things — a rule between them only makes the
-    // pair look like a menu of two links.
-    li + li {
-      margin-left: govuk-spacing(4);
-    }
+    margin: 0 0 0 auto;
+    // Where the name is too long for the space it wraps, and the ragged edge
+    // belongs on the inside, facing the lock-up.
+    text-align: right;
   }
 }</code></pre>
             </div>
@@ -401,9 +370,9 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
                 <td class="govuk-table__cell">Where the logo links to. Defaults to <code>/</code>.</td>
               </tr>
               <tr class="govuk-table__row">
-                <td class="govuk-table__cell"><code>navigation</code></td>
-                <td class="govuk-table__cell">array</td>
-                <td class="govuk-table__cell">The account menu, shown top right. Items are <code>{ text, href, current }</code> — the same shape <code>govukServiceNavigation</code> takes. An item with an <code>href</code> renders as a link, one without as plain text, which is how the signed-in person's name is shown. <code>current</code> sets <code>aria-current="page"</code>. <code>visuallyHiddenText</code> is an optional screen-reader prefix, e.g. <code>"Signed in as "</code> before a name. Omit the whole param and no account menu renders.</td>
+                <td class="govuk-table__cell"><code>organisation</code></td>
+                <td class="govuk-table__cell">string</td>
+                <td class="govuk-table__cell">The organisation the signed-in person works for, shown top right. Plain text, not a link — it says where you are, it is not somewhere to go. Omit it and nothing renders, which is what a signed-out page and a documentation page need.</td>
               </tr>
             </tbody>
           </table>
@@ -422,6 +391,8 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
           <p class="govuk-body">This is not a Defra component. It is govuk-frontend's own <a class="govuk-link" href="https://design-system.service.gov.uk/components/service-navigation/" rel="noreferrer noopener" target="_blank">service navigation</a>, used as it ships, with the same markup and params. The Design System page has the full list.</p>
 
           <p class="govuk-body">Only the colours differ. <code>.defra-internal</code> on <code>&lt;body&gt;</code> swaps the GDS grey band for a light tint of the brand green and makes the links green. Hover darkens the green. Everything else is govuk-frontend's, untouched: no underline until hover, the thick hover underline, the yellow focus state, the current-page marker and the mobile Menu button. If your codebase has the service navigation, you already have this.</p>
+
+          <p class="govuk-body">The band carries the service name and its links at one end, and the signed-in person and Sign out at the other, in the component's <code>end</code> slot. The Defra styles make the two ends a flex row that aligns on the baseline, so the account menu holds the service name's line at every width, and hangs at the right edge rather than dropping underneath on a phone.</p>
 
           <div class="x-example">
             <div class="x-example__bar">
@@ -445,10 +416,14 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
                 <div class="x-code__bar">Nunjucks</div>
                 <pre tabindex="0"><code>{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
 
-{# The regulator is context for every link in the row, not a destination, so it
-   goes in the `end` slot rather than the navigation list. #}
-{% set regulatorContext %}
-  &lt;p class="defra-internal-service-navigation__context"&gt;Environment Agency&lt;/p&gt;
+{# The signed-in person and Sign out go in the `end` slot rather than the
+   navigation list: neither is a place to go, and the list sits inside the nav
+   landmark. #}
+{% set accountMenu %}
+  &lt;ul class="defra-internal-service-navigation__account"&gt;
+    &lt;li&gt;&lt;span class="govuk-visually-hidden"&gt;Signed in as &lt;/span&gt;Syed Raza&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Sign out&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
 {% endset %}
 
 {{ govukServiceNavigation({
@@ -459,7 +434,7 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
     { href: "#", text: "Search" },
     { href: "#", text: "Manage account" }
   ],
-  slots: { end: regulatorContext }
+  slots: { end: accountMenu }
 }) }}</code></pre>
               </div>
             </div>
@@ -483,15 +458,21 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
   background-color: $defra-internal-nav-background;
   border: 0;
 
-  // Anything in the component's `end` slot — the regulator — sits opposite the
-  // navigation rather than under it. The width container is the only ancestor
-  // the two share, so it becomes the flex row. From tablet only, because below
-  // that everything in this band stacks anyway.
+  // Anything in the component's `end` slot — the account menu — sits opposite
+  // the navigation rather than under it. The width container is the only
+  // ancestor the two share, so it becomes the flex row. At every width, not
+  // from tablet up: below tablet the navigation stacks into a column, but the
+  // account menu still belongs beside it rather than under it, hard against
+  // the right edge.
   &gt; .govuk-width-container {
-    @include govuk-media-query($from: tablet) {
-      display: flex;
-      align-items: center;
-    }
+    display: flex;
+    // Baseline, not centre. The navigation stacks into a column at narrow
+    // widths and again wherever the links overflow their row, and a centred
+    // account menu then floats in the gap between the service name and the
+    // links, tied to neither. A flex container takes its baseline from its
+    // first item, so this puts the account menu on the same line as the
+    // service name and keeps it there however many rows the links take.
+    align-items: baseline;
   }
 
   .govuk-service-navigation__container {
@@ -527,6 +508,85 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
   .govuk-service-navigation__item {
     border-color: $defra-internal-link;
   }
+}
+
+// The signed-in person and the way out, in the navigation's `end` slot.
+//
+// Here rather than in the bar above because the bar names two organisations —
+// the department and the regulator — and a person's name among them reads as a
+// third. Signing out is not a place to go either, so it sits at the end of the
+// row of links rather than among them.
+//
+// An inline list rather than a flex row: the two items and the rule between
+// them wrap as one run of text, so a narrow viewport breaks the line where the
+// words run out instead of stranding the divider at the end of a row.
+.defra-internal-service-navigation__account {
+  @include govuk-font($size: 16);
+  // Black, not the band's green: the name is the one item in the row that does
+  // nothing. Stated rather than inherited — the DWP frontend plugin styles bare
+  // `p` and `li`, and a declaration that matches the element beats an inherited
+  // value whatever its specificity.
+  @include govuk-text-colour;
+  margin: 0 0 0 govuk-spacing(4);
+  padding: 0;
+  list-style: none;
+
+  // Right-aligned, not just pushed right. Below tablet the row is narrow
+  // enough to wrap, and a ragged left edge against the viewport edge reads as
+  // a mistake — the ragged edge belongs on the inside, facing the navigation.
+  text-align: right;
+
+  li {
+    display: inline;
+  }
+
+  // The divider the design asks for, drawn as generated content so it is
+  // punctuation between two items rather than a third thing in the list.
+  //
+  // Hung off the END of the item before, not the start of the item after. The
+  // only place the run of text can break is the whitespace between the two
+  // list items, so a leading divider wraps to the next line on its own and
+  // reads as a bullet — "Syed Raza" then "| Sign out". This way the break falls
+  // after it.
+  //
+  // The right margin is the smaller of the two because that same whitespace
+  // renders as a space and makes up the difference; the left has nothing to
+  // add to it.
+  li:not(:last-child)::after {
+    content: "|";
+    margin: 0 govuk-spacing(1) 0 govuk-spacing(2);
+  }
+
+  // Sign out takes the band's green, the same as every other link in the row.
+  // In the bar above it was the one blue thing on the page; down here it is
+  // simply one of the links, and the resting/hover pair below is the same one
+  // `.govuk-service-navigation__link` gets.
+  a {
+    @include govuk-link-common;
+    @include govuk-link-style-no-visited-state;
+    @include govuk-link-style-no-underline;
+
+    &amp;:not(:hover):not(:focus) {
+      color: $defra-internal-link;
+    }
+
+    &amp;:hover {
+      color: $defra-internal-link-hover;
+    }
+  }
+
+  @include govuk-media-query($from: tablet) {
+    margin-left: govuk-spacing(6);
+    padding: govuk-spacing(4) 0;
+
+    // From tablet the navigation is a wrapping row, so it can give way and
+    // there is always somewhere for a long list of links to go. Hold the
+    // account menu on one line and let the navigation wrap instead — without
+    // this the navigation's min-content width squeezes it into two lines at
+    // widths where the band is half empty. Below tablet the shrink is left
+    // alone: at 320px something has to give, and it is this.
+    flex-shrink: 0;
+  }
 }</code></pre>
               </div>
             </div>
@@ -553,13 +613,18 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
 {% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
 
 {{ defraHeader({
-  navigation: accountNavigation
+  organisation: currentUser.organisation
 }) }}
 
-{# The regulator is context for every link in the row, not a destination, so it
-   goes in the `end` slot rather than the navigation list. #}
-{% set regulatorContext %}
-  &lt;p class="defra-internal-service-navigation__context"&gt;{{ currentUser.organisation }}&lt;/p&gt;
+{# The account menu goes in the `end` slot rather than the navigation list: the
+   signed-in person is not a place to go, and the list sits inside the nav
+   landmark. #}
+{% set accountMenu %}
+  &lt;ul class="defra-internal-service-navigation__account"&gt;
+    {% for item in accountNavigation %}
+      &lt;li&gt;{% if item.href %}&lt;a href="{{ item.href }}"&gt;{{ item.text }}&lt;/a&gt;{% else %}{{ item.text }}{% endif %}&lt;/li&gt;
+    {% endfor %}
+  &lt;/ul&gt;
 {% endset %}
 
 {{ govukServiceNavigation({
@@ -567,13 +632,13 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
   serviceUrl: "/v3/regulator-index",
   navigationId: "service-navigation",
   navigation: navigation,
-  slots: { end: regulatorContext }
+  slots: { end: accountMenu }
 }) }}</code></pre>
           </div>
 
           <h3 class="govuk-heading-m">Two lists, not one</h3>
 
-          <p class="govuk-body">Both components take a list of links, and both call the param <code>navigation</code>. They are not the same list:</p>
+          <p class="govuk-body">The green band carries two lists, one at each end. They are not the same list:</p>
 
           <table class="govuk-table">
             <caption class="govuk-table__caption govuk-table__caption--s">The chrome's two navigation lists</caption>
@@ -588,17 +653,19 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell"><code>navigation</code></td>
                 <td class="govuk-table__cell">Places to go</td>
-                <td class="govuk-table__cell"><code>govukServiceNavigation</code>, the green band</td>
+                <td class="govuk-table__cell"><code>govukServiceNavigation</code>'s own list, at the left of the band</td>
               </tr>
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell"><code>accountNavigation</code></td>
                 <td class="govuk-table__cell">Who you are</td>
-                <td class="govuk-table__cell"><code>defraHeader</code>, the Defra bar above it</td>
+                <td class="govuk-table__cell"><code>govukServiceNavigation</code>'s <code>end</code> slot, at the right of the band</td>
               </tr>
             </tbody>
           </table>
 
           <p class="govuk-body">Both use the same <code>{ text, href, current }</code> item shape, so a service builds a second list rather than learning a second param. The distinction lives in the variable names at the call site, where both are visible at once.</p>
+
+          <p class="govuk-body">Neither goes to <code>defraHeader</code>. That bar names two organisations — the department that owns the service, and the regulator the signed-in person works for — and takes the regulator as a plain string.</p>
 
           <h3 class="govuk-heading-m">Building the lists</h3>
 
@@ -621,7 +688,7 @@ export function buildAccountNavigation(request) {
 }</code></pre>
           </div>
 
-          <p class="govuk-body">Return <code>[]</code> when nobody is signed in and no account menu renders, which is what a signed-out page needs. Then expose it alongside <code>navigation</code>:</p>
+          <p class="govuk-body">Return <code>[]</code> when nobody is signed in, and render no account menu for an empty list, which is what a signed-out page needs. Then expose it alongside <code>navigation</code>:</p>
 
           <div class="x-code">
             <div class="x-code__bar">JavaScript — <code>src/config/nunjucks/context/context.js</code></div>
@@ -638,11 +705,11 @@ export function buildAccountNavigation(request) {
           <div class="x-code">
             <div class="x-code__bar">Nunjucks — <code>src/server/common/templates/layouts/page.njk</code></div>
             <pre tabindex="0"><code>{% block govukHeader %}
-  {{ defraHeader({ navigation: accountNavigation }) }}
+  {{ defraHeader({ organisation: user.organisation }) }}
 {% endblock %}
 
 {% block govukServiceNavigation %}
-  {{ govukServiceNavigation({ navigation: navigation }) }}
+  {{ govukServiceNavigation({ navigation: navigation, slots: { end: accountMenu } }) }}
 {% endblock %}</code></pre>
           </div>
 
@@ -699,7 +766,7 @@ export function buildAccountNavigation(request) {
 
           <p class="govuk-body">That is why the partial carries its own <code>defra-internal-tint()</code> and <code>defra-internal-shade()</code>: the same implementations, so the brand colours stay derived on either major version. Nothing to change when porting — but do not swap them back.</p>
 
-          <p class="govuk-body">Otherwise the two versions agree. <code>govuk-crest.svg</code> ships in both; every other helper the partial uses exists in both; the <code>govuk-service-navigation__*</code> classes it restyles are unchanged; <code>slots.end</code> still holds the regulator name; and <code>current</code> still maps to <code>aria-current="page"</code>. Colours that shift — the palette green moving from <code>#00703c</code> to <code>#0f7a52</code> — are the 2025 rebrand doing its job, and the hover tracks it automatically.</p>
+          <p class="govuk-body">Otherwise the two versions agree. <code>govuk-crest.svg</code> ships in both; every other helper the partial uses exists in both; the <code>govuk-service-navigation__*</code> classes it restyles are unchanged; <code>slots.end</code> still holds the account menu; and <code>current</code> still maps to <code>aria-current="page"</code>. Colours that shift — the palette green moving from <code>#00703c</code> to <code>#0f7a52</code> — are the 2025 rebrand doing its job, and the hover tracks it automatically.</p>
 
           <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
 

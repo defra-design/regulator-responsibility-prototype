@@ -39,23 +39,27 @@ restyled by `.defra-internal`. See below.
 
 ### The header is a pair
 
-The header is the Defra top bar only: the lock-up and the signed-in user. The
-service name and its links are **govuk-frontend's own `govukServiceNavigation`**,
-used as it ships and rendered as a sibling. That is how the GOV.UK header and
-service navigation pair up.
+The header is the Defra top bar only: the lock-up and, opposite it, the
+organisation the signed-in person works for. Two organisations, and the pair is
+the point — the department that owns the service, and the regulator using it.
+The service name, its links, the signed-in person and Sign out are
+**govuk-frontend's own `govukServiceNavigation`**, used as it ships and rendered
+as a sibling. That is how the GOV.UK header and service navigation pair up.
 
-So there are **two lists, and they are not interchangeable**:
+The green band carries **two lists, one at each end, and they are not
+interchangeable**:
 
-| Variable | What it is | Component |
+| Variable | What it is | Where it goes |
 | --- | --- | --- |
-| `navigation` | Places to go | `govukServiceNavigation`, the green band |
-| `accountNavigation` | Who you are | `defraHeader`, the Defra bar above it |
+| `navigation` | Places to go | `govukServiceNavigation`'s own list, at the left of the band |
+| `accountNavigation` | Who you are | `govukServiceNavigation`'s `end` slot, at the right of the band |
 
 Both use govuk-frontend's `{ text, href, current }` item shape, so a service
-builds a second list rather than learning a second param. `defraHeader`'s param
-is called `navigation` because it is that component's navigation — the
-distinction lives in the variable names at the call site, where both are visible
-at once.
+builds a second list rather than learning a second param. The distinction lives
+in the variable names at the call site, where both are visible at once.
+
+Neither goes to `defraHeader`. That component takes the regulator as a plain
+string, not a list: it says where you are, and that is not somewhere to go.
 
 Neither list is written in a template. They are built upstream in
 `app/lib/navigation.js` and put on `res.locals`, mirroring how the real service
@@ -89,13 +93,18 @@ typography.
 {{ defraHeader({
   organisationName: "Department for Environment,<br>Food &amp; Rural Affairs",
   homepageUrl: "/",
-  navigation: accountNavigation
+  organisation: "Environment Agency"
 }) }}
 
-{# The regulator is context for every link in the row, not a destination, so it
-   goes in the `end` slot rather than the navigation list. #}
-{% set regulatorContext %}
-  <p class="defra-internal-service-navigation__context">Environment Agency</p>
+{# The signed-in person and Sign out go in the `end` slot rather than the
+   navigation list: neither is a place to go, and the list sits inside the nav
+   landmark. #}
+{% set accountMenu %}
+  <ul class="defra-internal-service-navigation__account">
+    {% for item in accountNavigation %}
+      <li>{% if item.href %}<a href="{{ item.href }}">{{ item.text }}</a>{% else %}{{ item.text }}{% endif %}</li>
+    {% endfor %}
+  </ul>
 {% endset %}
 
 {{ govukServiceNavigation({
@@ -103,7 +112,7 @@ typography.
   serviceUrl: "/v3/regulator-index",
   navigationId: "service-navigation",
   navigation: navigation,
-  slots: { end: regulatorContext }
+  slots: { end: accountMenu }
 }) }}
 
 {{ defraFooter({
@@ -116,7 +125,7 @@ typography.
 
 Every param is optional:
 
-- omit `navigation` to hide the account menu
+- omit `organisation` to hide the regulator in the bar
 - omit `getHelp` to hide the contact block
 - set `licence: false` to drop the Open Government Licence line
 - set `copyright: false` to drop the Crown copyright line
@@ -183,7 +192,7 @@ well, or you get the chrome without the typeface:
 {% from "macros/defra-internal/header/macro.njk" import defraHeader %}
 
 {% block header %}
-  {{ defraHeader({ organisationName: "Environment Agency", navigation: accountNavigation }) }}
+  {{ defraHeader({ organisationName: "Environment Agency", organisation: currentUser.organisation }) }}
 {% endblock %}
 ```
 
@@ -247,9 +256,9 @@ comparison still works, and v0, v1 and v2 stay on GDS chrome.
 
 `defra-internal-docs` is a **variant, not a second brand**: the same two
 components, the same typeface, the same body class. It differs only in the data
-it is handed — no account menu, because nobody is signed in to documentation,
-and no regulator in the navigation's `end` slot, because those pages describe
-the work rather than doing it. The lists come from `buildDocsNavigation` in
+it is handed — no regulator in the bar, because those pages describe the work
+rather than doing it, and no account menu in the navigation's `end` slot,
+because nobody is signed in to documentation. The lists come from `buildDocsNavigation` in
 `app/lib/navigation.js`.
 
 Its chrome is written out once in `app/views/includes/defra-chrome/`
