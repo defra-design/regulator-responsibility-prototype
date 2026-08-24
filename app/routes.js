@@ -775,6 +775,12 @@ const DOCS_TYPE_LABELS = {
 const DOCS_AREAS = {
   caseworking: [
     {
+      title: 'Direct registrants',
+      docs: [
+        'registration-details-design-options'
+      ]
+    },
+    {
       title: 'Compliance checks',
       docs: [
         'regulator-checklist-direct-registrants',
