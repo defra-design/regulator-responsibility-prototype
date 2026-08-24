@@ -1697,10 +1697,34 @@ function registerM3AllocationRoutes (router) {
     })
   }
 
+  // The compliance schemes, the report's second population. Built here for the
+  // same reason the producers' half is: the page is one shared body and it asks
+  // for both, so a journey that supplies only one renders a sub-navigation with
+  // a dead half behind it.
+  function buildAdminSchemeReport (req) {
+    var certs = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var schemes = certs.filter(function (cert) { return cert.type === 'compliance-scheme' })
+    var closed = cocReport.closeSubmissionWindow(schemes, cocReport.CLOSED_WINDOW_SCHEMES)
+    var base = journeyBaseFor('admin-user')
+    return cocReport.buildSchemeReportViewModel(closed, {
+      complianceYear: COMPLIANCE_YEAR,
+      urlsFor: function (cert) { return submissionUrlsFor(cert, base) }
+    })
+  }
+
+  // Validated here rather than trusted from the query, as main does.
+  function adminReportProducerType (req) {
+    return req.query['producer-type'] === 'compliance-scheme'
+      ? 'compliance-scheme'
+      : 'direct-producer'
+  }
+
   router.get('/certificates-of-compliance/allocation/admin-user/dp-report', function (req, res) {
     applyPersonaForJourney(req, 'team-lead')
     res.render(version + '/certificates-of-compliance/allocation/admin-user/dp-report', {
       report: buildAdminReport(req),
+      schemeReport: buildAdminSchemeReport(req),
+      producerType: adminReportProducerType(req),
       version: version
     })
   })
@@ -1721,6 +1745,51 @@ function registerM3AllocationRoutes (router) {
 
   router.get('/certificates-of-compliance/allocation/admin-user/export-report-workbook', buildAdminReportWorkbook)
   router.post('/certificates-of-compliance/allocation/admin-user/export-report-workbook', buildAdminReportWorkbook)
+
+  // The schemes' workbook, and both populations as a single filterable sheet —
+  // the same four downloads main carries, off the same lib functions, because
+  // the report body links to all four whichever journey renders it.
+  function sendAdminSchemeWorkbook (req, res) {
+    reportWorkbook.buildSchemeReportWorkbook(buildAdminSchemeReport(req), { complianceYear: COMPLIANCE_YEAR })
+      .then(function (file) {
+        res.setHeader('Content-Type',
+          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+        res.setHeader('Content-Disposition', 'attachment; filename="' + file.filename + '"')
+        res.send(file.body)
+      })
+      .catch(function (err) {
+        console.error('Report workbook failed:', err.message)
+        res.status(500).send('The report spreadsheet could not be built.')
+      })
+  }
+
+  function sendAdminCsv (res, file) {
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8')
+    res.setHeader('Content-Disposition', 'attachment; filename="' + file.filename + '"')
+    res.send(file.body)
+  }
+
+  function buildAdminFlatReport (req, res) {
+    var report = buildAdminReport(req)
+    sendAdminCsv(res, cocReport.buildFlatReportCsv(
+      report, cocReport.buildCombinedReportRows(report),
+      { complianceYear: COMPLIANCE_YEAR, population: 'Direct producers', filePrefix: 'direct-producers' }))
+  }
+
+  function buildAdminFlatSchemeReport (req, res) {
+    var report = buildAdminSchemeReport(req)
+    sendAdminCsv(res, cocReport.buildFlatReportCsv(
+      report, cocReport.buildCombinedSchemeRows(report),
+      { complianceYear: COMPLIANCE_YEAR, population: 'Compliance schemes', filePrefix: 'compliance-schemes' }))
+  }
+
+  var adminReportBase = '/certificates-of-compliance/allocation/admin-user/'
+  router.get(adminReportBase + 'export-scheme-report-workbook', sendAdminSchemeWorkbook)
+  router.post(adminReportBase + 'export-scheme-report-workbook', sendAdminSchemeWorkbook)
+  router.get(adminReportBase + 'export-report-flat', buildAdminFlatReport)
+  router.post(adminReportBase + 'export-report-flat', buildAdminFlatReport)
+  router.get(adminReportBase + 'export-scheme-report-flat', buildAdminFlatSchemeReport)
+  router.post(adminReportBase + 'export-scheme-report-flat', buildAdminFlatSchemeReport)
 
   router.get('/certificates-of-compliance/allocation/admin-user/certificates', function (req, res) {
     renderTeamLeadCerts(req, res, version + '/certificates-of-compliance/allocation/admin-user/certificates')
