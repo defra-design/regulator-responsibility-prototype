@@ -5,7 +5,7 @@
    inside the allocation experience.
 
    Conditional rendering logic (carried over from the main details page):
-   - When status is "Granted" AND resubmissionStatus is "Accepted" or not
+   - When status is "Granted" AND resubmissionStatus is "Granted" or not
      set: only "Query registration" is shown
    - Otherwise: all three action buttons are shown
 
@@ -15,7 +15,7 @@
                    "/v3/caseworking/manage-registration/allocation/caseworker"
    ============================================================ #}
 <div class="govuk-button-group">
-  {% if submission.displayStatus !== "Granted" or (submission.displayStatus === "Granted" and submission.resubmissionStatus and submission.resubmissionStatus !== "Accepted") %}
+  {% if submission.displayStatus !== "Granted" or (submission.displayStatus === "Granted" and submission.resubmissionStatus and submission.resubmissionStatus !== "Granted") %}
     {{ govukButton({
       text: "Grant registration",
       href: journeyBase + "/grant-registration?ref=" + submission.refNumber
@@ -28,7 +28,7 @@
     classes: "govuk-button--secondary"
   }) }}
 
-  {% if submission.displayStatus !== "Granted" or (submission.displayStatus === "Granted" and submission.resubmissionStatus and submission.resubmissionStatus !== "Accepted") %}
+  {% if submission.displayStatus !== "Granted" or (submission.displayStatus === "Granted" and submission.resubmissionStatus and submission.resubmissionStatus !== "Granted") %}
     {{ govukButton({
       text: "Refuse registration",
       classes: "govuk-button--warning",

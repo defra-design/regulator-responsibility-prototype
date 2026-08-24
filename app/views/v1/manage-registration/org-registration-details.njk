@@ -371,25 +371,25 @@
     Action buttons for managing registration submissions.
     
     Conditional rendering logic:
-    - When submission.status is "Granted" AND resubmissionStatus is "Accepted" or not set:
+    - When submission.status is "Granted" AND resubmissionStatus is "Granted" or not set:
       Only "Query registration" button is shown
-    - When submission.status is "Granted" BUT resubmissionStatus exists and is NOT "Accepted":
+    - When submission.status is "Granted" BUT resubmissionStatus exists and is NOT "Granted":
       All three action buttons are shown (to allow action on the resubmission)
     - For all other statuses: All three action buttons are shown
 
     The submission.status value is set in the route handler (app/routes/v1/index.js)
     and can be "Pending", "Granted", "Refused", "Queried", or "Cancelled".
     
-    The submission.resubmissionStatus can be "Accepted" or other values when a resubmission
+    The submission.resubmissionStatus can be "Granted" or other values when a resubmission
     has been made for a granted registration.
   #}
     <div class="govuk-button-group">
       {# 
       Show Grant and Refuse buttons when:
       - Status is NOT "Granted", OR
-      - Status IS "Granted" BUT resubmissionStatus exists and is NOT "Accepted"
+      - Status IS "Granted" BUT resubmissionStatus exists and is NOT "Granted"
     #}
-      {% if submission.status !== "Granted" or(submission.status === "Granted" and submission.resubmissionStatus and submission.resubmissionStatus !== "Accepted") %}
+      {% if submission.status !== "Granted" or(submission.status === "Granted" and submission.resubmissionStatus and submission.resubmissionStatus !== "Granted") %}
         {{ govukButton({
       text: "Grant registration",
       href: "grant-reg?ref=" + submission.refNumber
@@ -406,9 +406,9 @@
       {# 
       Show Grant and Refuse buttons when:
       - Status is NOT "Granted", OR
-      - Status IS "Granted" BUT resubmissionStatus exists and is NOT "Accepted"
+      - Status IS "Granted" BUT resubmissionStatus exists and is NOT "Granted"
     #}
-      {% if submission.status !== "Granted" or(submission.status === "Granted" and submission.resubmissionStatus and submission.resubmissionStatus !== "Accepted") %}
+      {% if submission.status !== "Granted" or(submission.status === "Granted" and submission.resubmissionStatus and submission.resubmissionStatus !== "Granted") %}
         {{ govukButton({
       text: "Refuse registration",
       classes: "govuk-button--warning",

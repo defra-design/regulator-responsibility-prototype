@@ -92,7 +92,7 @@ function getRegistrationFilterValues(sessionData) {
  * 4. Producer size (large OR small)
  * 5. Submission status (Pending, Granted, Refused, etc.)
  * 6. Relevant year (2025, 2026, etc.)
- * 7. Resubmission status (Pending, Accepted, Rejected)
+ * 7. Resubmission status (Pending, Queried, Granted, Refused)
  * 
  * TEXT SEARCH:
  * - Case-insensitive partial matching
@@ -236,7 +236,7 @@ function filterRegistrationSubmissions(submissions, filterValues) {
   // ============================================
   // Matches ANY selected resubmission status
   // Only filters submissions that HAVE a resubmission status
-  // Statuses: Pending, Accepted, Rejected
+  // Statuses: Pending, Queried, Granted, Refused
   if (selectedResubmissionStatuses && selectedResubmissionStatuses.length > 0) {
     const selectedResubmissionStatusesArray = normaliseToArray(selectedResubmissionStatuses)
     
