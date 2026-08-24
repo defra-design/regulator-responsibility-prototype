@@ -1,10 +1,11 @@
 {# ============================================================
    DESIGN OPTION 1 — sectioned registration details body.
-   Org overview + action buttons stay above a MoJ sub-navigation;
+   Org overview stays above a MoJ sub-navigation in a header band;
    everything else the canonical page shows in one long scroll
    (submission details, compliance checks, payment details,
    submission history) is split into one section per nav item,
-   driven server-side by ?section=.
+   driven server-side by ?section=. The action buttons have their
+   own "Take action" section, admin user only.
 
    Copy for the org overview, submission details, payment details
    and submission history sections is carried verbatim from
@@ -136,11 +137,6 @@
 
     </div>
 
-    {# Action buttons (Grant / Query / Refuse) — allocation flow. #}
-    {% if isTeamLead %}
-      {% include "v3/direct-registrants/registration/includes/detail-action-buttons.njk" %}
-    {% endif %}
-
     {% include "v3/direct-registrants/registration/includes/details-options/tabs-sub-nav.njk" %}
 
     {% if section == 'submission-details' %}
@@ -152,6 +148,12 @@
       {% include "v3/direct-registrants/registration/includes/payment-details-list.njk" %}
     {% elif section == 'submission-history' %}
       {% include "v3/direct-registrants/registration/includes/activity.njk" %}
+    {% elif section == 'take-action' %}
+      <h2 class="govuk-heading-l">Take action</h2>
+      {# Action buttons (Grant / Query / Refuse) — allocation flow. #}
+      {% if isTeamLead %}
+        {% include "v3/direct-registrants/registration/includes/detail-action-buttons.njk" %}
+      {% endif %}
     {% endif %}
 
     <p class="govuk-body govuk-!-margin-top-6">

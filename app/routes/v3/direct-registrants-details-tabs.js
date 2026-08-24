@@ -58,7 +58,7 @@ var STATUS_TAG_CLASSES = {
   'Refused': 'govuk-tag--red'
 }
 
-var SECTIONS = ['submission-details', 'compliance-checks', 'payment-details', 'submission-history']
+var SECTIONS = ['submission-details', 'compliance-checks', 'payment-details', 'submission-history', 'take-action']
 
 // ============================================
 // HELPERS — mirrors direct-registrants-registration.js
