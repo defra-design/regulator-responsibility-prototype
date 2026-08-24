@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-24T10:45:46.922Z",
+  "generatedAt": "2026-08-24T13:17:54.583Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -6224,13 +6224,44 @@
     ],
     "design-system-branding": [
       {
-        "slug": "regulator-context-right-aligned-on-mobile",
-        "title": "change(branding): keep the regulator to the right on small viewports",
-        "body": "Why below tablet the regulator name dropped out of the navigation row and\nstacked left-aligned underneath it, reading as a stray line of body text\nrather than as context for the band. It now sits opposite the navigation at\nevery width, hard against the right edge, as it already did from tablet up.\n\nThe band's width container becomes a flex row at all widths rather than from\ntablet, and the regulator is right-aligned so it stays flush when it wraps at\n320px. From tablet it no longer shrinks: the navigation is a wrapping row\nthere and can give way instead, which stops the regulator splitting over two\nlines at widths where the band is half empty.\n\n\nClaude-Session: https://claude.ai/code/session_019tvU6b6rccLCvk6wLs7z4c",
+        "slug": "regulator-in-header-account-in-navigation",
+        "title": "docs(branding): update the component docs for the swapped bars",
+        "body": "The implementation doc and the component README both described the header as\nholding the signed-in person and the band as holding the regulator. Both now\ndescribe the pair the other way round, and the verbatim template and SCSS\nblocks in the doc are re-synced from source.\n\n\nClaude-Session: https://claude.ai/code/session_019tvU6b6rccLCvk6wLs7z4c",
         "date": "2026-08-24",
-        "isoDate": "2026-08-24T11:44:53+01:00",
+        "isoDate": "2026-08-24T14:14:51+01:00",
+        "fileCount": 10,
+        "commits": [
+          {
+            "sha": "f2f8ea7cc20ab724637c542af5fc8cbe80e14747",
+            "shortSha": "f2f8ea7",
+            "subject": "docs(branding): update the component docs for the swapped bars",
+            "isoDate": "2026-08-24T14:14:51+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f2f8ea7cc20ab724637c542af5fc8cbe80e14747"
+          },
+          {
+            "sha": "04def917e4b22281d6eb142db90a6ee315216f5f",
+            "shortSha": "04def91",
+            "subject": "change(branding): swap the regulator and the account menu between the bars",
+            "isoDate": "2026-08-24T14:10:39+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/04def917e4b22281d6eb142db90a6ee315216f5f"
+          }
+        ]
+      },
+      {
+        "slug": "regulator-context-right-aligned-on-mobile",
+        "title": "change(branding): line the regulator up with the service name",
+        "body": "Why with the row centred, the regulator floated in the gap between the service\nname and the links wherever the navigation stacked — tied to neither, and\nreading as a third thing in the band rather than as context for the service.\nIt now sits on the same line as the service name at every width.\n\nThe row aligns on the baseline instead of the centre. A flex container takes\nits baseline from its first item, which is the service name, so the regulator\nholds that line however many rows the links below it take.\n\n\nClaude-Session: https://claude.ai/code/session_019tvU6b6rccLCvk6wLs7z4c",
+        "date": "2026-08-24",
+        "isoDate": "2026-08-24T14:01:29+01:00",
         "fileCount": 1,
         "commits": [
+          {
+            "sha": "061f6a5e12df40275a73d6ee00c21949cf592705",
+            "shortSha": "061f6a5",
+            "subject": "change(branding): line the regulator up with the service name",
+            "isoDate": "2026-08-24T14:01:29+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/061f6a5e12df40275a73d6ee00c21949cf592705"
+          },
           {
             "sha": "6d021cc2609f25bcc60506f4217651bb2ad889ac",
             "shortSha": "6d021cc",
@@ -6790,23 +6821,6 @@
             "subject": "refactor(branding): rename the Defra chrome classes off the Home Office prefix",
             "isoDate": "2026-08-13T16:48:52+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/152fe0993fb32656a259042ba9683bc23be044de"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "docs(branding): point the component README at the implementation doc",
-        "body": "Why someone arriving at the macros needs to know the handover page exists,\nand that the previews it embeds live in a folder the README does not\notherwise mention.",
-        "date": "2026-08-13",
-        "isoDate": "2026-08-13T15:43:10+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "588796a5e1916135338d8dc3a97e49362c3873a8",
-            "shortSha": "588796a",
-            "subject": "docs(branding): point the component README at the implementation doc",
-            "isoDate": "2026-08-13T15:43:10+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/588796a5e1916135338d8dc3a97e49362c3873a8"
           }
         ]
       }
