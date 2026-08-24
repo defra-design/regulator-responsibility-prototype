@@ -373,6 +373,14 @@
             <li><a href="/v3/direct-registrants/registration/basic-user/scenario" class="govuk-link">Basic user</a></li>
           </ul>
 
+          {{ govukDetails({
+            summaryText: "Design options (2)",
+            html: '<ul class="govuk-list govuk-list--spaced">
+              <li><a href="/v3/direct-registrants/registration/admin-user/registration-details--tabs?orgId=212223" class="govuk-link">Registration details — sectioned</a><br><span class="govuk-body-s">Sub-navigation splits submission details, compliance checks, payment details and submission history</span></li>
+              <li><a href="/v3/direct-registrants/registration/admin-user/registration-details--task-list?orgId=212223" class="govuk-link">Registration details — task list</a><br><span class="govuk-body-s">The compliance checklist as a task list, with automated Companies House checks marked Verified</span></li>
+            </ul>'
+          }) }}
+
           {{ milestoneChanges(changesByMilestone, "direct-registrants-registration") }}
         </div>
 
