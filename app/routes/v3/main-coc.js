@@ -16,6 +16,7 @@ var certificatesData = require('../../data/certificates.json')
 var cocUtils = require('../../lib/coc-utils')
 var cocReport = require('../../lib/coc-report')
 var reportWorkbook = require('../../lib/report-workbook')
+var reportFileView = require('../../lib/report-file-view')
 var dateUtils = require('../../utils/date-utils')
 var getObligationStatus = cocUtils.getObligationStatus
 var getMaterialBreakdown = cocUtils.getMaterialBreakdown
@@ -2255,6 +2256,80 @@ function registerMainCocRoutes (router) {
   router.post('/certificates-of-compliance/main/export-report-flat', buildFlatReportExport)
   router.get('/certificates-of-compliance/main/export-scheme-report-flat', buildFlatSchemeReportExport)
   router.post('/certificates-of-compliance/main/export-scheme-report-flat', buildFlatSchemeReportExport)
+
+  // ------------------------------------------
+  // GET /main/view-report-workbook — the spreadsheet, in the browser
+  // GET /main/view-scheme-report-workbook — the schemes' one, the same way
+  // GET /main/view-report-flat — the single sheet, in the browser
+  // GET /main/view-scheme-report-flat — the schemes' single sheet
+  // ------------------------------------------
+  //
+  // The report page's two links now open the file rather than hand it over.
+  // Nobody can open an .xlsx from a prototype, and "what is in this?" is the
+  // first thing anyone asks of a download — so the sheets are shown with the
+  // data-table component the prototype already views producer submission files
+  // with, and the download itself is a button on the page.
+  //
+  // The rows come from the same lib functions the export routes go through, so
+  // the page and the file cannot drift on columns, order or filename.
+  var mainBase = '/' + version + '/certificates-of-compliance/main'
+
+  function renderReportFile (req, res, file) {
+    res.render(version + '/certificates-of-compliance/main/view-report-file', {
+      file: file,
+      version: version
+    })
+  }
+
+  router.get('/certificates-of-compliance/main/view-report-workbook', function (req, res) {
+    renderReportFile(req, res, reportFileView.buildWorkbookFileView(
+      reportWorkbook.buildReportWorkbookPreview(buildReport(req), { complianceYear: COMPLIANCE_YEAR }),
+      {
+        sheet: req.query.sheet,
+        populationLabel: 'Direct producers',
+        downloadUrl: mainBase + '/export-report-workbook',
+        backUrl: mainBase + '/dp-report',
+        sheetUrlFor: function (id) { return mainBase + '/view-report-workbook?sheet=' + id }
+      }))
+  })
+
+  router.get('/certificates-of-compliance/main/view-scheme-report-workbook', function (req, res) {
+    renderReportFile(req, res, reportFileView.buildWorkbookFileView(
+      reportWorkbook.buildSchemeReportWorkbookPreview(buildSchemeReport(req), { complianceYear: COMPLIANCE_YEAR }),
+      {
+        sheet: req.query.sheet,
+        populationLabel: 'Compliance schemes',
+        downloadUrl: mainBase + '/export-scheme-report-workbook',
+        backUrl: mainBase + '/dp-report?producer-type=compliance-scheme',
+        sheetUrlFor: function (id) { return mainBase + '/view-scheme-report-workbook?sheet=' + id }
+      }))
+  })
+
+  router.get('/certificates-of-compliance/main/view-report-flat', function (req, res) {
+    var report = buildReport(req)
+    var opts = { complianceYear: COMPLIANCE_YEAR, filePrefix: 'direct-producers' }
+    renderReportFile(req, res, reportFileView.buildFlatFileView(
+      cocReport.buildFlatReportTable(report, cocReport.buildCombinedReportRows(report)),
+      cocReport.flatReportFilename(opts),
+      {
+        populationLabel: 'Direct producers',
+        downloadUrl: mainBase + '/export-report-flat',
+        backUrl: mainBase + '/dp-report'
+      }))
+  })
+
+  router.get('/certificates-of-compliance/main/view-scheme-report-flat', function (req, res) {
+    var report = buildSchemeReport(req)
+    var opts = { complianceYear: COMPLIANCE_YEAR, filePrefix: 'compliance-schemes' }
+    renderReportFile(req, res, reportFileView.buildFlatFileView(
+      cocReport.buildFlatReportTable(report, cocReport.buildCombinedSchemeRows(report)),
+      cocReport.flatReportFilename(opts),
+      {
+        populationLabel: 'Compliance schemes',
+        downloadUrl: mainBase + '/export-scheme-report-flat',
+        backUrl: mainBase + '/dp-report?producer-type=compliance-scheme'
+      }))
+  })
 }
 
 module.exports = { registerMainCocRoutes }
