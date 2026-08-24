@@ -19,6 +19,8 @@
 //   navigation         places to go   -> govukServiceNavigation's own list
 //   accountNavigation  who you are    -> govukServiceNavigation's `end` slot
 //
+// `navigation` is currently empty for the service — see buildNavigation below.
+//
 // Both go to the green band, at opposite ends of it, and both use the item
 // shape govuk-frontend's service navigation defines — { text, href, current } —
 // because a list of links is a list of links, and one shape means a service
@@ -33,17 +35,25 @@
 /**
  * The service links — the green band under the Defra bar.
  *
+ * DELIBERATELY EMPTY. The band carried Search and Manage account; both have
+ * gone, and neither is coming back until it has been designed:
+ *
+ *   Search          never went anywhere. It was a "#" placeholder standing in
+ *                   for a service-wide search that has not been worked through.
+ *   Manage account  went to a real page, but a link in the chrome puts account
+ *                   admin beside the work rather than among the tasks. It is a
+ *                   task, so it sits on the index pages with the rest of them.
+ *
+ * The service navigation renders with no links for an empty list — the service
+ * name and the account menu still show. Keeping the builder rather than the
+ * array means the day either link is designed, it is one entry back in here and
+ * every branded page picks it up.
+ *
  * `current` is exact-match on the request path, which is how the real service
- * derives it (`request?.path === '/about'`). Search is still a "#" placeholder,
- * so it always resolves false; the comparison is there so the highlight works
- * the moment it becomes a real path.
+ * derives it (`request?.path === '/about'`), and how any entry added here
+ * should compute it.
  *
- * Manage account points at the real page. The index pages used to carry a
- * "Manage your account" link and it was removed as duplication of this one —
- * which it only is if this one goes somewhere. It was the last working route
- * into that four-page journey.
- *
- * Matched on `originalUrl`, NOT `req.path`. This middleware runs inside the
+ * Match on `originalUrl`, NOT `req.path`. This middleware runs inside the
  * router that `setupRouter("/v3")` mounts at /v3, and Express strips a mount
  * prefix from `req.path` — so a page at /v3/manage-account/manage-account sees
  * only /manage-account/manage-account, and never matches an href that has to
@@ -53,14 +63,8 @@
  * @param {string} version the version prefix, from res.locals.version
  * @returns {Array<{text: string, href: string, current: boolean}>}
  */
-function buildNavigation (req, version) {
-  const path = ((req && req.originalUrl) || '').split('?')[0]
-  const account = '/' + (version || 'v3') + '/manage-account/manage-account'
-
-  return [
-    { text: 'Search', href: '#', current: path === '#' },
-    { text: 'Manage account', href: account, current: path === account }
-  ]
+function buildNavigation (req, version) { // eslint-disable-line no-unused-vars
+  return []
 }
 
 /**
