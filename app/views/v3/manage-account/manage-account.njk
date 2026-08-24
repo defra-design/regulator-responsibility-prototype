@@ -4,12 +4,11 @@
    back link and language selector the layout's default already builds, plus a
    second copy of the phase banner the layout renders just above it.
 
-   Inheriting the default also fixes where the back link goes. It was pinned to
-   the regulator index, which was right while that index was the only way in.
-   The service navigation now offers Manage account from every page, so "home"
-   is wherever you happened to come from — which is what the default's
-   `history.back()` does. The sibling section pages keep their pinned "Back to
-   home": they are still reached from the index. #}
+   Inheriting the default also decides where the back link goes. It was pinned
+   to the regulator index; the default's `history.back()` returns to whichever
+   page you came from, which is that index again now the service navigation no
+   longer carries Manage account. The sibling section pages keep their pinned
+   "Back to home". #}
 
 {% block content%}
 <div class="govuk-grid-row">

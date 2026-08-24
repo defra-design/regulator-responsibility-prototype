@@ -66,6 +66,14 @@ Neither list is written in a template. They are built upstream in
 builds them in its Nunjucks context (`build-navigation.js` → `context.js` →
 `page.njk`). That file is the worked example.
 
+`navigation` is currently **empty** for the service, so the band shows the
+service name and the account menu and nothing between them. It carried Search
+and Manage account: Search was a `"#"` placeholder for a search nobody has
+designed, and Manage account is a task the regulator does, so it sits on the
+index pages with the other tasks rather than in the chrome. `buildNavigation`
+is kept rather than replaced by an empty array — whichever link is designed
+first is one entry back in, and every branded page picks it up.
+
 `.defra-internal` on `<body>` only restyles the navigation. The GDS grey band
 becomes a light tint of the brand green, the links become green, and hover
 darkens the green. Everything else is govuk-frontend's, untouched: no underline

@@ -392,6 +392,8 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");</code></pre>
 
           <p class="govuk-body">Only the colours differ. <code>.defra-internal</code> on <code>&lt;body&gt;</code> swaps the GDS grey band for a light tint of the brand green and makes the links green. Hover darkens the green. Everything else is govuk-frontend's, untouched: no underline until hover, the thick hover underline, the yellow focus state, the current-page marker and the mobile Menu button. If your codebase has the service navigation, you already have this.</p>
 
+          <p class="govuk-body">The prototype's own service currently passes an <strong>empty</strong> <code>navigation</code> list, so the band shows the service name and the account menu and nothing between them. It carried Search and Manage account; Search was a placeholder for a search nobody has designed, and Manage account belongs among the regulator's tasks on the index pages rather than in the chrome. The example below keeps two links because the component is what is being shown.</p>
+
           <p class="govuk-body">The band carries the service name and its links at one end, and the signed-in person and Sign out at the other, in the component's <code>end</code> slot. The Defra styles make the two ends a flex row that aligns on the baseline, so the account menu holds the service name's line at every width, and hangs at the right edge rather than dropping underneath on a phone.</p>
 
           <div class="x-example">
@@ -713,7 +715,7 @@ export function buildAccountNavigation(request) {
 {% endblock %}</code></pre>
           </div>
 
-          <p class="govuk-body"><code>navigation</code> keeps exactly the meaning it already has, so nothing that reads it changes. The prototype's equivalent of these two files is <code>app/lib/navigation.js</code>.</p>
+          <p class="govuk-body"><code>navigation</code> keeps exactly the meaning it already has, so nothing that reads it changes. The prototype's equivalent of these two files is <code>app/lib/navigation.js</code>, whose <code>buildNavigation</code> returns an empty list for the service — the builder is kept rather than the array so the first link that gets designed is one entry back in.</p>
 
           <p class="govuk-body">Two strings in the account menu are fixed by convention: <strong>Sign out</strong> and the <strong>Signed in as</strong> prefix. They used to be hardcoded in the component, which made that automatic; they are caller data now, so the convention is written down instead. One service should not name the same action two things. The routes are the service's own.</p>
 
