@@ -1,0 +1,145 @@
+{# ============================================================
+   Single task-page — carries one or more compliance checks (reg-NN).
+   Generic template for every task in the task-list checklist
+   (registration-details--task-list.njk).
+
+   Layout pattern adapted from
+   app/views/v3/caseworking/compliance-checking/includes/check-detail.njk:
+   guidance leads for judgement checks, automated result panels for rule
+   checks, the Companies House "declared vs Companies House vs result"
+   summary-list shape for CH-backed checks, and the collapsed
+   "How this check is done manually" Details component.
+
+   Inputs (from the route):
+     submission    the registration submission
+     task          { slug, title, checkIds }
+     checks        [{ id, title, tier, whatToVerify, howDone, dataTool,
+                      result: { status, summary, fields, ch } }, ...]
+     reviewed      boolean — this task has been marked reviewed by a person
+     autoState     'verified' | 'na' | 'review' — the system's own rollup for
+                   this task, ignoring any session mark. 'verified' and 'na'
+                   both need no human input, so show no mark-as-reviewed
+                   control; only 'review' does.
+     taskListUrl   back link target
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  {{ task.title }} – {{ submission.orgName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back to checklist",
+    href: taskListUrl
+  }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">{{ submission.orgName }} &middot; {{ submission.typeLabel }}</span>
+    <h1 class="govuk-heading-l govuk-!-margin-bottom-6">{{ task.title }}</h1>
+
+    {% set checkTagMap = {
+      verified: { text: "Pass", classes: "govuk-tag--green" },
+      review: { text: "Needs review", classes: "govuk-tag--blue" },
+      na: { text: "Not applicable", classes: "govuk-tag--grey" }
+    } %}
+
+    {% for check in checks %}
+      <h2 class="govuk-heading-m{% if not loop.first %} govuk-!-margin-top-8{% endif %}">{{ check.title }}</h2>
+      <p class="govuk-body">{{ check.whatToVerify }}</p>
+
+      {% set result = check.result %}
+
+      {% if result.ch %}
+        {# ── Companies House check ─────────────────────────────────────── #}
+        <h3 class="govuk-heading-s">Companies House check</h3>
+        {% if result.ch.personResults %}
+          {% set personRows = [] %}
+          {% for pr in result.ch.personResults %}
+            {% set personRows = (personRows.push({
+              key: { text: pr.personName + " (" + pr.personType + ")" },
+              value: { text: pr.reason }
+            }), personRows) %}
+          {% endfor %}
+          {{ govukSummaryList({ rows: personRows }) }}
+          {% set overallTag = checkTagMap[result.status] %}
+          <p class="govuk-body">{{ govukTag({ text: overallTag.text, classes: overallTag.classes }) }}</p>
+          <p class="govuk-hint">Checked automatically against Companies House — you do not need to look it up separately.{% if result.ch.source == 'mock' %} Uses sample data in this prototype.{% endif %}</p>
+        {% elif result.ch.available %}
+          {% set chResultHtml %}{{ govukTag({ text: result.ch.tag.text, classes: result.ch.tag.classes }) }}{% endset %}
+          {{ govukSummaryList({
+            rows: [
+              { key: { text: "Submitted" }, value: { text: result.ch.declared } },
+              { key: { text: "Companies House" }, value: { text: result.ch.chValue } },
+              { key: { text: "Result" }, value: { html: chResultHtml } }
+            ]
+          }) }}
+          <p class="govuk-body">{{ result.ch.reason }}</p>
+          <p class="govuk-hint">Checked automatically against Companies House — you do not need to look it up separately.{% if result.ch.source == 'mock' %} Uses sample data in this prototype.{% endif %}</p>
+        {% else %}
+          {{ govukWarningText({ text: "Could not verify automatically: " + result.ch.reason, iconFallbackText: "Warning" }) }}
+          <p class="govuk-body">Check this manually on Companies House.</p>
+        {% endif %}
+      {% else %}
+        {# ── Field evidence / system result ──────────────────────────────── #}
+        {% if result.fields and result.fields.length %}
+          {% set fieldRows = [] %}
+          {% for field in result.fields %}
+            {% if field.empty %}
+              {% set fieldRows = (fieldRows.push({ key: { text: field.label }, value: { html: '<span class="app-empty-state">No data</span>' } }), fieldRows) %}
+            {% else %}
+              {% set fieldRows = (fieldRows.push({ key: { text: field.label }, value: { text: field.value } }), fieldRows) %}
+            {% endif %}
+          {% endfor %}
+          {{ govukSummaryList({ rows: fieldRows }) }}
+        {% endif %}
+
+        {% if check.tier == "rule" or check.tier == "flag" %}
+          {% set resultTag = checkTagMap[result.status] %}
+          <p class="govuk-body">{{ govukTag({ text: resultTag.text, classes: resultTag.classes }) }}</p>
+          <p class="govuk-body">{{ result.summary }}</p>
+          <p class="govuk-hint">Checked automatically against the submitted data — you do not need to look it up separately.</p>
+        {% endif %}
+      {% endif %}
+
+      {% set manualHtml %}
+        {{ govukSummaryList({
+          rows: [
+            { key: { text: "How it's done" }, value: { text: check.howDone } },
+            { key: { text: "Data or tool" }, value: { text: check.dataTool } }
+          ],
+          classes: "govuk-!-margin-bottom-0"
+        }) }}
+      {% endset %}
+      {{ govukDetails({ summaryText: "How this check is done manually", html: manualHtml }) }}
+    {% endfor %}
+
+    {# ── Action ─────────────────────────────────────────────────────────── #}
+    {% if autoState == "verified" %}
+      <p class="govuk-body govuk-!-margin-top-6 govuk-!-font-weight-bold">No action needed — the system has completed this check.</p>
+    {% elif autoState == "na" %}
+      <p class="govuk-body govuk-!-margin-top-6 govuk-!-font-weight-bold">No action needed — this does not apply to this registration.</p>
+    {% elif reviewed %}
+      <form method="post" action="{{ journeyBase }}/registration-check/mark-reviewed" class="govuk-!-margin-top-6">
+        <input type="hidden" name="orgId" value="{{ submission.orgId }}">
+        <input type="hidden" name="task" value="{{ task.slug }}">
+        {{ govukTag({ text: "Reviewed", classes: "govuk-tag--green govuk-!-margin-bottom-4" }) }}
+        <p class="govuk-body">You have marked this task as reviewed.</p>
+        {{ govukButton({ text: "Mark as not reviewed", classes: "govuk-button--secondary", name: "unmark", value: "true" }) }}
+      </form>
+    {% else %}
+      <form method="post" action="{{ journeyBase }}/registration-check/mark-reviewed" class="govuk-!-margin-top-6">
+        <input type="hidden" name="orgId" value="{{ submission.orgId }}">
+        <input type="hidden" name="task" value="{{ task.slug }}">
+        {{ govukButton({ text: "Mark as reviewed" }) }}
+      </form>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}
