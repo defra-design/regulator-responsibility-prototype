@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-24T07:41:10.692Z",
+  "generatedAt": "2026-08-24T08:12:21.259Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -4258,12 +4258,26 @@
     "caseworking-submission-allocation": [
       {
         "slug": "direct-registrants-registration",
-        "title": "feat(direct-registrants): remove the resubmission filter — the tabs cover it",
-        "body": "Why resubmission statuses now use the registration vocabulary (Pending,\nQueried, Granted, Refused), the same set the status tabs already split\nby — so the last remaining filter group was redundant and the panel,\nits routes and its session key are gone.",
+        "title": "data(submissions): make resubmission statuses consistent with registration status",
+        "body": "Why a row's resubmission tag could contradict its own status — a pending\nregistration showing a granted resubmission, a refused registration with\na pending one. The rules, now held in the data and documented in the\nfeature README:\n\n- Pending: anything except Granted (22 rows corrected across top-level\n  and nested scheme submissions)\n- Queried: nothing or Queried\n- Granted: nothing or Granted\n- Refused: nothing or Refused\n\nCancelled rows are untouched — no rule agreed for them yet.",
         "date": "2026-08-24",
-        "isoDate": "2026-08-24T08:40:46+01:00",
-        "fileCount": 39,
+        "isoDate": "2026-08-24T09:12:20+01:00",
+        "fileCount": 40,
         "commits": [
+          {
+            "sha": "decad6cad16006b1f78bcb4ecd3e8a2bc5e8841d",
+            "shortSha": "decad6c",
+            "subject": "data(submissions): make resubmission statuses consistent with registration status",
+            "isoDate": "2026-08-24T09:12:20+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/decad6cad16006b1f78bcb4ecd3e8a2bc5e8841d"
+          },
+          {
+            "sha": "b599f5b867aee393d3c54e94bceaa3748ab0da68",
+            "shortSha": "b599f5b",
+            "subject": "fix(direct-registrants): land the registrations link at the top of the page",
+            "isoDate": "2026-08-24T09:09:20+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b599f5b867aee393d3c54e94bceaa3748ab0da68"
+          },
           {
             "sha": "424d415c153129c6e976f0f0d83c62e03ff6aa68",
             "shortSha": "424d415",
@@ -6004,12 +6018,26 @@
     "direct-registrants-registration": [
       {
         "slug": "direct-registrants-registration",
-        "title": "feat(direct-registrants): remove the resubmission filter — the tabs cover it",
-        "body": "Why resubmission statuses now use the registration vocabulary (Pending,\nQueried, Granted, Refused), the same set the status tabs already split\nby — so the last remaining filter group was redundant and the panel,\nits routes and its session key are gone.",
+        "title": "data(submissions): make resubmission statuses consistent with registration status",
+        "body": "Why a row's resubmission tag could contradict its own status — a pending\nregistration showing a granted resubmission, a refused registration with\na pending one. The rules, now held in the data and documented in the\nfeature README:\n\n- Pending: anything except Granted (22 rows corrected across top-level\n  and nested scheme submissions)\n- Queried: nothing or Queried\n- Granted: nothing or Granted\n- Refused: nothing or Refused\n\nCancelled rows are untouched — no rule agreed for them yet.",
         "date": "2026-08-24",
-        "isoDate": "2026-08-24T08:40:46+01:00",
-        "fileCount": 39,
+        "isoDate": "2026-08-24T09:12:20+01:00",
+        "fileCount": 40,
         "commits": [
+          {
+            "sha": "decad6cad16006b1f78bcb4ecd3e8a2bc5e8841d",
+            "shortSha": "decad6c",
+            "subject": "data(submissions): make resubmission statuses consistent with registration status",
+            "isoDate": "2026-08-24T09:12:20+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/decad6cad16006b1f78bcb4ecd3e8a2bc5e8841d"
+          },
+          {
+            "sha": "b599f5b867aee393d3c54e94bceaa3748ab0da68",
+            "shortSha": "b599f5b",
+            "subject": "fix(direct-registrants): land the registrations link at the top of the page",
+            "isoDate": "2026-08-24T09:09:20+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b599f5b867aee393d3c54e94bceaa3748ab0da68"
+          },
           {
             "sha": "424d415c153129c6e976f0f0d83c62e03ff6aa68",
             "shortSha": "424d415",
