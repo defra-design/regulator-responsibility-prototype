@@ -7,7 +7,7 @@
 
   <!-- Index metadata — read by the /docs listing. Keep these accurate. -->
   <title>Header and service navigation</title>
-  <meta name="description" content="How the Defra header and the service navigation stack as a pair, and what each one carries.">
+  <meta name="description" content="How the Defra header and the service navigation stack as a pair, and what each one carries. The bar names the two organisations; the band names the service and the person signed in.">
   <meta name="artifact-type" content="reference">
   <meta name="artifact-date" content="2026-08-17">
 
@@ -62,7 +62,7 @@
           <p class="govuk-body-l">What every branded page actually renders: the header and the service navigation stacked as a pair.</p>
 
           <h2 class="govuk-heading-l" id="the-pair">The pair</h2>
-          <p class="govuk-body">The bar identifies the department and the person signed in. The band below identifies the service, carries its links, and states the regulator they work for.</p>
+          <p class="govuk-body">The bar names two organisations: the department that owns the service, and the regulator the signed-in person works for. The band below names the service, carries its links, and ends with the person signed in and their way out.</p>
           <div class="x-example">
             <div class="x-example__bar">
               <span class="x-example__label">Header and service navigation</span>
@@ -76,6 +76,7 @@
           <h2 class="govuk-heading-l" id="how-it-works">How it works</h2>
           <ul class="govuk-list govuk-list--bullet">
             <li>the two components are siblings, in that order &mdash; the header does not contain the navigation</li>
+            <li>organisations go in the bar and people go in the band, so which regulator you are in is read before anything else on the page</li>
             <li>the green keyline always closes the bar, so either component works alone or as a pair</li>
             <li>the navigation is govuk-frontend's own component &mdash; only its colours change</li>
           </ul>

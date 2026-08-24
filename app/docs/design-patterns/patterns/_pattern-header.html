@@ -7,7 +7,7 @@
 
   <!-- Index metadata — read by the /docs listing. Keep these accurate. -->
   <title>Header</title>
-  <meta name="description" content="The Defra top bar for internal regulator services — department, signed-in user and organisation.">
+  <meta name="description" content="The Defra top bar for internal regulator services — the department that owns the service, and the regulator the signed-in person works for.">
   <meta name="artifact-type" content="reference">
   <meta name="artifact-date" content="2026-08-17">
 
@@ -59,10 +59,10 @@
 
         <div class="govuk-grid-column-three-quarters">
           <h1 class="govuk-heading-xl">Header</h1>
-          <p class="govuk-body-l">The top bar on an internal Defra regulator service. It replaces the GOV.UK header and tells a signed-in user which department they are in, who they are signed in as, and which organisation they are working under.</p>
+          <p class="govuk-body-l">The top bar on an internal Defra regulator service. It replaces the GOV.UK header and names two organisations: the department that owns the service, and the regulator the signed-in person is working under.</p>
 
           <h2 class="govuk-heading-l" id="example">Example</h2>
-          <p class="govuk-body">A Defra logo replaces the GOV.UK logo &mdash; text with the GOV.UK crest and a green keyline. The signed-in user&rsquo;s name and organisation sit on the right.</p>
+          <p class="govuk-body">A Defra logo replaces the GOV.UK logo &mdash; text with the GOV.UK crest and a green keyline. The regulator the signed-in person works for sits on the right.</p>
           <div class="x-example">
             <div class="x-example__bar">
               <span class="x-example__label">Header</span>
@@ -75,7 +75,7 @@
           <p class="govuk-body">Use this header on internal, staff-facing regulator services &mdash; the ones people sign in to do their job, rather than the ones citizens use.</p>
           <ul class="govuk-list govuk-list--bullet">
             <li>when the service is Defra-branded rather than GOV.UK-branded</li>
-            <li>when users are signed in and need to see which account and organisation they are working under</li>
+            <li>when users are signed in and need to see which organisation they are working under</li>
             <li>when the service sits alongside other Defra regulator tools and should feel like part of the same estate</li>
           </ul>
 
@@ -83,13 +83,14 @@
           <ul class="govuk-list govuk-list--bullet">
             <li>do not use it on public-facing services &mdash; those keep the GOV.UK header</li>
             <li>do not put the service name or its links in this component &mdash; they belong in the <a class="govuk-link" href="_pattern-service-navigation">service navigation</a> that sits beneath it</li>
-            <li>do not use it to show a user&rsquo;s permissions or role &mdash; it identifies who someone is, not what they can do</li>
+            <li>do not use it to show a user&rsquo;s permissions or role &mdash; it identifies where someone is working, not what they can do</li>
           </ul>
 
           <h2 class="govuk-heading-l" id="how-it-works">How it works</h2>
           <ul class="govuk-list govuk-list--bullet">
             <li>the department comes first, on the left, and always links home</li>
-            <li>the signed-in user&rsquo;s name and organisation sit on the right, so people working across several organisations can see which one they are in</li>
+            <li>the regulator sits on the right, so people working across several organisations can see which one they are in</li>
+            <li>the person&rsquo;s own name is not here &mdash; it sits at the end of the <a class="govuk-link" href="_pattern-service-navigation">service navigation</a>, so the bar stays a pair of organisations</li>
             <li>the service name is not here &mdash; the header identifies the department, the service navigation identifies the service</li>
             <li>on its own the header carries the green keyline that closes it; paired with the service navigation the keyline moves down, so the line closes the whole block rather than cutting between the two</li>
           </ul>
