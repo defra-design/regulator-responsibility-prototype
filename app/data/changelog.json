@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-24T08:18:44.392Z",
+  "generatedAt": "2026-08-24T08:26:37.158Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -4258,12 +4258,19 @@
     "caseworking-submission-allocation": [
       {
         "slug": "direct-registrants-registration",
-        "title": "fix(manage-registration): drop Cancelled from registration status handling",
-        "body": "Why no registration submission can be Cancelled any more:\n\n- the v1 and v3 filter options no longer offer it\n- the status URL map and filtering-lib comments drop it\n- the direct-registrants journey removes its tag class, sort rank and\n  the out-of-tabs bucket — every submission now sits in exactly one tab",
+        "title": "feat(direct-registrants): date-order every tab and assign all completed work",
+        "body": "Why the tabs mixed sort logics and completed reviews could sit\nunassigned:\n\n- Pending and Assigned to me sort by date submitted, oldest first —\n  the longest-waiting case surfaces at the top\n- Queried, Granted and Refused sort most recent first\n- every granted and refused submission is seeded with an assignee: a\n  completed review always has a reviewer, so those pools never show\n  Unassigned",
         "date": "2026-08-24",
-        "isoDate": "2026-08-24T09:18:44+01:00",
+        "isoDate": "2026-08-24T09:26:28+01:00",
         "fileCount": 40,
         "commits": [
+          {
+            "sha": "876116b52c4d211c27d89f353036ca06c3825030",
+            "shortSha": "876116b",
+            "subject": "feat(direct-registrants): date-order every tab and assign all completed work",
+            "isoDate": "2026-08-24T09:26:28+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/876116b52c4d211c27d89f353036ca06c3825030"
+          },
           {
             "sha": "2afd278217a6346d5c8c1e0e2bd2a3f26fcd00c8",
             "shortSha": "2afd278",
@@ -6025,12 +6032,19 @@
     "direct-registrants-registration": [
       {
         "slug": "direct-registrants-registration",
-        "title": "fix(manage-registration): drop Cancelled from registration status handling",
-        "body": "Why no registration submission can be Cancelled any more:\n\n- the v1 and v3 filter options no longer offer it\n- the status URL map and filtering-lib comments drop it\n- the direct-registrants journey removes its tag class, sort rank and\n  the out-of-tabs bucket — every submission now sits in exactly one tab",
+        "title": "feat(direct-registrants): date-order every tab and assign all completed work",
+        "body": "Why the tabs mixed sort logics and completed reviews could sit\nunassigned:\n\n- Pending and Assigned to me sort by date submitted, oldest first —\n  the longest-waiting case surfaces at the top\n- Queried, Granted and Refused sort most recent first\n- every granted and refused submission is seeded with an assignee: a\n  completed review always has a reviewer, so those pools never show\n  Unassigned",
         "date": "2026-08-24",
-        "isoDate": "2026-08-24T09:18:44+01:00",
+        "isoDate": "2026-08-24T09:26:28+01:00",
         "fileCount": 40,
         "commits": [
+          {
+            "sha": "876116b52c4d211c27d89f353036ca06c3825030",
+            "shortSha": "876116b",
+            "subject": "feat(direct-registrants): date-order every tab and assign all completed work",
+            "isoDate": "2026-08-24T09:26:28+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/876116b52c4d211c27d89f353036ca06c3825030"
+          },
           {
             "sha": "2afd278217a6346d5c8c1e0e2bd2a3f26fcd00c8",
             "shortSha": "2afd278",
