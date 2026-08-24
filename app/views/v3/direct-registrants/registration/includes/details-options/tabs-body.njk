@@ -46,7 +46,9 @@
    grantSuccess  — after the allocation grant journey
    refuseSuccess — after the allocation refuse journey #}
 {% if grantSuccess or refuseSuccess %}
-  <div class="govuk-width-container">
+  {# The main wrapper carries no top padding (the header band supplies its
+     own), so the banner needs its own space off the phase banner. #}
+  <div class="govuk-width-container govuk-!-padding-top-4">
     {% if grantSuccess %}
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
