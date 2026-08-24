@@ -263,13 +263,12 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");
 
   // Anything in the component's `end` slot — the regulator — sits opposite the
   // navigation rather than under it. The width container is the only ancestor
-  // the two share, so it becomes the flex row. From tablet only, because below
-  // that everything in this band stacks anyway.
+  // the two share, so it becomes the flex row. At every width, not from tablet
+  // up: below tablet the navigation stacks into a column, but the regulator
+  // still belongs beside it rather than under it, hard against the right edge.
   > .govuk-width-container {
-    @include govuk-media-query($from: tablet) {
-      display: flex;
-      align-items: center;
-    }
+    display: flex;
+    align-items: center;
   }
 
   .govuk-service-navigation__container {
@@ -317,11 +316,24 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");
   // inherited — the DWP frontend plugin styles bare `p`, and a declaration that
   // matches the element beats an inherited value whatever its specificity.
   @include govuk-text-colour;
-  margin: 0 0 govuk-spacing(3);
+  margin: 0 0 0 govuk-spacing(4);
+
+  // Right-aligned, not just pushed right. Below tablet the name is narrow
+  // enough to wrap, and a ragged left edge against the viewport edge reads as
+  // a mistake — the ragged edge belongs on the inside, facing the navigation.
+  text-align: right;
 
   @include govuk-media-query($from: tablet) {
-    margin: 0 0 0 govuk-spacing(6);
+    margin-left: govuk-spacing(6);
     padding: govuk-spacing(4) 0;
+
+    // From tablet the navigation is a wrapping row, so it can give way and
+    // there is always somewhere for a long list of links to go. Hold the
+    // regulator on one line and let the navigation wrap instead — without this
+    // the navigation's min-content width squeezes the regulator into two lines
+    // at widths where the band is half empty. Below tablet the shrink is left
+    // alone: at 320px something has to give, and it is this.
+    flex-shrink: 0;
   }
 }
 
