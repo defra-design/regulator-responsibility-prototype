@@ -1,0 +1,25 @@
+{
+  "slug": "regulator-context-right-aligned-on-mobile",
+  "title": "Keep the regulator to the right of the service navigation on small screens",
+  "type": "fix",
+  "categories": ["visual"],
+  "date": "2026-08-24",
+  "milestones": ["design-system-branding"],
+  "pages": [
+    { "label": "Defra header and service navigation", "url": "/v3/branding/examples/header-with-navigation" },
+    { "label": "Defra internal branding components", "url": "/docs/design-patterns/implementation/defra-internal-components" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Service navigation at 400px",
+      "before": "changes/regulator-context-right-aligned-on-mobile/before--service-navigation-at-400px.png",
+      "after": "changes/regulator-context-right-aligned-on-mobile/after--service-navigation-at-400px.png"
+    },
+    {
+      "label": "Service navigation at 320px",
+      "before": "changes/regulator-context-right-aligned-on-mobile/before--service-navigation-at-320px.png",
+      "after": "changes/regulator-context-right-aligned-on-mobile/after--service-navigation-at-320px.png"
+    }
+  ],
+  "why": "On a phone the regulator name dropped out of the green navigation band's row and stacked left-aligned underneath the links, where it read as a stray line of body text rather than as context for the band.\n\n**What changed**\n\n- The regulator now sits opposite the navigation at every screen width, hard against the right edge — the same position it already held on a desktop.\n- Where the name is too long for the space, as at 320px, it wraps and stays right-aligned.\n- Nothing changes from tablet width up.\n\n**Also**\n\n- At a few widths just above tablet the regulator was splitting over two lines while the band was half empty. The navigation links now wrap instead, and the regulator holds one line.\n\n**Note**\n\n- This is the chrome, so it applies wherever the Defra service navigation is used, not only to the component example."
+}
