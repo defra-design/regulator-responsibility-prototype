@@ -122,6 +122,40 @@ function widthFor (label) {
 }
 
 /**
+ * The workbook's sheets as plain tables — the same rows under the same
+ * columns, without Excel.
+ *
+ * The page that previews the spreadsheet reads these, so the preview and the
+ * file cannot describe a sheet differently: there is one definition of what is
+ * on each sheet and both go through it.
+ *
+ * @param {Array} sheets - SHEETS or SCHEME_SHEETS
+ * @param {Object} report - the matching view model
+ * @returns {Array} [{ section, name, tabName, count, columns, headers, rows }]
+ */
+function buildSheetTables (sheets, report) {
+  return sheets.map(function (sheet) {
+    const rows = sheet.rows(report) || []
+    // A sheet whose columns depend on its rows builds its own; the rest take
+    // the shared definitions the CSV uses.
+    const columns = sheet.columns ? sheet.columns(rows) : cocReport.REPORT_COLUMNS[sheet.section]
+    return {
+      section: sheet.section,
+      name: sheet.name,
+      count: rows.length,
+      columns: columns,
+      headers: columns.map(function (col) { return col.label }),
+      // The tab label carries its count, as it does on the page, so the shape
+      // of the period is readable from the sheet tabs alone.
+      tabName: (sheet.name + ' (' + rows.length + ')').slice(0, MAX_SHEET_NAME),
+      rows: rows.map(function (row) {
+        return columns.map(function (col) { return col.value(row) })
+      })
+    }
+  })
+}
+
+/**
  * Build one population's lists as a workbook.
  *
  * @param {Array} sheets - SHEETS or SCHEME_SHEETS
@@ -131,29 +165,22 @@ function widthFor (label) {
  */
 async function buildWorkbook (sheets, report, opts) {
   const options = opts || {}
-  const complianceYear = options.complianceYear || ''
   const downloadedOn = options.downloadedOn || new Date()
 
   const workbook = new ExcelJS.Workbook()
   workbook.created = downloadedOn
 
-  sheets.forEach(function (sheet) {
-    const rows = sheet.rows(report) || []
-    // A sheet whose columns depend on its rows builds its own; the rest take
-    // the shared definitions the CSV uses.
-    const columns = sheet.columns ? sheet.columns(rows) : cocReport.REPORT_COLUMNS[sheet.section]
-    // The tab label carries its count, as it does on the page, so the shape of
-    // the period is readable from the sheet tabs alone.
-    const worksheet = workbook.addWorksheet(
-      (sheet.name + ' (' + rows.length + ')').slice(0, MAX_SHEET_NAME))
+  buildSheetTables(sheets, report).forEach(function (sheet) {
+    const columns = sheet.columns
+    const worksheet = workbook.addWorksheet(sheet.tabName)
 
     worksheet.columns = columns.map(function (col) {
       return { header: col.label, key: col.label, width: widthFor(col.label) }
     })
 
-    rows.forEach(function (row) {
+    sheet.rows.forEach(function (cells) {
       const record = {}
-      columns.forEach(function (col) { record[col.label] = col.value(row) })
+      columns.forEach(function (col, at) { record[col.label] = cells[at] })
       worksheet.addRow(record)
     })
 
@@ -168,17 +195,31 @@ async function buildWorkbook (sheets, report, opts) {
     }
   })
 
+  return {
+    filename: workbookFilename(options),
+    body: await workbook.xlsx.writeBuffer()
+  }
+}
+
+/**
+ * What the workbook download is called, so the page previewing it can name the
+ * file the reader is about to get.
+ *
+ * The population is in the filename because both files land in the same
+ * downloads folder, and "csoc-report" twice tells the reader nothing about
+ * which one holds the schemes.
+ *
+ * @param {Object} opts - { complianceYear, downloadedOn, population }
+ * @returns {string}
+ */
+function workbookFilename (opts) {
+  const options = opts || {}
+  const downloadedOn = options.downloadedOn || new Date()
   const pad = function (n) { return String(n).padStart(2, '0') }
   const fileDate = pad(downloadedOn.getDate()) + '-' + pad(downloadedOn.getMonth() + 1) +
     '-' + downloadedOn.getFullYear()
-
-  // The population is in the filename because both files land in the same
-  // downloads folder, and "csoc-report" twice tells the reader nothing about
-  // which one holds the schemes.
-  return {
-    filename: complianceYear + '-csoc-report-' + options.population + '-' + fileDate + '.xlsx',
-    body: await workbook.xlsx.writeBuffer()
-  }
+  return (options.complianceYear || '') + '-csoc-report-' +
+    options.population + '-' + fileDate + '.xlsx'
 }
 
 /**
@@ -203,4 +244,33 @@ function buildSchemeReportWorkbook (schemeReport, opts) {
   return buildWorkbook(SCHEME_SHEETS, schemeReport, Object.assign({}, opts, { population: 'compliance-schemes' }))
 }
 
-module.exports = { buildReportWorkbook, buildSchemeReportWorkbook }
+/**
+ * The direct producers file as tables, for previewing it in the browser.
+ *
+ * @param {Object} report - the view model from buildReportViewModel
+ * @param {Object} opts - { complianceYear, downloadedOn }
+ * @returns {Object} { filename, sheets }
+ */
+function buildReportWorkbookPreview (report, opts) {
+  const options = Object.assign({}, opts, { population: 'direct-producers' })
+  return { filename: workbookFilename(options), sheets: buildSheetTables(SHEETS, report) }
+}
+
+/**
+ * The compliance schemes file as tables, on the same sheets.
+ *
+ * @param {Object} schemeReport - the view model from buildSchemeReportViewModel
+ * @param {Object} opts - { complianceYear, downloadedOn }
+ * @returns {Object} { filename, sheets }
+ */
+function buildSchemeReportWorkbookPreview (schemeReport, opts) {
+  const options = Object.assign({}, opts, { population: 'compliance-schemes' })
+  return { filename: workbookFilename(options), sheets: buildSheetTables(SCHEME_SHEETS, schemeReport) }
+}
+
+module.exports = {
+  buildReportWorkbook,
+  buildSchemeReportWorkbook,
+  buildReportWorkbookPreview,
+  buildSchemeReportWorkbookPreview
+}

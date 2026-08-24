@@ -1588,8 +1588,18 @@ function buildCombinedSchemeRows (schemeReport) {
  * @param {Object} opts - { complianceYear, downloadedOn }
  * @returns {Object} { filename, body }
  */
-function buildReportCsv (rows, section, opts) {
-  const options = opts || {}
+/**
+ * Which columns a section's list is written out under.
+ *
+ * One resolver, because the file and the page that previews it have to agree:
+ * a preview built from its own column list is a picture of something the
+ * regulator never downloads.
+ *
+ * @param {Array} rows - the list itself, for the sections whose columns depend on it
+ * @param {string} section - a REPORT_COLUMNS key, or 'submission-history'
+ * @returns {Object} { key, columns }
+ */
+function reportColumnsFor (rows, section) {
   const known = REPORT_COLUMNS[section] || section === 'submission-history'
   const key = known ? section : 'obligations-met'
   // The cancelled list is the one whose columns depend on its rows — how many
@@ -1598,6 +1608,34 @@ function buildReportCsv (rows, section, opts) {
   const columns = (key === 'cancelled' || key === 'submission-history')
     ? submissionHistoryColumns(rows)
     : REPORT_COLUMNS[key]
+  return { key: key, columns: columns }
+}
+
+/**
+ * One of the report's lists as a table of plain cells — the CSV without the
+ * commas, for showing the file in the browser.
+ *
+ * @param {Array} rows - a list from the view model
+ * @param {string} section - a REPORT_COLUMNS key, or 'submission-history'
+ * @returns {Object} { section, label, headers, rows } — rows are arrays of cells
+ */
+function buildReportTable (rows, section) {
+  const resolved = reportColumnsFor(rows, section)
+  return {
+    section: resolved.key,
+    label: SECTION_LABELS[resolved.key],
+    headers: resolved.columns.map(function (col) { return col.label }),
+    rows: (rows || []).map(function (row) {
+      return resolved.columns.map(function (col) { return col.value(row) })
+    })
+  }
+}
+
+function buildReportCsv (rows, section, opts) {
+  const options = opts || {}
+  const resolved = reportColumnsFor(rows, section)
+  const key = resolved.key
+  const columns = resolved.columns
   const complianceYear = options.complianceYear || ''
   const downloadedOn = options.downloadedOn || new Date()
 
@@ -1774,6 +1812,42 @@ function buildFlatReportRows (report, outcomeRows) {
 }
 
 /**
+ * The whole period as one table of plain cells — the single sheet as the
+ * browser shows it, and the same table the CSV below writes out.
+ *
+ * @param {Object} report - a producer or scheme view model
+ * @param {Array} outcomeRows - the outcome lists, tagged with statusLabel
+ * @returns {Object} { headers, rows } — rows are arrays of cells
+ */
+function buildFlatReportTable (report, outcomeRows) {
+  const rows = buildFlatReportRows(report, outcomeRows)
+  const columns = FLAT_COLUMNS.concat(flatDecisionColumns(rows))
+  return {
+    headers: columns.map(function (col) { return col.label }),
+    rows: rows.map(function (row) {
+      return columns.map(function (col) { return col.value(row) })
+    })
+  }
+}
+
+/**
+ * What the single-sheet download is called, so the page previewing it can name
+ * the file the reader is about to get.
+ *
+ * @param {Object} opts - { complianceYear, downloadedOn, filePrefix }
+ * @returns {string}
+ */
+function flatReportFilename (opts) {
+  const options = opts || {}
+  const downloadedOn = options.downloadedOn || new Date()
+  const pad = function (n) { return String(n).padStart(2, '0') }
+  const fileDate = pad(downloadedOn.getDate()) + '-' + pad(downloadedOn.getMonth() + 1) +
+    '-' + downloadedOn.getFullYear()
+  return (options.complianceYear || '') + '-csoc-report-' +
+    (options.filePrefix || 'all') + '-single-sheet-' + fileDate + '.csv'
+}
+
+/**
  * The whole period as a single CSV, one row per organisation.
  *
  * @param {Object} report - a producer or scheme view model
@@ -1785,26 +1859,20 @@ function buildFlatReportCsv (report, outcomeRows, opts) {
   const options = opts || {}
   const complianceYear = options.complianceYear || ''
   const downloadedOn = options.downloadedOn || new Date()
-  const rows = buildFlatReportRows(report, outcomeRows)
-  const columns = FLAT_COLUMNS.concat(flatDecisionColumns(rows))
+  const table = buildFlatReportTable(report, outcomeRows)
 
   const titleDate = downloadedOn.toLocaleDateString('en-GB', {
     weekday: 'long', day: 'numeric', month: 'long'
   })
   const lines = [csvEscape((options.population || 'All organisations') +
     ' — certificates and statements of compliance ' + complianceYear + ', ' + titleDate)]
-  lines.push(columns.map(function (col) { return csvEscape(col.label) }).join(','))
-  rows.forEach(function (row) {
-    lines.push(columns.map(function (col) { return csvEscape(col.value(row)) }).join(','))
+  lines.push(table.headers.map(csvEscape).join(','))
+  table.rows.forEach(function (row) {
+    lines.push(row.map(csvEscape).join(','))
   })
 
-  const pad = function (n) { return String(n).padStart(2, '0') }
-  const fileDate = pad(downloadedOn.getDate()) + '-' + pad(downloadedOn.getMonth() + 1) +
-    '-' + downloadedOn.getFullYear()
-
   return {
-    filename: complianceYear + '-csoc-report-' + (options.filePrefix || 'all') +
-      '-single-sheet-' + fileDate + '.csv',
+    filename: flatReportFilename(options),
     body: lines.join('\n')
   }
 }
@@ -1817,6 +1885,9 @@ module.exports = {
   buildCombinedSchemeRows,
   buildFlatReportCsv,
   buildFlatReportRows,
+  buildFlatReportTable,
+  flatReportFilename,
+  buildReportTable,
   closeSubmissionWindow,
   spinReportPopulation,
   spinObligationRatio,
