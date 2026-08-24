@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-24T09:11:54.608Z",
+  "generatedAt": "2026-08-24T10:45:46.922Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -6224,6 +6224,23 @@
     ],
     "design-system-branding": [
       {
+        "slug": "regulator-context-right-aligned-on-mobile",
+        "title": "change(branding): keep the regulator to the right on small viewports",
+        "body": "Why below tablet the regulator name dropped out of the navigation row and\nstacked left-aligned underneath it, reading as a stray line of body text\nrather than as context for the band. It now sits opposite the navigation at\nevery width, hard against the right edge, as it already did from tablet up.\n\nThe band's width container becomes a flex row at all widths rather than from\ntablet, and the regulator is right-aligned so it stays flush when it wraps at\n320px. From tablet it no longer shrinks: the navigation is a wrapping row\nthere and can give way instead, which stops the regulator splitting over two\nlines at widths where the band is half empty.\n\n\nClaude-Session: https://claude.ai/code/session_019tvU6b6rccLCvk6wLs7z4c",
+        "date": "2026-08-24",
+        "isoDate": "2026-08-24T11:44:53+01:00",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "6d021cc2609f25bcc60506f4217651bb2ad889ac",
+            "shortSha": "6d021cc",
+            "subject": "change(branding): keep the regulator to the right on small viewports",
+            "isoDate": "2026-08-24T11:44:53+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6d021cc2609f25bcc60506f4217651bb2ad889ac"
+          }
+        ]
+      },
+      {
         "slug": null,
         "title": "style(docs): run every table in the docs library at 16px",
         "body": "Why docs are dense reference material read by scanning, and table sizing\nhad drifted — most artefacts already set 16px in their own <style>, the\nMarkdown path ran headers at 19px against 16px cells, and anything with\nno local rule fell back to the 19px GDS default.\n\nOne rule covers it. docs-chrome.js already adds a body class to every\nartefact it serves, so it now adds `docs-page` alongside `defra-internal`\n— a docs-only hook, because the prototype's own pages wear\n`defra-internal` too and must keep the default size. Component examples\ninside a `.x-example` keep 19px, so a pattern is still shown at its real\nsize.",
@@ -6790,23 +6807,6 @@
             "subject": "docs(branding): point the component README at the implementation doc",
             "isoDate": "2026-08-13T15:43:10+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/588796a5e1916135338d8dc3a97e49362c3873a8"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(branding): add isolated component previews for the Defra chrome",
-        "body": "Why the implementation doc needs to show each component on its own, the way\nthe GOV.UK Design System does — the live page only shows them in situ, with\neach other's chrome around them. Three pages render one component each with\nall other chrome stripped: the header, the footer, and a side-by-side\ntypeface specimen proving the switch reaches components through the custom\nproperty with no markup change on either side.\n\nThe footer preview turns off its own sticky rule, which would otherwise\nleave a gap in a frame that has no content above it.",
-        "date": "2026-08-13",
-        "isoDate": "2026-08-13T15:34:52+01:00",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "950f0103fe4c78468e0f2a1f3385d6c5d19d5c58",
-            "shortSha": "950f010",
-            "subject": "feat(branding): add isolated component previews for the Defra chrome",
-            "isoDate": "2026-08-13T15:34:52+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/950f0103fe4c78468e0f2a1f3385d6c5d19d5c58"
           }
         ]
       }
