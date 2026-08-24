@@ -61,6 +61,16 @@ CoC (`m3-*`) and manage-registration (`mr3-*`) allocation features.
 
 ## Data
 
+**Resubmission-status invariant** (must stay internally consistent when
+mocking data — applies to top-level records and the nested scheme
+submissions alike):
+
+- **Pending** registration → resubmission status anything except Granted
+  (a granted resubmission would make the registration itself Granted)
+- **Queried** → nothing or Queried
+- **Granted** → nothing or Granted
+- **Refused** → nothing or Refused
+
 Raw `app/data/submissions.json` (not the flattening loader) — every
 registration submission the v1 list shows: 103 direct producers and 22
 compliance schemes. Rendered against the EA compliance-schemes roster in
