@@ -368,16 +368,19 @@
           </h3>
           <p class="govuk-body govuk-!-margin-bottom-4">Registration allocation and review for the direct-registrants team, built on the CoC allocation working model.</p>
 
+          {# The two design options supersede the admin/basic user journeys as
+             the way into this milestone, so they lead the card and those two
+             journeys sit in the details below. #}
           <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-2">
-            <li><a href="/v3/direct-registrants/registration/admin-user/scenario" class="govuk-link">Admin user</a></li>
-            <li><a href="/v3/direct-registrants/registration/basic-user/scenario" class="govuk-link">Basic user</a></li>
+            <li><a href="/v3/direct-registrants/registration/admin-user/registration-details--tabs?orgId=212223" class="govuk-link">Registration details — sectioned</a><br><span class="govuk-body-s">Sub-navigation splits submission details, compliance checks, payment details and submission history</span></li>
+            <li><a href="/v3/direct-registrants/registration/admin-user/registration-details--task-list?orgId=212223" class="govuk-link">Registration details — task list</a><br><span class="govuk-body-s">The compliance checklist as a task list, with automated Companies House checks marked Verified</span></li>
           </ul>
 
           {{ govukDetails({
-            summaryText: "Design options (2)",
-            html: '<ul class="govuk-list govuk-list--spaced">
-              <li><a href="/v3/direct-registrants/registration/admin-user/registration-details--tabs?orgId=212223" class="govuk-link">Registration details — sectioned</a><br><span class="govuk-body-s">Sub-navigation splits submission details, compliance checks, payment details and submission history</span></li>
-              <li><a href="/v3/direct-registrants/registration/admin-user/registration-details--task-list?orgId=212223" class="govuk-link">Registration details — task list</a><br><span class="govuk-body-s">The compliance checklist as a task list, with automated Companies House checks marked Verified</span></li>
+            summaryText: "Admin user and Basic user (2)",
+            html: '<ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+              <li><a href="/v3/direct-registrants/registration/admin-user/scenario" class="govuk-link">Admin user</a></li>
+              <li><a href="/v3/direct-registrants/registration/basic-user/scenario" class="govuk-link">Basic user</a></li>
             </ul>'
           }) }}
 
