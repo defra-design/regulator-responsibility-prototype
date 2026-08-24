@@ -1,0 +1,56 @@
+{#
+  One of the report's two downloads, shown as a page.
+
+  Canonical for every journey that reports on a period — main and allocation
+  both render it, and neither carries a copy of the markup.
+
+  The spreadsheet is the report the regulator actually takes away, and until now
+  the only way to see what was in it was to download it and open it. The page
+  reads the same sheets the file is built from, with the shared data-table
+  component the prototype already uses for producer submission files, so a
+  column cannot appear here that is not in the download.
+
+  Requires in the parent scope:
+    file — the view model from app/lib/report-file-view.js
+           { filename, populationLabel, downloadUrl, backUrl,
+             sheets: [{ id, name, count, headers, rows, url }],
+             activeSheetId, sheet }
+           sheets is empty for the single-sheet CSV — there is one table in it,
+           so there is nothing to navigate between.
+#}
+{% from "includes/data-table.njk" import dataTable %}
+
+<span class="govuk-caption-l">{{ file.populationLabel }}</span>
+{# The file names itself. A heading of our own would be a second name for the
+   thing the reader is about to download, and they would have to work out which
+   of the two was on their machine. #}
+<h1 class="govuk-heading-l govuk-!-margin-bottom-4">{{ file.filename }}</h1>
+
+{{ govukButton({
+  text: "Download",
+  href: file.downloadUrl,
+  classes: "govuk-button--secondary"
+}) }}
+
+{# The workbook's sheet tabs, as a spreadsheet has them. Each carries its row
+   count in its name, which is how the file is built, so the shape of the
+   period is readable from the navigation alone. #}
+{% if file.sheets | length %}
+  <nav class="moj-sub-navigation govuk-!-margin-bottom-6" aria-label="Sheets">
+    <ul class="moj-sub-navigation__list">
+      {% for sheet in file.sheets %}
+        <li class="moj-sub-navigation__item">
+          <a class="moj-sub-navigation__link"
+            {% if sheet.id == file.activeSheetId %}aria-current="page"{% endif %}
+            href="{{ sheet.url }}">{{ sheet.name }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+{% endif %}
+
+{{ dataTable({
+  headers: file.sheet.headers,
+  rows: file.sheet.rows,
+  caption: file.sheet.name
+}) }}

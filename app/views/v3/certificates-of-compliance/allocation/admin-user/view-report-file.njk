@@ -1,0 +1,25 @@
+{# The report's spreadsheet, on the admin-user allocation journey.
+
+   The same page main carries, off the same include and the same lib
+   functions. Only the urls in the view model differ, so the two journeys
+   cannot show a regulator two different files. #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  {{ file.filename }} – CSoC process report – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: file.backUrl
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      {% include version ~ "/certificates-of-compliance/main/includes/report-file-viewer.njk" %}
+    </div>
+  </div>
+{% endblock %}
