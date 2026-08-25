@@ -1,5 +1,5 @@
 {
-  "_readme": "Milestone registry — maps each card on app/views/index.njk to the files that make it up, so scripts/generate-changelog.js can work out which commits changed which milestone. Titles are copied verbatim from the card <h3>s; keep them in step. 'paths' are matched as plain string prefixes against the paths git reports, so a trailing slash means 'this folder and everything under it'. Anything under a snapshots/ or archive/ folder is ignored by the generator — those are frozen, not changes.",
+  "_readme": "Milestone registry — maps each card on app/views/index.njk to the files that make it up, so scripts/generate-changelog.js can work out which commits changed which milestone. Titles are copied verbatim from the card <h3>s; keep them in step. 'paths' are matched as plain string prefixes against the paths git reports, so a trailing slash means 'this folder and everything under it'. 'excludePaths' carves a sub-path back out, for when two cards share a folder: the design-option pages sit inside the direct-registrants folder but belong to their own card, so the registration card excludes them. Anything under a snapshots/ or archive/ folder is ignored by the generator — those are frozen, not changes.",
   "_historicalPaths": "Folders get renamed, and git reports the path as it was at the time. Without the old paths, history before a rename silently vanishes from the card — mvp/ became main/ in May, so Iteration 1 would look four months younger than it is. Add the old path here whenever you rename or move a folder; never delete one. The April-era certificates-of-compliance/m2/coc/ folder is deliberately unmapped: it is not clear which of today's cards it became, and a wrong guess is worse than a gap.",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": [
@@ -178,6 +178,29 @@
       "paths": [
         "app/views/v3/direct-registrants/",
         "app/routes/v3/direct-registrants-"
+      ],
+      "excludePaths": [
+        "app/views/v3/direct-registrants/registration/admin-user/registration-check.njk",
+        "app/views/v3/direct-registrants/registration/admin-user/registration-details--tabs.njk",
+        "app/views/v3/direct-registrants/registration/admin-user/registration-details--task-list.njk",
+        "app/views/v3/direct-registrants/registration/includes/details-options/",
+        "app/routes/v3/direct-registrants-details-tabs.js",
+        "app/routes/v3/direct-registrants-details-tasklist.js"
+      ]
+    },
+    {
+      "id": "direct-registrants-compliance-checks",
+      "title": "Surfacing compliance checks",
+      "tab": "caseworking",
+      "section": "direct-registrants",
+      "prototypeUrl": "/v3/direct-registrants/registration/admin-user/registration-details--tabs?orgId=212223",
+      "paths": [
+        "app/views/v3/direct-registrants/registration/admin-user/registration-check.njk",
+        "app/views/v3/direct-registrants/registration/admin-user/registration-details--tabs.njk",
+        "app/views/v3/direct-registrants/registration/admin-user/registration-details--task-list.njk",
+        "app/views/v3/direct-registrants/registration/includes/details-options/",
+        "app/routes/v3/direct-registrants-details-tabs.js",
+        "app/routes/v3/direct-registrants-details-tasklist.js"
       ]
     },
     {
