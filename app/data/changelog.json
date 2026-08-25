@@ -1,17 +1,48 @@
 {
-  "generatedAt": "2026-08-24T16:33:22.676Z",
+  "generatedAt": "2026-08-25T07:10:05.146Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
-        "slug": "view-report-spreadsheets-in-browser",
-        "title": "change(coc-report): open the report's downloads instead of handing them over",
-        "body": "Why a regulator reviewing the prototype had no way to see what was in either\nfile. The report's three download links now open the file as a page, with the\ndownload on it. The link wording is unchanged.\n\nThe app-table-download module comes off those links: it upgrades a click to a\nPOST carrying the table's sort order, which a page has nothing to do with.",
-        "date": "2026-08-24",
-        "isoDate": "2026-08-24T17:30:55+01:00",
-        "fileCount": 10,
+        "slug": "flat-report-cancellation-columns",
+        "title": "change(coc-report): drop the final decision columns and name the outcome column",
+        "body": "Why Final decision, its date and who made it were the last of the decision\ncolumns at the end of the row, said again at the front of it.\n\nThe outcome column now names the test rather than saying \"state\": Recycling\nobligations on the producers file, Regulation 43 on the schemes file, which is\nwhat each population is actually judged on. The values were always\npopulation-specific; only the heading was not.\n\nThe single sheet is now 19 columns for direct producers and 15 for compliance\nschemes, from 28 and 24.",
+        "date": "2026-08-25",
+        "isoDate": "2026-08-25T08:09:16+01:00",
+        "fileCount": 3,
         "commits": [
+          {
+            "sha": "146f2f09932a2b06c7a124039ce73d66a773acc2",
+            "shortSha": "146f2f0",
+            "subject": "change(coc-report): drop the final decision columns and name the outcome column",
+            "isoDate": "2026-08-25T08:09:16+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/146f2f09932a2b06c7a124039ce73d66a773acc2"
+          },
+          {
+            "sha": "5d3597af2bf762fb8041c50c09cc112cdceef7d8",
+            "shortSha": "5d3597a",
+            "subject": "change(coc-report): cut the cancellation summary columns from the single sheet",
+            "isoDate": "2026-08-25T08:06:39+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5d3597af2bf762fb8041c50c09cc112cdceef7d8"
+          }
+        ]
+      },
+      {
+        "slug": "view-report-spreadsheets-in-browser",
+        "title": "chore(main): register the report file viewer in scenarios",
+        "body": "Written by the prototype when the page is first served; the fields are for a\ntitle and purpose to be filled in.",
+        "date": "2026-08-24",
+        "isoDate": "2026-08-24T17:33:40+01:00",
+        "fileCount": 11,
+        "commits": [
+          {
+            "sha": "d509f999128327e265d534b3ec6090c11c2956a3",
+            "shortSha": "d509f99",
+            "subject": "chore(main): register the report file viewer in scenarios",
+            "isoDate": "2026-08-24T17:33:40+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d509f999128327e265d534b3ec6090c11c2956a3"
+          },
           {
             "sha": "3004874ae5083fb6393915e6ec0d0c95a36ab0e2",
             "shortSha": "3004874",
@@ -1595,34 +1626,48 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0c69638715e5339955b02709571313bb49f2d12c"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "docs(changes): drop snapshot references, retire the gds-assessment agent",
-        "body": "Follows the snapshot/variants removal. Cleans every reference to the\ndeleted system so nothing points at a script or route that no longer\nexists:\n- CLAUDE.md: removes the \"Static demo folders\" hard rule and the \"snapshot\n  before replacing a design\" step; rewords the tabbed-panel rule to be\n  about static captures generally; repoints recovery guidance at git.\n  (Also lands the \"Recording changes\" section from the /changes work,\n  which an earlier commit missed because the file is tracked lower-case.)\n- CLAUDE-REFERENCE.md / CLAUDE-AGENTS.md: remove the date-suffix, design-\n  history-snapshot and auto-snapshot sections; point to change records.\n- package.json: drop the snapshot:folder and snapshot:on-change scripts.\n- capture-change.js / screenshot-page.js / main-coc.js / main README:\n  drop stale snapshot recovery wording and comments.\n- .claude/agents: delete gds-assessment-documenter (its whole job was\n  snapshot capture); clean the snapshot skip-rules in\n  cross-folder-consistency-checker.",
-        "date": "2026-07-16",
-        "isoDate": "2026-07-16T10:19:36+01:00",
-        "fileCount": 9,
-        "commits": [
-          {
-            "sha": "6d1b8bcad4c6c08797cb52b33ad964c385a14412",
-            "shortSha": "6d1b8bc",
-            "subject": "docs(changes): drop snapshot references, retire the gds-assessment agent",
-            "isoDate": "2026-07-16T10:19:36+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6d1b8bcad4c6c08797cb52b33ad964c385a14412"
-          }
-        ]
       }
     ],
     "coc-iteration-2": [
       {
-        "slug": "view-report-spreadsheets-in-browser",
-        "title": "change(coc-report): open the report's downloads instead of handing them over",
-        "body": "Why a regulator reviewing the prototype had no way to see what was in either\nfile. The report's three download links now open the file as a page, with the\ndownload on it. The link wording is unchanged.\n\nThe app-table-download module comes off those links: it upgrades a click to a\nPOST carrying the table's sort order, which a page has nothing to do with.",
-        "date": "2026-08-24",
-        "isoDate": "2026-08-24T17:30:55+01:00",
-        "fileCount": 10,
+        "slug": "flat-report-cancellation-columns",
+        "title": "change(coc-report): drop the final decision columns and name the outcome column",
+        "body": "Why Final decision, its date and who made it were the last of the decision\ncolumns at the end of the row, said again at the front of it.\n\nThe outcome column now names the test rather than saying \"state\": Recycling\nobligations on the producers file, Regulation 43 on the schemes file, which is\nwhat each population is actually judged on. The values were always\npopulation-specific; only the heading was not.\n\nThe single sheet is now 19 columns for direct producers and 15 for compliance\nschemes, from 28 and 24.",
+        "date": "2026-08-25",
+        "isoDate": "2026-08-25T08:09:16+01:00",
+        "fileCount": 3,
         "commits": [
+          {
+            "sha": "146f2f09932a2b06c7a124039ce73d66a773acc2",
+            "shortSha": "146f2f0",
+            "subject": "change(coc-report): drop the final decision columns and name the outcome column",
+            "isoDate": "2026-08-25T08:09:16+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/146f2f09932a2b06c7a124039ce73d66a773acc2"
+          },
+          {
+            "sha": "5d3597af2bf762fb8041c50c09cc112cdceef7d8",
+            "shortSha": "5d3597a",
+            "subject": "change(coc-report): cut the cancellation summary columns from the single sheet",
+            "isoDate": "2026-08-25T08:06:39+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5d3597af2bf762fb8041c50c09cc112cdceef7d8"
+          }
+        ]
+      },
+      {
+        "slug": "view-report-spreadsheets-in-browser",
+        "title": "chore(main): register the report file viewer in scenarios",
+        "body": "Written by the prototype when the page is first served; the fields are for a\ntitle and purpose to be filled in.",
+        "date": "2026-08-24",
+        "isoDate": "2026-08-24T17:33:40+01:00",
+        "fileCount": 11,
+        "commits": [
+          {
+            "sha": "d509f999128327e265d534b3ec6090c11c2956a3",
+            "shortSha": "d509f99",
+            "subject": "chore(main): register the report file viewer in scenarios",
+            "isoDate": "2026-08-24T17:33:40+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d509f999128327e265d534b3ec6090c11c2956a3"
+          },
           {
             "sha": "3004874ae5083fb6393915e6ec0d0c95a36ab0e2",
             "shortSha": "3004874",
@@ -2952,23 +2997,6 @@
             "subject": "chore(allocation): seed the admin user a caseload of their own",
             "isoDate": "2026-07-16T14:51:56+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4611e366b7e669c962ed83761dcf3847f1a73c74"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(changes): retire the snapshots + variants-modal design-history system",
-        "body": "Both are superseded by /changes, which records what changed and why rather\nthan only freezing how it looked. They were never true substitutes — this\nis a deliberate consolidation onto one history surface, agreed with the team.\n\nRemoves, in one sweep, the whole snapshot design-history system:\n- GET /snapshots and views/snapshots.njk\n- the per-page variants modal (\"View other versions\"): the request\n  middleware in routes/v3/index.js, the phase-banner trigger, the modal\n  include and its JS, and utils/find-variants.js + find-snapshot-bundles.js\n- 815 frozen snapshot HTML bundles across seven feature folders, their\n  .snapshot.json manifests, the frozen app/assets/snapshot-css/, and three\n  standalone dated .html iterations — ~232MB in total\n\nThe full set of bundles is preserved in git under the tag\nsnapshots-archived-2026-07-16, recoverable with\n  git checkout snapshots-archived-2026-07-16 -- <path>\nso the GDS design-history evidence is not lost, only moved out of the tree.\n\nKept untouched: the separate changelog modal (\"View page changes\"), used on\nsix live manage-registration pages, and the page-context modal. The footer\n\"Design history\" link now points at /changes (\"What's changed\").",
-        "date": "2026-07-16",
-        "isoDate": "2026-07-16T10:17:38+01:00",
-        "fileCount": 870,
-        "commits": [
-          {
-            "sha": "20b5675708f0a9394cb0d327ff86eb4ce20c6ade",
-            "shortSha": "20b5675",
-            "subject": "refactor(changes): retire the snapshots + variants-modal design-history system",
-            "isoDate": "2026-07-16T10:17:38+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/20b5675708f0a9394cb0d327ff86eb4ce20c6ade"
           }
         ]
       }
