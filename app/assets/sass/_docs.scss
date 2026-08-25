@@ -270,6 +270,16 @@
 // prototype itself.
 //
 // Used by: app/docs/design-patterns/**/*.html
+//
+// Jumping to a section is a movement, not a cut: a contents link that teleports
+// you leaves no sense of how far you travelled or which way. Scoped with :has()
+// so it is the documentation that scrolls this way, not the prototype.
+@media (prefers-reduced-motion: no-preference) {
+  html:has(> body.app-doc) {
+    scroll-behavior: smooth;
+  }
+}
+
 .app-doc {
 
   // Wider than the GDS default, so component examples have room to show.
@@ -476,6 +486,12 @@
       max-height: calc(100vh - #{govuk-spacing(8)});
       overflow-y: auto;
     }
+  }
+
+  // A contents link jumps to a heading, and a heading that lands hard against
+  // the top of the viewport reads as though the section above it is missing.
+  [id] {
+    scroll-margin-top: govuk-spacing(4);
   }
 
   // Second level of a contents rail. The MoJ component's list is flat, so a

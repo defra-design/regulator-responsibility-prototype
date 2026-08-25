@@ -53,9 +53,9 @@
       .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
     }
     .govuk-grid-column-full > section > p, .govuk-grid-column-full > section > ul, .govuk-grid-column-full > section > ol { max-width: 46em; }
-  </style>
+    </style>
 </head>
-<body class="govuk-template__body">
+<body class="govuk-template__body app-doc">
   <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
 
   <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
@@ -74,6 +74,27 @@
 
     <main class="govuk-main-wrapper" id="main-content">
       <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <!-- MoJ side navigation, as on the design-patterns pages. The .app-doc
+               styles flex this row and make the nav sticky, so the contents stays
+               at the left edge of the page the whole way down. -->
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#overview">The one checklist</a></li>
+              <li class="moj-side-navigation__item"><a href="#tools">The tools a regulator uses today</a></li>
+              <li class="moj-side-navigation__item"><a href="#sample">Cross-referenced against a real submission</a></li>
+              <li class="moj-side-navigation__item"><a href="#registration-checks">Small Direct Registrant checklist</a></li>
+              <li class="moj-side-navigation__item"><a href="#historical">Checks that need historical or cross-file data</a></li>
+              <li class="moj-side-navigation__item"><a href="#downloads">The checklist and sample files</a></li>
+              <li class="moj-side-navigation__item"><a href="#sources">Sources</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+      <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
 
           <span class="govuk-caption-xl">Caseworking</span>
@@ -82,18 +103,6 @@
             <p class="govuk-body">This page decodes the EA's working checklist for <strong>Small Direct Registrants</strong> only (folder: <code>dp-large</code>, filed alongside the large-registrant checklists). Large producers, compliance schemes, reprocessors and exporters have separate checklists — the large version is decoded at <a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants">Compliance checks: large direct registrants</a>.</p>
 
 
-          <nav aria-label="Contents">
-            <h2 class="govuk-heading-s govuk-!-margin-bottom-2">Contents</h2>
-            <ul class="govuk-list govuk-list--bullet govuk-body-s">
-              <li><a class="govuk-link" href="#overview">The one checklist</a></li>
-              <li><a class="govuk-link" href="#tools">The tools a regulator uses today</a></li>
-              <li><a class="govuk-link" href="#sample">Cross-referenced against a real submission</a></li>
-              <li><a class="govuk-link" href="#registration-checks">Small Direct Registrant checklist</a></li>
-              <li><a class="govuk-link" href="#historical">Checks that need historical or cross-file data</a></li>
-              <li><a class="govuk-link" href="#downloads">The checklist and sample files</a></li>
-              <li><a class="govuk-link" href="#sources">Sources</a></li>
-            </ul>
-          </nav>
 
         </div>
       </div>
@@ -241,6 +250,10 @@
           </section>
 
         </div>
+      </div>
+    
+        </div>
+
       </div>
     </main>
   </div>

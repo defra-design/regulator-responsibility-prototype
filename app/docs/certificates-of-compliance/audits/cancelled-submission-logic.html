@@ -39,9 +39,9 @@
     @media print {
       .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
     }
-  </style>
+    </style>
 </head>
-<body class="govuk-template__body">
+<body class="govuk-template__body app-doc">
   <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
 
   <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
@@ -59,6 +59,26 @@
     <a href="/docs" class="govuk-back-link">&larr; All notes and thinking</a>
 
     <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <!-- MoJ side navigation, as on the design-patterns pages. The .app-doc
+               styles flex this row and make the nav sticky, so the contents stays
+               at the left edge of the page the whole way down. -->
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#the-rule">The rule being tested</a></li>
+              <li class="moj-side-navigation__item"><a href="#method">How this was checked</a></li>
+              <li class="moj-side-navigation__item"><a href="#state-of-play">Current state of play</a></li>
+              <li class="moj-side-navigation__item"><a href="#holds">What holds everywhere</a></li>
+              <li class="moj-side-navigation__item"><a href="#findings">Findings</a></li>
+              <li class="moj-side-navigation__item"><a href="#next">What needs a decision</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
 
@@ -254,6 +274,10 @@
           <p class="govuk-body">Findings 1 to 5 need no decision — they are defects with an obvious correct behaviour.</p>
 
         </div>
+      </div>
+    
+        </div>
+
       </div>
     </main>
   </div>

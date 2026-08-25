@@ -84,9 +84,9 @@
       body { background: #fff; }
       section.card { border: 0; padding: 0; }
     }
-  </style>
+    </style>
 </head>
-<body class="govuk-template__body">
+<body class="govuk-template__body app-doc">
   <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
 
   <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
@@ -107,6 +107,26 @@
 
     <main class="govuk-main-wrapper" id="main-content">
       <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <!-- MoJ side navigation, as on the design-patterns pages. The .app-doc
+               styles flex this row and make the nav sticky, so the contents stays
+               at the left edge of the page the whole way down. -->
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#the-problem">The problem</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-a-single-activity-table-proposed">Option A — Single activity table Proposed</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-b-vertical-timeline-feed-proposed">Option B — Vertical timeline feed Proposed</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-c-split-read-only-activity-log-separate-notes-box-pro">Option C — Split: read-only activity log + separate notes box Proposed</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-d-unified-feed-with-type-tags-and-filter-proposed">Option D — Unified feed with type tags and filter Proposed</a></li>
+              <li class="moj-side-navigation__item"><a href="#where-we-are-leaning">Where we are leaning</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+      <div class="govuk-grid-row">
         <div class="govuk-grid-column-full">
 
           <span class="govuk-caption-l">Design options</span>
@@ -115,7 +135,7 @@
 
           <!-- ───────────────────────── The problem ───────────────────────── -->
           <section class="card">
-            <h2 class="govuk-heading-l">The problem</h2>
+            <h2 class="govuk-heading-l" id="the-problem">The problem</h2>
             <p class="govuk-body">Today, case notes on a submission are a simple free-text box. Caseworkers type in what they need to record, and the notes sit on their own.</p>
             <p class="govuk-body">We want a timeline that also records system events on its own — when a submission is submitted, assigned, unassigned (with a reason), accepted or cancelled. That way the team lead, and any future audit of the producer, can see the whole history of a submission in one place, instead of piecing it together from emails and SharePoint.</p>
 
@@ -132,7 +152,7 @@
           <hr class="govuk-section-break govuk-section-break--xl">
 
           <section class="card">
-            <h2 class="govuk-heading-l">Option A — Single activity table <span class="status status--proposed">Proposed</span></h2>
+            <h2 class="govuk-heading-l" id="option-a-single-activity-table-proposed">Option A — Single activity table <span class="status status--proposed">Proposed</span></h2>
             <p class="govuk-body">One chronological table of everything that has happened to a submission — system events and caseworker notes sit together as rows, newest first, with a date and a description.</p>
             <div class="gds">
   <p class="gds-mock-label">Mockup — Option A</p>
@@ -209,7 +229,7 @@
           <hr class="govuk-section-break govuk-section-break--xl">
 
           <section class="card">
-            <h2 class="govuk-heading-l">Option B — Vertical timeline feed <span class="status status--proposed">Proposed</span></h2>
+            <h2 class="govuk-heading-l" id="option-b-vertical-timeline-feed-proposed">Option B — Vertical timeline feed <span class="status status--proposed">Proposed</span></h2>
             <p class="govuk-body">A single stream of events down a vertical line, with system events and caseworker notes mixed together in date order, newest first.</p>
             <div class="gds">
 <p class="gds-mock-label">Mockup — Vertical timeline feed</p>
@@ -289,7 +309,7 @@
           <hr class="govuk-section-break govuk-section-break--xl">
 
           <section class="card">
-            <h2 class="govuk-heading-l">Option C — Split: read-only activity log + separate notes box <span class="status status--proposed">Proposed</span></h2>
+            <h2 class="govuk-heading-l" id="option-c-split-read-only-activity-log-separate-notes-box-pro">Option C — Split: read-only activity log + separate notes box <span class="status status--proposed">Proposed</span></h2>
             <p class="govuk-body">Keep the notes box unchanged, and add a separate read-only "Activity" list above it that records system events automatically.</p>
             <div class="gds">
 <p class="gds-mock-label">Mockup — Option C: split activity log and notes box</p>
@@ -363,7 +383,7 @@
           <hr class="govuk-section-break govuk-section-break--xl">
 
           <section class="card">
-            <h2 class="govuk-heading-l">Option D — Unified feed with type tags and filter <span class="status status--proposed">Proposed</span></h2>
+            <h2 class="govuk-heading-l" id="option-d-unified-feed-with-type-tags-and-filter-proposed">Option D — Unified feed with type tags and filter <span class="status status--proposed">Proposed</span></h2>
             <p class="govuk-body">One time-ordered feed of everything that happened to a submission, where each entry is labelled "System" or "Note", with a filter to show all, notes only, or system events only.</p>
             <div class="gds">
 <p class="gds-mock-label">Mockup — Unified feed with type tags and filter</p>
@@ -436,12 +456,16 @@
           <hr class="govuk-section-break govuk-section-break--xl">
 
           <section class="card">
-            <h2 class="govuk-heading-l">Where we are leaning</h2>
+            <h2 class="govuk-heading-l" id="where-we-are-leaning">Where we are leaning</h2>
             <p class="govuk-body">Option A (single table) and Option C (split log plus notes box) both serve the simplicity and audit priorities well, so they are the front-runners for now.</p>
             <p class="govuk-body">The choice comes down to whether system events and caseworker notes should share one stream, or sit apart. We have not picked one yet.</p>
           </section>
 
         </div>
+      </div>
+    
+        </div>
+
       </div>
     </main>
   </div>

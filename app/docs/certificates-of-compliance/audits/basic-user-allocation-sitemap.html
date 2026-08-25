@@ -49,9 +49,9 @@
       .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
       .screen__frame { max-height: none; }
     }
-  </style>
+    </style>
 </head>
-<body class="govuk-template__body">
+<body class="govuk-template__body app-doc">
   <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
 
   <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
@@ -72,6 +72,24 @@
 
     <main class="govuk-main-wrapper" id="main-content">
       <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <!-- MoJ side navigation, as on the design-patterns pages. The .app-doc
+               styles flex this row and make the nav sticky, so the contents stays
+               at the left edge of the page the whole way down. -->
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#main-pages">Main pages</a></li>
+              <li class="moj-side-navigation__item"><a href="#accepting">Accepting a certificate</a></li>
+              <li class="moj-side-navigation__item"><a href="#cancelling">Cancelling a certificate</a></li>
+              <li class="moj-side-navigation__item"><a href="#notes">Case notes</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+      <div class="govuk-grid-row">
         <div class="govuk-grid-column-full">
 
           <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Basic user allocation — screen sitemap</h1>
@@ -82,13 +100,6 @@
               <p class="lead">Every screen in the basic user (caseworker) certificate review journey — accepting, cancelling and adding case notes — with success and error states.</p>
               <p class="govuk-body">Tiles link to the live prototype and a full-size screenshot. Hover to enlarge.</p>
 
-              <h2 class="govuk-heading-m govuk-!-margin-top-6" id="contents">Contents</h2>
-              <ul class="govuk-list govuk-list--bullet toc">
-                <li><a class="govuk-link" href="#main-pages">Main pages</a></li>
-                <li><a class="govuk-link" href="#accepting">Accepting</a></li>
-                <li><a class="govuk-link" href="#cancelling">Cancelling</a></li>
-                <li><a class="govuk-link" href="#notes">Case notes</a></li>
-              </ul>
             </div>
           </div>
 
@@ -211,6 +222,10 @@
           </ul>
 
         </div>
+      </div>
+    
+        </div>
+
       </div>
     </main>
   </div>

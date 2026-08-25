@@ -23,9 +23,9 @@
     @media print {
       .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
     }
-  </style>
+    </style>
 </head>
-<body class="govuk-template__body">
+<body class="govuk-template__body app-doc">
   <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
 
   <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
@@ -44,6 +44,28 @@
 
     <main class="govuk-main-wrapper" id="main-content">
       <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <!-- MoJ side navigation, as on the design-patterns pages. The .app-doc
+               styles flex this row and make the nav sticky, so the contents stays
+               at the left edge of the page the whole way down. -->
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#how-the-pipeline-changes">How the pipeline changes</a></li>
+              <li class="moj-side-navigation__item"><a href="#components-reused-extracted-new">Components: reused, extracted, new</a></li>
+              <li class="moj-side-navigation__item"><a href="#how-in-browser-capture-works">How in-browser capture works</a></li>
+              <li class="moj-side-navigation__item"><a href="#the-builder-page-mvp">The builder page (MVP)</a></li>
+              <li class="moj-side-navigation__item"><a href="#build-phases">Build phases</a></li>
+              <li class="moj-side-navigation__item"><a href="#risks">Risks</a></li>
+              <li class="moj-side-navigation__item"><a href="#out-of-scope-for-the-mvp">Out of scope for the MVP</a></li>
+              <li class="moj-side-navigation__item"><a href="#open-questions">Open questions</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+      <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
 
           <span class="govuk-caption-xl">Implementation plan</span>
@@ -54,7 +76,7 @@
           </div>
 
           <section>
-            <h2 class="govuk-heading-l">How the pipeline changes</h2>
+            <h2 class="govuk-heading-l" id="how-the-pipeline-changes">How the pipeline changes</h2>
             <p class="govuk-body">The existing <a class="govuk-link" href="/docs/certificates-of-compliance/flows/allocation">userflow diagrams</a> are built by a three-stage pipeline. Two of the three stages already run entirely in the browser — only capture is tied to a local machine.</p>
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-visually-hidden">Pipeline stages today and in the browser tool</caption>
@@ -87,7 +109,7 @@
           </section>
 
           <section>
-            <h2 class="govuk-heading-l">Components: reused, extracted, new</h2>
+            <h2 class="govuk-heading-l" id="components-reused-extracted-new">Components: reused, extracted, new</h2>
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-visually-hidden">Component inventory</caption>
               <thead class="govuk-table__head">
@@ -138,7 +160,7 @@
           </section>
 
           <section>
-            <h2 class="govuk-heading-l">How in-browser capture works</h2>
+            <h2 class="govuk-heading-l" id="how-in-browser-capture-works">How in-browser capture works</h2>
             <p class="govuk-body">The prototype and the builder page share one origin, and the Prototype Kit sends no frame-blocking headers, so an iframe gives the same access Playwright has. Per scenario, per step:</p>
             <ol class="govuk-list govuk-list--number">
               <li>Load the step URL in a 1280px-wide iframe (visible, so the user watches the journey being driven).</li>
@@ -156,7 +178,7 @@
           </section>
 
           <section>
-            <h2 class="govuk-heading-l">The builder page (MVP)</h2>
+            <h2 class="govuk-heading-l" id="the-builder-page-mvp">The builder page (MVP)</h2>
             <ul class="govuk-list govuk-list--bullet">
               <li>Choose a committed flow manifest, or paste and edit manifest JSON on the page (validated before capture starts).</li>
               <li>Capture runs with a per-step progress list (done / warning / failed) and the live iframe preview alongside.</li>
@@ -166,7 +188,7 @@
           </section>
 
           <section>
-            <h2 class="govuk-heading-l">Build phases</h2>
+            <h2 class="govuk-heading-l" id="build-phases">Build phases</h2>
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-visually-hidden">Build phases with gates and effort</caption>
               <thead class="govuk-table__head">
@@ -213,7 +235,7 @@
           </section>
 
           <section>
-            <h2 class="govuk-heading-l">Risks</h2>
+            <h2 class="govuk-heading-l" id="risks">Risks</h2>
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-visually-hidden">Risks and mitigations</caption>
               <thead class="govuk-table__head">
@@ -248,7 +270,7 @@
           </section>
 
           <section>
-            <h2 class="govuk-heading-l">Out of scope for the MVP</h2>
+            <h2 class="govuk-heading-l" id="out-of-scope-for-the-mvp">Out of scope for the MVP</h2>
             <ul class="govuk-list govuk-list--bullet">
               <li><strong>Form-based step editor</strong> — the MVP edits manifest JSON directly; a structured editor is a later iteration.</li>
               <li><strong>Record by demonstration</strong> — clicking through the prototype in the iframe to generate the manifest automatically. The natural next iteration: same-origin access makes it cheap once the capture engine exists.</li>
@@ -258,7 +280,7 @@
           </section>
 
           <section>
-            <h2 class="govuk-heading-l">Open questions</h2>
+            <h2 class="govuk-heading-l" id="open-questions">Open questions</h2>
             <ul class="govuk-list govuk-list--bullet">
               <li>Who links to the tool — the <code>/docs</code> index, the prototype index page, or a shared URL only?</li>
               <li>Should the Mural provenance constants (owner, board id) be refreshed from a colleague's own board copy, in case Mural tightens validation?</li>
@@ -266,6 +288,10 @@
           </section>
 
         </div>
+      </div>
+    
+        </div>
+
       </div>
     </main>
   </div>

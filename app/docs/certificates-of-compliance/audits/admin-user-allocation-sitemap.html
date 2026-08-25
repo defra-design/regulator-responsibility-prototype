@@ -49,9 +49,9 @@
       .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
       .screen__frame { max-height: none; }
     }
-  </style>
+    </style>
 </head>
-<body class="govuk-template__body">
+<body class="govuk-template__body app-doc">
   <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
 
   <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
@@ -72,6 +72,24 @@
 
     <main class="govuk-main-wrapper" id="main-content">
       <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <!-- MoJ side navigation, as on the design-patterns pages. The .app-doc
+               styles flex this row and make the nav sticky, so the contents stays
+               at the left edge of the page the whole way down. -->
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#main-pages">Main pages</a></li>
+              <li class="moj-side-navigation__item"><a href="#assigning">Assigning work</a></li>
+              <li class="moj-side-navigation__item"><a href="#success">Confirmations</a></li>
+              <li class="moj-side-navigation__item"><a href="#errors">Errors</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+      <div class="govuk-grid-row">
         <div class="govuk-grid-column-full">
 
           <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Admin user allocation — screen sitemap</h1>
@@ -82,13 +100,6 @@
               <p class="lead">Every screen an admin user (team lead) sees when allocating certificates and statements of compliance, including success and error states.</p>
               <p class="govuk-body">Each tile links to the live prototype and a full-size screenshot. Hover over a tile to enlarge it. Errors and confirmations appear at the top of each screen, so the tiles show that section first.</p>
 
-              <h2 class="govuk-heading-m govuk-!-margin-top-6" id="contents">Contents</h2>
-              <ul class="govuk-list govuk-list--bullet toc">
-                <li><a class="govuk-link" href="#main-pages">Main pages</a></li>
-                <li><a class="govuk-link" href="#assigning">Assigning work</a></li>
-                <li><a class="govuk-link" href="#success">Confirmations</a></li>
-                <li><a class="govuk-link" href="#errors">Errors</a></li>
-              </ul>
             </div>
           </div>
 
@@ -260,6 +271,10 @@
           </ul>
 
         </div>
+      </div>
+    
+        </div>
+
       </div>
     </main>
   </div>

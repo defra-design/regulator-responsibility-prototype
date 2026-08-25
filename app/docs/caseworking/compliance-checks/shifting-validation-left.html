@@ -19,10 +19,6 @@
   <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
 
   <style>
-    @media (prefers-reduced-motion: no-preference) {
-      html { scroll-behavior: smooth; }
-    }
-
     /* GOV.UK Frontend sets GDS Transport per-class, not on <body> — without this, bare
        custom elements (span.ref, span.status) fall back to the Times serif default. */
     body { font-family: "GDS Transport", arial, sans-serif; }
@@ -50,9 +46,6 @@
     .finding { margin-bottom: 40px; }
     .finding h3 { margin-bottom: 8px; }
 
-    /* Stop a heading landing hard against the top of the viewport when a
-       contents link jumps to it. */
-    main [id] { scroll-margin-top: 24px; }
 
     @media print {
       .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }

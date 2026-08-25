@@ -23,9 +23,9 @@
     @media print {
       .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
     }
-  </style>
+    </style>
 </head>
-<body class="govuk-template__body">
+<body class="govuk-template__body app-doc">
   <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
 
   <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
@@ -46,6 +46,24 @@
 
     <main class="govuk-main-wrapper" id="main-content">
       <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <!-- MoJ side navigation, as on the design-patterns pages. The .app-doc
+               styles flex this row and make the nav sticky, so the contents stays
+               at the left edge of the page the whole way down. -->
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#option-1-sectioned-details">Option 1 — sectioned details</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-2-task-list">Option 2 — task list</a></li>
+              <li class="moj-side-navigation__item"><a href="#how-they-differ">How they differ</a></li>
+              <li class="moj-side-navigation__item"><a href="#open-questions">Open questions</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+      <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
 
           <h1 class="govuk-heading-xl">Registration details — design options</h1>
@@ -55,7 +73,7 @@
           <p class="value-prop">Option 1 reorganises the page we have. Option 2 reorganises the page around the work: the real EA registration checklist, with the checks a system can do already done.</p>
 
           <section>
-            <h2 class="govuk-heading-l">Option 1 — sectioned details</h2>
+            <h2 class="govuk-heading-l" id="option-1-sectioned-details">Option 1 — sectioned details</h2>
             <p class="govuk-body"><a class="govuk-link" href="/v3/direct-registrants/registration/admin-user/registration-details--tabs?orgId=212223">View option 1</a></p>
             <ul class="govuk-list govuk-list--bullet">
               <li>MoJ sub-navigation splits the page into Submission details, Compliance checks, Payment details and Submission history.</li>
@@ -66,7 +84,7 @@
           </section>
 
           <section>
-            <h2 class="govuk-heading-l">Option 2 — task list</h2>
+            <h2 class="govuk-heading-l" id="option-2-task-list">Option 2 — task list</h2>
             <p class="govuk-body"><a class="govuk-link" href="/v3/direct-registrants/registration/admin-user/registration-details--task-list?orgId=212223">View option 2</a></p>
             <ul class="govuk-list govuk-list--bullet">
               <li>A compact submission-details overview, then the checklist as the page: the 28 registration checks from the <a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants">EA registration checklist for large direct registrants</a>, organised into the source checklist's own groupings.</li>
@@ -79,7 +97,7 @@
           </section>
 
           <section>
-            <h2 class="govuk-heading-l">How they differ</h2>
+            <h2 class="govuk-heading-l" id="how-they-differ">How they differ</h2>
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-visually-hidden">How the two options differ</caption>
               <thead class="govuk-table__head">
@@ -115,7 +133,7 @@
           </section>
 
           <section>
-            <h2 class="govuk-heading-l">Open questions</h2>
+            <h2 class="govuk-heading-l" id="open-questions">Open questions</h2>
             <ul class="govuk-list govuk-list--bullet">
               <li>Task rollup rule: a task only shows Verified when every check on its page verifies. The real checklist mixes automatable and judgement checks, so most rows read Review. Should partially-automated tasks read differently?</li>
               <li>Turnover, tonnage, SIC code and some address fields do not exist in the prototype data, so those checks always show Review — adding them would let the Thresholds and Address tasks demonstrate automation too.</li>
@@ -124,6 +142,10 @@
           </section>
 
         </div>
+      </div>
+    
+        </div>
+
       </div>
     </main>
   </div>

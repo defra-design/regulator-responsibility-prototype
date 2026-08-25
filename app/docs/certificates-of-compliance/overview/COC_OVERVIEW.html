@@ -22,9 +22,9 @@
     @media print {
       .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
     }
-  </style>
+    </style>
 </head>
-<body class="govuk-template__body">
+<body class="govuk-template__body app-doc">
   <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
 
   <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
@@ -44,6 +44,28 @@
     <a href="/docs" class="govuk-back-link">&larr; All notes and thinking</a>
 
     <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <!-- MoJ side navigation, as on the design-patterns pages. The .app-doc
+               styles flex this row and make the nav sticky, so the contents stays
+               at the left edge of the page the whole way down. -->
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#what-is-a-certificate-of-compliance">What is a certificate of compliance?</a></li>
+              <li class="moj-side-navigation__item"><a href="#who-needs-one">Who needs one?</a></li>
+              <li class="moj-side-navigation__item"><a href="#what-does-it-certify">What does it certify?</a></li>
+              <li class="moj-side-navigation__item"><a href="#timeline-and-deadlines">Timeline and deadlines</a></li>
+              <li class="moj-side-navigation__item"><a href="#regulator-review-process">Regulator review process</a></li>
+              <li class="moj-side-navigation__item"><a href="#what-data-does-the-regulator-need">What data does the regulator need?</a></li>
+              <li class="moj-side-navigation__item"><a href="#consequences-of-not-complying">Consequences of not complying</a></li>
+              <li class="moj-side-navigation__item"><a href="#sources">Sources</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
           <div class="docs-content">
@@ -333,6 +355,10 @@
 
           </div>
         </div>
+      </div>
+    
+        </div>
+
       </div>
     </main>
   </div>

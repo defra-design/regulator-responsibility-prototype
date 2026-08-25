@@ -22,9 +22,9 @@
     @media print {
       .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
     }
-  </style>
+    </style>
 </head>
-<body class="govuk-template__body">
+<body class="govuk-template__body app-doc">
   <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
 
   <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
@@ -45,28 +45,38 @@
 
     <main class="govuk-main-wrapper" id="main-content">
       <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <!-- MoJ side navigation, as on the design-patterns pages. The .app-doc
+               styles flex this row and make the nav sticky, so the contents stays
+               at the left edge of the page the whole way down. -->
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#annual-timeline">Annual timeline</a></li>
+              <li class="moj-side-navigation__item"><a href="#regulator-work-areas">Regulator work areas</a></li>
+              <li class="moj-side-navigation__item"><a href="#user-journeys">User journeys</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#stage-1-report-packaging-data-and-acquire-prns">Stage 1: Report packaging data and acquire PRNs</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#stage-2-prepare-and-submit-certificate-by-31-january-y1">Stage 2: Prepare and submit certificate by 31 January</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#stage-3-review-certificate-and-verify-compliance-post-31-january-y1">Stage 3: Review certificate and verify compliance</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#stage-4-receive-a-resubmission-after-cancellation">Stage 4: Receive a resubmission after cancellation</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#stage-5-determine-enforcement-action">Stage 5: Determine enforcement action</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#stage-6-respond-to-non-submission">Stage 6: Respond to non-submission</a></li>
+              <li class="moj-side-navigation__item"><a href="#scheme-specific-differences">Scheme-specific differences</a></li>
+              <li class="moj-side-navigation__item"><a href="#what-the-regulator-sees-at-each-stage">What the regulator sees at each stage</a></li>
+              <li class="moj-side-navigation__item"><a href="#known-pain-points-in-the-current-service">Known pain points in the current service</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+      <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
           <div class="docs-content">
 <h1 id="certificate-of-compliance-user-journeys" class="govuk-heading-xl">Certificate of compliance — user journeys</h1><p class="govuk-body">End-to-end service design view of the certificate of compliance (CoC) process, covering both the producer journey and the regulator journey side by side.</p>
 <p class="govuk-body"><strong>These journeys document the existing process</strong> as it operates today, based on the current regulations, the live RPD service, and research with regulator teams. They are not proposed or aspirational workflows. Where current tooling falls short, this is captured in <a class="govuk-link" href="#known-pain-points-in-the-current-service">known pain points</a> rather than embedded as assumed improvements in the journey steps.</p>
 <p class="govuk-body">This document covers two parallel tracks: <strong>large direct producers</strong> submitting certificates under <a class="govuk-link" href="https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/41">Regulation 41</a>, and <strong>compliance scheme operators</strong> submitting statements of compliance under <a class="govuk-link" href="https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/56">Regulation 56</a>.</p>
 <p class="govuk-body">For full regulatory detail, see the <a class="govuk-link" href="/docs/certificates-of-compliance/overview/COC_OVERVIEW">certificates of compliance reference</a>.</p>
-<h2 id="contents" class="govuk-heading-l">Contents</h2><ul class="govuk-list govuk-list--bullet">
-<li><a class="govuk-link" href="#annual-timeline">Annual timeline</a></li>
-<li><a class="govuk-link" href="#regulator-work-areas">Regulator work areas</a></li>
-<li><a class="govuk-link" href="#user-journeys">User journeys</a><ul class="govuk-list govuk-list--bullet">
-<li><a class="govuk-link" href="#stage-1-report-packaging-data-and-acquire-prns">Stage 1: Report packaging data and acquire PRNs</a></li>
-<li><a class="govuk-link" href="#stage-2-prepare-and-submit-certificate-by-31-january-y1">Stage 2: Prepare and submit certificate by 31 January</a></li>
-<li><a class="govuk-link" href="#stage-3-review-certificate-and-verify-compliance-post-31-january-y1">Stage 3: Review certificate and verify compliance</a></li>
-<li><a class="govuk-link" href="#stage-4-receive-a-resubmission-after-cancellation">Stage 4: Receive a resubmission after cancellation</a></li>
-<li><a class="govuk-link" href="#stage-5-determine-enforcement-action">Stage 5: Determine enforcement action</a></li>
-<li><a class="govuk-link" href="#stage-6-respond-to-non-submission">Stage 6: Respond to non-submission</a></li>
-</ul>
-</li>
-<li><a class="govuk-link" href="#scheme-specific-differences">Scheme-specific differences</a></li>
-<li><a class="govuk-link" href="#what-the-regulator-sees-at-each-stage">What the regulator sees at each stage</a></li>
-<li><a class="govuk-link" href="#known-pain-points-in-the-current-service">Known pain points in the current service</a></li>
-</ul>
 <h2 id="annual-timeline" class="govuk-heading-l">Annual timeline</h2><p class="govuk-body">Recycling obligations for a given year are based on packaging data from the <strong>preceding</strong> year. The CoC then certifies those obligations in the <strong>following</strong> year. This creates a three-year cycle (<a class="govuk-link" href="https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/41">Regulation 41(2)</a>).</p>
 <p class="govuk-body"><strong>Example: 2026 recycling obligations (based on 2025 packaging data)</strong></p>
 <ul class="govuk-list govuk-list--bullet">
@@ -524,6 +534,10 @@ Compliance year (Y):
 
           </div>
         </div>
+      </div>
+    
+        </div>
+
       </div>
     </main>
   </div>

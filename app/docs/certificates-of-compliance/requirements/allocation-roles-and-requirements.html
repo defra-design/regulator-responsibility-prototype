@@ -57,9 +57,9 @@
           display: none;
         }
       }
-    </style>
+      </style>
   </head>
-  <body class="govuk-template__body">
+  <body class="govuk-template__body app-doc">
     <script>
       document.body.className += ' js-enabled' + (
         'noModule' in HTMLScriptElement.prototype
@@ -84,6 +84,34 @@
       <a href="/docs" class="govuk-back-link">&larr; All notes and thinking</a>
 
       <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <!-- MoJ side navigation, as on the design-patterns pages. The .app-doc
+               styles flex this row and make the nav sticky, so the contents stays
+               at the left edge of the page the whole way down. -->
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#roles">The two roles</a></li>
+              <li class="moj-side-navigation__item"><a href="#current">Current state — what we are building</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#ea-now">Environment Agency — large team</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#devolved-now">Devolved nations — small team</a></li>
+              <li class="moj-side-navigation__item"><a href="#future">Future state — exploration</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#ea-later">Environment Agency — large team</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#devolved-later">Devolved nations — large team</a></li>
+              <li class="moj-side-navigation__item"><a href="#compare">How the team types compare</a></li>
+              <li class="moj-side-navigation__item"><a href="#requirements">Functional requirements</a></li>
+              <li class="moj-side-navigation__item"><a href="#user-needs">User needs</a></li>
+              <li class="moj-side-navigation__item"><a href="#scope">Scope and decisions</a></li>
+              <li class="moj-side-navigation__item"><a href="#gaps">Gaps and deferred needs</a></li>
+              <li class="moj-side-navigation__item"><a href="#accessibility">Accessibility notes</a></li>
+              <li class="moj-side-navigation__item"><a href="#prototype">See it in the prototype</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
         <div class="govuk-grid-row">
           <div class="govuk-grid-column-two-thirds">
 
@@ -93,56 +121,6 @@
             <p class="govuk-body-l">There are two allocation roles. How a team uses them depends on its size and how it wants to share work.</p>
 
             <p class="govuk-body">There are four regulators: the Environment Agency (England), Natural Resources Wales, the Scottish Environment Protection Agency, and the Northern Ireland Environment Agency. A regulator only allocates producers to caseworkers in its own nation.</p>
-
-            <h2 class="govuk-heading-l" id="contents">Contents</h2>
-            <ul class="govuk-list">
-              <li>
-                <a class="govuk-link" href="#roles">The two roles</a>
-              </li>
-              <li>
-                <a class="govuk-link" href="#current">Current state &mdash; what we are building</a>
-                <ul class="govuk-list">
-                  <li>
-                    <a class="govuk-link" href="#ea-now">Environment Agency &mdash; large team</a>
-                  </li>
-                  <li>
-                    <a class="govuk-link" href="#devolved-now">Devolved nations &mdash; small team</a>
-                  </li>
-                </ul>
-              </li>
-              <li>
-                <a class="govuk-link" href="#future">Future state &mdash; exploration</a>
-                <ul class="govuk-list">
-                  <li>
-                    <a class="govuk-link" href="#ea-later">Environment Agency &mdash; large team</a>
-                  </li>
-                  <li>
-                    <a class="govuk-link" href="#devolved-later">Devolved nations &mdash; large team</a>
-                  </li>
-                </ul>
-              </li>
-              <li>
-                <a class="govuk-link" href="#compare">How the team types compare</a>
-              </li>
-              <li>
-                <a class="govuk-link" href="#requirements">Functional requirements</a>
-              </li>
-              <li>
-                <a class="govuk-link" href="#user-needs">User needs</a>
-              </li>
-              <li>
-                <a class="govuk-link" href="#scope">Scope and decisions</a>
-              </li>
-              <li>
-                <a class="govuk-link" href="#gaps">Gaps and deferred needs</a>
-              </li>
-              <li>
-                <a class="govuk-link" href="#accessibility">Accessibility notes</a>
-              </li>
-              <li>
-                <a class="govuk-link" href="#prototype">See it in the prototype</a>
-              </li>
-            </ul>
 
             <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
@@ -448,7 +426,11 @@
 
           </div>
         </div>
-      </main>
+      
+        </div>
+
+      </div>
+    </main>
     </div>
 
   </body>

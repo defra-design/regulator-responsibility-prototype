@@ -24,9 +24,9 @@
     @media print {
       .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
     }
-  </style>
+    </style>
 </head>
-<body class="govuk-template__body">
+<body class="govuk-template__body app-doc">
   <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
 
   <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
@@ -47,6 +47,26 @@
 
     <main class="govuk-main-wrapper" id="main-content">
       <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <!-- MoJ side navigation, as on the design-patterns pages. The .app-doc
+               styles flex this row and make the nav sticky, so the contents stays
+               at the left edge of the page the whole way down. -->
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#problem-statement">Problem statement</a></li>
+              <li class="moj-side-navigation__item"><a href="#1-caseworking">1. Caseworking</a></li>
+              <li class="moj-side-navigation__item"><a href="#2-risk-and-compliance-identification">2. Risk and compliance identification</a></li>
+              <li class="moj-side-navigation__item"><a href="#why-it-matters">Why it matters</a></li>
+              <li class="moj-side-navigation__item"><a href="#the-opportunity">The opportunity</a></li>
+              <li class="moj-side-navigation__item"><a href="#where-the-evidence-comes-from">Where the evidence comes from</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+      <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
 
           <span class="govuk-caption-l">Regulator capability</span>
@@ -57,7 +77,7 @@
           <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
           <section>
-            <h2 class="govuk-heading-l">Problem statement</h2>
+            <h2 class="govuk-heading-l" id="problem-statement">Problem statement</h2>
             <p class="govuk-body">A regulator's job is to find non-compliance in the businesses it oversees and support them back to compliance — by managing cases, and identifying risk and non-compliance. Existing regulator tools lack the functionality to support this work. Instead, regulators have created their own workflows in spreadsheets, with no single source of truth. </p>
             <p class="govuk-body italic">The evidence here is from the producer registration service (RPD), and the same gap is expected across waste and circular economy.</p>
           </section>
@@ -65,7 +85,7 @@
           <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
           <section>
-            <h2 class="govuk-heading-l">1. Caseworking</h2>
+            <h2 class="govuk-heading-l" id="1-caseworking">1. Caseworking</h2>
             <p class="govuk-body">Regulators can't manage their work in the service.</p>
             <p class="govuk-body">Regulators need to allocate work across teams, track progress, record decisions and see where each case is in the process. The service can't do any of this. It logs new events constantly but doesn't surface what needs actioning, or give a single view of the business being regulated. So regulators allocate and manage their cases in spreadsheets.</p>
 
@@ -87,7 +107,7 @@
           <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
           <section>
-            <h2 class="govuk-heading-l">2. Risk and compliance identification</h2>
+            <h2 class="govuk-heading-l" id="2-risk-and-compliance-identification">2. Risk and compliance identification</h2>
             <p class="govuk-body">Regulators can't find or evidence non-compliance in the service.</p>
             <p class="govuk-body">Regulators need to spot the businesses that under-report, drop off, or never register, and to build evidence that stands up in enforcement. The service can't compare data over time, doesn't show what changed when someone resubmits, and the data they work from is an out-of-date snapshot. So regulators piece together evidence by hand, and spend their time wrangling data instead of investigating.</p>
 
@@ -105,7 +125,7 @@
           <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
           <section>
-            <h2 class="govuk-heading-l">Why it matters</h2>
+            <h2 class="govuk-heading-l" id="why-it-matters">Why it matters</h2>
             <ul class="govuk-list govuk-list--bullet">
               <li>Critical scheme work runs on spreadsheets maintained by a handful of people.</li>
               <li>Different teams see different numbers.</li>
@@ -117,7 +137,7 @@
           <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
           <section>
-            <h2 class="govuk-heading-l">The opportunity</h2>
+            <h2 class="govuk-heading-l" id="the-opportunity">The opportunity</h2>
             <p class="govuk-body">Bring caseworking and risk identification into the service, so regulators can manage cases, spot risk and act — in one place, working from the same data. The system does the checking; regulators do the judging.</p>
             <p class="govuk-body">The <a class="govuk-link" href="/docs/caseworking/archive/product-vision">product vision</a> and <a class="govuk-link" href="/docs/caseworking/archive/service-outcomes">capability outcomes</a> set out where solving this problem leads.</p>
           </section>
@@ -125,7 +145,7 @@
           <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
           <section>
-            <h2 class="govuk-heading-m">Where the evidence comes from</h2>
+            <h2 class="govuk-heading-m" id="where-the-evidence-comes-from">Where the evidence comes from</h2>
             <p class="govuk-body">Every quote above is taken from research with regulators at the Environment Agency (EA) and the Northern Ireland Environment Agency (NIEA). The two sources are:</p>
             <ul class="govuk-list govuk-list--bullet">
               <li><strong>Round 1 research</strong> — 15 EA regulators across 8 topic-based sessions, Sheffield, November/December 2025 (<a class="govuk-link" href="https://defra.sharepoint.com/:p:/r/teams/Team1478/_layouts/15/Doc.aspx?sourcedoc=%7BAAF9D9BE-7F62-484C-BE44-1176DD58AC6F%7D&file=RPD-EPR-Regulators-Research%20Round%201_Nov25.pptx&action=edit&mobileredirect=true">deck</a>).</li>
@@ -135,6 +155,10 @@
           </section>
 
         </div>
+      </div>
+    
+        </div>
+
       </div>
     </main>
   </div>

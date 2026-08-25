@@ -74,9 +74,9 @@
       .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
     }
     .govuk-grid-column-full > section > p, .govuk-grid-column-full > section > ul, .govuk-grid-column-full > section > ol { max-width: 46em; }
-  </style>
+    </style>
 </head>
-<body class="govuk-template__body">
+<body class="govuk-template__body app-doc">
   <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
 
   <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
@@ -95,6 +95,30 @@
 
     <main class="govuk-main-wrapper" id="main-content">
       <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <!-- MoJ side navigation, as on the design-patterns pages. The .app-doc
+               styles flex this row and make the nav sticky, so the contents stays
+               at the left edge of the page the whole way down. -->
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#overview">The three checklists</a></li>
+              <li class="moj-side-navigation__item"><a href="#tools">The tools a regulator uses today</a></li>
+              <li class="moj-side-navigation__item"><a href="#sample">Cross-referenced against a real submission</a></li>
+              <li class="moj-side-navigation__item"><a href="#registration-checks">Registration details checklist</a></li>
+              <li class="moj-side-navigation__item"><a href="#packaging-checks">Packaging data (POM) checklist — H1 version</a></li>
+              <li class="moj-side-navigation__item"><a href="#packaging-checks-h2">Packaging data (POM) checklist — H2 version</a></li>
+              <li class="moj-side-navigation__item"><a href="#reg-vs-h2">H1 vs H2: what&#x27;s the same, what&#x27;s different</a></li>
+              <li class="moj-side-navigation__item"><a href="#historical">Checks that need historical data</a></li>
+              <li class="moj-side-navigation__item"><a href="#downloads">The checklists and sample files</a></li>
+              <li class="moj-side-navigation__item"><a href="#sources">Sources</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+      <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
 
           <span class="govuk-caption-xl">Caseworking</span>
@@ -103,21 +127,6 @@
             <p class="govuk-body">This page decodes the EA's working checklists for <strong>Large Direct Registrants</strong> only (folder: <code>dp-large</code>). Small producers, compliance schemes, reprocessors and exporters have separate checklists, not covered here.</p>
 
 
-          <nav aria-label="Contents">
-            <h2 class="govuk-heading-s govuk-!-margin-bottom-2">Contents</h2>
-            <ul class="govuk-list govuk-list--bullet govuk-body-s">
-              <li><a class="govuk-link" href="#overview">The three checklists</a></li>
-              <li><a class="govuk-link" href="#tools">The tools a regulator uses today</a></li>
-              <li><a class="govuk-link" href="#sample">Cross-referenced against a real submission</a></li>
-              <li><a class="govuk-link" href="#registration-checks">Registration details checklist</a></li>
-              <li><a class="govuk-link" href="#packaging-checks">Packaging data (POM) checklist — H1 version</a></li>
-              <li><a class="govuk-link" href="#packaging-checks-h2">Packaging data (POM) checklist — H2 version</a></li>
-              <li><a class="govuk-link" href="#reg-vs-h2">H1 vs H2: what's the same, what's different</a></li>
-              <li><a class="govuk-link" href="#historical">Checks that need historical data</a></li>
-              <li><a class="govuk-link" href="#downloads">The checklists and sample files</a></li>
-              <li><a class="govuk-link" href="#sources">Sources</a></li>
-            </ul>
-          </nav>
 
         </div>
       </div>
@@ -544,6 +553,10 @@
           </section>
 
         </div>
+      </div>
+    
+        </div>
+
       </div>
     </main>
   </div>

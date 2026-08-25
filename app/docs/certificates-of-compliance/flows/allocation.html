@@ -26,9 +26,9 @@
     @media print {
       .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer, .govuk-button { display: none; }
     }
-  </style>
+    </style>
 </head>
-<body class="govuk-template__body">
+<body class="govuk-template__body app-doc">
   <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
 
   <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
@@ -46,21 +46,30 @@
     <a href="/docs" class="govuk-back-link">&larr; Notes and thinking</a>
 
     <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <!-- MoJ side navigation, as on the design-patterns pages. The .app-doc
+               styles flex this row and make the nav sticky, so the contents stays
+               at the left edge of the page the whole way down. -->
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#scenario-h-1">Assign cases to a basic user</a></li>
+              <li class="moj-side-navigation__item"><a href="#scenario-h-2">Assign cases to multiple basic users</a></li>
+              <li class="moj-side-navigation__item"><a href="#scenario-h-3">Assign a case to yourself</a></li>
+              <li class="moj-side-navigation__item"><a href="#scenario-h-4">Unassign a case</a></li>
+              <li class="moj-side-navigation__item"><a href="#scenario-h-5">Basic user works their caseload</a></li>
+              <li class="moj-side-navigation__item"><a href="#scenario-h-6">Basic user cancels a submission</a></li>
+              <li class="moj-side-navigation__item"><a href="#scenario-h-7">Admin user finds a cancelled submission</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
       <span class="govuk-caption-xl">Userflow diagram</span>
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">CSoC Iteration 2 - Allocation</h1>
       
-<nav id="flow-contents" aria-label="Contents" class="govuk-!-margin-bottom-6 govuk-!-margin-top-8">
-  <h2 class="govuk-heading-s govuk-!-margin-bottom-1">Contents</h2>
-  <ul class="govuk-list govuk-!-margin-bottom-0">
-    <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-1">Assign cases to a basic user</a></li>
-    <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-2">Assign cases to multiple basic users</a></li>
-    <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-3">Assign a case to yourself</a></li>
-    <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-4">Unassign a case</a></li>
-    <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-5">Basic user works their caseload</a></li>
-    <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-6">Basic user cancels a submission</a></li>
-    <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-7">Admin user finds a cancelled submission</a></li>
-  </ul>
-</nav>
 <section class="flow-scenario" aria-labelledby="scenario-h-1">
   <div class="flow-scenario__head">
     <h2 class="govuk-heading-l govuk-!-margin-bottom-1" id="scenario-h-1">Assign cases to a basic user</h2>
@@ -436,6 +445,10 @@
   </div>
   <p class="flow-scenario__backtotop govuk-!-margin-top-2"><a class="govuk-link govuk-link--no-visited-state" href="#flow-contents">&uarr; Back to contents</a></p>
 </section>
+    
+        </div>
+
+      </div>
     </main>
   </div>
 

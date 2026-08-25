@@ -90,9 +90,9 @@
       body { background: #fff; }
       section.card { border: 0; padding: 0; }
     }
-  </style>
+    </style>
 </head>
-<body class="govuk-template__body">
+<body class="govuk-template__body app-doc">
   <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
 
   <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
@@ -113,6 +113,37 @@
 
     <main class="govuk-main-wrapper" id="main-content">
       <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <!-- MoJ side navigation, as on the design-patterns pages. The .app-doc
+               styles flex this row and make the nav sticky, so the contents stays
+               at the left edge of the page the whole way down. -->
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#the-problem">The problem</a></li>
+              <li class="moj-side-navigation__item"><a href="#first-exploration-separate-progress-from-allocation">First exploration — separate progress from allocation</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-a-two-labelled-panels">Option A — Two labelled panels</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-b-action-summary">Option B — Action summary</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-c-breakdown-table">Option C — Breakdown table</a></li>
+              <li class="moj-side-navigation__item"><a href="#second-exploration-split-allocation-by-submission-status">Second exploration — split allocation by submission status</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-1-pending-first-the-rest-behind-a-toggle">Option 1 — Pending first, the rest behind a toggle</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-2-status-and-allocation-table-live">Option 2 — Status and allocation table Live</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-3-pending-pair-with-a-one-line-note">Option 3 — Pending pair with a one-line note</a></li>
+              <li class="moj-side-navigation__item"><a href="#where-we-landed">Where we landed</a></li>
+              <li class="moj-side-navigation__item"><a href="#third-exploration-basic-user-distribution-behind-a-details-c">Third exploration — basic user distribution behind a details component</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-4-basic-user-breakdown-in-a-details-component-live">Option 4 — Basic user breakdown in a details component Live</a></li>
+              <li class="moj-side-navigation__item"><a href="#fourth-exploration-an-allocation-first-overview">Fourth exploration — an allocation-first overview</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-5-reorder-and-surface">Option 5 — Reorder and surface</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-6-priority-blocks-live">Option 6 — Priority blocks Live</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-7-workload-board">Option 7 — Workload board</a></li>
+              <li class="moj-side-navigation__item"><a href="#where-this-landed">Where this landed</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+      <div class="govuk-grid-row">
         <div class="govuk-grid-column-full">
 
           <span class="govuk-caption-l">Design options</span>
@@ -121,7 +152,7 @@
 
           <!-- ───────────────────────── The problem ───────────────────────── -->
           <section class="card">
-            <h2 class="govuk-heading-l">The problem</h2>
+            <h2 class="govuk-heading-l" id="the-problem">The problem</h2>
             <p class="govuk-body">The allocation panel at the top of the admin user certificates page was hard to read. It mixed two different things in one block, and its numbers had no scope — a admin user could not tell whether "unassigned" meant recent pending work or all outstanding work.</p>
 
             <h3 class="govuk-heading-m">What a admin user needs to see</h3>
@@ -134,14 +165,14 @@
 
           <!-- ───────────────────────── Exploration 1 ───────────────────────── -->
           <div class="section-head">
-            <h2 class="govuk-heading-l">First exploration — separate progress from allocation</h2>
+            <h2 class="govuk-heading-l" id="first-exploration-separate-progress-from-allocation">First exploration — separate progress from allocation</h2>
             <p class="govuk-body">Giving each question its own space so the two never blur.</p>
           </div>
 
           <hr class="govuk-section-break govuk-section-break--xl">
 
           <section class="card">
-            <h2 class="govuk-heading-l">Option A — Two labelled panels</h2>
+            <h2 class="govuk-heading-l" id="option-a-two-labelled-panels">Option A — Two labelled panels</h2>
             <p class="govuk-body">A Progress panel and an Allocation panel, stacked. Allocation leads with the number that needs action — unassigned.</p>
             <div class="gds">
               <p class="gds-mock-label">Mockup — Option A</p>
@@ -167,7 +198,7 @@
           <hr class="govuk-section-break govuk-section-break--xl">
 
           <section class="card">
-            <h2 class="govuk-heading-l">Option B — Action summary</h2>
+            <h2 class="govuk-heading-l" id="option-b-action-summary">Option B — Action summary</h2>
             <p class="govuk-body">Lead with what to do, not what to count. Each line states a number and links straight to the action.</p>
             <div class="gds">
               <p class="gds-mock-label">Mockup — Option B</p>
@@ -187,7 +218,7 @@
           <hr class="govuk-section-break govuk-section-break--xl">
 
           <section class="card">
-            <h2 class="govuk-heading-l">Option C — Breakdown table</h2>
+            <h2 class="govuk-heading-l" id="option-c-breakdown-table">Option C — Breakdown table</h2>
             <p class="govuk-body">Complete and outstanding figures at the top, then a table breaking down how that work is allocated.</p>
             <div class="gds">
               <p class="gds-mock-label">Mockup — Option C</p>
@@ -213,14 +244,14 @@
 
           <!-- ───────────────────────── Exploration 2 ───────────────────────── -->
           <div class="section-head">
-            <h2 class="govuk-heading-l">Second exploration — split allocation by submission status</h2>
+            <h2 class="govuk-heading-l" id="second-exploration-split-allocation-by-submission-status">Second exploration — split allocation by submission status</h2>
             <p class="govuk-body">Making submission status part of each number, so nothing is ambiguous. Pending is the everyday task. Not submitted and accepted are rarer.</p>
           </div>
 
           <hr class="govuk-section-break govuk-section-break--xl">
 
           <section class="card">
-            <h2 class="govuk-heading-l">Option 1 — Pending first, the rest behind a toggle</h2>
+            <h2 class="govuk-heading-l" id="option-1-pending-first-the-rest-behind-a-toggle">Option 1 — Pending first, the rest behind a toggle</h2>
             <p class="govuk-body">Lead with pending allocation. Tuck assignments on other statuses behind a "Show more" toggle so they stay out of the way.</p>
             <div class="gds">
               <p class="gds-mock-label">Mockup — Option 1</p>
@@ -241,7 +272,7 @@
           <hr class="govuk-section-break govuk-section-break--xl">
 
           <section class="card">
-            <h2 class="govuk-heading-l">Option 2 — Status and allocation table <span class="status status--good">Live</span></h2>
+            <h2 class="govuk-heading-l" id="option-2-status-and-allocation-table-live">Option 2 — Status and allocation table <span class="status status--good">Live</span></h2>
             <p class="govuk-body">One table, with a row per submission status showing assigned and unassigned. Each row labels what it counts, so no number is ambiguous. Pending and Not submitted each have a Bulk assign link in an Actions column. Accepted is assigned individually, so it has none.</p>
             <div class="gds">
               <p class="gds-mock-label">Mockup — Option 2</p>
@@ -265,7 +296,7 @@
           <hr class="govuk-section-break govuk-section-break--xl">
 
           <section class="card">
-            <h2 class="govuk-heading-l">Option 3 — Pending pair with a one-line note</h2>
+            <h2 class="govuk-heading-l" id="option-3-pending-pair-with-a-one-line-note">Option 3 — Pending pair with a one-line note</h2>
             <p class="govuk-body">The smallest change. Keep the two main figures, label them as pending, and add one quiet line for assignments on other statuses.</p>
             <div class="gds">
               <p class="gds-mock-label">Mockup — Option 3</p>
@@ -287,7 +318,7 @@
           <hr class="govuk-section-break govuk-section-break--xl">
 
           <section class="card">
-            <h2 class="govuk-heading-l">Where we landed</h2>
+            <h2 class="govuk-heading-l" id="where-we-landed">Where we landed</h2>
             <div class="callout callout--good">
               <span class="label">Live</span>
               <p>Option 2 — the status and allocation table — is live. It is the only option where every number is labelled by its status. It keeps pending as the everyday focus, and puts Bulk assign next to the work it acts on.</p>
@@ -297,14 +328,14 @@
 
           <!-- ───────────────────────── Exploration 3 ───────────────────────── -->
           <div class="section-head">
-            <h2 class="govuk-heading-l">Third exploration — basic user distribution behind a details component</h2>
+            <h2 class="govuk-heading-l" id="third-exploration-basic-user-distribution-behind-a-details-c">Third exploration — basic user distribution behind a details component</h2>
             <p class="govuk-body">A further idea layered on top of the live panel. The status table tells a admin user how much work is unassigned. It does not tell them who is already carrying it — and that's the thing they most need to know before they assign more.</p>
           </div>
 
           <hr class="govuk-section-break govuk-section-break--xl">
 
           <section class="card">
-            <h2 class="govuk-heading-l">Option 4 — Basic user breakdown in a details component <span class="status status--good">Live</span></h2>
+            <h2 class="govuk-heading-l" id="option-4-basic-user-breakdown-in-a-details-component-live">Option 4 — Basic user breakdown in a details component <span class="status status--good">Live</span></h2>
             <p class="govuk-body">A details component, collapsed by default, that opens to a table of every basic user and how many cases they currently have. The full breakdown is information overload most of the time, so it stays out of the way — but it's exactly what a admin user wants to study before bulk-assigning or reassigning. It sits between Submission progress and Allocation, so the admin user reads the overall picture, checks who holds the work, then acts.</p>
 
             <p class="govuk-body">We left capacity out on purpose. How much a basic user can take on is a judgement the admin user makes — not a fixed number the system should assert. So the table shows the cases each person holds and lets the admin user weigh it up.</p>
@@ -347,7 +378,7 @@
 
           <!-- ───────────────────────── Exploration 4 ───────────────────────── -->
           <div class="section-head">
-            <h2 class="govuk-heading-l">Fourth exploration — an allocation-first overview</h2>
+            <h2 class="govuk-heading-l" id="fourth-exploration-an-allocation-first-overview">Fourth exploration — an allocation-first overview</h2>
             <p class="govuk-body">Admin users scroll past the submission numbers and go straight to allocation. So we took the submission progress panel out and rebuilt the overview around the three things they act on, in order: what still needs allocating, what is in progress, and who is carrying the work.</p>
             <p class="govuk-body">Accepted submissions stay assigned to their basic user, but they drop out of the headline. The focus is the active caseload — work that still needs someone to do it.</p>
             <p class="takeaway">Numbers in the mockups are illustrative.</p>
@@ -356,7 +387,7 @@
           <hr class="govuk-section-break govuk-section-break--xl">
 
           <section class="card">
-            <h2 class="govuk-heading-l">Option 5 — Reorder and surface</h2>
+            <h2 class="govuk-heading-l" id="option-5-reorder-and-surface">Option 5 — Reorder and surface</h2>
             <p class="govuk-body">The smallest change. Drop the submission progress panel, lead the allocation table with what still needs allocating, and bring the basic user breakdown out of the collapsed details so the team's workload is always in view.</p>
             <div class="gds">
               <p class="gds-mock-label">Mockup — Option 5</p>
@@ -400,7 +431,7 @@
           <hr class="govuk-section-break govuk-section-break--xl">
 
           <section class="card">
-            <h2 class="govuk-heading-l">Option 6 — Priority blocks <span class="status status--good">Live</span></h2>
+            <h2 class="govuk-heading-l" id="option-6-priority-blocks-live">Option 6 — Priority blocks <span class="status status--good">Live</span></h2>
             <p class="govuk-body">Lead with the three things a admin user acts on, in order. Everything is scoped to pending submissions — the everyday allocation work — so the figures line up with the pending total and the bulk assign action. Two headline numbers (to allocate, in progress) sit above the team breakdown. Not submitted is left out: it's a secondary case, assigned individually from the Not submitted tab.</p>
             <div class="gds">
               <p class="gds-mock-label">Mockup — Option 6</p>
@@ -441,7 +472,7 @@
           <hr class="govuk-section-break govuk-section-break--xl">
 
           <section class="card">
-            <h2 class="govuk-heading-l">Option 7 — Workload board</h2>
+            <h2 class="govuk-heading-l" id="option-7-workload-board">Option 7 — Workload board</h2>
             <p class="govuk-body">Put the team at the centre. A line at the top shows the pool still to allocate, then the table leads on each basic user's active caseload, heaviest first. Accepted cases sit beside it as a quiet figure — still assigned to that person, but not counted as active work.</p>
             <div class="gds">
               <p class="gds-mock-label">Mockup — Option 7</p>
@@ -478,7 +509,7 @@
           <hr class="govuk-section-break govuk-section-break--xl">
 
           <section class="card">
-            <h2 class="govuk-heading-l">Where this landed</h2>
+            <h2 class="govuk-heading-l" id="where-this-landed">Where this landed</h2>
             <div class="callout callout--good">
               <span class="label">Live</span>
               <p>Option 6 — priority blocks — is live. It follows the admin user's order of work: what to allocate, what is in progress, then who holds it. Everything is scoped to pending submissions so the figures line up with the bulk assign action, the team breakdown is on show, and not submitted stays out of the way as a secondary case.</p>
@@ -486,6 +517,10 @@
           </section>
 
         </div>
+      </div>
+    
+        </div>
+
       </div>
     </main>
   </div>
