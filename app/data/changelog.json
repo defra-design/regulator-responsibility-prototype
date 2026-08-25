@@ -1,17 +1,24 @@
 {
-  "generatedAt": "2026-08-25T19:03:20.291Z",
+  "generatedAt": "2026-08-25T19:05:45.124Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "accepted-subtotal-on-the-period-report",
-        "title": "feat(reporting): show how many producers were accepted, on the period report",
-        "body": "Why the report said how many producers met their obligations and how many did\nnot, but never how many were accepted at all. The figure existed — 297 + 78 =\n375 of 390 — in the figures table as a visually hidden row, read by a screen\nreader and by nobody looking at the page.\n\nIt is the table's caption now, above the two states it groups, which are\nindented under it. A caption rather than a paragraph beside the table on\npurpose: a paragraph is read once in browse mode and a screen reader user\nexploring the table cell by cell never reaches it, which is exactly the reader\nthe hidden row used to serve. The hidden row goes at the same time, so the\nfigure is on the page once and reachable both ways. The existing caption text\nstays inside it, unchanged and hidden.\n\nNot a row in the count and percentage columns, which was the obvious design:\nthose columns are otherwise made of states and add up to the whole, so a\nfourth figure in each stops them adding up, and scanned quickly the 375 reads\nas being counted on top of the 297 and the 78 rather than out of them. Above\nthe table, 297 + 78 + 15 is still the 390 and 76% + 20% + 4% is still the 100%.\n\nOne param on the shared figures-table macro, so main and the admin user's\nallocation report take it from the same place. The macro still defaults to the\nhidden row, so the schemes ring, the cancellation-reasons ring, report and\nreport--donut are unchanged.\n\nThe design not taken is kept beside it as dp-report--subtotal-band, which is\nalso why dp-report--subtotal-caption has gone: it is dp-report now.\n\n375 of 390 — 96% is placeholder wording. \"Accepted\" is carried over verbatim.\n\nAlso: report-summary-d3-charts said the Accepted subtotal was in the table but\nnot on the screen, which is no longer true. Its wording is corrected. Its\nscreenshots are left alone — they were already stale from two later recorded\nchanges, and re-capturing them to today would attribute four changes' worth of\ndesign to that one.\n\n\nClaude-Session: https://claude.ai/code/session_01YUqpgvWoiDd7jMaPDU15xw",
+        "title": "fix(reporting): align the accepted states again, and bracket the percentage",
+        "body": "Why the two accepted states were indented under the sub-total while it was a\nband inside the table, which is where an indent works: the figure is a header\nsitting directly above those rows. As the table's caption it sits outside the\ntable, so there is no row above them to be stepped in from, and the indent\nread as a stray margin rather than as a grouping. The three states are one\naligned list again, which is what they are — their labels already say which\ntwo the 375 is of.\n\nThe band design keeps its indent. It is the only place the figure is a row.\n\nWording: 375 of 390 (96%) rather than 375 of 390 — 96%, on both designs, so\nthe two do not drift. Still placeholder copy for a content designer.\n\n\nClaude-Session: https://claude.ai/code/session_01YUqpgvWoiDd7jMaPDU15xw",
         "date": "2026-08-25",
-        "isoDate": "2026-08-25T20:03:19+01:00",
+        "isoDate": "2026-08-25T20:05:44+01:00",
         "fileCount": 14,
         "commits": [
+          {
+            "sha": "e987290e30cb3aa34282d97405b0a1090e05b81d",
+            "shortSha": "e987290",
+            "subject": "fix(reporting): align the accepted states again, and bracket the percentage",
+            "isoDate": "2026-08-25T20:05:44+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e987290e30cb3aa34282d97405b0a1090e05b81d"
+          },
           {
             "sha": "d51d2cd41c8894f7f8e4f2e483c91693fdc97a0e",
             "shortSha": "d51d2cd",
@@ -1498,12 +1505,19 @@
     "coc-iteration-2": [
       {
         "slug": "accepted-subtotal-on-the-period-report",
-        "title": "feat(reporting): show how many producers were accepted, on the period report",
-        "body": "Why the report said how many producers met their obligations and how many did\nnot, but never how many were accepted at all. The figure existed — 297 + 78 =\n375 of 390 — in the figures table as a visually hidden row, read by a screen\nreader and by nobody looking at the page.\n\nIt is the table's caption now, above the two states it groups, which are\nindented under it. A caption rather than a paragraph beside the table on\npurpose: a paragraph is read once in browse mode and a screen reader user\nexploring the table cell by cell never reaches it, which is exactly the reader\nthe hidden row used to serve. The hidden row goes at the same time, so the\nfigure is on the page once and reachable both ways. The existing caption text\nstays inside it, unchanged and hidden.\n\nNot a row in the count and percentage columns, which was the obvious design:\nthose columns are otherwise made of states and add up to the whole, so a\nfourth figure in each stops them adding up, and scanned quickly the 375 reads\nas being counted on top of the 297 and the 78 rather than out of them. Above\nthe table, 297 + 78 + 15 is still the 390 and 76% + 20% + 4% is still the 100%.\n\nOne param on the shared figures-table macro, so main and the admin user's\nallocation report take it from the same place. The macro still defaults to the\nhidden row, so the schemes ring, the cancellation-reasons ring, report and\nreport--donut are unchanged.\n\nThe design not taken is kept beside it as dp-report--subtotal-band, which is\nalso why dp-report--subtotal-caption has gone: it is dp-report now.\n\n375 of 390 — 96% is placeholder wording. \"Accepted\" is carried over verbatim.\n\nAlso: report-summary-d3-charts said the Accepted subtotal was in the table but\nnot on the screen, which is no longer true. Its wording is corrected. Its\nscreenshots are left alone — they were already stale from two later recorded\nchanges, and re-capturing them to today would attribute four changes' worth of\ndesign to that one.\n\n\nClaude-Session: https://claude.ai/code/session_01YUqpgvWoiDd7jMaPDU15xw",
+        "title": "fix(reporting): align the accepted states again, and bracket the percentage",
+        "body": "Why the two accepted states were indented under the sub-total while it was a\nband inside the table, which is where an indent works: the figure is a header\nsitting directly above those rows. As the table's caption it sits outside the\ntable, so there is no row above them to be stepped in from, and the indent\nread as a stray margin rather than as a grouping. The three states are one\naligned list again, which is what they are — their labels already say which\ntwo the 375 is of.\n\nThe band design keeps its indent. It is the only place the figure is a row.\n\nWording: 375 of 390 (96%) rather than 375 of 390 — 96%, on both designs, so\nthe two do not drift. Still placeholder copy for a content designer.\n\n\nClaude-Session: https://claude.ai/code/session_01YUqpgvWoiDd7jMaPDU15xw",
         "date": "2026-08-25",
-        "isoDate": "2026-08-25T20:03:19+01:00",
+        "isoDate": "2026-08-25T20:05:44+01:00",
         "fileCount": 14,
         "commits": [
+          {
+            "sha": "e987290e30cb3aa34282d97405b0a1090e05b81d",
+            "shortSha": "e987290",
+            "subject": "fix(reporting): align the accepted states again, and bracket the percentage",
+            "isoDate": "2026-08-25T20:05:44+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e987290e30cb3aa34282d97405b0a1090e05b81d"
+          },
           {
             "sha": "d51d2cd41c8894f7f8e4f2e483c91693fdc97a0e",
             "shortSha": "d51d2cd",
