@@ -42,7 +42,7 @@
     }
   </style>
 </head>
-<body class="govuk-template__body">
+<body class="govuk-template__body app-doc">
   <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
 
   <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
@@ -71,11 +71,34 @@
 
     <main class="govuk-main-wrapper" id="main-content">
       <div class="govuk-grid-row">
-        <div class="govuk-grid-column-two-thirds">
+
+        <!--
+          Contents rail. Every doc in the library long enough to need one has
+          this: the MoJ side navigation, one item per section, ids matching the
+          section headings below. The .app-doc body class above flexes this row
+          and makes the rail sticky at the left edge of the page; _docs.scss
+          holds the styles and javascripts/docs-contents-spy.js highlights the
+          section being read. Nothing to add per page.
+
+          Use `moj-side-navigation__item--sub` on an item to set it in as a
+          second-level entry. Delete the whole column on a doc of two or three
+          sections, where a rail is noise, and widen the column beside it.
+        -->
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#section-one">[Section heading]</a></li>
+              <li class="moj-side-navigation__item"><a href="#section-two">[Section heading]</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
 
           <h1 class="govuk-heading-xl">[Artifact title]</h1>
 
-          <section>
+          <section id="section-one">
             <h2 class="govuk-heading-l">[Section heading]</h2>
             <p class="govuk-body">[Body]</p>
 
@@ -90,7 +113,7 @@
             </div>
           </section>
 
-          <section>
+          <section id="section-two">
             <h2 class="govuk-heading-l">[Section heading]</h2>
             <table class="govuk-table">
               <thead class="govuk-table__head">
