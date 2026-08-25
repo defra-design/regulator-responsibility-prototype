@@ -838,6 +838,14 @@ function buildReportViewModel (certs, opts) {
   inPeriod.forEach(function (cert) {
     const urls = urlsFor(cert)
 
+    // How much of the recycling obligation the organisation actually met — the
+    // same figure, off the same function, the certificates list shows in its
+    // Percentage met column, so a row in the file and the same row on screen
+    // cannot disagree. Capped at 99 for a not-met status, which is where
+    // rounding would otherwise read as met.
+    const obligationPercent = cocUtils.getObligationPercent(
+      cocUtils.getMaterialBreakdown(cert.materials), cert.obligationStatus)
+
     // A submission is "received" once the producer has actually sent it. The
     // submission a cancellation leaves owing has not been received, so it is
     // counted as outstanding instead. This is why received is not simply the
@@ -869,13 +877,17 @@ function buildReportViewModel (certs, opts) {
         typeLabel: cert.typeLabel,
         contact: cert.contact || null,
         cancelled: false,
+        // Nothing arrived, so there is no percentage to state. Not zero: zero
+        // would read as an organisation that acquired nothing against an
+        // obligation, which is a different thing from not having submitted.
+        obligationPercent: null,
         viewUrl: urls.detailsUrl
       })
       return
     }
 
     if (last.action === 'Accepted') {
-      acceptedRows.push(toRow(last))
+      acceptedRows.push(Object.assign(toRow(last), { obligationPercent: obligationPercent }))
       return
     }
 
@@ -897,6 +909,7 @@ function buildReportViewModel (certs, opts) {
       typeLabel: cert.typeLabel,
       contact: cert.contact || null,
       cancelled: true,
+      obligationPercent: null,
       viewUrl: last.viewUrl
     })
   })
@@ -1708,9 +1721,40 @@ function flatStateLabel (opts) {
   return FLAT_STATE_LABELS[(opts || {}).filePrefix] || 'Recycling obligations'
 }
 
+// The outcome, without the words the column heading has already said. The
+// long forms stay everywhere else — they are what the report page and the
+// combined file call these states, where there is no column heading carrying
+// half of it.
+const FLAT_OUTCOME_VALUES = {
+  'Accepted: Met': 'Met',
+  'Accepted: Not met': 'Not met',
+  'Regulation 43 compliant': 'Compliant',
+  'Regulation 43 not compliant': 'Not compliant'
+}
+
+function flatOutcomeValue (row) {
+  return FLAT_OUTCOME_VALUES[row.statusLabel] || row.statusLabel
+}
+
+// The percentage has to agree with the outcome in the column beside it, or the
+// file says a producer met its obligation on 49% of its tonnage.
+//
+// It can disagree because the report's population is spun for the demo — see
+// DEMO SPIN — and the spin moves a producer's outcome without touching its
+// materials, which is what the percentage is calculated from. So a met outcome
+// states 100%, and only a not-met one states the calculated figure, which
+// getObligationPercent has already capped at 99 for exactly this reason.
+//
+// Blank where nothing was submitted: there is no obligation position to state.
+function flatPercentValue (row) {
+  if (row.obligationPercent === null || row.obligationPercent === undefined) return ''
+  if (row.statusKey === 'obligations-met') return '100%'
+  return row.obligationPercent + '%'
+}
+
 // The fixed columns, in filter order.
 function flatColumns (opts) {
-  return [
+  const columns = [
     { label: 'Organisation name', value: function (r) { return r.orgName } },
     { label: 'Organisation ID', value: function (r) { return r.orgId } },
     { label: 'User type', value: function (r) { return r.typeLabel || 'No data' } },
@@ -1718,10 +1762,26 @@ function flatColumns (opts) {
     // per row and every row has one, so filtering this column splits the
     // population into the ring's segments and nothing else.
     //
+    // The value drops what the column heading has already said: under Recycling
+    // obligations it reads Met, not "Accepted: Met", and under Regulation 43 it
+    // reads Compliant, not "Regulation 43 compliant". Met is also the word the
+    // certificates list uses in the same column, so the file and the screen say
+    // the same thing.
+    //
     // What the last decision WAS is not a column beside it. It was three — the
     // decision, its date and who made it — and every one of them is the last of
     // the decision columns at the end of the row, repeated.
-    { label: flatStateLabel(opts), value: function (r) { return r.statusLabel } },
+    { label: flatStateLabel(opts), value: function (r) { return flatOutcomeValue(r) } }
+  ]
+
+  // How much of the obligation was met, as the certificates list states it.
+  // Producers only: a scheme is judged under Regulation 43 and has no recycling
+  // obligation of its own, so the column was blank on every row of that file.
+  if (flatStateLabel(opts) === 'Recycling obligations') {
+    columns.push({ label: 'Percentage met', value: function (r) { return flatPercentValue(r) } })
+  }
+
+  return columns.concat([
     // How many times the organisation was cancelled, and nothing else about it.
     // Whether it happened at all is this column being above zero; what happened
     // next, when the last one was and why are all in the decision columns at the
@@ -1735,7 +1795,7 @@ function flatColumns (opts) {
     // filtered to.
     { label: 'Contact name', value: function (r) { return (r.contact || {}).name || 'No data' } },
     { label: 'Contact email', value: function (r) { return (r.contact || {}).email || 'No data' } }
-  ]
+  ])
 }
 
 /**
