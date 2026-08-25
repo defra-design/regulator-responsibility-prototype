@@ -50,47 +50,25 @@
     .finding { margin-bottom: 40px; }
     .finding h3 { margin-bottom: 8px; }
 
-    /* Two-column layout — a sticky contents rail beside the content. The row is
-       flexed at desktop so the rail column stretches to the full height of the
-       content column; without that stretch a sticky child has no travel and
-       scrolls away with the rest of the page. GOV.UK grid classes still set the
-       widths, so the mobile stack below the breakpoint is untouched. */
-    @media (min-width: 48.0625em) {
-      .doc-layout { display: flex; }
-      .doc-contents { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; padding-right: 10px; }
-    }
-
-    .doc-contents__heading { margin-bottom: 10px; }
-    .doc-contents__list, .doc-contents__sublist { list-style: none; margin: 0; padding: 0; }
-    .doc-contents__sublist { margin: 4px 0 8px; }
-    .doc-contents__item { border-left: 4px solid #b1b4b6; }
-    .doc-contents__item + .doc-contents__item { margin-top: 2px; }
-    .doc-contents__link {
-      display: block; padding: 6px 0 6px 12px;
-      font-family: "GDS Transport", arial, sans-serif; font-size: 16px; line-height: 1.25;
-      color: #1d70b8; text-decoration: none;
-    }
-    .doc-contents__link:hover { color: #003078; background: #f3f2f1; }
-    .doc-contents__link:focus { outline: 3px solid transparent; color: #0b0c0c; background: #fd0; box-shadow: 0 -2px #fd0, 0 4px #0b0c0c; }
-    .doc-contents__link--sub { padding-left: 24px; font-size: 15px; color: #505a5f; }
-    .doc-contents__link--sub:hover { color: #0b0c0c; }
-    /* Active section — set by the scroll spy below, and only ever a highlight:
-       with JS off every link still works as a plain anchor. */
-    .doc-contents__item--active { border-left-color: #1d70b8; }
-    .doc-contents__link--active { color: #0b0c0c; font-weight: 700; }
+    /* Second level of the contents rail. The MoJ component is a flat list, so
+       a sub-section is one of its items, set in from its parent. The :link and
+       :visited selectors are there to match the specificity of the component's
+       own padding — a bare `a` loses to it and the indent never lands. */
+    .moj-side-navigation__item--sub a,
+    .moj-side-navigation__item--sub a:link,
+    .moj-side-navigation__item--sub a:visited { padding-left: 26px; font-size: 15px; }
 
     /* Stop a heading landing hard against the top of the viewport when a
        contents link jumps to it. */
     main [id] { scroll-margin-top: 24px; }
 
     @media print {
-      .doc-contents { display: none; }
       .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
     }
-    .doc-layout__main > section > p, .doc-layout__main > section > ul, .doc-layout__main > section > ol, .doc-layout__main > section > .finding > p, .doc-layout__main > section > .finding > ul { max-width: 46em; }
+    .app-doc__main > section > p, .app-doc__main > section > ul, .app-doc__main > section > ol, .app-doc__main > section > .finding > p, .app-doc__main > section > .finding > ul { max-width: 46em; }
   </style>
 </head>
-<body class="govuk-template__body">
+<body class="govuk-template__body app-doc">
   <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
 
   <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
@@ -109,60 +87,42 @@
 
     <main class="govuk-main-wrapper" id="main-content">
       <div class="govuk-grid-row">
-        <div class="govuk-grid-column-two-thirds">
 
-          <span class="govuk-caption-xl">Caseworking</span>
-          <h1 class="govuk-heading-xl">Shifting Validation Left: Catching Problems Before They Reach Regulators</h1>
-
-        </div>
-      </div>
-
-      <div class="govuk-grid-row doc-layout">
         <div class="govuk-grid-column-one-quarter">
-          <nav class="doc-contents" aria-labelledby="doc-contents-heading">
-            <h2 class="govuk-heading-s doc-contents__heading" id="doc-contents-heading">Contents</h2>
-            <ul class="doc-contents__list">
-              <li class="doc-contents__item"><a class="doc-contents__link" href="#about">What this document is about</a></li>
-              <li class="doc-contents__item"><a class="doc-contents__link" href="#how-to-read">How to read this</a></li>
-              <li class="doc-contents__item">
-                <a class="doc-contents__link" href="#registration">Registration</a>
-                <ul class="doc-contents__sublist">
-                  <li><a class="doc-contents__link doc-contents__link--sub" href="#registration-left">Already on the left</a></li>
-                  <li><a class="doc-contents__link doc-contents__link--sub" href="#registration-right">Should move left</a></li>
-                </ul>
-              </li>
-              <li class="doc-contents__item">
-                <a class="doc-contents__link" href="#pom">Packaging data (POM) submission</a>
-                <ul class="doc-contents__sublist">
-                  <li><a class="doc-contents__link doc-contents__link--sub" href="#pom-left">Already on the left</a></li>
-                  <li><a class="doc-contents__link doc-contents__link--sub" href="#pom-right">Should move left</a></li>
-                </ul>
-              </li>
-              <li class="doc-contents__item">
-                <a class="doc-contents__link" href="#new-validation">New validation that doesn't exist yet</a>
-                <ul class="doc-contents__sublist">
-                  <li><a class="doc-contents__link doc-contents__link--sub" href="#new-producers">For producers</a></li>
-                  <li><a class="doc-contents__link doc-contents__link--sub" href="#new-schemes">For compliance schemes (CSOs)</a></li>
-                  <li><a class="doc-contents__link doc-contents__link--sub" href="#new-regulators">For regulators</a></li>
-                  <li><a class="doc-contents__link doc-contents__link--sub" href="#new-data-quality">For data quality across the board</a></li>
-                </ul>
-              </li>
-              <li class="doc-contents__item"><a class="doc-contents__link" href="#flagged">Flagged by regulators and ops</a></li>
-              <li class="doc-contents__item"><a class="doc-contents__link" href="#stay-right">What should stay on the right</a></li>
-              <li class="doc-contents__item">
-                <a class="doc-contents__link" href="#start">Where to start</a>
-                <ul class="doc-contents__sublist">
-                  <li><a class="doc-contents__link doc-contents__link--sub" href="#start-quick">Quick wins</a></li>
-                  <li><a class="doc-contents__link doc-contents__link--sub" href="#start-medium">Medium effort</a></li>
-                  <li><a class="doc-contents__link doc-contents__link--sub" href="#start-strategic">Strategic</a></li>
-                </ul>
-              </li>
-              <li class="doc-contents__item"><a class="doc-contents__link" href="#bottom-line">The bottom line</a></li>
-            </ul>
+          <!-- MoJ side navigation, as on the branding components page. The
+               .app-doc styles flex this row and make the nav sticky, so it
+               stays at the left edge of the page the whole way down. -->
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#about">What this document is about</a></li>
+              <li class="moj-side-navigation__item"><a href="#how-to-read">How to read this</a></li>
+              <li class="moj-side-navigation__item"><a href="#registration">Registration</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#registration-left">Already on the left</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#registration-right">Should move left</a></li>
+              <li class="moj-side-navigation__item"><a href="#pom">Packaging data (POM) submission</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#pom-left">Already on the left</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#pom-right">Should move left</a></li>
+              <li class="moj-side-navigation__item"><a href="#new-validation">New validation that doesn't exist yet</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#new-producers">For producers</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#new-schemes">For compliance schemes (CSOs)</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#new-regulators">For regulators</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#new-data-quality">For data quality across the board</a></li>
+              <li class="moj-side-navigation__item"><a href="#flagged">Flagged by regulators and ops</a></li>
+              <li class="moj-side-navigation__item"><a href="#stay-right">What should stay on the right</a></li>
+              <li class="moj-side-navigation__item"><a href="#start">Where to start</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#start-quick">Quick wins</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#start-medium">Medium effort</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#start-strategic">Strategic</a></li>
+              <li class="moj-side-navigation__item"><a href="#bottom-line">The bottom line</a></li>
+            </ol>
           </nav>
         </div>
 
-        <div class="govuk-grid-column-three-quarters doc-layout__main">
+        <div class="govuk-grid-column-three-quarters app-doc__main">
+
+          <span class="govuk-caption-xl">Caseworking</span>
+          <h1 class="govuk-heading-xl">Shifting Validation Left: Catching Problems Before They Reach Regulators</h1>
 
           <section id="about">
             <h2 class="govuk-heading-m">What this document is about</h2>
@@ -720,14 +680,18 @@ When(x =&gt; x.Decision == RegulatorDecision.Rejected, () =&gt;
 
   <script>
     // Scroll spy for the contents rail. Progressive: with JS off every link is
-    // still a working anchor — this only moves the highlight.
+    // still a working anchor — this only moves the MoJ active state.
     (function () {
       var links = Array.prototype.slice.call(
-        document.querySelectorAll('.doc-contents__link[href^="#"]'));
+        document.querySelectorAll('.moj-side-navigation__list a[href^="#"]'));
       if (!links.length) return;
 
       var targets = links.map(function (link) {
-        return { link: link, el: document.getElementById(link.getAttribute('href').slice(1)) };
+        return {
+          link: link,
+          item: link.parentElement,
+          el: document.getElementById(link.getAttribute('href').slice(1))
+        };
       }).filter(function (t) { return t.el; });
 
       var active = null;
@@ -744,13 +708,11 @@ When(x =&gt; x.Decision == RegulatorDecision.Rejected, () =&gt;
         }
         if (found === active) return;
         targets.forEach(function (t) {
-          t.link.classList.remove('doc-contents__link--active');
-          var item = t.link.closest('.doc-contents__item');
-          if (item) item.classList.remove('doc-contents__item--active');
+          t.item.classList.remove('moj-side-navigation__item--active');
+          t.link.removeAttribute('aria-current');
         });
-        found.link.classList.add('doc-contents__link--active');
-        var item = found.link.closest('.doc-contents__item');
-        if (item) item.classList.add('doc-contents__item--active');
+        found.item.classList.add('moj-side-navigation__item--active');
+        found.link.setAttribute('aria-current', 'location');
         active = found;
       }
 
