@@ -24,7 +24,7 @@ If you believe content needs to change to complete a task, STOP and ask first. O
 
 **Ask follow-up questions when requirements are unclear.** Before building, if any of these are unclear — what the feature does, what data drives it, which user/persona triggers it, where it sits in the journey, or which version/folder to apply it to — stop and ask. Use 1–3 short, targeted questions; pick the questions where the answer materially changes the build. Don't ask trivia. Then proceed.
 
-**Commits:** Always commit in small, feature-scoped increments — one logical change per commit. Never batch unrelated changes into a single commit. Smaller is better.
+**Commits:** One commit per completed task, made at the end. While a task is still being iterated on — rounds of feedback on the same deliverable — leave the work uncommitted rather than committing each round, and do not `--amend` to collapse them. Still never batch unrelated changes: split by area, never by round of feedback.
 
 **Every user-facing design change needs a change record.** Capture the "before" screenshot *before* you edit anything — see "Recording changes" below. Once the template has changed, the old design is gone.
 
@@ -222,7 +222,7 @@ Full detail in `CLAUDE-AGENTS.md` — read it before spawning an agent, starting
 - **Before working in a version**, read `app/views/{version}/VERSION.md`.
 - **Building a reusable fragment → invoke the `include-or-macro` skill.** It decides include vs macro on the evidence, confirms with you, then builds it to the govuk-frontend shape and proves the rendered HTML did not change. Anything rendered twice on one page must be a macro: with includes the second caller's `{% set %}` block overwrites the first's and the second render shows the first's data, silently.
 - **Before replacing a user-facing design**, record it — invoke the **`record-a-change`** skill *before* editing. See "Recording changes".
-- **Commit directly to main** in small, feature-scoped increments — do **not** create feature branches (parallel sessions share one working tree). To share a change, `npm run screenshot-page <url>` and attach the screenshot.
+- **Commit directly to main**, one commit per completed task — do **not** create feature branches (parallel sessions share one working tree). To share a change, `npm run screenshot-page <url>` and attach the screenshot.
 - **Analysing screenshots to build flows**: identify → sequence → routes → flow plan; confirm with the user before coding. Detail in `CLAUDE-REFERENCE.md`.
 
 ---
