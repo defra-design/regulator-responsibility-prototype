@@ -1,9 +1,135 @@
 {
-  "generatedAt": "2026-08-25T07:17:31.816Z",
+  "generatedAt": "2026-08-25T12:39:25.420Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": null,
+        "title": "content(coc-report): match the single sheet's words to the certificates list",
+        "body": "Three changes to the single sheet, both populations, both journeys:\n\nRecycling obligations now reads Met / Not met, as the certificates list states\nit, rather than Accepted: Met. Regulation 43 reads Compliant / Not compliant\nrather than repeating its own column name. Not submitted is unchanged.\n\nPercentage met is added beside the outcome, the same figure and the same\nfunction the list shows. Producers only — a scheme has no recycling obligation\nof its own and the column was blank on every row of that file.\n\nA met outcome states 100%. The report's population is spun for the demo and\nthe spin moves an outcome without touching the materials the percentage is\ncalculated from, which had 132 of 297 met producers stating figures as low as\n49%. The long labels are untouched everywhere else.\n\nDate submitted stays out: the decision date carries it.",
+        "date": "2026-08-25",
+        "isoDate": "2026-08-25T09:04:58+01:00",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "a64eb61c1191dccd9761b799b34c347b9b6501c6",
+            "shortSha": "a64eb61",
+            "subject": "content(coc-report): match the single sheet's words to the certificates list",
+            "isoDate": "2026-08-25T09:04:58+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a64eb61c1191dccd9761b799b34c347b9b6501c6"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "change(coc-report): put the sheet tabs directly above the sheet",
+        "body": "They sat under the table. Above it they share an edge with the sheet, so the\ntabs read as belonging to what is under them — and the reader sees which sheet\nthey are on without scrolling 297 rows to find out.\n\nOne line where the strip meets the table, not two.",
+        "date": "2026-08-25",
+        "isoDate": "2026-08-25T08:35:16+01:00",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "0b060574ec9ebd98909e948e31be88cb2ffdd92f",
+            "shortSha": "0b06057",
+            "subject": "change(coc-report): put the sheet tabs directly above the sheet",
+            "isoDate": "2026-08-25T08:35:16+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0b060574ec9ebd98909e948e31be88cb2ffdd92f"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "change(coc-report): the file page is the sheet, full width",
+        "body": "Strips the population caption, the filename heading and the Download button\noff the file pages, and runs the sheet the full width of the window instead of\nthe 1100px text column — a 22-column file in a text column is mostly\nscrolling. Six columns show where four did.\n\nThe heading stays as a visually hidden h1 so the page still has one. The\ncontainer is widened rather than the table bled out of it: negative margins\noverhang by the width of the scrollbar, and clipping that clips the sheet.\n\nThe file is no longer downloadable from this page — flagged, the report page's\nlinks are the way in and the export routes still serve both files.",
+        "date": "2026-08-25",
+        "isoDate": "2026-08-25T08:33:56+01:00",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "15eabe37e0cd5162f2bbf79a403a5cc48b72694d",
+            "shortSha": "15eabe3",
+            "subject": "change(coc-report): the file page is the sheet, full width",
+            "isoDate": "2026-08-25T08:33:56+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/15eabe37e0cd5162f2bbf79a403a5cc48b72694d"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "new(coc-report): draw the report's files as a spreadsheet",
+        "body": "The page is the file the button downloads, and for a demo it should look like\nit. The shared data-table component gains a spreadsheet skin, opted into with\nspreadsheet: true and off for every other caller: a lettered gutter above the\ncolumn names, numbered rows down the side, both frozen while you scroll, thin\ngrid lines and cells that do not wrap. The workbook's sheet tabs move under the\ntable, where a spreadsheet puts them.\n\nCSS and one Nunjucks filter for the column letters — no library, no data\nchange, and the same rows in the same order as the file.",
+        "date": "2026-08-25",
+        "isoDate": "2026-08-25T08:28:17+01:00",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "746e6d679948f0c38028eefe2f5e68a9c3be5385",
+            "shortSha": "746e6d6",
+            "subject": "new(coc-report): draw the report's files as a spreadsheet",
+            "isoDate": "2026-08-25T08:28:17+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/746e6d679948f0c38028eefe2f5e68a9c3be5385"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "content(coc-report): name the two report downloads workbook and CSV",
+        "body": "Wording supplied by the content designer. The first link is the five-sheet\nworkbook, the second the single sheet — so each link now says which of the two\nfiles it is. Both populations and both journeys.\n\nSupersedes the labels committed earlier today.",
+        "date": "2026-08-25",
+        "isoDate": "2026-08-25T08:23:27+01:00",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "de73b38abd81d03969c0792ce842f03e0e4954cd",
+            "shortSha": "de73b38",
+            "subject": "content(coc-report): name the two report downloads workbook and CSV",
+            "isoDate": "2026-08-25T08:23:27+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de73b38abd81d03969c0792ce842f03e0e4954cd"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "content(coc-report): shorten the second download link to Download sheet (CSV)",
+        "body": "Wording supplied by the content designer. Both populations and both journeys,\nfrom the two shared includes.",
+        "date": "2026-08-25",
+        "isoDate": "2026-08-25T08:22:16+01:00",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "063e254c13c50777f8daa78f27e8a76d73b7f1bd",
+            "shortSha": "063e254",
+            "subject": "content(coc-report): shorten the second download link to Download sheet (CSV)",
+            "isoDate": "2026-08-25T08:22:16+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/063e254c13c50777f8daa78f27e8a76d73b7f1bd"
+          }
+        ]
+      },
+      {
+        "slug": "report-download-labels-csv",
+        "title": "content(allocation): drop \"Direct producer\" from the report link on the index",
+        "body": "The report carries both populations behind a sub-navigation, so naming one of\nthem in the link was wrong. Matches main, which already read this way.",
+        "date": "2026-08-25",
+        "isoDate": "2026-08-25T08:19:00+01:00",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "940892eca9e95d4aae3cadd2fc848c9039971698",
+            "shortSha": "940892e",
+            "subject": "content(allocation): drop \"Direct producer\" from the report link on the index",
+            "isoDate": "2026-08-25T08:19:00+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/940892eca9e95d4aae3cadd2fc848c9039971698"
+          },
+          {
+            "sha": "f3308cfa3f8c28e44cc7518e26cb64af3661365d",
+            "shortSha": "f3308cf",
+            "subject": "content(coc-report): label the workbook link Download report (CSV)",
+            "isoDate": "2026-08-25T08:18:13+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f3308cfa3f8c28e44cc7518e26cb64af3661365d"
+          }
+        ]
+      },
       {
         "slug": "cancellations-sheet-drop-cancellation-column",
         "title": "change(coc-report): drop the Cancellation column from the by-submission sheet",
@@ -1423,205 +1549,50 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d3cfe4f13b2515553ea004596c67104ae91b6d2e"
           }
         ]
-      },
-      {
-        "slug": "main-csv-download-matches-allocation",
-        "title": "fix(main): the Pending tab downloaded the cancelled list",
-        "body": "Why the tabs have always passed ?tab=pending, but the export route only knew\n'submitted' and fell through to its cancelled branch. Downloading from\nPending returned a cancelled-coc file holding no rows at all. The route now\nuses the page's own tab ids.\n\nAlso turns the download into a link rather than a secondary button, matching\nthe allocation list - it submits nothing - renders it outside the has-rows\nguard so an empty tab still offers it, and tags each row with its\norganisation ID so the current sort order can be read off the table.",
-        "date": "2026-08-03",
-        "isoDate": "2026-08-03T16:21:55+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "e5fc78f87aa27fcaf36c6bb07516591afdac1fbb",
-            "shortSha": "e5fc78f",
-            "subject": "fix(main): the Pending tab downloaded the cancelled list",
-            "isoDate": "2026-08-03T16:21:55+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e5fc78f87aa27fcaf36c6bb07516591afdac1fbb"
-          },
-          {
-            "sha": "d0736de1c9e6afea6cf6e98bc71a08a79ef10e37",
-            "shortSha": "d0736de",
-            "subject": "feat(main): match the CSV download to the allocation list",
-            "isoDate": "2026-08-03T16:21:55+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d0736de1c9e6afea6cf6e98bc71a08a79ef10e37"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Team leader 'name' on workload and bulk allocation",
-        "body": "",
-        "date": "2026-07-20",
-        "isoDate": "2026-07-20T11:42:04+01:00",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "2f35a5f548bdb11b90a7518953dec56f18f2c7f3",
-            "shortSha": "2f35a5f",
-            "subject": "Team leader 'name' on workload and bulk allocation",
-            "isoDate": "2026-07-20T11:42:04+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2f35a5f548bdb11b90a7518953dec56f18f2c7f3"
-          }
-        ]
-      },
-      {
-        "slug": "cancelled-case-stays-assigned",
-        "title": "feat(allocation): keep a cancelled case assigned to whoever cancelled it",
-        "body": "Why cancelling ends a submission and leaves the producer owing a new one,\nso the case is still live work — but it showed as unassigned, offering\nAssign on a case someone was already working. It now stays with the person\nwho cancelled it, seeded and on a live cancel, so the search results offer\nUnassign and the case counts towards that caseworker's workload.\n\nThe cancelled submission keeps the name of whoever cancelled it as a record\nof who worked it; the Not submitted submission it leaves owing shows the\nlive assignment, so unassigning clears it.",
-        "date": "2026-07-20",
-        "isoDate": "2026-07-20T11:39:55+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "2f7d639922ed3f4bd07840d9a55583d26d22408c",
-            "shortSha": "2f7d639",
-            "subject": "feat(allocation): keep a cancelled case assigned to whoever cancelled it",
-            "isoDate": "2026-07-20T11:39:55+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2f7d639922ed3f4bd07840d9a55583d26d22408c"
-          },
-          {
-            "sha": "6e3738fc3804b67780d2068e093a77044e16dd05",
-            "shortSha": "6e3738f",
-            "subject": "fix(data): cancel the cancelled certificates as roster caseworkers",
-            "isoDate": "2026-07-20T11:39:55+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6e3738fc3804b67780d2068e093a77044e16dd05"
-          }
-        ]
-      },
-      {
-        "slug": "compact-search-results-table",
-        "title": "fix(coc): size the empty-state labels with the compact table rows",
-        "body": "Why \"Not applicable\" and \"No data\" set their own font size, so they stayed\nat 19px inside the 16px tables and wrapped onto two lines.\n\nCovers the search results on the admin, basic and self-organising views\nand in main, and the submission tables on the same pages, which had the\nsame problem before the compact change.",
-        "date": "2026-07-17",
-        "isoDate": "2026-07-17T14:05:19+01:00",
-        "fileCount": 7,
-        "commits": [
-          {
-            "sha": "da4fb1479484ffee4cf75424f43fd217a1858176",
-            "shortSha": "da4fb14",
-            "subject": "fix(coc): size the empty-state labels with the compact table rows",
-            "isoDate": "2026-07-17T14:05:19+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/da4fb1479484ffee4cf75424f43fd217a1858176"
-          },
-          {
-            "sha": "cde8e7f0400784b2e49874f991f9d53204939780",
-            "shortSha": "cde8e7f",
-            "subject": "style(main): match search results table to the submission tables",
-            "isoDate": "2026-07-17T13:06:49+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/cde8e7f0400784b2e49874f991f9d53204939780"
-          },
-          {
-            "sha": "4779407ce9b6210039025d96cec05a7567feebb9",
-            "shortSha": "4779407",
-            "subject": "style(allocation): match search results table to the submission tables",
-            "isoDate": "2026-07-17T11:58:15+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4779407ce9b6210039025d96cec05a7567feebb9"
-          }
-        ]
-      },
-      {
-        "slug": "cancelled-tag-yellow",
-        "title": "style(coc): show the cancelled status tag in yellow",
-        "body": "Why cancelled was grey in most places and red in some, so the same status\nlooked like two different things depending on the page.\n\nCovers every surface that renders the tag: the certificate lists and\nsearch, the detail and history views, notifications, auto-accept,\nproducer view, registration allocation and v2.",
-        "date": "2026-07-17",
-        "isoDate": "2026-07-17T12:09:39+01:00",
-        "fileCount": 31,
-        "commits": [
-          {
-            "sha": "aafa7eb7d50c75df20ef5d6f48b17f131916679c",
-            "shortSha": "aafa7eb",
-            "subject": "style(coc): show the cancelled status tag in yellow",
-            "isoDate": "2026-07-17T12:09:39+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/aafa7eb7d50c75df20ef5d6f48b17f131916679c"
-          }
-        ]
-      },
-      {
-        "slug": "submission-lifecycle-in-allocation",
-        "title": "fix(allocation): show a caseworker the submission they are chasing",
-        "body": "Why the team lead's workload table counted the submission a cancellation\nleaves owing against a caseworker, but the caseworker's own task list did\nnot show it. The team lead saw Sarah Sheridan carrying 3 not-submitted\ncases; Sarah's To action tab showed 10 items, none of them those 3. The two\nviews described the same work and disagreed.\n\nIntroduced by this change set: the Not submitted tab and the workload column\nstarted counting owed submissions, but the caseworker's To action tab is a\nseparate path that still filed a cancellation as finished and stopped there.\n\nA cancellation now produces both, which is what it means: the submission it\nclosed is finished work and stays in Completed, and the one it leaves owing\nis live work in To action. The row carries the owed submission's own state,\nso it reads Not submitted with no submission date rather than against the\ndate the cancelled one came in. Sarah's list goes to 13 and reconciles with\nthe team lead's 3 + 10.",
-        "date": "2026-07-17",
-        "isoDate": "2026-07-17T11:51:03+01:00",
-        "fileCount": 6,
-        "commits": [
-          {
-            "sha": "a2e4645af467a5743514836271994b6b59748b9e",
-            "shortSha": "a2e4645",
-            "subject": "fix(allocation): show a caseworker the submission they are chasing",
-            "isoDate": "2026-07-17T11:51:03+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a2e4645af467a5743514836271994b6b59748b9e"
-          },
-          {
-            "sha": "2b392f585da737648294cefed5ca646c61e01657",
-            "shortSha": "2b392f5",
-            "subject": "fix(allocation): open the owed submission, not the cancelled one",
-            "isoDate": "2026-07-17T11:40:24+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2b392f585da737648294cefed5ca646c61e01657"
-          },
-          {
-            "sha": "31d2bd208ec156902cbff5647b51f26ae987bf93",
-            "shortSha": "31d2bd2",
-            "subject": "fix(allocation): keep allocation actions on the live submission only",
-            "isoDate": "2026-07-17T11:40:24+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/31d2bd208ec156902cbff5647b51f26ae987bf93"
-          },
-          {
-            "sha": "5ae6f965dcece555e251b70e405d09fd9fd4fc9f",
-            "shortSha": "5ae6f96",
-            "subject": "fix(allocation): show the cancelled submission after a cancellation",
-            "isoDate": "2026-07-17T11:05:53+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5ae6f965dcece555e251b70e405d09fd9fd4fc9f"
-          },
-          {
-            "sha": "1a0c5acb56a25dd78f320f3798a3aa19989f69cb",
-            "shortSha": "1a0c5ac",
-            "subject": "feat(allocation): link each submission history entry to its submission",
-            "isoDate": "2026-07-17T10:09:07+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1a0c5acb56a25dd78f320f3798a3aa19989f69cb"
-          },
-          {
-            "sha": "3a5745b9446e82e44560e61c57c9118c3bb07bdf",
-            "shortSha": "3a5745b",
-            "subject": "feat(allocation): list the submission a cancellation leaves owing",
-            "isoDate": "2026-07-17T10:05:17+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3a5745b9446e82e44560e61c57c9118c3bb07bdf"
-          },
-          {
-            "sha": "34e8f59eddd0d2693abcc214d9b60c6c351bd573",
-            "shortSha": "34e8f59",
-            "subject": "feat(allocation): list every submission a producer made in search",
-            "isoDate": "2026-07-17T10:00:46+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/34e8f59eddd0d2693abcc214d9b60c6c351bd573"
-          },
-          {
-            "sha": "9f2a54ad3f65895aa027e254f4b26232dcbc2bec",
-            "shortSha": "9f2a54a",
-            "subject": "refactor(coc): move the submission-lifecycle logic into coc-utils",
-            "isoDate": "2026-07-17T09:56:02+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9f2a54ad3f65895aa027e254f4b26232dcbc2bec"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "chore(coc): drop the stale mvp/scenarios.json stub",
-        "body": "Why the mvp/ -> main/ rename in f1c94e9 left this file behind as the only\ntracked path under mvp/. It is an empty stub — every title and purpose\nblank, scenarios []. The populated file main/scenarios.json supersedes it,\nso nothing is lost.",
-        "date": "2026-07-16",
-        "isoDate": "2026-07-16T11:53:51+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "268ec583f288eadf548c28ff288f377aa0f95d51",
-            "shortSha": "268ec58",
-            "subject": "chore(coc): drop the stale mvp/scenarios.json stub",
-            "isoDate": "2026-07-16T11:53:51+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/268ec583f288eadf548c28ff288f377aa0f95d51"
-          }
-        ]
       }
     ],
     "coc-iteration-2": [
+      {
+        "slug": null,
+        "title": "change(coc-report): the file page is the sheet, full width",
+        "body": "Strips the population caption, the filename heading and the Download button\noff the file pages, and runs the sheet the full width of the window instead of\nthe 1100px text column — a 22-column file in a text column is mostly\nscrolling. Six columns show where four did.\n\nThe heading stays as a visually hidden h1 so the page still has one. The\ncontainer is widened rather than the table bled out of it: negative margins\noverhang by the width of the scrollbar, and clipping that clips the sheet.\n\nThe file is no longer downloadable from this page — flagged, the report page's\nlinks are the way in and the export routes still serve both files.",
+        "date": "2026-08-25",
+        "isoDate": "2026-08-25T08:33:56+01:00",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "15eabe37e0cd5162f2bbf79a403a5cc48b72694d",
+            "shortSha": "15eabe3",
+            "subject": "change(coc-report): the file page is the sheet, full width",
+            "isoDate": "2026-08-25T08:33:56+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/15eabe37e0cd5162f2bbf79a403a5cc48b72694d"
+          }
+        ]
+      },
+      {
+        "slug": "report-download-labels-csv",
+        "title": "content(allocation): drop \"Direct producer\" from the report link on the index",
+        "body": "The report carries both populations behind a sub-navigation, so naming one of\nthem in the link was wrong. Matches main, which already read this way.",
+        "date": "2026-08-25",
+        "isoDate": "2026-08-25T08:19:00+01:00",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "940892eca9e95d4aae3cadd2fc848c9039971698",
+            "shortSha": "940892e",
+            "subject": "content(allocation): drop \"Direct producer\" from the report link on the index",
+            "isoDate": "2026-08-25T08:19:00+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/940892eca9e95d4aae3cadd2fc848c9039971698"
+          },
+          {
+            "sha": "f3308cfa3f8c28e44cc7518e26cb64af3661365d",
+            "shortSha": "f3308cf",
+            "subject": "content(coc-report): label the workbook link Download report (CSV)",
+            "isoDate": "2026-08-25T08:18:13+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f3308cfa3f8c28e44cc7518e26cb64af3661365d"
+          }
+        ]
+      },
       {
         "slug": "flat-report-cancellation-columns",
         "title": "change(coc-report): drop the final decision columns and name the outcome column",
@@ -2886,110 +2857,6 @@
             "subject": "style(allocation): make the team workload table compact",
             "isoDate": "2026-07-17T12:03:00+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/cc43e0a6addb6adbb1f9dc9031215c4c5b827a0e"
-          }
-        ]
-      },
-      {
-        "slug": "submission-lifecycle-in-allocation",
-        "title": "fix(allocation): show a caseworker the submission they are chasing",
-        "body": "Why the team lead's workload table counted the submission a cancellation\nleaves owing against a caseworker, but the caseworker's own task list did\nnot show it. The team lead saw Sarah Sheridan carrying 3 not-submitted\ncases; Sarah's To action tab showed 10 items, none of them those 3. The two\nviews described the same work and disagreed.\n\nIntroduced by this change set: the Not submitted tab and the workload column\nstarted counting owed submissions, but the caseworker's To action tab is a\nseparate path that still filed a cancellation as finished and stopped there.\n\nA cancellation now produces both, which is what it means: the submission it\nclosed is finished work and stays in Completed, and the one it leaves owing\nis live work in To action. The row carries the owed submission's own state,\nso it reads Not submitted with no submission date rather than against the\ndate the cancelled one came in. Sarah's list goes to 13 and reconciles with\nthe team lead's 3 + 10.",
-        "date": "2026-07-17",
-        "isoDate": "2026-07-17T11:51:03+01:00",
-        "fileCount": 6,
-        "commits": [
-          {
-            "sha": "a2e4645af467a5743514836271994b6b59748b9e",
-            "shortSha": "a2e4645",
-            "subject": "fix(allocation): show a caseworker the submission they are chasing",
-            "isoDate": "2026-07-17T11:51:03+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a2e4645af467a5743514836271994b6b59748b9e"
-          },
-          {
-            "sha": "2b392f585da737648294cefed5ca646c61e01657",
-            "shortSha": "2b392f5",
-            "subject": "fix(allocation): open the owed submission, not the cancelled one",
-            "isoDate": "2026-07-17T11:40:24+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2b392f585da737648294cefed5ca646c61e01657"
-          },
-          {
-            "sha": "31d2bd208ec156902cbff5647b51f26ae987bf93",
-            "shortSha": "31d2bd2",
-            "subject": "fix(allocation): keep allocation actions on the live submission only",
-            "isoDate": "2026-07-17T11:40:24+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/31d2bd208ec156902cbff5647b51f26ae987bf93"
-          },
-          {
-            "sha": "5ae6f965dcece555e251b70e405d09fd9fd4fc9f",
-            "shortSha": "5ae6f96",
-            "subject": "fix(allocation): show the cancelled submission after a cancellation",
-            "isoDate": "2026-07-17T11:05:53+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5ae6f965dcece555e251b70e405d09fd9fd4fc9f"
-          },
-          {
-            "sha": "1a0c5acb56a25dd78f320f3798a3aa19989f69cb",
-            "shortSha": "1a0c5ac",
-            "subject": "feat(allocation): link each submission history entry to its submission",
-            "isoDate": "2026-07-17T10:09:07+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1a0c5acb56a25dd78f320f3798a3aa19989f69cb"
-          },
-          {
-            "sha": "3a5745b9446e82e44560e61c57c9118c3bb07bdf",
-            "shortSha": "3a5745b",
-            "subject": "feat(allocation): list the submission a cancellation leaves owing",
-            "isoDate": "2026-07-17T10:05:17+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3a5745b9446e82e44560e61c57c9118c3bb07bdf"
-          },
-          {
-            "sha": "34e8f59eddd0d2693abcc214d9b60c6c351bd573",
-            "shortSha": "34e8f59",
-            "subject": "feat(allocation): list every submission a producer made in search",
-            "isoDate": "2026-07-17T10:00:46+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/34e8f59eddd0d2693abcc214d9b60c6c351bd573"
-          },
-          {
-            "sha": "9f2a54ad3f65895aa027e254f4b26232dcbc2bec",
-            "shortSha": "9f2a54a",
-            "subject": "refactor(coc): move the submission-lifecycle logic into coc-utils",
-            "isoDate": "2026-07-17T09:56:02+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9f2a54ad3f65895aa027e254f4b26232dcbc2bec"
-          }
-        ]
-      },
-      {
-        "slug": "admin-user-in-workload-and-assign",
-        "title": "fix(allocation): seed allocations on the bulk assign page",
-        "body": "Why every other admin-user route seeds allocations on first visit, but the\nbulk assign page did not. Landing on it directly — from a shared link or a\nscreenshot capture — showed an unallocated team with every Workload figure\nreading 0, which made the column useless for deciding who to assign to.",
-        "date": "2026-07-16",
-        "isoDate": "2026-07-16T14:53:00+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "353bd9735bd7b24a45aaefac506f8c703fe5f1a5",
-            "shortSha": "353bd97",
-            "subject": "fix(allocation): seed allocations on the bulk assign page",
-            "isoDate": "2026-07-16T14:53:00+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/353bd9735bd7b24a45aaefac506f8c703fe5f1a5"
-          },
-          {
-            "sha": "4986892d961d3168660fa588c11366c45874f580",
-            "shortSha": "4986892",
-            "subject": "feat(allocation): let the admin user assign submissions to themselves",
-            "isoDate": "2026-07-16T14:52:47+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4986892d961d3168660fa588c11366c45874f580"
-          },
-          {
-            "sha": "a42a0898065360d3e74aea9065d9062d54f1dc35",
-            "shortSha": "a42a089",
-            "subject": "feat(allocation): count the admin user in the team workload table",
-            "isoDate": "2026-07-16T14:52:22+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a42a0898065360d3e74aea9065d9062d54f1dc35"
-          },
-          {
-            "sha": "4611e366b7e669c962ed83761dcf3847f1a73c74",
-            "shortSha": "4611e36",
-            "subject": "chore(allocation): seed the admin user a caseload of their own",
-            "isoDate": "2026-07-16T14:51:56+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4611e366b7e669c962ed83761dcf3847f1a73c74"
           }
         ]
       }
@@ -6389,113 +6256,6 @@
         ]
       },
       {
-        "slug": "registration-tabs-header-and-actions",
-        "title": "fix(direct-registrants): space the grant and refuse banners off the phase banner",
-        "body": "Why the main wrapper lost its top padding when the header band became\nfull bleed, so a success banner sat flush against the phase banner.",
-        "date": "2026-08-24",
-        "isoDate": "2026-08-24T14:44:45+01:00",
-        "fileCount": 7,
-        "commits": [
-          {
-            "sha": "93e2afbdc61da9bc406127103cffd6a07ac2731b",
-            "shortSha": "93e2afb",
-            "subject": "fix(direct-registrants): space the grant and refuse banners off the phase banner",
-            "isoDate": "2026-08-24T14:44:45+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/93e2afbdc61da9bc406127103cffd6a07ac2731b"
-          },
-          {
-            "sha": "bddae526274b20fddffc42115a219e6a2490ada6",
-            "shortSha": "bddae52",
-            "subject": "change(direct-registrants): make the header band full bleed with the back link inside",
-            "isoDate": "2026-08-24T14:36:31+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/bddae526274b20fddffc42115a219e6a2490ada6"
-          },
-          {
-            "sha": "b29b0d8b384e73b52dbf8133a59b05b999458651",
-            "shortSha": "b29b0d8",
-            "subject": "change(direct-registrants): rename the Take action section to Decision",
-            "isoDate": "2026-08-24T14:34:02+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b29b0d8b384e73b52dbf8133a59b05b999458651"
-          },
-          {
-            "sha": "916c2b58f58882880dbe920820bea4230800e917",
-            "shortSha": "916c2b5",
-            "subject": "docs(direct-registrants): bring the tabs include comments up to date",
-            "isoDate": "2026-08-24T14:29:23+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/916c2b58f58882880dbe920820bea4230800e917"
-          },
-          {
-            "sha": "35573a2e412979e5e36a554d5b7489f522e05c9a",
-            "shortSha": "35573a2",
-            "subject": "change(direct-registrants): move the action buttons into a Take action section",
-            "isoDate": "2026-08-24T14:22:45+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/35573a2e412979e5e36a554d5b7489f522e05c9a"
-          },
-          {
-            "sha": "c41fb9aa3b3de3ac42f8dfce7e7d98e816e9e072",
-            "shortSha": "c41fb9a",
-            "subject": "change(direct-registrants): put the org overview in a header band",
-            "isoDate": "2026-08-24T14:21:55+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c41fb9aa3b3de3ac42f8dfce7e7d98e816e9e072"
-          },
-          {
-            "sha": "1749b6d14719ae1e920c2eb5007f1bc7ef586db9",
-            "shortSha": "1749b6d",
-            "subject": "change(direct-registrants): move Compare data into the compliance checks section",
-            "isoDate": "2026-08-24T14:20:44+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1749b6d14719ae1e920c2eb5007f1bc7ef586db9"
-          }
-        ]
-      },
-      {
-        "slug": "task-list-sub-nav",
-        "title": "change(direct-registrants): split the task list page with a sub-navigation",
-        "body": "Why the submission details and the compliance checklist sat in one\nlong scroll, so the checklist — the real work — started well below the\nfold.\n\n- MoJ sub-navigation with two sections: submission details and\n  compliance checklist, driven by ?section= as on the sibling tabbed\n  option. Submission details is the default.\n- The individual check pages now return to the checklist section\n  rather than dropping the caseworker back on submission details.",
-        "date": "2026-08-24",
-        "isoDate": "2026-08-24T14:39:31+01:00",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "6aef93136fd810ecabeacc2b4c6e0a01ae7a9df5",
-            "shortSha": "6aef931",
-            "subject": "change(direct-registrants): split the task list page with a sub-navigation",
-            "isoDate": "2026-08-24T14:39:31+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6aef93136fd810ecabeacc2b4c6e0a01ae7a9df5"
-          }
-        ]
-      },
-      {
-        "slug": "registration-details-design-options",
-        "title": "fix(direct-registrants): align the per-check tag with the agreed vocabulary",
-        "body": "Why check pages said Needs review while the task list says Review — one\nword, used consistently in both places.",
-        "date": "2026-08-24",
-        "isoDate": "2026-08-24T10:10:55+01:00",
-        "fileCount": 10,
-        "commits": [
-          {
-            "sha": "d9474b3d2940386ef464316c0b50eae2992871cd",
-            "shortSha": "d9474b3",
-            "subject": "fix(direct-registrants): align the per-check tag with the agreed vocabulary",
-            "isoDate": "2026-08-24T10:10:55+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d9474b3d2940386ef464316c0b50eae2992871cd"
-          },
-          {
-            "sha": "19f4ecad3e2a2456f47a555150d17430ff69e3c1",
-            "shortSha": "19f4eca",
-            "subject": "feat(direct-registrants): design option 2 — task-list registration details",
-            "isoDate": "2026-08-24T10:04:55+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/19f4ecad3e2a2456f47a555150d17430ff69e3c1"
-          },
-          {
-            "sha": "e07d4124b7c369394d45ef8c7af5b453b115f1f4",
-            "shortSha": "e07d412",
-            "subject": "feat(direct-registrants): design option 1 — sectioned registration details",
-            "isoDate": "2026-08-24T10:01:55+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e07d4124b7c369394d45ef8c7af5b453b115f1f4"
-          }
-        ]
-      },
-      {
         "slug": "direct-registrants-registration",
         "title": "feat(direct-registrants): date-order every tab and assign all completed work",
         "body": "Why the tabs mixed sort logics and completed reviews could sit\nunassigned:\n\n- Pending and Assigned to me sort by date submitted, oldest first —\n  the longest-waiting case surfaces at the top\n- Queried, Granted and Refused sort most recent first\n- every granted and refused submission is seeded with an assignee: a\n  completed review always has a reviewer, so those pools never show\n  Unassigned",
@@ -6652,6 +6412,115 @@
             "subject": "chore(v3): scaffold direct-registrants folder for direct-registrant team work",
             "isoDate": "2026-07-02T21:05:58+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/edb47b86a6f07bc8ead3a87d8aacda75a9e42542"
+          }
+        ]
+      }
+    ],
+    "direct-registrants-compliance-checks": [
+      {
+        "slug": "registration-tabs-header-and-actions",
+        "title": "fix(direct-registrants): space the grant and refuse banners off the phase banner",
+        "body": "Why the main wrapper lost its top padding when the header band became\nfull bleed, so a success banner sat flush against the phase banner.",
+        "date": "2026-08-24",
+        "isoDate": "2026-08-24T14:44:45+01:00",
+        "fileCount": 7,
+        "commits": [
+          {
+            "sha": "93e2afbdc61da9bc406127103cffd6a07ac2731b",
+            "shortSha": "93e2afb",
+            "subject": "fix(direct-registrants): space the grant and refuse banners off the phase banner",
+            "isoDate": "2026-08-24T14:44:45+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/93e2afbdc61da9bc406127103cffd6a07ac2731b"
+          },
+          {
+            "sha": "bddae526274b20fddffc42115a219e6a2490ada6",
+            "shortSha": "bddae52",
+            "subject": "change(direct-registrants): make the header band full bleed with the back link inside",
+            "isoDate": "2026-08-24T14:36:31+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/bddae526274b20fddffc42115a219e6a2490ada6"
+          },
+          {
+            "sha": "b29b0d8b384e73b52dbf8133a59b05b999458651",
+            "shortSha": "b29b0d8",
+            "subject": "change(direct-registrants): rename the Take action section to Decision",
+            "isoDate": "2026-08-24T14:34:02+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b29b0d8b384e73b52dbf8133a59b05b999458651"
+          },
+          {
+            "sha": "916c2b58f58882880dbe920820bea4230800e917",
+            "shortSha": "916c2b5",
+            "subject": "docs(direct-registrants): bring the tabs include comments up to date",
+            "isoDate": "2026-08-24T14:29:23+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/916c2b58f58882880dbe920820bea4230800e917"
+          },
+          {
+            "sha": "35573a2e412979e5e36a554d5b7489f522e05c9a",
+            "shortSha": "35573a2",
+            "subject": "change(direct-registrants): move the action buttons into a Take action section",
+            "isoDate": "2026-08-24T14:22:45+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/35573a2e412979e5e36a554d5b7489f522e05c9a"
+          },
+          {
+            "sha": "c41fb9aa3b3de3ac42f8dfce7e7d98e816e9e072",
+            "shortSha": "c41fb9a",
+            "subject": "change(direct-registrants): put the org overview in a header band",
+            "isoDate": "2026-08-24T14:21:55+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c41fb9aa3b3de3ac42f8dfce7e7d98e816e9e072"
+          },
+          {
+            "sha": "1749b6d14719ae1e920c2eb5007f1bc7ef586db9",
+            "shortSha": "1749b6d",
+            "subject": "change(direct-registrants): move Compare data into the compliance checks section",
+            "isoDate": "2026-08-24T14:20:44+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1749b6d14719ae1e920c2eb5007f1bc7ef586db9"
+          }
+        ]
+      },
+      {
+        "slug": "task-list-sub-nav",
+        "title": "change(direct-registrants): split the task list page with a sub-navigation",
+        "body": "Why the submission details and the compliance checklist sat in one\nlong scroll, so the checklist — the real work — started well below the\nfold.\n\n- MoJ sub-navigation with two sections: submission details and\n  compliance checklist, driven by ?section= as on the sibling tabbed\n  option. Submission details is the default.\n- The individual check pages now return to the checklist section\n  rather than dropping the caseworker back on submission details.",
+        "date": "2026-08-24",
+        "isoDate": "2026-08-24T14:39:31+01:00",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "6aef93136fd810ecabeacc2b4c6e0a01ae7a9df5",
+            "shortSha": "6aef931",
+            "subject": "change(direct-registrants): split the task list page with a sub-navigation",
+            "isoDate": "2026-08-24T14:39:31+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6aef93136fd810ecabeacc2b4c6e0a01ae7a9df5"
+          }
+        ]
+      },
+      {
+        "slug": "registration-details-design-options",
+        "title": "fix(direct-registrants): align the per-check tag with the agreed vocabulary",
+        "body": "Why check pages said Needs review while the task list says Review — one\nword, used consistently in both places.",
+        "date": "2026-08-24",
+        "isoDate": "2026-08-24T10:10:55+01:00",
+        "fileCount": 10,
+        "commits": [
+          {
+            "sha": "d9474b3d2940386ef464316c0b50eae2992871cd",
+            "shortSha": "d9474b3",
+            "subject": "fix(direct-registrants): align the per-check tag with the agreed vocabulary",
+            "isoDate": "2026-08-24T10:10:55+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d9474b3d2940386ef464316c0b50eae2992871cd"
+          },
+          {
+            "sha": "19f4ecad3e2a2456f47a555150d17430ff69e3c1",
+            "shortSha": "19f4eca",
+            "subject": "feat(direct-registrants): design option 2 — task-list registration details",
+            "isoDate": "2026-08-24T10:04:55+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/19f4ecad3e2a2456f47a555150d17430ff69e3c1"
+          },
+          {
+            "sha": "e07d4124b7c369394d45ef8c7af5b453b115f1f4",
+            "shortSha": "e07d412",
+            "subject": "feat(direct-registrants): design option 1 — sectioned registration details",
+            "isoDate": "2026-08-24T10:01:55+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e07d4124b7c369394d45ef8c7af5b453b115f1f4"
           }
         ]
       }
