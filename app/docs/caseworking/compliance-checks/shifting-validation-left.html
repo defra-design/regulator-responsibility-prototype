@@ -148,7 +148,7 @@
             <h3 class="govuk-heading-m" id="registration-right">What's on the right that should move left</h3>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">Verifying the organisation itself against Companies House</h3>
+              <h3 class="govuk-heading-s" id="r1">Verifying the organisation itself against Companies House</h3>
               <p class="govuk-body"><strong>Today:</strong> When a regulator reviews a registration, they see the Companies House number on screen with a link that opens the Companies House website in a new tab. The regulator clicks through, finds the company, visually compares the name and number, then comes back to the review screen. Every single registration review includes this manual step.</p>
               <p class="govuk-body">The irony: the system already does this automatically for subsidiaries. The exact same Companies House integration exists and works in production. It just isn't applied to the primary organisation.</p>
               <p class="govuk-body"><strong>Evidence: What happens for the primary organisation</strong><span class="ref">File: epr-registration-validation-function-app/.../Validators/CompanyHouseValidator.cs, lines 11-20</span></p>
@@ -172,7 +172,7 @@ public async Task&lt;Company?&gt; GetCompaniesHouseResponseAsync(string id)
             </div>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">Large producer threshold check</h3>
+              <h3 class="govuk-heading-s" id="r2">Large producer threshold check</h3>
               <p class="govuk-body"><strong>Today:</strong> The system checks that small producers meet the small-producer criteria (turnover ≤ £2m and tonnage ≤ 50t). But the opposite check doesn't exist. An organisation can say it's "Large" while reporting numbers well below the thresholds, and nobody is alerted. The error code for this check was created but the check was never connected to any validation rule.</p>
               <p class="govuk-body"><strong>Evidence: The small producer check that works (error 896)</strong><span class="ref">File: epr-registration-validation-function-app/.../Validators/OrganisationSizeTurnoverValidator.cs, lines 14-17</span></p>
 <pre><code>RuleFor(size =&gt; size)
@@ -187,13 +187,13 @@ public async Task&lt;Company?&gt; GetCompaniesHouseResponseAsync(string id)
             </div>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">Obvious data entry mistakes in tonnage and turnover</h3>
+              <h3 class="govuk-heading-s" id="r3">Obvious data entry mistakes in tonnage and turnover</h3>
               <p class="govuk-body"><strong>Today:</strong> On the packaging data side, the system warns producers if their numbers look implausible (weight under 100kg on a row, total under 25,000kg). These are helpful "are you sure?" warnings. On the registration side, only zero turnover is flagged. If a producer enters their tonnage in tonnes instead of kilograms (a very common mistake), nothing catches it.</p>
               <p class="govuk-body"><strong>Should be:</strong> Add the same kind of sanity warnings to registration that already work well for packaging data. "Your total tonnage is 3. Did you mean 3,000kg?"</p>
             </div>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">Duplicate registrations</h3>
+              <h3 class="govuk-heading-s" id="r4">Duplicate registrations</h3>
               <p class="govuk-body"><strong>Today:</strong> If an organisation submits two registration files for the same period, both go through. The only way anyone finds out is through a report in the data warehouse, and only if someone goes looking. A regulator could end up reviewing two live registrations for the same organisation without knowing.</p>
               <p class="govuk-body"><strong>Evidence: The duplicate detection only exists as a report</strong><span class="ref">File: epr-data-sqldb/dbo/Views/v_Multiple_Reg_Sumbissions.sql (28 lines)</span></p>
 <pre><code>CREATE VIEW [dbo].[v_Multiple_Reg_Sumbissions] AS
@@ -209,7 +209,7 @@ with cte_unique as(
             </div>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">Organisations that enrolled but never registered</h3>
+              <h3 class="govuk-heading-s" id="r5">Organisations that enrolled but never registered</h3>
               <p class="govuk-body"><strong>Today:</strong> A report exists showing organisations that signed up with a compliance scheme but never actually completed their registration. Nobody is notified. The producer doesn't know their registration is incomplete, and no flag appears for the regulator.</p>
               <p class="govuk-body"><strong>Evidence: Report-only view</strong><span class="ref">File: epr-data-sqldb/dbo/Views/v_registration_enrolled_not_registered.sql (104 lines)</span></p>
 <pre><code>CREATE VIEW [dbo].[v_registration_enrolled_not_registered]
@@ -220,7 +220,7 @@ AS WITH
             </div>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">The numbers regulators need aren't on the review screen</h3>
+              <h3 class="govuk-heading-s" id="r6">The numbers regulators need aren't on the review screen</h3>
               <p class="govuk-body"><strong>Today:</strong> When a regulator reviews a registration, the screen shows the organisation's name, address, Companies House number, and subsidiaries. But the actual tonnage, turnover, and packaging activity figures (the things they need to make a decision) aren't shown. Instead, there's a message telling them to log into Power BI. Every registration review requires the regulator to leave the decision screen, open a separate tool, find the right report, then come back.</p>
               <p class="govuk-body"><strong>Evidence: Power BI link on the review screen</strong><span class="ref">File: epr-regulator-service/.../Views/RegistrationSubmissions/RegistrationSubmissionDetails.cshtml, lines 81-86</span></p>
 <pre><code>&lt;h3 class="govuk-heading-s"&gt;@Localizer["RegistrationSubmissionDetails.PowerBiTitle"]&lt;/h3&gt;
@@ -234,7 +234,7 @@ AS WITH
             </div>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">Free-text rejection reasons</h3>
+              <h3 class="govuk-heading-s" id="r7">Free-text rejection reasons</h3>
               <p class="govuk-body"><strong>Today:</strong> When a regulator rejects or queries a registration, they type a reason into a free-text box. There's no dropdown of standard reasons, no categorisation. This means the programme can't analyse "what are the most common reasons for rejection?" to decide what to automate next. Different regulators describe the same problem in different ways.</p>
               <p class="govuk-body"><strong>Evidence: Pure free-text, no taxonomy</strong><span class="ref">File: epr-regulator-service/.../ViewModels/RegistrationSubmissions/RejectRegistrationSubmissionViewModel.cs, lines 1-16</span></p>
 <pre><code>public class RejectRegistrationSubmissionViewModel
@@ -249,7 +249,7 @@ AS WITH
             </div>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">Joiner/leaver rules half-built</h3>
+              <h3 class="govuk-heading-s" id="r8">Joiner/leaver rules half-built</h3>
               <p class="govuk-body"><strong>Today:</strong> Several validation rules for tracking when subsidiaries join or leave a compliance scheme were started but never finished. The error codes exist but aren't connected to any check. One rule that does work has a bug where the error code is put in the wrong field, so it never surfaces properly.</p>
               <p class="govuk-body"><strong>Evidence: Error code in the wrong field</strong><span class="ref">File: epr-registration-validation-function-app/.../Validators/LeaverCodeValidator.cs, lines 36-39</span></p>
 <pre><code>RuleFor(r =&gt; r.LeaverCode)
@@ -285,7 +285,7 @@ AS WITH
             <h3 class="govuk-heading-m" id="pom-right">What's on the right that should move left</h3>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">Year-on-year comparison: the biggest missed opportunity</h3>
+              <h3 class="govuk-heading-s" id="p1">Year-on-year comparison: the biggest missed opportunity</h3>
               <p class="govuk-body"><strong>Today:</strong> The data warehouse has over 3,000 lines of logic that compares this year's submission against last year's. It calculates percentage changes in tonnage and turnover, flags anything outside configurable thresholds, and tracks what changed between resubmissions. It's sophisticated, well-built analysis.</p>
               <p class="govuk-body">Nobody sees it. Not the producer at submission time, not the regulator on the review screen. The only way to access it is to log into Power BI and find the right report. If a producer's declared tonnage drops by 90% year-on-year, the system has the data and the logic to flag it, but nobody is told.</p>
               <p class="govuk-body"><strong>Evidence: 3,190 lines of comparison logic that only feeds reports</strong><span class="ref">File: epr-data-sqldb/dbo/Stored Procedures/POM_Comparison_ARROW_LOGIC.sql (3,190 lines)</span></p>
@@ -297,7 +297,7 @@ AS WITH
             </div>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">Producer size doesn't match registration</h3>
+              <h3 class="govuk-heading-s" id="p2">Producer size doesn't match registration</h3>
               <p class="govuk-body"><strong>Today:</strong> When a producer submits packaging data, the file includes their size (Large or Small). The system checks that every row in the file says the same size. But it never checks whether that size matches what the organisation actually registered as. A producer could register as Small and submit as Large, or vice versa. This mismatch is only ever caught in a report after the fact.</p>
               <p class="govuk-body"><strong>Evidence: Only checks within the file, not against registration</strong><span class="ref">File: epr-pom-func-producer-validation/.../GroupedValidators/ErrorValidators/ConsistentOrganisationSizeGroupedValidator.cs, lines 27-28</span></p>
 <pre><code>var firstProducerRow = producerRows[0];
@@ -308,7 +308,7 @@ var inconsistentOrganisationSizeRow = producerRows.Find(
             </div>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">Disposal cost liability vs actual packaging</h3>
+              <h3 class="govuk-heading-s" id="p3">Disposal cost liability vs actual packaging</h3>
               <p class="govuk-body"><strong>Today:</strong> A report in the data warehouse cross-checks whether an organisation that says it's "liable for disposal costs" actually reported the kind of packaging that attracts disposal costs (household or public bin packaging). If someone says they're liable but didn't report any qualifying packaging, that's a compliance issue. But this check only runs in the reporting layer. Nobody sees it unless they go looking.</p>
               <p class="govuk-body"><strong>Evidence: Report-only flags, no blocking logic</strong><span class="ref">File: epr-data-sqldb/dbo/Stored Procedures/sp_CrossValidation_pom_org_files.sql, lines 144-158</span></p>
 <pre><code>CASE
@@ -323,7 +323,7 @@ END AS Highlighted_liability_cost_flag,</code></pre>
             </div>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">Small producer tonnage well above expectations</h3>
+              <h3 class="govuk-heading-s" id="p4">Small producer tonnage well above expectations</h3>
               <p class="govuk-body"><strong>Today:</strong> A report flags small producers whose total reported tonnage exceeds 50,000kg, well above what you'd expect for their size. This is a potential misclassification. It only exists as a report.</p>
               <p class="govuk-body"><strong>Evidence: Same stored procedure, same problem</strong><span class="ref">File: epr-data-sqldb/dbo/Stored Procedures/sp_CrossValidation_pom_org_files.sql, lines 160-164</span></p>
 <pre><code>CASE
@@ -338,7 +338,7 @@ END AS Small_producer_total_tonnage</code></pre>
             </div>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">Duplicate submissions for the same period</h3>
+              <h3 class="govuk-heading-s" id="p5">Duplicate submissions for the same period</h3>
               <p class="govuk-body"><strong>Today:</strong> If a producer submits packaging data twice for the same period, both go through. The system checks that the submission ID is unique (which it always is, because it's a new ID), but doesn't check whether a submission already exists for this organisation and period. Regulators can end up looking at two live submissions for the same producer.</p>
               <p class="govuk-body"><strong>Evidence: Only checks the GUID, not org + period</strong><span class="ref">File: epr-pom-api-submission-status/.../Commands/SubmissionCreate/SubmissionCreateCommandValidator.cs, lines 8-24</span></p>
 <pre><code>RuleFor(p =&gt; p.Id)
@@ -354,7 +354,7 @@ RuleFor(x =&gt; x.SubmissionPeriod).NotEmpty();</code></pre>
             </div>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">CLR weight check: never built</h3>
+              <h3 class="govuk-heading-s" id="p6">CLR weight check: never built</h3>
               <p class="govuk-body"><strong>Today:</strong> The system validates that Closed Loop Recycling (CLR) entries use plastic as the material type. But there is no check that the weight declared for CLR doesn't exceed the total weight for that material. If a producer declares more CLR plastic than their total plastic, nothing catches it.</p>
               <p class="govuk-body"><strong>Evidence: Only three grouped validators are active, none for CLR weight</strong><span class="ref">File: epr-pom-func-producer-validation/.../Validators/GroupedValidator.cs, lines 35-51</span></p>
 <pre><code>var submissionPeriodValidator = new ConsistentDataSubmissionPeriodsGroupedValidator(...);
@@ -365,7 +365,7 @@ var selfManagedWasteTransferValidator = new SelfManagedWasteTransfersGroupedVali
             </div>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">Unrecognised subsidiaries slip through silently</h3>
+              <h3 class="govuk-heading-s" id="p7">Unrecognised subsidiaries slip through silently</h3>
               <p class="govuk-body"><strong>Today:</strong> When the system tries to match a submitted subsidiary against registration data and finds no match at all, it doesn't raise an error. It only flags a problem if it finds a match that's invalid. A completely unknown subsidiary passes through without any alert.</p>
               <p class="govuk-body"><strong>Evidence: No match = no error</strong><span class="ref">File: epr-pom-func-producer-validation/.../Services/Helpers/FindMatchingProducer.cs, lines 21-37</span></p>
 <pre><code>var matchingOrg = _organisationMatcher.FindMatchingOrganisation(row, response);
@@ -383,7 +383,7 @@ if (matchingSub == null)
             </div>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">Resubmission flag not verified</h3>
+              <h3 class="govuk-heading-s" id="p8">Resubmission flag not verified</h3>
               <p class="govuk-body"><strong>Today:</strong> When a producer resubmits packaging data, the system relies on a flag from the frontend saying "this is a resubmission." The backend doesn't check whether a prior submission actually exists. It trusts the flag. This matters because resubmission status affects charges (the charge multiplier uses total member count, and resubmission triggers recalculation).</p>
               <p class="govuk-body"><strong>Evidence: Flag flows through four layers with no verification</strong><span class="ref">File: epr-pom-api-web/.../Controllers/FileUploadController.cs, lines 32, 54</span></p>
 <pre><code>[FromHeader] bool? isResubmission,     // received from client
@@ -398,13 +398,13 @@ IsResubmission = isResubmission, // set without verification</code></pre>
             </div>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">The regulator review screen: same problem as registration</h3>
+              <h3 class="govuk-heading-s" id="p9">The regulator review screen: same problem as registration</h3>
               <p class="govuk-body"><strong>Today:</strong> The POM review screen shows identity and status information but not the actual packaging figures. Regulators are told to log into Power BI to see the tonnage, material mix, and trends they need for their decision. The POM review is even thinner than registration. It only offers Accept or Reject (no Query option).</p>
               <p class="govuk-body"><strong>Should be:</strong> Put the data regulators need to decide on the screen where they make the decision.</p>
             </div>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">10. No guard against conflicting decisions</h3>
+              <h3 class="govuk-heading-s" id="p10">10. No guard against conflicting decisions</h3>
               <p class="govuk-body"><strong>Today:</strong> Nothing stops a second decision being recorded on a submission that's already been decided. If a submission has been accepted, there's no safeguard preventing a rejection from being recorded on top of it. The system derives status from the latest event, so the second decision silently overwrites the first.</p>
               <p class="govuk-body"><strong>Evidence: Decision validation checks the decision type, not the submission state</strong><span class="ref">File: epr-pom-api-submission-status/.../Validators/RegulatorPoMDecisionEventCreateCommandValidator.cs, lines 8-19</span></p>
 <pre><code>Include(new SubmissionEventCreateCommandValidator(queryRepository));
@@ -428,25 +428,25 @@ When(x =&gt; x.Decision == RegulatorDecision.Rejected, () =&gt;
             <h3 class="govuk-heading-m" id="new-producers">For producers</h3>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">Total POM weight vs registered tonnage</h3>
+              <h3 class="govuk-heading-s" id="n1">Total POM weight vs registered tonnage</h3>
               <p class="govuk-body">Producers declare their tonnage at registration and then submit detailed packaging data. Nobody checks whether the POM total is in the same ballpark as what they registered. If you registered 500 tonnes and submit 50,000kg of packaging data, that's a 10x gap. A simple "these don't match, are you sure?" prompt would catch misclassification and unit mistakes early.</p>
               <p class="govuk-body"><strong>Evidence of gap:</strong> POM validation receives only the submitted CSV rows. No validator injects an HTTP client or external service to look up registration data. The <code>ProducerRow</code> model contains only CSV fields, no registered tonnage.<span class="ref">File: epr-pom-func-producer-validation/.../Models/ProducerRow.cs (no registration fields)<br>File: epr-pom-func-producer-validation/.../GroupedValidators/ErrorValidators/ConsistentOrganisationSizeGroupedValidator.cs, lines 27-31 (compares rows within the file only, no external lookup)</span></p>
             </div>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">Weight-per-unit plausibility</h3>
+              <h3 class="govuk-heading-s" id="n2">Weight-per-unit plausibility</h3>
               <p class="govuk-body">If someone declares 1,000 units at 500,000kg, that's 500kg per unit of packaging. For most packaging types that's physically impossible. Weight and units are each validated independently (is it a number? is it positive?) but nobody checks whether the ratio makes sense. A simple weight/units check would catch data entry errors such as swapping the two fields.</p>
               <p class="govuk-body"><strong>Evidence of gap:</strong> <code>QuantityKgValidator</code> validates weight in isolation. <code>QuantityUnitsValidator</code> validates units in isolation. The only cross-field check is <code>DrinksContainerQuantityUnitWeightValidator</code>, which is warning-only, drinks containers only, and merely checks units &gt;= kg rather than a plausibility ratio. For all other packaging types, no ratio check exists.<span class="ref">File: epr-pom-func-producer-validation/.../Validators/PropertyValidators/QuantityKgValidator.cs, lines 9-24 (no reference to units)<br>File: epr-pom-func-producer-validation/.../Validators/PropertyValidators/QuantityUnitsValidator.cs, lines 9-24 (no reference to weight for ratio purposes)</span></p>
             </div>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">Resubmission change summary</h3>
+              <h3 class="govuk-heading-s" id="n3">Resubmission change summary</h3>
               <p class="govuk-body">When a producer resubmits, neither they nor the regulator can easily see what changed. The system records a boolean flag (<code>IsResubmission = true</code>) but has no concept of "what was the previous submission and what's different." There is no prior submission ID, no diff, no change tracking. A "you changed these 12 rows, total tonnage went from X to Y" summary at submission time would help producers confirm they changed the right things and help regulators focus their review.</p>
               <p class="govuk-body"><strong>Evidence of gap:</strong> <code>IsResubmission</code> is a bare <code>bool?</code> with no link to a predecessor submission. The database schema has <code>[IsResubmission] BIT NULL</code> with no prior-submission column. No diff, compare, or delta logic exists anywhere in the submission pipeline.<span class="ref">File: epr-pom-api-submission-status/.../Entities/Submission/Submission.cs, line 22: <code>public bool? IsResubmission { get; set; }</code><br>File: epr-data-sqldb/rpd/Tables/Submissions.sql, line 19: <code>[IsResubmission] BIT NULL,</code> (no PreviousSubmissionId column)</span></p>
             </div>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">Postcode format validation</h3>
+              <h3 class="govuk-heading-s" id="n4">Postcode format validation</h3>
               <p class="govuk-body">Registration checks that postcode fields are not empty, but not that they contain a valid UK postcode. "ZZZZZ" passes today. The codebase uses regex validation for other fields (e.g. registration type codes), proving the pattern is available but deliberately not applied to postcodes.</p>
               <p class="govuk-body"><strong>Evidence of gap:</strong> All four address validators use only <code>NotEmpty()</code> for postcodes. No regex or format check exists.<span class="ref">File: epr-registration-validation-function-app/.../Validators/RegisteredAddressValidator.cs, lines 25-28</span></p>
 <pre><code>RuleFor(x =&gt; x.RegisteredAddressPostcode)
@@ -457,7 +457,7 @@ When(x =&gt; x.Decision == RegulatorDecision.Rejected, () =&gt;
             </div>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">SIC code against the ONS register</h3>
+              <h3 class="govuk-heading-s" id="n5">SIC code against the ONS register</h3>
               <p class="govuk-body">The system checks that SIC codes are 5 digits long and numeric. It does not check that the code is a real SIC code from the ONS (Office for National Statistics) classification. "99999" passes validation today.</p>
               <p class="govuk-body"><strong>Evidence of gap:</strong><span class="ref">File: epr-registration-validation-function-app/.../Validators/OrganisationMainActivitySicValidator.cs, lines 22-27</span></p>
 <pre><code>public static bool BeFiveDigitsNumber(string number)
@@ -472,19 +472,19 @@ When(x =&gt; x.Decision == RegulatorDecision.Rejected, () =&gt;
             <h3 class="govuk-heading-m" id="new-schemes">For compliance schemes (CSOs)</h3>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">Member coverage check</h3>
+              <h3 class="govuk-heading-s" id="n6">Member coverage check</h3>
               <p class="govuk-body">When a compliance scheme submits packaging data, there's no check that they've submitted for all their registered members. A scheme could have 50 registered members but only submit data for 47, and nobody would be automatically alerted. The regulator would have to manually cross-reference the member list against the POM submissions to spot the gap.</p>
               <p class="govuk-body"><strong>Evidence of gap:</strong> POM validation is scoped per-producer (<code>ProducerValidationInRequest</code> carries a single <code>ProducerId</code> and <code>OrganisationId</code>). No concept of a compliance scheme's member list exists in the validation pipeline. No error code for "missing member" exists.<span class="ref">File: epr-pom-func-producer-validation/.../DTOs/SplitFunction/ProducerValidationInRequest.cs, lines 6-18 (single ProducerId, no member list)</span></p>
             </div>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">Duplicate producer across compliance schemes</h3>
+              <h3 class="govuk-heading-s" id="n7">Duplicate producer across compliance schemes</h3>
               <p class="govuk-body">Nothing prevents the same producer from being reported through two different compliance schemes for the same period. A producer could appear in Scheme A's submission and Scheme B's submission, effectively doubling their reported data. No cross-scheme validation exists anywhere in the codebase.</p>
               <p class="govuk-body"><strong>Evidence of gap:</strong> Grep for <code>cross_scheme</code>, <code>duplicate_producer</code>, <code>scheme_overlap</code>, <code>multiple_scheme</code> across the entire EPR codebase returns zero results. <code>SubmissionCreateCommandValidator</code> checks only GUID uniqueness and field presence, never querying whether the same <code>OrganisationId</code> appears under a different <code>ComplianceSchemeId</code> for the same period.<span class="ref">File: epr-pom-api-submission-status/.../Commands/SubmissionCreate/SubmissionCreateCommandHandler.cs, lines 22-33 (maps and saves with no cross-scheme lookup)</span></p>
             </div>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">Packaging activity alignment between registration and POM</h3>
+              <h3 class="govuk-heading-s" id="n8">Packaging activity alignment between registration and POM</h3>
               <p class="govuk-body">A producer declares their packaging activities at registration (brand owner, importer, packer/filler, etc.). Their POM data should use matching activity codes. But no cross-reference exists. A producer could register with <code>packaging_activity_im = "No"</code> (not an importer) but submit POM data with <code>ProducerType = "IM"</code> (importer), and the system would not notice.</p>
               <p class="govuk-body"><strong>Evidence of gap:</strong> Registration validates packaging activities via <code>BasicPackagingActivityValidator</code>. POM validates packaging type via <code>PackagingTypeValidator</code>. Despite the direct semantic correspondence, no cross-reference exists between the two pipelines.<span class="ref">File: epr-registration-validation-function-app/.../Validators/BasicPackagingActivityValidator.cs, lines 10-52 (registration side)<br>File: epr-pom-func-producer-validation/.../Validators/PropertyValidators/PackagingTypeValidator.cs, lines 37-43 (POM side, validates against static list only)</span></p>
             </div>
@@ -492,7 +492,7 @@ When(x =&gt; x.Decision == RegulatorDecision.Rejected, () =&gt;
             <h3 class="govuk-heading-m" id="new-regulators">For regulators</h3>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">Companies House company status (active, dissolved, in liquidation)</h3>
+              <h3 class="govuk-heading-s" id="n9">Companies House company status (active, dissolved, in liquidation)</h3>
               <p class="govuk-body">Even once the Companies House lookup is extended to primary organisations (as recommended earlier in this document), it should also check whether the company is active. The Companies House API returns a <code>company_status</code> field, but the system never reads it. A dissolved or liquidated company passes all validation today. Registering a dissolved company should be blocked, not left for a regulator to notice.</p>
               <p class="govuk-body"><strong>Evidence of gap:</strong> The Companies House API response contains <code>company_status</code> (confirmed by test fixture data), but the service extracts only <code>company_name</code>, <code>company_number</code>, and <code>registered_office_address</code>. The response model has no status field.<span class="ref">File: epr-subsidiary-func-bulk-upload/.../Services/CompaniesHouseLookupDirectService.cs, lines 59-74</span></p>
 <pre><code>return new Company
@@ -506,7 +506,7 @@ When(x =&gt; x.Decision == RegulatorDecision.Rejected, () =&gt;
             </div>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">10. Cross-organisation search</h3>
+              <h3 class="govuk-heading-s" id="n10">10. Cross-organisation search</h3>
               <p class="govuk-body">Regulators currently have no way to search "has anyone else registered from this address?" or "is this Companies House number used by another registration?" Organisation search takes a single free-text parameter and returns name, type, and ID only. No search by Companies House number, address, or contact exists. Duplicate or fraudulent registrations are only catchable by regulator memory or manual list filtering.</p>
               <p class="govuk-body"><strong>Evidence of gap:</strong> Regulator service search is a single string parameter.<span class="ref">File: epr-regulator-service/.../Services/IFacadeService.cs, line 36</span></p>
 <pre><code>Task&lt;PaginatedList&lt;OrganisationSearchResult&gt;&gt; GetOrganisationBySearchTerm(
@@ -515,7 +515,7 @@ When(x =&gt; x.Decision == RegulatorDecision.Rejected, () =&gt;
             </div>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">11. POM submission before registration is granted</h3>
+              <h3 class="govuk-heading-s" id="n11">11. POM submission before registration is granted</h3>
               <p class="govuk-body">A producer can submit packaging data even if their registration hasn't been approved yet. The POM submission flow never checks registration status. The <code>RegistrationApplicationDetails</code> model includes statuses like <code>ApprovedByRegulator</code> and <code>RejectedByRegulator</code>, but this status is never consulted during POM submission. A regulator could be reviewing packaging data from an organisation whose registration they haven't granted.</p>
               <p class="govuk-body"><strong>Evidence of gap:</strong> The POM submit endpoint performs no pre-checks, delegating directly to a pass-through service.<span class="ref">File: epr-pom-api-web/.../Services/SubmissionService.cs, lines 179-182</span></p>
 <pre><code>public async Task SubmitAsync(Guid submissionId, SubmissionPayload submissionPayload)
@@ -528,7 +528,7 @@ When(x =&gt; x.Decision == RegulatorDecision.Rejected, () =&gt;
             <h3 class="govuk-heading-m" id="new-data-quality">For data quality across the board</h3>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">12. Nation consistency between registration and POM</h3>
+              <h3 class="govuk-heading-s" id="n12">12. Nation consistency between registration and POM</h3>
               <p class="govuk-body">A producer registers with a home nation (England, Scotland, Wales, Northern Ireland). Their POM data includes a <code>from_country</code> field. No check exists that these are consistent. A producer could register as English but submit POM data as Scottish. This may be legitimate (they package in multiple nations) or an error, but either way nobody is asked to confirm.</p>
               <p class="govuk-body"><strong>Evidence of gap:</strong> <code>FromHomeNationValidator</code> checks that nation values are in the allowed list. No validator cross-references the organisation's registered home nation. The <code>CompanyDetailsDataItem</code> model carries only <code>ReferenceNumber</code> and <code>CompaniesHouseNumber</code>, no nation field, so the pipeline has no mechanism to perform this check.<span class="ref">File: epr-pom-func-producer-validation/.../Validators/PropertyValidators/FromHomeNationValidator.cs, lines 10-15</span></p>
 <pre><code>RuleFor(x =&gt; x.FromHomeNation)
@@ -538,12 +538,12 @@ When(x =&gt; x.Decision == RegulatorDecision.Rejected, () =&gt;
             </div>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">13. Rejection reason to validation rule feedback loop</h3>
+              <h3 class="govuk-heading-s" id="n13">13. Rejection reason to validation rule feedback loop</h3>
               <p class="govuk-body">If structured rejection reasons are introduced (recommendation 7 earlier in this document), the programme should periodically review the top rejection reasons and assess which ones can become automated validation rules. This is the mechanism that makes shift-left self-sustaining rather than a one-off exercise. Without it, new gaps accumulate and the only way to find them is another manual audit like this one.</p>
             </div>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">14. Query response tracking</h3>
+              <h3 class="govuk-heading-s" id="n14">14. Query response tracking</h3>
               <p class="govuk-body">When a regulator queries a registration, there is no structured tracking of whether the producer responded, what they changed, or whether the response resolved the issue. Follow-up is entirely manual. A simple workflow (queried, response received, response reviewed, resolved/escalated) would reduce the overhead of chasing producers and would prevent queries from falling through the cracks.</p>
             </div>
           </section>
@@ -555,32 +555,32 @@ When(x =&gt; x.Decision == RegulatorDecision.Rejected, () =&gt;
             <p class="govuk-body">Some overlap with findings already documented above. These six do not and are listed here separately so nothing falls through the cracks.</p>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">15. Subsidiary in a group should not be able to declare liable for disposal fees</h3>
+              <h3 class="govuk-heading-s" id="n15">15. Subsidiary in a group should not be able to declare liable for disposal fees</h3>
               <p class="govuk-body">A subsidiary registering as part of a group should not be able to enter "Yes" for liable for disposal fees. This is a business rule that has no validation today. The field accepts any value.</p>
             </div>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">16. Drinks containers must include units</h3>
+              <h3 class="govuk-heading-s" id="n16">16. Drinks containers must include units</h3>
               <p class="govuk-body">If a producer reports drinks containers, they should also be required to report units. Currently a producer can report drinks container weight without units and the system accepts it.</p>
             </div>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">17. Organisation type vs Companies House number rule is too restrictive</h3>
+              <h3 class="govuk-heading-s" id="n17">17. Organisation type vs Companies House number rule is too restrictive</h3>
               <p class="govuk-body">The current validation only allows "Limited" organisations to enter a Companies House number. This forces DPs and CSOs to enter an incorrect organisation type code just so they can provide a Companies House number (e.g. a private unlimited company). The rule needs to be broadened so any organisation type that genuinely has a CH number can enter one.</p>
             </div>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">18. Individual vs group registration mismatch</h3>
+              <h3 class="govuk-heading-s" id="n18">18. Individual vs group registration mismatch</h3>
               <p class="govuk-body">No validation prevents a producer from registering as an individual when they should be registering as a group (or vice versa). If a producer is part of a corporate group but registers as a single entity, nothing flags it. Conversely, if they register as a group but only list one company, nothing asks "are you sure?"</p>
             </div>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">19. Allow zero values for turnover or tonnage in registration</h3>
+              <h3 class="govuk-heading-s" id="n19">19. Allow zero values for turnover or tonnage in registration</h3>
               <p class="govuk-body">Currently the system blocks a producer from submitting zero for either turnover or tonnage. There are legitimate cases where one of these is zero (e.g. a new producer with no tonnage yet). The validation needs to be relaxed to allow zero in one field while still flagging if both are zero.</p>
             </div>
 
             <div class="finding">
-              <h3 class="govuk-heading-s">20. Allow small producers to submit zeros in packaging data</h3>
+              <h3 class="govuk-heading-s" id="n20">20. Allow small producers to submit zeros in packaging data</h3>
               <p class="govuk-body">Similar to the registration issue above. Small producers are currently blocked from submitting zero values in packaging data fields where zero may be a legitimate entry.</p>
             </div>
           </section>
