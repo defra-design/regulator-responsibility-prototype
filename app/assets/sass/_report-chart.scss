@@ -136,6 +136,55 @@
 .app-report-chart-table__swatch--not-submitted    { background-color: govuk-colour("dark-grey"); }
 
 
+// THE GROUPING FIGURE — a sub-total that is not a segment.
+//
+// "Accepted" groups two of the period ring's three states. It cannot be an arc
+// without counting those producers twice, and it cannot go in the count and
+// percentage columns either: those columns are otherwise made of segments and
+// add up to the whole, so a fourth figure in each stops them adding up and
+// reads as being counted on top of the segments rather than out of them.
+//
+// So it spans the table instead. The name sits where a status sits and the
+// figure is floated to the far right, which lines it up with the numeric
+// columns without being in one.
+//
+// The fill is what stops the band reading as another row of data. It is the
+// same light grey the row highlight above uses, so nothing new enters the
+// palette, and it stands for nothing — a heading, not a segment. Every figure
+// in the band is text at full contrast.
+.app-report-chart-table__band {
+  background-color: govuk-colour("light-grey");
+}
+
+// Regular weight against the bold name beside it: the band is a heading and
+// the name is the heading, the figure is what the heading is worth.
+.app-report-chart-table__band-figure {
+  float: right;
+  font-weight: normal;
+}
+
+// The alternative to the band — the same figure above the table rather than
+// inside it. Secondary text, because it is not one of the figures the table is
+// of.
+.app-report-chart-table__caption {
+  color: $govuk-secondary-text-colour;
+}
+
+// The segments the figure above is the sum of, stepped in under it. Two levels
+// in the column, so it is no longer one flat list that ought to total the
+// whole.
+//
+// Decoration, carrying nothing. A screen reader gets the grouping from the
+// band or the caption and from the row's own label, which already says
+// "Accepted: met" — so the indent costs it nothing.
+//
+// Set against the cell's own padding rather than replacing it, so the row
+// keeps the table's vertical rhythm.
+.app-report-chart-table__status--grouped {
+  padding-left: govuk-spacing(6);
+}
+
+
 // A segment row is tied to its arc, so it takes a pointer even though it
 // carries no action — the cursor is the only thing that says the two move
 // together before you try it.

@@ -1,0 +1,53 @@
+{# Design option: the Accepted sub-total as a band across the figures table.
+
+   Everything on this page is dp-report — same route data, same body include,
+   same rings. The one difference is where the Accepted figure goes, and that
+   is a variable rather than a copy of the markup.
+
+   Accepted groups two of the ring's three states, so it cannot be an arc: the
+   ring is of producers and each one is in exactly one state, and a fourth arc
+   would count 375 of them twice. It cannot go in the count and percentage
+   columns either — those are made of segments and add up to the whole, so a
+   fourth figure in each stops them adding up.
+
+   So it spans the table, above the two states it groups, which are indented
+   under it. The alternative is dp-report--subtotal-caption, which puts the
+   same figure above the table instead. Neither is on dp-report yet. #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  View reporting for certificates and statements of compliance – pEPR regulator's service – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/certificates-of-compliance/main/dp-report"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      {# Every journey difference is a variable, never a branch on folder name.
+         Set before the include: {% set %} inside an include does not propagate
+         back to the parent scope. #}
+      {% set journeyBase = "/" + version + "/certificates-of-compliance/main" %}
+      {# Same file either way — the summary design differs, the data does not. #}
+      {% set exportBase = journeyBase + "/export-report" %}
+      {% set summaryVariant = 'charts-d3' %}
+      {% set subTotalVariant = 'band' %}
+      {% include version ~ "/certificates-of-compliance/main/includes/report-body.njk" %}
+    </div>
+  </div>
+{% endblock %}
+
+{# Loaded here rather than in application.js: d3 is 33KB and only the pages
+   that draw a chart need it. d3-path first — d3-shape reads it off the global
+   when there is no module loader. #}
+{% block bodyEnd %}
+  {{ super() }}
+  <script src="/public/javascripts/vendor/d3-path.min.js"></script>
+  <script src="/public/javascripts/vendor/d3-shape.min.js"></script>
+  <script src="/public/javascripts/report-pie.js"></script>
+{% endblock %}

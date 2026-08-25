@@ -1054,6 +1054,11 @@ function buildReportViewModel (certs, opts) {
     label: 'Accepted',
     count: acceptedRows.length,
     percent: acceptedPercent,
+    // The segments this figure is the sum of, named here because this is where
+    // those keys are set. A design that draws the group rather than leaving the
+    // reader to spot it needs to know which rows it covers, and working that
+    // out in the template would mean the two lists could drift apart.
+    keys: ['accepted-met', 'accepted-not-met'],
     url: options.tabUrlFor ? options.tabUrlFor('accepted') : null
   }
 

@@ -27,6 +27,16 @@
                        'charts'    doughnut cards, hand-drawn (design option)
                        'charts-d3' the same cards drawn with d3-shape
 
+  Optional in the parent scope:
+    subTotalVariant  — where the Accepted sub-total goes. It groups two of the
+                       ring's three states, so it can be neither an arc nor a
+                       row in the count and percentage columns — see the macro
+                       at macros/report-chart/figures-table.
+                       unset     the figure is visually hidden, as it has been
+                       'band'    a header spanning the table, above the two
+                                 states it groups
+                       'caption' a line under the heading, above the table
+
   The period is shown as at the close of the submission window, so nothing is
   pending — see closeSubmissionWindow in app/lib/coc-report.js.
 #}
@@ -145,8 +155,10 @@
       highlight: {
         label: report.acceptedGroup.label,
         count: report.acceptedGroup.count,
-        percent: report.acceptedGroup.percent
+        percent: report.acceptedGroup.percent,
+        keys: report.acceptedGroup.keys
       },
+      highlightStyle: subTotalVariant,
       countLabel: "Producers",
       caption: "Obligated producers in each state, with counts and percentages",
       geometry: report.donut

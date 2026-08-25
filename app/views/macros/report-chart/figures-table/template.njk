@@ -44,10 +44,29 @@
   correctly under whatever heading the calling page puts above the chart. The
   size does not follow the level: govuk-heading-s is set here whatever it is.
 
-  Optional: highlight — { label, count, percent } adds a row for a figure that
-  is NOT the ring's whole and NOT a segment. The period ring uses it for
-  "Accepted", which groups two of its three segments. Omit it where there is no
-  such figure.
+  Optional: highlight — { label, count, percent, keys } adds a figure that is
+  NOT the ring's whole and NOT a segment. The period ring uses it for
+  "Accepted", which groups two of its three segments. `keys` names the segments
+  it is the sum of. Omit it where there is no such figure.
+
+  Optional: highlightStyle — where that figure goes. Three designs over one
+  figure; every one of them shows it once, so a screen reader never hears it
+  twice.
+
+    'hidden'  the default. A visually hidden row, for a screen reader only.
+              The figure is not on the screen at all.
+    'band'    a header spanning every column, above the segments it groups,
+              which are indented under it.
+    'caption' a line under the heading, above the table. The segments it
+              groups are indented; the table itself is untouched.
+
+  WHY NOT A ROW IN THE COLUMNS. The obvious design — the hidden row, unhidden,
+  with its count under Producers and its share under Percentage — puts a fourth
+  figure in two columns that are otherwise made of segments. 297 + 78 + 15 is
+  the whole and 76% + 20% + 4% is the 100%, so a fourth number in each stops
+  the column adding up, and scanned quickly the 375 reads as being counted on
+  top of the 297 and the 78 rather than out of them. Both designs above keep
+  the figure beside the rows it groups and out of those two columns.
 
   Optional: subCountLabel — adds a column between the count and the percentage,
   reading segment.subCount on each segment and subTotal on the params. It is
@@ -80,7 +99,20 @@
    chart placed straight under a page heading, and the size class is set here
    either way, so changing the level never changes how it looks. #}
 {% set headingLevel = params.headingLevel | default(2) %}
-<h{{ headingLevel }} class="govuk-heading-s govuk-!-margin-bottom-2">{{ params.heading }}</h{{ headingLevel }}>
+{% set highlightStyle = params.highlightStyle | default("hidden") %}
+{% set hasHighlight = params.highlight and params.highlight.label %}
+
+{# Tighter under the heading when the caption follows it, so the two read as
+   one block rather than as a heading and a stray line. #}
+<h{{ headingLevel }} class="govuk-heading-s govuk-!-margin-bottom-{{ "1" if hasHighlight and highlightStyle == "caption" else "2" }}">{{ params.heading }}</h{{ headingLevel }}>
+
+{# The grouping figure, above the table. Secondary text, because it is not one
+   of the figures the table is of — it is a statement about two of them. The
+   denominator is named: a bare 375 beside a 297 does not say what it is out
+   of, and this design has no column to say it. #}
+{% if hasHighlight and highlightStyle == "caption" %}
+  <p class="govuk-body-s app-report-chart-table__caption govuk-!-margin-bottom-3">{{ params.highlight.label }}: {{ params.highlight.count | numComma }} of {{ params.total.count | numComma }} &mdash; {{ params.highlight.percent }}%</p>
+{% endif %}
 
 {# Rows are built up first: Nunjucks has no array filters, so the shape of the
    table is decided here and the macro is called once. #}
@@ -112,7 +144,28 @@
 {% set _ = totalRow.push({ text: "100%", format: "numeric", classes: hiddenRow }) %}
 {% set _ = tableRows.push(totalRow) %}
 
-{% if params.highlight and params.highlight.label %}
+{# THE GROUPING FIGURE, in the table.
+
+   'band' spans every column rather than filling two of them, which is the
+   whole point of it — see WHY NOT A ROW IN THE COLUMNS above. It is a real
+   `th` carrying a colspan, so it is read in sequence before the two rows it
+   heads; the name and the figure are one cell, and the figure is floated to
+   the right of it rather than put in a column of its own.
+
+   'caption' has already been written above the table, so nothing goes in.
+
+   'hidden' is the default and the design this replaced: the same figure, in
+   the columns, out of sight. It stays for a caller that wants the figure
+   available to a screen reader and nowhere else. #}
+{% if hasHighlight and highlightStyle == "band" %}
+  {% set bandSpan = 4 if params.subCountLabel else 3 %}
+  {% set bandHtml %}
+    {{ params.highlight.label }}<span class="app-report-chart-table__band-figure">{{ params.highlight.count | numComma }} of {{ params.total.count | numComma }} &mdash; {{ params.highlight.percent }}%</span>
+  {% endset %}
+  {% set _ = tableRows.push([
+    { html: bandHtml, colspan: bandSpan, classes: "app-report-chart-table__band" }
+  ]) %}
+{% elif hasHighlight and highlightStyle == "hidden" %}
   {% set highlightRow = [
     { text: params.highlight.label, classes: hiddenRow },
     { text: params.highlight.count | numComma, format: "numeric", classes: hiddenRow }
@@ -139,10 +192,23 @@
   {# data-segment-item and the tab stop go on the row's header cell: the
      govukTable macro takes attributes on a cell but not on a row, and the
      script highlights the row the cell sits in. #}
+  {# Stepped in where the figure above names this segment as one of the ones it
+     is the sum of, so the group is drawn rather than left to be spotted. Two
+     levels in the column, so it is no longer one flat list that ought to add
+     up to the whole.
+
+     Decoration only, and it carries nothing: a screen reader gets the grouping
+     from the band or caption above and from the row's own label, which already
+     says "Accepted: met". #}
+  {% set statusClasses = "app-report-chart-table__status" %}
+  {% if hasHighlight and highlightStyle != "hidden" and params.highlight.keys and segment.key in params.highlight.keys %}
+    {% set statusClasses = statusClasses + " app-report-chart-table__status--grouped" %}
+  {% endif %}
+
   {% set segmentRow = [
     {
       html: statusHtml,
-      classes: "app-report-chart-table__status",
+      classes: statusClasses,
       attributes: { "data-segment-item": segment.key, tabindex: "0" }
     },
     { text: segment.count | numComma, format: "numeric" }
