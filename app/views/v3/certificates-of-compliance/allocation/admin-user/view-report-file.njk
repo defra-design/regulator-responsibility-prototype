@@ -16,10 +16,12 @@
   }) }}
 {% endblock %}
 
+{# The sheet runs the width of the window rather than the page's text column —
+   a 22-column file in a 1100px container is mostly scrolling. See
+   "FULL-WIDTH SHEET" in _data-table.scss. No grid row: the sheet is the page. #}
+{% set containerClasses = "app-sheet-container" %}
+{% set mainClasses = "app-sheet-main" %}
+
 {% block content %}
-  <div class="govuk-grid-row">
-    <div class="govuk-grid-column-full">
-      {% include version ~ "/certificates-of-compliance/main/includes/report-file-viewer.njk" %}
-    </div>
-  </div>
+  {% include version ~ "/certificates-of-compliance/main/includes/report-file-viewer.njk" %}
 {% endblock %}

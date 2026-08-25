@@ -20,21 +20,17 @@
 #}
 {% from "includes/data-table.njk" import dataTable %}
 
-<span class="govuk-caption-l">{{ file.populationLabel }}</span>
-{# The file names itself. A heading of our own would be a second name for the
-   thing the reader is about to download, and they would have to work out which
-   of the two was on their machine. #}
-<h1 class="govuk-heading-l govuk-!-margin-bottom-4">{{ file.filename }}</h1>
+{# Nothing above the sheet but the back link. The page IS the file, shown full
+   width, so the population, the filename and the download button that used to
+   sit here were three things between the reader and what they came for.
 
-{{ govukButton({
-  text: "Download",
-  href: file.downloadUrl,
-  classes: "govuk-button--secondary"
-}) }}
+   The heading stays as a heading, out of sight: a page needs one, and the
+   filename is what this page is. #}
+<h1 class="govuk-visually-hidden">{{ file.populationLabel }} — {{ file.filename }}</h1>
 
 {# Drawn as a sheet — lettered columns, numbered rows, both frozen — because
-   the page IS the file the button downloads, and a demo should not have to
-   explain that. See "SPREADSHEET SKIN" in _data-table.scss.
+   the page IS the file, and a demo should not have to explain that. See
+   "SPREADSHEET SKIN" in _data-table.scss.
 
    Empty cells stay empty. The file has nothing in those cells — a producer
    with one decision has no second one, so a "Not set" in every cell of the
