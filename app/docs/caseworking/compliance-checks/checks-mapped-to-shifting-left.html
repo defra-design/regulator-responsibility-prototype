@@ -80,7 +80,6 @@
               <li class="moj-side-navigation__item"><a href="#registration">Registration checks</a></li>
               <li class="moj-side-navigation__item"><a href="#pom">Packaging data checks</a></li>
               <li class="moj-side-navigation__item"><a href="#small">Small producer checks</a></li>
-              <li class="moj-side-navigation__item"><a href="#absent">The 41 not mentioned</a></li>
               <li class="moj-side-navigation__item"><a href="#method">How this was produced</a></li>
             </ol>
           </nav>
@@ -143,7 +142,7 @@
 
             <p class="govuk-body">The 19 shifted checks come from three of the doc&rsquo;s lists &mdash; 11 from <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#registration-right">what should move left</a>, 6 from <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#new-validation">new validation that does not exist yet</a>, 2 from <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#flagged">flagged by regulators and ops</a>. All three shift work off a regulator, so all three count. The finding column names which list each one comes from.</p>
 
-            <p class="govuk-body">Both quoted columns below are verbatim &mdash; the check from the EA&rsquo;s source spreadsheet, including its original spelling, and the finding from <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left">Shifting validation left</a>, trimmed only for length. The heading above each quote links to it.</p>
+            <p class="govuk-body">Both quoted columns below are verbatim &mdash; the check from the EA&rsquo;s source spreadsheet, including its original spelling, and the finding from <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left">Shifting validation left</a>, trimmed only for length. The heading above each quote links to it. Where a check is <span class="status status--absent">Not mentioned</span> but a finding stops just short of it, that finding is still quoted and labelled <em>Nearest finding stops short</em> &mdash; 14 of the 41.</p>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
@@ -631,23 +630,6 @@
                 </tr>
               </tbody>
             </table></div>
-          </section>
-
-          <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
-
-          <section id="absent">
-            <h2 class="govuk-heading-m">The 41 not mentioned</h2>
-            <p class="govuk-body">No finding anywhere in the doc addresses these &mdash; not on any of its three shift-left lists, and not as a judgment call reserved for a human. <strong>14 of the 41 sit beside a finding that stops just short</strong> and are labelled in the table; the other 27 have nothing near them. The largest groups:</p>
-            <ol class="govuk-list govuk-list--number govuk-body">
-              <li><strong>The enrolment record is never used to validate</strong> &mdash; 4 checks. Nothing checks that the submitted org ID belongs to the enrolled producer, that the named approved or delegated person matches the enrolment record, or that they are still a serving Companies House officer.</li>
-              <li><strong>Companies House comparison stops at number and name</strong> &mdash; 4 checks. The registered address, postcode, organisation type and SIC code are all compared by hand. The Companies House move puts the API call in place but asks only for number and name.</li>
-              <li><strong>Group registration structure is unvalidated</strong> &mdash; 4 checks. Nothing enforces generated subsidiary IDs, exactly one holding-company row with a blank subsidiary ID, the GR registration type code, or a consistent producer size across the group. The size rule already exists &mdash; it runs on packaging data files, not registration files.</li>
-              <li><strong>A declared activity does not require its file</strong> &mdash; 3 checks. Declare yourself a brand owner or a partnership and no rule requires the brand or partner CSV. The existing cross-file rule matches two files that both exist, which passes silently when one is missing.</li>
-              <li><strong>&ldquo;Nothing reported&rdquo; is never flagged</strong> &mdash; 5 checks. Nobody is warned when a producer reports no secondary or tertiary packaging, only one packaging function, only one material, registered subsidiaries with no packaging data, or no packaging submission at all. Existing plausibility warnings fire on small numbers, never on absence.</li>
-              <li><strong>Repeated and implausible values go unchallenged</strong> &mdash; 5 checks. Nothing flags the same total copied across materials, packaging types or functions, free-text &ldquo;other&rdquo; holding a real material name, known-unlikely recyclability ratings, or self-managed consumer waste declared for materials local authorities collect.</li>
-              <li><strong>Absolute rules nobody enforces</strong> &mdash; 7 checks. A UK audit address is required and is not checked. No small producer can be liable for disposal costs. Joiner and leaver codes apply only to groups. Recyclability must be rated for all household packaging or none. The largest reported weight should sit under the declared primary activity. Service-provider reusable tonnages should appear in both places.</li>
-              <li><strong>Casework and admin</strong> &mdash; 8 checks. Accepting or rejecting a file on RPD, confirming payment before granting, calculating the fee, filing email, updating the tracker, sending the registration letter, deciding whether a producer must resubmit. The checklist notes of its own final section: &ldquo;This is not automated.&rdquo; The doc is about validation and does not reach them &mdash; but they are a third of the registration checklist&rsquo;s unmentioned rows, and they are where the checklist stops being about data quality at all.</li>
-            </ol>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
