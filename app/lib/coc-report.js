@@ -1699,12 +1699,6 @@ function buildReportCsv (rows, section, opts) {
 // cancellation count, how to reach them, and the variable-width decision block
 // last so it never sits between two columns anyone filters on.
 
-// Not applicable, not "No data": a producer that was never cancelled has no
-// cancellation reason to be missing. The distinction is the one the pages make
-// — see .app-empty-state in _v3.scss — and it matters more in a file, where a
-// filter on "No data" should return the rows where something IS missing.
-const NOT_APPLICABLE = 'Not applicable'
-
 function flatDecisionColumns (rows) {
   const longest = (rows || []).reduce(function (most, row) {
     return Math.max(most, (row.journey || []).length)
@@ -1726,36 +1720,48 @@ function flatDecisionColumns (rows) {
   return columns
 }
 
-// The fixed columns, in filter order. `stateLabel` is what the population calls
-// its outcome — recycling obligations for producers, Regulation 43 for schemes
-// — so the two files differ in their values and not in their shape.
-const FLAT_COLUMNS = [
-  { label: 'Organisation name', value: function (r) { return r.orgName } },
-  { label: 'Organisation ID', value: function (r) { return r.orgId } },
-  { label: 'User type', value: function (r) { return r.typeLabel || 'No data' } },
-  // The state the organisation ENDED the period in, which is what the ring
-  // counts. One value per row and every row has one, so filtering this column
-  // splits the population into the ring's segments and nothing else.
-  { label: 'Final state', value: function (r) { return r.statusLabel } },
-  // What the last decision WAS, which is not the same thing: an organisation
-  // whose last decision was a cancellation ends the period not submitted.
-  { label: 'Final decision', value: function (r) { return r.finalDecision || NOT_APPLICABLE } },
-  { label: 'Final decision date', value: function (r) { return r.finalDecisionDate || NOT_APPLICABLE } },
-  { label: 'Final decision by', value: function (r) { return r.finalDecisionBy || NOT_APPLICABLE } },
-  // How many times the organisation was cancelled, and nothing else about it.
-  // Whether it happened at all is this column being above zero; what happened
-  // next, when the last one was and why are all in the decision columns at the
-  // end of the row, a decision at a time. Six columns summarising those into
-  // one answer each were six ways of saying what the row already said.
-  { label: 'Cancellations', value: function (r) { return r.cancellationCount } },
-  // Every row carries a contact here, unlike the per-list sheets. Those leave
-  // it off the met list because there is nothing to chase; in one table that
-  // would be a column blank on three quarters of the rows for a reason the
-  // reader cannot see, and the point of this file is that any row can be
-  // filtered to.
-  { label: 'Contact name', value: function (r) { return (r.contact || {}).name || 'No data' } },
-  { label: 'Contact email', value: function (r) { return (r.contact || {}).email || 'No data' } }
-]
+// What the outcome column is called. The two populations are judged on
+// different things — a producer against its recycling obligations, a scheme
+// under Regulation 43 — so the column names the test rather than saying
+// "state" and leaving the reader to work out which one it means. The values
+// were always population-specific; only the heading was not.
+const FLAT_STATE_LABELS = {
+  'compliance-schemes': 'Regulation 43'
+}
+
+function flatStateLabel (opts) {
+  return FLAT_STATE_LABELS[(opts || {}).filePrefix] || 'Recycling obligations'
+}
+
+// The fixed columns, in filter order.
+function flatColumns (opts) {
+  return [
+    { label: 'Organisation name', value: function (r) { return r.orgName } },
+    { label: 'Organisation ID', value: function (r) { return r.orgId } },
+    { label: 'User type', value: function (r) { return r.typeLabel || 'No data' } },
+    // How the period ended for them, which is what the ring counts. One value
+    // per row and every row has one, so filtering this column splits the
+    // population into the ring's segments and nothing else.
+    //
+    // What the last decision WAS is not a column beside it. It was three — the
+    // decision, its date and who made it — and every one of them is the last of
+    // the decision columns at the end of the row, repeated.
+    { label: flatStateLabel(opts), value: function (r) { return r.statusLabel } },
+    // How many times the organisation was cancelled, and nothing else about it.
+    // Whether it happened at all is this column being above zero; what happened
+    // next, when the last one was and why are all in the decision columns at the
+    // end of the row, a decision at a time. Six columns summarising those into
+    // one answer each were six ways of saying what the row already said.
+    { label: 'Cancellations', value: function (r) { return r.cancellationCount } },
+    // Every row carries a contact here, unlike the per-list sheets. Those leave
+    // it off the met list because there is nothing to chase; in one table that
+    // would be a column blank on three quarters of the rows for a reason the
+    // reader cannot see, and the point of this file is that any row can be
+    // filtered to.
+    { label: 'Contact name', value: function (r) { return (r.contact || {}).name || 'No data' } },
+    { label: 'Contact email', value: function (r) { return (r.contact || {}).email || 'No data' } }
+  ]
+}
 
 /**
  * Join the report's outcome lists and its cancellation histories into one row
@@ -1813,11 +1819,12 @@ function buildFlatReportRows (report, outcomeRows) {
  *
  * @param {Object} report - a producer or scheme view model
  * @param {Array} outcomeRows - the outcome lists, tagged with statusLabel
+ * @param {Object} opts - { filePrefix }, which names the outcome column
  * @returns {Object} { headers, rows } — rows are arrays of cells
  */
-function buildFlatReportTable (report, outcomeRows) {
+function buildFlatReportTable (report, outcomeRows, opts) {
   const rows = buildFlatReportRows(report, outcomeRows)
-  const columns = FLAT_COLUMNS.concat(flatDecisionColumns(rows))
+  const columns = flatColumns(opts).concat(flatDecisionColumns(rows))
   return {
     headers: columns.map(function (col) { return col.label }),
     rows: rows.map(function (row) {
@@ -1855,7 +1862,7 @@ function buildFlatReportCsv (report, outcomeRows, opts) {
   const options = opts || {}
   const complianceYear = options.complianceYear || ''
   const downloadedOn = options.downloadedOn || new Date()
-  const table = buildFlatReportTable(report, outcomeRows)
+  const table = buildFlatReportTable(report, outcomeRows, options)
 
   const titleDate = downloadedOn.toLocaleDateString('en-GB', {
     weekday: 'long', day: 'numeric', month: 'long'

@@ -1835,7 +1835,7 @@ function registerM3AllocationRoutes (router) {
     var report = buildAdminReport(req)
     var opts = { complianceYear: COMPLIANCE_YEAR, filePrefix: 'direct-producers' }
     renderAdminReportFile(res, reportFileView.buildFlatFileView(
-      cocReport.buildFlatReportTable(report, cocReport.buildCombinedReportRows(report)),
+      cocReport.buildFlatReportTable(report, cocReport.buildCombinedReportRows(report), opts),
       cocReport.flatReportFilename(opts),
       {
         populationLabel: 'Direct producers',
@@ -1849,7 +1849,7 @@ function registerM3AllocationRoutes (router) {
     var report = buildAdminSchemeReport(req)
     var opts = { complianceYear: COMPLIANCE_YEAR, filePrefix: 'compliance-schemes' }
     renderAdminReportFile(res, reportFileView.buildFlatFileView(
-      cocReport.buildFlatReportTable(report, cocReport.buildCombinedSchemeRows(report)),
+      cocReport.buildFlatReportTable(report, cocReport.buildCombinedSchemeRows(report), opts),
       cocReport.flatReportFilename(opts),
       {
         populationLabel: 'Compliance schemes',
