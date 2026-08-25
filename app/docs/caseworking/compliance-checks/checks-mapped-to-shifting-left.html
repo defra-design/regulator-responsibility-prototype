@@ -80,11 +80,7 @@
               <li class="moj-side-navigation__item"><a href="#registration">Registration checks</a></li>
               <li class="moj-side-navigation__item"><a href="#pom">Packaging data checks</a></li>
               <li class="moj-side-navigation__item"><a href="#small">Small producer checks</a></li>
-              <li class="moj-side-navigation__item"><a href="#shifted">The 19 shifted left</a></li>
-              <li class="moj-side-navigation__item"><a href="#stay">The 12 that stay</a></li>
               <li class="moj-side-navigation__item"><a href="#absent">The 41 not mentioned</a></li>
-              <li class="moj-side-navigation__item"><a href="#limits">What this does not tell you</a></li>
-              <li class="moj-side-navigation__item"><a href="#needs">User needs</a></li>
               <li class="moj-side-navigation__item"><a href="#method">How this was produced</a></li>
             </ol>
           </nav>
@@ -652,60 +648,6 @@
               <li><strong>Absolute rules nobody enforces</strong> &mdash; 7 checks. A UK audit address is required and is not checked. No small producer can be liable for disposal costs. Joiner and leaver codes apply only to groups. Recyclability must be rated for all household packaging or none. The largest reported weight should sit under the declared primary activity. Service-provider reusable tonnages should appear in both places.</li>
               <li><strong>Casework and admin</strong> &mdash; 8 checks. Accepting or rejecting a file on RPD, confirming payment before granting, calculating the fee, filing email, updating the tracker, sending the registration letter, deciding whether a producer must resubmit. The checklist notes of its own final section: &ldquo;This is not automated.&rdquo; The doc is about validation and does not reach them &mdash; but they are a third of the registration checklist&rsquo;s unmentioned rows, and they are where the checklist stops being about data quality at all.</li>
             </ol>
-          </section>
-
-          <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
-
-          <section id="shifted">
-            <h2 class="govuk-heading-m">The 19 shifted left</h2>
-            <p class="govuk-body">Checks the doc says the system should catch, from whichever of its three shift-left lists. <strong>5 are shifted in full</strong> &mdash; the regulator would stop doing them. The other <strong>14 are partial</strong>: the doc catches part of the check and leaves a residue, so the regulator still opens the case, just with less digging.</p>
-
-            <h3 class="govuk-heading-s"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#registration-right">What should move left</a> &mdash; 11 checks</h3>
-            <p class="govuk-body">The doc&rsquo;s core argument: work a regulator does by hand that the codebase shows could already be automatic. All 5 full matches are here. The other 6 are partial, most often because the proposal offers a non-blocking &ldquo;are you sure?&rdquo; prompt and stops short of putting anything on the regulator&rsquo;s screen.</p>
-
-            <h3 class="govuk-heading-s"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#new-validation">New validation that does not exist yet</a> &mdash; 6 checks</h3>
-            <p class="govuk-body">Rules with no current implementation to point at. Two are the manual check almost word for word &mdash; registered tonnage against the total weight in the packaging file, and the average weight of a drinks container. The other four cover half of it: query tracking would show whether a producer answered, but not what last period&rsquo;s checklist said.</p>
-
-            <h3 class="govuk-heading-s"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#flagged">Flagged by regulators and ops</a> &mdash; 2 checks</h3>
-            <p class="govuk-body">Raised from the floor rather than found in the codebase analysis, and both are exactly the manual check: drinks containers must carry both units and weights, and a group registration listing only one company should be questioned. That regulators raised them independently is the evidence they are real.</p>
-          </section>
-
-          <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
-
-          <section id="stay">
-            <h2 class="govuk-heading-m">The 12 that stay on the right</h2>
-            <p class="govuk-body">Work the doc names as belonging to a person, and the mapping agrees with every one. They are the same shape: the answer is not in the submission. Does the company&rsquo;s website reflect their declared function? Are they genuinely an online marketplace? Has a producer really instituted a system of reuse? Is this evidence of self-managed waste credible?</p>
-            <p class="govuk-body">Seven of the twelve are in the packaging data checklist. That is the one place where the doc&rsquo;s answer and the regulator&rsquo;s job already agree.</p>
-          </section>
-
-          <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
-
-          <section id="limits">
-            <h2 class="govuk-heading-m">What this does not tell you</h2>
-            <ul class="govuk-list govuk-list--bullet govuk-body">
-              <li><strong>It is not a verdict on what should be automated.</strong> This page says only what the shift-left doc covers. Whether an unmentioned check could or should be moved, and whether it would block a producer at upload or flag for a regulator afterwards, is a separate question this page deliberately does not answer.</li>
-              <li><strong>It is not a time saving.</strong> Every check counts as one row whether it takes ten seconds or an hour. Nothing here measures how long any check takes, so the counts are not a workload figure.</li>
-              <li><strong>It is not a build estimate.</strong> An unmentioned check is not necessarily a cheap one. Some would be a regex; some need registration data inside the packaging-data pipeline, which the shift-left doc itself classes as strategic work.</li>
-              <li><strong>It covers the registration event, for direct registrants only.</strong> The H2 packaging data checklist is out of scope, and so are the separate checklists for compliance schemes, reprocessors and exporters. Scheme operators do the reporting for their members, so the population behind the largest tonnages is not represented here.</li>
-              <li><strong>The mapping is a reading of two documents, not of the code.</strong> The shift-left doc&rsquo;s findings carry codebase evidence; this analysis takes those findings at face value and tests only what each one says about a given manual check.</li>
-              <li><strong>&ldquo;Not mentioned&rdquo; is not a criticism of the doc.</strong> It set out to find what could move left from what the codebase already does, not to audit the EA&rsquo;s checklists. The 41 is the size of the space between the two documents, which is worth knowing before either is treated as a scope.</li>
-              <li><strong>&ldquo;Stays on the right&rdquo; is not a failure.</strong> It is the doc agreeing with the regulator that a person should keep doing the check. Only &ldquo;Not mentioned&rdquo; is a gap.</li>
-              <li><strong>A shift-left proposal is not the same as a built rule.</strong> The three lists differ in how grounded they are: what should move left points at code that already exists elsewhere in the estate, new validation points at nothing yet, and flagged by ops rests on a regulator having raised it. The finding column names the list so that difference stays visible.</li>
-            </ul>
-          </section>
-
-          <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
-
-          <section id="needs">
-            <h2 class="govuk-heading-m">User needs</h2>
-            <p class="govuk-body">From the <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">regulator user needs log</a>, quoted verbatim.</p>
-            <ul class="govuk-list govuk-list--bullet govuk-body">
-              <li><strong>MA-1</strong> &mdash; &ldquo;I need to see flags for differences in data comparisons for a producer so that I can find out if there is something wrong&rdquo;. The log&rsquo;s own pain point for this need is that &ldquo;All compliance checks are manual, with no functionality for comparing or flagging anomalies in the data within the RPD service&rdquo;.</li>
-              <li><strong>MA-3</strong> &mdash; &ldquo;I need to check company data so that I know the organisation is who they say they are&rdquo;. Six of the registration checks are a Companies House comparison done by hand, and four of those are not mentioned in the doc.</li>
-              <li><strong>MA-4</strong> &mdash; &ldquo;I need data checks to be configurable so that I can adjust them to support changes in our priorities or the legislation&rdquo;. A condition on moving checks into the service: regulators currently own their spreadsheets and would be handing that control over.</li>
-              <li><strong>AI-1</strong> &mdash; &ldquo;I need to select and compare specific data sets so that I know if there are anomalies that need investigation&rdquo;. Names the residual work &mdash; the comparisons a partial match leaves behind.</li>
-              <li><strong>XC-2</strong> &mdash; &ldquo;I need to trust the data so that I am confident my decisions are accurate&rdquo;. Validating at the point of submission is a claim about data quality at source.</li>
-            </ul>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
