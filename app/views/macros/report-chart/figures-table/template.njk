@@ -57,8 +57,8 @@
               The figure is not on the screen at all.
     'band'    a header spanning every column, above the segments it groups,
               which are indented under it.
-    'caption' a line under the heading, above the table. The segments it
-              groups are indented; the table itself is untouched.
+    'caption' the table's own <caption> element, made visible. The segments it
+              groups are indented; no row is added.
 
   WHY NOT A ROW IN THE COLUMNS. The obvious design — the hidden row, unhidden,
   with its count under Producers and its share under Percentage — puts a fourth
@@ -102,17 +102,9 @@
 {% set highlightStyle = params.highlightStyle | default("hidden") %}
 {% set hasHighlight = params.highlight and params.highlight.label %}
 
-{# Tighter under the heading when the caption follows it, so the two read as
-   one block rather than as a heading and a stray line. #}
+{# Tighter under the heading when the figure follows it as the table's caption,
+   so the two read as one block rather than as a heading and a stray line. #}
 <h{{ headingLevel }} class="govuk-heading-s govuk-!-margin-bottom-{{ "1" if hasHighlight and highlightStyle == "caption" else "2" }}">{{ params.heading }}</h{{ headingLevel }}>
-
-{# The grouping figure, above the table. Secondary text, because it is not one
-   of the figures the table is of — it is a statement about two of them. The
-   denominator is named: a bare 375 beside a 297 does not say what it is out
-   of, and this design has no column to say it. #}
-{% if hasHighlight and highlightStyle == "caption" %}
-  <p class="govuk-body-s app-report-chart-table__caption govuk-!-margin-bottom-3">{{ params.highlight.label }}: {{ params.highlight.count | numComma }} of {{ params.total.count | numComma }} &mdash; {{ params.highlight.percent }}%</p>
-{% endif %}
 
 {# Rows are built up first: Nunjucks has no array filters, so the shape of the
    table is decided here and the macro is called once. #}
@@ -228,6 +220,36 @@
 {# What the first column holds. "Status" for a ring of states, which is every
    ring but one; the cancellation-reason ring groups by reason, and calling a
    reason a status named it wrongly in the only column that names it at all. #}
+{# THE CAPTION.
+
+   Normally the descriptive caption, visually hidden — the heading above the
+   table already names what it is of, so printing it again put the same words
+   on the page twice.
+
+   Under highlightStyle 'caption' the grouping figure goes in here TOO, and
+   this is the whole reason it is a <caption> rather than a <p> above the
+   table. A paragraph beside a table is read in browse mode and then never
+   again: a screen reader user exploring the table cell by cell never reaches
+   it, and that is exactly the reader the hidden row used to serve. A caption
+   belongs to the table, so it is announced on entering it. One copy on the
+   page, reachable both ways.
+
+   The descriptive text stays hidden inside it, unchanged, so the visible line
+   is the figure alone.
+
+   govukTable prints the caption as `{{ params.caption }}`, which autoescapes —
+   a block `set` alone is NOT enough and comes out as visible tag soup. The
+   captured block is marked safe on the way into the variable. Inside the
+   block, `{{ params.caption }}` is still autoescaped as it should be; only the
+   assembled result is trusted. #}
+{% set captionText = params.caption %}
+{% set captionClasses = "govuk-visually-hidden" %}
+{% if hasHighlight and highlightStyle == "caption" %}
+  {% set captionClasses = "app-report-chart-table__caption" %}
+  {% set captionHtml %}<span class="govuk-visually-hidden">{{ params.caption }}</span>{{ params.highlight.label }}: {{ params.highlight.count | numComma }} of {{ params.total.count | numComma }} &mdash; {{ params.highlight.percent }}%{% endset %}
+  {% set captionText = captionHtml | safe %}
+{% endif %}
+
 {% set tableHead = [
   { text: params.statusLabel | default("Status") },
   { text: params.countLabel, format: "numeric" }
@@ -240,8 +262,8 @@
 <div class="app-report-chart-table__scroll">
 {{ govukTable({
   classes: "app-report-chart-table",
-  caption: params.caption,
-  captionClasses: "govuk-visually-hidden",
+  caption: captionText,
+  captionClasses: captionClasses,
   firstCellIsHeader: true,
   head: tableHead,
   rows: tableRows

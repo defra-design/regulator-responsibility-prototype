@@ -163,11 +163,23 @@
   font-weight: normal;
 }
 
-// The alternative to the band — the same figure above the table rather than
-// inside it. Secondary text, because it is not one of the figures the table is
-// of.
+// The alternative to the band — the same figure as the table's own caption.
+//
+// A <caption> rather than a paragraph above the table on purpose: a paragraph
+// is read once, in browse mode, and a screen reader user exploring the table
+// cell by cell never reaches it — which is the reader the hidden row it
+// replaces used to serve. A caption belongs to the table and is announced on
+// entering it, so the figure is reachable both ways and is still on the page
+// only once.
+//
+// Secondary text at body-s, because it is not one of the figures the table is
+// of — it is a statement about two of them. govuk-font is what takes the
+// weight back off: .govuk-table__caption is bold by default, and this is a
+// line of supporting text rather than a title over the table.
 .app-report-chart-table__caption {
+  @include govuk-font($size: 16);
   color: $govuk-secondary-text-colour;
+  margin-bottom: govuk-spacing(3);
 }
 
 // The segments the figure above is the sum of, stepped in under it. Two levels

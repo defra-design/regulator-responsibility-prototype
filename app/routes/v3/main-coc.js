@@ -2079,14 +2079,13 @@ function registerMainCocRoutes (router) {
   router.get('/certificates-of-compliance/main/report--donut', renderReport('report--donut'))
   router.get('/certificates-of-compliance/main/dp-report', renderReport('dp-report'))
 
-  // Two design options over dp-report, differing only in where the Accepted
-  // sub-total goes. Accepted groups two of the ring's three states, so it can
-  // be neither an arc nor a row in the count and percentage columns — the band
-  // spans the table above the two states it groups, the caption puts the same
-  // figure above the table. Same view model as dp-report; the design is a
-  // variable the page sets, not a second copy of the report.
+  // The Accepted sub-total design that was not taken, kept beside dp-report so
+  // the two can be compared. Accepted groups two of the ring's three states, so
+  // it can be neither an arc nor a row in the count and percentage columns:
+  // this one bands it across the table, dp-report makes it the table's caption.
+  // Same view model either way — the design is a variable the page sets, not a
+  // second copy of the report.
   router.get('/certificates-of-compliance/main/dp-report--subtotal-band', renderReport('dp-report--subtotal-band'))
-  router.get('/certificates-of-compliance/main/dp-report--subtotal-caption', renderReport('dp-report--subtotal-caption'))
 
   // The designs with no chart of any kind, off the same data as the two above.
   // The third is the period as plain tables, on a page of its own under the

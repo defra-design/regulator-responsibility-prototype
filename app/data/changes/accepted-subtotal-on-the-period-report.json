@@ -1,0 +1,37 @@
+{
+  "slug": "accepted-subtotal-on-the-period-report",
+  "title": "Show how many producers were accepted, on the period report",
+  "type": "new",
+  "categories": [
+    "visual",
+    "content"
+  ],
+  "date": "2026-08-25",
+  "why": "The report said how many producers met their obligations and how many did not, but never how many were accepted at all. The figure existed — in the table for a screen reader only, hidden from everyone looking at the page.\n\n**What changed**\n\n- The Submissions table now opens with a line reading **Accepted: 375 of 390 — 96%**.\n- The two states it adds together, Accepted: met and Accepted: not met, are indented under it, so it is clear which rows the 375 is of.\n- The figure is shown once. The hidden copy only a screen reader could reach has gone.\n- Nothing else changed. The ring, the three states, the counts and the percentages are all as they were, and the admin user's allocation report carries the same line.\n\n**Why it is not a row in the table**\n\n- Accepted is not a fourth state. Every producer ends the period in exactly one of the three, and 297 plus 78 is the 375.\n- In the Producers and Percentage columns it would be a fourth figure in two columns otherwise made of states. Scanned quickly, 375 beside 297 and 78 reads as counted on top of them rather than out of them.\n- Above the table instead, both columns still add up: 297 + 78 + 15 is the 390, and 76% + 20% + 4% is the 100%.\n\n**Worth knowing**\n\n- The wording **375 of 390 — 96%** is a placeholder for a content designer. Accepted is the word the report already used.\n- It is the table's caption rather than a line beside it, so a screen reader gets it both when reading the page and when exploring the table cell by cell.\n- The design not taken, the same figure banded across the table, is kept at /v3/certificates-of-compliance/main/dp-report--subtotal-band.",
+  "pages": [
+    {
+      "label": "Period report, direct producers",
+      "url": "/v3/certificates-of-compliance/main/dp-report?producer-type=direct-producer"
+    },
+    {
+      "label": "Period report on the admin user's allocation journey",
+      "url": "/v3/certificates-of-compliance/allocation/admin-user/dp-report?producer-type=direct-producer"
+    },
+    {
+      "label": "The design not taken — the figure banded across the table",
+      "url": "/v3/certificates-of-compliance/main/dp-report--subtotal-band"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Submissions summary",
+      "before": "changes/accepted-subtotal-on-the-period-report/before--submissions-summary.png",
+      "after": "changes/accepted-subtotal-on-the-period-report/after--submissions-summary.png"
+    },
+    {
+      "label": "Submissions summary on the allocation report",
+      "before": "changes/accepted-subtotal-on-the-period-report/before--submissions-summary-on-the-allocation-report.png",
+      "after": "changes/accepted-subtotal-on-the-period-report/after--submissions-summary-on-the-allocation-report.png"
+    }
+  ]
+}
