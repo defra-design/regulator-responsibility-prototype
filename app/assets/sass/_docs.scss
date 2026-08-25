@@ -476,6 +476,24 @@
       display: flex;
       flex-wrap: wrap;
       align-items: stretch;
+
+      // A quarter of a 1440px page is 360px of navigation, and a rail is only
+      // ever as wide as its longest section name needs. Capped, a long name
+      // wraps to a second line instead of holding that width open for every
+      // other item — and the page it was holding open goes to the content.
+      //
+      // The cap is on the column, not the nav inside it: capping the nav alone
+      // would leave the column's share of the row as a gap.
+      > .govuk-grid-column-one-quarter {
+        max-width: 280px;
+      }
+
+      // Take back what the cap released. `flex: 1` overrides the grid width
+      // rather than fighting it with another percentage, so this holds whatever
+      // width class the content column carries.
+      > .govuk-grid-column-three-quarters {
+        flex: 1;
+      }
     }
 
     .moj-side-navigation {
