@@ -95,13 +95,54 @@
 
             <p class="govuk-body">The EA runs 72 manual checks on a producer’s registration. <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left">Shifting validation left</a> explores what data should be validated on submission. This document cross references the checks with the data validation proposals, to see which checks could be shifted left. The goal is to reduce the amount of checks a regulator needs to do if the data is available and verifiable in the system.</p>
 
+            <div class="v3-table-scroll">
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">All 72 checks against the shift-left doc</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Verdict</th>
+                  <th scope="col" class="govuk-table__header">What it means</th>
+                  <th scope="col" class="govuk-table__header govuk-table__header--numeric">Reg</th>
+                  <th scope="col" class="govuk-table__header govuk-table__header--numeric">POM</th>
+                  <th scope="col" class="govuk-table__header govuk-table__header--numeric">Small</th>
+                  <th scope="col" class="govuk-table__header govuk-table__header--numeric">Total</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="status status--match">Match</span></td>
+                  <td class="govuk-table__cell">The doc shifts the whole check left.</td>
+                  <td class="govuk-table__cell govuk-table__cell--numeric">4</td><td class="govuk-table__cell govuk-table__cell--numeric">0</td><td class="govuk-table__cell govuk-table__cell--numeric">1</td><td class="govuk-table__cell govuk-table__cell--numeric"><strong>5</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="status status--partial">Partial match</span></td>
+                  <td class="govuk-table__cell">The doc shifts part of it left. A residue stays with the regulator.</td>
+                  <td class="govuk-table__cell govuk-table__cell--numeric">5</td><td class="govuk-table__cell govuk-table__cell--numeric">6</td><td class="govuk-table__cell govuk-table__cell--numeric">3</td><td class="govuk-table__cell govuk-table__cell--numeric"><strong>14</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="status status--stay">Stays on the right</span></td>
+                  <td class="govuk-table__cell">The doc says a person should keep doing it.</td>
+                  <td class="govuk-table__cell govuk-table__cell--numeric">4</td><td class="govuk-table__cell govuk-table__cell--numeric">7</td><td class="govuk-table__cell govuk-table__cell--numeric">1</td><td class="govuk-table__cell govuk-table__cell--numeric"><strong>12</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
+                  <td class="govuk-table__cell">Nothing in the doc addresses the check.</td>
+                  <td class="govuk-table__cell govuk-table__cell--numeric">16</td><td class="govuk-table__cell govuk-table__cell--numeric">17</td><td class="govuk-table__cell govuk-table__cell--numeric">8</td><td class="govuk-table__cell govuk-table__cell--numeric"><strong>41</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><strong>Total</strong></td>
+                  <td class="govuk-table__cell"></td>
+                  <td class="govuk-table__cell govuk-table__cell--numeric"><strong>29</strong></td><td class="govuk-table__cell govuk-table__cell--numeric"><strong>30</strong></td><td class="govuk-table__cell govuk-table__cell--numeric"><strong>13</strong></td><td class="govuk-table__cell govuk-table__cell--numeric"><strong>72</strong></td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
           </section>
 
-          <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+          <hr class="govuk-section-break govuk-section-break--xl">
 
           <section id="registration">
             <h2 class="govuk-heading-m">Registration checks</h2>
-            <p class="govuk-body">The registration details checklist for large direct registrants, run every year. 29 checks: 4 match, 5 partial, 4 stay on the right, 16 not mentioned. Four of the five full matches in this analysis are here, and all four are Companies House or threshold comparisons.</p>
             <div class="v3-table-scroll"><table class="govuk-table check-table">
               <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Checks tested against the proposed moves</caption>
               <thead class="govuk-table__head"><tr class="govuk-table__row">
@@ -289,12 +330,10 @@
             </table></div>
           </section>
 
-          <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+          <hr class="govuk-section-break govuk-section-break--xl">
 
           <section id="pom">
             <h2 class="govuk-heading-m">Packaging data checks (H1)</h2>
-            <p class="govuk-body">Packaging data is reported in two halves. <strong>H1</strong> covers January to June and is submitted together with that year&rsquo;s registration, not as a separate event &mdash; so it is part of the registration this page is scoped to. <strong>H2</strong> covers July to December and arrives as a standalone submission six months later, with its own checklist; it is out of scope here. The two checklists ask 28 of the same questions, and those are mapped from the H1 wording.</p>
-            <p class="govuk-body">30 checks: no matches, 6 partial, 7 stay on the right, 17 not mentioned. Nothing here is shifted left in full. This is also where the judgment concentrates &mdash; 7 of the 12 stays-on-the-right checks are in this one checklist.</p>
             <div class="v3-table-scroll"><table class="govuk-table check-table">
               <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Checks tested against the proposed moves</caption>
               <thead class="govuk-table__head"><tr class="govuk-table__row">
@@ -488,11 +527,10 @@
             </table></div>
           </section>
 
-          <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+          <hr class="govuk-section-break govuk-section-break--xl">
 
           <section id="small">
             <h2 class="govuk-heading-m">Small producer checks</h2>
-            <p class="govuk-body">The small direct registrant checklist. 13 checks: 1 match, 3 partial, 1 stays on the right, 8 not mentioned. Nine of the 13 are already computed as flag columns in a spreadsheet called the SP checker &mdash; a rule a spreadsheet computes from the submitted file is one the doc could have named, and it names four of the nine.</p>
             <div class="v3-table-scroll"><table class="govuk-table check-table">
               <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Checks tested against the proposed moves</caption>
               <thead class="govuk-table__head"><tr class="govuk-table__row">
@@ -584,7 +622,7 @@
             </table></div>
           </section>
 
-          <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+          <hr class="govuk-section-break govuk-section-break--xl">
 
           <section id="method">
             <h2 class="govuk-heading-m">How this was produced</h2>
