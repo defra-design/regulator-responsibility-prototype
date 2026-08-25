@@ -736,6 +736,11 @@ const DOCS_TOPICS = [
     description: 'Overview, data audits, research and reference for the caseworking prototype.'
   },
   {
+    slug: 'direct-registrants',
+    title: 'Direct registrants',
+    description: 'Design options and thinking for the direct-registrants journeys.'
+  },
+  {
     slug: 'design-patterns',
     title: 'Design patterns',
     description: 'The pattern library — experimental design patterns for circular economy regulator caseworking services, and the Defra internal branding components they are built from.'
@@ -774,12 +779,6 @@ const DOCS_TYPE_LABELS = {
 // pulled out separately and shown in a details at the foot of the page.
 const DOCS_AREAS = {
   caseworking: [
-    {
-      title: 'Direct registrants',
-      docs: [
-        'registration-details-design-options'
-      ]
-    },
     {
       title: 'Compliance checks',
       docs: [
