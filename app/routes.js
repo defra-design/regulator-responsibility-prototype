@@ -785,7 +785,8 @@ const DOCS_AREAS = {
       docs: [
         'regulator-checklist-direct-registrants',
         'regulator-checklist-small-direct-registrants',
-        'checklist-cross-analysis'
+        'checklist-cross-analysis',
+        'shifting-validation-left'
       ]
     },
     {
