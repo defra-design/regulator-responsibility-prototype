@@ -608,7 +608,7 @@ function buildSubmissionHistoryRows (eventsByOrgId) {
           // teal "decision" colour, which put the same words in two colours on
           // one row once the closing state tag was added.
           label: event.action === 'Accepted'
-            ? (event.obligationStatus === 'met' ? 'Accepted: Met' : 'Accepted: Not met')
+            ? (event.obligationStatus === 'met' ? 'Accepted: met' : 'Accepted: not met')
             : event.action,
           tagClass: event.action === 'Accepted'
             ? (event.obligationStatus === 'met' ? 'govuk-tag--green' : 'govuk-tag--red')
@@ -624,7 +624,7 @@ function buildSubmissionHistoryRows (eventsByOrgId) {
       // period ends with them not submitted — "Cancelled" named the decision
       // rather than the state.
       endedOn: putRight
-        ? (met ? 'Accepted: Met' : 'Accepted: Not met')
+        ? (met ? 'Accepted: met' : 'Accepted: not met')
         : 'Not submitted',
       // The colour that state takes as a tag. endedOn above is the tag's whole
       // text — "Accepted:" is inside the tag rather than sitting in front of
@@ -643,10 +643,10 @@ function buildSubmissionHistoryRows (eventsByOrgId) {
       journeyEndedLabel: (putRight ? events.slice(0, -1) : events)
         .map(function (event) {
           return event.action === 'Accepted'
-            ? (event.obligationStatus === 'met' ? 'Accepted: Met' : 'Accepted: Not met')
+            ? (event.obligationStatus === 'met' ? 'Accepted: met' : 'Accepted: not met')
             : event.action
         })
-        .concat(putRight ? (met ? 'Accepted: Met' : 'Accepted: Not met') : 'Not submitted')
+        .concat(putRight ? (met ? 'Accepted: met' : 'Accepted: not met') : 'Not submitted')
         .join(' \u2192 '),
       contact: last.contact || null,
       viewUrl: last.viewUrl,
@@ -956,8 +956,8 @@ function buildReportViewModel (certs, opts) {
   // obligation outcomes, and only an accepted certificate has one. Not
   // submitted takes no prefix — there is no certificate to have accepted.
   const segments = buildDonutSegments([
-    { key: 'accepted-met', label: 'Accepted: Met', count: acceptedMet, tab: 'obligations-met' },
-    { key: 'accepted-not-met', label: 'Accepted: Not met', count: acceptedNotMet, tab: 'obligations-not-met' },
+    { key: 'accepted-met', label: 'Accepted: met', count: acceptedMet, tab: 'obligations-met' },
+    { key: 'accepted-not-met', label: 'Accepted: not met', count: acceptedNotMet, tab: 'obligations-not-met' },
     { key: 'not-submitted', label: 'Not submitted', count: notSubmitted, tab: 'not-submitted' }
   ], { tabUrlFor: options.tabUrlFor })
 
@@ -1189,8 +1189,8 @@ function buildSchemeReportViewModel (certs, opts) {
   const notSubmitted = inPeriod.length - accepted.length
 
   const segments = buildDonutSegments([
-    { key: 'accepted-met', label: 'Regulation 43 compliant', count: compliant },
-    { key: 'accepted-not-met', label: 'Regulation 43 not compliant', count: notCompliant },
+    { key: 'accepted-met', label: 'Accepted: compliant and met', count: compliant },
+    { key: 'accepted-not-met', label: 'Accepted: compliant and not met', count: notCompliant },
     { key: 'not-submitted', label: 'Not submitted', count: notSubmitted }
   ], {})
 

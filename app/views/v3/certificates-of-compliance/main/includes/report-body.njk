@@ -35,7 +35,7 @@
 
 
 <span class="govuk-caption-l">{{ report.periodLabel }} relevant year</span>
-<h1 class="govuk-heading-xl">CSoC process report</h1>
+<h1 class="govuk-heading-xl">View reporting for certificates and statements of compliance</h1>
 
 {# ============================================================ #}
 {# Population sub-navigation                                     #}
@@ -138,7 +138,7 @@
   #}
   {% if isChartVariant %}
     {% set periodChart = {
-      heading: "Obligated producers",
+      heading: "Submissions",
       segments: report.segments,
       centre: { number: report.totals.totalProducers, label: "Total producers" },
       total: { count: report.totals.totalProducers, label: "Total producers" },
@@ -212,7 +212,7 @@
    counted how many cancelled organisations came back, and this names them, so
    the two were the same figures twice. #}
 {% set historyReport = report %}
-{% set historyHeading = "Producers with a cancelled certificate" %}
+{% set historyHeading = "Cancelled submission details" %}
 {% set historyOrgTabLabel = "Total producers" %}
 {% include version ~ "/certificates-of-compliance/main/includes/report-submission-history.njk" %}
 

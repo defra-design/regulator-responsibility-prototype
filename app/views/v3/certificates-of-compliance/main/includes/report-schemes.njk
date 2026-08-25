@@ -54,7 +54,7 @@
      submitted in its centre because it is a ring of every producer obligated;
      a scheme's ring centre IS its whole, so the extra row is left unset. #}
   {% set schemePeriodChart = {
-    heading: "[Compliance schemes table heading]",
+    heading: "Submissions",
     segments: schemeReport.segments,
     centre: { number: schemeReport.totals.totalSchemes, label: "Total schemes" },
     total: { count: schemeReport.totals.totalSchemes, label: "Total schemes" },
@@ -115,6 +115,6 @@
 {# The schemes behind the cancellations                          #}
 {# ============================================================ #}
 {% set historyReport = schemeReport %}
-{% set historyHeading = "Schemes with a cancelled statement" %}
+{% set historyHeading = "Cancelled submission details" %}
 {% set historyOrgTabLabel = "Total schemes" %}
 {% include version ~ "/certificates-of-compliance/main/includes/report-submission-history.njk" %}
