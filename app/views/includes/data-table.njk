@@ -21,13 +21,19 @@
     captionVisible (boolean, optional)  — show the caption above the table.
     id       (string, optional)         — table id (defaults to an auto id).
     emptyText (string, optional)        — placeholder for empty cells
-                                          (defaults to "Not set").
+                                          (defaults to "Not set"). Pass an
+                                          empty string to leave empty cells
+                                          blank, for a table that is a picture
+                                          of a file: a cell the file leaves
+                                          empty has no placeholder in it.
 #}
 
 {% macro dataTable(params) %}
   {% set headers = params.headers or [] %}
   {% set rows = params.rows or [] %}
-  {% set emptyText = params.emptyText or "Not set" %}
+  {# `is defined` rather than `or`, so an emptyText of "" is honoured instead of
+     falling back to the default. #}
+  {% set emptyText = params.emptyText if params.emptyText is defined else "Not set" %}
   {% set tableId = params.id or ("data-table-" + (headers | length) + "x" + (rows | length)) %}
   <div class="app-data-table-wrapper" tabindex="0" role="region" aria-label="{{ params.caption or 'Data table' }}">
     <table class="gem-c-table govuk-table app-data-table" id="{{ tableId }}">

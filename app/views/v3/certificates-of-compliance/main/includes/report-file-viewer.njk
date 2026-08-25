@@ -49,8 +49,13 @@
   </nav>
 {% endif %}
 
+{# Empty cells stay empty. The table is a picture of a file, and the file has
+   nothing in those cells — a producer with one decision has no second one, so
+   a "Not set" in every cell of the block said the row was missing something it
+   was never going to have. The downloads leave them blank the same way. #}
 {{ dataTable({
   headers: file.sheet.headers,
   rows: file.sheet.rows,
-  caption: file.sheet.name
+  caption: file.sheet.name,
+  emptyText: ""
 }) }}
