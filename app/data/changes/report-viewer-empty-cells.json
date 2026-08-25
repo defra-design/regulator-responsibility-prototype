@@ -1,0 +1,31 @@
+{
+  "slug": "report-viewer-empty-cells",
+  "title": "Leave empty cells empty when the report's file is on screen",
+  "type": "fix",
+  "categories": ["visual", "content"],
+  "date": "2026-08-25",
+  "milestones": ["coc-iteration-1", "coc-iteration-2"],
+  "why": "Every empty cell in the report's file said \"Not set\". On the direct producers single sheet that was 3,517 cells of it, and the wall of grey text was most of what a reader saw once they scrolled into the decision columns.\n\n**What changed**\n\n- An empty cell is now empty, on both populations and on every sheet: the single sheet, the workbook's five sheets, and the same pages on the admin user's allocation journey.\n- Direct producers and compliance schemes read from one definition, so neither can drift from the other.\n\n**Why it was wrong, not just noisy**\n\n- The table is a picture of a file, and a cell the file leaves empty has nothing in it.\n- Most of those cells belong to the decision block, which runs as wide as the longest journey in the population. A producer with one decision has no second or third one — \"Not set\" said the row was missing something it was never going to have.\n\n**Not changed**\n\n- The downloads. Both files always left those cells blank, so the page now matches what a reader gets when they download it.\n- \"Not set\" everywhere else. The shared table component keeps it as the default, and only the report file pages ask for blank — the compliance-checking data viewer and the producer submission files are untouched.\n- \"No data\" and \"Not applicable\" are different things and stay. They mean a value that should exist and is missing, or one that could never apply.",
+  "pages": [
+    { "label": "The single sheet, in the browser", "url": "/v3/certificates-of-compliance/main/view-report-flat" },
+    { "label": "Compliance schemes — the single sheet", "url": "/v3/certificates-of-compliance/main/view-scheme-report-flat" },
+    { "label": "The workbook — cancelled sheet", "url": "/v3/certificates-of-compliance/main/view-report-workbook?sheet=cancelled" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Single sheet — the decision columns",
+      "before": "changes/report-viewer-empty-cells/before--single-sheet.png",
+      "after": "changes/report-viewer-empty-cells/after--single-sheet.png"
+    },
+    {
+      "label": "Compliance schemes — the decision columns",
+      "before": "changes/report-viewer-empty-cells/before--single-sheet-compliance-schemes.png",
+      "after": "changes/report-viewer-empty-cells/after--single-sheet-compliance-schemes.png"
+    },
+    {
+      "label": "The workbook's cancelled sheet",
+      "before": "changes/report-viewer-empty-cells/before--workbook-cancelled-sheet.png",
+      "after": "changes/report-viewer-empty-cells/after--workbook-cancelled-sheet.png"
+    }
+  ]
+}
