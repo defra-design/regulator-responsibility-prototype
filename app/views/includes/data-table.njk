@@ -26,6 +26,14 @@
                                           blank, for a table that is a picture
                                           of a file: a cell the file leaves
                                           empty has no placeholder in it.
+    spreadsheet (boolean, optional)     — draw it as a sheet: a lettered column
+                                          gutter above the headers, numbered
+                                          rows down the side, both frozen, thin
+                                          grid lines and no cell wrapping. For
+                                          a table that IS a spreadsheet the
+                                          reader is about to download, so the
+                                          page and the file look like the same
+                                          thing. Off everywhere else.
 #}
 
 {% macro dataTable(params) %}
@@ -35,11 +43,23 @@
      falling back to the default. #}
   {% set emptyText = params.emptyText if params.emptyText is defined else "Not set" %}
   {% set tableId = params.id or ("data-table-" + (headers | length) + "x" + (rows | length)) %}
-  <div class="app-data-table-wrapper" tabindex="0" role="region" aria-label="{{ params.caption or 'Data table' }}">
-    <table class="gem-c-table govuk-table app-data-table" id="{{ tableId }}">
+  {% set sheet = params.spreadsheet %}
+  <div class="app-data-table-wrapper{% if sheet %} app-data-table-wrapper--spreadsheet{% endif %}" tabindex="0" role="region" aria-label="{{ params.caption or 'Data table' }}">
+    <table class="gem-c-table govuk-table app-data-table{% if sheet %} app-data-table--spreadsheet{% endif %}" id="{{ tableId }}">
       <caption class="govuk-table__caption{% if not params.captionVisible %} govuk-visually-hidden{% endif %}">{{ params.caption }}</caption>
       <thead class="govuk-table__head">
+        {# The lettered gutter. It names no data, so it is hidden from assistive
+           technology — the row under it carries the real column names. #}
+        {% if sheet %}
+          <tr class="govuk-table__row app-data-table__letters" aria-hidden="true">
+            <td class="app-data-table__corner"></td>
+            {% for header in headers %}
+              <td class="app-data-table__letter">{{ loop.index0 | spreadsheetColumn }}</td>
+            {% endfor %}
+          </tr>
+        {% endif %}
         <tr class="govuk-table__row">
+          {% if sheet %}<td class="app-data-table__corner app-data-table__corner--headers"></td>{% endif %}
           {% for header in headers %}
             <th class="govuk-table__header" scope="col">{{ header }}</th>
           {% endfor %}
@@ -48,6 +68,7 @@
       <tbody class="govuk-table__body">
         {% for row in rows %}
           <tr class="govuk-table__row js-govuk-table__row">
+            {% if sheet %}<td class="app-data-table__row-number">{{ loop.index }}</td>{% endif %}
             {% for cell in row %}
               {% if cell === "" or cell === null or cell === undefined %}
                 <td class="govuk-table__cell govuk-table__cell--empty">{{ emptyText }}</td>

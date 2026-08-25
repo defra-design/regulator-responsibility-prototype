@@ -49,3 +49,158 @@
     color: $govuk-secondary-text-colour;
   }
 }
+
+// ============================================
+// SPREADSHEET SKIN
+// ============================================
+//
+// The same table drawn as a sheet, for the pages that show a report file the
+// regulator is about to download: a lettered gutter above the column names,
+// numbered rows down the side, both frozen, thin grid lines and cells that do
+// not wrap. Opt in with dataTable({ spreadsheet: true }) — every other caller
+// is unaffected.
+//
+// Nothing here changes what is in the table. It is the same rows, the same
+// columns and the same order the file has; only the drawing differs, so a
+// demo can show the file without leaving the browser.
+
+// Both axes freeze, so the gutter and the headers have to sit on their own
+// layers. Lowest to highest: cells, then the row-number gutter, then the two
+// header rows, then the corner cells where the two meet.
+$app-sheet-gutter-width: 3rem;
+$app-sheet-letters-height: 22px;
+$app-sheet-line: govuk-colour("mid-grey");
+
+.app-data-table-wrapper--spreadsheet {
+  // Taller than the default, because a sheet is read by scrolling it rather
+  // than by reading a screenful and moving on.
+  max-height: 80vh;
+}
+
+.app-data-table--spreadsheet {
+  // Sticky cells need separate borders — with border-collapse the browser
+  // paints the collapsed border on the table, and it scrolls away.
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: auto;
+
+  .govuk-table__header,
+  .govuk-table__cell {
+    @include govuk-font(14);
+    padding: govuk-spacing(1) govuk-spacing(2);
+    border: 0;
+    border-right: 1px solid $app-sheet-line;
+    border-bottom: 1px solid $app-sheet-line;
+    // A sheet's rows are one line high. The column gets wide instead, and the
+    // table scrolls — which is what a spreadsheet does.
+    white-space: nowrap;
+    max-width: none;
+    vertical-align: middle;
+  }
+
+  .govuk-table__head .govuk-table__header {
+    top: $app-sheet-letters-height;
+    background-color: govuk-colour("light-grey");
+    border-bottom: 2px solid $app-sheet-line;
+  }
+
+  // The lettered gutter row, frozen above the column names.
+  .app-data-table__letter,
+  .app-data-table__corner {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    height: $app-sheet-letters-height;
+    padding: 0 govuk-spacing(2);
+    @include govuk-font(14);
+    color: $govuk-secondary-text-colour;
+    text-align: center;
+    background-color: govuk-colour("light-grey");
+    border-right: 1px solid $app-sheet-line;
+    border-bottom: 1px solid $app-sheet-line;
+  }
+
+  // Row numbers, frozen down the left.
+  .app-data-table__row-number {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    width: $app-sheet-gutter-width;
+    min-width: $app-sheet-gutter-width;
+    padding: govuk-spacing(1) govuk-spacing(2);
+    @include govuk-font(14);
+    color: $govuk-secondary-text-colour;
+    text-align: right;
+    background-color: govuk-colour("light-grey");
+    border-right: 1px solid $app-sheet-line;
+    border-bottom: 1px solid $app-sheet-line;
+  }
+
+  // Where the two gutters cross. Above both, or the frozen rows slide under it.
+  .app-data-table__corner {
+    left: 0;
+    z-index: 4;
+    width: $app-sheet-gutter-width;
+    min-width: $app-sheet-gutter-width;
+  }
+
+  .app-data-table__corner--headers {
+    top: $app-sheet-letters-height;
+    border-bottom: 2px solid $app-sheet-line;
+  }
+
+  // A blank cell is blank here — see the emptyText note above — so the muted
+  // placeholder colour has nothing to colour.
+  .govuk-table__cell--empty {
+    color: $govuk-secondary-text-colour;
+  }
+}
+
+// ============================================
+// SHEET TABS
+// ============================================
+//
+// The workbook's sheets, along the bottom of the table where a spreadsheet
+// puts them. It is the MoJ sub-navigation underneath — same markup, same
+// links, so it is still a list of links to a screen reader — drawn as tabs.
+.app-sheet-tabs {
+  margin-top: 0;
+  border-top: 1px solid $app-sheet-line;
+
+  .moj-sub-navigation__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: govuk-spacing(1) govuk-spacing(1) 0;
+    background-color: govuk-colour("light-grey");
+    border-bottom: 1px solid $app-sheet-line;
+  }
+
+  .moj-sub-navigation__item {
+    margin: 0;
+  }
+
+  .moj-sub-navigation__link {
+    @include govuk-font(16);
+    display: block;
+    padding: govuk-spacing(1) govuk-spacing(3);
+    background-color: govuk-colour("white");
+    border: 1px solid $app-sheet-line;
+    border-bottom: 0;
+    border-radius: 3px 3px 0 0;
+    text-decoration: none;
+
+    &:hover {
+      background-color: govuk-tint(govuk-colour("blue"), 90%);
+    }
+
+    // The sheet you are on, as a spreadsheet marks it: the tab sits proud of
+    // the strip in white with its name in bold.
+    &[aria-current="page"] {
+      font-weight: bold;
+      color: $govuk-text-colour;
+      border-bottom: 0;
+      box-shadow: inset 0 3px 0 govuk-colour("blue");
+    }
+  }
+}

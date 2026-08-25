@@ -77,3 +77,18 @@ addFilter('isoDate', function (value) {
   return y + '-' + m + '-' + day
 })
 
+// Spreadsheet column letters for a zero-based index — A, B … Z, AA, AB …
+// Used by the data-table component's spreadsheet skin, which puts a lettered
+// gutter row above the real headers so the table reads as a sheet.
+addFilter('spreadsheetColumn', function (index) {
+  var n = parseInt(index, 10)
+  if (isNaN(n) || n < 0) return ''
+  var letters = ''
+  n = n + 1
+  while (n > 0) {
+    var remainder = (n - 1) % 26
+    letters = String.fromCharCode(65 + remainder) + letters
+    n = Math.floor((n - 1) / 26)
+  }
+  return letters
+})
