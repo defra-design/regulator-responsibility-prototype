@@ -1,9 +1,26 @@
 {
-  "generatedAt": "2026-08-25T07:14:55.065Z",
+  "generatedAt": "2026-08-25T07:17:31.816Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": "cancellations-sheet-drop-cancellation-column",
+        "title": "change(coc-report): drop the Cancellation column from the by-submission sheet",
+        "body": "Why the sheet is one row per cancellation and the rows carry their dates, so\nwhich of a producer's cancellations a row is reads off the sheet without a\ncolumn saying \"2 of 3\".\n\nThe numbering that fed it goes with it — nothing else used it. Both\npopulations and the cancellations CSV, from the one column set.",
+        "date": "2026-08-25",
+        "isoDate": "2026-08-25T08:17:01+01:00",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "f678b690dd9f30d1310d614ec152bc3109785b90",
+            "shortSha": "f678b69",
+            "subject": "change(coc-report): drop the Cancellation column from the by-submission sheet",
+            "isoDate": "2026-08-25T08:17:01+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f678b690dd9f30d1310d614ec152bc3109785b90"
+          }
+        ]
+      },
       {
         "slug": "report-viewer-empty-cells",
         "title": "change(coc-report): leave the file viewer's empty cells empty",
@@ -1600,30 +1617,6 @@
             "subject": "chore(coc): drop the stale mvp/scenarios.json stub",
             "isoDate": "2026-07-16T11:53:51+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/268ec583f288eadf548c28ff288f377aa0f95d51"
-          }
-        ]
-      },
-      {
-        "slug": "declaration-consistency",
-        "title": "feat(coc): show the declaration with No data when not submitted",
-        "body": "The Declaration section disappeared entirely on a certificate that had not\nbeen submitted, so the page gave no sign one was expected.\n\nThe heading now always renders, with a \"No data\" empty state when there is\nnothing signed yet — the declaration is pending rather than inapplicable, so\n\"No data\" is the right side of that distinction. Applies to direct producers\nand compliance schemes alike; the section was never type-conditional.\n\nThe empty state matches the Regulation 43 section on the same page, which\nalready handles the identical not-submitted condition.\n\nThis also covers the new submission a cancellation leaves owing, which\nrenders in the same monitoring state.",
-        "date": "2026-07-16",
-        "isoDate": "2026-07-16T11:03:30+01:00",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "f8d78475651715d3bacd64a433ef67bf4a1fdab7",
-            "shortSha": "f8d7847",
-            "subject": "feat(coc): show the declaration with No data when not submitted",
-            "isoDate": "2026-07-16T11:03:30+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f8d78475651715d3bacd64a433ef67bf4a1fdab7"
-          },
-          {
-            "sha": "71eab129e31514e8696a2fb615f23f934b60e526",
-            "shortSha": "71eab12",
-            "subject": "content(coc): align declaration copy across main, drop the box wrapper",
-            "isoDate": "2026-07-16T11:02:35+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/71eab129e31514e8696a2fb615f23f934b60e526"
           }
         ]
       }
