@@ -160,12 +160,14 @@ $app-sheet-line: govuk-colour("mid-grey");
 // SHEET TABS
 // ============================================
 //
-// The workbook's sheets, along the bottom of the table where a spreadsheet
-// puts them. It is the MoJ sub-navigation underneath — same markup, same
-// links, so it is still a list of links to a screen reader — drawn as tabs.
+// The workbook's sheets, as tabs sitting directly on top of the sheet they
+// open — the strip and the table share an edge, so the tabs read as belonging
+// to the sheet under them rather than as navigation floating above it. It is
+// the MoJ sub-navigation underneath — same markup, same links, so it is still
+// a list of links to a screen reader — drawn as tabs.
 .app-sheet-tabs {
   margin-top: 0;
-  border-top: 1px solid $app-sheet-line;
+  margin-bottom: 0;
 
   .moj-sub-navigation__list {
     display: flex;
@@ -230,6 +232,11 @@ $app-sheet-line: govuk-colour("mid-grey");
 }
 
 .app-sheet-main {
+  // One line where the tabs meet the sheet, not two.
+  .app-sheet-tabs + .app-data-table-wrapper--spreadsheet {
+    border-top: 0;
+  }
+
   .app-data-table-wrapper--spreadsheet {
     // Taller here than the component's default: there is nothing else on the
     // page to leave room for.
