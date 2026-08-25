@@ -57,8 +57,9 @@
               The figure is not on the screen at all.
     'band'    a header spanning every column, above the segments it groups,
               which are indented under it.
-    'caption' the table's own <caption> element, made visible. The segments it
-              groups are indented; no row is added.
+    'caption' the table's own <caption> element, made visible. No row is added
+              and nothing is indented — an indent under a figure that sits
+              outside the table is a step in from nothing.
 
   WHY NOT A ROW IN THE COLUMNS. The obvious design — the hidden row, unhidden,
   with its count under Producers and its share under Percentage — puts a fourth
@@ -152,7 +153,7 @@
 {% if hasHighlight and highlightStyle == "band" %}
   {% set bandSpan = 4 if params.subCountLabel else 3 %}
   {% set bandHtml %}
-    {{ params.highlight.label }}<span class="app-report-chart-table__band-figure">{{ params.highlight.count | numComma }} of {{ params.total.count | numComma }} &mdash; {{ params.highlight.percent }}%</span>
+    {{ params.highlight.label }}<span class="app-report-chart-table__band-figure">{{ params.highlight.count | numComma }} of {{ params.total.count | numComma }} ({{ params.highlight.percent }}%)</span>
   {% endset %}
   {% set _ = tableRows.push([
     { html: bandHtml, colspan: bandSpan, classes: "app-report-chart-table__band" }
@@ -184,16 +185,21 @@
   {# data-segment-item and the tab stop go on the row's header cell: the
      govukTable macro takes attributes on a cell but not on a row, and the
      script highlights the row the cell sits in. #}
-  {# Stepped in where the figure above names this segment as one of the ones it
-     is the sum of, so the group is drawn rather than left to be spotted. Two
-     levels in the column, so it is no longer one flat list that ought to add
-     up to the whole.
+  {# Stepped in under the BAND, where the figure is a header sitting directly
+     above these rows: two levels in the column, so it is no longer one flat
+     list that ought to add up to the whole.
+
+     Not under the caption. The caption is outside the table, so an indent
+     under it is a step in from nothing — there is no row above these two for
+     them to be stepped in from, and the eye reads it as a stray margin rather
+     than as a grouping. Aligned with the other states instead, which is what
+     they are.
 
      Decoration only, and it carries nothing: a screen reader gets the grouping
-     from the band or caption above and from the row's own label, which already
-     says "Accepted: met". #}
+     from the band above and from the row's own label, which already says
+     "Accepted: met". #}
   {% set statusClasses = "app-report-chart-table__status" %}
-  {% if hasHighlight and highlightStyle != "hidden" and params.highlight.keys and segment.key in params.highlight.keys %}
+  {% if hasHighlight and highlightStyle == "band" and params.highlight.keys and segment.key in params.highlight.keys %}
     {% set statusClasses = statusClasses + " app-report-chart-table__status--grouped" %}
   {% endif %}
 
@@ -246,7 +252,7 @@
 {% set captionClasses = "govuk-visually-hidden" %}
 {% if hasHighlight and highlightStyle == "caption" %}
   {% set captionClasses = "app-report-chart-table__caption" %}
-  {% set captionHtml %}<span class="govuk-visually-hidden">{{ params.caption }}</span>{{ params.highlight.label }}: {{ params.highlight.count | numComma }} of {{ params.total.count | numComma }} &mdash; {{ params.highlight.percent }}%{% endset %}
+  {% set captionHtml %}<span class="govuk-visually-hidden">{{ params.caption }}</span>{{ params.highlight.label }}: {{ params.highlight.count | numComma }} of {{ params.total.count | numComma }} ({{ params.highlight.percent }}%){% endset %}
   {% set captionText = captionHtml | safe %}
 {% endif %}
 
