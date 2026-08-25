@@ -9,7 +9,7 @@
   <title>Reporting design options</title>
   <meta name="description" content="Every design option for the period report and for where reporting sits in the navigation, side by side.">
   <meta name="artifact-type" content="comparison"><!-- plan | flow-map | comparison | audit | report | research | guide -->
-  <meta name="artifact-date" content="2026-08-12">
+  <meta name="artifact-date" content="2026-08-25">
 
   <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
   <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
@@ -49,6 +49,15 @@
     .option__note { font-size: 16px; color: #505a5f; margin: 8px 0 0; }
     .jump { margin: 0 0 40px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 24px; }
 
+    /* Options rendered live rather than screenshotted, so they need the same
+       border the shots get to hold their white edges, and the two treatments
+       that only exist as options: a bold figure and an indented row. */
+    .opt-render { border: 1px solid #b1b4b6; padding: 24px 20px 8px; margin-bottom: 10px; }
+    .opt-strong { font-weight: 700; }
+    .opt-group > * { border-bottom: 0; }
+    .opt-indent { padding-left: 30px !important; }
+
+
     @media print {
       .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
     }
@@ -83,6 +92,7 @@
           <ul class="jump">
             <li><a class="govuk-link" href="#reporting-layout">1. Reporting layout &mdash; 5 options</a></li>
             <li><a class="govuk-link" href="#navigation">2. Navigation &mdash; 3 ways in</a></li>
+            <li><a class="govuk-link" href="#accepted-subtotal">3. An Accepted sub-total &mdash; 4 options</a></li>
           </ul>
 
           <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible govuk-!-margin-bottom-7">
@@ -169,10 +179,344 @@
       <p class="option__note">Two pages: the index, then the page behind the link. <a class="govuk-link" href="/v3/certificates-of-compliance/main/reporting">Open the Reporting page</a></p>
     </div>
 
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible govuk-!-margin-bottom-7">
+
+          <h2 class="govuk-heading-l" id="accepted-subtotal">3. An Accepted sub-total</h2>
+          <p class="govuk-body">Direct producers, 2026. The ring is of producers and each one ends the period in exactly one state, so the three segments are the whole of it. <strong>Accepted</strong> is not a fourth state &mdash; it groups two of the three, 297 + 78 = 375 of 390, or 96%. It cannot be an arc without counting those producers twice, so the question is only where on the page it goes.</p>
+          <p class="govuk-body">Every option below is the live component with the live figures, rendered here rather than screenshotted &mdash; hover or tab a row to see it still keyed to its arc.</p>
+
+    <div class="option" id="subtotal-now">
+      <div class="option__label">
+        <h3 class="govuk-heading-m">Now &mdash; no sub-total on the page</h3>
+      </div>
+      <p class="govuk-body">The three states, each a share of the 390. The Accepted grouping is already in the table as a visually hidden row, so a screen reader hears it &mdash; nobody looking at the page does.</p>
+      <div class="opt-render">
+        <div class="govuk-grid-row app-report-summary-row" data-module="app-report-pie">
+      <div class="govuk-grid-column-full govuk-grid-column-one-third-from-desktop">
+        <div class="app-report-pie">
+          <div data-report-pie></div>
+          <div class="app-report-pie__centre" aria-hidden="true">
+            <p class="govuk-body app-report-pie__centre-number govuk-!-margin-bottom-0" data-donut-number>390</p>
+            <p class="govuk-caption-l app-report-pie__centre-label govuk-!-margin-bottom-0" data-donut-label>Total producers</p>
+          </div>
+        </div>
+        <script type="application/json" data-report-pie-data>[{"key": "accepted-met", "count": 297},{"key": "accepted-not-met", "count": 78},{"key": "not-submitted", "count": 15}]</script>
+      </div>
+          <div class="govuk-grid-column-full govuk-grid-column-two-thirds-from-desktop">
+            <h2 class="govuk-heading-s govuk-!-margin-bottom-2">Submissions</h2>
+        <div class="app-report-chart-table__scroll">
+        <table class="govuk-table app-report-chart-table">
+          <caption class="govuk-table__caption govuk-visually-hidden">Obligated producers in each state, with counts and percentages</caption>
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th scope="col" class="govuk-table__header">Status</th>
+              <th scope="col" class="govuk-table__header govuk-table__header--numeric">Producers</th>
+              <th scope="col" class="govuk-table__header govuk-table__header--numeric">Percentage</th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header govuk-visually-hidden">Total producers</th>
+              <td class="govuk-table__cell govuk-table__cell--numeric govuk-visually-hidden">390</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric govuk-visually-hidden">100%</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header govuk-visually-hidden">Accepted</th>
+              <td class="govuk-table__cell govuk-table__cell--numeric govuk-visually-hidden">375</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric govuk-visually-hidden">96%</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header app-report-chart-table__status" data-segment-item="accepted-met" tabindex="0"><span class="app-report-chart-table__swatch app-report-chart-table__swatch--accepted-met" aria-hidden="true"></span>Accepted: met</th>
+              <td class="govuk-table__cell govuk-table__cell--numeric">297</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">76%</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header app-report-chart-table__status" data-segment-item="accepted-not-met" tabindex="0"><span class="app-report-chart-table__swatch app-report-chart-table__swatch--accepted-not-met" aria-hidden="true"></span>Accepted: not met</th>
+              <td class="govuk-table__cell govuk-table__cell--numeric">78</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">20%</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header app-report-chart-table__status" data-segment-item="not-submitted" tabindex="0"><span class="app-report-chart-table__swatch app-report-chart-table__swatch--not-submitted" aria-hidden="true"></span>Not submitted</th>
+              <td class="govuk-table__cell govuk-table__cell--numeric">15</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">4%</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+          </div>
+        </div>
+      </div>
+      <p class="option__note">The hidden row is the reason every option below is a matter of <em>where the figure goes</em> rather than whether to work it out. Whichever one wins, the hidden row is removed at the same time, or a screen reader hears the figure twice.</p>
+    </div>
+
+    <div class="option" id="subtotal-line">
+      <div class="option__label">
+        <h3 class="govuk-heading-m">Option 1 &mdash; a line above the table</h3>
+      </div>
+      <p class="govuk-body">The figure sits between the heading and the table, as a statement. The table is untouched: three rows, three shares of one whole, still adding to 100%.</p>
+      <div class="opt-render">
+        <div class="govuk-grid-row app-report-summary-row" data-module="app-report-pie">
+      <div class="govuk-grid-column-full govuk-grid-column-one-third-from-desktop">
+        <div class="app-report-pie">
+          <div data-report-pie></div>
+          <div class="app-report-pie__centre" aria-hidden="true">
+            <p class="govuk-body app-report-pie__centre-number govuk-!-margin-bottom-0" data-donut-number>390</p>
+            <p class="govuk-caption-l app-report-pie__centre-label govuk-!-margin-bottom-0" data-donut-label>Total producers</p>
+          </div>
+        </div>
+        <script type="application/json" data-report-pie-data>[{"key": "accepted-met", "count": 297},{"key": "accepted-not-met", "count": 78},{"key": "not-submitted", "count": 15}]</script>
+      </div>
+          <div class="govuk-grid-column-full govuk-grid-column-two-thirds-from-desktop">
+            <h2 class="govuk-heading-s govuk-!-margin-bottom-2">Submissions</h2>
+            <p class="govuk-body govuk-!-margin-bottom-3">Accepted: <strong>375</strong> (96%)</p>
+        <div class="app-report-chart-table__scroll">
+        <table class="govuk-table app-report-chart-table">
+          <caption class="govuk-table__caption govuk-visually-hidden">Obligated producers in each state, with counts and percentages</caption>
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th scope="col" class="govuk-table__header">Status</th>
+              <th scope="col" class="govuk-table__header govuk-table__header--numeric">Producers</th>
+              <th scope="col" class="govuk-table__header govuk-table__header--numeric">Percentage</th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header govuk-visually-hidden">Total producers</th>
+              <td class="govuk-table__cell govuk-table__cell--numeric govuk-visually-hidden">390</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric govuk-visually-hidden">100%</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header app-report-chart-table__status" data-segment-item="accepted-met" tabindex="0"><span class="app-report-chart-table__swatch app-report-chart-table__swatch--accepted-met" aria-hidden="true"></span>Accepted: met</th>
+              <td class="govuk-table__cell govuk-table__cell--numeric">297</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">76%</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header app-report-chart-table__status" data-segment-item="accepted-not-met" tabindex="0"><span class="app-report-chart-table__swatch app-report-chart-table__swatch--accepted-not-met" aria-hidden="true"></span>Accepted: not met</th>
+              <td class="govuk-table__cell govuk-table__cell--numeric">78</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">20%</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header app-report-chart-table__status" data-segment-item="not-submitted" tabindex="0"><span class="app-report-chart-table__swatch app-report-chart-table__swatch--not-submitted" aria-hidden="true"></span>Not submitted</th>
+              <td class="govuk-table__cell govuk-table__cell--numeric">15</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">4%</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+          </div>
+        </div>
+      </div>
+      <p class="option__note">Cheapest and least invasive. The figure is not tied to the two rows it groups, so the reader has to notice that 297 and 78 are the two it adds up.</p>
+    </div>
+
+    <div class="option" id="subtotal-row">
+      <div class="option__label">
+        <h3 class="govuk-heading-m">Option 2 &mdash; a row in the table, above the two it groups</h3>
+      </div>
+      <p class="govuk-body">The existing hidden row, made visible and put where it belongs &mdash; directly above the two states it adds together. No swatch, because it is not an arc on the ring.</p>
+      <div class="opt-render">
+        <div class="govuk-grid-row app-report-summary-row" data-module="app-report-pie">
+      <div class="govuk-grid-column-full govuk-grid-column-one-third-from-desktop">
+        <div class="app-report-pie">
+          <div data-report-pie></div>
+          <div class="app-report-pie__centre" aria-hidden="true">
+            <p class="govuk-body app-report-pie__centre-number govuk-!-margin-bottom-0" data-donut-number>390</p>
+            <p class="govuk-caption-l app-report-pie__centre-label govuk-!-margin-bottom-0" data-donut-label>Total producers</p>
+          </div>
+        </div>
+        <script type="application/json" data-report-pie-data>[{"key": "accepted-met", "count": 297},{"key": "accepted-not-met", "count": 78},{"key": "not-submitted", "count": 15}]</script>
+      </div>
+          <div class="govuk-grid-column-full govuk-grid-column-two-thirds-from-desktop">
+            <h2 class="govuk-heading-s govuk-!-margin-bottom-2">Submissions</h2>
+        <div class="app-report-chart-table__scroll">
+        <table class="govuk-table app-report-chart-table">
+          <caption class="govuk-table__caption govuk-visually-hidden">Obligated producers in each state, with counts and percentages</caption>
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th scope="col" class="govuk-table__header">Status</th>
+              <th scope="col" class="govuk-table__header govuk-table__header--numeric">Producers</th>
+              <th scope="col" class="govuk-table__header govuk-table__header--numeric">Percentage</th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header govuk-visually-hidden">Total producers</th>
+              <td class="govuk-table__cell govuk-table__cell--numeric govuk-visually-hidden">390</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric govuk-visually-hidden">100%</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header">Accepted</th>
+              <td class="govuk-table__cell govuk-table__cell--numeric opt-strong">375</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric opt-strong">96%</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header app-report-chart-table__status" data-segment-item="accepted-met" tabindex="0"><span class="app-report-chart-table__swatch app-report-chart-table__swatch--accepted-met" aria-hidden="true"></span>Accepted: met</th>
+              <td class="govuk-table__cell govuk-table__cell--numeric">297</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">76%</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header app-report-chart-table__status" data-segment-item="accepted-not-met" tabindex="0"><span class="app-report-chart-table__swatch app-report-chart-table__swatch--accepted-not-met" aria-hidden="true"></span>Accepted: not met</th>
+              <td class="govuk-table__cell govuk-table__cell--numeric">78</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">20%</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header app-report-chart-table__status" data-segment-item="not-submitted" tabindex="0"><span class="app-report-chart-table__swatch app-report-chart-table__swatch--not-submitted" aria-hidden="true"></span>Not submitted</th>
+              <td class="govuk-table__cell govuk-table__cell--numeric">15</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">4%</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+          </div>
+        </div>
+      </div>
+      <p class="option__note">The figure sits with the figures. Risk: four numbers in one column that do not add to the whole, so a reader summing the column gets 765.</p>
+    </div>
+
+    <div class="option" id="subtotal-indent">
+      <div class="option__label">
+        <h3 class="govuk-heading-m">Option 3 &mdash; a row in the table, with its two states indented under it</h3>
+      </div>
+      <p class="govuk-body">Option 2, with the two accepted rows stepped in so the grouping is drawn rather than inferred. The indent says which rows the 375 is of, and which rows still add to the whole.</p>
+      <div class="opt-render">
+        <div class="govuk-grid-row app-report-summary-row" data-module="app-report-pie">
+      <div class="govuk-grid-column-full govuk-grid-column-one-third-from-desktop">
+        <div class="app-report-pie">
+          <div data-report-pie></div>
+          <div class="app-report-pie__centre" aria-hidden="true">
+            <p class="govuk-body app-report-pie__centre-number govuk-!-margin-bottom-0" data-donut-number>390</p>
+            <p class="govuk-caption-l app-report-pie__centre-label govuk-!-margin-bottom-0" data-donut-label>Total producers</p>
+          </div>
+        </div>
+        <script type="application/json" data-report-pie-data>[{"key": "accepted-met", "count": 297},{"key": "accepted-not-met", "count": 78},{"key": "not-submitted", "count": 15}]</script>
+      </div>
+          <div class="govuk-grid-column-full govuk-grid-column-two-thirds-from-desktop">
+            <h2 class="govuk-heading-s govuk-!-margin-bottom-2">Submissions</h2>
+        <div class="app-report-chart-table__scroll">
+        <table class="govuk-table app-report-chart-table">
+          <caption class="govuk-table__caption govuk-visually-hidden">Obligated producers in each state, with counts and percentages</caption>
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th scope="col" class="govuk-table__header">Status</th>
+              <th scope="col" class="govuk-table__header govuk-table__header--numeric">Producers</th>
+              <th scope="col" class="govuk-table__header govuk-table__header--numeric">Percentage</th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header govuk-visually-hidden">Total producers</th>
+              <td class="govuk-table__cell govuk-table__cell--numeric govuk-visually-hidden">390</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric govuk-visually-hidden">100%</td>
+            </tr>
+            <tr class="govuk-table__row opt-group">
+              <th scope="row" class="govuk-table__header">Accepted</th>
+              <td class="govuk-table__cell govuk-table__cell--numeric opt-strong">375</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric opt-strong">96%</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header app-report-chart-table__status opt-indent" data-segment-item="accepted-met" tabindex="0"><span class="app-report-chart-table__swatch app-report-chart-table__swatch--accepted-met" aria-hidden="true"></span>Accepted: met</th>
+              <td class="govuk-table__cell govuk-table__cell--numeric">297</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">76%</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header app-report-chart-table__status opt-indent" data-segment-item="accepted-not-met" tabindex="0"><span class="app-report-chart-table__swatch app-report-chart-table__swatch--accepted-not-met" aria-hidden="true"></span>Accepted: not met</th>
+              <td class="govuk-table__cell govuk-table__cell--numeric">78</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">20%</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header app-report-chart-table__status" data-segment-item="not-submitted" tabindex="0"><span class="app-report-chart-table__swatch app-report-chart-table__swatch--not-submitted" aria-hidden="true"></span>Not submitted</th>
+              <td class="govuk-table__cell govuk-table__cell--numeric">15</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">4%</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+          </div>
+        </div>
+      </div>
+      <p class="option__note">Answers option 2&rsquo;s risk &mdash; the eye reads two levels, so the column is no longer one flat list. Costs a hierarchy in a table that has never had one, and the indent is a visual channel a screen reader does not get.</p>
+    </div>
+
+    <div class="option" id="subtotal-under-ring">
+      <div class="option__label">
+        <h3 class="govuk-heading-m">Option 4 &mdash; a second figure, under the ring</h3>
+      </div>
+      <p class="govuk-body">Out of the table entirely. The ring already states the whole in its hole; this states the grouping beneath it, in the same column, as a figure rather than a sentence.</p>
+      <div class="opt-render">
+        <div class="govuk-grid-row app-report-summary-row" data-module="app-report-pie">
+      <div class="govuk-grid-column-full govuk-grid-column-one-third-from-desktop">
+        <div class="app-report-pie">
+          <div data-report-pie></div>
+          <div class="app-report-pie__centre" aria-hidden="true">
+            <p class="govuk-body app-report-pie__centre-number govuk-!-margin-bottom-0" data-donut-number>390</p>
+            <p class="govuk-caption-l app-report-pie__centre-label govuk-!-margin-bottom-0" data-donut-label>Total producers</p>
+          </div>
+        </div>
+        <p class="govuk-caption-m govuk-!-margin-top-4 govuk-!-margin-bottom-0">Accepted</p>
+        <p class="govuk-heading-l govuk-!-margin-bottom-0">375 <span class="govuk-body-l govuk-!-font-weight-regular">(96%)</span></p>
+        <script type="application/json" data-report-pie-data>[{"key": "accepted-met", "count": 297},{"key": "accepted-not-met", "count": 78},{"key": "not-submitted", "count": 15}]</script>
+      </div>
+          <div class="govuk-grid-column-full govuk-grid-column-two-thirds-from-desktop">
+            <h2 class="govuk-heading-s govuk-!-margin-bottom-2">Submissions</h2>
+        <div class="app-report-chart-table__scroll">
+        <table class="govuk-table app-report-chart-table">
+          <caption class="govuk-table__caption govuk-visually-hidden">Obligated producers in each state, with counts and percentages</caption>
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th scope="col" class="govuk-table__header">Status</th>
+              <th scope="col" class="govuk-table__header govuk-table__header--numeric">Producers</th>
+              <th scope="col" class="govuk-table__header govuk-table__header--numeric">Percentage</th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header govuk-visually-hidden">Total producers</th>
+              <td class="govuk-table__cell govuk-table__cell--numeric govuk-visually-hidden">390</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric govuk-visually-hidden">100%</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header app-report-chart-table__status" data-segment-item="accepted-met" tabindex="0"><span class="app-report-chart-table__swatch app-report-chart-table__swatch--accepted-met" aria-hidden="true"></span>Accepted: met</th>
+              <td class="govuk-table__cell govuk-table__cell--numeric">297</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">76%</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header app-report-chart-table__status" data-segment-item="accepted-not-met" tabindex="0"><span class="app-report-chart-table__swatch app-report-chart-table__swatch--accepted-not-met" aria-hidden="true"></span>Accepted: not met</th>
+              <td class="govuk-table__cell govuk-table__cell--numeric">78</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">20%</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header app-report-chart-table__status" data-segment-item="not-submitted" tabindex="0"><span class="app-report-chart-table__swatch app-report-chart-table__swatch--not-submitted" aria-hidden="true"></span>Not submitted</th>
+              <td class="govuk-table__cell govuk-table__cell--numeric">15</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">4%</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+          </div>
+        </div>
+      </div>
+      <p class="option__note">Leaves the table completely alone, and reads as a headline figure rather than a row. Furthest from the two numbers it adds up, and it puts a second figure in a column whose job so far has been the picture.</p>
+    </div>
+
+          <h3 class="govuk-heading-m">What changes either way</h3>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>The hidden <strong>Accepted</strong> row comes out when the figure becomes visible, in all four. Two copies means a screen reader reads the figure twice.</li>
+            <li>The ring, the segments, the percentages and the whole are unchanged in all four. Nothing is recalculated &mdash; <code>report.acceptedGroup</code> already holds 375 and 96%.</li>
+            <li>Colour is not used for the sub-total in any of them. It is not an arc, so giving it a swatch would key it to a segment that does not exist.</li>
+            <li>Whichever wins goes into the shared <code>figures-table</code> macro, so the schemes ring and the allocation journey&rsquo;s report get it without a second edit.</li>
+          </ul>
+
         </div>
       </div>
     </main>
   </div>
+
+  <!-- The rings on this page are the live component, so they need the same
+       three scripts the report page loads. d3-path first: d3-shape reads it
+       off the global when there is no module loader. -->
+  <script src="/public/javascripts/vendor/d3-path.min.js"></script>
+  <script src="/public/javascripts/vendor/d3-shape.min.js"></script>
+  <script src="/public/javascripts/report-pie.js"></script>
 
 </body>
 </html>
