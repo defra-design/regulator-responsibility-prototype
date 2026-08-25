@@ -7,7 +7,7 @@
 
   <!-- Index metadata — read by the /docs listing. Keep these accurate. -->
   <title>What Shifting Validation Left Covers</title>
-  <meta name="description" content="The 72 manual checks on a producer&#39;s registration, mapped against the shift-left findings on two axes: whether the doc covers the check, and whether the check could be handed to a system at all.">
+  <meta name="description" content="The 72 manual checks on a producer&#39;s registration, tested against the 18 moves proposed in Shifting validation left: which match, which partially match, and which the doc does not mention.">
   <meta name="artifact-type" content="analysis">
   <meta name="artifact-date" content="2026-08-25">
 
@@ -24,14 +24,10 @@
     body { font-family: "GDS Transport", arial, sans-serif; }
 
     .status { display: inline-block; font-size: 14px; font-weight: 700; padding: 1px 8px; border-radius: 3px; }
-    /* Coverage against the shift-left doc. */
     .status--match { background: #cce2d8; color: #00703c; }
     .status--partial { background: #fcd7b3; color: #b35900; }
-    .status--gap { background: #dbdad9; color: #383f43; }
-    /* Could the check be handed over. */
-    .status--auto { background: #d2e2f1; color: #1d70b8; }
-    .status--keep { background: #f6d7d2; color: #d4351c; }
-    .status--discuss { background: #ece7f6; color: #4c2c92; }
+    .status--stay { background: #f6d7d2; color: #d4351c; }
+    .status--absent { background: #dbdad9; color: #383f43; }
 
     /* Same label format as the other compliance-checks docs. */
     .ref { display: block; font-size: 0.875em; color: #505a5f; margin-bottom: 2px; }
@@ -42,17 +38,16 @@
     .govuk-table .govuk-table__cell { vertical-align: top; font-size: 16px; }
     .govuk-table .govuk-table__header { font-size: 16px; }
     .check-table { table-layout: fixed; }
-    .check-table th:nth-child(1), .check-table td:nth-child(1) { width: 27%; }
-    .check-table th:nth-child(2), .check-table td:nth-child(2) { width: 10%; }
-    .check-table th:nth-child(3), .check-table td:nth-child(3) { width: 9%; }
-    .check-table th:nth-child(4), .check-table td:nth-child(4) { width: 23%; }
-    .check-table th:nth-child(5), .check-table td:nth-child(5) { width: 31%; }
+    .check-table th:nth-child(1), .check-table td:nth-child(1) { width: 25%; }
+    .check-table th:nth-child(2), .check-table td:nth-child(2) { width: 11%; }
+    .check-table th:nth-child(3), .check-table td:nth-child(3) { width: 34%; }
+    .check-table th:nth-child(4), .check-table td:nth-child(4) { width: 30%; }
 
     /* Two findings on one check — keep them visibly separate. */
     .app-and { display: block; font-size: 0.875em; color: #505a5f; margin: 4px 0; }
     .app-none { color: #505a5f; }
     .v3-table-scroll { overflow-x: auto; }
-    @media (max-width: 48.0625em) { .check-table { table-layout: auto; min-width: 60em; } }
+    @media (max-width: 40.0625em) { .check-table { table-layout: auto; min-width: 52em; } }
 
     @media print {
       .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
@@ -85,13 +80,12 @@
             <p class="moj-side-navigation__title">Contents</p>
             <ol class="moj-side-navigation__list">
               <li class="moj-side-navigation__item"><a href="#headline">What the mapping shows</a></li>
-              <li class="moj-side-navigation__item"><a href="#how-to-read">How to read this</a></li>
               <li class="moj-side-navigation__item"><a href="#registration">Registration checks</a></li>
               <li class="moj-side-navigation__item"><a href="#pom">Packaging data checks</a></li>
               <li class="moj-side-navigation__item"><a href="#small">Small producer checks</a></li>
-              <li class="moj-side-navigation__item"><a href="#uncovered">The 34 uncovered rules</a></li>
-              <li class="moj-side-navigation__item"><a href="#discuss">The 16 to discuss</a></li>
-              <li class="moj-side-navigation__item"><a href="#keep">The 15 that stay</a></li>
+              <li class="moj-side-navigation__item"><a href="#shifted">The 19 shifted left</a></li>
+              <li class="moj-side-navigation__item"><a href="#stay">The 12 that stay</a></li>
+              <li class="moj-side-navigation__item"><a href="#absent">The 41 not mentioned</a></li>
               <li class="moj-side-navigation__item"><a href="#limits">What this does not tell you</a></li>
               <li class="moj-side-navigation__item"><a href="#needs">User needs</a></li>
               <li class="moj-side-navigation__item"><a href="#method">How this was produced</a></li>
@@ -107,304 +101,246 @@
           <section id="headline">
             <h2 class="govuk-heading-m">What the mapping shows</h2>
 
-            <p class="govuk-body">The EA runs 72 manual checks on a producer&rsquo;s registration &mdash; the registration details, and the H1 packaging data submitted alongside it &mdash; across <a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants">large</a> and <a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-small-direct-registrants">small</a> direct registrants.</p>
-
-            <p class="govuk-body"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left">Shifting validation left</a> proposes <strong>18 moves</strong> &mdash; things a regulator does by hand today that it argues should happen automatically instead. Eight for <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#registration-right">registration</a>, ten for <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#pom-right">packaging data</a>. Those 18 are the only proposals a manual check can match. The doc&rsquo;s other two lists &mdash; new validation that does not exist yet, and what should stay on the right &mdash; are not moves, so a check that lands on one of them is recorded as no match and labelled.</p>
-
-            <p class="value-prop">The 18 proposed moves fully cover 5 of the 72 checks. 41 of the 72 the doc does not mention at all.</p>
-
-            <ul class="govuk-list govuk-list--bullet govuk-body">
-              <li><strong>5 match.</strong> A proposed move covers the whole check. Four are Companies House or threshold comparisons at registration.</li>
-              <li><strong>6 partially match.</strong> A move covers part of the check and a residue remains, so the regulator still looks.</li>
-              <li><strong>61 have no match.</strong> 12 are on the doc&rsquo;s stays-on-the-right list, 8 appear in its new-validation section, and 41 appear nowhere in it.</li>
-            </ul>
-
-            <p class="govuk-body">Separately from coverage, <strong>41 of the 72 checks could be handed to a system</strong> &mdash; the answer is already in data the service holds or could fetch. The proposed moves fully cover 4 of those 41.</p>
-
-            <p class="govuk-body"><strong>Not one of the 30 packaging data checks is fully covered by a proposed move.</strong> Ten of the 18 moves are packaging data moves, and they land on two checks between them, both partially.</p>
-
-            <p class="govuk-body">Where the doc reserves work for a human, the mapping agrees with it &mdash; all 12 stays-on-the-right calls hold up. The gap is scope, not judgment.</p>
-          </section>
-
-          <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
-
-          <section id="how-to-read">
-            <h2 class="govuk-heading-m">How to read this</h2>
-
-            <p class="govuk-body">Each check is judged on two questions, kept separate on purpose.</p>
-
-            <h3 class="govuk-heading-s">Coverage &mdash; does a proposed move cover this check?</h3>
-            <p class="govuk-body">Judged only against the 18 findings in <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#registration-right">what should move left for registration</a> and <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#pom-right">for packaging data</a>. Judged on what those findings say, not on what they could be extended to say.</p>
-            <ul class="govuk-list govuk-list--bullet govuk-body">
-              <li><span class="status status--match">Match</span> &nbsp;A proposed move covers the whole check.</li>
-              <li><span class="status status--partial">Partial match</span> &nbsp;A proposed move covers part of it. What it leaves behind is stated in the last column.</li>
-              <li><span class="status status--gap">No match</span> &nbsp;No proposed move touches it. Where the doc still says something about the check elsewhere, the finding column names it and labels it &mdash; <em>New validation, not a move</em>, or <em>Stays on the right</em>.</li>
-            </ul>
-
-            <h3 class="govuk-heading-s">Handover &mdash; could this check be handed to a system?</h3>
-            <p class="govuk-body">A property of the check itself. Neither document is consulted: the test is only where the answer lives.</p>
-            <ul class="govuk-list govuk-list--bullet govuk-body">
-              <li><span class="status status--auto">System</span> &nbsp;The answer is fully derivable from data the service holds or could fetch: the submitted files, the enrolment record, Companies House, previous submissions.</li>
-              <li><span class="status status--keep">Regulator</span> &nbsp;The answer is not in any system &mdash; it is a website, a conversation, a piece of evidence to weigh &mdash; or it is an admin action rather than a check.</li>
-              <li><span class="status status--discuss">Discuss</span> &nbsp;Part of the check is derivable and part is not, or the rule and its threshold have not been decided.</li>
-            </ul>
-
-            <p class="govuk-body">The two are independent. A check can be fully automatable and completely uncovered; a check can match a proposed move precisely and still need a person.</p>
+            <p class="govuk-body">The EA runs 72 manual checks on a producer&rsquo;s registration. <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left">Shifting validation left</a> argues which of them the system should catch automatically instead. This page asks, for each check, whether it does.</p>
 
             <div class="v3-table-scroll">
             <table class="govuk-table">
-              <caption class="govuk-table__caption govuk-table__caption--s">All 72 checks, by handover verdict and coverage</caption>
+              <caption class="govuk-table__caption govuk-table__caption--s">All 72 checks against the shift-left doc</caption>
               <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">Could be handed to</th>
-                  <th scope="col" class="govuk-table__header govuk-table__header--numeric">Match</th>
-                  <th scope="col" class="govuk-table__header govuk-table__header--numeric">Partial</th>
-                  <th scope="col" class="govuk-table__header govuk-table__header--numeric">No match</th>
+                  <th scope="col" class="govuk-table__header">Verdict</th>
+                  <th scope="col" class="govuk-table__header">What it means</th>
+                  <th scope="col" class="govuk-table__header govuk-table__header--numeric">Reg</th>
+                  <th scope="col" class="govuk-table__header govuk-table__header--numeric">POM</th>
+                  <th scope="col" class="govuk-table__header govuk-table__header--numeric">Small</th>
                   <th scope="col" class="govuk-table__header govuk-table__header--numeric">Total</th>
                 </tr>
               </thead>
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">4</td><td class="govuk-table__cell govuk-table__cell--numeric">3</td><td class="govuk-table__cell govuk-table__cell--numeric">34</td><td class="govuk-table__cell govuk-table__cell--numeric"><strong>41</strong></td>
+                  <td class="govuk-table__cell"><span class="status status--match">Match</span></td>
+                  <td class="govuk-table__cell">The doc shifts the whole check left.</td>
+                  <td class="govuk-table__cell govuk-table__cell--numeric">4</td><td class="govuk-table__cell govuk-table__cell--numeric">0</td><td class="govuk-table__cell govuk-table__cell--numeric">1</td><td class="govuk-table__cell govuk-table__cell--numeric"><strong>5</strong></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="status status--keep">Regulator</span></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td><td class="govuk-table__cell govuk-table__cell--numeric">0</td><td class="govuk-table__cell govuk-table__cell--numeric">14</td><td class="govuk-table__cell govuk-table__cell--numeric"><strong>15</strong></td>
+                  <td class="govuk-table__cell"><span class="status status--partial">Partial match</span></td>
+                  <td class="govuk-table__cell">The doc shifts part of it left. A residue stays with the regulator.</td>
+                  <td class="govuk-table__cell govuk-table__cell--numeric">5</td><td class="govuk-table__cell govuk-table__cell--numeric">6</td><td class="govuk-table__cell govuk-table__cell--numeric">3</td><td class="govuk-table__cell govuk-table__cell--numeric"><strong>14</strong></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><span class="status status--discuss">Discuss</span></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">0</td><td class="govuk-table__cell govuk-table__cell--numeric">3</td><td class="govuk-table__cell govuk-table__cell--numeric">13</td><td class="govuk-table__cell govuk-table__cell--numeric"><strong>16</strong></td>
+                  <td class="govuk-table__cell"><span class="status status--stay">Stays on the right</span></td>
+                  <td class="govuk-table__cell">The doc says a person should keep doing it.</td>
+                  <td class="govuk-table__cell govuk-table__cell--numeric">4</td><td class="govuk-table__cell govuk-table__cell--numeric">7</td><td class="govuk-table__cell govuk-table__cell--numeric">1</td><td class="govuk-table__cell govuk-table__cell--numeric"><strong>12</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
+                  <td class="govuk-table__cell">Nothing in the doc addresses the check.</td>
+                  <td class="govuk-table__cell govuk-table__cell--numeric">16</td><td class="govuk-table__cell govuk-table__cell--numeric">17</td><td class="govuk-table__cell govuk-table__cell--numeric">8</td><td class="govuk-table__cell govuk-table__cell--numeric"><strong>41</strong></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><strong>Total</strong></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric"><strong>5</strong></td><td class="govuk-table__cell govuk-table__cell--numeric"><strong>6</strong></td><td class="govuk-table__cell govuk-table__cell--numeric"><strong>61</strong></td><td class="govuk-table__cell govuk-table__cell--numeric"><strong>72</strong></td>
+                  <td class="govuk-table__cell"></td>
+                  <td class="govuk-table__cell govuk-table__cell--numeric"><strong>29</strong></td><td class="govuk-table__cell govuk-table__cell--numeric"><strong>30</strong></td><td class="govuk-table__cell govuk-table__cell--numeric"><strong>13</strong></td><td class="govuk-table__cell govuk-table__cell--numeric"><strong>72</strong></td>
                 </tr>
               </tbody>
             </table>
             </div>
 
-            <p class="govuk-body"><strong>34 automatable checks that no proposed move touches</strong> is the finding. The 14 in the row below it are the ones that should never be automated, and the doc is right about them.</p>
+            <p class="value-prop">The doc shifts 19 of the 72 checks left, 5 of them fully. 41 it does not mention at all.</p>
 
-            <p class="govuk-body">In the tables below, checks are quoted verbatim from the source spreadsheets, including their original spelling. <em>Which shift-left finding</em> links straight to the finding in <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left">Shifting validation left</a>, using that doc&rsquo;s own heading.</p>
+            <p class="govuk-body">Not one packaging data check fully matches. Six are shifted in part, and seven the doc reserves for a person.</p>
+
+            <p class="govuk-body">The 19 shifted checks come from three of the doc&rsquo;s lists &mdash; 11 from <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#registration-right">what should move left</a>, 6 from <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#new-validation">new validation that does not exist yet</a>, 2 from <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#flagged">flagged by regulators and ops</a>. All three shift work off a regulator, so all three count. The finding column names which list each one comes from.</p>
+
+            <p class="govuk-body">Both quoted columns below are verbatim &mdash; the check from the EA&rsquo;s source spreadsheet, including its original spelling, and the finding from <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left">Shifting validation left</a>, trimmed only for length. The heading above each quote links to it.</p>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
 
           <section id="registration">
             <h2 class="govuk-heading-m">Registration checks</h2>
-            <p class="govuk-body">The registration details checklist for large direct registrants, run every year. 29 checks: 4 match, 3 partial, 22 no match. Every one of the five matches in this analysis is here or in the small producer checklist. 20 of the 29 could be handed to a system.</p>
+            <p class="govuk-body">The registration details checklist for large direct registrants, run every year. 29 checks: 4 match, 5 partial, 4 stay on the right, 16 not mentioned. Four of the five full matches in this analysis are here, and all four are Companies House or threshold comparisons.</p>
             <div class="v3-table-scroll"><table class="govuk-table check-table">
-              <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Checks mapped to shift-left findings</caption>
+              <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Checks tested against the proposed moves</caption>
               <thead class="govuk-table__head"><tr class="govuk-table__row">
                 <th scope="col" class="govuk-table__header">Check</th>
-                <th scope="col" class="govuk-table__header">Coverage</th>
-                <th scope="col" class="govuk-table__header">Handover</th>
-                <th scope="col" class="govuk-table__header">Which shift-left finding</th>
+                <th scope="col" class="govuk-table__header">Verdict</th>
+                <th scope="col" class="govuk-table__header">What the shift-left doc says</th>
                 <th scope="col" class="govuk-table__header">Why</th>
               </tr></thead>
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Background checks</span>"Has the producer had an audit in the last year, or are they scheduled to have one this year? If so speak to Cath/Kayleigh about potentially reallocating this to the auditing officer&hellip;"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--discuss">Discuss</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
                   <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">Audit history is a lookup once the audit record sits in the service. Reallocating the case to an auditing officer is casework.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Background checks</span>"Do a google search to get a feel for the company. Are they a brand owner? What do they sell? Will their packaging likely end up in a household bin."</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--keep">Regulator</span></td>
-                  <td class="govuk-table__cell"><span class="ref">Stays on the right</span><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#stay-1">Deciding whether an organisation's story is credible&hellip;</a></td>
+                  <td class="govuk-table__cell"><span class="status status--stay">Stays on the right</span></td>
+                  <td class="govuk-table__cell"><span class="ref"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#stay-1">What should stay on the right</a></span>&ldquo;Deciding whether an organisation's story is credible (an unusual business model needs a human to weigh)&rdquo;</td>
                   <td class="govuk-table__cell">Forming a view of the business is the credibility call the doc reserves for a human.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Thresholds q1</span>"Has the company stated they are a small or large producer?"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
                   <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">Reads a field the producer has already declared, to decide which checklist applies. No finding covers it.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Thresholds q2</span>"Is the turnover figure over &pound;2 million and in a numbers only format, to two decimal places? i.e. 2.00, not &pound;2 million or 2000000.000"</td>
                   <td class="govuk-table__cell"><span class="status status--partial">Partial match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#r2">Large producer threshold check</a></td>
+                  <td class="govuk-table__cell"><span class="ref">Should move left &mdash; <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#r2">Large producer threshold check</a></span>&ldquo;Flag organisations whose declared size doesn't match their numbers, in both directions. If you say you're large but your numbers say small (or vice versa), the system should ask "are you sure?" before the data reaches a regulator.&rdquo;</td>
                   <td class="govuk-table__cell">Removes the &pound;2m comparison by flagging a declared size that does not match the numbers. The number-format rule for turnover is not covered.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Thresholds q3</span>"Is the tonnage over 50 tonnes? If not, consider whether their seller data has been included. Check if seller function has been selected."</td>
                   <td class="govuk-table__cell"><span class="status status--partial">Partial match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--discuss">Discuss</span></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#r2">Large producer threshold check</a></td>
+                  <td class="govuk-table__cell"><span class="ref">Should move left &mdash; <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#r2">Large producer threshold check</a></span>&ldquo;Flag organisations whose declared size doesn't match their numbers, in both directions. If you say you're large but your numbers say small (or vice versa), the system should ask "are you sure?" before the data reaches a regulator.&rdquo;</td>
                   <td class="govuk-table__cell">Removes the 50t comparison. Whether missing seller data explains a low tonnage stays human.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Thresholds q4</span>"If registering as a large producer is the total turnover above 2 million and total packaging handled above 50T?&hellip; they may be part of a group but are choosing to register seprately."</td>
                   <td class="govuk-table__cell"><span class="status status--partial">Partial match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#r2">Large producer threshold check</a><span class="app-and">and</span><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#n18">Individual vs group registration mismatch</a></td>
+                  <td class="govuk-table__cell"><span class="ref">Should move left &mdash; <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#r2">Large producer threshold check</a></span>&ldquo;Flag organisations whose declared size doesn't match their numbers, in both directions. If you say you're large but your numbers say small (or vice versa), the system should ask "are you sure?" before the data reaches a regulator.&rdquo;<span class="app-and">and</span><span class="ref">Should move left &mdash; <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#n18">Individual vs group registration mismatch</a></span>&ldquo;No validation prevents a producer from registering as an individual when they should be registering as a group (or vice versa). If a producer is part of a corporate group but registers as a single entity, nothing flags it.&hellip;&rdquo;</td>
                   <td class="govuk-table__cell">The threshold check covers the single organisation, the group mismatch finding the group question. Summing turnover and tonnage across a group is not covered.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Org ID Check q1</span>"Check the correct org ID has been used&hellip; Current validation only checks the org ID exists not that its the correct one for the producer."</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
                   <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">Missing rule: verify the org ID belongs to the enrolled, approved producer, not just that it exists.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Approved/Delegated person q1</span>"Is the person submitting the data an Approved/Delegated person? Also check that the approved person/Delegated person they have listed in the org details file matches what is listed on RPD/Power BI."</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
                   <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">Missing rule: compare the declared AP/DP details against the enrolment record.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Approved/Delegated person q2</span>"Check the approved person on the account is still listed on companies house as a 'current' director/company secretary."</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
-                  <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
+                  <td class="govuk-table__cell"><span class="ref">Nearest finding stops short</span><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">The Companies House findings read the company number, name and status. Neither reads the officers list.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">General information q1</span>"Does the company name reported in the csv file match what is listed on companies house?"</td>
                   <td class="govuk-table__cell"><span class="status status--match">Match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#r1">Verifying the organisation itself against Companies House</a></td>
+                  <td class="govuk-table__cell"><span class="ref">Should move left &mdash; <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#r1">Verifying the organisation itself against Companies House</a></span>&ldquo;When the producer uploads their file, verify the primary organisation's Companies House number and name automatically, the same way subsidiaries are already verified. The regulator should never need to click out to the Companies House website.&rdquo;</td>
                   <td class="govuk-table__cell">Verifies the primary organisation's Companies House number and name automatically at upload.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">General information q2</span>"Does the registered office address match what is listed on companies house? Note - Only applicable for Plcs &amp; Ltd."</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
-                  <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
+                  <td class="govuk-table__cell"><span class="ref">Nearest finding stops short</span><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">The Companies House finding names number and name only. Comparing the address is a small extension of it, but the doc does not ask for it.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">General information q3</span>"Is the registered office address or principal place of business an English address?"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--discuss">Discuss</span></td>
-                  <td class="govuk-table__cell"><span class="ref">Stays on the right</span><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#stay-4">Cross-border jurisdiction calls</a></td>
+                  <td class="govuk-table__cell"><span class="status status--stay">Stays on the right</span></td>
+                  <td class="govuk-table__cell"><span class="ref"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#stay-4">What should stay on the right</a></span>&ldquo;Cross-border jurisdiction calls&rdquo;</td>
                   <td class="govuk-table__cell">The transfer decision needs a person. Flagging a nation mismatch is derivable &mdash; it is in the candidate rules below.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">General information q4</span>"Has a company's house number been reported and do the details match what is on companies house? Note - Only applicable for Plcs &amp; Ltd."</td>
                   <td class="govuk-table__cell"><span class="status status--match">Match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#r1">Verifying the organisation itself against Companies House</a></td>
+                  <td class="govuk-table__cell"><span class="ref">Should move left &mdash; <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#r1">Verifying the organisation itself against Companies House</a></span>&ldquo;When the producer uploads their file, verify the primary organisation's Companies House number and name automatically, the same way subsidiaries are already verified. The regulator should never need to click out to the Companies House website.&rdquo;</td>
                   <td class="govuk-table__cell">Presence and format are already validated. The match itself is this finding.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">General information q5</span>"Has a SIC code been provided? Please check that it's in the right format&hellip;"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
-                  <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
-                  <td class="govuk-table__cell">Format is already validated and the ONS register check sits in the new-validation section, not among the proposed moves. Comparing the code against the one filed at Companies House is nowhere in the doc.</td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
+                  <td class="govuk-table__cell"><span class="ref">Nearest finding stops short</span><span class="app-none">&mdash;</span></td>
+                  <td class="govuk-table__cell">Format is already validated and the ONS register check adds validity &mdash; a different rule. Comparing the SIC code against the one filed at Companies House appears nowhere in the doc.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">General information q6</span>"Does the organisations type match what's on companies house?"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
-                  <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
+                  <td class="govuk-table__cell"><span class="ref">Nearest finding stops short</span><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">The org-type finding broadens who may enter a Companies House number. It never compares the declared type against what Companies House holds. Missing rule: extend the Companies House lookup to read and compare company type.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">General information q7</span>"If provided, is the service of notice address a UK address?"</td>
                   <td class="govuk-table__cell"><span class="status status--match">Match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--keep">Regulator</span></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#r6">The numbers regulators need aren't on the review screen</a></td>
+                  <td class="govuk-table__cell"><span class="ref">Should move left &mdash; <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#r6">The numbers regulators need aren't on the review screen</a></span>&ldquo;Show the key figures directly on the review screen. If the regulator needs tonnage and turnover to make a decision, put tonnage and turnover in front of them.&rdquo;</td>
                   <td class="govuk-table__cell">An overseas address is permitted here, so there is no rule to enforce. The finding moves the field onto the review screen; a regulator still reads it.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">General information q8</span>"Have they provided a UK audit address?&hellip;"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
-                  <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
+                  <td class="govuk-table__cell"><span class="ref">Nearest finding stops short</span><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">The rule is absolute and deterministic. The postcode finding covers format only.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">General information q9</span>"If reporting as a holding company, are there subsidiaries listed in the general information file?&hellip;"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
-                  <td class="govuk-table__cell"><span class="ref">New validation, not a move</span><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#n18">Individual vs group registration mismatch</a></td>
-                  <td class="govuk-table__cell">The group mismatch finding asks &ldquo;are you sure?&rdquo; when a producer registers as a group but lists one company. It is new validation rather than a proposed move, it is non-blocking, and nothing is proposed for the regulator&rsquo;s screen.</td>
+                  <td class="govuk-table__cell"><span class="status status--partial">Partial match</span></td>
+                  <td class="govuk-table__cell"><span class="ref"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#flagged">Flagged by regulators and ops</a> &mdash; <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#n18">Individual vs group registration mismatch</a></span>&ldquo;No validation prevents a producer from registering as an individual when they should be registering as a group (or vice versa). If a producer is part of a corporate group but registers as a single entity, nothing flags it.&hellip;&rdquo;</td>
+                  <td class="govuk-table__cell">Asks &ldquo;are you sure?&rdquo; when a producer registers as a group but lists only one company. The prompt is non-blocking and nothing is proposed for the regulator&rsquo;s screen, so a regulator may still have to look.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">General information q10</span>"&hellip;have they used the subsidiary management functionality to generate sub ID's for all their subsidiaries?&hellip;"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
                   <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">Missing rule: require a generated subsidiary ID on every subsidiary row in a group registration.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">General information q11</span>"&hellip;have they reported a holding company in the org sub type column HCY. Also for a holding company (HCY entry), ensure the corresponding subsidiary ID is left blank &amp; has nothing entered."</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
-                  <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
+                  <td class="govuk-table__cell"><span class="ref">Nearest finding stops short</span><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">The group mismatch finding covers the individual-versus-group choice, not the internal structure of a group registration.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">General information q12</span>"&hellip;they also need to ensure they have put GR for Group registration in column headed registration type."</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
                   <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">Missing rule: require registration type GR wherever HCY or SUB sub-type codes are used.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">General information q13</span>"Has the producer selected online market place as an activity? The quality of this will then be checked on audit."</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--discuss">Discuss</span></td>
-                  <td class="govuk-table__cell"><span class="ref">Stays on the right</span><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#stay-1">Deciding whether an organisation's story is credible&hellip;</a></td>
+                  <td class="govuk-table__cell"><span class="status status--stay">Stays on the right</span></td>
+                  <td class="govuk-table__cell"><span class="ref"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#stay-1">What should stay on the right</a></span>&ldquo;Deciding whether an organisation's story is credible (an unusual business model needs a human to weigh)&rdquo;</td>
                   <td class="govuk-table__cell">The flag is already captured. Establishing whether they really are an OMP is a web search and a conversation.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Packaging functions q1</span>"Please include the functions noted on the general information: Brand Owners, Importer, Pack Filling, Service provider, Seller, Distributor, Online Marketplace."</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--keep">Regulator</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
                   <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">No pass or fail condition &mdash; it records the declared activities as context for the rows that follow.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Packaging functions q2</span>"Does the company's website reflect their main packaging function?"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--keep">Regulator</span></td>
-                  <td class="govuk-table__cell"><span class="ref">Stays on the right</span><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#stay-1">Deciding whether an organisation's story is credible&hellip;</a></td>
+                  <td class="govuk-table__cell"><span class="status status--stay">Stays on the right</span></td>
+                  <td class="govuk-table__cell"><span class="ref"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#stay-1">What should stay on the right</a></span>&ldquo;Deciding whether an organisation's story is credible (an unusual business model needs a human to weigh)&rdquo;</td>
                   <td class="govuk-table__cell">A sense check against the company's website cannot be reduced to a rule.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Packaging functions q3</span>"If the producer has reported any household data have they ticked yes to the liable for disposal cost flag."</td>
                   <td class="govuk-table__cell"><span class="status status--match">Match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#p3">Disposal cost liability vs actual packaging</a></td>
+                  <td class="govuk-table__cell"><span class="ref">Should move left &mdash; <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#p3">Disposal cost liability vs actual packaging</a></span>&ldquo;Run this check at submission time and flag it. Either warn the producer ("you've declared liability for disposal costs but haven't reported any household packaging. Is that right?") or surface it as a flag for the regulator.&rdquo;</td>
                   <td class="govuk-table__cell">The doc asks for this at submission but offers either a producer warning or a regulator flag and picks neither. The condition itself is fully derivable from the submitted file.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Packaging functions q4</span>"Has the producer included any joiner leaver codes? This should only be applicable for direct registrants who are groups&hellip;"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
-                  <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
+                  <td class="govuk-table__cell"><span class="ref">Nearest finding stops short</span><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">The joiner/leaver finding is scoped to compliance-scheme members, not direct-registrant groups. Missing rule: flag packaging data still reported for a subsidiary after its leave date.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Packaging functions q5</span>"If partnership has partnership CSV been submitted?"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
                   <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">The existing cross-file rule matches two files that both exist. It does not require the partner file when a partnership is declared.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Packaging functions q6</span>"If brand owner has brand owner CSV been submitted?"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
                   <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">Same as above. The small-producer spreadsheet computes this declaration-versus-presence rule by hand after submission.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Packaging functions q7</span>"Check last periods checklist and email correspondance for this producer and ensure all previous issues have been addressed."</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--discuss">Discuss</span></td>
-                  <td class="govuk-table__cell"><span class="ref">New validation, not a move</span><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#n14">Query response tracking</a></td>
+                  <td class="govuk-table__cell"><span class="status status--partial">Partial match</span></td>
+                  <td class="govuk-table__cell"><span class="ref"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#new-validation">New validation that does not exist yet</a> &mdash; <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#n14">Query response tracking</a></span>&ldquo;When a regulator queries a registration, there is no structured tracking of whether the producer responded, what they changed, or whether the response resolved the issue. Follow-up is entirely manual.&hellip;&rdquo;</td>
                   <td class="govuk-table__cell">Tracks formal queries in-system. Anything never raised as a query still means opening the producer folder.</td>
                 </tr>
               </tbody>
@@ -416,224 +352,193 @@
           <section id="pom">
             <h2 class="govuk-heading-m">Packaging data checks (H1)</h2>
             <p class="govuk-body">Packaging data is reported in two halves. <strong>H1</strong> covers January to June and is submitted together with that year&rsquo;s registration, not as a separate event &mdash; so it is part of the registration this page is scoped to. <strong>H2</strong> covers July to December and arrives as a standalone submission six months later, with its own checklist; it is out of scope here. The two checklists ask 28 of the same questions, and those are mapped from the H1 wording.</p>
-            <p class="govuk-body">30 checks: no matches, 2 partial, 28 no match. Ten of the doc&rsquo;s 18 proposed moves are packaging data moves, and between them they reach two checks, both partially. This is also where the judgment sits &mdash; 10 of the 15 checks that must stay with a regulator are here.</p>
+            <p class="govuk-body">30 checks: no matches, 6 partial, 7 stay on the right, 17 not mentioned. Nothing here is shifted left in full. This is also where the judgment concentrates &mdash; 7 of the 12 stays-on-the-right checks are in this one checklist.</p>
             <div class="v3-table-scroll"><table class="govuk-table check-table">
-              <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Checks mapped to shift-left findings</caption>
+              <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Checks tested against the proposed moves</caption>
               <thead class="govuk-table__head"><tr class="govuk-table__row">
                 <th scope="col" class="govuk-table__header">Check</th>
-                <th scope="col" class="govuk-table__header">Coverage</th>
-                <th scope="col" class="govuk-table__header">Handover</th>
-                <th scope="col" class="govuk-table__header">Which shift-left finding</th>
+                <th scope="col" class="govuk-table__header">Verdict</th>
+                <th scope="col" class="govuk-table__header">What the shift-left doc says</th>
                 <th scope="col" class="govuk-table__header">Why</th>
               </tr></thead>
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Activities q1</span>"Have tonnages been entered against all of the activities specified in the org details CSV? Are these as expected per the review of the website and FAME/MINT?&hellip;"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--discuss">Discuss</span></td>
-                  <td class="govuk-table__cell"><span class="ref">New validation, not a move</span><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#n8">Packaging activity alignment between registration and POM</a></td>
+                  <td class="govuk-table__cell"><span class="status status--partial">Partial match</span></td>
+                  <td class="govuk-table__cell"><span class="ref"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#new-validation">New validation that does not exist yet</a> &mdash; <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#n8">Packaging activity alignment between registration and POM</a></span>&ldquo;A producer declares their packaging activities at registration (brand owner, importer, packer/filler, etc.). Their POM data should use matching activity codes. But no cross-reference exists.&hellip;&rdquo;</td>
                   <td class="govuk-table__cell">Connects registration activities to POM activities, settling the first clause. The doc describes the opposite direction &mdash; POM declaring an unregistered activity &mdash; so this is an extension of it. The website and brand-file corroboration still needs a person.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Activities q2</span>"Does the highest weight correspond to the main activity noted in the general information?"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
-                  <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
+                  <td class="govuk-table__cell"><span class="ref">Nearest finding stops short</span><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">The activity alignment finding matches activity codes, it does not rank weights. Missing rule: flag where the largest reported weight is not the activity declared as Primary.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Activities q3</span>"If the company has reported data under service provider, have they also included the tonnages in the reuseable primary/reusable non primary section of the service provider reporting."</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
                   <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">A deterministic reciprocity rule of the same family as the existing combination rules, but not one of them.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Activities q4</span>"Has the company reported any secondary or tertiary packaging? (it's unusual for a company not to handle any tertiary packaging)"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
                   <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">The existing plausibility warnings fire on small or zero weights, never on an absent packaging class.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Activities q5</span>"Has the company reported any reusable packaging?&hellip; the producer has instituted a system of reuse for that packaging (Schedule 4, paragraph 9)."</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--keep">Regulator</span></td>
-                  <td class="govuk-table__cell"><span class="ref">Stays on the right</span><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#stay-1">Deciding whether an organisation's story is credible&hellip;</a></td>
+                  <td class="govuk-table__cell"><span class="status status--stay">Stays on the right</span></td>
+                  <td class="govuk-table__cell"><span class="ref"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#stay-1">What should stay on the right</a></span>&ldquo;Deciding whether an organisation's story is credible (an unusual business model needs a human to weigh)&rdquo;</td>
                   <td class="govuk-table__cell">Whether a system of reuse has actually been instituted is not in the submitted data.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Activities q6</span>"Does the company sell any items with tertiary packaging directly to end users. If so have they reported any shipment packaging?"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--keep">Regulator</span></td>
-                  <td class="govuk-table__cell"><span class="ref">Stays on the right</span><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#stay-1">Deciding whether an organisation's story is credible&hellip;</a></td>
+                  <td class="govuk-table__cell"><span class="status status--stay">Stays on the right</span></td>
+                  <td class="govuk-table__cell"><span class="ref"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#stay-1">What should stay on the right</a></span>&ldquo;Deciding whether an organisation's story is credible (an unusual business model needs a human to weigh)&rdquo;</td>
                   <td class="govuk-table__cell">Turns on establishing from the company's website whether they sell direct.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Activities q7</span>"Does the company perform more than one packaging function? (it is unusual for a company to only perform one type of function)"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
                   <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">Single-function reporting is trivially detectable at upload but no finding covers it.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Packaging data q1</span>"&hellip;have they assessed, recorded and reported a recyclability assessment as per RAM 1.1 guidance?&hellip; They need to either do a RAM rating for all HH packaging or none at all they cant part apply the RPS."</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
                   <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">The existing recyclability rules validate values, not completeness across a producer's whole tonnage.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Packaging data q2</span>"&hellip;below is a list of unlikely RAM reporting&hellip; Plastic (flex): GREEN, Wood: GREEN, Wood: AMBER, Other: GREEN, Other: AMBER."</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
                   <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">A fixed lookup of implausible material and rating pairs. The checklist states outright that no validations are in place.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Packaging data q2</span>"Has the company declared any non-household primary or shipment packaging? If so, consider asking the company how they have established this is non-household packaging&hellip;"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--discuss">Discuss</span></td>
-                  <td class="govuk-table__cell"><span class="ref">Stays on the right</span><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#stay-5">Final sign-off on any flagged submission&hellip;</a></td>
+                  <td class="govuk-table__cell"><span class="status status--stay">Stays on the right</span></td>
+                  <td class="govuk-table__cell"><span class="ref"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#stay-5">What should stay on the right</a></span>&ldquo;Final sign-off on any flagged submission. The goal is to give regulators better flags and evidence, not to auto-approve&rdquo;</td>
                   <td class="govuk-table__cell">The system can surface the declaration, but the producer's evidence has to be weighed.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Packaging data q3</span>"If the producer has submitted data using the other subtype 'free text option'. Are all of these appropriate material types for the other category?&hellip;"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--discuss">Discuss</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
                   <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">Free text bypasses the allowed-value rules entirely, and the value is only visible in the raw RPD download.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Packaging data q4</span>"Is the data submitted for Jan-Jun submission different to the data submitted for July-December? Compare last years submission to this years query if exactly the same or if significantly different."</td>
                   <td class="govuk-table__cell"><span class="status status--partial">Partial match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--discuss">Discuss</span></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#p1">Year-on-year comparison: the biggest missed opportunity</a></td>
+                  <td class="govuk-table__cell"><span class="ref">Should move left &mdash; <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#p1">Year-on-year comparison: the biggest missed opportunity</a></span>&ldquo;When a producer submits, warn them if their numbers have moved significantly from last year. "Your total tonnage is 85% lower than last year. Are you sure?" On the regulator side, show the year-on-year comparison directly on the review screen as a flag.&hellip;&rdquo;</td>
                   <td class="govuk-table__cell">Exactly this comparison &mdash; already built, and feeding only reports. Residue: judging a flagged movement, and the "exactly the same" case a threshold would not raise.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Packaging data q4</span>"If the producer is a holding company or head organisation. Have all the subsidiaries, franchise &amp; licensees listed in there general information submitted data?&hellip;"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
-                  <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
+                  <td class="govuk-table__cell"><span class="ref">Nearest finding stops short</span><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">The member coverage finding covers compliance-scheme members only. The direct-producer mirror is not covered.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Packaging data q5</span>"Look up the Company's Website, check Google searches etc. Based on their business activities. Do you think they should be reporting binned packaging? If so, have they?"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--keep">Regulator</span></td>
-                  <td class="govuk-table__cell"><span class="ref">Stays on the right</span><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#stay-1">Deciding whether an organisation's story is credible&hellip;</a></td>
+                  <td class="govuk-table__cell"><span class="status status--stay">Stays on the right</span></td>
+                  <td class="govuk-table__cell"><span class="ref"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#stay-1">What should stay on the right</a></span>&ldquo;Deciding whether an organisation's story is credible (an unusual business model needs a human to weigh)&rdquo;</td>
                   <td class="govuk-table__cell">Rests on an external view of what the business actually does.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Packaging data q6</span>"Has the producer submitted data for just one packaging material or in just one packaging activity type? Does this make sense based on your understanding of how the business operates?"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--discuss">Discuss</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
                   <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">Detecting a single-material or single-activity submission is deterministic. The "does this make sense" half stays with a person.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Self-managed waste q1</span>"If the company has declared any self managed waste (consumer) check the company's website to ensure they advertise a consumer take-back service for non-commonly collected packaging."</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--keep">Regulator</span></td>
-                  <td class="govuk-table__cell"><span class="ref">Stays on the right</span><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#stay-1">Deciding whether an organisation's story is credible&hellip;</a></td>
+                  <td class="govuk-table__cell"><span class="status status--stay">Stays on the right</span></td>
+                  <td class="govuk-table__cell"><span class="ref"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#stay-1">What should stay on the right</a></span>&ldquo;Deciding whether an organisation's story is credible (an unusual business model needs a human to weigh)&rdquo;</td>
                   <td class="govuk-table__cell">Requires reading the company's website for a take-back offer.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Self-managed waste q2</span>"&hellip;has evidence been provided to demonstrate this is self-managed consumer waste &amp; it has been recycled? If so, consider doing some random sampling of evidence."</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--keep">Regulator</span></td>
-                  <td class="govuk-table__cell"><span class="ref">Stays on the right</span><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#stay-5">Final sign-off on any flagged submission&hellip;</a></td>
+                  <td class="govuk-table__cell"><span class="status status--stay">Stays on the right</span></td>
+                  <td class="govuk-table__cell"><span class="ref"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#stay-5">What should stay on the right</a></span>&ldquo;Final sign-off on any flagged submission. The goal is to give regulators better flags and evidence, not to auto-approve&rdquo;</td>
                   <td class="govuk-table__cell">Weighbridge tickets and waste transfer notes are evidence to be assessed, normally at audit.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Self-managed waste q3</span>"Has the company reported any Paper/ card, glass, aluminium or steel 'self-managed - consumer waste?"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
                   <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">A deterministic material and waste-type combination against a reference list. The existing self-managed rule is a quantity rule.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">General data checks q1</span>"If the producer has reported any HH or NHH drinks containers have they included both number of units &amp; weights?"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
-                  <td class="govuk-table__cell"><span class="ref">New validation, not a move</span><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#n16">Drinks containers must include units</a></td>
-                  <td class="govuk-table__cell">The drinks-container rule is exactly this check, but it sits in the new-validation section &mdash; it is not one of the ten proposed packaging data moves. The rider that the unit should sit with the predominant material only is not covered either.</td>
+                  <td class="govuk-table__cell"><span class="status status--partial">Partial match</span></td>
+                  <td class="govuk-table__cell"><span class="ref"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#flagged">Flagged by regulators and ops</a> &mdash; <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#n16">Drinks containers must include units</a></span>&ldquo;If a producer reports drinks containers, they should also be required to report units. Currently a producer can report drinks container weight without units and the system accepts it.&rdquo;</td>
+                  <td class="govuk-table__cell">This is the check. The added note that the unit should sit with the predominant material only is not covered.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">General data checks q2</span>"Does that average weight seem representative of the types of drinks containers the Producer supplies?&hellip;"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--discuss">Discuss</span></td>
-                  <td class="govuk-table__cell"><span class="ref">New validation, not a move</span><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#n2">Weight-per-unit plausibility</a></td>
+                  <td class="govuk-table__cell"><span class="status status--partial">Partial match</span></td>
+                  <td class="govuk-table__cell"><span class="ref"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#new-validation">New validation that does not exist yet</a> &mdash; <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#n2">Weight-per-unit plausibility</a></span>&ldquo;If someone declares 1,000 units at 500,000kg, that's 500kg per unit of packaging. For most packaging types that's physically impossible. Weight and units are each validated independently (is it a number? is it positive?) but nobody checks whether the ratio makes sense.&hellip;&rdquo;</td>
                   <td class="govuk-table__cell">Catches physically impossible ratios. Judging whether a plausible average is representative of that producer's container mix stays human.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">General data checks q3</span>"Check for decimal place errors OR rounding issues. If they have all round figures ikely they arent using AAARP&hellip;"</td>
                   <td class="govuk-table__cell"><span class="status status--partial">Partial match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--discuss">Discuss</span></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#p1">Year-on-year comparison: the biggest missed opportunity</a></td>
+                  <td class="govuk-table__cell"><span class="ref">Should move left &mdash; <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#p1">Year-on-year comparison: the biggest missed opportunity</a></span>&ldquo;When a producer submits, warn them if their numbers have moved significantly from last year. "Your total tonnage is 85% lower than last year. Are you sure?" On the regulator side, show the year-on-year comparison directly on the review screen as a flag.&hellip;&rdquo;</td>
                   <td class="govuk-table__cell">The year-on-year half is covered. The all-round-figures heuristic is not, and deciding whether a movement is a unit error stays human.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">General data checks q4</span>"Based on your understanding of this producer and the regulations, are there any other issues you would raise?&hellip;"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--keep">Regulator</span></td>
-                  <td class="govuk-table__cell"><span class="ref">Stays on the right</span><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#stay-1">Deciding whether an organisation's story is credible&hellip;</a></td>
+                  <td class="govuk-table__cell"><span class="status status--stay">Stays on the right</span></td>
+                  <td class="govuk-table__cell"><span class="ref"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#stay-1">What should stay on the right</a></span>&ldquo;Deciding whether an organisation's story is credible (an unusual business model needs a human to weigh)&rdquo;</td>
                   <td class="govuk-table__cell">Marked "open-ended question!" in the source spreadsheet.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">General data checks q5</span>"Does the producer need to resubmit?"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--keep">Regulator</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
                   <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">The outcome decision plus its standard wording, not submission validation.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Review obligations q1</span>"Check that the same values haven't been entered per material type, packaging type or HH &amp; NHH."</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
                   <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">The existing duplicate rule catches identical rows, not identical totals repeated across different categories.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Review obligations q2</span>"Check that the same values haven't been entered per packaging function. E.g. Brand owner, Importer etc."</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
                   <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">Same family as the row above, and equally uncovered.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Review obligations q3</span>"Check last years checklist and email correspondance for this producer have all issues been addressed."</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--discuss">Discuss</span></td>
-                  <td class="govuk-table__cell"><span class="ref">New validation, not a move</span><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#n14">Query response tracking</a></td>
+                  <td class="govuk-table__cell"><span class="status status--partial">Partial match</span></td>
+                  <td class="govuk-table__cell"><span class="ref"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#new-validation">New validation that does not exist yet</a> &mdash; <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#n14">Query response tracking</a></span>&ldquo;When a regulator queries a registration, there is no structured tracking of whether the producer responded, what they changed, or whether the response resolved the issue. Follow-up is entirely manual.&hellip;&rdquo;</td>
                   <td class="govuk-table__cell">Tracks formal queries. The prior checklist and email trail sit outside the system, so a person still reads them.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Final section</span>"Have you accepted/rejected the packaging data file on RPD?"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--keep">Regulator</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
                   <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">The RPD decision action itself. The conflicting-decisions guard would prevent a second decision but does not remove the action.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Final section</span>"Have you completed the final admin steps: 1. Produce a report and OAT and send an email&hellip; 5. Once complete send a registration letter to the producer&hellip;"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--keep">Regulator</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
                   <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">Email, filing, tracker and letter admin. The checklist itself notes "This is not automated".</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Final section</span>"Has the producer paid?&hellip; Check the payment has been calculated correctly&hellip; DO NOT ACCEPT THE APPLICATION ON RPD UNTIL PAYMENT HAS BEEN RECIEVED."</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--discuss">Discuss</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
                   <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">Payment reconciliation across RPD, the BACS log and cheques. The fee arithmetic is deterministic and is in the candidate rules below.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Final section</span>"Have you accepted/rejected the registration file on RPD?"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--keep">Regulator</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
                   <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">The RPD decision action on the registration file, carried into the H1 checklist because H1 and registration are worked together.</td>
                 </tr>
@@ -645,105 +550,91 @@
 
           <section id="small">
             <h2 class="govuk-heading-m">Small producer checks</h2>
-            <p class="govuk-body">The small direct registrant checklist. 13 checks: 1 match, 1 partial, 11 no match &mdash; and 10 of the 13 could be handed to a system. It is the shortest route into this argument, because nine of them are already computed as flag columns in a spreadsheet called the SP checker. A rule a spreadsheet can compute from the submitted file is automatable by definition.</p>
+            <p class="govuk-body">The small direct registrant checklist. 13 checks: 1 match, 3 partial, 1 stays on the right, 8 not mentioned. Nine of the 13 are already computed as flag columns in a spreadsheet called the SP checker &mdash; a rule a spreadsheet computes from the submitted file is one the doc could have named, and it names four of the nine.</p>
             <div class="v3-table-scroll"><table class="govuk-table check-table">
-              <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Checks mapped to shift-left findings</caption>
+              <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Checks tested against the proposed moves</caption>
               <thead class="govuk-table__head"><tr class="govuk-table__row">
                 <th scope="col" class="govuk-table__header">Check</th>
-                <th scope="col" class="govuk-table__header">Coverage</th>
-                <th scope="col" class="govuk-table__header">Handover</th>
-                <th scope="col" class="govuk-table__header">Which shift-left finding</th>
+                <th scope="col" class="govuk-table__header">Verdict</th>
+                <th scope="col" class="govuk-table__header">What the shift-left doc says</th>
                 <th scope="col" class="govuk-table__header">Why</th>
               </tr></thead>
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Small q1</span>"Does Company Name in registration match companies house?"</td>
                   <td class="govuk-table__cell"><span class="status status--match">Match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#r1">Verifying the organisation itself against Companies House</a></td>
+                  <td class="govuk-table__cell"><span class="ref">Should move left &mdash; <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#r1">Verifying the organisation itself against Companies House</a></span>&ldquo;When the producer uploads their file, verify the primary organisation's Companies House number and name automatically, the same way subsidiaries are already verified. The regulator should never need to click out to the Companies House website.&rdquo;</td>
                   <td class="govuk-table__cell">Verifies the Companies House number and name at upload. The SP checker already computes the name match on a spreadsheet, after submission.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Small q2</span>"Check the approved person, delegated person listed in the registration file matches what we have officially recorded on the system. Also check against companies house to make sure they remain a live director or company secretary."</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
-                  <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
+                  <td class="govuk-table__cell"><span class="ref">Nearest finding stops short</span><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">No finding compares declared AP/DP names against the enrolment record, and the company status finding covers whether the company is active, not whether a named person is still a serving officer.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Small q3</span>"Does postcode for the registered office address match?"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
-                  <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
+                  <td class="govuk-table__cell"><span class="ref">Nearest finding stops short</span><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">The Companies House finding verifies number and name, the postcode finding covers format. Neither catches a well-formed postcode that differs from the registered office.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Small q4</span>"Is the audit address country in the UK?"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
                   <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">The checklist's own guidance shows an empty or non-UK audit country reaches the regulator today. No finding names this rule.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Small q5</span>"Brand owner, is the SP a Brand owner and if so have they submitted a brand file."</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
                   <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">The existing cross-file rule matches files that both exist; this is a declaration-versus-presence rule. SP checker column P computes it after submission.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Small q6</span>"Has the producer denoted they are an OMP, are they a genuine OMP if so have they submitted a methodology. If not please get them to amend this."</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--discuss">Discuss</span></td>
-                  <td class="govuk-table__cell"><span class="ref">Stays on the right</span><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#stay-1">Deciding whether an organisation's story is credible&hellip;</a></td>
+                  <td class="govuk-table__cell"><span class="status status--stay">Stays on the right</span></td>
+                  <td class="govuk-table__cell"><span class="ref"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#stay-1">What should stay on the right</a></span>&ldquo;Deciding whether an organisation's story is credible (an unusual business model needs a human to weigh)&rdquo;</td>
                   <td class="govuk-table__cell">The method is to Google the company and judge. The one check where the spreadsheet flag starts the work rather than finishing it.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Small q7</span>"Threshold check is total turnover above 1 million but below 2 million? And/Or Tonnage above 25T but below 50T?&hellip;"</td>
                   <td class="govuk-table__cell"><span class="status status--partial">Partial match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#r2">Large producer threshold check</a></td>
+                  <td class="govuk-table__cell"><span class="ref">Should move left &mdash; <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#r2">Large producer threshold check</a></span>&ldquo;Flag organisations whose declared size doesn't match their numbers, in both directions. If you say you're large but your numbers say small (or vice versa), the system should ask "are you sure?" before the data reaches a regulator.&rdquo;</td>
                   <td class="govuk-table__cell">The threshold finding is scoped to the small/large boundary. This check's main condition is the lower band, &pound;1m&ndash;&pound;2m and 25T&ndash;50T, which no finding reaches &mdash; nor the combined group figures or the Companies House turnover sense check.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Small q8</span>"If reporting as a group have they all applied for the same size i.e all SP?"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
-                  <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
+                  <td class="govuk-table__cell"><span class="ref">Nearest finding stops short</span><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">The group mismatch finding covers individual-versus-group, not size consistency within a group. The rule already exists for POM files &mdash; it is not applied to registration.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Small q9</span>"Have they ticked that they are liable for disposal costs? No small producer is liable for disposal costs, they will appear incorrectly on the public register if this has been flagged."</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
-                  <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
+                  <td class="govuk-table__cell"><span class="ref">Nearest finding stops short</span><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">There is a finding of the same shape for subsidiaries, a different condition. Missing rule: broaden it to small producers.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Small q10</span>"Has the company submitted a packaging (PoM) file for this period?"</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
-                  <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
+                  <td class="govuk-table__cell"><span class="ref">Nearest finding stops short</span><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">One finding covers organisations that enrolled but never registered, another a scheme's members. Nothing covers a registered direct producer with no packaging submission.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Small q11</span>"Compare tonnage threshold reported in registration file against the Packaging reported in PoM file&hellip; If more that 20% difference with value in reg file query with the producer. Also if it's exactly the same you would need to query this."</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--auto">System</span></td>
-                  <td class="govuk-table__cell"><span class="ref">New validation, not a move</span><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#n1">Total POM weight vs registered tonnage</a></td>
-                  <td class="govuk-table__cell">The registered-tonnage cross-check is exactly this comparison and would carry the tonnes/kg conversion, but it is new validation rather than a proposed move. It also flags divergence, whereas this rule expects a difference and treats exact equality as suspicious.</td>
+                  <td class="govuk-table__cell"><span class="status status--partial">Partial match</span></td>
+                  <td class="govuk-table__cell"><span class="ref"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#new-validation">New validation that does not exist yet</a> &mdash; <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#n1">Total POM weight vs registered tonnage</a></span>&ldquo;Producers declare their tonnage at registration and then submit detailed packaging data. Nobody checks whether the POM total is in the same ballpark as what they registered. If you registered 500 tonnes and submit 50,000kg of packaging data, that's a 10x gap.&hellip;&rdquo;</td>
+                  <td class="govuk-table__cell">The same cross-check, and would carry the tonnes/kg conversion. But it flags divergence, whereas this rule expects a difference and treats exact equality as suspicious.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Small q12</span>"Check in the producer folder to see if this producer has registered, reported before, are there any outstanding issues."</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--discuss">Discuss</span></td>
-                  <td class="govuk-table__cell"><span class="ref">New validation, not a move</span><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#n14">Query response tracking</a></td>
+                  <td class="govuk-table__cell"><span class="status status--partial">Partial match</span></td>
+                  <td class="govuk-table__cell"><span class="ref"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#new-validation">New validation that does not exist yet</a> &mdash; <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#n14">Query response tracking</a></span>&ldquo;When a regulator queries a registration, there is no structured tracking of whether the producer responded, what they changed, or whether the response resolved the issue. Follow-up is entirely manual.&hellip;&rdquo;</td>
                   <td class="govuk-table__cell">Removes the outstanding-issues half. No finding gives a regulator a view of one organisation's own submission history.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><span class="ref">Small q13</span>"Check the tracker and RPD to make sure payment has been received. IMPORTANT do not grant a registration before payment has been received."</td>
-                  <td class="govuk-table__cell"><span class="status status--gap">No match</span></td>
-                  <td class="govuk-table__cell"><span class="status status--keep">Regulator</span></td>
+                  <td class="govuk-table__cell"><span class="status status--absent">Not mentioned</span></td>
                   <td class="govuk-table__cell"><span class="app-none">&mdash;</span></td>
                   <td class="govuk-table__cell">Payment confirmation and the grant gate are not submission validation, and the doc covers no payment finding.</td>
                 </tr>
@@ -753,39 +644,43 @@
 
           <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
 
-          <section id="uncovered">
-            <h2 class="govuk-heading-m">The 34 uncovered rules</h2>
-            <p class="govuk-body">Checks answerable from submitted data, or from a source the service could fetch, that no proposed move reaches. Four of them do appear in the doc&rsquo;s new-validation section, so they are known &mdash; just not as work to move off a regulator&rsquo;s desk. The largest groups:</p>
+          <section id="absent">
+            <h2 class="govuk-heading-m">The 41 not mentioned</h2>
+            <p class="govuk-body">No finding anywhere in the doc addresses these &mdash; not on any of its three shift-left lists, and not as a judgment call reserved for a human. <strong>14 of the 41 sit beside a finding that stops just short</strong> and are labelled in the table; the other 27 have nothing near them. The largest groups:</p>
             <ol class="govuk-list govuk-list--number govuk-body">
-              <li><strong>The enrolment record is never used to validate.</strong> Nothing checks that the submitted org ID belongs to the enrolled producer, that the named approved or delegated person matches the enrolment record, or that they are still a serving Companies House officer.</li>
-              <li><strong>Companies House comparison stops at number and name.</strong> The registered address, postcode, organisation type and SIC code are all compared by hand. The Companies House move puts the API call in place but asks only for number and name.</li>
-              <li><strong>Group registration structure is unvalidated.</strong> Nothing enforces generated subsidiary IDs, exactly one holding-company row with a blank subsidiary ID, the GR registration type code, a consistent producer size across the group, or a group registration that lists only one company. The size rule already exists &mdash; it runs on packaging data files, not registration files.</li>
-              <li><strong>Files are not checked against each other.</strong> Declare yourself a brand owner or a partnership and no rule requires the brand or partner CSV &mdash; the existing cross-file rule matches two files that both exist, which passes silently when one is missing. The tonnage declared at registration is never compared with the total weight reported in the packaging file.</li>
-              <li><strong>&ldquo;Nothing reported&rdquo; is never flagged.</strong> Nobody is warned when a producer reports no secondary or tertiary packaging, only one packaging function, registered subsidiaries with no packaging data, or no packaging submission at all. Existing plausibility warnings fire on small numbers, never on absence.</li>
-              <li><strong>Repeated and implausible values go unchallenged.</strong> Nothing flags the same total copied across materials, packaging types or functions, known-unlikely recyclability ratings, or self-managed consumer waste declared for materials local authorities collect.</li>
-              <li><strong>Absolute rules nobody enforces.</strong> A UK audit address is required and is not checked. No small producer can be liable for disposal costs. Joiner and leaver codes apply only to groups. Recyclability must be rated for all household packaging or none. Drinks containers must carry both units and weights. The largest reported weight should sit under the declared primary activity. Service-provider reusable tonnages should appear in both places.</li>
+              <li><strong>The enrolment record is never used to validate</strong> &mdash; 4 checks. Nothing checks that the submitted org ID belongs to the enrolled producer, that the named approved or delegated person matches the enrolment record, or that they are still a serving Companies House officer.</li>
+              <li><strong>Companies House comparison stops at number and name</strong> &mdash; 4 checks. The registered address, postcode, organisation type and SIC code are all compared by hand. The Companies House move puts the API call in place but asks only for number and name.</li>
+              <li><strong>Group registration structure is unvalidated</strong> &mdash; 4 checks. Nothing enforces generated subsidiary IDs, exactly one holding-company row with a blank subsidiary ID, the GR registration type code, or a consistent producer size across the group. The size rule already exists &mdash; it runs on packaging data files, not registration files.</li>
+              <li><strong>A declared activity does not require its file</strong> &mdash; 3 checks. Declare yourself a brand owner or a partnership and no rule requires the brand or partner CSV. The existing cross-file rule matches two files that both exist, which passes silently when one is missing.</li>
+              <li><strong>&ldquo;Nothing reported&rdquo; is never flagged</strong> &mdash; 5 checks. Nobody is warned when a producer reports no secondary or tertiary packaging, only one packaging function, only one material, registered subsidiaries with no packaging data, or no packaging submission at all. Existing plausibility warnings fire on small numbers, never on absence.</li>
+              <li><strong>Repeated and implausible values go unchallenged</strong> &mdash; 5 checks. Nothing flags the same total copied across materials, packaging types or functions, free-text &ldquo;other&rdquo; holding a real material name, known-unlikely recyclability ratings, or self-managed consumer waste declared for materials local authorities collect.</li>
+              <li><strong>Absolute rules nobody enforces</strong> &mdash; 7 checks. A UK audit address is required and is not checked. No small producer can be liable for disposal costs. Joiner and leaver codes apply only to groups. Recyclability must be rated for all household packaging or none. The largest reported weight should sit under the declared primary activity. Service-provider reusable tonnages should appear in both places.</li>
+              <li><strong>Casework and admin</strong> &mdash; 8 checks. Accepting or rejecting a file on RPD, confirming payment before granting, calculating the fee, filing email, updating the tracker, sending the registration letter, deciding whether a producer must resubmit. The checklist notes of its own final section: &ldquo;This is not automated.&rdquo; The doc is about validation and does not reach them &mdash; but they are a third of the registration checklist&rsquo;s unmentioned rows, and they are where the checklist stops being about data quality at all.</li>
             </ol>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
 
-          <section id="discuss">
-            <h2 class="govuk-heading-m">The 16 to discuss</h2>
-            <p class="govuk-body">These cannot be sorted into &ldquo;system&rdquo; or &ldquo;regulator&rdquo; without a decision first. Three reasons, and each needs a different conversation. Only three of the sixteen are touched by a proposed move, and all three only partially.</p>
-            <ol class="govuk-list govuk-list--number govuk-body">
-              <li><strong>Half rule, half judgment &mdash; 8 checks.</strong> A system can flag the condition; a person decides what it means. Tonnage under 50 tonnes may be missing seller data. A single material or activity may be correct for that business. A plausible average drinks-container weight may still be unrepresentative. The question is whether a flag with no verdict is worth building.</li>
-              <li><strong>The rule is not defined &mdash; 4 checks.</strong> What counts as an appropriate material in a free-text &ldquo;other&rdquo; field. How large a year-on-year movement is worth querying, and whether exact equality between periods should be flagged as suspicious. These need a rule agreed before anything can be built.</li>
-              <li><strong>The data is not in the service &mdash; 4 checks.</strong> Last period&rsquo;s checklist, the email trail, the producer folder, the audit tracker, the BACS log. Automating these means moving the record in first, which is a larger question than validation.</li>
-            </ol>
+          <section id="shifted">
+            <h2 class="govuk-heading-m">The 19 shifted left</h2>
+            <p class="govuk-body">Checks the doc says the system should catch, from whichever of its three shift-left lists. <strong>5 are shifted in full</strong> &mdash; the regulator would stop doing them. The other <strong>14 are partial</strong>: the doc catches part of the check and leaves a residue, so the regulator still opens the case, just with less digging.</p>
+
+            <h3 class="govuk-heading-s"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#registration-right">What should move left</a> &mdash; 11 checks</h3>
+            <p class="govuk-body">The doc&rsquo;s core argument: work a regulator does by hand that the codebase shows could already be automatic. All 5 full matches are here. The other 6 are partial, most often because the proposal offers a non-blocking &ldquo;are you sure?&rdquo; prompt and stops short of putting anything on the regulator&rsquo;s screen.</p>
+
+            <h3 class="govuk-heading-s"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#new-validation">New validation that does not exist yet</a> &mdash; 6 checks</h3>
+            <p class="govuk-body">Rules with no current implementation to point at. Two are the manual check almost word for word &mdash; registered tonnage against the total weight in the packaging file, and the average weight of a drinks container. The other four cover half of it: query tracking would show whether a producer answered, but not what last period&rsquo;s checklist said.</p>
+
+            <h3 class="govuk-heading-s"><a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#flagged">Flagged by regulators and ops</a> &mdash; 2 checks</h3>
+            <p class="govuk-body">Raised from the floor rather than found in the codebase analysis, and both are exactly the manual check: drinks containers must carry both units and weights, and a group registration listing only one company should be questioned. That regulators raised them independently is the evidence they are real.</p>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
 
-          <section id="keep">
-            <h2 class="govuk-heading-m">The 15 that stay with a regulator</h2>
-            <p class="govuk-body"><strong>Nine are judgment</strong>, and all nine are named on the shift-left doc&rsquo;s own list of what should stay on the right. That list is not a proposed move, so they are recorded as no match &mdash; but the mapping agrees with every one of those calls.</p>
-            <p class="govuk-body">They are the same shape: the answer is not in the submission. Does the company&rsquo;s website reflect their declared function? Are they genuinely an online marketplace? Has a producer really instituted a system of reuse? Is this evidence of self-managed waste credible?</p>
-            <p class="govuk-body"><strong>Six are casework</strong>, and none are covered because none should be. Accepting or rejecting a file on RPD, confirming payment before granting, filing email, updating the tracker, sending the registration letter. The checklist notes of its own final section: &ldquo;This is not automated.&rdquo; They are where the checklist stops being about data quality at all.</p>
+          <section id="stay">
+            <h2 class="govuk-heading-m">The 12 that stay on the right</h2>
+            <p class="govuk-body">Work the doc names as belonging to a person, and the mapping agrees with every one. They are the same shape: the answer is not in the submission. Does the company&rsquo;s website reflect their declared function? Are they genuinely an online marketplace? Has a producer really instituted a system of reuse? Is this evidence of self-managed waste credible?</p>
+            <p class="govuk-body">Seven of the twelve are in the packaging data checklist. That is the one place where the doc&rsquo;s answer and the regulator&rsquo;s job already agree.</p>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
@@ -793,12 +688,14 @@
           <section id="limits">
             <h2 class="govuk-heading-m">What this does not tell you</h2>
             <ul class="govuk-list govuk-list--bullet govuk-body">
-              <li><strong>It is not a time saving.</strong> Every check counts as one row whether it takes ten seconds or an hour. Nothing here measures how long any check takes.</li>
-              <li><strong>&ldquo;Could be handed to a system&rdquo; is not &ldquo;should be, at submission&rdquo;.</strong> The handover column says only where the answer lives. Whether a rule blocks a producer at upload, warns them, or flags for a regulator afterwards is a separate design decision, and this page deliberately does not make it.</li>
-              <li><strong>It is not a build estimate.</strong> Some uncovered rules are a regex; some need registration data inside the packaging-data pipeline, which the shift-left doc itself classes as strategic work.</li>
+              <li><strong>It is not a verdict on what should be automated.</strong> This page says only what the shift-left doc covers. Whether an unmentioned check could or should be moved, and whether it would block a producer at upload or flag for a regulator afterwards, is a separate question this page deliberately does not answer.</li>
+              <li><strong>It is not a time saving.</strong> Every check counts as one row whether it takes ten seconds or an hour. Nothing here measures how long any check takes, so the counts are not a workload figure.</li>
+              <li><strong>It is not a build estimate.</strong> An unmentioned check is not necessarily a cheap one. Some would be a regex; some need registration data inside the packaging-data pipeline, which the shift-left doc itself classes as strategic work.</li>
               <li><strong>It covers the registration event, for direct registrants only.</strong> The H2 packaging data checklist is out of scope, and so are the separate checklists for compliance schemes, reprocessors and exporters. Scheme operators do the reporting for their members, so the population behind the largest tonnages is not represented here.</li>
-              <li><strong>The mapping is a reading of two documents, not of the code.</strong> The shift-left doc&rsquo;s findings carry codebase evidence; this analysis takes those findings at face value and tests only what each one does to a given manual check.</li>
-              <li><strong>A validated check is not a deleted risk.</strong> Where a check moves to submission, the producer sees the error instead of the regulator. That is the point &mdash; but it moves the burden onto producers, and none of the source documents measure whether producers can act on the errors they already get.</li>
+              <li><strong>The mapping is a reading of two documents, not of the code.</strong> The shift-left doc&rsquo;s findings carry codebase evidence; this analysis takes those findings at face value and tests only what each one says about a given manual check.</li>
+              <li><strong>&ldquo;Not mentioned&rdquo; is not a criticism of the doc.</strong> It set out to find what could move left from what the codebase already does, not to audit the EA&rsquo;s checklists. The 41 is the size of the space between the two documents, which is worth knowing before either is treated as a scope.</li>
+              <li><strong>&ldquo;Stays on the right&rdquo; is not a failure.</strong> It is the doc agreeing with the regulator that a person should keep doing the check. Only &ldquo;Not mentioned&rdquo; is a gap.</li>
+              <li><strong>A shift-left proposal is not the same as a built rule.</strong> The three lists differ in how grounded they are: what should move left points at code that already exists elsewhere in the estate, new validation points at nothing yet, and flagged by ops rests on a regulator having raised it. The finding column names the list so that difference stays visible.</li>
             </ul>
           </section>
 
@@ -808,10 +705,10 @@
             <h2 class="govuk-heading-m">User needs</h2>
             <p class="govuk-body">From the <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">regulator user needs log</a>, quoted verbatim.</p>
             <ul class="govuk-list govuk-list--bullet govuk-body">
-              <li><strong>MA-1</strong> &mdash; &ldquo;I need to see flags for differences in data comparisons for a producer so that I can find out if there is something wrong&rdquo;. The log&rsquo;s own pain point for this need is that &ldquo;All compliance checks are manual, with no functionality for comparing or flagging anomalies in the data within the RPD service&rdquo; &mdash; which is what the 41 checks above describe.</li>
-              <li><strong>MA-3</strong> &mdash; &ldquo;I need to check company data so that I know the organisation is who they say they are&rdquo;. Six of the registration checks are a Companies House comparison done by hand.</li>
+              <li><strong>MA-1</strong> &mdash; &ldquo;I need to see flags for differences in data comparisons for a producer so that I can find out if there is something wrong&rdquo;. The log&rsquo;s own pain point for this need is that &ldquo;All compliance checks are manual, with no functionality for comparing or flagging anomalies in the data within the RPD service&rdquo;.</li>
+              <li><strong>MA-3</strong> &mdash; &ldquo;I need to check company data so that I know the organisation is who they say they are&rdquo;. Six of the registration checks are a Companies House comparison done by hand, and four of those are not mentioned in the doc.</li>
               <li><strong>MA-4</strong> &mdash; &ldquo;I need data checks to be configurable so that I can adjust them to support changes in our priorities or the legislation&rdquo;. A condition on moving checks into the service: regulators currently own their spreadsheets and would be handing that control over.</li>
-              <li><strong>AI-1</strong> &mdash; &ldquo;I need to select and compare specific data sets so that I know if there are anomalies that need investigation&rdquo;. Names the residual work &mdash; the comparison checks automatic validation cannot settle.</li>
+              <li><strong>AI-1</strong> &mdash; &ldquo;I need to select and compare specific data sets so that I know if there are anomalies that need investigation&rdquo;. Names the residual work &mdash; the comparisons a partial match leaves behind.</li>
               <li><strong>XC-2</strong> &mdash; &ldquo;I need to trust the data so that I am confident my decisions are accurate&rdquo;. Validating at the point of submission is a claim about data quality at source.</li>
             </ul>
           </section>
@@ -820,9 +717,8 @@
 
           <section id="method">
             <h2 class="govuk-heading-m">How this was produced</h2>
-            <p class="govuk-body">Checks were extracted from the two checklist docs, which reproduce the EA&rsquo;s source spreadsheets verbatim. Coverage was tested against one fixed set: the 18 findings under <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#registration-right">what should move left</a> for registration and <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left#pom-right">for packaging data</a>. Each map requires a quote from the finding&rsquo;s own wording, and a check with a residue is a partial match, not a match. Findings elsewhere in the doc &mdash; new validation that does not exist yet, and what should stay on the right &mdash; are still named against the check they relate to, and labelled as such, but they do not count as coverage.</p>
-            <p class="govuk-body">Handover was judged separately, without reference to either document, on one test: is the answer in data the service holds or could fetch.</p>
-            <p class="govuk-body">Two earlier versions of this page were scoped more loosely. The first recorded whether each check would end up validated at submission or flagged as a system check afterwards &mdash; a guess at how a proposal would be built, which neither source document settles. The second counted any finding anywhere in the doc as coverage, which credited the proposal with 17 matches; 12 of those were the doc agreeing a check should stay manual, and 5 were new validation rather than a move.</p>
+            <p class="govuk-body">Checks were extracted from the two checklist docs, which reproduce the EA&rsquo;s source spreadsheets verbatim. Each was then tested against every finding in <a class="govuk-link" href="/docs/caseworking/compliance-checks/shifting-validation-left">Shifting validation left</a>, requiring a quote from the finding&rsquo;s own wording before a map was recorded. A finding on any of the three shift-left lists counts as shifting the check left; a check with a residue is a partial match, not a match. The stays-on-the-right list is the one place a finding does not shift anything.</p>
+            <p class="govuk-body">Two earlier versions of this page were scoped more loosely, and both were dropped for guessing at things neither source document settles. The first recorded whether each check would end up validated at submission or flagged as a system check afterwards &mdash; a forecast about how a proposal would be built. The second added a column for whether a check could be handed to a system at all, which was a forecast about what a future service could do. A third counted only the two &ldquo;should move left&rdquo; lists as coverage, which wrongly treated new validation and ops-flagged rules as though they left the regulator doing the work. This version asks only what the doc does with each check.</p>
           </section>
 
         </div>
