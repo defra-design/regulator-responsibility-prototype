@@ -165,11 +165,18 @@ $app-sheet-line: govuk-colour("mid-grey");
 // to the sheet under them rather than as navigation floating above it. It is
 // the MoJ sub-navigation underneath — same markup, same links, so it is still
 // a list of links to a screen reader — drawn as tabs.
-.app-sheet-tabs {
+// Two classes deep on purpose: moj-frontend's own .moj-sub-navigation rules
+// load after this stylesheet, so a single class of ours loses to its
+// margin-bottom and the strip floats 30px above the sheet.
+.moj-sub-navigation.app-sheet-tabs {
   margin-top: 0;
   margin-bottom: 0;
 
   .moj-sub-navigation__list {
+    // The component's list runs wider than its nav; here it has to stop where
+    // the sheet stops.
+    margin: 0;
+    width: auto;
     display: flex;
     flex-wrap: wrap;
     gap: 2px;
