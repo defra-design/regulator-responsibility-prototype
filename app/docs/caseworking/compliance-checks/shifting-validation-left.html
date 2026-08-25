@@ -19,6 +19,10 @@
   <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
 
   <style>
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+
     /* GOV.UK Frontend sets GDS Transport per-class, not on <body> — without this, bare
        custom elements (span.ref, span.status) fall back to the Times serif default. */
     body { font-family: "GDS Transport", arial, sans-serif; }
@@ -46,10 +50,44 @@
     .finding { margin-bottom: 40px; }
     .finding h3 { margin-bottom: 8px; }
 
+    /* Two-column layout — a sticky contents rail beside the content. The row is
+       flexed at desktop so the rail column stretches to the full height of the
+       content column; without that stretch a sticky child has no travel and
+       scrolls away with the rest of the page. GOV.UK grid classes still set the
+       widths, so the mobile stack below the breakpoint is untouched. */
+    @media (min-width: 48.0625em) {
+      .doc-layout { display: flex; }
+      .doc-contents { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; padding-right: 10px; }
+    }
+
+    .doc-contents__heading { margin-bottom: 10px; }
+    .doc-contents__list, .doc-contents__sublist { list-style: none; margin: 0; padding: 0; }
+    .doc-contents__sublist { margin: 4px 0 8px; }
+    .doc-contents__item { border-left: 4px solid #b1b4b6; }
+    .doc-contents__item + .doc-contents__item { margin-top: 2px; }
+    .doc-contents__link {
+      display: block; padding: 6px 0 6px 12px;
+      font-family: "GDS Transport", arial, sans-serif; font-size: 16px; line-height: 1.25;
+      color: #1d70b8; text-decoration: none;
+    }
+    .doc-contents__link:hover { color: #003078; background: #f3f2f1; }
+    .doc-contents__link:focus { outline: 3px solid transparent; color: #0b0c0c; background: #fd0; box-shadow: 0 -2px #fd0, 0 4px #0b0c0c; }
+    .doc-contents__link--sub { padding-left: 24px; font-size: 15px; color: #505a5f; }
+    .doc-contents__link--sub:hover { color: #0b0c0c; }
+    /* Active section — set by the scroll spy below, and only ever a highlight:
+       with JS off every link still works as a plain anchor. */
+    .doc-contents__item--active { border-left-color: #1d70b8; }
+    .doc-contents__link--active { color: #0b0c0c; font-weight: 700; }
+
+    /* Stop a heading landing hard against the top of the viewport when a
+       contents link jumps to it. */
+    main [id] { scroll-margin-top: 24px; }
+
     @media print {
+      .doc-contents { display: none; }
       .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
     }
-    .govuk-grid-column-full > section > p, .govuk-grid-column-full > section > ul, .govuk-grid-column-full > section > ol, .govuk-grid-column-full > section > .finding > p, .govuk-grid-column-full > section > .finding > ul { max-width: 46em; }
+    .doc-layout__main > section > p, .doc-layout__main > section > ul, .doc-layout__main > section > ol, .doc-layout__main > section > .finding > p, .doc-layout__main > section > .finding > ul { max-width: 46em; }
   </style>
 </head>
 <body class="govuk-template__body">
@@ -76,41 +114,77 @@
           <span class="govuk-caption-xl">Caseworking</span>
           <h1 class="govuk-heading-xl">Shifting Validation Left: Catching Problems Before They Reach Regulators</h1>
 
-          <h2 class="govuk-heading-m">What this document is about</h2>
+        </div>
+      </div>
+
+      <div class="govuk-grid-row doc-layout">
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="doc-contents" aria-labelledby="doc-contents-heading">
+            <h2 class="govuk-heading-s doc-contents__heading" id="doc-contents-heading">Contents</h2>
+            <ul class="doc-contents__list">
+              <li class="doc-contents__item"><a class="doc-contents__link" href="#about">What this document is about</a></li>
+              <li class="doc-contents__item"><a class="doc-contents__link" href="#how-to-read">How to read this</a></li>
+              <li class="doc-contents__item">
+                <a class="doc-contents__link" href="#registration">Registration</a>
+                <ul class="doc-contents__sublist">
+                  <li><a class="doc-contents__link doc-contents__link--sub" href="#registration-left">Already on the left</a></li>
+                  <li><a class="doc-contents__link doc-contents__link--sub" href="#registration-right">Should move left</a></li>
+                </ul>
+              </li>
+              <li class="doc-contents__item">
+                <a class="doc-contents__link" href="#pom">Packaging data (POM) submission</a>
+                <ul class="doc-contents__sublist">
+                  <li><a class="doc-contents__link doc-contents__link--sub" href="#pom-left">Already on the left</a></li>
+                  <li><a class="doc-contents__link doc-contents__link--sub" href="#pom-right">Should move left</a></li>
+                </ul>
+              </li>
+              <li class="doc-contents__item">
+                <a class="doc-contents__link" href="#new-validation">New validation that doesn't exist yet</a>
+                <ul class="doc-contents__sublist">
+                  <li><a class="doc-contents__link doc-contents__link--sub" href="#new-producers">For producers</a></li>
+                  <li><a class="doc-contents__link doc-contents__link--sub" href="#new-schemes">For compliance schemes (CSOs)</a></li>
+                  <li><a class="doc-contents__link doc-contents__link--sub" href="#new-regulators">For regulators</a></li>
+                  <li><a class="doc-contents__link doc-contents__link--sub" href="#new-data-quality">For data quality across the board</a></li>
+                </ul>
+              </li>
+              <li class="doc-contents__item"><a class="doc-contents__link" href="#flagged">Flagged by regulators and ops</a></li>
+              <li class="doc-contents__item"><a class="doc-contents__link" href="#stay-right">What should stay on the right</a></li>
+              <li class="doc-contents__item">
+                <a class="doc-contents__link" href="#start">Where to start</a>
+                <ul class="doc-contents__sublist">
+                  <li><a class="doc-contents__link doc-contents__link--sub" href="#start-quick">Quick wins</a></li>
+                  <li><a class="doc-contents__link doc-contents__link--sub" href="#start-medium">Medium effort</a></li>
+                  <li><a class="doc-contents__link doc-contents__link--sub" href="#start-strategic">Strategic</a></li>
+                </ul>
+              </li>
+              <li class="doc-contents__item"><a class="doc-contents__link" href="#bottom-line">The bottom line</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters doc-layout__main">
+
+          <section id="about">
+            <h2 class="govuk-heading-m">What this document is about</h2>
           <p class="govuk-body">When producers register or submit packaging data, some checks happen automatically. The system catches errors before anyone has to look at them. But many checks still happen manually, on the regulator's side, after the data has been submitted. Regulators spend time spotting problems that the system could have caught earlier.</p>
           <p class="govuk-body">This document maps what's already caught early ("on the left"), what regulators are still catching by hand ("on the right"), and what should move from right to left. The goal is better data quality at the point of entry, less manual work for regulators, and fewer rounds of back-and-forth between producers and regulators.</p>
           <p class="govuk-body">Each finding includes evidence from the codebase so it can be verified independently.</p>
+          </section>
 
-          <h2 class="govuk-heading-m">How to read this</h2>
+          <section id="how-to-read">
+            <h2 class="govuk-heading-m">How to read this</h2>
           <p class="govuk-body"><span class="status status--left">Left</span> = checks that happen automatically when a producer uploads or submits their data. The producer is told immediately if something is wrong and can fix it before it ever reaches a regulator.</p>
           <p class="govuk-body"><span class="status status--right">Right</span> = checks that currently happen after submission. Either a regulator spots the problem manually during review, or it only shows up in a report that someone has to go looking for. In some cases, nobody catches it at all.</p>
           <p class="govuk-body">The principle: if the system already has the data to catch a problem, catch it on the left. Only leave things on the right that require genuine human judgment, such as "is this organisation's story credible?" or "does this unusual packaging mix make sense for their business?"</p>
 
-          <nav aria-label="Contents">
-            <h2 class="govuk-heading-s govuk-!-margin-bottom-2">Contents</h2>
-            <ul class="govuk-list govuk-list--bullet govuk-body-s">
-              <li><a class="govuk-link" href="#registration">Registration</a></li>
-              <li><a class="govuk-link" href="#pom">Packaging data (POM) submission</a></li>
-              <li><a class="govuk-link" href="#new-validation">New validation that doesn't exist yet</a></li>
-              <li><a class="govuk-link" href="#flagged">Flagged by regulators and ops</a></li>
-              <li><a class="govuk-link" href="#stay-right">What should stay on the right</a></li>
-              <li><a class="govuk-link" href="#start">Where to start</a></li>
-              <li><a class="govuk-link" href="#bottom-line">The bottom line</a></li>
-            </ul>
-          </nav>
-
-        </div>
-      </div>
-
-      <div class="govuk-grid-row">
-        <div class="govuk-grid-column-full">
+          </section>
 
           <hr class="govuk-section-break govuk-section-break--l">
 
           <section id="registration">
             <h2 class="govuk-heading-l">Registration</h2>
 
-            <h3 class="govuk-heading-m">What's already on the left (working well)</h3>
+            <h3 class="govuk-heading-m" id="registration-left">What's already on the left (working well)</h3>
             <p class="govuk-body">When a producer uploads their organisation details file, the system already catches:</p>
             <ul class="govuk-list govuk-list--bullet">
               <li>Missing or wrongly formatted fields (name, address, SIC code, dates, phone numbers, Companies House number format)</li>
@@ -126,7 +200,7 @@
 
             <hr class="govuk-section-break govuk-section-break--m">
 
-            <h3 class="govuk-heading-m">What's on the right that should move left</h3>
+            <h3 class="govuk-heading-m" id="registration-right">What's on the right that should move left</h3>
 
             <div class="finding">
               <h3 class="govuk-heading-s">Verifying the organisation itself against Companies House</h3>
@@ -247,7 +321,7 @@ AS WITH
           <section id="pom">
             <h2 class="govuk-heading-l">Packaging data (POM) submission</h2>
 
-            <h3 class="govuk-heading-m">What's already on the left (working well)</h3>
+            <h3 class="govuk-heading-m" id="pom-left">What's already on the left (working well)</h3>
             <p class="govuk-body">When a producer uploads their packaging data file, the system already catches:</p>
             <ul class="govuk-list govuk-list--bullet">
               <li>Every field checked against allowed values (waste type, material, packaging class, from/to country, organisation size)</li>
@@ -263,7 +337,7 @@ AS WITH
 
             <hr class="govuk-section-break govuk-section-break--m">
 
-            <h3 class="govuk-heading-m">What's on the right that should move left</h3>
+            <h3 class="govuk-heading-m" id="pom-right">What's on the right that should move left</h3>
 
             <div class="finding">
               <h3 class="govuk-heading-s">Year-on-year comparison: the biggest missed opportunity</h3>
@@ -406,7 +480,7 @@ When(x =&gt; x.Decision == RegulatorDecision.Rejected, () =&gt;
             <h2 class="govuk-heading-l">New validation that doesn't exist yet</h2>
             <p class="govuk-body">The findings above are about logic that exists in the wrong place or was started but never finished. This section covers checks that don't exist anywhere in the system today but would materially improve data quality, reduce regulator workload, and catch problems at the point of entry.</p>
 
-            <h3 class="govuk-heading-m">For producers</h3>
+            <h3 class="govuk-heading-m" id="new-producers">For producers</h3>
 
             <div class="finding">
               <h3 class="govuk-heading-s">Total POM weight vs registered tonnage</h3>
@@ -450,7 +524,7 @@ When(x =&gt; x.Decision == RegulatorDecision.Rejected, () =&gt;
               <p class="govuk-body">No lookup table, no external service, no embedded list of valid ONS codes. Any 5-digit number passes.</p>
             </div>
 
-            <h3 class="govuk-heading-m">For compliance schemes (CSOs)</h3>
+            <h3 class="govuk-heading-m" id="new-schemes">For compliance schemes (CSOs)</h3>
 
             <div class="finding">
               <h3 class="govuk-heading-s">Member coverage check</h3>
@@ -470,7 +544,7 @@ When(x =&gt; x.Decision == RegulatorDecision.Rejected, () =&gt;
               <p class="govuk-body"><strong>Evidence of gap:</strong> Registration validates packaging activities via <code>BasicPackagingActivityValidator</code>. POM validates packaging type via <code>PackagingTypeValidator</code>. Despite the direct semantic correspondence, no cross-reference exists between the two pipelines.<span class="ref">File: epr-registration-validation-function-app/.../Validators/BasicPackagingActivityValidator.cs, lines 10-52 (registration side)<br>File: epr-pom-func-producer-validation/.../Validators/PropertyValidators/PackagingTypeValidator.cs, lines 37-43 (POM side, validates against static list only)</span></p>
             </div>
 
-            <h3 class="govuk-heading-m">For regulators</h3>
+            <h3 class="govuk-heading-m" id="new-regulators">For regulators</h3>
 
             <div class="finding">
               <h3 class="govuk-heading-s">Companies House company status (active, dissolved, in liquidation)</h3>
@@ -506,7 +580,7 @@ When(x =&gt; x.Decision == RegulatorDecision.Rejected, () =&gt;
               <p class="govuk-body">No registration status lookup. No guard.</p>
             </div>
 
-            <h3 class="govuk-heading-m">For data quality across the board</h3>
+            <h3 class="govuk-heading-m" id="new-data-quality">For data quality across the board</h3>
 
             <div class="finding">
               <h3 class="govuk-heading-s">12. Nation consistency between registration and POM</h3>
@@ -585,7 +659,7 @@ When(x =&gt; x.Decision == RegulatorDecision.Rejected, () =&gt;
           <section id="start">
             <h2 class="govuk-heading-l">Where to start</h2>
 
-            <h3 class="govuk-heading-m">Quick wins (logic exists, just needs wiring or minor fixes)</h3>
+            <h3 class="govuk-heading-m" id="start-quick">Quick wins (logic exists, just needs wiring or minor fixes)</h3>
             <ol class="govuk-list govuk-list--number">
               <li>Companies House check for the primary organisation. The integration is live for subsidiaries. Reuse it.</li>
               <li>Check Companies House company status (active/dissolved). The API already returns this field. Start reading it.</li>
@@ -598,7 +672,7 @@ When(x =&gt; x.Decision == RegulatorDecision.Rejected, () =&gt;
               <li>SIC code validation. Embed or look up the ONS SIC code list. Currently any 5-digit number passes.</li>
             </ol>
 
-            <h3 class="govuk-heading-m">Medium effort (new cross-system checks or new validation logic)</h3>
+            <h3 class="govuk-heading-m" id="start-medium">Medium effort (new cross-system checks or new validation logic)</h3>
             <ol class="govuk-list govuk-list--number">
               <li>Year-on-year comparison at submission time. The logic exists in the data warehouse. Surface it as a warning.</li>
               <li>POM total weight vs registered tonnage. Cross-system lookup, but the API exists.</li>
@@ -613,7 +687,7 @@ When(x =&gt; x.Decision == RegulatorDecision.Rejected, () =&gt;
               <li>Weight-per-unit plausibility. Simple ratio check on existing fields.</li>
             </ol>
 
-            <h3 class="govuk-heading-m">Strategic (significant design or cross-team work)</h3>
+            <h3 class="govuk-heading-m" id="start-strategic">Strategic (significant design or cross-team work)</h3>
             <ol class="govuk-list govuk-list--number">
               <li>Cross-organisation search for regulators. Search by CH number, address, contact across all registrations.</li>
               <li>Resubmission change summary. Requires storing a link to the prior submission and computing a diff.</li>
@@ -643,5 +717,53 @@ When(x =&gt; x.Decision == RegulatorDecision.Rejected, () =&gt;
     </main>
   </div>
 
+
+  <script>
+    // Scroll spy for the contents rail. Progressive: with JS off every link is
+    // still a working anchor — this only moves the highlight.
+    (function () {
+      var links = Array.prototype.slice.call(
+        document.querySelectorAll('.doc-contents__link[href^="#"]'));
+      if (!links.length) return;
+
+      var targets = links.map(function (link) {
+        return { link: link, el: document.getElementById(link.getAttribute('href').slice(1)) };
+      }).filter(function (t) { return t.el; });
+
+      var active = null;
+      function update () {
+        // The section whose heading last passed the top band of the viewport.
+        var found = targets[0];
+        for (var i = 0; i < targets.length; i++) {
+          if (targets[i].el.getBoundingClientRect().top <= 120) found = targets[i];
+        }
+        // At the very bottom of the page the last section may never reach the
+        // band, so claim it explicitly.
+        if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) {
+          found = targets[targets.length - 1];
+        }
+        if (found === active) return;
+        targets.forEach(function (t) {
+          t.link.classList.remove('doc-contents__link--active');
+          var item = t.link.closest('.doc-contents__item');
+          if (item) item.classList.remove('doc-contents__item--active');
+        });
+        found.link.classList.add('doc-contents__link--active');
+        var item = found.link.closest('.doc-contents__item');
+        if (item) item.classList.add('doc-contents__item--active');
+        active = found;
+      }
+
+      var queued = false;
+      function onScroll () {
+        if (queued) return;
+        queued = true;
+        window.requestAnimationFrame(function () { queued = false; update(); });
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      update();
+    })();
+  </script>
 </body>
 </html>
