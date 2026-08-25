@@ -1,9 +1,26 @@
 {
-  "generatedAt": "2026-08-25T07:10:05.146Z",
+  "generatedAt": "2026-08-25T07:14:55.065Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": "report-viewer-empty-cells",
+        "title": "change(coc-report): leave the file viewer's empty cells empty",
+        "body": "Why the table is a picture of a file. A producer with one decision has no\nsecond one, so \"Not set\" across the whole decision block said the row was\nmissing something it was never going to have — and on the single sheet that\nwas 3,517 cells of it.\n\nThe shared data-table component now honours an emptyText of \"\" instead of\nfalling back to its default, so every other table keeps \"Not set\". The\ndownloads always left those cells blank; the page now matches them.",
+        "date": "2026-08-25",
+        "isoDate": "2026-08-25T08:14:03+01:00",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "b430a0dff7d6cd787da1c47a8440f65a4a2dff2c",
+            "shortSha": "b430a0d",
+            "subject": "change(coc-report): leave the file viewer's empty cells empty",
+            "isoDate": "2026-08-25T08:14:03+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b430a0dff7d6cd787da1c47a8440f65a4a2dff2c"
+          }
+        ]
+      },
       {
         "slug": "flat-report-cancellation-columns",
         "title": "change(coc-report): drop the final decision columns and name the outcome column",
@@ -1607,23 +1624,6 @@
             "subject": "content(coc): align declaration copy across main, drop the box wrapper",
             "isoDate": "2026-07-16T11:02:35+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/71eab129e31514e8696a2fb615f23f934b60e526"
-          }
-        ]
-      },
-      {
-        "slug": "cancelled-submission-lifecycle",
-        "title": "feat(coc): model each submission in a compliance year separately",
-        "body": "Search showed a cancelled certificate as \"Not submitted\" while the detail\npage showed it as \"Cancelled\" — the search mapper folded reviewStatus\n'Cancelled' in with the not-submitted certs, so the two views contradicted\neach other.\n\nA producer can submit more than once in a year: a cancellation ends a\nsubmission and they resubmit. The sequence already lives in\nsubmissionHistory, so buildCurrentYearSubmissions derives it rather than\nsynthesising anything — each 'Cancelled' entry closes a submission, and an\n'Accepted' entry does not, because the regulator can accept and later cancel\nthe same one (orgId 100167 does exactly that).\n\nSearch now lists one row per submission, newest first, so a cancellation\nfalls to the bottom and the most recent submission leads. Each row links to\nthe view that shows it: a cancelled one to its frozen snapshot, the live one\nto the certificate. Current-year history rows link to the submission the\naction was taken on.\n\nCancelling also leaves the producer owing a new submission, so that\nsubmission now exists as Not submitted and is what the Not submitted tab\nlists — the tab already contained cancelled certs, but the row pointed at the\ncancelled record, which is how the original contradiction reappeared there.",
-        "date": "2026-07-16",
-        "isoDate": "2026-07-16T11:02:16+01:00",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "0c69638715e5339955b02709571313bb49f2d12c",
-            "shortSha": "0c69638",
-            "subject": "feat(coc): model each submission in a compliance year separately",
-            "isoDate": "2026-07-16T11:02:16+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0c69638715e5339955b02709571313bb49f2d12c"
           }
         ]
       }
