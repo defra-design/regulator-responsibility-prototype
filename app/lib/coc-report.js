@@ -1683,20 +1683,20 @@ function buildReportCsv (rows, section, opts) {
 // would double-count the moment anyone filtered it, which is what the existing
 // `all` CSV does by stacking the lists.
 //
-// The cancellations therefore become COLUMNS, never extra rows. Three questions
-// the regulator asks of a cancelled organisation, each its own filterable
-// column rather than something to read out of a sequence:
-//
-//   Cancelled in period   did this happen at all          Yes / No
-//   After cancellation    what happened next              re-submitted / still owes
-//   Latest cancellation reason  why the regulator did it  the reason vocabulary
+// The cancellations therefore become a COUNT, never extra rows. One column
+// saying how many times the organisation was cancelled, which is the only
+// question about them that a filter can answer without repeating what is
+// further along the row.
 //
 // Then the decisions in order, four columns each, as far as the longest journey
-// in the population goes. Those are for reading a single row once it has been
-// filtered down to; the columns above are for getting to it.
+// in the population goes. What happened after a cancellation, when the last one
+// was and why are all read there, a decision at a time. They had six
+// summarising columns of their own until August 2026; each was one answer to a
+// question the decision block answers in full, and they made the row wide
+// enough that the columns anyone filters on scrolled off.
 //
 // Column order is filter-first: who they are, where they ended, the
-// cancellation flags, how to reach them, and the variable-width decision block
+// cancellation count, how to reach them, and the variable-width decision block
 // last so it never sits between two columns anyone filters on.
 
 // Not applicable, not "No data": a producer that was never cancelled has no
@@ -1742,16 +1742,12 @@ const FLAT_COLUMNS = [
   { label: 'Final decision', value: function (r) { return r.finalDecision || NOT_APPLICABLE } },
   { label: 'Final decision date', value: function (r) { return r.finalDecisionDate || NOT_APPLICABLE } },
   { label: 'Final decision by', value: function (r) { return r.finalDecisionBy || NOT_APPLICABLE } },
-  // The three cancellation questions, together, so they filter as a block.
-  { label: 'Cancelled in period', value: function (r) { return r.wasCancelled ? 'Yes' : 'No' } },
+  // How many times the organisation was cancelled, and nothing else about it.
+  // Whether it happened at all is this column being above zero; what happened
+  // next, when the last one was and why are all in the decision columns at the
+  // end of the row, a decision at a time. Six columns summarising those into
+  // one answer each were six ways of saying what the row already said.
   { label: 'Cancellations', value: function (r) { return r.cancellationCount } },
-  { label: 'Decisions', value: function (r) { return r.decisionCount } },
-  { label: 'After cancellation', value: function (r) { return r.afterCancellation || NOT_APPLICABLE } },
-  { label: 'Latest cancellation date', value: function (r) { return r.latestCancellationDate || NOT_APPLICABLE } },
-  { label: 'Latest cancellation reason', value: function (r) { return r.latestCancellationReason || NOT_APPLICABLE } },
-  // The sequence as one cell, for reading a row rather than filtering it. The
-  // same string the Journey column shows on the page.
-  { label: 'Journey', value: function (r) { return r.journeyLabel || r.statusLabel } },
   // Every row carries a contact here, unlike the per-list sheets. Those leave
   // it off the met list because there is nothing to chase; in one table that
   // would be a column blank on three quarters of the rows for a reason the
