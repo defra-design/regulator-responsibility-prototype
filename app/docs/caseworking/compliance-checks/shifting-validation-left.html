@@ -50,14 +50,6 @@
     .finding { margin-bottom: 40px; }
     .finding h3 { margin-bottom: 8px; }
 
-    /* Second level of the contents rail. The MoJ component is a flat list, so
-       a sub-section is one of its items, set in from its parent. The :link and
-       :visited selectors are there to match the specificity of the component's
-       own padding — a bare `a` loses to it and the indent never lands. */
-    .moj-side-navigation__item--sub a,
-    .moj-side-navigation__item--sub a:link,
-    .moj-side-navigation__item--sub a:visited { padding-left: 26px; font-size: 15px; }
-
     /* Stop a heading landing hard against the top of the viewport when a
        contents link jumps to it. */
     main [id] { scroll-margin-top: 24px; }
@@ -678,54 +670,5 @@ When(x =&gt; x.Decision == RegulatorDecision.Rejected, () =&gt;
   </div>
 
 
-  <script>
-    // Scroll spy for the contents rail. Progressive: with JS off every link is
-    // still a working anchor — this only moves the MoJ active state.
-    (function () {
-      var links = Array.prototype.slice.call(
-        document.querySelectorAll('.moj-side-navigation__list a[href^="#"]'));
-      if (!links.length) return;
-
-      var targets = links.map(function (link) {
-        return {
-          link: link,
-          item: link.parentElement,
-          el: document.getElementById(link.getAttribute('href').slice(1))
-        };
-      }).filter(function (t) { return t.el; });
-
-      var active = null;
-      function update () {
-        // The section whose heading last passed the top band of the viewport.
-        var found = targets[0];
-        for (var i = 0; i < targets.length; i++) {
-          if (targets[i].el.getBoundingClientRect().top <= 120) found = targets[i];
-        }
-        // At the very bottom of the page the last section may never reach the
-        // band, so claim it explicitly.
-        if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) {
-          found = targets[targets.length - 1];
-        }
-        if (found === active) return;
-        targets.forEach(function (t) {
-          t.item.classList.remove('moj-side-navigation__item--active');
-          t.link.removeAttribute('aria-current');
-        });
-        found.item.classList.add('moj-side-navigation__item--active');
-        found.link.setAttribute('aria-current', 'location');
-        active = found;
-      }
-
-      var queued = false;
-      function onScroll () {
-        if (queued) return;
-        queued = true;
-        window.requestAnimationFrame(function () { queued = false; update(); });
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll);
-      update();
-    })();
-  </script>
 </body>
 </html>

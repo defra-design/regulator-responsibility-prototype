@@ -478,6 +478,21 @@
     }
   }
 
+  // Second level of a contents rail. The MoJ component's list is flat, so a
+  // sub-section is one of its items set in from its parent.
+  //
+  // The :link and :visited selectors are not decoration: the component sets its
+  // padding on `.moj-side-navigation__item a:link, ... a:visited`, so a bare
+  // `a` here loses on specificity and the indent silently never lands.
+  .moj-side-navigation__item--sub {
+    a,
+    a:link,
+    a:visited {
+      padding-left: govuk-spacing(2) + 18px;
+      @include govuk-font($size: 16);
+    }
+  }
+
   @include govuk-media-query($media-type: print) {
     .govuk-header,
     .govuk-phase-banner,
