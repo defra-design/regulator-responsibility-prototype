@@ -92,6 +92,11 @@ const SCHEME_SHEETS = [
 // open. "Regulation 43 not compliant" plus a four-figure count is over it.
 const MAX_SHEET_NAME = 31
 
+// The single-sheet file's one list. Named from the words the report page uses
+// for the download — "all data in one tab" — so the tab a reader lands next to
+// is called what the link that got them there called it.
+const FLAT_SHEET_NAME = 'All data'
+
 // Excel truncates a column to its set width, so these are generous. Name and
 // reason are the two that run long.
 const COLUMN_WIDTHS = {
@@ -125,10 +130,6 @@ function widthFor (label) {
 /**
  * The workbook's sheets as plain tables — the same rows under the same
  * columns, without Excel.
- *
- * The page that previews the spreadsheet reads these, so the preview and the
- * file cannot describe a sheet differently: there is one definition of what is
- * on each sheet and both go through it.
  *
  * @param {Array} sheets - SHEETS or SCHEME_SHEETS
  * @param {Object} report - the matching view model
@@ -276,6 +277,57 @@ function buildReportWorkbook (report, opts) {
 }
 
 /**
+ * The direct producers' OTHER file: the whole period on one sheet, one row per
+ * producer, behind the same charts sheet.
+ *
+ * It was a CSV, which is the right shape for one table of plain text and the
+ * wrong one for a chart — a CSV has no sheets to put a chart on and no way to
+ * hold a drawing at all. The charts belong on both downloads, so this one is a
+ * workbook too: the charts sheet, then the single sheet it has always been.
+ *
+ * The sheet itself is unchanged — same columns, same order, same rows, built
+ * by the same function the CSV was built from.
+ *
+ * @param {Object} report - the view model from buildReportViewModel
+ * @param {Array} outcomeRows - from buildCombinedReportRows
+ * @param {Object} opts - { complianceYear, downloadedOn, filePrefix }
+ * @returns {Promise<Object>} { filename, body }
+ */
+async function buildFlatReportWorkbook (report, outcomeRows, opts) {
+  const options = opts || {}
+  const downloadedOn = options.downloadedOn || new Date()
+  const table = cocReport.buildFlatReportTable(report, outcomeRows, options)
+
+  const workbook = new ExcelJS.Workbook()
+  workbook.created = downloadedOn
+
+  const chartSheet = reportCharts.buildChartSheet(report)
+  buildChartWorksheet(workbook, chartSheet)
+
+  const worksheet = workbook.addWorksheet(FLAT_SHEET_NAME)
+  worksheet.columns = table.headers.map(function (label) {
+    return { header: label, key: label, width: widthFor(label) }
+  })
+  table.rows.forEach(function (cells) { worksheet.addRow(cells) })
+  worksheet.getRow(1).font = { bold: true }
+  worksheet.views = [{ state: 'frozen', ySplit: 1 }]
+  worksheet.autoFilter = {
+    from: { row: 1, column: 1 },
+    to: { row: 1, column: table.headers.length }
+  }
+
+  const body = await workbook.xlsx.writeBuffer()
+
+  return {
+    // One definition of what this download is called, in coc-report.js, with
+    // the extension corrected here — the file is the same report under the
+    // same name, and only its format changed.
+    filename: cocReport.flatReportFilename(options).replace(/\.csv$/, '.xlsx'),
+    body: await reportCharts.injectCharts(body, { sheetIndex: 1, charts: chartSheet.charts })
+  }
+}
+
+/**
  * The compliance schemes file, on the same four sheets.
  *
  * @param {Object} schemeReport - the view model from buildSchemeReportViewModel
@@ -286,39 +338,8 @@ function buildSchemeReportWorkbook (schemeReport, opts) {
   return buildWorkbook(SCHEME_SHEETS, schemeReport, Object.assign({}, opts, { population: 'compliance-schemes' }))
 }
 
-/**
- * The direct producers file as tables, for previewing it in the browser.
- *
- * @param {Object} report - the view model from buildReportViewModel
- * @param {Object} opts - { complianceYear, downloadedOn }
- * @returns {Object} { filename, sheets }
- */
-function buildReportWorkbookPreview (report, opts) {
-  const options = Object.assign({}, opts, { population: 'direct-producers' })
-  // The charts sheet is prepended here as it is added to the file above, so
-  // the preview's tabs are the file's tabs in the file's order. The page shows
-  // its figures; the charts drawn from them only exist in the download.
-  return {
-    filename: workbookFilename(options),
-    sheets: [reportCharts.buildChartSheet(report)].concat(buildSheetTables(SHEETS, report))
-  }
-}
-
-/**
- * The compliance schemes file as tables, on the same sheets.
- *
- * @param {Object} schemeReport - the view model from buildSchemeReportViewModel
- * @param {Object} opts - { complianceYear, downloadedOn }
- * @returns {Object} { filename, sheets }
- */
-function buildSchemeReportWorkbookPreview (schemeReport, opts) {
-  const options = Object.assign({}, opts, { population: 'compliance-schemes' })
-  return { filename: workbookFilename(options), sheets: buildSheetTables(SCHEME_SHEETS, schemeReport) }
-}
-
 module.exports = {
   buildReportWorkbook,
-  buildSchemeReportWorkbook,
-  buildReportWorkbookPreview,
-  buildSchemeReportWorkbookPreview
+  buildFlatReportWorkbook,
+  buildSchemeReportWorkbook
 }

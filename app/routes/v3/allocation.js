@@ -15,7 +15,6 @@ var allSubmissions = require('../../data/submissions.json')
 var cocUtils = require('../../lib/coc-utils')
 var cocReport = require('../../lib/coc-report')
 var reportWorkbook = require('../../lib/report-workbook')
-var reportFileView = require('../../lib/report-file-view')
 var teamConfig = require('../../data/team-config.json')
 var formatDisplayDate = require('../../utils/date-utils').formatDisplayDate
 var getObligationStatus = cocUtils.getObligationStatus
@@ -1770,11 +1769,25 @@ function registerM3AllocationRoutes (router) {
     res.send(file.body)
   }
 
+  // The producers' half is a WORKBOOK, not a CSV — it carries the charts sheet
+  // now and a CSV cannot hold a chart. See the block of the same name in
+  // main-coc.js. The schemes' half below is still a CSV: no charts sheet, so
+  // nothing about it needs a workbook.
   function buildAdminFlatReport (req, res) {
     var report = buildAdminReport(req)
-    sendAdminCsv(res, cocReport.buildFlatReportCsv(
+    reportWorkbook.buildFlatReportWorkbook(
       report, cocReport.buildCombinedReportRows(report),
-      { complianceYear: COMPLIANCE_YEAR, population: 'Direct producers', filePrefix: 'direct-producers' }))
+      { complianceYear: COMPLIANCE_YEAR, population: 'Direct producers', filePrefix: 'direct-producers' })
+      .then(function (file) {
+        res.setHeader('Content-Type',
+          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+        res.setHeader('Content-Disposition', 'attachment; filename="' + file.filename + '"')
+        res.send(file.body)
+      })
+      .catch(function (err) {
+        console.error('Report workbook failed:', err.message)
+        res.status(500).send('The report spreadsheet could not be built.')
+      })
   }
 
   function buildAdminFlatSchemeReport (req, res) {
@@ -1791,72 +1804,6 @@ function registerM3AllocationRoutes (router) {
   router.post(adminReportBase + 'export-report-flat', buildAdminFlatReport)
   router.get(adminReportBase + 'export-scheme-report-flat', buildAdminFlatSchemeReport)
   router.post(adminReportBase + 'export-scheme-report-flat', buildAdminFlatSchemeReport)
-
-  // The same four files shown in the browser, off main's page template and
-  // main's lib functions — see the block of the same name in main-coc.js for
-  // why the report's links open the file rather than hand it over.
-  var adminViewBase = '/' + version + '/certificates-of-compliance/allocation/admin-user'
-
-  function renderAdminReportFile (res, file) {
-    res.render(version + '/certificates-of-compliance/allocation/admin-user/view-report-file', {
-      file: file,
-      version: version
-    })
-  }
-
-  router.get(adminReportBase + 'view-report-workbook', function (req, res) {
-    applyPersonaForJourney(req, 'team-lead')
-    renderAdminReportFile(res, reportFileView.buildWorkbookFileView(
-      reportWorkbook.buildReportWorkbookPreview(buildAdminReport(req), { complianceYear: COMPLIANCE_YEAR }),
-      {
-        sheet: req.query.sheet,
-        populationLabel: 'Direct producers',
-        downloadUrl: adminViewBase + '/export-report-workbook',
-        backUrl: adminViewBase + '/dp-report',
-        sheetUrlFor: function (id) { return adminViewBase + '/view-report-workbook?sheet=' + id }
-      }))
-  })
-
-  router.get(adminReportBase + 'view-scheme-report-workbook', function (req, res) {
-    applyPersonaForJourney(req, 'team-lead')
-    renderAdminReportFile(res, reportFileView.buildWorkbookFileView(
-      reportWorkbook.buildSchemeReportWorkbookPreview(buildAdminSchemeReport(req), { complianceYear: COMPLIANCE_YEAR }),
-      {
-        sheet: req.query.sheet,
-        populationLabel: 'Compliance schemes',
-        downloadUrl: adminViewBase + '/export-scheme-report-workbook',
-        backUrl: adminViewBase + '/dp-report?producer-type=compliance-scheme',
-        sheetUrlFor: function (id) { return adminViewBase + '/view-scheme-report-workbook?sheet=' + id }
-      }))
-  })
-
-  router.get(adminReportBase + 'view-report-flat', function (req, res) {
-    applyPersonaForJourney(req, 'team-lead')
-    var report = buildAdminReport(req)
-    var opts = { complianceYear: COMPLIANCE_YEAR, filePrefix: 'direct-producers' }
-    renderAdminReportFile(res, reportFileView.buildFlatFileView(
-      cocReport.buildFlatReportTable(report, cocReport.buildCombinedReportRows(report), opts),
-      cocReport.flatReportFilename(opts),
-      {
-        populationLabel: 'Direct producers',
-        downloadUrl: adminViewBase + '/export-report-flat',
-        backUrl: adminViewBase + '/dp-report'
-      }))
-  })
-
-  router.get(adminReportBase + 'view-scheme-report-flat', function (req, res) {
-    applyPersonaForJourney(req, 'team-lead')
-    var report = buildAdminSchemeReport(req)
-    var opts = { complianceYear: COMPLIANCE_YEAR, filePrefix: 'compliance-schemes' }
-    renderAdminReportFile(res, reportFileView.buildFlatFileView(
-      cocReport.buildFlatReportTable(report, cocReport.buildCombinedSchemeRows(report), opts),
-      cocReport.flatReportFilename(opts),
-      {
-        populationLabel: 'Compliance schemes',
-        downloadUrl: adminViewBase + '/export-scheme-report-flat',
-        backUrl: adminViewBase + '/dp-report?producer-type=compliance-scheme'
-      }))
-  })
 
   router.get('/certificates-of-compliance/allocation/admin-user/certificates', function (req, res) {
     renderTeamLeadCerts(req, res, version + '/certificates-of-compliance/allocation/admin-user/certificates')

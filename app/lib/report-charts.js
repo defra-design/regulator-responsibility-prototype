@@ -140,10 +140,6 @@ function buildChartSheet (report) {
   const rows = []
   const charts = []
   const boldRows = []
-  // The same blocks again, in the shape the report page's chart macros read,
-  // so the page that previews this workbook can draw the charts rather than
-  // only listing the cells they point at. Nothing here is written to the file.
-  const blocks = []
 
   function addChart (block, chartSpec) {
     // A blank row BETWEEN blocks, so each reads as its own table. Before the
@@ -153,19 +149,6 @@ function buildChartSheet (report) {
     const built = buildBlock(block, rows.length + 1)
     built.rows.forEach(function (row) { rows.push(row) })
     built.boldRows.forEach(function (row) { boldRows.push(row) })
-
-    blocks.push({
-      heading: block.heading,
-      statusLabel: block.statusLabel,
-      countLabel: block.countLabel,
-      caption: block.caption,
-      segments: block.parts,
-      total: block.total,
-      centre: { number: block.total.count, label: block.total.label },
-      // Which drawing the sheet's chart is, so the preview shows the same one
-      // the file holds rather than picking its own.
-      drawing: chartSpec.type === 'bar' ? 'bar' : 'ring'
-    })
 
     const at = charts.length
     charts.push(Object.assign({
@@ -191,9 +174,6 @@ function buildChartSheet (report) {
     heading: 'Submissions',
     statusLabel: 'Status',
     countLabel: 'Producers',
-    // The report page's own caption for this ring's figures table. Screen
-    // only — a caption is not a cell and is not written to the sheet.
-    caption: 'Obligated producers in each state, with counts and percentages',
     parts: report.segments,
     total: { label: 'Total producers', count: report.totals.totalProducers }
   }, {
@@ -215,7 +195,6 @@ function buildChartSheet (report) {
     heading: 'Cancelled submissions',
     statusLabel: 'Reason',
     countLabel: 'Submissions',
-    caption: 'Every cancelled submission grouped by the reason the regulator gave',
     parts: report.cancellationReasonSegments,
     total: {
       label: 'Cancelled submissions',
@@ -236,7 +215,6 @@ function buildChartSheet (report) {
     heading: '[Chart title]',
     statusLabel: 'Status',
     countLabel: 'Producers',
-    caption: '[Table caption]',
     parts: [
       {
         key: 'accepted',
@@ -265,7 +243,6 @@ function buildChartSheet (report) {
     headers: ['', '', ''],
     rows: rows,
     boldRows: boldRows,
-    blocks: blocks,
     // Wide enough for the longest state and reason the report has; the counts
     // and the percentages need nothing like as much.
     columnWidths: [46, 14, 14],

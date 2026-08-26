@@ -95,10 +95,16 @@
    Two files, not one. The workbook is the report as the page has it — a sheet
    per list, each with only the columns its list needs. The single sheet is the
    same period flattened to one row per producer, for a reader who wants to
-   filter rather than to read. #}
+   filter rather than to read. Both open on the charts sheet.
+
+   The links hand the file over rather than opening a page that draws it. That
+   page existed because nobody reviewing a prototype can open an .xlsx from it,
+   and it drew each sheet cell for cell — but the sheet these files now open on
+   is three charts, which a table of cells cannot show, so the page was left
+   describing the file rather than being it. #}
 <p class="govuk-body govuk-!-margin-bottom-8">
-  <a class="govuk-link" href="{{ journeyBase }}/view-report-workbook">Download report (workbook)</a><br>
-  <a class="govuk-link" href="{{ journeyBase }}/view-report-flat">Download report (CSV)</a>
+  <a class="govuk-link" href="{{ journeyBase }}/export-report-workbook">Download report (workbook)</a><br>
+  <a class="govuk-link" href="{{ journeyBase }}/export-report-flat">Download report (all data in one tab)</a>
 </p>
 
 {# Both doughnut designs draw the same figures in the same places, so every

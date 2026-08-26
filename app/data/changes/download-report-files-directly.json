@@ -1,0 +1,35 @@
+{
+  "slug": "download-report-files-directly",
+  "title": "Download the report files instead of opening them in the browser",
+  "type": "change",
+  "categories": [
+    "logic",
+    "content"
+  ],
+  "date": "2026-08-26",
+  "why": "The report's download links opened a page that redrew the file instead of handing it over, and that page could not show the charts sheet at all — so the sheet the files now open on was the one thing it could not draw.\n\n**What changed**\n\n- All four links download the file. The pages that showed a file in the browser are gone.\n- The direct producers' single-sheet file is now a workbook, not a CSV. It opens on the same **Charts** sheet as the other one, with all 390 producers on an **All data** sheet behind it.\n- Its link now reads **Download report (all data in one tab)**. It said \"(CSV)\", which the file no longer is.\n- Nothing about the sheets themselves changed — same columns, same rows, same order.\n\n**Why the page went**\n\n- It existed because nobody reviewing a prototype can open an .xlsx from it, and it drew each sheet cell for cell.\n- A chart is a drawing in the file. Cells cannot show one, so on the charts sheet the page described the file rather than being it — two things claiming to be the same file, showing different content.\n\n**Not included**\n\n- The compliance schemes' single-sheet file is still a CSV, and its link still reads \"(CSV)\", which is correct for it. It has no charts sheet yet, so nothing about it needs a workbook. When the charts are applied to schemes, that file and its label will need the same change.\n- The `[Chart title]` placeholder on the bar chart is still open for a content designer, as is the **All data** sheet name.",
+  "milestones": [
+    "coc-iteration-1",
+    "coc-iteration-2"
+  ],
+  "needs": [
+    "XC-3"
+  ],
+  "pages": [
+    {
+      "label": "Period report — direct producers",
+      "url": "/v3/certificates-of-compliance/allocation/admin-user/dp-report?producer-type=direct-producer"
+    },
+    {
+      "label": "Period report — compliance schemes",
+      "url": "/v3/certificates-of-compliance/allocation/admin-user/dp-report?producer-type=compliance-scheme"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Download links",
+      "before": "changes/download-report-files-directly/before--download-links.png",
+      "after": "changes/download-report-files-directly/after--download-links.png"
+    }
+  ]
+}
