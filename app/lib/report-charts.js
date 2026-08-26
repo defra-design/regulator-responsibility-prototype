@@ -24,7 +24,7 @@
 // figures tables the report page puts beside each ring, in the same order,
 // under the same headings.
 //
-// Exports: buildChartSheet, injectCharts
+// Exports: buildChartSheet, buildSchemeChartSheet, injectCharts
 //
 // ============================================
 
@@ -120,23 +120,80 @@ function buildBlock (block, startRow) {
 }
 
 /**
+ * What a population calls its figures.
+ *
+ * The two reports count different things against different tests — a producer
+ * is measured against a recycling obligation, a scheme under Regulation 43 —
+ * so each names its count column and its whole in its own words. Everything
+ * else about the sheet is the same, which is why there is one builder and two
+ * of these rather than two builders.
+ *
+ * The words are the report page's own, so a figure is called the same thing on
+ * the page and in the file.
+ */
+const PRODUCERS = {
+  countLabel: 'Producers',
+  totalLabel: 'Total producers',
+  totalOf: function (report) { return report.totals.totalProducers }
+}
+
+const SCHEMES = {
+  countLabel: 'Schemes',
+  totalLabel: 'Total schemes',
+  totalOf: function (report) { return report.totals.totalSchemes }
+}
+
+// Accepted as ONE figure, and what was never sent, taken from the ring's own
+// segments rather than counted again.
+//
+// The first chart is a re-cut of the second, not a separate count: its two bars
+// are the ring's three arcs with the two accepted ones added together. Built
+// from those segments the two cannot disagree — the counts are the same counts
+// and the percentages are the ring's, which are rounded to total 100. Counting
+// the population a second time here is how a bar ends up one off a ring drawn
+// from the same data.
+//
+// Accepted is every segment whose key says so, so a population that splits its
+// accepted states differently — a scheme is Regulation 43 compliant or not, a
+// producer met its recycling obligation or did not — needs nothing added here.
+function acceptedAndOutstanding (segments) {
+  const sum = function (parts, field) {
+    return parts.reduce(function (total, part) { return total + part[field] }, 0)
+  }
+  const accepted = segments.filter(function (segment) {
+    return segment.key.indexOf('accepted') === 0
+  })
+  const outstanding = segments.filter(function (segment) {
+    return segment.key === 'not-submitted'
+  })
+
+  return [
+    { key: 'accepted', label: 'Accepted', count: sum(accepted, 'count'), percent: sum(accepted, 'percent') },
+    { key: 'not-submitted', label: 'Not submitted', count: sum(outstanding, 'count'), percent: sum(outstanding, 'percent') }
+  ]
+}
+
+/**
  * The charts sheet: the figures, and the charts that point at them.
  *
  * Returns the same { section, name, tabName, count, headers, rows } shape
- * report-workbook.js builds every other sheet in, so the page that previews
- * the workbook renders this sheet through the path it already has, plus the
- * chart definitions the injection step needs.
+ * report-workbook.js builds every other sheet in, plus the chart definitions
+ * the injection step needs.
  *
  * `headers` is three empty strings rather than column names: this sheet's
  * first row is a block heading, not a header row, so naming columns here would
- * put a header band above a sheet that has three of its own further down. The
- * three keep the preview's lettered columns and its row numbers lined up with
- * the file.
+ * put a header band above a sheet that has three of its own further down.
  *
- * @param {Object} report - the view model from buildReportViewModel
+ * ORDER. Widest first, then narrower. The sheet answers "did it arrive?", then
+ * "and was it any good?", then "what did we send back?" — so the two bars open
+ * it, the three-state ring follows, and the reasons ring, which is of
+ * cancellations rather than of organisations, comes last.
+ *
+ * @param {Object} report - a producer or scheme view model
+ * @param {Object} population - PRODUCERS or SCHEMES
  * @returns {Object} the sheet, with a `charts` array
  */
-function buildChartSheet (report) {
+function buildSheet (report, population) {
   const rows = []
   const charts = []
   const boldRows = []
@@ -168,29 +225,53 @@ function buildChartSheet (report) {
     }, chartSpec))
   }
 
-  // 1. THE PERIOD RING. Every obligated producer ends the period in exactly
-  //    one of these states, so the three tile the whole population.
+  const whole = { label: population.totalLabel, count: population.totalOf(report) }
+
+  // The ring colours, keyed by what a segment MEANS rather than by where it
+  // sits: accepted and meeting the test is a pass and accepted without meeting
+  // it is a fail, on both populations, and the absence of a submission is grey.
+  const stateColour = function (segment) {
+    return {
+      'accepted-met': COLOURS.green,
+      'accepted-not-met': COLOURS.red,
+      'not-submitted': COLOURS.darkGrey
+    }[segment.key] || COLOURS.darkGrey
+  }
+
+  // 1. DID IT ARRIVE. Two bars over the whole population — everything that was
+  //    accepted, against everything that was never sent.
   addChart({
-    heading: 'Submissions',
+    heading: 'Total submissions',
     statusLabel: 'Status',
-    countLabel: 'Producers',
-    parts: report.segments,
-    total: { label: 'Total producers', count: report.totals.totalProducers }
+    countLabel: population.countLabel,
+    parts: acceptedAndOutstanding(report.segments),
+    total: whole
   }, {
-    type: 'doughnut',
-    colours: report.segments.map(function (segment) {
-      return {
-        'accepted-met': COLOURS.green,
-        'accepted-not-met': COLOURS.red,
-        'not-submitted': COLOURS.darkGrey
-      }[segment.key] || COLOURS.darkGrey
-    })
+    type: 'bar',
+    // Blue for accepted because it is neither the pass nor the fail — it is
+    // both of them added together, and the ring below splits it into the two.
+    colours: [COLOURS.blue, COLOURS.darkGrey]
   })
 
-  // 2. THE REASONS RING. A ring of CANCELLATIONS, not of producers: a reason
-  //    belongs to a decision, and a producer cancelled twice for two reasons
-  //    appears under both. It is read against its own whole, which is why each
-  //    block carries its own total rather than sharing one.
+  // 2. AND WAS IT ANY GOOD. The same whole, split three ways. Every
+  //    organisation ends the period in exactly one of these states, so the
+  //    three tile the population and the ring cannot misstate the proportion.
+  addChart({
+    heading: 'Submissions by status',
+    statusLabel: 'Status',
+    countLabel: population.countLabel,
+    parts: report.segments,
+    total: whole
+  }, {
+    type: 'doughnut',
+    colours: report.segments.map(stateColour)
+  })
+
+  // 3. WHAT DID WE SEND BACK. A ring of CANCELLATIONS, not of organisations: a
+  //    reason belongs to a decision, and an organisation cancelled twice for
+  //    two reasons appears under both. It is read against its own whole, which
+  //    is why this block carries its own total rather than sharing the one
+  //    above.
   addChart({
     heading: 'Cancelled submissions',
     statusLabel: 'Reason',
@@ -202,37 +283,11 @@ function buildChartSheet (report) {
     }
   }, {
     type: 'doughnut',
+    // The colours mean nothing here. These are reasons, not a pass and a fail,
+    // so they take the page's plain categorical set, keyed by the group's rank.
     colours: report.cancellationReasonSegments.map(function (segment, at) {
       return REASON_COLOURS[at % REASON_COLOURS.length]
     })
-  })
-
-  // 3. THE TWO-BAR READ of the same population as the first ring: the two
-  //    accepted states added together, against the producers who sent nothing.
-  //    No new figures — Accepted is the grouping the ring already carries in
-  //    its figures table, and the two bars add up to the same whole.
-  addChart({
-    heading: '[Chart title]',
-    statusLabel: 'Status',
-    countLabel: 'Producers',
-    parts: [
-      {
-        key: 'accepted',
-        label: report.acceptedGroup.label,
-        count: report.acceptedGroup.count,
-        percent: report.acceptedGroup.percent
-      },
-      {
-        key: 'not-submitted',
-        label: 'Not submitted',
-        count: report.totals.notSubmitted,
-        percent: notSubmittedPercent(report)
-      }
-    ],
-    total: { label: 'Total producers', count: report.totals.totalProducers }
-  }, {
-    type: 'bar',
-    colours: [COLOURS.blue, COLOURS.darkGrey]
   })
 
   return {
@@ -250,14 +305,26 @@ function buildChartSheet (report) {
   }
 }
 
-// The not-submitted share, taken from the ring's own segment rather than
-// recalculated — the ring's percentages are rounded to add to 100, so a second
-// calculation here could disagree with the page by a point.
-function notSubmittedPercent (report) {
-  const matches = report.segments.filter(function (segment) {
-    return segment.key === 'not-submitted'
-  })
-  return matches.length ? matches[0].percent : 0
+/**
+ * The direct producers' charts sheet.
+ *
+ * @param {Object} report - the view model from buildReportViewModel
+ * @returns {Object} the sheet, with a `charts` array
+ */
+function buildChartSheet (report) {
+  return buildSheet(report, PRODUCERS)
+}
+
+/**
+ * The compliance schemes' charts sheet — the same three charts over the
+ * population that is judged under Regulation 43 rather than against a
+ * recycling obligation.
+ *
+ * @param {Object} schemeReport - the view model from buildSchemeReportViewModel
+ * @returns {Object} the sheet, with a `charts` array
+ */
+function buildSchemeChartSheet (schemeReport) {
+  return buildSheet(schemeReport, SCHEMES)
 }
 
 // ============================================
@@ -548,6 +615,7 @@ async function injectCharts (buffer, opts) {
 
 module.exports = {
   buildChartSheet,
+  buildSchemeChartSheet,
   injectCharts,
   CHART_SHEET_NAME,
   COLOURS,

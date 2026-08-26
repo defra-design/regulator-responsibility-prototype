@@ -179,7 +179,7 @@ async function buildWorkbook (sheets, report, opts) {
   // The charts themselves are not ExcelJS's to draw — see report-charts.js —
   // so the sheet is built here with its figures and the charts are added to
   // the finished file below.
-  const chartSheet = options.charts ? reportCharts.buildChartSheet(report) : null
+  const chartSheet = options.chartSheetFor ? options.chartSheetFor(report) : null
   if (chartSheet) buildChartWorksheet(workbook, chartSheet)
 
   buildSheetTables(sheets, report).forEach(function (sheet) {
@@ -272,13 +272,15 @@ function workbookFilename (opts) {
  * @returns {Promise<Object>} { filename, body }
  */
 function buildReportWorkbook (report, opts) {
-  return buildWorkbook(SHEETS, report,
-    Object.assign({}, opts, { population: 'direct-producers', charts: true }))
+  return buildWorkbook(SHEETS, report, Object.assign({}, opts, {
+    population: 'direct-producers',
+    chartSheetFor: reportCharts.buildChartSheet
+  }))
 }
 
 /**
- * The direct producers' OTHER file: the whole period on one sheet, one row per
- * producer, behind the same charts sheet.
+ * A population's OTHER file: the whole period on one sheet, one row per
+ * organisation, behind the same charts sheet.
  *
  * It was a CSV, which is the right shape for one table of plain text and the
  * wrong one for a chart — a CSV has no sheets to put a chart on and no way to
@@ -288,9 +290,10 @@ function buildReportWorkbook (report, opts) {
  * The sheet itself is unchanged — same columns, same order, same rows, built
  * by the same function the CSV was built from.
  *
- * @param {Object} report - the view model from buildReportViewModel
- * @param {Array} outcomeRows - from buildCombinedReportRows
- * @param {Object} opts - { complianceYear, downloadedOn, filePrefix }
+ * @param {Object} report - a producer or scheme view model
+ * @param {Array} outcomeRows - from buildCombinedReportRows or ...SchemeRows
+ * @param {Object} opts - { complianceYear, downloadedOn, filePrefix,
+ *                          chartSheetFor }
  * @returns {Promise<Object>} { filename, body }
  */
 async function buildFlatReportWorkbook (report, outcomeRows, opts) {
@@ -301,7 +304,7 @@ async function buildFlatReportWorkbook (report, outcomeRows, opts) {
   const workbook = new ExcelJS.Workbook()
   workbook.created = downloadedOn
 
-  const chartSheet = reportCharts.buildChartSheet(report)
+  const chartSheet = (options.chartSheetFor || reportCharts.buildChartSheet)(report)
   buildChartWorksheet(workbook, chartSheet)
 
   const worksheet = workbook.addWorksheet(FLAT_SHEET_NAME)
@@ -335,7 +338,10 @@ async function buildFlatReportWorkbook (report, outcomeRows, opts) {
  * @returns {Promise<Object>} { filename, body }
  */
 function buildSchemeReportWorkbook (schemeReport, opts) {
-  return buildWorkbook(SCHEME_SHEETS, schemeReport, Object.assign({}, opts, { population: 'compliance-schemes' }))
+  return buildWorkbook(SCHEME_SHEETS, schemeReport, Object.assign({}, opts, {
+    population: 'compliance-schemes',
+    chartSheetFor: reportCharts.buildSchemeChartSheet
+  }))
 }
 
 module.exports = {

@@ -15,6 +15,7 @@ var allSubmissions = require('../../data/submissions.json')
 var cocUtils = require('../../lib/coc-utils')
 var cocReport = require('../../lib/coc-report')
 var reportWorkbook = require('../../lib/report-workbook')
+var reportCharts = require('../../lib/report-charts')
 var teamConfig = require('../../data/team-config.json')
 var formatDisplayDate = require('../../utils/date-utils').formatDisplayDate
 var getObligationStatus = cocUtils.getObligationStatus
@@ -1763,21 +1764,10 @@ function registerM3AllocationRoutes (router) {
       })
   }
 
-  function sendAdminCsv (res, file) {
-    res.setHeader('Content-Type', 'text/csv; charset=utf-8')
-    res.setHeader('Content-Disposition', 'attachment; filename="' + file.filename + '"')
-    res.send(file.body)
-  }
-
-  // The producers' half is a WORKBOOK, not a CSV — it carries the charts sheet
-  // now and a CSV cannot hold a chart. See the block of the same name in
-  // main-coc.js. The schemes' half below is still a CSV: no charts sheet, so
-  // nothing about it needs a workbook.
-  function buildAdminFlatReport (req, res) {
-    var report = buildAdminReport(req)
-    reportWorkbook.buildFlatReportWorkbook(
-      report, cocReport.buildCombinedReportRows(report),
-      { complianceYear: COMPLIANCE_YEAR, population: 'Direct producers', filePrefix: 'direct-producers' })
+  // Both halves are WORKBOOKS, not CSVs — each carries a charts sheet now and
+  // a CSV cannot hold a chart. See the block of the same name in main-coc.js.
+  function sendAdminWorkbook (res, building) {
+    building
       .then(function (file) {
         res.setHeader('Content-Type',
           'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
@@ -1790,11 +1780,23 @@ function registerM3AllocationRoutes (router) {
       })
   }
 
+  function buildAdminFlatReport (req, res) {
+    var report = buildAdminReport(req)
+    sendAdminWorkbook(res, reportWorkbook.buildFlatReportWorkbook(
+      report, cocReport.buildCombinedReportRows(report),
+      { complianceYear: COMPLIANCE_YEAR, population: 'Direct producers', filePrefix: 'direct-producers' }))
+  }
+
   function buildAdminFlatSchemeReport (req, res) {
     var report = buildAdminSchemeReport(req)
-    sendAdminCsv(res, cocReport.buildFlatReportCsv(
+    sendAdminWorkbook(res, reportWorkbook.buildFlatReportWorkbook(
       report, cocReport.buildCombinedSchemeRows(report),
-      { complianceYear: COMPLIANCE_YEAR, population: 'Compliance schemes', filePrefix: 'compliance-schemes' }))
+      {
+        complianceYear: COMPLIANCE_YEAR,
+        population: 'Compliance schemes',
+        filePrefix: 'compliance-schemes',
+        chartSheetFor: reportCharts.buildSchemeChartSheet
+      }))
   }
 
   var adminReportBase = '/certificates-of-compliance/allocation/admin-user/'

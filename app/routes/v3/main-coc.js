@@ -16,6 +16,7 @@ var certificatesData = require('../../data/certificates.json')
 var cocUtils = require('../../lib/coc-utils')
 var cocReport = require('../../lib/coc-report')
 var reportWorkbook = require('../../lib/report-workbook')
+var reportCharts = require('../../lib/report-charts')
 var dateUtils = require('../../utils/date-utils')
 var getObligationStatus = cocUtils.getObligationStatus
 var getMaterialBreakdown = cocUtils.getMaterialBreakdown
@@ -2226,19 +2227,11 @@ function registerMainCocRoutes (router) {
   // organisation, which is the shape to filter. See "THE PERIOD AS ONE SHEET"
   // in app/lib/coc-report.js for what each column is for.
   //
-  // The producers' half is a WORKBOOK, not a CSV. It was a CSV while it was one
+  // Both halves are WORKBOOKS, not CSVs. They were CSVs while each was one
   // table of plain text — one table has no sheets to keep apart and a CSV opens
-  // anywhere. It carries the charts sheet now, and a CSV cannot hold a chart at
-  // all, so the single sheet moved into a workbook to sit behind one. The sheet
-  // itself is unchanged.
-  //
-  // The schemes' half is still a CSV: it has no charts sheet, so nothing about
-  // it needs a workbook.
-  function sendCsv (res, file) {
-    res.setHeader('Content-Type', 'text/csv; charset=utf-8')
-    res.setHeader('Content-Disposition', 'attachment; filename="' + file.filename + '"')
-    res.send(file.body)
-  }
+  // anywhere. Each carries the charts sheet now, and a CSV cannot hold a chart
+  // at all, so the single sheet moved into a workbook to sit behind one. The
+  // sheets themselves are unchanged.
 
   function buildFlatReportExport (req, res) {
     var report = buildReport(req)
@@ -2254,13 +2247,14 @@ function registerMainCocRoutes (router) {
 
   function buildFlatSchemeReportExport (req, res) {
     var report = buildSchemeReport(req)
-    sendCsv(res, cocReport.buildFlatReportCsv(
+    sendWorkbook(res, reportWorkbook.buildFlatReportWorkbook(
       report,
       cocReport.buildCombinedSchemeRows(report),
       {
         complianceYear: COMPLIANCE_YEAR,
         population: 'Compliance schemes',
-        filePrefix: 'compliance-schemes'
+        filePrefix: 'compliance-schemes',
+        chartSheetFor: reportCharts.buildSchemeChartSheet
       }))
   }
 
