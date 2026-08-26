@@ -24,6 +24,7 @@
 
 const ExcelJS = require('exceljs')
 const cocReport = require('./coc-report')
+const reportCharts = require('./report-charts')
 
 // One sheet per tab, in the order the tabs appear on the page.
 //
@@ -170,6 +171,16 @@ async function buildWorkbook (sheets, report, opts) {
   const workbook = new ExcelJS.Workbook()
   workbook.created = downloadedOn
 
+  // FIRST, where a workbook is opened: the period at a glance, before the five
+  // lists behind it. A reader who wants the shape of the year never has to
+  // find it, and a reader who wants the organisations is one tab away.
+  //
+  // The charts themselves are not ExcelJS's to draw — see report-charts.js —
+  // so the sheet is built here with its figures and the charts are added to
+  // the finished file below.
+  const chartSheet = options.charts ? reportCharts.buildChartSheet(report) : null
+  if (chartSheet) buildChartWorksheet(workbook, chartSheet)
+
   buildSheetTables(sheets, report).forEach(function (sheet) {
     const columns = sheet.columns
     const worksheet = workbook.addWorksheet(sheet.tabName)
@@ -195,10 +206,40 @@ async function buildWorkbook (sheets, report, opts) {
     }
   })
 
+  const body = await workbook.xlsx.writeBuffer()
+
   return {
     filename: workbookFilename(options),
-    body: await workbook.xlsx.writeBuffer()
+    // The charts sheet was added first, so ExcelJS wrote it as sheet1.xml —
+    // which is how the injection finds the sheet to hang the drawing on.
+    body: chartSheet
+      ? await reportCharts.injectCharts(body, { sheetIndex: 1, charts: chartSheet.charts })
+      : body
   }
+}
+
+/**
+ * The charts sheet's cells.
+ *
+ * Not built through the loop above: that one is a table under a header row,
+ * and this sheet is three blocks of figures with a heading over each. It gets
+ * no autofilter and no frozen row for the same reason — there is no single
+ * header row here to filter on or to freeze.
+ *
+ * @param {Object} workbook - the ExcelJS workbook
+ * @param {Object} chartSheet - from buildChartSheet
+ */
+function buildChartWorksheet (workbook, chartSheet) {
+  const worksheet = workbook.addWorksheet(chartSheet.tabName)
+
+  worksheet.columns = chartSheet.columnWidths.map(function (width) {
+    return { width: width }
+  })
+
+  chartSheet.rows.forEach(function (cells) { worksheet.addRow(cells) })
+  chartSheet.boldRows.forEach(function (row) {
+    worksheet.getRow(row).font = { bold: true }
+  })
 }
 
 /**
@@ -230,7 +271,8 @@ function workbookFilename (opts) {
  * @returns {Promise<Object>} { filename, body }
  */
 function buildReportWorkbook (report, opts) {
-  return buildWorkbook(SHEETS, report, Object.assign({}, opts, { population: 'direct-producers' }))
+  return buildWorkbook(SHEETS, report,
+    Object.assign({}, opts, { population: 'direct-producers', charts: true }))
 }
 
 /**
@@ -253,7 +295,13 @@ function buildSchemeReportWorkbook (schemeReport, opts) {
  */
 function buildReportWorkbookPreview (report, opts) {
   const options = Object.assign({}, opts, { population: 'direct-producers' })
-  return { filename: workbookFilename(options), sheets: buildSheetTables(SHEETS, report) }
+  // The charts sheet is prepended here as it is added to the file above, so
+  // the preview's tabs are the file's tabs in the file's order. The page shows
+  // its figures; the charts drawn from them only exist in the download.
+  return {
+    filename: workbookFilename(options),
+    sheets: [reportCharts.buildChartSheet(report)].concat(buildSheetTables(SHEETS, report))
+  }
 }
 
 /**
