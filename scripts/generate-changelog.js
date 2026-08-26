@@ -110,19 +110,30 @@ function parseCommits (stdout) {
 // route is taken. Never delete a line: the commits it names are permanent.
 const MERGED_SLUGS = {
   'regulator-context-right-aligned-on-mobile': 'regulator-in-header-account-in-navigation',
-  // The report's two downloads were built and reworked over several days —
-  // charts added, then the browser preview of a file dropped, then the charts
-  // reordered and given to the compliance schemes. None of it has been built,
-  // so a reader has no use for the states in between: the seven records became
-  // one describing the files as they now are.
-  'cancellations-sheet-drop-cancellation-column': 'report-downloads',
-  'flat-report-cancellation-columns': 'report-downloads',
-  'charts-sheet-in-report-workbook': 'report-downloads',
-  'download-report-files-directly': 'report-downloads',
-  'charts-on-both-reports': 'report-downloads',
-  // Removed with the page they were about, and folded into the same record.
-  'view-report-spreadsheets-in-browser': 'report-downloads',
-  'report-viewer-empty-cells': 'report-downloads'
+  // THE PERIOD REPORT. Built and reworked over nine days across ten records —
+  // the charts, the cancellations, both populations, the two downloads. None of
+  // it has been built, so a reader keeping requirements in step has no use for
+  // the states in between: one record now describes the report as it stands.
+  //
+  // Every slug the work was ever tagged with points straight here. The lookup
+  // is one hop, not a chain, so a slug that was folded into another folded
+  // record has to be repointed at the final one rather than left in the middle.
+  'report-summary-d3-charts': 'csoc-period-report',
+  'donut-centre-figure-at-narrow-desktop': 'csoc-period-report',
+  'cancelled-producers-table-accessibility': 'csoc-period-report',
+  'report-status-tags-and-accepted-prefix': 'csoc-period-report',
+  'submission-history-on-report': 'csoc-period-report',
+  'csoc-report-both-populations': 'csoc-period-report',
+  'report-organisation-name-column': 'csoc-period-report',
+  'accepted-subtotal-on-the-period-report': 'csoc-period-report',
+  'report-downloads': 'csoc-period-report',
+  'cancellations-sheet-drop-cancellation-column': 'csoc-period-report',
+  'flat-report-cancellation-columns': 'csoc-period-report',
+  'charts-sheet-in-report-workbook': 'csoc-period-report',
+  'download-report-files-directly': 'csoc-period-report',
+  'charts-on-both-reports': 'csoc-period-report',
+  'view-report-spreadsheets-in-browser': 'csoc-period-report',
+  'report-viewer-empty-cells': 'csoc-period-report'
 }
 
 // "Change: my-slug" groups several commits into one piece of work.
