@@ -34,6 +34,9 @@ function buildWorkbookFileView (preview, opts) {
       count: sheet.count,
       headers: sheet.headers,
       rows: sheet.rows,
+      // Only the charts sheet has these: the figures its charts are drawn
+      // from, so the page can draw them too. Every other sheet is cells only.
+      blocks: sheet.blocks || null,
       url: options.sheetUrlFor ? options.sheetUrlFor(sheet.section) : null
     }
   })

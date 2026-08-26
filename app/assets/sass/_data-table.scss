@@ -249,4 +249,12 @@ $app-sheet-line: govuk-colour("mid-grey");
     // page to leave room for.
     max-height: 78vh;
   }
+
+  // The charts above the sheet keep the page's text width. The sheet itself
+  // runs the full window because a 22-column file needs it; a ring and its
+  // figures do not — across a 2000px window the ring sat alone in a third of
+  // it with its table stretched over the rest.
+  .app-sheet-charts {
+    max-width: 1100px;
+  }
 }

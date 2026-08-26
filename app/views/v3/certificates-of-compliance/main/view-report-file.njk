@@ -26,3 +26,14 @@
 {% block content %}
   {% include version ~ "/certificates-of-compliance/main/includes/report-file-viewer.njk" %}
 {% endblock %}
+
+{# The charts sheet draws the report's rings with d3-shape, as the report page
+   does. Loaded here rather than in the layout because only the pages that draw
+   a chart need it, and d3-path first — d3-shape reads it off the global when
+   there is no module loader. #}
+{% block bodyEnd %}
+  {{ super() }}
+  <script src="/public/javascripts/vendor/d3-path.min.js"></script>
+  <script src="/public/javascripts/vendor/d3-shape.min.js"></script>
+  <script src="/public/javascripts/report-pie.js"></script>
+{% endblock %}
