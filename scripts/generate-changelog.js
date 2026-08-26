@@ -109,7 +109,20 @@ function parseCommits (stdout) {
 // Add a line here whenever the record-a-change skill's "merge" or "remove"
 // route is taken. Never delete a line: the commits it names are permanent.
 const MERGED_SLUGS = {
-  'regulator-context-right-aligned-on-mobile': 'regulator-in-header-account-in-navigation'
+  'regulator-context-right-aligned-on-mobile': 'regulator-in-header-account-in-navigation',
+  // The report's two downloads were built and reworked over several days —
+  // charts added, then the browser preview of a file dropped, then the charts
+  // reordered and given to the compliance schemes. None of it has been built,
+  // so a reader has no use for the states in between: the seven records became
+  // one describing the files as they now are.
+  'cancellations-sheet-drop-cancellation-column': 'report-downloads',
+  'flat-report-cancellation-columns': 'report-downloads',
+  'charts-sheet-in-report-workbook': 'report-downloads',
+  'download-report-files-directly': 'report-downloads',
+  'charts-on-both-reports': 'report-downloads',
+  // Removed with the page they were about, and folded into the same record.
+  'view-report-spreadsheets-in-browser': 'report-downloads',
+  'report-viewer-empty-cells': 'report-downloads'
 }
 
 // "Change: my-slug" groups several commits into one piece of work.
@@ -161,7 +174,7 @@ function matchMilestones (files, milestones) {
     .map(function (milestone) { return milestone.id })
 }
 
-function toEntry (commits, githubRepo) {
+function toEntry (commits, githubRepo, slug) {
   // Commits arrive newest-first. The newest subject is the best one-line
   // summary we have for a group; a change record overrides it with a real
   // title anyway.
@@ -172,7 +185,14 @@ function toEntry (commits, githubRepo) {
   })
 
   return {
-    slug: readTrailer(newest.rawBody, 'Change'),
+    // The GROUP's slug, passed in, not the newest commit's trailer. Those two
+    // differ whenever MERGED_SLUGS has redirected the group: the commits carry
+    // the old slug forever and only the group knows the record they now belong
+    // to. Reading the trailer here put the old slug back on the entry, so the
+    // merge grouped the commits and then handed them to a record that had been
+    // deleted — and the card fell back to the commit subjects, which is the
+    // exact failure the map exists to prevent.
+    slug: slug || null,
     title: newest.subject,
     body: cleanBody(newest.rawBody),
     date: newest.isoDate.slice(0, 10),
@@ -222,7 +242,7 @@ function build (since) {
   })
 
   groups.forEach(function (group) {
-    const entry = toEntry(group.commits, githubRepo)
+    const entry = toEntry(group.commits, githubRepo, group.slug)
     group.milestoneIds.forEach(function (id) {
       byMilestone[id].push(entry)
     })

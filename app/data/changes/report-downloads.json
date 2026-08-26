@@ -1,0 +1,45 @@
+{
+  "slug": "report-downloads",
+  "title": "Download the period report as spreadsheets that open on charts",
+  "type": "new",
+  "categories": [
+    "visual",
+    "data"
+  ],
+  "date": "2026-08-26",
+  "why": "The period report can be taken away as two spreadsheets. Each opens on a Charts sheet, and both populations get both files.\n\n**The two files**\n\n- **Workbook** — a sheet per tab on the report, each with only the columns its list needs: the two accepted lists, not submitted, and cancellations counted two ways (one row per organisation, one row per cancellation).\n- **All data in one tab** — the same period flattened to one row per organisation, for filtering rather than reading. 390 producers, 14 schemes.\n\n**The charts sheet**\n\n- Three native Excel charts, in this order: **Total submissions** (a bar of accepted against not submitted), **Submissions by status** (a ring of the three states), **Cancelled submissions** (a ring of the reasons given).\n- Real charts, not pictures — resizable, recolourable, and pointed at cells on the sheet, so changing a figure moves the chart.\n- The figures beside them are the report page's own: 297 accepted and met, 78 accepted and not met, 15 not submitted, of 390 producers; 9, 2 and 3 of 14 schemes. The file cannot disagree with the page.\n- Colours match the rings on the page — green for met, red for not met, grey for the absence of a submission.\n\n**Worth knowing**\n\n- The links download the file. There is no page that shows a file in the browser; one existed and was removed, because a chart is a drawing and a page of cells cannot show it.\n- Cancellation columns that repeated down every row were cut from both files.\n- The page still calls the second chart \"Submissions\" where the file calls it \"Submissions by status\". Say if the page should follow.\n- The sheet names **Charts** and **All data** are placeholders for a content designer.",
+  "milestones": [
+    "coc-iteration-1",
+    "coc-iteration-2"
+  ],
+  "needs": [
+    "XC-3"
+  ],
+  "pages": [
+    {
+      "label": "Period report — direct producers",
+      "url": "/v3/certificates-of-compliance/allocation/admin-user/dp-report?producer-type=direct-producer"
+    },
+    {
+      "label": "Period report — compliance schemes",
+      "url": "/v3/certificates-of-compliance/allocation/admin-user/dp-report?producer-type=compliance-scheme"
+    }
+  ],
+  "samples": [
+    {
+      "label": "The two downloads",
+      "image": "changes/report-downloads/sample--download-links.png",
+      "fit": true,
+      "caption": "Both populations offer the same two files, under the same two labels.",
+      "alt": "Two links: Download report (workbook), and Download report (all data in one tab)."
+    },
+    {
+      "label": "The figures the charts are drawn from",
+      "image": "changes/report-downloads/sample--report-summary.png",
+      "fit": true,
+      "url": "/v3/certificates-of-compliance/allocation/admin-user/dp-report?producer-type=direct-producer",
+      "caption": "The report page. Every figure on the Charts sheet is this figure — 297, 78, 15 of 390.",
+      "alt": "A doughnut chart of 390 total producers beside a table: Accepted: met 297 (76%), Accepted: not met 78 (20%), Not submitted 15 (4%). Above the table, Accepted: 375 of 390 (96%)."
+    }
+  ]
+}
