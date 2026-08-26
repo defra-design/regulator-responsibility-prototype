@@ -1,9 +1,26 @@
 {
-  "generatedAt": "2026-08-26T07:44:26.518Z",
+  "generatedAt": "2026-08-26T07:53:04.398Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": "charts-sheet-in-report-workbook",
+        "title": "feat(reporting): draw the workbook's charts on its page, and give it a download",
+        "body": "The charts sheet showed as cells only. A chart is a drawing in the file and\na spreadsheet skin cannot render one, so the sheet that is entirely about\nthree charts was the one sheet the page could not show.\n\nThe page now draws the same three above the sheet, from the same figures,\nwith the components the report page draws them with — the shared ring macro\nfor the two rings and the report's bar-per-row table for the third. A change\nto a ring therefore reaches the report and this page together.\n\nThe Download link is back at the top of all four file pages. It was dropped\nwhen the pages started opening the file rather than handing it over, on the\ngrounds that nobody reviewing a prototype can open an .xlsx. That still holds\nfor the lists, which the page draws cell for cell, but not for a sheet whose\ncontent is a drawing.\n\n\nClaude-Session: https://claude.ai/code/session_01YUqpgvWoiDd7jMaPDU15xw",
+        "date": "2026-08-26",
+        "isoDate": "2026-08-26T08:53:03+01:00",
+        "fileCount": 9,
+        "commits": [
+          {
+            "sha": "9b3d7ab4b99b82f35d2e7f7221f06c4e5d21d639",
+            "shortSha": "9b3d7ab",
+            "subject": "feat(reporting): draw the workbook's charts on its page, and give it a download",
+            "isoDate": "2026-08-26T08:53:03+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9b3d7ab4b99b82f35d2e7f7221f06c4e5d21d639"
+          }
+        ]
+      },
       {
         "slug": "accepted-subtotal-on-the-period-report",
         "title": "fix(reporting): align the accepted states again, and bracket the percentage",
@@ -1483,26 +1500,26 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0c4f0f7b799c85e05bb413b026f1ac846987a16d"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "feat(main): drop organisation details from the reporting processes",
-        "body": "The Reporting page sub-navigation carried five processes. Organisation\ndetails is not one the regulator reports on, so it is removed and the\npage states four: certificates, approved and delegated people,\nregistration and packaging data.\n\nAlso sets activeTab on the Reporting render, as the two report pages\nalready do, so the sub-navigation knows which process it is on.",
-        "date": "2026-08-13",
-        "isoDate": "2026-08-13T09:07:34+01:00",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "33efc7b55b5c6ef958d31932339696abbffd0a62",
-            "shortSha": "33efc7b",
-            "subject": "feat(main): drop organisation details from the reporting processes",
-            "isoDate": "2026-08-13T09:07:34+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/33efc7b55b5c6ef958d31932339696abbffd0a62"
-          }
-        ]
       }
     ],
     "coc-iteration-2": [
+      {
+        "slug": "charts-sheet-in-report-workbook",
+        "title": "feat(reporting): draw the workbook's charts on its page, and give it a download",
+        "body": "The charts sheet showed as cells only. A chart is a drawing in the file and\na spreadsheet skin cannot render one, so the sheet that is entirely about\nthree charts was the one sheet the page could not show.\n\nThe page now draws the same three above the sheet, from the same figures,\nwith the components the report page draws them with — the shared ring macro\nfor the two rings and the report's bar-per-row table for the third. A change\nto a ring therefore reaches the report and this page together.\n\nThe Download link is back at the top of all four file pages. It was dropped\nwhen the pages started opening the file rather than handing it over, on the\ngrounds that nobody reviewing a prototype can open an .xlsx. That still holds\nfor the lists, which the page draws cell for cell, but not for a sheet whose\ncontent is a drawing.\n\n\nClaude-Session: https://claude.ai/code/session_01YUqpgvWoiDd7jMaPDU15xw",
+        "date": "2026-08-26",
+        "isoDate": "2026-08-26T08:53:03+01:00",
+        "fileCount": 9,
+        "commits": [
+          {
+            "sha": "9b3d7ab4b99b82f35d2e7f7221f06c4e5d21d639",
+            "shortSha": "9b3d7ab",
+            "subject": "feat(reporting): draw the workbook's charts on its page, and give it a download",
+            "isoDate": "2026-08-26T08:53:03+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9b3d7ab4b99b82f35d2e7f7221f06c4e5d21d639"
+          }
+        ]
+      },
       {
         "slug": "accepted-subtotal-on-the-period-report",
         "title": "fix(reporting): align the accepted states again, and bracket the percentage",
@@ -2784,37 +2801,6 @@
             "subject": "case notes - no data",
             "isoDate": "2026-07-20T10:55:14+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/bde222f93341b8b6ab7a1099325573ab30ee775a"
-          }
-        ]
-      },
-      {
-        "slug": "compact-search-results-table",
-        "title": "fix(coc): size the empty-state labels with the compact table rows",
-        "body": "Why \"Not applicable\" and \"No data\" set their own font size, so they stayed\nat 19px inside the 16px tables and wrapped onto two lines.\n\nCovers the search results on the admin, basic and self-organising views\nand in main, and the submission tables on the same pages, which had the\nsame problem before the compact change.",
-        "date": "2026-07-17",
-        "isoDate": "2026-07-17T14:05:19+01:00",
-        "fileCount": 7,
-        "commits": [
-          {
-            "sha": "da4fb1479484ffee4cf75424f43fd217a1858176",
-            "shortSha": "da4fb14",
-            "subject": "fix(coc): size the empty-state labels with the compact table rows",
-            "isoDate": "2026-07-17T14:05:19+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/da4fb1479484ffee4cf75424f43fd217a1858176"
-          },
-          {
-            "sha": "cde8e7f0400784b2e49874f991f9d53204939780",
-            "shortSha": "cde8e7f",
-            "subject": "style(main): match search results table to the submission tables",
-            "isoDate": "2026-07-17T13:06:49+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/cde8e7f0400784b2e49874f991f9d53204939780"
-          },
-          {
-            "sha": "4779407ce9b6210039025d96cec05a7567feebb9",
-            "shortSha": "4779407",
-            "subject": "style(allocation): match search results table to the submission tables",
-            "isoDate": "2026-07-17T11:58:15+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4779407ce9b6210039025d96cec05a7567feebb9"
           }
         ]
       }
