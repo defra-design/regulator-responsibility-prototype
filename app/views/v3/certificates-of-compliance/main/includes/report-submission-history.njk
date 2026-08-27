@@ -117,20 +117,17 @@
       </ol>
     {% endset %}
 
-    {# The organisation name is the way into the story — it opens the submission
-       the last decision was taken on, which carries the full history table. #}
-    {% set orgHtml %}
-      <a class="govuk-link govuk-link--no-visited-state" href="{{ row.viewUrl }}">{{ row.orgName }}</a>
-    {% endset %}
+    {# The organisation name is plain text. This is a report — the reader is
+       counting and comparing, not opening a case — and a column of links
+       invited a click that only ever led away from the figures. #}
 
-    {# Every cell carries data-sort-value. A cell holding a link sorts by its
-       href without one, so Organisation would sort by URL; the others hold
-       markup or a number the sort would read as text. firstCellIsHeader keeps
-       both classes and attributes on the cell it turns into a th, and MoJ's
-       sort reads "td, th", so making Organisation a row header costs the
-       sorting nothing. #}
+    {# Every cell carries data-sort-value. The cells holding markup or a number
+       would otherwise sort as text. firstCellIsHeader keeps both classes and
+       attributes on the cell it turns into a th, and MoJ's sort reads
+       "td, th", so making Organisation a row header costs the sorting
+       nothing. #}
     {% set historyRows = (historyRows.push([
-      { html: orgHtml, classes: "govuk-body-s", attributes: { "data-sort-value": row.orgName } },
+      { text: row.orgName, classes: "govuk-body-s", attributes: { "data-sort-value": row.orgName } },
       { text: row.orgId, classes: "govuk-body-s", attributes: { "data-sort-value": row.orgId } },
       { text: row.cancellations, format: "numeric", classes: "govuk-body-s", attributes: { "data-sort-value": row.cancellations } },
       { html: journeyHtml, classes: "govuk-body-s", attributes: { "data-sort-value": row.journeyEndedLabel } }
@@ -216,9 +213,6 @@
      where there is one row to hang them on. #}
   {% set cancellationRows = [] %}
   {% for row in historyReport.cancellationEvents %}
-    {% set eventOrgHtml %}
-      <a class="govuk-link govuk-link--no-visited-state" href="{{ row.viewUrl }}">{{ row.orgName }}</a>
-    {% endset %}
     {% set eventByHtml %}
       {% if row.by %}{{ row.by }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
     {% endset %}
@@ -231,7 +225,7 @@
     {# The date sorts on dateIso, not on the words. "14 January 2027" sorted as
        text puts April before January and 2027 among 2026. #}
     {% set cancellationRows = (cancellationRows.push([
-      { html: eventOrgHtml, classes: "govuk-body-s", attributes: { "data-sort-value": row.orgName } },
+      { text: row.orgName, classes: "govuk-body-s", attributes: { "data-sort-value": row.orgName } },
       { text: row.orgId, classes: "govuk-body-s", attributes: { "data-sort-value": row.orgId } },
       { html: eventDateHtml, classes: "govuk-body-s", attributes: { "data-sort-value": row.dateIso } },
       { html: eventByHtml, classes: "govuk-body-s", attributes: { "data-sort-value": row.by } },
