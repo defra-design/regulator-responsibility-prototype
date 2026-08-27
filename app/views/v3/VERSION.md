@@ -28,12 +28,8 @@ v3/
 │   ├── notifications/               # Bulk email notifications and contacted tags
 │   ├── allocation/                  # Case allocation, distribution, and assignment
 │   └── exploration/                # Early filter variant experiments (7 variants)
-├── approved-person-applications/   # Approved person review
 ├── manage-account/                 # Account/team management
-├── manage-organisation-details/    # Org detail change review
-├── manage-registration/            # Registration grant/refuse
-├── packaging-data/                 # Packaging data review
-├── change-org-and-approved-persons/ # Multi-step org/AP change (not routed)
+├── manage-registration/            # File-download page only, linked from the caseworking journeys
 ├── org-single-view/                # Single view of an org (all data in one place)
 └── includes/                       # Shared template fragments
 ```
@@ -93,10 +89,6 @@ All variants share `buildListPageContext()` — identical data, different presen
 - `detail-signer.njk` — Signer info + CH validation
 - `detail-history.njk` — Prior years' outcomes
 - `activity-log.njk` — Timestamped activity cards with type-coloured tags
-- `filter-certificates.njk` — Unified filter panel
-- `filter-review.njk` — Review tab filter panel
-- `filter-completed.njk` — Completed tab filter panel
-- `filter-tracking.njk` — In-progress tab filter panel
 
 ## Change log
 
