@@ -1,9 +1,26 @@
 {
-  "generatedAt": "2026-08-27T11:58:57.800Z",
+  "generatedAt": "2026-08-27T14:33:37.982Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": null,
+        "title": "chore(v3): remove folders left behind by earlier renames",
+        "body": "Why three sets of files in v3 were leftovers with nothing reaching them:\n\n- certificates-of-compliance/mvp/ held only a scenarios.json stub the\n  scaffolder had regenerated in the empty folder after mvp/ became main/.\n- index-page/ was a workspace whose own README said \"Status: Empty\", and\n  whose link off the project home page was removed in August.\n- exploration/includes/filter-*.njk were described by VERSION.md while no\n  template included them.\n\nThe mvp/ path stays in milestones.json historicalPaths so the card keeps\nits history from before the rename.\n\nClaude-Session: https://claude.ai/code/session_01GcDzzd7VeAeULhR48JWaDr",
+        "date": "2026-08-27",
+        "isoDate": "2026-08-27T15:33:06+01:00",
+        "fileCount": 7,
+        "commits": [
+          {
+            "sha": "3dbbda9e380dd7716ac2513e12c5e0e182908fab",
+            "shortSha": "3dbbda9",
+            "subject": "chore(v3): remove folders left behind by earlier renames",
+            "isoDate": "2026-08-27T15:33:06+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3dbbda9e380dd7716ac2513e12c5e0e182908fab"
+          }
+        ]
+      },
       {
         "slug": "remove-charts-from-report-workbooks",
         "title": "change(reporting): drop the charts sheet from the report workbooks",
@@ -1733,23 +1750,6 @@
             "subject": "refactor(coc): move the submission-lifecycle logic into coc-utils",
             "isoDate": "2026-07-17T09:56:02+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9f2a54ad3f65895aa027e254f4b26232dcbc2bec"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "chore(coc): drop the stale mvp/scenarios.json stub",
-        "body": "Why the mvp/ -> main/ rename in f1c94e9 left this file behind as the only\ntracked path under mvp/. It is an empty stub — every title and purpose\nblank, scenarios []. The populated file main/scenarios.json supersedes it,\nso nothing is lost.",
-        "date": "2026-07-16",
-        "isoDate": "2026-07-16T11:53:51+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "268ec583f288eadf548c28ff288f377aa0f95d51",
-            "shortSha": "268ec58",
-            "subject": "chore(coc): drop the stale mvp/scenarios.json stub",
-            "isoDate": "2026-07-16T11:53:51+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/268ec583f288eadf548c28ff288f377aa0f95d51"
           }
         ]
       }
@@ -4444,6 +4444,23 @@
     ],
     "caseworking-compliance-workflows": [
       {
+        "slug": "remove-unbuilt-journeys-from-v3",
+        "title": "change(v3): remove the five journeys we have not designed yet",
+        "body": "Why every page behind these five index links was character-for-character\nidentical to its v1 original, with no design work since March. Leaving\nthem in v3 made the version look further along than it is, and gave no\nway to tell a designed page from an untouched copy.\n\nRemoved from v3: approved-person-applications, manage-organisation-details,\npackaging-data, manage-registration and change-org-and-approved-persons,\nwith their filter includes and the links to them on /v3/regulator-index and\nthe producer view index. The change-org journey could not be completed at\nall — its route module was imported but never registered, so every form\nPOST 404'd.\n\nKept: manage-registration/file-download.njk, which the caseworking\nallocation and direct-registrants journeys link to, and\nincludes/manage-registration/summary-card-comments.njk, which\nlayouts/v3.njk imports for every v3 page.\n\nAll five journeys are unchanged and still work under /v1.\n\n\nClaude-Session: https://claude.ai/code/session_01GcDzzd7VeAeULhR48JWaDr",
+        "date": "2026-08-27",
+        "isoDate": "2026-08-27T15:33:21+01:00",
+        "fileCount": 40,
+        "commits": [
+          {
+            "sha": "2df2cab75922b65be636cb460d526156ecd14cd8",
+            "shortSha": "2df2cab",
+            "subject": "change(v3): remove the five journeys we have not designed yet",
+            "isoDate": "2026-08-27T15:33:21+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2df2cab75922b65be636cb460d526156ecd14cd8"
+          }
+        ]
+      },
+      {
         "slug": "manage-your-account-back-on-the-index",
         "title": "docs(design-patterns): bring the header pattern in line with the empty band",
         "body": "Why the pattern page and the implementation notes both described a band\ncarrying links, and embedded a live example that still rendered two.\n\nThe example at /v3/branding/examples/header-with-navigation now passes an\nempty navigation list, which is what every branded page renders. The\nservice-navigation example next door keeps its two links — the component\nis what that one is showing.\n\nBoth pages say the band answers where you are and who you are, that a\ntask belongs on the index page rather than in the chrome, and that sub\nnavigation links can be added to either page whenever one earns its\nplace: they are data on res.locals, so one entry in buildNavigation puts\na link on every branded page with no template change.\n\nThe service-navigation pattern page offered \"managing an account\" as its\nexample of a service-wide link, which is now the counter-example. That\nbullet is reworded and a \"when not to use\" bullet says so outright.",
@@ -4968,23 +4985,6 @@
             "subject": "Let checks in any part be worked in any order",
             "isoDate": "2026-07-07T12:49:32+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d6430d43291b6d09c1817a086d53fb1c842b306d"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Apply design-review fixes to the locked state and team-lead hint",
-        "body": "The locked check-detail message names the actual earlier part instead\nof hardcoding 'registration details', and the team-lead detail hint\ngains the standard top margin used by other secondary hint lines.",
-        "date": "2026-07-07",
-        "isoDate": "2026-07-07T09:51:10+01:00",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "7035e571d60775048066d79a80e6296f8a6b464a",
-            "shortSha": "7035e57",
-            "subject": "Apply design-review fixes to the locked state and team-lead hint",
-            "isoDate": "2026-07-07T09:51:10+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7035e571d60775048066d79a80e6296f8a6b464a"
           }
         ]
       }
