@@ -168,7 +168,7 @@ function matchMilestones (files, milestones) {
       // git reports each path as it was at the time, so a folder renamed in
       // May only matches history through its old name.
       const prefixes = milestone.paths.concat(milestone.historicalPaths || [])
-      // Two cards can share a folder — the direct-registrants design options
+      // Two cards can share a folder — the registration design options
       // sit inside the registration folder but are their own milestone. The
       // broader card carves them back out with excludePaths, so a commit
       // touching one lands on the design card alone rather than on both.

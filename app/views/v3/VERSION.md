@@ -29,7 +29,7 @@ v3/
 │   ├── allocation/                  # Case allocation, distribution, and assignment
 │   └── exploration/                # Early filter variant experiments (7 variants)
 ├── manage-account/                 # Account/team management
-├── manage-registration/            # File-download page only, linked from the caseworking journeys
+├── registration/                   # Registration allocation and review, both producer types
 ├── org-single-view/                # Single view of an org (all data in one place)
 └── includes/                       # Shared template fragments
 ```

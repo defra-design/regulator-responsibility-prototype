@@ -32,9 +32,9 @@ const { registerDataComparisonRoutes } = require('./data-comparison');
 const { registerComplianceCheckingRoutes } = require('./compliance-checking');
 const { registerBasicUserHomepageRoutes } = require('./basic-user-homepage');
 const { registerSubmissionFilesRoutes } = require('./submission-files');
-const { registerDirectRegistrantsRegistrationRoutes } = require('./direct-registrants-registration');
-const { registerDirectRegistrantsDetailsTabsRoutes } = require('./direct-registrants-details-tabs');
-const { registerDirectRegistrantsDetailsTasklistRoutes } = require('./direct-registrants-details-tasklist');
+const { registerRegistrationRoutes } = require('./registration');
+const { registerRegistrationDetailsTabsRoutes } = require('./registration-details-tabs');
+const { registerRegistrationDetailsTasklistRoutes } = require('./registration-details-tasklist');
 
 // Set default currentUser in session for v3 so assign/activity log works
 router.use(function (req, res, next) {
@@ -97,8 +97,35 @@ registerDataComparisonRoutes(router);
 registerComplianceCheckingRoutes(router);
 registerBasicUserHomepageRoutes(router);
 registerSubmissionFilesRoutes(router);
-registerDirectRegistrantsRegistrationRoutes(router);
-registerDirectRegistrantsDetailsTabsRoutes(router);
-registerDirectRegistrantsDetailsTasklistRoutes(router);
+registerRegistrationRoutes(router);
+registerRegistrationDetailsTabsRoutes(router);
+registerRegistrationDetailsTasklistRoutes(router);
+
+// ── Legacy URL redirects ─────────────────────────────────────────────
+// The registration journey lived at /v3/direct-registrants/registration/
+// until it was renamed — it always covered compliance schemes as well as
+// direct producers. The file-download page came out of manage-registration
+// at the same time. Docs, change records and milestone prototypeUrls still
+// carry the old paths, so redirect rather than break them.
+//
+// Registered last so a real page always wins over a redirect.
+router.get('/direct-registrants/registration/*', function (req, res) {
+  res.redirect(301, '/v3/registration/' + req.params[0] + urlSuffix(req));
+});
+
+router.get('/direct-registrants/registration', function (req, res) {
+  res.redirect(301, '/v3/registration' + urlSuffix(req));
+});
+
+router.get('/manage-registration/file-download', function (req, res) {
+  res.redirect(301, '/v3/registration/file-download' + urlSuffix(req));
+});
+
+// Query strings carry the orgId, tab and producer-type these pages need,
+// so a redirect that dropped them would land on the wrong view.
+function urlSuffix (req) {
+  const q = req.originalUrl.indexOf('?');
+  return q === -1 ? '' : req.originalUrl.slice(q);
+}
 
 module.exports = router;

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>Registration details — design options</title>
+  <meta name="description" content="Two built options for the direct-registrants registration details page: sectioned sub-navigation, and a compliance-checklist task list with automated checks">
+  <meta name="artifact-type" content="comparison">
+  <meta name="artifact-date" content="2026-08-24">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    .value-prop { border-left: 5px solid #0b0c0c; padding: 8px 0 8px 18px; margin: 24px 0; font-weight: 700; }
+    .shot { max-width: 100%; border: 1px solid #b1b4b6; margin: 8px 0 24px; }
+    @media print {
+      .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
+    }
+    </style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; All notes</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <!-- MoJ side navigation, as on the design-patterns pages. The .app-doc
+               styles flex this row and make the nav sticky, so the contents stays
+               at the left edge of the page the whole way down. -->
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#option-1-sectioned-details">Option 1 — sectioned details</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-2-task-list">Option 2 — task list</a></li>
+              <li class="moj-side-navigation__item"><a href="#how-they-differ">How they differ</a></li>
+              <li class="moj-side-navigation__item"><a href="#open-questions">Open questions</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+
+          <h1 class="govuk-heading-xl">Registration details — design options</h1>
+
+          <p class="govuk-body">The <a class="govuk-link" href="/v3/registration/admin-user/registration-details?orgId=212223">current registration details page</a> is one long scroll and holds no compliance-checking support — the real work of a registration review. Both options below are built and live alongside it; the current page is unchanged.</p>
+
+          <p class="value-prop">Option 1 reorganises the page we have. Option 2 reorganises the page around the work: the real EA registration checklist, with the checks a system can do already done.</p>
+
+          <section>
+            <h2 class="govuk-heading-l" id="option-1-sectioned-details">Option 1 — sectioned details</h2>
+            <p class="govuk-body"><a class="govuk-link" href="/v3/registration/admin-user/registration-details--tabs?orgId=212223">View option 1</a></p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>MoJ sub-navigation splits the page into Submission details, Compliance checks, Payment details and Submission history.</li>
+              <li>The organisation overview and the Grant, Query and Refuse actions sit above the navigation, always visible.</li>
+              <li>The Compliance checks section is a read-only view of the registration checklist's three bands (checked by the system, flags to review, checks to do) from the <a class="govuk-link" href="/v3/caseworking/compliance-checking?view=submission">compliance-checking POC</a>.</li>
+            </ul>
+            <img class="shot" src="/public/images/changes/registration-details-design-options/after--option-1-sectioned-details.png" alt="Option 1: organisation overview and action buttons above a four-section sub-navigation, showing the submission details section">
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l" id="option-2-task-list">Option 2 — task list</h2>
+            <p class="govuk-body"><a class="govuk-link" href="/v3/registration/admin-user/registration-details--task-list?orgId=212223">View option 2</a></p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>A compact submission-details overview, then the checklist as the page: the 28 registration checks from the <a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants">EA registration checklist for large direct registrants</a>, organised into the source checklist's own groupings.</li>
+              <li>Each task opens a check page carrying the verbatim check text and the submission data that check reads — the contextual information sits where the work happens.</li>
+              <li>Automated checks run for real against Companies House (company name, number, type, registered address, approved and delegated people as current officers) plus file-presence tests. Passing tasks show a green tick <strong class="govuk-tag govuk-tag--green">✓ Verified</strong> tag; judgement checks carry <strong class="govuk-tag govuk-tag--blue">Review</strong> with a mark-as-reviewed action; group and subsidiary checks resolve <strong class="govuk-tag govuk-tag--grey">Not applicable</strong> for non-group producers.</li>
+              <li>The Decision task (grant or refuse) cannot start until every task is verified, reviewed or not applicable.</li>
+            </ul>
+            <img class="shot" src="/public/images/changes/registration-details-design-options/after--option-2-task-list.png" alt="Option 2: compact submission details, then the compliance checklist as a task list with Verified, Review and Not applicable statuses and a gated Decision task">
+            <img class="shot" src="/public/images/changes/registration-details-design-options/after--option-2-companies-house-check-page.png" alt="Option 2 check page: four Companies House reference checks each showing submitted value, Companies House value and a green Matches Companies House result">
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l" id="how-they-differ">How they differ</h2>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">How the two options differ</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header"></th>
+                  <th scope="col" class="govuk-table__header">Option 1 — sectioned</th>
+                  <th scope="col" class="govuk-table__header">Option 2 — task list</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Organising idea</th>
+                  <td class="govuk-table__cell">The submission's information, in sections</td>
+                  <td class="govuk-table__cell">The reviewer's process, as tasks</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Compliance checks</th>
+                  <td class="govuk-table__cell">Read-only summary of the checklist bands</td>
+                  <td class="govuk-table__cell">Interactive — automated results, mark-as-reviewed, gated decision</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Decision actions</th>
+                  <td class="govuk-table__cell">Always available, above the navigation</td>
+                  <td class="govuk-table__cell">Locked until the checklist is complete</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Automation POC</th>
+                  <td class="govuk-table__cell">None (shows stored outcomes)</td>
+                  <td class="govuk-table__cell">Live Companies House lookups and computed field tests</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l" id="open-questions">Open questions</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Task rollup rule: a task only shows Verified when every check on its page verifies. The real checklist mixes automatable and judgement checks, so most rows read Review. Should partially-automated tasks read differently?</li>
+              <li>Turnover, tonnage, SIC code and some address fields do not exist in the prototype data, so those checks always show Review — adding them would let the Thresholds and Address tasks demonstrate automation too.</li>
+              <li>Should the decision really be locked until the checklist completes, or only advisory?</li>
+            </ul>
+          </section>
+
+        </div>
+      </div>
+    
+        </div>
+
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,86 @@
+{# ============================================================
+   Assign-by-count — quick allocate to one caseworker.
+   Reached from the "Assigned to caseworkers" overview on the team-lead
+   registrations page. The team lead says how many pending submissions to
+   assign; the route draws them from the top of the unallocated pending pool.
+
+   Expects:
+     memberId, memberName, producerType
+     poolCount        pending submissions available to allocate
+     currentCaseload  the caseworker's current active caseload
+     cancelHref, version
+     errors           (optional) { summary:[...], count:{text} } on re-render
+     countValue       (optional) the value the team lead entered
+   ============================================================ #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Assign submissions — Admin user — pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back", href: cancelHref }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if errors %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: errors.summary
+      }) }}
+    {% endif %}
+
+    <h1 class="govuk-heading-l">Assign pending submissions to {{ memberName }}</h1>
+
+    <p class="govuk-body-l govuk-!-margin-bottom-6" aria-live="polite" aria-atomic="true" id="reg-assign-counter">
+      <strong>{{ poolCount }}</strong> of {{ poolCount }} left to assign
+    </p>
+
+    <form method="post" action="/{{ version }}/registration/admin-user/assign-count" novalidate>
+      <input type="hidden" name="member" value="{{ memberId }}">
+      <input type="hidden" name="producer-type" value="{{ producerType }}">
+
+      {{ govukInput({
+        label: {
+          text: "Submissions to assign",
+          classes: "govuk-label--m"
+        },
+        hint: {
+          text: "You can assign up to " + (poolCount | numComma) + ". " + memberName + " currently has " + (currentCaseload | numComma) + " active submissions."
+        },
+        id: "assign-count",
+        name: "assign-count",
+        classes: "govuk-input--width-3",
+        inputmode: "numeric",
+        spellcheck: false,
+        value: countValue,
+        errorMessage: errors.count if errors
+      }) }}
+
+      <div class="govuk-button-group">
+        {{ govukButton({ text: "Assign submissions" }) }}
+        <a class="govuk-link" href="{{ cancelHref }}">Cancel</a>
+      </div>
+    </form>
+
+    <script>
+      (function() {
+        var total = {{ poolCount }};
+        var input = document.getElementById('assign-count');
+        var counter = document.getElementById('reg-assign-counter');
+        if (!input || !counter) return;
+        function update() {
+          var remaining = Math.max(0, total - (parseInt(input.value, 10) || 0));
+          counter.innerHTML = '<strong>' + remaining + '</strong> of ' + total + ' left to assign';
+        }
+        input.addEventListener('input', update);
+        update();
+      })();
+    </script>
+
+  </div>
+</div>
+{% endblock %}

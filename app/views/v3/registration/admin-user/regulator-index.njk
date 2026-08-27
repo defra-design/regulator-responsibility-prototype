@@ -1,0 +1,58 @@
+{# The admin-user registration journey's entry point.
+
+   Mirrors the CoC allocation admin-user/regulator-index.njk — every word of
+   it is carried across verbatim, with two differences: registration
+   submissions is the live link (opening this journey's admin-user list on
+   its Pending tab, with certificates inert), and the CSoC process-report
+   sub-bullet is omitted — the report belongs to the CoC journey and has no
+   registration equivalent. #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  pEPR: Regulators' Service – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-visually-hidden">pEPR: Regulators' Service</h1>
+
+    <ul class="govuk-list">
+      <li>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="#">Manage your account</a>
+        <p class="govuk-body govuk-!-margin-top-2">Add or remove team members from your account</p>
+      </li>
+      <li>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="#">Manage applications for approved and delegated people</a>
+        <p class="govuk-body govuk-!-margin-top-2">View, accept or reject applications for approved and delegated persons</p>
+      </li>
+      <li>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="/{{ version }}/registration/admin-user/registrations">Manage registration submissions</a>
+        <p class="govuk-body govuk-!-margin-top-2">View, accept or reject registration application submissions</p>
+      </li>
+      <li>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="#">Manage packaging data submissions</a>
+        <p class="govuk-body govuk-!-margin-top-2">View, accept or reject packaging data submissions</p>
+      </li>
+      <li>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="#">Manage organisation details submissions</a>
+        <p class="govuk-body govuk-!-margin-top-2">View, accept or reject organisation details submissions</p>
+      </li>
+      <li>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="#">Manage organisation and their approved person</a>
+        <p class="govuk-body govuk-!-margin-top-2">Remove or invite approved persons</p>
+      </li>
+      <li>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="#">View certificates and statements of compliance</a>
+        <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-2">View, accept or cancel certificates and statements of compliance</p>
+      </li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

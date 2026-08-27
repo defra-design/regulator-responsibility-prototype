@@ -50,8 +50,8 @@
           </li>
           <li class="moj-sub-navigation__item">
             <a class="moj-sub-navigation__link"
-              {% if activeTab == 'caseworking' and caseworkingSection == 'direct-registrants' %}aria-current="page"{% endif %}
-              href="/?tab=caseworking&section=direct-registrants">Direct registrants</a>
+              {% if activeTab == 'caseworking' and caseworkingSection == 'registration' %}aria-current="page"{% endif %}
+              href="/?tab=caseworking&section=registration">Registration</a>
           </li>
           <li class="moj-sub-navigation__item">
             <a class="moj-sub-navigation__link"
@@ -341,12 +341,12 @@
          ========================================================= #}
       {% if activeTab == 'caseworking' %}
 
-        {% if caseworkingSection == 'direct-registrants' %}
+        {% if caseworkingSection == 'registration' %}
 
-        <h2 class="govuk-heading-l govuk-!-margin-top-4">Direct registrants</h2>
+        <h2 class="govuk-heading-l govuk-!-margin-top-4">Registration</h2>
         <p class="govuk-body">[Description]</p>
 
-        {# ── Direct registrants ──────────────────────── #}
+        {# ── Registration ────────────────────────────── #}
         <div class="index__card--milestone govuk-!-margin-top-4">
           <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
             Manage registration submissions
@@ -354,8 +354,8 @@
           <p class="govuk-body govuk-!-margin-bottom-4">CDP migration - using the CSoC template to include allocation and submission history to the submission process</p>
 
           <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-2">
-            <li><a href="/v3/direct-registrants/registration/admin-user/scenario" class="govuk-link">Admin user</a></li>
-            <li><a href="/v3/direct-registrants/registration/basic-user/scenario" class="govuk-link">Basic user</a></li>
+            <li><a href="/v3/registration/admin-user/scenario" class="govuk-link">Admin user</a></li>
+            <li><a href="/v3/registration/basic-user/scenario" class="govuk-link">Basic user</a></li>
           </ul>
 
           {{ milestoneChanges(changesByMilestone, "direct-registrants-registration") }}
@@ -374,8 +374,8 @@
           <p class="govuk-body govuk-!-margin-bottom-4">Exploring how we show compliance checks in RPD</p>
 
           <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-2">
-            <li><a href="/v3/direct-registrants/registration/admin-user/registration-details--tabs?orgId=212223" class="govuk-link">Registration details — sectioned</a><br><span class="govuk-body-s">Sub-navigation splits submission details, compliance checks, payment details and submission history</span></li>
-            <li><a href="/v3/direct-registrants/registration/admin-user/registration-details--task-list?orgId=212223" class="govuk-link">Registration details — task list</a><br><span class="govuk-body-s">The compliance checklist as a task list, with automated Companies House checks marked Verified</span></li>
+            <li><a href="/v3/registration/admin-user/registration-details--tabs?orgId=212223" class="govuk-link">Registration details — sectioned</a><br><span class="govuk-body-s">Sub-navigation splits submission details, compliance checks, payment details and submission history</span></li>
+            <li><a href="/v3/registration/admin-user/registration-details--task-list?orgId=212223" class="govuk-link">Registration details — task list</a><br><span class="govuk-body-s">The compliance checklist as a task list, with automated Companies House checks marked Verified</span></li>
           </ul>
 
           {{ milestoneChanges(changesByMilestone, "direct-registrants-compliance-checks") }}

@@ -569,6 +569,11 @@ router.get('/', function (req, res) {
   if (['compliance-checklists', 'allocation', 'caseworking'].indexOf(caseworkingSection) !== -1) {
     caseworkingSection = 'experiments';
   }
+  // Direct registrants was renamed Registration — the journey always covered
+  // compliance schemes as well as direct producers.
+  if (caseworkingSection === 'direct-registrants') {
+    caseworkingSection = 'registration';
+  }
 
   // The last 3 changes per milestone, so each card can show what moved
   // recently without the template filtering the full list once per card.
@@ -751,9 +756,9 @@ const DOCS_TOPICS = [
     description: 'Overview, data audits, research and reference for the caseworking prototype.'
   },
   {
-    slug: 'direct-registrants',
-    title: 'Direct registrants',
-    description: 'Design options and thinking for the direct-registrants journeys.'
+    slug: 'registration',
+    title: 'Registration',
+    description: 'Design options and thinking for the registration journeys.'
   },
   {
     slug: 'design-patterns',

@@ -1,0 +1,38 @@
+{# ============================================================
+   Allocation flow detail action buttons — Grant / Query / Refuse.
+   Mirrors the action buttons on org-registration-details.njk but routes
+   grant/refuse through the allocation journey so back/forward stays
+   inside the allocation experience.
+
+   Conditional rendering logic (carried over from the main details page):
+   - When status is "Granted" AND resubmissionStatus is "Granted" or not
+     set: only "Query registration" is shown
+   - Otherwise: all three action buttons are shown
+
+   Expects:
+     submission    full registration submission (displayStatus applied)
+     journeyBase   persona-specific base, e.g.
+                   "/v3/registration/basic-user"
+   ============================================================ #}
+<div class="govuk-button-group">
+  {% if submission.displayStatus !== "Granted" or (submission.displayStatus === "Granted" and submission.resubmissionStatus and submission.resubmissionStatus !== "Granted") %}
+    {{ govukButton({
+      text: "Grant registration",
+      href: journeyBase + "/grant-registration?orgId=" + submission.orgId
+    }) }}
+  {% endif %}
+
+  {# Query button is always visible regardless of status #}
+  {{ govukButton({
+    text: "Query registration",
+    classes: "govuk-button--secondary"
+  }) }}
+
+  {% if submission.displayStatus !== "Granted" or (submission.displayStatus === "Granted" and submission.resubmissionStatus and submission.resubmissionStatus !== "Granted") %}
+    {{ govukButton({
+      text: "Refuse registration",
+      classes: "govuk-button--warning",
+      href: journeyBase + "/refuse-registration?orgId=" + submission.orgId
+    }) }}
+  {% endif %}
+</div>
