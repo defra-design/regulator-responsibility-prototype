@@ -1,0 +1,28 @@
+{
+  "title": "Remove the organisation-name links from cancelled submission details",
+  "type": "change",
+  "categories": ["visual"],
+  "why": "Organisation names in the Cancelled submission details tables were links into the case. On a report page that is more than the reader needs.\n\n**What changed**\n\n- Organisation name is now plain text in both tabs — Total producers and Total cancelled submissions.\n- Nothing else about the tables moves. Same columns, same order, same sorting: the name column still sorts A–Z and still opens the section sorted on it.\n\n**Where it applies**\n\n- Both populations: direct producers and compliance schemes.\n- Both folders: the main report and the allocation admin user's copy of it. They render the same section, so they cannot drift apart.\n\n**Worth knowing**\n\n- The organisation ID sits beside the name, so anyone who needs the case can still find it.\n- Nothing was removed from the data behind the table — only the link on screen. If a route into the case is wanted later it can come back without rebuilding anything.",
+  "pages": [
+    {
+      "label": "Period report — direct producers",
+      "url": "/v3/certificates-of-compliance/main/dp-report?producer-type=direct-producer#cancelled-producers"
+    },
+    {
+      "label": "Period report — compliance schemes",
+      "url": "/v3/certificates-of-compliance/main/dp-report?producer-type=compliance-scheme#cancelled-producers"
+    },
+    {
+      "label": "Period report — allocation, admin user",
+      "url": "/v3/certificates-of-compliance/allocation/admin-user/dp-report?producer-type=direct-producer#cancelled-producers"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Direct producers",
+      "before": "changes/remove-org-links-cancelled-submission-details/before--direct-producers.png",
+      "after": "changes/remove-org-links-cancelled-submission-details/after--direct-producers.png",
+      "alt": "The Cancelled submission details section on the direct producers report, with the Total producers tab open: columns for Organisation name, Organisation ID, Cancellations and Journey. Before, each organisation name is a blue underlined link; after, each is plain bold text."
+    }
+  ]
+}

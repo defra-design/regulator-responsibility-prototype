@@ -1,9 +1,26 @@
 {
-  "generatedAt": "2026-08-26T09:19:50.388Z",
+  "generatedAt": "2026-08-27T10:50:05.295Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": "remove-org-links-cancelled-submission-details",
+        "title": "change(coc-report): drop the organisation-name links from cancelled submission details",
+        "body": "Why the report is for counting and comparing, not for opening cases. A column\nof links in both tabs invited a click that only ever led away from the figures,\nand the reader has the organisation ID beside the name if they need to find the\ncase. Applies to both populations and to the allocation copy of the report,\nwhich renders the same include.",
+        "date": "2026-08-27",
+        "isoDate": "2026-08-27T11:48:17+01:00",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "d64cc6678f9c7b8ebde8190df7dfdc4b3b213501",
+            "shortSha": "d64cc66",
+            "subject": "change(coc-report): drop the organisation-name links from cancelled submission details",
+            "isoDate": "2026-08-27T11:48:17+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d64cc6678f9c7b8ebde8190df7dfdc4b3b213501"
+          }
+        ]
+      },
       {
         "slug": "csoc-period-report",
         "title": "feat(reporting): reorder and retitle the charts, and give the schemes their own",
@@ -1740,23 +1757,6 @@
             "subject": "content(coc): align declaration copy across main, drop the box wrapper",
             "isoDate": "2026-07-16T11:02:35+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/71eab129e31514e8696a2fb615f23f934b60e526"
-          }
-        ]
-      },
-      {
-        "slug": "cancelled-submission-lifecycle",
-        "title": "feat(coc): model each submission in a compliance year separately",
-        "body": "Search showed a cancelled certificate as \"Not submitted\" while the detail\npage showed it as \"Cancelled\" — the search mapper folded reviewStatus\n'Cancelled' in with the not-submitted certs, so the two views contradicted\neach other.\n\nA producer can submit more than once in a year: a cancellation ends a\nsubmission and they resubmit. The sequence already lives in\nsubmissionHistory, so buildCurrentYearSubmissions derives it rather than\nsynthesising anything — each 'Cancelled' entry closes a submission, and an\n'Accepted' entry does not, because the regulator can accept and later cancel\nthe same one (orgId 100167 does exactly that).\n\nSearch now lists one row per submission, newest first, so a cancellation\nfalls to the bottom and the most recent submission leads. Each row links to\nthe view that shows it: a cancelled one to its frozen snapshot, the live one\nto the certificate. Current-year history rows link to the submission the\naction was taken on.\n\nCancelling also leaves the producer owing a new submission, so that\nsubmission now exists as Not submitted and is what the Not submitted tab\nlists — the tab already contained cancelled certs, but the row pointed at the\ncancelled record, which is how the original contradiction reappeared there.",
-        "date": "2026-07-16",
-        "isoDate": "2026-07-16T11:02:16+01:00",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "0c69638715e5339955b02709571313bb49f2d12c",
-            "shortSha": "0c69638",
-            "subject": "feat(coc): model each submission in a compliance year separately",
-            "isoDate": "2026-07-16T11:02:16+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0c69638715e5339955b02709571313bb49f2d12c"
           }
         ]
       }
@@ -6808,40 +6808,6 @@
             "subject": "Adding data into previous submissions",
             "isoDate": "2026-03-02T13:21:32Z",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/735d494b5332c0bfcd8b5c21c8443e2c689af3cf"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Move actioned submissions into previous submissions section",
-        "body": "When a submission is approved, rejected or queried it now appears in\nthe previous submissions table on the organisation page until session\ndata is cleared. Registration submissions show year only in the period\ncolumn instead of a date range.",
-        "date": "2026-02-26",
-        "isoDate": "2026-02-26T11:36:47Z",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "c856251995df7813d459c4dabe4bf3113d179812",
-            "shortSha": "c856251",
-            "subject": "Move actioned submissions into previous submissions section",
-            "isoDate": "2026-02-26T11:36:47Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c856251995df7813d459c4dabe4bf3113d179812"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Add previous submissions section to organisation page",
-        "body": "Adds a 'Previous submissions' table at the bottom of the organisation\npage so users can review historical submission outcomes for auditing.\nIncludes a detail page for each previous submission and sample data\nfor ~100 organisations.",
-        "date": "2026-02-26",
-        "isoDate": "2026-02-26T11:22:53Z",
-        "fileCount": 8,
-        "commits": [
-          {
-            "sha": "2b0e283a57a9345b8faa4e3b975d6c35751bd639",
-            "shortSha": "2b0e283",
-            "subject": "Add previous submissions section to organisation page",
-            "isoDate": "2026-02-26T11:22:53Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2b0e283a57a9345b8faa4e3b975d6c35751bd639"
           }
         ]
       }
