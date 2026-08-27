@@ -15,7 +15,6 @@ var allSubmissions = require('../../data/submissions.json')
 var cocUtils = require('../../lib/coc-utils')
 var cocReport = require('../../lib/coc-report')
 var reportWorkbook = require('../../lib/report-workbook')
-var reportCharts = require('../../lib/report-charts')
 var teamConfig = require('../../data/team-config.json')
 var formatDisplayDate = require('../../utils/date-utils').formatDisplayDate
 var getObligationStatus = cocUtils.getObligationStatus
@@ -1764,8 +1763,8 @@ function registerM3AllocationRoutes (router) {
       })
   }
 
-  // Both halves are WORKBOOKS, not CSVs — each carries a charts sheet now and
-  // a CSV cannot hold a chart. See the block of the same name in main-coc.js.
+  // Both halves are WORKBOOKS, not CSVs, so the two downloads are the same
+  // kind of file. See the block of the same name in main-coc.js.
   function sendAdminWorkbook (res, building) {
     building
       .then(function (file) {
@@ -1794,8 +1793,7 @@ function registerM3AllocationRoutes (router) {
       {
         complianceYear: COMPLIANCE_YEAR,
         population: 'Compliance schemes',
-        filePrefix: 'compliance-schemes',
-        chartSheetFor: reportCharts.buildSchemeChartSheet
+        filePrefix: 'compliance-schemes'
       }))
   }
 

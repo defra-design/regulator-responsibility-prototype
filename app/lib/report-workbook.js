@@ -14,6 +14,13 @@
 // Columns come from REPORT_COLUMNS in coc-report.js, the same definitions the
 // CSV uses, so the two exports cannot describe the same list differently.
 //
+// The file opens on its data. Both workbooks used to open on a Charts sheet
+// carrying the report page's three rings as native Excel charts, which meant
+// hand-writing the OOXML chart parts — ExcelJS has no chart support — and
+// grafting them onto the file it produced. That is not something a team would
+// carry, so the sheet and the code behind it are gone. The figures it held are
+// on the report page, which is where they are read.
+//
 // A file per population, because the page is a tab per population and the two
 // are never added together. One file holding both would need a sheet set for
 // each and a reader would have to know which half of it to look at.
@@ -24,7 +31,6 @@
 
 const ExcelJS = require('exceljs')
 const cocReport = require('./coc-report')
-const reportCharts = require('./report-charts')
 
 // One sheet per tab, in the order the tabs appear on the page.
 //
@@ -172,16 +178,6 @@ async function buildWorkbook (sheets, report, opts) {
   const workbook = new ExcelJS.Workbook()
   workbook.created = downloadedOn
 
-  // FIRST, where a workbook is opened: the period at a glance, before the five
-  // lists behind it. A reader who wants the shape of the year never has to
-  // find it, and a reader who wants the organisations is one tab away.
-  //
-  // The charts themselves are not ExcelJS's to draw — see report-charts.js —
-  // so the sheet is built here with its figures and the charts are added to
-  // the finished file below.
-  const chartSheet = options.chartSheetFor ? options.chartSheetFor(report) : null
-  if (chartSheet) buildChartWorksheet(workbook, chartSheet)
-
   buildSheetTables(sheets, report).forEach(function (sheet) {
     const columns = sheet.columns
     const worksheet = workbook.addWorksheet(sheet.tabName)
@@ -207,40 +203,10 @@ async function buildWorkbook (sheets, report, opts) {
     }
   })
 
-  const body = await workbook.xlsx.writeBuffer()
-
   return {
     filename: workbookFilename(options),
-    // The charts sheet was added first, so ExcelJS wrote it as sheet1.xml —
-    // which is how the injection finds the sheet to hang the drawing on.
-    body: chartSheet
-      ? await reportCharts.injectCharts(body, { sheetIndex: 1, charts: chartSheet.charts })
-      : body
+    body: await workbook.xlsx.writeBuffer()
   }
-}
-
-/**
- * The charts sheet's cells.
- *
- * Not built through the loop above: that one is a table under a header row,
- * and this sheet is three blocks of figures with a heading over each. It gets
- * no autofilter and no frozen row for the same reason — there is no single
- * header row here to filter on or to freeze.
- *
- * @param {Object} workbook - the ExcelJS workbook
- * @param {Object} chartSheet - from buildChartSheet
- */
-function buildChartWorksheet (workbook, chartSheet) {
-  const worksheet = workbook.addWorksheet(chartSheet.tabName)
-
-  worksheet.columns = chartSheet.columnWidths.map(function (width) {
-    return { width: width }
-  })
-
-  chartSheet.rows.forEach(function (cells) { worksheet.addRow(cells) })
-  chartSheet.boldRows.forEach(function (row) {
-    worksheet.getRow(row).font = { bold: true }
-  })
 }
 
 /**
@@ -273,27 +239,21 @@ function workbookFilename (opts) {
  */
 function buildReportWorkbook (report, opts) {
   return buildWorkbook(SHEETS, report, Object.assign({}, opts, {
-    population: 'direct-producers',
-    chartSheetFor: reportCharts.buildChartSheet
+    population: 'direct-producers'
   }))
 }
 
 /**
  * A population's OTHER file: the whole period on one sheet, one row per
- * organisation, behind the same charts sheet.
+ * organisation.
  *
- * It was a CSV, which is the right shape for one table of plain text and the
- * wrong one for a chart — a CSV has no sheets to put a chart on and no way to
- * hold a drawing at all. The charts belong on both downloads, so this one is a
- * workbook too: the charts sheet, then the single sheet it has always been.
- *
- * The sheet itself is unchanged — same columns, same order, same rows, built
- * by the same function the CSV was built from.
+ * It was a CSV, and the sheet is the same table it always was — same columns,
+ * same order, same rows, built by the same function. It stays a workbook so
+ * both downloads off the report page are the same kind of file.
  *
  * @param {Object} report - a producer or scheme view model
  * @param {Array} outcomeRows - from buildCombinedReportRows or ...SchemeRows
- * @param {Object} opts - { complianceYear, downloadedOn, filePrefix,
- *                          chartSheetFor }
+ * @param {Object} opts - { complianceYear, downloadedOn, filePrefix }
  * @returns {Promise<Object>} { filename, body }
  */
 async function buildFlatReportWorkbook (report, outcomeRows, opts) {
@@ -303,9 +263,6 @@ async function buildFlatReportWorkbook (report, outcomeRows, opts) {
 
   const workbook = new ExcelJS.Workbook()
   workbook.created = downloadedOn
-
-  const chartSheet = (options.chartSheetFor || reportCharts.buildChartSheet)(report)
-  buildChartWorksheet(workbook, chartSheet)
 
   const worksheet = workbook.addWorksheet(FLAT_SHEET_NAME)
   worksheet.columns = table.headers.map(function (label) {
@@ -319,14 +276,12 @@ async function buildFlatReportWorkbook (report, outcomeRows, opts) {
     to: { row: 1, column: table.headers.length }
   }
 
-  const body = await workbook.xlsx.writeBuffer()
-
   return {
     // One definition of what this download is called, in coc-report.js, with
     // the extension corrected here — the file is the same report under the
     // same name, and only its format changed.
     filename: cocReport.flatReportFilename(options).replace(/\.csv$/, '.xlsx'),
-    body: await reportCharts.injectCharts(body, { sheetIndex: 1, charts: chartSheet.charts })
+    body: await workbook.xlsx.writeBuffer()
   }
 }
 
@@ -339,8 +294,7 @@ async function buildFlatReportWorkbook (report, outcomeRows, opts) {
  */
 function buildSchemeReportWorkbook (schemeReport, opts) {
   return buildWorkbook(SCHEME_SHEETS, schemeReport, Object.assign({}, opts, {
-    population: 'compliance-schemes',
-    chartSheetFor: reportCharts.buildSchemeChartSheet
+    population: 'compliance-schemes'
   }))
 }
 

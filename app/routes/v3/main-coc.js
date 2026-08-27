@@ -16,7 +16,6 @@ var certificatesData = require('../../data/certificates.json')
 var cocUtils = require('../../lib/coc-utils')
 var cocReport = require('../../lib/coc-report')
 var reportWorkbook = require('../../lib/report-workbook')
-var reportCharts = require('../../lib/report-charts')
 var dateUtils = require('../../utils/date-utils')
 var getObligationStatus = cocUtils.getObligationStatus
 var getMaterialBreakdown = cocUtils.getMaterialBreakdown
@@ -2227,11 +2226,8 @@ function registerMainCocRoutes (router) {
   // organisation, which is the shape to filter. See "THE PERIOD AS ONE SHEET"
   // in app/lib/coc-report.js for what each column is for.
   //
-  // Both halves are WORKBOOKS, not CSVs. They were CSVs while each was one
-  // table of plain text — one table has no sheets to keep apart and a CSV opens
-  // anywhere. Each carries the charts sheet now, and a CSV cannot hold a chart
-  // at all, so the single sheet moved into a workbook to sit behind one. The
-  // sheets themselves are unchanged.
+  // Both halves are WORKBOOKS, not CSVs, so the two downloads off the report
+  // page are the same kind of file. The sheets themselves are unchanged.
 
   function buildFlatReportExport (req, res) {
     var report = buildReport(req)
@@ -2253,8 +2249,7 @@ function registerMainCocRoutes (router) {
       {
         complianceYear: COMPLIANCE_YEAR,
         population: 'Compliance schemes',
-        filePrefix: 'compliance-schemes',
-        chartSheetFor: reportCharts.buildSchemeChartSheet
+        filePrefix: 'compliance-schemes'
       }))
   }
 
