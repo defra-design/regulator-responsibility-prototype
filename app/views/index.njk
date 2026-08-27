@@ -55,23 +55,13 @@
           </li>
           <li class="moj-sub-navigation__item">
             <a class="moj-sub-navigation__link"
-              {% if activeTab == 'caseworking' and caseworkingSection == 'compliance-checklists' %}aria-current="page"{% endif %}
-              href="/?tab=caseworking&section=compliance-checklists">Compliance checks</a>
+              {% if activeTab == 'caseworking' and caseworkingSection == 'experiments' %}aria-current="page"{% endif %}
+              href="/?tab=caseworking&section=experiments">Experiments</a>
           </li>
           <li class="moj-sub-navigation__item">
             <a class="moj-sub-navigation__link"
-              {% if activeTab == 'caseworking' and caseworkingSection == 'allocation' %}aria-current="page"{% endif %}
-              href="/?tab=caseworking&section=allocation">Allocation</a>
-          </li>
-          <li class="moj-sub-navigation__item">
-            <a class="moj-sub-navigation__link"
-              {% if activeTab == 'caseworking' and caseworkingSection == 'caseworking' %}aria-current="page"{% endif %}
-              href="/?tab=caseworking&section=caseworking">Caseworking</a>
-          </li>
-          <li class="moj-sub-navigation__item">
-            <a class="moj-sub-navigation__link"
-              {% if activeTab == 'all' %}aria-current="page"{% endif %}
-              href="/?tab=all">All</a>
+              {% if activeTab == 'previous-versions' %}aria-current="page"{% endif %}
+              href="/?tab=previous-versions">Previous versions</a>
           </li>
         </ul>
       </nav>
@@ -79,23 +69,19 @@
       {# =========================================================
          TAB: CERTIFICATES OF COMPLIANCE (v3)
          ========================================================= #}
-      {% if activeTab == 'coc' or activeTab == 'all' %}
+      {% if activeTab == 'coc' %}
 
         {% if cocVersion %}
-          {% if activeTab == 'all' %}
-            <h2 class="govuk-heading-l govuk-!-margin-top-6 index__category">Certificates of compliance</h2>
-          {% else %}
-            <h2 class="govuk-heading-l govuk-!-margin-top-4">{{ cocVersion.name }}</h2>
-            {% if cocVersion.description %}
-              <p class="govuk-body govuk-!-margin-bottom-1">{{ cocVersion.description }}</p>
-            {% endif %}
-            {% if cocVersion.date %}
-              <p class="govuk-body-s govuk-!-font-weight-bold">Last updated: {{ cocVersion.date }}</p>
-            {% endif %}
-
-            <p class="govuk-body">This prototype explores the features and functionality to enable regulators to accept and cancel certificates and statements of compliance in RPD.</p>
-            <p class="govuk-body">Whilst it looks and behaves like a real service, content, interaction and technical design is still at early stage ideation.</p>
+          <h2 class="govuk-heading-l govuk-!-margin-top-4">{{ cocVersion.name }}</h2>
+          {% if cocVersion.description %}
+            <p class="govuk-body govuk-!-margin-bottom-1">{{ cocVersion.description }}</p>
           {% endif %}
+          {% if cocVersion.date %}
+            <p class="govuk-body-s govuk-!-font-weight-bold">Last updated: {{ cocVersion.date }}</p>
+          {% endif %}
+
+          <p class="govuk-body">This prototype explores the features and functionality to enable regulators to accept and cancel certificates and statements of compliance in RPD.</p>
+          <p class="govuk-body">Whilst it looks and behaves like a real service, content, interaction and technical design is still at early stage ideation.</p>
 
           {# ── Iteration 1 ─────────────────────────────── #}
           <div class="index__card--mvp govuk-!-margin-top-6">
@@ -353,13 +339,12 @@
       {# =========================================================
          TAB: CASEWORKING
          ========================================================= #}
-      {% if activeTab == 'caseworking' or activeTab == 'all' %}
+      {% if activeTab == 'caseworking' %}
 
-        {% if activeTab == 'all' %}
-          <h2 class="govuk-heading-l govuk-!-margin-top-8 index__category">Caseworking</h2>
-        {% endif %}
+        {% if caseworkingSection == 'direct-registrants' %}
 
-        {% if activeTab == 'all' or caseworkingSection == 'direct-registrants' %}
+        <h2 class="govuk-heading-l govuk-!-margin-top-4">Direct registrants</h2>
+        <p class="govuk-body">[Description]</p>
 
         {# ── Direct registrants ──────────────────────── #}
         <div class="index__card--milestone govuk-!-margin-top-4">
@@ -398,8 +383,9 @@
 
         {% endif %}
 
-        {% if activeTab == 'all' or caseworkingSection == 'compliance-checklists' %}
+        {% if caseworkingSection == 'experiments' %}
 
+        {% set experimentComplianceChecksHtml %}
         {# ── Compliance checking ─────────────────────── #}
         <div class="index__card--milestone govuk-!-margin-top-4">
           <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
@@ -480,11 +466,9 @@
 
           {{ milestoneChanges(changesByMilestone, "caseworking-compliance-workflows") }}
         </div>
+        {% endset %}
 
-        {% endif %}
-
-        {% if activeTab == 'all' or caseworkingSection == 'allocation' %}
-
+        {% set experimentAllocationHtml %}
         {# ── Registration and packaging allocation ──── #}
         <div class="index__card--milestone govuk-!-margin-top-4">
           <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
@@ -554,11 +538,9 @@
 
           {{ milestoneChanges(changesByMilestone, "caseworking-submission-allocation") }}
         </div>
+        {% endset %}
 
-        {% endif %}
-
-        {% if activeTab == 'all' or caseworkingSection == 'caseworking' %}
-
+        {% set experimentCaseworkingHtml %}
         {# ── Casework ────────────────────────────────── #}
         <div class="index__card--milestone govuk-!-margin-top-4">
           <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
@@ -618,11 +600,35 @@
 
           {{ milestoneChanges(changesByMilestone, "caseworking-dashboards") }}
         </div>
+        {% endset %}
 
-        {# ── Archive: previous caseworking experiment ── #}
-        <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
-        <h2 class="govuk-heading-l govuk-!-margin-bottom-4">Archive</h2>
+        {% set experimentDesignSystemHtml %}
+        {# ── Branding / design system exploration ────── #}
+        <div class="index__card--milestone govuk-!-margin-top-4">
+          <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
+              Branding and design system exploration
+            </h3>
+          <p class="govuk-body govuk-!-margin-bottom-4">[Description — exploring the new GOV.UK brand and a rebranded header on the regulator index. Experimental, not yet validated.]</p>
 
+          {{ govukButton({
+              text: "View GDS version",
+              href: "/v3/branding/regulator-index-gds",
+              classes: "govuk-!-margin-bottom-0 govuk-!-margin-right-2",
+              attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
+            }) }}
+
+          {{ govukButton({
+              text: "View Defra version",
+              href: "/v3/branding/regulator-index-defra",
+              classes: "govuk-!-margin-bottom-0",
+              attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
+            }) }}
+
+          {{ milestoneChanges(changesByMilestone, "design-system-branding") }}
+        </div>
+        {% endset %}
+
+        {% set experimentArchiveHtml %}
         {# ── View historical compliance years ─────────── #}
         <div class="index__card--milestone govuk-!-margin-top-4">
           <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
@@ -729,50 +735,45 @@
             html: archivedHtml
           }) }}
         {% endif %}
+        {% endset %}
+
+        {{ govukAccordion({
+          id: "experiments",
+          classes: "govuk-!-margin-top-4",
+          items: [
+            {
+              heading: { text: "Compliance checks" },
+              content: { html: experimentComplianceChecksHtml }
+            },
+            {
+              heading: { text: "Allocation" },
+              content: { html: experimentAllocationHtml }
+            },
+            {
+              heading: { text: "Caseworking" },
+              content: { html: experimentCaseworkingHtml }
+            },
+            {
+              heading: { text: "Design system" },
+              content: { html: experimentDesignSystemHtml }
+            },
+            {
+              heading: { text: "Archive" },
+              content: { html: experimentArchiveHtml }
+            }
+          ]
+        }) }}
 
         {% endif %}
 
       {% endif %}
 
       {# =========================================================
-         CATEGORY: DESIGN SYSTEM (All tab only)
+         TAB: PREVIOUS VERSIONS
          ========================================================= #}
-      {% if activeTab == 'all' %}
+      {% if activeTab == 'previous-versions' %}
 
-        <h2 class="govuk-heading-l govuk-!-margin-top-8 index__category">Design system</h2>
-
-        {# ── Branding / design system exploration ────── #}
-        <div class="index__card--milestone govuk-!-margin-top-4">
-          <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-              Branding and design system exploration
-            </h3>
-          <p class="govuk-body govuk-!-margin-bottom-4">[Description — exploring the new GOV.UK brand and a rebranded header on the regulator index. Experimental, not yet validated.]</p>
-
-          {{ govukButton({
-              text: "View GDS version",
-              href: "/v3/branding/regulator-index-gds",
-              classes: "govuk-!-margin-bottom-0 govuk-!-margin-right-2",
-              attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
-            }) }}
-
-          {{ govukButton({
-              text: "View Defra version",
-              href: "/v3/branding/regulator-index-defra",
-              classes: "govuk-!-margin-bottom-0",
-              attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
-            }) }}
-
-          {{ milestoneChanges(changesByMilestone, "design-system-branding") }}
-        </div>
-
-      {% endif %}
-
-      {# =========================================================
-         CATEGORY: PREVIOUS VERSIONS
-         ========================================================= #}
-      {% if activeTab == 'all' %}
-
-        <h2 class="govuk-heading-l govuk-!-margin-top-8 index__category">Previous versions</h2>
+        <h2 class="govuk-heading-l govuk-!-margin-top-4 index__category">Previous versions</h2>
 
         {% if hasPreviousVersions %}
           <div class="govuk-!-margin-top-4">

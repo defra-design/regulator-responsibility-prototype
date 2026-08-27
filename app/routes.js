@@ -553,7 +553,22 @@ router.get('/', function (req, res) {
   // STEP 7: Render the index template
   // ============================================
   var activeTab = req.query.tab || 'coc';
-  var caseworkingSection = req.query.section || 'compliance-checklists';
+  // The All tab was split into Design system and Previous versions, and
+  // Design system then folded into Experiments — keep older links pointing at
+  // something rather than an empty page.
+  if (activeTab === 'all') {
+    activeTab = 'coc';
+  }
+  var wasDesignSystemTab = activeTab === 'design-system';
+  if (wasDesignSystemTab) {
+    activeTab = 'caseworking';
+  }
+  var caseworkingSection = wasDesignSystemTab ? 'experiments' : (req.query.section || 'experiments');
+  // The compliance-checks, allocation and caseworking sections were merged
+  // into one Experiments section — keep older links working.
+  if (['compliance-checklists', 'allocation', 'caseworking'].indexOf(caseworkingSection) !== -1) {
+    caseworkingSection = 'experiments';
+  }
 
   // The last 3 changes per milestone, so each card can show what moved
   // recently without the template filtering the full list once per card.
