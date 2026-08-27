@@ -1,0 +1,43 @@
+{
+  "slug": "rename-direct-registrants-to-registration",
+  "title": "Rename Direct registrants to Registration",
+  "type": "change",
+  "categories": [
+    "content",
+    "visual"
+  ],
+  "date": "2026-08-27",
+  "why": "The registration journey was filed under \"direct registrants\", but it has always shown compliance schemes as well — 103 direct producers and 22 compliance schemes, split by the producer-type sub-navigation on the list. The name said otherwise, so it has been renamed Registration.\n\n**What changed**\n\n- The sub-navigation on the project home page now reads Registration, not Direct registrants. The heading below it changes the same way.\n- The pages moved from /v3/direct-registrants/registration/ to /v3/registration/. One folder rather than two, so the path no longer repeats the word.\n- The \"Your file is downloading\" page has been folded in from manage-registration, which held nothing else. It is now at /v3/registration/file-download.\n- The design options in the notes and thinking library moved from the Direct registrants topic to Registration.\n\n**Old links still work**\n\n- Every old address redirects to the new one, keeping any query string, so bookmarks and links in older change records still land in the right place.\n- Nothing on the milestone cards has been lost. The old folder paths are kept on record so the history from before the rename still counts towards the right card.\n\n**What has not changed**\n\n- No page design, wording or behaviour on the journey itself. This is a rename.\n- The two cards keep their existing identifiers, so older change records still point at them correctly.\n\n**Worth knowing**\n\n- The card description still reads \"CDP migration - using the CSoC template...\", and the section still shows the \"[Description]\" placeholder under the heading. Neither was touched here; both are waiting on a content designer.",
+  "milestones": [
+    "direct-registrants-registration",
+    "direct-registrants-compliance-checks"
+  ],
+  "pages": [
+    {
+      "label": "Registration section on the home page",
+      "url": "/?tab=caseworking&section=registration"
+    },
+    {
+      "label": "Admin user registrations list",
+      "url": "/v3/registration/admin-user/registrations?producer-type=direct-producer&tab=pending"
+    },
+    {
+      "label": "Basic user tasks",
+      "url": "/v3/registration/basic-user/registrations"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Prototype sub navigation",
+      "before": "changes/rename-direct-registrants-to-registration/before--prototype-sub-navigation.png",
+      "after": "changes/rename-direct-registrants-to-registration/after--prototype-sub-navigation.png",
+      "alt": "The sub navigation on the project home page, before and after. Before: Certificates of compliance, Direct registrants, Experiments, Previous versions. After: Certificates of compliance, Registration, Experiments, Previous versions."
+    },
+    {
+      "label": "Section heading",
+      "before": "changes/rename-direct-registrants-to-registration/before--section-heading.png",
+      "after": "changes/rename-direct-registrants-to-registration/after--section-heading.png",
+      "alt": "The section heading and first card, before and after. The heading changes from \"Direct registrants\" to \"Registration\". The [Description] placeholder below it, and the Manage registration submissions card with its Admin user and Basic user links, are unchanged."
+    }
+  ]
+}
