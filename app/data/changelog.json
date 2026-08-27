@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-27T14:33:37.982Z",
+  "generatedAt": "2026-08-27T15:06:11.428Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -4991,6 +4991,23 @@
     ],
     "caseworking-submission-allocation": [
       {
+        "slug": "rename-direct-registrants-to-registration",
+        "title": "change(registration): rename direct-registrants to registration",
+        "body": "Why the journey was filed under \"direct registrants\" but has always covered\ncompliance schemes too — the list carries a producer-type sub-navigation\nsplitting 103 direct producers from 22 compliance schemes. The name said\notherwise.\n\n- Pages move from /v3/direct-registrants/registration/ to /v3/registration/,\n  flattening the container and feature folders into one so the path no longer\n  repeats the word.\n- Route modules renamed to registration.js, registration-details-tabs.js and\n  registration-details-tasklist.js, with their register functions to match.\n- file-download.njk folds in from manage-registration, which held nothing\n  else. The caseworking allocation and registration journeys that link to it\n  now point at /v3/registration/file-download.\n- The home page sub-navigation and section heading read Registration, and the\n  docs topic moves to /docs/registration.\n\nOld URLs 301 to the new ones, keeping any query string, so the orgId, tab and\nproducer-type these pages need survive the hop. The old folder paths are added\nto milestones.json historicalPaths so the cards keep their pre-rename history.\n\nMilestone ids and the dr3-* session keys are unchanged — change records\nreference the ids, and the keys are internal.\n\n\nClaude-Session: https://claude.ai/code/session_01GcDzzd7VeAeULhR48JWaDr",
+        "date": "2026-08-27",
+        "isoDate": "2026-08-27T16:05:46+01:00",
+        "fileCount": 48,
+        "commits": [
+          {
+            "sha": "c9306da75e68adacdb4fdcf783bc5c8b321ed96d",
+            "shortSha": "c9306da",
+            "subject": "change(registration): rename direct-registrants to registration",
+            "isoDate": "2026-08-27T16:05:46+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c9306da75e68adacdb4fdcf783bc5c8b321ed96d"
+          }
+        ]
+      },
+      {
         "slug": "direct-registrants-registration",
         "title": "feat(direct-registrants): date-order every tab and assign all completed work",
         "body": "Why the tabs mixed sort logics and completed reviews could sit\nunassigned:\n\n- Pending and Assigned to me sort by date submitted, oldest first —\n  the longest-waiting case surfaces at the top\n- Queried, Granted and Refused sort most recent first\n- every granted and refused submission is seeded with an assignee: a\n  completed review always has a reviewer, so those pools never show\n  Unassigned",
@@ -5620,23 +5637,6 @@
             "subject": "refactor(enrolment-allocation): use govukButton macro for Reject link, drop redundant macro import",
             "isoDate": "2026-07-03T16:01:05+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1d2c06ccfbd63d16bc01de2b9375a5f8be7b7ed6"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(caseworking): add enrolment allocation POC — approved person applications",
-        "body": "Applies the two-persona allocation framework (team lead + caseworker) to\nenrolment: approving the approved and delegated person applications on an\naccount. List and detail content carried verbatim from the v1\napproved-person-applications pages; work items keyed by person id with\nisolated ap3-* session state.",
-        "date": "2026-07-03",
-        "isoDate": "2026-07-03T15:57:55+01:00",
-        "fileCount": 23,
-        "commits": [
-          {
-            "sha": "31ab38665dd0c7b333fdeb39edd23e4387924d02",
-            "shortSha": "31ab386",
-            "subject": "feat(caseworking): add enrolment allocation POC — approved person applications",
-            "isoDate": "2026-07-03T15:57:55+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/31ab38665dd0c7b333fdeb39edd23e4387924d02"
           }
         ]
       }
@@ -6807,6 +6807,23 @@
     ],
     "direct-registrants-registration": [
       {
+        "slug": "rename-direct-registrants-to-registration",
+        "title": "change(registration): rename direct-registrants to registration",
+        "body": "Why the journey was filed under \"direct registrants\" but has always covered\ncompliance schemes too — the list carries a producer-type sub-navigation\nsplitting 103 direct producers from 22 compliance schemes. The name said\notherwise.\n\n- Pages move from /v3/direct-registrants/registration/ to /v3/registration/,\n  flattening the container and feature folders into one so the path no longer\n  repeats the word.\n- Route modules renamed to registration.js, registration-details-tabs.js and\n  registration-details-tasklist.js, with their register functions to match.\n- file-download.njk folds in from manage-registration, which held nothing\n  else. The caseworking allocation and registration journeys that link to it\n  now point at /v3/registration/file-download.\n- The home page sub-navigation and section heading read Registration, and the\n  docs topic moves to /docs/registration.\n\nOld URLs 301 to the new ones, keeping any query string, so the orgId, tab and\nproducer-type these pages need survive the hop. The old folder paths are added\nto milestones.json historicalPaths so the cards keep their pre-rename history.\n\nMilestone ids and the dr3-* session keys are unchanged — change records\nreference the ids, and the keys are internal.\n\n\nClaude-Session: https://claude.ai/code/session_01GcDzzd7VeAeULhR48JWaDr",
+        "date": "2026-08-27",
+        "isoDate": "2026-08-27T16:05:46+01:00",
+        "fileCount": 48,
+        "commits": [
+          {
+            "sha": "c9306da75e68adacdb4fdcf783bc5c8b321ed96d",
+            "shortSha": "c9306da",
+            "subject": "change(registration): rename direct-registrants to registration",
+            "isoDate": "2026-08-27T16:05:46+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c9306da75e68adacdb4fdcf783bc5c8b321ed96d"
+          }
+        ]
+      },
+      {
         "slug": "manage-your-account-back-on-the-index",
         "title": "docs(design-patterns): bring the header pattern in line with the empty band",
         "body": "Why the pattern page and the implementation notes both described a band\ncarrying links, and embedded a live example that still rendered two.\n\nThe example at /v3/branding/examples/header-with-navigation now passes an\nempty navigation list, which is what every branded page renders. The\nservice-navigation example next door keeps its two links — the component\nis what that one is showing.\n\nBoth pages say the band answers where you are and who you are, that a\ntask belongs on the index page rather than in the chrome, and that sub\nnavigation links can be added to either page whenever one earns its\nplace: they are data on res.locals, so one entry in buildNavigation puts\na link on every branded page with no template change.\n\nThe service-navigation pattern page offered \"managing an account\" as its\nexample of a service-wide link, which is now the counter-example. That\nbullet is reworded and a \"when not to use\" bullet says so outright.",
@@ -6841,6 +6858,113 @@
             "subject": "change(v3): empty the service navigation",
             "isoDate": "2026-08-24T17:14:21+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e535dd09209fc807ef64532411bb2123f303ca64"
+          }
+        ]
+      },
+      {
+        "slug": "registration-tabs-header-and-actions",
+        "title": "fix(direct-registrants): space the grant and refuse banners off the phase banner",
+        "body": "Why the main wrapper lost its top padding when the header band became\nfull bleed, so a success banner sat flush against the phase banner.",
+        "date": "2026-08-24",
+        "isoDate": "2026-08-24T14:44:45+01:00",
+        "fileCount": 7,
+        "commits": [
+          {
+            "sha": "93e2afbdc61da9bc406127103cffd6a07ac2731b",
+            "shortSha": "93e2afb",
+            "subject": "fix(direct-registrants): space the grant and refuse banners off the phase banner",
+            "isoDate": "2026-08-24T14:44:45+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/93e2afbdc61da9bc406127103cffd6a07ac2731b"
+          },
+          {
+            "sha": "bddae526274b20fddffc42115a219e6a2490ada6",
+            "shortSha": "bddae52",
+            "subject": "change(direct-registrants): make the header band full bleed with the back link inside",
+            "isoDate": "2026-08-24T14:36:31+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/bddae526274b20fddffc42115a219e6a2490ada6"
+          },
+          {
+            "sha": "b29b0d8b384e73b52dbf8133a59b05b999458651",
+            "shortSha": "b29b0d8",
+            "subject": "change(direct-registrants): rename the Take action section to Decision",
+            "isoDate": "2026-08-24T14:34:02+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b29b0d8b384e73b52dbf8133a59b05b999458651"
+          },
+          {
+            "sha": "916c2b58f58882880dbe920820bea4230800e917",
+            "shortSha": "916c2b5",
+            "subject": "docs(direct-registrants): bring the tabs include comments up to date",
+            "isoDate": "2026-08-24T14:29:23+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/916c2b58f58882880dbe920820bea4230800e917"
+          },
+          {
+            "sha": "35573a2e412979e5e36a554d5b7489f522e05c9a",
+            "shortSha": "35573a2",
+            "subject": "change(direct-registrants): move the action buttons into a Take action section",
+            "isoDate": "2026-08-24T14:22:45+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/35573a2e412979e5e36a554d5b7489f522e05c9a"
+          },
+          {
+            "sha": "c41fb9aa3b3de3ac42f8dfce7e7d98e816e9e072",
+            "shortSha": "c41fb9a",
+            "subject": "change(direct-registrants): put the org overview in a header band",
+            "isoDate": "2026-08-24T14:21:55+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c41fb9aa3b3de3ac42f8dfce7e7d98e816e9e072"
+          },
+          {
+            "sha": "1749b6d14719ae1e920c2eb5007f1bc7ef586db9",
+            "shortSha": "1749b6d",
+            "subject": "change(direct-registrants): move Compare data into the compliance checks section",
+            "isoDate": "2026-08-24T14:20:44+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1749b6d14719ae1e920c2eb5007f1bc7ef586db9"
+          }
+        ]
+      },
+      {
+        "slug": "task-list-sub-nav",
+        "title": "change(direct-registrants): split the task list page with a sub-navigation",
+        "body": "Why the submission details and the compliance checklist sat in one\nlong scroll, so the checklist — the real work — started well below the\nfold.\n\n- MoJ sub-navigation with two sections: submission details and\n  compliance checklist, driven by ?section= as on the sibling tabbed\n  option. Submission details is the default.\n- The individual check pages now return to the checklist section\n  rather than dropping the caseworker back on submission details.",
+        "date": "2026-08-24",
+        "isoDate": "2026-08-24T14:39:31+01:00",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "6aef93136fd810ecabeacc2b4c6e0a01ae7a9df5",
+            "shortSha": "6aef931",
+            "subject": "change(direct-registrants): split the task list page with a sub-navigation",
+            "isoDate": "2026-08-24T14:39:31+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6aef93136fd810ecabeacc2b4c6e0a01ae7a9df5"
+          }
+        ]
+      },
+      {
+        "slug": "registration-details-design-options",
+        "title": "fix(direct-registrants): align the per-check tag with the agreed vocabulary",
+        "body": "Why check pages said Needs review while the task list says Review — one\nword, used consistently in both places.",
+        "date": "2026-08-24",
+        "isoDate": "2026-08-24T10:10:55+01:00",
+        "fileCount": 10,
+        "commits": [
+          {
+            "sha": "d9474b3d2940386ef464316c0b50eae2992871cd",
+            "shortSha": "d9474b3",
+            "subject": "fix(direct-registrants): align the per-check tag with the agreed vocabulary",
+            "isoDate": "2026-08-24T10:10:55+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d9474b3d2940386ef464316c0b50eae2992871cd"
+          },
+          {
+            "sha": "19f4ecad3e2a2456f47a555150d17430ff69e3c1",
+            "shortSha": "19f4eca",
+            "subject": "feat(direct-registrants): design option 2 — task-list registration details",
+            "isoDate": "2026-08-24T10:04:55+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/19f4ecad3e2a2456f47a555150d17430ff69e3c1"
+          },
+          {
+            "sha": "e07d4124b7c369394d45ef8c7af5b453b115f1f4",
+            "shortSha": "e07d412",
+            "subject": "feat(direct-registrants): design option 1 — sectioned registration details",
+            "isoDate": "2026-08-24T10:01:55+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e07d4124b7c369394d45ef8c7af5b453b115f1f4"
           }
         ]
       },
@@ -7003,9 +7127,43 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/edb47b86a6f07bc8ead3a87d8aacda75a9e42542"
           }
         ]
+      },
+      {
+        "slug": null,
+        "title": "Creating a CoC folder",
+        "body": "",
+        "date": "2026-03-12",
+        "isoDate": "2026-03-12T14:54:03Z",
+        "fileCount": 58,
+        "commits": [
+          {
+            "sha": "2f3fc99ad643e78bdae1f45d404edf3503097b91",
+            "shortSha": "2f3fc99",
+            "subject": "Creating a CoC folder",
+            "isoDate": "2026-03-12T14:54:03Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2f3fc99ad643e78bdae1f45d404edf3503097b91"
+          }
+        ]
       }
     ],
     "direct-registrants-compliance-checks": [
+      {
+        "slug": "rename-direct-registrants-to-registration",
+        "title": "change(registration): rename direct-registrants to registration",
+        "body": "Why the journey was filed under \"direct registrants\" but has always covered\ncompliance schemes too — the list carries a producer-type sub-navigation\nsplitting 103 direct producers from 22 compliance schemes. The name said\notherwise.\n\n- Pages move from /v3/direct-registrants/registration/ to /v3/registration/,\n  flattening the container and feature folders into one so the path no longer\n  repeats the word.\n- Route modules renamed to registration.js, registration-details-tabs.js and\n  registration-details-tasklist.js, with their register functions to match.\n- file-download.njk folds in from manage-registration, which held nothing\n  else. The caseworking allocation and registration journeys that link to it\n  now point at /v3/registration/file-download.\n- The home page sub-navigation and section heading read Registration, and the\n  docs topic moves to /docs/registration.\n\nOld URLs 301 to the new ones, keeping any query string, so the orgId, tab and\nproducer-type these pages need survive the hop. The old folder paths are added\nto milestones.json historicalPaths so the cards keep their pre-rename history.\n\nMilestone ids and the dr3-* session keys are unchanged — change records\nreference the ids, and the keys are internal.\n\n\nClaude-Session: https://claude.ai/code/session_01GcDzzd7VeAeULhR48JWaDr",
+        "date": "2026-08-27",
+        "isoDate": "2026-08-27T16:05:46+01:00",
+        "fileCount": 48,
+        "commits": [
+          {
+            "sha": "c9306da75e68adacdb4fdcf783bc5c8b321ed96d",
+            "shortSha": "c9306da",
+            "subject": "change(registration): rename direct-registrants to registration",
+            "isoDate": "2026-08-27T16:05:46+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c9306da75e68adacdb4fdcf783bc5c8b321ed96d"
+          }
+        ]
+      },
       {
         "slug": "registration-tabs-header-and-actions",
         "title": "fix(direct-registrants): space the grant and refuse banners off the phase banner",
