@@ -1,0 +1,17 @@
+{
+  "title": "Remove the charts sheet from the report spreadsheets",
+  "type": "change",
+  "categories": ["logic"],
+  "why": "Both spreadsheets off the period report opened on a sheet of charts. Building those charts is not something a team would carry, so the sheet is gone and each file now opens on its data.\n\n**Why it went**\n\n- The charts were real Excel charts, not pictures — clickable, recolourable, pointed at cells.\n- Nothing available to build the file can draw one. Getting them in meant writing the chart parts of the Excel file format by hand and grafting them onto the file afterwards.\n- That is a lot of bespoke code to keep working for a sheet nobody asked for. It has been taken out.\n\n**What changed**\n\n- The first sheet of every report spreadsheet is gone, along with the figures that sat beside the charts on it.\n- Each file now opens on the first sheet of data.\n- The data sheets are untouched. Same sheets, same names, same columns, same rows.\n\n**Where it applies**\n\n- All four downloads on the period report: the workbook and the all-data-in-one-tab file, for direct producers and for compliance schemes.\n- Both the main report and the allocation admin user's copy of it.\n\n**Worth knowing**\n\n- The period's figures are still on the report page, which is where they are read.\n- If a summary sheet is wanted in the spreadsheet later, a plain table of those figures is straightforward. It is the charts that were not."
+  ,
+  "pages": [
+    {
+      "label": "Period report — direct producers, where both downloads are",
+      "url": "/v3/certificates-of-compliance/main/dp-report?producer-type=direct-producer"
+    },
+    {
+      "label": "Period report — compliance schemes",
+      "url": "/v3/certificates-of-compliance/main/dp-report?producer-type=compliance-scheme"
+    }
+  ]
+}

@@ -1,9 +1,26 @@
 {
-  "generatedAt": "2026-08-27T10:50:05.295Z",
+  "generatedAt": "2026-08-27T11:58:57.800Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": "remove-charts-from-report-workbooks",
+        "title": "change(reporting): drop the charts sheet from the report workbooks",
+        "body": "Why the charts were native Excel charts, which meant hand-writing the OOXML\nchart parts and grafting them onto the file ExcelJS produced — ExcelJS has no\nchart support at all. That is not something a team would carry, so the sheet\nand the 624 lines behind it are gone and both files open on their data.\n\nApplies to all four downloads on the period report, in main and in the\nallocation admin user's copy. The sheets themselves are untouched.",
+        "date": "2026-08-27",
+        "isoDate": "2026-08-27T12:18:19+01:00",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "5c92d38e43115cbc6aed2c090043e7a7b6ffade3",
+            "shortSha": "5c92d38",
+            "subject": "change(reporting): drop the charts sheet from the report workbooks",
+            "isoDate": "2026-08-27T12:18:19+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5c92d38e43115cbc6aed2c090043e7a7b6ffade3"
+          }
+        ]
+      },
       {
         "slug": "remove-org-links-cancelled-submission-details",
         "title": "change(coc-report): drop the organisation-name links from cancelled submission details",
@@ -1735,33 +1752,26 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/268ec583f288eadf548c28ff288f377aa0f95d51"
           }
         ]
-      },
-      {
-        "slug": "declaration-consistency",
-        "title": "feat(coc): show the declaration with No data when not submitted",
-        "body": "The Declaration section disappeared entirely on a certificate that had not\nbeen submitted, so the page gave no sign one was expected.\n\nThe heading now always renders, with a \"No data\" empty state when there is\nnothing signed yet — the declaration is pending rather than inapplicable, so\n\"No data\" is the right side of that distinction. Applies to direct producers\nand compliance schemes alike; the section was never type-conditional.\n\nThe empty state matches the Regulation 43 section on the same page, which\nalready handles the identical not-submitted condition.\n\nThis also covers the new submission a cancellation leaves owing, which\nrenders in the same monitoring state.",
-        "date": "2026-07-16",
-        "isoDate": "2026-07-16T11:03:30+01:00",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "f8d78475651715d3bacd64a433ef67bf4a1fdab7",
-            "shortSha": "f8d7847",
-            "subject": "feat(coc): show the declaration with No data when not submitted",
-            "isoDate": "2026-07-16T11:03:30+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f8d78475651715d3bacd64a433ef67bf4a1fdab7"
-          },
-          {
-            "sha": "71eab129e31514e8696a2fb615f23f934b60e526",
-            "shortSha": "71eab12",
-            "subject": "content(coc): align declaration copy across main, drop the box wrapper",
-            "isoDate": "2026-07-16T11:02:35+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/71eab129e31514e8696a2fb615f23f934b60e526"
-          }
-        ]
       }
     ],
     "coc-iteration-2": [
+      {
+        "slug": "remove-charts-from-report-workbooks",
+        "title": "change(reporting): drop the charts sheet from the report workbooks",
+        "body": "Why the charts were native Excel charts, which meant hand-writing the OOXML\nchart parts and grafting them onto the file ExcelJS produced — ExcelJS has no\nchart support at all. That is not something a team would carry, so the sheet\nand the 624 lines behind it are gone and both files open on their data.\n\nApplies to all four downloads on the period report, in main and in the\nallocation admin user's copy. The sheets themselves are untouched.",
+        "date": "2026-08-27",
+        "isoDate": "2026-08-27T12:18:19+01:00",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "5c92d38e43115cbc6aed2c090043e7a7b6ffade3",
+            "shortSha": "5c92d38",
+            "subject": "change(reporting): drop the charts sheet from the report workbooks",
+            "isoDate": "2026-08-27T12:18:19+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5c92d38e43115cbc6aed2c090043e7a7b6ffade3"
+          }
+        ]
+      },
       {
         "slug": "csoc-period-report",
         "title": "feat(reporting): reorder and retitle the charts, and give the schemes their own",
@@ -3470,23 +3480,6 @@
             "subject": "chore(allocation): seed the admin user a caseload of their own",
             "isoDate": "2026-07-16T14:51:56+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4611e366b7e669c962ed83761dcf3847f1a73c74"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(changes): retire the snapshots + variants-modal design-history system",
-        "body": "Both are superseded by /changes, which records what changed and why rather\nthan only freezing how it looked. They were never true substitutes — this\nis a deliberate consolidation onto one history surface, agreed with the team.\n\nRemoves, in one sweep, the whole snapshot design-history system:\n- GET /snapshots and views/snapshots.njk\n- the per-page variants modal (\"View other versions\"): the request\n  middleware in routes/v3/index.js, the phase-banner trigger, the modal\n  include and its JS, and utils/find-variants.js + find-snapshot-bundles.js\n- 815 frozen snapshot HTML bundles across seven feature folders, their\n  .snapshot.json manifests, the frozen app/assets/snapshot-css/, and three\n  standalone dated .html iterations — ~232MB in total\n\nThe full set of bundles is preserved in git under the tag\nsnapshots-archived-2026-07-16, recoverable with\n  git checkout snapshots-archived-2026-07-16 -- <path>\nso the GDS design-history evidence is not lost, only moved out of the tree.\n\nKept untouched: the separate changelog modal (\"View page changes\"), used on\nsix live manage-registration pages, and the page-context modal. The footer\n\"Design history\" link now points at /changes (\"What's changed\").",
-        "date": "2026-07-16",
-        "isoDate": "2026-07-16T10:17:38+01:00",
-        "fileCount": 870,
-        "commits": [
-          {
-            "sha": "20b5675708f0a9394cb0d327ff86eb4ce20c6ade",
-            "shortSha": "20b5675",
-            "subject": "refactor(changes): retire the snapshots + variants-modal design-history system",
-            "isoDate": "2026-07-16T10:17:38+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/20b5675708f0a9394cb0d327ff86eb4ce20c6ade"
           }
         ]
       }
