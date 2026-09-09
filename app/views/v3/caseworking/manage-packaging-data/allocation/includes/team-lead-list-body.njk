@@ -37,6 +37,7 @@
         {{ govukNotificationBanner({
           type: "success",
           html: '<p class="govuk-notification-banner__heading">' + successBanner.count + ' submission' + ('s' if successBanner.count != 1 else '') + ' assigned to you</p><p class="govuk-body"><a class="govuk-notification-banner__link" href="' + _mineHref + '">View submissions assigned to you</a></p>'
+        }) }}
       {% elif successBanner.type == 'unassign' %}
         {{ govukNotificationBanner({
           type: "success",
