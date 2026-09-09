@@ -317,8 +317,7 @@
         {% if caseworkingSection == 'cdp-migration' %}
 
         <h2 class="govuk-heading-l govuk-!-margin-top-4">CDP migration</h2>
-        <p class="govuk-body">End-to-end service for regulators that shows how new allocation workflows can be applied across submission processes.</p>
-        <p class="govuk-body">This will also document near-term improvements to the service until we can start to look at a full case management transformation.</p>
+        <p class="govuk-body">Documenting how we transition regulator services from Azure to CDP.</p>
 
         {# ── CDP migration ───────────────────────────── #}
         {# One card per role — each opens that role's list of every workflow it
@@ -341,6 +340,63 @@
             </div>
           </div>
         </div>
+
+        {# ── Planned improvements ────────────────────── #}
+        {# One row per item on the regulator index, so the table and that page
+           stay in step. Bullets are placeholders until the improvements for
+           each section are agreed. #}
+        {% set improvementSections = [
+          {
+            heading: "Manage your account",
+            improvements: ["[Improvement]"]
+          },
+          {
+            heading: "Manage applications for approved and delegated people",
+            improvements: ["[Improvement]"]
+          },
+          {
+            heading: "Manage registration submissions",
+            improvements: ["[Improvement]"]
+          },
+          {
+            heading: "Manage packaging data submissions",
+            improvements: ["[Improvement]"]
+          },
+          {
+            heading: "Manage organisation and their approved person",
+            improvements: ["[Improvement]"]
+          },
+          {
+            heading: "View certificates and statements of compliance",
+            improvements: ["[Improvement]"]
+          }
+        ] %}
+
+        {% set improvementRows = [] %}
+        {% for section in improvementSections %}
+          {% set improvementsHtml %}
+            <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+              {% for improvement in section.improvements %}
+                <li>{{ improvement }}</li>
+              {% endfor %}
+            </ul>
+          {% endset %}
+          {% set improvementRows = (improvementRows.push([
+            { text: section.heading },
+            { html: improvementsHtml }
+          ]), improvementRows) %}
+        {% endfor %}
+
+        {{ govukTable({
+          caption: "[Table caption]",
+          captionClasses: "govuk-table__caption--m govuk-!-margin-top-8",
+          firstCellIsHeader: true,
+          head: [
+            { text: "Section", classes: "govuk-!-width-one-third" },
+            { text: "Improvements" }
+          ],
+          rows: improvementRows
+        }) }}
 
         {% endif %}
 
