@@ -815,16 +815,6 @@ function registerRegistrationRoutes (router) {
       // The admin user's own caseload — pinned below the sorted basic-user
       // rows in the Team workload table and counted in the column totals.
       data.myAllocation = getWorkloadBreakdown(typeFilteredRegs, allocations, [{ id: currentUser.id, name: currentUser.name }])[0]
-      // Column totals for the Team workload table — pre-computed because a
-      // per-loop {% set %} total does not survive a Nunjucks for-loop.
-      // Keyed by the panel's own column keys so a column added to the workflow
-      // config gets its total without touching this route.
-      data.workloadTotals = {}
-      WF.workloadColumns.forEach(function (col) {
-        data.workloadTotals[col.key] = data.caseworkerAllocations.reduce(function (sum, cw) {
-          return sum + (cw[col.key] || 0)
-        }, 0) + (data.myAllocation[col.key] || 0)
-      })
       // Allocation-first headline figures: pending split by allocation state.
       data.allocationStats.toAllocate = data.allocationStats.pendingUnassigned
       data.allocationStats.inProgress = data.allocationStats.pendingAssigned
@@ -849,16 +839,13 @@ function registerRegistrationRoutes (router) {
     var isAdmin = personaKey === 'admin-user'
     var tabSpecs = isAdmin ? WF.tabs : WF.ownWorkTabs
 
-    res.render(VIEW + '/' + personaKey + '/registrations', Object.assign(data, search, {
-      wf: WF,
-      listTabs: listView.buildTabs(tabSpecs, WF.columns, data),
-      searchColumns: WF.searchColumns,
-      listHeading: WF.listHeading,
-      listCaption: WF.listCaption,
+    var listLocals = listView.buildListLocals(WF, data, {
+      tabSpecs: tabSpecs,
       subNavValue: producerType,
-      distributeHref: BASE + '/distribute-settings',
-      assignCountBase: BASE + '/admin-user/assign-count',
-      headlineHeading: WF.headlineHeading,
+      base: BASE
+    })
+
+    res.render(VIEW + '/' + personaKey + '/registrations', Object.assign(data, search, listLocals, {
       activeTab: req.query.tab || (isAdmin ? 'pending' : 'mine'),
       currentUserId: currentUser.id,
       producerType: producerType,
