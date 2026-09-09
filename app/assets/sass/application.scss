@@ -137,11 +137,13 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
     }
 }
 
-// The project index sits on a tinted ground so the white cards read as tiles
-// against it rather than as unbordered page. The main wrapper is transparent by
-// default, so only <body> needs painting.
-.app-index {
+// Everything below the index's sub-navigation sits on a tinted ground, so the
+// white cards read as tiles against it. Starts under the nav rather than on
+// <body>, which would tint the chrome, the heading and the nav itself.
+.index__panel {
     background-color: #F2F6F5;
+    padding: govuk-spacing(4) govuk-spacing(4) govuk-spacing(6);
+    margin-top: govuk-spacing(2);
 }
 
 // A milestone card is a tile: white, thinly bordered, weighted along the
@@ -187,16 +189,6 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
 .govuk-tabs__panel {
     background-color: #fff;
   }
-
-// Iteration 2 allocation tabs — tint the unselected tab green (matching the
-// card's green accent) instead of the default light grey.
-.index__allocation-tabs {
-    @include govuk-media-query($from: tablet) {
-        .govuk-tabs__list-item:not(.govuk-tabs__list-item--selected) {
-            background-color: rgba(#00A33B, 0.2);
-        }
-    }
-}
 
 // Before/after screenshots on a change record. Bordered so the page edge is
 // readable against the white background; click through for full size.

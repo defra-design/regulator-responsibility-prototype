@@ -3,10 +3,6 @@
 {# Custom macros need importing — only the govuk ones are global. #}
 {% from "includes/milestone-changes.njk" import milestoneChanges %}
 
-{# Tints the page behind the cards, so white tiles read as tiles. The layout
-   appends the brand class to whatever this sets. #}
-{% set bodyClasses = "app-index" %}
-
 {% block pageTitle %}
   {{ serviceName }} prototype
 {% endblock %}
@@ -69,6 +65,10 @@
           </li>
         </ul>
       </nav>
+
+      {# Everything below the sub-navigation sits on a tinted ground, so the
+         white cards read as tiles against it. #}
+      <div class="index__panel">
 
       {# =========================================================
          TAB: CERTIFICATES OF COMPLIANCE (v3)
@@ -201,7 +201,7 @@
             <p class="govuk-body govuk-!-margin-bottom-4">Exploring how we could introduce allocation different regulator workflows.</p>
 
             {{ govukTabs({
-              classes: "govuk-!-margin-bottom-2 index__allocation-tabs",
+              classes: "govuk-!-margin-bottom-2",
               items: [
                 {
                   label: "Stable",
@@ -435,7 +435,7 @@
           {% endset %}
 
           {{ govukTabs({
-            classes: "govuk-!-margin-bottom-2 index__allocation-tabs",
+            classes: "govuk-!-margin-bottom-2",
             items: [
               {
                 label: "Compliance checklist",
@@ -483,7 +483,7 @@
           <p class="govuk-body govuk-!-margin-bottom-4">Exploring how case allocation can be applied in other processes</p>
 
           {{ govukTabs({
-            classes: "govuk-!-margin-bottom-2 index__allocation-tabs",
+            classes: "govuk-!-margin-bottom-2",
             items: [
               {
                 label: "Homepage",
@@ -793,6 +793,8 @@
         {% endif %}
 
       {% endif %}
+
+      </div>
 
     </div>
   </div>
