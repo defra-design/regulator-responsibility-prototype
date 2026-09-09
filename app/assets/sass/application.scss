@@ -137,6 +137,13 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
     }
 }
 
+// The project index sits on a tinted ground so the white cards read as tiles
+// against it rather than as unbordered page. The main wrapper is transparent by
+// default, so only <body> needs painting.
+.app-index {
+    background-color: #F2F6F5;
+}
+
 // A milestone card is a tile: white, thinly bordered, weighted along the
 // bottom edge.
 .index__card--milestone {

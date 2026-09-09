@@ -3,6 +3,10 @@
 {# Custom macros need importing — only the govuk ones are global. #}
 {% from "includes/milestone-changes.njk" import milestoneChanges %}
 
+{# Tints the page behind the cards, so white tiles read as tiles. The layout
+   appends the brand class to whatever this sets. #}
+{% set bodyClasses = "app-index" %}
+
 {% block pageTitle %}
   {{ serviceName }} prototype
 {% endblock %}
