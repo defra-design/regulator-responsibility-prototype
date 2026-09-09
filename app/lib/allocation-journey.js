@@ -373,21 +373,28 @@ function registerAllocationJourney (router, cfg) {
   function buildTabData (records, currentUserId) {
     var data = {}
 
-    var withKeys = function (record, tabId) {
+    // A tab sorts on one key, and the same key is what the table cell carries as
+    // its data-sort-value, so the client-side re-sort starts from the order the
+    // server rendered. `sortKeyName` lets a tab whose id is not a valid key name
+    // ("not-submitted") name its own.
+    var withKeys = function (record, spec) {
       var iso = record.dateIso || 'zzzz'
-      var key = iso + '-' + record.orgName
-      var patch = { dateSortKey: key, displayStatusSortKey: (wf.statusRank[record.status] || 9) + '-' + iso + '-' + record.orgName }
-      patch[tabId + 'SortKey'] = key
+      var patch = {
+        dateSortKey: iso + '-' + record.orgName,
+        nameSortKey: String(record.orgName || '').toLowerCase(),
+        displayStatusSortKey: (wf.statusRank[record.status] || 9) + '-' + iso + '-' + record.orgName
+      }
+      if (spec) patch[sortKeyNameFor(spec)] = patch[spec.sortField === 'name' ? 'nameSortKey' : 'dateSortKey']
       return Object.assign({}, record, patch)
     }
 
     wf.tabs.forEach(function (spec) {
       if (spec.id === 'mine') return
+      var key = sortKeyNameFor(spec)
       var rows = records
         .filter(function (r) { return spec.statuses.indexOf(r.status) !== -1 })
-        .map(function (r) { return withKeys(r, spec.id) })
+        .map(function (r) { return withKeys(r, spec) })
         .sort(function (a, b) {
-          var key = spec.id + 'SortKey'
           return spec.sortDir === 'descending'
             ? b[key].localeCompare(a[key])
             : a[key].localeCompare(b[key])
@@ -400,13 +407,14 @@ function registerAllocationJourney (router, cfg) {
     // first, so the longest-waiting case is at the top.
     var mine = records
       .filter(function (r) { return r.allocatedTo === currentUserId })
-      .map(function (r) { return withKeys(r, 'mine') })
+      .map(function (r) { return withKeys(r, null) })
       .sort(function (a, b) { return a.dateSortKey.localeCompare(b.dateSortKey) })
     data.mineTab = { data: mine, count: mine.length }
     data.mineCount = mine.length
 
     // Allocation headline figures, scoped to the work still to do.
-    var open = records.filter(function (r) { return cfg.activeStatuses.indexOf(r.status) !== -1 })
+    var headline = cfg.headlineStatuses || cfg.activeStatuses
+    var open = records.filter(function (r) { return headline.indexOf(r.status) !== -1 })
     data.allocationStats = {
       toAllocate: open.filter(function (r) { return !r.allocatedTo }).length,
       inProgress: open.filter(function (r) { return !!r.allocatedTo }).length
@@ -415,11 +423,17 @@ function registerAllocationJourney (router, cfg) {
     return data
   }
 
-  // Unassigned records in the pool bulk assign draws from.
+  // Unassigned records in the pool bulk assign draws from — the same scope as
+  // the headline "To assign" figure above the table.
   function unallocatedOpen (records) {
+    var headline = cfg.headlineStatuses || cfg.activeStatuses
     return records.filter(function (r) {
-      return !r.allocatedTo && cfg.activeStatuses.indexOf(r.status) !== -1
+      return !r.allocatedTo && headline.indexOf(r.status) !== -1
     })
+  }
+
+  function sortKeyNameFor (spec) {
+    return spec.sortKeyName || (spec.id + 'SortKey')
   }
 
   // ============================================
@@ -483,8 +497,13 @@ function registerAllocationJourney (router, cfg) {
     var assignError = req.session.data[KEYS.ASSIGN_ERROR]
     delete req.session.data[KEYS.ASSIGN_ERROR]
 
+    // A workflow whose columns change with the sub-nav supplies them as a
+    // function of it — the certificates list swaps its middle columns between
+    // direct producers and compliance schemes.
     var locals = listView.buildListLocals(wf, data, {
       tabSpecs: isAdmin ? wf.tabs : wf.ownWorkTabs,
+      columns: wf.columnsFor ? wf.columnsFor(subNavValue) : wf.columns,
+      searchColumns: wf.searchColumnsFor ? wf.searchColumnsFor(subNavValue) : wf.searchColumns,
       subNavValue: subNavValue,
       base: BASE
     })

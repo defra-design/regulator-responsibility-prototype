@@ -1,6 +1,8 @@
 # CDP migration
 
-**Status:** In progress. Registration is migrated; the rest are placeholders.
+**Status:** In progress. Registration, certificates of compliance, packaging
+data and approved persons are migrated. Manage account and manage organisation
+are still placeholders.
 
 **Entry points:**
 - `/v3/cdp-migration/admin-user/regulator-index`
@@ -41,6 +43,25 @@ link repointed at the sub-folders above.
 
 ## Sub-folder pages
 
-Each sub-folder currently holds a placeholder `index.njk` with
-`[Content to go here]`, so the index links resolve and the journey is
-walkable while the real content is brought in.
+Four of the six are built, and they are built the same way: an admin user who
+allocates a queue, and a basic user who works what they are given.
+
+None of them holds a list page, a table or a detail page of its own. Those are
+`app/views/v3/shared/allocation/`, shared with the standalone certificates
+journey, and each workflow is a declaration of what it shows plus a data
+adapter:
+
+| Where | What it holds |
+|-------|---------------|
+| `app/views/v3/shared/allocation/` | every page and component |
+| `app/lib/allocation-workflows.js` | columns, tabs, headings, status vocabulary |
+| `app/lib/allocation-list-view.js` | turning that into rows and sort values |
+| `app/lib/allocation-journey.js` | the allocation model and every route |
+| `app/routes/v3/cdp-*.js` | one data adapter per workflow |
+
+So the four lists differ only in the data they show — which is the point the
+section is making.
+
+`manage-account/` and `manage-organisation/` still hold a placeholder
+`index.njk` with `[Content to go here]`, so the index links resolve and the
+journey stays walkable.

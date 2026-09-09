@@ -6,7 +6,6 @@
    Expects: record, wf, action { field, copy }, recordId, journeyBase, errors
    ============================================================ #}
 {% extends "layouts/" + version + ".njk" %}
-{% from "govuk/components/character-count/macro.njk" import govukCharacterCount %}
 
 {% block pageTitle %}
   {{ "Error: " if errors }}{{ action.copy.pageTitle }} - {{ record[wf.rowLabelField or 'orgName'] }} - GOV.UK

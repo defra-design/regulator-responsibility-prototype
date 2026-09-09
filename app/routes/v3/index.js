@@ -35,6 +35,7 @@ const { registerSubmissionFilesRoutes } = require('./submission-files');
 const { registerRegistrationRoutes } = require('./registration');
 const { registerCdpPackagingDataRoutes } = require('./cdp-packaging-data');
 const { registerCdpApprovedPersonsRoutes } = require('./cdp-approved-persons');
+const { registerCdpCertificatesRoutes } = require('./cdp-certificates');
 const { registerRegistrationDetailsTabsRoutes } = require('./registration-details-tabs');
 const { registerRegistrationDetailsTasklistRoutes } = require('./registration-details-tasklist');
 
@@ -102,6 +103,7 @@ registerSubmissionFilesRoutes(router);
 registerRegistrationRoutes(router);
 registerCdpPackagingDataRoutes(router);
 registerCdpApprovedPersonsRoutes(router);
+registerCdpCertificatesRoutes(router);
 registerRegistrationDetailsTabsRoutes(router);
 registerRegistrationDetailsTasklistRoutes(router);
 

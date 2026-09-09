@@ -524,9 +524,56 @@ var approvedPersons = {
   }
 }
 
+
+// ============================================
+// CERTIFICATES — cdp-migration journey
+// ============================================
+// The same records and the same columns as the certificates journey above, run
+// through the shared allocation model so the cdp-migration section behaves like
+// every other workflow in it. The column builders are literally the same
+// functions, so the two lists cannot show different things.
+//
+// The extras the standalone journey carries — the cancellation email previews,
+// the CSV export and the DP report — stay where they are and are linked to.
+var cdpCertificates = Object.assign({}, certificates, {
+  key: 'cdp-certificates',
+  // Pending first, because that is the everyday work; a certificate that was
+  // never submitted is chased, not reviewed.
+  statusRank: { 'Pending': 1, 'Not submitted': 2, 'Accepted': 3, 'Cancelled': 4 },
+  // Only a pending certificate is open to a decision. A cancelled one is a
+  // historical record that leaves a re-submission in the pot.
+  decidableStatuses: ['Pending'],
+  backToListText: 'Go back to all submissions',
+
+  tabs: [
+    { id: 'mine', label: 'Assigned to me', dataKey: 'mineTab', sortColumn: 'status', sortDir: 'ascending', summaryText: 'assigned to you', captionText: 'Assigned to you', emptyText: 'You have no cases assigned to you. Claim work from the Pending tab.' },
+    // No date column on this tab — none of these rows has a submission date —
+    // so it reads in organisation order.
+    { id: 'not-submitted', label: 'Not submitted', dataKey: 'notSubmittedTab', countKey: 'notSubmittedCount', statuses: ['Not submitted'], sortKeyName: 'notSubmittedSortKey', sortField: 'name', sortColumn: 'name', sortDir: 'ascending', summaryText: 'not submitted', captionText: 'Not submitted', emptyText: 'All submitted.' },
+    { id: 'pending', label: 'Pending', dataKey: 'pendingTab', countKey: 'pendingCount', statuses: ['Pending'], sortField: 'date', sortColumn: 'date', sortDir: 'ascending', summaryText: 'pending submission{n_s}', captionText: 'Pending submissions', emptyText: 'No pending submissions.' },
+    { id: 'accepted', label: 'Accepted', dataKey: 'acceptedTab', countKey: 'acceptedCount', statuses: ['Accepted'], sortField: 'date', sortColumn: 'date', sortDir: 'descending', summaryText: 'accepted submission{n_s}', captionText: 'Accepted submissions', emptyText: 'No accepted submissions.' }
+  ],
+
+  workloadColumns: [
+    { key: 'notSubmitted', label: 'Not submitted', status: 'Not submitted' },
+    { key: 'pending', label: 'Pending', status: 'Pending' },
+    { key: 'accepted', label: 'Accepted', status: 'Accepted' }
+  ],
+  workloadRowAction: true,
+  distributeHref: function (base) { return base + '/distribute-settings' },
+
+  activityLabels: {
+    submitted: 'Certificate of compliance submitted',
+    unassigned: 'Unassigned',
+    accepted: 'Accepted certificate',
+    cancelled: 'Cancelled certificate'
+  }
+})
+
 module.exports = {
   registration: registration,
   certificates: certificates,
+  cdpCertificates: cdpCertificates,
   packagingData: packagingData,
   approvedPersons: approvedPersons,
   nameColumn: nameColumn,

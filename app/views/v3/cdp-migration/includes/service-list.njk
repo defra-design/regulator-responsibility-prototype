@@ -21,7 +21,7 @@
   {
     heading: "Manage applications for approved and delegated people",
     body: "View, accept or reject applications for approved and delegated persons",
-    href: base + "/approved-persons/index"
+    href: base + "/approved-persons/admin-user/applications?application-type=approved-person&tab=pending" if roleKey == "admin-user" else base + "/approved-persons/basic-user/applications"
   },
   {
     heading: "Manage registration submissions",
@@ -31,7 +31,7 @@
   {
     heading: "Manage packaging data submissions",
     body: "View, accept or reject packaging data submissions",
-    href: base + "/packaging-data/index"
+    href: base + "/packaging-data/admin-user/submissions?producer-type=direct-producer&tab=pending" if roleKey == "admin-user" else base + "/packaging-data/basic-user/submissions"
   },
   {
     heading: "Manage organisation and their approved person",
@@ -41,10 +41,10 @@
   {
     heading: "View certificates and statements of compliance",
     body: "View, accept or cancel certificates and statements of compliance",
-    href: base + "/certificates-of-compliance/index",
+    href: base + "/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=pending" if roleKey == "admin-user" else base + "/certificates-of-compliance/basic-user/certificates",
     child: {
       heading: "View reporting for certificates and statements of compliance",
-      href: base + "/certificates-of-compliance/dp-report"
+      href: "/" + version + "/certificates-of-compliance/allocation/admin-user/dp-report"
     }
   }
 ] %}
