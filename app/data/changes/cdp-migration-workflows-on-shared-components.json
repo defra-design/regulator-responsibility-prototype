@@ -1,0 +1,68 @@
+{
+  "slug": "cdp-migration-workflows-on-shared-components",
+  "title": "Build the last three cdp-migration workflows on one shared set of components",
+  "type": "new",
+  "categories": [
+    "logic",
+    "visual"
+  ],
+  "date": "2026-09-09",
+  "why": "Three of the six workflows in the cdp-migration journey were placeholder pages reading \"[Content to go here]\", so an end-to-end walkthrough stopped dead at certificates, packaging data and approved persons.\n\n**What changed**\n\n- All three are built. Each has an admin user who allocates the queue and a basic user who works what they are given — the model registration already used.\n- **Certificates of compliance**: Not submitted (18) / Pending (266) / Accepted (38), with accept or cancel as the decision. It links out to the cancellation email previews, the CSV export and the DP report rather than copying them.\n- **Packaging data**: Pending (20) / Accepted (17) / Rejected (17), split by producer type. Same records the v1 packaging data list shows, read through their packaging fields.\n- **Approved and delegated people**: one case per person's application, not per organisation — a producer can have several people waiting at once. Split into approved and delegated. Admin and basic account records are excluded: those are roles an organisation sets up for itself, not applications a regulator decides.\n- Each does the whole job: search, assign, unassign, assign to me, quick allocate, bulk assign, case notes and an activity timeline.\n\n**One set of components**\n\n- The four lists are now literally the same page. The table, tabs, search, sub-nav, allocation panel, activity timeline and detail page live in one place, shared with the standalone certificates journey.\n- What each workflow shows — its columns, tabs, headings and status words — is declared in a single file. Nothing else differs between them.\n- Registration and certificates were rebuilt on those components first to prove it: both still render identically.\n\n**Also**\n\n- The self-organising certificates list had been returning an error page. Fixed.",
+  "milestones": [
+    "direct-registrants-registration",
+    "coc-iteration-2"
+  ],
+  "needs": [
+    "CM-2",
+    "CM-2.1",
+    "CM-2.3",
+    "CM-2.8"
+  ],
+  "pages": [
+    {
+      "label": "Certificates of compliance — admin user",
+      "url": "/v3/cdp-migration/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=pending"
+    },
+    {
+      "label": "Certificates of compliance — basic user",
+      "url": "/v3/cdp-migration/certificates-of-compliance/basic-user/certificates"
+    },
+    {
+      "label": "Packaging data — admin user",
+      "url": "/v3/cdp-migration/packaging-data/admin-user/submissions?producer-type=direct-producer&tab=pending"
+    },
+    {
+      "label": "Packaging data — basic user",
+      "url": "/v3/cdp-migration/packaging-data/basic-user/submissions"
+    },
+    {
+      "label": "Approved and delegated people — admin user",
+      "url": "/v3/cdp-migration/approved-persons/admin-user/applications?application-type=approved-person&tab=pending"
+    },
+    {
+      "label": "Approved and delegated people — basic user",
+      "url": "/v3/cdp-migration/approved-persons/basic-user/applications"
+    },
+    {
+      "label": "Regulator index the journey starts from",
+      "url": "/v3/cdp-migration/admin-user/regulator-index"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Certificates of compliance",
+      "before": "changes/cdp-migration-workflows-on-shared-components/before--certificates-of-compliance.png",
+      "after": "changes/cdp-migration-workflows-on-shared-components/after--certificates-of-compliance.png"
+    },
+    {
+      "label": "Packaging data",
+      "before": "changes/cdp-migration-workflows-on-shared-components/before--packaging-data.png",
+      "after": "changes/cdp-migration-workflows-on-shared-components/after--packaging-data.png"
+    },
+    {
+      "label": "Approved persons",
+      "before": "changes/cdp-migration-workflows-on-shared-components/before--approved-persons.png",
+      "after": "changes/cdp-migration-workflows-on-shared-components/after--approved-persons.png"
+    }
+  ]
+}

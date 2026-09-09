@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-09T15:12:11.218Z",
+  "generatedAt": "2026-09-09T16:43:08.924Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -1756,6 +1756,37 @@
     ],
     "coc-iteration-2": [
       {
+        "slug": "cdp-migration-workflows-on-shared-components",
+        "title": "refactor(registration): build the list locals through the shared helper",
+        "body": "Why the workload column totals were computed here and again in the certificates\nroute. buildListLocals derives them from the workflow's own column keys, so a\ncolumn added to the config gets its total on every workflow at once.",
+        "date": "2026-09-09",
+        "isoDate": "2026-09-09T17:21:30+01:00",
+        "fileCount": 42,
+        "commits": [
+          {
+            "sha": "0b91ca665db6b5921cbb312306743ba42f02582b",
+            "shortSha": "0b91ca6",
+            "subject": "refactor(registration): build the list locals through the shared helper",
+            "isoDate": "2026-09-09T17:21:30+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0b91ca665db6b5921cbb312306743ba42f02582b"
+          },
+          {
+            "sha": "77801a6911d47c73000c3978e2be88eac5933d23",
+            "shortSha": "77801a6",
+            "subject": "refactor(coc): render the certificates list from the shared v3 components",
+            "isoDate": "2026-09-09T17:21:21+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/77801a6911d47c73000c3978e2be88eac5933d23"
+          },
+          {
+            "sha": "79f223e15846b06b926b52303da308f61b76f8dd",
+            "shortSha": "79f223e",
+            "subject": "refactor(shared): move the allocation list components up to v3",
+            "isoDate": "2026-09-09T17:14:55+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/79f223e15846b06b926b52303da308f61b76f8dd"
+          }
+        ]
+      },
+      {
         "slug": "remove-charts-from-report-workbooks",
         "title": "change(reporting): drop the charts sheet from the report workbooks",
         "body": "Why the charts were native Excel charts, which meant hand-writing the OOXML\nchart parts and grafting them onto the file ExcelJS produced — ExcelJS has no\nchart support at all. That is not something a team would carry, so the sheet\nand the 624 lines behind it are gone and both files open on their data.\n\nApplies to all four downloads on the period report, in main and in the\nallocation admin user's copy. The sheets themselves are untouched.",
@@ -3442,44 +3473,6 @@
             "subject": "refactor(coc): move the submission-lifecycle logic into coc-utils",
             "isoDate": "2026-07-17T09:56:02+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9f2a54ad3f65895aa027e254f4b26232dcbc2bec"
-          }
-        ]
-      },
-      {
-        "slug": "admin-user-in-workload-and-assign",
-        "title": "fix(allocation): seed allocations on the bulk assign page",
-        "body": "Why every other admin-user route seeds allocations on first visit, but the\nbulk assign page did not. Landing on it directly — from a shared link or a\nscreenshot capture — showed an unallocated team with every Workload figure\nreading 0, which made the column useless for deciding who to assign to.",
-        "date": "2026-07-16",
-        "isoDate": "2026-07-16T14:53:00+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "353bd9735bd7b24a45aaefac506f8c703fe5f1a5",
-            "shortSha": "353bd97",
-            "subject": "fix(allocation): seed allocations on the bulk assign page",
-            "isoDate": "2026-07-16T14:53:00+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/353bd9735bd7b24a45aaefac506f8c703fe5f1a5"
-          },
-          {
-            "sha": "4986892d961d3168660fa588c11366c45874f580",
-            "shortSha": "4986892",
-            "subject": "feat(allocation): let the admin user assign submissions to themselves",
-            "isoDate": "2026-07-16T14:52:47+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4986892d961d3168660fa588c11366c45874f580"
-          },
-          {
-            "sha": "a42a0898065360d3e74aea9065d9062d54f1dc35",
-            "shortSha": "a42a089",
-            "subject": "feat(allocation): count the admin user in the team workload table",
-            "isoDate": "2026-07-16T14:52:22+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a42a0898065360d3e74aea9065d9062d54f1dc35"
-          },
-          {
-            "sha": "4611e366b7e669c962ed83761dcf3847f1a73c74",
-            "shortSha": "4611e36",
-            "subject": "chore(allocation): seed the admin user a caseload of their own",
-            "isoDate": "2026-07-16T14:51:56+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4611e366b7e669c962ed83761dcf3847f1a73c74"
           }
         ]
       }
@@ -6789,6 +6782,37 @@
       }
     ],
     "direct-registrants-registration": [
+      {
+        "slug": "cdp-migration-workflows-on-shared-components",
+        "title": "refactor(registration): build the list locals through the shared helper",
+        "body": "Why the workload column totals were computed here and again in the certificates\nroute. buildListLocals derives them from the workflow's own column keys, so a\ncolumn added to the config gets its total on every workflow at once.",
+        "date": "2026-09-09",
+        "isoDate": "2026-09-09T17:21:30+01:00",
+        "fileCount": 42,
+        "commits": [
+          {
+            "sha": "0b91ca665db6b5921cbb312306743ba42f02582b",
+            "shortSha": "0b91ca6",
+            "subject": "refactor(registration): build the list locals through the shared helper",
+            "isoDate": "2026-09-09T17:21:30+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0b91ca665db6b5921cbb312306743ba42f02582b"
+          },
+          {
+            "sha": "77801a6911d47c73000c3978e2be88eac5933d23",
+            "shortSha": "77801a6",
+            "subject": "refactor(coc): render the certificates list from the shared v3 components",
+            "isoDate": "2026-09-09T17:21:21+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/77801a6911d47c73000c3978e2be88eac5933d23"
+          },
+          {
+            "sha": "79f223e15846b06b926b52303da308f61b76f8dd",
+            "shortSha": "79f223e",
+            "subject": "refactor(shared): move the allocation list components up to v3",
+            "isoDate": "2026-09-09T17:14:55+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/79f223e15846b06b926b52303da308f61b76f8dd"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "change(cdp-migration): point the basic user list back at its own regulator index",
