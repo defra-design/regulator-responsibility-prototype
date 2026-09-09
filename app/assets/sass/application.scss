@@ -73,13 +73,6 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
     margin-bottom:  govuk-spacing(6);
 }
 
-// Share prototype: copy icon sitting before the button label.
-.index__share-icon {
-    margin-right: govuk-spacing(2);
-    vertical-align: middle;
-    forced-color-adjust: auto;
-}
-
 .index__card {
     padding: govuk-spacing(4);
     margin-bottom: govuk-spacing(4);
@@ -137,19 +130,10 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
     }
 }
 
-// Everything below the index's sub-navigation sits on a tinted ground, so the
-// white cards read as tiles against it. Starts under the nav rather than on
-// <body>, which would tint the chrome, the heading and the nav itself.
-.index__panel {
-    background-color: #F2F6F5;
-    padding: govuk-spacing(4) govuk-spacing(4) govuk-spacing(6);
-    margin-top: govuk-spacing(2);
-}
-
-// A milestone card is a tile: white, thinly bordered, weighted along the
+// A milestone card is a tile: tinted, thinly bordered, weighted along the
 // bottom edge.
 .index__card--milestone {
-    background-color: govuk-colour("white");
+    background-color: #F2F6F5;
     border: 1px solid govuk-shade(govuk-colour("light-grey"), 12);
     border-bottom-width: 4px;
     padding: govuk-spacing(4);

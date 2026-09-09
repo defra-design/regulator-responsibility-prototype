@@ -23,8 +23,13 @@
 
 {{ defraHeader({ homepageUrl: "/" }) }}
 
+{# The homepage names itself the prototype; the notes library and the change log
+   are not prototypes, so they keep the plain capability name. The index route
+   sets chromeServiceName.
+
+   brandingMiddleware sets it on every request, so it is always defined here. #}
 {{ govukServiceNavigation({
-  serviceName: "pEPR: Regulator capability",
+  serviceName: chromeServiceName,
   serviceUrl: "/",
   navigationId: "service-navigation",
   navigation: navigation

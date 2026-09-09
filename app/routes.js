@@ -581,6 +581,9 @@ router.get('/', function (req, res) {
   var changesByMilestone = findChangesByMilestone(3);
 
   res.render('index', {
+    // Only the homepage calls itself the prototype — the notes library and the
+    // change log share this chrome and keep the plain capability name.
+    chromeServiceName: 'pEPR: Regulator capability prototype',
     activeTab: activeTab,
     caseworkingSection: caseworkingSection,
     currentVersion: currentVersion,

@@ -22,21 +22,10 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
 
-      {# =========================================================
-         SHARE PROTOTYPE — copies the link + password for stakeholders
-         ========================================================= #}
-      {{ govukButton({
-        html: '<svg class="index__share-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="share-prototype-label" aria-live="polite">Share prototype</span>',
-        classes: "govuk-button--secondary",
-        attributes: {
-          id: "share-prototype-btn",
-          type: "button",
-          "data-link": "https://regulator-responsibility-app-359d82a07820.herokuapp.com/",
-          "data-password": "regulator"
-        }
-      }) }}
-
-      <h1 class="govuk-heading-xl govuk-!-margin-bottom-8">{{ serviceName }} prototype</h1>
+      {# The header names the prototype, so the visible heading repeated it.
+         Kept for screen readers as the page's one h1 — the same pattern the
+         regulator index pages use. #}
+      <h1 class="govuk-visually-hidden">{{ serviceName }} prototype</h1>
 
       {# =========================================================
          MoJ SUB-NAVIGATION
@@ -65,10 +54,6 @@
           </li>
         </ul>
       </nav>
-
-      {# Everything below the sub-navigation sits on a tinted ground, so the
-         white cards read as tiles against it. #}
-      <div class="index__panel">
 
       {# =========================================================
          TAB: CERTIFICATES OF COMPLIANCE (v3)
@@ -276,9 +261,9 @@
           </div>
 
           {{ govukDetails({
-            summaryText: "Portfolio list variants (2)",
+            summaryText: "[ARCHIVE] Submission list exploration",
             html: '<p class="govuk-body-s govuk-!-margin-bottom-2">Two approaches to filtering and organising the certificate portfolio list.</p>
-              <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+              <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-4">
                 <li>
                   <a href="/v3/certificates-of-compliance/exploration/certificates-of-compliance" class="govuk-link">A. Tab-based workflow</a><br>
                   <span class="govuk-body-s">Tabs by workflow stage (awaiting review, not yet submitted, completed) with contextual columns per tab</span>
@@ -287,12 +272,8 @@
                   <a href="/v3/certificates-of-compliance/exploration/certificates-of-compliance--minimal-filters" class="govuk-link">B. Minimal filters with sortable table</a><br>
                   <span class="govuk-body-s">Status segments with counts, search and producer type filters — uses sortable table columns for ordering results</span>
                 </li>
-              </ul>'
-          }) }}
-
-          {{ govukDetails({
-            summaryText: "Archived variants (5)",
-            html: '<p class="govuk-body-s govuk-!-margin-bottom-2">Earlier explorations used to develop the candidate designs above.</p>
+              </ul>
+              <p class="govuk-body-s govuk-!-margin-bottom-2">Earlier explorations used to develop the candidate designs above.</p>
               <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
                 <li>
                   <a href="/v3/certificates-of-compliance/exploration/certificates-of-compliance--moj-filters" class="govuk-link">MoJ filter pattern</a><br>
@@ -794,8 +775,6 @@
 
       {% endif %}
 
-      </div>
-
     </div>
   </div>
 {% endblock %}
@@ -841,25 +820,6 @@
       var accordionControls = document.querySelector('.govuk-accordion__controls');
       if (accordionControls) {
         accordionControls.style.display = 'none';
-      }
-
-      // Share prototype — copy the link and password to the clipboard, then
-      // briefly swap the button label to confirm.
-      var shareBtn = document.getElementById('share-prototype-btn');
-      var shareLabel = document.getElementById('share-prototype-label');
-      if (shareBtn) {
-        shareBtn.addEventListener('click', function () {
-          var text = 'Link: ' + shareBtn.getAttribute('data-link') + '\nPassword: ' + shareBtn.getAttribute('data-password');
-          navigator
-            .clipboard
-            .writeText(text)
-            .then(function () {
-              shareLabel.textContent = 'Copied';
-              setTimeout(function () {
-                shareLabel.textContent = 'Share prototype';
-              }, 2000);
-            });
-        });
       }
     });
   </script>

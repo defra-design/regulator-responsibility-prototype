@@ -71,13 +71,25 @@ function resolveBrand (urlPath) {
 }
 
 /**
+ * The name in the prototype shell's service navigation. Set here rather than
+ * hard-coded in the header include so a page can override it — the homepage
+ * calls itself the prototype, while the notes library and the change log are
+ * not prototypes and keep the plain capability name.
+ *
+ * It has to be defined for every request: the include reads it directly, and
+ * leaving it undefined there hangs the response rather than falling back.
+ */
+const CHROME_SERVICE_NAME = 'pEPR: Regulator capability'
+
+/**
  * Express middleware exposing `brand` and `brandClasses` to every template.
  */
 function brandingMiddleware (req, res, next) {
   const brand = resolveBrand(req.path)
   res.locals.brand = brand
   res.locals.brandClasses = brand ? BRANDS[brand].bodyClasses : ''
+  res.locals.chromeServiceName = CHROME_SERVICE_NAME
   next()
 }
 
-module.exports = { brandingMiddleware, resolveBrand, BRANDS }
+module.exports = { brandingMiddleware, resolveBrand, BRANDS, CHROME_SERVICE_NAME }
