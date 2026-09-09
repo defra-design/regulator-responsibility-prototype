@@ -29,9 +29,13 @@ var complianceData = require('../../data/compliance-checking.json')
 var dataComparison = require('../../lib/data-comparison-engine')
 
 var version = 'v3'
-var BASE = '/' + version + '/cdp-migration/registration'
-var VIEW = version + '/cdp-migration/registration'
-var ROUTE_PATH = '/cdp-migration/registration/admin-user/registration-details--tabs'
+// These pages are a future-facing exploration and live in their own root
+// folder. JOURNEY is the registration journey they read and act on — grant,
+// refuse and the list itself still belong to it.
+var BASE = '/' + version + '/compliance-checks'
+var JOURNEY = '/' + version + '/cdp-migration/registration'
+var VIEW = version + '/compliance-checks'
+var ROUTE_PATH = '/compliance-checks/registration-details--tabs'
 
 var SESSION_KEYS = {
   STATUS_OVERRIDES: 'dr3-reg-status-overrides',
@@ -280,7 +284,7 @@ function registerRegistrationDetailsTabsRoutes (router) {
 
     var raw = findSubmissionRaw(orgId)
     if (!raw) {
-      return res.redirect(BASE + '/admin-user/registrations')
+      return res.redirect(JOURNEY + '/admin-user/registrations')
     }
 
     var sub = enrichSubmission(raw, req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
@@ -310,7 +314,7 @@ function registerRegistrationDetailsTabsRoutes (router) {
     var canCompare = dataComparison.hasComparison(sub.orgId)
     var compareUrl = '/' + version + '/caseworking/data-comparison/compare?orgId=' + encodeURIComponent(sub.orgId || '') + '&type=registration'
 
-    res.render(VIEW + '/admin-user/registration-details--tabs', {
+    res.render(VIEW + '/registration-details--tabs', {
       submission: sub,
       section: section,
       isTeamLead: true,
@@ -318,11 +322,11 @@ function registerRegistrationDetailsTabsRoutes (router) {
       refuseSuccess: refuseSuccess,
       canCompare: canCompare,
       compareUrl: compareUrl,
-      journeyBase: BASE + '/admin-user',
+      journeyBase: JOURNEY + '/admin-user',
       complianceGroups: buildComplianceGroups(),
       activity: buildActivityFor(req, orgId, sub),
       commentError: takeCommentError(req),
-      addCommentUrl: BASE + '/admin-user/registration-details--tabs/add-note',
+      addCommentUrl: BASE + '/registration-details--tabs/add-note',
       version: version
     })
   })
@@ -332,7 +336,7 @@ function registerRegistrationDetailsTabsRoutes (router) {
     var orgId = req.body.orgId
     var text = req.body['comment-text']
     var currentUser = req.session.data['currentUser'] || {}
-    var detailsUrl = BASE + '/admin-user/registration-details--tabs?orgId=' + encodeURIComponent(orgId) + '&section=submission-history'
+    var detailsUrl = BASE + '/registration-details--tabs?orgId=' + encodeURIComponent(orgId) + '&section=submission-history'
     if (!text || !text.trim()) {
       req.session.data[SESSION_KEYS.COMMENT_ERROR] = true
       return res.redirect(detailsUrl + '#case-notes')

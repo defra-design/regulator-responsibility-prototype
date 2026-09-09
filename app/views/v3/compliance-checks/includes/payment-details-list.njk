@@ -1,0 +1,109 @@
+{# ============================================================
+   Payment details — plain summary list.
+   Replaces the shared payment-details.njk summary card for the
+   allocation journey (the card include also carries an unbalanced
+   </div> that breaks the page grid). Content carried over from that
+   include: registrationFees-driven rows when present, otherwise the
+   same hardcoded fallback per organisation type. Amounts sit in the
+   value column alongside their description.
+
+   Expects: submission (with registrationFees formatted by the route
+   when present)
+   ============================================================ #}
+
+{% set paymentRows = [] %}
+
+{% if submission.registrationFees %}
+  {% set fees = submission.registrationFees %}
+
+  {% set applicationFeeHtml %}
+    {% if fees.applicationFee.breakdown and fees.applicationFee.breakdown.length > 0 %}
+      {% for item in fees.applicationFee.breakdown %}
+        {{- item.label }} — £{{ item.formattedAmount or item.amount }}{% if not loop.last %}<br>{% endif %}
+      {%- endfor %}
+    {% else %}
+      {{- fees.applicationFee.description }} — £{{ fees.applicationFee.formattedTotal or fees.applicationFee.total -}}
+    {% endif %}
+  {% endset %}
+  {% set _ = paymentRows.push({
+    key: { text: "Application fee" },
+    value: { html: applicationFeeHtml }
+  }) %}
+
+  {% if fees.lateFees.count > 0 %}
+    {% set _ = paymentRows.push({
+      key: { text: "" },
+      value: { html: fees.lateFees.count + " late producer " + ("fee" if fees.lateFees.count == 1 else "fees") + " — £" + (fees.lateFees.formattedTotal or fees.lateFees.total) }
+    }) %}
+  {% endif %}
+
+  {% set _ = paymentRows.push({
+    key: { text: "Sub-total" },
+    value: { html: "<strong>£" + (fees.formattedSubTotal or fees.subTotal) + "</strong>" }
+  }) %}
+  {% set _ = paymentRows.push({
+    key: { text: "Total outstanding" },
+    value: { html: "<strong>£" + (fees.formattedTotalOutstanding or fees.totalOutstanding) + "</strong>" }
+  }) %}
+
+{% else %}
+  {# Fallback content carried from the shared payment-details include #}
+  {% set isComplianceScheme = submission.typeLabel and "Compliance scheme" in submission.typeLabel %}
+
+  {% if isComplianceScheme %}
+    {% set _ = paymentRows.push({
+      key: { text: "Application fee" },
+      value: { html: "Compliance scheme — £13,804.00<br>4 Large producers — £2,842.00" }
+    }) %}
+    {% set _ = paymentRows.push({
+      key: { text: "" },
+      value: { html: "4 late producer fees — £1,328.00" }
+    }) %}
+    {% set _ = paymentRows.push({
+      key: { text: "Sub-total" },
+      value: { html: "<strong>£21,872.00</strong>" }
+    }) %}
+    {% set _ = paymentRows.push({
+      key: { text: "Total outstanding" },
+      value: { html: "<strong>£21,872.00</strong>" }
+    }) %}
+  {% else %}
+    {% set _ = paymentRows.push({
+      key: { text: "Application fee" },
+      value: { html: "Direct producer registration — £2,842.00" }
+    }) %}
+    {% set _ = paymentRows.push({
+      key: { text: "Sub-total" },
+      value: { html: "<strong>£2,842.00</strong>" }
+    }) %}
+    {% set _ = paymentRows.push({
+      key: { text: "Total outstanding" },
+      value: { html: "<strong>£2,842.00</strong>" }
+    }) %}
+  {% endif %}
+{% endif %}
+
+{{ govukSummaryList({ rows: paymentRows }) }}
+
+<div class="govuk-!-margin-top-7">
+  {{ govukInput({
+    id: "offline-payment",
+    name: "offline-payment",
+    classes: "govuk-input--width-20",
+    label: {
+      text: "Offline payment details",
+      classes: "govuk-label--s"
+    },
+    hint: {
+      text: "Include details of any offline payments. For example, £600.00 or £193.54. Adjustments can also be added, including negative amounts."
+    },
+    prefix: {
+      text: "£"
+    },
+    value: "",
+    spellcheck: false
+  }) }}
+  {{ govukButton({
+    text: "Submit offline payment"
+  }) }}
+</div>

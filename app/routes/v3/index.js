@@ -132,6 +132,24 @@ router.get('/registration', function (req, res) {
   res.redirect(301, '/v3/cdp-migration/registration' + urlSuffix(req));
 });
 
+// The compliance-checks explorations moved out to their own root folder.
+// cdp-migration holds the like-for-like migration; these are future-facing,
+// so they are no longer nested inside the registration journey they read.
+// Registered before the /registration/* catch-all, which would otherwise
+// swallow them and land on a page that no longer exists.
+[
+  'registration-details--tabs',
+  'registration-details--task-list',
+  'registration-check'
+].forEach(function (page) {
+  router.get('/cdp-migration/registration/admin-user/' + page, function (req, res) {
+    res.redirect(301, '/v3/compliance-checks/' + page + urlSuffix(req));
+  });
+  router.get('/registration/admin-user/' + page, function (req, res) {
+    res.redirect(301, '/v3/compliance-checks/' + page + urlSuffix(req));
+  });
+});
+
 // Query strings carry the orgId, tab and producer-type these pages need,
 // so a redirect that dropped them would land on the wrong view.
 function urlSuffix (req) {

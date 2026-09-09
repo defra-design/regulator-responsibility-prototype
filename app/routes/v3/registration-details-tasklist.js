@@ -34,9 +34,13 @@ var companiesHouse = require('../../lib/companies-house')
 var personValidator = require('../../lib/person-validator')
 
 var version = 'v3'
-var BASE = '/' + version + '/cdp-migration/registration'
-var VIEW = version + '/cdp-migration/registration'
-var ROUTE_BASE = '/cdp-migration/registration/admin-user'
+// These pages are a future-facing exploration and live in their own root
+// folder. JOURNEY is the registration journey they read and act on — grant,
+// refuse and the list itself still belong to it.
+var BASE = '/' + version + '/compliance-checks'
+var JOURNEY = '/' + version + '/cdp-migration/registration'
+var VIEW = version + '/compliance-checks'
+var ROUTE_BASE = '/compliance-checks'
 
 var SESSION_KEYS = {
   TL_CHECK_STATES: 'dr3-tl-check-states',
@@ -518,7 +522,7 @@ function buildSections (orgId, checkResults, checkStates) {
       if (!rollUp.satisfied) allSatisfied = false
       return {
         title: { text: task.title },
-        href: BASE + '/admin-user/registration-check?orgId=' + encodeURIComponent(orgId) + '&task=' + task.slug,
+        href: BASE + '/registration-check?orgId=' + encodeURIComponent(orgId) + '&task=' + task.slug,
         status: taskListStatus(rollUp)
       }
     }).filter(Boolean)
@@ -531,7 +535,7 @@ function buildSections (orgId, checkResults, checkStates) {
     allSatisfied
       ? {
           title: { text: 'Grant or refuse the registration' },
-          href: BASE + '/admin-user/grant-registration?orgId=' + encodeURIComponent(orgId)
+          href: JOURNEY + '/admin-user/grant-registration?orgId=' + encodeURIComponent(orgId)
         }
       : {
           title: { text: 'Grant or refuse the registration' },
@@ -553,7 +557,7 @@ function registerRegistrationDetailsTasklistRoutes (router) {
 
     var raw = findSubmissionRaw(orgId)
     if (!raw) {
-      return res.redirect(BASE + '/admin-user/registrations')
+      return res.redirect(JOURNEY + '/admin-user/registrations')
     }
 
     var sub = enrichSubmission(raw, req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
@@ -575,11 +579,11 @@ function registerRegistrationDetailsTasklistRoutes (router) {
     var sections = buildSections(orgId, checkResults, checkStates)
     var navSection = NAV_SECTIONS.indexOf(req.query.section) !== -1 ? req.query.section : 'submission-details'
 
-    res.render(VIEW + '/admin-user/registration-details--task-list', {
+    res.render(VIEW + '/registration-details--task-list', {
       submission: sub,
       sections: sections,
       section: navSection,
-      journeyBase: BASE + '/admin-user',
+      journeyBase: JOURNEY + '/admin-user',
       version: version
     })
   })
@@ -592,7 +596,7 @@ function registerRegistrationDetailsTasklistRoutes (router) {
 
     var raw = findSubmissionRaw(orgId)
     if (!raw || !task) {
-      return res.redirect(BASE + '/admin-user/registration-details--task-list?orgId=' + encodeURIComponent(orgId || '') + '&section=compliance-checklist')
+      return res.redirect(BASE + '/registration-details--task-list?orgId=' + encodeURIComponent(orgId || '') + '&section=compliance-checklist')
     }
 
     var sub = enrichSubmission(raw, req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
@@ -616,14 +620,14 @@ function registerRegistrationDetailsTasklistRoutes (router) {
       return Object.assign({}, CHECK_TEXT[id], { result: checkResults[id] || { status: 'review', fields: [] } })
     })
 
-    res.render(VIEW + '/admin-user/registration-check', {
+    res.render(VIEW + '/registration-check', {
       submission: sub,
       task: task,
       checks: checks,
       reviewed: reviewed,
       autoState: autoState,
-      journeyBase: BASE + '/admin-user',
-      taskListUrl: BASE + '/admin-user/registration-details--task-list?orgId=' + encodeURIComponent(orgId) + '&section=compliance-checklist',
+      journeyBase: JOURNEY + '/admin-user',
+      taskListUrl: BASE + '/registration-details--task-list?orgId=' + encodeURIComponent(orgId) + '&section=compliance-checklist',
       version: version
     })
   })
@@ -638,13 +642,13 @@ function registerRegistrationDetailsTasklistRoutes (router) {
       if (req.body.unmark === 'true') {
         delete checkStates[orgId][taskSlug]
         req.session.data[SESSION_KEYS.TL_CHECK_STATES] = checkStates
-        return res.redirect(BASE + '/admin-user/registration-check?orgId=' + encodeURIComponent(orgId) + '&task=' + encodeURIComponent(taskSlug))
+        return res.redirect(BASE + '/registration-check?orgId=' + encodeURIComponent(orgId) + '&task=' + encodeURIComponent(taskSlug))
       }
       checkStates[orgId][taskSlug] = 'reviewed'
       req.session.data[SESSION_KEYS.TL_CHECK_STATES] = checkStates
     }
     // Marking as reviewed returns to the task list, per the design brief.
-    res.redirect(BASE + '/admin-user/registration-details--task-list?orgId=' + encodeURIComponent(orgId || '') + '&section=compliance-checklist')
+    res.redirect(BASE + '/registration-details--task-list?orgId=' + encodeURIComponent(orgId || '') + '&section=compliance-checklist')
   })
 }
 

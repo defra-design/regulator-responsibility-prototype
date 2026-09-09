@@ -154,22 +154,22 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
 
-    {% include "v3/cdp-migration/registration/includes/details-options/tabs-sub-nav.njk" %}
+    {% include "v3/compliance-checks/includes/tabs-sub-nav.njk" %}
 
     {% if section == 'submission-details' %}
-      {% include "v3/cdp-migration/registration/includes/details-options/tabs-section-submission-details.njk" %}
+      {% include "v3/compliance-checks/includes/tabs-section-submission-details.njk" %}
     {% elif section == 'compliance-checks' %}
-      {% include "v3/cdp-migration/registration/includes/details-options/tabs-section-compliance-checks.njk" %}
+      {% include "v3/compliance-checks/includes/tabs-section-compliance-checks.njk" %}
     {% elif section == 'payment-details' %}
       <h2 class="govuk-heading-l">Payment details</h2>
-      {% include "v3/cdp-migration/registration/includes/payment-details-list.njk" %}
+      {% include "v3/compliance-checks/includes/payment-details-list.njk" %}
     {% elif section == 'submission-history' %}
-      {% include "v3/cdp-migration/registration/includes/activity.njk" %}
+      {% include "v3/compliance-checks/includes/activity.njk" %}
     {% elif section == 'decision' %}
       <h2 class="govuk-heading-l">Decision</h2>
       {# Action buttons (Grant / Query / Refuse) — allocation flow. #}
       {% if isTeamLead %}
-        {% include "v3/cdp-migration/registration/includes/detail-action-buttons.njk" %}
+        {% include "v3/compliance-checks/includes/detail-action-buttons.njk" %}
       {% endif %}
     {% endif %}
 

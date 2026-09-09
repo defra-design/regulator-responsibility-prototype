@@ -374,26 +374,6 @@
           {{ milestoneChanges(changesByMilestone, "direct-registrants-registration") }}
         </div>
 
-        {# ── Design exploration ───────────────────────── #}
-        <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
-
-        <h3 class="govuk-heading-m govuk-!-margin-bottom-2">Design exploration</h3>
-
-        {# ── Surfacing compliance checks ─────────────── #}
-        <div class="index__card--milestone govuk-!-margin-top-4">
-          <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-            Surfacing compliance checks
-          </h3>
-          <p class="govuk-body govuk-!-margin-bottom-4">Exploring how we show compliance checks in RPD</p>
-
-          <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-2">
-            <li><a href="/v3/cdp-migration/registration/admin-user/registration-details--tabs?orgId=212223" class="govuk-link">Registration details — sectioned</a><br><span class="govuk-body-s">Sub-navigation splits submission details, compliance checks, payment details and submission history</span></li>
-            <li><a href="/v3/cdp-migration/registration/admin-user/registration-details--task-list?orgId=212223" class="govuk-link">Registration details — task list</a><br><span class="govuk-body-s">The compliance checklist as a task list, with automated Companies House checks marked Verified</span></li>
-          </ul>
-
-          {{ milestoneChanges(changesByMilestone, "direct-registrants-compliance-checks") }}
-        </div>
-
         {% endif %}
 
         {% if caseworkingSection == 'experiments' %}
@@ -478,6 +458,21 @@
           }) }}
 
           {{ milestoneChanges(changesByMilestone, "caseworking-compliance-workflows") }}
+        </div>
+
+        {# ── Surfacing compliance checks ─────────────── #}
+        <div class="index__card--milestone govuk-!-margin-top-4">
+          <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
+            Surfacing compliance checks
+          </h3>
+          <p class="govuk-body govuk-!-margin-bottom-4">Exploring how we show compliance checks in RPD</p>
+
+          <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-2">
+            <li><a href="/v3/compliance-checks/registration-details--tabs?orgId=212223" class="govuk-link">Registration details — sectioned</a><br><span class="govuk-body-s">Sub-navigation splits submission details, compliance checks, payment details and submission history</span></li>
+            <li><a href="/v3/compliance-checks/registration-details--task-list?orgId=212223" class="govuk-link">Registration details — task list</a><br><span class="govuk-body-s">The compliance checklist as a task list, with automated Companies House checks marked Verified</span></li>
+          </ul>
+
+          {{ milestoneChanges(changesByMilestone, "direct-registrants-compliance-checks") }}
         </div>
         {% endset %}
 
