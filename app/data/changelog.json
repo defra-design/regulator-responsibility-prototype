@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-27T15:06:11.428Z",
+  "generatedAt": "2026-09-09T14:18:32.492Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -6786,26 +6786,43 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/424f3510bd202bd41487eb190869d739cde17dc0"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "Adding data into previous submissions",
-        "body": "",
-        "date": "2026-03-02",
-        "isoDate": "2026-03-02T13:21:32Z",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "735d494b5332c0bfcd8b5c21c8443e2c689af3cf",
-            "shortSha": "735d494",
-            "subject": "Adding data into previous submissions",
-            "isoDate": "2026-03-02T13:21:32Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/735d494b5332c0bfcd8b5c21c8443e2c689af3cf"
-          }
-        ]
       }
     ],
     "direct-registrants-registration": [
+      {
+        "slug": "move-registration-into-cdp-migration",
+        "title": "change(cdp-migration): move the registration journey in and split the index by role",
+        "body": "Why registration was the first workflow migrated to CDP, so it belongs inside\nthe end-to-end journey rather than beside the exploratory folders. Moving it\nleaves one copy, so the two cannot drift.\n\n- app/views/v3/registration/ moves to app/views/v3/cdp-migration/registration/,\n  all 35 templates unchanged apart from their own paths. The three route\n  modules keep their names; only their BASE/VIEW/ROUTE_BASE constants and\n  registered paths move.\n- The single regulator index is replaced by one per role, admin-user and\n  basic-user, each listing every workflow that role can reach. Both render\n  cdp-migration/includes/service-list.njk, which holds the list once and\n  filters on roleKey, so the wording cannot drift between them. Basic user\n  drops \"Manage your account\" and opens its own registration list.\n- The home page caseworking section is renamed Registration to CDP migration\n  and gains a card linking to the two role entry points. Older\n  ?section=registration links alias to it.\n\nOld URLs still work. Every /v3/registration/* address 301s to the new path\nkeeping its query string, and the pre-move folder paths are added to\nmilestones.json historicalPaths so the cards keep their history. The\ncompliance-checks excludePaths keep their pre-move spellings too, or those\nfiles would land on both cards for every commit before the move.\n\nChange records and the design-options doc have their live urls repointed;\nthe rename record's narrative is left alone, because it describes where the\npages went in August.",
+        "date": "2026-09-09",
+        "isoDate": "2026-09-09T15:13:29+01:00",
+        "fileCount": 55,
+        "commits": [
+          {
+            "sha": "5a2d62ee1e0641c2f6b51832dca73996a48faf4e",
+            "shortSha": "5a2d62e",
+            "subject": "change(cdp-migration): move the registration journey in and split the index by role",
+            "isoDate": "2026-09-09T15:13:29+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5a2d62ee1e0641c2f6b51832dca73996a48faf4e"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(cdp-migration): scaffold the end-to-end journey folder and its index",
+        "body": "Why every other v3 folder is exploratory — a feature or a design question\nworked through in isolation. This one is the opposite: it brings all of the\nregulator workflows together into a single end-to-end journey entered from\none regulator index.\n\nSets up the structure only. Each workflow gets a sub-folder named after the\nexisting v3 folder its content will come from, with a placeholder index page\nso the journey is walkable while the real content is brought in.\n\nThe index is copied from certificates-of-compliance/main/regulator-index.njk\nwith \"Manage organisation details submissions\" removed and every link\nrepointed at the sub-folders.",
+        "date": "2026-09-09",
+        "isoDate": "2026-09-09T15:03:22+01:00",
+        "fileCount": 14,
+        "commits": [
+          {
+            "sha": "4f18963f03f770e352b18ca1a4f161c1f24dcc04",
+            "shortSha": "4f18963",
+            "subject": "feat(cdp-migration): scaffold the end-to-end journey folder and its index",
+            "isoDate": "2026-09-09T15:03:22+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4f18963f03f770e352b18ca1a4f161c1f24dcc04"
+          }
+        ]
+      },
       {
         "slug": "rename-direct-registrants-to-registration",
         "title": "change(registration): rename direct-registrants to registration",
@@ -7147,6 +7164,40 @@
       }
     ],
     "direct-registrants-compliance-checks": [
+      {
+        "slug": null,
+        "title": "change(compliance-checks): split the explorations out into their own root folder",
+        "body": "Why cdp-migration is for current improvements — the like-for-like migration of\nwhat RPD does today. The compliance-check explorations are future facing, so\nnesting them inside the registration journey put two different kinds of work in\none folder.\n\n- The three pages and their tabs/tasklist includes move from\n  cdp-migration/registration/ to app/views/v3/compliance-checks/, losing the\n  admin-user nesting: /v3/compliance-checks/registration-details--tabs,\n  --task-list and registration-check.\n- activity, detail-action-buttons and payment-details-list are copied in rather\n  than reached across folders, so the exploration can move without dragging the\n  migration journey with it. Noted in the README — change one and the other\n  does not follow.\n- The two route files keep their names; their constants now split BASE (this\n  folder) from JOURNEY (the registration journey the pages read and hand work\n  back to). Grant, refuse, the list and the file downloads still point at the\n  journey, and the shared dr3-* session keys are untouched, so a decision made\n  here still shows on the canonical page.\n- On the home page the Surfacing compliance checks card moves out of CDP\n  migration into Experiments, under the Compliance checks accordion section\n  beside the other compliance work. The Design exploration heading that only\n  introduced it goes with it.\n\nOld URLs still work. Both the /v3/registration/ and /v3/cdp-migration/\nspellings of the three pages 301 here keeping their query string, registered\nahead of the /registration/* catch-all that would otherwise swallow them. The\npre-move paths are added to the milestone's historicalPaths, and kept in the\nregistration card's excludePaths, so the history lands on one card.",
+        "date": "2026-09-09",
+        "isoDate": "2026-09-09T15:18:32+01:00",
+        "fileCount": 22,
+        "commits": [
+          {
+            "sha": "9bdcc8a23c4c23663a5a394b5cd63cda2f49005f",
+            "shortSha": "9bdcc8a",
+            "subject": "change(compliance-checks): split the explorations out into their own root folder",
+            "isoDate": "2026-09-09T15:18:32+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9bdcc8a23c4c23663a5a394b5cd63cda2f49005f"
+          }
+        ]
+      },
+      {
+        "slug": "move-registration-into-cdp-migration",
+        "title": "change(cdp-migration): move the registration journey in and split the index by role",
+        "body": "Why registration was the first workflow migrated to CDP, so it belongs inside\nthe end-to-end journey rather than beside the exploratory folders. Moving it\nleaves one copy, so the two cannot drift.\n\n- app/views/v3/registration/ moves to app/views/v3/cdp-migration/registration/,\n  all 35 templates unchanged apart from their own paths. The three route\n  modules keep their names; only their BASE/VIEW/ROUTE_BASE constants and\n  registered paths move.\n- The single regulator index is replaced by one per role, admin-user and\n  basic-user, each listing every workflow that role can reach. Both render\n  cdp-migration/includes/service-list.njk, which holds the list once and\n  filters on roleKey, so the wording cannot drift between them. Basic user\n  drops \"Manage your account\" and opens its own registration list.\n- The home page caseworking section is renamed Registration to CDP migration\n  and gains a card linking to the two role entry points. Older\n  ?section=registration links alias to it.\n\nOld URLs still work. Every /v3/registration/* address 301s to the new path\nkeeping its query string, and the pre-move folder paths are added to\nmilestones.json historicalPaths so the cards keep their history. The\ncompliance-checks excludePaths keep their pre-move spellings too, or those\nfiles would land on both cards for every commit before the move.\n\nChange records and the design-options doc have their live urls repointed;\nthe rename record's narrative is left alone, because it describes where the\npages went in August.",
+        "date": "2026-09-09",
+        "isoDate": "2026-09-09T15:13:29+01:00",
+        "fileCount": 55,
+        "commits": [
+          {
+            "sha": "5a2d62ee1e0641c2f6b51832dca73996a48faf4e",
+            "shortSha": "5a2d62e",
+            "subject": "change(cdp-migration): move the registration journey in and split the index by role",
+            "isoDate": "2026-09-09T15:13:29+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5a2d62ee1e0641c2f6b51832dca73996a48faf4e"
+          }
+        ]
+      },
       {
         "slug": "rename-direct-registrants-to-registration",
         "title": "change(registration): rename direct-registrants to registration",
