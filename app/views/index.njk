@@ -712,32 +712,23 @@
         {% endif %}
         {% endset %}
 
-        {{ govukAccordion({
-          id: "experiments",
-          classes: "govuk-!-margin-top-4",
-          items: [
-            {
-              heading: { text: "Compliance checks" },
-              content: { html: experimentComplianceChecksHtml }
-            },
-            {
-              heading: { text: "Allocation" },
-              content: { html: experimentAllocationHtml }
-            },
-            {
-              heading: { text: "Caseworking" },
-              content: { html: experimentCaseworkingHtml }
-            },
-            {
-              heading: { text: "Design system" },
-              content: { html: experimentDesignSystemHtml }
-            },
-            {
-              heading: { text: "Archive" },
-              content: { html: experimentArchiveHtml }
-            }
-          ]
-        }) }}
+        {# A heading per topic rather than an accordion — the cards below each
+           one are already collapsed where they need to be, so a second layer of
+           opening and closing hid the whole tab behind five clicks. #}
+        <h2 class="govuk-heading-l govuk-!-margin-top-6">Compliance checks</h2>
+        {{ experimentComplianceChecksHtml | safe }}
+
+        <h2 class="govuk-heading-l govuk-!-margin-top-8">Allocation</h2>
+        {{ experimentAllocationHtml | safe }}
+
+        <h2 class="govuk-heading-l govuk-!-margin-top-8">Caseworking</h2>
+        {{ experimentCaseworkingHtml | safe }}
+
+        <h2 class="govuk-heading-l govuk-!-margin-top-8">Design system</h2>
+        {{ experimentDesignSystemHtml | safe }}
+
+        <h2 class="govuk-heading-l govuk-!-margin-top-8">Archive</h2>
+        {{ experimentArchiveHtml | safe }}
 
         {% endif %}
 
