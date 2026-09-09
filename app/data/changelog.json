@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-09T14:18:32.492Z",
+  "generatedAt": "2026-09-09T15:12:11.218Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -6790,6 +6790,23 @@
     ],
     "direct-registrants-registration": [
       {
+        "slug": null,
+        "title": "change(cdp-migration): point the basic user list back at its own regulator index",
+        "body": "Why the back link went to the project home page, dropping the user out of the\njourney. It now returns to the basic user's list of workflows, which is where\nthey arrived from.",
+        "date": "2026-09-09",
+        "isoDate": "2026-09-09T15:55:38+01:00",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "33955d7c4cd809e27741256854489650a2efcbfa",
+            "shortSha": "33955d7",
+            "subject": "change(cdp-migration): point the basic user list back at its own regulator index",
+            "isoDate": "2026-09-09T15:55:38+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/33955d7c4cd809e27741256854489650a2efcbfa"
+          }
+        ]
+      },
+      {
         "slug": "move-registration-into-cdp-migration",
         "title": "change(cdp-migration): move the registration journey in and split the index by role",
         "body": "Why registration was the first workflow migrated to CDP, so it belongs inside\nthe end-to-end journey rather than beside the exploratory folders. Moving it\nleaves one copy, so the two cannot drift.\n\n- app/views/v3/registration/ moves to app/views/v3/cdp-migration/registration/,\n  all 35 templates unchanged apart from their own paths. The three route\n  modules keep their names; only their BASE/VIEW/ROUTE_BASE constants and\n  registered paths move.\n- The single regulator index is replaced by one per role, admin-user and\n  basic-user, each listing every workflow that role can reach. Both render\n  cdp-migration/includes/service-list.njk, which holds the list once and\n  filters on roleKey, so the wording cannot drift between them. Basic user\n  drops \"Manage your account\" and opens its own registration list.\n- The home page caseworking section is renamed Registration to CDP migration\n  and gains a card linking to the two role entry points. Older\n  ?section=registration links alias to it.\n\nOld URLs still work. Every /v3/registration/* address 301s to the new path\nkeeping its query string, and the pre-move folder paths are added to\nmilestones.json historicalPaths so the cards keep their history. The\ncompliance-checks excludePaths keep their pre-move spellings too, or those\nfiles would land on both cards for every commit before the move.\n\nChange records and the design-options doc have their live urls repointed;\nthe rename record's narrative is left alone, because it describes where the\npages went in August.",
@@ -7324,6 +7341,40 @@
       }
     ],
     "design-system-branding": [
+      {
+        "slug": null,
+        "title": "change(chrome): drop What's changed from the header navigation",
+        "body": "Why the change log is already reached from the footer and from the Latest\nchanges on each milestone card, so a third route to it in the top navigation\nearned no place beside Prototype and Notes and thinking.\n\nApplies to the whole prototype shell — the homepage, the notes library and the\nchange log share this navigation. /changes itself is unchanged and still\nreachable; only the header link goes.",
+        "date": "2026-09-09",
+        "isoDate": "2026-09-09T16:11:23+01:00",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "12620c58443efcbf6cc50ae262f26be20bea909b",
+            "shortSha": "12620c5",
+            "subject": "change(chrome): drop What's changed from the header navigation",
+            "isoDate": "2026-09-09T16:11:23+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/12620c58443efcbf6cc50ae262f26be20bea909b"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "change(index): tint the cards themselves, and strip the repeated page furniture",
+        "body": "Why the tint was a full-width band behind the cards; putting it on the cards\ninstead gets the same separation without a second background on the page.\n\n- index__card--milestone is #F2F6F5 rather than white, and the tinted panel\n  behind it is gone. The page background is plain again.\n- The Share prototype button and its clipboard script are removed, along with\n  the now-unused index__share-icon rule.\n- The visible <h1> goes — the header already names the prototype. Kept\n  visually hidden so the page still has one, as the regulator index pages do.\n- The prototype shell's service navigation reads \"pEPR: Regulator capability\n  prototype\" on the homepage only. The notes library and the change log share\n  that chrome and are not prototypes, so they keep the plain capability name.\n  brandingMiddleware sets the default for every request and the index route\n  overrides it — the include has to read a defined value, because an undefined\n  one there renders the page and then leaves the response hanging open.\n- Certificates of compliance: the two portfolio list variants fold into the\n  archived variants, which is now \"[ARCHIVE] Submission list exploration\".\n  Both lists keep their own wording, and the earlier explorations still sit\n  under the candidate designs they led to.",
+        "date": "2026-09-09",
+        "isoDate": "2026-09-09T15:47:25+01:00",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "45982842f23b73de486330e2672120604486bd61",
+            "shortSha": "4598284",
+            "subject": "change(index): tint the cards themselves, and strip the repeated page furniture",
+            "isoDate": "2026-09-09T15:47:25+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/45982842f23b73de486330e2672120604486bd61"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "new(docs): one shared contents rail for the whole library",
@@ -7916,40 +7967,6 @@
             "subject": "fix(defra-internal): show the real signed-in user, and restore the footer notice",
             "isoDate": "2026-08-13T20:01:30+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9e0273b6c3d9584f5e910c19b6ac6797d66a1ae8"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(sass): drop the MoJ font token, re-assert ours after the plugins",
-        "body": "Why the typeface switch leaned on `$moj-font-family`, which put a MoJ Frontend\nvariable at the centre of the Defra branding. Defra internal styles should\nrest on GOV.UK Frontend and this project's own tokens, nothing else.\n\nThe underlying problem is real: plugin stylesheets compile between\nsettings.scss and this project's own, and re-forward govuk-frontend with their\nown tokens, which resets `$govuk-font-family` and `$govuk-images-path` for\neverything after them. Measured, deleting the MoJ line stripped the typeface\nfrom 138 selectors — the Defra lock-up, the footer and every .v3-* component\namong them.\n\nFixed by re-asserting both tokens at the top of application.scss instead, so\nthe fix belongs to this project rather than to a plugin. That also lets the\ncrest use `govuk-image-url()` in place of a hardcoded path.\n\nSortable tables and multi-select — the reason MoJ Frontend is installed — are\nunaffected: zero selectors lost. Six pages, branded and unbranded, render\nbyte-identically before and after.",
-        "date": "2026-08-13",
-        "isoDate": "2026-08-13T16:59:10+01:00",
-        "fileCount": 9,
-        "commits": [
-          {
-            "sha": "e3a9b5ba24d0568b3ae5bdcccda3cee9989993b3",
-            "shortSha": "e3a9b5b",
-            "subject": "refactor(sass): drop the MoJ font token, re-assert ours after the plugins",
-            "isoDate": "2026-08-13T16:59:10+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e3a9b5ba24d0568b3ae5bdcccda3cee9989993b3"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(branding): name the module defra-internal throughout",
-        "body": "Why the classes read `defra-internal-*` while the folder, SCSS partial, brand\nkey and doc URL still read `internal-defra` — the same words in the other\norder, which is the kind of thing that gets mistyped for months.\n\n  app/views/macros/internal-defra/          -> macros/defra-internal/\n  app/assets/sass/_internal-defra.scss      -> _defra-internal.scss\n  docs/.../internal-defra-components.html   -> defra-internal-components.html\n  $internal-defra-brand / -footer-link / -crest -> $defra-internal-*\n  brand key 'internal-defra'                -> 'defra-internal'\n\nOld paths added to the branding milestone's historicalPaths so the change\nhistory survives the rename, and the changelog regenerated.\n\nAlso drops the remaining MoJ and DWP mentions from the README, the typeface\nspecimen and the implementation doc, and adds --xl section breaks between the\ndoc's sections.\n\nAll six affected pages render byte-identically.",
-        "date": "2026-08-13",
-        "isoDate": "2026-08-13T16:59:10+01:00",
-        "fileCount": 18,
-        "commits": [
-          {
-            "sha": "05ff382dbd492af4302051e9a935d6a0b0332a8f",
-            "shortSha": "05ff382",
-            "subject": "refactor(branding): name the module defra-internal throughout",
-            "isoDate": "2026-08-13T16:59:10+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/05ff382dbd492af4302051e9a935d6a0b0332a8f"
           }
         ]
       }
