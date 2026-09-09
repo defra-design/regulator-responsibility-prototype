@@ -1,0 +1,66 @@
+{# ============================================================
+   Reject / refuse reason — shared by every workflow.
+   The reason is sent to the organisation, so it is a required free-text answer
+   rather than a confirmation.
+
+   Expects: record, wf, action { field, copy }, recordId, journeyBase, errors
+   ============================================================ #}
+{% extends "layouts/" + version + ".njk" %}
+{% from "govuk/components/character-count/macro.njk" import govukCharacterCount %}
+
+{% block pageTitle %}
+  {{ "Error: " if errors }}{{ action.copy.pageTitle }} - {{ record[wf.rowLabelField or 'orgName'] }} - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: journeyBase + "/" + wf.detailPage + "?" + wf.idParam + "=" + recordId
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {% if errors %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: errors.summary
+        }) }}
+      {% endif %}
+
+      <form class="form" method="post" action="{{ action.path }}">
+        <input type="hidden" name="{{ wf.idParam }}" value="{{ recordId }}">
+
+        {{ govukCharacterCount({
+          name: action.field,
+          id: action.field,
+          maxlength: 500,
+          label: {
+            text: action.copy.legend,
+            classes: "govuk-label--l",
+            isPageHeading: true
+          },
+          hint: { html: action.copy.hint },
+          errorMessage: errors.field if errors
+        }) }}
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: action.copy.submitLabel,
+            classes: "govuk-button--warning"
+          }) }}
+
+          {{ govukButton({
+            text: "Cancel",
+            href: journeyBase + "/" + wf.detailPage + "?" + wf.idParam + "=" + recordId,
+            classes: "govuk-button--secondary"
+          }) }}
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

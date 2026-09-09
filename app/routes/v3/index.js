@@ -33,6 +33,8 @@ const { registerComplianceCheckingRoutes } = require('./compliance-checking');
 const { registerBasicUserHomepageRoutes } = require('./basic-user-homepage');
 const { registerSubmissionFilesRoutes } = require('./submission-files');
 const { registerRegistrationRoutes } = require('./registration');
+const { registerCdpPackagingDataRoutes } = require('./cdp-packaging-data');
+const { registerCdpApprovedPersonsRoutes } = require('./cdp-approved-persons');
 const { registerRegistrationDetailsTabsRoutes } = require('./registration-details-tabs');
 const { registerRegistrationDetailsTasklistRoutes } = require('./registration-details-tasklist');
 
@@ -98,6 +100,8 @@ registerComplianceCheckingRoutes(router);
 registerBasicUserHomepageRoutes(router);
 registerSubmissionFilesRoutes(router);
 registerRegistrationRoutes(router);
+registerCdpPackagingDataRoutes(router);
+registerCdpApprovedPersonsRoutes(router);
 registerRegistrationDetailsTabsRoutes(router);
 registerRegistrationDetailsTasklistRoutes(router);
 

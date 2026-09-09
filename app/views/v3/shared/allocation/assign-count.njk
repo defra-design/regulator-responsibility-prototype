@@ -1,0 +1,84 @@
+{# ============================================================
+   Quick allocate — how many cases to give one basic user. Shared by every
+   workflow. Reached from the Team workload table; the route draws that many
+   cases off the top of the unassigned pool.
+
+   Expects:
+     memberId, memberName, subNavValue
+     poolCount        cases available to allocate
+     currentCaseload  what that person is already carrying
+     formAction, cancelHref
+     errors, countValue  on the re-render
+   ============================================================ #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  {{ "Error: " if errors }}Assign submissions — Admin user — pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back", href: cancelHref }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if errors %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: errors.summary
+      }) }}
+    {% endif %}
+
+    <h1 class="govuk-heading-l">Assign submissions to {{ memberName }}</h1>
+
+    <p class="govuk-body-l govuk-!-margin-bottom-6" aria-live="polite" aria-atomic="true" id="assign-counter">
+      <strong>{{ poolCount }}</strong> of {{ poolCount }} left to assign
+    </p>
+
+    <form method="post" action="{{ formAction }}" novalidate>
+      <input type="hidden" name="member" value="{{ memberId }}">
+      <input type="hidden" name="{{ wf.subNav.param }}" value="{{ subNavValue }}">
+
+      {{ govukInput({
+        label: {
+          text: "Submissions to assign",
+          classes: "govuk-label--m"
+        },
+        hint: {
+          text: "You can assign up to " + (poolCount | numComma) + ". " + memberName + " currently has " + (currentCaseload | numComma) + " active submissions."
+        },
+        id: "assign-count",
+        name: "assign-count",
+        classes: "govuk-input--width-3",
+        inputmode: "numeric",
+        spellcheck: false,
+        value: countValue,
+        errorMessage: errors.count if errors
+      }) }}
+
+      <div class="govuk-button-group">
+        {{ govukButton({ text: "Assign submissions" }) }}
+        <a class="govuk-link" href="{{ cancelHref }}">Cancel</a>
+      </div>
+    </form>
+
+    <script>
+      (function() {
+        var total = {{ poolCount }};
+        var input = document.getElementById('assign-count');
+        var counter = document.getElementById('assign-counter');
+        if (!input || !counter) return;
+        function update() {
+          var remaining = Math.max(0, total - (parseInt(input.value, 10) || 0));
+          counter.innerHTML = '<strong>' + remaining + '</strong> of ' + total + ' left to assign';
+        }
+        input.addEventListener('input', update);
+        update();
+      })();
+    </script>
+
+  </div>
+</div>
+{% endblock %}

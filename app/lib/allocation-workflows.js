@@ -184,10 +184,10 @@ var registration = {
 
   headlineHeading: 'Pending submissions',
   workloadColumns: [
-    { key: 'queried', label: 'Queried' },
-    { key: 'pending', label: 'Pending' },
-    { key: 'granted', label: 'Granted' },
-    { key: 'refused', label: 'Refused' }
+    { key: 'queried', label: 'Queried', status: 'Queried' },
+    { key: 'pending', label: 'Pending', status: 'Pending' },
+    { key: 'granted', label: 'Granted', status: 'Granted' },
+    { key: 'refused', label: 'Refused', status: 'Refused' }
   ],
   workloadRowAction: true,
   workloadCaption: 'Caseload by basic user and submission status',
@@ -355,9 +355,180 @@ var certificates = {
   }
 }
 
+
+// ============================================
+// PACKAGING DATA
+// ============================================
+// The same organisations as the registration list, judged on a different
+// submission: the packaging data they report for a reporting period. Statuses
+// are the packaging vocabulary — Pending, Accepted, Rejected — not the
+// registration one.
+var packagingData = {
+  key: 'packaging-data',
+  listPage: 'submissions',
+  detailPage: 'submission-details',
+  idField: 'refNumber',
+  idParam: 'id',
+  rowLabelField: 'orgName',
+  listHeading: 'Manage packaging data submissions',
+  defaultTab: 'pending',
+  searchParam: 'pd-search',
+  searchLabel: 'Search by organisation name or ID',
+  searchNoResultsText: 'Check the spelling, or search for part of the organisation name or ID.',
+  subNav: PRODUCER_TYPE_SUB_NAV,
+  copy: copy(),
+  statusRank: { 'Pending': 1, 'Accepted': 2, 'Rejected': 3 },
+  // Only a pending submission is still open to a decision.
+  decidableStatuses: ['Pending'],
+  backToListText: 'Go back to all submissions',
+
+  columns: [
+    nameColumn(),
+    { key: 'orgId', kind: 'text', label: 'Organisation ID', ariaSort: true, field: 'orgId' },
+    {
+      key: 'date',
+      kind: 'date',
+      label: 'Date submitted',
+      ariaSort: true,
+      dataType: 'date',
+      field: 'dateText',
+      fallback: '—',
+      sortValue: { whenActive: ['dateSortKey'], fallback: { field: 'dateIso' } }
+    },
+    {
+      key: 'period',
+      kind: 'text',
+      label: 'Submission period',
+      ariaSort: true,
+      field: 'submissionPeriod',
+      sortValue: { fallback: { field: 'submissionPeriod' } }
+    },
+    statusColumn(),
+    assignedToColumn()
+  ],
+
+  searchColumns: [
+    { key: 'name', kind: 'link', label: 'Organisation name', field: 'orgName' },
+    { key: 'orgId', kind: 'text', label: 'Organisation ID', field: 'orgId' },
+    { key: 'status', kind: 'tag', label: 'Submission status', field: 'displayStatus', classField: 'displayStatusClass' }
+  ],
+
+  tabs: [
+    { id: 'mine', label: 'Assigned to me', dataKey: 'mineTab', sortColumn: 'date', sortDir: 'ascending', summaryText: 'case{n_s} assigned to you', captionText: 'Cases assigned to you', emptyText: 'You have no cases assigned to you. Claim work from the Pending tab.' },
+    { id: 'pending', label: 'Pending', dataKey: 'pendingTab', countKey: 'pendingCount', statuses: ['Pending'], sortColumn: 'date', sortDir: 'ascending', summaryText: 'pending submission{n_s}', captionText: 'Pending submissions', emptyText: 'No pending submissions.' },
+    { id: 'accepted', label: 'Accepted', dataKey: 'acceptedTab', countKey: 'acceptedCount', statuses: ['Accepted'], sortColumn: 'date', sortDir: 'descending', summaryText: 'accepted submission{n_s}', captionText: 'Accepted submissions', emptyText: 'No accepted submissions.' },
+    { id: 'rejected', label: 'Rejected', dataKey: 'rejectedTab', countKey: 'rejectedCount', statuses: ['Rejected'], sortColumn: 'date', sortDir: 'descending', summaryText: 'rejected submission{n_s}', captionText: 'Rejected submissions', emptyText: 'No rejected submissions.' }
+  ],
+
+  ownWorkTabs: ownWorkTabs({ toAction: 'Submissions to action', completed: 'Completed submissions' }),
+
+  headlineHeading: 'Pending submissions',
+  workloadColumns: [
+    { key: 'pending', label: 'Pending', status: 'Pending' },
+    { key: 'accepted', label: 'Accepted', status: 'Accepted' },
+    { key: 'rejected', label: 'Rejected', status: 'Rejected' }
+  ],
+  workloadRowAction: true,
+  workloadCaption: 'Caseload by basic user and submission status',
+  distributeHref: function (base) { return base + '/distribute-settings' },
+
+  activityLabels: {
+    submitted: 'Packaging data submitted',
+    unassigned: 'Unassigned',
+    accepted: 'Accepted submission',
+    rejected: 'Rejected submission'
+  }
+}
+
+// ============================================
+// APPROVED AND DELEGATED PEOPLE
+// ============================================
+// One row per application, not per organisation: a producer can have several
+// people waiting on a decision at once. Keyed by the person's id, and the
+// sub-nav splits the two kinds of application rather than the producer type.
+var approvedPersons = {
+  key: 'approved-persons',
+  listPage: 'applications',
+  detailPage: 'application-details',
+  idField: 'id',
+  idParam: 'id',
+  rowLabelField: 'name',
+  nameLabel: 'Name',
+  idLabel: 'Application ID',
+  listHeading: 'Applications for approved and delegated people',
+  defaultTab: 'pending',
+  searchParam: 'ap-search',
+  searchLabel: 'Search by name or organisation',
+  searchNoResultsText: 'Check the spelling, or search for part of the name or organisation.',
+  subNav: {
+    ariaLabel: 'Filter by application type',
+    param: 'application-type',
+    items: [
+      { value: 'approved-person', label: 'Approved people' },
+      { value: 'delegated-person', label: 'Delegated people' }
+    ]
+  },
+  copy: copy(),
+  statusRank: { 'Pending': 1, 'Accepted': 2, 'Rejected': 3 },
+  decidableStatuses: ['Pending'],
+  backToListText: 'Go back to all applications',
+
+  columns: [
+    nameColumn({ label: 'Name', field: 'name' }),
+    { key: 'organisation', kind: 'text', label: 'Organisation', ariaSort: true, field: 'orgName', sortValue: { fallback: { field: 'orgName', filter: 'lower' } } },
+    { key: 'companyRole', kind: 'text', label: 'Company role', ariaSort: true, field: 'companyRole', fallback: '—', sortValue: { fallback: { field: 'companyRole', or: '!' } } },
+    {
+      key: 'date',
+      kind: 'date',
+      label: 'Application date',
+      ariaSort: true,
+      dataType: 'date',
+      field: 'dateText',
+      fallback: '—',
+      sortValue: { whenActive: ['dateSortKey'], fallback: { field: 'dateIso' } }
+    },
+    statusColumn(),
+    assignedToColumn()
+  ],
+
+  searchColumns: [
+    { key: 'name', kind: 'link', label: 'Name', field: 'name' },
+    { key: 'organisation', kind: 'text', label: 'Organisation', field: 'orgName' },
+    { key: 'status', kind: 'tag', label: 'Application status', field: 'displayStatus', classField: 'displayStatusClass' }
+  ],
+
+  tabs: [
+    { id: 'mine', label: 'Assigned to me', dataKey: 'mineTab', sortColumn: 'date', sortDir: 'ascending', summaryText: 'case{n_s} assigned to you', captionText: 'Cases assigned to you', emptyText: 'You have no cases assigned to you. Claim work from the Pending tab.' },
+    { id: 'pending', label: 'Pending', dataKey: 'pendingTab', countKey: 'pendingCount', statuses: ['Pending'], sortColumn: 'date', sortDir: 'ascending', summaryText: 'pending application{n_s}', captionText: 'Pending applications', emptyText: 'No pending applications.' },
+    { id: 'accepted', label: 'Accepted', dataKey: 'acceptedTab', countKey: 'acceptedCount', statuses: ['Accepted'], sortColumn: 'date', sortDir: 'descending', summaryText: 'accepted application{n_s}', captionText: 'Accepted applications', emptyText: 'No accepted applications.' },
+    { id: 'rejected', label: 'Rejected', dataKey: 'rejectedTab', countKey: 'rejectedCount', statuses: ['Rejected'], sortColumn: 'date', sortDir: 'descending', summaryText: 'rejected application{n_s}', captionText: 'Rejected applications', emptyText: 'No rejected applications.' }
+  ],
+
+  ownWorkTabs: ownWorkTabs({ toAction: 'Applications to action', completed: 'Completed applications' }),
+
+  headlineHeading: 'Pending applications',
+  workloadColumns: [
+    { key: 'pending', label: 'Pending', status: 'Pending' },
+    { key: 'accepted', label: 'Accepted', status: 'Accepted' },
+    { key: 'rejected', label: 'Rejected', status: 'Rejected' }
+  ],
+  workloadRowAction: true,
+  workloadCaption: 'Caseload by basic user and application status',
+  distributeHref: function (base) { return base + '/distribute-settings' },
+
+  activityLabels: {
+    submitted: 'Application submitted',
+    unassigned: 'Unassigned',
+    accepted: 'Accepted application',
+    rejected: 'Rejected application'
+  }
+}
+
 module.exports = {
   registration: registration,
   certificates: certificates,
+  packagingData: packagingData,
+  approvedPersons: approvedPersons,
   nameColumn: nameColumn,
   statusColumn: statusColumn,
   assignedToColumn: assignedToColumn,

@@ -1,0 +1,21 @@
+{# ============================================================
+   admin-user — Manage packaging data submissions case detail.
+   Renders the shared detail body. The rows come from the route as data, so
+   this page holds no content of its own.
+   ============================================================ #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  {{ detailTitle }} – Manage packaging data submissions – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back to all submissions",
+    href: journeyBase + "/" + wf.listPage
+  }) }}
+{% endblock %}
+
+{% block content %}
+  {% include "v3/shared/allocation/detail-body.njk" %}
+{% endblock %}

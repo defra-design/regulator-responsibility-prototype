@@ -1,0 +1,126 @@
+{# ============================================================
+   Case detail — shared body for every workflow and both personas.
+
+   The page is the same everywhere: what was decided, the record itself, its
+   history, and the decision to take. Only the rows change, and those are data
+   the route hands over — no workflow builds its own detail page.
+
+   Expects:
+     wf                workflow config
+     record            the case
+     detailCaption     the caption above the H1 (the list this came from)
+     detailTitle       the H1
+     detailSections    [ { heading, rows: [ row ] } ] — see the row kinds below
+     detailWarning     optional warning text shown above the actions
+     actionSuccess     { action } after a decision, for the banner
+     actions           the workflow's decision pair
+     isAdmin, isMine
+     activity, activityLabels, addCommentUrl, recordId, commentError
+     journeyBase
+
+   Row kinds:
+     text (default)  { key, text }
+     tag             { key, text, classes }
+     datetime        { key, date, time }
+     link            { key, text, href, before }
+     companiesHouse  { key, number }
+     file            { key, name, downloadHref, hiddenText }
+   ============================================================ #}
+
+{% macro rowValue (row) %}
+  {%- if row.kind == 'tag' -%}
+    <strong class="govuk-tag {{ row.classes }}">{{ row.text }}</strong>
+  {%- elif row.kind == 'datetime' -%}
+    {% if row.time and row.date %}{{ row.time }} on {{ row.date }}{% elif row.date %}{{ row.date }}{% else %}Not provided{% endif %}
+  {%- elif row.kind == 'link' -%}
+    {% if row.before %}{{ row.before }} {% endif %}<a href="{{ row.href }}" class="govuk-link govuk-link--no-visited-state">{{ row.text }}</a>
+  {%- elif row.kind == 'companiesHouse' -%}
+    {% if row.number %}{{ row.number }}<br><a href="https://find-and-update.company-information.service.gov.uk/company/{{ row.number }}" class="govuk-link govuk-link--no-visited-state">View on Companies House register</a>{% else %}Not listed{% endif %}
+  {%- elif row.kind == 'file' -%}
+    {{ row.name }}
+  {%- else -%}
+    {% if row.text %}{{ row.text }}{% else %}Not provided{% endif %}
+  {%- endif -%}
+{% endmacro %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    {# One-time banner after a decision. Both decisions notify the
+       organisation, so both say so. #}
+    {% if actionSuccess %}
+      {% for action in actions %}
+        {% if action.key == actionSuccess.action %}
+          <div class="govuk-grid-row">
+            <div class="govuk-grid-column-two-thirds">
+              {% set bannerHtml %}
+                <h3 class="govuk-notification-banner__heading">{{ detailTitle }}{{ action.copy.successHeading }}</h3>
+                <p class="govuk-body">The organisation has been notified by email.</p>
+              {% endset %}
+              {{ govukNotificationBanner({
+                html: bannerHtml,
+                type: ("success" if action.kind == 'confirm' else "information"),
+                titleText: action.copy.successTitle
+              }) }}
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+
+    <span class="govuk-caption-xl">{{ detailCaption }}</span>
+    <h1 class="govuk-heading-xl">{{ detailTitle }}</h1>
+
+    {% for section in detailSections %}
+      {% if section.heading %}
+        <hr class="govuk-section-break govuk-section-break--l">
+        <h2 class="govuk-heading-l">{{ section.heading }}</h2>
+      {% endif %}
+
+      {% set summaryRows = [] %}
+      {% for row in section.rows %}
+        {% set _rowActions = null %}
+        {% if row.kind == 'file' and row.downloadHref %}
+          {% set _rowActions = { items: [ { href: row.downloadHref, text: "Download", visuallyHiddenText: row.hiddenText } ] } %}
+        {% endif %}
+        {% set _ = summaryRows.push({
+          key: { text: row.key },
+          value: { html: rowValue(row) },
+          actions: _rowActions
+        }) %}
+      {% endfor %}
+
+      {{ govukSummaryList({ rows: summaryRows }) }}
+    {% endfor %}
+
+    <hr class="govuk-section-break govuk-section-break--l">
+
+    {# Activity — system events plus case notes. #}
+    {% include "v3/shared/allocation/activity.njk" %}
+
+    {# The decision. A basic user acts on their own cases; the admin user can
+       act on any. Either way there is nothing to decide once a case is
+       settled. #}
+    {% if (isAdmin or isMine) and record.status in wf.decidableStatuses %}
+      <hr class="govuk-section-break govuk-section-break--l">
+
+      {% if detailWarning %}
+        {{ govukWarningText({ text: detailWarning, iconFallbackText: "Warning" }) }}
+      {% endif %}
+
+      <div class="govuk-button-group">
+        {% for action in actions %}
+          {{ govukButton({
+            text: action.copy.buttonLabel,
+            classes: ("govuk-button--warning" if action.kind == 'reason' else ""),
+            href: journeyBase + "/" + action.path + "?" + wf.idParam + "=" + record[wf.idField]
+          }) }}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <p class="govuk-body">
+      <a href="{{ journeyBase }}/{{ wf.listPage }}" class="govuk-link">{{ wf.backToListText }}</a>
+    </p>
+  </div>
+</div>

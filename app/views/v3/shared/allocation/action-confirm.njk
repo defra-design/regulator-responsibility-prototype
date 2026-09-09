@@ -1,0 +1,54 @@
+{# ============================================================
+   Accept / grant confirmation — shared by every workflow.
+   A yes/no question before a decision that notifies the organisation.
+
+   Expects: record, wf, action { field, copy }, recordId, journeyBase, errors
+   ============================================================ #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  {{ "Error: " if errors }}{{ action.copy.pageTitle }} - {{ record[wf.rowLabelField or 'orgName'] }} - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: journeyBase + "/" + wf.detailPage + "?" + wf.idParam + "=" + recordId
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {% if errors %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: errors.summary
+        }) }}
+      {% endif %}
+
+      <form method="post" action="{{ action.path }}">
+        <input type="hidden" name="{{ wf.idParam }}" value="{{ recordId }}">
+
+        {{ govukRadios({
+          name: action.field,
+          fieldset: {
+            legend: {
+              text: action.copy.legend,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          errorMessage: errors.field if errors,
+          items: [
+            { value: "yes", text: "Yes" },
+            { value: "no", text: "No" }
+          ]
+        }) }}
+
+        {{ govukButton({ text: "Continue" }) }}
+      </form>
+    </div>
+  </div>
+{% endblock %}

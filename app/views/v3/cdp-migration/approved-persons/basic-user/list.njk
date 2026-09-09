@@ -1,0 +1,22 @@
+{# ============================================================
+   Basic user — Applications for approved and delegated people list page.
+   The shared allocation list body in its own-work shape: basic users do not
+   allocate their own work — the admin user manages allocation — so the page
+   shows only their own caseload, split into work to action and work done.
+   ============================================================ #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Applications for approved and delegated people — Basic user — pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back", href: "/v3/cdp-migration/basic-user/regulator-index" }) }}
+{% endblock %}
+
+{% block content %}
+  {% set journeyBase = "/" + version + "/cdp-migration/approved-persons/basic-user" %}
+  {% set dataSourceId = "ap-basic-search" %}
+  {% set mineOnly = true %}
+  {% include "v3/shared/allocation/list-body.njk" %}
+{% endblock %}
