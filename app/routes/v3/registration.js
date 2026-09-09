@@ -29,6 +29,15 @@ var allSubmissions = require('../../data/submissions.json')
 // button can be shown for this producer (deep-links out, never modifies state).
 var dataComparison = require('../../lib/data-comparison-engine')
 
+// Shared allocation view layer — the workflow's declared list shape, and the
+// helper that turns it into the tabs the shared components render. Registration
+// draws its list table, search panel, sub-nav, allocation panel and activity
+// timeline from app/views/v3/shared/allocation/, the same set the certificates
+// journey uses, so the two cannot drift apart.
+var workflows = require('../../lib/allocation-workflows')
+var listView = require('../../lib/allocation-list-view')
+var WF = workflows.registration
+
 var SESSION_KEYS = {
   ALLOCATIONS: 'dr3-allocations',
   PROPOSED: 'dr3-proposed-allocations',
@@ -808,10 +817,14 @@ function registerRegistrationRoutes (router) {
       data.myAllocation = getWorkloadBreakdown(typeFilteredRegs, allocations, [{ id: currentUser.id, name: currentUser.name }])[0]
       // Column totals for the Team workload table — pre-computed because a
       // per-loop {% set %} total does not survive a Nunjucks for-loop.
-      data.caseworkerQueriedTotal = data.caseworkerAllocations.reduce(function (sum, cw) { return sum + cw.queried }, 0) + data.myAllocation.queried
-      data.caseworkerPendingTotal = data.caseworkerAllocations.reduce(function (sum, cw) { return sum + cw.pending }, 0) + data.myAllocation.pending
-      data.caseworkerGrantedTotal = data.caseworkerAllocations.reduce(function (sum, cw) { return sum + cw.granted }, 0) + data.myAllocation.granted
-      data.caseworkerRefusedTotal = data.caseworkerAllocations.reduce(function (sum, cw) { return sum + cw.refused }, 0) + data.myAllocation.refused
+      // Keyed by the panel's own column keys so a column added to the workflow
+      // config gets its total without touching this route.
+      data.workloadTotals = {}
+      WF.workloadColumns.forEach(function (col) {
+        data.workloadTotals[col.key] = data.caseworkerAllocations.reduce(function (sum, cw) {
+          return sum + (cw[col.key] || 0)
+        }, 0) + (data.myAllocation[col.key] || 0)
+      })
       // Allocation-first headline figures: pending split by allocation state.
       data.allocationStats.toAllocate = data.allocationStats.pendingUnassigned
       data.allocationStats.inProgress = data.allocationStats.pendingAssigned
@@ -830,17 +843,23 @@ function registerRegistrationRoutes (router) {
     var assignError = req.session.data[SESSION_KEYS.ASSIGN_ERROR]
     delete req.session.data[SESSION_KEYS.ASSIGN_ERROR]
 
-    // The caseworker "Your tasks" list is active-focused: completed reviews drop
-    // into a separate audit tab, so the copy emphasises work to do.
-    var caseworkerLabels = personaKey === 'basic-user' ? {
-      mineTabLabel: 'Your tasks',
-      mineSummaryBase: 'submission{n_s} to action',
-      mineCaptionText: 'Active submissions',
-      mineEmptyText: 'You have no submissions to action.'
-    } : {}
+    // The basic user's list is their own caseload split into work to action and
+    // work done, so it renders the workflow's own-work tabs rather than the
+    // status pool tabs.
+    var isAdmin = personaKey === 'admin-user'
+    var tabSpecs = isAdmin ? WF.tabs : WF.ownWorkTabs
 
-    res.render(VIEW + '/' + personaKey + '/registrations', Object.assign(data, search, caseworkerLabels, {
-      activeTab: req.query.tab || (personaKey === 'admin-user' ? 'pending' : 'mine'),
+    res.render(VIEW + '/' + personaKey + '/registrations', Object.assign(data, search, {
+      wf: WF,
+      listTabs: listView.buildTabs(tabSpecs, WF.columns, data),
+      searchColumns: WF.searchColumns,
+      listHeading: WF.listHeading,
+      listCaption: WF.listCaption,
+      subNavValue: producerType,
+      distributeHref: BASE + '/distribute-settings',
+      assignCountBase: BASE + '/admin-user/assign-count',
+      headlineHeading: WF.headlineHeading,
+      activeTab: req.query.tab || (isAdmin ? 'pending' : 'mine'),
       currentUserId: currentUser.id,
       producerType: producerType,
       directProducerCount: directProducerCount,
@@ -904,6 +923,8 @@ function registerRegistrationRoutes (router) {
       journeyBase: BASE + '/' + personaKey,
       comments: getCommentsFor(req, orgId),
       activity: buildActivityFor(req, orgId, sub),
+      activityLabels: WF.activityLabels,
+      recordId: sub.orgId,
       commentError: takeCommentError(req),
       addCommentUrl: BASE + '/' + personaKey + '/add-note',
       version: version

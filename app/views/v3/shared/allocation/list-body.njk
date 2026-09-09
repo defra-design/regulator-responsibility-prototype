@@ -1,0 +1,142 @@
+{# ============================================================
+   Allocation list page — shared body for every v3 workflow and persona.
+
+   Certificates of compliance, registration, packaging data and approved
+   persons all render this. What changes between them is the workflow config
+   and the rows the route loaded — not the page.
+
+   Two shapes, chosen by `mineOnly`:
+     admin user   search, sub-nav, allocation panel, status tabs with
+                  multi-select assign / unassign / assign to me
+     basic user   search and sub-nav over their own caseload only, split into
+                  work to action and completed work. Allocation is the admin
+                  user's job, so there are no selection controls.
+
+   Expects (set by the calling page before including):
+     wf                     workflow config
+     journeyBase            persona root, e.g. "/v3/cdp-migration/registration/admin-user"
+     dataSourceId           unique scope for the search input
+     mineOnly               render the basic user shape
+     showDistributeButton   render the bulk Assign button on the panel
+     allocationPanelInclude path to the allocation panel to render
+
+   Plus everything the route passes: listTabs, successBanner, assignError,
+   search vars, currentUserId, activeTab, subNavValue.
+   ============================================================ #}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    {% if listCaption %}<span class="govuk-caption-l">{{ listCaption }}</span>{% endif %}
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">{{ listHeading }}</h1>
+
+    {# ── Success banner ───────────────────────────── #}
+    {% if successBanner %}
+      {% if successBanner.type == 'distribute' %}
+        {{ govukNotificationBanner({
+          type: "success",
+          text: successBanner.count + " submissions assigned"
+        }) }}
+      {% elif successBanner.type == 'assign' %}
+        {{ govukNotificationBanner({
+          type: "success",
+          text: successBanner.count + " submission" + ("s" if successBanner.count != 1 else "") + " assigned to " + successBanner.memberName + wf.copy.assignBannerSuffix
+        }) }}
+      {% elif successBanner.type == 'self-assign' %}
+        {% set _mineHref = "?tab=mine&" + wf.subNav.param + "=" + subNavValue %}
+        {% set _selfAssignHeading = '<p class="govuk-notification-banner__heading">' + successBanner.count + ' submission' + ('s' if successBanner.count != 1 else '') + ' assigned to you</p>' %}
+        {% if wf.copy.selfAssignBannerLink %}
+          {{ govukNotificationBanner({
+            type: "success",
+            html: _selfAssignHeading + '<p class="govuk-body"><a class="govuk-notification-banner__link" href="' + _mineHref + '">View submissions assigned to you</a></p>'
+          }) }}
+        {% else %}
+          {{ govukNotificationBanner({
+            type: "success",
+            html: _selfAssignHeading + '<p class="govuk-body">'
+          }) }}
+        {% endif %}
+      {% elif successBanner.type == 'unassign' %}
+        {{ govukNotificationBanner({
+          type: "success",
+          text: successBanner.count + " submission" + ("s" if successBanner.count != 1 else "") + " unassigned"
+        }) }}
+      {% endif %}
+    {% endif %}
+
+    {# ── Action errors — nothing selected, or a case in the wrong state ──── #}
+    {% if assignError %}
+      {% if assignError.problem == 'empty' %}
+        {% if assignError.action == 'assign-caseworker' %}
+          {% set assignErrorText = "Select a submission to assign to a caseworker" %}
+        {% elif assignError.action == 'unassign' %}
+          {% set assignErrorText = "Select a submission to unassign" %}
+        {% else %}
+          {% set assignErrorText = "Select a submission to assign to you" %}
+        {% endif %}
+      {% elif assignError.problem == 'already-unassigned' %}
+        {% set assignErrorText = "This submission is already unassigned" if assignError.count == 1 else "These submissions are already unassigned" %}
+      {% elif assignError.problem == 'already-assigned' %}
+        {% if assignError.action == 'assign-caseworker' %}
+          {% set assignErrorText = ("This submission is already assigned" + wf.copy.alreadyAssignedSuffix) if assignError.count == 1 else "These submissions are already assigned" %}
+        {% elif assignError.reason == 'self' %}
+          {% set assignErrorText = ("This submission is already assigned to you" + wf.copy.alreadyAssignedSuffix) if assignError.count == 1 else "These submissions are already assigned to you" %}
+        {% else %}
+          {% set assignErrorText = "You must unassign a submission before you can assign it to yourself" %}
+        {% endif %}
+      {% endif %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          { text: assignErrorText }
+        ]
+      }) }}
+    {% endif %}
+
+    {# ── Search ───────────────────────────────────── #}
+    {% set pagePath = journeyBase + "/" + wf.listPage %}
+    {% set detailBasePath = journeyBase + "/" + wf.detailPage %}
+    {% set searchActionBase = journeyBase %}
+    {% include "v3/shared/allocation/search-panel.njk" %}
+
+    {# ── Sub-navigation ───────────────────────────── #}
+    {% include "v3/shared/allocation/sub-nav.njk" %}
+
+    {% if not mineOnly %}
+      {# ── Allocation progress + bulk assign ─────────
+           The panel is swappable: the calling page names the design to render,
+           so a design option can be compared without touching this page. ── #}
+      {% include allocationPanelInclude %}
+
+      <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+      <h2 class="govuk-heading-m govuk-!-margin-bottom-4">All submissions</h2>
+
+      {# ── Submissions tabs — multi-select assigns to a basic user.
+           "Assign" is the primary action; "Assign to me" and "Unassign" sit
+           beside it as secondary buttons. ── #}
+      <form method="post" action="{{ journeyBase }}/assign-to-basic-user" novalidate>
+        <input type="hidden" name="{{ wf.subNav.param }}" value="{{ subNavValue }}">
+        {% set multiSelect = true %}
+        {% set actionButtonText = "Assign" %}
+        {% set actionButtonSecondary = false %}
+        {% set secondaryButtonText = "Unassign" %}
+        {% set secondaryButtonFormAction = journeyBase + "/unassign" %}
+        {% set tertiaryButtonText = "Assign to me" %}
+        {% set tertiaryButtonFormAction = journeyBase + "/assign-to-me" %}
+        {% set selectableWhen = 'all' %}
+        {% set showSelectAll = true %}
+        {% set mineActionable = true %}
+        {% set mineUnassignLabel = wf.copy.mineUnassignLabel %}
+        {% include "v3/shared/allocation/submissions-tabs.njk" %}
+      </form>
+    {% else %}
+      {# ── Your tasks ─────────────────────────────────
+           Basic users do not allocate their own work — the admin user manages
+           allocation — so this is their own caseload only. No checkboxes, no
+           "Assign to me", no pool tabs. ── #}
+      {% set multiSelect = false %}
+      {% include "v3/shared/allocation/submissions-tabs.njk" %}
+    {% endif %}
+
+  </div>
+</div>

@@ -1,0 +1,31 @@
+{# ============================================================
+   List sub-navigation — shared across every v3 allocation list.
+
+   A MoJ sub-nav that splits a list page in two: direct producers from
+   compliance schemes on the certificate, registration and packaging-data
+   lists; approved from delegated people on the enrolment list.
+
+   Each href preserves the active tab via `&tab=…` so the new page renders the
+   same tab. No fragment is included, so the browser does not scroll-jump to
+   the panel on load — the post-init script in submissions-tabs.njk
+   re-activates the desired tab through a synthetic click.
+
+   Expects:
+     wf.subNav   { ariaLabel, param, items: [{ value, label }] }
+     subNavValue the currently selected item's value
+     activeTab
+   ============================================================ #}
+{% if wf.subNav %}
+  {% set _tabSuffix = "&tab=" + (activeTab or wf.defaultTab) %}
+  <nav class="moj-sub-navigation govuk-!-margin-bottom-5" aria-label="{{ wf.subNav.ariaLabel }}">
+    <ul class="moj-sub-navigation__list">
+      {% for item in wf.subNav.items %}
+        <li class="moj-sub-navigation__item">
+          <a class="moj-sub-navigation__link"
+            {% if subNavValue == item.value %}aria-current="page"{% endif %}
+            href="?{{ wf.subNav.param }}={{ item.value }}{{ _tabSuffix }}">{{ item.label }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+{% endif %}

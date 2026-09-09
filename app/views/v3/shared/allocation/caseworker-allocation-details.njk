@@ -1,17 +1,16 @@
 {# ============================================================
-   Caseworker allocation breakdown — details component.
-   Mirrors the CoC allocation breakdown (design option 4).
+   Basic-user allocation breakdown — shared details component.
 
-   Collapsed by default — the full breakdown is information overload most
-   of the time. Opened, it shows every caseworker and how many cases they
-   currently hold, sorted heaviest-first.
+   Collapsed by default: the full breakdown is information overload most of the
+   time. Opened, it shows every basic user and how many cases they hold, sorted
+   heaviest-first.
 
-   Capacity is deliberately not shown: what a caseworker can take on is a
-   judgement call for the team lead, not a system figure.
+   Capacity is deliberately not shown — what someone can take on is a judgement
+   call for the admin user, not a system figure.
 
    Expects:
-     caseworkerAllocations     [ { name, totalAllocated } ], sorted heaviest-first
-     caseworkerAllocatedTotal  total cases assigned across caseworkers
+     caseworkerAllocations     [ { name, totalAllocated } ], heaviest-first
+     caseworkerAllocatedTotal  total cases assigned across basic users
    ============================================================ #}
 
 {% set caseworkerTableHtml %}

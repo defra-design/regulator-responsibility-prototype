@@ -1,10 +1,9 @@
 {# ============================================================
-   EA Caseworker — registrations list page.
-   Mirrors the CoC allocation caseworker "Your tasks" view: caseworkers
-   no longer allocate their own work — the team lead manages allocation —
-   so the page shows only their own caseload, split across "Submissions to
-   action" and "Completed submissions" tabs. No checkboxes, no "Assign to
-   me", no pool tabs.
+   Basic user — registrations list page.
+   Renders the shared allocation list body in its own-work shape: basic users
+   do not allocate their own work — the admin user manages allocation — so the
+   page shows only their own caseload, split across "Submissions to action" and
+   "Completed submissions". No checkboxes, no "Assign to me", no pool tabs.
    ============================================================ #}
 {% extends "layouts/" + version + ".njk" %}
 
@@ -20,28 +19,8 @@
 {% endblock %}
 
 {% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-full">
-
-    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Manage registration submissions</h1>
-
-    {# ── Search ───────────────────────────────────── #}
-    {% set pagePath = "/" + version + "/cdp-migration/registration/basic-user/registrations" %}
-    {% set detailBasePath = "/" + version + "/cdp-migration/registration/basic-user/registration-details" %}
-    {% set dataSourceId = "reg-caseworker-search" %}
-    {% include "v3/cdp-migration/registration/includes/search-panel.njk" %}
-
-    {# ── Producer-type sub-navigation ───────────────── #}
-    {% include "v3/cdp-migration/registration/includes/producer-type-sub-nav.njk" %}
-
-    {# ── Your tasks ─────────────────────────────────
-       Caseworkers no longer allocate their own work — the team lead manages
-       allocation — so the page shows only the submissions assigned to them.
-       No checkboxes, no "Assign to me" action, and no pool tabs. ── #}
-    {% set multiSelect = false %}
-    {% set mineOnly = true %}
-    {% include "v3/cdp-migration/registration/includes/registrations-tabs--allocation.njk" %}
-
-  </div>
-</div>
+  {% set journeyBase = "/" + version + "/cdp-migration/registration/basic-user" %}
+  {% set dataSourceId = "reg-caseworker-search" %}
+  {% set mineOnly = true %}
+  {% include "v3/shared/allocation/list-body.njk" %}
 {% endblock %}

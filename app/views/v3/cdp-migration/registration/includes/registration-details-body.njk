@@ -310,8 +310,10 @@
 
     <hr class="govuk-section-break govuk-section-break--l">
 
-    {# Activity — system events + case notes (allocation extra) #}
-    {% include "v3/cdp-migration/registration/includes/activity.njk" %}
+    {# Activity — system events + case notes. The shared timeline: the same
+       component the certificates, packaging data and approved persons detail
+       pages render, with this workflow's event wording from its config. #}
+    {% include "v3/shared/allocation/activity.njk" %}
 
     {# Action buttons (Grant / Query / Refuse) — allocation flow.
        Caseworker: only on their own cases. Team lead: always. #}
