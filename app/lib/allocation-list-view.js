@@ -150,4 +150,55 @@ function buildTabs (tabSpecs, columns, data, opts) {
   return tabs
 }
 
-module.exports = { columnsForTab, buildTabs, resolveSortValue }
+// Everything a list page needs beyond the rows themselves. Routes call this
+// rather than assembling the locals by hand, so a component that starts reading
+// a new value gets it on every workflow at once.
+//
+//   wf     the workflow config
+//   data   the route's locals so far (tab data, workload rows, counts)
+//   opts   { columns, tabSpecs, subNavValue, base, journeyBase, labels,
+//            extraTable }
+function buildListLocals (wf, data, opts) {
+  var o = opts || {}
+  var columns = o.columns || wf.columns
+  var subNavValue = o.subNavValue
+
+  var locals = {
+    wf: wf,
+    listTabs: buildTabs(o.tabSpecs || wf.tabs, columns, data, { labels: o.labels }),
+    searchColumns: o.searchColumns || wf.searchColumns,
+    listHeading: wf.listHeading,
+    listCaption: wf.listCaption,
+    headlineHeading: wf.headlineHeading,
+    subNavValue: subNavValue,
+    distributeHref: wf.distributeHref ? wf.distributeHref(o.base, subNavValue) : null,
+    assignCountBase: o.base ? o.base + '/admin-user/assign-count' : null,
+    extraTable: null
+  }
+
+  // The second, read-only table under the "Assigned to me" tab renders through
+  // the same cells, so its rows need sort values too — with no active sort
+  // column, because that table is never re-sorted.
+  if (o.extraTable) {
+    locals.extraTable = Object.assign({}, o.extraTable, {
+      rows: stampRows(o.extraTable.rows, columnsForTab(columns, 'mine'), 'none')
+    })
+  }
+
+  // Column totals for the Team workload table, keyed by the panel's own column
+  // keys — a column added to the workflow config gets its total for free. They
+  // are pre-computed because a per-loop {% set %} total does not survive a
+  // Nunjucks for-loop.
+  if (data.caseworkerAllocations) {
+    locals.workloadTotals = {}
+    ;(wf.workloadColumns || []).forEach(function (col) {
+      locals.workloadTotals[col.key] = data.caseworkerAllocations.reduce(function (sum, cw) {
+        return sum + (cw[col.key] || 0)
+      }, 0) + ((data.myAllocation && data.myAllocation[col.key]) || 0)
+    })
+  }
+
+  return locals
+}
+
+module.exports = { columnsForTab, buildTabs, stampRows, resolveSortValue, buildListLocals }

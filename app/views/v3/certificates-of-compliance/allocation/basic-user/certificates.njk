@@ -1,3 +1,10 @@
+{# ============================================================
+   Basic user — certificates list page.
+   Renders the shared allocation list body in its own-work shape: basic users
+   do not allocate their own work — the admin user manages allocation — so the
+   page shows only the submissions assigned to them, split across "To action"
+   and "Completed". No checkboxes, no "Assign to me", no pool tabs.
+   ============================================================ #}
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
@@ -12,29 +19,8 @@
 {% endblock %}
 
 {% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-full">
-
-    <span class="govuk-caption-l">2026 relevant year</span>
-    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Certificates and statements of compliance</h1>
-
-    {# ── Search ───────────────────────────────────── #}
-    {% set pagePath = "/" + version + "/certificates-of-compliance/allocation/basic-user/certificates" %}
-    {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/basic-user/certificate-details" %}
-    {% set dataSourceId = "caseworker-search-data" %}
-    {% include "v3/certificates-of-compliance/allocation/includes/search-panel.njk" %}
-
-    {# ── Producer-type sub-navigation ───────────────── #}
-    {% include "v3/certificates-of-compliance/allocation/includes/producer-type-sub-nav.njk" %}
-
-    {# ── Your tasks ─────────────────────────────────
-       Basic users no longer allocate their own work — the team lead manages
-       allocation — so the page shows only the submissions assigned to them.
-       No checkboxes, no "Assign to me" action, and no pool tabs. ── #}
-    {% set multiSelect = false %}
-    {% set mineOnly = true %}
-    {% include "v3/certificates-of-compliance/allocation/includes/submissions-tabs--allocation.njk" %}
-
-  </div>
-</div>
+  {% set journeyBase = "/" + version + "/certificates-of-compliance/allocation/basic-user" %}
+  {% set dataSourceId = "caseworker-search-data" %}
+  {% set mineOnly = true %}
+  {% include "v3/shared/allocation/list-body.njk" %}
 {% endblock %}

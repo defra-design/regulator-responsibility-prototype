@@ -19,7 +19,8 @@
      activeTab
    Optional:
      subNavValue       current sub-nav selection, preserved across the search
-     activeView        'all' | 'mine', for workflows carrying a view param
+     activeView        'all' | 'mine', on workflows whose config sets
+                       hasViewParam
      searchError       true when Search was submitted with an empty box
      searchData        dataset for the client-side filter
      searchAllocationActions  add Assigned to / Action columns to the results:
@@ -31,7 +32,7 @@
 {% import "v3/shared/allocation/_table-cells.njk" as cells with context %}
 
 {% set _clearHref = pagePath + "?tab=" + activeTab %}
-{% if activeView %}
+{% if wf.hasViewParam %}
   {% set _clearHref = _clearHref + "&view=" + activeView %}
 {% endif %}
 {% if subNavValue and wf.subNav %}
@@ -54,7 +55,7 @@
        jumping to the tab panel anchor. #}
     <form method="get" action="{{ pagePath }}">
       <input type="hidden" name="tab" value="{{ activeTab }}">
-      {% if activeView %}
+      {% if wf.hasViewParam %}
         <input type="hidden" name="view" value="{{ activeView }}">
       {% endif %}
       {% if subNavValue and wf.subNav %}

@@ -1,10 +1,12 @@
 {# ============================================================
-   EA Team Lead — list page.
-   Wraps the shared team-lead-list-body include with EA-specific bits:
-   - distinct page title
-   - showDistributeButton: true (Distribute submissions is EA-only)
-   - dataSourceId scoped to this persona for the search index
-   Multi-select on each tab: "Unassign cases" and "Assign to me".
+   Admin user — certificates list page.
+   Renders the shared allocation list body: the same page the registration,
+   packaging data and approved persons lists render. Everything that makes this
+   certificates is in the workflow config, not here.
+     - showDistributeButton: true (bulk Assign)
+     - allocation-first panel (to assign / assigned + Team workload)
+     - per-tab CSV download, and Assign / Unassign on search results
+   Multi-select on each tab: Assign, Assign to me, Unassign.
    ============================================================ #}
 {% extends "layouts/" + version + ".njk" %}
 
@@ -20,12 +22,15 @@
   {% set journeyBase = "/" + version + "/certificates-of-compliance/allocation/admin-user" %}
   {% set dataSourceId = "team-lead-search-data" %}
   {% set showDistributeButton = true %}
-  {% set showProducerTypeSubNav = true %}
-  {% set showTabDownloadLinks = true %}
-  {# Live panel: the "allocation-first overview" design (Option 6) — to allocate
-     / in progress headline figures plus the basic user breakdown surfaced
-     inline. Other panel variants are kept as includes and compared in
+  {# Admin users can assign or unassign a searched submission straight from the
+     results — the actions reuse the assign picker and inline unassign flows. #}
+  {% set searchAllocationActions = true %}
+  {# Each status tab downloads its own list: the tabs are the only view of the
+     caseload split by status, and a tab paginates at 50 rows. #}
+  {% set tabDownloadBase = journeyBase + "/export-submissions" %}
+  {# Live panel: the allocation-first design (Option 6). Other panel variants
+     are kept as includes and compared in
      /docs/certificates-of-compliance/design-options/allocation-panel-design-options #}
-  {% set allocationPanelInclude = "v3/certificates-of-compliance/allocation/includes/allocation-panel-block--allocation-first.njk" %}
-  {% include "v3/certificates-of-compliance/allocation/includes/team-lead-list-body.njk" %}
+  {% set allocationPanelInclude = "v3/shared/allocation/allocation-panel--allocation-first.njk" %}
+  {% include "v3/shared/allocation/list-body.njk" %}
 {% endblock %}

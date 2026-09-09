@@ -22,6 +22,14 @@ var getMaterialBreakdown = cocUtils.getMaterialBreakdown
 var getObligationPercent = cocUtils.getObligationPercent
 var filterBySearch = cocUtils.filterBySearch
 var version = 'v3'
+
+// Shared allocation view layer — the same components, column set and tab shape
+// the registration, packaging data and approved persons lists render. What is
+// particular to certificates is declared in allocation-workflows.js, not in a
+// copy of the page. See app/views/v3/shared/allocation/.
+var workflows = require('../../lib/allocation-workflows')
+var listView = require('../../lib/allocation-list-view')
+var WF = workflows.certificates
 // The relevant year the list page is scoped to ("2026 relevant year" in the
 // caption). Used to name export files.
 var COMPLIANCE_YEAR = '2026'
@@ -1287,8 +1295,12 @@ function deriveDisplayStatus (cert) {
 // Each persona works the same submissions under its own journey, so a row's
 // link depends on who is looking. The route knows which persona it is serving;
 // the templates take the URL as data.
+// Journey root — the shared action pages (bulk assign, accept, cancel) that
+// sit outside any one persona's folder.
+var BASE = '/' + version + '/certificates-of-compliance/allocation'
+
 function journeyBaseFor (persona) {
-  return '/' + version + '/certificates-of-compliance/allocation/' + persona
+  return BASE + '/' + persona
 }
 
 function submissionUrlsFor (cert, journeyBase) {
@@ -1632,7 +1644,20 @@ function registerM3AllocationRoutes (router) {
     var assignError = req.session.data[SESSION_KEYS.ASSIGN_ERROR]
     delete req.session.data[SESSION_KEYS.ASSIGN_ERROR]
 
-    res.render(viewName, Object.assign(data, search, {
+    var listLocals = listView.buildListLocals(WF, data, {
+      columns: WF.columnsFor(producerType),
+      searchColumns: WF.searchColumnsFor(producerType),
+      subNavValue: producerType,
+      base: BASE,
+      extraTable: {
+        rows: mineCancelledRows,
+        count: mineCancelledRows.length,
+        heading: 'Cancelled submissions',
+        headingClasses: 'govuk-heading-s'
+      }
+    })
+
+    res.render(viewName, Object.assign(data, search, listLocals, {
       activeTab: req.query.tab || 'pending',
       currentUserId: currentUser.id,
       producerType: producerType,
@@ -2631,7 +2656,15 @@ function registerM3AllocationRoutes (router) {
     })
     var search = buildSearchVars(req, mineForSearch, journeyBaseFor('basic-user'), true)
 
-    res.render(version + '/certificates-of-compliance/allocation/basic-user/certificates', Object.assign(data, search, {
+    var listLocals = listView.buildListLocals(WF, data, {
+      columns: WF.columnsFor(producerType),
+      searchColumns: WF.searchColumnsFor(producerType),
+      tabSpecs: WF.ownWorkTabs,
+      subNavValue: producerType,
+      base: BASE
+    })
+
+    res.render(version + '/certificates-of-compliance/allocation/basic-user/certificates', Object.assign(data, search, listLocals, {
       // Caseworkers no longer allocate their own work — the team lead manages
       // allocation — so the page shows a single "Your tasks" list, not the
       // pending/accepted pool tabs.
@@ -2826,9 +2859,18 @@ function registerM3AllocationRoutes (router) {
       rows = pending.filter(function (c) { return !c.allocatedTo }).slice(0, 6)
     }
 
+    // The preview renders the real table component, so it needs the same tab
+    // shape the live lists build — one pending tab holding the focused rows.
+    var previewTabs = listView.buildTabs(
+      WF.tabs.filter(function (t) { return t.id === 'pending' }),
+      WF.columnsFor('direct-producer'),
+      { pendingTab: { data: rows, count: rows.length } }
+    )
+
     res.render(version + '/certificates-of-compliance/allocation/examples/assignment', {
       part: part,
-      tab: { data: rows, count: rows.length },
+      wf: WF,
+      listTabs: previewTabs,
       currentUserId: currentUser.id,
       version: version
     })
@@ -3030,7 +3072,14 @@ function registerM3AllocationRoutes (router) {
     var assignError = req.session.data[SESSION_KEYS.ASSIGN_ERROR]
     delete req.session.data[SESSION_KEYS.ASSIGN_ERROR]
 
-    res.render(SO_VIEW + '/certificates', Object.assign(data, search, {
+    var listLocals = listView.buildListLocals(WF, data, {
+      columns: WF.columnsFor('direct-producer'),
+      searchColumns: WF.searchColumnsFor('direct-producer'),
+      subNavValue: 'direct-producer',
+      base: SO_BASE
+    })
+
+    res.render(SO_VIEW + '/certificates', Object.assign(data, search, listLocals, {
       activeTab: req.query.tab || 'mine',
       currentUserId: currentUser.id,
       // Single combined list — the caseload is scoped to one producer type so

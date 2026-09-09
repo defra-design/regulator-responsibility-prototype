@@ -26,7 +26,10 @@
                        multi-select module off the table)
      mineOnly          basic user "Your tasks" view — own-work tabs only
      mineActionable    the "Assigned to me" panel keeps its rows selectable
-     mineUnassignLabel button text on that panel
+     mineFormAction    self-organising teams unassign their own cases from that
+                       panel instead — the route it posts to
+     mineUnassignLabel button text on that panel (defaults to the
+                       workflow's own wording)
      tabDownloadBase   export route; renders a per-tab CSV link when set
      extraTable        optional read-only second table on the "mine" tab
      actionButtonText / secondaryButtonText / tertiaryButtonText (+ FormAction)
@@ -45,9 +48,10 @@
      "Assign to me" does not apply there. For an admin user it keeps every row
      selectable and offers Unassign alone; otherwise it is read-only. #}
   {% set _isMineTab = tab.id == 'mine' %}
-  {% set _selectable = ('all' if o.mineActionable else 'none') if _isMineTab else o.selectable %}
-  {% set _actionButtonText = (o.mineUnassignLabel if o.mineActionable else null) if _isMineTab else o.actionButtonText %}
-  {% set _panelFormAction = o.secondaryButtonFormAction if (_isMineTab and o.mineActionable) else null %}
+  {% set _mineOwnUnassign = o.mineActionable or o.mineFormAction %}
+  {% set _selectable = ('all' if o.mineActionable else ('mine' if o.mineFormAction else 'none')) if _isMineTab else o.selectable %}
+  {% set _actionButtonText = (o.mineUnassignLabel if _mineOwnUnassign else null) if _isMineTab else o.actionButtonText %}
+  {% set _panelFormAction = (o.secondaryButtonFormAction if o.mineActionable else o.mineFormAction) if _isMineTab else null %}
   {% set _secondaryButtonText = null if _isMineTab else o.secondaryButtonText %}
   {% set _tertiaryButtonText = null if _isMineTab else o.tertiaryButtonText %}
 
@@ -131,7 +135,8 @@
   showSelectAll: showSelectAll,
   selectable: _selectable,
   mineActionable: mineActionable,
-  mineUnassignLabel: mineUnassignLabel,
+  mineFormAction: mineFormAction,
+  mineUnassignLabel: mineUnassignLabel or wf.copy.mineUnassignLabel,
   actionButtonText: actionButtonText,
   actionButtonSecondary: actionButtonSecondary,
   secondaryButtonText: secondaryButtonText,

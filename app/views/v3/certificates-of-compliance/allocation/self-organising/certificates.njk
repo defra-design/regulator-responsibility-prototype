@@ -24,7 +24,7 @@
         {% set _mineHref = "?tab=mine" %}
         {{ govukNotificationBanner({
           type: "success",
-          html: '<p class="govuk-notification-banner__heading">' + successBanner.count + ' submission' + ('s' if successBanner.count != 1 else '') + ' assigned to you</p><p class="govuk-body"><a class="govuk-notification-banner__link" href="' + _mineHref + '">View ' submission' + ('s' if successBanner.count != 1 else '')'</a></p>'
+          html: '<p class="govuk-notification-banner__heading">' + successBanner.count + ' submission' + ('s' if successBanner.count != 1 else '') + ' assigned to you</p><p class="govuk-body"><a class="govuk-notification-banner__link" href="' + _mineHref + '">View ' + ('submissions' if successBanner.count != 1 else 'submission') + '</a></p>'
         }) }}
       {% elif successBanner.type == 'unassign' %}
         {{ govukNotificationBanner({
@@ -62,7 +62,7 @@
     {% set pagePath = "/" + version + "/certificates-of-compliance/allocation/self-organising/certificates" %}
     {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/self-organising/certificate-details" %}
     {% set dataSourceId = "self-organising-search-data" %}
-    {% include "v3/certificates-of-compliance/allocation/includes/search-panel.njk" %}
+    {% include "v3/shared/allocation/search-panel.njk" %}
 
     {# ── Action form wraps the tabs so checkbox selections submit together.
        Pending tab: "Assign to me" → assign-to-me. Every row is selectable —
@@ -79,7 +79,7 @@
       {% set selectableWhen = 'all' %}
       {% set showSelectAll = true %}
       {% set mineFormAction = "/" + version + "/certificates-of-compliance/allocation/self-organising/unassign-self" %}
-      {% include "v3/certificates-of-compliance/allocation/includes/submissions-tabs--allocation.njk" %}
+      {% include "v3/shared/allocation/submissions-tabs.njk" %}
     </form>
 
   </div>

@@ -191,6 +191,7 @@ var registration = {
   ],
   workloadRowAction: true,
   workloadCaption: 'Caseload by basic user and submission status',
+  distributeHref: function (base) { return base + '/distribute-settings' },
 
   activityLabels: {
     submitted: 'Registration submitted',
@@ -223,6 +224,7 @@ var certificates = {
   searchErrorText: 'Enter an organisation name or ID',
   searchNoResultsText: 'Check the spelling, or search for part of the organisation name or ID.',
   searchTableCompact: true,
+  hasViewParam: true,
   subNav: PRODUCER_TYPE_SUB_NAV,
   copy: copy({
     assignBannerSuffix: '',
@@ -347,7 +349,10 @@ var certificates = {
     { key: 'accepted', label: 'Accepted' }
   ],
   workloadRowAction: false,
-  workloadCaption: 'Caseload by caseworker and submission status'
+  workloadCaption: 'Caseload by caseworker and submission status',
+  distributeHref: function (base, subNavValue) {
+    return base + '/distribute-settings?producer-type=' + subNavValue
+  }
 }
 
 module.exports = {
