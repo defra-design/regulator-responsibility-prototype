@@ -120,10 +120,11 @@ function buildDocsNavigation (req) {
     return path === section || path.indexOf(section + '/') === 0
   }
 
+  // No What's changed here — the change log is reached from the footer, and
+  // from the Latest changes on each milestone card.
   return [
     { text: 'Prototype', href: '/', current: path === '/' },
-    { text: 'Notes and thinking', href: '/docs', current: within('/docs') },
-    { text: "What's changed", href: '/changes', current: within('/changes') }
+    { text: 'Notes and thinking', href: '/docs', current: within('/docs') }
   ]
 }
 
