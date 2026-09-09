@@ -6,7 +6,7 @@
 // a sectioned layout using MoJ sub-navigation (Submission details / Compliance
 // checks / Payment details / Submission history) instead of the canonical
 // page's single long scroll. The existing page
-// (app/views/v3/registration/admin-user/registration-details.njk)
+// (app/views/v3/cdp-migration/registration/admin-user/registration-details.njk)
 // is untouched.
 //
 // Reads the SAME submissions.json record and the SAME dr3-* session keys as
@@ -29,9 +29,9 @@ var complianceData = require('../../data/compliance-checking.json')
 var dataComparison = require('../../lib/data-comparison-engine')
 
 var version = 'v3'
-var BASE = '/' + version + '/registration'
-var VIEW = version + '/registration'
-var ROUTE_PATH = '/registration/admin-user/registration-details--tabs'
+var BASE = '/' + version + '/cdp-migration/registration'
+var VIEW = version + '/cdp-migration/registration'
+var ROUTE_PATH = '/cdp-migration/registration/admin-user/registration-details--tabs'
 
 var SESSION_KEYS = {
   STATUS_OVERRIDES: 'dr3-reg-status-overrides',

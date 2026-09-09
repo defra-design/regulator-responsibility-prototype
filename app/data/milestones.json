@@ -174,37 +174,42 @@
       "id": "direct-registrants-registration",
       "title": "Manage registration submissions",
       "tab": "caseworking",
-      "section": "registration",
-      "prototypeUrl": "/v3/registration/admin-user/scenario",
+      "section": "cdp-migration",
+      "prototypeUrl": "/v3/cdp-migration/registration/admin-user/scenario",
       "paths": [
-        "app/views/v3/registration/",
+        "app/views/v3/cdp-migration/registration/",
         "app/routes/v3/registration"
       ],
       "excludePaths": [
+        "app/views/v3/cdp-migration/registration/admin-user/registration-check.njk",
+        "app/views/v3/cdp-migration/registration/admin-user/registration-details--tabs.njk",
+        "app/views/v3/cdp-migration/registration/admin-user/registration-details--task-list.njk",
+        "app/views/v3/cdp-migration/registration/includes/details-options/",
+        "app/routes/v3/registration-details-tabs.js",
+        "app/routes/v3/registration-details-tasklist.js",
         "app/views/v3/registration/admin-user/registration-check.njk",
         "app/views/v3/registration/admin-user/registration-details--tabs.njk",
         "app/views/v3/registration/admin-user/registration-details--task-list.njk",
-        "app/views/v3/registration/includes/details-options/",
-        "app/routes/v3/registration-details-tabs.js",
-        "app/routes/v3/registration-details-tasklist.js"
+        "app/views/v3/registration/includes/details-options/"
       ],
       "historicalPaths": [
         "app/views/v3/direct-registrants/",
         "app/routes/v3/direct-registrants-",
-        "app/views/v3/manage-registration/file-download.njk"
+        "app/views/v3/manage-registration/file-download.njk",
+        "app/views/v3/registration/"
       ]
     },
     {
       "id": "direct-registrants-compliance-checks",
       "title": "Surfacing compliance checks",
       "tab": "caseworking",
-      "section": "registration",
-      "prototypeUrl": "/v3/registration/admin-user/registration-details--tabs?orgId=212223",
+      "section": "cdp-migration",
+      "prototypeUrl": "/v3/cdp-migration/registration/admin-user/registration-details--tabs?orgId=212223",
       "paths": [
-        "app/views/v3/registration/admin-user/registration-check.njk",
-        "app/views/v3/registration/admin-user/registration-details--tabs.njk",
-        "app/views/v3/registration/admin-user/registration-details--task-list.njk",
-        "app/views/v3/registration/includes/details-options/",
+        "app/views/v3/cdp-migration/registration/admin-user/registration-check.njk",
+        "app/views/v3/cdp-migration/registration/admin-user/registration-details--tabs.njk",
+        "app/views/v3/cdp-migration/registration/admin-user/registration-details--task-list.njk",
+        "app/views/v3/cdp-migration/registration/includes/details-options/",
         "app/routes/v3/registration-details-tabs.js",
         "app/routes/v3/registration-details-tasklist.js"
       ],
@@ -214,7 +219,11 @@
         "app/views/v3/direct-registrants/registration/admin-user/registration-details--task-list.njk",
         "app/views/v3/direct-registrants/registration/includes/details-options/",
         "app/routes/v3/direct-registrants-details-tabs.js",
-        "app/routes/v3/direct-registrants-details-tasklist.js"
+        "app/routes/v3/direct-registrants-details-tasklist.js",
+        "app/views/v3/registration/admin-user/registration-check.njk",
+        "app/views/v3/registration/admin-user/registration-details--tabs.njk",
+        "app/views/v3/registration/admin-user/registration-details--task-list.njk",
+        "app/views/v3/registration/includes/details-options/"
       ]
     },
     {

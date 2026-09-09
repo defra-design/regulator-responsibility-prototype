@@ -1,0 +1,29 @@
+{# ============================================================
+   EA Team Lead — registrations list page.
+   Wraps the shared team-lead-list-body include. Mirrors the CoC
+   allocation team-lead list:
+   - showDistributeButton: true (per-row Bulk assign links)
+   - "split by submission status" allocation panel
+   Multi-select on each tab: "Assign to caseworker", "Unassign cases"
+   and "Assign to me".
+   ============================================================ #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Manage registration submissions — Admin user — pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back", href: "/" }) }}
+{% endblock %}
+
+{% block content %}
+  {% set journeyBase = "/" + version + "/cdp-migration/registration/admin-user" %}
+  {% set dataSourceId = "reg-team-lead-search" %}
+  {% set showDistributeButton = true %}
+  {# Live panel: the allocation-first overview (to assign / in progress headline
+     figures plus the caseworker active-caseload breakdown surfaced inline).
+     The "split by submission status" block remains as an alternative include. #}
+  {% set allocationPanelInclude = "v3/cdp-migration/registration/includes/allocation-panel-block--allocation-first.njk" %}
+  {% include "v3/cdp-migration/registration/includes/team-lead-list-body.njk" %}
+{% endblock %}

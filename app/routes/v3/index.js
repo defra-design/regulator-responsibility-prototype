@@ -110,15 +110,26 @@ registerRegistrationDetailsTasklistRoutes(router);
 //
 // Registered last so a real page always wins over a redirect.
 router.get('/direct-registrants/registration/*', function (req, res) {
-  res.redirect(301, '/v3/registration/' + req.params[0] + urlSuffix(req));
+  res.redirect(301, '/v3/cdp-migration/registration/' + req.params[0] + urlSuffix(req));
 });
 
 router.get('/direct-registrants/registration', function (req, res) {
-  res.redirect(301, '/v3/registration' + urlSuffix(req));
+  res.redirect(301, '/v3/cdp-migration/registration' + urlSuffix(req));
 });
 
 router.get('/manage-registration/file-download', function (req, res) {
-  res.redirect(301, '/v3/registration/file-download' + urlSuffix(req));
+  res.redirect(301, '/v3/cdp-migration/registration/file-download' + urlSuffix(req));
+});
+
+// The registration journey moved again, into cdp-migration/ — it was the
+// first workflow migrated, so it belongs with the rest of the end-to-end
+// journey rather than beside the exploratory folders.
+router.get('/registration/*', function (req, res) {
+  res.redirect(301, '/v3/cdp-migration/registration/' + req.params[0] + urlSuffix(req));
+});
+
+router.get('/registration', function (req, res) {
+  res.redirect(301, '/v3/cdp-migration/registration' + urlSuffix(req));
 });
 
 // Query strings carry the orgId, tab and producer-type these pages need,

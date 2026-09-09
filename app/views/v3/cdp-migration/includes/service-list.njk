@@ -1,0 +1,74 @@
+{# The regulator's list of services, filtered by role.
+
+   One include rather than a copy per role, so the wording of an item cannot
+   drift between the admin and basic versions. Copy is carried verbatim from
+   certificates-of-compliance/main/regulator-index.njk.
+
+   Callers set `roleKey` ("admin-user" or "basic-user") before including. Items
+   carry an `adminOnly` flag; everything else shows for both roles. Where a
+   workflow has been migrated and has its own per-role pages, `href` differs by
+   role — the rest still point at their placeholder page. #}
+
+{% set base = "/" + version + "/cdp-migration" %}
+
+{% set services = [
+  {
+    heading: "Manage your account",
+    body: "Add or remove team members from your account",
+    href: base + "/manage-account/index",
+    adminOnly: true
+  },
+  {
+    heading: "Manage applications for approved and delegated people",
+    body: "View, accept or reject applications for approved and delegated persons",
+    href: base + "/approved-persons/index"
+  },
+  {
+    heading: "Manage registration submissions",
+    body: "View, accept or reject registration application submissions",
+    href: base + "/registration/admin-user/registrations?producer-type=direct-producer&tab=pending" if roleKey == "admin-user" else base + "/registration/basic-user/registrations"
+  },
+  {
+    heading: "Manage packaging data submissions",
+    body: "View, accept or reject packaging data submissions",
+    href: base + "/packaging-data/index"
+  },
+  {
+    heading: "Manage organisation and their approved person",
+    body: "Remove or invite approved persons",
+    href: base + "/manage-organisation/index"
+  },
+  {
+    heading: "View certificates and statements of compliance",
+    body: "View, accept or cancel certificates and statements of compliance",
+    href: base + "/certificates-of-compliance/index",
+    child: {
+      heading: "View reporting for certificates and statements of compliance",
+      href: base + "/certificates-of-compliance/dp-report"
+    }
+  }
+] %}
+
+<ul class="govuk-list">
+  {% for service in services %}
+    {% if not (service.adminOnly and roleKey != "admin-user") %}
+      <li>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ service.href }}">{{ service.heading }}</a>
+        <p class="govuk-body govuk-!-margin-top-2{% if service.child %} govuk-!-margin-bottom-2{% endif %}">{{ service.body }}</p>
+
+        {% if service.child %}
+          {# The report is not a service of its own — it reports on the
+             certificates the link above manages. At the same size and weight
+             as the things a regulator comes here to do, it read as one more of
+             them. A bullet under its parent says what it is: somewhere you go
+             from certificates, not somewhere you start. #}
+          <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+            <li>
+              <a class="govuk-link govuk-link--no-visited-state" href="{{ service.child.href }}">{{ service.child.heading }}</a>
+            </li>
+          </ul>
+        {% endif %}
+      </li>
+    {% endif %}
+  {% endfor %}
+</ul>

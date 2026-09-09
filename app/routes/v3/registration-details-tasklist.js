@@ -34,9 +34,9 @@ var companiesHouse = require('../../lib/companies-house')
 var personValidator = require('../../lib/person-validator')
 
 var version = 'v3'
-var BASE = '/' + version + '/registration'
-var VIEW = version + '/registration'
-var ROUTE_BASE = '/registration/admin-user'
+var BASE = '/' + version + '/cdp-migration/registration'
+var VIEW = version + '/cdp-migration/registration'
+var ROUTE_BASE = '/cdp-migration/registration/admin-user'
 
 var SESSION_KEYS = {
   TL_CHECK_STATES: 'dr3-tl-check-states',

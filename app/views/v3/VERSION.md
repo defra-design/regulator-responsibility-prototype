@@ -28,8 +28,9 @@ v3/
 │   ├── notifications/               # Bulk email notifications and contacted tags
 │   ├── allocation/                  # Case allocation, distribution, and assignment
 │   └── exploration/                # Early filter variant experiments (7 variants)
+├── cdp-migration/                  # The one end-to-end journey (per-role regulator index)
+│   └── registration/                # Registration allocation and review, both producer types
 ├── manage-account/                 # Account/team management
-├── registration/                   # Registration allocation and review, both producer types
 ├── org-single-view/                # Single view of an org (all data in one place)
 └── includes/                       # Shared template fragments
 ```

@@ -569,10 +569,11 @@ router.get('/', function (req, res) {
   if (['compliance-checklists', 'allocation', 'caseworking'].indexOf(caseworkingSection) !== -1) {
     caseworkingSection = 'experiments';
   }
-  // Direct registrants was renamed Registration — the journey always covered
-  // compliance schemes as well as direct producers.
-  if (caseworkingSection === 'direct-registrants') {
-    caseworkingSection = 'registration';
+  // Direct registrants was renamed Registration, and Registration then became
+  // CDP migration when the section grew past the one journey — it now holds
+  // every workflow being brought into the end-to-end journey.
+  if (['direct-registrants', 'registration'].indexOf(caseworkingSection) !== -1) {
+    caseworkingSection = 'cdp-migration';
   }
 
   // The last 3 changes per milestone, so each card can show what moved

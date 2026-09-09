@@ -1,8 +1,10 @@
 # CDP migration
 
-**Status:** Scaffold — folders and index only, content to follow.
+**Status:** In progress. Registration is migrated; the rest are placeholders.
 
-**Entry point:** `/v3/cdp-migration/regulator-index`
+**Entry points:**
+- `/v3/cdp-migration/admin-user/regulator-index`
+- `/v3/cdp-migration/basic-user/regulator-index`
 
 ## What this folder is for
 

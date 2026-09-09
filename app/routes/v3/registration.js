@@ -45,8 +45,8 @@ var SESSION_KEYS = {
   PENDING_ASSIGN: 'dr3-team-lead-pending-assignment'
 }
 
-var BASE = '/' + version + '/registration'
-var VIEW = version + '/registration'
+var BASE = '/' + version + '/cdp-migration/registration'
+var VIEW = version + '/cdp-migration/registration'
 
 // ============================================
 // HELPERS: Registration pool
@@ -920,7 +920,7 @@ function registerRegistrationRoutes (router) {
 
   function registerActionRoutes (personaKey) {
     var journeyBase = BASE + '/' + personaKey
-    var routeBase = '/registration/' + personaKey
+    var routeBase = '/cdp-migration/registration/' + personaKey
 
     router.get(routeBase + '/grant-registration', function (req, res) {
       applyPersonaForJourney(req, personaKey)
@@ -1016,21 +1016,21 @@ function registerRegistrationRoutes (router) {
 
   // Journey entry point — the regulator service picker. Applies the admin
   // persona so everything downstream renders as the admin user.
-  router.get('/registration/admin-user/regulator-index', function (req, res) {
+  router.get('/cdp-migration/registration/admin-user/regulator-index', function (req, res) {
     applyPersonaForJourney(req, 'admin-user')
     res.render(VIEW + '/admin-user/regulator-index', { version: version })
   })
 
-  router.get('/registration/admin-user/scenario', function (req, res) {
+  router.get('/cdp-migration/registration/admin-user/scenario', function (req, res) {
     applyPersonaForJourney(req, 'admin-user')
     res.render(VIEW + '/admin-user/scenario', { version: version })
   })
 
-  router.get('/registration/admin-user/registrations', function (req, res) {
+  router.get('/cdp-migration/registration/admin-user/registrations', function (req, res) {
     renderListPage(req, res, 'admin-user')
   })
 
-  router.get('/registration/admin-user/registration-details', function (req, res) {
+  router.get('/cdp-migration/registration/admin-user/registration-details', function (req, res) {
     renderDetailsPage(req, res, 'admin-user')
   })
 
@@ -1041,7 +1041,7 @@ function registerRegistrationRoutes (router) {
   //   POST /assign-to-basic-user/confirm  — apply allocations, banner, redirect
   // ------------------------------------------
 
-  router.post('/registration/admin-user/assign-to-basic-user', function (req, res) {
+  router.post('/cdp-migration/registration/admin-user/assign-to-basic-user', function (req, res) {
     var selected = cleanSelection(req.body['selected-orgs'])
     var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
     var listUrl = BASE + '/admin-user/registrations?producer-type=' + producerType + '&tab=pending'
@@ -1102,7 +1102,7 @@ function registerRegistrationRoutes (router) {
     }
   }
 
-  router.get('/registration/admin-user/assign-to-basic-user', function (req, res) {
+  router.get('/cdp-migration/registration/admin-user/assign-to-basic-user', function (req, res) {
     applyPersonaForJourney(req, 'admin-user')
     var locals = buildAssignPickerLocals(req)
     if (!locals) {
@@ -1111,7 +1111,7 @@ function registerRegistrationRoutes (router) {
     res.render(VIEW + '/admin-user/assign-to-basic-user', locals)
   })
 
-  router.post('/registration/admin-user/assign-to-basic-user/confirm', function (req, res) {
+  router.post('/cdp-migration/registration/admin-user/assign-to-basic-user/confirm', function (req, res) {
     var pending = req.session.data[SESSION_KEYS.PENDING_ASSIGN]
     var memberId = req.body['assign-to']
     if (!pending || !pending.orgIds || pending.orgIds.length === 0) {
@@ -1154,7 +1154,7 @@ function registerRegistrationRoutes (router) {
   // ------------------------------------------
   // POST /admin-user/unassign — bulk unassign back to the pool.
   // ------------------------------------------
-  router.post('/registration/admin-user/unassign', function (req, res) {
+  router.post('/cdp-migration/registration/admin-user/unassign', function (req, res) {
     var selected = cleanSelection(req.body['selected-orgs'])
     var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
     var listUrl = BASE + '/admin-user/registrations?producer-type=' + producerType + '&tab=pending'
@@ -1189,7 +1189,7 @@ function registerRegistrationRoutes (router) {
   // ------------------------------------------
   // POST /admin-user/assign-to-me — team leads can pick up unassigned work.
   // ------------------------------------------
-  router.post('/registration/admin-user/assign-to-me', function (req, res) {
+  router.post('/cdp-migration/registration/admin-user/assign-to-me', function (req, res) {
     handleAssignToMe(req, res, 'admin-user')
   })
 
@@ -1220,7 +1220,7 @@ function registerRegistrationRoutes (router) {
     }
   }
 
-  router.get('/registration/admin-user/assign-count', function (req, res) {
+  router.get('/cdp-migration/registration/admin-user/assign-count', function (req, res) {
     applyPersonaForJourney(req, 'admin-user')
     seedAllocationsIfEmpty(req)
     var producerType = req.query['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
@@ -1231,7 +1231,7 @@ function registerRegistrationRoutes (router) {
     res.render(VIEW + '/admin-user/assign-count', locals)
   })
 
-  router.post('/registration/admin-user/assign-count', function (req, res) {
+  router.post('/cdp-migration/registration/admin-user/assign-count', function (req, res) {
     applyPersonaForJourney(req, 'admin-user')
     seedAllocationsIfEmpty(req)
     var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
@@ -1278,16 +1278,16 @@ function registerRegistrationRoutes (router) {
   // EA CASEWORKER JOURNEY
   // ============================================
 
-  router.get('/registration/basic-user/scenario', function (req, res) {
+  router.get('/cdp-migration/registration/basic-user/scenario', function (req, res) {
     applyPersonaForJourney(req, 'basic-user')
     res.render(VIEW + '/basic-user/scenario', { version: version })
   })
 
-  router.get('/registration/basic-user/registrations', function (req, res) {
+  router.get('/cdp-migration/registration/basic-user/registrations', function (req, res) {
     renderListPage(req, res, 'basic-user')
   })
 
-  router.get('/registration/basic-user/registration-details', function (req, res) {
+  router.get('/cdp-migration/registration/basic-user/registration-details', function (req, res) {
     renderDetailsPage(req, res, 'basic-user')
   })
 
@@ -1350,7 +1350,7 @@ function registerRegistrationRoutes (router) {
   // TEAM-LEAD BULK DISTRIBUTE
   // ============================================
 
-  router.get('/registration/distribute-settings', function (req, res) {
+  router.get('/cdp-migration/registration/distribute-settings', function (req, res) {
     applyPersonaForJourney(req, 'admin-user')
     var allRegs = loadRegs(req)
 
@@ -1382,7 +1382,7 @@ function registerRegistrationRoutes (router) {
     })
   })
 
-  router.post('/registration/distribute-settings', function (req, res) {
+  router.post('/cdp-migration/registration/distribute-settings', function (req, res) {
     applyPersonaForJourney(req, 'admin-user')
     var members = getTeamMembers()
     var customCounts = {}
@@ -1402,7 +1402,7 @@ function registerRegistrationRoutes (router) {
     res.redirect(BASE + '/distribute-review')
   })
 
-  router.get('/registration/distribute-review', function (req, res) {
+  router.get('/cdp-migration/registration/distribute-review', function (req, res) {
     applyPersonaForJourney(req, 'admin-user')
     var customCounts = req.session.data[SESSION_KEYS.CUSTOM_COUNTS] || {}
     var members = getTeamMembers()
@@ -1426,7 +1426,7 @@ function registerRegistrationRoutes (router) {
     })
   })
 
-  router.post('/registration/distribute-review', function (req, res) {
+  router.post('/cdp-migration/registration/distribute-review', function (req, res) {
     applyPersonaForJourney(req, 'admin-user')
     var proposed = req.session.data[SESSION_KEYS.PROPOSED] || {}
     var existing = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
@@ -1471,7 +1471,7 @@ function getCaseworkerActiveItems (req, currentUserId, ver) {
         dateLabel: r.date || '',
         dateIso: r.submissionDateIso || '',
         dateHeader: 'Date submitted',
-        detailHref: '/' + ver + '/registration/basic-user/registration-details?orgId=' + encodeURIComponent(r.orgId)
+        detailHref: '/' + ver + '/cdp-migration/registration/basic-user/registration-details?orgId=' + encodeURIComponent(r.orgId)
       }
     })
 }
