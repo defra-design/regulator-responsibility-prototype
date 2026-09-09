@@ -347,31 +347,25 @@
         <p class="govuk-body">[Description]</p>
 
         {# ── CDP migration ───────────────────────────── #}
-        <div class="index__card--milestone govuk-!-margin-top-4">
-          <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-            CDP migration
-          </h3>
-          <p class="govuk-body govuk-!-margin-bottom-4">[Description]</p>
-
-          <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-2">
-            <li><a href="/v3/cdp-migration/admin-user/regulator-index" class="govuk-link">Admin user</a></li>
-            <li><a href="/v3/cdp-migration/basic-user/regulator-index" class="govuk-link">Basic user</a></li>
-          </ul>
-        </div>
-
-        {# ── Registration ────────────────────────────── #}
-        <div class="index__card--milestone govuk-!-margin-top-4">
-          <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-            Manage registration submissions
-          </h3>
-          <p class="govuk-body govuk-!-margin-bottom-4">CDP migration - using the CSoC template to include allocation and submission history to the submission process</p>
-
-          <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-2">
-            <li><a href="/v3/cdp-migration/registration/admin-user/scenario" class="govuk-link">Admin user</a></li>
-            <li><a href="/v3/cdp-migration/registration/basic-user/scenario" class="govuk-link">Basic user</a></li>
-          </ul>
-
-          {{ milestoneChanges(changesByMilestone, "direct-registrants-registration") }}
+        {# One card per role — each opens that role's list of every workflow it
+           can reach. Descriptions are placeholders for a content designer. #}
+        <div class="govuk-grid-row index__card-row govuk-!-margin-top-4">
+          <div class="govuk-grid-column-one-half">
+            <div class="index__card--milestone">
+              <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
+                <a href="/v3/cdp-migration/admin-user/regulator-index" class="govuk-link">Admin user</a>
+              </h3>
+              <p class="govuk-body govuk-!-margin-bottom-0">[Description]</p>
+            </div>
+          </div>
+          <div class="govuk-grid-column-one-half">
+            <div class="index__card--milestone">
+              <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
+                <a href="/v3/cdp-migration/basic-user/regulator-index" class="govuk-link">Basic user</a>
+              </h3>
+              <p class="govuk-body govuk-!-margin-bottom-0">[Description]</p>
+            </div>
+          </div>
         </div>
 
         {% endif %}
