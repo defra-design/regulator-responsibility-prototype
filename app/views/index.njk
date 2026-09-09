@@ -227,11 +227,10 @@
           </div>
 
           {# ── Emails  ─────────────────────────────── #}
-          <div class="index__card--milestone govuk-!-margin-top-4">
-            <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-              Email notifications
-            </h3>
-            <p class="govuk-body govuk-!-margin-bottom-4">Exploring how emails could be triggered in the service</p>
+          {# Built with {% set %} rather than an html string, so the prototype
+             link and the milestone's changes come with it into the details. #}
+          {% set archiveEmailsHtml %}
+            <p class="govuk-body-s govuk-!-margin-bottom-4">Exploring how emails could be triggered in the service</p>
 
             {{ govukButton({
               text: "View prototype",
@@ -241,10 +240,15 @@
             }) }}
 
             {{ milestoneChanges(changesByMilestone, "coc-notifications") }}
-          </div>
+          {% endset %}
 
           {{ govukDetails({
             classes: "govuk-!-margin-top-6",
+            summaryText: "[ARCHIVE] Email notifications",
+            html: archiveEmailsHtml
+          }) }}
+
+          {{ govukDetails({
             summaryText: "[ARCHIVE] Submission list exploration",
             html: '<p class="govuk-body-s govuk-!-margin-bottom-2">Two approaches to filtering and organising the certificate portfolio list.</p>
               <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-4">
