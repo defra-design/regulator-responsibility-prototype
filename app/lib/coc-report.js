@@ -517,6 +517,23 @@ function spinObligationRatio (certs, opts) {
 }
 
 /**
+ * What an organisation is obligated to recycle across every material.
+ *
+ * The figure the percentage beside it is a share of. Without it a percentage
+ * cannot be weighted against anything — a 2% shortfall on 40 tonnes and on
+ * 40,000 are not the same problem. Same calculation the certificates page's
+ * download makes, so the two files cannot disagree.
+ *
+ * @param {Array} breakdown - from cocUtils.getMaterialBreakdown
+ * @returns {number} tonnes
+ */
+function totalObligationOf (breakdown) {
+  return (breakdown || []).reduce(function (sum, material) {
+    return sum + (material.obligationTonnes || 0)
+  }, 0)
+}
+
+/**
  * Turn one event-log entry into a report row.
  *
  * `count` is the event's place in that organisation's sequence for the period.
@@ -878,8 +895,17 @@ function buildReportViewModel (certs, opts) {
     // Percentage met column, so a row in the file and the same row on screen
     // cannot disagree. Capped at 99 for a not-met status, which is where
     // rounding would otherwise read as met.
-    const obligationPercent = cocUtils.getObligationPercent(
-      cocUtils.getMaterialBreakdown(cert.materials), cert.obligationStatus)
+    const breakdown = cocUtils.getMaterialBreakdown(cert.materials)
+    const obligationPercent = cocUtils.getObligationPercent(breakdown, cert.obligationStatus)
+    // Carried onto every row below, whatever state the producer ended in: the
+    // obligation exists from the start of the period, so a producer that never
+    // submitted still has one and the file can still weight it.
+    const fileFields = {
+      totalObligation: totalObligationOf(breakdown),
+      // The submission the producer is on now. A producer that never sent one,
+      // and one whose certificate was cancelled and not replaced, have none.
+      submittedDate: cert.submissionDate || null
+    }
 
     // A submission is "received" once the producer has actually sent it. The
     // submission a cancellation leaves owing has not been received, so it is
@@ -907,7 +933,7 @@ function buildReportViewModel (certs, opts) {
     // an event is a decision — but this is not the not-submitted state either:
     // the certificate is in, and the regulator has it.
     if (cert.reviewStatus === 'Pending') {
-      pendingRows.push({
+      pendingRows.push(Object.assign({}, fileFields, {
         orgName: cert.orgName,
         orgId: cert.orgId,
         typeLabel: cert.typeLabel,
@@ -918,14 +944,14 @@ function buildReportViewModel (certs, opts) {
         // in, but whether they met the obligation is what the review decides.
         obligationPercent: null,
         viewUrl: urls.detailsUrl
-      })
+      }))
       return
     }
 
     // Never submitted. No decision was ever taken, so there is no event to
     // build a row from.
     if (!last) {
-      notSubmittedRows.push({
+      notSubmittedRows.push(Object.assign({}, fileFields, {
         orgName: cert.orgName,
         orgId: cert.orgId,
         typeLabel: cert.typeLabel,
@@ -935,13 +961,15 @@ function buildReportViewModel (certs, opts) {
         // would read as an organisation that acquired nothing against an
         // obligation, which is a different thing from not having submitted.
         obligationPercent: null,
+        // Nothing arrived, so nothing was submitted on any date either.
+        submittedDate: null,
         viewUrl: urls.detailsUrl
-      })
+      }))
       return
     }
 
     if (last.action === 'Accepted') {
-      acceptedRows.push(Object.assign(toRow(last), { obligationPercent: obligationPercent }))
+      acceptedRows.push(Object.assign(toRow(last), fileFields, { obligationPercent: obligationPercent }))
       return
     }
 
@@ -957,15 +985,18 @@ function buildReportViewModel (certs, opts) {
     const cancelled = toRow(last)
     cancelled.resubmitted = false
     endedCancelledRows.push(cancelled)
-    notSubmittedRows.push({
+    notSubmittedRows.push(Object.assign({}, fileFields, {
       orgName: cert.orgName,
       orgId: cert.orgId,
       typeLabel: cert.typeLabel,
       contact: cert.contact || null,
       cancelled: true,
       obligationPercent: null,
+      // The cancellation closed the submission and the replacement never
+      // arrived, so there is nothing on a date to state.
+      submittedDate: null,
       viewUrl: last.viewUrl
-    })
+    }))
   })
 
   acceptedRows.sort(byNewest)
@@ -1325,6 +1356,17 @@ function buildSchemeReportViewModel (certs, opts) {
     const events = cocUtils.buildEventLog(cert, urls)
     if (events.length) eventsByOrgId[cert.orgId] = events
 
+    // A scheme is judged under Regulation 43, but it still holds the recycling
+    // obligations of every member it represents, and the regulator asked for
+    // them in the file. Same figures, same calculation, as the producers' half.
+    const breakdown = cocUtils.getMaterialBreakdown(cert.materials)
+    const fileFields = {
+      obligationStatus: cert.obligationStatus || null,
+      obligationPercent: cocUtils.getObligationPercent(breakdown, cert.obligationStatus),
+      totalObligation: totalObligationOf(breakdown),
+      submittedDate: cert.submissionDate || null
+    }
+
     events.forEach(function (event) {
       if (event.action !== 'Cancelled') return
       const row = toRow(event)
@@ -1337,23 +1379,24 @@ function buildSchemeReportViewModel (certs, opts) {
     // Waiting on a decision. No Regulation 43 outcome yet — that is declared on
     // the certificate and only exists once one has been accepted.
     if (cert.reviewStatus === 'Pending') {
-      schemePendingRows.push({
+      schemePendingRows.push(Object.assign({}, fileFields, {
         orgName: cert.orgName,
         orgId: cert.orgId,
         contact: cert.contact || null,
         date: cert.submissionDate || null,
         viewUrl: urls.detailsUrl
-      })
+      }))
       return
     }
 
     if (cert.reviewStatus !== 'Accepted') {
-      schemeNotSubmittedRows.push({
+      schemeNotSubmittedRows.push(Object.assign({}, fileFields, {
         orgName: cert.orgName,
         orgId: cert.orgId,
         contact: cert.contact || null,
+        submittedDate: null,
         viewUrl: urls.detailsUrl
-      })
+      }))
       return
     }
 
@@ -1362,7 +1405,7 @@ function buildSchemeReportViewModel (certs, opts) {
     // cancelled and replaced does not put the scheme in the list twice.
     const acceptedEvents = events.filter(function (event) { return event.action === 'Accepted' })
     const latest = acceptedEvents[acceptedEvents.length - 1]
-    const row = latest
+    const row = Object.assign(latest
       ? toRow(latest)
       : {
           orgName: cert.orgName,
@@ -1372,7 +1415,7 @@ function buildSchemeReportViewModel (certs, opts) {
           dateIso: null,
           contact: cert.contact || null,
           viewUrl: urls.detailsUrl
-        }
+        }, fileFields)
     if (isCompliant(cert)) reg43CompliantRows.push(row)
     else reg43NotCompliantRows.push(row)
   })
@@ -1440,6 +1483,28 @@ function csvEscape (val) {
   let str = (val === undefined || val === null) ? '' : String(val)
   if (/^[=+\-@\t\r]/.test(str)) str = "'" + str
   return '"' + str.replace(/"/g, '""') + '"'
+}
+
+// A NUMBER IS WRITTEN AS A NUMBER, unquoted.
+//
+// Everything else is quoted, as every export on these pages quotes. But a
+// quoted field is a spreadsheet's cue to treat the value as text, and an
+// organisation ID arriving as text has to be converted before a formula will
+// touch it — a step that was being done by hand on every download.
+//
+// Digits only, and never a leading zero: a value like 007 is an identifier
+// whose zeros are part of it, and unquoting that would silently lose them. So
+// Organisation ID, Percentage met, Total obligation and Cancellations go bare,
+// and nothing else can.
+//
+// Used by the single-file download only. The per-list sheets keep quoting
+// everything — they are read rather than filtered, and this is not a change
+// anyone asked for there. Same rule, and the same reason, as the certificates
+// page's own download in app/routes/v3/main-coc.js.
+function flatCsvCell (value) {
+  const str = (value === undefined || value === null) ? '' : String(value)
+  if (/^(0|[1-9][0-9]*)$/.test(str)) return str
+  return csvEscape(str)
 }
 
 // One set per tab, matching that tab's on-screen columns. Cancelled carries the
@@ -1823,7 +1888,12 @@ function flatDecisionColumns (rows) {
     const at = step
     const label = 'Decision ' + (step + 1)
     const decision = function (row) { return (row.journey || [])[at] || {} }
-    columns.push({ label: label, value: function (r) { return decision(r).label || decision(r).action || '' } })
+    // The decision, and only the decision: Accepted or Cancelled. It used to
+    // fall back to the row's outcome label wherever an organisation had a
+    // single decision, so a column the reader expects to read "Accepted" read
+    // "Regulation 43 compliant" in the schemes file and "Accepted: Met" in the
+    // producers' one. The outcome has its own column further left.
+    columns.push({ label: label, value: function (r) { return decision(r).action || '' } })
     columns.push({ label: label + ' date', value: function (r) { return decision(r).date || '' } })
     columns.push({ label: label + ' by', value: function (r) { return decision(r).by || '' } })
     // Only a cancellation carries a reason, so this is blank on an acceptance
@@ -1871,20 +1941,52 @@ function flatOutcomeValue (row) {
 // states 100%, and only a not-met one states the calculated figure, which
 // getObligationPercent has already capped at 99 for exactly this reason.
 //
-// Blank where nothing was submitted: there is no obligation position to state.
+// Blank where nothing has been decided: an organisation that has not submitted,
+// or is waiting on an answer, has no obligation position to state.
+//
+// Written as a bare number rather than "97%". The column heading already says
+// percentage, and a value with a sign in it is text to a spreadsheet — which is
+// the whole point of this file's numbers being numbers.
 function flatPercentValue (row) {
+  if (row.statusKey === 'not-submitted' || row.statusKey === 'pending') return ''
   if (row.obligationPercent === null || row.obligationPercent === undefined) return ''
-  if (row.statusKey === 'obligations-met') return '100%'
-  return row.obligationPercent + '%'
+  return row.obligationStatus === 'met' ? 100 : row.obligationPercent
+}
+
+// The recycling-obligation outcome as a column of its own, for the file whose
+// state column names a different test. "No data" rather than "Not met" where
+// nothing has been decided — a scheme waiting on an answer has failed nothing.
+function flatObligationValue (row) {
+  if (row.statusKey === 'not-submitted' || row.statusKey === 'pending') return 'No data'
+  return row.obligationStatus === 'met' ? 'Met' : 'Not met'
+}
+
+// The date the submission the organisation is on now arrived. "Not applicable"
+// where there is nothing to carry a date — nothing was sent, or a cancellation
+// closed what was and the replacement never came.
+function flatSubmittedValue (row) {
+  if (row.submittedDate) return row.submittedDate
+  return row.statusKey === 'not-submitted' ? 'Not applicable' : 'No data'
 }
 
 // The fixed columns, in filter order.
+//
+// The same set for both populations, apart from the test each is judged on:
+// the state column names it, and the schemes file carries the recycling
+// obligations beside it as well. Identical otherwise, so a reader who knows one
+// file knows the other.
+//
+// NO CONTACT COLUMNS. This file is for analysing a period, and the two contact
+// columns it carried were a way to chase an organisation — a different job, and
+// one the certificates page's own download already does.
 function flatColumns (opts) {
+  const isSchemes = flatStateLabel(opts) === 'Regulation 43'
+
   const columns = [
     { label: 'Organisation name', value: function (r) { return r.orgName } },
     { label: 'Organisation ID', value: function (r) { return r.orgId } },
     { label: 'User type', value: function (r) { return r.typeLabel || 'No data' } },
-    // How the period ended for them, which is what the ring counts. One value
+    // How the period stands for them, which is what the ring counts. One value
     // per row and every row has one, so filtering this column splits the
     // population into the ring's segments and nothing else.
     //
@@ -1900,27 +2002,31 @@ function flatColumns (opts) {
     { label: flatStateLabel(opts), value: function (r) { return flatOutcomeValue(r) } }
   ]
 
-  // How much of the obligation was met, as the certificates list states it.
-  // Producers only: a scheme is judged under Regulation 43 and has no recycling
-  // obligation of its own, so the column was blank on every row of that file.
-  if (flatStateLabel(opts) === 'Recycling obligations') {
-    columns.push({ label: 'Percentage met', value: function (r) { return flatPercentValue(r) } })
+  // A scheme's state column names Regulation 43, so its recycling obligations
+  // need a column of their own. On the producers' file the state column IS
+  // that column, and a second one would head two columns the same way.
+  if (isSchemes) {
+    columns.push({ label: 'Recycling obligations', value: function (r) { return flatObligationValue(r) } })
   }
 
   return columns.concat([
+    // How much of the obligation was met, as the certificates list states it.
+    // Carried on the schemes file too: a scheme holds the obligations of every
+    // member it represents, and the regulator asked to see them.
+    { label: 'Percentage met', value: function (r) { return flatPercentValue(r) } },
+    // What the organisation is obligated to recycle across every material — the
+    // figure the percentage beside it is a share of. A 2% shortfall on 40 tonnes
+    // and on 40,000 are not the same problem, and without this the file cannot
+    // tell them apart.
+    { label: 'Total obligation (tonnes)', value: function (r) { return r.totalObligation } },
+    // Named as the certificates page's own download names it, so the two files
+    // head the same column the same way.
+    { label: 'Date submitted', value: function (r) { return flatSubmittedValue(r) } },
     // How many times the organisation was cancelled, and nothing else about it.
     // Whether it happened at all is this column being above zero; what happened
     // next, when the last one was and why are all in the decision columns at the
-    // end of the row, a decision at a time. Six columns summarising those into
-    // one answer each were six ways of saying what the row already said.
-    { label: 'Cancellations', value: function (r) { return r.cancellationCount } },
-    // Every row carries a contact here, unlike the per-list sheets. Those leave
-    // it off the met list because there is nothing to chase; in one table that
-    // would be a column blank on three quarters of the rows for a reason the
-    // reader cannot see, and the point of this file is that any row can be
-    // filtered to.
-    { label: 'Contact name', value: function (r) { return (r.contact || {}).name || 'No data' } },
-    { label: 'Contact email', value: function (r) { return (r.contact || {}).email || 'No data' } }
+    // end of the row, a decision at a time.
+    { label: 'Cancellations', value: function (r) { return r.cancellationCount } }
   ])
 }
 
@@ -2021,18 +2127,15 @@ function flatReportFilename (opts) {
  */
 function buildFlatReportCsv (report, outcomeRows, opts) {
   const options = opts || {}
-  const complianceYear = options.complianceYear || ''
-  const downloadedOn = options.downloadedOn || new Date()
   const table = buildFlatReportTable(report, outcomeRows, options)
 
-  const titleDate = downloadedOn.toLocaleDateString('en-GB', {
-    weekday: 'long', day: 'numeric', month: 'long'
-  })
-  const lines = [csvEscape((options.population || 'All organisations') +
-    ' — certificates and statements of compliance ' + complianceYear + ', ' + titleDate)]
-  lines.push(table.headers.map(csvEscape).join(','))
+  // NO TITLE ROW. The per-list files name the list they hold; this one holds
+  // all of them, and a stray row above the header is the one thing that stops
+  // a spreadsheet reading the header as a header. Filtering is what this file
+  // is for. Same rule the certificates page's own download follows.
+  const lines = [table.headers.map(csvEscape).join(',')]
   table.rows.forEach(function (row) {
-    lines.push(row.map(csvEscape).join(','))
+    lines.push(row.map(flatCsvCell).join(','))
   })
 
   return {
