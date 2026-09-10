@@ -49,14 +49,14 @@ function normaliseReason (reason) {
 // CLOSED SUBMISSION WINDOW
 // ============================================
 
-// The report is a year-end artefact: it shows what the period came to, not
-// what is still in the tray. The working data is mid-year, with 271
-// certificates still pending, so a report built straight off it is mostly a
-// picture of unfinished work.
+// The report shows what the period has come to so far. The working data is
+// mid-year, with 271 certificates still pending, so a report built straight
+// off it is almost entirely a picture of unfinished work.
 //
-// This resolves the period into its final shape. It is applied by the report
-// routes only — the certificate list pages keep their pending worklist, which
-// is what the rest of the prototype is for.
+// This resolves the period into the shape a regulator would read it in: most
+// producers decided, a small number still with a caseworker. It is applied by
+// the report routes only — the certificate list pages keep their pending
+// worklist, which is what the rest of the prototype is for.
 const CLOSED_WINDOW = {
   neverSubmitted: 12,
   cancelledTerminal: 2,
@@ -65,6 +65,11 @@ const CLOSED_WINDOW = {
   // more producers into the submission history list than the patterns being
   // designed for. Kept as a bucket because a population can still ask for it.
   cancelledThenAccepted: 0,
+  // Submitted and not yet decided. The report is open all year rather than
+  // only once the window has shut, so at any point before 31 January a share
+  // of the population is sitting with a caseworker. Without this bucket the
+  // page could only ever draw a period that was already over.
+  pendingReview: 20,
   reviewers: ['Rachel Thompson', 'James Walker', 'Mark Anderson', 'Emily Chen', 'David Wilson', 'Ben Taylor'],
   reasons: [
     'Not signed by correct person',
@@ -125,6 +130,10 @@ function expandHistoryPatterns (patterns) {
 // are this comment and SCHEME_HISTORY_PATTERNS.
 const CLOSED_WINDOW_SCHEMES = {
   neverSubmitted: 2,
+  // The schemes half has not been through the same review as the producers
+  // one, so it keeps the shape it was signed off at. Without this it would
+  // inherit the producers' pending bucket and spend 20 of its 14 schemes on it.
+  pendingReview: 0,
   // Nil, and the cancellations come from the sequences instead. With only two
   // to spend, a terminal cancellation would buy one row that says nothing more
   // than "still owes one" — which the sequence ending in Cancelled already
@@ -165,8 +174,9 @@ function submissionDateFor (orgId) {
 }
 
 /**
- * Resolve every certificate into a terminal state, as at the close of the
- * submission window. Nothing is left pending.
+ * Resolve every certificate into the state it is in at the point the report
+ * is read. Most are terminal; a bucket is left pending, because the report is
+ * open throughout the relevant year rather than only after the window shuts.
  *
  * Deterministic: the same organisation lands in the same bucket on every
  * request, so the figures on the page do not move between refreshes.
@@ -189,6 +199,7 @@ function closeSubmissionWindow (certs, opts) {
     : expandHistoryPatterns(Array.isArray(config.historyPatterns) ? config.historyPatterns : null)
   const historyEnd = terminalEnd + patterned.length
   const resubmittedEnd = historyEnd + config.cancelledThenAccepted
+  const pendingEnd = resubmittedEnd + config.pendingReview
 
   return ordered.map(function (cert, index) {
     const h = hashOf(cert.orgId)
@@ -314,6 +325,20 @@ function closeSubmissionWindow (certs, opts) {
           { action: 'Cancelled', date: displayDate(cancelled), time: clockTime(h), by: reviewer, reason: reason },
           { action: 'Accepted', date: displayDate(accepted), time: clockTime(h + 5), by: secondReviewer }
         ]
+      })
+    }
+
+    // Submitted, and still with the regulator. No decision has been taken, so
+    // there is no review date and no reviewer — the certificate is in, and the
+    // producer is waiting on an answer.
+    if (index < pendingEnd) {
+      return Object.assign({}, cert, {
+        submissionStatus: 'Submitted',
+        reviewStatus: 'Pending',
+        submissionDate: displayDate(sent),
+        reviewDate: null,
+        reviewedBy: null,
+        submissionHistory: []
       })
     }
 
@@ -828,6 +853,7 @@ function buildReportViewModel (certs, opts) {
   // its whole sequence in the submission history list.
   const acceptedRows = []
   const endedCancelledRows = []
+  const pendingRows = []
   const notSubmittedRows = []
   const cancellationEvents = []
   const eventsByOrgId = {}
@@ -867,6 +893,25 @@ function buildReportViewModel (certs, opts) {
     })
 
     const last = events[events.length - 1]
+
+    // Submitted and not yet decided. There is no event to build a row from —
+    // an event is a decision — but this is not the not-submitted state either:
+    // the certificate is in, and the regulator has it.
+    if (cert.reviewStatus === 'Pending') {
+      pendingRows.push({
+        orgName: cert.orgName,
+        orgId: cert.orgId,
+        typeLabel: cert.typeLabel,
+        contact: cert.contact || null,
+        cancelled: false,
+        date: cert.submissionDate || null,
+        // No decision, so no obligation position to state. The materials are
+        // in, but whether they met the obligation is what the review decides.
+        obligationPercent: null,
+        viewUrl: urls.detailsUrl
+      })
+      return
+    }
 
     // Never submitted. No decision was ever taken, so there is no event to
     // build a row from.
@@ -939,7 +984,7 @@ function buildReportViewModel (certs, opts) {
   const acceptedMet = acceptedRows.filter(function (row) { return row.obligationStatus === 'met' }).length
   const acceptedNotMet = acceptedRows.length - acceptedMet
 
-  // Three states, and every obligated producer is in exactly one of them, so
+  // Four states, and every obligated producer is in exactly one of them, so
   // the segments add up to the figure in the centre of the ring.
   //
   // Cancelled is not among them. A cancellation is something that happens on
@@ -955,9 +1000,16 @@ function buildReportViewModel (certs, opts) {
   // says which of the two things a row is stating: Met and Not met are
   // obligation outcomes, and only an accepted certificate has one. Not
   // submitted takes no prefix — there is no certificate to have accepted.
+  //
+  // Submitted (pending) sits between the decided states and the missing ones,
+  // which is where it belongs in a producer's own sequence: the certificate is
+  // in and the answer is not. It carries no tab because there is no list of
+  // pending producers on the page to open — the figure is the whole of what
+  // the report says about them.
   const segments = buildDonutSegments([
     { key: 'accepted-met', label: 'Accepted: met', count: acceptedMet, tab: 'obligations-met' },
     { key: 'accepted-not-met', label: 'Accepted: not met', count: acceptedNotMet, tab: 'obligations-not-met' },
+    { key: 'pending', label: 'Submitted (pending)', count: pendingRows.length },
     { key: 'not-submitted', label: 'Not submitted', count: notSubmitted, tab: 'not-submitted' }
   ], { tabUrlFor: options.tabUrlFor })
 
@@ -1146,6 +1198,8 @@ function buildReportViewModel (certs, opts) {
     cancelledBreakdown: cancelledBreakdown,
     cancellationEvents: cancellationEvents,
     notSubmittedRows: notSubmittedRows,
+    pendingRows: pendingRows,
+    pendingTotal: pendingRows.length,
     acceptedTotal: acceptedRows.length,
     obligationsMetTotal: obligationsMetRows.length,
     obligationsNotMetTotal: obligationsNotMetRows.length,
@@ -1403,6 +1457,16 @@ const REPORT_COLUMNS = {
     { label: 'Organisation name', value: function (r) { return r.orgName } },
     { label: 'Organisation ID', value: function (r) { return r.orgId } },
     { label: 'User type', value: function (r) { return r.typeLabel || 'No data' } }
+  ].concat(CONTACT_COLUMNS),
+  // The same list as Not submitted, plus the date the certificate arrived —
+  // which is the only thing that has happened to these producers, and what
+  // says how long the regulator has been sitting on it. No decision columns:
+  // there is no decision.
+  pending: [
+    { label: 'Organisation name', value: function (r) { return r.orgName } },
+    { label: 'Organisation ID', value: function (r) { return r.orgId } },
+    { label: 'User type', value: function (r) { return r.typeLabel || 'No data' } },
+    { label: 'Submitted date', value: function (r) { return r.date || 'No data' } }
   ].concat(CONTACT_COLUMNS)
 }
 
@@ -1473,6 +1537,7 @@ const SECTION_LABELS = {
   cancelled: 'Cancelled (by producer)',
   cancellations: 'Cancelled (by submission)',
   'not-submitted': 'Not submitted',
+  pending: 'Submitted (pending)',
   'submission-history': 'Producers with multiple changes in state'
 }
 
@@ -1540,6 +1605,7 @@ function buildCombinedReportRows (report) {
 
   add(report.obligationsMetRows, 'obligations-met')
   add(report.obligationsNotMetRows, 'obligations-not-met')
+  add(report.pendingRows, 'pending')
   add(report.notSubmittedRows, 'not-submitted')
   // The cancelled list is deliberately not here. It is a subset of the three
   // above rather than a fourth population, so adding it would put the cancelled
@@ -1826,7 +1892,7 @@ function buildFlatReportRows (report, outcomeRows) {
 
     // An organisation with no cancellation has at most one decision, and the
     // outcome row it came from already carries it.
-    const single = row.statusKey === 'not-submitted'
+    const single = (row.statusKey === 'not-submitted' || row.statusKey === 'pending')
       ? null
       : { label: row.statusLabel, date: row.date || null, by: row.by || null, action: 'Accepted' }
 

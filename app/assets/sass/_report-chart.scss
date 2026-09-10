@@ -85,6 +85,7 @@
 .app-report-donut__segment--accepted-met     { stroke: govuk-colour("green"); }
 .app-report-donut__segment--accepted-not-met { stroke: govuk-colour("red"); }
 .app-report-donut__segment--cancelled        { stroke: govuk-colour("orange"); }
+.app-report-donut__segment--pending          { stroke: govuk-colour("blue"); }
 .app-report-donut__segment--not-submitted    { stroke: govuk-colour("dark-grey"); }
 
 // The chart colours were picked to contrast with white, not with each other
@@ -133,6 +134,9 @@
 .app-report-chart-table__swatch--accepted-met     { background-color: govuk-colour("green"); }
 .app-report-chart-table__swatch--accepted-not-met { background-color: govuk-colour("red"); }
 .app-report-chart-table__swatch--cancelled        { background-color: govuk-colour("orange"); }
+// Blue is the Pending tag's colour everywhere else in the journey, so a state
+// is the same colour on the report as it is on the submissions list.
+.app-report-chart-table__swatch--pending          { background-color: govuk-colour("blue"); }
 .app-report-chart-table__swatch--not-submitted    { background-color: govuk-colour("dark-grey"); }
 
 
@@ -344,6 +348,7 @@
 .app-report-pie__slice--accepted-met     { fill: govuk-colour("green"); }
 .app-report-pie__slice--accepted-not-met { fill: govuk-colour("red"); }
 .app-report-pie__slice--cancelled        { fill: govuk-colour("orange"); }
+.app-report-pie__slice--pending          { fill: govuk-colour("blue"); }
 .app-report-pie__slice--not-submitted    { fill: govuk-colour("dark-grey"); }
 
 // The arc under the pointer keeps its fill and takes a thin keyline in a
@@ -369,6 +374,7 @@
   &.app-report-pie__slice--accepted-met     { stroke: govuk-shade(govuk-colour("green"), 50); }
   &.app-report-pie__slice--accepted-not-met { stroke: govuk-shade(govuk-colour("red"), 50); }
   &.app-report-pie__slice--cancelled        { stroke: govuk-shade(govuk-colour("orange"), 50); }
+  &.app-report-pie__slice--pending          { stroke: govuk-shade(govuk-colour("blue"), 50); }
   &.app-report-pie__slice--not-submitted    { stroke: govuk-shade(govuk-colour("dark-grey"), 50); }
 }
 
