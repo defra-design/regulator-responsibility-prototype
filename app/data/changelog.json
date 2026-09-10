@@ -1,17 +1,24 @@
 {
-  "generatedAt": "2026-09-10T11:19:06.589Z",
+  "generatedAt": "2026-09-10T11:28:18.772Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "cancelled-tab-and-one-download-all",
-        "title": "change(main): name the cancelled tab's last column Re-submitted and tag it",
-        "body": "Why the column was headed for what happened rather than for what it is of, and\ncarried words where every other list here carries a tag. Naming the subject is\nwhat stops a state being read as the producer's: the heading says the tag\nbelongs to the submission that replaced this one.\n\nRe-submitted now shows that submission's own status in the shared vocabulary —\ngrey not submitted, blue pending, teal accepted, yellow cancelled — so a status\nis the same word in the same colour wherever the regulator meets it. Not\nsubmitted means the re-submission has not arrived, which is the same submission\nthe Not submitted tab is waiting on.\n\nA producer's live submission still appears on exactly one of its rows, its most\nrecent cancellation; anything earlier reads Cancelled.",
+        "title": "change(main): cancelled rows open their own submission, and the tab shows eight",
+        "body": "Why three things were wrong with the cancelled tab.\n\nClicking a row opened the producer's LIVE certificate wherever they had since\nre-submitted, because the snapshot page served only producers whose current\nstate is cancelled and redirected everything else. So a list of cancelled\nsubmissions handed back a pending one, duplicating what the other tabs hold.\nThe page now serves any cancellation in a producer's year, named by\n?cancellation=<n> so a producer cancelled twice has a link per row, and is\noverlaid with that cancellation's own caseworker, date and reason. A closed\nsubmission's own submitted date is not in the data model, so it reads No data\nrather than borrowing the re-submission's.\n\nRe-submitted did not say whose status the tag was. Re-submission status does,\nand that column is what tells the regulator whether anything is left to do.\n\n45 cancellations across 36 producers is a third of everyone cancelled and does\nnot read as a year of casework, so the tab shows 8. Producers are taken whole,\nso one cancelled twice shows both rows or neither. The download and the period\nreport still count every cancellation.\n\nAlso: the organisation cell carries a data-sort-value. It holds a link, so\nwithout one MoJ sorted the column on the href and the table opened in\norganisation ID order under a header claiming name order.",
         "date": "2026-09-10",
-        "isoDate": "2026-09-10T12:19:06+01:00",
-        "fileCount": 8,
+        "isoDate": "2026-09-10T12:28:18+01:00",
+        "fileCount": 9,
         "commits": [
+          {
+            "sha": "89c5456abb43bb9626d09f7bc74030bab23100d2",
+            "shortSha": "89c5456",
+            "subject": "change(main): cancelled rows open their own submission, and the tab shows eight",
+            "isoDate": "2026-09-10T12:28:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/89c5456abb43bb9626d09f7bc74030bab23100d2"
+          },
           {
             "sha": "7e4d064caa28378415465f7f110b039b2ee3be36",
             "shortSha": "7e4d064",
