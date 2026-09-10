@@ -1,9 +1,33 @@
 {
-  "generatedAt": "2026-09-09T16:43:08.924Z",
+  "generatedAt": "2026-09-10T10:24:57.027Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": "cancelled-tab-and-one-download-all",
+        "title": "feat(main): add a cancelled tab and one download to a v2 of the certificates list",
+        "body": "Why the client asked whether the reporting need could be met by iterating this\npage rather than by building a report alongside it. Two changes answer that.\n\nA Cancelled tab, one row per cancellation rather than per producer, with the\ndate, who cancelled it, the reason, and where the producer is now — pending,\naccepted, or still owing a submission. The period report has the same list but\ncannot say the last of those: it is a year-end artefact and every certificate\nin it has already reached a terminal state.\n\nOne Download all above the tabs, replacing the four per-tab CSVs. Every\nproducer in the population, one row each, whatever state they are in, so\ncounting across the year is a filter rather than four files stitched together.\nOrganisation ID is written as a number.\n\ncertificates.njk is untouched — this is a variant beside it, on the naming\nmain/ already uses.",
+        "date": "2026-09-10",
+        "isoDate": "2026-09-10T11:24:14+01:00",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "15d205b31b2d3c8e8e45e6bd9fd1233ef1259a68",
+            "shortSha": "15d205b",
+            "subject": "feat(main): add a cancelled tab and one download to a v2 of the certificates list",
+            "isoDate": "2026-09-10T11:24:14+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/15d205b31b2d3c8e8e45e6bd9fd1233ef1259a68"
+          },
+          {
+            "sha": "77c7b25784b81ff51ffe7d2984bb566776f09f3d",
+            "shortSha": "77c7b25",
+            "subject": "refactor(report-workbook): extract the single-sheet workbook builder",
+            "isoDate": "2026-09-10T11:24:14+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/77c7b25784b81ff51ffe7d2984bb566776f09f3d"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "chore(v3): remove folders left behind by earlier renames",
@@ -1684,72 +1708,6 @@
             "subject": "style(coc): show the cancelled status tag in yellow",
             "isoDate": "2026-07-17T12:09:39+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/aafa7eb7d50c75df20ef5d6f48b17f131916679c"
-          }
-        ]
-      },
-      {
-        "slug": "submission-lifecycle-in-allocation",
-        "title": "fix(allocation): show a caseworker the submission they are chasing",
-        "body": "Why the team lead's workload table counted the submission a cancellation\nleaves owing against a caseworker, but the caseworker's own task list did\nnot show it. The team lead saw Sarah Sheridan carrying 3 not-submitted\ncases; Sarah's To action tab showed 10 items, none of them those 3. The two\nviews described the same work and disagreed.\n\nIntroduced by this change set: the Not submitted tab and the workload column\nstarted counting owed submissions, but the caseworker's To action tab is a\nseparate path that still filed a cancellation as finished and stopped there.\n\nA cancellation now produces both, which is what it means: the submission it\nclosed is finished work and stays in Completed, and the one it leaves owing\nis live work in To action. The row carries the owed submission's own state,\nso it reads Not submitted with no submission date rather than against the\ndate the cancelled one came in. Sarah's list goes to 13 and reconciles with\nthe team lead's 3 + 10.",
-        "date": "2026-07-17",
-        "isoDate": "2026-07-17T11:51:03+01:00",
-        "fileCount": 6,
-        "commits": [
-          {
-            "sha": "a2e4645af467a5743514836271994b6b59748b9e",
-            "shortSha": "a2e4645",
-            "subject": "fix(allocation): show a caseworker the submission they are chasing",
-            "isoDate": "2026-07-17T11:51:03+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a2e4645af467a5743514836271994b6b59748b9e"
-          },
-          {
-            "sha": "2b392f585da737648294cefed5ca646c61e01657",
-            "shortSha": "2b392f5",
-            "subject": "fix(allocation): open the owed submission, not the cancelled one",
-            "isoDate": "2026-07-17T11:40:24+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2b392f585da737648294cefed5ca646c61e01657"
-          },
-          {
-            "sha": "31d2bd208ec156902cbff5647b51f26ae987bf93",
-            "shortSha": "31d2bd2",
-            "subject": "fix(allocation): keep allocation actions on the live submission only",
-            "isoDate": "2026-07-17T11:40:24+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/31d2bd208ec156902cbff5647b51f26ae987bf93"
-          },
-          {
-            "sha": "5ae6f965dcece555e251b70e405d09fd9fd4fc9f",
-            "shortSha": "5ae6f96",
-            "subject": "fix(allocation): show the cancelled submission after a cancellation",
-            "isoDate": "2026-07-17T11:05:53+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5ae6f965dcece555e251b70e405d09fd9fd4fc9f"
-          },
-          {
-            "sha": "1a0c5acb56a25dd78f320f3798a3aa19989f69cb",
-            "shortSha": "1a0c5ac",
-            "subject": "feat(allocation): link each submission history entry to its submission",
-            "isoDate": "2026-07-17T10:09:07+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1a0c5acb56a25dd78f320f3798a3aa19989f69cb"
-          },
-          {
-            "sha": "3a5745b9446e82e44560e61c57c9118c3bb07bdf",
-            "shortSha": "3a5745b",
-            "subject": "feat(allocation): list the submission a cancellation leaves owing",
-            "isoDate": "2026-07-17T10:05:17+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3a5745b9446e82e44560e61c57c9118c3bb07bdf"
-          },
-          {
-            "sha": "34e8f59eddd0d2693abcc214d9b60c6c351bd573",
-            "shortSha": "34e8f59",
-            "subject": "feat(allocation): list every submission a producer made in search",
-            "isoDate": "2026-07-17T10:00:46+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/34e8f59eddd0d2693abcc214d9b60c6c351bd573"
-          },
-          {
-            "sha": "9f2a54ad3f65895aa027e254f4b26232dcbc2bec",
-            "shortSha": "9f2a54a",
-            "subject": "refactor(coc): move the submission-lifecycle logic into coc-utils",
-            "isoDate": "2026-07-17T09:56:02+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9f2a54ad3f65895aa027e254f4b26232dcbc2bec"
           }
         ]
       }
@@ -4984,6 +4942,23 @@
     ],
     "caseworking-submission-allocation": [
       {
+        "slug": null,
+        "title": "fix(packaging-data): close the self-assign banner's macro call",
+        "body": "Why the team lead submissions list returned a 500 on every request. The\nself-assign notification banner's govukNotificationBanner call was never\nclosed, so the template failed to compile.\n\nPre-existing and unrelated to the cdp-migration work; found by a smoke test\nover every allocation page.",
+        "date": "2026-09-09",
+        "isoDate": "2026-09-09T17:44:44+01:00",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "9267d5dc43cc8b3254a50a9bff6acaa80c30a315",
+            "shortSha": "9267d5d",
+            "subject": "fix(packaging-data): close the self-assign banner's macro call",
+            "isoDate": "2026-09-09T17:44:44+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9267d5dc43cc8b3254a50a9bff6acaa80c30a315"
+          }
+        ]
+      },
+      {
         "slug": "rename-direct-registrants-to-registration",
         "title": "change(registration): rename direct-registrants to registration",
         "body": "Why the journey was filed under \"direct registrants\" but has always covered\ncompliance schemes too — the list carries a producer-type sub-navigation\nsplitting 103 direct producers from 22 compliance schemes. The name said\notherwise.\n\n- Pages move from /v3/direct-registrants/registration/ to /v3/registration/,\n  flattening the container and feature folders into one so the path no longer\n  repeats the word.\n- Route modules renamed to registration.js, registration-details-tabs.js and\n  registration-details-tasklist.js, with their register functions to match.\n- file-download.njk folds in from manage-registration, which held nothing\n  else. The caseworking allocation and registration journeys that link to it\n  now point at /v3/registration/file-download.\n- The home page sub-navigation and section heading read Registration, and the\n  docs topic moves to /docs/registration.\n\nOld URLs 301 to the new ones, keeping any query string, so the orgId, tab and\nproducer-type these pages need survive the hop. The old folder paths are added\nto milestones.json historicalPaths so the cards keep their pre-rename history.\n\nMilestone ids and the dr3-* session keys are unchanged — change records\nreference the ids, and the keys are internal.\n\n\nClaude-Session: https://claude.ai/code/session_01GcDzzd7VeAeULhR48JWaDr",
@@ -5613,23 +5588,6 @@
             "subject": "fix(a11y): scenario panels are page content, not complementary — aside to div, drop duplicate aria-label",
             "isoDate": "2026-07-06T09:18:10+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a064ddf2b01bd87aa42842dc9480ef939926bef2"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(enrolment-allocation): use govukButton macro for Reject link, drop redundant macro import",
-        "body": "Design-review fixes: the Reject action now renders via govukButton (same\nwording) and the character-count import is removed — macros are globally\navailable in Prototype Kit v13.",
-        "date": "2026-07-03",
-        "isoDate": "2026-07-03T16:01:05+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "1d2c06ccfbd63d16bc01de2b9375a5f8be7b7ed6",
-            "shortSha": "1d2c06c",
-            "subject": "refactor(enrolment-allocation): use govukButton macro for Reject link, drop redundant macro import",
-            "isoDate": "2026-07-03T16:01:05+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1d2c06ccfbd63d16bc01de2b9375a5f8be7b7ed6"
           }
         ]
       }
