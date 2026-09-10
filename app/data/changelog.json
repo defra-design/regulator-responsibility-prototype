@@ -1,9 +1,33 @@
 {
-  "generatedAt": "2026-09-10T13:25:57.269Z",
+  "generatedAt": "2026-09-10T14:00:16.631Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": "report-download-as-csv-for-analysis",
+        "title": "change(coc-report): serve the period file as a CSV, and say so on the link",
+        "body": "Why it was an .xlsx of a single sheet, which bought nothing and cost the\nreader: a spreadsheet opening a workbook takes every cell as the file gives\nit, where a CSV lets the numbers arrive as numbers. Both links now read\nDownload report (CSV), on both populations and in the allocation journey.\n\nThe title row above the header is gone with it. A stray row above a header is\nthe one thing that stops a spreadsheet reading the header as a header, and\nfiltering is what this file is for.",
+        "date": "2026-09-10",
+        "isoDate": "2026-09-10T14:44:18+01:00",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "a77f11d19e85ab2a88a41180e6a2fd8a01377329",
+            "shortSha": "a77f11d",
+            "subject": "change(coc-report): serve the period file as a CSV, and say so on the link",
+            "isoDate": "2026-09-10T14:44:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a77f11d19e85ab2a88a41180e6a2fd8a01377329"
+          },
+          {
+            "sha": "3ff3de95ceba05a58fe1f8b01dd020fe0af6b5f2",
+            "shortSha": "3ff3de9",
+            "subject": "change(coc-report): make the period file one a spreadsheet can analyse",
+            "isoDate": "2026-09-10T14:44:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3ff3de95ceba05a58fe1f8b01dd020fe0af6b5f2"
+          }
+        ]
+      },
       {
         "slug": "scheme-report-matches-direct-producers",
         "title": "change(coc-report): name the schemes' states as the producers' are named",
@@ -1735,33 +1759,33 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2f35a5f548bdb11b90a7518953dec56f18f2c7f3"
           }
         ]
-      },
-      {
-        "slug": "cancelled-case-stays-assigned",
-        "title": "feat(allocation): keep a cancelled case assigned to whoever cancelled it",
-        "body": "Why cancelling ends a submission and leaves the producer owing a new one,\nso the case is still live work — but it showed as unassigned, offering\nAssign on a case someone was already working. It now stays with the person\nwho cancelled it, seeded and on a live cancel, so the search results offer\nUnassign and the case counts towards that caseworker's workload.\n\nThe cancelled submission keeps the name of whoever cancelled it as a record\nof who worked it; the Not submitted submission it leaves owing shows the\nlive assignment, so unassigning clears it.",
-        "date": "2026-07-20",
-        "isoDate": "2026-07-20T11:39:55+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "2f7d639922ed3f4bd07840d9a55583d26d22408c",
-            "shortSha": "2f7d639",
-            "subject": "feat(allocation): keep a cancelled case assigned to whoever cancelled it",
-            "isoDate": "2026-07-20T11:39:55+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2f7d639922ed3f4bd07840d9a55583d26d22408c"
-          },
-          {
-            "sha": "6e3738fc3804b67780d2068e093a77044e16dd05",
-            "shortSha": "6e3738f",
-            "subject": "fix(data): cancel the cancelled certificates as roster caseworkers",
-            "isoDate": "2026-07-20T11:39:55+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6e3738fc3804b67780d2068e093a77044e16dd05"
-          }
-        ]
       }
     ],
     "coc-iteration-2": [
+      {
+        "slug": "report-download-as-csv-for-analysis",
+        "title": "change(coc-report): serve the period file as a CSV, and say so on the link",
+        "body": "Why it was an .xlsx of a single sheet, which bought nothing and cost the\nreader: a spreadsheet opening a workbook takes every cell as the file gives\nit, where a CSV lets the numbers arrive as numbers. Both links now read\nDownload report (CSV), on both populations and in the allocation journey.\n\nThe title row above the header is gone with it. A stray row above a header is\nthe one thing that stops a spreadsheet reading the header as a header, and\nfiltering is what this file is for.",
+        "date": "2026-09-10",
+        "isoDate": "2026-09-10T14:44:18+01:00",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "a77f11d19e85ab2a88a41180e6a2fd8a01377329",
+            "shortSha": "a77f11d",
+            "subject": "change(coc-report): serve the period file as a CSV, and say so on the link",
+            "isoDate": "2026-09-10T14:44:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a77f11d19e85ab2a88a41180e6a2fd8a01377329"
+          },
+          {
+            "sha": "3ff3de95ceba05a58fe1f8b01dd020fe0af6b5f2",
+            "shortSha": "3ff3de9",
+            "subject": "change(coc-report): make the period file one a spreadsheet can analyse",
+            "isoDate": "2026-09-10T14:44:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3ff3de95ceba05a58fe1f8b01dd020fe0af6b5f2"
+          }
+        ]
+      },
       {
         "slug": "cdp-migration-workflows-on-shared-components",
         "title": "refactor(registration): build the list locals through the shared helper",
@@ -3414,72 +3438,6 @@
             "subject": "style(allocation): make the team workload table compact",
             "isoDate": "2026-07-17T12:03:00+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/cc43e0a6addb6adbb1f9dc9031215c4c5b827a0e"
-          }
-        ]
-      },
-      {
-        "slug": "submission-lifecycle-in-allocation",
-        "title": "fix(allocation): show a caseworker the submission they are chasing",
-        "body": "Why the team lead's workload table counted the submission a cancellation\nleaves owing against a caseworker, but the caseworker's own task list did\nnot show it. The team lead saw Sarah Sheridan carrying 3 not-submitted\ncases; Sarah's To action tab showed 10 items, none of them those 3. The two\nviews described the same work and disagreed.\n\nIntroduced by this change set: the Not submitted tab and the workload column\nstarted counting owed submissions, but the caseworker's To action tab is a\nseparate path that still filed a cancellation as finished and stopped there.\n\nA cancellation now produces both, which is what it means: the submission it\nclosed is finished work and stays in Completed, and the one it leaves owing\nis live work in To action. The row carries the owed submission's own state,\nso it reads Not submitted with no submission date rather than against the\ndate the cancelled one came in. Sarah's list goes to 13 and reconciles with\nthe team lead's 3 + 10.",
-        "date": "2026-07-17",
-        "isoDate": "2026-07-17T11:51:03+01:00",
-        "fileCount": 6,
-        "commits": [
-          {
-            "sha": "a2e4645af467a5743514836271994b6b59748b9e",
-            "shortSha": "a2e4645",
-            "subject": "fix(allocation): show a caseworker the submission they are chasing",
-            "isoDate": "2026-07-17T11:51:03+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a2e4645af467a5743514836271994b6b59748b9e"
-          },
-          {
-            "sha": "2b392f585da737648294cefed5ca646c61e01657",
-            "shortSha": "2b392f5",
-            "subject": "fix(allocation): open the owed submission, not the cancelled one",
-            "isoDate": "2026-07-17T11:40:24+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2b392f585da737648294cefed5ca646c61e01657"
-          },
-          {
-            "sha": "31d2bd208ec156902cbff5647b51f26ae987bf93",
-            "shortSha": "31d2bd2",
-            "subject": "fix(allocation): keep allocation actions on the live submission only",
-            "isoDate": "2026-07-17T11:40:24+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/31d2bd208ec156902cbff5647b51f26ae987bf93"
-          },
-          {
-            "sha": "5ae6f965dcece555e251b70e405d09fd9fd4fc9f",
-            "shortSha": "5ae6f96",
-            "subject": "fix(allocation): show the cancelled submission after a cancellation",
-            "isoDate": "2026-07-17T11:05:53+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5ae6f965dcece555e251b70e405d09fd9fd4fc9f"
-          },
-          {
-            "sha": "1a0c5acb56a25dd78f320f3798a3aa19989f69cb",
-            "shortSha": "1a0c5ac",
-            "subject": "feat(allocation): link each submission history entry to its submission",
-            "isoDate": "2026-07-17T10:09:07+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1a0c5acb56a25dd78f320f3798a3aa19989f69cb"
-          },
-          {
-            "sha": "3a5745b9446e82e44560e61c57c9118c3bb07bdf",
-            "shortSha": "3a5745b",
-            "subject": "feat(allocation): list the submission a cancellation leaves owing",
-            "isoDate": "2026-07-17T10:05:17+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3a5745b9446e82e44560e61c57c9118c3bb07bdf"
-          },
-          {
-            "sha": "34e8f59eddd0d2693abcc214d9b60c6c351bd573",
-            "shortSha": "34e8f59",
-            "subject": "feat(allocation): list every submission a producer made in search",
-            "isoDate": "2026-07-17T10:00:46+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/34e8f59eddd0d2693abcc214d9b60c6c351bd573"
-          },
-          {
-            "sha": "9f2a54ad3f65895aa027e254f4b26232dcbc2bec",
-            "shortSha": "9f2a54a",
-            "subject": "refactor(coc): move the submission-lifecycle logic into coc-utils",
-            "isoDate": "2026-07-17T09:56:02+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9f2a54ad3f65895aa027e254f4b26232dcbc2bec"
           }
         ]
       }
