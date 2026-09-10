@@ -1,9 +1,26 @@
 {
-  "generatedAt": "2026-09-10T15:17:55.735Z",
+  "generatedAt": "2026-09-10T16:11:35.204Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": "cancellations-not-submissions-in-the-csvs",
+        "title": "change(coc-report): end the report downloads with cancellations, not submissions",
+        "body": "Why both downloads ended in a block of columns per submission, and on most\nrows it repeated the columns to its left. Of the 336 producers in the\ncertificates download, 280 had all fifteen of those columns empty, and on\nthe 38 accepted ones the last block was the submission they are on now —\nthe same date as Date submitted, and a decision Status had already given.\nWhether that last block held the current submission or the one before it\ndepended on whether the latest submission had been decided, with nothing\non the row to say which.\n\nThe block is now one per cancellation, oldest first: when the cancelled\nsubmission arrived, when it was cancelled, who by, and why. Date decided\nand Decided by join Date submitted as fixed columns, so the current\nsubmission is stated once, on the left, where Status is.\n\nCertificates download 26 columns to 21; the period report 23 to 18, and\n19 to 15 for schemes. A blank block now means never cancelled, which is\nwhat the Cancellations count beside it says.\n\nAn acceptance later replaced by another submission no longer appears\nanywhere in the file.\n\n\nClaude-Session: https://claude.ai/code/session_01REztckojBV5uFSJmEWogJn",
+        "date": "2026-09-10",
+        "isoDate": "2026-09-10T17:11:29+01:00",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "3fb1530152524badf259e800be639d3d0b900a13",
+            "shortSha": "3fb1530",
+            "subject": "change(coc-report): end the report downloads with cancellations, not submissions",
+            "isoDate": "2026-09-10T17:11:29+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3fb1530152524badf259e800be639d3d0b900a13"
+          }
+        ]
+      },
       {
         "slug": "report-download-as-csv-for-analysis",
         "title": "change(coc-report): serve the period file as a CSV, and say so on the link",
@@ -1740,23 +1757,6 @@
             "subject": "feat(main): match the CSV download to the allocation list",
             "isoDate": "2026-08-03T16:21:55+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d0736de1c9e6afea6cf6e98bc71a08a79ef10e37"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Team leader 'name' on workload and bulk allocation",
-        "body": "",
-        "date": "2026-07-20",
-        "isoDate": "2026-07-20T11:42:04+01:00",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "2f35a5f548bdb11b90a7518953dec56f18f2c7f3",
-            "shortSha": "2f35a5f",
-            "subject": "Team leader 'name' on workload and bulk allocation",
-            "isoDate": "2026-07-20T11:42:04+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2f35a5f548bdb11b90a7518953dec56f18f2c7f3"
           }
         ]
       }
