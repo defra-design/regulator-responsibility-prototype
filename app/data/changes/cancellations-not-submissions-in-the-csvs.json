@@ -1,0 +1,55 @@
+{
+  "slug": "cancellations-not-submissions-in-the-csvs",
+  "title": "Show cancellations, not submissions, in the report downloads",
+  "type": "change",
+  "categories": [
+    "logic",
+    "data"
+  ],
+  "date": "2026-09-10",
+  "why": "Both report downloads ended in a block of columns per submission, and on most rows that block repeated what the columns to its left already said.\n\n**The problem**\n\n- The certificates download holds 336 producers. On 280 of them — every pending and not-submitted one — all 15 of those columns were empty.\n- On the 38 accepted ones the last block was the submission they are on now: the same date as Date submitted, and a decision Status had already given.\n- So whether the last block held the current submission or the one before it depended on whether the latest submission had been decided. Nothing on the row said which.\n\n**What changed**\n\n- The block is now one per cancellation, oldest first: when the cancelled submission arrived, when it was cancelled, who by, and why.\n- Date decided and Decided by are new, next to Date submitted. With Status, those three are the submission the organisation is on now.\n- A blank block means the organisation was never cancelled — which is what the Cancellations count beside it says.\n- Certificates download: 26 columns down to 21. Period report: 23 down to 18, and 19 down to 15 for schemes.\n- An acceptance later replaced by another submission no longer appears. One producer was cancelled, accepted, then cancelled again: the file shows both cancellations and where it stands now, not the acceptance in between.\n\n**Where it applies**\n\n- Two downloads and nothing else: Download all on the certificates list at /certificates--v2, and Download report on the period report at /dp-report. Both cover direct producers and compliance schemes, and the report's file is the same on the admin user's copy of that page.\n- The per-tab downloads, the report's own sheets and every table on screen are untouched.",
+  "milestones": [
+    "coc-iteration-1",
+    "coc-iteration-2"
+  ],
+  "needs": [
+    "AI-3",
+    "XC-3"
+  ],
+  "pages": [
+    {
+      "label": "Period report",
+      "url": "/v3/certificates-of-compliance/main/dp-report"
+    },
+    {
+      "label": "Certificates list, v2 — Download all",
+      "url": "/v3/certificates-of-compliance/main/certificates--v2"
+    }
+  ],
+  "samples": [
+    {
+      "label": "Period report CSV — before",
+      "image": "changes/cancellations-not-submissions-in-the-csvs/csv--report-csv-before.png",
+      "caption": "The first four of 390 rows. Twelve columns of Decision 1, 2 and 3 at the end of the row.",
+      "alt": "A spreadsheet with columns Organisation name, Organisation ID, User type, Recycling obligations, Percentage met, Total obligation (tonnes), Date submitted, Cancellations, then Decision 1, Decision 1 date, Decision 1 by and Decision 1 reason, repeated for Decision 2 and Decision 3. HERO UK FOODS has two cancellations and a third decision reading Accepted, 25 January 2027, Ben Taylor. Two producers with no cancellations carry a single Accepted decision and eight empty columns."
+    },
+    {
+      "label": "Period report CSV — after",
+      "image": "changes/cancellations-not-submissions-in-the-csvs/csv--report-csv-after.png",
+      "caption": "The same four rows. Date decided and Decided by are new; the tail is cancellations only.",
+      "alt": "The same spreadsheet with columns Organisation name, Organisation ID, User type, Recycling obligations, Percentage met, Total obligation (tonnes), Date submitted, Date decided, Decided by, Cancellations, then Cancellation 1 submitted, Cancellation 1 cancelled, Cancellation 1 by and Cancellation 1 reason, repeated for Cancellation 2. HERO UK FOODS carries both its cancellations with their reasons, and its acceptance on 25 January 2027 by Ben Taylor now reads under Date decided and Decided by. The two producers with no cancellations have an empty tail."
+    },
+    {
+      "label": "Certificates Download all — before",
+      "image": "changes/cancellations-not-submissions-in-the-csvs/csv--download-all-csv-before.png",
+      "caption": "The first four of 336 rows. All four are pending, so all fifteen decision columns are blank.",
+      "alt": "A spreadsheet with columns Organisation name, Organisation ID, Status, Recycling obligations, Percentage met, Total obligation (tonnes), Date submitted, Cancellations, Contact name, Contact email, Contact phone, then Decision 1, Decision 1 date, Decision 1 by and Decision 1 reason, repeated for Decision 2 and Decision 3. Four pending producers with a Cancellations count of zero and every decision column empty."
+    },
+    {
+      "label": "Certificates Download all — after",
+      "image": "changes/cancellations-not-submissions-in-the-csvs/csv--download-all-csv-after.png",
+      "caption": "The same four rows. Date decided and Decided by read No data while a submission waits on a decision.",
+      "alt": "The same spreadsheet with columns Organisation name, Organisation ID, Status, Recycling obligations, Percentage met, Total obligation (tonnes), Date submitted, Date decided, Decided by, Cancellations, Contact name, Contact email, Contact phone, then Cancellation 1 submitted, Cancellation 1 cancelled, Cancellation 1 by and Cancellation 1 reason, repeated for Cancellation 2. The four pending producers read No data under Date decided and Decided by, and their cancellation columns are empty."
+    }
+  ]
+}
