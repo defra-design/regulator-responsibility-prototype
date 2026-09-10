@@ -18,6 +18,10 @@ const path = require('path');
 const FILES_DIR = path.join(__dirname, '../docs/caseworking/submission-files');
 const SAMPLE_UPLOADS_DIR = path.join(__dirname, '../assets/sample-uploads');
 const CHECKLIST_DIR = path.join(__dirname, '../assets/compliance-checklist/dp-large');
+// Frozen copies of the two CSoC downloads as they stood before 10 September
+// 2026, so a reader can put them beside what the routes serve now and see what
+// changed. Snapshots, not live data — nothing regenerates them.
+const CSOC_BASELINE_DIR = path.join(__dirname, '../assets/csoc-download-baseline');
 
 // Registry of the published example files. `title`/`description` mirror the
 // GOV.UK publication page verbatim; do not reword.
@@ -85,6 +89,41 @@ const REGISTRY = [
     dir: CHECKLIST_DIR,
     title: 'Packaging data (POM) checklist 2026 — H2 version',
     caption: 'Compliance checklist',
+    internal: true
+  },
+  // The CSoC downloads as they stood before 10 September 2026. Reached from the
+  // comparison doc rather than the submission-files index — these are not
+  // packaging submissions, so they are internal.
+  {
+    id: 'csoc-baseline-report-dp',
+    file: 'report-direct-producers.csv',
+    dir: CSOC_BASELINE_DIR,
+    title: 'Period report, direct producers — before 10 September 2026',
+    caption: 'CSoC download baseline',
+    internal: true
+  },
+  {
+    id: 'csoc-baseline-report-cs',
+    file: 'report-compliance-schemes.csv',
+    dir: CSOC_BASELINE_DIR,
+    title: 'Period report, compliance schemes — before 10 September 2026',
+    caption: 'CSoC download baseline',
+    internal: true
+  },
+  {
+    id: 'csoc-baseline-list-dp',
+    file: 'list-direct-producers.csv',
+    dir: CSOC_BASELINE_DIR,
+    title: 'Certificates list v2, direct producers — before 10 September 2026',
+    caption: 'CSoC download baseline',
+    internal: true
+  },
+  {
+    id: 'csoc-baseline-list-cs',
+    file: 'list-compliance-schemes.csv',
+    dir: CSOC_BASELINE_DIR,
+    title: 'Certificates list v2, compliance schemes — before 10 September 2026',
+    caption: 'CSoC download baseline',
     internal: true
   }
 ];
