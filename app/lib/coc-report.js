@@ -664,6 +664,9 @@ function buildSubmissionHistoryRows (eventsByOrgId) {
           tagClass: event.action === 'Accepted'
             ? (event.obligationStatus === 'met' ? 'govuk-tag--green' : 'govuk-tag--red')
             : 'govuk-tag--yellow',
+          // When the submission this decision was taken on arrived. The page
+          // does not draw it; the file has a column for it.
+          submittedDate: event.submittedDate || null,
           date: event.date,
           by: event.by,
           reason: normaliseReason(event.reason),
@@ -1867,39 +1870,53 @@ function buildReportCsv (rows, section, opts) {
 // question about them that a filter can answer without repeating what is
 // further along the row.
 //
-// Then the decisions in order, four columns each, as far as the longest journey
-// in the population goes. What happened after a cancellation, when the last one
-// was and why are all read there, a decision at a time. They had six
-// summarising columns of their own until August 2026; each was one answer to a
-// question the decision block answers in full, and they made the row wide
-// enough that the columns anyone filters on scrolled off.
+// Then the cancellations themselves, four columns each, as far as the most
+// cancelled organisation in the population goes. What happened after a
+// cancellation, when the last one was and why are all read there, a
+// cancellation at a time. They had six summarising columns of their own until
+// August 2026; each was one answer to a question the block answers in full, and
+// they made the row wide enough that the columns anyone filters on scrolled off.
 //
-// Column order is filter-first: who they are, where they ended, the
-// cancellation count, how to reach them, and the variable-width decision block
-// last so it never sits between two columns anyone filters on.
+// Column order is filter-first: who they are, where they ended, the submission
+// they are on now, the cancellation count, and the variable-width cancellation
+// block last so it never sits between two columns anyone filters on.
 
-function flatDecisionColumns (rows) {
+// ONE BLOCK PER CANCELLATION.
+//
+// The fixed columns are the period as it stands NOW: the outcome column says
+// where the organisation ended up, and Date submitted, Date decided and Decided
+// by belong to the submission it is on. Everything after them is what came
+// BEFORE — and the only part of that anyone opens this file for is the
+// cancellations.
+//
+// Blocks named for the submission repeated the lot. The last block WAS the
+// current submission — the same date as Date submitted, and a decision the
+// outcome column had already given — on every organisation whose latest
+// submission had been decided, and there was no block at all where it had not.
+// So whether the file's last block held the current submission or the one
+// before it depended on a value in a different column.
+//
+// Four columns each, oldest cancellation first: when the cancelled submission
+// arrived, when it was cancelled, who by, and why. None of that is in the fixed
+// columns, and a blank block means the organisation was never cancelled — which
+// is what the Cancellations count beside it says. Variable width, so the block
+// goes last and never sits between two columns anyone filters on.
+function flatCancellationColumns (rows) {
   const longest = (rows || []).reduce(function (most, row) {
-    return Math.max(most, (row.journey || []).length)
+    return Math.max(most, (row.cancellationEvents || []).length)
   }, 0)
 
   const columns = []
   for (let step = 0; step < longest; step++) {
     const at = step
-    const label = 'Decision ' + (step + 1)
-    const decision = function (row) { return (row.journey || [])[at] || {} }
-    // The decision, and only the decision: Accepted or Cancelled. It used to
-    // fall back to the row's outcome label wherever an organisation had a
-    // single decision, so a column the reader expects to read "Accepted" read
-    // "Regulation 43 compliant" in the schemes file and "Accepted: Met" in the
-    // producers' one. The outcome has its own column further left.
-    columns.push({ label: label, value: function (r) { return decision(r).action || '' } })
-    columns.push({ label: label + ' date', value: function (r) { return decision(r).date || '' } })
-    columns.push({ label: label + ' by', value: function (r) { return decision(r).by || '' } })
-    // Only a cancellation carries a reason, so this is blank on an acceptance
-    // rather than "Not applicable" — a blank reads as "this decision has none"
-    // and keeps the block scannable across a wide row.
-    columns.push({ label: label + ' reason', value: function (r) { return decision(r).reason || '' } })
+    const label = 'Cancellation ' + (step + 1)
+    const cancellation = function (row) { return (row.cancellationEvents || [])[at] || {} }
+    // When the cancelled submission arrived. Read with the date beside it, this
+    // is how long the submission sat before the regulator closed it.
+    columns.push({ label: label + ' submitted', value: function (r) { return cancellation(r).submittedDate || '' } })
+    columns.push({ label: label + ' cancelled', value: function (r) { return cancellation(r).date || '' } })
+    columns.push({ label: label + ' by', value: function (r) { return cancellation(r).by || '' } })
+    columns.push({ label: label + ' reason', value: function (r) { return cancellation(r).reason || '' } })
   }
   return columns
 }
@@ -1969,6 +1986,21 @@ function flatSubmittedValue (row) {
   return row.statusKey === 'not-submitted' ? 'Not applicable' : 'No data'
 }
 
+// When the submission the organisation is on now was decided, and by whom.
+//
+// Both were readable off the last decision block until the block became
+// cancellations only, and both belong beside Date submitted: the three of them
+// are the current submission, which is what the outcome column is about.
+//
+// "Not applicable" where nothing was sent and so nothing can be decided, and
+// "No data" where a submission is sitting waiting for a decision — the same
+// distinction Date submitted above draws.
+function flatDecidedValue (row, field) {
+  if (row.statusKey === 'not-submitted') return 'Not applicable'
+  if (row.statusKey === 'pending') return 'No data'
+  return row[field] || 'No data'
+}
+
 // The fixed columns, in filter order.
 //
 // The same set for both populations, apart from the test each is judged on:
@@ -2022,6 +2054,8 @@ function flatColumns (opts) {
     // Named as the certificates page's own download names it, so the two files
     // head the same column the same way.
     { label: 'Date submitted', value: function (r) { return flatSubmittedValue(r) } },
+    { label: 'Date decided', value: function (r) { return flatDecidedValue(r, 'date') } },
+    { label: 'Decided by', value: function (r) { return flatDecidedValue(r, 'by') } },
     // How many times the organisation was cancelled, and nothing else about it.
     // Whether it happened at all is this column being above zero; what happened
     // next, when the last one was and why are all in the decision columns at the
@@ -2055,7 +2089,13 @@ function buildFlatReportRows (report, outcomeRows) {
     // outcome row it came from already carries it.
     const single = (row.statusKey === 'not-submitted' || row.statusKey === 'pending')
       ? null
-      : { label: row.statusLabel, date: row.date || null, by: row.by || null, action: 'Accepted' }
+      : {
+          label: row.statusLabel,
+          date: row.date || null,
+          by: row.by || null,
+          action: 'Accepted',
+          submittedDate: row.submittedDate || null
+        }
 
     return Object.assign({}, row, {
       wasCancelled: Boolean(history),
@@ -2075,6 +2115,13 @@ function buildFlatReportRows (report, outcomeRows) {
       latestCancellationReason: history ? history.reason : null,
       journeyLabel: history ? history.journeyEndedLabel : null,
       journey: journey || (single ? [single] : []),
+      // The cancellations on their own, oldest first — the decision blocks at
+      // the end of the row. Everything else in the journey is either the
+      // current submission, which the fixed columns state, or an acceptance
+      // that was superseded by one.
+      cancellationEvents: (journey || []).filter(function (event) {
+        return event.action === 'Cancelled'
+      }),
       contact: row.contact || (history ? history.contact : null)
     })
   })
@@ -2091,7 +2138,7 @@ function buildFlatReportRows (report, outcomeRows) {
  */
 function buildFlatReportTable (report, outcomeRows, opts) {
   const rows = buildFlatReportRows(report, outcomeRows)
-  const columns = flatColumns(opts).concat(flatDecisionColumns(rows))
+  const columns = flatColumns(opts).concat(flatCancellationColumns(rows))
   return {
     headers: columns.map(function (col) { return col.label }),
     rows: rows.map(function (row) {

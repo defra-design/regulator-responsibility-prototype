@@ -121,6 +121,8 @@ const COLUMN_WIDTHS = {
   'Most recent cancellation': 26,
   Cancellation: 14,
   'Cancelled reason': 38,
+  'Date decided': 18,
+  'Decided by': 20,
   'Re-submitted': 14,
   'Contact name': 24,
   'Contact email': 36,
@@ -129,11 +131,13 @@ const COLUMN_WIDTHS = {
   Decisions: 12
 }
 
-// The per-decision columns are numbered, so they cannot be listed by name.
-// Reason is the one that runs long.
+// The numbered blocks cannot be listed by name: the Cancelled (by producer)
+// sheet carries a producer's decisions in order, and the single-sheet file
+// carries its cancellations. Reason is the one that runs long in both.
 function widthFor (label) {
   if (COLUMN_WIDTHS[label]) return COLUMN_WIDTHS[label]
-  if (/^Decision \d+ reason$/.test(label)) return 38
+  if (/^(Decision|Cancellation) \d+ reason$/.test(label)) return 38
+  if (/^Cancellation \d+ (submitted|cancelled|by)$/.test(label)) return 18
   if (/^Decision \d+ (date|by)$/.test(label)) return 18
   if (/^Decision \d+$/.test(label)) return 14
   return 20

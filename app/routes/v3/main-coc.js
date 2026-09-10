@@ -1180,10 +1180,23 @@ function registerMainCocRoutes (router) {
         // The date on the submission the producer is on now. A cancelled
         // producer's owed submission has none — it has not been sent.
         submissionDate: current.date,
-        cancellations: decisions.filter(function (d) { return d.action === 'Cancelled' }).length,
+        // The cancellations on their own, oldest first. The count column and
+        // the blocks at the end of the row are both read off this, so they can
+        // never disagree.
+        cancellationEvents: decisions.filter(function (d) { return d.action === 'Cancelled' }),
         decisions: decisions
       }
     })
+
+    // The decision on the submission the producer is on NOW. Accepted is the
+    // only status that has one: a cancellation does not leave the producer
+    // sitting in a cancelled state, it puts them back to owing a submission.
+    var currentDecision = function (r, field) {
+      if (r.status === 'Not submitted') return 'Not applicable'
+      if (r.status !== 'Accepted') return 'No data'
+      var last = r.decisions[r.decisions.length - 1] || {}
+      return last[field] || 'No data'
+    }
 
     var columns = [
       { label: 'Organisation name', value: function (r) { return r.cert.orgName } },
@@ -1232,33 +1245,62 @@ function registerMainCocRoutes (router) {
           return r.status === 'Not submitted' ? 'Not applicable' : 'No data'
         }
       },
+      // When that submission was decided, and by whom. Both were readable off
+      // the last decision block until the block became cancellations only, and
+      // both belong here: with Date submitted above them they are the current
+      // submission, which is what the Status column is about.
+      //
+      // Only an accepted producer has a decision on the submission it is on.
+      // A pending one is waiting for it, and one that has not submitted has
+      // nothing to decide — the same distinction Date submitted draws.
+      {
+        label: 'Date decided',
+        value: function (r) { return currentDecision(r, 'date') }
+      },
+      {
+        label: 'Decided by',
+        value: function (r) { return currentDecision(r, 'by') }
+      },
       // How many times this producer has been cancelled, and nothing else about
       // it. Above zero is the Cancelled tab's membership; what happened next,
       // when and why are in the decision columns at the end of the row.
-      { label: 'Cancellations', value: function (r) { return r.cancellations } },
+      { label: 'Cancellations', value: function (r) { return r.cancellationEvents.length } },
       { label: 'Contact name', value: function (r) { return (r.cert.contact || {}).name || 'No data' } },
       { label: 'Contact email', value: function (r) { return (r.cert.contact || {}).email || 'No data' } },
       { label: 'Contact phone', value: function (r) { return (r.cert.contact || {}).phone || 'No data' } }
     )
 
-    // The decisions in order, four columns each, as far as the longest sequence
-    // in the population goes. Variable-width, so it goes last and never sits
-    // between two columns anyone filters on.
+    // ONE BLOCK PER CANCELLATION, four columns each, as far as the most
+    // cancelled producer in the population goes. Variable-width, so it goes
+    // last and never sits between two columns anyone filters on.
+    //
+    // Everything to the left is the period as it stands NOW — the Status column
+    // and the three that describe the submission it is on. Everything here is
+    // what came BEFORE, and the only part of that anyone opens this file for is
+    // the cancellations.
+    //
+    // Blocks named for the submission repeated the lot. The last block WAS the
+    // current submission — the same date as Date submitted, and a decision
+    // Status had already given — on every producer whose latest submission had
+    // been decided, and there was no block at all where it had not. So whether
+    // the file's last block held the current submission or the one before it
+    // depended on a value in a different column.
+    //
+    // Same block, same words, as the period report's own download.
     var longest = rows.reduce(function (most, row) {
-      return Math.max(most, row.decisions.length)
+      return Math.max(most, row.cancellationEvents.length)
     }, 0)
     for (var step = 0; step < longest; step++) {
       ;(function (at) {
-        var label = 'Decision ' + (at + 1)
-        var decision = function (r) { return r.decisions[at] || {} }
+        var label = 'Cancellation ' + (at + 1)
+        var cancellation = function (r) { return r.cancellationEvents[at] || {} }
         columns.push(
-          { label: label, value: function (r) { return decision(r).action || '' } },
-          { label: label + ' date', value: function (r) { return decision(r).date || '' } },
-          { label: label + ' by', value: function (r) { return decision(r).by || '' } },
-          // Only a cancellation carries a reason, so this is blank on an
-          // acceptance rather than "No data" — a blank reads as "this decision
-          // has none" and keeps the block scannable across a wide row.
-          { label: label + ' reason', value: function (r) { return decision(r).reason || '' } }
+          // When the cancelled submission arrived. Read with the date beside
+          // it, this is how long it sat before the regulator closed it.
+          { label: label + ' submitted', value: function (r) { return cancellation(r).submittedDate || '' } },
+          { label: label + ' cancelled', value: function (r) { return cancellation(r).date || '' } },
+          { label: label + ' by', value: function (r) { return cancellation(r).by || '' } },
+          { label: label + ' reason', value: function (r) { return cancellation(r).reason || '' } }
         )
       })(step)
     }

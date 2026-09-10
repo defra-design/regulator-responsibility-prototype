@@ -487,14 +487,67 @@ function buildHistoryWithLinks (cert, urls) {
  *                     by, reason, contact, viewUrl, occurrence, occurrenceTotal }]
  *                  oldest first
  */
+var ONE_DAY = 86400000
+
+function toDate (value) {
+  if (!value) return null
+  var parsed = new Date(value)
+  return isNaN(parsed.getTime()) ? null : parsed
+}
+
+// Stable between requests: the same organisation and the same position in its
+// sequence always produce the same number of days.
+function sentHash (seed) {
+  var str = String(seed)
+  var h = 0
+  for (var i = 0; i < str.length; i++) { h = ((h << 5) - h) + str.charCodeAt(i); h = h & h }
+  return Math.abs(h)
+}
+
+function submittedDateFor (cert, index, total, decidedOn, currentSubmission) {
+  var decided = decidedOn[index]
+  if (!decided) return null
+  var previous = index > 0 ? decidedOn[index - 1] : null
+
+  // The certificate's own submission date belongs to the submission the LAST
+  // decision was taken on. Used only where it sits between the decision before
+  // it and the decision it led to — otherwise the sequence would read backwards.
+  var isLast = index === total - 1
+  if (isLast && currentSubmission && currentSubmission <= decided &&
+      (!previous || currentSubmission > previous)) {
+    return currentSubmission
+  }
+
+  var candidate = new Date(decided.getTime() - (3 + sentHash(cert.orgId + '-sent-' + index) % 8) * ONE_DAY)
+  // Never on or before the decision that closed the submission before this one.
+  if (previous && candidate <= previous) candidate = new Date(previous.getTime() + ONE_DAY)
+  return candidate
+}
+
 function buildEventLog (cert, urls) {
   var entries = buildHistoryWithLinks(cert, urls).filter(function (entry) {
     return entry.action === 'Accepted' || entry.action === 'Cancelled'
   })
 
+  // WHEN EACH SUBMISSION ARRIVED.
+  //
+  // A decision is taken on a submission, and a producer cancelled twice sent
+  // three of them. The data model records the decision dates and the date of
+  // the submission the producer is on NOW — a closed submission's own date was
+  // never held — so the earlier ones are worked out here.
+  //
+  // The last decision belongs to the submission the certificate itself dates,
+  // so that one is the real date wherever it fits the sequence. The rest are
+  // INVENTED: a few days before the decision they led to, never on or before
+  // the decision that closed the submission before them, and seeded on the
+  // organisation so the same date comes back on every request.
+  var decidedOn = entries.map(function (entry) { return toDate(entry.date) })
+  var currentSubmission = toDate(cert.submissionDate)
+
   return entries.map(function (entry, index) {
     var parsed = entry.date ? new Date(entry.date) : null
     var valid = parsed && !isNaN(parsed.getTime())
+    var submitted = submittedDateFor(cert, index, entries.length, decidedOn, currentSubmission)
     return {
       orgId: cert.orgId,
       orgName: cert.orgName,
@@ -513,6 +566,9 @@ function buildEventLog (cert, urls) {
       // '20 December' because it is comparing strings.
       dateIso: valid ? parsed.toISOString().split('T')[0] : null,
       time: entry.time || null,
+      // When the submission this decision was taken on arrived. See the block
+      // above: real for the last one, worked out for the rest.
+      submittedDate: submitted ? formatDisplayDate(submitted.toISOString()) : null,
       by: entry.by || null,
       reason: entry.reason || null,
       // The producer's contact, carried through so a report row can say who to
