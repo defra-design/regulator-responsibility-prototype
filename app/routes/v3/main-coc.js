@@ -1011,10 +1011,15 @@ function registerMainCocRoutes (router) {
   //
   // What each row carries instead is the submission that REPLACED this one,
   // and the column names it, so the tag is read as that submission's status
-  // rather than the producer's. For a producer's most recent cancellation the
-  // replacement is the live submission; for anything earlier it is one that was
-  // itself cancelled. So a producer cancelled twice reads Cancelled on the
-  // older row and Pending on the newer, which is what actually happened.
+  // rather than the producer's.
+  //
+  // ONLY THE MOST RECENT CANCELLATION CARRIES IT. That is the only row whose
+  // replacement is the submission the producer is actually on; an earlier one
+  // was replaced by a submission that was itself cancelled, and saying so put a
+  // second status tag on the same producer with nothing in it for the reader —
+  // the row above already says where they got to. Those rows show the not-
+  // applicable empty state instead, so a producer's re-submission status
+  // appears once however many times it was cancelled.
   //
   // Both halves come off buildCurrentYearSubmissions, which is what the tabs
   // themselves are built from, so a row here and the tab a producer appears in
@@ -1048,10 +1053,11 @@ function registerMainCocRoutes (router) {
           dateIso: event.dateIso,
           by: event.by,
           reason: event.reason,
-          // Pending, Accepted or Not submitted where this was the producer's
-          // most recent cancellation; Cancelled where another cancellation
-          // followed it. Not submitted means the re-submission has not arrived
-          // — the producer never came back.
+          // Whether this is the producer's most recent cancellation, and so the
+          // one row of theirs that has a re-submission status to state.
+          isLatestCancellation: index === cancellations.length - 1,
+          // Pending, Accepted or Not submitted. Not submitted means the
+          // re-submission has not arrived — the producer never came back.
           replacedByStatus: replacedBy.status,
           replacedByClass: replacedBy.statusClass,
           // THIS cancelled submission, named by its position in the producer's

@@ -144,10 +144,15 @@
 
    It is also the column that says whether there is anything left to do. Not
    submitted is a producer that never came back and has to be chased; Pending
-   is one waiting on a decision; Accepted is done. Cancelled means the
-   re-submission was itself cancelled, and the row above carries where the
-   producer actually got to — every producer's live submission is on exactly
-   one of its rows, its most recent cancellation.
+   is one waiting on a decision; Accepted is done.
+
+   ONLY THE MOST RECENT CANCELLATION CARRIES IT. That is the only row of a
+   producer's whose replacement is the submission they are actually on. An
+   earlier cancellation was replaced by one that was itself cancelled, and
+   tagging that put a second status against the same producer with nothing in
+   it for the reader — the row above already says where they got to. Those rows
+   take the not-applicable empty state, so a producer's re-submission status is
+   on the page once however many times it was cancelled.
 
    The tags are the shared vocabulary, so the grey Not submitted here is the
    same tag the Not submitted tab puts against the very same submission.
@@ -208,18 +213,25 @@
                 {% if row.reason %}{{ row.reason }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
               </td>
               {# The re-submission's own tag, in the vocabulary every other list
-                 here uses — grey not submitted, blue pending, teal accepted,
-                 yellow cancelled — so a status is the same word in the same
-                 colour wherever the regulator meets it. It is what tells the
-                 reader whether this cancellation still needs chasing.
+                 here uses — grey not submitted, blue pending, teal accepted —
+                 so a status is the same word in the same colour wherever the
+                 regulator meets it. It is what tells the reader whether this
+                 cancellation still needs chasing.
+
+                 Not applicable rather than "No data" on a superseded row: this
+                 is not a status that has yet to arrive, it is one the row can
+                 never have, because the producer's re-submission belongs to the
+                 cancellation above it.
 
                  Sorted in the order the regulator works: nothing arrived first,
                  then waiting for a decision, then done, then the superseded
-                 rows — a cancellation replaced by another cancellation is the
-                 one row with nothing to act on, because the row above it
-                 carries where the producer actually got to. #}
-              <td class="govuk-table__cell" data-sort-value="{% if row.replacedByStatus == 'Not submitted' %}1{% elif row.replacedByStatus == 'Pending' %}2{% elif row.replacedByStatus == 'Accepted' %}3{% else %}4{% endif %}">
-                {{ govukTag({ text: row.replacedByStatus, classes: row.replacedByClass + " govuk-!-font-size-16" }) }}
+                 rows, which carry nothing to act on. #}
+              <td class="govuk-table__cell" data-sort-value="{% if not row.isLatestCancellation %}4{% elif row.replacedByStatus == 'Not submitted' %}1{% elif row.replacedByStatus == 'Pending' %}2{% else %}3{% endif %}">
+                {% if row.isLatestCancellation %}
+                  {{ govukTag({ text: row.replacedByStatus, classes: row.replacedByClass + " govuk-!-font-size-16" }) }}
+                {% else %}
+                  <span class="app-empty-state">Not applicable</span>
+                {% endif %}
               </td>
             </tr>
           {% endfor %}

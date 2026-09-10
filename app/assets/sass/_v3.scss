@@ -12,6 +12,18 @@
     padding: govuk-spacing(3) govuk-spacing(4);
   }
 
+  // "No data" and "Not applicable" — an absence the system is stating, not a
+  // value the organisation gave. Secondary text so a cell the service has
+  // nothing for is visibly not a cell it has an answer for, without the words
+  // disappearing: the Design System's secondary colour holds its contrast.
+  //
+  // "No data" where a value could still arrive, "Not applicable" where the row
+  // can never have one. The class was already on six templates and had no rule
+  // anywhere, so every one of them rendered the absence as ordinary data.
+  .app-empty-state {
+    color: $govuk-secondary-text-colour;
+  }
+
   // Horizontal scroll wrapper for list tables — on narrow viewports the table
   // scrolls inside its own container instead of overflowing the page.
   .v3-table-scroll {
