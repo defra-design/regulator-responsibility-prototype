@@ -1,0 +1,32 @@
+{
+  "slug": "dp-report-pending-and-single-download",
+  "title": "Count pending submissions on the report, and leave one download",
+  "type": "change",
+  "categories": [
+    "logic",
+    "data",
+    "content"
+  ],
+  "date": "2026-09-10",
+  "why": "The report treated the period as finished. It is open all year, so a producer whose certificate is in and undecided was being counted as not submitted.\n\n**What changed**\n\n- Submitted (pending) is a fourth state on the Submissions ring, in blue, between the accepted states and the missing ones.\n- Direct producers now read 277 accepted and met, 78 accepted and not met, 20 submitted and pending, and 15 not submitted. Still 390 producers in all.\n- The figure under the Submissions heading reads \"Accepted: 355 of 390 producers (91%)\". It said \"355 of 390\", which under a heading reading Submissions was read as a count of submissions — a producer can send more than one.\n- One download, not two. It is called Download report (workbook) and holds the period as one row per producer.\n\n**Also**\n\n- The download carries the pending producers, so its row count is still the whole population and filtering its state column still reproduces the ring.\n- The download the page no longer offers — the report as a sheet per list — gains a Submitted (pending) sheet for the same reason. It is still reached from the archived reporting options.\n\n**Worth knowing**\n\n- The page is available throughout the relevant year, not only after 31 January. That is what the pending state is for.\n- The figures are demonstration data spun to a realistic shape — 390 producers, 20 of them pending — not the live population.\n- Compliance schemes are untouched. That half still offers two downloads and has three states on its ring; it is the next piece of this feedback.",
+  "milestones": [
+    "coc-iteration-1",
+    "coc-iteration-2"
+  ],
+  "needs": [
+    "XC-1"
+  ],
+  "pages": [
+    {
+      "label": "Period report — direct producers",
+      "url": "/v3/certificates-of-compliance/main/dp-report?producer-type=direct-producer"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "The top of the report",
+      "before": "changes/dp-report-pending-and-single-download/before--the-top-of-the-report.png",
+      "after": "changes/dp-report-pending-and-single-download/after--the-top-of-the-report.png"
+    }
+  ]
+}
