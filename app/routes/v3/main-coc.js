@@ -303,6 +303,79 @@ function closeReviewPeriod (certs) {
 }
 
 // ============================================
+// HELPER: Most accepted certificates met their obligations
+// ============================================
+//
+// A year that ended with three producers in five missing their recycling
+// obligations is not the year the regulator is planning for, and a list where
+// most rows are red says nothing about which of them to look at. The share
+// here is DEMO_CONFIG.metRatio, the same figure the rest of these pages spin
+// to and the same shape the period report draws — around four in five met.
+//
+// ONLY UPWARDS. The not-met rows it keeps are producers whose materials really
+// are short, picked by a stable hash so the same ones come back on every
+// request; the rest are moved to met. Nothing is moved the other way, so no
+// producer is shown missing an obligation it actually met, and a population
+// with fewer real shortfalls than the ratio asks for simply keeps the ones it
+// has.
+//
+// The percentage moves with the status or the row contradicts itself: met
+// states 100%, and a not-met one takes the calculated figure, which
+// getObligationPercent has already capped at 99 for exactly this reason.
+//
+// Same footing as closeReviewPeriod above — a view transform on the way to one
+// page, writing nothing to certificates.json or the session.
+function spinAcceptedObligations (certs) {
+  var accepted = certs.filter(function (cert) { return cert.reviewStatus === 'Accepted' })
+  var notMetTarget = Math.round(accepted.length * (1 - DEMO_CONFIG.metRatio))
+
+  // The real shortfalls, ranked. The first `notMetTarget` of them stay short.
+  var staysNotMet = {}
+  accepted
+    .filter(function (cert) { return cert.obligationStatus !== 'met' })
+    .map(function (cert) { return { orgId: cert.orgId, rank: stableHash(cert.orgId + '-obligation') } })
+    .sort(function (a, b) {
+      if (a.rank !== b.rank) return a.rank - b.rank
+      return String(a.orgId).localeCompare(String(b.orgId))
+    })
+    .slice(0, notMetTarget)
+    .forEach(function (entry) { staysNotMet[entry.orgId] = true })
+
+  return certs.map(function (cert) {
+    if (cert.reviewStatus !== 'Accepted') return cert
+    if (cert.obligationStatus === 'met') return cert
+    if (staysNotMet[cert.orgId]) return cert
+
+    // The materials move with the status. A met overall status means every
+    // material was met — see the obligation-status rules in CLAUDE.md — so the
+    // shortfalls are closed rather than left underneath a green tag for a
+    // material table to contradict.
+    var materials = {}
+    Object.keys(cert.materials || {}).forEach(function (key) {
+      var material = cert.materials[key]
+      materials[key] = Object.assign({}, material, {
+        acquiredTonnes: Math.max(material.acquiredTonnes || 0, material.obligationTonnes || 0),
+        awaitingTonnes: 0
+      })
+    })
+
+    return Object.assign({}, cert, {
+      obligationStatus: 'met',
+      obligationPercent: 100,
+      materials: materials,
+      breakdown: getMaterialBreakdown(materials)
+    })
+  })
+}
+
+// The period as the second-iteration list page reads it: the window has shut,
+// and most of what was accepted met its obligations. One function, so the page
+// and its download cannot resolve the year differently.
+function closeV2Period (certs) {
+  return spinAcceptedObligations(closeReviewPeriod(certs))
+}
+
+// ============================================
 // HELPER: Look up a certificate by orgId or redirect to list
 // ============================================
 
@@ -1063,12 +1136,13 @@ function registerMainCocRoutes (router) {
   // certificates.njk is untouched — this is a variant beside it, on the naming
   // main/ already uses for one (certificates--five-tabs, certificates--sub-nav).
   router.get('/certificates-of-compliance/main/certificates--v2', function (req, res) {
-    // The window has shut on this iteration: the year is over and every
+    // The window has shut on this iteration: the year is over, every
     // submission has been actioned, so the Pending tab is empty and the review
-    // decisions are all in. See closeReviewPeriod — the page beside it still
-    // shows the period mid-year.
-    var data = getSimplifiedTabsData(req, { transform: closeReviewPeriod })
-    data.cancellationsTab = buildCancellationsTab(req, data.producerType, { transform: closeReviewPeriod })
+    // decisions are all in — and most of what was accepted met its
+    // obligations. See closeV2Period; the page beside it still shows the
+    // period mid-year with its real obligation split.
+    var data = getSimplifiedTabsData(req, { transform: closeV2Period })
+    data.cancellationsTab = buildCancellationsTab(req, data.producerType, { transform: closeV2Period })
     res.render(version + '/certificates-of-compliance/main/certificates--v2', data)
   })
 
@@ -1236,7 +1310,7 @@ function registerMainCocRoutes (router) {
     // The download of a page whose window has shut reads the period the same
     // way the page does, or the file and the screen state different numbers of
     // pending submissions. This export is reached from that page only.
-    var certs = closeReviewPeriod(enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}))
+    var certs = closeV2Period(enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}))
       .filter(function (cert) { return cert.type === producerType })
       .sort(function (a, b) { return a.orgName.localeCompare(b.orgName) })
 
