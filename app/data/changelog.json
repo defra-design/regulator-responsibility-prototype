@@ -1,17 +1,24 @@
 {
-  "generatedAt": "2026-09-10T12:08:13.134Z",
+  "generatedAt": "2026-09-10T12:15:05.026Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "cancelled-tab-and-one-download-all",
-        "title": "change(main): Download all serves a CSV, and schemes show one cancellation",
-        "body": "Why the link said spreadsheet and served an .xlsx, and the per-tab links it\nreplaced said CSV. It is a CSV now, so the link can say so: same columns, same\nrows, same order. Organisation ID is written bare, which is what makes a\nspreadsheet type it as a number on import — the formatting the workbook carried\nwas a frozen header, an autofilter and set column widths, and none of those is\nworth the file being called something it is not.\n\nWith no workbook left to build, the single-sheet helper extracted for it goes\nback where it came from and report-workbook.js is untouched again. csvEscape is\nnow one definition shared by both exports rather than a copy per route.\n\nThe cancelled tab's cap is per population: eight for direct producers, one for\ncompliance schemes. The live data holds 45 across 336 producers and 5 across 14\nschemes — a third of each, which reads as neither. Fourteen schemes is a list\nto read rather than a period to report on, so one cancellation shows its shape.",
+        "title": "change(main): write the download's numbers as numbers, not quoted text",
+        "body": "Why every field in the file was quoted, and a quoted field is a spreadsheet's\ncue to treat the value as text. An organisation ID arriving as text has to be\nconverted before a formula will touch it, which was a step being done by hand\non every download.\n\nOrganisation ID, percentage met, total obligation and the cancellation count\nare now written bare. Digits only and never a leading zero, so an identifier\nwhose zeros are part of it keeps its quotes and its zeros. Everything else is\nquoted as before, and the per-tab downloads are untouched — they are a\ndifferent file for a different job.\n\nDate submitted, total obligation and the contact columns were already in the\nfile and stay: it replaces four per-tab downloads that carried contacts, so it\nhas to serve chasing as well as analysis.",
         "date": "2026-09-10",
-        "isoDate": "2026-09-10T13:08:12+01:00",
+        "isoDate": "2026-09-10T13:15:04+01:00",
         "fileCount": 12,
         "commits": [
+          {
+            "sha": "709455d36c275cc2e90e7ea6ef9bc4cafcd8d03c",
+            "shortSha": "709455d",
+            "subject": "change(main): write the download's numbers as numbers, not quoted text",
+            "isoDate": "2026-09-10T13:15:04+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/709455d36c275cc2e90e7ea6ef9bc4cafcd8d03c"
+          },
           {
             "sha": "af7b2913d2d3889e194c06f83026373e8452d974",
             "shortSha": "af7b291",
