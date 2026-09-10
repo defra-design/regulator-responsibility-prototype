@@ -1,17 +1,24 @@
 {
-  "generatedAt": "2026-09-10T11:52:53.502Z",
+  "generatedAt": "2026-09-10T12:08:13.134Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "cancelled-tab-and-one-download-all",
-        "title": "change(main): a producer's re-submission status shows once, on its latest cancellation",
-        "body": "Why a producer cancelled twice carried a status tag on both of its rows, and\nonly one of them meant anything. The earlier cancellation was replaced by a\nsubmission that was itself cancelled, so tagging it put a second status against\nthe same producer with nothing in it for the reader — the row above already\nsays where they got to.\n\nOnly the most recent cancellation carries the status now. Earlier rows take the\nnot-applicable empty state, so a producer's re-submission status is on the page\nonce however many times it was cancelled, and the Cancelled tag never appears\nin that column.\n\nAlso: .app-empty-state now has a rule. It was on six templates and styled\nnowhere, so \"No data\" and \"Not applicable\" rendered as ordinary data —\nincluding on the period report tables and the cancelled submission page, which\nboth pick up the secondary-text colour with this.",
+        "title": "change(main): Download all serves a CSV, and schemes show one cancellation",
+        "body": "Why the link said spreadsheet and served an .xlsx, and the per-tab links it\nreplaced said CSV. It is a CSV now, so the link can say so: same columns, same\nrows, same order. Organisation ID is written bare, which is what makes a\nspreadsheet type it as a number on import — the formatting the workbook carried\nwas a frozen header, an autofilter and set column widths, and none of those is\nworth the file being called something it is not.\n\nWith no workbook left to build, the single-sheet helper extracted for it goes\nback where it came from and report-workbook.js is untouched again. csvEscape is\nnow one definition shared by both exports rather than a copy per route.\n\nThe cancelled tab's cap is per population: eight for direct producers, one for\ncompliance schemes. The live data holds 45 across 336 producers and 5 across 14\nschemes — a third of each, which reads as neither. Fourteen schemes is a list\nto read rather than a period to report on, so one cancellation shows its shape.",
         "date": "2026-09-10",
-        "isoDate": "2026-09-10T12:52:53+01:00",
-        "fileCount": 10,
+        "isoDate": "2026-09-10T13:08:12+01:00",
+        "fileCount": 12,
         "commits": [
+          {
+            "sha": "af7b2913d2d3889e194c06f83026373e8452d974",
+            "shortSha": "af7b291",
+            "subject": "change(main): Download all serves a CSV, and schemes show one cancellation",
+            "isoDate": "2026-09-10T13:08:12+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/af7b2913d2d3889e194c06f83026373e8452d974"
+          },
           {
             "sha": "118ca35991a2485101cb92db8e5ec59062cc76f1",
             "shortSha": "118ca35",
