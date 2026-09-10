@@ -1,17 +1,24 @@
 {
-  "generatedAt": "2026-09-10T10:24:57.027Z",
+  "generatedAt": "2026-09-10T11:06:55.260Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "cancelled-tab-and-one-download-all",
-        "title": "feat(main): add a cancelled tab and one download to a v2 of the certificates list",
-        "body": "Why the client asked whether the reporting need could be met by iterating this\npage rather than by building a report alongside it. Two changes answer that.\n\nA Cancelled tab, one row per cancellation rather than per producer, with the\ndate, who cancelled it, the reason, and where the producer is now — pending,\naccepted, or still owing a submission. The period report has the same list but\ncannot say the last of those: it is a year-end artefact and every certificate\nin it has already reached a terminal state.\n\nOne Download all above the tabs, replacing the four per-tab CSVs. Every\nproducer in the population, one row each, whatever state they are in, so\ncounting across the year is a filter rather than four files stitched together.\nOrganisation ID is written as a number.\n\ncertificates.njk is untouched — this is a variant beside it, on the naming\nmain/ already uses.",
+        "title": "fix(main): a cancelled row shows the state of the submission that replaced it",
+        "body": "Why every row for a producer carried the producer's current position, so a\nproducer cancelled twice and now waiting on a review read Pending on both of\nits rows — saying it had two live submissions. A producer can only have one\nsubmission pending, accepted or owed at a time.\n\nEach row is a submission, so it now shows what became of the submission that\nreplaced it. For a producer's most recent cancellation that is the live one;\nfor anything earlier it is a submission that was itself cancelled, so those\nrows read Cancelled and are sorted last — there is nothing to act on there,\nbecause the row above carries what happened next.\n\nNine of the 36 cancelled direct producers have two rows, and none of them now\nshows a live state twice.",
         "date": "2026-09-10",
-        "isoDate": "2026-09-10T11:24:14+01:00",
-        "fileCount": 6,
+        "isoDate": "2026-09-10T12:06:54+01:00",
+        "fileCount": 8,
         "commits": [
+          {
+            "sha": "fb190952254ce64ae1347d2704854a7bdfed45e5",
+            "shortSha": "fb19095",
+            "subject": "fix(main): a cancelled row shows the state of the submission that replaced it",
+            "isoDate": "2026-09-10T12:06:54+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fb190952254ce64ae1347d2704854a7bdfed45e5"
+          },
           {
             "sha": "15d205b31b2d3c8e8e45e6bd9fd1233ef1259a68",
             "shortSha": "15d205b",
