@@ -29,7 +29,7 @@
 
   Optional in the parent scope:
     subTotalVariant  — where the Accepted sub-total goes. It groups two of the
-                       ring's three states, so it can be neither an arc nor a
+                       ring's four states, so it can be neither an arc nor a
                        row in the count and percentage columns — see the macro
                        at macros/report-chart/figures-table.
                        unset     the figure is visually hidden, as it has been
@@ -37,8 +37,10 @@
                                  states it groups
                        'caption' a line under the heading, above the table
 
-  The period is shown as at the close of the submission window, so nothing is
-  pending — see closeSubmissionWindow in app/lib/coc-report.js.
+  The period is shown as it stands when the report is read, which is at any
+  point in the relevant year rather than only after the window shuts — so some
+  of the population is still pending. See closeSubmissionWindow in
+  app/lib/coc-report.js.
 #}
 {% from "macros/report-chart/pie/macro.njk" import reportPie %}
 {% from "macros/report-chart/donut/macro.njk" import reportDonut %}
@@ -92,15 +94,18 @@
 {# The only route to the organisations behind a figure, so it goes where it is
    read rather than where it is scrolled to.
 
-   Two files, not one. The workbook is the report as the page has it — a sheet
-   per list, each with only the columns its list needs. The single sheet is the
-   same period flattened to one row per producer, for a reader who wants to
-   filter rather than to read. Both open on their data.
+   One file. It is the period flattened to one row per producer — every
+   obligated producer exactly once, with the state it is in — which is the
+   shape to filter and to pass on. It opens on its data.
 
-   The links hand the file over rather than opening a page that draws it. #}
+   There were two, the second being the report as the page has it, a sheet per
+   list. Two downloads of one period made the reader choose between them before
+   knowing what was in either, and the sheet-per-list shape is the one already
+   on the screen above.
+
+   The link hands the file over rather than opening a page that draws it. #}
 <p class="govuk-body govuk-!-margin-bottom-8">
-  <a class="govuk-link" href="{{ journeyBase }}/export-report-workbook">Download report (workbook)</a><br>
-  <a class="govuk-link" href="{{ journeyBase }}/export-report-flat">Download report (all data in one tab)</a>
+  <a class="govuk-link" href="{{ journeyBase }}/export-report-flat">Download report (workbook)</a>
 </p>
 
 {# Both doughnut designs draw the same figures in the same places, so every
@@ -123,16 +128,24 @@
      read, and the cards put it over the cards. #}
   {#
     The period ring. The whole is every producer obligated to send a
-    certificate, and each one ends the period in exactly one of these states —
-    295 plus 78 plus 17 is the 390 obligated — so the ring cannot misstate the
-    proportion. The centre states that whole, because that is what the ring is
-    of and what every percentage in the table is a share of.
+    certificate, and each one is in exactly one of these states at the point
+    the report is read — 277 plus 78 plus 20 plus 15 is the 390 obligated — so
+    the ring cannot misstate the proportion. The centre states that whole,
+    because that is what the ring is of and what every percentage in the table
+    is a share of.
+
+    Submitted (pending) is one of the four because the report is open all year
+    rather than only after the window shuts. A producer whose certificate is in
+    and undecided is in neither of the accepted states and has certainly not
+    failed to submit, so without it those producers had nowhere to be counted.
 
     Obligations met is green and not met red: meeting a recycling obligation or
     missing it is a pass and a fail, so the ring says so.
 
     `highlight` is the Accepted grouping. It is not a segment — the ring
-    already draws its two parts — so it is a row in the table and nothing else.
+    already draws its two parts — so it is the table's caption and nothing
+    else. It names its unit, "355 of 390 producers", because under a heading
+    reading Submissions a bare "355 of 390" is read as a count of submissions.
 
     Cancelled is not here at all. A cancellation is not an outcome, it is
     something that happens on the way to one: a producer cancelled in December

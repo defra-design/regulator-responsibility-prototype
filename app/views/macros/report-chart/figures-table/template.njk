@@ -49,6 +49,11 @@
   "Accepted", which groups two of its three segments. `keys` names the segments
   it is the sum of. Omit it where there is no such figure.
 
+  The figure names what it is counting — "375 of 390 producers" — off
+  countLabel. Under a heading like "Submissions" a bare "375 of 390" reads as a
+  count of submissions, which it is not: it is a count of the organisations
+  that sent them, and a producer can send more than one.
+
   Optional: highlightStyle — where that figure goes. Three designs over one
   figure; every one of them shows it once, so a screen reader never hears it
   twice.
@@ -153,7 +158,7 @@
 {% if hasHighlight and highlightStyle == "band" %}
   {% set bandSpan = 4 if params.subCountLabel else 3 %}
   {% set bandHtml %}
-    {{ params.highlight.label }}<span class="app-report-chart-table__band-figure">{{ params.highlight.count | numComma }} of {{ params.total.count | numComma }} ({{ params.highlight.percent }}%)</span>
+    {{ params.highlight.label }}<span class="app-report-chart-table__band-figure">{{ params.highlight.count | numComma }} of {{ params.total.count | numComma }}{% if params.countLabel %} {{ params.countLabel | lower }}{% endif %} ({{ params.highlight.percent }}%)</span>
   {% endset %}
   {% set _ = tableRows.push([
     { html: bandHtml, colspan: bandSpan, classes: "app-report-chart-table__band" }
@@ -252,7 +257,7 @@
 {% set captionClasses = "govuk-visually-hidden" %}
 {% if hasHighlight and highlightStyle == "caption" %}
   {% set captionClasses = "app-report-chart-table__caption" %}
-  {% set captionHtml %}<span class="govuk-visually-hidden">{{ params.caption }}</span>{{ params.highlight.label }}: {{ params.highlight.count | numComma }} of {{ params.total.count | numComma }} ({{ params.highlight.percent }}%){% endset %}
+  {% set captionHtml %}<span class="govuk-visually-hidden">{{ params.caption }}</span>{{ params.highlight.label }}: {{ params.highlight.count | numComma }} of {{ params.total.count | numComma }}{% if params.countLabel %} {{ params.countLabel | lower }}{% endif %} ({{ params.highlight.percent }}%){% endset %}
   {% set captionText = captionHtml | safe %}
 {% endif %}
 
