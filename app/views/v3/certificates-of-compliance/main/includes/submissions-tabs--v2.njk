@@ -132,18 +132,24 @@
    exists to show. It is the same grain and the same first five columns as the
    cancelled-submissions table on the period report, so the two reconcile.
 
-   FINAL STATE is what the report cannot say. The report is a year-end artefact
-   and every certificate in it has reached a terminal state; this page is live,
-   so the column says what became of the submission that replaced this one —
-   whether it arrived and was accepted, is waiting to be reviewed, or is still
-   owed.
+   WHAT HAPPENED NEXT, not a status. The tabs either side of this one are lists
+   of PRODUCERS, one row each, so a status column here gets read as the
+   producer's status — and that is the one thing a row in a list of SUBMISSIONS
+   cannot tell you: the producer's live submission is a different row in a
+   different tab.
 
-   It is that submission's state, not the producer's. A producer can only have
-   one submission pending, accepted or owed at a time, so a live state appears
-   on one row and one row only: its most recent cancellation. Anything before
-   that was superseded and reads Cancelled. A producer cancelled twice and now
-   waiting on a review reads Cancelled on the older row and Pending on the
-   newer.
+   So the last column states what became of THIS submission — whether the
+   producer sent another, and what happened to that one. A fact about the row
+   and never about the producer, so two rows for one producer say two different
+   true things and neither can be misread as a state the producer is in.
+
+   It is words rather than a tag, for the same reason. A tag is how every other
+   list here shows a status, and putting one in this column made the row look
+   like the producer's status wherever it appeared.
+
+   The wording carries the signpost. "Re-submitted — now pending" says which
+   tab that producer's live submission is in, without this list having to
+   restate a status it is not of.
 
    No obligation and no percentage columns. Those describe a producer's whole
    year, and a row here is one decision inside it. #}
@@ -156,7 +162,7 @@
     {% if tab.data and tab.data.length > 0 %}
       <div class="v3-table-scroll">
       <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
-        <caption class="govuk-table__caption govuk-visually-hidden">Every cancelled submission, with who cancelled it, why, and where the producer is now</caption>
+        <caption class="govuk-table__caption govuk-visually-hidden">Every cancelled submission, with who cancelled it, why, and what the producer sent next</caption>
         <thead class="govuk-table__head">
           <tr class="govuk-table__row">
             {# Organisation opens sorted ascending, which is the order the rows
@@ -167,7 +173,7 @@
             <th class="govuk-table__header" scope="col" aria-sort="none" data-type="date">Date cancelled</th>
             <th class="govuk-table__header" scope="col" aria-sort="none">Cancelled by</th>
             <th class="govuk-table__header" scope="col" aria-sort="none">Reason</th>
-            <th class="govuk-table__header" scope="col" aria-sort="none">Final state</th>
+            <th class="govuk-table__header" scope="col" aria-sort="none">What happened next</th>
           </tr>
         </thead>
         <tbody class="govuk-table__body">
@@ -190,14 +196,30 @@
               <td class="govuk-table__cell" data-sort-value="{{ row.reason }}">
                 {% if row.reason %}{{ row.reason }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
               </td>
-              {# Sorted in the order the regulator works: still owed first, then
-                 waiting to be reviewed, then done, then the superseded rows —
-                 a cancellation replaced by another cancellation is the one row
-                 with nothing to act on, because the row below it carries what
-                 happened next. #}
-              <td class="govuk-table__cell" data-sort-value="{% if row.finalState == 'Not submitted' %}1{% elif row.finalState == 'Pending' %}2{% elif row.finalState == 'Cancelled' %}4{% else %}3{% endif %}">
-                {{ govukTag({ text: row.finalState, classes: row.finalStateClass + " govuk-!-font-size-16" }) }}
-              </td>
+              {# The status of the submission that replaced this one, said as
+                 what happened rather than as a state. Not submitted means the
+                 replacement has not arrived, which is the producer never coming
+                 back rather than a submission sitting somewhere unsent.
+
+                 Sorted in the order the regulator works: nothing arrived first,
+                 then waiting for a decision, then done, then the superseded
+                 rows — a cancellation replaced by another cancellation is the
+                 one row with nothing to act on, because the row above it
+                 carries where the producer actually got to. #}
+              {% if row.replacedByStatus == 'Not submitted' %}
+                {% set nextLabel = "Not re-submitted" %}
+                {% set nextSort = "1" %}
+              {% elif row.replacedByStatus == 'Pending' %}
+                {% set nextLabel = "Re-submitted — now pending" %}
+                {% set nextSort = "2" %}
+              {% elif row.replacedByStatus == 'Accepted' %}
+                {% set nextLabel = "Re-submitted — accepted" %}
+                {% set nextSort = "3" %}
+              {% else %}
+                {% set nextLabel = "Re-submitted — cancelled again" %}
+                {% set nextSort = "4" %}
+              {% endif %}
+              <td class="govuk-table__cell" data-sort-value="{{ nextSort }}">{{ nextLabel }}</td>
             </tr>
           {% endfor %}
         </tbody>
