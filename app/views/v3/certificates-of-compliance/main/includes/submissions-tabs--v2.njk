@@ -132,27 +132,28 @@
    exists to show. It is the same grain and the same first five columns as the
    cancelled-submissions table on the period report, so the two reconcile.
 
-   RE-SUBMITTED is the last column, and what it holds is the status of the
-   submission that REPLACED this one — not the producer's status.
+   RE-SUBMISSION STATUS is the last column, and it is the status of the
+   submission the producer sent to replace this one — never the producer's own
+   status.
 
    The tabs either side of this one are lists of PRODUCERS, one row each, so a
    column headed for a state got read as the producer's state, which is the one
    thing a row in a list of SUBMISSIONS cannot tell you: the producer's live
-   submission is a different row in a different tab. The heading names the
-   subject, so the tag is read against the re-submission it belongs to.
+   submission is a different row in a different tab. Naming the subject is what
+   stops that, so the heading says whose status the tag is.
 
-   Each producer's live submission is therefore on exactly one of its rows —
-   its most recent cancellation. Anything earlier was replaced by a submission
-   that was itself cancelled, so it reads Cancelled. A producer cancelled twice
-   and now waiting on a review reads Cancelled on the older row and Pending on
-   the newer.
+   It is also the column that says whether there is anything left to do. Not
+   submitted is a producer that never came back and has to be chased; Pending
+   is one waiting on a decision; Accepted is done. Cancelled means the
+   re-submission was itself cancelled, and the row above carries where the
+   producer actually got to — every producer's live submission is on exactly
+   one of its rows, its most recent cancellation.
 
-   Not submitted means the re-submission has not arrived — the producer never
-   came back. It is the same grey tag the Not submitted tab uses for the
-   submission it is waiting on, which is the same submission.
+   The tags are the shared vocabulary, so the grey Not submitted here is the
+   same tag the Not submitted tab puts against the very same submission.
 
    No obligation and no percentage columns. Those describe a producer's whole
-   year, and a row here is one decision inside it. #}
+   year, and a row here is one submission inside it. #}
 {% macro renderCancelledPanel (tab, version) %}
   <div class="govuk-tabs__panel{% if activeTab != 'cancelled' %} govuk-tabs__panel--hidden{% endif %}" id="cancelled">
     <p class="govuk-body-l govuk-!-margin-bottom-4">
@@ -162,7 +163,7 @@
     {% if tab.data and tab.data.length > 0 %}
       <div class="v3-table-scroll">
       <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
-        <caption class="govuk-table__caption govuk-visually-hidden">Every cancelled submission, with who cancelled it, why, and the status of the submission that replaced it</caption>
+        <caption class="govuk-table__caption govuk-visually-hidden">Cancelled submissions, with who cancelled each one, why, and the status of the submission sent to replace it</caption>
         <thead class="govuk-table__head">
           <tr class="govuk-table__row">
             {# Organisation opens sorted ascending, which is the order the rows
@@ -173,15 +174,25 @@
             <th class="govuk-table__header" scope="col" aria-sort="none" data-type="date">Date cancelled</th>
             <th class="govuk-table__header" scope="col" aria-sort="none">Cancelled by</th>
             <th class="govuk-table__header" scope="col" aria-sort="none">Reason</th>
-            <th class="govuk-table__header" scope="col" aria-sort="none">Re-submitted</th>
+            <th class="govuk-table__header" scope="col" aria-sort="none">Re-submission status</th>
           </tr>
         </thead>
         <tbody class="govuk-table__body">
           {% for row in tab.data %}
             <tr class="govuk-table__row" data-org-id="{{ row.orgId }}">
-              <td class="govuk-table__cell">
-                {# The cancelled submission itself, which is what the row is
-                   about — not the producer's current one. #}
+              {# data-sort-value, because the cell holds a LINK: without it MoJ
+                 sorts this column on the href, which is the organisation ID and
+                 the cancellation index — so the table opened in ID order under
+                 a header claiming it was in name order, with a producer's
+                 cancellations back to front.
+
+                 Name only. MoJ's comparator returns 0 for a tie and Array sort
+                 is stable, so a producer's own rows keep the order they arrive
+                 in — newest cancellation first. #}
+              <td class="govuk-table__cell" data-sort-value="{{ row.orgName }}">
+                {# THIS cancelled submission, carrying which of the producer's
+                   cancellations it is — not the producer's current submission,
+                   which is a row in one of the other tabs. #}
                 <a href="{{ row.viewUrl }}" class="govuk-link govuk-link--no-visited-state">{{ row.orgName }}</a>
               </td>
               <td class="govuk-table__cell">{{ row.orgId }}</td>
@@ -199,7 +210,8 @@
               {# The re-submission's own tag, in the vocabulary every other list
                  here uses — grey not submitted, blue pending, teal accepted,
                  yellow cancelled — so a status is the same word in the same
-                 colour wherever the regulator meets it.
+                 colour wherever the regulator meets it. It is what tells the
+                 reader whether this cancellation still needs chasing.
 
                  Sorted in the order the regulator works: nothing arrived first,
                  then waiting for a decision, then done, then the superseded

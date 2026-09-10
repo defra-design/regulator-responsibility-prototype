@@ -1054,9 +1054,10 @@ function registerMainCocRoutes (router) {
           // — the producer never came back.
           replacedByStatus: replacedBy.status,
           replacedByClass: replacedBy.statusClass,
-          // The cancelled submission itself, which is what the row is about.
-          viewUrl: event.viewUrl,
-          replacedByUrl: replacedBy.viewUrl
+          // THIS cancelled submission, named by its position in the producer's
+          // cancellations. Without the index a producer cancelled twice has one
+          // link for both rows, and it can only ever open one of them.
+          viewUrl: event.viewUrl + '&cancellation=' + index
         })
       })
     })
@@ -1070,7 +1071,37 @@ function registerMainCocRoutes (router) {
       return String(b.dateIso || '').localeCompare(String(a.dateIso || ''))
     })
 
-    return { data: rows, count: rows.length }
+    var shown = capToWholeProducers(rows, CANCELLED_TAB_LIMIT)
+    return { data: shown, count: shown.length }
+  }
+
+  // How many cancelled submissions the tab shows.
+  //
+  // The population really holds 45 of them across 36 producers, which is a
+  // third of everyone the regulator has cancelled and does not read as a year
+  // of casework — the period report closes its own window on eight for the same
+  // reason. This is a display cap and nothing else: the Not submitted tab, the
+  // Download all and the period report all still count every cancellation.
+  var CANCELLED_TAB_LIMIT = 8
+
+  // Cut the list to the limit WITHOUT splitting a producer.
+  //
+  // The rows arrive grouped by producer, so cutting at a row number would show
+  // one of a producer's two cancellations and hide the other — and the hidden
+  // one is where the re-submission status the reader is looking at came from.
+  // Producers are taken whole, in the order the table opens, until the next one
+  // would take the list past the limit.
+  function capToWholeProducers (rows, limit) {
+    var out = []
+    var at = 0
+    while (at < rows.length) {
+      var end = at
+      while (end < rows.length && rows[end].orgId === rows[at].orgId) end++
+      if (out.length + (end - at) > limit) break
+      out = out.concat(rows.slice(at, end))
+      at = end
+    }
+    return out
   }
 
   // ------------------------------------------
@@ -1637,17 +1668,60 @@ function registerMainCocRoutes (router) {
   // for comparing against a future resubmission. The default
   // certificate-details page now also shows cancelled certs with their full
   // submission state, but with the regulator's review tools layered on top.
+  // ANY cancellation in the producer's year, not only a producer whose CURRENT
+  // state is cancelled.
+  //
+  // It served the second and redirected everything else to the live
+  // certificate, which is exactly wrong for a producer that was cancelled and
+  // then re-submitted: the cancelled submission is the one being asked for, and
+  // the page handed back the pending one instead.
+  //
+  // ?cancellation=<n> says WHICH, because a producer cancelled twice has two of
+  // them and one orgId. It is the position in that producer's cancellations,
+  // oldest first — the same index the list pages number their submissions by.
+  // Without it the most recent is served, which is what a link with no index
+  // used to mean.
+  //
+  // The cert is overlaid with that cancellation's own details before rendering.
+  // The certificate's reviewedBy / reviewDate / cancelReason describe its LAST
+  // decision, so on a producer now waiting on a review they are either blank or
+  // describe something else entirely.
   router.get('/certificates-of-compliance/main/cancelled-submission', function (req, res) {
     var cert = findCertOrRedirect(req, res)
     if (!cert) return
-    if (cert.reviewStatus !== 'Cancelled') {
+
+    var cancellations = (cert.submissionHistory || []).filter(function (entry) {
+      return entry.action === 'Cancelled'
+    })
+    // Nothing was ever cancelled, so there is no snapshot to show.
+    if (!cancellations.length) {
       return res.redirect('/' + version + '/certificates-of-compliance/main/certificate-details?orgId=' + cert.orgId)
     }
 
+    var at = parseInt(req.query.cancellation, 10)
+    var entry = (at >= 0 && cancellations[at]) ? cancellations[at] : cancellations[cancellations.length - 1]
+    // Is this the submission the producer is on now? Only then does the
+    // certificate's own submission date belong to it — otherwise that date is
+    // the re-submission's, which was sent AFTER this one was cancelled.
+    var isCurrent = cert.reviewStatus === 'Cancelled' &&
+      entry === cancellations[cancellations.length - 1]
+
+    var snapshot = Object.assign({}, cert, {
+      reviewStatus: 'Cancelled',
+      reviewedBy: entry.by || null,
+      reviewDate: entry.date || null,
+      actionTime: entry.time || null,
+      cancelReason: entry.reason || cert.cancelReason || null,
+      // A closed submission's own submission date is not in the data model —
+      // see buildCurrentYearSubmissions. Blank rather than borrowed.
+      submissionDate: isCurrent ? cert.submissionDate : null,
+      submissionTime: isCurrent ? cert.submissionTime : null
+    })
+
     res.render(version + '/certificates-of-compliance/main/cancelled-submission', {
-      cert: cert,
-      obligationStatus: cert.obligationStatus,
-      breakdown: cert.breakdown,
+      cert: snapshot,
+      obligationStatus: snapshot.obligationStatus,
+      breakdown: snapshot.breakdown,
       isMonitoring: false,
       version: version
     })
