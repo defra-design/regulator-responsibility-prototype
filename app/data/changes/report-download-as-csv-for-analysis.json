@@ -1,0 +1,53 @@
+{
+  "slug": "report-download-as-csv-for-analysis",
+  "title": "Make the period report's download a CSV a spreadsheet can analyse",
+  "type": "change",
+  "categories": [
+    "data",
+    "content"
+  ],
+  "date": "2026-09-10",
+  "why": "Every field in the download was quoted, and a quoted field is a spreadsheet's cue to treat the value as text — an organisation ID had to be converted by hand before a formula would touch it.\n\n**What changed**\n\n- Both downloads are CSVs. They were single-sheet .xlsx files, which bought nothing: a spreadsheet opening a workbook takes every cell as the file gives it.\n- Organisation ID, Percentage met, Total obligation and Cancellations are written as numbers. Percentage met drops its % sign for the same reason — the heading already says percentage.\n- Two columns added on both populations: Total obligation (tonnes), the figure the percentage beside it is a share of, and Date submitted — named as the certificates page's Download all names it.\n- Compliance schemes carry Recycling obligations (Met / Not met) beside Regulation 43. A scheme holds the obligations of every member it represents.\n- Contact name and email are gone from both. This file is for analysing a period; chasing an organisation is a different job, and the certificates page's own download does it.\n- The Decision columns say Accepted or Cancelled. They fell back to the row's outcome wherever an organisation had a single decision, so a column expected to read Accepted read \"Regulation 43 compliant\".\n- Both links read Download report (CSV).\n\n**Also**\n\n- The title row above the header is gone. A stray row above a header is the one thing that stops a spreadsheet reading the header as a header.\n\n**Worth knowing**\n\n- A cell reads \"No data\" where the value cannot exist yet, and \"Not applicable\" where nothing was ever sent to carry a date.\n- Still one row per organisation: 390 producers, 14 schemes.",
+  "milestones": [
+    "coc-iteration-1",
+    "coc-iteration-2"
+  ],
+  "needs": [
+    "XC-3"
+  ],
+  "pages": [
+    {
+      "label": "Period report — direct producers",
+      "url": "/v3/certificates-of-compliance/main/dp-report?producer-type=direct-producer"
+    },
+    {
+      "label": "Period report — compliance schemes",
+      "url": "/v3/certificates-of-compliance/main/dp-report?producer-type=compliance-scheme"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "The download link",
+      "before": "changes/report-download-as-csv-for-analysis/before--the-download-link.png",
+      "after": "changes/report-download-as-csv-for-analysis/after--the-download-link.png"
+    }
+  ],
+  "samples": [
+    {
+      "label": "Direct producers",
+      "image": "changes/report-download-as-csv-for-analysis/csv--direct-producers.png",
+      "fit": true,
+      "url": "/v3/certificates-of-compliance/main/export-report-flat",
+      "caption": "The first six of 390 rows.",
+      "alt": "A spreadsheet with columns Organisation name, Organisation ID, User type, Recycling obligations, Percentage met, Total obligation (tonnes), Date submitted, Cancellations, then Decision 1, Decision 1 date, Decision 1 by and Decision 1 reason, repeated for Decision 2 and Decision 3. Organisation ID, Percentage met, Total obligation and Cancellations hold bare numbers; a Decision column reads Accepted or Cancelled."
+    },
+    {
+      "label": "Compliance schemes",
+      "image": "changes/report-download-as-csv-for-analysis/csv--compliance-schemes.png",
+      "fit": true,
+      "url": "/v3/certificates-of-compliance/main/export-scheme-report-flat",
+      "caption": "The first six of 14 rows. The same columns, plus Regulation 43.",
+      "alt": "The same spreadsheet for compliance schemes, with a Regulation 43 column reading Compliant before the Recycling obligations column reading Met, then Percentage met, Total obligation (tonnes), Date submitted, Cancellations and the decision columns."
+    }
+  ]
+}
