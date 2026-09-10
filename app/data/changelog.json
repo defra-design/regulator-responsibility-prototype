@@ -1,9 +1,33 @@
 {
-  "generatedAt": "2026-09-10T12:15:05.026Z",
+  "generatedAt": "2026-09-10T13:01:30.276Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": "dp-report-pending-and-single-download",
+        "title": "change(coc-report): count the producers still waiting on a decision",
+        "body": "Why the report resolved every certificate into a decided state, on the\nassumption it was read after the submission window shut. It is open all year,\nso at any point before 31 January some producers have sent a certificate the\nregulator has not yet decided — and they were being counted as not submitted.\n\nSubmitted (pending) is now a fourth state on the Submissions ring, blue, sat\nbetween the accepted states and the missing ones. 277 met, 78 not met, 20\npending, 15 not submitted — still the 390 in the middle of the ring.\n\nThe single-sheet download carries them too, so its row count is still the\npopulation, and the workbook gains a Submitted (pending) sheet. The compliance\nschemes half keeps the shape it was reviewed at.",
+        "date": "2026-09-10",
+        "isoDate": "2026-09-10T13:56:33+01:00",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "a696cf4ad0f8e2d7a08e11aa870d4396cdc60e6a",
+            "shortSha": "a696cf4",
+            "subject": "change(coc-report): count the producers still waiting on a decision",
+            "isoDate": "2026-09-10T13:56:33+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a696cf4ad0f8e2d7a08e11aa870d4396cdc60e6a"
+          },
+          {
+            "sha": "bb7990e80a648d74ca1e001ca8191e46b66ef3d3",
+            "shortSha": "bb7990e",
+            "subject": "change(coc-report): one download, and the sub-total names what it counts",
+            "isoDate": "2026-09-10T13:56:26+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/bb7990e80a648d74ca1e001ca8191e46b66ef3d3"
+          }
+        ]
+      },
       {
         "slug": "cancelled-tab-and-one-download-all",
         "title": "change(main): write the download's numbers as numbers, not quoted text",
@@ -1740,23 +1764,6 @@
             "subject": "style(allocation): match search results table to the submission tables",
             "isoDate": "2026-07-17T11:58:15+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4779407ce9b6210039025d96cec05a7567feebb9"
-          }
-        ]
-      },
-      {
-        "slug": "cancelled-tag-yellow",
-        "title": "style(coc): show the cancelled status tag in yellow",
-        "body": "Why cancelled was grey in most places and red in some, so the same status\nlooked like two different things depending on the page.\n\nCovers every surface that renders the tag: the certificate lists and\nsearch, the detail and history views, notifications, auto-accept,\nproducer view, registration allocation and v2.",
-        "date": "2026-07-17",
-        "isoDate": "2026-07-17T12:09:39+01:00",
-        "fileCount": 31,
-        "commits": [
-          {
-            "sha": "aafa7eb7d50c75df20ef5d6f48b17f131916679c",
-            "shortSha": "aafa7eb",
-            "subject": "style(coc): show the cancelled status tag in yellow",
-            "isoDate": "2026-07-17T12:09:39+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/aafa7eb7d50c75df20ef5d6f48b17f131916679c"
           }
         ]
       }
