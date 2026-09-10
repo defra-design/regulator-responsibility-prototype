@@ -11,6 +11,10 @@
  * The file is fetched live from the running prototype, so the picture cannot
  * drift from what the route actually produces.
  *
+ * Reads a CSV or an .xlsx — several exports here are workbooks, and reading one
+ * as text gives a table of binary. The response's content type decides, because
+ * the route names the file rather than the URL.
+ *
  * Images land in app/assets/images/changes/<slug>/ alongside the before/after
  * shots, at scale 1 to match them.
  *
@@ -117,6 +121,31 @@ function buildHtml (rows, maxRows) {
     (body.length === 0 ? '<p class="more">No data rows — this tab is empty.</p>' : '')
 }
 
+// The same table out of an .xlsx. Only the first sheet, and only its cell
+// text — the picture is of the columns, so the formatting the workbook carries
+// is not what is being shown.
+async function readWorkbook (res) {
+  const ExcelJS = require('exceljs')
+  const workbook = new ExcelJS.Workbook()
+  await workbook.xlsx.load(Buffer.from(await res.arrayBuffer()))
+
+  const sheet = workbook.worksheets[0]
+  if (!sheet) return []
+
+  const rows = []
+  sheet.eachRow(function (row) {
+    const cells = []
+    // Column-indexed, so a blank cell keeps its place rather than shifting
+    // every value after it one column to the left.
+    for (let at = 1; at <= sheet.columnCount; at++) {
+      const value = row.getCell(at).value
+      cells.push(value === null || value === undefined ? '' : String(value))
+    }
+    rows.push(cells)
+  })
+  return rows
+}
+
 async function main () {
   const argv = process.argv.slice(2)
   const positional = argv.filter(function (a) { return !a.startsWith('--') })
@@ -139,8 +168,14 @@ async function main () {
     console.error('Is the dev server running? (npm run dev)')
     process.exit(1)
   }
-  const rows = parseCsv(await res.text())
-  if (!rows.length) usage('that URL returned no CSV rows')
+  // Both kinds of export the prototype serves. A workbook is not text, so
+  // reading it as CSV gives a table of binary — the content type decides,
+  // because the route names the file, not the URL.
+  const contentType = res.headers.get('content-type') || ''
+  const rows = contentType.indexOf('spreadsheetml') !== -1
+    ? await readWorkbook(res)
+    : parseCsv(await res.text())
+  if (!rows.length) usage('that URL returned no rows')
 
   const changeDir = path.join(IMAGES_DIR, slugify(slug))
   fs.mkdirSync(changeDir, { recursive: true })
