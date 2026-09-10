@@ -136,6 +136,19 @@ function buildEventLog (cert) {
 }
 
 // ============================================
+// HELPER: One CSV cell
+// ============================================
+//
+// Always quote, escape an internal quote by doubling it, and defuse a leading
+// character a spreadsheet would read as a formula. Shared by every export on
+// these pages so two files cannot escape the same value differently.
+function csvEscape (val) {
+  var str = (val === undefined || val === null) ? '' : String(val)
+  if (/^[=+\-@\t\r]/.test(str)) str = "'" + str
+  return '"' + str.replace(/"/g, '""') + '"'
+}
+
+// ============================================
 // HELPER: Enrich certificates with obligation data
 // ============================================
 
@@ -1077,18 +1090,29 @@ function registerMainCocRoutes (router) {
       return String(b.dateIso || '').localeCompare(String(a.dateIso || ''))
     })
 
-    var shown = capToWholeProducers(rows, CANCELLED_TAB_LIMIT)
+    var shown = capToWholeProducers(rows, CANCELLED_TAB_LIMIT[producerType])
     return { data: shown, count: shown.length }
   }
 
-  // How many cancelled submissions the tab shows.
+  // How many cancelled submissions the tab shows, per population.
   //
-  // The population really holds 45 of them across 36 producers, which is a
-  // third of everyone the regulator has cancelled and does not read as a year
-  // of casework — the period report closes its own window on eight for the same
-  // reason. This is a display cap and nothing else: the Not submitted tab, the
-  // Download all and the period report all still count every cancellation.
-  var CANCELLED_TAB_LIMIT = 8
+  // A count rather than a share, because the two populations are different
+  // sizes and a proportion of each would read wrongly at both ends. The live
+  // data holds 45 cancellations across 336 direct producers and 5 across 14
+  // compliance schemes — a third of the producers cancelled and a third of the
+  // schemes, neither of which reads as a year of casework. The period report
+  // closes its own window on the same judgement: eight cancellations for the
+  // producers, two for the schemes.
+  //
+  // Fourteen schemes is a list to read rather than a period to report on, so
+  // one cancellation is enough to show the shape of it.
+  //
+  // A display cap and nothing else. The Not submitted tab, the Download all and
+  // the period report all still count every cancellation.
+  var CANCELLED_TAB_LIMIT = {
+    'direct-producer': 8,
+    'compliance-scheme': 1
+  }
 
   // Cut the list to the limit WITHOUT splitting a producer.
   //
@@ -1111,7 +1135,7 @@ function registerMainCocRoutes (router) {
   }
 
   // ------------------------------------------
-  // GET|POST /main/export-all — every producer, one spreadsheet
+  // GET|POST /main/export-all — every producer, one file
   // ------------------------------------------
   //
   // The whole population in one file, whatever state each producer is in, for
@@ -1163,9 +1187,9 @@ function registerMainCocRoutes (router) {
 
     var columns = [
       { label: 'Organisation name', value: function (r) { return r.cert.orgName } },
-      // A number, not text. As text it has to be converted before a formula
-      // will touch it, which was a step being done by hand on every download.
-      { label: 'Organisation ID', value: function (r) { return r.cert.orgId }, numeric: true },
+      // Written bare, so a spreadsheet reads it as a number on import rather
+      // than as text that has to be converted before a formula will touch it.
+      { label: 'Organisation ID', value: function (r) { return r.cert.orgId } },
       // Which of the page's lists this producer is in. One value per row and
       // every row has one, so filtering this column splits the population into
       // the tabs and nothing else. Cancelled is not among them: a cancellation
@@ -1188,7 +1212,7 @@ function registerMainCocRoutes (router) {
 
     columns.push(
       { label: 'Recycling obligations', value: function (r) { return r.cert.obligationStatus === 'met' ? 'Met' : 'Not met' } },
-      { label: 'Percentage met', value: function (r) { return r.cert.obligationPercent }, numeric: true },
+      { label: 'Percentage met', value: function (r) { return r.cert.obligationPercent } },
       // What the producer is obligated to recycle across every material, which
       // is the figure the percentage beside it is a share of. Without it the
       // percentage cannot be weighted against anything — a shortfall of 2% on
@@ -1199,8 +1223,7 @@ function registerMainCocRoutes (router) {
           return (r.cert.breakdown || []).reduce(function (sum, m) {
             return sum + (m.obligationTonnes || 0)
           }, 0)
-        },
-        numeric: true
+        }
       },
       {
         label: 'Date submitted',
@@ -1212,7 +1235,7 @@ function registerMainCocRoutes (router) {
       // How many times this producer has been cancelled, and nothing else about
       // it. Above zero is the Cancelled tab's membership; what happened next,
       // when and why are in the decision columns at the end of the row.
-      { label: 'Cancellations', value: function (r) { return r.cancellations }, numeric: true },
+      { label: 'Cancellations', value: function (r) { return r.cancellations } },
       { label: 'Contact name', value: function (r) { return (r.cert.contact || {}).name || 'No data' } },
       { label: 'Contact email', value: function (r) { return (r.cert.contact || {}).email || 'No data' } },
       { label: 'Contact phone', value: function (r) { return (r.cert.contact || {}).phone || 'No data' } }
@@ -1240,23 +1263,25 @@ function registerMainCocRoutes (router) {
       })(step)
     }
 
+    // NO TITLE ROW, unlike the per-tab exports. Those name the list they hold,
+    // which this one does not need — it holds all of them — and a stray row
+    // above the header is the one thing that stops a spreadsheet reading the
+    // header as a header. Filtering is what this file is for.
+    var lines = [columns.map(function (col) { return csvEscape(col.label) }).join(',')]
+    rows.forEach(function (row) {
+      lines.push(columns.map(function (col) { return csvEscape(col.value(row)) }).join(','))
+    })
+
     var downloadedOn = new Date()
     var pad = function (n) { return String(n).padStart(2, '0') }
     var fileDate = pad(downloadedOn.getDate()) + '-' + pad(downloadedOn.getMonth() + 1) +
       '-' + downloadedOn.getFullYear()
+    var filename = COMPLIANCE_YEAR + '-csoc-' +
+      (isCs ? 'compliance-schemes' : 'direct-producers') + '-all-' + fileDate + '.csv'
 
-    sendWorkbook(res, reportWorkbook.buildSingleSheetWorkbook({
-      sheetName: 'All submissions',
-      headers: columns.map(function (col) { return col.label }),
-      rows: rows.map(function (row) {
-        return columns.map(function (col) { return col.value(row) })
-      }),
-      numericHeaders: columns.filter(function (col) { return col.numeric })
-        .map(function (col) { return col.label }),
-      downloadedOn: downloadedOn,
-      filename: COMPLIANCE_YEAR + '-csoc-' +
-        (isCs ? 'compliance-schemes' : 'direct-producers') + '-all-' + fileDate + '.xlsx'
-    }))
+    res.setHeader('Content-Type', 'text/csv')
+    res.setHeader('Content-Disposition', 'attachment; filename="' + filename + '"')
+    res.send(lines.join('\n'))
   }
 
   router.get('/certificates-of-compliance/main/export-all', buildAllExport)
@@ -2224,16 +2249,6 @@ function registerMainCocRoutes (router) {
           return ra - rb
         })
         .map(function (entry) { return entry.cert })
-    }
-
-    function csvEscape (val) {
-      var str = (val === undefined || val === null) ? '' : String(val)
-      // Prevent CSV formula injection by prefixing dangerous characters
-      if (/^[=+\-@\t\r]/.test(str)) {
-        str = "'" + str
-      }
-      // Always quote and escape internal double quotes
-      return '"' + str.replace(/"/g, '""') + '"'
     }
 
     function notSubmitted (cert) {

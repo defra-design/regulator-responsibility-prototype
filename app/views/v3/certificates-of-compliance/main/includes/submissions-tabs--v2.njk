@@ -245,11 +245,10 @@
 {# The download, above the tabs, because it is a download of all of them.
 
    A link rather than a button: it submits nothing, it leaves the page with the
-   whole population. app-table-download upgrades the click to carry a sorted
-   table's current order; nothing on this page sorts the whole population, so
-   the file is the same either way. #}
+   whole population. Named for the format it actually serves, as the per-tab
+   links it replaced were. #}
 <p class="govuk-body govuk-!-margin-bottom-4">
-  <a class="govuk-link" href="/{{ version }}/certificates-of-compliance/main/export-all?producer-type={{ producerType }}">Download all (spreadsheet)</a>
+  <a class="govuk-link" href="/{{ version }}/certificates-of-compliance/main/export-all?producer-type={{ producerType }}">Download all (CSV)</a>
 </p>
 
 <div class="govuk-tabs" data-module="govuk-tabs">

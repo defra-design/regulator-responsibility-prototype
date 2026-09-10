@@ -244,68 +244,6 @@ function buildReportWorkbook (report, opts) {
 }
 
 /**
- * One table as a one-sheet workbook.
- *
- * The Excel plumbing every single-sheet download needs — a width per column, a
- * bold frozen header row, an autofilter across the whole header — with the
- * table itself handed in. Shared, so the report's single sheet and the
- * certificate list's Download all cannot format themselves differently.
- *
- * `numericHeaders` names the columns to write as NUMBERS rather than as text.
- * An organisation ID stored as text has to be converted before a formula will
- * touch it, which is a step someone was doing by hand on every download.
- *
- * @param {Object} opts - { sheetName, headers, rows, numericHeaders, filename,
- *                          downloadedOn }. rows are arrays of cells, in the
- *                          order headers gives.
- * @returns {Promise<Object>} { filename, body }
- */
-async function buildSingleSheetWorkbook (opts) {
-  const options = opts || {}
-  const headers = options.headers || []
-  const numeric = {}
-  ;(options.numericHeaders || []).forEach(function (label) { numeric[label] = true })
-
-  const workbook = new ExcelJS.Workbook()
-  workbook.created = options.downloadedOn || new Date()
-
-  const worksheet = workbook.addWorksheet(options.sheetName)
-  worksheet.columns = headers.map(function (label) {
-    return { header: label, key: label, width: widthFor(label) }
-  })
-
-  ;(options.rows || []).forEach(function (cells) {
-    worksheet.addRow(cells.map(function (cell, at) {
-      // Only where the column asked for it, and only where the cell actually
-      // holds a number — a blank stays blank rather than becoming a zero, which
-      // would read as a real figure in a column anyone sums.
-      if (!numeric[headers[at]]) return cell
-      if (cell === null || cell === undefined || cell === '') return cell
-      const asNumber = Number(cell)
-      return isNaN(asNumber) ? cell : asNumber
-    }))
-  })
-
-  // Plain integers. Without this Excel is free to show a six-figure ID in
-  // scientific notation once the column is narrowed.
-  headers.forEach(function (label, at) {
-    if (numeric[label]) worksheet.getColumn(at + 1).numFmt = '0'
-  })
-
-  worksheet.getRow(1).font = { bold: true }
-  worksheet.views = [{ state: 'frozen', ySplit: 1 }]
-  worksheet.autoFilter = {
-    from: { row: 1, column: 1 },
-    to: { row: 1, column: headers.length }
-  }
-
-  return {
-    filename: options.filename,
-    body: await workbook.xlsx.writeBuffer()
-  }
-}
-
-/**
  * A population's OTHER file: the whole period on one sheet, one row per
  * organisation.
  *
@@ -318,20 +256,33 @@ async function buildSingleSheetWorkbook (opts) {
  * @param {Object} opts - { complianceYear, downloadedOn, filePrefix }
  * @returns {Promise<Object>} { filename, body }
  */
-function buildFlatReportWorkbook (report, outcomeRows, opts) {
+async function buildFlatReportWorkbook (report, outcomeRows, opts) {
   const options = opts || {}
+  const downloadedOn = options.downloadedOn || new Date()
   const table = cocReport.buildFlatReportTable(report, outcomeRows, options)
 
-  return buildSingleSheetWorkbook({
-    sheetName: FLAT_SHEET_NAME,
-    headers: table.headers,
-    rows: table.rows,
-    downloadedOn: options.downloadedOn,
+  const workbook = new ExcelJS.Workbook()
+  workbook.created = downloadedOn
+
+  const worksheet = workbook.addWorksheet(FLAT_SHEET_NAME)
+  worksheet.columns = table.headers.map(function (label) {
+    return { header: label, key: label, width: widthFor(label) }
+  })
+  table.rows.forEach(function (cells) { worksheet.addRow(cells) })
+  worksheet.getRow(1).font = { bold: true }
+  worksheet.views = [{ state: 'frozen', ySplit: 1 }]
+  worksheet.autoFilter = {
+    from: { row: 1, column: 1 },
+    to: { row: 1, column: table.headers.length }
+  }
+
+  return {
     // One definition of what this download is called, in coc-report.js, with
     // the extension corrected here — the file is the same report under the
     // same name, and only its format changed.
-    filename: cocReport.flatReportFilename(options).replace(/\.csv$/, '.xlsx')
-  })
+    filename: cocReport.flatReportFilename(options).replace(/\.csv$/, '.xlsx'),
+    body: await workbook.xlsx.writeBuffer()
+  }
 }
 
 /**
@@ -350,6 +301,5 @@ function buildSchemeReportWorkbook (schemeReport, opts) {
 module.exports = {
   buildReportWorkbook,
   buildFlatReportWorkbook,
-  buildSchemeReportWorkbook,
-  buildSingleSheetWorkbook
+  buildSchemeReportWorkbook
 }
