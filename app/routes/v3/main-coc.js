@@ -2614,12 +2614,20 @@ function registerMainCocRoutes (router) {
   // organisation, which is the shape to filter. See "THE PERIOD AS ONE SHEET"
   // in app/lib/coc-report.js for what each column is for.
   //
-  // Both halves are WORKBOOKS, not CSVs, so the two downloads off the report
-  // page are the same kind of file. The sheets themselves are unchanged.
+  // CSVs, not workbooks. Each is a single sheet — a header and a row per
+  // organisation — so the workbook format bought nothing and cost the reader a
+  // conversion: a spreadsheet asked to open an .xlsx takes every cell as the
+  // file gives it, where a CSV lets the numbers arrive as numbers.
+
+  function sendCsv (res, file) {
+    res.setHeader('Content-Type', 'text/csv')
+    res.setHeader('Content-Disposition', 'attachment; filename="' + file.filename + '"')
+    res.send(file.body)
+  }
 
   function buildFlatReportExport (req, res) {
     var report = buildReport(req)
-    sendWorkbook(res, reportWorkbook.buildFlatReportWorkbook(
+    sendCsv(res, cocReport.buildFlatReportCsv(
       report,
       cocReport.buildCombinedReportRows(report),
       {
@@ -2631,7 +2639,7 @@ function registerMainCocRoutes (router) {
 
   function buildFlatSchemeReportExport (req, res) {
     var report = buildSchemeReport(req)
-    sendWorkbook(res, reportWorkbook.buildFlatReportWorkbook(
+    sendCsv(res, cocReport.buildFlatReportCsv(
       report,
       cocReport.buildCombinedSchemeRows(report),
       {

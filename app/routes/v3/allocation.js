@@ -1804,16 +1804,23 @@ function registerM3AllocationRoutes (router) {
       })
   }
 
+  // CSVs, not workbooks — see the block of the same name in main-coc.js.
+  function sendAdminCsv (res, file) {
+    res.setHeader('Content-Type', 'text/csv')
+    res.setHeader('Content-Disposition', 'attachment; filename="' + file.filename + '"')
+    res.send(file.body)
+  }
+
   function buildAdminFlatReport (req, res) {
     var report = buildAdminReport(req)
-    sendAdminWorkbook(res, reportWorkbook.buildFlatReportWorkbook(
+    sendAdminCsv(res, cocReport.buildFlatReportCsv(
       report, cocReport.buildCombinedReportRows(report),
       { complianceYear: COMPLIANCE_YEAR, population: 'Direct producers', filePrefix: 'direct-producers' }))
   }
 
   function buildAdminFlatSchemeReport (req, res) {
     var report = buildAdminSchemeReport(req)
-    sendAdminWorkbook(res, reportWorkbook.buildFlatReportWorkbook(
+    sendAdminCsv(res, cocReport.buildFlatReportCsv(
       report, cocReport.buildCombinedSchemeRows(report),
       {
         complianceYear: COMPLIANCE_YEAR,
