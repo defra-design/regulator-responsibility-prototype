@@ -134,13 +134,16 @@
 
    FINAL STATE is what the report cannot say. The report is a year-end artefact
    and every certificate in it has reached a terminal state; this page is live,
-   so the column says where the producer is now — whether the re-submission has
-   arrived and been accepted, is waiting to be reviewed, or is still owed.
+   so the column says what became of the submission that replaced this one —
+   whether it arrived and was accepted, is waiting to be reviewed, or is still
+   owed.
 
-   It is the producer's state, not the cancelled submission's: a cancellation
-   ends a submission and leaves a new one owing, so a producer that has not come
-   back reads Not submitted. Every row for a producer therefore carries the same
-   final state, which is correct — there is one producer and one position.
+   It is that submission's state, not the producer's. A producer can only have
+   one submission pending, accepted or owed at a time, so a live state appears
+   on one row and one row only: its most recent cancellation. Anything before
+   that was superseded and reads Cancelled. A producer cancelled twice and now
+   waiting on a review reads Cancelled on the older row and Pending on the
+   newer.
 
    No obligation and no percentage columns. Those describe a producer's whole
    year, and a row here is one decision inside it. #}
@@ -188,8 +191,11 @@
                 {% if row.reason %}{{ row.reason }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
               </td>
               {# Sorted in the order the regulator works: still owed first, then
-                 waiting to be reviewed, then done. #}
-              <td class="govuk-table__cell" data-sort-value="{% if row.finalState == 'Not submitted' %}1{% elif row.finalState == 'Pending' %}2{% else %}3{% endif %}">
+                 waiting to be reviewed, then done, then the superseded rows —
+                 a cancellation replaced by another cancellation is the one row
+                 with nothing to act on, because the row below it carries what
+                 happened next. #}
+              <td class="govuk-table__cell" data-sort-value="{% if row.finalState == 'Not submitted' %}1{% elif row.finalState == 'Pending' %}2{% elif row.finalState == 'Cancelled' %}4{% else %}3{% endif %}">
                 {{ govukTag({ text: row.finalState, classes: row.finalStateClass + " govuk-!-font-size-16" }) }}
               </td>
             </tr>

@@ -1000,13 +1000,25 @@ function registerMainCocRoutes (router) {
   // one row each could name only the most recent reason and the most recent
   // caseworker.
   //
-  // Final state is the producer's live position, read off the last of its
-  // current-year submissions rather than derived here — buildCurrentYearSubmissions
-  // is what the tabs themselves are built from, so a producer's final state
-  // here and the tab it appears in cannot disagree. A cancellation ends a
-  // submission and leaves the producer owing a new one, so a producer that has
-  // not come back reads Not submitted rather than Cancelled: the cancellation
-  // is the row, not the state.
+  // FINAL STATE IS THE SUBMISSION THAT REPLACED THIS ONE, not the producer's
+  // position. A producer can only have one submission pending, accepted or
+  // owed at a time — the most recent — so a producer's live state can appear
+  // on one row and one row only. Everything before it was superseded and
+  // stays cancelled.
+  //
+  // So the state a row shows is the state of the NEXT submission in that
+  // producer's sequence: for its most recent cancellation that is the live
+  // one, and for any earlier cancellation it is a submission that was itself
+  // cancelled. A producer cancelled twice and now waiting on a review reads
+  // Cancelled on the older row and Pending on the newer, which is the truth
+  // of it — reading Pending twice said the producer had two live submissions.
+  //
+  // Both halves come off buildCurrentYearSubmissions, which is what the tabs
+  // themselves are built from, so a row here and the tab a producer appears in
+  // cannot disagree. It splits the year at each cancellation: submissions 0..n-1
+  // are the cancelled ones in order, and submission n is the live one. So the
+  // cancelled submission at index i is replaced by the submission at i + 1,
+  // and the last cancellation is the only one whose replacement is live.
   function buildCancellationsTab (req, producerType) {
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
       .filter(function (cert) { return cert.type === producerType })
@@ -1014,10 +1026,18 @@ function registerMainCocRoutes (router) {
     var rows = []
     allCerts.forEach(function (cert) {
       var submissions = buildCurrentYearSubmissions(cert)
-      var current = submissions[submissions.length - 1]
+      // One per cancelled submission, in the same order, so an index into one
+      // list is an index into the other.
+      var cancellations = buildEventLog(cert).filter(function (entry) {
+        return entry.action === 'Cancelled'
+      })
 
-      buildEventLog(cert).forEach(function (event) {
-        if (event.action !== 'Cancelled') return
+      submissions.forEach(function (submission, index) {
+        if (submission.status !== 'Cancelled') return
+        var event = cancellations[index]
+        if (!event) return
+        var replacedBy = submissions[index + 1]
+
         rows.push({
           orgName: event.orgName,
           orgId: event.orgId,
@@ -1025,11 +1045,11 @@ function registerMainCocRoutes (router) {
           dateIso: event.dateIso,
           by: event.by,
           reason: event.reason,
-          finalState: current.status,
-          finalStateClass: current.statusClass,
+          finalState: replacedBy.status,
+          finalStateClass: replacedBy.statusClass,
           // The cancelled submission itself, which is what the row is about.
           viewUrl: event.viewUrl,
-          currentUrl: current.viewUrl
+          replacedByUrl: replacedBy.viewUrl
         })
       })
     })

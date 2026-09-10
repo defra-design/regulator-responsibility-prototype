@@ -2,13 +2,25 @@
   "slug": "cancelled-tab-and-one-download-all",
   "title": "Add a cancelled tab and one download to the certificates list",
   "type": "new",
-  "categories": ["logic", "visual"],
+  "categories": [
+    "logic",
+    "visual"
+  ],
   "date": "2026-09-10",
-  "why": "The client asked whether the reporting need could be met by iterating this page rather than by building a report beside it. This is that version of the page, at /certificates--v2. The current page is untouched, so the two can be compared.\n\n**Cancelled tab**\n\n- One row per cancellation, not per producer. Several producers have been cancelled more than once — 45 cancellations across 36 direct producers — and a row each could name only the most recent reason and caseworker.\n- Columns: organisation name, organisation ID, date cancelled, cancelled by, reason, final state.\n- Final state is where the producer is NOW: Pending, Accepted, or Not submitted. The period report cannot say this. It is a year-end artefact and every certificate in it has already reached a terminal state.\n- A producer that has not come back reads Not submitted, not Cancelled. The cancellation ends a submission and leaves a new one owing; the cancellation is the row, not the state.\n- The tab's count is cancellations, so it does not reconcile to the other three tabs, which count producers.\n\n**Download all**\n\n- One spreadsheet above the tabs, replacing the four per-tab CSVs. Three of those four overlapped, because a cancelled producer is in both Cancelled and Not submitted.\n- One row per producer, every producer once, so a filter on Status reproduces the tabs exactly: 266 pending, 38 accepted, 32 not submitted, 336 in the file.\n- Cancellations are a count plus the decisions in order, never extra rows.\n- Columns are those on screen, plus total obligation in tonnes, the cancellation count, contact name, email and phone, and each decision with its date, who took it and why. Compliance schemes also carry Regulation 43.\n- Organisation ID is written as a number, so it can be used in a formula without being converted first.\n\n**Open question**\n\n- Contact details are kept here, because this file replaces the per-tab downloads that carried them and the Not submitted list is the chase list. Earlier feedback asked for them off the period report. Confirm whether that applies to this file too.",
-  "needs": ["CM-4", "AI-3"],
+  "why": "The client asked whether the reporting need could be met by iterating this page rather than by building a report beside it. This is that version of the page, at /certificates--v2. The current page is untouched, so the two can be compared.\n\n**Cancelled tab**\n\n- One row per cancellation, not per producer. 45 cancellations across 36 direct producers, and 9 of those producers were cancelled more than once.\n- Columns: organisation name, organisation ID, date cancelled, cancelled by, reason, final state.\n- Final state is what became of the submission that REPLACED this one — not the producer's position. A producer can only have one submission pending, accepted or owed at a time, so a live state appears on one row and one row only: its most recent cancellation.\n- Anything before that was superseded and reads Cancelled. A producer cancelled twice and now waiting on a review reads Cancelled on the older row and Pending on the newer.\n- The period report cannot show this column at all. It is a year-end artefact, and every certificate in it has already reached a terminal state.\n- The tab's count is cancellations, so it does not reconcile to the other three tabs, which count producers.\n\n**Download all**\n\n- One spreadsheet above the tabs, replacing the four per-tab CSVs. Three of those four overlapped, because a cancelled producer is in both Cancelled and Not submitted.\n- One row per producer, every producer once, so a filter on Status reproduces the tabs exactly: 266 pending, 38 accepted, 32 not submitted, 336 in the file.\n- Cancellations are a count plus the decisions in order, never extra rows.\n- Columns are those on screen, plus total obligation in tonnes, the cancellation count, contact name, email and phone, and each decision with its date, who took it and why. Compliance schemes also carry Regulation 43.\n- Organisation ID is written as a number, so it can be used in a formula without being converted first.\n\n**Open question**\n\n- Contact details are kept here, because this file replaces the per-tab downloads that carried them and the Not submitted list is the chase list. Earlier feedback asked for them off the period report. Confirm whether that applies to this file too.",
+  "needs": [
+    "CM-4",
+    "AI-3"
+  ],
   "pages": [
-    { "label": "Certificates list, v2 — cancelled tab", "url": "/v3/certificates-of-compliance/main/certificates--v2#cancelled" },
-    { "label": "Certificates list, current", "url": "/v3/certificates-of-compliance/main/certificates" }
+    {
+      "label": "Certificates list, v2 — cancelled tab",
+      "url": "/v3/certificates-of-compliance/main/certificates--v2#cancelled"
+    },
+    {
+      "label": "Certificates list, current",
+      "url": "/v3/certificates-of-compliance/main/certificates"
+    }
   ],
   "beforeAfter": [
     {
@@ -23,8 +35,8 @@
       "url": "/v3/certificates-of-compliance/main/certificates--v2#cancelled",
       "image": "changes/cancelled-tab-and-one-download-all/sample--cancelled-tab.png",
       "fit": true,
-      "caption": "The first rows of the cancelled tab for direct producers. Producers cancelled twice appear twice.",
-      "alt": "A table headed 45 cancelled submissions, with columns Organisation name, Organisation ID, Date cancelled, Cancelled by, Reason and Final state. Aston & Fincher Limited, HERO UK FOODS LIMITED, O-I Glass Limited and Suncrop Produce Limited each appear on two rows with different dates and reasons. Final state shows a blue Pending tag, a grey Not submitted tag or a green Accepted tag."
+      "caption": "The first rows of the cancelled tab for direct producers. A producer cancelled twice carries its live state on the newer row only; the older one is superseded.",
+      "alt": "A table headed 45 cancelled submissions, with columns Organisation name, Organisation ID, Date cancelled, Cancelled by, Reason and Final state. Aston & Fincher Limited, HERO UK FOODS LIMITED, O-I Glass Limited and Suncrop Produce Limited each appear on two rows with different dates and reasons. On each of those pairs the newer row shows a blue Pending, grey Not submitted or green Accepted tag, and the older row shows a yellow Cancelled tag."
     },
     {
       "label": "Download all — direct producers",
