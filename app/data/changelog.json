@@ -1,17 +1,24 @@
 {
-  "generatedAt": "2026-09-10T11:06:55.260Z",
+  "generatedAt": "2026-09-10T11:16:41.658Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "cancelled-tab-and-one-download-all",
-        "title": "fix(main): a cancelled row shows the state of the submission that replaced it",
-        "body": "Why every row for a producer carried the producer's current position, so a\nproducer cancelled twice and now waiting on a review read Pending on both of\nits rows — saying it had two live submissions. A producer can only have one\nsubmission pending, accepted or owed at a time.\n\nEach row is a submission, so it now shows what became of the submission that\nreplaced it. For a producer's most recent cancellation that is the live one;\nfor anything earlier it is a submission that was itself cancelled, so those\nrows read Cancelled and are sorted last — there is nothing to act on there,\nbecause the row above carries what happened next.\n\nNine of the 36 cancelled direct producers have two rows, and none of them now\nshows a live state twice.",
+        "title": "change(main): cancelled rows say what happened next, not a status",
+        "body": "Why the tabs either side of this one are lists of producers, one row each, so\na status column in a list of submissions got read as the producer's status —\nthe one thing a row here cannot tell you, because the producer's live\nsubmission is a different row in a different tab.\n\nThe last column now states what became of THIS submission: not re-submitted,\nor re-submitted and now pending, accepted, or cancelled again. It is a fact\nabout the row and never about the producer, so two rows for one producer say\ntwo different true things and neither can be misread.\n\nWords rather than a tag, for the same reason — a tag is how every other list\nhere shows a status. The wording carries the signpost: \"now pending\" says\nwhich tab that producer's live submission is in.",
         "date": "2026-09-10",
-        "isoDate": "2026-09-10T12:06:54+01:00",
+        "isoDate": "2026-09-10T12:16:40+01:00",
         "fileCount": 8,
         "commits": [
+          {
+            "sha": "928dfaed37f946c8324a0cb5fa606a506725dd4d",
+            "shortSha": "928dfae",
+            "subject": "change(main): cancelled rows say what happened next, not a status",
+            "isoDate": "2026-09-10T12:16:40+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/928dfaed37f946c8324a0cb5fa606a506725dd4d"
+          },
           {
             "sha": "fb190952254ce64ae1347d2704854a7bdfed45e5",
             "shortSha": "fb19095",
