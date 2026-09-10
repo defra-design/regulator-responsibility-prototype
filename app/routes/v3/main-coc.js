@@ -127,6 +127,14 @@ function buildHistoryWithLinks (cert) {
   return cocUtils.buildHistoryWithLinks(cert, submissionUrlsFor(cert))
 }
 
+// The producer's accept and cancel decisions in order, each linked to the
+// submission it was taken on. The report reads the cohort through this; the
+// v2 list page reads the cancellations and the decision block through it too,
+// so the two cannot describe one producer's period differently.
+function buildEventLog (cert) {
+  return cocUtils.buildEventLog(cert, submissionUrlsFor(cert))
+}
+
 // ============================================
 // HELPER: Enrich certificates with obligation data
 // ============================================
@@ -953,6 +961,242 @@ function registerMainCocRoutes (router) {
 
     res.render(version + '/certificates-of-compliance/main/certificates', data)
   })
+
+  // ------------------------------------------
+  // GET /main/certificates--v2 — list page, second iteration
+  // ------------------------------------------
+  //
+  // The same four lists as the page beside it, with the two things the client
+  // asked for after seeing the period report:
+  //
+  //   A CANCELLED TAB, one row per cancellation. The report's cancelled-
+  //   submissions table has the same grain and the same first five columns, so
+  //   a producer cancelled twice is two rows here as it is there. What the
+  //   report cannot say is where that producer is NOW — it is a year-end
+  //   artefact and every certificate in it has reached a terminal state — so
+  //   the tab adds the final state, which is the live status of whatever the
+  //   producer owes or has sent since.
+  //
+  //   ONE DOWNLOAD, above the tabs. Four per-tab CSVs meant four files to
+  //   stitch together before anyone could count anything across the year; one
+  //   spreadsheet of every producer in every state, filterable by column, is
+  //   what the reporting need actually was. The per-tab links come off, so
+  //   there is one file rather than five that partly overlap.
+  //
+  // certificates.njk is untouched — this is a variant beside it, on the naming
+  // main/ already uses for one (certificates--five-tabs, certificates--sub-nav).
+  router.get('/certificates-of-compliance/main/certificates--v2', function (req, res) {
+    var data = getSimplifiedTabsData(req)
+    data.cancellationsTab = buildCancellationsTab(req, data.producerType)
+    res.render(version + '/certificates-of-compliance/main/certificates--v2', data)
+  })
+
+  // ------------------------------------------
+  // HELPER: Every cancellation in the period, one row each
+  // ------------------------------------------
+  //
+  // One row per CANCELLATION, not per producer. The two are not the same list:
+  // several producers have been cancelled more than once, and a tab that showed
+  // one row each could name only the most recent reason and the most recent
+  // caseworker.
+  //
+  // Final state is the producer's live position, read off the last of its
+  // current-year submissions rather than derived here — buildCurrentYearSubmissions
+  // is what the tabs themselves are built from, so a producer's final state
+  // here and the tab it appears in cannot disagree. A cancellation ends a
+  // submission and leaves the producer owing a new one, so a producer that has
+  // not come back reads Not submitted rather than Cancelled: the cancellation
+  // is the row, not the state.
+  function buildCancellationsTab (req, producerType) {
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+      .filter(function (cert) { return cert.type === producerType })
+
+    var rows = []
+    allCerts.forEach(function (cert) {
+      var submissions = buildCurrentYearSubmissions(cert)
+      var current = submissions[submissions.length - 1]
+
+      buildEventLog(cert).forEach(function (event) {
+        if (event.action !== 'Cancelled') return
+        rows.push({
+          orgName: event.orgName,
+          orgId: event.orgId,
+          date: event.date,
+          dateIso: event.dateIso,
+          by: event.by,
+          reason: event.reason,
+          finalState: current.status,
+          finalStateClass: current.statusClass,
+          // The cancelled submission itself, which is what the row is about.
+          viewUrl: event.viewUrl,
+          currentUrl: current.viewUrl
+        })
+      })
+    })
+
+    // Organisation ascending, and newest first within a producer — the order
+    // the cancelled table on the report opens in, so a reader moving between
+    // the two pages finds the same names in the same places. The header claims
+    // this sort, so the rows have to arrive in it.
+    rows.sort(function (a, b) {
+      if (a.orgName !== b.orgName) return a.orgName.localeCompare(b.orgName)
+      return String(b.dateIso || '').localeCompare(String(a.dateIso || ''))
+    })
+
+    return { data: rows, count: rows.length }
+  }
+
+  // ------------------------------------------
+  // GET|POST /main/export-all — every producer, one spreadsheet
+  // ------------------------------------------
+  //
+  // The whole population in one file, whatever state each producer is in, for
+  // management reporting: the reader filters the columns rather than opening
+  // four downloads and matching them up.
+  //
+  // ONE ROW PER PRODUCER, and every producer in the population exactly once, so
+  // the row count is the size of the population and a filter on Status
+  // reproduces the tabs. The cancellations are therefore a COUNT and a block of
+  // decision columns, never extra rows — the same shape the period report's
+  // single sheet has, which is the file this was asked to carry the data of.
+  //
+  // Scoped to the sub-navigation's population. Direct producers and compliance
+  // schemes are judged on different things and are never added together, so one
+  // file holding both would need a column the reader has to filter on before
+  // any total in it means anything.
+  //
+  // Two ways in, one builder, as the per-tab export had:
+  //   GET   the plain link — the page's default order (also the no-JS path)
+  //   POST  carries `_row-order` from a sorted table. Nothing on this page
+  //         sorts the whole population, so it is the same file either way.
+  function buildAllExport (req, res) {
+    var producerType = req.query['producer-type']
+    if (producerType !== 'direct-producer' && producerType !== 'compliance-scheme') {
+      producerType = 'direct-producer'
+    }
+    var isCs = producerType === 'compliance-scheme'
+
+    var certs = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+      .filter(function (cert) { return cert.type === producerType })
+      .sort(function (a, b) { return a.orgName.localeCompare(b.orgName) })
+
+    // Each producer's period, resolved once: where it is now, how many times it
+    // has been cancelled, and every decision in order.
+    var rows = certs.map(function (cert) {
+      var submissions = buildCurrentYearSubmissions(cert)
+      var current = submissions[submissions.length - 1]
+      var decisions = buildEventLog(cert)
+      return {
+        cert: cert,
+        status: current.status,
+        // The date on the submission the producer is on now. A cancelled
+        // producer's owed submission has none — it has not been sent.
+        submissionDate: current.date,
+        cancellations: decisions.filter(function (d) { return d.action === 'Cancelled' }).length,
+        decisions: decisions
+      }
+    })
+
+    var columns = [
+      { label: 'Organisation name', value: function (r) { return r.cert.orgName } },
+      // A number, not text. As text it has to be converted before a formula
+      // will touch it, which was a step being done by hand on every download.
+      { label: 'Organisation ID', value: function (r) { return r.cert.orgId }, numeric: true },
+      // Which of the page's lists this producer is in. One value per row and
+      // every row has one, so filtering this column splits the population into
+      // the tabs and nothing else. Cancelled is not among them: a cancellation
+      // ends a submission rather than being a state a producer sits in, and the
+      // Cancellations column below is what that is read from.
+      { label: 'Status', value: function (r) { return r.status } }
+    ]
+
+    if (isCs) {
+      columns.push({
+        label: 'Regulation 43',
+        // A certificate that was never submitted has not declared reg 43 — that
+        // is absent data, not a compliance judgement.
+        value: function (r) {
+          if (r.status === 'Not submitted') return 'No data'
+          return r.cert.reg43Status === 'compliant' ? 'Compliant' : 'Not compliant'
+        }
+      })
+    }
+
+    columns.push(
+      { label: 'Recycling obligations', value: function (r) { return r.cert.obligationStatus === 'met' ? 'Met' : 'Not met' } },
+      { label: 'Percentage met', value: function (r) { return r.cert.obligationPercent }, numeric: true },
+      // What the producer is obligated to recycle across every material, which
+      // is the figure the percentage beside it is a share of. Without it the
+      // percentage cannot be weighted against anything — a shortfall of 2% on
+      // 40 tonnes and on 40,000 are not the same problem.
+      {
+        label: 'Total obligation (tonnes)',
+        value: function (r) {
+          return (r.cert.breakdown || []).reduce(function (sum, m) {
+            return sum + (m.obligationTonnes || 0)
+          }, 0)
+        },
+        numeric: true
+      },
+      {
+        label: 'Date submitted',
+        value: function (r) {
+          if (r.submissionDate) return formatDisplayDate(r.submissionDate)
+          return r.status === 'Not submitted' ? 'Not applicable' : 'No data'
+        }
+      },
+      // How many times this producer has been cancelled, and nothing else about
+      // it. Above zero is the Cancelled tab's membership; what happened next,
+      // when and why are in the decision columns at the end of the row.
+      { label: 'Cancellations', value: function (r) { return r.cancellations }, numeric: true },
+      { label: 'Contact name', value: function (r) { return (r.cert.contact || {}).name || 'No data' } },
+      { label: 'Contact email', value: function (r) { return (r.cert.contact || {}).email || 'No data' } },
+      { label: 'Contact phone', value: function (r) { return (r.cert.contact || {}).phone || 'No data' } }
+    )
+
+    // The decisions in order, four columns each, as far as the longest sequence
+    // in the population goes. Variable-width, so it goes last and never sits
+    // between two columns anyone filters on.
+    var longest = rows.reduce(function (most, row) {
+      return Math.max(most, row.decisions.length)
+    }, 0)
+    for (var step = 0; step < longest; step++) {
+      ;(function (at) {
+        var label = 'Decision ' + (at + 1)
+        var decision = function (r) { return r.decisions[at] || {} }
+        columns.push(
+          { label: label, value: function (r) { return decision(r).action || '' } },
+          { label: label + ' date', value: function (r) { return decision(r).date || '' } },
+          { label: label + ' by', value: function (r) { return decision(r).by || '' } },
+          // Only a cancellation carries a reason, so this is blank on an
+          // acceptance rather than "No data" — a blank reads as "this decision
+          // has none" and keeps the block scannable across a wide row.
+          { label: label + ' reason', value: function (r) { return decision(r).reason || '' } }
+        )
+      })(step)
+    }
+
+    var downloadedOn = new Date()
+    var pad = function (n) { return String(n).padStart(2, '0') }
+    var fileDate = pad(downloadedOn.getDate()) + '-' + pad(downloadedOn.getMonth() + 1) +
+      '-' + downloadedOn.getFullYear()
+
+    sendWorkbook(res, reportWorkbook.buildSingleSheetWorkbook({
+      sheetName: 'All submissions',
+      headers: columns.map(function (col) { return col.label }),
+      rows: rows.map(function (row) {
+        return columns.map(function (col) { return col.value(row) })
+      }),
+      numericHeaders: columns.filter(function (col) { return col.numeric })
+        .map(function (col) { return col.label }),
+      downloadedOn: downloadedOn,
+      filename: COMPLIANCE_YEAR + '-csoc-' +
+        (isCs ? 'compliance-schemes' : 'direct-producers') + '-all-' + fileDate + '.xlsx'
+    }))
+  }
+
+  router.get('/certificates-of-compliance/main/export-all', buildAllExport)
+  router.post('/certificates-of-compliance/main/export-all', buildAllExport)
 
   // ------------------------------------------
   // Thin-iteration list pages — serve a scaffolded iteration's certificates

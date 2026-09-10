@@ -12,6 +12,7 @@
 |------|---------|
 | `regulator-index.njk` | Landing page with link cards to service areas |
 | `certificates.njk` | Main certificates list with tabs (Submitted, Compliant, Non-compliant, Cancelled, Not submitted) |
+| `certificates--v2.njk` | Second iteration of the list: a Cancelled tab of one row per cancellation with the producer's current state, and one Download all above the tabs in place of the four per-tab CSVs |
 | `certificate-details.njk` | Individual certificate detail with status, obligations, declaration, and action buttons |
 | `accept-certificate.njk` | Confirmation page for accepting a certificate |
 | `cancel-certificate.njk` | Reason selection for cancelling a certificate |
@@ -25,6 +26,7 @@ Shared includes in `includes/` are used by other feature folders:
 - `detail-submission-history.njk` — submission history timeline
 - `email-preview.njk` — reusable email preview component
 - `submissions-tabs.njk` — main tabbed submissions table (4-tab Pending/Accepted/Cancelled/Not submitted)
+- `submissions-tabs--v2.njk` — the v2 tabs: same four lists, Cancelled built per cancellation, no per-tab downloads
 - `submissions-tabs--archive.njk` — earlier 5-tab variant kept for reference
 
 ## Design history

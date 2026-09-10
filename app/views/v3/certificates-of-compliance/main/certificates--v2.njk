@@ -1,0 +1,164 @@
+{# Variant: certificates, second iteration
+   Rationale: The client asked whether the reporting need could be met by
+   iterating this page rather than by building a report. Two changes answer it:
+   a Cancelled tab, one row per cancellation with the producer's current state
+   beside it, and one Download all above the tabs in place of the four per-tab
+   CSVs.
+   Trade-offs: The Download all is a spreadsheet of the whole population rather
+   than of the tab being read, so a regulator who wanted only the tab in front
+   of them now filters the file. The tabs' own counts are what they came for.
+
+   certificates.njk is untouched — this sits beside it so the two can be
+   compared. #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Certificates and statements of compliance – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/certificates-of-compliance/main/regulator-index"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      <span class="govuk-caption-l">2026 relevant year</span>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">View certificates and statements of compliance</h1>
+
+      {% if deadlinePassed %}
+        {{ govukNotificationBanner({
+          text: "The submission deadline of 31 January 2027 has passed.",
+          classes: "govuk-!-margin-bottom-4"
+        }) }}
+      {% endif %}
+
+      {# ============================================================ #}
+      {# Search                                                        #}
+      {# ============================================================ #}
+      <div class="v3-search-panel govuk-!-margin-bottom-4">
+        <div class="moj-search v3-search-flush">
+          {# Explicit action drops any hash from the current URL (tabs set
+             location.hash on click) so submitting Search lands at the top
+             instead of jumping to the tab panel anchor. #}
+          <form method="get" action="/{{ version }}/certificates-of-compliance/main/certificates--v2">
+            <input type="hidden" name="mvp-coc-tab" value="{{ activeTab }}">
+            <input type="hidden" name="producer-type" value="{{ producerType }}">
+            {{ govukInput({
+              id: "mvp-coc-search",
+              name: "mvp-coc-search",
+              type: "search",
+              value: searchTerm,
+              classes: "moj-search__input",
+              label: {
+                text: "Search by organisation name or ID",
+                classes: "moj-search__label govuk-!-font-weight-bold"
+              },
+              attributes: {
+                spellcheck: "false",
+                autocomplete: "off"
+              }
+            }) }}
+            {{ govukButton({
+              text: "Search",
+              classes: "moj-search__button"
+            }) }}
+          </form>
+        </div>
+
+        {# Inline JSON dataset for the client-side substring search. Filtered
+           server-side by producerType so we only ship what's relevant. #}
+        <script type="application/json" id="mvp-coc-search-data">
+          {{ searchData | dump | safe }}
+        </script>
+
+        {# Live results container — JS overwrites this as soon as the user
+           types 1+ characters. Server-rendered fallback below for no-JS. #}
+        <div data-results>
+          {% if searchTerm %}
+            <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+              {{ searchResults | length }} result{{ "s" if searchResults | length != 1 }} for "<strong>{{ searchTerm }}</strong>".
+              <a href="?mvp-coc-tab={{ activeTab }}&producer-type={{ producerType }}&mvp-coc-search=" class="govuk-link govuk-!-margin-left-2">Clear search</a>
+            </p>
+            {% if searchResults | length > 0 %}
+              <table class="govuk-table v3-compact-table govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th class="govuk-table__header" scope="col">Organisation name</th>
+                    <th class="govuk-table__header" scope="col">Organisation ID</th>
+                    <th class="govuk-table__header" scope="col">Submission status</th>
+                    {% if producerType == 'compliance-scheme' %}
+                      <th class="govuk-table__header" scope="col">Regulation 43</th>
+                    {% else %}
+                      <th class="govuk-table__header" scope="col">Recycling obligations</th>
+                      <th class="govuk-table__header" scope="col">Percentage met</th>
+                    {% endif %}
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  {% for cert in searchResults %}
+                    <tr class="govuk-table__row">
+                      <td class="govuk-table__cell">
+                        <a href="{{ cert.viewUrl }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
+                      </td>
+                      <td class="govuk-table__cell">{{ cert.orgId }}</td>
+                      <td class="govuk-table__cell">
+                        {{ govukTag({ text: cert.displayStatus, classes: cert.displayStatusClass + " govuk-!-font-size-16" }) }}
+                      </td>
+                      <td class="govuk-table__cell">
+                        {% if cert.obligationStatus == 'met' %}
+                          {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                        {% else %}
+                          {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                        {% endif %}
+                      </td>
+                      {% if producerType == 'compliance-scheme' %}
+                        <td class="govuk-table__cell">
+                          {% if cert.displayStatus == 'Not submitted' %}
+                            <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">No data</span>
+                          {% elif cert.reg43Status == 'compliant' %}
+                            {{ govukTag({ text: "Compliant", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                          {% else %}
+                            {{ govukTag({ text: "Not compliant", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                          {% endif %}
+                        </td>
+                      {% else %}
+                        <td class="govuk-table__cell">{{ cert.obligationPercent }}%</td>
+                      {% endif %}
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            {% endif %}
+          {% endif %}
+        </div>
+      </div>
+
+      {# ============================================================ #}
+      {# Producer-type sub-navigation                                  #}
+      {# ============================================================ #}
+      {% set _searchSuffix = ("&mvp-coc-search=" + searchTerm) if searchTerm else "" %}
+      <nav class="moj-sub-navigation govuk-!-margin-bottom-5 govuk-!-margin-top-6" aria-label="Filter by producer type">
+        <ul class="moj-sub-navigation__list">
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
+              {% if producerType == 'direct-producer' %}aria-current="page"{% endif %}
+              href="?producer-type=direct-producer&mvp-coc-tab={{ activeTab }}{{ _searchSuffix }}">Direct producers</a>
+          </li>
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
+              {% if producerType == 'compliance-scheme' %}aria-current="page"{% endif %}
+              href="?producer-type=compliance-scheme&mvp-coc-tab={{ activeTab }}{{ _searchSuffix }}">Compliance schemes</a>
+          </li>
+        </ul>
+      </nav>
+
+      {% include "v3/certificates-of-compliance/main/includes/submissions-tabs--v2.njk" %}
+
+    </div>
+  </div>
+{% endblock %}

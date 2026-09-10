@@ -1,0 +1,261 @@
+{# Variant: submissions-tabs, second iteration
+   Rationale: The four lists of submissions-tabs.njk, with the Cancelled tab
+   built as one row per CANCELLATION rather than one row per producer, and with
+   the per-tab download links removed — one Download all sits above the tabs
+   instead.
+   Trade-offs: The Cancelled tab no longer shares the shape of the other three,
+   because it is not a list of producers. Its rows do not carry an obligation
+   or a percentage: those describe a producer's whole year, and a row here is
+   one decision inside it. #}
+
+{# ============================================================
+   Submissions tabs — v2
+
+   SNAPSHOT-SAFE: every panel is rendered into the DOM. Inactive
+   panels carry govuk-tabs__panel--hidden so the GOV.UK Tabs JS
+   can toggle them. See "Tabbed list pages — snapshot rule" in
+   CLAUDE.md.
+
+   WHY THE DOWNLOAD MOVED OUT. Each tab carried its own CSV, so
+   counting anything across the year meant opening four files and
+   matching them up by hand — and three of the four overlap, because
+   a cancelled producer is in Cancelled and in Not submitted. One
+   spreadsheet of every producer in every state, filterable by
+   column, answers the question the four files were being used for.
+   It sits above the tabs because it is a download of all of them.
+
+   Expects:
+     activeTab           'pending' | 'accepted' | 'cancelled' | 'not-submitted'
+     pendingTab          { data, count }
+     acceptedTab         { data, count }
+     cancellationsTab    { data, count } — one row per cancellation
+     notSubmittedTab     { data, count }
+     pendingCount, acceptedCount,
+     notSubmittedCount   (totals)
+     producerType        'direct-producer' | 'compliance-scheme'
+     searchTerm, version
+   ============================================================ #}
+
+{# ----- Macro: render one producer-list tab panel ----- #}
+{% macro renderTabPanel (id, tab, summaryText, captionText, includeDateColumn, version, searchTerm, producerType) %}
+  {% set isCs = (producerType == 'compliance-scheme') %}
+  <div class="govuk-tabs__panel{% if id != activeTab %} govuk-tabs__panel--hidden{% endif %}" id="{{ id }}">
+    <p class="govuk-body-l govuk-!-margin-bottom-4">
+      <strong>{{ tab.count }}</strong> {{ summaryText | replace("{n}", tab.count) | safe }}
+    </p>
+
+    {% if tab.data and tab.data.length > 0 %}
+      {# Horizontal scroll on narrow viewports so the table never overflows the page. #}
+      <div class="v3-table-scroll">
+      <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
+        <caption class="govuk-table__caption govuk-visually-hidden">{{ captionText }}</caption>
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th class="govuk-table__header govuk-!-width-one-quarter" scope="col">Organisation name</th>
+            <th class="govuk-table__header" scope="col">Organisation ID</th>
+            {% if not isCs %}
+              <th class="govuk-table__header" scope="col" aria-sort="none">Recycling obligations</th>
+              <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if id == 'not-submitted' else 'none' }}">Percentage met</th>
+            {% else %}
+              <th class="govuk-table__header" scope="col" aria-sort="none">Regulation 43</th>
+              <th class="govuk-table__header" scope="col" aria-sort="none">Recycling obligations</th>
+            {% endif %}
+            {% if includeDateColumn %}
+              <th class="govuk-table__header" scope="col" aria-sort="{{ 'descending' if id == 'pending' or id == 'accepted' else 'none' }}" data-type="date">Date submitted</th>
+            {% endif %}
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          {% for cert in tab.data %}
+            <tr class="govuk-table__row" data-org-id="{{ cert.orgId }}">
+              <td class="govuk-table__cell">
+                {# viewUrl is set per row where the link isn't simply the
+                   producer's certificate — a cancelled producer's Not
+                   submitted row opens the new submission they now owe. #}
+                <a href="{{ cert.viewUrl or ('/' + version + '/certificates-of-compliance/main/certificate-details?orgId=' + cert.orgId) }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
+              </td>
+              <td class="govuk-table__cell">{{ cert.orgId }}</td>
+              {% if not isCs %}
+                <td class="govuk-table__cell" data-sort-value="{{ '1' if cert.obligationStatus == 'met' else '0' }}">
+                  {% if cert.obligationStatus == 'met' %}
+                    {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                  {% else %}
+                    {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                  {% endif %}
+                </td>
+                <td class="govuk-table__cell" data-sort-value="{{ cert.obligationPercent }}">{{ cert.obligationPercent }}%</td>
+              {% else %}
+                {% if cert.submissionStatus == 'Not submitted' or cert.submissionStatus == 'Late' %}
+                  <td class="govuk-table__cell" data-sort-value="-1"><span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">No data</span></td>
+                {% else %}
+                  <td class="govuk-table__cell" data-sort-value="{{ '1' if cert.reg43Status == 'compliant' else '0' }}">
+                    {% if cert.reg43Status == 'compliant' %}
+                      {{ govukTag({ text: "Compliant", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                    {% else %}
+                      {{ govukTag({ text: "Not compliant", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                    {% endif %}
+                  </td>
+                {% endif %}
+                <td class="govuk-table__cell" data-sort-value="{{ '1' if cert.obligationStatus == 'met' else '0' }}">
+                  {% if cert.obligationStatus == 'met' %}
+                    {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                  {% else %}
+                    {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                  {% endif %}
+                </td>
+              {% endif %}
+              {% if includeDateColumn %}
+                <td class="govuk-table__cell" data-sort-value="{{ cert.submissionDate | isoDate }}">
+                  {% if cert.submissionDate %}{{ cert.submissionDate | displayDate }}{% else %}<span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">No data</span>{% endif %}
+                </td>
+              {% endif %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+
+      {# Visual pagination is layered on by application.js
+         (PaginatedSortableTable) — driven by the data-paginate-rows
+         attribute on the table above. JS appends a govuk-pagination nav
+         after the table and toggles row visibility per page. #}
+
+    {% endif %}
+  </div>
+{% endmacro %}
+
+{# ----- Macro: the Cancelled panel -----
+
+   ONE ROW PER CANCELLATION, not per producer. Several producers have been
+   cancelled more than once, and a row each could name only the most recent
+   reason and the most recent caseworker — which is the one thing this list
+   exists to show. It is the same grain and the same first five columns as the
+   cancelled-submissions table on the period report, so the two reconcile.
+
+   FINAL STATE is what the report cannot say. The report is a year-end artefact
+   and every certificate in it has reached a terminal state; this page is live,
+   so the column says where the producer is now — whether the re-submission has
+   arrived and been accepted, is waiting to be reviewed, or is still owed.
+
+   It is the producer's state, not the cancelled submission's: a cancellation
+   ends a submission and leaves a new one owing, so a producer that has not come
+   back reads Not submitted. Every row for a producer therefore carries the same
+   final state, which is correct — there is one producer and one position.
+
+   No obligation and no percentage columns. Those describe a producer's whole
+   year, and a row here is one decision inside it. #}
+{% macro renderCancelledPanel (tab, version) %}
+  <div class="govuk-tabs__panel{% if activeTab != 'cancelled' %} govuk-tabs__panel--hidden{% endif %}" id="cancelled">
+    <p class="govuk-body-l govuk-!-margin-bottom-4">
+      <strong>{{ tab.count }}</strong> cancelled submission{{ "s" if tab.count != 1 }}
+    </p>
+
+    {% if tab.data and tab.data.length > 0 %}
+      <div class="v3-table-scroll">
+      <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
+        <caption class="govuk-table__caption govuk-visually-hidden">Every cancelled submission, with who cancelled it, why, and where the producer is now</caption>
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            {# Organisation opens sorted ascending, which is the order the rows
+               arrive in, so the header states the sort rather than claiming one
+               the table does not have. #}
+            <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="ascending">Organisation name</th>
+            <th class="govuk-table__header" scope="col" aria-sort="none">Organisation ID</th>
+            <th class="govuk-table__header" scope="col" aria-sort="none" data-type="date">Date cancelled</th>
+            <th class="govuk-table__header" scope="col" aria-sort="none">Cancelled by</th>
+            <th class="govuk-table__header" scope="col" aria-sort="none">Reason</th>
+            <th class="govuk-table__header" scope="col" aria-sort="none">Final state</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          {% for row in tab.data %}
+            <tr class="govuk-table__row" data-org-id="{{ row.orgId }}">
+              <td class="govuk-table__cell">
+                {# The cancelled submission itself, which is what the row is
+                   about — not the producer's current one. #}
+                <a href="{{ row.viewUrl }}" class="govuk-link govuk-link--no-visited-state">{{ row.orgName }}</a>
+              </td>
+              <td class="govuk-table__cell">{{ row.orgId }}</td>
+              {# Sorts on dateIso, not on the words. "14 January 2027" sorted as
+                 text puts April before January and 2027 among 2026. #}
+              <td class="govuk-table__cell" data-sort-value="{{ row.dateIso }}">
+                {% if row.date %}{{ row.date }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
+              </td>
+              <td class="govuk-table__cell" data-sort-value="{{ row.by }}">
+                {% if row.by %}{{ row.by }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
+              </td>
+              <td class="govuk-table__cell" data-sort-value="{{ row.reason }}">
+                {% if row.reason %}{{ row.reason }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
+              </td>
+              {# Sorted in the order the regulator works: still owed first, then
+                 waiting to be reviewed, then done. #}
+              <td class="govuk-table__cell" data-sort-value="{% if row.finalState == 'Not submitted' %}1{% elif row.finalState == 'Pending' %}2{% else %}3{% endif %}">
+                {{ govukTag({ text: row.finalState, classes: row.finalStateClass + " govuk-!-font-size-16" }) }}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+    {% endif %}
+  </div>
+{% endmacro %}
+
+{# The download, above the tabs, because it is a download of all of them.
+
+   A link rather than a button: it submits nothing, it leaves the page with the
+   whole population. app-table-download upgrades the click to carry a sorted
+   table's current order; nothing on this page sorts the whole population, so
+   the file is the same either way. #}
+<p class="govuk-body govuk-!-margin-bottom-4">
+  <a class="govuk-link" href="/{{ version }}/certificates-of-compliance/main/export-all?producer-type={{ producerType }}">Download all (spreadsheet)</a>
+</p>
+
+<div class="govuk-tabs" data-module="govuk-tabs">
+
+  <h2 class="govuk-tabs__title">Contents</h2>
+
+  <ul class="govuk-tabs__list">
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'pending' }}">
+      <a class="govuk-tabs__tab" href="#pending" id="tab-pending">
+        Pending ({{ pendingCount | numComma }})
+      </a>
+    </li>
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'accepted' }}">
+      <a class="govuk-tabs__tab" href="#accepted" id="tab-accepted">
+        Accepted ({{ acceptedCount | numComma }})
+      </a>
+    </li>
+    {# The count is cancellations, not producers — this tab is the only one
+       whose rows are not one per organisation, and its label has to say the
+       figure its own list is of. #}
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'cancelled' }}">
+      <a class="govuk-tabs__tab" href="#cancelled" id="tab-cancelled">
+        Cancelled ({{ cancellationsTab.count | numComma }})
+      </a>
+    </li>
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'not-submitted' }}">
+      <a class="govuk-tabs__tab" href="#not-submitted" id="tab-not-submitted">
+        Not submitted ({{ notSubmittedCount | numComma }})
+      </a>
+    </li>
+  </ul>
+
+  {{ renderTabPanel('pending', pendingTab,
+       'pending submission{n_s}' | replace("{n_s}", "s" if pendingTab.count != 1 else ""),
+       'Pending submissions',
+       true, version, searchTerm, producerType) }}
+
+  {{ renderTabPanel('accepted', acceptedTab,
+       'accepted submission{n_s}' | replace("{n_s}", "s" if acceptedTab.count != 1 else ""),
+       'Accepted submissions',
+       true, version, searchTerm, producerType) }}
+
+  {{ renderCancelledPanel(cancellationsTab, version) }}
+
+  {{ renderTabPanel('not-submitted', notSubmittedTab,
+       'not submitted' | replace("{n_s}", "s" if notSubmittedTab.count != 1 else ""),
+       'Not submitted',
+       false, version, searchTerm, producerType) }}
+
+</div>
