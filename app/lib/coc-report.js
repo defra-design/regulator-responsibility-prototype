@@ -1386,6 +1386,7 @@ function buildSchemeReportViewModel (certs, opts) {
       schemePendingRows.push(Object.assign({}, fileFields, {
         orgName: cert.orgName,
         orgId: cert.orgId,
+        typeLabel: cert.typeLabel,
         contact: cert.contact || null,
         date: cert.submissionDate || null,
         viewUrl: urls.detailsUrl
@@ -1397,6 +1398,7 @@ function buildSchemeReportViewModel (certs, opts) {
       schemeNotSubmittedRows.push(Object.assign({}, fileFields, {
         orgName: cert.orgName,
         orgId: cert.orgId,
+        typeLabel: cert.typeLabel,
         contact: cert.contact || null,
         submittedDate: null,
         viewUrl: urls.detailsUrl
@@ -1885,8 +1887,9 @@ function buildReportCsv (rows, section, opts) {
 // ONE BLOCK PER CANCELLATION.
 //
 // The fixed columns are the period as it stands NOW: the outcome column says
-// where the organisation ended up, and Date submitted, Date decided and Decided
-// by belong to the submission it is on. Everything after them is what came
+// where the organisation ended up, and Date submitted, Date actioned and
+// Actioned by belong to the submission it is on. Everything after them is what
+// came
 // BEFORE — and the only part of that anyone opens this file for is the
 // cancellations.
 //
@@ -1959,7 +1962,7 @@ const FLAT_REG43_VALUES = {
 }
 
 function flatReg43Value (row) {
-  return FLAT_REG43_VALUES[row.statusLabel] || 'No data'
+  return FLAT_REG43_VALUES[row.statusLabel] || ''
 }
 
 // The percentage has to agree with the outcome in the column beside it, or the
@@ -1996,24 +1999,29 @@ function flatObligationValue (row) {
 // The date the submission the organisation is on now arrived. "Not applicable"
 // where there is nothing to carry a date — nothing was sent, or a cancellation
 // closed what was and the replacement never came.
+//
+// EMPTY, NOT "No data", where a value could exist and does not yet. This is a
+// spreadsheet: a reader filters, sorts and counts these columns, and every one
+// of those treats "No data" as a value of its own. An empty cell is the one
+// thing every spreadsheet already reads as nothing.
 function flatSubmittedValue (row) {
   if (row.submittedDate) return row.submittedDate
-  return row.statusKey === 'not-submitted' ? 'Not applicable' : 'No data'
+  return row.statusKey === 'not-submitted' ? 'Not applicable' : ''
 }
 
-// When the submission the organisation is on now was decided, and by whom.
+// When the submission the organisation is on now was actioned, and by whom.
 //
 // Both were readable off the last decision block until the block became
 // cancellations only, and both belong beside Date submitted: the three of them
 // are the current submission, which is what the outcome column is about.
 //
-// "Not applicable" where nothing was sent and so nothing can be decided, and
-// "No data" where a submission is sitting waiting for a decision — the same
-// distinction Date submitted above draws.
-function flatDecidedValue (row, field) {
+// "Not applicable" where nothing was sent and so nothing can be actioned, and
+// empty where a submission is sitting waiting on one — the same distinction
+// Date submitted above draws.
+function flatActionedValue (row, field) {
   if (row.statusKey === 'not-submitted') return 'Not applicable'
-  if (row.statusKey === 'pending') return 'No data'
-  return row[field] || 'No data'
+  if (row.statusKey === 'pending') return ''
+  return row[field] || ''
 }
 
 // The fixed columns, in filter order.
@@ -2030,7 +2038,7 @@ function flatColumns (opts) {
   const columns = [
     { label: 'Organisation name', value: function (r) { return r.orgName } },
     { label: 'Organisation ID', value: function (r) { return r.orgId } },
-    { label: 'User type', value: function (r) { return r.typeLabel || 'No data' } },
+    { label: 'User type', value: function (r) { return r.typeLabel || '' } },
     // Where the organisation stands in the period, which is what the ring
     // counts. One value per row and every row has one, so filtering this column
     // splits the population into the ring's segments and nothing else.
@@ -2067,8 +2075,8 @@ function flatColumns (opts) {
     // Named as the certificates page's own download names it, so the two files
     // head the same column the same way.
     { label: 'Date submitted', value: function (r) { return flatSubmittedValue(r) } },
-    { label: 'Date decided', value: function (r) { return flatDecidedValue(r, 'date') } },
-    { label: 'Decided by', value: function (r) { return flatDecidedValue(r, 'by') } },
+    { label: 'Date actioned', value: function (r) { return flatActionedValue(r, 'date') } },
+    { label: 'Actioned by', value: function (r) { return flatActionedValue(r, 'by') } },
     // How many times the organisation was cancelled, and nothing else about it.
     // Whether it happened at all is this column being above zero; what happened
     // next, when the last one was and why are all in the decision columns at the

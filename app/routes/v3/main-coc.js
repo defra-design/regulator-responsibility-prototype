@@ -243,6 +243,66 @@ function enrichCertificates (sessionOverrides) {
 }
 
 // ============================================
+// HELPER: Stable pseudo-random number from a seed
+// ============================================
+//
+// The same seed always gives the same number, so anything derived from it —
+// a caseworker's name, a number of days — comes back identical on every
+// request instead of changing under the reader.
+function stableHash (seed) {
+  var str = String(seed || '')
+  var hash = 0
+  for (var i = 0; i < str.length; i++) {
+    hash = ((hash << 5) - hash) + str.charCodeAt(i)
+    hash = hash & hash
+  }
+  return Math.abs(hash)
+}
+
+// ============================================
+// HELPER: The period as it stands once the window has shut
+// ============================================
+//
+// Nothing is left waiting on a decision. Every certificate that arrived has
+// been actioned, so a pending one becomes an accepted one — a few days after
+// it arrived, by one of the caseworkers who reviewed the rest.
+//
+// Cancellations and outstanding submissions are untouched. A cancellation is a
+// decision that has already been taken, and a producer that never sent a
+// certificate has nothing to decide, so both are already where the end of the
+// period leaves them.
+//
+// A VIEW TRANSFORM AND NOTHING ELSE. It runs over the enriched array on the
+// way to one page, and writes to neither certificates.json nor the session, so
+// every other page still reads the period mid-year with its review queue
+// intact. Only the second-iteration list page and its own download see this.
+function closeReviewPeriod (certs) {
+  var reviewers = DEMO_CONFIG.reviewers
+  var closed = certs.map(function (cert) {
+    if (cert.reviewStatus !== 'Pending') return cert
+    // Nothing arrived, so there is nothing to accept.
+    if (cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late') return cert
+
+    var h = stableHash(cert.orgId + '-window-closed')
+    var sent = cert.submissionDate ? new Date(cert.submissionDate) : null
+    var reviewed = (sent && !isNaN(sent.getTime()))
+      ? new Date(sent.getTime() + (3 + h % 18) * 86400000)
+      : null
+
+    return Object.assign({}, cert, {
+      reviewStatus: 'Accepted',
+      reviewDate: reviewed ? formatDisplayDate(reviewed.toISOString()) : cert.reviewDate,
+      reviewedBy: reviewers[h % reviewers.length]
+    })
+  })
+
+  // The acceptance has to be in the history as well as on the status, or the
+  // decision the page states has no event behind it and the download's Date
+  // actioned column comes back empty. Idempotent — see the lib.
+  return cocUtils.withAcceptanceHistory(closed)
+}
+
+// ============================================
 // HELPER: Look up a certificate by orgId or redirect to list
 // ============================================
 
@@ -387,8 +447,12 @@ function registerMainCocRoutes (router) {
   // ------------------------------------------
   // Shared helper for simplified 3-tab data
   // ------------------------------------------
-  function getSimplifiedTabsData(req) {
+  // opts.transform reshapes the cohort before the tabs are built from it, for
+  // a variant that shows the period at a different point in the year. Left
+  // unset, every caller gets the live period exactly as before.
+  function getSimplifiedTabsData (req, opts) {
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    if (opts && opts.transform) allCerts = opts.transform(allCerts)
     // Search term is read from the URL only — leaving and returning to the
     // page clears the search. (Don't persist in session.)
     var searchTerm = String(req.query['mvp-coc-search'] || '').trim()
@@ -999,8 +1063,12 @@ function registerMainCocRoutes (router) {
   // certificates.njk is untouched — this is a variant beside it, on the naming
   // main/ already uses for one (certificates--five-tabs, certificates--sub-nav).
   router.get('/certificates-of-compliance/main/certificates--v2', function (req, res) {
-    var data = getSimplifiedTabsData(req)
-    data.cancellationsTab = buildCancellationsTab(req, data.producerType)
+    // The window has shut on this iteration: the year is over and every
+    // submission has been actioned, so the Pending tab is empty and the review
+    // decisions are all in. See closeReviewPeriod — the page beside it still
+    // shows the period mid-year.
+    var data = getSimplifiedTabsData(req, { transform: closeReviewPeriod })
+    data.cancellationsTab = buildCancellationsTab(req, data.producerType, { transform: closeReviewPeriod })
     res.render(version + '/certificates-of-compliance/main/certificates--v2', data)
   })
 
@@ -1040,9 +1108,10 @@ function registerMainCocRoutes (router) {
   // are the cancelled ones in order, and submission n is the live one. So the
   // cancelled submission at index i is replaced by the submission at i + 1,
   // and the last cancellation is the only one whose replacement is live.
-  function buildCancellationsTab (req, producerType) {
+  function buildCancellationsTab (req, producerType, opts) {
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
-      .filter(function (cert) { return cert.type === producerType })
+    if (opts && opts.transform) allCerts = opts.transform(allCerts)
+    allCerts = allCerts.filter(function (cert) { return cert.type === producerType })
 
     var rows = []
     allCerts.forEach(function (cert) {
@@ -1164,7 +1233,10 @@ function registerMainCocRoutes (router) {
     }
     var isCs = producerType === 'compliance-scheme'
 
-    var certs = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    // The download of a page whose window has shut reads the period the same
+    // way the page does, or the file and the screen state different numbers of
+    // pending submissions. This export is reached from that page only.
+    var certs = closeReviewPeriod(enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}))
       .filter(function (cert) { return cert.type === producerType })
       .sort(function (a, b) { return a.orgName.localeCompare(b.orgName) })
 
@@ -1188,14 +1260,20 @@ function registerMainCocRoutes (router) {
       }
     })
 
-    // The decision on the submission the producer is on NOW. Accepted is the
-    // only status that has one: a cancellation does not leave the producer
-    // sitting in a cancelled state, it puts them back to owing a submission.
-    var currentDecision = function (r, field) {
+    // What was done to the submission the producer is on NOW. Accepted is the
+    // only status that has been actioned: a cancellation does not leave the
+    // producer sitting in a cancelled state, it puts them back to owing a
+    // submission.
+    //
+    // EMPTY, NOT "No data", where a value could exist and does not yet. This is
+    // a spreadsheet: a reader filters, sorts and counts these columns, and every
+    // one of those treats "No data" as a value of its own. An empty cell is the
+    // one thing every spreadsheet already reads as nothing.
+    var currentAction = function (r, field) {
       if (r.status === 'Not submitted') return 'Not applicable'
-      if (r.status !== 'Accepted') return 'No data'
+      if (r.status !== 'Accepted') return ''
       var last = r.decisions[r.decisions.length - 1] || {}
-      return last[field] || 'No data'
+      return last[field] || ''
     }
 
     var columns = [
@@ -1215,9 +1293,9 @@ function registerMainCocRoutes (router) {
       columns.push({
         label: 'Regulation 43',
         // A certificate that was never submitted has not declared reg 43 — that
-        // is absent data, not a compliance judgement.
+        // is absent data, not a compliance judgement, so the cell is left empty.
         value: function (r) {
-          if (r.status === 'Not submitted') return 'No data'
+          if (r.status === 'Not submitted') return ''
           return r.cert.reg43Status === 'compliant' ? 'Compliant' : 'Not compliant'
         }
       })
@@ -1242,32 +1320,32 @@ function registerMainCocRoutes (router) {
         label: 'Date submitted',
         value: function (r) {
           if (r.submissionDate) return formatDisplayDate(r.submissionDate)
-          return r.status === 'Not submitted' ? 'Not applicable' : 'No data'
+          return r.status === 'Not submitted' ? 'Not applicable' : ''
         }
       },
-      // When that submission was decided, and by whom. Both were readable off
+      // When that submission was actioned, and by whom. Both were readable off
       // the last decision block until the block became cancellations only, and
       // both belong here: with Date submitted above them they are the current
       // submission, which is what the Status column is about.
       //
-      // Only an accepted producer has a decision on the submission it is on.
-      // A pending one is waiting for it, and one that has not submitted has
-      // nothing to decide — the same distinction Date submitted draws.
+      // Only an accepted producer has been actioned on the submission it is on.
+      // A pending one is waiting, and one that has not submitted has nothing to
+      // action — the same distinction Date submitted draws.
       {
-        label: 'Date decided',
-        value: function (r) { return currentDecision(r, 'date') }
+        label: 'Date actioned',
+        value: function (r) { return currentAction(r, 'date') }
       },
       {
-        label: 'Decided by',
-        value: function (r) { return currentDecision(r, 'by') }
+        label: 'Actioned by',
+        value: function (r) { return currentAction(r, 'by') }
       },
       // How many times this producer has been cancelled, and nothing else about
       // it. Above zero is the Cancelled tab's membership; what happened next,
       // when and why are in the decision columns at the end of the row.
       { label: 'Cancellations', value: function (r) { return r.cancellationEvents.length } },
-      { label: 'Contact name', value: function (r) { return (r.cert.contact || {}).name || 'No data' } },
-      { label: 'Contact email', value: function (r) { return (r.cert.contact || {}).email || 'No data' } },
-      { label: 'Contact phone', value: function (r) { return (r.cert.contact || {}).phone || 'No data' } }
+      { label: 'Contact name', value: function (r) { return (r.cert.contact || {}).name || '' } },
+      { label: 'Contact email', value: function (r) { return (r.cert.contact || {}).email || '' } },
+      { label: 'Contact phone', value: function (r) { return (r.cert.contact || {}).phone || '' } }
     )
 
     // ONE BLOCK PER CANCELLATION, four columns each, as far as the most
