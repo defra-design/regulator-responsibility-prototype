@@ -1000,22 +1000,21 @@ function registerMainCocRoutes (router) {
   // one row each could name only the most recent reason and the most recent
   // caseworker.
   //
-  // WHAT HAPPENED NEXT, not what state the producer is in.
+  // THE RE-SUBMISSION'S STATUS, not the producer's.
   //
   // The other three tabs are lists of PRODUCERS, one row each. This one is a
-  // list of SUBMISSIONS, so a status column in it gets read as the producer's
-  // status — and that is the one thing a row here cannot tell you, because the
-  // producer's live submission is a different row in a different tab.
+  // list of SUBMISSIONS, so a bare status column in it got read as the
+  // producer's status — and that is the one thing a row here cannot tell you,
+  // because the producer's live submission is a different row in a different
+  // tab. It also said Pending twice for a producer cancelled twice, claiming
+  // two live submissions.
   //
-  // Every row therefore states what became of THIS submission: whether the
-  // producer sent another one, and what happened to that. It is a fact about
-  // the row and never about the producer, so two rows for one producer say two
-  // different true things and neither reads as a status. A status column said
-  // Pending twice for a producer cancelled twice, which claimed it had two live
-  // submissions.
-  //
-  // The route passes the raw status of the replacing submission; the wording is
-  // the template's.
+  // What each row carries instead is the submission that REPLACED this one,
+  // and the column names it, so the tag is read as that submission's status
+  // rather than the producer's. For a producer's most recent cancellation the
+  // replacement is the live submission; for anything earlier it is one that was
+  // itself cancelled. So a producer cancelled twice reads Cancelled on the
+  // older row and Pending on the newer, which is what actually happened.
   //
   // Both halves come off buildCurrentYearSubmissions, which is what the tabs
   // themselves are built from, so a row here and the tab a producer appears in
@@ -1051,8 +1050,10 @@ function registerMainCocRoutes (router) {
           reason: event.reason,
           // Pending, Accepted or Not submitted where this was the producer's
           // most recent cancellation; Cancelled where another cancellation
-          // followed it.
+          // followed it. Not submitted means the re-submission has not arrived
+          // — the producer never came back.
           replacedByStatus: replacedBy.status,
+          replacedByClass: replacedBy.statusClass,
           // The cancelled submission itself, which is what the row is about.
           viewUrl: event.viewUrl,
           replacedByUrl: replacedBy.viewUrl
