@@ -1,0 +1,37 @@
+{
+  "slug": "scheme-report-matches-direct-producers",
+  "title": "Report compliance schemes the same way as direct producers",
+  "type": "change",
+  "categories": [
+    "logic",
+    "data",
+    "content"
+  ],
+  "date": "2026-09-10",
+  "why": "The schemes half of the report was reported differently from the producers half, for no reason a reader could see. It had no Accepted sub-total, no pending state, and copy that called a scheme a producer.\n\n**What changed**\n\n- The figure under the Submissions heading reads \"Accepted: 9 of 14 compliance schemes (64%)\". It says compliance schemes rather than taking the count column's \"Schemes\", because the sentence is read on its own.\n- Submitted (pending) is a fourth state on the ring, in blue: 8 accepted and compliant, 1 accepted and not compliant, 2 submitted and pending, 3 not submitted. Still 14 schemes in all.\n- Two of the four cancellation reasons said \"Producer\". They now read \"Compliance scheme can meet recycling obligations\" and \"Compliance scheme requested to cancel\". The other two are unchanged.\n- One download, as on direct producers. It is called Download report (workbook) and holds the period as one row per scheme.\n\n**Also**\n\n- The cancelled table's caption, which only a screen reader hears, said \"where each producer ended\". On this half it now says scheme.\n- Both spreadsheets carry the pending schemes, so the flat file is still one row per scheme and the workbook gains a Submitted (pending) sheet.\n\n**Worth knowing**\n\n- Only two schemes were cancelled in the period, so the reasons ring shows two of the four reasons. That is the data, not a missing state.\n- The figures are demonstration data. Fourteen is the real number of schemes; which of them are pending is spun.\n- The states are still named for the Regulation 43 test — \"Accepted: compliant and met\" — while direct producers are named for their recycling obligations. Nobody has asked for those to match.",
+  "milestones": [
+    "coc-iteration-1",
+    "coc-iteration-2"
+  ],
+  "needs": [
+    "XC-1"
+  ],
+  "pages": [
+    {
+      "label": "Period report — compliance schemes",
+      "url": "/v3/certificates-of-compliance/main/dp-report?producer-type=compliance-scheme"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "The top of the report",
+      "before": "changes/scheme-report-matches-direct-producers/before--the-top-of-the-report.png",
+      "after": "changes/scheme-report-matches-direct-producers/after--the-top-of-the-report.png"
+    },
+    {
+      "label": "Cancelled submissions",
+      "before": "changes/scheme-report-matches-direct-producers/before--cancelled-submissions.png",
+      "after": "changes/scheme-report-matches-direct-producers/after--cancelled-submissions.png"
+    }
+  ]
+}
