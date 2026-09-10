@@ -1261,9 +1261,17 @@ function buildSchemeReportViewModel (certs, opts) {
   const notCompliant = accepted.length - compliant
   const notSubmitted = inPeriod.length - accepted.length - pending.length
 
+  // The same four states, and the same words, the producers' ring uses. The
+  // split is the Regulation 43 outcome either way — that is what a scheme is
+  // judged on — but the page names it Met and Not met, as the certificate
+  // itself does and as the journey tags further down the page already did.
+  //
+  // The old labels read "compliant and met" and "compliant and not met", which
+  // said compliant on both sides of a split that IS compliance. Regulation 43
+  // is named in the spreadsheets, where it has a column and a sheet of its own.
   const segments = buildDonutSegments([
-    { key: 'accepted-met', label: 'Accepted: compliant and met', count: compliant },
-    { key: 'accepted-not-met', label: 'Accepted: compliant and not met', count: notCompliant },
+    { key: 'accepted-met', label: 'Accepted: met', count: compliant },
+    { key: 'accepted-not-met', label: 'Accepted: not met', count: notCompliant },
     { key: 'pending', label: 'Submitted (pending)', count: pending.length },
     { key: 'not-submitted', label: 'Not submitted', count: notSubmitted }
   ], {})
