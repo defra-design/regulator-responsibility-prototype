@@ -1,17 +1,24 @@
 {
-  "generatedAt": "2026-09-10T11:28:18.772Z",
+  "generatedAt": "2026-09-10T11:52:53.502Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "cancelled-tab-and-one-download-all",
-        "title": "change(main): cancelled rows open their own submission, and the tab shows eight",
-        "body": "Why three things were wrong with the cancelled tab.\n\nClicking a row opened the producer's LIVE certificate wherever they had since\nre-submitted, because the snapshot page served only producers whose current\nstate is cancelled and redirected everything else. So a list of cancelled\nsubmissions handed back a pending one, duplicating what the other tabs hold.\nThe page now serves any cancellation in a producer's year, named by\n?cancellation=<n> so a producer cancelled twice has a link per row, and is\noverlaid with that cancellation's own caseworker, date and reason. A closed\nsubmission's own submitted date is not in the data model, so it reads No data\nrather than borrowing the re-submission's.\n\nRe-submitted did not say whose status the tag was. Re-submission status does,\nand that column is what tells the regulator whether anything is left to do.\n\n45 cancellations across 36 producers is a third of everyone cancelled and does\nnot read as a year of casework, so the tab shows 8. Producers are taken whole,\nso one cancelled twice shows both rows or neither. The download and the period\nreport still count every cancellation.\n\nAlso: the organisation cell carries a data-sort-value. It holds a link, so\nwithout one MoJ sorted the column on the href and the table opened in\norganisation ID order under a header claiming name order.",
+        "title": "change(main): a producer's re-submission status shows once, on its latest cancellation",
+        "body": "Why a producer cancelled twice carried a status tag on both of its rows, and\nonly one of them meant anything. The earlier cancellation was replaced by a\nsubmission that was itself cancelled, so tagging it put a second status against\nthe same producer with nothing in it for the reader — the row above already\nsays where they got to.\n\nOnly the most recent cancellation carries the status now. Earlier rows take the\nnot-applicable empty state, so a producer's re-submission status is on the page\nonce however many times it was cancelled, and the Cancelled tag never appears\nin that column.\n\nAlso: .app-empty-state now has a rule. It was on six templates and styled\nnowhere, so \"No data\" and \"Not applicable\" rendered as ordinary data —\nincluding on the period report tables and the cancelled submission page, which\nboth pick up the secondary-text colour with this.",
         "date": "2026-09-10",
-        "isoDate": "2026-09-10T12:28:18+01:00",
-        "fileCount": 9,
+        "isoDate": "2026-09-10T12:52:53+01:00",
+        "fileCount": 10,
         "commits": [
+          {
+            "sha": "118ca35991a2485101cb92db8e5ec59062cc76f1",
+            "shortSha": "118ca35",
+            "subject": "change(main): a producer's re-submission status shows once, on its latest cancellation",
+            "isoDate": "2026-09-10T12:52:53+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/118ca35991a2485101cb92db8e5ec59062cc76f1"
+          },
           {
             "sha": "89c5456abb43bb9626d09f7bc74030bab23100d2",
             "shortSha": "89c5456",
