@@ -1263,13 +1263,35 @@ function registerMainCocRoutes (router) {
       })(step)
     }
 
+    // A NUMBER IS WRITTEN AS A NUMBER, unquoted.
+    //
+    // Everything else here is quoted, as every export on these pages quotes.
+    // But a quoted field is a spreadsheet's cue to treat the value as text, and
+    // an organisation ID arriving as text has to be converted before a formula
+    // will touch it — which is a step being done by hand on every download.
+    // Writing it bare removes the step and the doubt.
+    //
+    // Digits only, and never a leading zero: a value like 007 is an identifier
+    // whose zeros are part of it, and unquoting that would silently lose them.
+    // So Organisation ID, Percentage met, Total obligation and Cancellations go
+    // bare, and nothing else can.
+    //
+    // Local to this export. The per-tab downloads keep quoting everything —
+    // they are a different file for a different job, and this is not a change
+    // anyone asked for there.
+    var csvCell = function (value) {
+      var str = (value === undefined || value === null) ? '' : String(value)
+      if (/^(0|[1-9][0-9]*)$/.test(str)) return str
+      return csvEscape(str)
+    }
+
     // NO TITLE ROW, unlike the per-tab exports. Those name the list they hold,
     // which this one does not need — it holds all of them — and a stray row
     // above the header is the one thing that stops a spreadsheet reading the
     // header as a header. Filtering is what this file is for.
     var lines = [columns.map(function (col) { return csvEscape(col.label) }).join(',')]
     rows.forEach(function (row) {
-      lines.push(columns.map(function (col) { return csvEscape(col.value(row)) }).join(','))
+      lines.push(columns.map(function (col) { return csvCell(col.value(row)) }).join(','))
     })
 
     var downloadedOn = new Date()
