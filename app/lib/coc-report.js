@@ -130,10 +130,19 @@ function expandHistoryPatterns (patterns) {
 // are this comment and SCHEME_HISTORY_PATTERNS.
 const CLOSED_WINDOW_SCHEMES = {
   neverSubmitted: 2,
-  // The schemes half has not been through the same review as the producers
-  // one, so it keeps the shape it was signed off at. Without this it would
-  // inherit the producers' pending bucket and spend 20 of its 14 schemes on it.
-  pendingReview: 0,
+  // Two of fourteen, which is the producers' one-in-twenty over a population
+  // small enough that a single scheme is 7% of it. Set here rather than
+  // inherited: the producers' twenty would be more schemes than there are.
+  pendingReview: 2,
+  // The producers' four reasons, worded for a scheme. Two of them name who
+  // asked or who is now able to comply, and on this half of the report that is
+  // the compliance scheme, not a producer.
+  reasons: [
+    'Not signed by correct person',
+    'Recycling obligations changed',
+    'Compliance scheme can meet recycling obligations',
+    'Compliance scheme requested to cancel'
+  ],
   // Nil, and the cancellations come from the sequences instead. With only two
   // to spend, a terminal cancellation would buy one row that says nothing more
   // than "still owes one" — which the sequence ending in Cancelled already
@@ -1243,15 +1252,34 @@ function buildSchemeReportViewModel (certs, opts) {
 
   const isCompliant = function (cert) { return cert.reg43Status === 'compliant' }
   const accepted = inPeriod.filter(function (cert) { return cert.reviewStatus === 'Accepted' })
+  // Submitted and not yet decided, on the same terms as the producers' half:
+  // the statement is in and the regulator has not answered it. Counted out of
+  // the not-submitted figure, which is what it used to fall into — a scheme
+  // waiting on a decision has plainly submitted.
+  const pending = inPeriod.filter(function (cert) { return cert.reviewStatus === 'Pending' })
   const compliant = accepted.filter(isCompliant).length
   const notCompliant = accepted.length - compliant
-  const notSubmitted = inPeriod.length - accepted.length
+  const notSubmitted = inPeriod.length - accepted.length - pending.length
 
   const segments = buildDonutSegments([
     { key: 'accepted-met', label: 'Accepted: compliant and met', count: compliant },
     { key: 'accepted-not-met', label: 'Accepted: compliant and not met', count: notCompliant },
+    { key: 'pending', label: 'Submitted (pending)', count: pending.length },
     { key: 'not-submitted', label: 'Not submitted', count: notSubmitted }
   ], {})
+
+  // Groups the two accepted segments, as the producers' ring does. Not a
+  // segment itself — the ring already draws its two parts — so it is the
+  // table's caption and nothing else.
+  const schemeAcceptedPercent = segments
+    .filter(function (segment) { return segment.key.indexOf('accepted-') === 0 })
+    .reduce(function (sum, segment) { return sum + segment.percent }, 0)
+  const schemeAcceptedGroup = {
+    label: 'Accepted',
+    count: accepted.length,
+    percent: schemeAcceptedPercent,
+    keys: ['accepted-met', 'accepted-not-met']
+  }
 
   // Cancellations, on the same terms as the producers section: one entry per
   // organisation, and the question is what the scheme did next rather than how
@@ -1277,6 +1305,7 @@ function buildSchemeReportViewModel (certs, opts) {
   // scheme that cancelled twice is two decisions the regulator has to see.
   const reg43CompliantRows = []
   const reg43NotCompliantRows = []
+  const schemePendingRows = []
   const schemeNotSubmittedRows = []
   const schemeCancelledRows = []
   // Keyed the same way the producer half keys it, because the submission
@@ -1296,6 +1325,19 @@ function buildSchemeReportViewModel (certs, opts) {
       row.resubmitted = cert.reviewStatus === 'Accepted'
       schemeCancelledRows.push(row)
     })
+
+    // Waiting on a decision. No Regulation 43 outcome yet — that is declared on
+    // the certificate and only exists once one has been accepted.
+    if (cert.reviewStatus === 'Pending') {
+      schemePendingRows.push({
+        orgName: cert.orgName,
+        orgId: cert.orgId,
+        contact: cert.contact || null,
+        date: cert.submissionDate || null,
+        viewUrl: urls.detailsUrl
+      })
+      return
+    }
 
     if (cert.reviewStatus !== 'Accepted') {
       schemeNotSubmittedRows.push({
@@ -1330,6 +1372,7 @@ function buildSchemeReportViewModel (certs, opts) {
   reg43CompliantRows.sort(byNewest)
   reg43NotCompliantRows.sort(byNewest)
   schemeCancelledRows.sort(byNewest)
+  schemePendingRows.sort(function (a, b) { return a.orgName.localeCompare(b.orgName) })
   schemeNotSubmittedRows.sort(function (a, b) { return a.orgName.localeCompare(b.orgName) })
 
   // The same three parts the producers' half carries, over the schemes.
@@ -1343,10 +1386,13 @@ function buildSchemeReportViewModel (certs, opts) {
 
   return {
     segments: segments,
+    acceptedGroup: schemeAcceptedGroup,
     cancellationSegments: cancellationSegments,
     cancellationReasonSegments: buildReasonSegments(schemeCancelledRows),
     reg43CompliantRows: reg43CompliantRows,
     reg43NotCompliantRows: reg43NotCompliantRows,
+    pendingRows: schemePendingRows,
+    pendingTotal: schemePendingRows.length,
     notSubmittedRows: schemeNotSubmittedRows,
     // One row per SCHEME, matching the producers' `cancelledRows`, so the
     // workbook and the page read the two populations the same way.
@@ -1635,6 +1681,7 @@ function buildCombinedSchemeRows (schemeReport) {
 
   add(schemeReport.reg43CompliantRows, 'obligations-met', 'Regulation 43 compliant')
   add(schemeReport.reg43NotCompliantRows, 'obligations-not-met', 'Regulation 43 not compliant')
+  add(schemeReport.pendingRows, 'pending', 'Submitted (pending)')
   add(schemeReport.notSubmittedRows, 'not-submitted', 'Not submitted')
   return out
 }

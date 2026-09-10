@@ -85,6 +85,7 @@ const SHEETS = [
 const SCHEME_SHEETS = [
   { section: 'obligations-met', name: 'Regulation 43 compliant', rows: function (r) { return r.reg43CompliantRows } },
   { section: 'obligations-not-met', name: 'Regulation 43 not compliant', rows: function (r) { return r.reg43NotCompliantRows } },
+  { section: 'pending', name: 'Submitted (pending)', rows: function (r) { return r.pendingRows } },
   { section: 'not-submitted', name: 'Not submitted', rows: function (r) { return r.notSubmittedRows } },
   {
     section: 'cancelled',

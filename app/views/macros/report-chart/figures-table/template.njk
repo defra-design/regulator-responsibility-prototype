@@ -54,6 +54,11 @@
   count of submissions, which it is not: it is a count of the organisations
   that sent them, and a producer can send more than one.
 
+  Optional: unitLabel — the word that figure uses, where the count column's
+  heading is not the right one for a sentence. The schemes ring heads its
+  column "Schemes" and says "of 14 compliance schemes", because the column has
+  the population above it and the sentence does not. Defaults to countLabel.
+
   Optional: highlightStyle — where that figure goes. Three designs over one
   figure; every one of them shows it once, so a screen reader never hears it
   twice.
@@ -105,6 +110,7 @@
    chart placed straight under a page heading, and the size class is set here
    either way, so changing the level never changes how it looks. #}
 {% set headingLevel = params.headingLevel | default(2) %}
+{% set highlightUnit = params.unitLabel | default(params.countLabel) %}
 {% set highlightStyle = params.highlightStyle | default("hidden") %}
 {% set hasHighlight = params.highlight and params.highlight.label %}
 
@@ -158,7 +164,7 @@
 {% if hasHighlight and highlightStyle == "band" %}
   {% set bandSpan = 4 if params.subCountLabel else 3 %}
   {% set bandHtml %}
-    {{ params.highlight.label }}<span class="app-report-chart-table__band-figure">{{ params.highlight.count | numComma }} of {{ params.total.count | numComma }}{% if params.countLabel %} {{ params.countLabel | lower }}{% endif %} ({{ params.highlight.percent }}%)</span>
+    {{ params.highlight.label }}<span class="app-report-chart-table__band-figure">{{ params.highlight.count | numComma }} of {{ params.total.count | numComma }}{% if highlightUnit %} {{ highlightUnit | lower }}{% endif %} ({{ params.highlight.percent }}%)</span>
   {% endset %}
   {% set _ = tableRows.push([
     { html: bandHtml, colspan: bandSpan, classes: "app-report-chart-table__band" }
@@ -257,7 +263,7 @@
 {% set captionClasses = "govuk-visually-hidden" %}
 {% if hasHighlight and highlightStyle == "caption" %}
   {% set captionClasses = "app-report-chart-table__caption" %}
-  {% set captionHtml %}<span class="govuk-visually-hidden">{{ params.caption }}</span>{{ params.highlight.label }}: {{ params.highlight.count | numComma }} of {{ params.total.count | numComma }}{% if params.countLabel %} {{ params.countLabel | lower }}{% endif %} ({{ params.highlight.percent }}%){% endset %}
+  {% set captionHtml %}<span class="govuk-visually-hidden">{{ params.caption }}</span>{{ params.highlight.label }}: {{ params.highlight.count | numComma }} of {{ params.total.count | numComma }}{% if highlightUnit %} {{ highlightUnit | lower }}{% endif %} ({{ params.highlight.percent }}%){% endset %}
   {% set captionText = captionHtml | safe %}
 {% endif %}
 

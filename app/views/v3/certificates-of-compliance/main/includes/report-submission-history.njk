@@ -27,7 +27,15 @@
     historyHeading     — the H2 over the section
     historyOrgTabLabel — what one row of the first tab is, e.g. "Total
                          producers". The count is appended here.
+
+  Optional in the parent scope:
+    historyUnitLabel   — the singular organisation, for the table's caption:
+                         'producer' by default, 'scheme' on the schemes half.
+                         The caption is the only sentence in here that names
+                         one, and a screen reader on the schemes half was being
+                         told where each producer ended.
 #}
+{% set historyUnit = historyUnitLabel | default("producer") %}
 
 {# No rule above this section. The tabs draw their own line across the page a
    few pixels below where one would sit, and two horizontal lines that close
@@ -161,7 +169,7 @@
      so the notes are here. #}
   <div class="v3-table-scroll">
     {{ govukTable({
-      caption: "Cancellations, decisions in order, and where each producer ended",
+      caption: "Cancellations, decisions in order, and where each " + historyUnit + " ended",
       captionClasses: "govuk-visually-hidden",
       attributes: { "data-module": "moj-sortable-table" },
       firstCellIsHeader: true,

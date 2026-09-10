@@ -9,7 +9,8 @@
 
   The same three parts the producers half has, in the same order: the period,
   why the regulator cancelled, and the schemes it cancelled. Two cancellations
-  across fourteen schemes, so every one of them is on the page — see
+  across fourteen schemes, so every one of them is on the page — and the
+  reasons are the producers' four, worded for a scheme. See
   CLOSED_WINDOW_SCHEMES in app/lib/coc-report.js.
 
   Requires in the parent scope:
@@ -41,8 +42,7 @@
   </p>
 {% else %}
   <p class="govuk-body govuk-!-margin-bottom-8">
-    <a class="govuk-link" href="{{ journeyBase }}/export-scheme-report-workbook">Download report (workbook)</a><br>
-    <a class="govuk-link" href="{{ journeyBase }}/export-scheme-report-flat">Download report (all data in one tab)</a>
+    <a class="govuk-link" href="{{ journeyBase }}/export-scheme-report-flat">Download report (workbook)</a>
   </p>
 {% endif %}
 
@@ -53,12 +53,26 @@
   {# No centre figure that is not the whole. The producers ring puts what was
      submitted in its centre because it is a ring of every producer obligated;
      a scheme's ring centre IS its whole, so the extra row is left unset. #}
+  {# `highlight` is the Accepted grouping, as on the producers' ring: it groups
+     two of the four states, so it is neither an arc nor a row in the count and
+     percentage columns. unitLabel is what the figure calls a scheme in that
+     sentence — the column above says Schemes, with the population named at the
+     top of the page, but the sentence stands on its own and says which
+     schemes. #}
   {% set schemePeriodChart = {
     heading: "Submissions",
     segments: schemeReport.segments,
     centre: { number: schemeReport.totals.totalSchemes, label: "Total schemes" },
     total: { count: schemeReport.totals.totalSchemes, label: "Total schemes" },
+    highlight: {
+      label: schemeReport.acceptedGroup.label,
+      count: schemeReport.acceptedGroup.count,
+      percent: schemeReport.acceptedGroup.percent,
+      keys: schemeReport.acceptedGroup.keys
+    },
+    highlightStyle: subTotalVariant,
     countLabel: "Schemes",
+    unitLabel: "Compliance schemes",
     caption: "[Schemes summary table caption]",
     geometry: report.donut
   } %}
@@ -117,4 +131,5 @@
 {% set historyReport = schemeReport %}
 {% set historyHeading = "Cancelled submission details" %}
 {% set historyOrgTabLabel = "Total schemes" %}
+{% set historyUnitLabel = "scheme" %}
 {% include version ~ "/certificates-of-compliance/main/includes/report-submission-history.njk" %}
