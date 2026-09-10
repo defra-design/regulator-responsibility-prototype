@@ -904,6 +904,13 @@ function buildReportViewModel (certs, opts) {
     // obligation exists from the start of the period, so a producer that never
     // submitted still has one and the file can still weight it.
     const fileFields = {
+      // The obligation position, on every row whatever state the producer
+      // ended in. An obligation is set from the packaging data of the year
+      // before and the producer acquires against it through the year, so it is
+      // known before a certificate arrives and known when one never does — the
+      // certificate declares the position, it does not create it.
+      obligationStatus: cert.obligationStatus || null,
+      obligationPercent: obligationPercent,
       totalObligation: totalObligationOf(breakdown),
       // The submission the producer is on now. A producer that never sent one,
       // and one whose certificate was cancelled and not replaced, have none.
@@ -943,9 +950,6 @@ function buildReportViewModel (certs, opts) {
         contact: cert.contact || null,
         cancelled: false,
         date: cert.submissionDate || null,
-        // No decision, so no obligation position to state. The materials are
-        // in, but whether they met the obligation is what the review decides.
-        obligationPercent: null,
         viewUrl: urls.detailsUrl
       }))
       return
@@ -960,11 +964,9 @@ function buildReportViewModel (certs, opts) {
         typeLabel: cert.typeLabel,
         contact: cert.contact || null,
         cancelled: false,
-        // Nothing arrived, so there is no percentage to state. Not zero: zero
-        // would read as an organisation that acquired nothing against an
-        // obligation, which is a different thing from not having submitted.
-        obligationPercent: null,
-        // Nothing arrived, so nothing was submitted on any date either.
+        // Nothing arrived, so nothing was submitted on any date either. The
+        // obligation and what was acquired against it are unaffected by that —
+        // they come from fileFields above.
         submittedDate: null,
         viewUrl: urls.detailsUrl
       }))
@@ -972,7 +974,7 @@ function buildReportViewModel (certs, opts) {
     }
 
     if (last.action === 'Accepted') {
-      acceptedRows.push(Object.assign(toRow(last), fileFields, { obligationPercent: obligationPercent }))
+      acceptedRows.push(Object.assign(toRow(last), fileFields))
       return
     }
 
@@ -994,7 +996,6 @@ function buildReportViewModel (certs, opts) {
       typeLabel: cert.typeLabel,
       contact: cert.contact || null,
       cancelled: true,
-      obligationPercent: null,
       // The cancellation closed the submission and the replacement never
       // arrived, so there is nothing on a date to state.
       submittedDate: null,
@@ -1921,32 +1922,44 @@ function flatCancellationColumns (rows) {
   return columns
 }
 
-// What the outcome column is called. The two populations are judged on
-// different things — a producer against its recycling obligations, a scheme
-// under Regulation 43 — so the column names the test rather than saying
-// "state" and leaving the reader to work out which one it means. The values
-// were always population-specific; only the heading was not.
-const FLAT_STATE_LABELS = {
-  'compliance-schemes': 'Regulation 43'
+function isSchemesFile (opts) {
+  return (opts || {}).filePrefix === 'compliance-schemes'
 }
 
-function flatStateLabel (opts) {
-  return FLAT_STATE_LABELS[(opts || {}).filePrefix] || 'Recycling obligations'
+// Where the organisation stands in the period. The same column, and the same
+// heading, the certificates page's own Download all carries — so a reader who
+// filters one file filters the other the same way.
+//
+// It used to be the outcome column doing two jobs: the producers file headed
+// this Recycling obligations and wrote Met, Not met, Submitted (pending) or
+// Not submitted into it. Two of those four are not obligation positions, so
+// the column could not be filtered for either question.
+const FLAT_STATUS_VALUES = {
+  'obligations-met': 'Accepted',
+  'obligations-not-met': 'Accepted',
+  pending: 'Submitted (pending)',
+  'not-submitted': 'Not submitted'
 }
 
-// The outcome, without the words the column heading has already said. The
-// long forms stay everywhere else — they are what the report page and the
-// combined file call these states, where there is no column heading carrying
-// half of it.
-const FLAT_OUTCOME_VALUES = {
-  'Accepted: Met': 'Met',
-  'Accepted: Not met': 'Not met',
+function flatStatusValue (row) {
+  return FLAT_STATUS_VALUES[row.statusKey] || row.statusLabel
+}
+
+// A scheme's Regulation 43 declaration, without the words the column heading
+// has already said. The long forms stay everywhere else — they are what the
+// report page and the combined file call these states, where there is no
+// column heading carrying half of it.
+//
+// No declaration where nothing has been decided: Regulation 43 is declared on
+// the statement and answered by the review, so a scheme still waiting on one
+// has no outcome to state and the status column beside this says why.
+const FLAT_REG43_VALUES = {
   'Regulation 43 compliant': 'Compliant',
   'Regulation 43 not compliant': 'Not compliant'
 }
 
-function flatOutcomeValue (row) {
-  return FLAT_OUTCOME_VALUES[row.statusLabel] || row.statusLabel
+function flatReg43Value (row) {
+  return FLAT_REG43_VALUES[row.statusLabel] || 'No data'
 }
 
 // The percentage has to agree with the outcome in the column beside it, or the
@@ -1958,23 +1971,25 @@ function flatOutcomeValue (row) {
 // states 100%, and only a not-met one states the calculated figure, which
 // getObligationPercent has already capped at 99 for exactly this reason.
 //
-// Blank where nothing has been decided: an organisation that has not submitted,
-// or is waiting on an answer, has no obligation position to state.
+// Stated on every row, whatever state the organisation is in. An organisation
+// that never submitted has acquired what it has acquired against an obligation
+// it has held all year, and that figure is the whole point of the file — it is
+// how far off the ones that have to be chased actually are.
 //
 // Written as a bare number rather than "97%". The column heading already says
 // percentage, and a value with a sign in it is text to a spreadsheet — which is
 // the whole point of this file's numbers being numbers.
 function flatPercentValue (row) {
-  if (row.statusKey === 'not-submitted' || row.statusKey === 'pending') return ''
   if (row.obligationPercent === null || row.obligationPercent === undefined) return ''
   return row.obligationStatus === 'met' ? 100 : row.obligationPercent
 }
 
-// The recycling-obligation outcome as a column of its own, for the file whose
-// state column names a different test. "No data" rather than "Not met" where
-// nothing has been decided — a scheme waiting on an answer has failed nothing.
+// The recycling-obligation position, on every row. Met or Not met and never
+// anything else: the obligation is set from the year before and the
+// organisation acquires against it through the year, so where it stands is
+// known whether or not a certificate has arrived or been decided. What the
+// certificate does is declare it.
 function flatObligationValue (row) {
-  if (row.statusKey === 'not-submitted' || row.statusKey === 'pending') return 'No data'
   return row.obligationStatus === 'met' ? 'Met' : 'Not met'
 }
 
@@ -2012,39 +2027,37 @@ function flatDecidedValue (row, field) {
 // columns it carried were a way to chase an organisation — a different job, and
 // one the certificates page's own download already does.
 function flatColumns (opts) {
-  const isSchemes = flatStateLabel(opts) === 'Regulation 43'
-
   const columns = [
     { label: 'Organisation name', value: function (r) { return r.orgName } },
     { label: 'Organisation ID', value: function (r) { return r.orgId } },
     { label: 'User type', value: function (r) { return r.typeLabel || 'No data' } },
-    // How the period stands for them, which is what the ring counts. One value
-    // per row and every row has one, so filtering this column splits the
-    // population into the ring's segments and nothing else.
-    //
-    // The value drops what the column heading has already said: under Recycling
-    // obligations it reads Met, not "Accepted: Met", and under Regulation 43 it
-    // reads Compliant, not "Regulation 43 compliant". Met is also the word the
-    // certificates list uses in the same column, so the file and the screen say
-    // the same thing.
+    // Where the organisation stands in the period, which is what the ring
+    // counts. One value per row and every row has one, so filtering this column
+    // splits the population into the ring's segments and nothing else.
     //
     // What the last decision WAS is not a column beside it. It was three — the
     // decision, its date and who made it — and every one of them is the last of
     // the decision columns at the end of the row, repeated.
-    { label: flatStateLabel(opts), value: function (r) { return flatOutcomeValue(r) } }
+    { label: 'Status', value: function (r) { return flatStatusValue(r) } }
   ]
 
-  // A scheme's state column names Regulation 43, so its recycling obligations
-  // need a column of their own. On the producers' file the state column IS
-  // that column, and a second one would head two columns the same way.
-  if (isSchemes) {
-    columns.push({ label: 'Recycling obligations', value: function (r) { return flatObligationValue(r) } })
+  // A scheme is judged under Regulation 43 as well, so the declaration gets a
+  // column of its own. The producers file has no counterpart — recycling
+  // obligations are the whole of what a producer is judged on.
+  if (isSchemesFile(opts)) {
+    columns.push({ label: 'Regulation 43', value: function (r) { return flatReg43Value(r) } })
   }
 
   return columns.concat([
-    // How much of the obligation was met, as the certificates list states it.
-    // Carried on the schemes file too: a scheme holds the obligations of every
-    // member it represents, and the regulator asked to see them.
+    // Where the organisation stands against its recycling obligations, and how
+    // much of them it has met. Both are stated on every row, whatever the
+    // status column says: the obligation runs from the start of the period, so
+    // a certificate is what declares the position rather than what creates it.
+    //
+    // Same two columns, same words, as the certificates list and its own
+    // download — and carried on the schemes file, because a scheme holds the
+    // obligations of every member it represents.
+    { label: 'Recycling obligations', value: function (r) { return flatObligationValue(r) } },
     { label: 'Percentage met', value: function (r) { return flatPercentValue(r) } },
     // What the organisation is obligated to recycle across every material — the
     // figure the percentage beside it is a share of. A 2% shortfall on 40 tonnes
