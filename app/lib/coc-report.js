@@ -1045,15 +1045,19 @@ function buildReportViewModel (certs, opts) {
   // obligation outcomes, and only an accepted certificate has one. Not
   // submitted takes no prefix — there is no certificate to have accepted.
   //
-  // Submitted (pending) sits between the decided states and the missing ones,
-  // which is where it belongs in a producer's own sequence: the certificate is
-  // in and the answer is not. It carries no tab because there is no list of
-  // pending producers on the page to open — the figure is the whole of what
-  // the report says about them.
+  // Pending sits between the decided states and the missing ones, which is
+  // where it belongs in a producer's own sequence: the certificate is in and
+  // the answer is not. It carries no tab because there is no list of pending
+  // producers on the page to open — the figure is the whole of what the report
+  // says about them.
+  //
+  // One word, as the certificates list and every download call the same state.
+  // It read "Submitted (pending)" to say the certificate had arrived, which is
+  // what Pending means to a regulator reading a submissions chart anyway.
   const segments = buildDonutSegments([
     { key: 'accepted-met', label: 'Accepted: met', count: acceptedMet, tab: 'obligations-met' },
     { key: 'accepted-not-met', label: 'Accepted: not met', count: acceptedNotMet, tab: 'obligations-not-met' },
-    { key: 'pending', label: 'Submitted (pending)', count: pendingRows.length },
+    { key: 'pending', label: 'Pending', count: pendingRows.length },
     { key: 'not-submitted', label: 'Not submitted', count: notSubmitted, tab: 'not-submitted' }
   ], { tabUrlFor: options.tabUrlFor })
 
@@ -1307,7 +1311,7 @@ function buildSchemeReportViewModel (certs, opts) {
   const segments = buildDonutSegments([
     { key: 'accepted-met', label: 'Accepted: met', count: compliant },
     { key: 'accepted-not-met', label: 'Accepted: not met', count: notCompliant },
-    { key: 'pending', label: 'Submitted (pending)', count: pending.length },
+    { key: 'pending', label: 'Pending', count: pending.length },
     { key: 'not-submitted', label: 'Not submitted', count: notSubmitted }
   ], {})
 
@@ -1664,7 +1668,11 @@ const SECTION_LABELS = {
   cancelled: 'Cancelled (by producer)',
   cancellations: 'Cancelled (by submission)',
   'not-submitted': 'Not submitted',
-  pending: 'Submitted (pending)',
+  // "Pending", as the chart, the certificates list and every download now call
+  // this state. It read "Submitted (pending)" to say the certificate had
+  // arrived, which is what Pending means to anyone reading a list of
+  // submissions anyway.
+  pending: 'Pending',
   'submission-history': 'Producers with multiple changes in state'
 }
 
@@ -1762,7 +1770,7 @@ function buildCombinedSchemeRows (schemeReport) {
 
   add(schemeReport.reg43CompliantRows, 'obligations-met', 'Regulation 43 compliant')
   add(schemeReport.reg43NotCompliantRows, 'obligations-not-met', 'Regulation 43 not compliant')
-  add(schemeReport.pendingRows, 'pending', 'Submitted (pending)')
+  add(schemeReport.pendingRows, 'pending', 'Pending')
   add(schemeReport.notSubmittedRows, 'not-submitted', 'Not submitted')
   return out
 }
@@ -1937,12 +1945,12 @@ function isSchemesFile (opts) {
 //
 // It used to be the outcome column doing two jobs: the producers file headed
 // this Recycling obligations and wrote Met, Not met, Submitted (pending) or
-// Not submitted into it. Two of those four are not obligation positions, so
+// Not submitted into it — the middle two being states rather than outcomes. Two of those four are not obligation positions, so
 // the column could not be filtered for either question.
 const FLAT_STATUS_VALUES = {
   'obligations-met': 'Accepted',
   'obligations-not-met': 'Accepted',
-  pending: 'Submitted (pending)',
+  pending: 'Pending',
   'not-submitted': 'Not submitted'
 }
 

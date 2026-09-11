@@ -45,7 +45,7 @@ const SHEETS = [
   // own alongside the two accepted lists and the not-submitted one — between
   // the four, every obligated producer is here exactly once, so the sheets add
   // up to the figure in the middle of the ring.
-  { section: 'pending', name: 'Submitted (pending)', rows: function (r) { return r.pendingRows } },
+  { section: 'pending', name: 'Pending', rows: function (r) { return r.pendingRows } },
   { section: 'not-submitted', name: 'Not submitted', rows: function (r) { return r.notSubmittedRows } },
   // Last, and the only sheet that cuts across the others rather than holding a
   // population of its own. The three above are one row per organisation and
@@ -85,7 +85,7 @@ const SHEETS = [
 const SCHEME_SHEETS = [
   { section: 'obligations-met', name: 'Regulation 43 compliant', rows: function (r) { return r.reg43CompliantRows } },
   { section: 'obligations-not-met', name: 'Regulation 43 not compliant', rows: function (r) { return r.reg43NotCompliantRows } },
-  { section: 'pending', name: 'Submitted (pending)', rows: function (r) { return r.pendingRows } },
+  { section: 'pending', name: 'Pending', rows: function (r) { return r.pendingRows } },
   { section: 'not-submitted', name: 'Not submitted', rows: function (r) { return r.notSubmittedRows } },
   {
     section: 'cancelled',
