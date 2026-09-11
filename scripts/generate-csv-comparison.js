@@ -166,15 +166,32 @@ function diffSheet (before, after) {
     })
   })
 
-  // In the after column order, so the table reads left to right as the sheet does.
+  // In the after column order, so the table reads left to right as the sheet
+  // does.
   const columns = after.headers.map(function (col) {
     const from = pairs.filter(function (p) { return p.after === col && p.before !== col })[0]
     return {
       name: col,
       renamedFrom: from ? from.before : null,
       isNew: newColumns.indexOf(col) > -1,
+      isDropped: false,
       changed: perColumn[col] || 0
     }
+  })
+
+  // A dropped column has no after-header to hang off, so it would be missing
+  // from a list built out of those — and a column that quietly disappears is
+  // exactly what a reader opens this page to find. Each goes back at the index
+  // it held in the before file.
+  droppedColumns.forEach(function (col) {
+    const at = before.headers.indexOf(col)
+    columns.splice(Math.min(at, columns.length), 0, {
+      name: col,
+      renamedFrom: null,
+      isNew: false,
+      isDropped: true,
+      changed: 0
+    })
   })
 
   return {
@@ -221,13 +238,28 @@ function columnTable (diff) {
   const rows = diff.columns.map(function (col) {
     let what = '<span class="tag tag--same">Unchanged</span>'
     if (col.isNew) what = '<span class="tag tag--new">New column</span>'
+    else if (col.isDropped) what = '<span class="tag tag--removed">Removed</span>'
     else if (col.renamedFrom) what = '<span class="tag tag--renamed">Renamed</span>'
+
+    let before = esc(col.name)
+    if (col.renamedFrom) before = '<span class="diff-before">' + esc(col.renamedFrom) + '</span>'
+    else if (col.isNew) before = '<span class="empty">(not in the file)</span>'
+    else if (col.isDropped) before = '<span class="diff-before">' + esc(col.name) + '</span>'
+
+    let now = esc(col.name)
+    if (col.isDropped) now = '<span class="empty">(not in the file)</span>'
+    else if (col.isNew || col.renamedFrom) now = '<span class="diff-after">' + esc(col.name) + '</span>'
+
+    let count = col.changed || '&mdash;'
+    if (col.isNew) count = diff.afterRows + ' new'
+    else if (col.isDropped) count = diff.beforeRows + ' gone'
+
     return '' +
-      '<tr class="govuk-table__row' + (col.isNew || col.renamedFrom ? ' row--changed' : '') + '">' +
-      '<td class="govuk-table__cell">' + (col.renamedFrom ? '<span class="diff-before">' + esc(col.renamedFrom) + '</span>' : (col.isNew ? '<span class="empty">(not in the file)</span>' : esc(col.name))) + '</td>' +
-      '<td class="govuk-table__cell">' + (col.isNew || col.renamedFrom ? '<span class="diff-after">' + esc(col.name) + '</span>' : esc(col.name)) + '</td>' +
+      '<tr class="govuk-table__row' + (col.isNew || col.isDropped || col.renamedFrom ? ' row--changed' : '') + '">' +
+      '<td class="govuk-table__cell">' + before + '</td>' +
+      '<td class="govuk-table__cell">' + now + '</td>' +
       '<td class="govuk-table__cell">' + what + '</td>' +
-      '<td class="govuk-table__cell govuk-table__cell--numeric">' + (col.isNew ? diff.afterRows + ' new' : (col.changed || '&mdash;')) + '</td>' +
+      '<td class="govuk-table__cell govuk-table__cell--numeric">' + count + '</td>' +
       '</tr>'
   })
   return '' +
@@ -294,6 +326,26 @@ function overviewTable (results) {
     '</tr></thead><tbody class="govuk-table__body">' + rows.join('') + '</tbody></table>'
 }
 
+// Whole columns arriving or leaving, as one clause. A file can do both, and
+// two sentences stitched with "and" read as a list rather than as a fact.
+function columnClause (diff) {
+  const gained = diff.newColumns.length
+  const lost = diff.droppedColumns.length
+  if (gained && lost) {
+    return ', ' + gained + ' new column' + (gained > 1 ? 's' : '') + ' put a value on every row and ' +
+      lost + ' column' + (lost > 1 ? 's were' : ' was') + ' taken out of every row'
+  }
+  if (gained) {
+    return ', and ' + (gained > 1 ? gained + ' new columns put values' : 'a new column put a value') +
+      ' on all ' + diff.afterRows + ' of them'
+  }
+  if (lost) {
+    return ', and ' + (lost > 1 ? lost + ' columns were' : 'a column was') +
+      ' taken out of all ' + diff.beforeRows + ' of them'
+  }
+  return ''
+}
+
 function sheetSection (result) {
   const s = result.sheet
   const d = result.diff
@@ -308,8 +360,7 @@ function sheetSection (result) {
     '<a class="govuk-link" href="' + base + s.afterViewer + '">the file after</a>.</p>' +
     '<p class="govuk-body">' +
     '<strong>' + d.changedCells + '</strong> cells changed value, across <strong>' + d.rowsAffected +
-    '</strong> of ' + d.afterRows + ' rows' +
-    (d.newColumns.length ? ', and a new column put a value on all ' + d.afterRows + ' of them' : '') +
+    '</strong> of ' + d.afterRows + ' rows' + columnClause(d) +
     '. Rows are matched on organisation ID' +
     (d.sameOrganisations ? ' and both files hold the same organisations' : ' &mdash; the two files hold different organisations') +
     '.</p>' +
@@ -332,6 +383,7 @@ const results = SHEETS.map(function (sheet) {
 const totalCells = results.reduce(function (sum, r) { return sum + r.diff.changedCells }, 0)
 const totalRenames = results.reduce(function (sum, r) { return sum + r.diff.renames.length }, 0)
 const totalNewColumns = results.reduce(function (sum, r) { return sum + r.diff.newColumns.length }, 0)
+const totalDroppedColumns = results.reduce(function (sum, r) { return sum + r.diff.droppedColumns.length }, 0)
 
 const html = `<!DOCTYPE html>
 <html lang="en" class="govuk-template">
@@ -364,6 +416,7 @@ const html = `<!DOCTYPE html>
     .tag { display: inline-block; font-size: 14px; font-weight: 700; padding: 1px 8px; border-radius: 3px; white-space: nowrap; }
     .tag--new { background: #cce2d8; color: #005a30; }
     .tag--renamed { background: #fcd7b3; color: #94420a; }
+    .tag--removed { background: #f6d7d2; color: #942514; }
     .tag--same { background: #f3f2f1; color: #505a5f; }
 
     .scroll { max-height: 70vh; overflow: auto; }
@@ -407,7 +460,7 @@ const html = `<!DOCTYPE html>
             populations of each. <span class="diff-before">Struck through</span> is what a
             cell or heading held before; <span class="diff-after">bold</span> is what it holds
             now. ${totalRenames} headings renamed, ${totalNewColumns} columns added,
-            ${totalCells} cells changed value.
+            ${totalDroppedColumns} removed, ${totalCells} cells changed value.
           </p>
 
           <p class="govuk-body govuk-!-margin-bottom-7">

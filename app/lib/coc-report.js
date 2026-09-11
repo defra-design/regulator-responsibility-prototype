@@ -2035,10 +2035,15 @@ function flatActionedValue (row, field) {
 // columns it carried were a way to chase an organisation — a different job, and
 // one the certificates page's own download already does.
 function flatColumns (opts) {
+  // NO USER TYPE COLUMN. Direct producers and compliance schemes are separate
+  // downloads of separate populations, so the column said "Direct producer" on
+  // all 390 rows of one file and "Compliance scheme" on all 14 of the other.
+  // It exists to tell the two apart, and there is nothing to tell apart inside
+  // a file that holds one of them. Same reason it left the report's per-list
+  // tables and their downloads.
   const columns = [
     { label: 'Organisation name', value: function (r) { return r.orgName } },
     { label: 'Organisation ID', value: function (r) { return r.orgId } },
-    { label: 'User type', value: function (r) { return r.typeLabel || '' } },
     // Where the organisation stands in the period, which is what the ring
     // counts. One value per row and every row has one, so filtering this column
     // splits the population into the ring's segments and nothing else.
