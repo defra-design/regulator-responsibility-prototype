@@ -39,7 +39,7 @@ const RENAMES = {
 const SHEETS = [
   {
     file: 'report-direct-producers.csv',
-    title: 'Period report, direct producers',
+    title: 'Data viz - v1, direct producers',
     source: 'Download report (CSV) on dp-report, direct producers',
     pageUrl: '/v3/certificates-of-compliance/main/dp-report?producer-type=direct-producer',
     beforeViewer: 'csoc-baseline-report-dp',
@@ -47,7 +47,7 @@ const SHEETS = [
   },
   {
     file: 'report-compliance-schemes.csv',
-    title: 'Period report, compliance schemes',
+    title: 'Data viz - v1, compliance schemes',
     source: 'Download report (CSV) on dp-report, compliance schemes',
     pageUrl: '/v3/certificates-of-compliance/main/dp-report?producer-type=compliance-scheme',
     beforeViewer: 'csoc-baseline-report-cs',
@@ -55,7 +55,7 @@ const SHEETS = [
   },
   {
     file: 'list-direct-producers.csv',
-    title: 'Certificates list v2, direct producers',
+    title: 'Reporting in workflow - v2, direct producers',
     source: 'Download report (CSV) on certificates--v2, direct producers',
     pageUrl: '/v3/certificates-of-compliance/main/certificates--v2?producer-type=direct-producer',
     beforeViewer: 'csoc-baseline-list-dp',
@@ -63,7 +63,7 @@ const SHEETS = [
   },
   {
     file: 'list-compliance-schemes.csv',
-    title: 'Certificates list v2, compliance schemes',
+    title: 'Reporting in workflow - v2, compliance schemes',
     source: 'Download report (CSV) on certificates--v2, compliance schemes',
     pageUrl: '/v3/certificates-of-compliance/main/certificates--v2?producer-type=compliance-scheme',
     beforeViewer: 'csoc-baseline-list-cs',

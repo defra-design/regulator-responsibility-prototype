@@ -102,7 +102,7 @@ const REGISTRY = [
     id: 'csoc-current-report-dp',
     file: 'report-direct-producers.csv',
     dir: CSOC_CURRENT_DIR,
-    title: 'Period report, direct producers — after 10 September 2026',
+    title: 'Data viz - v1, direct producers — after 10 September 2026',
     caption: 'CSoC download snapshot',
     internal: true
   },
@@ -110,7 +110,7 @@ const REGISTRY = [
     id: 'csoc-current-report-cs',
     file: 'report-compliance-schemes.csv',
     dir: CSOC_CURRENT_DIR,
-    title: 'Period report, compliance schemes — after 10 September 2026',
+    title: 'Data viz - v1, compliance schemes — after 10 September 2026',
     caption: 'CSoC download snapshot',
     internal: true
   },
@@ -118,7 +118,7 @@ const REGISTRY = [
     id: 'csoc-current-list-dp',
     file: 'list-direct-producers.csv',
     dir: CSOC_CURRENT_DIR,
-    title: 'Certificates list v2, direct producers — after 10 September 2026',
+    title: 'Reporting in workflow - v2, direct producers — after 10 September 2026',
     caption: 'CSoC download snapshot',
     internal: true
   },
@@ -126,7 +126,7 @@ const REGISTRY = [
     id: 'csoc-current-list-cs',
     file: 'list-compliance-schemes.csv',
     dir: CSOC_CURRENT_DIR,
-    title: 'Certificates list v2, compliance schemes — after 10 September 2026',
+    title: 'Reporting in workflow - v2, compliance schemes — after 10 September 2026',
     caption: 'CSoC download snapshot',
     internal: true
   },
@@ -134,7 +134,7 @@ const REGISTRY = [
     id: 'csoc-baseline-report-dp',
     file: 'report-direct-producers.csv',
     dir: CSOC_BASELINE_DIR,
-    title: 'Period report, direct producers — before 10 September 2026',
+    title: 'Data viz - v1, direct producers — before 10 September 2026',
     caption: 'CSoC download baseline',
     internal: true
   },
@@ -142,7 +142,7 @@ const REGISTRY = [
     id: 'csoc-baseline-report-cs',
     file: 'report-compliance-schemes.csv',
     dir: CSOC_BASELINE_DIR,
-    title: 'Period report, compliance schemes — before 10 September 2026',
+    title: 'Data viz - v1, compliance schemes — before 10 September 2026',
     caption: 'CSoC download baseline',
     internal: true
   },
@@ -150,7 +150,7 @@ const REGISTRY = [
     id: 'csoc-baseline-list-dp',
     file: 'list-direct-producers.csv',
     dir: CSOC_BASELINE_DIR,
-    title: 'Certificates list v2, direct producers — before 10 September 2026',
+    title: 'Reporting in workflow - v2, direct producers — before 10 September 2026',
     caption: 'CSoC download baseline',
     internal: true
   },
@@ -158,7 +158,7 @@ const REGISTRY = [
     id: 'csoc-baseline-list-cs',
     file: 'list-compliance-schemes.csv',
     dir: CSOC_BASELINE_DIR,
-    title: 'Certificates list v2, compliance schemes — before 10 September 2026',
+    title: 'Reporting in workflow - v2, compliance schemes — before 10 September 2026',
     caption: 'CSoC download baseline',
     internal: true
   }
