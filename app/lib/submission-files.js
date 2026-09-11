@@ -22,6 +22,10 @@ const CHECKLIST_DIR = path.join(__dirname, '../assets/compliance-checklist/dp-la
 // 2026, so a reader can put them beside what the routes serve now and see what
 // changed. Snapshots, not live data — nothing regenerates them.
 const CSOC_BASELINE_DIR = path.join(__dirname, '../assets/csoc-download-baseline');
+// The same two downloads after 10 September 2026. Held as a snapshot as well as
+// served live, so the cell-by-cell comparison is a diff of two fixed files
+// rather than of a moving target — see scripts/generate-csv-comparison.js.
+const CSOC_CURRENT_DIR = path.join(__dirname, '../assets/csoc-download-current');
 
 // Registry of the published example files. `title`/`description` mirror the
 // GOV.UK publication page verbatim; do not reword.
@@ -94,6 +98,38 @@ const REGISTRY = [
   // The CSoC downloads as they stood before 10 September 2026. Reached from the
   // comparison doc rather than the submission-files index — these are not
   // packaging submissions, so they are internal.
+  {
+    id: 'csoc-current-report-dp',
+    file: 'report-direct-producers.csv',
+    dir: CSOC_CURRENT_DIR,
+    title: 'Period report, direct producers — after 10 September 2026',
+    caption: 'CSoC download snapshot',
+    internal: true
+  },
+  {
+    id: 'csoc-current-report-cs',
+    file: 'report-compliance-schemes.csv',
+    dir: CSOC_CURRENT_DIR,
+    title: 'Period report, compliance schemes — after 10 September 2026',
+    caption: 'CSoC download snapshot',
+    internal: true
+  },
+  {
+    id: 'csoc-current-list-dp',
+    file: 'list-direct-producers.csv',
+    dir: CSOC_CURRENT_DIR,
+    title: 'Certificates list v2, direct producers — after 10 September 2026',
+    caption: 'CSoC download snapshot',
+    internal: true
+  },
+  {
+    id: 'csoc-current-list-cs',
+    file: 'list-compliance-schemes.csv',
+    dir: CSOC_CURRENT_DIR,
+    title: 'Certificates list v2, compliance schemes — after 10 September 2026',
+    caption: 'CSoC download snapshot',
+    internal: true
+  },
   {
     id: 'csoc-baseline-report-dp',
     file: 'report-direct-producers.csv',
