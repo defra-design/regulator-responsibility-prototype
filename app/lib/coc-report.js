@@ -1530,13 +1530,17 @@ const CONTACT_COLUMNS = [
 // The requirement's field list for the accepted lists, in its order. Count is
 // how many times the organisation was accepted in the period — nearly always
 // one, and two for a producer accepted, cancelled and accepted again.
+//
+// NO USER TYPE COLUMN, here or on the two lists below. The producers and the
+// schemes are separate downloads of separate populations, so it said the same
+// thing on every row of each file. It tells the two apart, and there is
+// nothing to tell apart inside a file holding one of them.
 const ACCEPTED_COLUMNS = [
   { label: 'Organisation name', value: function (r) { return r.orgName } },
   { label: 'Organisation ID', value: function (r) { return r.orgId } },
   { label: 'Accepted by', value: function (r) { return r.by || 'No data' } },
   { label: 'Accepted date', value: function (r) { return r.date || 'No data' } },
-  { label: 'Count', value: function (r) { return r.acceptances || 1 } },
-  { label: 'User type', value: function (r) { return r.typeLabel || 'No data' } }
+  { label: 'Count', value: function (r) { return r.acceptances || 1 } }
 ]
 
 // One row per CANCELLATION rather than per organisation. The sheet beside it
@@ -1580,8 +1584,7 @@ const REPORT_COLUMNS = {
   ].concat(CONTACT_COLUMNS),
   'not-submitted': [
     { label: 'Organisation name', value: function (r) { return r.orgName } },
-    { label: 'Organisation ID', value: function (r) { return r.orgId } },
-    { label: 'User type', value: function (r) { return r.typeLabel || 'No data' } }
+    { label: 'Organisation ID', value: function (r) { return r.orgId } }
   ].concat(CONTACT_COLUMNS),
   // The same list as Not submitted, plus the date the certificate arrived —
   // which is the only thing that has happened to these producers, and what
@@ -1590,7 +1593,6 @@ const REPORT_COLUMNS = {
   pending: [
     { label: 'Organisation name', value: function (r) { return r.orgName } },
     { label: 'Organisation ID', value: function (r) { return r.orgId } },
-    { label: 'User type', value: function (r) { return r.typeLabel || 'No data' } },
     { label: 'Submitted date', value: function (r) { return r.date || 'No data' } }
   ].concat(CONTACT_COLUMNS)
 }
