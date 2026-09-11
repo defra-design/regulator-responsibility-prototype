@@ -36,10 +36,6 @@ const RENAMES = {
   'Decided by': 'Actioned by'
 }
 
-// Joins the two halves of a transition key. A cell can hold a date, a name or
-// a comma, so the separator has to be something a CSV cannot carry.
-const SEP = '\u0000'
-
 const SHEETS = [
   {
     file: 'report-direct-producers.csv',
@@ -166,28 +162,18 @@ function diffSheet (before, after) {
         after: now
       })
       rowsAffected[id] = true
-      if (!perColumn[pair.after]) perColumn[pair.after] = { count: 0, transitions: {} }
-      perColumn[pair.after].count++
-      const key = was + SEP + now
-      perColumn[pair.after].transitions[key] = (perColumn[pair.after].transitions[key] || 0) + 1
+      perColumn[pair.after] = (perColumn[pair.after] || 0) + 1
     })
   })
 
-  // In the after column order, so the tables read left to right as the sheet does.
+  // In the after column order, so the table reads left to right as the sheet does.
   const columns = after.headers.map(function (col) {
     const from = pairs.filter(function (p) { return p.after === col && p.before !== col })[0]
-    const stats = perColumn[col]
     return {
       name: col,
       renamedFrom: from ? from.before : null,
       isNew: newColumns.indexOf(col) > -1,
-      changed: stats ? stats.count : 0,
-      transitions: stats
-        ? Object.keys(stats.transitions).map(function (key) {
-          const parts = key.split(SEP)
-          return { before: parts[0], after: parts[1], count: stats.transitions[key] }
-        }).sort(function (x, y) { return y.count - x.count })
-        : []
+      changed: perColumn[col] || 0
     }
   })
 
@@ -252,39 +238,6 @@ function columnTable (diff) {
     '<th scope="col" class="govuk-table__header">' + esc(AFTER_LABEL) + '</th>' +
     '<th scope="col" class="govuk-table__header">Heading</th>' +
     '<th scope="col" class="govuk-table__header govuk-table__header--numeric">Cells changed</th>' +
-    '</tr></thead><tbody class="govuk-table__body">' + rows.join('') + '</tbody></table>'
-}
-
-function transitionTable (diff) {
-  const rows = []
-  diff.columns.forEach(function (col) {
-    if (col.isNew) {
-      rows.push('<tr class="govuk-table__row row--changed">' +
-        '<td class="govuk-table__cell"><strong>' + esc(col.name) + '</strong></td>' +
-        '<td class="govuk-table__cell"><span class="empty">(not in the file)</span></td>' +
-        '<td class="govuk-table__cell"><span class="diff-after">a value on every row</span></td>' +
-        '<td class="govuk-table__cell govuk-table__cell--numeric">' + diff.afterRows + '</td></tr>')
-      return
-    }
-    col.transitions.forEach(function (t, i) {
-      rows.push('<tr class="govuk-table__row row--changed">' +
-        '<td class="govuk-table__cell">' + (i === 0 ? '<strong>' + esc(col.name) + '</strong>' : '') + '</td>' +
-        '<td class="govuk-table__cell"><span class="diff-before">' + cellValue(t.before) + '</span></td>' +
-        '<td class="govuk-table__cell"><span class="diff-after">' + cellValue(t.after) + '</span></td>' +
-        '<td class="govuk-table__cell govuk-table__cell--numeric">' + t.count + '</td></tr>')
-    })
-  })
-  if (!rows.length) {
-    return '<p class="govuk-body">No cell in this sheet changed value.</p>'
-  }
-  return '' +
-    '<table class="govuk-table govuk-table--small-text-until-tablet">' +
-    '<caption class="govuk-table__caption govuk-table__caption--s">Every change, grouped &mdash; each row accounts for that many cells</caption>' +
-    '<thead class="govuk-table__head"><tr class="govuk-table__row">' +
-    '<th scope="col" class="govuk-table__header">Column</th>' +
-    '<th scope="col" class="govuk-table__header">Was</th>' +
-    '<th scope="col" class="govuk-table__header">Now</th>' +
-    '<th scope="col" class="govuk-table__header govuk-table__header--numeric">Cells</th>' +
     '</tr></thead><tbody class="govuk-table__body">' + rows.join('') + '</tbody></table>'
 }
 
@@ -361,7 +314,6 @@ function sheetSection (result) {
     (d.sameOrganisations ? ' and both files hold the same organisations' : ' &mdash; the two files hold different organisations') +
     '.</p>' +
     columnTable(d) +
-    transitionTable(d) +
     cellTable(d) +
     '</section>'
 }
