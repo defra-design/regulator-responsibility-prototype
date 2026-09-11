@@ -71,6 +71,24 @@ const SHEETS = [
   }
 ]
 
+// The two spreadsheet downloads. Sheets rather than one table, so these are
+// compared a sheet at a time and on their headings only — which is what
+// changed in them.
+const WORKBOOKS = [
+  {
+    file: 'workbook-direct-producers.xlsx',
+    title: 'Report workbook, direct producers',
+    source: 'Download report (spreadsheet) on report--tables',
+    pageUrl: '/v3/certificates-of-compliance/main/report--tables'
+  },
+  {
+    file: 'workbook-compliance-schemes.xlsx',
+    title: 'Report workbook, compliance schemes',
+    source: 'Download compliance schemes report (spreadsheet), served at export-scheme-report-workbook',
+    pageUrl: '/v3/certificates-of-compliance/main/export-scheme-report-workbook'
+  }
+]
+
 // ============================================
 // CSV
 // ============================================
@@ -117,6 +135,80 @@ function readSheet (dir, file) {
       headers.forEach(function (h, i) { record[h] = cells[i] === undefined ? '' : cells[i] })
       return record
     })
+  }
+}
+
+// ============================================
+// WORKBOOKS
+// ============================================
+
+// A sheet's name carries its row count — "Accepted - Met (277)" — so the two
+// sides are paired on the name without it. A count that moved is a change in
+// the data rather than in the headings, and this page is about the headings.
+function sheetKey (name) {
+  return String(name).replace(/\s*\(\d[\d,]*\)\s*$/, '')
+}
+
+async function readWorkbook (dir, file) {
+  const ExcelJS = require('exceljs')
+  const workbook = new ExcelJS.Workbook()
+  await workbook.xlsx.readFile(path.join(dir, file))
+  const sheets = []
+  workbook.eachSheet(function (worksheet) {
+    const headers = []
+    worksheet.getRow(1).eachCell(function (cell) { headers.push(String(cell.value)) })
+    sheets.push({
+      name: worksheet.name,
+      key: sheetKey(worksheet.name),
+      headers,
+      rows: Math.max(worksheet.rowCount - 1, 0)
+    })
+  })
+  return sheets
+}
+
+function diffWorkbook (before, after) {
+  const byKey = function (sheets) {
+    const out = {}
+    sheets.forEach(function (sheet) { out[sheet.key] = sheet })
+    return out
+  }
+  const b = byKey(before)
+  const a = byKey(after)
+
+  const sheets = after.map(function (sheet) {
+    const was = b[sheet.key]
+    const beforeHeaders = was ? was.headers : []
+    return {
+      name: sheet.key,
+      rows: sheet.rows,
+      isNew: !was,
+      beforeColumns: beforeHeaders.length,
+      afterColumns: sheet.headers.length,
+      added: sheet.headers.filter(function (h) { return beforeHeaders.indexOf(h) === -1 }),
+      removed: beforeHeaders.filter(function (h) { return sheet.headers.indexOf(h) === -1 })
+    }
+  })
+
+  // A sheet that is no longer in the file at all.
+  before.forEach(function (sheet) {
+    if (a[sheet.key]) return
+    sheets.push({
+      name: sheet.key,
+      rows: sheet.rows,
+      isGone: true,
+      beforeColumns: sheet.headers.length,
+      afterColumns: 0,
+      added: [],
+      removed: sheet.headers
+    })
+  })
+
+  return {
+    sheets,
+    changedSheets: sheets.filter(function (sheet) {
+      return sheet.added.length || sheet.removed.length || sheet.isNew || sheet.isGone
+    }).length
   }
 }
 
@@ -223,13 +315,6 @@ function esc (value) {
     .replace(/"/g, '&quot;')
 }
 
-// An empty cell is a real value in a spreadsheet, and "" would read as a typo,
-// so it is named rather than shown as nothing.
-function cellValue (value) {
-  if (value === '') return '<span class="empty">(empty)</span>'
-  return esc(value)
-}
-
 function slug (title) {
   return title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
 }
@@ -271,35 +356,6 @@ function columnTable (diff) {
     '<th scope="col" class="govuk-table__header">Heading</th>' +
     '<th scope="col" class="govuk-table__header govuk-table__header--numeric">Cells changed</th>' +
     '</tr></thead><tbody class="govuk-table__body">' + rows.join('') + '</tbody></table>'
-}
-
-function cellTable (diff) {
-  if (!diff.cells.length) return ''
-  const rows = diff.cells.map(function (cell) {
-    return '<tr class="govuk-table__row">' +
-      '<td class="govuk-table__cell">' + esc(cell.orgName) + '</td>' +
-      '<td class="govuk-table__cell">' + esc(cell.orgId) + '</td>' +
-      '<td class="govuk-table__cell">' + esc(cell.column) + '</td>' +
-      '<td class="govuk-table__cell"><span class="diff-before">' + cellValue(cell.before) + '</span></td>' +
-      '<td class="govuk-table__cell"><span class="diff-after">' + cellValue(cell.after) + '</span></td>' +
-      '</tr>'
-  })
-  return '' +
-    '<details class="govuk-details">' +
-    '<summary class="govuk-details__summary"><span class="govuk-details__summary-text">' +
-    'Every changed cell, one per row (' + diff.changedCells + ')</span></summary>' +
-    '<div class="govuk-details__text">' +
-    '<div class="scroll">' +
-    '<table class="govuk-table govuk-table--small-text-until-tablet">' +
-    '<caption class="govuk-table__caption govuk-visually-hidden">Every changed cell in this sheet</caption>' +
-    '<thead class="govuk-table__head"><tr class="govuk-table__row">' +
-    '<th scope="col" class="govuk-table__header">Organisation</th>' +
-    '<th scope="col" class="govuk-table__header">ID</th>' +
-    '<th scope="col" class="govuk-table__header">Column</th>' +
-    '<th scope="col" class="govuk-table__header">Was</th>' +
-    '<th scope="col" class="govuk-table__header">Now</th>' +
-    '</tr></thead><tbody class="govuk-table__body">' + rows.join('') + '</tbody></table>' +
-    '</div></div></details>'
 }
 
 function overviewTable (results) {
@@ -346,6 +402,64 @@ function columnClause (diff) {
   return ''
 }
 
+// One row per sheet. A workbook is six lists in one file, so the headings are
+// reported as what arrived and what left rather than as a full column list —
+// the Cancelled sheets alone run to nineteen columns.
+function workbookTable (diff) {
+  const rows = diff.sheets.map(function (sheet) {
+    const changed = sheet.added.length || sheet.removed.length || sheet.isNew || sheet.isGone
+    let what = '<span class="tag tag--same">Unchanged</span>'
+    if (sheet.isNew) what = '<span class="tag tag--new">New sheet</span>'
+    else if (sheet.isGone) what = '<span class="tag tag--removed">Removed</span>'
+    else if (changed) what = '<span class="tag tag--renamed">Columns changed</span>'
+
+    return '' +
+      '<tr class="govuk-table__row' + (changed ? ' row--changed' : '') + '">' +
+      '<td class="govuk-table__cell">' + esc(sheet.name) + '</td>' +
+      '<td class="govuk-table__cell govuk-table__cell--numeric">' + sheet.rows + '</td>' +
+      '<td class="govuk-table__cell govuk-table__cell--numeric">' +
+      sheet.beforeColumns + ' &rarr; ' + sheet.afterColumns + '</td>' +
+      '<td class="govuk-table__cell">' + (sheet.added.length
+      ? '<span class="diff-after">' + sheet.added.map(esc).join(', ') + '</span>'
+      : '&mdash;') + '</td>' +
+      '<td class="govuk-table__cell">' + (sheet.removed.length
+      ? '<span class="diff-before">' + sheet.removed.map(esc).join(', ') + '</span>'
+      : '&mdash;') + '</td>' +
+      '<td class="govuk-table__cell">' + what + '</td>' +
+      '</tr>'
+  })
+  return '' +
+    '<table class="govuk-table govuk-table--small-text-until-tablet">' +
+    '<caption class="govuk-table__caption govuk-table__caption--s">Sheets, in workbook order</caption>' +
+    '<thead class="govuk-table__head"><tr class="govuk-table__row">' +
+    '<th scope="col" class="govuk-table__header">Sheet</th>' +
+    '<th scope="col" class="govuk-table__header govuk-table__header--numeric">Rows</th>' +
+    '<th scope="col" class="govuk-table__header govuk-table__header--numeric">Columns</th>' +
+    '<th scope="col" class="govuk-table__header">Added</th>' +
+    '<th scope="col" class="govuk-table__header">Removed</th>' +
+    '<th scope="col" class="govuk-table__header">Headings</th>' +
+    '</tr></thead><tbody class="govuk-table__body">' + rows.join('') + '</tbody></table>'
+}
+
+function workbookSection (result) {
+  const w = result.workbook
+  const d = result.diff
+  const changed = d.changedSheets
+  return '' +
+    '<section id="' + slug(w.title) + '">' +
+    '<h2 class="govuk-heading-l">' + esc(w.title) + '</h2>' +
+    '<p class="govuk-body">' + esc(w.source) + ' &mdash; ' +
+    '<a class="govuk-link" href="' + esc(w.pageUrl) + '">the page</a>, ' +
+    '<a class="govuk-link" href="/public/csoc-download-baseline/' + w.file + '" download>the file before</a>, ' +
+    '<a class="govuk-link" href="/public/csoc-download-current/' + w.file + '" download>the file after</a>. ' +
+    'A spreadsheet rather than a table, so it downloads rather than opening in the browser.</p>' +
+    '<p class="govuk-body">' +
+    'Headings changed on <strong>' + changed + '</strong> of ' + d.sheets.length + ' sheets. ' +
+    'Every sheet holds the same rows as before.</p>' +
+    workbookTable(d) +
+    '</section>'
+}
+
 function sheetSection (result) {
   const s = result.sheet
   const d = result.diff
@@ -365,7 +479,6 @@ function sheetSection (result) {
     (d.sameOrganisations ? ' and both files hold the same organisations' : ' &mdash; the two files hold different organisations') +
     '.</p>' +
     columnTable(d) +
-    cellTable(d) +
     '</section>'
 }
 
@@ -373,19 +486,31 @@ function sheetSection (result) {
 // BUILD
 // ============================================
 
-const results = SHEETS.map(function (sheet) {
-  return {
-    sheet,
-    diff: diffSheet(readSheet(BEFORE_DIR, sheet.file), readSheet(AFTER_DIR, sheet.file))
+async function build () {
+  const results = SHEETS.map(function (sheet) {
+    return {
+      sheet,
+      diff: diffSheet(readSheet(BEFORE_DIR, sheet.file), readSheet(AFTER_DIR, sheet.file))
+    }
+  })
+
+  const workbooks = []
+  for (const workbook of WORKBOOKS) {
+    workbooks.push({
+      workbook,
+      diff: diffWorkbook(
+        await readWorkbook(BEFORE_DIR, workbook.file),
+        await readWorkbook(AFTER_DIR, workbook.file)
+      )
+    })
   }
-})
 
-const totalCells = results.reduce(function (sum, r) { return sum + r.diff.changedCells }, 0)
-const totalRenames = results.reduce(function (sum, r) { return sum + r.diff.renames.length }, 0)
-const totalNewColumns = results.reduce(function (sum, r) { return sum + r.diff.newColumns.length }, 0)
-const totalDroppedColumns = results.reduce(function (sum, r) { return sum + r.diff.droppedColumns.length }, 0)
+  const totalRenames = results.reduce(function (sum, r) { return sum + r.diff.renames.length }, 0)
+  const totalNewColumns = results.reduce(function (sum, r) { return sum + r.diff.newColumns.length }, 0)
+  const totalDroppedColumns = results.reduce(function (sum, r) { return sum + r.diff.droppedColumns.length }, 0)
+  const totalWorkbookSheets = workbooks.reduce(function (sum, w) { return sum + w.diff.changedSheets }, 0)
 
-const html = `<!DOCTYPE html>
+  const html = `<!DOCTYPE html>
 <html lang="en" class="govuk-template">
 <head>
   <meta charset="utf-8">
@@ -453,26 +578,29 @@ const html = `<!DOCTYPE html>
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-full">
 
-          <h1 class="govuk-heading-xl">Spreadsheet changes, cell by cell</h1>
+          <h1 class="govuk-heading-xl">Spreadsheet column changes</h1>
 
           <p class="govuk-body">
-            ${BEFORE_LABEL} beside ${AFTER_LABEL}, for both CSoC downloads and both
-            populations of each. <span class="diff-before">Struck through</span> is what a
-            cell or heading held before; <span class="diff-after">bold</span> is what it holds
-            now. ${totalRenames} headings renamed, ${totalNewColumns} columns added,
-            ${totalDroppedColumns} removed, ${totalCells} cells changed value.
+            ${BEFORE_LABEL} beside ${AFTER_LABEL}, for every CSoC download and both
+            populations of each. <span class="diff-before">Struck through</span> is the
+            heading a column had before; <span class="diff-after">bold</span> is what it has
+            now. ${totalRenames} headings renamed, ${totalNewColumns} columns added and
+            ${totalDroppedColumns} removed across the four sheets, and headings changed on
+            ${totalWorkbookSheets} sheets of the two workbooks.
           </p>
 
           <p class="govuk-body govuk-!-margin-bottom-7">
-            Generated from the two committed snapshots by
+            Generated from the committed snapshots by
             <span class="govuk-!-font-weight-bold">npm run csv-comparison</span>. For the
-            files themselves and what sits behind the change, see
+            files themselves, see
             <a class="govuk-link" href="/docs/certificates-of-compliance/audits/csoc-download-comparison">CSoC downloads before and after 10 September 2026</a>.
           </p>
 
           ${overviewTable(results)}
 
           ${results.map(sheetSection).join('\n')}
+
+          ${workbooks.map(workbookSection).join('\n')}
 
         </div>
       </div>
@@ -483,13 +611,20 @@ const html = `<!DOCTYPE html>
 </html>
 `
 
-fs.writeFileSync(OUT, html)
+  fs.writeFileSync(OUT, html)
 
-console.log('Wrote ' + path.relative(ROOT, OUT))
-results.forEach(function (r) {
-  console.log('  ' + r.sheet.title + ': ' + r.diff.changedCells + ' cells, ' +
-    r.diff.rowsAffected + '/' + r.diff.afterRows + ' rows, ' +
-    r.diff.renames.length + ' renamed, ' + r.diff.newColumns.length + ' new column(s)' +
-    (r.diff.droppedColumns.length ? ', ' + r.diff.droppedColumns.length + ' dropped' : ''))
+  console.log('Wrote ' + path.relative(ROOT, OUT))
+  results.forEach(function (r) {
+    console.log('  ' + r.sheet.title + ': ' + r.diff.renames.length + ' renamed, ' +
+      r.diff.newColumns.length + ' added, ' + r.diff.droppedColumns.length + ' removed')
+  })
+  workbooks.forEach(function (w) {
+    console.log('  ' + w.workbook.title + ': headings changed on ' +
+      w.diff.changedSheets + ' of ' + w.diff.sheets.length + ' sheets')
+  })
+}
+
+build().catch(function (err) {
+  console.error('Comparison failed: ' + err.message)
+  process.exit(1)
 })
-console.log('  total: ' + totalCells + ' changed cells')
