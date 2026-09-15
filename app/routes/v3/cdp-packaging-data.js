@@ -25,7 +25,7 @@ var journey = require('../../lib/allocation-journey')
 
 var version = 'v3'
 var WF = workflows.packagingData
-var BASE = '/' + version + '/cdp-migration/packaging-data'
+var BASE = '/' + version + '/cdp-migration/option-3/packaging-data'
 
 // Packaging data is only ever submitted by an organisation classified as a
 // small producer, large producer or compliance scheme. A record carrying a
@@ -78,8 +78,8 @@ function registerCdpPackagingDataRoutes (router) {
   journey.registerAllocationJourney(router, {
     wf: WF,
     base: BASE,
-    routeBase: '/cdp-migration/packaging-data',
-    viewPath: version + '/cdp-migration/packaging-data',
+    routeBase: '/cdp-migration/option-3/packaging-data',
+    viewPath: version + '/cdp-migration/option-3/packaging-data',
     sessionPrefix: 'cdp-pd',
 
     personas: {
@@ -142,7 +142,7 @@ function registerCdpPackagingDataRoutes (router) {
           key: 'Packaging data',
           kind: 'file',
           name: record.packagingDataFile,
-          downloadHref: '/' + version + '/cdp-migration/registration/file-download?file=packaging-data',
+          downloadHref: '/' + version + '/cdp-migration/option-3/registration/file-download?file=packaging-data',
           hiddenText: 'packaging data file'
         }
       ]

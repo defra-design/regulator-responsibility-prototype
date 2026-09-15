@@ -1,0 +1,205 @@
+{# Variant: simplified-tabs
+   Rationale: Simplified tabs using submission status (Pending, Accepted, Cancelled, Not submitted). Cancelled tab is an exploration view that lets regulators track producers who will need to resubmit.
+   Trade-offs: Simpler mental model for regulators; loses at-a-glance compliant/non-compliant split #}
+
+{# ============================================================
+   Submissions tabs — simplified variant
+
+   SNAPSHOT-SAFE: every panel is rendered into the DOM. Inactive
+   panels carry govuk-tabs__panel--hidden so the GOV.UK Tabs JS
+   can toggle them. See "Tabbed list pages — snapshot rule" in
+   CLAUDE.md.
+
+   Expects:
+     activeTab           'pending' | 'accepted' | 'cancelled' | 'not-submitted'
+     pendingTab          { data, count }
+     acceptedTab         { data, count }
+     cancelledTab        { data, count }
+     notSubmittedTab     { data, count }
+     pendingCount, acceptedCount, cancelledCount,
+     notSubmittedCount   (totals)
+     producerType        'direct-producer' | 'compliance-scheme'
+     searchTerm, version
+   ============================================================ #}
+
+{# ----- Macro: render one tab panel ----- #}
+{% macro renderTabPanel (id, tab, summaryText, captionText, includeDateColumn, version, searchTerm, producerType) %}
+  {% set isCs = (producerType == 'compliance-scheme') %}
+  <div class="govuk-tabs__panel{% if id != activeTab %} govuk-tabs__panel--hidden{% endif %}" id="{{ id }}">
+    <p class="govuk-body-l govuk-!-margin-bottom-4">
+      <strong>{{ tab.count }}</strong> {{ summaryText | replace("{n}", tab.count) | safe }}
+    </p>
+
+    {% if id == 'cancelled' %}
+      <p class="govuk-hint">Accepted re-submissions are not shown here.</p>
+    {% endif %}
+
+    {# A link rather than a button: it submits nothing, it leaves the page with
+       the whole tab. Rendered outside the has-rows guard so an empty tab still
+       offers the download — that file is the title and header rows on their
+       own. app-table-download upgrades the click to carry the table's current
+       sort order; without JS it is a plain GET of the tab's default order. #}
+    <p class="govuk-body govuk-!-margin-bottom-4">
+      <a class="govuk-link" data-module="app-table-download" href="/{{ version }}/certificates-of-compliance/main/export-list?tab={{ id }}&amp;producer-type={{ producerType }}{% if searchTerm %}&amp;search={{ searchTerm }}{% endif %}">Download list (CSV)</a>
+    </p>
+
+    {% if tab.data and tab.data.length > 0 %}
+      {# Horizontal scroll on narrow viewports so the table never overflows the page. #}
+      <div class="v3-table-scroll">
+      <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
+        <caption class="govuk-table__caption govuk-visually-hidden">{{ captionText }}</caption>
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th class="govuk-table__header govuk-!-width-one-quarter" scope="col">Organisation name</th>
+            <th class="govuk-table__header" scope="col">Organisation ID</th>
+            {% if not isCs %}
+              <th class="govuk-table__header" scope="col" aria-sort="none">Recycling obligations</th>
+              <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if id == 'not-submitted' else 'none' }}">Percentage met</th>
+            {% else %}
+              <th class="govuk-table__header" scope="col" aria-sort="none">Regulation 43</th>
+              <th class="govuk-table__header" scope="col" aria-sort="none">Recycling obligations</th>
+            {% endif %}
+            {% if includeDateColumn %}
+              <th class="govuk-table__header" scope="col" aria-sort="{{ 'descending' if id == 'pending' or id == 'accepted' else 'none' }}" data-type="date">Date submitted</th>
+            {% endif %}
+            {% if id == 'cancelled' %}
+              <th class="govuk-table__header" scope="col" aria-sort="descending">Re-submission status</th>
+            {% endif %}
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          {% for cert in tab.data %}
+            {# data-org-id lets app-table-download read the current sort order
+               straight off the DOM, rather than scraping cell text. #}
+            <tr class="govuk-table__row" data-org-id="{{ cert.orgId }}">
+              <td class="govuk-table__cell">
+                {% if id == 'cancelled' %}
+                  <a href="/{{ version }}/cdp-migration/option-2/certificates-of-compliance/cancelled-submission?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
+                {% else %}
+                  {# viewUrl is set per row where the link isn't simply the
+                     producer's certificate — a cancelled producer's Not
+                     submitted row opens the new submission they now owe. #}
+                  <a href="{{ cert.viewUrl or ('/' + version + '/cdp-migration/option-2/certificates-of-compliance/certificate-details?orgId=' + cert.orgId) }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
+                {% endif %}
+              </td>
+              <td class="govuk-table__cell">{{ cert.orgId }}</td>
+              {% if not isCs %}
+                <td class="govuk-table__cell" data-sort-value="{{ '1' if cert.obligationStatus == 'met' else '0' }}">
+                  {% if cert.obligationStatus == 'met' %}
+                    {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                  {% else %}
+                    {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                  {% endif %}
+                </td>
+                <td class="govuk-table__cell" data-sort-value="{{ cert.obligationPercent }}">{{ cert.obligationPercent }}%</td>
+              {% else %}
+                {% if cert.submissionStatus == 'Not submitted' or cert.submissionStatus == 'Late' %}
+                  <td class="govuk-table__cell" data-sort-value="-1"><span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">No data</span></td>
+                {% else %}
+                  <td class="govuk-table__cell" data-sort-value="{{ '1' if cert.reg43Status == 'compliant' else '0' }}">
+                    {% if cert.reg43Status == 'compliant' %}
+                      {{ govukTag({ text: "Compliant", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                    {% else %}
+                      {{ govukTag({ text: "Not compliant", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                    {% endif %}
+                  </td>
+                {% endif %}
+                <td class="govuk-table__cell" data-sort-value="{{ '1' if cert.obligationStatus == 'met' else '0' }}">
+                  {% if cert.obligationStatus == 'met' %}
+                    {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                  {% else %}
+                    {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                  {% endif %}
+                </td>
+              {% endif %}
+              {% if includeDateColumn %}
+                <td class="govuk-table__cell" data-sort-value="{{ cert.submissionDate | isoDate }}">
+                  {% if cert.submissionDate %}{{ cert.submissionDate | displayDate }}{% else %}<span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">No data</span>{% endif %}
+                </td>
+              {% endif %}
+              {% if id == 'cancelled' %}
+                {# Tag indicates status (static); separate GDS link below
+                   carries the navigation affordance. Tags are never wrapped
+                   in <a> — they are visual indicators, not controls. #}
+                <td class="govuk-table__cell" data-sort-value="{% if cert.resubmissionStatus == 'pending' %}1-pending{% elif cert.resubmissionStatus == 'accepted' %}2-accepted{% else %}3-not-submitted{% endif %}">
+                  {% if cert.resubmissionStatus == 'pending' %}
+                    {{ govukTag({ text: "Pending", classes: "govuk-tag--blue govuk-!-font-size-16" }) }}
+                    <div class="govuk-!-margin-top-1">
+                      <a href="/{{ version }}/cdp-migration/option-2/certificates-of-compliance/certificate-details?orgId={{ cert.orgId }}&resubmissionView=pending" class="govuk-link govuk-link--no-visited-state govuk-!-font-size-16">View re-submission<span class="govuk-visually-hidden"> for {{ cert.orgName }}</span></a>
+                    </div>
+                  {% elif cert.resubmissionStatus == 'accepted' %}
+                    {{ govukTag({ text: "Accepted", classes: "govuk-tag--teal govuk-!-font-size-16" }) }}
+                    <div class="govuk-!-margin-top-1">
+                      <a href="/{{ version }}/cdp-migration/option-2/certificates-of-compliance/certificate-details?orgId={{ cert.orgId }}&resubmissionView=accepted" class="govuk-link govuk-link--no-visited-state govuk-!-font-size-16">View re-submission<span class="govuk-visually-hidden"> for {{ cert.orgName }}</span></a>
+                    </div>
+                  {% else %}
+                    {{ govukTag({ text: "Not submitted", classes: "govuk-tag--grey govuk-!-font-size-16" }) }}
+                  {% endif %}
+                </td>
+              {% endif %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+
+      {# Visual pagination is layered on by application.js
+         (PaginatedSortableTable) — driven by the data-paginate-rows
+         attribute on the table above. JS appends a govuk-pagination nav
+         after the table and toggles row visibility per page. #}
+
+    {% endif %}
+  </div>
+{% endmacro %}
+
+<div class="govuk-tabs" data-module="govuk-tabs">
+
+  <h2 class="govuk-tabs__title">Contents</h2>
+
+  <ul class="govuk-tabs__list">
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'pending' }}">
+      <a class="govuk-tabs__tab" href="#pending" id="tab-pending">
+        Pending ({{ pendingCount | numComma }})
+      </a>
+    </li>
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'accepted' }}">
+      <a class="govuk-tabs__tab" href="#accepted" id="tab-accepted">
+        Accepted ({{ acceptedCount | numComma }})
+      </a>
+    </li>
+    {# TEMP: Cancelled tab hidden for stakeholder demo — restore after demo #}
+    {# <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'cancelled' }}">
+      <a class="govuk-tabs__tab" href="#cancelled" id="tab-cancelled">
+        Cancelled ({{ cancelledCount | numComma }})
+      </a>
+    </li> #}
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'not-submitted' }}">
+      <a class="govuk-tabs__tab" href="#not-submitted" id="tab-not-submitted">
+        Not submitted ({{ notSubmittedCount | numComma }})
+      </a>
+    </li>
+  </ul>
+
+  {{ renderTabPanel('pending', pendingTab,
+       'pending submission{n_s}' | replace("{n_s}", "s" if pendingTab.count != 1 else ""),
+       'Pending submissions',
+       true, version, searchTerm, producerType) }}
+
+  {{ renderTabPanel('accepted', acceptedTab,
+       'accepted submission{n_s}' | replace("{n_s}", "s" if acceptedTab.count != 1 else ""),
+       'Accepted submissions',
+       true, version, searchTerm, producerType) }}
+
+
+  {# TEMP: Cancelled panel hidden for stakeholder demo — restore after demo #}
+  {# {{ renderTabPanel('cancelled', cancelledTab,
+       'cancelled submission{n_s}' | replace("{n_s}", "s" if cancelledTab.count != 1 else ""),
+       'Cancelled submissions',
+       true, version, searchTerm, producerType) }} #}
+
+  {{ renderTabPanel('not-submitted', notSubmittedTab,
+       'not submitted' | replace("{n_s}", "s" if notSubmittedTab.count != 1 else ""),
+       'Not submitted',
+       false, version, searchTerm, producerType) }}
+
+</div>

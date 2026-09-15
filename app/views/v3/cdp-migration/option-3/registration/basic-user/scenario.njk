@@ -1,0 +1,37 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  About this scenario – Basic user – Registration allocation – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkHref = "/" %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <div class="scenario-panel">
+        <p class="scenario-panel__label">About this scenario</p>
+
+        <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Basic role</h1>
+
+        <h2 class="govuk-heading-m">The user can:</h2>
+        <ul class="govuk-list govuk-list--bullet">
+          <li>review a submission assigned to them</li>
+          <li>grant or refuse a registration</li>
+          <li>add a case note to a case</li>
+        </ul>
+
+        {{ govukButton({
+          text: "Continue",
+          href: "/" + version + "/cdp-migration/option-3/registration/basic-user/registrations"
+        }) }}
+      </div>
+
+    </div>
+  </div>
+{% endblock %}

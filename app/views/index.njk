@@ -325,82 +325,106 @@
         <h2 class="govuk-heading-l govuk-!-margin-top-4">CDP migration</h2>
         <p class="govuk-body">Documenting how we transition regulator services from Azure to CDP.</p>
 
-        {# ── CDP migration ───────────────────────────── #}
-        {# One card per role — each opens that role's list of every workflow it
-           can reach. #}
-        <div class="govuk-grid-row index__card-row govuk-!-margin-top-4">
-          <div class="govuk-grid-column-one-half">
-            <div class="index__card--milestone">
-              <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-                <a href="/v3/cdp-migration/admin-user/regulator-index" class="govuk-link">Admin user</a>
-              </h3>
-              <p class="govuk-body govuk-!-margin-bottom-0">Assign, unassign and manage cases</p>
-            </div>
-          </div>
-          <div class="govuk-grid-column-one-half">
-            <div class="index__card--milestone">
-              <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-                <a href="/v3/cdp-migration/basic-user/regulator-index" class="govuk-link">Basic user</a>
-              </h3>
-              <p class="govuk-body govuk-!-margin-bottom-0">Manage assigned cases</p>
-            </div>
-          </div>
-        </div>
-
-        {# ── Planned improvements ────────────────────── #}
-        {# One row per item on the regulator index, so the table and that page
-           stay in step. Bullets are placeholders until the improvements for
-           each section are agreed. #}
-        {% set improvementSections = [
+        {# ── Design options ──────────────────────────── #}
+        {# One card per design option for the move to CDP. Each option is its
+           own folder under app/views/v3/cdp-migration/, isolated from the
+           others, so the same section can be shown four ways. That folder's
+           README says what the option holds and how to port a design into it. #}
+        {% set cdpOptions = [
           {
-            heading: "Manage your account",
-            improvements: ["[Improvement]"]
+            key: "option-1",
+            heading: "Option 1: lift and shift",
+            body: "Moves the service to CDP with no design improvements. Pages follow the current manage registration submissions designs.",
+            links: [
+              { text: "View prototype", href: "/v3/cdp-migration/option-1/regulator-index" }
+            ]
           },
           {
-            heading: "Manage applications for approved and delegated people",
-            improvements: ["[Improvement]"]
+            key: "option-2",
+            heading: "Option 2: small improvements",
+            body: "Pages follow the certificates and statements of compliance template, without allocation.",
+            links: [
+              { text: "View prototype", href: "/v3/cdp-migration/option-2/regulator-index" }
+            ]
           },
           {
-            heading: "Manage registration submissions",
-            improvements: ["[Improvement]"]
+            key: "option-3",
+            heading: "Option 3: include allocation",
+            body: "Includes allocation, as started in the existing approach.",
+            links: [
+              { text: "Admin user", hint: "Assign, unassign and manage cases", href: "/v3/cdp-migration/option-3/admin-user/regulator-index" },
+              { text: "Basic user", hint: "Manage assigned cases", href: "/v3/cdp-migration/option-3/basic-user/regulator-index" }
+            ]
           },
           {
-            heading: "Manage packaging data submissions",
-            improvements: ["[Improvement]"]
-          },
-          {
-            heading: "Manage organisation and their approved person",
-            improvements: ["[Improvement]"]
-          },
-          {
-            heading: "View certificates and statements of compliance",
-            improvements: ["[Improvement]"]
+            key: "option-4",
+            heading: "Option 4: include initial compliance checks",
+            body: "Includes allocation and some initial compliance checks.",
+            links: [
+              { text: "Admin user", hint: "Assign, unassign and manage cases", href: "/v3/cdp-migration/option-4/admin-user/regulator-index" },
+              { text: "Basic user", hint: "Manage assigned cases", href: "/v3/cdp-migration/option-4/basic-user/regulator-index" }
+            ]
           }
         ] %}
 
+        {% for option in cdpOptions %}
+        <div class="index__card--milestone govuk-!-margin-top-4">
+          <h3 class="govuk-heading-m govuk-!-margin-bottom-2">{{ option.heading }}</h3>
+          <p class="govuk-body govuk-!-margin-bottom-4">{{ option.body }}</p>
+
+          <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-2">
+            {% for link in option.links %}
+              <li>
+                <a href="{{ link.href }}" class="govuk-link">{{ link.text }}</a>
+                {% if link.hint %}<br><span class="govuk-body-s">{{ link.hint }}</span>{% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+
+          {{ milestoneChanges(changesByMilestone, "cdp-migration-" + option.key) }}
+        </div>
+        {% endfor %}
+
+        {# ── Planned improvements ────────────────────── #}
+        {# One row per item on the regulator index, one column per design
+           option. Bullets are placeholders until the improvements are agreed:
+           add them to a section's `improvements` under the option's key, and
+           any option left out keeps the placeholder. #}
+        {% set improvementSections = [
+          { heading: "Manage your account", improvements: {} },
+          { heading: "Manage applications for approved and delegated people", improvements: {} },
+          { heading: "Manage registration submissions", improvements: {} },
+          { heading: "Manage packaging data submissions", improvements: {} },
+          { heading: "Manage organisation and their approved person", improvements: {} },
+          { heading: "View certificates and statements of compliance", improvements: {} }
+        ] %}
+
+        {% set improvementHead = [{ text: "Section", classes: "govuk-!-width-one-quarter" }] %}
+        {% for option in cdpOptions %}
+          {% set improvementHead = (improvementHead.push({ text: option.heading }), improvementHead) %}
+        {% endfor %}
+
         {% set improvementRows = [] %}
         {% for section in improvementSections %}
-          {% set improvementsHtml %}
-            <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
-              {% for improvement in section.improvements %}
-                <li>{{ improvement }}</li>
-              {% endfor %}
-            </ul>
-          {% endset %}
-          {% set improvementRows = (improvementRows.push([
-            { text: section.heading },
-            { html: improvementsHtml }
-          ]), improvementRows) %}
+          {% set improvementRow = [{ text: section.heading }] %}
+          {% for option in cdpOptions %}
+            {% set improvementsHtml %}
+              <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+                {% for improvement in (section.improvements[option.key] or ["[Improvement]"]) %}
+                  <li>{{ improvement }}</li>
+                {% endfor %}
+              </ul>
+            {% endset %}
+            {% set improvementRow = (improvementRow.push({ html: improvementsHtml }), improvementRow) %}
+          {% endfor %}
+          {% set improvementRows = (improvementRows.push(improvementRow), improvementRows) %}
         {% endfor %}
 
         {{ govukTable({
           caption: "[Table caption]",
           captionClasses: "govuk-table__caption--m govuk-!-margin-top-8",
           firstCellIsHeader: true,
-          head: [
-            { text: "Section", classes: "govuk-!-width-one-third" },
-            { text: "Improvements" }
-          ],
+          head: improvementHead,
           rows: improvementRows
         }) }}
 

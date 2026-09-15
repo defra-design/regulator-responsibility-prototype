@@ -30,7 +30,7 @@ var journey = require('../../lib/allocation-journey')
 
 var version = 'v3'
 var WF = workflows.cdpCertificates
-var BASE = '/' + version + '/cdp-migration/certificates-of-compliance'
+var BASE = '/' + version + '/cdp-migration/option-3/certificates-of-compliance'
 
 // The status a regulator sees is the review status, except that a certificate
 // which never arrived cannot be "pending review" — there is nothing to review.
@@ -78,8 +78,8 @@ function registerCdpCertificatesRoutes (router) {
   journey.registerAllocationJourney(router, {
     wf: WF,
     base: BASE,
-    routeBase: '/cdp-migration/certificates-of-compliance',
-    viewPath: version + '/cdp-migration/certificates-of-compliance',
+    routeBase: '/cdp-migration/option-3/certificates-of-compliance',
+    viewPath: version + '/cdp-migration/option-3/certificates-of-compliance',
     sessionPrefix: 'cdp-coc',
 
     personas: {

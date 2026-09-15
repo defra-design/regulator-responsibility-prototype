@@ -1,0 +1,58 @@
+{# The regulator's list of services for option 4, filtered by role.
+
+   Copied from option-3/includes/service-list.njk — option 4 is option 3 plus
+   initial compliance checks, so it has the same two roles and the same items.
+   Copy is carried verbatim.
+
+   Every section still points at its placeholder page. As a workflow is ported
+   in, give its item a per-role href the way option 3 does.
+
+   Callers set `roleKey` ("admin-user" or "basic-user") before including. Items
+   carry an `adminOnly` flag; everything else shows for both roles. #}
+
+{% set base = "/" + version + "/cdp-migration/option-4" %}
+
+{% set services = [
+  {
+    heading: "Manage your account",
+    body: "Add or remove team members from your account",
+    href: base + "/manage-account/index",
+    adminOnly: true
+  },
+  {
+    heading: "Manage applications for approved and delegated people",
+    body: "View, accept or reject applications for approved and delegated persons",
+    href: base + "/approved-persons/index"
+  },
+  {
+    heading: "Manage registration submissions",
+    body: "View, accept or reject registration application submissions",
+    href: base + "/registration/index"
+  },
+  {
+    heading: "Manage packaging data submissions",
+    body: "View, accept or reject packaging data submissions",
+    href: base + "/packaging-data/index"
+  },
+  {
+    heading: "Manage organisation and their approved person",
+    body: "Remove or invite approved persons",
+    href: base + "/manage-organisation/index"
+  },
+  {
+    heading: "View certificates and statements of compliance",
+    body: "View, accept or cancel certificates and statements of compliance",
+    href: base + "/certificates-of-compliance/index"
+  }
+] %}
+
+<ul class="govuk-list">
+  {% for service in services %}
+    {% if not (service.adminOnly and roleKey != "admin-user") %}
+      <li>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ service.href }}">{{ service.heading }}</a>
+        <p class="govuk-body govuk-!-margin-top-2">{{ service.body }}</p>
+      </li>
+    {% endif %}
+  {% endfor %}
+</ul>

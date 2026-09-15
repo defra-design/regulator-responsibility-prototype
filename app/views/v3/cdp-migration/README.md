@@ -1,28 +1,36 @@
 # CDP migration
 
-**Status:** In progress. Registration, certificates of compliance, packaging
-data and approved persons are migrated. Manage account and manage organisation
-are still placeholders.
+**Status:** In progress. Four design options, each a skeleton with some pages
+ported in.
 
-**Entry points:**
-- `/v3/cdp-migration/admin-user/regulator-index`
-- `/v3/cdp-migration/basic-user/regulator-index`
+**Entry point:** the CDP migration section of the prototype index,
+`/?tab=caseworking&section=cdp-migration` — one card per option.
 
 ## What this folder is for
 
-Every other v3 folder (`certificates-of-compliance/`, `manage-account/`,
-`registration/`, `caseworking/`) is exploratory: a feature or a design
-question worked through in isolation. Those stay as they are.
+Moving regulator services from Azure to CDP means deciding how much to change
+on the way. Each option is one answer to that, built as its own prototype so
+the options can be shown side by side.
 
-`cdp-migration/` is the opposite. It brings all of the regulator user
-journeys together into **one end-to-end journey**, entered from a single
-regulator index, so the whole thing can be walked through in one sitting.
+| Option | Folder | What it is | Entry points | Built so far |
+|--------|--------|------------|--------------|--------------|
+| 1 | `option-1/` | Lift and shift. No design improvements; follows the v0 designs. | `/v3/cdp-migration/option-1/regulator-index` | Registration and manage account, copied from v0 |
+| 2 | `option-2/` | Small improvements. Pages follow the certificates and statements of compliance template, without allocation. | `/v3/cdp-migration/option-2/regulator-index` | Certificates list, copied from `certificates-of-compliance/main/` |
+| 3 | `option-3/` | Includes allocation. The end-to-end journey built before the split. | `/v3/cdp-migration/option-3/admin-user/regulator-index`, `…/basic-user/regulator-index` | Registration, approved persons, packaging data, certificates |
+| 4 | `option-4/` | Option 3 plus initial compliance checks. | `/v3/cdp-migration/option-4/admin-user/regulator-index`, `…/basic-user/regulator-index` | Regulator indexes only |
 
-## Structure
+Each option's README says what it holds and where its designs came from.
+
+## Same shape in every option
+
+Every option has the same six section folders, one per item on the regulator
+index:
 
 ```
-cdp-migration/
-├── regulator-index.njk          # the single entry point
+option-N/
+├── README.md
+├── regulator-index.njk        # options 1 and 2 — no roles without allocation
+├── admin-user/ basic-user/    # options 3 and 4 — one regulator index per role
 ├── manage-account/
 ├── approved-persons/
 ├── registration/
@@ -31,37 +39,72 @@ cdp-migration/
 └── certificates-of-compliance/
 ```
 
-One sub-folder per workflow, named after the existing v3 folders the
-content will be drawn from.
+A section that is not built yet holds an `index.njk` with the section heading
+and `[Content to go here]`, so every regulator index link resolves and each
+option can be walked through.
 
-## Regulator index
+## Keeping options isolated
 
-Copied from
-`app/views/v3/certificates-of-compliance/main/regulator-index.njk`, with
-one item removed — "Manage organisation details submissions" — and every
-link repointed at the sub-folders above.
+The point is to show the same section four ways, so a change to one option must
+never show up in another.
 
-## Sub-folder pages
+- **Views** — an option only includes files from its own folder. To reuse a
+  page from elsewhere, copy it in; don't include it from its source, or a later
+  change there leaks into the option. The one shared set is
+  `app/views/v3/shared/allocation/`, which option 3 renders through its route
+  adapters.
+- **Links** — absolute links carry the option in the path,
+  `/v3/cdp-migration/option-N/…`. Option 1 keeps v0's relative links, which
+  resolve inside its folder.
+- **Routes** — pages with no data or POST handler are auto-served. Otherwise:
 
-Four of the six are built, and they are built the same way: an admin user who
-allocates a queue, and a basic user who works what they are given.
+  | Option | Route files |
+  |--------|-------------|
+  | 1 | none |
+  | 2 | `app/routes/v3/cdp-migration-option-2.js` |
+  | 3 | `registration.js`, `cdp-approved-persons.js`, `cdp-packaging-data.js`, `cdp-certificates.js` (names kept from before the split) |
+  | 4 | none yet |
 
-None of them holds a list page, a table or a detail page of its own. Those are
-`app/views/v3/shared/allocation/`, shared with the standalone certificates
-journey, and each workflow is a declaration of what it shows plus a data
-adapter:
+- **Session keys** — every option that acts on data has its own prefix. Option
+  3 uses `dr3-*`, `cdp-ap-*`, `cdp-pd-*` and `cdp-coc-*`. Option 2's list reads
+  main's `mvp-coc-*` keys but has no actions yet.
+- **Chrome** — option 1 uses its own copy of the v0 layout
+  (`option-1/layout.njk` and `option-1/includes/`). `app/lib/branding.js` keeps
+  it on GDS chrome. Options 2 to 4 use the v3 layout.
 
-| Where | What it holds |
-|-------|---------------|
-| `app/views/v3/shared/allocation/` | every page and component |
-| `app/lib/allocation-workflows.js` | columns, tabs, headings, status vocabulary |
-| `app/lib/allocation-list-view.js` | turning that into rows and sort values |
-| `app/lib/allocation-journey.js` | the allocation model and every route |
-| `app/routes/v3/cdp-*.js` | one data adapter per workflow |
+## Porting a design into an option
 
-So the four lists differ only in the data they show — which is the point the
-section is making.
+1. **Copy the pages** into the option's section folder.
+2. **Repoint paths** — links, form actions, back links and include paths — at
+   the option's folder, e.g.
+   `perl -pi -e 's#certificates-of-compliance/main/#cdp-migration/option-2/certificates-of-compliance/#g' <files>`.
+   Then grep the copies for the source path to catch anything left.
+3. **Replace the placeholder** — delete the section's `index.njk` and point the
+   option's regulator index at the new page.
+4. **Routes, if the pages need data or a POST handler:**
+   - *An allocation workflow* (as option 3 has): copy its adapter from
+     `app/routes/v3/cdp-*.js` and change `base`, `routeBase`, `viewPath` and
+     `sessionPrefix`. The pages come from `app/views/v3/shared/allocation/`, so
+     only the small per-role files in the section folder need copying.
+   - *Anything else*: add the routes to the option's route file. If it has none
+     yet, create `app/routes/v3/cdp-migration-option-N.js` and register it in
+     `app/routes/v3/index.js`.
+5. **Give its actions a new session prefix**, so acting in one option doesn't
+   change another.
+6. **Keep the change log in step** — add any new route file to that option's
+   `paths` in `app/data/milestones.json` (`cdp-migration-option-N`).
+7. **Update the option's README** — "Built so far" and where the design came
+   from.
 
-`manage-account/` and `manage-organisation/` still hold a placeholder
-`index.njk` with `[Content to go here]`, so the index links resolve and the
-journey stays walkable.
+## Prototype index
+
+The cards and the planned improvements table are in `app/views/index.njk`
+(`cdpOptions` and `improvementSections`). The table has one column per option;
+add a section's improvements under the option's key to replace its
+`[Improvement]` placeholder.
+
+## Old URLs
+
+Everything built before the split is option 3, so
+`/v3/cdp-migration/<section>/…` 301s to `/v3/cdp-migration/option-3/<section>/…`,
+keeping its query string.

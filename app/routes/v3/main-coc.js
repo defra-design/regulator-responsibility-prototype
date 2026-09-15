@@ -394,7 +394,14 @@ function findCertOrRedirect (req, res) {
 // ROUTE REGISTRATION
 // ============================================
 
+// Read-only access to the certificates list data, for a page that shows the
+// same list outside main/ (CDP migration option 2). Filled in when the routes
+// register, because the helper lives inside that function.
+var helpers = {}
+
 function registerMainCocRoutes (router) {
+  helpers.getSimplifiedTabsData = getSimplifiedTabsData
+
 
   // ------------------------------------------
   // HELPER: Build render data for certificate list pages
@@ -2849,4 +2856,4 @@ function registerMainCocRoutes (router) {
   router.post('/certificates-of-compliance/main/export-scheme-report-flat', buildFlatSchemeReportExport)
 }
 
-module.exports = { registerMainCocRoutes }
+module.exports = { registerMainCocRoutes, helpers }

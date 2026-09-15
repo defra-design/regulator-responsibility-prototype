@@ -30,7 +30,7 @@ var journey = require('../../lib/allocation-journey')
 
 var version = 'v3'
 var WF = workflows.approvedPersons
-var BASE = '/' + version + '/cdp-migration/approved-persons'
+var BASE = '/' + version + '/cdp-migration/option-3/approved-persons'
 
 var APPLICATION_TYPES = {
   'Approved person': 'approved-person',
@@ -91,8 +91,8 @@ function registerCdpApprovedPersonsRoutes (router) {
   journey.registerAllocationJourney(router, {
     wf: WF,
     base: BASE,
-    routeBase: '/cdp-migration/approved-persons',
-    viewPath: version + '/cdp-migration/approved-persons',
+    routeBase: '/cdp-migration/option-3/approved-persons',
+    viewPath: version + '/cdp-migration/option-3/approved-persons',
     sessionPrefix: 'cdp-ap',
 
     personas: {

@@ -38,7 +38,7 @@ var version = 'v3'
 // folder. JOURNEY is the registration journey they read and act on — grant,
 // refuse and the list itself still belong to it.
 var BASE = '/' + version + '/compliance-checks'
-var JOURNEY = '/' + version + '/cdp-migration/registration'
+var JOURNEY = '/' + version + '/cdp-migration/option-3/registration'
 var VIEW = version + '/compliance-checks'
 var ROUTE_BASE = '/compliance-checks'
 

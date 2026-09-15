@@ -175,9 +175,9 @@
       "title": "Manage registration submissions",
       "tab": "caseworking",
       "section": "cdp-migration",
-      "prototypeUrl": "/v3/cdp-migration/registration/admin-user/scenario",
+      "prototypeUrl": "/v3/cdp-migration/option-3/registration/admin-user/scenario",
       "paths": [
-        "app/views/v3/cdp-migration/registration/",
+        "app/views/v3/cdp-migration/option-3/registration/",
         "app/routes/v3/registration"
       ],
       "excludePaths": [
@@ -196,7 +196,65 @@
         "app/views/v3/direct-registrants/",
         "app/routes/v3/direct-registrants-",
         "app/views/v3/manage-registration/file-download.njk",
-        "app/views/v3/registration/"
+        "app/views/v3/registration/",
+        "app/views/v3/cdp-migration/registration/"
+      ]
+    },
+    {
+      "id": "cdp-migration-option-1",
+      "title": "Option 1: lift and shift",
+      "tab": "caseworking",
+      "section": "cdp-migration",
+      "prototypeUrl": "/v3/cdp-migration/option-1/regulator-index",
+      "paths": [
+        "app/views/v3/cdp-migration/option-1/"
+      ]
+    },
+    {
+      "id": "cdp-migration-option-2",
+      "title": "Option 2: small improvements",
+      "tab": "caseworking",
+      "section": "cdp-migration",
+      "prototypeUrl": "/v3/cdp-migration/option-2/regulator-index",
+      "paths": [
+        "app/views/v3/cdp-migration/option-2/",
+        "app/routes/v3/cdp-migration-option-2.js"
+      ]
+    },
+    {
+      "id": "cdp-migration-option-3",
+      "title": "Option 3: include allocation",
+      "tab": "caseworking",
+      "section": "cdp-migration",
+      "prototypeUrl": "/v3/cdp-migration/option-3/admin-user/regulator-index",
+      "paths": [
+        "app/views/v3/cdp-migration/option-3/",
+        "app/routes/v3/registration.js",
+        "app/routes/v3/cdp-approved-persons.js",
+        "app/routes/v3/cdp-packaging-data.js",
+        "app/routes/v3/cdp-certificates.js"
+      ],
+      "historicalPaths": [
+        "app/views/v3/cdp-migration/admin-user/",
+        "app/views/v3/cdp-migration/basic-user/",
+        "app/views/v3/cdp-migration/includes/",
+        "app/views/v3/cdp-migration/registration/",
+        "app/views/v3/cdp-migration/approved-persons/",
+        "app/views/v3/cdp-migration/packaging-data/",
+        "app/views/v3/cdp-migration/certificates-of-compliance/",
+        "app/views/v3/cdp-migration/manage-account/",
+        "app/views/v3/cdp-migration/manage-organisation/",
+        "app/views/v3/cdp-migration/README.md"
+      ]
+    },
+    {
+      "id": "cdp-migration-option-4",
+      "title": "Option 4: include initial compliance checks",
+      "tab": "caseworking",
+      "section": "cdp-migration",
+      "prototypeUrl": "/v3/cdp-migration/option-4/admin-user/regulator-index",
+      "paths": [
+        "app/views/v3/cdp-migration/option-4/"
       ]
     },
     {

@@ -1,0 +1,23 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  pEPR: Regulators' Service – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-visually-hidden">pEPR: Regulators' Service</h1>
+
+    {% set roleKey = "basic-user" %}
+    {% include version ~ "/cdp-migration/option-4/includes/service-list.njk" %}
+
+  </div>
+</div>
+{% endblock %}

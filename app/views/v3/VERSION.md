@@ -28,8 +28,11 @@ v3/
 │   ├── notifications/               # Bulk email notifications and contacted tags
 │   ├── allocation/                  # Case allocation, distribution, and assignment
 │   └── exploration/                # Early filter variant experiments (7 variants)
-├── cdp-migration/                  # The one end-to-end journey (per-role regulator index)
-│   └── registration/                # Registration allocation and review, both producer types
+├── cdp-migration/                  # Design options for moving regulator services to CDP
+│   ├── option-1/                    # Lift and shift, on the v0 designs
+│   ├── option-2/                    # CSoC page template, no allocation
+│   ├── option-3/                    # Allocation (the end-to-end journey built before the split)
+│   └── option-4/                    # Option 3 plus initial compliance checks
 ├── manage-account/                 # Account/team management
 ├── org-single-view/                # Single view of an org (all data in one place)
 └── includes/                       # Shared template fragments

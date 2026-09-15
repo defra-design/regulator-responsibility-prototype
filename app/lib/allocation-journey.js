@@ -93,10 +93,10 @@ function cleanSelection (value) {
 //
 // cfg:
 //   wf              the workflow's view config (allocation-workflows.js)
-//   base            journey root URL, e.g. '/v3/cdp-migration/packaging-data'
+//   base            journey root URL, e.g. '/v3/cdp-migration/option-3/packaging-data'
 //   routeBase       the same path without the version prefix — the router is
 //                   already mounted at /v3
-//   viewPath        view folder, e.g. 'v3/cdp-migration/packaging-data'
+//   viewPath        view folder, e.g. 'v3/cdp-migration/option-3/packaging-data'
 //   sessionPrefix   e.g. 'pd3'
 //   personas        { 'admin-user': { currentUser }, 'basic-user': {...} }
 //   teamMembers()   the basic users work can be assigned to

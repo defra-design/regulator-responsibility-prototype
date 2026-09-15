@@ -1,0 +1,26 @@
+{# ============================================================
+   Admin user — registrations list page.
+   Renders the shared allocation list body: the same page the certificates,
+   packaging data and approved persons lists render. Everything that makes this
+   registration is in the workflow config, not here.
+     - showDistributeButton: true (bulk Assign + per-person Assign links)
+     - allocation-first panel (to assign / assigned + Team workload)
+   Multi-select on each tab: Assign, Assign to me, Unassign.
+   ============================================================ #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Manage registration submissions — Admin user — pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back", href: "/" }) }}
+{% endblock %}
+
+{% block content %}
+  {% set journeyBase = "/" + version + "/cdp-migration/option-3/registration/admin-user" %}
+  {% set dataSourceId = "reg-team-lead-search" %}
+  {% set showDistributeButton = true %}
+  {% set allocationPanelInclude = "v3/shared/allocation/allocation-panel--allocation-first.njk" %}
+  {% include "v3/shared/allocation/list-body.njk" %}
+{% endblock %}

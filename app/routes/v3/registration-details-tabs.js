@@ -6,7 +6,7 @@
 // a sectioned layout using MoJ sub-navigation (Submission details / Compliance
 // checks / Payment details / Submission history) instead of the canonical
 // page's single long scroll. The existing page
-// (app/views/v3/cdp-migration/registration/admin-user/registration-details.njk)
+// (app/views/v3/cdp-migration/option-3/registration/admin-user/registration-details.njk)
 // is untouched.
 //
 // Reads the SAME submissions.json record and the SAME dr3-* session keys as
@@ -33,7 +33,7 @@ var version = 'v3'
 // folder. JOURNEY is the registration journey they read and act on — grant,
 // refuse and the list itself still belong to it.
 var BASE = '/' + version + '/compliance-checks'
-var JOURNEY = '/' + version + '/cdp-migration/registration'
+var JOURNEY = '/' + version + '/cdp-migration/option-3/registration'
 var VIEW = version + '/compliance-checks'
 var ROUTE_PATH = '/compliance-checks/registration-details--tabs'
 
