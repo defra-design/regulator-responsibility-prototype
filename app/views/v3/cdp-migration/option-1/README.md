@@ -10,9 +10,10 @@ sections are placeholders.
 
 ## What this option is
 
-The service moves to CDP as it is, with no design improvements. The pages are
-the v0 baseline — `/v0/manage-registration/manage-registration` and the pages
-beside it — so this option looks like the service does today.
+The service moves to CDP with no design improvements. The page designs are the
+v0 baseline — `/v0/manage-registration/manage-registration` and the pages beside
+it — shown in the v3 layout, with the Defra header and typeface, like the other
+options.
 
 ## Where each section came from
 
@@ -25,9 +26,17 @@ beside it — so this option looks like the service does today.
 | Manage organisation | `manage-organisation/index` | Placeholder |
 | Certificates of compliance | `certificates-of-compliance/index` | Placeholder |
 
-v0 pages are static — hard-coded rows, no routes — and are copied verbatim.
-The only edits are the layout and include paths, and the regulator index's
-links.
+v0 pages are static — hard-coded rows, no routes — and their content is copied
+verbatim. The edits are:
+
+- every page extends `layouts/v3.njk` instead of the v0 layout
+- `submission-details` drops its own "private beta" phase banner, because the
+  v3 layout already shows one
+- include paths, and the regulator index's links
+
+`includes/filter.njk` is a copy of v0's filter. Its classes (`regulator-filter`,
+`display-flex`, `flex-right`) are styled in `_v3.scss` too, so it renders under
+the v3 layout.
 
 ## The regulator index
 
@@ -39,20 +48,6 @@ options cover the same six sections:
 - "View certificates and statements of compliance" is added, with its wording
   carried from `certificates-of-compliance/main/regulator-index.njk`
 
-## Chrome
-
-The v0 look comes with the pages:
-
-- `layout.njk` — a copy of `app/views/layouts/v0.njk`, with `v0` as the body
-  class so the `.v0` styles in `_v0.scss` apply (the filter panel)
-- `includes/` — copies of v0's before-content, footer, language selector and
-  filter
-- `app/lib/branding.js` — keeps `/v3/cdp-migration/option-1` on GDS chrome,
-  where the rest of v3 has the Defra chrome
-
-Every page extends `v3/cdp-migration/option-1/layout.njk`, not
-`layouts/v3.njk`.
-
 ## Routes and session
 
 None. Every page is auto-served.
@@ -60,5 +55,5 @@ None. Every page is auto-served.
 ## Porting more in
 
 Copy the v0 page, change `{% extends "layouts/" + version + ".html" %}` to
-`{% extends "v3/cdp-migration/option-1/layout.njk" %}`, and point any
-`version ~ "/includes/…"` at `"v3/cdp-migration/option-1/includes/…"`.
+`{% extends "layouts/" + version + ".njk" %}`, and point any v0-only include
+(such as the filter) at a copy in `option-1/includes/`.

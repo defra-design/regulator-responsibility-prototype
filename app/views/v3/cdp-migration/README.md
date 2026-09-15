@@ -68,9 +68,8 @@ never show up in another.
 - **Session keys** — every option that acts on data has its own prefix. Option
   3 uses `dr3-*`, `cdp-ap-*`, `cdp-pd-*` and `cdp-coc-*`. Option 2's list reads
   main's `mvp-coc-*` keys but has no actions yet.
-- **Chrome** — option 1 uses its own copy of the v0 layout
-  (`option-1/layout.njk` and `option-1/includes/`). `app/lib/branding.js` keeps
-  it on GDS chrome. Options 2 to 4 use the v3 layout.
+- **Chrome** — every option uses the v3 layout, with the Defra header and
+  typeface. Option 1 keeps v0's page designs inside it.
 
 ## Porting a design into an option
 

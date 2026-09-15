@@ -1,4 +1,4 @@
-{% extends "v3/cdp-migration/option-1/layout.njk" %}
+{% extends "layouts/" + version + ".njk" %}
 
 {# Copied from app/views/v0/regulator-index.njk — option 1 is the service as it
    is today. Two changes from v0, so the four options cover the same six
@@ -11,7 +11,7 @@
 
 {% block beforeContent %}
   {% set showBackLink = false %}
-  {% include "v3/cdp-migration/option-1/includes/before-content.njk" %}
+  {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}

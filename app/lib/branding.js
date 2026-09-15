@@ -46,11 +46,7 @@ const BRANDED_PATHS = [
   // ...except the deliberate GDS comparison page. It exists to show the same
   // page in standard GOV.UK chrome next to the Defra one, so branding it would
   // delete the comparison. Its sibling regulator-index-defra is covered by /v3.
-  ['/v3/branding/regulator-index-gds', null],
-
-  // ...and CDP migration option 1, the lift and shift. It shows the service as
-  // it is today, so it keeps the GDS chrome the v0 baseline was built in.
-  ['/v3/cdp-migration/option-1', null]
+  ['/v3/branding/regulator-index-gds', null]
 ]
 
 /**
