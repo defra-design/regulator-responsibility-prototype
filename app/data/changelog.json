@@ -1,9 +1,78 @@
 {
-  "generatedAt": "2026-09-10T16:15:26.434Z",
+  "generatedAt": "2026-09-15T09:36:30.514Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": "final-submission-status-heading",
+        "title": "change(main): head the cancelled tab's last column Final submission status",
+        "body": "The Cancelled tab on the v2 certificates list headed its last column\nRe-submission status. It now reads Final submission status, for direct\nproducers and compliance schemes — one shared panel renders both. The\ntags and which row carries one are unchanged.\n\nThe earlier record for the cancelled tab now names the column the same\nway; its sample screenshots are left as captured.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-15",
+        "isoDate": "2026-09-15T10:36:23+01:00",
+        "fileCount": 7,
+        "commits": [
+          {
+            "sha": "125bd26f8257397d787d6889576f802a0ef4a86b",
+            "shortSha": "125bd26",
+            "subject": "change(main): head the cancelled tab's last column Final submission status",
+            "isoDate": "2026-09-15T10:36:23+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/125bd26f8257397d787d6889576f802a0ef4a86b"
+          }
+        ]
+      },
+      {
+        "slug": "obligations-always-stated",
+        "title": "change(coc-report): Pending, not Submitted (pending), everywhere the state is named",
+        "body": "One word for one state. The certificates list has always called it Pending, in\nits tab and in its own download, while the report called it Submitted (pending)\nin six places — so the same producer was in two differently named states\ndepending on which page you were on.\n\nChanged in every spreadsheet and on the chart:\n\n- The Status column of both single-sheet downloads, and of the combined file.\n- The sheet tab in both report workbooks, which now reads \"Pending (20)\" and\n  \"Pending (2)\".\n- The list name used for a sheet tab and for a CSV title row.\n- The ring segment and its figures table, on both populations and on every\n  report design that draws them.\n\nNothing else moves. The certificates list, its per-tab download and the v2\nlist's own download never used the longer form.\n\nThe after snapshots are re-captured and back in sync with the routes, so the\ndownloads page's claim that the two agree still holds. The column-comparison\npage is unchanged — it reports headings, and no heading moved.\n\n\nClaude-Session: https://claude.ai/code/session_01REztckojBV5uFSJmEWogJn",
+        "date": "2026-09-11",
+        "isoDate": "2026-09-11T10:18:40+01:00",
+        "fileCount": 12,
+        "commits": [
+          {
+            "sha": "5aa3dff0ca1a3bf0fd329313dfc7c4c31776682f",
+            "shortSha": "5aa3dff",
+            "subject": "change(coc-report): Pending, not Submitted (pending), everywhere the state is named",
+            "isoDate": "2026-09-11T10:18:40+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5aa3dff0ca1a3bf0fd329313dfc7c4c31776682f"
+          },
+          {
+            "sha": "a517f4f21d886b1e6ec960312e1469656f50a9e2",
+            "shortSha": "a517f4f",
+            "subject": "change(coc-report): drop the User type column from the report workbooks too",
+            "isoDate": "2026-09-11T09:43:58+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a517f4f21d886b1e6ec960312e1469656f50a9e2"
+          },
+          {
+            "sha": "440c42485667906a6072bffb4d40e24fe4726d5e",
+            "shortSha": "440c424",
+            "subject": "change(coc-report): drop the User type column from the v1 downloads",
+            "isoDate": "2026-09-11T09:38:32+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/440c42485667906a6072bffb4d40e24fe4726d5e"
+          },
+          {
+            "sha": "48d998ed4cac1cb98166015005f6dc39d3733642",
+            "shortSha": "48d998e",
+            "subject": "change(csoc-v2-list): most accepted certificates met their obligations",
+            "isoDate": "2026-09-10T19:09:26+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/48d998ed4cac1cb98166015005f6dc39d3733642"
+          },
+          {
+            "sha": "f60c73716ae94bedd488a0d73c674c4b4adb5345",
+            "shortSha": "f60c737",
+            "subject": "change(csoc-exports): actioned not decided, empty cells empty, and a closed window on the v2 list",
+            "isoDate": "2026-09-10T18:27:42+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f60c73716ae94bedd488a0d73c674c4b4adb5345"
+          },
+          {
+            "sha": "93c4d75e3d99f3d6af82e64f468249223f658173",
+            "shortSha": "93c4d75",
+            "subject": "fix(coc-report): state recycling obligations and percentage met on every report row",
+            "isoDate": "2026-09-10T17:41:34+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/93c4d75e3d99f3d6af82e64f468249223f658173"
+          }
+        ]
+      },
       {
         "slug": "cancellations-not-submissions-in-the-csvs",
         "title": "change(coc-report): end the report downloads with cancellations, not submissions",
@@ -1716,47 +1785,6 @@
             "subject": "feat(main): put the two populations of the plain-table report in tabs",
             "isoDate": "2026-08-11T10:12:00+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3ec4cb12833a32d4b073ffb759903d0595635321"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(main): scroll the CoC tab tables horizontally on small viewports",
-        "body": "Why the submission tables carry up to seven columns, so below tablet width\nthey pushed the whole page sideways and the right-hand columns became\nunreachable. Wrapping each in .v3-table-scroll keeps the scroll inside the\ntable, matching the allocation tabs which already did this.",
-        "date": "2026-08-06",
-        "isoDate": "2026-08-06T11:58:03+01:00",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "d3cfe4f13b2515553ea004596c67104ae91b6d2e",
-            "shortSha": "d3cfe4f",
-            "subject": "fix(main): scroll the CoC tab tables horizontally on small viewports",
-            "isoDate": "2026-08-06T11:58:03+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d3cfe4f13b2515553ea004596c67104ae91b6d2e"
-          }
-        ]
-      },
-      {
-        "slug": "main-csv-download-matches-allocation",
-        "title": "fix(main): the Pending tab downloaded the cancelled list",
-        "body": "Why the tabs have always passed ?tab=pending, but the export route only knew\n'submitted' and fell through to its cancelled branch. Downloading from\nPending returned a cancelled-coc file holding no rows at all. The route now\nuses the page's own tab ids.\n\nAlso turns the download into a link rather than a secondary button, matching\nthe allocation list - it submits nothing - renders it outside the has-rows\nguard so an empty tab still offers it, and tags each row with its\norganisation ID so the current sort order can be read off the table.",
-        "date": "2026-08-03",
-        "isoDate": "2026-08-03T16:21:55+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "e5fc78f87aa27fcaf36c6bb07516591afdac1fbb",
-            "shortSha": "e5fc78f",
-            "subject": "fix(main): the Pending tab downloaded the cancelled list",
-            "isoDate": "2026-08-03T16:21:55+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e5fc78f87aa27fcaf36c6bb07516591afdac1fbb"
-          },
-          {
-            "sha": "d0736de1c9e6afea6cf6e98bc71a08a79ef10e37",
-            "shortSha": "d0736de",
-            "subject": "feat(main): match the CSV download to the allocation list",
-            "isoDate": "2026-08-03T16:21:55+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d0736de1c9e6afea6cf6e98bc71a08a79ef10e37"
           }
         ]
       }
@@ -7148,23 +7176,6 @@
             "subject": "chore(v3): scaffold direct-registrants folder for direct-registrant team work",
             "isoDate": "2026-07-02T21:05:58+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/edb47b86a6f07bc8ead3a87d8aacda75a9e42542"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Creating a CoC folder",
-        "body": "",
-        "date": "2026-03-12",
-        "isoDate": "2026-03-12T14:54:03Z",
-        "fileCount": 58,
-        "commits": [
-          {
-            "sha": "2f3fc99ad643e78bdae1f45d404edf3503097b91",
-            "shortSha": "2f3fc99",
-            "subject": "Creating a CoC folder",
-            "isoDate": "2026-03-12T14:54:03Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2f3fc99ad643e78bdae1f45d404edf3503097b91"
           }
         ]
       }
