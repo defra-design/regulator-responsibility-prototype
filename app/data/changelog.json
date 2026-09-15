@@ -1,17 +1,24 @@
 {
-  "generatedAt": "2026-09-15T14:54:27.687Z",
+  "generatedAt": "2026-09-15T15:44:33.563Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "cdp-migration-design-options",
-        "title": "change(cdp-migration): split the section into four design options",
-        "body": "Why moving to CDP means choosing how much to change on the way, and the\nsection only showed one approach. Each option is now its own isolated\nprototype under app/views/v3/cdp-migration/, with the same six sections\nso a section can be compared across options:\n\n- option-1 lift and shift: v0 registration and manage account pages\n  copied verbatim on a copy of the v0 layout, kept on GDS chrome\n- option-2 small improvements: the CSoC certificates list copied from\n  main, reading main's list data through an exported helper, with row\n  links repointed inside the option\n- option-3 include allocation: the existing end-to-end journey, moved\n  unchanged; old /v3/cdp-migration/<section>/ URLs 301 here\n- option-4 option 3 plus initial compliance checks: regulator indexes\n  and placeholders only\n\nUnbuilt sections are [Content to go here] placeholders. The homepage\nsection has one card per option and an improvements table with a column\nper option. READMEs say how to port a design into an option.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "title": "change(cdp-migration): put option 1 on the v3 layout",
+        "body": "Why option 1 is a lift and shift of the page designs, not of the old\nchrome. It shipped on a copy of the v0 layout with the GOV.UK header,\nso it read as a different service from options 2 to 4.\n\nEvery option-1 page now extends the v3 layout and gets the Defra header\nand typeface. The copied v0 layout, before-content, footer and language\nselector are gone, along with the branding exception that kept option 1\non GDS chrome. The filter still renders: its classes are styled in\n_v3.scss too. submission-details drops its own private beta banner, as\nthe v3 layout already shows one.\n\nThe design options change record is corrected and gains before/after\nshots of the option 1 regulator index and registration list.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
         "date": "2026-09-15",
-        "isoDate": "2026-09-15T15:54:27+01:00",
-        "fileCount": 109,
+        "isoDate": "2026-09-15T16:44:33+01:00",
+        "fileCount": 113,
         "commits": [
+          {
+            "sha": "9ff8fd9f8e1cd7ff578037aad0986328075bf7ba",
+            "shortSha": "9ff8fd9",
+            "subject": "change(cdp-migration): put option 1 on the v3 layout",
+            "isoDate": "2026-09-15T16:44:33+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9ff8fd9f8e1cd7ff578037aad0986328075bf7ba"
+          },
           {
             "sha": "c2adde27f077d36350b90625f4ee6912bec49ad5",
             "shortSha": "c2adde2",
@@ -6749,12 +6756,19 @@
     "direct-registrants-registration": [
       {
         "slug": "cdp-migration-design-options",
-        "title": "change(cdp-migration): split the section into four design options",
-        "body": "Why moving to CDP means choosing how much to change on the way, and the\nsection only showed one approach. Each option is now its own isolated\nprototype under app/views/v3/cdp-migration/, with the same six sections\nso a section can be compared across options:\n\n- option-1 lift and shift: v0 registration and manage account pages\n  copied verbatim on a copy of the v0 layout, kept on GDS chrome\n- option-2 small improvements: the CSoC certificates list copied from\n  main, reading main's list data through an exported helper, with row\n  links repointed inside the option\n- option-3 include allocation: the existing end-to-end journey, moved\n  unchanged; old /v3/cdp-migration/<section>/ URLs 301 here\n- option-4 option 3 plus initial compliance checks: regulator indexes\n  and placeholders only\n\nUnbuilt sections are [Content to go here] placeholders. The homepage\nsection has one card per option and an improvements table with a column\nper option. READMEs say how to port a design into an option.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "title": "change(cdp-migration): put option 1 on the v3 layout",
+        "body": "Why option 1 is a lift and shift of the page designs, not of the old\nchrome. It shipped on a copy of the v0 layout with the GOV.UK header,\nso it read as a different service from options 2 to 4.\n\nEvery option-1 page now extends the v3 layout and gets the Defra header\nand typeface. The copied v0 layout, before-content, footer and language\nselector are gone, along with the branding exception that kept option 1\non GDS chrome. The filter still renders: its classes are styled in\n_v3.scss too. submission-details drops its own private beta banner, as\nthe v3 layout already shows one.\n\nThe design options change record is corrected and gains before/after\nshots of the option 1 regulator index and registration list.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
         "date": "2026-09-15",
-        "isoDate": "2026-09-15T15:54:27+01:00",
-        "fileCount": 109,
+        "isoDate": "2026-09-15T16:44:33+01:00",
+        "fileCount": 113,
         "commits": [
+          {
+            "sha": "9ff8fd9f8e1cd7ff578037aad0986328075bf7ba",
+            "shortSha": "9ff8fd9",
+            "subject": "change(cdp-migration): put option 1 on the v3 layout",
+            "isoDate": "2026-09-15T16:44:33+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9ff8fd9f8e1cd7ff578037aad0986328075bf7ba"
+          },
           {
             "sha": "c2adde27f077d36350b90625f4ee6912bec49ad5",
             "shortSha": "c2adde2",
@@ -7186,12 +7200,19 @@
     "cdp-migration-option-1": [
       {
         "slug": "cdp-migration-design-options",
-        "title": "change(cdp-migration): split the section into four design options",
-        "body": "Why moving to CDP means choosing how much to change on the way, and the\nsection only showed one approach. Each option is now its own isolated\nprototype under app/views/v3/cdp-migration/, with the same six sections\nso a section can be compared across options:\n\n- option-1 lift and shift: v0 registration and manage account pages\n  copied verbatim on a copy of the v0 layout, kept on GDS chrome\n- option-2 small improvements: the CSoC certificates list copied from\n  main, reading main's list data through an exported helper, with row\n  links repointed inside the option\n- option-3 include allocation: the existing end-to-end journey, moved\n  unchanged; old /v3/cdp-migration/<section>/ URLs 301 here\n- option-4 option 3 plus initial compliance checks: regulator indexes\n  and placeholders only\n\nUnbuilt sections are [Content to go here] placeholders. The homepage\nsection has one card per option and an improvements table with a column\nper option. READMEs say how to port a design into an option.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "title": "change(cdp-migration): put option 1 on the v3 layout",
+        "body": "Why option 1 is a lift and shift of the page designs, not of the old\nchrome. It shipped on a copy of the v0 layout with the GOV.UK header,\nso it read as a different service from options 2 to 4.\n\nEvery option-1 page now extends the v3 layout and gets the Defra header\nand typeface. The copied v0 layout, before-content, footer and language\nselector are gone, along with the branding exception that kept option 1\non GDS chrome. The filter still renders: its classes are styled in\n_v3.scss too. submission-details drops its own private beta banner, as\nthe v3 layout already shows one.\n\nThe design options change record is corrected and gains before/after\nshots of the option 1 regulator index and registration list.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
         "date": "2026-09-15",
-        "isoDate": "2026-09-15T15:54:27+01:00",
-        "fileCount": 109,
+        "isoDate": "2026-09-15T16:44:33+01:00",
+        "fileCount": 113,
         "commits": [
+          {
+            "sha": "9ff8fd9f8e1cd7ff578037aad0986328075bf7ba",
+            "shortSha": "9ff8fd9",
+            "subject": "change(cdp-migration): put option 1 on the v3 layout",
+            "isoDate": "2026-09-15T16:44:33+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9ff8fd9f8e1cd7ff578037aad0986328075bf7ba"
+          },
           {
             "sha": "c2adde27f077d36350b90625f4ee6912bec49ad5",
             "shortSha": "c2adde2",
@@ -7205,12 +7226,19 @@
     "cdp-migration-option-2": [
       {
         "slug": "cdp-migration-design-options",
-        "title": "change(cdp-migration): split the section into four design options",
-        "body": "Why moving to CDP means choosing how much to change on the way, and the\nsection only showed one approach. Each option is now its own isolated\nprototype under app/views/v3/cdp-migration/, with the same six sections\nso a section can be compared across options:\n\n- option-1 lift and shift: v0 registration and manage account pages\n  copied verbatim on a copy of the v0 layout, kept on GDS chrome\n- option-2 small improvements: the CSoC certificates list copied from\n  main, reading main's list data through an exported helper, with row\n  links repointed inside the option\n- option-3 include allocation: the existing end-to-end journey, moved\n  unchanged; old /v3/cdp-migration/<section>/ URLs 301 here\n- option-4 option 3 plus initial compliance checks: regulator indexes\n  and placeholders only\n\nUnbuilt sections are [Content to go here] placeholders. The homepage\nsection has one card per option and an improvements table with a column\nper option. READMEs say how to port a design into an option.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "title": "change(cdp-migration): put option 1 on the v3 layout",
+        "body": "Why option 1 is a lift and shift of the page designs, not of the old\nchrome. It shipped on a copy of the v0 layout with the GOV.UK header,\nso it read as a different service from options 2 to 4.\n\nEvery option-1 page now extends the v3 layout and gets the Defra header\nand typeface. The copied v0 layout, before-content, footer and language\nselector are gone, along with the branding exception that kept option 1\non GDS chrome. The filter still renders: its classes are styled in\n_v3.scss too. submission-details drops its own private beta banner, as\nthe v3 layout already shows one.\n\nThe design options change record is corrected and gains before/after\nshots of the option 1 regulator index and registration list.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
         "date": "2026-09-15",
-        "isoDate": "2026-09-15T15:54:27+01:00",
-        "fileCount": 109,
+        "isoDate": "2026-09-15T16:44:33+01:00",
+        "fileCount": 113,
         "commits": [
+          {
+            "sha": "9ff8fd9f8e1cd7ff578037aad0986328075bf7ba",
+            "shortSha": "9ff8fd9",
+            "subject": "change(cdp-migration): put option 1 on the v3 layout",
+            "isoDate": "2026-09-15T16:44:33+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9ff8fd9f8e1cd7ff578037aad0986328075bf7ba"
+          },
           {
             "sha": "c2adde27f077d36350b90625f4ee6912bec49ad5",
             "shortSha": "c2adde2",
@@ -7224,12 +7252,19 @@
     "cdp-migration-option-3": [
       {
         "slug": "cdp-migration-design-options",
-        "title": "change(cdp-migration): split the section into four design options",
-        "body": "Why moving to CDP means choosing how much to change on the way, and the\nsection only showed one approach. Each option is now its own isolated\nprototype under app/views/v3/cdp-migration/, with the same six sections\nso a section can be compared across options:\n\n- option-1 lift and shift: v0 registration and manage account pages\n  copied verbatim on a copy of the v0 layout, kept on GDS chrome\n- option-2 small improvements: the CSoC certificates list copied from\n  main, reading main's list data through an exported helper, with row\n  links repointed inside the option\n- option-3 include allocation: the existing end-to-end journey, moved\n  unchanged; old /v3/cdp-migration/<section>/ URLs 301 here\n- option-4 option 3 plus initial compliance checks: regulator indexes\n  and placeholders only\n\nUnbuilt sections are [Content to go here] placeholders. The homepage\nsection has one card per option and an improvements table with a column\nper option. READMEs say how to port a design into an option.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "title": "change(cdp-migration): put option 1 on the v3 layout",
+        "body": "Why option 1 is a lift and shift of the page designs, not of the old\nchrome. It shipped on a copy of the v0 layout with the GOV.UK header,\nso it read as a different service from options 2 to 4.\n\nEvery option-1 page now extends the v3 layout and gets the Defra header\nand typeface. The copied v0 layout, before-content, footer and language\nselector are gone, along with the branding exception that kept option 1\non GDS chrome. The filter still renders: its classes are styled in\n_v3.scss too. submission-details drops its own private beta banner, as\nthe v3 layout already shows one.\n\nThe design options change record is corrected and gains before/after\nshots of the option 1 regulator index and registration list.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
         "date": "2026-09-15",
-        "isoDate": "2026-09-15T15:54:27+01:00",
-        "fileCount": 109,
+        "isoDate": "2026-09-15T16:44:33+01:00",
+        "fileCount": 113,
         "commits": [
+          {
+            "sha": "9ff8fd9f8e1cd7ff578037aad0986328075bf7ba",
+            "shortSha": "9ff8fd9",
+            "subject": "change(cdp-migration): put option 1 on the v3 layout",
+            "isoDate": "2026-09-15T16:44:33+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9ff8fd9f8e1cd7ff578037aad0986328075bf7ba"
+          },
           {
             "sha": "c2adde27f077d36350b90625f4ee6912bec49ad5",
             "shortSha": "c2adde2",
@@ -7356,12 +7391,19 @@
     "cdp-migration-option-4": [
       {
         "slug": "cdp-migration-design-options",
-        "title": "change(cdp-migration): split the section into four design options",
-        "body": "Why moving to CDP means choosing how much to change on the way, and the\nsection only showed one approach. Each option is now its own isolated\nprototype under app/views/v3/cdp-migration/, with the same six sections\nso a section can be compared across options:\n\n- option-1 lift and shift: v0 registration and manage account pages\n  copied verbatim on a copy of the v0 layout, kept on GDS chrome\n- option-2 small improvements: the CSoC certificates list copied from\n  main, reading main's list data through an exported helper, with row\n  links repointed inside the option\n- option-3 include allocation: the existing end-to-end journey, moved\n  unchanged; old /v3/cdp-migration/<section>/ URLs 301 here\n- option-4 option 3 plus initial compliance checks: regulator indexes\n  and placeholders only\n\nUnbuilt sections are [Content to go here] placeholders. The homepage\nsection has one card per option and an improvements table with a column\nper option. READMEs say how to port a design into an option.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "title": "change(cdp-migration): put option 1 on the v3 layout",
+        "body": "Why option 1 is a lift and shift of the page designs, not of the old\nchrome. It shipped on a copy of the v0 layout with the GOV.UK header,\nso it read as a different service from options 2 to 4.\n\nEvery option-1 page now extends the v3 layout and gets the Defra header\nand typeface. The copied v0 layout, before-content, footer and language\nselector are gone, along with the branding exception that kept option 1\non GDS chrome. The filter still renders: its classes are styled in\n_v3.scss too. submission-details drops its own private beta banner, as\nthe v3 layout already shows one.\n\nThe design options change record is corrected and gains before/after\nshots of the option 1 regulator index and registration list.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
         "date": "2026-09-15",
-        "isoDate": "2026-09-15T15:54:27+01:00",
-        "fileCount": 109,
+        "isoDate": "2026-09-15T16:44:33+01:00",
+        "fileCount": 113,
         "commits": [
+          {
+            "sha": "9ff8fd9f8e1cd7ff578037aad0986328075bf7ba",
+            "shortSha": "9ff8fd9",
+            "subject": "change(cdp-migration): put option 1 on the v3 layout",
+            "isoDate": "2026-09-15T16:44:33+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9ff8fd9f8e1cd7ff578037aad0986328075bf7ba"
+          },
           {
             "sha": "c2adde27f077d36350b90625f4ee6912bec49ad5",
             "shortSha": "c2adde2",
@@ -7375,12 +7417,19 @@
     "direct-registrants-compliance-checks": [
       {
         "slug": "cdp-migration-design-options",
-        "title": "change(cdp-migration): split the section into four design options",
-        "body": "Why moving to CDP means choosing how much to change on the way, and the\nsection only showed one approach. Each option is now its own isolated\nprototype under app/views/v3/cdp-migration/, with the same six sections\nso a section can be compared across options:\n\n- option-1 lift and shift: v0 registration and manage account pages\n  copied verbatim on a copy of the v0 layout, kept on GDS chrome\n- option-2 small improvements: the CSoC certificates list copied from\n  main, reading main's list data through an exported helper, with row\n  links repointed inside the option\n- option-3 include allocation: the existing end-to-end journey, moved\n  unchanged; old /v3/cdp-migration/<section>/ URLs 301 here\n- option-4 option 3 plus initial compliance checks: regulator indexes\n  and placeholders only\n\nUnbuilt sections are [Content to go here] placeholders. The homepage\nsection has one card per option and an improvements table with a column\nper option. READMEs say how to port a design into an option.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "title": "change(cdp-migration): put option 1 on the v3 layout",
+        "body": "Why option 1 is a lift and shift of the page designs, not of the old\nchrome. It shipped on a copy of the v0 layout with the GOV.UK header,\nso it read as a different service from options 2 to 4.\n\nEvery option-1 page now extends the v3 layout and gets the Defra header\nand typeface. The copied v0 layout, before-content, footer and language\nselector are gone, along with the branding exception that kept option 1\non GDS chrome. The filter still renders: its classes are styled in\n_v3.scss too. submission-details drops its own private beta banner, as\nthe v3 layout already shows one.\n\nThe design options change record is corrected and gains before/after\nshots of the option 1 regulator index and registration list.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
         "date": "2026-09-15",
-        "isoDate": "2026-09-15T15:54:27+01:00",
-        "fileCount": 109,
+        "isoDate": "2026-09-15T16:44:33+01:00",
+        "fileCount": 113,
         "commits": [
+          {
+            "sha": "9ff8fd9f8e1cd7ff578037aad0986328075bf7ba",
+            "shortSha": "9ff8fd9",
+            "subject": "change(cdp-migration): put option 1 on the v3 layout",
+            "isoDate": "2026-09-15T16:44:33+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9ff8fd9f8e1cd7ff578037aad0986328075bf7ba"
+          },
           {
             "sha": "c2adde27f077d36350b90625f4ee6912bec49ad5",
             "shortSha": "c2adde2",
@@ -7553,12 +7602,19 @@
     "design-system-branding": [
       {
         "slug": "cdp-migration-design-options",
-        "title": "change(cdp-migration): split the section into four design options",
-        "body": "Why moving to CDP means choosing how much to change on the way, and the\nsection only showed one approach. Each option is now its own isolated\nprototype under app/views/v3/cdp-migration/, with the same six sections\nso a section can be compared across options:\n\n- option-1 lift and shift: v0 registration and manage account pages\n  copied verbatim on a copy of the v0 layout, kept on GDS chrome\n- option-2 small improvements: the CSoC certificates list copied from\n  main, reading main's list data through an exported helper, with row\n  links repointed inside the option\n- option-3 include allocation: the existing end-to-end journey, moved\n  unchanged; old /v3/cdp-migration/<section>/ URLs 301 here\n- option-4 option 3 plus initial compliance checks: regulator indexes\n  and placeholders only\n\nUnbuilt sections are [Content to go here] placeholders. The homepage\nsection has one card per option and an improvements table with a column\nper option. READMEs say how to port a design into an option.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "title": "change(cdp-migration): put option 1 on the v3 layout",
+        "body": "Why option 1 is a lift and shift of the page designs, not of the old\nchrome. It shipped on a copy of the v0 layout with the GOV.UK header,\nso it read as a different service from options 2 to 4.\n\nEvery option-1 page now extends the v3 layout and gets the Defra header\nand typeface. The copied v0 layout, before-content, footer and language\nselector are gone, along with the branding exception that kept option 1\non GDS chrome. The filter still renders: its classes are styled in\n_v3.scss too. submission-details drops its own private beta banner, as\nthe v3 layout already shows one.\n\nThe design options change record is corrected and gains before/after\nshots of the option 1 regulator index and registration list.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
         "date": "2026-09-15",
-        "isoDate": "2026-09-15T15:54:27+01:00",
-        "fileCount": 109,
+        "isoDate": "2026-09-15T16:44:33+01:00",
+        "fileCount": 113,
         "commits": [
+          {
+            "sha": "9ff8fd9f8e1cd7ff578037aad0986328075bf7ba",
+            "shortSha": "9ff8fd9",
+            "subject": "change(cdp-migration): put option 1 on the v3 layout",
+            "isoDate": "2026-09-15T16:44:33+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9ff8fd9f8e1cd7ff578037aad0986328075bf7ba"
+          },
           {
             "sha": "c2adde27f077d36350b90625f4ee6912bec49ad5",
             "shortSha": "c2adde2",
