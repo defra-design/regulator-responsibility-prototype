@@ -1,9 +1,26 @@
 {
-  "generatedAt": "2026-09-15T09:36:30.514Z",
+  "generatedAt": "2026-09-15T14:54:27.687Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": "cdp-migration-design-options",
+        "title": "change(cdp-migration): split the section into four design options",
+        "body": "Why moving to CDP means choosing how much to change on the way, and the\nsection only showed one approach. Each option is now its own isolated\nprototype under app/views/v3/cdp-migration/, with the same six sections\nso a section can be compared across options:\n\n- option-1 lift and shift: v0 registration and manage account pages\n  copied verbatim on a copy of the v0 layout, kept on GDS chrome\n- option-2 small improvements: the CSoC certificates list copied from\n  main, reading main's list data through an exported helper, with row\n  links repointed inside the option\n- option-3 include allocation: the existing end-to-end journey, moved\n  unchanged; old /v3/cdp-migration/<section>/ URLs 301 here\n- option-4 option 3 plus initial compliance checks: regulator indexes\n  and placeholders only\n\nUnbuilt sections are [Content to go here] placeholders. The homepage\nsection has one card per option and an improvements table with a column\nper option. READMEs say how to port a design into an option.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-15",
+        "isoDate": "2026-09-15T15:54:27+01:00",
+        "fileCount": 109,
+        "commits": [
+          {
+            "sha": "c2adde27f077d36350b90625f4ee6912bec49ad5",
+            "shortSha": "c2adde2",
+            "subject": "change(cdp-migration): split the section into four design options",
+            "isoDate": "2026-09-15T15:54:27+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c2adde27f077d36350b90625f4ee6912bec49ad5"
+          }
+        ]
+      },
       {
         "slug": "final-submission-status-heading",
         "title": "change(main): head the cancelled tab's last column Final submission status",
@@ -1728,65 +1745,6 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9322c164aaf393a513b6c635aa23b9252f96fa0f"
           }
         ]
-      },
-      {
-        "slug": "report-tables-tabs",
-        "title": "feat(main): point the index report link at option 3 and drop its description",
-        "body": "Why the bullet still went to design option 1, the bar-chart report, which\ncarries producers only. Option 3 is the plain-table report with a tab for each\npopulation. The [Report link description] hint under it is removed — a bullet\nunder its parent link does not need a second line explaining it.",
-        "date": "2026-08-11",
-        "isoDate": "2026-08-11T10:42:02+01:00",
-        "fileCount": 10,
-        "commits": [
-          {
-            "sha": "1f2e487e59119d6be244df768a82b2c0ee60ff3d",
-            "shortSha": "1f2e487",
-            "subject": "feat(main): point the index report link at option 3 and drop its description",
-            "isoDate": "2026-08-11T10:42:02+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1f2e487e59119d6be244df768a82b2c0ee60ff3d"
-          },
-          {
-            "sha": "f5ec731bd401fe97598fa0defbf93791cf2f751a",
-            "shortSha": "f5ec731",
-            "subject": "feat(main): demote the report link to a bullet under certificates",
-            "isoDate": "2026-08-11T10:39:08+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f5ec731bd401fe97598fa0defbf93791cf2f751a"
-          },
-          {
-            "sha": "bb27edc2bb6831e878d3cd94828aaf63567461f6",
-            "shortSha": "bb27edc",
-            "subject": "feat(main): run the report heading full width and drop the as-at line",
-            "isoDate": "2026-08-11T10:36:29+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/bb27edc2bb6831e878d3cd94828aaf63567461f6"
-          },
-          {
-            "sha": "7ba99bf0669a19f9068f973b7c826f9a79167e1b",
-            "shortSha": "7ba99bf",
-            "subject": "feat(main): a download per population on the plain-table report",
-            "isoDate": "2026-08-11T10:31:29+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7ba99bf0669a19f9068f973b7c826f9a79167e1b"
-          },
-          {
-            "sha": "571935e8d5f5b71445b2e68da8140cbf38d2fb57",
-            "shortSha": "571935e",
-            "subject": "feat(main): move the report download above the tabs and space the tables apart",
-            "isoDate": "2026-08-11T10:22:01+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/571935e8d5f5b71445b2e68da8140cbf38d2fb57"
-          },
-          {
-            "sha": "16bab060c508cbb4fa391c48c61d216bedda9e48",
-            "shortSha": "16bab06",
-            "subject": "chore(main): register the empty scenario stub for the plain-table report",
-            "isoDate": "2026-08-11T10:14:09+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/16bab060c508cbb4fa391c48c61d216bedda9e48"
-          },
-          {
-            "sha": "3ec4cb12833a32d4b073ffb759903d0595635321",
-            "shortSha": "3ec4cb1",
-            "subject": "feat(main): put the two populations of the plain-table report in tabs",
-            "isoDate": "2026-08-11T10:12:00+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3ec4cb12833a32d4b073ffb759903d0595635321"
-          }
-        ]
       }
     ],
     "coc-iteration-2": [
@@ -1816,12 +1774,26 @@
       },
       {
         "slug": "cdp-migration-workflows-on-shared-components",
-        "title": "refactor(registration): build the list locals through the shared helper",
-        "body": "Why the workload column totals were computed here and again in the certificates\nroute. buildListLocals derives them from the workflow's own column keys, so a\ncolumn added to the config gets its total on every workflow at once.",
+        "title": "feat(cdp-migration): add the certificates of compliance workflow",
+        "body": "Why the cdp-migration journey linked out to the standalone certificates\njourney, so the section it needed most was the one that was not part of the\nwalkthrough.\n\nCertificates now run through the shared allocation journey like the other three\nworkflows: Not submitted / Pending / Accepted tabs, multi-select assign, and\naccept or cancel as the decision pair. It shares the certificates COLUMN\nBUILDERS outright with the standalone journey, so the two certificate lists\ncannot show different things.\n\nTwo rules of the domain the shared model had to learn:\n\n- A certificate that was never submitted is still the basic user's outstanding\n  work — it has to be chased — but the headline \"To assign\" figure and bulk\n  assign cover the pending queue only. Chasing a missing certificate is a\n  different job from reviewing one.\n- A cancelled certificate is a historical record that leaves a re-submission in\n  the pot, so it has no tab of its own and shows on the completed list.\n\nWhat it does not carry, and links to instead: the cancellation email previews,\nthe per-tab CSV export and the DP report. Those are built around the standalone\njourney, which is untouched — its rendered HTML is identical.",
         "date": "2026-09-09",
-        "isoDate": "2026-09-09T17:21:30+01:00",
-        "fileCount": 42,
+        "isoDate": "2026-09-09T17:41:21+01:00",
+        "fileCount": 80,
         "commits": [
+          {
+            "sha": "89cd3093b8d22b575089e341223a0a8d18cf1c4d",
+            "shortSha": "89cd309",
+            "subject": "feat(cdp-migration): add the certificates of compliance workflow",
+            "isoDate": "2026-09-09T17:41:21+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/89cd3093b8d22b575089e341223a0a8d18cf1c4d"
+          },
+          {
+            "sha": "1b386eff899e795318bad5da81b0dfdc0284994c",
+            "shortSha": "1b386ef",
+            "subject": "feat(cdp-migration): add the packaging data and approved persons workflows",
+            "isoDate": "2026-09-09T17:31:45+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1b386eff899e795318bad5da81b0dfdc0284994c"
+          },
           {
             "sha": "0b91ca665db6b5921cbb312306743ba42f02582b",
             "shortSha": "0b91ca6",
@@ -6776,13 +6748,44 @@
     ],
     "direct-registrants-registration": [
       {
-        "slug": "cdp-migration-workflows-on-shared-components",
-        "title": "refactor(registration): build the list locals through the shared helper",
-        "body": "Why the workload column totals were computed here and again in the certificates\nroute. buildListLocals derives them from the workflow's own column keys, so a\ncolumn added to the config gets its total on every workflow at once.",
-        "date": "2026-09-09",
-        "isoDate": "2026-09-09T17:21:30+01:00",
-        "fileCount": 42,
+        "slug": "cdp-migration-design-options",
+        "title": "change(cdp-migration): split the section into four design options",
+        "body": "Why moving to CDP means choosing how much to change on the way, and the\nsection only showed one approach. Each option is now its own isolated\nprototype under app/views/v3/cdp-migration/, with the same six sections\nso a section can be compared across options:\n\n- option-1 lift and shift: v0 registration and manage account pages\n  copied verbatim on a copy of the v0 layout, kept on GDS chrome\n- option-2 small improvements: the CSoC certificates list copied from\n  main, reading main's list data through an exported helper, with row\n  links repointed inside the option\n- option-3 include allocation: the existing end-to-end journey, moved\n  unchanged; old /v3/cdp-migration/<section>/ URLs 301 here\n- option-4 option 3 plus initial compliance checks: regulator indexes\n  and placeholders only\n\nUnbuilt sections are [Content to go here] placeholders. The homepage\nsection has one card per option and an improvements table with a column\nper option. READMEs say how to port a design into an option.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-15",
+        "isoDate": "2026-09-15T15:54:27+01:00",
+        "fileCount": 109,
         "commits": [
+          {
+            "sha": "c2adde27f077d36350b90625f4ee6912bec49ad5",
+            "shortSha": "c2adde2",
+            "subject": "change(cdp-migration): split the section into four design options",
+            "isoDate": "2026-09-15T15:54:27+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c2adde27f077d36350b90625f4ee6912bec49ad5"
+          }
+        ]
+      },
+      {
+        "slug": "cdp-migration-workflows-on-shared-components",
+        "title": "feat(cdp-migration): add the certificates of compliance workflow",
+        "body": "Why the cdp-migration journey linked out to the standalone certificates\njourney, so the section it needed most was the one that was not part of the\nwalkthrough.\n\nCertificates now run through the shared allocation journey like the other three\nworkflows: Not submitted / Pending / Accepted tabs, multi-select assign, and\naccept or cancel as the decision pair. It shares the certificates COLUMN\nBUILDERS outright with the standalone journey, so the two certificate lists\ncannot show different things.\n\nTwo rules of the domain the shared model had to learn:\n\n- A certificate that was never submitted is still the basic user's outstanding\n  work — it has to be chased — but the headline \"To assign\" figure and bulk\n  assign cover the pending queue only. Chasing a missing certificate is a\n  different job from reviewing one.\n- A cancelled certificate is a historical record that leaves a re-submission in\n  the pot, so it has no tab of its own and shows on the completed list.\n\nWhat it does not carry, and links to instead: the cancellation email previews,\nthe per-tab CSV export and the DP report. Those are built around the standalone\njourney, which is untouched — its rendered HTML is identical.",
+        "date": "2026-09-09",
+        "isoDate": "2026-09-09T17:41:21+01:00",
+        "fileCount": 80,
+        "commits": [
+          {
+            "sha": "89cd3093b8d22b575089e341223a0a8d18cf1c4d",
+            "shortSha": "89cd309",
+            "subject": "feat(cdp-migration): add the certificates of compliance workflow",
+            "isoDate": "2026-09-09T17:41:21+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/89cd3093b8d22b575089e341223a0a8d18cf1c4d"
+          },
+          {
+            "sha": "1b386eff899e795318bad5da81b0dfdc0284994c",
+            "shortSha": "1b386ef",
+            "subject": "feat(cdp-migration): add the packaging data and approved persons workflows",
+            "isoDate": "2026-09-09T17:31:45+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1b386eff899e795318bad5da81b0dfdc0284994c"
+          },
           {
             "sha": "0b91ca665db6b5921cbb312306743ba42f02582b",
             "shortSha": "0b91ca6",
@@ -7180,7 +7183,213 @@
         ]
       }
     ],
+    "cdp-migration-option-1": [
+      {
+        "slug": "cdp-migration-design-options",
+        "title": "change(cdp-migration): split the section into four design options",
+        "body": "Why moving to CDP means choosing how much to change on the way, and the\nsection only showed one approach. Each option is now its own isolated\nprototype under app/views/v3/cdp-migration/, with the same six sections\nso a section can be compared across options:\n\n- option-1 lift and shift: v0 registration and manage account pages\n  copied verbatim on a copy of the v0 layout, kept on GDS chrome\n- option-2 small improvements: the CSoC certificates list copied from\n  main, reading main's list data through an exported helper, with row\n  links repointed inside the option\n- option-3 include allocation: the existing end-to-end journey, moved\n  unchanged; old /v3/cdp-migration/<section>/ URLs 301 here\n- option-4 option 3 plus initial compliance checks: regulator indexes\n  and placeholders only\n\nUnbuilt sections are [Content to go here] placeholders. The homepage\nsection has one card per option and an improvements table with a column\nper option. READMEs say how to port a design into an option.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-15",
+        "isoDate": "2026-09-15T15:54:27+01:00",
+        "fileCount": 109,
+        "commits": [
+          {
+            "sha": "c2adde27f077d36350b90625f4ee6912bec49ad5",
+            "shortSha": "c2adde2",
+            "subject": "change(cdp-migration): split the section into four design options",
+            "isoDate": "2026-09-15T15:54:27+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c2adde27f077d36350b90625f4ee6912bec49ad5"
+          }
+        ]
+      }
+    ],
+    "cdp-migration-option-2": [
+      {
+        "slug": "cdp-migration-design-options",
+        "title": "change(cdp-migration): split the section into four design options",
+        "body": "Why moving to CDP means choosing how much to change on the way, and the\nsection only showed one approach. Each option is now its own isolated\nprototype under app/views/v3/cdp-migration/, with the same six sections\nso a section can be compared across options:\n\n- option-1 lift and shift: v0 registration and manage account pages\n  copied verbatim on a copy of the v0 layout, kept on GDS chrome\n- option-2 small improvements: the CSoC certificates list copied from\n  main, reading main's list data through an exported helper, with row\n  links repointed inside the option\n- option-3 include allocation: the existing end-to-end journey, moved\n  unchanged; old /v3/cdp-migration/<section>/ URLs 301 here\n- option-4 option 3 plus initial compliance checks: regulator indexes\n  and placeholders only\n\nUnbuilt sections are [Content to go here] placeholders. The homepage\nsection has one card per option and an improvements table with a column\nper option. READMEs say how to port a design into an option.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-15",
+        "isoDate": "2026-09-15T15:54:27+01:00",
+        "fileCount": 109,
+        "commits": [
+          {
+            "sha": "c2adde27f077d36350b90625f4ee6912bec49ad5",
+            "shortSha": "c2adde2",
+            "subject": "change(cdp-migration): split the section into four design options",
+            "isoDate": "2026-09-15T15:54:27+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c2adde27f077d36350b90625f4ee6912bec49ad5"
+          }
+        ]
+      }
+    ],
+    "cdp-migration-option-3": [
+      {
+        "slug": "cdp-migration-design-options",
+        "title": "change(cdp-migration): split the section into four design options",
+        "body": "Why moving to CDP means choosing how much to change on the way, and the\nsection only showed one approach. Each option is now its own isolated\nprototype under app/views/v3/cdp-migration/, with the same six sections\nso a section can be compared across options:\n\n- option-1 lift and shift: v0 registration and manage account pages\n  copied verbatim on a copy of the v0 layout, kept on GDS chrome\n- option-2 small improvements: the CSoC certificates list copied from\n  main, reading main's list data through an exported helper, with row\n  links repointed inside the option\n- option-3 include allocation: the existing end-to-end journey, moved\n  unchanged; old /v3/cdp-migration/<section>/ URLs 301 here\n- option-4 option 3 plus initial compliance checks: regulator indexes\n  and placeholders only\n\nUnbuilt sections are [Content to go here] placeholders. The homepage\nsection has one card per option and an improvements table with a column\nper option. READMEs say how to port a design into an option.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-15",
+        "isoDate": "2026-09-15T15:54:27+01:00",
+        "fileCount": 109,
+        "commits": [
+          {
+            "sha": "c2adde27f077d36350b90625f4ee6912bec49ad5",
+            "shortSha": "c2adde2",
+            "subject": "change(cdp-migration): split the section into four design options",
+            "isoDate": "2026-09-15T15:54:27+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c2adde27f077d36350b90625f4ee6912bec49ad5"
+          }
+        ]
+      },
+      {
+        "slug": "cdp-migration-workflows-on-shared-components",
+        "title": "feat(cdp-migration): add the certificates of compliance workflow",
+        "body": "Why the cdp-migration journey linked out to the standalone certificates\njourney, so the section it needed most was the one that was not part of the\nwalkthrough.\n\nCertificates now run through the shared allocation journey like the other three\nworkflows: Not submitted / Pending / Accepted tabs, multi-select assign, and\naccept or cancel as the decision pair. It shares the certificates COLUMN\nBUILDERS outright with the standalone journey, so the two certificate lists\ncannot show different things.\n\nTwo rules of the domain the shared model had to learn:\n\n- A certificate that was never submitted is still the basic user's outstanding\n  work — it has to be chased — but the headline \"To assign\" figure and bulk\n  assign cover the pending queue only. Chasing a missing certificate is a\n  different job from reviewing one.\n- A cancelled certificate is a historical record that leaves a re-submission in\n  the pot, so it has no tab of its own and shows on the completed list.\n\nWhat it does not carry, and links to instead: the cancellation email previews,\nthe per-tab CSV export and the DP report. Those are built around the standalone\njourney, which is untouched — its rendered HTML is identical.",
+        "date": "2026-09-09",
+        "isoDate": "2026-09-09T17:41:21+01:00",
+        "fileCount": 80,
+        "commits": [
+          {
+            "sha": "89cd3093b8d22b575089e341223a0a8d18cf1c4d",
+            "shortSha": "89cd309",
+            "subject": "feat(cdp-migration): add the certificates of compliance workflow",
+            "isoDate": "2026-09-09T17:41:21+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/89cd3093b8d22b575089e341223a0a8d18cf1c4d"
+          },
+          {
+            "sha": "1b386eff899e795318bad5da81b0dfdc0284994c",
+            "shortSha": "1b386ef",
+            "subject": "feat(cdp-migration): add the packaging data and approved persons workflows",
+            "isoDate": "2026-09-09T17:31:45+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1b386eff899e795318bad5da81b0dfdc0284994c"
+          },
+          {
+            "sha": "0b91ca665db6b5921cbb312306743ba42f02582b",
+            "shortSha": "0b91ca6",
+            "subject": "refactor(registration): build the list locals through the shared helper",
+            "isoDate": "2026-09-09T17:21:30+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0b91ca665db6b5921cbb312306743ba42f02582b"
+          },
+          {
+            "sha": "77801a6911d47c73000c3978e2be88eac5933d23",
+            "shortSha": "77801a6",
+            "subject": "refactor(coc): render the certificates list from the shared v3 components",
+            "isoDate": "2026-09-09T17:21:21+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/77801a6911d47c73000c3978e2be88eac5933d23"
+          },
+          {
+            "sha": "79f223e15846b06b926b52303da308f61b76f8dd",
+            "shortSha": "79f223e",
+            "subject": "refactor(shared): move the allocation list components up to v3",
+            "isoDate": "2026-09-09T17:14:55+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/79f223e15846b06b926b52303da308f61b76f8dd"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "change(cdp-migration): point the basic user list back at its own regulator index",
+        "body": "Why the back link went to the project home page, dropping the user out of the\njourney. It now returns to the basic user's list of workflows, which is where\nthey arrived from.",
+        "date": "2026-09-09",
+        "isoDate": "2026-09-09T15:55:38+01:00",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "33955d7c4cd809e27741256854489650a2efcbfa",
+            "shortSha": "33955d7",
+            "subject": "change(cdp-migration): point the basic user list back at its own regulator index",
+            "isoDate": "2026-09-09T15:55:38+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/33955d7c4cd809e27741256854489650a2efcbfa"
+          }
+        ]
+      },
+      {
+        "slug": "move-registration-into-cdp-migration",
+        "title": "change(cdp-migration): move the registration journey in and split the index by role",
+        "body": "Why registration was the first workflow migrated to CDP, so it belongs inside\nthe end-to-end journey rather than beside the exploratory folders. Moving it\nleaves one copy, so the two cannot drift.\n\n- app/views/v3/registration/ moves to app/views/v3/cdp-migration/registration/,\n  all 35 templates unchanged apart from their own paths. The three route\n  modules keep their names; only their BASE/VIEW/ROUTE_BASE constants and\n  registered paths move.\n- The single regulator index is replaced by one per role, admin-user and\n  basic-user, each listing every workflow that role can reach. Both render\n  cdp-migration/includes/service-list.njk, which holds the list once and\n  filters on roleKey, so the wording cannot drift between them. Basic user\n  drops \"Manage your account\" and opens its own registration list.\n- The home page caseworking section is renamed Registration to CDP migration\n  and gains a card linking to the two role entry points. Older\n  ?section=registration links alias to it.\n\nOld URLs still work. Every /v3/registration/* address 301s to the new path\nkeeping its query string, and the pre-move folder paths are added to\nmilestones.json historicalPaths so the cards keep their history. The\ncompliance-checks excludePaths keep their pre-move spellings too, or those\nfiles would land on both cards for every commit before the move.\n\nChange records and the design-options doc have their live urls repointed;\nthe rename record's narrative is left alone, because it describes where the\npages went in August.",
+        "date": "2026-09-09",
+        "isoDate": "2026-09-09T15:13:29+01:00",
+        "fileCount": 55,
+        "commits": [
+          {
+            "sha": "5a2d62ee1e0641c2f6b51832dca73996a48faf4e",
+            "shortSha": "5a2d62e",
+            "subject": "change(cdp-migration): move the registration journey in and split the index by role",
+            "isoDate": "2026-09-09T15:13:29+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5a2d62ee1e0641c2f6b51832dca73996a48faf4e"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(cdp-migration): scaffold the end-to-end journey folder and its index",
+        "body": "Why every other v3 folder is exploratory — a feature or a design question\nworked through in isolation. This one is the opposite: it brings all of the\nregulator workflows together into a single end-to-end journey entered from\none regulator index.\n\nSets up the structure only. Each workflow gets a sub-folder named after the\nexisting v3 folder its content will come from, with a placeholder index page\nso the journey is walkable while the real content is brought in.\n\nThe index is copied from certificates-of-compliance/main/regulator-index.njk\nwith \"Manage organisation details submissions\" removed and every link\nrepointed at the sub-folders.",
+        "date": "2026-09-09",
+        "isoDate": "2026-09-09T15:03:22+01:00",
+        "fileCount": 14,
+        "commits": [
+          {
+            "sha": "4f18963f03f770e352b18ca1a4f161c1f24dcc04",
+            "shortSha": "4f18963",
+            "subject": "feat(cdp-migration): scaffold the end-to-end journey folder and its index",
+            "isoDate": "2026-09-09T15:03:22+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4f18963f03f770e352b18ca1a4f161c1f24dcc04"
+          }
+        ]
+      },
+      {
+        "slug": "rename-direct-registrants-to-registration",
+        "title": "change(registration): rename direct-registrants to registration",
+        "body": "Why the journey was filed under \"direct registrants\" but has always covered\ncompliance schemes too — the list carries a producer-type sub-navigation\nsplitting 103 direct producers from 22 compliance schemes. The name said\notherwise.\n\n- Pages move from /v3/direct-registrants/registration/ to /v3/registration/,\n  flattening the container and feature folders into one so the path no longer\n  repeats the word.\n- Route modules renamed to registration.js, registration-details-tabs.js and\n  registration-details-tasklist.js, with their register functions to match.\n- file-download.njk folds in from manage-registration, which held nothing\n  else. The caseworking allocation and registration journeys that link to it\n  now point at /v3/registration/file-download.\n- The home page sub-navigation and section heading read Registration, and the\n  docs topic moves to /docs/registration.\n\nOld URLs 301 to the new ones, keeping any query string, so the orgId, tab and\nproducer-type these pages need survive the hop. The old folder paths are added\nto milestones.json historicalPaths so the cards keep their pre-rename history.\n\nMilestone ids and the dr3-* session keys are unchanged — change records\nreference the ids, and the keys are internal.\n\n\nClaude-Session: https://claude.ai/code/session_01GcDzzd7VeAeULhR48JWaDr",
+        "date": "2026-08-27",
+        "isoDate": "2026-08-27T16:05:46+01:00",
+        "fileCount": 48,
+        "commits": [
+          {
+            "sha": "c9306da75e68adacdb4fdcf783bc5c8b321ed96d",
+            "shortSha": "c9306da",
+            "subject": "change(registration): rename direct-registrants to registration",
+            "isoDate": "2026-08-27T16:05:46+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c9306da75e68adacdb4fdcf783bc5c8b321ed96d"
+          }
+        ]
+      }
+    ],
+    "cdp-migration-option-4": [
+      {
+        "slug": "cdp-migration-design-options",
+        "title": "change(cdp-migration): split the section into four design options",
+        "body": "Why moving to CDP means choosing how much to change on the way, and the\nsection only showed one approach. Each option is now its own isolated\nprototype under app/views/v3/cdp-migration/, with the same six sections\nso a section can be compared across options:\n\n- option-1 lift and shift: v0 registration and manage account pages\n  copied verbatim on a copy of the v0 layout, kept on GDS chrome\n- option-2 small improvements: the CSoC certificates list copied from\n  main, reading main's list data through an exported helper, with row\n  links repointed inside the option\n- option-3 include allocation: the existing end-to-end journey, moved\n  unchanged; old /v3/cdp-migration/<section>/ URLs 301 here\n- option-4 option 3 plus initial compliance checks: regulator indexes\n  and placeholders only\n\nUnbuilt sections are [Content to go here] placeholders. The homepage\nsection has one card per option and an improvements table with a column\nper option. READMEs say how to port a design into an option.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-15",
+        "isoDate": "2026-09-15T15:54:27+01:00",
+        "fileCount": 109,
+        "commits": [
+          {
+            "sha": "c2adde27f077d36350b90625f4ee6912bec49ad5",
+            "shortSha": "c2adde2",
+            "subject": "change(cdp-migration): split the section into four design options",
+            "isoDate": "2026-09-15T15:54:27+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c2adde27f077d36350b90625f4ee6912bec49ad5"
+          }
+        ]
+      }
+    ],
     "direct-registrants-compliance-checks": [
+      {
+        "slug": "cdp-migration-design-options",
+        "title": "change(cdp-migration): split the section into four design options",
+        "body": "Why moving to CDP means choosing how much to change on the way, and the\nsection only showed one approach. Each option is now its own isolated\nprototype under app/views/v3/cdp-migration/, with the same six sections\nso a section can be compared across options:\n\n- option-1 lift and shift: v0 registration and manage account pages\n  copied verbatim on a copy of the v0 layout, kept on GDS chrome\n- option-2 small improvements: the CSoC certificates list copied from\n  main, reading main's list data through an exported helper, with row\n  links repointed inside the option\n- option-3 include allocation: the existing end-to-end journey, moved\n  unchanged; old /v3/cdp-migration/<section>/ URLs 301 here\n- option-4 option 3 plus initial compliance checks: regulator indexes\n  and placeholders only\n\nUnbuilt sections are [Content to go here] placeholders. The homepage\nsection has one card per option and an improvements table with a column\nper option. READMEs say how to port a design into an option.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-15",
+        "isoDate": "2026-09-15T15:54:27+01:00",
+        "fileCount": 109,
+        "commits": [
+          {
+            "sha": "c2adde27f077d36350b90625f4ee6912bec49ad5",
+            "shortSha": "c2adde2",
+            "subject": "change(cdp-migration): split the section into four design options",
+            "isoDate": "2026-09-15T15:54:27+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c2adde27f077d36350b90625f4ee6912bec49ad5"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "change(compliance-checks): split the explorations out into their own root folder",
@@ -7340,7 +7549,25 @@
         ]
       }
     ],
+    "file-comparison-checker": [],
     "design-system-branding": [
+      {
+        "slug": "cdp-migration-design-options",
+        "title": "change(cdp-migration): split the section into four design options",
+        "body": "Why moving to CDP means choosing how much to change on the way, and the\nsection only showed one approach. Each option is now its own isolated\nprototype under app/views/v3/cdp-migration/, with the same six sections\nso a section can be compared across options:\n\n- option-1 lift and shift: v0 registration and manage account pages\n  copied verbatim on a copy of the v0 layout, kept on GDS chrome\n- option-2 small improvements: the CSoC certificates list copied from\n  main, reading main's list data through an exported helper, with row\n  links repointed inside the option\n- option-3 include allocation: the existing end-to-end journey, moved\n  unchanged; old /v3/cdp-migration/<section>/ URLs 301 here\n- option-4 option 3 plus initial compliance checks: regulator indexes\n  and placeholders only\n\nUnbuilt sections are [Content to go here] placeholders. The homepage\nsection has one card per option and an improvements table with a column\nper option. READMEs say how to port a design into an option.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-15",
+        "isoDate": "2026-09-15T15:54:27+01:00",
+        "fileCount": 109,
+        "commits": [
+          {
+            "sha": "c2adde27f077d36350b90625f4ee6912bec49ad5",
+            "shortSha": "c2adde2",
+            "subject": "change(cdp-migration): split the section into four design options",
+            "isoDate": "2026-09-15T15:54:27+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c2adde27f077d36350b90625f4ee6912bec49ad5"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "change(chrome): drop What's changed from the header navigation",
@@ -7950,23 +8177,6 @@
             "subject": "fix(defra-internal): lay the footer out the way the GDS footer does",
             "isoDate": "2026-08-13T20:57:38+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c4654b8e61783df1ad4e3df52307eb09287334ae"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(defra-internal): show the real signed-in user, and restore the footer notice",
-        "body": "Audit of the Defra-branded chrome against the GDS pages it replaces, and the\nfive decisions that came out of it.\n\nHeader\n\nThe account menu never showed the signed-in user. It read `currentUser.name`\nand `currentUser.organisation`, neither of which existed, so it always fell\nback to the hardcoded demo values. Two causes underneath that: rbac.js exposes\n`userName`, not `name`, and its `attachCurrentUser` is mounted only on the v2\nrouter — so `currentUser` was undefined on every v3 page, including both\nbranded paths.\n\nv3 already carries its own signed-in user in `session.data.currentUser`, which\ntemplates can only reach as `data.currentUser`. Mirror it into res.locals in\nthe shape templates expect, deriving the organisation from the member's region:\npersonas set by the allocation journeys already carry one, otherwise the id is\nlooked up in team-config. Every member now has a region, so nothing is derived\nfrom a gap, and the empty devolved-nations team-lead role has a member rather\nthan resolving to \"Unknown User\" in the header.\n\n  England          -> Environment Agency\n  Wales            -> Natural Resources Wales\n  Scotland         -> Scottish Environment Protection Agency\n  Northern Ireland -> Northern Ireland Environment Agency\n\nAlso link the service name, which the GDS variant links and this one did not,\nand note that this branch deliberately ignores showChangeRole /\nshowManageAccount.\n\nFooter\n\nRestore the Crown copyright line and the Open Government Licence logo, behind a\nnew `copyright` param. The licence wording was already there, so the footer\ncarried the licensing half of the notice without the ownership half. The crest\nis not repeated above the copyright line the way the GDS footer does it — the\nDefra lockup in the header already carries one.\n\nLeft alone deliberately: Sign out stays where each design system puts it, and\nthe branded footer still omits \"What's changed\" and the prototype tools panel.\nThe latter blocks branding /v3/certificates-of-compliance, which is the only\nroute to the deadline simulation.",
-        "date": "2026-08-13",
-        "isoDate": "2026-08-13T20:01:30+01:00",
-        "fileCount": 8,
-        "commits": [
-          {
-            "sha": "9e0273b6c3d9584f5e910c19b6ac6797d66a1ae8",
-            "shortSha": "9e0273b",
-            "subject": "fix(defra-internal): show the real signed-in user, and restore the footer notice",
-            "isoDate": "2026-08-13T20:01:30+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9e0273b6c3d9584f5e910c19b6ac6797d66a1ae8"
           }
         ]
       }
