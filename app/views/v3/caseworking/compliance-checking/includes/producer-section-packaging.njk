@@ -73,7 +73,7 @@
 {% if currentPackaging %}
   {% set compareRows = (compareRows.push({
     submissionPeriod: currentPackaging.period,
-    refNumber: currentPackaging.refNumber,
+    refNumber: currentPackaging.refNumber or "h2-current",
     dateSubmitted: currentPackaging.submitted,
     status: currentPackaging.status,
     origin: "Data submission",

@@ -28,8 +28,9 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const DOWNLOADS = path.join(ROOT, 'app', 'assets', 'downloads');
+const DOWNLOADS = path.join(ROOT, 'app', 'assets', 'sample-uploads');
 const SUBMISSIONS = path.join(ROOT, 'app', 'data', 'submissions.json');
+const COMPLIANCE_CHECKING = path.join(ROOT, 'app', 'data', 'compliance-checking.json');
 const OUT = path.join(ROOT, 'app', 'data', 'data-comparison-poc.json');
 
 const HERO_ORG_ID = '123456';      // dramatic anomalies (single producer view worked example)
@@ -261,12 +262,180 @@ function buildProducer (org, base, index) {
 }
 
 // ---------------------------------------------------------------------------
+// 4. The compliance-checking POC's demo producer (orgId 552103, from
+//    app/data/compliance-checking.json — NOT in submissions.json).
+//    Its producer view has multi-select "Compare submissions" tables, so this
+//    producer's periods, reference numbers, dates and statuses are taken from
+//    the rows those tables render (producer.currentPackaging,
+//    currentRegistration incl. h1Packaging, packagingDataHistory,
+//    registrationHistory). The two current packaging rows carry no reference in
+//    that data, so they use the same synthetic refs the section template sets:
+//    'h2-current' (current H2) and 'h1-current' (H1 data sent with the
+//    registration).
+//    2025 figures are seeded from the POC's own rows (H2 packagingData, H1
+//    data viewer); 2024 is derived with a small seeded drift. Planted: plastic
+//    (household) up ~36% in 2025 H2 vs 2024 H2; Importer changes No -> Yes on
+//    the 2026 registration; the 2026 registration declares ~20% more tonnage
+//    than 2025 packaging data reports.
+//    Registration year Y is based on packaging data from Y-1, so each
+//    registration carries dataYear for reconciliation.
+//    Appended AFTER every submissions.json producer with its own seeded PRNG,
+//    so the existing producers' output is unchanged.
+// ---------------------------------------------------------------------------
+const CC_ORG_ID = '552103';
+const CC_MATERIAL_LABEL = { 'Paper or board': 'Paper/card' };
+
+function round1 (v) { return Math.round(v * 10) / 10; }
+function shortDate (d) {
+  // '1 October 2025' -> '1 Oct 2025' (history rows are already short).
+  const parts = String(d || '').split(' ');
+  if (parts.length === 3) { parts[1] = parts[1].slice(0, 3); }
+  return parts.join(' ');
+}
+function parsePeriod (text) {
+  const m = /(\d{4})\s*\((H[12])\)/.exec(text || '');
+  return m ? { year: m[1], period: m[2] } : null;
+}
+function aggregateCcRows (rows) {
+  const agg = {};
+  const order = [];
+  (rows || []).forEach(function (r) {
+    const k = (CC_MATERIAL_LABEL[r.material] || r.material) + '|' + r.packagingType;
+    if (!(k in agg)) { agg[k] = 0; order.push(k); }
+    agg[k] += parseFloat(r.weightTonnes) || 0;
+  });
+  return order.map(function (k) {
+    const parts = k.split('|');
+    return { material: parts[0], packagingType: parts[1], tonnage: round1(agg[k]) };
+  });
+}
+
+function buildComplianceCheckingProducer () {
+  const cc = JSON.parse(fs.readFileSync(COMPLIANCE_CHECKING, 'utf8'));
+  const org = cc.org;
+  const pr = cc.producer;
+  const rng = mulberry32(hashSeed(CC_ORG_ID));
+  const cp = pr.currentPackaging;
+  const cr = pr.currentRegistration;
+  const h1 = cr.h1Packaging;
+  const ccPackaging = (cc.submissions || []).find(function (s) { return s.type === 'packaging'; });
+
+  // ---- PACKAGING — one submission per row in the "All packaging data" table ----
+  const sources = [
+    { ref: cp.refNumber || 'h2-current', periodText: cp.period, submitted: cp.submitted, status: cp.status, rows: aggregateCcRows(ccPackaging.packagingData) },
+    { ref: 'h1-current', periodText: h1.submissionPeriod, submitted: h1.dateSubmitted, status: h1.status, rows: aggregateCcRows(cc.dataViewers[h1.dataset].rows) }
+  ].concat((pr.packagingDataHistory || []).map(function (s) {
+    return { ref: s.refNumber, periodText: s.submissionPeriod, submitted: s.dateSubmitted, status: s.status, rows: null };
+  }));
+
+  const packaging = sources.map(function (src) {
+    const p = parsePeriod(src.periodText);
+    const label = PERIODS.find(function (x) { return x.period === p.period; });
+    return {
+      year: p.year,
+      period: p.period,
+      periodLabel: label.label + ' ' + p.year,
+      rows: src.rows,
+      ref: src.ref,
+      submittedDate: shortDate(src.submitted),
+      status: src.status,
+      _seeded: !!src.rows
+    };
+  });
+
+  // Prior-year rows: the next year's same period, scaled back with a small drift.
+  packaging.forEach(function (s) {
+    if (s.rows) { return; }
+    const next = packaging.find(function (x) { return x._seeded && x.period === s.period && parseInt(x.year, 10) === parseInt(s.year, 10) + 1; });
+    s.rows = next.rows.map(function (r) {
+      return { material: r.material, packagingType: r.packagingType, tonnage: round1(r.tonnage * 0.96 * (1 + (rng() * 2 - 1) * 0.06)) };
+    });
+  });
+
+  // Planted: plastic (household) jumps ~36% from 2024 H2 to 2025 H2.
+  const h2Now = packaging.find(function (s) { return s.year === '2025' && s.period === 'H2'; });
+  const h2Prev = packaging.find(function (s) { return s.year === '2024' && s.period === 'H2'; });
+  if (h2Now && h2Prev) {
+    const nowPlastic = h2Now.rows.find(function (r) { return r.material === 'Plastic' && r.packagingType === 'Household'; });
+    const prevPlastic = h2Prev.rows.find(function (r) { return r.material === 'Plastic' && r.packagingType === 'Household'; });
+    if (nowPlastic && prevPlastic) { prevPlastic.tonnage = round1(nowPlastic.tonnage / 1.36); }
+  }
+
+  packaging.forEach(function (s) {
+    delete s._seeded;
+    s.totalTonnage = round1(s.rows.reduce(function (a, r) { return a + r.tonnage; }, 0));
+    s.dueDate = PERIODS.find(function (p) { return p.period === s.period; }).due + ' ' + (s.period === 'H1' ? s.year : (parseInt(s.year, 10) + 1));
+    s.resubmission = null;
+  });
+  // Oldest first, like every other producer.
+  packaging.sort(function (a, b) {
+    if (a.year !== b.year) return a.year.localeCompare(b.year);
+    return a.period.localeCompare(b.period);
+  });
+
+  // ---- REGISTRATION — one per row in the "All submissions" table ----
+  function reportedFullYear (year) {
+    return packaging.filter(function (s) { return s.year === year; }).reduce(function (a, s) { return a + s.totalTonnage; }, 0);
+  }
+  const regSources = [
+    { ref: cr.refNumber, year: cr.period, submitted: cr.submitted, status: cr.status }
+  ].concat((pr.registrationHistory || []).map(function (s) {
+    return { ref: s.refNumber, year: s.submissionPeriod, submitted: s.dateSubmitted, status: s.status };
+  }));
+  const latestPackagingYear = String(Math.max.apply(null, packaging.map(function (s) { return parseInt(s.year, 10); })));
+  const baseTurnover = 41800000;
+
+  const registration = regSources.map(function (src) {
+    const dataYear = String(parseInt(src.year, 10) - 1);
+    const yearsBack = parseInt(latestPackagingYear, 10) - parseInt(dataYear, 10);
+    const turnover = Math.round((baseTurnover * (1 - yearsBack * 0.04) * (1 + (rng() * 2 - 1) * 0.02)) / 100000) * 100000;
+    const reported = reportedFullYear(dataYear) || reportedFullYear(latestPackagingYear) * (1 - yearsBack * 0.04);
+    // Planted: the latest registration declares ~20% more than was reported.
+    const declaredFactor = dataYear === latestPackagingYear ? 1.2 : 1.03;
+    return {
+      ref: src.ref,
+      year: src.year,
+      dataYear: dataYear,
+      submittedDate: shortDate(src.submitted),
+      status: src.status,
+      fields: {
+        'Annual turnover': { value: turnover, unit: '£' },
+        'Total tonnage declared': { value: Math.round((reported * declaredFactor) / 10) * 10, unit: 't' },
+        'Registration type': { value: 'Individual producer', unit: null },
+        'Organisation size': { value: 'Large', unit: null },
+        'Sells under own brand': { value: 'Yes', unit: null },
+        'Packer / filler': { value: 'Yes', unit: null },
+        'Importer': { value: dataYear === latestPackagingYear ? 'Yes' : 'No', unit: null },
+        'Distributor / seller': { value: 'No', unit: null },
+        'Online marketplace': { value: 'No', unit: null }
+      },
+      resubmission: null
+    };
+  });
+  registration.sort(function (a, b) { return a.year.localeCompare(b.year); });
+
+  return {
+    orgId: org.orgId,
+    orgName: org.orgName,
+    companyNumber: org.companyNumber,
+    typeLabel: org.typeLabel,
+    homeNation: org.nation,
+    registeredAddress: org.registeredAddress,
+    organisationSize: 'Large',
+    packaging: packaging,
+    registration: registration
+  };
+}
+
+// ---------------------------------------------------------------------------
 // Build & write.
 // ---------------------------------------------------------------------------
 function main () {
   const base = readPackagingBase();
   const orgs = readProducers();
   const producers = orgs.map(function (org, i) { return buildProducer(org, base, i); });
+  // Appended last so it never shifts the index-based producers above.
+  producers.push(buildComplianceCheckingProducer());
 
   const out = {
     _note: 'Mock data for the "Compare data across reporting periods" caseworking proof of concept. Generated by scripts/generate-data-comparison-poc.js from submissions.json (producer identities) and sample-packaging-data-file-2025-H2.csv (material distribution). Financials/tonnages are synthetic. Do not hand-edit — re-run the generator.',

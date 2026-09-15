@@ -635,7 +635,13 @@ function registerComplianceCheckingRoutes (router) {
         checkProgress: pProgress,
         checkRag: pRag,
         flagGroups: await buildFlagGroups(data, doneMap),
-        flash: flash
+        flash: flash,
+        // "Compare submissions" tables (packaging + registrations) submit to the
+        // data comparison journey, same as producer-view/version-1, and come
+        // back to this section.
+        compareActionUrl: '/' + version + '/caseworking/data-comparison/from-single-view',
+        compareOrgId: data.org.orgId,
+        compareReturnUrl: base + '?view=producer&section=' + pSection
       });
     }
 

@@ -560,8 +560,10 @@ function reportedFullYear (producer, year) {
     .reduce(function (a, s) { return a + s.totalTonnage; }, 0);
 }
 
+// `year` is the packaging data year. A registration matches it on its dataYear
+// (the year of packaging data it is based on) when it has one, else its year.
 function buildReconcile (producer, year, thresholds) {
-  const reg = producer.registration.find(function (r) { return r.year === year; });
+  const reg = producer.registration.find(function (r) { return (r.dataYear || r.year) === year; });
   const declaredVal = reg ? reg.fields['Total tonnage declared'].value : 0;
   const reported = reportedFullYear(producer, year);
   const gapPct = reported === 0 ? null : ((declaredVal - reported) / reported) * 100;
@@ -623,7 +625,8 @@ function buildComparison (opts) {
   };
 
   if (mode === 'reconcile') {
-    const r = buildReconcile(producer, sub.year, thresholds);
+    const dataYear = opts.type === 'registration' ? (sub.dataYear || sub.year) : sub.year;
+    const r = buildReconcile(producer, dataYear, thresholds);
     result.reconcile = r;
     result.issues = r.issues;
     result.baseLabel = 'Registration';
