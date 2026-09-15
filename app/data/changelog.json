@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-15T15:44:33.563Z",
+  "generatedAt": "2026-09-15T15:46:29.164Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -4409,6 +4409,23 @@
     ],
     "caseworking-compliance-workflows": [
       {
+        "slug": "compliance-checking-compare-submissions",
+        "title": "fix(compliance-checking): make Compare submissions open the comparison results",
+        "body": "Why the Compare submissions and Compare with registration data buttons on\nthe compliance checks producer view never had a form action, so pressing\nthem reloaded the page, and Premier Packaging (552103) had no comparison\ndata to compare.\n\n- Wire the packaging and registrations compare forms the same way as the\n  producer view, through the data comparison from-single-view route, with\n  a return link to the section.\n- Generate comparison data for 552103 that matches the periods and\n  references shown on the page; no other producer's data changes.\n- Fix the generator's sample CSV path, which had moved.\n- Reconcile a registration against the previous year's packaging data.\n\n\nClaude-Session: https://claude.ai/code/session_01AHFqxUk3gSVF9hjgamPMXz",
+        "date": "2026-09-15",
+        "isoDate": "2026-09-15T16:46:22+01:00",
+        "fileCount": 8,
+        "commits": [
+          {
+            "sha": "de95b3d18d73305b93205eb4578054bff8fef408",
+            "shortSha": "de95b3d",
+            "subject": "fix(compliance-checking): make Compare submissions open the comparison results",
+            "isoDate": "2026-09-15T16:46:22+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de95b3d18d73305b93205eb4578054bff8fef408"
+          }
+        ]
+      },
+      {
         "slug": "remove-unbuilt-journeys-from-v3",
         "title": "change(v3): remove the five journeys we have not designed yet",
         "body": "Why every page behind these five index links was character-for-character\nidentical to its v1 original, with no design work since March. Leaving\nthem in v3 made the version look further along than it is, and gave no\nway to tell a designed page from an untouched copy.\n\nRemoved from v3: approved-person-applications, manage-organisation-details,\npackaging-data, manage-registration and change-org-and-approved-persons,\nwith their filter includes and the links to them on /v3/regulator-index and\nthe producer view index. The change-org journey could not be completed at\nall — its route module was imported but never registered, so every form\nPOST 404'd.\n\nKept: manage-registration/file-download.njk, which the caseworking\nallocation and direct-registrants journeys link to, and\nincludes/manage-registration/summary-card-comments.njk, which\nlayouts/v3.njk imports for every v3 page.\n\nAll five journeys are unchanged and still work under /v1.\n\n\nClaude-Session: https://claude.ai/code/session_01GcDzzd7VeAeULhR48JWaDr",
@@ -4933,23 +4950,6 @@
             "subject": "Render the H1 packaging data from the GOV.UK example file",
             "isoDate": "2026-07-07T12:52:48+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3b426658ceaf05d5ea5679d030840299b1e23fee"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Let checks in any part be worked in any order",
-        "body": "Removes the part locking ('Cannot start yet' states, the locked detail\npage and the toggle guard). Both registration checklists are available\nfrom the start — the decision gate alone requires every check needing\na person, across both parts, before the registration can be actioned.",
-        "date": "2026-07-07",
-        "isoDate": "2026-07-07T12:49:32+01:00",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "d6430d43291b6d09c1817a086d53fb1c842b306d",
-            "shortSha": "d6430d4",
-            "subject": "Let checks in any part be worked in any order",
-            "isoDate": "2026-07-07T12:49:32+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d6430d43291b6d09c1817a086d53fb1c842b306d"
           }
         ]
       }
