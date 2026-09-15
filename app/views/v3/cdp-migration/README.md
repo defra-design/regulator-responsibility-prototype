@@ -60,7 +60,7 @@ never show up in another.
 
   | Option | Route files |
   |--------|-------------|
-  | 1 | none |
+  | 1 | `app/routes/v3/cdp-migration-option-1.js` |
   | 2 | `app/routes/v3/cdp-migration-option-2.js` |
   | 3 | `registration.js`, `cdp-approved-persons.js`, `cdp-packaging-data.js`, `cdp-certificates.js` (names kept from before the split) |
   | 4 | none yet |

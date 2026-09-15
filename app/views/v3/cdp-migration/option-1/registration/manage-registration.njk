@@ -8,6 +8,27 @@
         <h1 class="govuk-heading-xl">Manage registration submissions</h1>
         {% include "v3/cdp-migration/option-1/includes/filter.njk" %}
 
+        {# Rows come from the registration submissions the option 3 journey
+           shows (app/routes/v3/cdp-migration-option-1.js), in the cell format
+           of the v0 table they replace: name over type, ID over reference,
+           date over time, uppercase status tags. #}
+        {% set tableRows = [] %}
+        {% for sub in submissions %}
+            {% set organisationHtml %}<a href="org-registration-details?orgId={{ sub.orgId }}" class="">{{ sub.orgName }}</a> <br> {{ sub.typeLabel }}{% endset %}
+            {% set idHtml %}{{ sub.orgId }} <br> {{ sub.refNumber }}{% endset %}
+            {% set submittedHtml %}{{ sub.date }} <br> {{ sub.time }}{% endset %}
+            {% set statusHtml %}<strong class="govuk-tag govuk-tag--{{ sub.registrationStatusColour }}">{{ sub.registrationStatus | upper }}</strong>{% endset %}
+            {% set resubmissionHtml %}{% if sub.resubmissionStatus %}<strong class="govuk-tag govuk-tag--{{ sub.resubmissionStatusColour }}">{{ sub.resubmissionStatus | upper }}</strong>{% endif %}{% endset %}
+            {% set tableRows = (tableRows.push([
+                { html: organisationHtml },
+                { html: idHtml },
+                { html: submittedHtml },
+                { text: sub.year },
+                { html: statusHtml },
+                { html: resubmissionHtml }
+            ]), tableRows) %}
+        {% endfor %}
+
         {{ govukTable({
             caption: "",
             firstCellIsHeader: false,
@@ -31,208 +52,7 @@
                     text: "Resubmission status"
                 }
             ],
-            rows: [
-                [
-                    {
-                        html: '<a href="org-registration-details" class="">Acme org Ltd.</a> <br> Compliance scheme'
-                    },
-                    {
-                        html: '215148 <br> R25EP1234567345'
-                    },
-                    {
-                        html: '22 October 2025 <br> 09:30:05'
-                    },
-                    {
-                        html: '2025'
-                    },
-                    {
-                        html: '<strong class="govuk-tag govuk-tag--green">GRANTED</strong>'
-                    },
-                    {
-                        html: '<strong class="govuk-tag">PENDING</strong>'
-                    }
-                ],
-                                [
-                    {
-                        html: '<a href="#" class="">Acme org Ltd.</a> <br> Large producer'
-                    },
-                    {
-                        html: '215148 <br> R25EP1234567345'
-                    },
-                    {
-                        html: '22 October 2025 <br> 09:30:05'
-                    },
-                    {
-                        html: '2025'
-                    },
-                    {
-                        html: '<strong class="govuk-tag govuk-tag--green">GRANTED</strong>'
-                    },
-                    {
-                        html: '<strong class="govuk-tag">PENDING</strong>'
-                    }
-                ],
-                                [
-                    {
-                        html: '<a href="#" class="">Acme org Ltd.</a> <br> Compliance scheme'
-                    },
-                    {
-                        html: '215148 <br> R25EP1234567345'
-                    },
-                    {
-                        html: '22 October 2025 <br> 09:30:05'
-                    },
-                    {
-                        html: '2025'
-                    },
-                    {
-                        html: '<strong class="govuk-tag govuk-tag--green">GRANTED</strong>'
-                    },
-                    {
-                        html: '<strong class="govuk-tag">PENDING</strong>'
-                    }
-                ],
-                                [
-                    {
-                        html: '<a href="#" class="">Acme org Ltd.</a> <br> Compliance scheme'
-                    },
-                    {
-                        html: '215148 <br> R25EP1234567345'
-                    },
-                    {
-                        html: '22 October 2025 <br> 09:30:05'
-                    },
-                    {
-                        html: '2025'
-                    },
-                    {
-                        html: '<strong class="govuk-tag govuk-tag--green">GRANTED</strong>'
-                    },
-                    {
-                        html: '<strong class="govuk-tag">PENDING</strong>'
-                    }
-                ],
-                                [
-                    {
-                        html: '<a href="#" class="">Acme org Ltd.</a> <br> Compliance scheme'
-                    },
-                    {
-                        html: '215148 <br> R25EP1234567345'
-                    },
-                    {
-                        html: '22 October 2025 <br> 09:30:05'
-                    },
-                    {
-                        html: '2025'
-                    },
-                    {
-                        html: '<strong class="govuk-tag govuk-tag--green">GRANTED</strong>'
-                    },
-                    {
-                        html: '<strong class="govuk-tag">PENDING</strong>'
-                    }
-                ],
-                                [
-                    {
-                        html: '<a href="#" class="">Acme org Ltd.</a> <br> Compliance scheme'
-                    },
-                    {
-                        html: '215148 <br> R25EP1234567345'
-                    },
-                    {
-                        html: '22 October 2025 <br> 09:30:05'
-                    },
-                    {
-                        html: '2025'
-                    },
-                    {
-                        html: '<strong class="govuk-tag govuk-tag--green">GRANTED</strong>'
-                    },
-                    {
-                        html: '<strong class="govuk-tag">PENDING</strong>'
-                    }
-                ],
-                                [
-                    {
-                        html: '<a href="#" class="">Acme org Ltd.</a> <br> Compliance scheme'
-                    },
-                    {
-                        html: '215148 <br> R25EP1234567345'
-                    },
-                    {
-                        html: '22 October 2025 <br> 09:30:05'
-                    },
-                    {
-                        html: '2025'
-                    },
-                    {
-                        html: '<strong class="govuk-tag govuk-tag--green">GRANTED</strong>'
-                    },
-                    {
-                        html: '<strong class="govuk-tag">PENDING</strong>'
-                    }
-                ],
-                                [
-                    {
-                        html: '<a href="#" class="">Acme org Ltd.</a> <br> Compliance scheme'
-                    },
-                    {
-                        html: '215148 <br> R25EP1234567345'
-                    },
-                    {
-                        html: '22 October 2025 <br> 09:30:05'
-                    },
-                    {
-                        html: '2025'
-                    },
-                    {
-                        html: '<strong class="govuk-tag govuk-tag--green">GRANTED</strong>'
-                    },
-                    {
-                        html: '<strong class="govuk-tag">PENDING</strong>'
-                    }
-                ],
-                                [
-                    {
-                        html: '<a href="#" class="">Acme org Ltd.</a> <br> Large producer'
-                    },
-                    {
-                        html: '215148 <br> R25EP1234567345'
-                    },
-                    {
-                        html: '22 October 2025 <br> 09:30:05'
-                    },
-                    {
-                        html: '2025'
-                    },
-                    {
-                        html: '<strong class="govuk-tag govuk-tag--green">GRANTED</strong>'
-                    },
-                    {
-                        html: '<strong class="govuk-tag">PENDING</strong>'
-                    }
-                ],
-                                [
-                    {
-                        html: '<a href="#" class="">Acme org Ltd.</a> <br> Compliance scheme'
-                    },
-                    {
-                        html: '215148 <br> R25EP1234567345'
-                    },
-                    {
-                        html: '22 October 2025 <br> 09:30:05'
-                    },
-                    {
-                        html: '2025'
-                    },
-                    {
-                        html: '<strong class="govuk-tag govuk-tag--green">GRANTED</strong>'
-                    },
-                    {
-                        html: '<strong class="govuk-tag">PENDING</strong>'
-                    }
-                ]
-            ]
+            rows: tableRows
         }) }}
     </div>
 </div>
