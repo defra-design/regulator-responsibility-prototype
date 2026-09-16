@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-16T15:15:09.881Z",
+  "generatedAt": "2026-09-16T15:22:17.765Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7258,6 +7258,23 @@
       }
     ],
     "cdp-migration-option-2": [
+      {
+        "slug": "option-2-language-switcher",
+        "title": "fix(cdp-migration): restore the English / Cymraeg switcher across option 2",
+        "body": "Only the option 2 regulator index offered a Welsh language switcher. Every other\npage in the option went without one.\n\nThe index renders app/views/v3/includes/before-content.njk, which lays out the\nback link and the language selector as two halves of one row. The other eight\npages called govukBackLink directly, which draws the link and nothing else — so\nthe switcher was never removed from them, it was never there. All eight now use\nthe shared include, so that row can only be built in one place.\n\nEach page keeps the back link wording and destination it already had: four read\n\"Back to home\" and go to the regulator index, and four read \"Back\" — two of\nwhich return to the certificates list rather than home, so renaming them would\nhave made the link lie.\n\nThe switcher does not translate anything; Cymraeg is a link that goes nowhere,\nas it is on the regulator index and in option 1's reproduction of the old\nservice. Welsh is a statutory requirement for a service used by Natural\nResources Wales, so the gap mattered more than a missing control.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-16",
+        "isoDate": "2026-09-16T16:20:55+01:00",
+        "fileCount": 8,
+        "commits": [
+          {
+            "sha": "78a6fddb523b82c7511e3091b339c0b70eb40a21",
+            "shortSha": "78a6fdd",
+            "subject": "fix(cdp-migration): restore the English / Cymraeg switcher across option 2",
+            "isoDate": "2026-09-16T16:20:55+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/78a6fddb523b82c7511e3091b339c0b70eb40a21"
+          }
+        ]
+      },
       {
         "slug": "list-page-spacing-and-back-link",
         "title": "fix(cdp-migration): give the registration intro line more room below",
