@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-16T16:19:22.742Z",
+  "generatedAt": "2026-09-16T16:27:45.129Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7260,12 +7260,19 @@
     "cdp-migration-option-2": [
       {
         "slug": "registration-details-page",
-        "title": "feat(cdp-migration): open a registration submission and decide it",
-        "body": "Why the list was a dead end. Organisation names were plain text, so a\ncaseworker could see a submission existed but not open it, and option 2 had\nno way to grant, query or refuse one.\n\nThe organisation name now links to a registration details page ported from\nthe registration allocation mirror, with the allocation extras removed and\nthe producer and regulator comment cards back in their place. Fields were\nchecked against the live service's own details page.\n\nGrant, query and refuse each work through a confirmation page and write to\noption 2's own overrides bag (o2r-*), so a decision moves the row between\ntabs on the list without touching the allocation screens.\n\nRows come from two places, so the lookup searches top-level records and\nschemes' nested submissions, top level first — a cancelled scheme's parent\nrepeats the nested references of the live record.",
+        "title": "feat(cdp-migration): match the live payment table and use summary cards",
+        "body": "Why the details page grouped submission and payment details under plain\nheadings, and rendered fees as a summary list. The live service uses summary\ncards and a four-column fee table, so both now do the same. The payment card\nshell is written out rather than passed to the macro, so the offline payment\nbox sits inside the card as it does live.\n\nSubmitted on time is set to \"Yes\", as the v1 page and the allocation mirror\nboth do.\n\nAlso fixes fee formatting: withFormattedFees built its breakdown formatting\nonto a copy, then returned an object spread from the original, discarding it.\nEvery record carries both fee fields, so that branch always ran and amounts\nalways rendered unformatted.",
         "date": "2026-09-16",
-        "isoDate": "2026-09-16T17:19:22+01:00",
+        "isoDate": "2026-09-16T17:27:44+01:00",
         "fileCount": 7,
         "commits": [
+          {
+            "sha": "1dbc0ea2f68a5ee6a1539543558444911bcba5c5",
+            "shortSha": "1dbc0ea",
+            "subject": "feat(cdp-migration): match the live payment table and use summary cards",
+            "isoDate": "2026-09-16T17:27:44+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1dbc0ea2f68a5ee6a1539543558444911bcba5c5"
+          },
           {
             "sha": "0ad1540dd8db5342f2d4bdd7e516ba198514a20b",
             "shortSha": "0ad1540",
