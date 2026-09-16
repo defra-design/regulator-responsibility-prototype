@@ -202,7 +202,7 @@ function loadSchemeSubmissions (size) {
 
     var key = size === 'large' ? 'largeProducerSubmissions' : 'smallProducerSubmissions'
     ;(scheme[key] || []).forEach(function (submission) {
-      rows.push(schemeRow(scheme, submission))
+      rows.push(Object.assign(schemeRow(scheme, submission), { size: size }))
     })
   })
   return rows
@@ -254,9 +254,28 @@ var REG_DETAILS_BASE = '/' + version + BASE + '/registration'
 // two nested submissions. Look top level first: a cancelled scheme's parent
 // holds the same nested references as the live record, and the top-level
 // match is the row the list actually rendered.
-function findRegistrationByRef (refNumber) {
+function findRegistrationByRef (refNumber, size) {
   if (!refNumber) return null
   var match = null
+
+  // A scheme's parent record and its large-producer submission can share a
+  // reference, and the parent carries the whole year's fees. So when the row
+  // came from a scheme lane, resolve that lane's submission first — otherwise
+  // the page shows the year's total where one submission's fees belong.
+  if (size === 'large' || size === 'small') {
+    var key = size === 'large' ? 'largeProducerSubmissions' : 'smallProducerSubmissions'
+    allSubmissions.forEach(function (scheme) {
+      if (match || scheme.typeLabel !== 'Compliance scheme') return
+      ;(scheme[key] || []).forEach(function (nested) {
+        if (match || nested.refNumber !== refNumber) return
+        match = {
+          record: Object.assign({}, nested, { orgName: scheme.orgName }),
+          typeLabel: scheme.typeLabel
+        }
+      })
+    })
+    if (match) return match
+  }
 
   allSubmissions.forEach(function (record) {
     if (match || PRODUCER_TYPE_LABELS.indexOf(record.typeLabel) === -1) return
@@ -471,7 +490,7 @@ function registerCdpMigrationOption2Routes (router) {
   // Reached from the organisation name on the list. Decisions write to
   // option 2's own overrides bag, so the row moves tab on the way back.
   router.get(BASE + '/registration/registration-details', function (req, res) {
-    var match = findRegistrationByRef(req.query.ref)
+    var match = findRegistrationByRef(req.query.ref, req.query.size)
     if (!match) return res.redirect(REG_LIST_URL)
 
     var status = match.record.registrationStatus || 'Pending'
