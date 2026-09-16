@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-16T13:04:12.936Z",
+  "generatedAt": "2026-09-16T13:47:27.402Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7258,6 +7258,23 @@
       }
     ],
     "cdp-migration-option-2": [
+      {
+        "slug": "cancelled-tab-registration-and-csoc",
+        "title": "feat(cdp-migration): add a Cancelled tab to registration, restore it for certificates",
+        "body": "Option 2 had no way to see a cancelled submission. Registration had four status\ntabs and no Cancelled; the certificates list had one, commented out for a\nstakeholder demo.\n\nRegistration now has a fifth tab. Its panel carries a Re-submission status\ncolumn, because a cancellation leaves the producer owing a new registration —\nPending, Queried or Granted, or \"Not submitted\" where nothing has arrived yet.\nThe column and its wording are carried across from the certificates Cancelled\ntab rather than invented.\n\nCancelled applies to registration and certificates only. Packaging data and\napproved and delegated people have no cancellation concept: no record carries\nthe status and no field models it, so a tab there would sit permanently empty.\n\nThis corrects a documented rule. claude.md stated Cancelled was NOT a\nregistration status. The live service has always offered it as a filter, and\nthat is now the agreed position, so the status vocabulary is updated and scoped\nto the two sections it applies to.\n\nsubmissions.json gains 6 cancelled registrations — 4 direct producers, 2\nschemes — because it had none, and the tab would have been empty. Their\nre-submission states are spread deliberately so the new column shows every\nstate it can render. Appended as a text splice, not by restringifying the\narray, so the diff is additive with no reformatting.\n\nmain's certificates list keeps its Cancelled tab hidden. Only option 2 was\nrestored, so the two folders differ here on purpose until the demo is over.\n\nThe option 2 gaps audit is updated: the missing-Cancelled finding is closed and\nthe Cancelled vocabulary conflict is marked settled, leaving two open.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-16",
+        "isoDate": "2026-09-16T14:47:27+01:00",
+        "fileCount": 11,
+        "commits": [
+          {
+            "sha": "60880f876f2eb31c4b56ad4bea2c96598671b74d",
+            "shortSha": "60880f8",
+            "subject": "feat(cdp-migration): add a Cancelled tab to registration, restore it for certificates",
+            "isoDate": "2026-09-16T14:47:27+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/60880f876f2eb31c4b56ad4bea2c96598671b74d"
+          }
+        ]
+      },
       {
         "slug": "option-2-section-lists",
         "title": "fix(cdp-migration): serve option 2's section lists on the bare path too",
