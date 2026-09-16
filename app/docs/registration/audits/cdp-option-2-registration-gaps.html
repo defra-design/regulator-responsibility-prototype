@@ -194,7 +194,7 @@
                   <td class="govuk-table__cell">The sub-navigation</td>
                   <td class="govuk-table__cell">
                     <span class="status status--good">Covered</span>
-                    <span class="src">Since closed. The sub-navigation splits three ways — Direct producers: Large (27), Direct producers: Small (31) and Compliance schemes (24). Still one at a time rather than a multi-select, so "large and small together" is the combined view that no longer exists.</span>
+                    <span class="src">Since closed, and now on both types. The sub-navigation splits four ways — Direct producers: Large (27), Direct producers: Small (31), Compliance schemes: Large (24) and Compliance schemes: Small (22). Still one at a time rather than a multi-select, so "large and small together" is the combined view that no longer exists.</span>
                   </td>
                 </tr>
                 <tr class="govuk-table__row">
@@ -383,15 +383,19 @@
 
             <p class="govuk-body">
               The current service shows these as separate rows, labelled "Compliance scheme: large producer" and "Compliance scheme: small producer".
-              Option 2 reads the raw records and renders one row per scheme, so its Compliance schemes tab shows 24 rows where the current service would show up to 48 — and the row it does show does not say which of the two submissions it represents.
+              Option 2 read the raw records and rendered one row per scheme, so its Compliance schemes tab showed 24 rows where the current service would show up to 48 — and the row it did show did not say which of the two submissions it represented.
             </p>
 
-            <div class="callout callout--warn">
-              <span class="label">Open question</span>
+            <div class="callout callout--good">
+              <span class="label">Settled — two rows</span>
               <p>
-                This is inherited, not invented: the registration allocation mirror made the same choice deliberately, because allocation treats one scheme as one case.
-                A read-only list has no such reason. Is a scheme one row or two on this page?
-                The answer changes the Compliance schemes count, and it is the one gap here that is a design choice — one row or two — rather than a missing field.
+                The sub-navigation now splits schemes by size as well: Compliance schemes: Large (24) and Compliance schemes: Small (22).
+                A row is one scheme's submission for one size, carrying that submission's own reference number, date and status rather than the scheme's.
+                The two do differ — Environmental Compliance &amp; Services Ltd shows R25EP4243444546-L submitted 19 August 2026 in the Large lane, where the single scheme row said R25EP4243444546 submitted 27 May 2026.
+              </p>
+              <p>
+                One exception. A cancelled scheme is its own parent record, repeating the live scheme's organisation and holding the same two submissions, so expanding it would list that scheme twice under Pending.
+                Cancellations therefore show in the Large lane only, which is why Cancelled reads 2 there and 0 under Small.
               </p>
             </div>
           </section>
@@ -458,7 +462,6 @@
             <h3 class="govuk-heading-m">Needs a design decision first</h3>
             <ul class="govuk-list govuk-list--bullet">
               <li><strong>Flagging a submission as a re-submission.</strong> The one filter gap left, and the review's steer was to solve it by marking the row rather than by adding a filter — so a caseworker can see that a submission replaces an earlier one without going looking for it. Where that mark lives, and whether it also needs to be filterable, is undecided.</li>
-              <li><strong>One row per scheme, or two</strong> — see above.</li>
             </ul>
 
             <h3 class="govuk-heading-m">Needs answering by someone else</h3>
