@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-16T19:57:01.917Z",
+  "generatedAt": "2026-09-16T20:12:24.086Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7260,12 +7260,19 @@
     "cdp-migration-option-2": [
       {
         "slug": "option-2-download-report-csv",
-        "title": "change(cdp-migration): swap option 2's per-tab downloads for one report download",
-        "body": "Why each tab on option 2's certificates list carried its own Download list\n(CSV), so counting anything across the year meant opening four files and\nmatching them up by hand. One Download report (CSV) now sits above the tabs,\nunder the producer-type sub-navigation, and serves the whole population for\nthe lane being read.\n\nMirrors certificates--v2 in main, where this was designed first. The link\nreuses the export route option 2's per-tab links already pointed at, so the\nfile and the screen cannot disagree. Main's own certificates list is\nuntouched and keeps its per-tab downloads.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "title": "feat(cdp-migration): add a report download to option 2's registration list",
+        "body": "Why the registration list had no download at all, so nothing could be taken\noff it. One Download report (CSV) now sits above the tabs, under the\nproducer-type sub-navigation, matching the certificates list.\n\nThe export route is new: the ones that already existed all carry certificate\ndata, a different shape and a different status vocabulary. It serves the\nlane's whole population from the same scoped-and-overridden rows the list\nrenders, so the file and the screen cannot disagree. Columns are the list's\nown, plus Status — a column in the file though not on screen, because each\ntab is a single status and the file is all of them — and telephone and email\nto chase the submission on.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
         "date": "2026-09-16",
-        "isoDate": "2026-09-16T20:56:57+01:00",
-        "fileCount": 4,
+        "isoDate": "2026-09-16T21:12:17+01:00",
+        "fileCount": 8,
         "commits": [
+          {
+            "sha": "72ee03d01db16a5f556944445671a112c4d76e25",
+            "shortSha": "72ee03d",
+            "subject": "feat(cdp-migration): add a report download to option 2's registration list",
+            "isoDate": "2026-09-16T21:12:17+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/72ee03d01db16a5f556944445671a112c4d76e25"
+          },
           {
             "sha": "e1787470b5e377ec71d2230da5999938a5f1bf6e",
             "shortSha": "e178747",
