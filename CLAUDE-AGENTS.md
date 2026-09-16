@@ -66,7 +66,7 @@ Claude must spawn these agents automatically on the listed triggers — do not w
 | `design-reviewer` | After modifying any `.njk` file | haiku | background |
 | `data-auditor` | After modifying any JSON data file in `app/data/` | haiku | background |
 | `route-checker` | After modifying any route file in `app/routes/` | haiku | background |
-| `content-designer` | After modifying any `.njk` file that contains user-facing copy | haiku | background |
+| `content-designer` | After modifying any `.njk` file that contains user-facing copy, and after writing or editing prose in `app/docs/` | haiku | background |
 | `cross-folder-consistency-checker` | After modifying any `.njk` in `app/views/v3/certificates-of-compliance/main/`, or when the user says "mirror to", "apply across folders", "align with main" | haiku | background |
 | `persona-journey-tracer` | After modifying anything that branches on `currentUser`, `req.session.data['v2-team']`, `req.session.data['v2-role']`, `assignedTo`, or files under `app/lib/allocation.js`, `app/lib/rbac.js`, or `app/routes/v3/allocation.js` | sonnet | sequential |
 
