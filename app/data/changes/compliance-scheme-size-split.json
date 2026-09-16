@@ -1,0 +1,25 @@
+{
+  "slug": "compliance-scheme-size-split",
+  "title": "Split the compliance schemes list by producer size",
+  "type": "change",
+  "categories": ["logic", "visual"],
+  "date": "2026-09-16",
+  "why": "A compliance scheme registers twice — once covering its large producers, once its small — but the list showed one row per scheme, so only one of the two submissions was ever visible.\n\n**What changed**\n\n- The sub-navigation splits four ways. Compliance schemes is now Compliance schemes: Large (24) and Compliance schemes: Small (22).\n- A row is one scheme's submission for one size, carrying that submission's own reference number, date and status — not the scheme's.\n- The two genuinely differ. Environmental Compliance & Services Ltd shows R25EP4243444546-L submitted 19 August 2026 in the Large lane, where the old single row said R25EP4243444546 submitted 27 May 2026.\n- Status counts are the same in both lanes — Pending 15, Queried 2, Granted 3, Refused 2 — because in this data a scheme's two submissions are always at the same stage.\n\n**Cancelled schemes**\n\n- A cancellation applies to the scheme, not to one of its two sizes, so it shows in the Large lane only. Cancelled reads 2 in Large and 0 in Small.\n- The cancellation keeps its own reference (R25EP1234567891-C3) and its re-submission status, which is what the Cancelled column shows.\n- Each cancelled scheme also has a live pending re-submission. That appears under Pending in both lanes, under the ordinary reference.\n\n**Also**\n\n- An old link using the previous sub-navigation value lands on Compliance schemes: Large, rather than falling through to direct producers — a different type altogether.\n- The direct producer lanes are untouched: 27 and 31.\n- This answers the gaps audit's open question, \"is a scheme one row or two on this page\". It is two.",
+  "milestones": ["cdp-migration-option-2"],
+  "pages": [
+    { "label": "Option 2 — compliance schemes: large", "url": "/v3/cdp-migration/option-2/registration/index?producer-type=compliance-scheme-large" },
+    { "label": "Option 2 — compliance schemes: small", "url": "/v3/cdp-migration/option-2/registration/index?producer-type=compliance-scheme-small" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Producer type sub-navigation",
+      "before": "changes/compliance-scheme-size-split/before--producer-type-sub-navigation.png",
+      "after": "changes/compliance-scheme-size-split/after--producer-type-sub-navigation.png"
+    },
+    {
+      "label": "Compliance schemes list",
+      "before": "changes/compliance-scheme-size-split/before--compliance-schemes-list.png",
+      "after": "changes/compliance-scheme-size-split/after--compliance-schemes-list.png"
+    }
+  ]
+}

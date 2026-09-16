@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-16T15:22:17.765Z",
+  "generatedAt": "2026-09-16T15:42:31.998Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7258,6 +7258,23 @@
       }
     ],
     "cdp-migration-option-2": [
+      {
+        "slug": "compliance-scheme-size-split",
+        "title": "feat(cdp-migration): split the compliance schemes lane by producer size",
+        "body": "Why a scheme registers twice — once covering its large producers, once its\nsmall — and the list showed one row per scheme, so only one of the two\nsubmissions was ever visible. The sub-navigation now splits them and a row\ncarries that submission's own reference, date and status.\n\nA cancelled scheme is the exception: the cancellation is its own parent\nrecord, repeating the live scheme's organisation and holding the same two\nnested submissions. Expanding it would list the scheme twice under Pending,\nso it renders as itself, in the Large lane only.",
+        "date": "2026-09-16",
+        "isoDate": "2026-09-16T16:41:55+01:00",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "7ab0457b0a35ccecba2a3a70ebd972276d70185e",
+            "shortSha": "7ab0457",
+            "subject": "feat(cdp-migration): split the compliance schemes lane by producer size",
+            "isoDate": "2026-09-16T16:41:55+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7ab0457b0a35ccecba2a3a70ebd972276d70185e"
+          }
+        ]
+      },
       {
         "slug": "option-2-language-switcher",
         "title": "fix(cdp-migration): restore the English / Cymraeg switcher across option 2",
