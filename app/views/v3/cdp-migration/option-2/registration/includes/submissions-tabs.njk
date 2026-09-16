@@ -51,7 +51,8 @@
         <tbody class="govuk-table__body">
           {% for reg in tab.data %}
             <tr class="govuk-table__row">
-              <td class="govuk-table__cell" data-sort-value="{{ reg.orgName | lower }}">{{ reg.orgName }}</td>
+              {# Link cells need data-sort-value or MoJ's sortable table sorts on the markup. #}
+              <td class="govuk-table__cell" data-sort-value="{{ reg.orgName | lower }}"><a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/cdp-migration/option-2/registration/registration-details?ref={{ reg.refNumber | urlencode }}">{{ reg.orgName }}</a></td>
               <td class="govuk-table__cell">{{ reg.orgId }}</td>
               <td class="govuk-table__cell">{{ reg.refNumber }}</td>
               <td class="govuk-table__cell" data-sort-value="{{ reg.submissionDateIso }}">{{ reg.date or '—' }}</td>

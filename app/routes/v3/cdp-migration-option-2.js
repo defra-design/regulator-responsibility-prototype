@@ -234,6 +234,121 @@ function scopedRegistrations (producerType) {
   return loadRegistrations().filter(function (r) { return r.typeLabel === typeLabel })
 }
 
+// ============================================
+// REGISTRATION DETAILS AND DECISIONS
+// ============================================
+//
+// Option 2 keeps its own session bag, so granting a registration here does
+// not move a row in the allocation mirror (mr3-*) or anywhere else.
+var REG_SESSION = {
+  STATUS_OVERRIDES: 'o2r-status-overrides',
+  GRANT_SUCCESS: 'o2r-grant-success',
+  QUERY_SUCCESS: 'o2r-query-success',
+  REFUSE_SUCCESS: 'o2r-refuse-success'
+}
+
+var REG_LIST_URL = '/' + version + BASE + '/registration/index'
+var REG_DETAILS_BASE = '/' + version + BASE + '/registration'
+
+// A row is either a top-level record (direct producer) or one of a scheme's
+// two nested submissions. Look top level first: a cancelled scheme's parent
+// holds the same nested references as the live record, and the top-level
+// match is the row the list actually rendered.
+function findRegistrationByRef (refNumber) {
+  if (!refNumber) return null
+  var match = null
+
+  allSubmissions.forEach(function (record) {
+    if (match || PRODUCER_TYPE_LABELS.indexOf(record.typeLabel) === -1) return
+    if (record.refNumber === refNumber) match = { record: record, typeLabel: record.typeLabel }
+  })
+  if (match) return match
+
+  allSubmissions.forEach(function (scheme) {
+    if (match || scheme.typeLabel !== 'Compliance scheme') return
+    ;['largeProducerSubmissions', 'smallProducerSubmissions'].forEach(function (key) {
+      ;(scheme[key] || []).forEach(function (nested) {
+        if (match || nested.refNumber !== refNumber) return
+        match = {
+          record: Object.assign({}, nested, { orgName: scheme.orgName }),
+          typeLabel: scheme.typeLabel
+        }
+      })
+    })
+  })
+  return match
+}
+
+function getStatusOverrides (req) {
+  return req.session.data[REG_SESSION.STATUS_OVERRIDES] || {}
+}
+
+function applyStatusOverride (req, refNumber, status, reason) {
+  var bag = getStatusOverrides(req)
+  var user = req.session.data.currentUser || {}
+  var now = new Date()
+  bag[refNumber] = {
+    status: status,
+    reason: reason || null,
+    actionedBy: user.name || user.roleLabel || 'You',
+    stamp: now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) +
+      ' at ' + now.toTimeString().slice(0, 5)
+  }
+  req.session.data[REG_SESSION.STATUS_OVERRIDES] = bag
+}
+
+// A decision taken on the details page has to move the row between tabs on
+// the list, so both read the same bag.
+function withStatusOverrides (rows, req) {
+  var bag = getStatusOverrides(req)
+  return rows.map(function (row) {
+    var override = bag[row.refNumber]
+    if (!override) return row
+    return Object.assign({}, row, {
+      registrationStatus: override.status,
+      displayStatus: override.status,
+      displayStatusClass: REGISTRATION_TAG_CLASSES[override.status] || 'govuk-tag--blue',
+      actionedBy: override.actionedBy,
+      actionVerb: override.status,
+      actionStamp: override.stamp,
+      actionReason: override.reason
+    })
+  })
+}
+
+function formatAmount (value) {
+  return Number(value || 0).toLocaleString('en-GB', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  })
+}
+
+// Formats onto a copy. These records come straight from the required JSON,
+// so formatting in place would leak into every other page in the process.
+function withFormattedFees (submission) {
+  if (!submission.registrationFees) return submission
+  var fees = JSON.parse(JSON.stringify(submission.registrationFees))
+  if (fees.applicationFee) {
+    fees.applicationFee.formattedTotal = formatAmount(fees.applicationFee.total)
+    ;(fees.applicationFee.breakdown || []).forEach(function (item) {
+      item.formattedAmount = formatAmount(item.amount)
+    })
+  }
+  if (fees.lateFees) fees.lateFees.formattedTotal = formatAmount(fees.lateFees.total)
+  fees.formattedSubTotal = formatAmount(fees.subTotal)
+  fees.formattedTotalOutstanding = formatAmount(fees.totalOutstanding)
+  return Object.assign({}, submission, { registrationFees: fees })
+}
+
+// No record holds an organisation details file, so the row points at the
+// sample the repo already serves for that producer size — a name on the page
+// that downloads something real, rather than a generated one that does not.
+var ORG_DETAILS_FILES = {
+  'Large producer': 'sample-registration.csv',
+  'Small producer': 'sample-registration-small-producer.csv',
+  'Compliance scheme': 'sample-registration.csv'
+}
+
 function loadPackagingData () {
   return allSubmissions
     .filter(function (s) { return PRODUCER_TYPE_LABELS.indexOf(s.typeLabel) !== -1 })
@@ -303,7 +418,8 @@ function registerCdpMigrationOption2Routes (router) {
     var requested = req.query['producer-type']
     var producerType = LEGACY_SUB_NAV[requested] ||
       (REGISTRATION_SUB_NAV[requested] ? requested : 'large-producer')
-    var scoped = scopedRegistrations(producerType)
+    // Decisions taken on the details page move the row between tabs.
+    var scoped = withStatusOverrides(scopedRegistrations(producerType), req)
     var sort = newestFirst('submissionDateIso', 'orgName')
 
     function tabFor (status) {
@@ -329,6 +445,137 @@ function registerCdpMigrationOption2Routes (router) {
       searchResults: filterBy(scoped, searchTerm, ['orgName', 'orgId', 'refNumber']),
       version: version
     })
+  })
+
+  // ------------------------------------------
+  // Registration details, and the grant / query / refuse journeys
+  // ------------------------------------------
+  //
+  // Reached from the organisation name on the list. Decisions write to
+  // option 2's own overrides bag, so the row moves tab on the way back.
+  router.get(BASE + '/registration/registration-details', function (req, res) {
+    var match = findRegistrationByRef(req.query.ref)
+    if (!match) return res.redirect(REG_LIST_URL)
+
+    var status = match.record.registrationStatus || 'Pending'
+    var fileName = ORG_DETAILS_FILES[match.typeLabel]
+    var row = Object.assign({}, match.record, {
+      typeLabel: match.typeLabel,
+      registrationStatus: status,
+      displayStatus: status,
+      displayStatusClass: REGISTRATION_TAG_CLASSES[status] || 'govuk-tag--blue',
+      organisationDetailsFile: fileName
+    })
+
+    var submission = withFormattedFees(withStatusOverrides([row], req)[0])
+    var ref = submission.refNumber
+
+    var grantSuccess = req.session.data[REG_SESSION.GRANT_SUCCESS] === ref
+    var querySuccess = req.session.data[REG_SESSION.QUERY_SUCCESS] === ref
+    var refuseSuccess = req.session.data[REG_SESSION.REFUSE_SUCCESS] === ref
+    if (grantSuccess) delete req.session.data[REG_SESSION.GRANT_SUCCESS]
+    if (querySuccess) delete req.session.data[REG_SESSION.QUERY_SUCCESS]
+    if (refuseSuccess) delete req.session.data[REG_SESSION.REFUSE_SUCCESS]
+
+    res.render(VIEW + '/registration/registration-details', {
+      submission: submission,
+      detailsBase: REG_DETAILS_BASE,
+      listUrl: REG_LIST_URL,
+      downloadUrl: '/public/submission-files/organisation-details/' + fileName,
+      grantSuccess: grantSuccess,
+      querySuccess: querySuccess,
+      refuseSuccess: refuseSuccess,
+      version: version
+    })
+  })
+
+  function detailsUrlFor (refNumber) {
+    return REG_DETAILS_BASE + '/registration-details?ref=' + encodeURIComponent(refNumber)
+  }
+
+  function renderDecision (res, page, match, errors) {
+    res.render(VIEW + '/registration/' + page, {
+      submission: match.record,
+      ref: match.record.refNumber,
+      detailsBase: REG_DETAILS_BASE,
+      errors: errors,
+      version: version
+    })
+  }
+
+  // Grant — a yes/no confirmation, as in the allocation mirror.
+  router.get(BASE + '/registration/grant-registration', function (req, res) {
+    var match = findRegistrationByRef(req.query.ref)
+    if (!match) return res.redirect(REG_LIST_URL)
+    renderDecision(res, 'grant-registration', match)
+  })
+
+  router.post(BASE + '/registration/grant-registration', function (req, res) {
+    var match = findRegistrationByRef(req.body.ref)
+    if (!match) return res.redirect(REG_LIST_URL)
+    var choice = req.body['confirm-grant']
+
+    if (choice !== 'yes' && choice !== 'no') {
+      var errText = 'Select yes or no'
+      return renderDecision(res, 'grant-registration', match, {
+        summary: [{ text: errText, href: '#confirm-grant' }],
+        confirmGrant: { text: errText }
+      })
+    }
+    if (choice === 'no') return res.redirect(detailsUrlFor(match.record.refNumber))
+
+    applyStatusOverride(req, match.record.refNumber, 'Granted', null)
+    req.session.data[REG_SESSION.GRANT_SUCCESS] = match.record.refNumber
+    res.redirect(detailsUrlFor(match.record.refNumber))
+  })
+
+  // Query and refuse both take a reason.
+  router.get(BASE + '/registration/query-registration', function (req, res) {
+    var match = findRegistrationByRef(req.query.ref)
+    if (!match) return res.redirect(REG_LIST_URL)
+    renderDecision(res, 'query-registration', match)
+  })
+
+  router.post(BASE + '/registration/query-registration', function (req, res) {
+    var match = findRegistrationByRef(req.body.ref)
+    if (!match) return res.redirect(REG_LIST_URL)
+    var reason = (req.body['query-reason'] || '').trim()
+
+    if (!reason) {
+      var errText = 'Enter why you are querying this registration'
+      return renderDecision(res, 'query-registration', match, {
+        summary: [{ text: errText, href: '#query-reason' }],
+        queryReason: { text: errText }
+      })
+    }
+
+    applyStatusOverride(req, match.record.refNumber, 'Queried', reason)
+    req.session.data[REG_SESSION.QUERY_SUCCESS] = match.record.refNumber
+    res.redirect(detailsUrlFor(match.record.refNumber))
+  })
+
+  router.get(BASE + '/registration/refuse-registration', function (req, res) {
+    var match = findRegistrationByRef(req.query.ref)
+    if (!match) return res.redirect(REG_LIST_URL)
+    renderDecision(res, 'refuse-registration', match)
+  })
+
+  router.post(BASE + '/registration/refuse-registration', function (req, res) {
+    var match = findRegistrationByRef(req.body.ref)
+    if (!match) return res.redirect(REG_LIST_URL)
+    var reason = (req.body['refuse-reason'] || '').trim()
+
+    if (!reason) {
+      var errText = 'Enter why you are refusing this registration'
+      return renderDecision(res, 'refuse-registration', match, {
+        summary: [{ text: errText, href: '#refuse-reason' }],
+        refuseReason: { text: errText }
+      })
+    }
+
+    applyStatusOverride(req, match.record.refNumber, 'Refused', reason)
+    req.session.data[REG_SESSION.REFUSE_SUCCESS] = match.record.refNumber
+    res.redirect(detailsUrlFor(match.record.refNumber))
   })
 
   // ------------------------------------------
