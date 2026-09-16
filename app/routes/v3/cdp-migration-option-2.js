@@ -241,7 +241,7 @@ function registerCdpMigrationOption2Routes (router) {
       refusedTab: tabFor('Refused'),
       // Cancelled registrations are historical records that leave a
       // re-submission in the pot — the same model CSoC uses. The panel carries
-      // a Re-submission status column so a regulator can see who still owes one.
+      // a Final submission status column so a regulator can see who still owes one.
       cancelledTab: tabFor('Cancelled'),
       searchTerm: searchTerm,
       searchResults: filterBy(scoped, searchTerm, ['orgName', 'orgId', 'refNumber']),
