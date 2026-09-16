@@ -83,7 +83,7 @@
         <div class="govuk-grid-column-three-quarters">
 
           <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Registration list — gaps between the current service and option 2</h1>
-          <p class="govuk-body-l">Option 2 drops 2 of the current service's 7 filter controls, 3 of its 6 table columns, and the ability to combine filters at all. Every field needed to close the table gaps is already in the prototype's data file.</p>
+          <p class="govuk-body-l">Reviewed 16 September 2026: 6 of the 7 filter controls are now agreed as covered. One gap stands — resubmission status — and 3 of the 6 table columns. Every field needed to close the table gaps is already in the prototype's data file.</p>
 
           <!-- ============================================ -->
           <section id="summary">
@@ -121,7 +121,7 @@
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Data</th>
-                  <td class="govuk-table__cell">76 registration submissions — 22 compliance schemes, 25 large producers, 29 small producers.</td>
+                  <td class="govuk-table__cell">82 registration submissions — 24 compliance schemes, 27 large producers, 31 small producers. Six of those are cancelled registrations added on 16 September 2026, so earlier figures in the change log read 76.</td>
                   <td class="govuk-table__cell">
                     <span class="status status--good">Grounded</span>
                     <span class="src">Counted from <code>app/data/submissions.json</code>, filtered to the three registration <code>typeLabel</code> values.</span>
@@ -147,7 +147,15 @@
           <section id="filter">
             <h2 class="govuk-heading-l govuk-!-margin-top-6">Filter gaps</h2>
 
-            <p class="govuk-body">The current service has a <strong>Filter options</strong> panel with 7 controls plus Apply and Clear. Option 2 replaces the whole panel with one search box, a two-way sub-navigation — a row of links offering either Direct producers or Compliance schemes — and four status tabs.</p>
+            <p class="govuk-body">The current service has a <strong>Filter options</strong> panel with 7 controls plus Apply and Clear. Option 2 replaces the whole panel with one search box, a three-way sub-navigation — Direct producers: Large, Direct producers: Small, Compliance schemes — and five status tabs.</p>
+
+            <div class="callout callout--decision">
+              <span class="label">Reviewed 16 September 2026</span>
+              <p>
+                Each row below was walked through and given a verdict. Six of the seven are accepted as covered, on the grounds that a tab or the sub-navigation answers the same question.
+                Resubmission status is the one gap still open. Relevant year is accepted as covered but carries a caveat worth reading, and an open question about whether it is a real user need at all.
+              </p>
+            </div>
 
             <div class="doc-scroll">
             <table class="govuk-table">
@@ -169,16 +177,16 @@
                   <th scope="row" class="govuk-table__header">Organisation ID or reference number<span class="src">A second, separate free-text input</span></th>
                   <td class="govuk-table__cell">The same search box</td>
                   <td class="govuk-table__cell">
-                    <span class="status status--warn">Partial</span>
-                    <span class="src">The label has since been corrected to "Search by organisation name, ID or reference number", so the reference-number match is no longer hidden. What remains is that the current service's two separate inputs collapse into one box here, so you cannot search a name <em>and</em> an ID at the same time.</span>
+                    <span class="status status--good">Covered</span>
+                    <span class="src">Agreed covered. The one box matches organisation name, organisation ID and reference number, and the label now says so. The current service's two separate inputs collapse into one here, so a name and an ID cannot be searched together — accepted as not needed.</span>
                   </td>
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Registration type<span class="src">Checkboxes: Compliance scheme, Direct producer</span></th>
-                  <td class="govuk-table__cell">Direct producers / Compliance schemes sub-navigation</td>
+                  <td class="govuk-table__cell">The three-way sub-navigation</td>
                   <td class="govuk-table__cell">
-                    <span class="status status--warn">Partial</span>
-                    <span class="src">The sub-navigation shows one or the other, never both. The checkboxes let a caseworker tick both, or tick neither and see everything. Option 2 has no "all registrations" view at all.</span>
+                    <span class="status status--good">Covered</span>
+                    <span class="src">Agreed covered by the sub-navigation. It shows one type at a time, so there is no "all registrations" view — accepted, since the type is always known before the list is opened.</span>
                   </td>
                 </tr>
                 <tr class="govuk-table__row">
@@ -193,32 +201,39 @@
                   <th scope="row" class="govuk-table__header">Submission status<span class="src">Checkboxes: Pending, Granted, Refused, Queried, Cancelled</span></th>
                   <td class="govuk-table__cell">Five tabs: Pending, Queried, Granted, Refused, Cancelled</td>
                   <td class="govuk-table__cell">
-                    <span class="status status--warn">Partial</span>
-                    <span class="src">Cancelled has since been added as a fifth tab, so the status list now matches. What remains is that a tab shows one status at a time, so "everything I have decided" — Granted and Refused together — is still not reachable.</span>
+                    <span class="status status--good">Covered</span>
+                    <span class="src">Agreed covered. Cancelled was added as a fifth tab, so the status list matches the current service exactly. A tab shows one status at a time and that is accepted: there is no user need to see two statuses together, so the multi-select the checkboxes allowed is not a loss.</span>
                   </td>
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Resubmission status<span class="src">Checkboxes: Pending, Accepted, Rejected</span></th>
                   <td class="govuk-table__cell">Nothing</td>
                   <td class="govuk-table__cell">
-                    <span class="status status--bad">Missing</span>
-                    <span class="src">25 of the 76 submissions carry a resubmission status. There is no way to find them.</span>
+                    <span class="status status--bad">Open — the one remaining gap</span>
+                    <span class="src">
+                      29 of the 82 registrations carry a resubmission status — 9 Granted, 8 Refused, 7 Pending, 5 Queried — and nothing on the page finds them or marks them.
+                      The review's steer is to close this by flagging a submission as a re-submission on the row itself, rather than by adding a filter, so a caseworker sees it in passing instead of having to go looking for it. Where that flag sits is undecided.
+                    </span>
                   </td>
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Relevant year<span class="src">Checkboxes: 2025, 2026, 2027</span></th>
-                  <td class="govuk-table__cell">Nothing</td>
+                  <td class="govuk-table__cell">The Date submitted column, sorted</td>
                   <td class="govuk-table__cell">
-                    <span class="status status--bad">Missing</span>
-                    <span class="src">The data spans three years — 3 records in 2024, 46 in 2025, 27 in 2026 — and they are all mixed together in every tab.</span>
+                    <span class="status status--warn">Covered, with a caveat</span>
+                    <span class="src">
+                      Accepted as covered by sorting on Date submitted — but the two are not the same thing, and the data says so: on 49 of the 82 registrations the submission-date year differs from the relevant year.
+                      Relevant year 2025 alone spans submissions from 10 June 2025 to 14 August 2026, so sorting by date interleaves years rather than separating them. A producer reporting for 2025 can submit in 2026, and does.
+                      Open question raised at the same review: is filtering by relevant year a real user need? If it is not, this row closes outright. If it is, sorting does not deliver it.
+                    </span>
                   </td>
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Apply filters / Clear filters</th>
                   <td class="govuk-table__cell">Search button, and a Clear search link while a term is active</td>
                   <td class="govuk-table__cell">
-                    <span class="status status--warn">Partial</span>
-                    <span class="src">Clear search only clears the search term. Nothing resets the tab and sub-navigation together.</span>
+                    <span class="status status--good">Covered</span>
+                    <span class="src">Agreed covered. Apply and Clear only ever applied to the search, and the search has both. There is no filter panel left to reset.</span>
                   </td>
                 </tr>
               </tbody>
@@ -230,25 +245,25 @@
           <section id="combining">
             <h2 class="govuk-heading-l govuk-!-margin-top-6">Combining filters</h2>
 
-            <p class="govuk-body">This is the largest gap, and it does not show up as a missing control.</p>
+            <p class="govuk-body">This section originally called combining filters the largest gap. The 16 September review narrowed it considerably, and it is recorded here in its reduced form rather than deleted, because the structural point still governs anything added later.</p>
 
             <p class="govuk-body">
               In the current service every control is a checkbox or a text box in one form, applied together by one button.
               A caseworker can ask for <em>large direct producers, granted or refused, relevant year 2026, whose resubmission is still pending</em> in a single query.
+              Option 2 expresses three things at once: one search term, one producer type, one status.
             </p>
 
             <p class="govuk-body">
-              Option 2 can express exactly three things at once: one search term, one producer type, one status.
-              Everything else has to be done by eye, or by sorting a column and scrolling.
-              The second screenshot — Submission status: Queried, 18 pages of results — is a query option 2 can reproduce, but only because it happens to use a single status and nothing else.
+              Most of that difference is now accepted rather than closed. Two statuses together is not a user need. The type is always known before the list is opened. So the combinations that matter are far fewer than the arithmetic suggested.
             </p>
 
-            <div class="callout callout--bad">
-              <span class="label">The functional gap</span>
+            <div class="callout callout--warn">
+              <span class="label">What still follows from the pattern</span>
               <p>
-                Tabs and a sub-navigation are a <em>navigation</em> pattern: they slice one dimension each and are mutually exclusive.
-                The panel they replaced is a <em>query</em> pattern: every control is additive.
-                Swapping one for the other is not a like-for-like move, and no amount of adding tabs recovers it: the combinations multiply, so a tab per combination would run to hundreds.
+                Tabs and a sub-navigation are a <em>navigation</em> pattern: each slices one dimension, and they are mutually exclusive.
+                The panel they replaced is a <em>query</em> pattern, where every control is additive.
+                That matters for whatever is added next: resubmission status is still open, and if it arrives as a sixth tab it cannot be combined with a producer type or a date range.
+                It is the reason to decide where a new filter lives before building it, not an argument to rebuild the old panel.
               </p>
             </div>
           </section>
@@ -257,7 +272,7 @@
           <section id="table">
             <h2 class="govuk-heading-l govuk-!-margin-top-6">Table data gaps</h2>
 
-            <p class="govuk-body">The current service shows 6 columns. Option 2 shows 5, but they are not the same 5.</p>
+            <p class="govuk-body">The current service shows 6 columns. Option 2 shows 4, and they are not 4 of the same 6. The Cancelled tab adds a fifth, re-submission status.</p>
 
             <div class="doc-scroll">
             <table class="govuk-table">
@@ -273,7 +288,7 @@
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Organisation and registration type</th>
-                  <td class="govuk-table__cell">Organisation name, plus a separate Registration type column</td>
+                  <td class="govuk-table__cell">Organisation name only</td>
                   <td class="govuk-table__cell"><code>orgName</code>, <code>typeLabel</code></td>
                   <td class="govuk-table__cell">
                     <span class="status status--warn">Partial</span>
@@ -292,7 +307,7 @@
                   <td class="govuk-table__cell"><code>date</code>, <code>time</code></td>
                   <td class="govuk-table__cell">
                     <span class="status status--bad">Time missing</span>
-                    <span class="src">All 76 records carry a time. It matters when several submissions land on one day — the first screenshot shows five arriving on 16 July 2026, separated only by time.</span>
+                    <span class="src">All 82 records carry a time. It matters when several submissions land on one day — the first screenshot shows five arriving on 16 July 2026, separated only by time. It matters more now the list opens newest-first, because same-day rows arrive at the top with nothing to order them.</span>
                   </td>
                 </tr>
                 <tr class="govuk-table__row">
@@ -300,8 +315,8 @@
                   <td class="govuk-table__cell">Nothing</td>
                   <td class="govuk-table__cell"><code>year</code></td>
                   <td class="govuk-table__cell">
-                    <span class="status status--bad">Missing</span>
-                    <span class="src">Neither shown nor filterable, so three compliance years are interleaved with nothing to tell them apart.</span>
+                    <span class="status status--warn">Accepted as covered</span>
+                    <span class="src">Accepted at the 16 September review as covered by sorting Date submitted — with the caveat recorded on the matching filter row above: the two do not line up on 49 of the 82 records, so three compliance years remain interleaved with nothing on the row to tell them apart.</span>
                   </td>
                 </tr>
                 <tr class="govuk-table__row">
@@ -309,8 +324,8 @@
                   <td class="govuk-table__cell">Not a column — implied by the tab you are on</td>
                   <td class="govuk-table__cell"><code>registrationStatus</code></td>
                   <td class="govuk-table__cell">
-                    <span class="status status--warn">By design</span>
-                    <span class="src">Defensible while one tab means one status. It stops being defensible the moment a combined view is added. The search results table does still show it.</span>
+                    <span class="status status--good">By design</span>
+                    <span class="src">Confirmed at the review: one tab means one status, so the column would only repeat the tab heading. It would need revisiting only if a combined view were ever added, and the review ruled that out as a user need. The search results table still shows the status, because results there cross every tab.</span>
                   </td>
                 </tr>
                 <tr class="govuk-table__row">
@@ -318,8 +333,8 @@
                   <td class="govuk-table__cell">Nothing</td>
                   <td class="govuk-table__cell"><code>resubmissionStatus</code>, <code>resubmissionStatusColour</code></td>
                   <td class="govuk-table__cell">
-                    <span class="status status--bad">Missing</span>
-                    <span class="src">Present on 25 of 76 records. Both screenshots show this column populated, and the first is filtered on it — so it is a column regulators actively work from.</span>
+                    <span class="status status--bad">Open — the one remaining gap</span>
+                    <span class="src">Present on 29 of 82 records. Both screenshots show this column populated and the first is filtered on it, so it is one regulators actively work from. The Cancelled tab does show it, but only there. The steer is to flag the row as a re-submission rather than restore a column on every tab.</span>
                   </td>
                 </tr>
                 <tr class="govuk-table__row">
@@ -347,7 +362,7 @@
             <div class="callout callout--good">
               <span class="label">The good news</span>
               <p>
-                Every missing value is already in <code>app/data/submissions.json</code>: <code>time</code> on all 76 records, <code>year</code> on all 76, <code>resubmissionStatus</code> on 25.
+                Every missing value is already in <code>app/data/submissions.json</code>: <code>time</code> on all 82 records, <code>year</code> on all 82, <code>resubmissionStatus</code> on 29.
                 Closing the table gaps is template work. It needs no new data, no new API field and no new route.
               </p>
             </div>
@@ -359,12 +374,12 @@
 
             <p class="govuk-body">
               A compliance scheme submits twice — once covering its large producers, once its small.
-              In the data each scheme record carries both: <code>largeProducerSubmissions</code> and <code>smallProducerSubmissions</code>, populated on all 22 schemes.
+              In the data each scheme record carries both: <code>largeProducerSubmissions</code> and <code>smallProducerSubmissions</code>, populated on all 24 schemes.
             </p>
 
             <p class="govuk-body">
               The current service shows these as separate rows, labelled "Compliance scheme: large producer" and "Compliance scheme: small producer".
-              Option 2 reads the raw records and renders one row per scheme, so its Compliance schemes tab shows 22 rows where the current service would show up to 44 — and the row it does show does not say which of the two submissions it represents.
+              Option 2 reads the raw records and renders one row per scheme, so its Compliance schemes tab shows 24 rows where the current service would show up to 48 — and the row it does show does not say which of the two submissions it represents.
             </p>
 
             <div class="callout callout--warn">
@@ -434,24 +449,19 @@
             <h3 class="govuk-heading-m">Template only — no new data</h3>
             <ul class="govuk-list govuk-list--bullet">
               <li>Add <strong>time</strong> under the submission date.</li>
-              <li>Add a <strong>Relevant year</strong> column.</li>
-              <li>Add a <strong>Resubmission status</strong> column, with the tag styling already in the data.</li>
-              <li>Show <strong>Registration type</strong> on the Compliance schemes view instead of hiding it.</li>
               <li>Restore the sentence about the list being partial and older submissions living in Power BI.</li>
             </ul>
 
             <h3 class="govuk-heading-m">Needs a design decision first</h3>
             <ul class="govuk-list govuk-list--bullet">
-              <li><strong>Relevant year and resubmission status as filters.</strong> Producer size has since been handled by splitting the sub-navigation three ways; these two still have no home in the current pattern. The MoJ filter component is already installed and is the obvious candidate, but adding it alongside tabs and a sub-navigation gives three competing ways to narrow one list.</li>
-              <li><strong>Multi-select status.</strong> Tabs cannot do it. Either statuses move into a filter panel, or regulators lose the combined view.</li>
-              <li><strong>An "all registrations" view</strong>, which the sub-navigation currently makes impossible.</li>
+              <li><strong>Flagging a submission as a re-submission.</strong> The one filter gap left, and the review's steer was to solve it by marking the row rather than by adding a filter — so a caseworker can see that a submission replaces an earlier one without going looking for it. Where that mark lives, and whether it also needs to be filterable, is undecided.</li>
               <li><strong>One row per scheme, or two</strong> — see above.</li>
             </ul>
 
             <h3 class="govuk-heading-m">Needs answering by someone else</h3>
             <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Is relevant year a real user need?</strong> Raised at the review and unanswered. It decides whether the caveat on that row matters or the row closes outright.</li>
               <li>The two remaining vocabulary conflicts — resubmission status, and the relevant-year list.</li>
-              <li>Whether regulators actually use each dropped filter, or whether some were built and never used. That is a research question, and it would be worth answering before rebuilding all 7 controls on the assumption that every one of them is actively used.</li>
             </ul>
 
             <div class="callout callout--decision">
