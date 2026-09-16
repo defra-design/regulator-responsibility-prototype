@@ -303,13 +303,18 @@
 
             <p class="govuk-body">Before this work no registration record held any fee at all, so the whole card had nothing behind it. Fees were generated to match the live service's table: the same four columns, the same two fee groups, the same amounts.</p>
 
-            <div class="callout callout--warn">
-              <span class="label">Two fee schedules disagree</span>
+            <div class="callout callout--good">
+              <span class="label">Checked against gov.uk</span>
               <p>
-                The live service shows a large organisation fee of <strong>£2,842</strong>, an online marketplace fee of <strong>£2,885</strong> and a <strong>£386</strong> late fee.
-                The guidance held in this repository gives <strong>£2,620</strong> and <strong>£2,579</strong>, and no late fee at all.
-                The prototype follows the live figures, so the page matches what a regulator sees today — but which schedule is current, and whether it is held in the service or calculated, still needs confirming with engineering.
-                Small producers are the exception: the screenshot does not show one, so they carry the guidance's <strong>£1,216</strong>.
+                Every amount on the page is the published schedule for the 2027 registration year, and the live service agrees with it on each figure it shows:
+                a large producer pays <strong>£2,842</strong> registering directly or <strong>£1,803</strong> through a compliance scheme;
+                a small producer <strong>£1,216</strong> directly or <strong>£631</strong> through a scheme;
+                subsidiaries <strong>£690</strong> each for the first 20 and <strong>£172</strong> thereafter;
+                an online marketplace <strong>£2,885</strong>; a late registration <strong>£386</strong>.
+              </p>
+              <p>
+                Two things follow. The fee figures in this repository's own guidance — <code>q-and-a.md</code>, giving £2,620, £58 per subsidiary and £2,579 for a marketplace — are an <strong>earlier fee year</strong> and should not be used.
+                And gov.uk does not publish what a compliance scheme operator pays to register at all: the <strong>£13,804</strong> the prototype shows for that one line is unsourced, and is the only fee on the page that is.
               </p>
             </div>
 
@@ -457,7 +462,8 @@
 
             <h3 class="govuk-heading-m">Needs answering by someone else</h3>
             <ul class="govuk-list govuk-list--bullet">
-              <li><strong>Which fee schedule is current?</strong> The page follows the live service — £2,842, £2,885 and a £386 late fee — while the guidance in this repository says £2,620 and £2,579 with no late fee. Small producers have no live figure at all and carry the guidance's £1,216.</li>
+              <li><strong>What does a compliance scheme operator pay to register?</strong> gov.uk does not publish it, and the regulator will know. Every other fee on the page is the published 2027 schedule; this one is a placeholder of £13,804 carried in the data.</li>
+              <li><strong>The fee figures in this repository's guidance are out of date.</strong> <code>q-and-a.md</code> gives an earlier year's amounts, so anything built from it will be wrong. Worth replacing at source.</li>
               <li><strong>Do regulators use the application reference UUID?</strong> It is shown prominently in the live service and is not held here.</li>
               <li><strong>What is a producer told when their registration is queried?</strong> The hint is a placeholder.</li>
             </ul>
