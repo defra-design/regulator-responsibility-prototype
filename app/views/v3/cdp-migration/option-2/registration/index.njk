@@ -130,8 +130,13 @@
           </li>
           <li class="moj-sub-navigation__item">
             <a class="moj-sub-navigation__link"
-              {% if producerType == 'compliance-scheme' %}aria-current="page"{% endif %}
-              href="?producer-type=compliance-scheme&tab={{ activeTab }}{{ _searchSuffix }}">Compliance schemes</a>
+              {% if producerType == 'compliance-scheme-large' %}aria-current="page"{% endif %}
+              href="?producer-type=compliance-scheme-large&tab={{ activeTab }}{{ _searchSuffix }}">Compliance schemes: Large</a>
+          </li>
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
+              {% if producerType == 'compliance-scheme-small' %}aria-current="page"{% endif %}
+              href="?producer-type=compliance-scheme-small&tab={{ activeTab }}{{ _searchSuffix }}">Compliance schemes: Small</a>
           </li>
         </ul>
       </nav>

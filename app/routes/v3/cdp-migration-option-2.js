@@ -66,17 +66,28 @@ function repointRows (rows) {
 // organisation was identified, not a producer classification.
 var PRODUCER_TYPE_LABELS = ['Compliance scheme', 'Large producer', 'Small producer']
 
-// Registration's sub-navigation splits direct producers by size, so its three
-// values map straight onto typeLabel rather than the two-way direct/scheme
-// split. Because the sub-navigation now answers "what type is this", the list
-// carries no Registration type column.
+// Registration's sub-navigation splits BOTH producer types by size, so its
+// four values no longer map straight onto typeLabel. Because the
+// sub-navigation answers "what type is this", the list carries no
+// Registration type column.
+//
+// Direct producers split on typeLabel. Compliance schemes split on the two
+// submissions each scheme makes — see loadSchemeSubmissions.
 //
 // Registration only. Packaging data keeps the two-way split, so the two pages
 // deliberately differ here.
 var REGISTRATION_SUB_NAV = {
   'large-producer': 'Large producer',
   'small-producer': 'Small producer',
-  'compliance-scheme': 'Compliance scheme'
+  'compliance-scheme-large': 'Compliance scheme',
+  'compliance-scheme-small': 'Compliance scheme'
+}
+
+// Schemes had one sub-navigation value before the size split. An old link
+// carrying it lands on the Large lane, rather than falling through to the
+// 'large-producer' default — a direct producer is a different type altogether.
+var LEGACY_SUB_NAV = {
+  'compliance-scheme': 'compliance-scheme-large'
 }
 
 // Admin/Basic user person records are account roles the organisation sets up
@@ -167,6 +178,62 @@ function loadRegistrations () {
     })
 }
 
+// A scheme registers twice — once covering its large producers, once its
+// small — and the two are decided separately. The sub-navigation splits them,
+// so one row is one scheme's submission for one size, read from
+// largeProducerSubmissions / smallProducerSubmissions.
+//
+// A cancelled scheme is the exception. The cancellation is its own parent
+// record: it repeats the live scheme's organisation, carries a -C reference,
+// and holds the same two nested submissions as the live record. Expanding
+// those would list the scheme twice under Pending. So a cancelled parent is
+// rendered as itself, and only in the Large lane — its reference and
+// re-submission status are what the Cancelled tab exists to show, and the
+// cancellation applies to the scheme rather than to one of the two sizes.
+function loadSchemeSubmissions (size) {
+  var rows = []
+  allSubmissions.forEach(function (scheme) {
+    if (scheme.typeLabel !== 'Compliance scheme') return
+
+    if (scheme.registrationStatus === 'Cancelled') {
+      if (size === 'large') rows.push(schemeRow(scheme, scheme))
+      return
+    }
+
+    var key = size === 'large' ? 'largeProducerSubmissions' : 'smallProducerSubmissions'
+    ;(scheme[key] || []).forEach(function (submission) {
+      rows.push(schemeRow(scheme, submission))
+    })
+  })
+  return rows
+}
+
+// One scheme submission as a row, in the shape loadRegistrations produces.
+// The nested submission carries its own reference, date and status; the
+// organisation name comes from the scheme.
+function schemeRow (scheme, submission) {
+  var status = submission.registrationStatus || 'Pending'
+  return Object.assign({}, submission, {
+    orgName: scheme.orgName,
+    producerType: 'compliance-scheme',
+    registrationStatus: status,
+    displayStatus: status,
+    displayStatusClass: REGISTRATION_TAG_CLASSES[status] || 'govuk-tag--blue',
+    submissionDateIso: toIsoDate(submission.date)
+  })
+}
+
+// Direct producers scope by typeLabel, schemes by submission size.
+function scopedRegistrations (producerType) {
+  var SCHEME_PREFIX = 'compliance-scheme-'
+  if (producerType.indexOf(SCHEME_PREFIX) === 0) {
+    return loadSchemeSubmissions(producerType.slice(SCHEME_PREFIX.length))
+  }
+
+  var typeLabel = REGISTRATION_SUB_NAV[producerType]
+  return loadRegistrations().filter(function (r) { return r.typeLabel === typeLabel })
+}
+
 function loadPackagingData () {
   return allSubmissions
     .filter(function (s) { return PRODUCER_TYPE_LABELS.indexOf(s.typeLabel) !== -1 })
@@ -233,9 +300,10 @@ function registerCdpMigrationOption2Routes (router) {
   // and no table. Registering both paths means either URL hits this handler.
   // The same applies to the two sections below.
   router.get([BASE + '/registration', BASE + '/registration/index'], function (req, res) {
-    var producerType = REGISTRATION_SUB_NAV[req.query['producer-type']] ? req.query['producer-type'] : 'large-producer'
-    var typeLabel = REGISTRATION_SUB_NAV[producerType]
-    var scoped = loadRegistrations().filter(function (r) { return r.typeLabel === typeLabel })
+    var requested = req.query['producer-type']
+    var producerType = LEGACY_SUB_NAV[requested] ||
+      (REGISTRATION_SUB_NAV[requested] ? requested : 'large-producer')
+    var scoped = scopedRegistrations(producerType)
     var sort = newestFirst('submissionDateIso', 'orgName')
 
     function tabFor (status) {
