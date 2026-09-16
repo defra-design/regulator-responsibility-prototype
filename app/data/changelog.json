@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-16T15:58:02.696Z",
+  "generatedAt": "2026-09-16T16:19:22.742Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7258,6 +7258,23 @@
       }
     ],
     "cdp-migration-option-2": [
+      {
+        "slug": "registration-details-page",
+        "title": "feat(cdp-migration): open a registration submission and decide it",
+        "body": "Why the list was a dead end. Organisation names were plain text, so a\ncaseworker could see a submission existed but not open it, and option 2 had\nno way to grant, query or refuse one.\n\nThe organisation name now links to a registration details page ported from\nthe registration allocation mirror, with the allocation extras removed and\nthe producer and regulator comment cards back in their place. Fields were\nchecked against the live service's own details page.\n\nGrant, query and refuse each work through a confirmation page and write to\noption 2's own overrides bag (o2r-*), so a decision moves the row between\ntabs on the list without touching the allocation screens.\n\nRows come from two places, so the lookup searches top-level records and\nschemes' nested submissions, top level first — a cancelled scheme's parent\nrepeats the nested references of the live record.",
+        "date": "2026-09-16",
+        "isoDate": "2026-09-16T17:19:22+01:00",
+        "fileCount": 7,
+        "commits": [
+          {
+            "sha": "0ad1540dd8db5342f2d4bdd7e516ba198514a20b",
+            "shortSha": "0ad1540",
+            "subject": "feat(cdp-migration): open a registration submission and decide it",
+            "isoDate": "2026-09-16T17:19:22+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0ad1540dd8db5342f2d4bdd7e516ba198514a20b"
+          }
+        ]
+      },
       {
         "slug": "compliance-scheme-size-split",
         "title": "feat(cdp-migration): split the compliance schemes lane by producer size",
