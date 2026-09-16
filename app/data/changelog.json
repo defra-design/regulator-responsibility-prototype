@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-16T14:06:02.009Z",
+  "generatedAt": "2026-09-16T14:16:19.449Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7258,6 +7258,23 @@
       }
     ],
     "cdp-migration-option-2": [
+      {
+        "slug": "registration-search-reference-number-label",
+        "title": "fix(cdp-migration): say that registration search matches reference numbers",
+        "body": "The search on option 2's registration list already matched reference numbers —\nit filters on organisation name, organisation ID and reference number — but the\nlabel read \"Search by organisation name or ID\", so nobody would have known to\ntry one. It now reads \"Search by organisation name, ID or reference number\".\n\nNo functional change. R25EP1718192021 returned that submission before this\ncommit and returns it after; a partial R26EP still returns 21; name and ID\nsearches are untouched.\n\nRegistration only, as asked. Packaging data matches reference numbers too but\nkeeps the shorter label, so the two pages now describe the same behaviour\ndifferently — worth settling if the wording spreads.\n\nAlso updates the option 2 gaps audit, which listed this as outstanding work and\ndescribed the label as hiding the capability. The related gap it still records:\nthe current service has two separate search boxes, so a caseworker can search a\nname and a reference number at once, where option 2 takes a single term.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-16",
+        "isoDate": "2026-09-16T15:16:19+01:00",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "733b6373ee9100b569f3c273004746d6a546d7af",
+            "shortSha": "733b637",
+            "subject": "fix(cdp-migration): say that registration search matches reference numbers",
+            "isoDate": "2026-09-16T15:16:19+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/733b6373ee9100b569f3c273004746d6a546d7af"
+          }
+        ]
+      },
       {
         "slug": "final-submission-status-label",
         "title": "change(cdp-migration): rename the Cancelled tab column to Final submission status",
