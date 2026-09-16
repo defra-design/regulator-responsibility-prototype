@@ -83,7 +83,7 @@
         <div class="govuk-grid-column-three-quarters">
 
           <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Registration list — gaps between the current service and option 2</h1>
-          <p class="govuk-body-l">Option 2 drops 4 of the current service's 7 filter controls, 3 of its 6 table columns, and the ability to combine filters at all. Every missing value already exists in the prototype's data.</p>
+          <p class="govuk-body-l">Option 2 drops 4 of the current service's 7 filter controls, 3 of its 6 table columns, and the ability to combine filters at all. Every field needed to close the table gaps is already in the prototype's data file.</p>
 
           <!-- ============================================ -->
           <section id="summary">
@@ -116,7 +116,7 @@
                     <span class="src">Read from the templates and route:
                       <code>app/views/v3/cdp-migration/option-2/registration/</code>,
                       <code>app/routes/v3/cdp-migration-option-2.js</code>.
-                      Live at <a class="govuk-link" href="/v3/cdp-migration/option-2/registration/index">/v3/cdp-migration/option-2/registration/index</a>.</span>
+                      Live at <a class="govuk-link" href="/v3/cdp-migration/option-2/registration/index">the option 2 registration list</a>.</span>
                   </td>
                 </tr>
                 <tr class="govuk-table__row">
@@ -134,8 +134,8 @@
             <div class="callout callout--warn">
               <span class="label">Read the screenshots, not option 1</span>
               <p>
-                Option 1 holds an in-repo reproduction of the old design at
-                <a class="govuk-link" href="/v3/cdp-migration/option-1/registration/manage-registration">/v3/cdp-migration/option-1/registration/manage-registration</a>.
+                Option 1 holds
+                <a class="govuk-link" href="/v3/cdp-migration/option-1/registration/manage-registration">an in-repo reproduction of the old design</a>.
                 It is <strong>not</strong> a faithful copy of what is live: its filter has no Producer size group, offers different resubmission statuses, and lists only 2 relevant years.
                 Where the two disagree, this audit follows the screenshots.
                 Option 1 is also no longer being taken forward, so it should not be treated as the specification for anything.
@@ -147,7 +147,7 @@
           <section id="filter">
             <h2 class="govuk-heading-l govuk-!-margin-top-6">Filter gaps</h2>
 
-            <p class="govuk-body">The current service has a <strong>Filter options</strong> panel with 7 controls plus Apply and Clear. Option 2 replaces the whole panel with one search box, a two-way sub-navigation and four status tabs.</p>
+            <p class="govuk-body">The current service has a <strong>Filter options</strong> panel with 7 controls plus Apply and Clear. Option 2 replaces the whole panel with one search box, a two-way sub-navigation — a row of links offering either Direct producers or Compliance schemes — and four status tabs.</p>
 
             <div class="doc-scroll">
             <table class="govuk-table">
@@ -178,7 +178,7 @@
                   <td class="govuk-table__cell">Direct producers / Compliance schemes sub-navigation</td>
                   <td class="govuk-table__cell">
                     <span class="status status--warn">Partial</span>
-                    <span class="src">The sub-navigation is one-or-the-other. The checkboxes let a caseworker tick both, or tick neither and see everything. Option 2 has no "all registrations" view at all.</span>
+                    <span class="src">The sub-navigation shows one or the other, never both. The checkboxes let a caseworker tick both, or tick neither and see everything. Option 2 has no "all registrations" view at all.</span>
                   </td>
                 </tr>
                 <tr class="govuk-table__row">
@@ -372,7 +372,7 @@
               <p>
                 This is inherited, not invented: the registration allocation mirror made the same choice deliberately, because allocation treats one scheme as one case.
                 A read-only list has no such reason. Is a scheme one row or two on this page?
-                The answer changes the Compliance schemes count, and it is the one gap here that is a modelling decision rather than a missing field.
+                The answer changes the Compliance schemes count, and it is the one gap here that is a design choice — one row or two — rather than a missing field.
               </p>
             </div>
           </section>
@@ -452,13 +452,13 @@
             <h3 class="govuk-heading-m">Needs answering by someone else</h3>
             <ul class="govuk-list govuk-list--bullet">
               <li>The three vocabulary conflicts.</li>
-              <li>Whether regulators actually use each dropped filter, or whether some were built and never used. That is a research question, and it would be worth answering before rebuilding all 7 controls on the assumption they are all load-bearing.</li>
+              <li>Whether regulators actually use each dropped filter, or whether some were built and never used. That is a research question, and it would be worth answering before rebuilding all 7 controls on the assumption that every one of them is actively used.</li>
             </ul>
 
             <div class="callout callout--decision">
               <span class="label">What this audit does not claim</span>
               <p>
-                It does not say option 2 is worse. Real links, sortable columns, split ID and reference columns and a persistent status count are all improvements on what is there today.
+                It does not say option 2 is worse. It does several things differently: real links, sortable columns, separate ID and reference columns, and a status count on every tab.
                 The finding is narrower: the filter panel was replaced by a navigation pattern that cannot express the same queries, and 3 columns were dropped whose data is sitting in the file unused.
               </p>
             </div>
