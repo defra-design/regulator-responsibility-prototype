@@ -1,0 +1,24 @@
+{
+  "slug": "option-2-language-switcher",
+  "title": "Put the English and Cymraeg switcher back on every option 2 page",
+  "type": "fix",
+  "categories": ["content", "visual"],
+  "date": "2026-09-16",
+  "why": "Only the option 2 regulator index offered a Welsh language switcher. Every other page in the option had lost it.\n\n**What changed**\n\n- All eight remaining option 2 pages now show \"English | Cymraeg\" on the same row as the back link: registration, approved and delegated people, packaging data, certificates, certificate details, cancelled submission, manage your account and manage organisation.\n- Each page's back link keeps the exact wording and destination it already had — four read \"Back to home\", four read \"Back\".\n\n**Why it had gone**\n\n- The regulator index renders the shared before-content include, which lays out the back link and the language switcher as two halves of one row.\n- The other pages called the back link component directly, which draws the link and nothing else. The switcher was never removed from them; it was never there, because the shared include was bypassed.\n- All eight now use the shared include, so the row can only be built in one place.\n\n**Worth knowing**\n\n- The switcher does not translate anything. Cymraeg is a link that goes nowhere, the same as on the regulator index and in the reproduction of the old service held in option 1.\n- This matters more than a missing control: the current service is fully bilingual, and Welsh is a statutory requirement for a service used by Natural Resources Wales.",
+  "milestones": ["cdp-migration-option-2"],
+  "pages": [
+    { "label": "Option 2 — registration submissions", "url": "/v3/cdp-migration/option-2/registration/index" },
+    { "label": "Option 2 — certificates and statements of compliance", "url": "/v3/cdp-migration/option-2/certificates-of-compliance/certificates" },
+    { "label": "Option 2 — regulator index (always had it)", "url": "/v3/cdp-migration/option-2/regulator-index" }
+  ],
+  "samples": [
+    {
+      "label": "The back link row, on the registration list",
+      "image": "changes/option-2-language-switcher/after--back-link-row.png",
+      "caption": "The row now carries the back link on the left and the language selector on the right. Before this change the row held the back link alone — there is no paired before shot because the old markup had no such row to crop, so the two could not be photographed at the same size.",
+      "alt": "A single row across the page width. On the left, a back link reading 'Back to home'. On the right, aligned to the edge, the text 'English' followed by a link reading 'Cymraeg'.",
+      "url": "/v3/cdp-migration/option-2/registration/index",
+      "fit": true
+    }
+  ]
+}
