@@ -23,6 +23,7 @@
 // ============================================
 
 var mainCoc = require('./main-coc')
+var allSubmissions = require('../../data/submissions.json')
 
 var version = 'v3'
 var BASE = '/cdp-migration/option-2'
@@ -38,6 +39,156 @@ function repointRows (rows) {
   })
 }
 
+// ============================================
+// REGISTRATION / APPROVED PERSONS / PACKAGING DATA
+// ============================================
+//
+// The other three sections on the certificates template. Same page shape as
+// the certificates list — search, a type sub-navigation, status tabs — but
+// each reads its own section's data and its own status vocabulary, and none
+// of them carries allocation: no "Assigned to me" tab, no "Assigned to"
+// column, no assign actions. That is what makes this option 2 rather than
+// option 3.
+//
+// The pool and the row fields are the ones the allocation mirrors under
+// app/views/v3/caseworking/ already established, minus the allocation stamp:
+//   registration     submissions.json, keyed by refNumber
+//   approved persons the persons[] on each record, keyed by person id
+//   packaging data   submissions.json read through its packaging fields
+//
+// Read-only, so there is no session prefix here. When accept / reject
+// actions are ported in, give them one (the certificates list above still
+// reads main's `mvp-coc-*` keys).
+
+// Registration and packaging data are both submitted by an organisation
+// classified as a producer or a scheme. Records carrying a registration-stage
+// org type ("Companies House Company", "Sole Trader") describe how the
+// organisation was identified, not a producer classification.
+var PRODUCER_TYPE_LABELS = ['Compliance scheme', 'Large producer', 'Small producer']
+
+// Admin/Basic user person records are account roles the organisation sets up
+// for itself, not applications a regulator decides.
+var APPLICATION_TYPE_LABELS = ['Approved person', 'Delegated person']
+
+// Registration statuses are Pending, Queried, Granted, Refused — distinct from
+// the Pending / Accepted / Rejected the other two sections use.
+var REGISTRATION_TAG_CLASSES = {
+  'Pending': 'govuk-tag--blue',
+  'Queried': 'govuk-tag--purple',
+  'Granted': 'govuk-tag--green',
+  'Refused': 'govuk-tag--red',
+  'Cancelled': 'govuk-tag--yellow'
+}
+
+var REVIEW_TAG_CLASSES = {
+  'Pending': 'govuk-tag--blue',
+  'Accepted': 'govuk-tag--teal',
+  'Rejected': 'govuk-tag--red'
+}
+
+function toIsoDate (value) {
+  if (!value) return ''
+  var d = new Date(value)
+  if (isNaN(d.getTime())) return ''
+  var y = d.getFullYear()
+  var m = String(d.getMonth() + 1).padStart(2, '0')
+  var day = String(d.getDate()).padStart(2, '0')
+  return y + '-' + m + '-' + day
+}
+
+function producerTypeFor (sub) {
+  var t = Array.isArray(sub.type) ? sub.type[0] : sub.type
+  return t === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+}
+
+// Every tab sorts oldest first, so the most overdue work surfaces at the top.
+// Falls back to 'zzzz' with no date, which sorts last.
+function oldestFirst (isoKey, nameKey) {
+  return function (a, b) {
+    var keyA = (a[isoKey] || 'zzzz') + '-' + a[nameKey]
+    var keyB = (b[isoKey] || 'zzzz') + '-' + b[nameKey]
+    return keyA.localeCompare(keyB)
+  }
+}
+
+function buildTab (data) {
+  return { data: data, count: data.length }
+}
+
+function normaliseTab (value, allowed, fallback) {
+  return allowed.indexOf(value) !== -1 ? value : fallback
+}
+
+// Substring match on the fields the section's search results table shows.
+function filterBy (records, searchTerm, fields) {
+  if (!searchTerm) return []
+  var q = searchTerm.toLowerCase()
+  return records.filter(function (record) {
+    return fields.some(function (field) {
+      return String(record[field] || '').toLowerCase().indexOf(q) !== -1
+    })
+  })
+}
+
+function loadRegistrations () {
+  return allSubmissions
+    .filter(function (s) { return PRODUCER_TYPE_LABELS.indexOf(s.typeLabel) !== -1 })
+    .map(function (s) {
+      var status = s.registrationStatus || 'Pending'
+      return Object.assign({}, s, {
+        producerType: producerTypeFor(s),
+        registrationStatus: status,
+        displayStatus: status,
+        displayStatusClass: REGISTRATION_TAG_CLASSES[status] || 'govuk-tag--blue',
+        submissionDateIso: toIsoDate(s.date)
+      })
+    })
+}
+
+function loadPackagingData () {
+  return allSubmissions
+    .filter(function (s) { return PRODUCER_TYPE_LABELS.indexOf(s.typeLabel) !== -1 })
+    .map(function (s) {
+      // packagingStatus first, then the generic status field — the same
+      // fallback the v1 packaging-data list uses.
+      var status = s.packagingStatus || s.status || 'Pending'
+      return Object.assign({}, s, {
+        producerType: producerTypeFor(s),
+        packagingStatus: status,
+        displayStatus: status,
+        displayStatusClass: REVIEW_TAG_CLASSES[status] || 'govuk-tag--blue',
+        submissionDateIso: toIsoDate(s.date)
+      })
+    })
+}
+
+// One row per PERSON's application, not per organisation: a producer can have
+// several people waiting on a decision at once.
+function loadApplications () {
+  var apps = []
+  allSubmissions.forEach(function (submission) {
+    ;(submission.persons || []).forEach(function (person) {
+      if (APPLICATION_TYPE_LABELS.indexOf(person.type) === -1) return
+      var status = person.applicationStatus || 'Pending'
+      var applicationDate = person.applicationDate || submission.date || ''
+      apps.push({
+        id: person.id,
+        name: person.name,
+        organisation: submission.orgName,
+        submissionId: submission.orgId,
+        applicationDate: applicationDate,
+        applicationDateIso: toIsoDate(applicationDate),
+        type: person.type,
+        applicationType: person.type === 'Delegated person' ? 'delegated-person' : 'approved-person',
+        applicationStatus: status,
+        displayStatus: status,
+        displayStatusClass: REVIEW_TAG_CLASSES[status] || 'govuk-tag--blue'
+      })
+    })
+  })
+  return apps
+}
+
 function registerCdpMigrationOption2Routes (router) {
   router.get(BASE + '/certificates-of-compliance/certificates', function (req, res) {
     var data = mainCoc.helpers.getSimplifiedTabsData(req)
@@ -48,6 +199,91 @@ function registerCdpMigrationOption2Routes (router) {
     data.searchResults = repointRows(data.searchResults)
 
     res.render(VIEW + '/certificates-of-compliance/certificates', data)
+  })
+
+  // ------------------------------------------
+  // Registration — Pending / Queried / Granted / Refused
+  // ------------------------------------------
+  router.get(BASE + '/registration/index', function (req, res) {
+    var producerType = req.query['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+    var scoped = loadRegistrations().filter(function (r) { return r.producerType === producerType })
+    var sort = oldestFirst('submissionDateIso', 'orgName')
+
+    function tabFor (status) {
+      return buildTab(scoped.filter(function (r) {
+        return r.registrationStatus === status
+      }).sort(sort))
+    }
+
+    var searchTerm = String(req.query['reg-search'] || '').trim()
+
+    res.render(VIEW + '/registration/index', {
+      activeTab: normaliseTab(req.query.tab, ['pending', 'queried', 'granted', 'refused'], 'pending'),
+      producerType: producerType,
+      pendingTab: tabFor('Pending'),
+      queriedTab: tabFor('Queried'),
+      grantedTab: tabFor('Granted'),
+      refusedTab: tabFor('Refused'),
+      searchTerm: searchTerm,
+      searchResults: filterBy(scoped, searchTerm, ['orgName', 'orgId', 'refNumber']),
+      version: version
+    })
+  })
+
+  // ------------------------------------------
+  // Approved and delegated people — Pending / Accepted / Rejected
+  // ------------------------------------------
+  router.get(BASE + '/approved-persons/index', function (req, res) {
+    var applicationType = req.query['application-type'] === 'delegated-person' ? 'delegated-person' : 'approved-person'
+    var scoped = loadApplications().filter(function (a) { return a.applicationType === applicationType })
+    var sort = oldestFirst('applicationDateIso', 'organisation')
+
+    function tabFor (status) {
+      return buildTab(scoped.filter(function (a) {
+        return a.applicationStatus === status
+      }).sort(sort))
+    }
+
+    var searchTerm = String(req.query['reg-search'] || '').trim()
+
+    res.render(VIEW + '/approved-persons/index', {
+      activeTab: normaliseTab(req.query.tab, ['pending', 'accepted', 'rejected'], 'pending'),
+      applicationType: applicationType,
+      pendingTab: tabFor('Pending'),
+      acceptedTab: tabFor('Accepted'),
+      rejectedTab: tabFor('Rejected'),
+      searchTerm: searchTerm,
+      searchResults: filterBy(scoped, searchTerm, ['organisation', 'submissionId', 'name']),
+      version: version
+    })
+  })
+
+  // ------------------------------------------
+  // Packaging data — Pending / Accepted / Rejected
+  // ------------------------------------------
+  router.get(BASE + '/packaging-data/index', function (req, res) {
+    var producerType = req.query['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+    var scoped = loadPackagingData().filter(function (s) { return s.producerType === producerType })
+    var sort = oldestFirst('submissionDateIso', 'orgName')
+
+    function tabFor (status) {
+      return buildTab(scoped.filter(function (s) {
+        return s.packagingStatus === status
+      }).sort(sort))
+    }
+
+    var searchTerm = String(req.query['reg-search'] || '').trim()
+
+    res.render(VIEW + '/packaging-data/index', {
+      activeTab: normaliseTab(req.query.tab, ['pending', 'accepted', 'rejected'], 'pending'),
+      producerType: producerType,
+      pendingTab: tabFor('Pending'),
+      acceptedTab: tabFor('Accepted'),
+      rejectedTab: tabFor('Rejected'),
+      searchTerm: searchTerm,
+      searchResults: filterBy(scoped, searchTerm, ['orgName', 'orgId', 'refNumber']),
+      version: version
+    })
   })
 }
 

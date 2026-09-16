@@ -3,8 +3,9 @@
 Part of the CDP migration design options — see
 `app/views/v3/cdp-migration/README.md`.
 
-**Status:** Skeleton. The certificates list is copied from main; the other
-sections are placeholders.
+**Status:** In progress. Certificates, registration, approved persons and
+packaging data are built; manage account and manage organisation are
+placeholders.
 
 **Entry point:** `/v3/cdp-migration/option-2/regulator-index`
 
@@ -20,11 +21,26 @@ sub-navigation and status tabs.
 | Section | Pages | Source |
 |---------|-------|--------|
 | Manage your account | `manage-account/index` | Placeholder |
-| Approved persons | `approved-persons/index` | Placeholder |
-| Registration | `registration/index` | Placeholder |
-| Packaging data | `packaging-data/index` | Placeholder |
+| Approved persons | `approved-persons/index` and `includes/applications-tabs.njk` | `caseworking/manage-enrolment/allocation/`, allocation removed |
+| Registration | `registration/index` and `includes/submissions-tabs.njk` | `caseworking/manage-registration/allocation/`, allocation removed |
+| Packaging data | `packaging-data/index` and `includes/submissions-tabs.njk` | `caseworking/manage-packaging-data/allocation/`, allocation removed |
 | Manage organisation | `manage-organisation/index` | Placeholder |
 | Certificates of compliance | `certificates-of-compliance/certificates` and `includes/submissions-tabs.njk` | `certificates-of-compliance/main/` |
+
+Each of the three sections keeps its own status vocabulary and its own
+sub-navigation, rather than being forced into the certificates one:
+
+| Section | Sub-navigation | Status tabs |
+|---------|----------------|-------------|
+| Registration | Direct producers / Compliance schemes | Pending, Queried, Granted, Refused |
+| Approved persons | Approved people / Delegated people | Pending, Accepted, Rejected |
+| Packaging data | Direct producers / Compliance schemes | Pending, Accepted, Rejected |
+
+What "without allocation" removes from each: the "Assigned to me" tab, the
+"Assigned to" column, the checkbox column, the assign buttons and the
+allocation progress panel. Each tab is a single status, so there is no status
+column either. Organisation names are not links — no detail page for these
+three sections is ported in yet.
 
 `certificates-of-compliance/certificate-details` and `cancelled-submission` are
 placeholders, so the list's links open somewhere inside this option.
