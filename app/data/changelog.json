@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-16T14:01:05.812Z",
+  "generatedAt": "2026-09-16T14:06:02.009Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7258,6 +7258,23 @@
       }
     ],
     "cdp-migration-option-2": [
+      {
+        "slug": "final-submission-status-label",
+        "title": "change(cdp-migration): rename the Cancelled tab column to Final submission status",
+        "body": "Option 2's two Cancelled tabs — registration and certificates — called their\nlast column \"Re-submission status\". Both now read \"Final submission status\".\nThe column holds the same values, in the same order, with the same tags.\n\nScoped to option 2 deliberately. The main certificates list still reads\n\"Re-submission status\", and option 3's registration list and the caseworking\nallocation mirrors still read \"Resubmission status\" — those labels come from\napp/lib/allocation-workflows.js, which is shared, so renaming there would have\nchanged pages nobody asked about. Option 3 has no Cancelled tab at all, so the\noriginal request had no target there.\n\nAlso updates the route comment and the cancelled-tab change record, so neither\ndescribes a column name that no longer exists.\n\nLeft alone: the \"View re-submission\" links inside the certificates Cancelled\ntab. Only the header was in scope, so that column now reads \"Final submission\nstatus\" above links saying \"View re-submission\" — recorded as an open point.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-16",
+        "isoDate": "2026-09-16T15:06:01+01:00",
+        "fileCount": 9,
+        "commits": [
+          {
+            "sha": "9abe573f4a585b845915c8c9bf1691ef32adb581",
+            "shortSha": "9abe573",
+            "subject": "change(cdp-migration): rename the Cancelled tab column to Final submission status",
+            "isoDate": "2026-09-16T15:06:01+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9abe573f4a585b845915c8c9bf1691ef32adb581"
+          }
+        ]
+      },
       {
         "slug": "option-2-lists-newest-first",
         "title": "change(cdp-migration): sort option 2's lists newest first",
