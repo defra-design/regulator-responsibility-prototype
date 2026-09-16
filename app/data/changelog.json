@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-16T18:57:58.300Z",
+  "generatedAt": "2026-09-16T19:28:11.285Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7260,12 +7260,19 @@
     "cdp-migration-option-2": [
       {
         "slug": "registration-details-page",
-        "title": "fix(cdp-migration): open the scheme submission the row came from",
-        "body": "Why a scheme's parent record and its large-producer submission can share a\nreference, and the lookup preferred the top-level record. Opening a scheme\nrow therefore showed the parent, where the payment details covered the whole\nyear rather than that submission.\n\nScheme rows now carry their lane in the link, and the lookup resolves that\nlane's submission first. A large and a small submission are separate\nregistrations, so each opens on its own page with its own fees.",
+        "title": "fix(cdp-migration): keep the sub-total amount at normal weight",
+        "body": "Why both the sub-total and the total outstanding were rendered bold, so the\ntwo read as equally final. On the live service only the total outstanding is\nbold — the sub-total is an intermediate figure and sits at normal weight.\n\nThe row label stays bold; only the amount changes.",
         "date": "2026-09-16",
-        "isoDate": "2026-09-16T19:38:00+01:00",
-        "fileCount": 7,
+        "isoDate": "2026-09-16T20:28:10+01:00",
+        "fileCount": 8,
         "commits": [
+          {
+            "sha": "a4a7449ede4a02ac5b1526c0e0bb5782174a173a",
+            "shortSha": "a4a7449",
+            "subject": "fix(cdp-migration): keep the sub-total amount at normal weight",
+            "isoDate": "2026-09-16T20:28:10+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a4a7449ede4a02ac5b1526c0e0bb5782174a173a"
+          },
           {
             "sha": "f3bba6bebf8c5f2baef462a55323bd3d0429787d",
             "shortSha": "f3bba6b",
