@@ -82,25 +82,20 @@
       "prototypeUrl": "/v3/caseworking/compliance-checking?view=producer",
       "paths": [
         "app/views/v3/caseworking/compliance-checking/",
-        "app/views/v3/caseworking/data-comparison/",
         "app/views/v3/caseworking/producer-view/",
         "app/routes/v3/compliance-checking.js",
-        "app/routes/v3/data-comparison.js",
         "app/routes/v3/org-single-view.js",
         "app/routes/v3/org-single-view-poc.js",
-        "app/lib/data-comparison-engine.js",
         "app/lib/companies-house.js",
         "app/lib/person-validator.js",
         "app/data/compliance-checking.json",
-        "app/data/data-comparison-poc.json",
         "app/data/org-single-view-poc.json"
       ],
       "historicalPaths": [
         "app/views/v3/org-single-view/",
         "app/views/v3/org-single-view-poc/",
         "app/views/v3/caseworking/org-single-view/",
-        "app/views/v3/caseworking/org-single-view-poc/",
-        "app/views/v3/data-comparison/"
+        "app/views/v3/caseworking/org-single-view-poc/"
       ]
     },
     {
@@ -284,6 +279,23 @@
         "app/views/v3/cdp-migration/registration/admin-user/registration-details--tabs.njk",
         "app/views/v3/cdp-migration/registration/admin-user/registration-details--task-list.njk",
         "app/views/v3/cdp-migration/registration/includes/details-options/"
+      ]
+    },
+    {
+      "id": "caseworking-data-comparison",
+      "title": "Compare data across reporting periods",
+      "tab": "caseworking",
+      "section": "experiments",
+      "prototypeUrl": "/v3/caseworking/data-comparison",
+      "paths": [
+        "app/views/v3/caseworking/data-comparison/",
+        "app/routes/v3/data-comparison.js",
+        "app/lib/data-comparison-engine.js",
+        "app/data/data-comparison-poc.json",
+        "scripts/generate-data-comparison-poc.js"
+      ],
+      "historicalPaths": [
+        "app/views/v3/data-comparison/"
       ]
     },
     {

@@ -449,6 +449,41 @@
         </div>
         {% endset %}
 
+        {% set experimentCompareDataHtml %}
+        {# ── Compare data across reporting periods ──── #}
+        <div class="index__card--milestone govuk-!-margin-top-4">
+          <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
+            Compare data across reporting periods
+          </h3>
+          <p class="govuk-body govuk-!-margin-bottom-4">Compare a producer's submission against previous periods. The system finds what has changed and flags anything that needs attention. Two ways in:</p>
+
+          <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-2">
+            <li>
+              <a href="/v3/caseworking/data-comparison" class="govuk-link">From the regulator index</a><br>
+              <span class="govuk-body-s">Open the regulator index and choose Compare historical data</span>
+            </li>
+            <li>
+              <a href="/v3/caseworking/producer-view/version-1?orgId=123456&section=overview" class="govuk-link">From the producer view</a><br>
+              <span class="govuk-body-s">Comapre data directly in the producer view</span>
+            </li>
+            <li>
+              <a href="/v3/caseworking/manage-packaging-data/allocation/caseworker/submissions" class="govuk-link">From a packaging submission</a><br>
+              <span class="govuk-body-s">Compare a packaging submission from the caseworker queue</span>
+            </li>
+            <li>
+              <a href="/v3/caseworking/manage-registration/allocation/caseworker/registrations" class="govuk-link">From a registration submission</a><br>
+              <span class="govuk-body-s">Compare a registration from the caseworker queue</span>
+            </li>
+            <li>
+              <a href="/v3/caseworking/compliance-checking?view=producer&amp;section=packaging" class="govuk-link">From compliance checks</a><br>
+              <span class="govuk-body-s">Compare submissions from the producer view in compliance checks</span>
+            </li>
+          </ul>
+
+          {{ milestoneChanges(changesByMilestone, "caseworking-data-comparison") }}
+        </div>
+        {% endset %}
+
         {% set experimentAllocationHtml %}
         {# ── Registration and packaging allocation ──── #}
         <div class="index__card--milestone govuk-!-margin-top-4">
@@ -660,32 +695,6 @@
             </ul>
           {% endset %}
 
-          {% set checkingComparePanelHtml %}
-            <p class="govuk-body-s govuk-!-margin-bottom-2">Compare a producer's submission against previous periods. The system finds what has changed and flags anything that needs attention. Two ways in:</p>
-            <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
-              <li>
-                <a href="/v3/caseworking/data-comparison" class="govuk-link">From the regulator index</a><br>
-                <span class="govuk-body-s">Open the regulator index and choose Compare historical data</span>
-              </li>
-              <li>
-                <a href="/v3/caseworking/producer-view/version-1?orgId=123456&section=overview" class="govuk-link">From the producer view</a><br>
-                <span class="govuk-body-s">Comapre data directly in the producer view</span>
-              </li>
-              <li>
-                <a href="/v3/caseworking/manage-packaging-data/allocation/caseworker/submissions" class="govuk-link">From a packaging submission</a><br>
-                <span class="govuk-body-s">Compare a packaging submission from the caseworker queue</span>
-              </li>
-              <li>
-                <a href="/v3/caseworking/manage-registration/allocation/caseworker/registrations" class="govuk-link">From a registration submission</a><br>
-                <span class="govuk-body-s">Compare a registration from the caseworker queue</span>
-              </li>
-              <li>
-                <a href="/v3/caseworking/compliance-checking?view=producer&amp;section=packaging" class="govuk-link">From compliance checks</a><br>
-                <span class="govuk-body-s">Compare submissions from the producer view in compliance checks</span>
-              </li>
-            </ul>
-          {% endset %}
-
           {% set checkingProducerViewPanelHtml %}
             <p class="govuk-body-s govuk-!-margin-bottom-2">Aggregate all data available about a producer in one place, to support compliance activities</p>
             <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
@@ -707,11 +716,6 @@
                 label: "Compliance checklist",
                 id: "checking-compliance-checklist",
                 panel: { html: checkingChecklistPanelHtml }
-              },
-              {
-                label: "Compare data across reporting periods",
-                id: "checking-compare-data",
-                panel: { html: checkingComparePanelHtml }
               },
               {
                 label: "Producer view",
@@ -808,6 +812,7 @@
            opening and closing hid the whole tab behind five clicks. #}
         <h2 class="govuk-heading-l govuk-!-margin-top-6">Compliance checks</h2>
         {{ experimentComplianceChecksHtml | safe }}
+        {{ experimentCompareDataHtml | safe }}
 
         <h2 class="govuk-heading-l govuk-!-margin-top-8">Allocation</h2>
         {{ experimentAllocationHtml | safe }}
