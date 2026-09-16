@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-16T09:20:52.159Z",
+  "generatedAt": "2026-09-16T11:52:20.221Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7242,6 +7242,23 @@
     ],
     "cdp-migration-option-2": [
       {
+        "slug": "option-2-section-lists",
+        "title": "feat(cdp-migration): put option 2's three remaining sections on the certificates list template",
+        "body": "Registration, approved persons and packaging data were placeholders showing\n`[Content to go here]`, so option 2 could not be walked through or compared\nagainst the other options. Each now uses the certificates and statements of\ncompliance page template — search, a type sub-navigation and status tabs over\na sortable table — reading its own section's data.\n\nAllocation is left out, which is what separates this option from option 3: no\n\"Assigned to me\" tab, no \"Assigned to\" column, no checkboxes, no assign\nbuttons. Each tab is a single status, so there is no status column either.\n\nEach section keeps its own status vocabulary and its own split rather than\nbeing forced into the certificates one — registration stays Pending, Queried,\nGranted, Refused, and approved persons splits by approved/delegated person.\nThe list shapes and wording are carried across from the allocation mirrors\nunder app/views/v3/caseworking/ with the allocation stripped out.\n\nOrganisation names are plain text, not links: no detail page for these three\nsections is ported into option 2 yet, so linking them would 404.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-16",
+        "isoDate": "2026-09-16T12:52:19+01:00",
+        "fileCount": 17,
+        "commits": [
+          {
+            "sha": "ae3f19b3c609713d38590f8d007d33eb31965277",
+            "shortSha": "ae3f19b",
+            "subject": "feat(cdp-migration): put option 2's three remaining sections on the certificates list template",
+            "isoDate": "2026-09-16T12:52:19+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/ae3f19b3c609713d38590f8d007d33eb31965277"
+          }
+        ]
+      },
+      {
         "slug": "cdp-migration-design-options",
         "title": "change(cdp-migration): put option 1 on the v3 layout",
         "body": "Why option 1 is a lift and shift of the page designs, not of the old\nchrome. It shipped on a copy of the v0 layout with the GOV.UK header,\nso it read as a different service from options 2 to 4.\n\nEvery option-1 page now extends the v3 layout and gets the Defra header\nand typeface. The copied v0 layout, before-content, footer and language\nselector are gone, along with the branding exception that kept option 1\non GDS chrome. The filter still renders: its classes are styled in\n_v3.scss too. submission-details drops its own private beta banner, as\nthe v3 layout already shows one.\n\nThe design options change record is corrected and gains before/after\nshots of the option 1 regulator index and registration list.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
@@ -7267,6 +7284,23 @@
       }
     ],
     "cdp-migration-option-3": [
+      {
+        "slug": "option-2-section-lists",
+        "title": "feat(cdp-migration): put option 2's three remaining sections on the certificates list template",
+        "body": "Registration, approved persons and packaging data were placeholders showing\n`[Content to go here]`, so option 2 could not be walked through or compared\nagainst the other options. Each now uses the certificates and statements of\ncompliance page template — search, a type sub-navigation and status tabs over\na sortable table — reading its own section's data.\n\nAllocation is left out, which is what separates this option from option 3: no\n\"Assigned to me\" tab, no \"Assigned to\" column, no checkboxes, no assign\nbuttons. Each tab is a single status, so there is no status column either.\n\nEach section keeps its own status vocabulary and its own split rather than\nbeing forced into the certificates one — registration stays Pending, Queried,\nGranted, Refused, and approved persons splits by approved/delegated person.\nThe list shapes and wording are carried across from the allocation mirrors\nunder app/views/v3/caseworking/ with the allocation stripped out.\n\nOrganisation names are plain text, not links: no detail page for these three\nsections is ported into option 2 yet, so linking them would 404.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-16",
+        "isoDate": "2026-09-16T12:52:19+01:00",
+        "fileCount": 17,
+        "commits": [
+          {
+            "sha": "ae3f19b3c609713d38590f8d007d33eb31965277",
+            "shortSha": "ae3f19b",
+            "subject": "feat(cdp-migration): put option 2's three remaining sections on the certificates list template",
+            "isoDate": "2026-09-16T12:52:19+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/ae3f19b3c609713d38590f8d007d33eb31965277"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "feat(cdp-migration): show real registration data on option 1's list",
