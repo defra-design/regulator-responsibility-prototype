@@ -39,7 +39,9 @@
             {% if not isCs %}
               <th class="govuk-table__header" scope="col" aria-sort="none">Organisation type</th>
             {% endif %}
-            <th class="govuk-table__header" scope="col" aria-sort="ascending" data-type="date">Date submitted</th>
+            {# descending must match the route's newest-first sort — MoJ's
+               sortable table honours aria-sort on init, it does not re-sort. #}
+            <th class="govuk-table__header" scope="col" aria-sort="descending" data-type="date">Date submitted</th>
             <th class="govuk-table__header" scope="col" aria-sort="none">Submission period</th>
           </tr>
         </thead>

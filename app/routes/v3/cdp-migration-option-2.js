@@ -101,13 +101,22 @@ function producerTypeFor (sub) {
   return t === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
 }
 
-// Every tab sorts oldest first, so the most overdue work surfaces at the top.
-// Falls back to 'zzzz' with no date, which sorts last.
-function oldestFirst (isoKey, nameKey) {
+// Every tab sorts by date, newest first — the most recent submission is the one
+// a regulator is most likely to be acting on, and it matches the certificates
+// list, which has always opened newest-first.
+//
+// The date column's aria-sort="descending" must agree with this: MoJ's sortable
+// table honours that attribute on init rather than re-sorting, so a mismatch
+// would show a descending arrow over ascending rows.
+//
+// Ties on the same date fall back to organisation name, A to Z. A row with no
+// date sorts last either way.
+function newestFirst (isoKey, nameKey) {
   return function (a, b) {
-    var keyA = (a[isoKey] || 'zzzz') + '-' + a[nameKey]
-    var keyB = (b[isoKey] || 'zzzz') + '-' + b[nameKey]
-    return keyA.localeCompare(keyB)
+    var dateA = a[isoKey] || ''
+    var dateB = b[isoKey] || ''
+    if (dateA !== dateB) return dateB.localeCompare(dateA)
+    return String(a[nameKey] || '').localeCompare(String(b[nameKey] || ''))
   }
 }
 
@@ -213,7 +222,7 @@ function registerCdpMigrationOption2Routes (router) {
   router.get([BASE + '/registration', BASE + '/registration/index'], function (req, res) {
     var producerType = req.query['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
     var scoped = loadRegistrations().filter(function (r) { return r.producerType === producerType })
-    var sort = oldestFirst('submissionDateIso', 'orgName')
+    var sort = newestFirst('submissionDateIso', 'orgName')
 
     function tabFor (status) {
       return buildTab(scoped.filter(function (r) {
@@ -246,7 +255,7 @@ function registerCdpMigrationOption2Routes (router) {
   router.get([BASE + '/approved-persons', BASE + '/approved-persons/index'], function (req, res) {
     var applicationType = req.query['application-type'] === 'delegated-person' ? 'delegated-person' : 'approved-person'
     var scoped = loadApplications().filter(function (a) { return a.applicationType === applicationType })
-    var sort = oldestFirst('applicationDateIso', 'organisation')
+    var sort = newestFirst('applicationDateIso', 'organisation')
 
     function tabFor (status) {
       return buildTab(scoped.filter(function (a) {
@@ -274,7 +283,7 @@ function registerCdpMigrationOption2Routes (router) {
   router.get([BASE + '/packaging-data', BASE + '/packaging-data/index'], function (req, res) {
     var producerType = req.query['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
     var scoped = loadPackagingData().filter(function (s) { return s.producerType === producerType })
-    var sort = oldestFirst('submissionDateIso', 'orgName')
+    var sort = newestFirst('submissionDateIso', 'orgName')
 
     function tabFor (status) {
       return buildTab(scoped.filter(function (s) {
