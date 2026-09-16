@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-16T08:21:20.579Z",
+  "generatedAt": "2026-09-16T08:27:24.350Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -4853,23 +4853,6 @@
       },
       {
         "slug": null,
-        "title": "Move assets out of downloads/ wrapper; update all references",
-        "body": "Reorganise app/assets: downloads/{compliance-checklist,spreadsheets} and the\nloose CSVs split into top-level compliance-checklist/, spreadsheets/,\nuser-needs/ and sample-uploads/ folders; Public Register CSV moves from\napp/docs/ to app/assets/. Update every reference — doc download links\n(/public/downloads/… → /public/{spreadsheets,compliance-checklist,user-needs,\nsample-uploads}/…), the compare-data engine's sample-file URLs, and the\ncertificate-generation script's Public Register path.",
-        "date": "2026-07-10",
-        "isoDate": "2026-07-10T08:00:26+01:00",
-        "fileCount": 57,
-        "commits": [
-          {
-            "sha": "3966c8fd01c49a42ddf320ef21cbbbe21c22b2e7",
-            "shortSha": "3966c8f",
-            "subject": "Move assets out of downloads/ wrapper; update all references",
-            "isoDate": "2026-07-10T08:00:26+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3966c8fd01c49a42ddf320ef21cbbbe21c22b2e7"
-          }
-        ]
-      },
-      {
-        "slug": null,
         "title": "Compliance checking: make View data the only file action, drop Download",
         "body": "View data is the primary action — caseworkers open the file in the system and\ndownload from there. Remove the Download link from the registration and\npackaging data file rows, keeping View data.",
         "date": "2026-07-09",
@@ -4950,6 +4933,23 @@
             "subject": "Render the H1 packaging data from the GOV.UK example file",
             "isoDate": "2026-07-07T12:52:48+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3b426658ceaf05d5ea5679d030840299b1e23fee"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "Let checks in any part be worked in any order",
+        "body": "Removes the part locking ('Cannot start yet' states, the locked detail\npage and the toggle guard). Both registration checklists are available\nfrom the start — the decision gate alone requires every check needing\na person, across both parts, before the registration can be actioned.",
+        "date": "2026-07-07",
+        "isoDate": "2026-07-07T12:49:32+01:00",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "d6430d43291b6d09c1817a086d53fb1c842b306d",
+            "shortSha": "d6430d4",
+            "subject": "Let checks in any part be worked in any order",
+            "isoDate": "2026-07-07T12:49:32+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d6430d43291b6d09c1817a086d53fb1c842b306d"
           }
         ]
       }
@@ -7628,6 +7628,179 @@
             "subject": "feat(direct-registrants): design option 1 — sectioned registration details",
             "isoDate": "2026-08-24T10:01:55+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e07d4124b7c369394d45ef8c7af5b453b115f1f4"
+          }
+        ]
+      }
+    ],
+    "caseworking-data-comparison": [
+      {
+        "slug": "compliance-checking-compare-submissions",
+        "title": "fix(compliance-checking): make Compare submissions open the comparison results",
+        "body": "Why the Compare submissions and Compare with registration data buttons on\nthe compliance checks producer view never had a form action, so pressing\nthem reloaded the page, and Premier Packaging (552103) had no comparison\ndata to compare.\n\n- Wire the packaging and registrations compare forms the same way as the\n  producer view, through the data comparison from-single-view route, with\n  a return link to the section.\n- Generate comparison data for 552103 that matches the periods and\n  references shown on the page; no other producer's data changes.\n- Fix the generator's sample CSV path, which had moved.\n- Reconcile a registration against the previous year's packaging data.\n\n\nClaude-Session: https://claude.ai/code/session_01AHFqxUk3gSVF9hjgamPMXz",
+        "date": "2026-09-15",
+        "isoDate": "2026-09-15T16:46:22+01:00",
+        "fileCount": 8,
+        "commits": [
+          {
+            "sha": "de95b3d18d73305b93205eb4578054bff8fef408",
+            "shortSha": "de95b3d",
+            "subject": "fix(compliance-checking): make Compare submissions open the comparison results",
+            "isoDate": "2026-09-15T16:46:22+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de95b3d18d73305b93205eb4578054bff8fef408"
+          }
+        ]
+      },
+      {
+        "slug": "manage-your-account-back-on-the-index",
+        "title": "docs(design-patterns): bring the header pattern in line with the empty band",
+        "body": "Why the pattern page and the implementation notes both described a band\ncarrying links, and embedded a live example that still rendered two.\n\nThe example at /v3/branding/examples/header-with-navigation now passes an\nempty navigation list, which is what every branded page renders. The\nservice-navigation example next door keeps its two links — the component\nis what that one is showing.\n\nBoth pages say the band answers where you are and who you are, that a\ntask belongs on the index page rather than in the chrome, and that sub\nnavigation links can be added to either page whenever one earns its\nplace: they are data on res.locals, so one entry in buildNavigation puts\na link on every branded page with no template change.\n\nThe service-navigation pattern page offered \"managing an account\" as its\nexample of a service-wide link, which is now the counter-example. That\nbullet is reworded and a \"when not to use\" bullet says so outright.",
+        "date": "2026-08-24",
+        "isoDate": "2026-08-24T17:29:34+01:00",
+        "fileCount": 19,
+        "commits": [
+          {
+            "sha": "943868ff610d2329245e2d8f7e5cb5e16dd30533",
+            "shortSha": "943868f",
+            "subject": "docs(design-patterns): bring the header pattern in line with the empty band",
+            "isoDate": "2026-08-24T17:29:34+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/943868ff610d2329245e2d8f7e5cb5e16dd30533"
+          },
+          {
+            "sha": "d05e6b7fc9a6a648f99904cb35d5d7f0fdcbea72",
+            "shortSha": "d05e6b7",
+            "subject": "docs(defra-internal): say the service navigation is empty and why",
+            "isoDate": "2026-08-24T17:15:43+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d05e6b7fc9a6a648f99904cb35d5d7f0fdcbea72"
+          },
+          {
+            "sha": "1679cf89187d3795c1939c3cca9a7c47447c99d7",
+            "shortSha": "1679cf8",
+            "subject": "change(v3): put Manage your account back on the index pages",
+            "isoDate": "2026-08-24T17:14:29+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1679cf89187d3795c1939c3cca9a7c47447c99d7"
+          },
+          {
+            "sha": "e535dd09209fc807ef64532411bb2123f303ca64",
+            "shortSha": "e535dd0",
+            "subject": "change(v3): empty the service navigation",
+            "isoDate": "2026-08-24T17:14:21+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e535dd09209fc807ef64532411bb2123f303ca64"
+          }
+        ]
+      },
+      {
+        "slug": "index-pages-drop-the-repeated-heading",
+        "title": "fix(v3): point the header's Manage account at the real page",
+        "body": "Why it was a \"#\" placeholder, and the index-page link removed alongside it\nwas the last working route into the four-page manage-account journey.\nRemoving that link only makes it duplication if this one goes somewhere.\n\nThe current-page marker matches on `originalUrl`, not `req.path`. This\nmiddleware runs inside the router setupRouter(\"/v3\") mounts at /v3, and\nExpress strips a mount prefix from `req.path` — so the page saw only\n/manage-account/manage-account and never matched an href that has to carry\nthe prefix to work as a link. Search stays a placeholder.",
+        "date": "2026-08-19",
+        "isoDate": "2026-08-19T12:51:18+01:00",
+        "fileCount": 13,
+        "commits": [
+          {
+            "sha": "de5efd9636ce16ae5f30fd76ad20be8285a3710b",
+            "shortSha": "de5efd9",
+            "subject": "fix(v3): point the header's Manage account at the real page",
+            "isoDate": "2026-08-19T12:51:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de5efd9636ce16ae5f30fd76ad20be8285a3710b"
+          },
+          {
+            "sha": "98e64485af8cab58137c67e4b8522728259081dc",
+            "shortSha": "98e6448",
+            "subject": "feat(v3): remove Manage your account from the index pages",
+            "isoDate": "2026-08-19T12:51:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/98e64485af8cab58137c67e4b8522728259081dc"
+          },
+          {
+            "sha": "1c235ac6aea3739aca629663e3d25b3f36e715be",
+            "shortSha": "1c235ac",
+            "subject": "feat(v3): drop the repeated heading block from the index pages",
+            "isoDate": "2026-08-19T12:46:19+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1c235ac6aea3739aca629663e3d25b3f36e715be"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "docs: rename the single producer view area and align the term in comments",
+        "body": "Why \"organisation single view\" was the older name for the same thing, and\nthe view is about one producer. Renames the docs index area, the redesign\nrequirements doc title and body, and the code comments that used the old\nterm.\n\nDeliberately untouched: the three prototype page titles on the producer\nview pages, and every filename, route and JSON key — this is a language\nchange in the docs library, not a rename.",
+        "date": "2026-08-06",
+        "isoDate": "2026-08-06T09:02:22+01:00",
+        "fileCount": 19,
+        "commits": [
+          {
+            "sha": "bc1c720f82ffe256652f8aa8060493a945b91ee4",
+            "shortSha": "bc1c720",
+            "subject": "docs: rename the single producer view area and align the term in comments",
+            "isoDate": "2026-08-06T09:02:22+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/bc1c720f82ffe256652f8aa8060493a945b91ee4"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "Move assets out of downloads/ wrapper; update all references",
+        "body": "Reorganise app/assets: downloads/{compliance-checklist,spreadsheets} and the\nloose CSVs split into top-level compliance-checklist/, spreadsheets/,\nuser-needs/ and sample-uploads/ folders; Public Register CSV moves from\napp/docs/ to app/assets/. Update every reference — doc download links\n(/public/downloads/… → /public/{spreadsheets,compliance-checklist,user-needs,\nsample-uploads}/…), the compare-data engine's sample-file URLs, and the\ncertificate-generation script's Public Register path.",
+        "date": "2026-07-10",
+        "isoDate": "2026-07-10T08:00:26+01:00",
+        "fileCount": 57,
+        "commits": [
+          {
+            "sha": "3966c8fd01c49a42ddf320ef21cbbbe21c22b2e7",
+            "shortSha": "3966c8f",
+            "subject": "Move assets out of downloads/ wrapper; update all references",
+            "isoDate": "2026-07-10T08:00:26+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3966c8fd01c49a42ddf320ef21cbbbe21c22b2e7"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "Rework producer-view compare tables to submission-listing columns",
+        "body": "Drop the abstract Submission/Reference/Reported figure columns from the\nproducer-view history tables. Registration now shows Organisation,\nProducer type, Producer size, Org ID, Reference number, Submitted,\nRelevant year, Status. Packaging (which has no reference number) mirrors\nthe packaging-data-submissions listing: Organisation, Org ID, Submitted,\nSubmission period, Status. Enrich getSingleViewHistory with the\nproducer-level fields the new columns need.",
+        "date": "2026-07-07",
+        "isoDate": "2026-07-07T09:37:31+01:00",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "9f0455424420b1c7cad35f0ddb0020bd3986b61b",
+            "shortSha": "9f04554",
+            "subject": "Rework producer-view compare tables to submission-listing columns",
+            "isoDate": "2026-07-07T09:37:31+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9f0455424420b1c7cad35f0ddb0020bd3986b61b"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "refactor(caseworking): consolidate all caseworking-tab explorations under /v3/caseworking",
+        "body": "Move every exploration linked from the index Caseworking tab under a single\nroot: views to app/views/v3/caseworking/<feature>/ and URLs to /v3/caseworking/...\n\n- casework, data-comparison, org-single-view, org-single-view-poc\n- registration + packaging submission allocation\n- dashboard, branding, historical-certificates (pulled out of certificates-of-compliance/)\n\nRoute files keep their names/location in app/routes/v3/; only mount paths and\nrender paths changed. Data files stay in app/data/. The scenario scaffolder and\nscenarios.js were generalized with a CASEWORKING_FEATURES allowlist so the moved\ndashboard/branding/historical trio keep their 'About this scenario' overlay;\ntheir old /scenario URLs now redirect to the regulator index. Frozen snapshots\nleft unedited. index.njk, VERSION.md and doc cross-links re-pointed.\n\nBundles related in-progress caseworking exploration already in the working tree\n(data-comparison POC, problem statements, compare-submissions table) per request.",
+        "date": "2026-06-18",
+        "isoDate": "2026-06-18T09:25:56+01:00",
+        "fileCount": 189,
+        "commits": [
+          {
+            "sha": "9c23798f118fa6f1efec143158ad15cfd82be023",
+            "shortSha": "9c23798",
+            "subject": "refactor(caseworking): consolidate all caseworking-tab explorations under /v3/caseworking",
+            "isoDate": "2026-06-18T09:25:56+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9c23798f118fa6f1efec143158ad15cfd82be023"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(data-comparison): compare data across reporting periods POC",
+        "body": "Self-contained caseworking milestone: engine, routes, views, mock data and\ngenerator. Year-on-year, H1 vs H2, resubmission and reconcile modes, each\nwith an issue summary and a GitHub-PR-style side-by-side diff. Entry points\nA (a Compare data button on the allocation detail pages) and B (regulator\nindex -> producer search -> producer view).",
+        "date": "2026-06-17",
+        "isoDate": "2026-06-17T21:18:12+01:00",
+        "fileCount": 16,
+        "commits": [
+          {
+            "sha": "710176fcce39233af24fe01f6316fdd5ce63f6af",
+            "shortSha": "710176f",
+            "subject": "feat(data-comparison): compare data across reporting periods POC",
+            "isoDate": "2026-06-17T21:18:12+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/710176fcce39233af24fe01f6316fdd5ce63f6af"
           }
         ]
       }
