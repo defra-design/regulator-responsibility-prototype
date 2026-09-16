@@ -161,10 +161,12 @@
         ]
     }) }}
 
+    {# With a re-submission present, this row is the status of the submission it
+       replaced — labelled so the two statuses cannot be read as one. #}
     {% set baseRows = [
       {
         key: {
-          text: "Status"
+          text: "Previous submission" if submission.resubmissionStatus else "Status"
         },
         value: {
           html: submissionStatusHtml | safe

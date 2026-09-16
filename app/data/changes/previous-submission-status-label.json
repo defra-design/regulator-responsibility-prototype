@@ -1,0 +1,25 @@
+{
+  "slug": "previous-submission-status-label",
+  "title": "Name the previous submission's status on a re-submission",
+  "type": "change",
+  "categories": ["content", "logic"],
+  "date": "2026-09-16",
+  "why": "On a re-submission, the Submission details card showed Resubmission status and Status one above the other, both reading Pending, with nothing to say which submission each one described.\n\n**What changed**\n\n- Where a submission has a re-submission, the Status row is now labelled Previous submission. The row reads Previous submission: Cancelled.\n- That row's value is now Cancelled rather than Pending.\n- Submissions with no re-submission are untouched and keep the plain Status label.\n\n**Why Cancelled**\n\n- A re-submission only exists because the submission it replaces was cancelled.\n- A pending previous submission is incoherent. Nothing has been decided, so there is nothing to re-submit against.\n- Refused is a dead-end decision and does not produce a re-submission. It may be used here in future.\n\n**Scope**\n\n- Option 2 only. The Cancelled status is applied as the details page is built, not in the shared submissions data, so the allocation screens and the other migration options are unaffected.\n- A grant, query or refuse decision taken in option 2 still overrides it.\n- The registration list is unchanged and still shows each row's own status. Only the details card moved.",
+  "pages": [
+    {
+      "label": "A submission with a re-submission",
+      "url": "/v3/cdp-migration/option-2/registration/registration-details?ref=R26EP5657585960"
+    },
+    {
+      "label": "A submission without one, unchanged",
+      "url": "/v3/cdp-migration/option-2/registration/registration-details?ref=R25EP1011121314"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Submission details",
+      "before": "changes/previous-submission-status-label/before--submission-details.png",
+      "after": "changes/previous-submission-status-label/after--submission-details.png"
+    }
+  ]
+}
