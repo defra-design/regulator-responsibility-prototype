@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-16T19:45:27.180Z",
+  "generatedAt": "2026-09-16T19:57:01.917Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7258,6 +7258,23 @@
       }
     ],
     "cdp-migration-option-2": [
+      {
+        "slug": "option-2-download-report-csv",
+        "title": "change(cdp-migration): swap option 2's per-tab downloads for one report download",
+        "body": "Why each tab on option 2's certificates list carried its own Download list\n(CSV), so counting anything across the year meant opening four files and\nmatching them up by hand. One Download report (CSV) now sits above the tabs,\nunder the producer-type sub-navigation, and serves the whole population for\nthe lane being read.\n\nMirrors certificates--v2 in main, where this was designed first. The link\nreuses the export route option 2's per-tab links already pointed at, so the\nfile and the screen cannot disagree. Main's own certificates list is\nuntouched and keeps its per-tab downloads.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-16",
+        "isoDate": "2026-09-16T20:56:57+01:00",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "e1787470b5e377ec71d2230da5999938a5f1bf6e",
+            "shortSha": "e178747",
+            "subject": "change(cdp-migration): swap option 2's per-tab downloads for one report download",
+            "isoDate": "2026-09-16T20:56:57+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e1787470b5e377ec71d2230da5999938a5f1bf6e"
+          }
+        ]
+      },
       {
         "slug": "previous-submission-status-label",
         "title": "fix(cdp-migration): name the previous submission's status on a re-submission",
