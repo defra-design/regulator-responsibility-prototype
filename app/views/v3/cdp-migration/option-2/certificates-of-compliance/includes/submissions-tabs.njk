@@ -167,12 +167,11 @@
         Accepted ({{ acceptedCount | numComma }})
       </a>
     </li>
-    {# TEMP: Cancelled tab hidden for stakeholder demo — restore after demo #}
-    {# <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'cancelled' }}">
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'cancelled' }}">
       <a class="govuk-tabs__tab" href="#cancelled" id="tab-cancelled">
         Cancelled ({{ cancelledCount | numComma }})
       </a>
-    </li> #}
+    </li>
     <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'not-submitted' }}">
       <a class="govuk-tabs__tab" href="#not-submitted" id="tab-not-submitted">
         Not submitted ({{ notSubmittedCount | numComma }})
@@ -191,11 +190,12 @@
        true, version, searchTerm, producerType) }}
 
 
-  {# TEMP: Cancelled panel hidden for stakeholder demo — restore after demo #}
-  {# {{ renderTabPanel('cancelled', cancelledTab,
+  {# Restored in option 2 only. main/ keeps its Cancelled tab hidden for the
+     stakeholder demo, so the two folders differ here on purpose. #}
+  {{ renderTabPanel('cancelled', cancelledTab,
        'cancelled submission{n_s}' | replace("{n_s}", "s" if cancelledTab.count != 1 else ""),
        'Cancelled submissions',
-       true, version, searchTerm, producerType) }} #}
+       true, version, searchTerm, producerType) }}
 
   {{ renderTabPanel('not-submitted', notSubmittedTab,
        'not submitted' | replace("{n_s}", "s" if notSubmittedTab.count != 1 else ""),

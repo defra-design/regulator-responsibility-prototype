@@ -224,12 +224,16 @@ function registerCdpMigrationOption2Routes (router) {
     var searchTerm = String(req.query['reg-search'] || '').trim()
 
     res.render(VIEW + '/registration/index', {
-      activeTab: normaliseTab(req.query.tab, ['pending', 'queried', 'granted', 'refused'], 'pending'),
+      activeTab: normaliseTab(req.query.tab, ['pending', 'queried', 'granted', 'refused', 'cancelled'], 'pending'),
       producerType: producerType,
       pendingTab: tabFor('Pending'),
       queriedTab: tabFor('Queried'),
       grantedTab: tabFor('Granted'),
       refusedTab: tabFor('Refused'),
+      // Cancelled registrations are historical records that leave a
+      // re-submission in the pot — the same model CSoC uses. The panel carries
+      // a Re-submission status column so a regulator can see who still owes one.
+      cancelledTab: tabFor('Cancelled'),
       searchTerm: searchTerm,
       searchResults: filterBy(scoped, searchTerm, ['orgName', 'orgId', 'refNumber']),
       version: version

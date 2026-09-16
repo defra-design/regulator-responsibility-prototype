@@ -42,6 +42,11 @@
               <th class="govuk-table__header" scope="col" aria-sort="none">Registration type</th>
             {% endif %}
             <th class="govuk-table__header" scope="col" aria-sort="ascending" data-type="date">Date submitted</th>
+            {# A cancellation leaves the producer owing a new registration, so the
+               Cancelled panel tracks whether that has arrived yet. #}
+            {% if id == 'cancelled' %}
+              <th class="govuk-table__header" scope="col" aria-sort="none">Re-submission status</th>
+            {% endif %}
           </tr>
         </thead>
         <tbody class="govuk-table__body">
@@ -54,6 +59,16 @@
                 <td class="govuk-table__cell" data-sort-value="{{ reg.typeLabel }}">{{ reg.typeLabel }}</td>
               {% endif %}
               <td class="govuk-table__cell" data-sort-value="{{ reg.submissionDateIso }}">{{ reg.date or '—' }}</td>
+              {% if id == 'cancelled' %}
+                {# Tags are indicators, never controls — no link wrapped around them. #}
+                <td class="govuk-table__cell" data-sort-value="{{ reg.resubmissionStatus or 'zzz' }}">
+                  {% if reg.resubmissionStatus %}
+                    {{ govukTag({ text: reg.resubmissionStatus, classes: "govuk-tag--" + reg.resubmissionStatusColour + " govuk-!-font-size-16" }) }}
+                  {% else %}
+                    <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Not submitted</span>
+                  {% endif %}
+                </td>
+              {% endif %}
             </tr>
           {% endfor %}
         </tbody>
@@ -115,6 +130,11 @@
         Refused ({{ refusedTab.count | numComma }})
       </a>
     </li>
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'cancelled' }}">
+      <a class="govuk-tabs__tab" href="#cancelled" id="tab-cancelled">
+        Cancelled ({{ cancelledTab.count | numComma }})
+      </a>
+    </li>
   </ul>
 
   {{ renderTabPanel('pending', pendingTab,
@@ -139,6 +159,12 @@
        'refused submission{n_s}' | replace("{n_s}", "s" if refusedTab.count != 1 else ""),
        'Refused submissions',
        'No refused submissions.',
+       activeTab, producerType) }}
+
+  {{ renderTabPanel('cancelled', cancelledTab,
+       'cancelled submission{n_s}' | replace("{n_s}", "s" if cancelledTab.count != 1 else ""),
+       'Cancelled submissions',
+       'No cancelled submissions.',
        activeTab, producerType) }}
 
 </div>

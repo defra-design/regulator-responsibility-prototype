@@ -1,0 +1,25 @@
+{
+  "slug": "cancelled-tab-registration-and-csoc",
+  "title": "Add a Cancelled tab to registration and restore it for certificates",
+  "type": "new",
+  "categories": ["logic", "data", "visual"],
+  "date": "2026-09-16",
+  "why": "Option 2 had no way to see a cancelled submission. Registration had four status tabs and no Cancelled, and the certificates list had a Cancelled tab that was commented out for a stakeholder demo.\n\n**What changed**\n\n- Registration has a fifth tab, Cancelled, alongside Pending, Queried, Granted and Refused. It holds 4 direct producers and 2 compliance schemes.\n- The Cancelled panel carries a Re-submission status column, because a cancellation leaves the producer owing a new registration. It shows Pending, Queried or Granted, or \"Not submitted\" where nothing has arrived yet.\n- The certificates list shows its Cancelled tab again — 5 cancelled certificates.\n\n**Where Cancelled applies**\n\n- Registration and certificates only. Packaging data and approved and delegated people have no concept of cancellation: no record carries that status and no field models it, so a tab there would sit permanently empty.\n- This corrects a written rule. The project's data rules said Cancelled was not a registration status. The live service has always offered it as a filter, and that is now the agreed position.\n\n**Data added**\n\n- Six cancelled registrations, because there were none at all — the tab would otherwise have had nothing to show.\n- Their re-submission states are spread on purpose — two Pending, one Granted, one Queried, two with nothing yet — so the new column displays every state it can.\n- They reuse real organisations with a -C suffix on the reference number, because a cancellation ends one submission and the producer resubmits under a new one.\n\n**Also**\n\n- main's certificates list keeps its Cancelled tab hidden. Only option 2 was restored, so the two folders differ here deliberately until the demo is over.",
+  "milestones": ["cdp-migration-option-2"],
+  "pages": [
+    { "label": "Option 2 — registration, Cancelled tab", "url": "/v3/cdp-migration/option-2/registration/index?tab=cancelled" },
+    { "label": "Option 2 — certificates and statements of compliance", "url": "/v3/cdp-migration/option-2/certificates-of-compliance/certificates" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Registration tabs",
+      "before": "changes/cancelled-tab-registration-and-csoc/before--registration-tabs.png",
+      "after": "changes/cancelled-tab-registration-and-csoc/after--registration-tabs.png"
+    },
+    {
+      "label": "Certificates tabs",
+      "before": "changes/cancelled-tab-registration-and-csoc/before--certificates-tabs.png",
+      "after": "changes/cancelled-tab-registration-and-csoc/after--certificates-tabs.png"
+    }
+  ]
+}
