@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-16T13:47:27.402Z",
+  "generatedAt": "2026-09-16T13:57:05.179Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7258,6 +7258,23 @@
       }
     ],
     "cdp-migration-option-2": [
+      {
+        "slug": "option-2-lists-newest-first",
+        "title": "change(cdp-migration): sort option 2's lists newest first",
+        "body": "The three lists opened with the oldest submission at the top, so a regulator\nlanded on work from last November rather than what arrived this week.\nRegistration's Pending tab opened on 5 November 2025 and ran down to 14 August\n2026; it now opens on 14 August 2026.\n\nRegistration, approved persons and packaging data now sort by date descending\non every tab, with organisation name A to Z as the tiebreak and undated rows\nlast. The certificates list already opened newest first, so it is untouched and\nthe three now match it.\n\nThe column header had to move with the data. MoJ's sortable table honours\naria-sort on init rather than re-sorting the rows, so leaving the header at\nascending would have shown a descending arrow above ascending rows. Both sides\nare now descending, and clicking the header still flips to oldest first.\n\nAlso corrects the earlier option-2-section-lists record, which stated every tab\nsorted oldest first — that line would otherwise contradict this change.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-16",
+        "isoDate": "2026-09-16T14:57:04+01:00",
+        "fileCount": 12,
+        "commits": [
+          {
+            "sha": "d501c24558d2e87c979ebfac9996345187068fec",
+            "shortSha": "d501c24",
+            "subject": "change(cdp-migration): sort option 2's lists newest first",
+            "isoDate": "2026-09-16T14:57:04+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d501c24558d2e87c979ebfac9996345187068fec"
+          }
+        ]
+      },
       {
         "slug": "cancelled-tab-registration-and-csoc",
         "title": "feat(cdp-migration): add a Cancelled tab to registration, restore it for certificates",
