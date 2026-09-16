@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-16T15:08:42.017Z",
+  "generatedAt": "2026-09-16T15:15:09.881Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7260,12 +7260,19 @@
     "cdp-migration-option-2": [
       {
         "slug": "list-page-spacing-and-back-link",
-        "title": "fix(cdp-migration): say \"Back to home\" on the list pages and space the intro line",
-        "body": "Two tidy-ups from a review of option 2's list pages.\n\nThe back link now reads \"Back to home\" on all four submission list pages —\nregistration, approved and delegated people, packaging data and certificates.\nIt said \"Back\", where the current service says \"Back to home\".\n\nScoped to those four. Four other back links in option 2 keep \"Back\": the\ncertificate detail and cancelled submission pages go back to the certificates\nlist rather than home, so \"Back to home\" would be wrong on them, and manage your\naccount and manage organisation are not submission list pages. Those last two do\ngo home, so they now word it differently from the four that changed.\n\nThe registration heading's bottom margin also goes from 10px to 20px, so the\nPower BI intro line added earlier no longer crowds it. No value was specified,\nso this is one step up the spacing scale rather than a measured choice.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "title": "fix(cdp-migration): give the registration intro line more room below",
+        "body": "The gap between the Power BI intro line and the search box goes from 30px to\n40px, so the line is no longer tight against the search input. The heading gap\nabove it is unchanged from the previous commit.\n\n.v3-search-panel is an empty rule — no padding, no top margin — so the paragraph\nmargin is the only thing governing this gap and the change shows directly, with\nno margin collapse.\n\nNo value was specified, so this is one more step up the GOV.UK spacing scale\nrather than a measured choice.\n\nUpdates the existing change record rather than adding a second one for the same\ndesign area, and re-captures its after screenshot, which this change made stale.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
         "date": "2026-09-16",
-        "isoDate": "2026-09-16T16:08:41+01:00",
+        "isoDate": "2026-09-16T16:15:09+01:00",
         "fileCount": 9,
         "commits": [
+          {
+            "sha": "3dfa0b60c546a18ded279b854ca9636b4ca4a18c",
+            "shortSha": "3dfa0b6",
+            "subject": "fix(cdp-migration): give the registration intro line more room below",
+            "isoDate": "2026-09-16T16:15:09+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3dfa0b60c546a18ded279b854ca9636b4ca4a18c"
+          },
           {
             "sha": "a8df4059c73c09c9270a758efa312dc2933b24e9",
             "shortSha": "a8df405",
