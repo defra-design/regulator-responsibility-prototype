@@ -66,6 +66,19 @@ function repointRows (rows) {
 // organisation was identified, not a producer classification.
 var PRODUCER_TYPE_LABELS = ['Compliance scheme', 'Large producer', 'Small producer']
 
+// Registration's sub-navigation splits direct producers by size, so its three
+// values map straight onto typeLabel rather than the two-way direct/scheme
+// split. Because the sub-navigation now answers "what type is this", the list
+// carries no Registration type column.
+//
+// Registration only. Packaging data keeps the two-way split, so the two pages
+// deliberately differ here.
+var REGISTRATION_SUB_NAV = {
+  'large-producer': 'Large producer',
+  'small-producer': 'Small producer',
+  'compliance-scheme': 'Compliance scheme'
+}
+
 // Admin/Basic user person records are account roles the organisation sets up
 // for itself, not applications a regulator decides.
 var APPLICATION_TYPE_LABELS = ['Approved person', 'Delegated person']
@@ -220,8 +233,9 @@ function registerCdpMigrationOption2Routes (router) {
   // and no table. Registering both paths means either URL hits this handler.
   // The same applies to the two sections below.
   router.get([BASE + '/registration', BASE + '/registration/index'], function (req, res) {
-    var producerType = req.query['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
-    var scoped = loadRegistrations().filter(function (r) { return r.producerType === producerType })
+    var producerType = REGISTRATION_SUB_NAV[req.query['producer-type']] ? req.query['producer-type'] : 'large-producer'
+    var typeLabel = REGISTRATION_SUB_NAV[producerType]
+    var scoped = loadRegistrations().filter(function (r) { return r.typeLabel === typeLabel })
     var sort = newestFirst('submissionDateIso', 'orgName')
 
     function tabFor (status) {

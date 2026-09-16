@@ -83,7 +83,7 @@
         <div class="govuk-grid-column-three-quarters">
 
           <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Registration list — gaps between the current service and option 2</h1>
-          <p class="govuk-body-l">Option 2 drops 3 of the current service's 7 filter controls, 3 of its 6 table columns, and the ability to combine filters at all. Every field needed to close the table gaps is already in the prototype's data file.</p>
+          <p class="govuk-body-l">Option 2 drops 2 of the current service's 7 filter controls, 3 of its 6 table columns, and the ability to combine filters at all. Every field needed to close the table gaps is already in the prototype's data file.</p>
 
           <!-- ============================================ -->
           <section id="summary">
@@ -183,10 +183,10 @@
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Producer size<span class="src">Checkboxes: Large, Small</span></th>
-                  <td class="govuk-table__cell">Nothing</td>
+                  <td class="govuk-table__cell">The sub-navigation</td>
                   <td class="govuk-table__cell">
-                    <span class="status status--bad">Missing</span>
-                    <span class="src">Size is visible in the Registration type column but cannot be filtered on. 25 large and 29 small producers.</span>
+                    <span class="status status--good">Covered</span>
+                    <span class="src">Since closed. The sub-navigation splits three ways — Direct producers: Large (27), Direct producers: Small (31) and Compliance schemes (24). Still one at a time rather than a multi-select, so "large and small together" is the combined view that no longer exists.</span>
                   </td>
                 </tr>
                 <tr class="govuk-table__row">
@@ -277,7 +277,7 @@
                   <td class="govuk-table__cell"><code>orgName</code>, <code>typeLabel</code></td>
                   <td class="govuk-table__cell">
                     <span class="status status--warn">Partial</span>
-                    <span class="src">Registration type is hidden entirely on the Compliance schemes view, so a scheme row never says what size of producer it covers. The current service always says, e.g. "Compliance scheme: large producer".</span>
+                    <span class="src">The Registration type column has since been removed: the sub-navigation now names the type, so repeating it on every row said nothing. The type is therefore stated once per view rather than per row — which is fine on screen, but means a copied or exported row no longer carries it.</span>
                   </td>
                 </tr>
                 <tr class="govuk-table__row">
@@ -442,7 +442,7 @@
 
             <h3 class="govuk-heading-m">Needs a design decision first</h3>
             <ul class="govuk-list govuk-list--bullet">
-              <li><strong>Producer size, relevant year and resubmission status as filters.</strong> These have no home in the current pattern. The MoJ filter component is already installed and is the obvious candidate, but adding it alongside tabs and a sub-navigation gives three competing ways to narrow one list.</li>
+              <li><strong>Relevant year and resubmission status as filters.</strong> Producer size has since been handled by splitting the sub-navigation three ways; these two still have no home in the current pattern. The MoJ filter component is already installed and is the obvious candidate, but adding it alongside tabs and a sub-navigation gives three competing ways to narrow one list.</li>
               <li><strong>Multi-select status.</strong> Tabs cannot do it. Either statuses move into a filter panel, or regulators lose the combined view.</li>
               <li><strong>An "all registrations" view</strong>, which the sub-navigation currently makes impossible.</li>
               <li><strong>One row per scheme, or two</strong> — see above.</li>

@@ -104,8 +104,13 @@
         <ul class="moj-sub-navigation__list">
           <li class="moj-sub-navigation__item">
             <a class="moj-sub-navigation__link"
-              {% if producerType == 'direct-producer' %}aria-current="page"{% endif %}
-              href="?producer-type=direct-producer&tab={{ activeTab }}{{ _searchSuffix }}">Direct producers</a>
+              {% if producerType == 'large-producer' %}aria-current="page"{% endif %}
+              href="?producer-type=large-producer&tab={{ activeTab }}{{ _searchSuffix }}">Direct producers: Large</a>
+          </li>
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
+              {% if producerType == 'small-producer' %}aria-current="page"{% endif %}
+              href="?producer-type=small-producer&tab={{ activeTab }}{{ _searchSuffix }}">Direct producers: Small</a>
           </li>
           <li class="moj-sub-navigation__item">
             <a class="moj-sub-navigation__link"

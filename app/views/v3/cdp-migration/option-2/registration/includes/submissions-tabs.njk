@@ -22,7 +22,6 @@
 
 {# ----- Macro: render one tab panel ----- #}
 {% macro renderTabPanel (id, tab, summaryText, captionText, emptyText, activeTab, producerType) %}
-  {% set isCs = (producerType == 'compliance-scheme') %}
   <div class="govuk-tabs__panel{% if id != activeTab %} govuk-tabs__panel--hidden{% endif %}" id="{{ id }}">
     <p class="govuk-body-l govuk-!-margin-bottom-4">
       <strong>{{ tab.count }}</strong> {{ summaryText | replace("{n}", tab.count) | safe }}
@@ -38,9 +37,6 @@
             <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="none">Organisation name</th>
             <th class="govuk-table__header" scope="col" aria-sort="none">Organisation ID</th>
             <th class="govuk-table__header" scope="col" aria-sort="none">Reference number</th>
-            {% if not isCs %}
-              <th class="govuk-table__header" scope="col" aria-sort="none">Registration type</th>
-            {% endif %}
             {# descending must match the route's newest-first sort — MoJ's
                sortable table honours aria-sort on init, it does not re-sort. #}
             <th class="govuk-table__header" scope="col" aria-sort="descending" data-type="date">Date submitted</th>
@@ -57,9 +53,6 @@
               <td class="govuk-table__cell" data-sort-value="{{ reg.orgName | lower }}">{{ reg.orgName }}</td>
               <td class="govuk-table__cell">{{ reg.orgId }}</td>
               <td class="govuk-table__cell">{{ reg.refNumber }}</td>
-              {% if not isCs %}
-                <td class="govuk-table__cell" data-sort-value="{{ reg.typeLabel }}">{{ reg.typeLabel }}</td>
-              {% endif %}
               <td class="govuk-table__cell" data-sort-value="{{ reg.submissionDateIso }}">{{ reg.date or '—' }}</td>
               {% if id == 'cancelled' %}
                 {# Tags are indicators, never controls — no link wrapped around them. #}
