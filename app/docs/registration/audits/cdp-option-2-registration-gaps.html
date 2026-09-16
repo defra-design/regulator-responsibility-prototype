@@ -73,7 +73,6 @@
               <li class="moj-side-navigation__item"><a href="#filter">Filter gaps</a></li>
               <li class="moj-side-navigation__item"><a href="#combining">Combining filters</a></li>
               <li class="moj-side-navigation__item"><a href="#table">Table data gaps</a></li>
-              <li class="moj-side-navigation__item"><a href="#rows">One row per scheme, or two</a></li>
               <li class="moj-side-navigation__item"><a href="#vocab">Vocabulary that does not agree</a></li>
               <li class="moj-side-navigation__item"><a href="#close">What it would take to close</a></li>
             </ol>
@@ -368,34 +367,6 @@
               <p>
                 Every missing value is already in <code>app/data/submissions.json</code>: <code>time</code> on all 82 records, <code>year</code> on all 82, <code>resubmissionStatus</code> on 29.
                 Closing the table gaps is template work. It needs no new data, no new API field and no new route.
-              </p>
-            </div>
-          </section>
-
-          <!-- ============================================ -->
-          <section id="rows">
-            <h2 class="govuk-heading-l govuk-!-margin-top-6">One row per scheme, or two</h2>
-
-            <p class="govuk-body">
-              A compliance scheme submits twice — once covering its large producers, once its small.
-              In the data each scheme record carries both: <code>largeProducerSubmissions</code> and <code>smallProducerSubmissions</code>, populated on all 24 schemes.
-            </p>
-
-            <p class="govuk-body">
-              The current service shows these as separate rows, labelled "Compliance scheme: large producer" and "Compliance scheme: small producer".
-              Option 2 read the raw records and rendered one row per scheme, so its Compliance schemes tab showed 24 rows where the current service would show up to 48 — and the row it did show did not say which of the two submissions it represented.
-            </p>
-
-            <div class="callout callout--good">
-              <span class="label">Settled — two rows</span>
-              <p>
-                The sub-navigation now splits schemes by size as well: Compliance schemes: Large (24) and Compliance schemes: Small (22).
-                A row is one scheme's submission for one size, carrying that submission's own reference number, date and status rather than the scheme's.
-                The two do differ — Environmental Compliance &amp; Services Ltd shows R25EP4243444546-L submitted 19 August 2026 in the Large lane, where the single scheme row said R25EP4243444546 submitted 27 May 2026.
-              </p>
-              <p>
-                One exception. A cancelled scheme is its own parent record, repeating the live scheme's organisation and holding the same two submissions, so expanding it would list that scheme twice under Pending.
-                Cancellations therefore show in the Large lane only, which is why Cancelled reads 2 there and 0 under Small.
               </p>
             </div>
           </section>
