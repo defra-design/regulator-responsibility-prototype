@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-16T11:56:27.423Z",
+  "generatedAt": "2026-09-16T13:04:12.936Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7199,6 +7199,23 @@
     ],
     "cdp-migration-option-1": [
       {
+        "slug": "option-1-not-proceeding",
+        "title": "change(cdp-migration): mark option 1 as not being taken forward",
+        "body": "The option 1 card described lift and shift as a live option and linked to its\nprototype. We are not taking it forward: nothing in the Azure front end is\nportable, so every page would be rebuilt whichever option is chosen.\n\nThe card now says what the option is and that we are not doing it, drawn from\nthe CDP replatform options paper, which rates option 1 \"reject — costs more,\ndoes less, and we cannot achieve it\". The \"View prototype\" link is removed, and\nwith it the prototypeUrl on the milestone, so the same link no longer appears\nat the top of /changes?milestone=cdp-migration-option-1.\n\nThat field was rendered unguarded, so removing it would have produced a link\nwith an empty href. changes.njk now checks for it, which also makes\nprototypeUrl optional for any future milestone that has no prototype.\n\nThe option 1 prototype itself is untouched and still works — it stays as a\nrecord of what was explored. Both folder READMEs now carry the decision so the\ndocumentation does not contradict the card.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-16",
+        "isoDate": "2026-09-16T14:04:12+01:00",
+        "fileCount": 8,
+        "commits": [
+          {
+            "sha": "b96af494c741ca85c8e65a6f29d38fd9068d30e8",
+            "shortSha": "b96af49",
+            "subject": "change(cdp-migration): mark option 1 as not being taken forward",
+            "isoDate": "2026-09-16T14:04:12+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b96af494c741ca85c8e65a6f29d38fd9068d30e8"
+          }
+        ]
+      },
+      {
         "slug": null,
         "title": "feat(cdp-migration): show real registration data on option 1's list",
         "body": "Why option 1's registration list was v0's ten identical hard-coded Acme\nrows, so it could not be compared with the other options' lists.\n\nIt now shows every registration submission the option 3 registration\njourney shows — the raw submissions.json, 125 rows, newest submitted\nfirst — in the v0 table's own cell format: name over type, ID over\nreference number, date over time, relevant year, and uppercase\nsubmission and resubmission status tags. A new option-1 route file\nsupplies the data; the template builds the rows.\n\nThe filter still does nothing, as in v0, and each row opens v0's static\norganisation details page.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
@@ -7291,6 +7308,23 @@
       }
     ],
     "cdp-migration-option-3": [
+      {
+        "slug": "option-1-not-proceeding",
+        "title": "change(cdp-migration): mark option 1 as not being taken forward",
+        "body": "The option 1 card described lift and shift as a live option and linked to its\nprototype. We are not taking it forward: nothing in the Azure front end is\nportable, so every page would be rebuilt whichever option is chosen.\n\nThe card now says what the option is and that we are not doing it, drawn from\nthe CDP replatform options paper, which rates option 1 \"reject — costs more,\ndoes less, and we cannot achieve it\". The \"View prototype\" link is removed, and\nwith it the prototypeUrl on the milestone, so the same link no longer appears\nat the top of /changes?milestone=cdp-migration-option-1.\n\nThat field was rendered unguarded, so removing it would have produced a link\nwith an empty href. changes.njk now checks for it, which also makes\nprototypeUrl optional for any future milestone that has no prototype.\n\nThe option 1 prototype itself is untouched and still works — it stays as a\nrecord of what was explored. Both folder READMEs now carry the decision so the\ndocumentation does not contradict the card.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-16",
+        "isoDate": "2026-09-16T14:04:12+01:00",
+        "fileCount": 8,
+        "commits": [
+          {
+            "sha": "b96af494c741ca85c8e65a6f29d38fd9068d30e8",
+            "shortSha": "b96af49",
+            "subject": "change(cdp-migration): mark option 1 as not being taken forward",
+            "isoDate": "2026-09-16T14:04:12+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b96af494c741ca85c8e65a6f29d38fd9068d30e8"
+          }
+        ]
+      },
       {
         "slug": "option-2-section-lists",
         "title": "fix(cdp-migration): serve option 2's section lists on the bare path too",
