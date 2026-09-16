@@ -34,15 +34,6 @@
       <p class="govuk-hint">Accepted re-submissions are not shown here.</p>
     {% endif %}
 
-    {# A link rather than a button: it submits nothing, it leaves the page with
-       the whole tab. Rendered outside the has-rows guard so an empty tab still
-       offers the download — that file is the title and header rows on their
-       own. app-table-download upgrades the click to carry the table's current
-       sort order; without JS it is a plain GET of the tab's default order. #}
-    <p class="govuk-body govuk-!-margin-bottom-4">
-      <a class="govuk-link" data-module="app-table-download" href="/{{ version }}/certificates-of-compliance/main/export-list?tab={{ id }}&amp;producer-type={{ producerType }}{% if searchTerm %}&amp;search={{ searchTerm }}{% endif %}">Download list (CSV)</a>
-    </p>
-
     {% if tab.data and tab.data.length > 0 %}
       {# Horizontal scroll on narrow viewports so the table never overflows the page. #}
       <div class="v3-table-scroll">
@@ -151,6 +142,15 @@
     {% endif %}
   </div>
 {% endmacro %}
+
+{# The download, above the tabs, because it is a download of all of them.
+
+   A link rather than a button: it submits nothing, it leaves the page with the
+   whole population. Named for the format it actually serves, as the per-tab
+   links it replaced were. Mirrors certificates--v2 in main. #}
+<p class="govuk-body govuk-!-margin-bottom-4">
+  <a class="govuk-link" href="/{{ version }}/certificates-of-compliance/main/export-all?producer-type={{ producerType }}">Download report (CSV)</a>
+</p>
 
 <div class="govuk-tabs" data-module="govuk-tabs">
 

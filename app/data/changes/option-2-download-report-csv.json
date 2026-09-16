@@ -1,0 +1,25 @@
+{
+  "slug": "option-2-download-report-csv",
+  "title": "Swap the per-tab downloads for one report download",
+  "type": "change",
+  "categories": ["logic", "content"],
+  "date": "2026-09-16",
+  "why": "Every tab on option 2's certificates list carried its own Download list (CSV), so counting anything across the year meant opening four files and matching them up by hand.\n\n**What changed**\n\n- The per-tab Download list (CSV) links are gone.\n- One Download report (CSV) now sits above the tabs, under the producer-type sub-navigation.\n- It serves the whole population for the lane you are in: every direct producer, or every compliance scheme, whatever state each one is in.\n\n**Trade-off**\n\n- The file is the whole population rather than the tab being read, so a regulator who wanted only the tab in front of them now filters the file. The tabs' own counts are what they came for.\n\n**Scope**\n\n- Option 2 only. The main certificates list is untouched and keeps its per-tab downloads.\n- It matches certificates--v2 in main, where this was designed first.\n- The link reuses the export route option 2's per-tab links already pointed at, so the file and the screen cannot disagree.",
+  "pages": [
+    {
+      "label": "Option 2 certificates — compliance schemes",
+      "url": "/v3/cdp-migration/option-2/certificates-of-compliance/certificates?producer-type=compliance-scheme"
+    },
+    {
+      "label": "Option 2 certificates — direct producers",
+      "url": "/v3/cdp-migration/option-2/certificates-of-compliance/certificates?producer-type=direct-producer"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Certificates list",
+      "before": "changes/option-2-download-report-csv/before--certificates-list.png",
+      "after": "changes/option-2-download-report-csv/after--certificates-list.png"
+    }
+  ]
+}
