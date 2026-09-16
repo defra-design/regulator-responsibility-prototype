@@ -141,6 +141,15 @@
         </ul>
       </nav>
 
+      {# The download, above the tabs, because it is a download of all of them.
+
+         A link rather than a button: it submits nothing, it leaves the page
+         with the whole lane. Named for the format it actually serves. Mirrors
+         the certificates list. #}
+      <p class="govuk-body govuk-!-margin-bottom-4">
+        <a class="govuk-link" href="/{{ version }}/cdp-migration/option-2/registration/export-all?producer-type={{ producerType }}">Download report (CSV)</a>
+      </p>
+
       {% include "v3/cdp-migration/option-2/registration/includes/submissions-tabs.njk" %}
 
     </div>

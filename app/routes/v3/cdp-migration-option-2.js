@@ -484,6 +484,67 @@ function registerCdpMigrationOption2Routes (router) {
   })
 
   // ------------------------------------------
+  // GET /registration/export-all — the sub-navigation's whole lane
+  // ------------------------------------------
+  //
+  // One file of every submission in the lane being read, whatever state each
+  // one is in, so the reader filters the Status column rather than opening a
+  // file per tab. The certificates list's Download report (CSV) works the same
+  // way; this is registration's own, because main's export routes carry
+  // certificate data — a different shape and a different status vocabulary.
+  //
+  // Built from the same scoped-and-overridden rows the list renders, so a
+  // decision taken in option 2 reads the same in the file as on screen.
+  function csvEscape (val) {
+    return '"' + String(val === undefined || val === null ? '' : val).replace(/"/g, '""') + '"'
+  }
+
+  router.get(BASE + '/registration/export-all', function (req, res) {
+    var requested = req.query['producer-type']
+    var producerType = LEGACY_SUB_NAV[requested] ||
+      (REGISTRATION_SUB_NAV[requested] ? requested : 'large-producer')
+
+    var rows = withStatusOverrides(scopedRegistrations(producerType), req)
+      .sort(newestFirst('submissionDateIso', 'orgName'))
+
+    // The list's own columns, then the contact details a regulator chases a
+    // submission on. Status is a column here and not on screen, because each
+    // tab is a single status and this file is all of them at once.
+    var columns = [
+      { label: 'Organisation name', value: function (r) { return r.orgName } },
+      { label: 'Organisation ID', value: function (r) { return r.orgId } },
+      { label: 'Reference number', value: function (r) { return r.refNumber } },
+      { label: 'Date submitted', value: function (r) { return r.date } },
+      { label: 'Status', value: function (r) { return r.registrationStatus } },
+      { label: 'Telephone', value: function (r) { return r.telephone } },
+      { label: 'Email', value: function (r) { return r.email } }
+    ]
+
+    var downloadedOn = new Date()
+    var titleDate = downloadedOn.toLocaleDateString('en-GB', {
+      weekday: 'long', day: 'numeric', month: 'long'
+    })
+
+    // A title row above the header, so a file opened away from the service
+    // still says which list it is and when it was taken.
+    var lines = [csvEscape((REGISTRATION_SUB_NAV[producerType] || 'Large producer') +
+      ' registration submissions, ' + titleDate)]
+    lines.push(columns.map(function (col) { return csvEscape(col.label) }).join(','))
+    rows.forEach(function (row) {
+      lines.push(columns.map(function (col) { return csvEscape(col.value(row)) }).join(','))
+    })
+
+    var pad = function (n) { return String(n).padStart(2, '0') }
+    var fileDate = pad(downloadedOn.getDate()) + '-' + pad(downloadedOn.getMonth() + 1) +
+      '-' + downloadedOn.getFullYear()
+
+    res.setHeader('Content-Type', 'text/csv')
+    res.setHeader('Content-Disposition', 'attachment; filename="registration-' +
+      producerType + '-all-' + fileDate + '.csv"')
+    res.send(lines.join('\n'))
+  })
+
+  // ------------------------------------------
   // Registration details, and the grant / query / refuse journeys
   // ------------------------------------------
   //
