@@ -88,15 +88,20 @@
 {% endif %}
 
 <div class="govuk-!-margin-top-7">
+  {# The hint is held to two-thirds so its line length stays readable across
+     the full width of the card, and the amount field is sized to what it
+     holds — ten characters covers the largest total on any of these pages —
+     rather than running most of the card's width. #}
   {{ govukInput({
     id: "offline-payment",
     name: "offline-payment",
-    classes: "govuk-input--width-20",
+    classes: "govuk-input--width-10",
     label: {
       text: "Offline payment details"
     },
     hint: {
-      text: "Include details of any offline payments, for example, £600.00 or £193.54. Adjustments can also be added, including for negative amounts."
+      text: "Include details of any offline payments, for example, £600.00 or £193.54. Adjustments can also be added, including for negative amounts.",
+      classes: "govuk-!-width-two-thirds"
     },
     prefix: {
       text: "£"
