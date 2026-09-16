@@ -30,11 +30,13 @@
     {% endfor %}
   {% endfor %}
 
+  {# The sub-total amount stays at normal weight; only the total outstanding
+     is bold, as on the live service. #}
   {% set _ = feeRows.push([
     { text: "Sub-total", classes: "govuk-!-font-weight-bold" },
     { text: "" },
     { text: "" },
-    { html: "<strong>£" + (fees.formattedSubTotal or fees.subTotal) + "</strong>", format: "numeric" }
+    { text: "£" + (fees.formattedSubTotal or fees.subTotal), format: "numeric" }
   ]) %}
   {% set _ = feeRows.push([
     { text: "Total outstanding", classes: "govuk-!-font-weight-bold" },
