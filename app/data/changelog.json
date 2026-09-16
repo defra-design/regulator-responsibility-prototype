@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-16T11:52:20.221Z",
+  "generatedAt": "2026-09-16T11:56:27.423Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7243,12 +7243,19 @@
     "cdp-migration-option-2": [
       {
         "slug": "option-2-section-lists",
-        "title": "feat(cdp-migration): put option 2's three remaining sections on the certificates list template",
-        "body": "Registration, approved persons and packaging data were placeholders showing\n`[Content to go here]`, so option 2 could not be walked through or compared\nagainst the other options. Each now uses the certificates and statements of\ncompliance page template — search, a type sub-navigation and status tabs over\na sortable table — reading its own section's data.\n\nAllocation is left out, which is what separates this option from option 3: no\n\"Assigned to me\" tab, no \"Assigned to\" column, no checkboxes, no assign\nbuttons. Each tab is a single status, so there is no status column either.\n\nEach section keeps its own status vocabulary and its own split rather than\nbeing forced into the certificates one — registration stays Pending, Queried,\nGranted, Refused, and approved persons splits by approved/delegated person.\nThe list shapes and wording are carried across from the allocation mirrors\nunder app/views/v3/caseworking/ with the allocation stripped out.\n\nOrganisation names are plain text, not links: no detail page for these three\nsections is ported into option 2 yet, so linking them would 404.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "title": "fix(cdp-migration): serve option 2's section lists on the bare path too",
+        "body": "The three section pages are index.njk, so the Prototype Kit auto-served them\nat the bare section path as well as at /index. An auto-served render gets\nnone of the data the route builds: the tabs showed empty counts and no table\nat all, on a URL a reader reaches just by trimming /index off the address.\n\nEach handler is now bound to both paths, so either URL renders the real list.\nCaught by the route audit on the previous commit.\n\nAlso tightens two bullets in the change record that said \"no allocation\" and\n\"no detail page\" twice in consecutive sentences.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
         "date": "2026-09-16",
-        "isoDate": "2026-09-16T12:52:19+01:00",
+        "isoDate": "2026-09-16T12:56:27+01:00",
         "fileCount": 17,
         "commits": [
+          {
+            "sha": "8aaaef4597fa2c1c95e5fc413007b308f910bb68",
+            "shortSha": "8aaaef4",
+            "subject": "fix(cdp-migration): serve option 2's section lists on the bare path too",
+            "isoDate": "2026-09-16T12:56:27+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/8aaaef4597fa2c1c95e5fc413007b308f910bb68"
+          },
           {
             "sha": "ae3f19b3c609713d38590f8d007d33eb31965277",
             "shortSha": "ae3f19b",
@@ -7286,12 +7293,19 @@
     "cdp-migration-option-3": [
       {
         "slug": "option-2-section-lists",
-        "title": "feat(cdp-migration): put option 2's three remaining sections on the certificates list template",
-        "body": "Registration, approved persons and packaging data were placeholders showing\n`[Content to go here]`, so option 2 could not be walked through or compared\nagainst the other options. Each now uses the certificates and statements of\ncompliance page template — search, a type sub-navigation and status tabs over\na sortable table — reading its own section's data.\n\nAllocation is left out, which is what separates this option from option 3: no\n\"Assigned to me\" tab, no \"Assigned to\" column, no checkboxes, no assign\nbuttons. Each tab is a single status, so there is no status column either.\n\nEach section keeps its own status vocabulary and its own split rather than\nbeing forced into the certificates one — registration stays Pending, Queried,\nGranted, Refused, and approved persons splits by approved/delegated person.\nThe list shapes and wording are carried across from the allocation mirrors\nunder app/views/v3/caseworking/ with the allocation stripped out.\n\nOrganisation names are plain text, not links: no detail page for these three\nsections is ported into option 2 yet, so linking them would 404.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "title": "fix(cdp-migration): serve option 2's section lists on the bare path too",
+        "body": "The three section pages are index.njk, so the Prototype Kit auto-served them\nat the bare section path as well as at /index. An auto-served render gets\nnone of the data the route builds: the tabs showed empty counts and no table\nat all, on a URL a reader reaches just by trimming /index off the address.\n\nEach handler is now bound to both paths, so either URL renders the real list.\nCaught by the route audit on the previous commit.\n\nAlso tightens two bullets in the change record that said \"no allocation\" and\n\"no detail page\" twice in consecutive sentences.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
         "date": "2026-09-16",
-        "isoDate": "2026-09-16T12:52:19+01:00",
+        "isoDate": "2026-09-16T12:56:27+01:00",
         "fileCount": 17,
         "commits": [
+          {
+            "sha": "8aaaef4597fa2c1c95e5fc413007b308f910bb68",
+            "shortSha": "8aaaef4",
+            "subject": "fix(cdp-migration): serve option 2's section lists on the bare path too",
+            "isoDate": "2026-09-16T12:56:27+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/8aaaef4597fa2c1c95e5fc413007b308f910bb68"
+          },
           {
             "sha": "ae3f19b3c609713d38590f8d007d33eb31965277",
             "shortSha": "ae3f19b",
