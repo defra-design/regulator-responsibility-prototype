@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-16T14:16:19.449Z",
+  "generatedAt": "2026-09-16T14:18:50.600Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7258,6 +7258,23 @@
       }
     ],
     "cdp-migration-option-2": [
+      {
+        "slug": null,
+        "title": "revert(cdp-migration): put the Cancelled tab column back to Re-submission status",
+        "body": "Reverts the rename made earlier today. Option 2's registration and certificates\nCancelled tabs read \"Re-submission status\" again, as they did before. The route\ncomment and the cancelled-tab change record go back with them.\n\nThe change record for the rename, app/data/changes/final-submission-status-label.json,\nis deleted along with its four screenshots. The prototype ends up exactly where\nit started, so there is no design change left to describe, and a record of a\nrename undone the same day would only mislead anyone reading /changes. The\ncommits remain in git history.\n\nNothing outside option 2 was touched at any point: main's certificates list and\nthe shared workflow config in app/lib/allocation-workflows.js were never part of\nthe rename and are unchanged.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-16",
+        "isoDate": "2026-09-16T15:18:50+01:00",
+        "fileCount": 9,
+        "commits": [
+          {
+            "sha": "3652042a5817ae67a11b2d66d2a9159ca6d01c3b",
+            "shortSha": "3652042",
+            "subject": "revert(cdp-migration): put the Cancelled tab column back to Re-submission status",
+            "isoDate": "2026-09-16T15:18:50+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3652042a5817ae67a11b2d66d2a9159ca6d01c3b"
+          }
+        ]
+      },
       {
         "slug": "registration-search-reference-number-label",
         "title": "fix(cdp-migration): say that registration search matches reference numbers",
