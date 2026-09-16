@@ -44,6 +44,7 @@ for example `/public/submission-files/packaging-data/sample-2025-h2.csv`.
 
 - **`app/assets/compliance-checklist/dp-large/`** — the EA's working checklists.
   Regulators fill these in; producers do not submit them.
-- **`app/assets/csoc-download-baseline/` and `csoc-download-current/`** —
-  snapshots of downloads the service produces, kept for a before and after
-  comparison.
+
+The prototype's own downloads, such as the certificates and statements of
+compliance report, are generated when the user asks for them, so there are no
+stored copies to keep in step.

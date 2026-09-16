@@ -22,14 +22,6 @@ const ORG_DETAILS_DIR = path.join(__dirname, '../assets/submission-files/organis
 const BRAND_DIR = path.join(__dirname, '../assets/submission-files/brand');
 const PARTNER_DIR = path.join(__dirname, '../assets/submission-files/partner');
 const CHECKLIST_DIR = path.join(__dirname, '../assets/compliance-checklist/dp-large');
-// Frozen copies of the two CSoC downloads as they stood before 10 September
-// 2026, so a reader can put them beside what the routes serve now and see what
-// changed. Snapshots, not live data — nothing regenerates them.
-const CSOC_BASELINE_DIR = path.join(__dirname, '../assets/csoc-download-baseline');
-// The same two downloads after 10 September 2026. Held as a snapshot as well as
-// served live, so the cell-by-cell comparison is a diff of two fixed files
-// rather than of a moving target — see scripts/generate-csv-comparison.js.
-const CSOC_CURRENT_DIR = path.join(__dirname, '../assets/csoc-download-current');
 
 // Registry of the published example files. `title`/`description` mirror the
 // GOV.UK publication page verbatim; do not reword.
@@ -120,73 +112,6 @@ const REGISTRY = [
     dir: CHECKLIST_DIR,
     title: 'Packaging data (POM) checklist 2026 — H2 version',
     caption: 'Compliance checklist',
-    internal: true
-  },
-  // The CSoC downloads as they stood before 10 September 2026. Reached from the
-  // comparison doc rather than the submission-files index — these are not
-  // packaging submissions, so they are internal.
-  {
-    id: 'csoc-current-report-dp',
-    file: 'report-direct-producers.csv',
-    dir: CSOC_CURRENT_DIR,
-    title: 'Data viz - v1, direct producers — after 10 September 2026',
-    caption: 'CSoC download snapshot',
-    internal: true
-  },
-  {
-    id: 'csoc-current-report-cs',
-    file: 'report-compliance-schemes.csv',
-    dir: CSOC_CURRENT_DIR,
-    title: 'Data viz - v1, compliance schemes — after 10 September 2026',
-    caption: 'CSoC download snapshot',
-    internal: true
-  },
-  {
-    id: 'csoc-current-list-dp',
-    file: 'list-direct-producers.csv',
-    dir: CSOC_CURRENT_DIR,
-    title: 'Reporting in workflow - v2, direct producers — after 10 September 2026',
-    caption: 'CSoC download snapshot',
-    internal: true
-  },
-  {
-    id: 'csoc-current-list-cs',
-    file: 'list-compliance-schemes.csv',
-    dir: CSOC_CURRENT_DIR,
-    title: 'Reporting in workflow - v2, compliance schemes — after 10 September 2026',
-    caption: 'CSoC download snapshot',
-    internal: true
-  },
-  {
-    id: 'csoc-baseline-report-dp',
-    file: 'report-direct-producers.csv',
-    dir: CSOC_BASELINE_DIR,
-    title: 'Data viz - v1, direct producers — before 10 September 2026',
-    caption: 'CSoC download baseline',
-    internal: true
-  },
-  {
-    id: 'csoc-baseline-report-cs',
-    file: 'report-compliance-schemes.csv',
-    dir: CSOC_BASELINE_DIR,
-    title: 'Data viz - v1, compliance schemes — before 10 September 2026',
-    caption: 'CSoC download baseline',
-    internal: true
-  },
-  {
-    id: 'csoc-baseline-list-dp',
-    file: 'list-direct-producers.csv',
-    dir: CSOC_BASELINE_DIR,
-    title: 'Reporting in workflow - v2, direct producers — before 10 September 2026',
-    caption: 'CSoC download baseline',
-    internal: true
-  },
-  {
-    id: 'csoc-baseline-list-cs',
-    file: 'list-compliance-schemes.csv',
-    dir: CSOC_BASELINE_DIR,
-    title: 'Reporting in workflow - v2, compliance schemes — before 10 September 2026',
-    caption: 'CSoC download baseline',
     internal: true
   }
 ];
