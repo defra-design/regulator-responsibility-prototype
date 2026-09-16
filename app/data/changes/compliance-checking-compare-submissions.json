@@ -2,15 +2,36 @@
   "slug": "compliance-checking-compare-submissions",
   "title": "Make Compare submissions work on the compliance checks producer view",
   "type": "bug",
-  "categories": ["logic", "data"],
+  "categories": [
+    "logic",
+    "data"
+  ],
   "date": "2026-09-15",
-  "why": "The Compare submissions and Compare with registration data buttons on the compliance checks producer view did nothing when pressed.\n\n**The problem**\n\n- The buttons were never connected to anything, so pressing them reloaded the same page.\n- The producer on this page, Premier Packaging Manufacturers Ltd (552103), had no comparison data, so there was nothing to compare.\n\n**What changed**\n\n- The buttons now work the same way as on the producer view. Tick rows, press a button, and the comparison results open.\n- This works on both the packaging data and registrations sections.\n- Back to the organisation returns to the section you came from.\n- Premier Packaging now has comparison data that matches the periods and submissions shown on the page. It shows 3 things to look at: household plastic up 36%, importer activity changed, and declared tonnage 19% above reported tonnage.\n\n**Also**\n\n- Premier Packaging now also appears in the compare historical data producer search.\n- Comparing a registration with packaging data now uses the previous year's packaging data, so the 2026 registration is checked against 2025 data.\n- No other producer's comparison data changed.",
-  "milestones": ["caseworking-compliance-workflows"],
-  "needs": ["AI-1", "MA-1"],
+  "why": "The Compare submissions and Compare with registration data buttons on the compliance checks producer view did nothing when pressed.\n\n**The problem**\n\n- The buttons were never connected to anything, so pressing them reloaded the same page.\n- The producer on this page, Premier Packaging Manufacturers Ltd (552103), had no comparison data, so there was nothing to compare.\n\n**What changed**\n\n- The buttons now work the same way as on the producer view. Tick rows, press a button, and the comparison results open.\n- This works on both the packaging data and registrations sections.\n- Back to the organisation returns to the section you came from.\n- Premier Packaging now has comparison data that matches the periods and submissions shown on the page. It shows 3 things to look at: household plastic up 36%, importer activity changed, and declared tonnage 19% above reported tonnage.\n\n**Also**\n\n- Premier Packaging now also appears in the compare historical data producer search.\n- Comparing a registration with packaging data now uses the previous year's packaging data, so the 2026 registration is checked against 2025 data.\n- Compare data across reporting periods on the Experiments tab now lists compliance checks as a way in, alongside the regulator index, producer view and caseworker queues.\n- No other producer's comparison data changed.",
+  "milestones": [
+    "caseworking-compliance-workflows"
+  ],
+  "needs": [
+    "AI-1",
+    "MA-1"
+  ],
   "pages": [
-    { "label": "Compliance checks producer view — packaging data", "url": "/v3/caseworking/compliance-checking?view=producer&section=packaging" },
-    { "label": "Compliance checks producer view — registrations", "url": "/v3/caseworking/compliance-checking?view=producer&section=registrations" },
-    { "label": "Comparison results — 2025 H2 against 2024 H2", "url": "/v3/caseworking/data-comparison/results?orgId=552103&type=packaging&mode=selected&refs=h2-current&refs=P24EP5521030002&return=%2Fv3%2Fcaseworking%2Fcompliance-checking%3Fview%3Dproducer%26section%3Dpackaging" }
+    {
+      "label": "Compliance checks producer view — packaging data",
+      "url": "/v3/caseworking/compliance-checking?view=producer&section=packaging"
+    },
+    {
+      "label": "Compliance checks producer view — registrations",
+      "url": "/v3/caseworking/compliance-checking?view=producer&section=registrations"
+    },
+    {
+      "label": "Comparison results — 2025 H2 against 2024 H2",
+      "url": "/v3/caseworking/data-comparison/results?orgId=552103&type=packaging&mode=selected&refs=h2-current&refs=P24EP5521030002&return=%2Fv3%2Fcaseworking%2Fcompliance-checking%3Fview%3Dproducer%26section%3Dpackaging"
+    },
+    {
+      "label": "Experiments tab — Compare data across reporting periods",
+      "url": "/?tab=caseworking&section=experiments#checking-compare-data"
+    }
   ],
   "samples": [
     {
