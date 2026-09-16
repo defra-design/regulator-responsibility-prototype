@@ -1,0 +1,19 @@
+{
+  "slug": "registration-search-reference-number-label",
+  "title": "Say that registration search matches reference numbers",
+  "type": "fix",
+  "categories": ["content"],
+  "date": "2026-09-16",
+  "why": "Registration's search already matched reference numbers, but its label only mentioned organisation name and ID, so nobody would have known to try.\n\n**What changed**\n\n- The label now reads \"Search by organisation name, ID or reference number\".\n- Nothing about the search itself changed. It matched reference numbers before this and it matches them now — the capability was there, the wording hid it.\n\n**What it finds**\n\n- A full reference number returns that submission: R25EP1718192021 returns 1 result.\n- A partial one works too: R26EP returns 21.\n- Organisation name and ID are unaffected: Betapack returns 3, and the ID 767778 returns 3.\n\n**Where it does not apply**\n\n- Registration only, as asked. Packaging data also matches reference numbers but keeps the shorter label, so those two pages now describe the same behaviour differently.\n- The gaps audit no longer lists this as outstanding work. The related gap that does remain: the current service has two separate boxes — organisation name, and organisation ID or reference number — so a caseworker there can search a name and a reference number at the same time. Option 2 has one box and takes one term.",
+  "milestones": ["cdp-migration-option-2"],
+  "pages": [
+    { "label": "Option 2 — registration submissions", "url": "/v3/cdp-migration/option-2/registration/index" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Registration search",
+      "before": "changes/registration-search-reference-number-label/before--registration-search.png",
+      "after": "changes/registration-search-reference-number-label/after--registration-search.png"
+    }
+  ]
+}
