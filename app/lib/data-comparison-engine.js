@@ -737,8 +737,8 @@ function buildRegistrationTrend (producer, sub, yearsBack) {
 // Representative full submission files for download (one sample per process —
 // the prototype links both sides of a comparison to the file for that process).
 const DOWNLOAD_FILES = {
-  packaging: '/public/sample-uploads/sample-packaging-data-file-2025-H2.csv',
-  registration: '/public/sample-uploads/sample-registration-file.csv'
+  packaging: '/public/submission-files/packaging-data/sample-2025-h2.csv',
+  registration: '/public/submission-files/organisation-details/sample-registration.csv'
 };
 
 // Decorate: sort issues red-first, attach tags, compute counts, attach the

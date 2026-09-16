@@ -8,7 +8,7 @@
 //
 // ISOLATED: own route + own view (views/v3/caseworking/submission-files/).
 // Data comes from the shared loader (lib/submission-files.js), which parses the
-// CSVs in app/docs/caseworking/submission-files/.
+// CSVs in app/assets/submission-files/ (see that folder's README).
 //
 // URL: /v3/caseworking/submission-files
 //   (no params)     -> list of available example files

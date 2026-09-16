@@ -1,8 +1,8 @@
 // ============================================
 // SUBMISSION FILES — shared CSV loader
 // ============================================
-// Loads the example packaging-data submission files published on GOV.UK
-// (app/docs/caseworking/submission-files/*.csv) and parses them into
+// Loads the example submission files in app/assets/submission-files/ (see its
+// README for what is there and where each file came from) and parses them into
 // { headers, rows } so any POC can render them in-system with the shared
 // data-table component (app/views/includes/data-table.njk).
 //
@@ -15,8 +15,12 @@
 const fs = require('fs');
 const path = require('path');
 
-const FILES_DIR = path.join(__dirname, '../docs/caseworking/submission-files');
-const SAMPLE_UPLOADS_DIR = path.join(__dirname, '../assets/sample-uploads');
+// Every example submission file lives under app/assets/submission-files/, in a
+// folder per file type, so there is one place to look for them.
+const PACKAGING_DIR = path.join(__dirname, '../assets/submission-files/packaging-data');
+const ORG_DETAILS_DIR = path.join(__dirname, '../assets/submission-files/organisation-details');
+const BRAND_DIR = path.join(__dirname, '../assets/submission-files/brand');
+const PARTNER_DIR = path.join(__dirname, '../assets/submission-files/partner');
 const CHECKLIST_DIR = path.join(__dirname, '../assets/compliance-checklist/dp-large');
 // Frozen copies of the two CSoC downloads as they stood before 10 September
 // 2026, so a reader can put them beside what the routes serve now and see what
@@ -29,7 +33,7 @@ const CSOC_CURRENT_DIR = path.join(__dirname, '../assets/csoc-download-current')
 
 // Registry of the published example files. `title`/`description` mirror the
 // GOV.UK publication page verbatim; do not reword.
-// `dir` overrides where the CSV is read from (defaults to FILES_DIR).
+// `dir` overrides where the CSV is read from (defaults to PACKAGING_DIR).
 // `internal: true` entries are loadable by id via getSubmissionFile() but are
 // excluded from listSubmissionFiles() so they don't show on the /submission-files
 // index — used for files consumed by a specific POC rather than published there.
@@ -38,37 +42,60 @@ const CSOC_CURRENT_DIR = path.join(__dirname, '../assets/csoc-download-current')
 const REGISTRY = [
   {
     id: '2025-lp',
-    file: 'packaging_data_example_file_2025_LP_submission_v4.csv',
+    file: 'example-2025-large-producer.csv',
     title: 'Example file for large producer 2025 submissions'
   },
   {
     id: '2025-sp',
-    file: 'packaging_data_example_file_2025_SP_submission.csv',
+    file: 'example-2025-small-producer.csv',
     title: 'Example file for small producer 2025 submissions'
   },
   {
     id: '2025-cs',
-    file: 'packaging_data_example_file_2025_CS_submission_v4.csv',
+    file: 'example-2025-compliance-scheme.csv',
     title: 'Example file for 2025 compliance scheme submissions'
   },
   {
     id: '2023-2024',
-    file: 'packaging_data_example_file_2023_2024_submissions.csv',
+    file: 'example-2023-2024.csv',
     title: 'Example for 2023/2024 submissions'
   },
   {
     id: 'registration',
-    file: 'sample-registration-file.csv',
-    dir: SAMPLE_UPLOADS_DIR,
+    file: 'sample-registration.csv',
+    dir: ORG_DETAILS_DIR,
     title: 'Example registration submission file',
     caption: 'Registration submission',
     internal: true
   },
   {
     id: 'sample-packaging-h2',
-    file: 'sample-packaging-data-file-2025-H2.csv',
-    dir: SAMPLE_UPLOADS_DIR,
+    file: 'sample-2025-h2.csv',
     title: 'Sample packaging data file',
+    internal: true
+  },
+  {
+    id: 'registration-small',
+    file: 'sample-registration-small-producer.csv',
+    dir: ORG_DETAILS_DIR,
+    title: 'Example small producer registration file',
+    caption: 'Registration submission',
+    internal: true
+  },
+  {
+    id: 'brand',
+    file: 'template-brand-details.csv',
+    dir: BRAND_DIR,
+    title: 'Brand information template',
+    caption: 'Brand information',
+    internal: true
+  },
+  {
+    id: 'partner',
+    file: 'template-partner-details.csv',
+    dir: PARTNER_DIR,
+    title: 'Partner information template',
+    caption: 'Partner information',
     internal: true
   },
   {
@@ -214,7 +241,7 @@ function parseCsv (text) {
 
 // Parse one registry entry into { id, title, file, headers, rows, rowCount }.
 function loadFile (entry) {
-  const text = fs.readFileSync(path.join(entry.dir || FILES_DIR, entry.file), 'utf8');
+  const text = fs.readFileSync(path.join(entry.dir || PACKAGING_DIR, entry.file), 'utf8');
   const parsed = parseCsv(text);
   const headers = parsed.length ? parsed[0] : [];
   const rows = parsed.slice(1);
@@ -252,7 +279,7 @@ function getSubmissionFile (id) {
 // Absolute path to a file's CSV on disk (for streaming a download), or null.
 function getSubmissionFilePath (id) {
   const entry = REGISTRY.find(function (e) { return e.id === id; });
-  return entry ? path.join(entry.dir || FILES_DIR, entry.file) : null;
+  return entry ? path.join(entry.dir || PACKAGING_DIR, entry.file) : null;
 }
 
 module.exports = { listSubmissionFiles, getSubmissionFile, getSubmissionFilePath };
