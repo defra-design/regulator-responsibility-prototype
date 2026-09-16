@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b0c0c">
 
   <title>Registration list — gaps between the current service and option 2</title>
-  <meta name="description" content="What the option 2 registration list drops from the current service: 4 filter controls, 3 table columns, and the ability to combine filters at all.">
+  <meta name="description" content="What the option 2 registration list drops from the current service: 2 table columns whose data sits unused, and the ability to combine filters at all.">
   <meta name="artifact-type" content="audit">
   <meta name="artifact-date" content="2026-09-16">
 
@@ -73,7 +73,6 @@
               <li class="moj-side-navigation__item"><a href="#filter">Filter gaps</a></li>
               <li class="moj-side-navigation__item"><a href="#combining">Combining filters</a></li>
               <li class="moj-side-navigation__item"><a href="#table">Table data gaps</a></li>
-              <li class="moj-side-navigation__item"><a href="#vocab">Vocabulary that does not agree</a></li>
               <li class="moj-side-navigation__item"><a href="#close">What it would take to close</a></li>
             </ol>
           </nav>
@@ -82,7 +81,7 @@
         <div class="govuk-grid-column-three-quarters">
 
           <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Registration list — gaps between the current service and option 2</h1>
-          <p class="govuk-body-l">Reviewed 16 September 2026, filters and columns both. Six of the seven filter controls are agreed as covered. What is left is not a list of defects: one open gap (resubmission status), two questions to put to users (submission time, relevant year), and one piece of planned work (opening a submission). Every field involved is already in the prototype's data file.</p>
+          <p class="govuk-body-l">Reviewed 16 September 2026, filters and columns both. Every filter control is now accounted for. What is left is not a list of defects: two questions to put to users (submission time, relevant year) and one piece of planned work (opening a submission). Every field involved is already in the prototype's data file.</p>
 
           <!-- ============================================ -->
           <section id="summary">
@@ -151,8 +150,8 @@
             <div class="callout callout--decision">
               <span class="label">Reviewed 16 September 2026</span>
               <p>
-                Each row below was walked through and given a verdict. Six of the seven are accepted as covered, on the grounds that a tab or the sub-navigation answers the same question.
-                Resubmission status is the one gap still open. Relevant year is accepted as covered but carries a caveat worth reading, and an open question about whether it is a real user need at all.
+                Each row below was walked through and given a verdict. Every control is accounted for, on the grounds that a tab or the sub-navigation answers the same question.
+                Re-submission status was then closed by design: the tabs carry the end state, and the Cancelled tab keeps the column. Relevant year carries a caveat worth reading, and an open question about whether it is a real user need at all.
               </p>
             </div>
 
@@ -206,12 +205,12 @@
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Resubmission status<span class="src">Checkboxes: Pending, Accepted, Rejected</span></th>
-                  <td class="govuk-table__cell">Nothing</td>
+                  <td class="govuk-table__cell">The status tabs, and the Cancelled tab's re-submission status</td>
                   <td class="govuk-table__cell">
-                    <span class="status status--bad">Open</span>
+                    <span class="status status--good">Covered</span>
                     <span class="src">
-                      29 of the 82 registrations carry a resubmission status — 9 Granted, 8 Refused, 7 Pending, 5 Queried — and nothing on the page finds them or marks them.
-                      The review's steer is to close this by flagging a submission as a re-submission on the row itself, rather than by adding a filter, so a caseworker sees it in passing instead of having to go looking for it. Where that flag sits is undecided.
+                      Closed by design. A re-submission lands in whichever status tab matches its outcome, so the tab a row sits in already states the end state — which is what the live filter's re-submission status was being read for.
+                      Cancelled submissions are the ones that were re-submitted, and the Cancelled tab keeps the re-submission status column, so the outcome is visible where the question is actually asked rather than on every row of every tab.
                     </span>
                   </td>
                 </tr>
@@ -221,8 +220,8 @@
                   <td class="govuk-table__cell">
                     <span class="status status--warn">Question for users</span>
                     <span class="src">
-                      Accepted as covered by sorting on Date submitted — but the two are not the same thing, and the data says so: on 49 of the 82 registrations the submission-date year differs from the relevant year.
-                      Relevant year 2025 alone spans submissions from 10 June 2025 to 14 August 2026, so sorting by date interleaves years rather than separating them. A producer reporting for 2025 can submit in 2026, and does.
+                      Accepted as covered by sorting on Date submitted — but the two are not the same thing, and the data says so: on 41 of the 82 registrations the submission-date year differs from the relevant year.
+                      Relevant year 2026 alone spans submissions from 10 June 2025 to 14 August 2026, so sorting by date interleaves years rather than separating them. A producer reporting for one year can submit in the next, and does.
                       Open question raised at the same review: is filtering by relevant year a real user need? If it is not, this row closes outright. If it is, sorting does not deliver it.
                     </span>
                   </td>
@@ -319,7 +318,7 @@
                   <td class="govuk-table__cell"><code>year</code></td>
                   <td class="govuk-table__cell">
                     <span class="status status--warn">Question for users</span>
-                    <span class="src">Accepted at the 16 September review as covered by sorting Date submitted, subject to validating the need with users — with the caveat recorded on the matching filter row above: the two do not line up on 49 of the 82 records, so three compliance years remain interleaved with nothing on the row to tell them apart. That evidence is worth putting in front of users alongside the question, because it decides whether sorting is genuinely a substitute.</span>
+                    <span class="src">Accepted at the 16 September review as covered by sorting Date submitted, subject to validating the need with users — with the caveat recorded on the matching filter row above: the two do not line up on 41 of the 82 records, so three compliance years remain interleaved with nothing on the row to tell them apart. That evidence is worth putting in front of users alongside the question, because it decides whether sorting is genuinely a substitute.</span>
                   </td>
                 </tr>
                 <tr class="govuk-table__row">
@@ -333,11 +332,11 @@
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Resubmission status</th>
-                  <td class="govuk-table__cell">Nothing</td>
+                  <td class="govuk-table__cell">Cancelled tab only</td>
                   <td class="govuk-table__cell"><code>resubmissionStatus</code>, <code>resubmissionStatusColour</code></td>
                   <td class="govuk-table__cell">
-                    <span class="status status--bad">Open</span>
-                    <span class="src">Present on 29 of 82 records. Both screenshots show this column populated and the first is filtered on it, so it is one regulators actively work from. The Cancelled tab does show it, but only there. The steer is to flag the row as a re-submission rather than restore a column on every tab.</span>
+                    <span class="status status--good">Covered</span>
+                    <span class="src">Present on 29 of 82 records, and deliberately shown on one tab rather than five. The tab a submission sits in is its end state, so a re-submission status repeated alongside it says the same thing twice. It stays on the Cancelled tab, which is where the question arises — a cancelled registration is one that leaves a re-submission in the pot, and the column says whether that replacement has arrived and how it was decided. Keeping it off the other four tabs is what keeps the table narrow.</span>
                   </td>
                 </tr>
                 <tr class="govuk-table__row">
@@ -372,56 +371,6 @@
           </section>
 
           <!-- ============================================ -->
-          <section id="vocab">
-            <h2 class="govuk-heading-l govuk-!-margin-top-6">Vocabulary that does not agree</h2>
-
-            <p class="govuk-body">Three gaps were not gaps at all — they were three sources disagreeing about what the values are. One has since been settled; the other two still need an answer, or the same argument recurs on every page.</p>
-
-            <div class="doc-scroll">
-            <table class="govuk-table">
-              <caption class="govuk-table__caption govuk-visually-hidden">Conflicting status vocabularies</caption>
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">Field</th>
-                  <th scope="col" class="govuk-table__header">Live service filter</th>
-                  <th scope="col" class="govuk-table__header">The data</th>
-                  <th scope="col" class="govuk-table__header">Conflict</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">Submission status</th>
-                  <td class="govuk-table__cell">Pending, Granted, Refused, Queried, <strong>Cancelled</strong></td>
-                  <td class="govuk-table__cell">Pending 29, Refused 22, Granted 16, Queried 9, Cancelled 6</td>
-                  <td class="govuk-table__cell">
-                    <span class="status status--good">Settled</span>
-                    <span class="src">Resolved in favour of the live service: Cancelled <em>is</em> a registration status, and applies to registration and CSoC only — not packaging data or person applications. The data rules were corrected and 6 cancelled registrations added, so the new tab has something to show.</span>
-                  </td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">Resubmission status</th>
-                  <td class="govuk-table__cell">Pending, <strong>Accepted, Rejected</strong></td>
-                  <td class="govuk-table__cell">Granted 8, Refused 8, Pending 5, Queried 4</td>
-                  <td class="govuk-table__cell">
-                    <span class="status status--bad">Not settled</span>
-                    <span class="src">The live filter says Accepted/Rejected. The data says Granted/Refused/Queried. Option 1's copy says Granted/Refused. Filtering on "Accepted" would return nothing.</span>
-                  </td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">Relevant year</th>
-                  <td class="govuk-table__cell">2025, 2026, 2027</td>
-                  <td class="govuk-table__cell">2024 (3), 2025 (46), 2026 (27)</td>
-                  <td class="govuk-table__cell">
-                    <span class="status status--bad">Not settled</span>
-                    <span class="src">2027 is offered and cannot match; 2024 exists and cannot be filtered for. Whether the years are hard-coded or derived is worth confirming with engineering.</span>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-            </div>
-          </section>
-
-          <!-- ============================================ -->
           <section id="close">
             <h2 class="govuk-heading-l govuk-!-margin-top-6">What it would take to close</h2>
 
@@ -430,24 +379,17 @@
               <li>Add <strong>time</strong> under the submission date. The data carries it on all 82 records, so this is a display decision waiting on the user need below, not a build problem.</li>
             </ul>
 
-            <h3 class="govuk-heading-m">Needs a design decision first</h3>
-            <ul class="govuk-list govuk-list--bullet">
-              <li><strong>Flagging a submission as a re-submission.</strong> The one filter gap left, and the review's steer was to solve it by marking the row rather than by adding a filter — so a caseworker can see that a submission replaces an earlier one without going looking for it. Where that mark lives, and whether it also needs to be filterable, is undecided.</li>
-            </ul>
-
             <h3 class="govuk-heading-m">Needs answering by someone else</h3>
             <ul class="govuk-list govuk-list--bullet">
               <li><strong>Do regulators need the submission time?</strong> It is held but not shown. Put back if the answer is yes.</li>
-              <li><strong>Is relevant year a real user need?</strong> To be validated with users. It decides whether the caveat on that row matters or the row closes outright — and the 49-of-82 mismatch should go into that conversation.</li>
-              <li><strong>Does a re-submission need flagging on the row?</strong> The one open gap. Agreed the answer is probably yes, but not that it is, nor where the flag would sit.</li>
-              <li>The two remaining vocabulary conflicts — resubmission status, and the relevant-year list.</li>
+              <li><strong>Is relevant year a real user need?</strong> To be validated with users. It decides whether the caveat on that row matters or the row closes outright — and the 41-of-82 mismatch should go into that conversation.</li>
             </ul>
 
             <div class="callout callout--decision">
               <span class="label">What this audit does not claim</span>
               <p>
                 It does not say option 2 is worse. It does several things differently: real links, sortable columns, separate ID and reference columns, and a status count on every tab.
-                The finding is narrower: the filter panel was replaced by a navigation pattern that cannot express the same queries, and 3 columns were dropped whose data is sitting in the file unused.
+                The finding is narrower: the filter panel was replaced by a navigation pattern that cannot express the same queries, and 2 columns were dropped whose data is sitting in the file unused.
               </p>
             </div>
           </section>
