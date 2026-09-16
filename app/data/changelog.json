@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-16T14:18:50.600Z",
+  "generatedAt": "2026-09-16T14:23:55.497Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7258,6 +7258,23 @@
       }
     ],
     "cdp-migration-option-2": [
+      {
+        "slug": "registration-producer-size-sub-nav",
+        "title": "change(cdp-migration): split registration's sub-navigation by producer size",
+        "body": "The registration list put large and small direct producers in one view and then\nrepeated the size on every row. The sub-navigation now splits three ways —\nDirect producers: Large (27), Direct producers: Small (31) and Compliance\nschemes (24) — and the Registration type column is removed, because the\nsub-navigation already names the type.\n\nThe three values map onto typeLabel rather than the two-way producerType split,\nso the route filters on that instead. An old ?producer-type=direct-producer\nlink falls back to Direct producers: Large rather than erroring or rendering an\nempty list.\n\nThe cost is that no view now shows large and small together: Direct producers\nopened on 14 pending, Direct producers: Large opens on 6. The type is also\nstated once per view rather than per row, so a copied row no longer carries it.\n\nThis page only, as asked. Packaging data keeps its two-way split and its\nOrganisation type column, so the two pages deliberately differ.\n\nAlso updates the option 2 gaps audit, which listed producer size as a missing\nfilter and described the column as hidden on the schemes view. Its headline\ndrops from 3 missing filter controls to 2.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-16",
+        "isoDate": "2026-09-16T15:23:55+01:00",
+        "fileCount": 9,
+        "commits": [
+          {
+            "sha": "4880ef5a6863f2a33cbe51107ae76eb1e9acd04a",
+            "shortSha": "4880ef5",
+            "subject": "change(cdp-migration): split registration's sub-navigation by producer size",
+            "isoDate": "2026-09-16T15:23:55+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4880ef5a6863f2a33cbe51107ae76eb1e9acd04a"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "revert(cdp-migration): put the Cancelled tab column back to Re-submission status",
