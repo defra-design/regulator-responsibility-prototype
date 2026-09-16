@@ -334,10 +334,8 @@
           {
             key: "option-1",
             heading: "Option 1: lift and shift",
-            body: "Moves the service to CDP with no design improvements. Pages follow the current manage registration submissions designs.",
-            links: [
-              { text: "View prototype", href: "/v3/cdp-migration/option-1/regulator-index" }
-            ]
+            body: "Reproduces the current look with custom CSS and code. We are not taking it forward: nothing in the Azure front end is portable, so we would rebuild every page regardless.",
+            links: []
           },
           {
             key: "option-2",
@@ -372,14 +370,18 @@
           <h3 class="govuk-heading-m govuk-!-margin-bottom-2">{{ option.heading }}</h3>
           <p class="govuk-body govuk-!-margin-bottom-4">{{ option.body }}</p>
 
-          <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-2">
-            {% for link in option.links %}
-              <li>
-                <a href="{{ link.href }}" class="govuk-link">{{ link.text }}</a>
-                {% if link.hint %}<br><span class="govuk-body-s">{{ link.hint }}</span>{% endif %}
-              </li>
-            {% endfor %}
-          </ul>
+          {# An option we are not taking forward has no links — there is no
+             prototype to send anyone to. #}
+          {% if option.links.length %}
+            <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-2">
+              {% for link in option.links %}
+                <li>
+                  <a href="{{ link.href }}" class="govuk-link">{{ link.text }}</a>
+                  {% if link.hint %}<br><span class="govuk-body-s">{{ link.hint }}</span>{% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
 
           {{ milestoneChanges(changesByMilestone, "cdp-migration-" + option.key) }}
         </div>

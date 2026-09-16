@@ -54,7 +54,9 @@
         </ul>
       </nav>
 
-      {% if selectedMilestone %}
+      {# A milestone we are not taking forward has no prototypeUrl — without
+         this guard the link renders with an empty href. #}
+      {% if selectedMilestone and selectedMilestone.prototypeUrl %}
         <p class="govuk-body govuk-!-margin-top-4">
           <a class="govuk-link" href="{{ selectedMilestone.prototypeUrl }}">View the {{ selectedMilestone.title }} prototype</a>
         </p>

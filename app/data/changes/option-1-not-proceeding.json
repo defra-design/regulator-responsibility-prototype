@@ -1,0 +1,22 @@
+{
+  "slug": "option-1-not-proceeding",
+  "title": "Mark option 1 as not being taken forward",
+  "type": "change",
+  "categories": ["content", "visual"],
+  "date": "2026-09-16",
+  "why": "The option 1 card described lift and shift as a live option and linked to its prototype, but we are not taking it forward.\n\n**What changed**\n\n- The card now says what option 1 is and that we are not doing it: nothing in the Azure front end is portable, so we would rebuild every page regardless.\n- The \"View prototype\" link is gone from the card. There is no point sending anyone to a prototype for an option we are not building.\n- The same link is gone from the top of the option 1 page at /changes.\n\n**Why lift and shift is not available**\n\n- The two codebases share no file, no template language and no component library.\n- The current service is Razor and .NET on govuk-frontend 4.6.0. The new one is Nunjucks and Node on govuk-frontend 6.3.0 with MoJ Frontend 9.0.0 — two major versions apart.\n- Reproducing the old look on the new platform would mean writing override CSS that undoes the Design System. That is work added, not saved.\n- The design options paper rates option 1 \"reject — costs more, does less, and we cannot achieve it\".\n\n**Also**\n\n- The option 1 prototype still exists and still works. It is kept as a record of what was explored, and is simply no longer linked from the card.\n- The two folder READMEs now say the option is not being taken forward, so the documentation does not contradict the card.",
+  "milestones": ["cdp-migration-option-1"],
+  "requirements": [
+    { "label": "Design options for the CDP replatform — options paper for decision", "url": "https://claude.ai/artifact/FosiwVrbLn9kQdLQr6jdD1" }
+  ],
+  "pages": [
+    { "label": "CDP migration section", "url": "/?tab=caseworking&section=cdp-migration" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Option 1 card",
+      "before": "changes/option-1-not-proceeding/before--option-1-card.png",
+      "after": "changes/option-1-not-proceeding/after--option-1-card.png"
+    }
+  ]
+}

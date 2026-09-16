@@ -3,8 +3,11 @@
 Part of the CDP migration design options — see
 `app/views/v3/cdp-migration/README.md`.
 
-**Status:** Skeleton. Registration and manage account copied from v0; the other
-sections are placeholders.
+**Status:** Not being taken forward. The service cannot be lifted and shifted —
+nothing in the Azure front end is portable, so new code has to be written for
+every screen whichever option is chosen. What was built stays here as a record:
+registration and manage account copied from v0; the other sections are
+placeholders.
 
 **Entry point:** `/v3/cdp-migration/option-1/regulator-index`
 

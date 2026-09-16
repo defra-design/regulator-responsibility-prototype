@@ -14,7 +14,7 @@ the options can be shown side by side.
 
 | Option | Folder | What it is | Entry points | Built so far |
 |--------|--------|------------|--------------|--------------|
-| 1 | `option-1/` | Lift and shift. No design improvements; follows the v0 designs. | `/v3/cdp-migration/option-1/regulator-index` | Registration and manage account, copied from v0 |
+| 1 | `option-1/` | Lift and shift. No design improvements; follows the v0 designs. **Not being taken forward** — the service cannot be lifted and shifted, so new code has to be written either way. | `/v3/cdp-migration/option-1/regulator-index` | Registration and manage account, copied from v0 |
 | 2 | `option-2/` | Small improvements. Pages follow the certificates and statements of compliance template, without allocation. | `/v3/cdp-migration/option-2/regulator-index` | Certificates, registration, approved persons and packaging data lists |
 | 3 | `option-3/` | Includes allocation. The end-to-end journey built before the split. | `/v3/cdp-migration/option-3/admin-user/regulator-index`, `…/basic-user/regulator-index` | Registration, approved persons, packaging data, certificates |
 | 4 | `option-4/` | Option 3 plus initial compliance checks. | `/v3/cdp-migration/option-4/admin-user/regulator-index`, `…/basic-user/regulator-index` | Regulator indexes only |
