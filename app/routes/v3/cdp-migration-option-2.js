@@ -204,7 +204,13 @@ function registerCdpMigrationOption2Routes (router) {
   // ------------------------------------------
   // Registration — Pending / Queried / Granted / Refused
   // ------------------------------------------
-  router.get(BASE + '/registration/index', function (req, res) {
+  //
+  // Bound to BOTH the bare section path and its '/index' — the page is
+  // index.njk, so the Prototype Kit auto-serves it at the bare path too, and
+  // an auto-served render gets none of the data built here: empty tab counts
+  // and no table. Registering both paths means either URL hits this handler.
+  // The same applies to the two sections below.
+  router.get([BASE + '/registration', BASE + '/registration/index'], function (req, res) {
     var producerType = req.query['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
     var scoped = loadRegistrations().filter(function (r) { return r.producerType === producerType })
     var sort = oldestFirst('submissionDateIso', 'orgName')
@@ -233,7 +239,7 @@ function registerCdpMigrationOption2Routes (router) {
   // ------------------------------------------
   // Approved and delegated people — Pending / Accepted / Rejected
   // ------------------------------------------
-  router.get(BASE + '/approved-persons/index', function (req, res) {
+  router.get([BASE + '/approved-persons', BASE + '/approved-persons/index'], function (req, res) {
     var applicationType = req.query['application-type'] === 'delegated-person' ? 'delegated-person' : 'approved-person'
     var scoped = loadApplications().filter(function (a) { return a.applicationType === applicationType })
     var sort = oldestFirst('applicationDateIso', 'organisation')
@@ -261,7 +267,7 @@ function registerCdpMigrationOption2Routes (router) {
   // ------------------------------------------
   // Packaging data — Pending / Accepted / Rejected
   // ------------------------------------------
-  router.get(BASE + '/packaging-data/index', function (req, res) {
+  router.get([BASE + '/packaging-data', BASE + '/packaging-data/index'], function (req, res) {
     var producerType = req.query['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
     var scoped = loadPackagingData().filter(function (s) { return s.producerType === producerType })
     var sort = oldestFirst('submissionDateIso', 'orgName')
