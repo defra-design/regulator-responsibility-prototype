@@ -209,7 +209,7 @@
                   <th scope="row" class="govuk-table__header">Resubmission status<span class="src">Checkboxes: Pending, Accepted, Rejected</span></th>
                   <td class="govuk-table__cell">Nothing</td>
                   <td class="govuk-table__cell">
-                    <span class="status status--bad">Open — the one remaining gap</span>
+                    <span class="status status--bad">Open</span>
                     <span class="src">
                       29 of the 82 registrations carry a resubmission status — 9 Granted, 8 Refused, 7 Pending, 5 Queried — and nothing on the page finds them or marks them.
                       The review's steer is to close this by flagging a submission as a re-submission on the row itself, rather than by adding a filter, so a caseworker sees it in passing instead of having to go looking for it. Where that flag sits is undecided.
@@ -220,7 +220,7 @@
                   <th scope="row" class="govuk-table__header">Relevant year<span class="src">Checkboxes: 2025, 2026, 2027</span></th>
                   <td class="govuk-table__cell">The Date submitted column, sorted</td>
                   <td class="govuk-table__cell">
-                    <span class="status status--warn">Covered, with a caveat</span>
+                    <span class="status status--warn">Question for users</span>
                     <span class="src">
                       Accepted as covered by sorting on Date submitted — but the two are not the same thing, and the data says so: on 49 of the 82 registrations the submission-date year differs from the relevant year.
                       Relevant year 2025 alone spans submissions from 10 June 2025 to 14 August 2026, so sorting by date interleaves years rather than separating them. A producer reporting for 2025 can submit in 2026, and does.
@@ -328,7 +328,7 @@
                   <td class="govuk-table__cell">Not a column — implied by the tab you are on</td>
                   <td class="govuk-table__cell"><code>registrationStatus</code></td>
                   <td class="govuk-table__cell">
-                    <span class="status status--good">By design</span>
+                    <span class="status status--good">Covered</span>
                     <span class="src">Confirmed at the review: one tab means one status, so the column would only repeat the tab heading. It would need revisiting only if a combined view were ever added, and the review ruled that out as a user need. The search results table still shows the status, because results there cross every tab.</span>
                   </td>
                 </tr>
@@ -337,7 +337,7 @@
                   <td class="govuk-table__cell">Nothing</td>
                   <td class="govuk-table__cell"><code>resubmissionStatus</code>, <code>resubmissionStatusColour</code></td>
                   <td class="govuk-table__cell">
-                    <span class="status status--bad">Open — the one remaining gap</span>
+                    <span class="status status--bad">Open</span>
                     <span class="src">Present on 29 of 82 records. Both screenshots show this column populated and the first is filtered on it, so it is one regulators actively work from. The Cancelled tab does show it, but only there. The steer is to flag the row as a re-submission rather than restore a column on every tab.</span>
                   </td>
                 </tr>
@@ -428,7 +428,7 @@
                   <td class="govuk-table__cell">Pending, <strong>Accepted, Rejected</strong></td>
                   <td class="govuk-table__cell">Granted 8, Refused 8, Pending 5, Queried 4</td>
                   <td class="govuk-table__cell">
-                    <span class="status status--bad">Three-way conflict</span>
+                    <span class="status status--bad">Not settled</span>
                     <span class="src">The live filter says Accepted/Rejected. The data says Granted/Refused/Queried. Option 1's copy says Granted/Refused. Filtering on "Accepted" would return nothing.</span>
                   </td>
                 </tr>
@@ -437,7 +437,7 @@
                   <td class="govuk-table__cell">2025, 2026, 2027</td>
                   <td class="govuk-table__cell">2024 (3), 2025 (46), 2026 (27)</td>
                   <td class="govuk-table__cell">
-                    <span class="status status--warn">Off by one</span>
+                    <span class="status status--bad">Not settled</span>
                     <span class="src">2027 is offered and cannot match; 2024 exists and cannot be filtered for. Whether the years are hard-coded or derived is worth confirming with engineering.</span>
                   </td>
                 </tr>
