@@ -1,24 +1,64 @@
 {# ============================================================
-   Payment details — plain summary list.
-   Ported from the registration allocation mirror's include at
-   app/views/v3/caseworking/manage-registration/allocation/includes/,
-   so option 2 stays self-contained. Content carried across verbatim:
-   registrationFees-driven rows when present, otherwise the same
-   hardcoded fallback per organisation type. Amounts sit in the value
-   column alongside their description.
+   Payment details — the live service's table.
 
-   Every registration record now carries registrationFees, so the
-   fallback below should not fire — it is kept as it was rather than
-   deleted, so the include behaves identically to the one it came from.
+   Four columns (Items, Description, Units, Amount), fee lines grouped
+   under Application fee and Subsidiary fee, then sub-total and total
+   outstanding. Structure and amounts follow the live registration
+   submission details page (screenshot, 16 September 2026).
 
-   Expects: submission (with registrationFees formatted by the route
-   when present)
+   The group label prints against its first line only, as it does in the
+   live service, so the two fee groups read as blocks.
+
+   Falls back to the older registrationFees shape for any record that has
+   no feeBreakdown, so nothing renders empty.
+
+   Expects: submission (feeBreakdown amounts formatted by the route)
    ============================================================ #}
 
-{% set paymentRows = [] %}
+{% if submission.feeBreakdown %}
+  {% set fees = submission.feeBreakdown %}
+  {% set feeRows = [] %}
 
-{% if submission.registrationFees %}
+  {% for group in fees.groups %}
+    {% for item in group.items %}
+      {% set _ = feeRows.push([
+        { text: group.label if loop.first else "", classes: "govuk-!-font-weight-bold" if loop.first else "" },
+        { text: item.description },
+        { text: item.units },
+        { text: "£" + (item.formattedAmount or item.amount), format: "numeric" }
+      ]) %}
+    {% endfor %}
+  {% endfor %}
+
+  {% set _ = feeRows.push([
+    { text: "Sub-total", classes: "govuk-!-font-weight-bold" },
+    { text: "" },
+    { text: "" },
+    { html: "<strong>£" + (fees.formattedSubTotal or fees.subTotal) + "</strong>", format: "numeric" }
+  ]) %}
+  {% set _ = feeRows.push([
+    { text: "Total outstanding", classes: "govuk-!-font-weight-bold" },
+    { text: "" },
+    { text: "" },
+    { html: "<strong>£" + (fees.formattedTotalOutstanding or fees.totalOutstanding) + "</strong>", format: "numeric" }
+  ]) %}
+
+  {{ govukTable({
+    caption: "Payment details",
+    captionClasses: "govuk-visually-hidden",
+    head: [
+      { text: "Items" },
+      { text: "Description" },
+      { text: "Units" },
+      { text: "Amount", format: "numeric" }
+    ],
+    rows: feeRows
+  }) }}
+
+{% elif submission.registrationFees %}
+  {# Older shape — one flat breakdown, no units and no groups. #}
   {% set fees = submission.registrationFees %}
+  {% set paymentRows = [] %}
 
   {% set applicationFeeHtml %}
     {% if fees.applicationFee.breakdown and fees.applicationFee.breakdown.length > 0 %}
@@ -33,14 +73,6 @@
     key: { text: "Application fee" },
     value: { html: applicationFeeHtml }
   }) %}
-
-  {% if fees.lateFees.count > 0 %}
-    {% set _ = paymentRows.push({
-      key: { text: "" },
-      value: { html: fees.lateFees.count + " late producer " + ("fee" if fees.lateFees.count == 1 else "fees") + " — £" + (fees.lateFees.formattedTotal or fees.lateFees.total) }
-    }) %}
-  {% endif %}
-
   {% set _ = paymentRows.push({
     key: { text: "Sub-total" },
     value: { html: "<strong>£" + (fees.formattedSubTotal or fees.subTotal) + "</strong>" }
@@ -50,44 +82,8 @@
     value: { html: "<strong>£" + (fees.formattedTotalOutstanding or fees.totalOutstanding) + "</strong>" }
   }) %}
 
-{% else %}
-  {# Fallback content carried from the shared payment-details include #}
-  {% set isComplianceScheme = submission.typeLabel and "Compliance scheme" in submission.typeLabel %}
-
-  {% if isComplianceScheme %}
-    {% set _ = paymentRows.push({
-      key: { text: "Application fee" },
-      value: { html: "Compliance scheme — £13,804.00<br>4 Large producers — £2,842.00" }
-    }) %}
-    {% set _ = paymentRows.push({
-      key: { text: "" },
-      value: { html: "4 late producer fees — £1,328.00" }
-    }) %}
-    {% set _ = paymentRows.push({
-      key: { text: "Sub-total" },
-      value: { html: "<strong>£21,872.00</strong>" }
-    }) %}
-    {% set _ = paymentRows.push({
-      key: { text: "Total outstanding" },
-      value: { html: "<strong>£21,872.00</strong>" }
-    }) %}
-  {% else %}
-    {% set _ = paymentRows.push({
-      key: { text: "Application fee" },
-      value: { html: "Direct producer registration — £2,842.00" }
-    }) %}
-    {% set _ = paymentRows.push({
-      key: { text: "Sub-total" },
-      value: { html: "<strong>£2,842.00</strong>" }
-    }) %}
-    {% set _ = paymentRows.push({
-      key: { text: "Total outstanding" },
-      value: { html: "<strong>£2,842.00</strong>" }
-    }) %}
-  {% endif %}
+  {{ govukSummaryList({ rows: paymentRows }) }}
 {% endif %}
-
-{{ govukSummaryList({ rows: paymentRows }) }}
 
 <div class="govuk-!-margin-top-7">
   {{ govukInput({
@@ -95,11 +91,10 @@
     name: "offline-payment",
     classes: "govuk-input--width-20",
     label: {
-      text: "Offline payment details",
-      classes: "govuk-label--s"
+      text: "Offline payment details"
     },
     hint: {
-      text: "Include details of any offline payments. For example, £600.00 or £193.54. Adjustments can also be added, including negative amounts."
+      text: "Include details of any offline payments, for example, £600.00 or £193.54. Adjustments can also be added, including for negative amounts."
     },
     prefix: {
       text: "£"

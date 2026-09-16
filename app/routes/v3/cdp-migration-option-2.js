@@ -326,7 +326,22 @@ function formatAmount (value) {
 // Formats onto a copy. These records come straight from the required JSON,
 // so formatting in place would leak into every other page in the process.
 function withFormattedFees (submission) {
-  if (!submission.registrationFees) return submission
+  var formatted = submission
+
+  // The live service's grouped table, with units and a subsidiary group.
+  if (submission.feeBreakdown) {
+    var breakdown = JSON.parse(JSON.stringify(submission.feeBreakdown))
+    ;(breakdown.groups || []).forEach(function (group) {
+      ;(group.items || []).forEach(function (item) {
+        item.formattedAmount = formatAmount(item.amount)
+      })
+    })
+    breakdown.formattedSubTotal = formatAmount(breakdown.subTotal)
+    breakdown.formattedTotalOutstanding = formatAmount(breakdown.totalOutstanding)
+    formatted = Object.assign({}, formatted, { feeBreakdown: breakdown })
+  }
+
+  if (!submission.registrationFees) return formatted
   var fees = JSON.parse(JSON.stringify(submission.registrationFees))
   if (fees.applicationFee) {
     fees.applicationFee.formattedTotal = formatAmount(fees.applicationFee.total)
@@ -337,7 +352,9 @@ function withFormattedFees (submission) {
   if (fees.lateFees) fees.lateFees.formattedTotal = formatAmount(fees.lateFees.total)
   fees.formattedSubTotal = formatAmount(fees.subTotal)
   fees.formattedTotalOutstanding = formatAmount(fees.totalOutstanding)
-  return Object.assign({}, submission, { registrationFees: fees })
+  // Spread from `formatted`, not `submission` — the fee-breakdown formatting
+  // above is on the copy, and spreading from the original would discard it.
+  return Object.assign({}, formatted, { registrationFees: fees })
 }
 
 // No record holds an organisation details file, so the row points at the

@@ -183,7 +183,7 @@
           text: "Submitted on time"
         },
         value: {
-          text: submission.submittedOnTime or "Not provided"
+          html: "Yes"
         }
       },
       {
@@ -295,17 +295,26 @@
       {% set summaryRows = baseRows %}
     {% endif %}
 
-    <hr class="govuk-section-break govuk-section-break--l">
+    {{ govukSummaryList({
+      card: {
+        title: {
+          text: "Submission details"
+        }
+      },
+      rows: summaryRows
+    }) }}
 
-    <h2 class="govuk-heading-l">Submission details</h2>
-    {{ govukSummaryList({ rows: summaryRows }) }}
-
-    <hr class="govuk-section-break govuk-section-break--l">
-
-    <h2 class="govuk-heading-l">Payment details</h2>
-    {% include "v3/cdp-migration/option-2/registration/includes/payment-details-list.njk" %}
-
-    <hr class="govuk-section-break govuk-section-break--l">
+    {# The card shell is written out rather than passed to the macro so the
+       offline payment box sits inside the card, as it does on the live
+       service. The rows themselves are still the macro's. #}
+    <div class="govuk-summary-card">
+      <div class="govuk-summary-card__title-wrapper">
+        <h2 class="govuk-summary-card__title">Payment details</h2>
+      </div>
+      <div class="govuk-summary-card__content">
+        {% include "v3/cdp-migration/option-2/registration/includes/payment-details-list.njk" %}
+      </div>
+    </div>
 
     {{ summaryCardComments({
       title: "Producer comments",
