@@ -1,12 +1,12 @@
 {% extends "layouts/" + version + ".njk" %}
 
 {# Copied from app/views/v0/regulator-index.njk — option 1 is the service as it
-   is today. Two changes from v0, so the four options cover the same six
-   sections:
-   - "Manage organisation details submissions" is removed, as it is from the
-     other options' regulator index
+   is today. One change from v0, so the four options list the same services as
+   main:
    - "View certificates and statements of compliance" is added, carried from
      certificates-of-compliance/main/regulator-index.njk
+   "Manage organisation details submissions" has no page in any option, so it
+   links to "#" — the same placeholder main gives it.
    Links are relative, so they resolve inside this option's folder. #}
 
 {% block beforeContent %}
@@ -41,6 +41,10 @@
     <li>
       <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="packaging-data/index">Manage packaging data submissions</a>
       <p class="govuk-body govuk-!-margin-top-2">View, accept or reject packaging data submissions</p>
+    </li>
+    <li>
+      <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="#">Manage organisation details submissions</a>
+      <p class="govuk-body govuk-!-margin-top-2">View, accept or reject organisation details submissions</p>
     </li>
     <li>
       <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="manage-organisation/index">Manage organisation and their approved person</a>

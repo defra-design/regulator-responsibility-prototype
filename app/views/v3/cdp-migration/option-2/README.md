@@ -47,9 +47,12 @@ placeholders, so the list's links open somewhere inside this option.
 
 ## The regulator index
 
-Copied from `certificates-of-compliance/main/regulator-index.njk`, with
-"Manage organisation details submissions" removed, as it is from the other
-options. The reporting link still opens main's report, which is not ported.
+Copied from `certificates-of-compliance/main/regulator-index.njk`, so it lists
+the same services main does. "Manage organisation details submissions" has no
+page in any option, so it links to `#`, as it does on main.
+
+There is no reporting link. That report is archived and reporting now sits on
+the certificates list itself.
 
 ## Routes and data
 

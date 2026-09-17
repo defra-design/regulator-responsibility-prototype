@@ -5,7 +5,9 @@
    Copy is carried verbatim.
 
    Every section still points at its placeholder page. As a workflow is ported
-   in, give its item a per-role href the way option 3 does.
+   in, give its item a per-role href the way option 3 does. "Manage organisation
+   details submissions" has no page in any option, so its href is "#" — the same
+   placeholder main gives it.
 
    Callers set `roleKey` ("admin-user" or "basic-user") before including. Items
    carry an `adminOnly` flag; everything else shows for both roles. #}
@@ -33,6 +35,11 @@
     heading: "Manage packaging data submissions",
     body: "View, accept or reject packaging data submissions",
     href: base + "/packaging-data/index"
+  },
+  {
+    heading: "Manage organisation details submissions",
+    body: "View, accept or reject organisation details submissions",
+    href: "#"
   },
   {
     heading: "Manage organisation and their approved person",

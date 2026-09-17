@@ -37,8 +37,8 @@ option-3/
 
 Copied from
 `app/views/v3/certificates-of-compliance/main/regulator-index.njk`, with
-one item removed — "Manage organisation details submissions" — and every
-link repointed at the sub-folders above.
+every link repointed at the sub-folders above. "Manage organisation details
+submissions" has no page in any option, so it links to `#`, as it does on main.
 
 ## Sub-folder pages
 

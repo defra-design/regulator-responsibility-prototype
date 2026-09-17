@@ -2,10 +2,9 @@
 
 {# Copied from certificates-of-compliance/main/regulator-index.njk — option 2
    puts every section on the certificates and statements of compliance
-   template. "Manage organisation details submissions" is removed, as it is
-   from the other options' regulator index, and every link points inside this
-   option's folder. The reporting link is the exception: the report is not
-   ported yet, so it still opens main's. #}
+   template, and every link points inside this option's folder.
+   "Manage organisation details submissions" has no page in any option, so it
+   links to "#" — the same placeholder main gives it. #}
 
 {% block pageTitle %}
   pEPR: Regulators' Service – pEPR – GOV.UK
@@ -39,6 +38,10 @@
       <li>
         <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/packaging-data/index">Manage packaging data submissions</a>
         <p class="govuk-body govuk-!-margin-top-2">View, accept or reject packaging data submissions</p>
+      </li>
+      <li>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="#">Manage organisation details submissions</a>
+        <p class="govuk-body govuk-!-margin-top-2">View, accept or reject organisation details submissions</p>
       </li>
       <li>
         <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/manage-organisation/index">Manage organisation and their approved person</a>
