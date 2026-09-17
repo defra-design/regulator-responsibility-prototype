@@ -85,7 +85,7 @@ yourself: `node_modules/govuk-frontend/dist/govuk/components/table/macro.njk`
 is exactly this and nothing else.
 
 ```
-app/views/macros/<component>/
+app/views/v3/macros/<component>/
   macro.njk       {% macro name(params) %}{%- include "./template.njk" -%}{% endmacro %}
   template.njk    reads params.*, nothing else
 ```
@@ -95,8 +95,9 @@ Rules for the template:
 - Read **only** `params.*`. If it reaches for a bare variable, that is a param
   you have not declared yet.
 - Head it with a comment listing the params, marking the optional ones.
-- Put macros at `app/views/macros/`, **not** inside a version folder, so any
-  version can import them.
+- Put macros inside the version folder (`app/views/v3/macros/<component>/`) so
+  the design can differ per version. Use `app/views/macros/` only where
+  something genuinely cross-version uses it — the Defra chrome does.
 - Carry every piece of copy across **verbatim**, character for character. This
   is a refactor; content changes need explicit permission.
 
@@ -156,13 +157,14 @@ saying in the body what decided macro over include.
   nothing but `{% set %}` lines.
 - `grep` the old include path across `app/views` and `app/routes` — a file that
   is dead today still breaks whoever revives it.
-- **Check where the styles live.** A macro at `app/views/macros/` imports from
-  anywhere, but SCSS inside a version scope (`.v3 { ... }` in `_v3.scss`) does
-  not follow it — the markup renders on a v1 page and comes out unstyled. Lift
-  the component's rules into their own unscoped partial and `@import` it from
-  `application.scss`. Dropping the `.v3` ancestor lowers each selector by one
-  class of specificity, so grep the version file first for rules that compete
-  for the same properties.
+- **Check where the styles live.** A macro can be imported from anywhere, a
+  version folder included, but SCSS inside a version scope (`.v3 { ... }` in
+  `_v3.scss`) does not follow it — the markup renders on a v1 page and comes
+  out unstyled. Lift the component's rules into their own unscoped partial and
+  `@import` it from `application.scss`. Dropping the `.v3` ancestor lowers each
+  selector by one class of specificity, so grep the version file first for
+  rules that compete for the same properties. `_report-chart.scss` is the
+  worked example: the macros sit under `v3/`, the styles stay unscoped.
 - **Do not let the component borrow a version-scoped utility.** The report ring
   wrapped its table in `.v3-table-scroll`, which is defined inside `.v3`; off
   that page the wrapper had no overflow rule and the table pushed the page

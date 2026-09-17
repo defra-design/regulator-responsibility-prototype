@@ -1,11 +1,14 @@
 // =============================================================================
 // Report chart — the doughnut ring and the figures table beside it
 // -----------------------------------------------------------------------------
-// NOT version-scoped, on purpose. The macros that render this live at
-// app/views/macros/report-chart/ rather than inside a version folder, so any
-// version can import them — and styles that only applied inside `.v3` would not
-// have followed the macro to a v1 or v2 page. The markup would have rendered
-// and come out uncoloured and unlaid-out.
+// The macros that render this live at app/views/v3/macros/report-chart/ —
+// inside the version folder, so the chart design can diverge per version.
+// Moved there on 17 September 2026; they previously sat at app/views/macros/.
+//
+// The styles below are NOT version-scoped, and stay that way. A version that
+// wants this chart imports the macros and gets these styles with them; a
+// version that wants a different design gives itself its own partial rather
+// than overriding from inside `.v3`.
 //
 // Lifted out of _v3.scss unchanged. Every declaration is as it was; only the
 // `.v3` ancestor is gone, which drops each selector from two classes of

@@ -166,9 +166,9 @@ app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
                   <td class="govuk-table__cell"><span class="vs-yes">Yes</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><code>macros/report-chart/</code></td>
-                  <td class="govuk-table__cell">CSoC only today, 5 pages</td>
-                  <td class="govuk-table__cell">Prototype, by exception</td>
+                  <td class="govuk-table__cell"><code>v3/macros/report-chart/</code></td>
+                  <td class="govuk-table__cell">CSoC only today, 5 importing files</td>
+                  <td class="govuk-table__cell">v3</td>
                   <td class="govuk-table__cell"><span class="vs-yes">Yes</span></td>
                 </tr>
                 <tr class="govuk-table__row">
@@ -275,10 +275,10 @@ app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
             <h3 class="govuk-heading-m">Open question: the option 3 queues</h3>
             <p class="govuk-body">The option 3 admin lists render with no records for a scripted request, even with a session cookie held across calls. This looks like the per-session seeding above rather than a fault, and it is not caused by the moves — but that has not been proved against an earlier commit, so it is written down rather than assumed. Worth a look on its own.</p>
 
-            <h3 class="govuk-heading-m">The exception: report-chart</h3>
-            <p class="govuk-body"><code>macros/report-chart/</code> stays at the prototype root even though all five of its callers are in certificates of compliance today. The charts are meant to be reused with different data behind them, so the reach to plan for is wider than the reach it currently has.</p>
-            <p class="govuk-body">This is already a recorded decision rather than an accident. <code>_report-chart.scss</code> opens by saying the styles are not version-scoped on purpose, because rules that only applied inside <code>.v3</code> would not follow the macro to a v1 or v2 page. Placing the component by where it is used today would quietly undo that.</p>
-            <p class="govuk-body">The move was made and reverted on 17 September 2026 for this reason. Before moving anything, check whether its current position is a decision someone already took — the component or its stylesheet usually says so. Nothing else in the list above carries such a note.</p>
+            <h3 class="govuk-heading-m">report-chart, and why it is no longer an exception</h3>
+            <p class="govuk-body"><code>report-chart</code> now sits at <code>v3/macros/report-chart/</code>, moved there from the prototype root on 17 September 2026. The reason is that the chart design may want to change per version, and a component that can differ by version belongs inside the version folder.</p>
+            <p class="govuk-body">It had been left at the root on the argument that any version could then import it. That reach was anticipated rather than real: all five importing files are in certificates of compliance, and no other version renders a chart. Placing it by intended reach also pulled against the rule the rest of this page follows, which is to place by the scope that actually uses the thing.</p>
+            <p class="govuk-body">The stylesheet is the part to be careful with. <code>_report-chart.scss</code> stays outside <code>.v3</code>, so a version that wants the same chart imports the macros and gets the styles with them. A version that wants a different chart should give itself its own partial rather than override these from inside a version scope.</p>
 
             <p class="govuk-body">The last row is from work done on 17 September 2026. Those three were put under <code>main/</code> because main is where the design is signed off, but cdp-migration option 2 renders them too, so v3 is their level.</p>
           </section>

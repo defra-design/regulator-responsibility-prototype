@@ -31,7 +31,7 @@
     subTotalVariant  — where the Accepted sub-total goes. It groups two of the
                        ring's four states, so it can be neither an arc nor a
                        row in the count and percentage columns — see the macro
-                       at macros/report-chart/figures-table.
+                       at v3/macros/report-chart/figures-table.
                        unset     the figure is visually hidden, as it has been
                        'band'    a header spanning the table, above the two
                                  states it groups
@@ -42,8 +42,8 @@
   of the population is still pending. See closeSubmissionWindow in
   app/lib/coc-report.js.
 #}
-{% from "macros/report-chart/pie/macro.njk" import reportPie %}
-{% from "macros/report-chart/donut/macro.njk" import reportDonut %}
+{% from "v3/macros/report-chart/pie/macro.njk" import reportPie %}
+{% from "v3/macros/report-chart/donut/macro.njk" import reportDonut %}
 
 
 <span class="govuk-caption-l">{{ report.periodLabel }} relevant year</span>
