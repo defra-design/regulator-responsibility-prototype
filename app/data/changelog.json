@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-17T20:18:48.822Z",
+  "generatedAt": "2026-09-17T20:26:12.009Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -4934,6 +4934,30 @@
     ],
     "caseworking-submission-allocation": [
       {
+        "slug": "shared-allocation-for-caseworking-journeys",
+        "title": "change(caseworking): show what kind of work each person is carrying",
+        "body": "Why the three caseworking allocation lists showed who held work but not what\nkind, and left the admin user's own cases out of the total. They now render the\nshared allocation list, so the Team workload table has a column per status, an\n\"Assigned to me\" row and a Total that reconciles with the Assigned figure above\nit — registration reads 3 queried and 41 pending against an Assigned of 41.\n\nThe persona URLs move to /admin-user/ and /basic-user/ to match every other\njourney, and the grant, refuse, accept and reject screens are now the shared\npair with each journey's wording declared in config. Enrolment keeps its own\nbehaviour: Accept posts with no confirmation step, its rejection reason stays\noptional at 200 characters, and its timeline stays \"Application history\".\n\nEach detail page keeps its own body — a registration case has Payment details\nand a packaging one has Compare data, neither of which the shared detail body\nhas a slot for.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T21:26:11+01:00",
+        "fileCount": 79,
+        "commits": [
+          {
+            "sha": "750e02bf91b2e41e8c56cf0ba7fb6ecbac054dc6",
+            "shortSha": "750e02b",
+            "subject": "change(caseworking): show what kind of work each person is carrying",
+            "isoDate": "2026-09-17T21:26:11+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/750e02bf91b2e41e8c56cf0ba7fb6ecbac054dc6"
+          },
+          {
+            "sha": "baf6a2e6418929058d4ad27a6d5f37da16b70ab5",
+            "shortSha": "baf6a2e",
+            "subject": "refactor(allocation): declare the caseworking journeys' list shape in config",
+            "isoDate": "2026-09-17T21:26:11+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/baf6a2e6418929058d4ad27a6d5f37da16b70ab5"
+          }
+        ]
+      },
+      {
         "slug": null,
         "title": "data(registration): set the registration pool to the 2026 cycle as it stands in September",
         "body": "Why a registration list read as if nothing much was happening: seven pending\nlarge producers, thirty-one small ones mid-cycle, and dates spread over two\nyears. On 17 September the large-producer deadline is a fortnight away and the\nsmall-producer window closed in April, so the shape on screen was telling the\nopposite story to the one the cycle is in.\n\n- Direct producers: Large now holds 100 submissions, 80 of them pending.\n  Seventy-three organisations added from the public register — real names,\n  Companies House numbers and registered addresses — each with its own approved\n  and delegated people and a fee breakdown.\n- Direct producers: Small holds none. Their next window is 1 April 2027, so the\n  thirty-one records carry \"Not submitted\" rather than a status. The records\n  themselves stay, so their packaging data, people and organisation details are\n  untouched.\n- Compliance schemes: Large holds 14 — twelve live submissions, two of them\n  re-submissions following a cancellation, plus the two cancellations. The ten\n  schemes that have not filed carry \"Not submitted\".\n- Compliance schemes: Small holds none, for the same April reason.\n- Dates moved into the cycle and onto working days: pending in the fortnight to\n  16 September, decided submissions back through July and August, cancellations\n  in June and always before the re-submission they left behind.\n\n\"Not submitted\" is grey wherever a search surfaces it, and the lane's CSV now\ncarries what the tabs carry rather than every row in the pool.",
@@ -5563,23 +5587,6 @@
             "subject": "Export getCaseworkerActiveItems from the four allocation modules",
             "isoDate": "2026-07-06T21:05:30+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6aa19e3b69d7dd42e9854342f1dbf72e9bbb2296"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Remove status column from caseworker approved-person application tabs",
-        "body": "",
-        "date": "2026-07-06",
-        "isoDate": "2026-07-06T20:44:43+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "746ee88001f5c9304e0ae0e1386a3310773c5d54",
-            "shortSha": "746ee88",
-            "subject": "Remove status column from caseworker approved-person application tabs",
-            "isoDate": "2026-07-06T20:44:43+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/746ee88001f5c9304e0ae0e1386a3310773c5d54"
           }
         ]
       }
@@ -8426,6 +8433,30 @@
       }
     ],
     "caseworking-data-comparison": [
+      {
+        "slug": "shared-allocation-for-caseworking-journeys",
+        "title": "change(caseworking): show what kind of work each person is carrying",
+        "body": "Why the three caseworking allocation lists showed who held work but not what\nkind, and left the admin user's own cases out of the total. They now render the\nshared allocation list, so the Team workload table has a column per status, an\n\"Assigned to me\" row and a Total that reconciles with the Assigned figure above\nit — registration reads 3 queried and 41 pending against an Assigned of 41.\n\nThe persona URLs move to /admin-user/ and /basic-user/ to match every other\njourney, and the grant, refuse, accept and reject screens are now the shared\npair with each journey's wording declared in config. Enrolment keeps its own\nbehaviour: Accept posts with no confirmation step, its rejection reason stays\noptional at 200 characters, and its timeline stays \"Application history\".\n\nEach detail page keeps its own body — a registration case has Payment details\nand a packaging one has Compare data, neither of which the shared detail body\nhas a slot for.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T21:26:11+01:00",
+        "fileCount": 79,
+        "commits": [
+          {
+            "sha": "750e02bf91b2e41e8c56cf0ba7fb6ecbac054dc6",
+            "shortSha": "750e02b",
+            "subject": "change(caseworking): show what kind of work each person is carrying",
+            "isoDate": "2026-09-17T21:26:11+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/750e02bf91b2e41e8c56cf0ba7fb6ecbac054dc6"
+          },
+          {
+            "sha": "baf6a2e6418929058d4ad27a6d5f37da16b70ab5",
+            "shortSha": "baf6a2e",
+            "subject": "refactor(allocation): declare the caseworking journeys' list shape in config",
+            "isoDate": "2026-09-17T21:26:11+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/baf6a2e6418929058d4ad27a6d5f37da16b70ab5"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "refactor(assets): keep every example submission file in one folder",
