@@ -13,7 +13,10 @@
      detailSections    [ { heading, rows: [ row ] } ] — see the row kinds below
      detailWarning     optional warning text shown above the actions
      actionSuccess     { action } after a decision, for the banner
-     actions           the workflow's decision pair
+     actions           the workflow's decisions. A confirm or reason action
+                       opens its own screen; an `immediate` one posts from this
+                       page; an `inert` one is a button with no journey behind
+                       it yet
      isAdmin, isMine
      activity, activityLabels, addCommentUrl, recordId, commentError
      journeyBase
@@ -99,24 +102,53 @@
     {% include "v3/includes/allocation/activity.njk" %}
 
     {# The decision. A basic user acts on their own cases; the admin user can
-       act on any. Either way there is nothing to decide once a case is
-       settled. #}
-    {% if (isAdmin or isMine) and record.status in wf.decidableStatuses %}
+       act on any. Either way there is nothing to decide once a case is settled
+       — unless the workflow says otherwise: a granted registration re-opens
+       while its re-submission is still undecided, so the route sets
+       `forceDecidable` on those. #}
+    {% set _immediate = [] %}
+    {% for action in actions %}
+      {% if action.kind == 'immediate' %}{% set _ = _immediate.push(action.path) %}{% endif %}
+    {% endfor %}
+
+    {% if (isAdmin or isMine) and (record.status in wf.decidableStatuses or record.forceDecidable) %}
       <hr class="govuk-section-break govuk-section-break--l">
 
       {% if detailWarning %}
         {{ govukWarningText({ text: detailWarning, iconFallbackText: "Warning" }) }}
       {% endif %}
 
+      {# An immediate action posts from this page rather than opening a screen
+         of its own, so where a workflow has one the group sits in a form.
+         Without one the buttons are links and no form is rendered — an inert
+         button must not become a submit. #}
+      {% if _immediate.length > 0 %}
+      <form method="post" action="{{ journeyBase }}/{{ _immediate[0] }}" novalidate>
+        <input type="hidden" name="{{ wf.idParam }}" value="{{ record[wf.idField] }}">
+      {% endif %}
+
       <div class="govuk-button-group">
         {% for action in actions %}
-          {{ govukButton({
-            text: action.copy.buttonLabel,
-            classes: ("govuk-button--warning" if action.kind == 'reason' else ""),
-            href: journeyBase + "/" + action.path + "?" + wf.idParam + "=" + record[wf.idField]
-          }) }}
+          {%- if action.kind == 'immediate' or action.kind == 'inert' %}
+            {# immediate submits the form above; inert has no journey behind it
+               yet, so it carries no link. #}
+            {{ govukButton({
+              text: action.copy.buttonLabel,
+              classes: action.copy.buttonClasses or ""
+            }) }}
+          {%- else %}
+            {{ govukButton({
+              text: action.copy.buttonLabel,
+              classes: ("govuk-button--warning" if action.kind == 'reason' else ""),
+              href: journeyBase + "/" + action.path + "?" + wf.idParam + "=" + record[wf.idField]
+            }) }}
+          {%- endif %}
         {% endfor %}
       </div>
+
+      {% if _immediate.length > 0 %}
+      </form>
+      {% endif %}
     {% endif %}
 
     <p class="govuk-body">

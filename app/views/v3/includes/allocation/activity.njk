@@ -14,6 +14,8 @@
      activityLabels  { <event>: "lead text" } — the bold lead for each system
                      event, supplied by the route so the wording can follow the
                      workflow (and, for certificates, the producer type)
+     wf.activityHeading  overrides the section heading, for a workflow whose
+                     cases are not submissions ("Application history")
      addCommentUrl   POST endpoint for the add-note form
      recordId        value for the hidden id field on the form
      showViewColumn  render the third column linking each event to the
@@ -21,7 +23,7 @@
      commentError
    ============================================================ #}
 
-<h2 class="govuk-heading-m" id="case-notes">Submission history</h2>
+<h2 class="govuk-heading-m" id="case-notes">{{ wf.activityHeading or "Submission history" }}</h2>
 
 {% if commentError %}
   {{ govukErrorSummary({

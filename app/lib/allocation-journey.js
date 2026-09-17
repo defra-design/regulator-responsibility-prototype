@@ -21,6 +21,7 @@
 // ============================================
 
 var listView = require('./allocation-list-view')
+var workload = require('./allocation-workload')
 
 var version = 'v3'
 
@@ -351,17 +352,10 @@ function registerAllocationJourney (router, cfg) {
   // One row per team member, counted against the workflow's own status columns
   // so the Team workload table reconciles with the tabs above it.
   function workloadFor (records, allocations, members) {
-    return members.map(function (member) {
-      var held = records.filter(function (r) { return allocations[r[idField]] === member.id })
-      var row = { id: member.id, name: member.name, totalAllocated: held.length }
-      wf.workloadColumns.forEach(function (col) {
-        row[col.key] = held.filter(function (r) { return r.status === col.status }).length
-      })
-      // "Active caseload" drives the heaviest-first sort on the panel.
-      row.awaitingReview = held.filter(function (r) {
-        return cfg.activeStatuses.indexOf(r.status) !== -1
-      }).length
-      return row
+    return workload.workloadFor(records, allocations, members, {
+      idField: idField,
+      columns: wf.workloadColumns,
+      activeStatuses: cfg.activeStatuses
     })
   }
 
@@ -382,9 +376,20 @@ function registerAllocationJourney (router, cfg) {
       var patch = {
         dateSortKey: iso + '-' + record.orgName,
         nameSortKey: String(record.orgName || '').toLowerCase(),
+        // Unassigned work first, then whoever is carrying it — the order an
+        // admin user allocating a queue wants, with nobody's cases in the way
+        // of the ones still in the pot.
+        allocationSortKey: (record.allocatedTo
+          ? '1-' + String(record.allocatedToName || '').toLowerCase()
+          : '0') + '-' + iso + '-' + record.orgName,
         displayStatusSortKey: (wf.statusRank[record.status] || 9) + '-' + iso + '-' + record.orgName
       }
-      if (spec) patch[sortKeyNameFor(spec)] = patch[spec.sortField === 'name' ? 'nameSortKey' : 'dateSortKey']
+      if (spec) {
+        var source = spec.sortField === 'name'
+          ? 'nameSortKey'
+          : (spec.sortField === 'allocation' ? 'allocationSortKey' : 'dateSortKey')
+        patch[sortKeyNameFor(spec)] = patch[source]
+      }
       return Object.assign({}, record, patch)
     }
 
@@ -588,6 +593,26 @@ function registerAllocationJourney (router, cfg) {
         return journeyBase + '/' + wf.detailPage + '?' + wf.idParam + '=' + encodeURIComponent(id)
       }
 
+      // An inert action is a button with no journey behind it yet — it carries
+      // no route, and the detail page renders it without a link.
+      if (action.kind === 'inert') return
+
+      // An immediate action has no screen of its own: the detail page posts
+      // straight to it. Accepting a person's application works this way, and
+      // always has — there is nothing to confirm beyond the button itself.
+      if (action.kind === 'immediate') {
+        router.post(pr + '/' + action.path, function (req, res) {
+          applyPersona(req, personaKey)
+          var id = req.body[wf.idParam]
+          var record = findRecord(req, id)
+          if (!record) return res.redirect(journeyBase + '/' + wf.listPage)
+          applyOverride(req, id, action.status, null)
+          req.session.data[KEYS.ACTION_SUCCESS] = { id: id, action: action.key }
+          res.redirect(detailUrl(id))
+        })
+        return
+      }
+
       router.get(pr + '/' + action.path, function (req, res) {
         applyPersona(req, personaKey)
         var record = findRecord(req, req.query[wf.idParam])
@@ -609,9 +634,11 @@ function registerAllocationJourney (router, cfg) {
         if (!record) return res.redirect(journeyBase + '/' + wf.listPage)
 
         var value = (req.body[action.field] || '').trim()
+        // A reason the workflow declares optional is accepted empty — the v1
+        // approved-person reject page has always let it through.
         var invalid = action.kind === 'confirm'
           ? (value !== 'yes' && value !== 'no')
-          : !value
+          : (!value && !action.copy.optional)
 
         if (invalid) {
           return res.render(actionView(action), {

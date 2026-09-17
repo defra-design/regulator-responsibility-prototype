@@ -32,30 +32,39 @@
       <form class="form" method="post" action="{{ action.path }}">
         <input type="hidden" name="{{ wf.idParam }}" value="{{ recordId }}">
 
+        {# `{name}` in the legend or hint is the case itself — the organisation,
+           or the person whose application this is. #}
+        {% set _subject = record[wf.rowLabelField or 'orgName'] %}
+
         {{ govukCharacterCount({
           name: action.field,
           id: action.field,
-          maxlength: 500,
+          maxlength: action.copy.maxlength or 500,
+          rows: action.copy.rows,
           label: {
-            text: action.copy.legend,
+            text: action.copy.legend | replace("{name}", _subject),
             classes: "govuk-label--l",
             isPageHeading: true
           },
-          hint: { html: action.copy.hint },
+          hint: { html: action.copy.hint | replace("{name}", _subject) },
           errorMessage: errors.field if errors
         }) }}
 
-        <div class="govuk-button-group">
+        <div class="govuk-button-group{{ ' govuk-!-margin-top-4' if action.copy.cancelAsLink }}">
           {{ govukButton({
             text: action.copy.submitLabel,
             classes: "govuk-button--warning"
           }) }}
 
-          {{ govukButton({
-            text: "Cancel",
-            href: journeyBase + "/" + wf.detailPage + "?" + wf.idParam + "=" + recordId,
-            classes: "govuk-button--secondary"
-          }) }}
+          {% if action.copy.cancelAsLink %}
+            <a href="{{ journeyBase }}/{{ wf.detailPage }}?{{ wf.idParam }}={{ recordId }}" class="govuk-link">Cancel</a>
+          {% else %}
+            {{ govukButton({
+              text: "Cancel",
+              href: journeyBase + "/" + wf.detailPage + "?" + wf.idParam + "=" + recordId,
+              classes: "govuk-button--secondary"
+            }) }}
+          {% endif %}
         </div>
 
       </form>

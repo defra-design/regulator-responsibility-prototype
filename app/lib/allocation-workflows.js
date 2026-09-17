@@ -570,12 +570,451 @@ var cdpCertificates = Object.assign({}, certificates, {
   }
 })
 
+// ============================================
+// CASEWORKING JOURNEYS
+// ============================================
+// The three caseworking allocation journeys — registration, packaging data and
+// enrolment — worked through the same shared components as everything above.
+//
+// They are separate configs rather than reuses of the four above because they
+// are the same processes seen through a different lens: the caseworking
+// registration list is keyed by refNumber (one case per submission) where the
+// cdp-migration one is keyed by orgId (one case per organisation), and each
+// shows the columns its own list has always shown.
+//
+// Their banner wording follows the certificates journey, so all four lists say
+// the same thing: "3 submissions assigned to Rachel Adams".
+var CASEWORKING_COPY = copy({
+  assignBannerSuffix: '',
+  alreadyAssignedSuffix: '.',
+  selfAssignBannerLink: false,
+  mineUnassignLabel: 'Unassign'
+})
+
+// The status column appears only where a tab mixes statuses. Registration and
+// packaging data show it on every own-work tab; enrolment shows it on
+// "Assigned to me" alone, as it always has.
+var CASEWORKING_STATUS_TABS = ['mine', 'to-action', 'completed']
+
+// --------------------------------------------
+// CASEWORKING — REGISTRATION
+// --------------------------------------------
+var caseworkingRegistration = {
+  key: 'caseworking-registration',
+  listPage: 'registrations',
+  detailPage: 'registration-details',
+  idField: 'refNumber',
+  idParam: 'ref',
+  rowLabelField: 'orgName',
+  listHeading: 'Manage registration submissions',
+  defaultTab: 'pending',
+  searchParam: 'reg-search',
+  searchLabel: 'Search by organisation name or ID',
+  searchNoResultsText: 'Check the spelling, or search for part of the organisation name or ID.',
+  subNav: PRODUCER_TYPE_SUB_NAV,
+  copy: CASEWORKING_COPY,
+  statusRank: { 'Pending': 1, 'Queried': 2, 'Granted': 3, 'Refused': 4, 'Cancelled': 5 },
+  // Everything but a settled Granted registration is still open to a decision.
+  // A granted one re-opens when its re-submission is anything but Granted —
+  // the adapter sets `forceDecidable` on those.
+  decidableStatuses: ['Pending', 'Queried', 'Refused', 'Cancelled'],
+  backToListText: 'Go back to all submissions',
+
+  // Registration type is the split the sub-nav already makes on the compliance
+  // scheme view, so it only earns a column on the direct producer list.
+  columnsFor: function (producerType) {
+    var cols = [
+      nameColumn(),
+      { key: 'orgId', kind: 'text', label: 'Organisation ID', ariaSort: true, field: 'orgId' },
+      { key: 'refNumber', kind: 'text', label: 'Reference number', ariaSort: true, field: 'refNumber' }
+    ]
+
+    if (producerType !== 'compliance-scheme') {
+      cols.push({
+        key: 'registrationType',
+        kind: 'text',
+        label: 'Registration type',
+        ariaSort: true,
+        field: 'typeLabel',
+        sortValue: { fallback: { field: 'typeLabel' } }
+      })
+    }
+
+    cols.push({
+      key: 'date',
+      kind: 'date',
+      label: 'Date submitted',
+      ariaSort: true,
+      dataType: 'date',
+      field: 'date',
+      fallback: '—',
+      sortValue: {
+        whenActive: ['dateSortKey', 'grantedSortKey', 'queriedSortKey', 'refusedSortKey'],
+        fallback: { field: 'submissionDateIso' }
+      }
+    })
+    cols.push(statusColumn(CASEWORKING_STATUS_TABS))
+    cols.push(assignedToColumn())
+    return cols
+  },
+
+  searchColumns: [
+    { key: 'name', kind: 'link', label: 'Organisation name', field: 'orgName' },
+    { key: 'orgId', kind: 'text', label: 'Organisation ID', field: 'orgId' },
+    { key: 'refNumber', kind: 'text', label: 'Reference number', field: 'refNumber' },
+    { key: 'status', kind: 'tag', label: 'Submission status', field: 'displayStatus', classField: 'displayStatusClass' }
+  ],
+
+  tabs: [
+    { id: 'mine', label: 'Assigned to me', dataKey: 'mineTab', sortColumn: 'status', sortDir: 'ascending', summaryText: 'case{n_s} assigned to you', captionText: 'Cases assigned to you', emptyText: 'You have no cases assigned to you. Claim work from the Pending tab.' },
+    { id: 'queried', label: 'Queried', dataKey: 'queriedTab', countKey: 'queriedCount', statuses: ['Queried'], sortColumn: 'date', sortDir: 'ascending', summaryText: 'queried submission{n_s}', captionText: 'Queried submissions', emptyText: 'No queried submissions.' },
+    // Unassigned first, so the work nobody is carrying is what the admin user
+    // sees at the top of the queue they allocate from.
+    { id: 'pending', label: 'Pending', dataKey: 'pendingTab', countKey: 'pendingCount', statuses: ['Pending'], sortField: 'allocation', sortColumn: 'assigned-to', sortDir: 'ascending', summaryText: 'pending submission{n_s}', captionText: 'Pending submissions', emptyText: 'No pending submissions.' },
+    { id: 'granted', label: 'Granted', dataKey: 'grantedTab', countKey: 'grantedCount', statuses: ['Granted'], sortColumn: 'date', sortDir: 'ascending', summaryText: 'granted submission{n_s}', captionText: 'Granted submissions', emptyText: 'No granted submissions.' },
+    { id: 'refused', label: 'Refused', dataKey: 'refusedTab', countKey: 'refusedCount', statuses: ['Refused'], sortColumn: 'date', sortDir: 'ascending', summaryText: 'refused submission{n_s}', captionText: 'Refused submissions', emptyText: 'No refused submissions.' }
+  ],
+
+  ownWorkTabs: ownWorkTabs({ toAction: 'Submissions to action', completed: 'Completed submissions' }),
+
+  headlineHeading: 'Pending submissions',
+  workloadColumns: [
+    { key: 'queried', label: 'Queried', status: 'Queried' },
+    { key: 'pending', label: 'Pending', status: 'Pending' },
+    { key: 'granted', label: 'Granted', status: 'Granted' },
+    { key: 'refused', label: 'Refused', status: 'Refused' }
+  ],
+  workloadRowAction: true,
+  workloadCaption: 'Caseload by basic user and submission status',
+  distributeHref: function (base) { return base + '/distribute-settings' },
+
+  activityLabels: {
+    submitted: 'Registration submitted',
+    unassigned: 'Unassigned',
+    granted: 'Granted registration',
+    refused: 'Refused registration'
+  },
+
+  // Querying a registration has a button but no journey behind it yet, so it
+  // sits between the two decisions as an inert action — exactly where it is on
+  // screen today.
+  //
+  // The refuse banner's "registrationsubmission" is the wording that is live
+  // today, carried across as-is rather than quietly corrected.
+  actions: [
+    {
+      key: 'grant',
+      path: 'grant-registration',
+      kind: 'confirm',
+      field: 'confirm-grant',
+      status: 'Granted',
+      errorText: 'Select yes or no',
+      copy: {
+        pageTitle: 'Grant registration',
+        legend: 'Are you sure you want to grant this registration?',
+        buttonLabel: 'Grant registration',
+        successTitle: 'Submission has been granted',
+        successHeading: "'s submission has been granted"
+      }
+    },
+    {
+      key: 'query',
+      kind: 'inert',
+      copy: {
+        buttonLabel: 'Query registration',
+        buttonClasses: 'govuk-button--secondary'
+      }
+    },
+    {
+      key: 'refuse',
+      path: 'refuse-registration',
+      kind: 'reason',
+      field: 'refuse-reason',
+      status: 'Refused',
+      errorText: 'Enter why you are refusing this registration',
+      copy: {
+        pageTitle: 'Refuse registration',
+        legend: 'Why are you refusing this registration submission?',
+        hint: 'If you refuse this submission, the organisation will need to re-submit their application and pay any associated fee.',
+        submitLabel: 'Refuse registration',
+        buttonLabel: 'Refuse registration',
+        successTitle: 'Submission has been refused',
+        successHeading: "'s registrationsubmission has been refused"
+      }
+    }
+  ]
+}
+
+// --------------------------------------------
+// CASEWORKING — PACKAGING DATA
+// --------------------------------------------
+var caseworkingPackagingData = {
+  key: 'caseworking-packaging-data',
+  listPage: 'submissions',
+  detailPage: 'submission-details',
+  idField: 'refNumber',
+  idParam: 'ref',
+  rowLabelField: 'orgName',
+  listHeading: 'Manage packaging data submissions',
+  defaultTab: 'pending',
+  searchParam: 'reg-search',
+  searchLabel: 'Search by organisation name or ID',
+  searchNoResultsText: 'Check the spelling, or search for part of the organisation name or ID.',
+  subNav: PRODUCER_TYPE_SUB_NAV,
+  copy: CASEWORKING_COPY,
+  statusRank: { 'Pending': 1, 'Accepted': 2, 'Rejected': 3 },
+  decidableStatuses: ['Pending'],
+  backToListText: 'Go back to all submissions',
+
+  columnsFor: function (producerType) {
+    var cols = [
+      nameColumn(),
+      { key: 'orgId', kind: 'text', label: 'Organisation ID', ariaSort: true, field: 'orgId' }
+    ]
+
+    if (producerType !== 'compliance-scheme') {
+      cols.push({
+        key: 'organisationType',
+        kind: 'text',
+        label: 'Organisation type',
+        ariaSort: true,
+        field: 'typeLabel',
+        sortValue: { fallback: { field: 'typeLabel' } }
+      })
+    }
+
+    cols.push({
+      key: 'date',
+      kind: 'date',
+      label: 'Date submitted',
+      ariaSort: true,
+      dataType: 'date',
+      field: 'date',
+      fallback: '—',
+      sortValue: {
+        whenActive: ['dateSortKey', 'acceptedSortKey', 'rejectedSortKey'],
+        fallback: { field: 'submissionDateIso' }
+      }
+    })
+    cols.push({
+      key: 'period',
+      kind: 'text',
+      label: 'Submission period',
+      ariaSort: true,
+      field: 'SubmissionPeriod',
+      fallback: '—',
+      sortValue: { fallback: { field: 'SubmissionPeriod' } }
+    })
+    cols.push(statusColumn(CASEWORKING_STATUS_TABS))
+    cols.push(assignedToColumn())
+    return cols
+  },
+
+  searchColumns: [
+    { key: 'name', kind: 'link', label: 'Organisation name', field: 'orgName' },
+    { key: 'orgId', kind: 'text', label: 'Organisation ID', field: 'orgId' },
+    { key: 'status', kind: 'tag', label: 'Submission status', field: 'displayStatus', classField: 'displayStatusClass' }
+  ],
+
+  tabs: [
+    { id: 'mine', label: 'Assigned to me', dataKey: 'mineTab', sortColumn: 'status', sortDir: 'ascending', summaryText: 'case{n_s} assigned to you', captionText: 'Cases assigned to you', emptyText: 'You have no cases assigned to you. Claim work from the Pending tab.' },
+    { id: 'pending', label: 'Pending', dataKey: 'pendingTab', countKey: 'pendingCount', statuses: ['Pending'], sortField: 'allocation', sortColumn: 'assigned-to', sortDir: 'ascending', summaryText: 'pending submission{n_s}', captionText: 'Pending submissions', emptyText: 'No pending submissions.' },
+    { id: 'accepted', label: 'Accepted', dataKey: 'acceptedTab', countKey: 'acceptedCount', statuses: ['Accepted'], sortColumn: 'date', sortDir: 'ascending', summaryText: 'accepted submission{n_s}', captionText: 'Accepted submissions', emptyText: 'No accepted submissions.' },
+    { id: 'rejected', label: 'Rejected', dataKey: 'rejectedTab', countKey: 'rejectedCount', statuses: ['Rejected'], sortColumn: 'date', sortDir: 'ascending', summaryText: 'rejected submission{n_s}', captionText: 'Rejected submissions', emptyText: 'No rejected submissions.' }
+  ],
+
+  ownWorkTabs: ownWorkTabs({ toAction: 'Submissions to action', completed: 'Completed submissions' }),
+
+  headlineHeading: 'Pending submissions',
+  workloadColumns: [
+    { key: 'pending', label: 'Pending', status: 'Pending' },
+    { key: 'accepted', label: 'Accepted', status: 'Accepted' },
+    { key: 'rejected', label: 'Rejected', status: 'Rejected' }
+  ],
+  workloadRowAction: true,
+  workloadCaption: 'Caseload by basic user and submission status',
+  distributeHref: function (base) { return base + '/distribute-settings' },
+
+  activityLabels: {
+    submitted: 'Packaging data submitted',
+    unassigned: 'Unassigned',
+    accepted: 'Accepted submission',
+    rejected: 'Rejected submission'
+  },
+
+  actions: [
+    {
+      key: 'accept',
+      path: 'accept-submission',
+      kind: 'confirm',
+      field: 'confirm-accept',
+      status: 'Accepted',
+      errorText: 'Select yes or no',
+      copy: {
+        pageTitle: 'Accept submission',
+        legend: 'Are you sure you want to accept this submission?',
+        buttonLabel: 'Accept',
+        successTitle: 'Submission has been accepted',
+        successHeading: "'s packaging submission has been accepted"
+      }
+    },
+    {
+      key: 'reject',
+      path: 'reject-submission',
+      kind: 'reason',
+      field: 'reject-reason',
+      status: 'Rejected',
+      errorText: 'Enter why you are rejecting this submission',
+      copy: {
+        pageTitle: 'Reject submission',
+        legend: 'Why are you rejecting this submission?',
+        hint: "We'll use this information in an email to {name} and add it to the submission details.",
+        submitLabel: 'Reject submission',
+        buttonLabel: 'Reject',
+        buttonClasses: 'govuk-button--warning',
+        successTitle: 'Submission has been rejected',
+        successHeading: "'s packaging data submission has been rejected"
+      }
+    }
+  ]
+}
+
+// --------------------------------------------
+// CASEWORKING — ENROLMENT
+// --------------------------------------------
+// One row per person application. The columns are the v1 approved-person list's
+// own — organisation, application date and the kind of person applying — and
+// the status column appears on "Assigned to me" alone, as it always has here.
+var caseworkingEnrolment = {
+  key: 'caseworking-enrolment',
+  listPage: 'applications',
+  detailPage: 'application-details',
+  idField: 'id',
+  idParam: 'id',
+  rowLabelField: 'name',
+  nameLabel: 'Organisation',
+  idLabel: 'Type',
+  listHeading: 'Applications for approved and delegated people',
+  listCaption: 'Environment Agency',
+  defaultTab: 'pending',
+  searchParam: 'reg-search',
+  searchLabel: 'Search by organisation name or ID',
+  searchNoResultsText: 'Check the spelling, or search for part of the organisation name or ID.',
+  subNav: {
+    ariaLabel: 'Filter by application type',
+    param: 'application-type',
+    items: [
+      { value: 'approved-person', label: 'Approved people' },
+      { value: 'delegated-person', label: 'Delegated people' }
+    ]
+  },
+  copy: CASEWORKING_COPY,
+  statusRank: { 'Pending': 1, 'Accepted': 2, 'Rejected': 3 },
+  decidableStatuses: ['Pending'],
+  backToListText: 'Go back to all applications',
+  activityHeading: 'Application history',
+
+  columns: [
+    nameColumn({ label: 'Organisation' }),
+    {
+      key: 'date',
+      kind: 'date',
+      label: 'Application date',
+      ariaSort: true,
+      dataType: 'date',
+      field: 'applicationDate',
+      fallback: '—',
+      sortValue: {
+        whenActive: ['dateSortKey', 'acceptedSortKey', 'rejectedSortKey'],
+        fallback: { field: 'applicationDateIso' }
+      }
+    },
+    { key: 'type', kind: 'text', label: 'Type', ariaSort: true, field: 'type', sortValue: { fallback: { field: 'type' } } },
+    statusColumn(['mine']),
+    assignedToColumn()
+  ],
+
+  searchColumns: [
+    { key: 'name', kind: 'link', label: 'Organisation', field: 'orgName' },
+    { key: 'orgId', kind: 'text', label: 'Organisation ID', field: 'orgId' },
+    { key: 'status', kind: 'tag', label: 'Application status', field: 'displayStatus', classField: 'displayStatusClass' }
+  ],
+
+  tabs: [
+    { id: 'mine', label: 'Assigned to me', dataKey: 'mineTab', sortColumn: 'status', sortDir: 'ascending', summaryText: 'case{n_s} assigned to you', captionText: 'Cases assigned to you', emptyText: 'You have no cases assigned to you. Claim work from the Pending tab.' },
+    { id: 'pending', label: 'Pending', dataKey: 'pendingTab', countKey: 'pendingCount', statuses: ['Pending'], sortField: 'allocation', sortColumn: 'assigned-to', sortDir: 'ascending', summaryText: 'pending application{n_s}', captionText: 'Pending applications', emptyText: 'No pending applications.' },
+    { id: 'accepted', label: 'Accepted', dataKey: 'acceptedTab', countKey: 'acceptedCount', statuses: ['Accepted'], sortColumn: 'date', sortDir: 'ascending', summaryText: 'accepted application{n_s}', captionText: 'Accepted applications', emptyText: 'No accepted applications.' },
+    { id: 'rejected', label: 'Rejected', dataKey: 'rejectedTab', countKey: 'rejectedCount', statuses: ['Rejected'], sortColumn: 'date', sortDir: 'ascending', summaryText: 'rejected application{n_s}', captionText: 'Rejected applications', emptyText: 'No rejected applications.' }
+  ],
+
+  ownWorkTabs: ownWorkTabs({ toAction: 'Applications to action', completed: 'Completed applications' }),
+
+  headlineHeading: 'Pending applications',
+  workloadColumns: [
+    { key: 'pending', label: 'Pending', status: 'Pending' },
+    { key: 'accepted', label: 'Accepted', status: 'Accepted' },
+    { key: 'rejected', label: 'Rejected', status: 'Rejected' }
+  ],
+  workloadRowAction: true,
+  workloadCaption: 'Caseload by basic user and application status',
+  distributeHref: function (base) { return base + '/distribute-settings' },
+
+  activityLabels: {
+    submitted: 'Application submitted',
+    unassigned: 'Unassigned',
+    accepted: 'Accepted application',
+    rejected: 'Rejected application'
+  },
+
+  // Accepting posts straight from the detail page with no confirmation screen,
+  // and the rejection reason is optional — both as the v1 approved-person pages
+  // have always worked.
+  actions: [
+    {
+      key: 'accept',
+      path: 'accept-application',
+      kind: 'immediate',
+      status: 'Accepted',
+      copy: {
+        buttonLabel: 'Accept',
+        successTitle: 'Application has been accepted',
+        successHeading: ' is now an approved person'
+      }
+    },
+    {
+      key: 'reject',
+      path: 'reject-application',
+      kind: 'reason',
+      field: 'reasonForRejection',
+      status: 'Rejected',
+      errorText: 'Enter why you are rejecting this application',
+      copy: {
+        pageTitle: 'Reject application',
+        legend: 'Why are you rejecting {name}?',
+        hint: 'We use this information in an email to {name}',
+        maxlength: 200,
+        rows: 5,
+        optional: true,
+        cancelAsLink: true,
+        submitLabel: 'Reject application',
+        buttonLabel: 'Reject',
+        buttonClasses: 'govuk-button--warning',
+        successTitle: 'Application has been rejected',
+        successHeading: ' has been rejected'
+      }
+    }
+  ]
+}
+
 module.exports = {
   registration: registration,
   certificates: certificates,
   cdpCertificates: cdpCertificates,
   packagingData: packagingData,
   approvedPersons: approvedPersons,
+  caseworkingRegistration: caseworkingRegistration,
+  caseworkingPackagingData: caseworkingPackagingData,
+  caseworkingEnrolment: caseworkingEnrolment,
   nameColumn: nameColumn,
   statusColumn: statusColumn,
   assignedToColumn: assignedToColumn,
