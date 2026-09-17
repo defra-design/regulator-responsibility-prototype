@@ -148,22 +148,22 @@ app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
                   <td class="govuk-table__cell"><span class="vs-yes">Yes</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><code>includes/data-table.njk</code></td>
-                  <td class="govuk-table__cell">Caseworking only, 4 pages</td>
+                  <td class="govuk-table__cell"><code>v3/caseworking/includes/data-table.njk</code></td>
+                  <td class="govuk-table__cell">Caseworking only, 3 callers</td>
                   <td class="govuk-table__cell">Caseworking</td>
-                  <td class="govuk-table__cell"><span class="vs-no">No</span></td>
+                  <td class="govuk-table__cell"><span class="vs-yes">Yes</span></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><code>v3/caseworking/producer-view/version-2/includes/caseworking-patterns/</code></td>
-                  <td class="govuk-table__cell">Producer view version 2 only, 2 files</td>
+                  <td class="govuk-table__cell">Producer view version 2 only, 2 callers</td>
                   <td class="govuk-table__cell">One feature</td>
-                  <td class="govuk-table__cell"><span class="vs-no">No</span></td>
+                  <td class="govuk-table__cell"><span class="vs-yes">Yes</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><code>includes/scenario-panel.njk</code></td>
+                  <td class="govuk-table__cell"><code>v3/includes/scenario-panel.njk</code></td>
                   <td class="govuk-table__cell">Caseworking and CSoC</td>
                   <td class="govuk-table__cell">v3</td>
-                  <td class="govuk-table__cell"><span class="vs-no">No</span></td>
+                  <td class="govuk-table__cell"><span class="vs-yes">Yes</span></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><code>macros/report-chart/</code></td>
@@ -172,16 +172,16 @@ app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
                   <td class="govuk-table__cell"><span class="vs-yes">Yes</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><code>macros/coc-submissions-tabs/</code></td>
+                  <td class="govuk-table__cell"><code>v3/macros/coc-submissions-tabs/</code></td>
                   <td class="govuk-table__cell">CSoC and cdp-migration</td>
                   <td class="govuk-table__cell">v3</td>
-                  <td class="govuk-table__cell"><span class="vs-no">No</span></td>
+                  <td class="govuk-table__cell"><span class="vs-yes">Yes</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><code>macros/coc-cancelled-panel/</code>, <code>macros/coc-report-download/</code></td>
+                  <td class="govuk-table__cell"><code>v3/macros/coc-cancelled-panel/</code>, <code>v3/macros/coc-report-download/</code></td>
                   <td class="govuk-table__cell">Only the two shared lists above</td>
                   <td class="govuk-table__cell">v3</td>
-                  <td class="govuk-table__cell"><span class="vs-no">No</span></td>
+                  <td class="govuk-table__cell"><span class="vs-yes">Yes</span></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><code>v3/shared/allocation/</code></td>
@@ -203,7 +203,43 @@ app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
 
           <section id="misplaced">
             <h2 class="govuk-heading-l">What is in the wrong place</h2>
-            <p class="govuk-body">Six moves. Each is a folder move plus a path rewrite; none changes any rendered page.</p>
+            <p class="govuk-body">Six moves were identified. Four were made on 17 September 2026 and are done; two remain. Each is a folder move plus a path rewrite, and none changes a rendered page.</p>
+
+            <h3 class="govuk-heading-m">Done</h3>
+            <table class="govuk-table">
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Moved</th>
+                  <th scope="col" class="govuk-table__header">To</th>
+                  <th scope="col" class="govuk-table__header">Files edited</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>coc-submissions-tabs/</code> and the two panels it calls</td>
+                  <td class="govuk-table__cell"><code>v3/macros/</code></td>
+                  <td class="govuk-table__cell">4</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>data-table.njk</code></td>
+                  <td class="govuk-table__cell"><code>v3/caseworking/includes/</code></td>
+                  <td class="govuk-table__cell">4</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>caseworking-patterns/</code></td>
+                  <td class="govuk-table__cell"><code>v3/caseworking/producer-view/version-2/includes/</code></td>
+                  <td class="govuk-table__cell">2</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>scenario-panel.njk</code></td>
+                  <td class="govuk-table__cell"><code>v3/includes/</code></td>
+                  <td class="govuk-table__cell">3</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="govuk-body">All 26 affected pages render identical HTML against baselines captured before the first move, whitespace and blank-line normalised. <code>app/views/includes/</code> now holds only what is genuinely prototype-wide: <code>defra-chrome/</code>, <code>milestone-changes.njk</code> and <code>page-context-card.njk</code>.</p>
+
+            <h3 class="govuk-heading-m">Still to do</h3>
             <table class="govuk-table">
               <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
@@ -213,26 +249,6 @@ app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
                 </tr>
               </thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><code>macros/coc-submissions-tabs/</code> and the two panels it calls</td>
-                  <td class="govuk-table__cell"><code>v3/macros/</code></td>
-                  <td class="govuk-table__cell">4</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><code>includes/data-table.njk</code></td>
-                  <td class="govuk-table__cell"><code>v3/caseworking/includes/</code></td>
-                  <td class="govuk-table__cell">4</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><code>v3/caseworking/producer-view/version-2/includes/caseworking-patterns/</code></td>
-                  <td class="govuk-table__cell"><code>v3/caseworking/producer-view/version-2/includes/</code></td>
-                  <td class="govuk-table__cell">2</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><code>includes/scenario-panel.njk</code></td>
-                  <td class="govuk-table__cell"><code>v3/includes/</code></td>
-                  <td class="govuk-table__cell">3</td>
-                </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><code>v3/shared/allocation/</code></td>
                   <td class="govuk-table__cell"><code>v3/includes/allocation/</code></td>
@@ -245,6 +261,20 @@ app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
                 </tr>
               </tbody>
             </table>
+            <h3 class="govuk-heading-m">Why the allocation move stopped</h3>
+            <p class="govuk-body">It was not attempted, because the part of it most likely to break cannot be checked by fetching pages.</p>
+            <p class="govuk-body"><code>app/lib/allocation-journey.js:569</code> builds a template path at run time: <code>'v3/shared/allocation/action-' + action.kind + '.njk'</code>. The kind is only ever <code>confirm</code> or <code>reason</code>, so the set is closed and both files exist — but a wrong prefix would throw when someone presses Accept or Reject, not when a page loads. Every other file in the move is reached by loading a list or a detail page, and those are covered.</p>
+            <p class="govuk-body">Three things together close off the check:</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Only the three factory journeys under cdp-migration option 3 render those two templates.</li>
+              <li>Those journeys seed their queue into the session on first view, and seeding does not happen for a scripted request, so their lists come back empty and offer no record to act on.</li>
+              <li>The standalone certificates journey does have working Accept and Cancel pages, but <code>allocation.js</code> renders its own copies of them, so exercising it proves nothing about the shared pair.</li>
+            </ul>
+            <p class="govuk-body">So the move is safe to make, and then needs a person to open a seeded option 3 journey in a browser and press Accept and Reject once each. Until that is possible, moving 41 files on a check that cannot see the two riskiest of them is the wrong trade.</p>
+
+            <h3 class="govuk-heading-m">Open question: the option 3 queues</h3>
+            <p class="govuk-body">The option 3 admin lists render with no records for a scripted request, even with a session cookie held across calls. This looks like the per-session seeding above rather than a fault, and it is not caused by the moves — but that has not been proved against an earlier commit, so it is written down rather than assumed. Worth a look on its own.</p>
+
             <h3 class="govuk-heading-m">The exception: report-chart</h3>
             <p class="govuk-body"><code>macros/report-chart/</code> stays at the prototype root even though all five of its callers are in certificates of compliance today. The charts are meant to be reused with different data behind them, so the reach to plan for is wider than the reach it currently has.</p>
             <p class="govuk-body">This is already a recorded decision rather than an accident. <code>_report-chart.scss</code> opens by saying the styles are not version-scoped on purpose, because rules that only applied inside <code>.v3</code> would not follow the macro to a v1 or v2 page. Placing the component by where it is used today would quietly undo that.</p>
