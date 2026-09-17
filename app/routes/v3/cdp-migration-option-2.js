@@ -246,6 +246,32 @@ function allRegistrations () {
   return rows
 }
 
+// Each field matches the way the reader means it, which a plain substring
+// search over all three does not.
+//
+// An organisation ID is an exact value. Matched as a substring it pulled in
+// every reference number that happened to carry the same run of digits: a
+// search for 565758 returned four organisations, three of them only because
+// R26EP5455565758 and R26EP5556575859 contain those digits.
+//
+// A reference matches on its start, not anywhere inside it, so a reference
+// still finds its own cancellations — R25EP4567823456 brings back
+// R25EP4567823456-C2, which is the row a reader wants beside it.
+//
+// An organisation name stays a substring: that is how anyone searches a name.
+//
+// filterBy is left alone — approved persons and packaging data share it, and
+// neither carries a reference number for this to bite on.
+function searchRegistrations (rows, searchTerm) {
+  if (!searchTerm) return []
+  var q = searchTerm.toLowerCase()
+  return rows.filter(function (row) {
+    return String(row.orgName || '').toLowerCase().indexOf(q) !== -1 ||
+      String(row.orgId || '').toLowerCase() === q ||
+      String(row.refNumber || '').toLowerCase().indexOf(q) === 0
+  })
+}
+
 // Direct producers scope by typeLabel, schemes by submission size.
 function scopedRegistrations (producerType) {
   var SCHEME_PREFIX = 'compliance-scheme-'
@@ -502,10 +528,10 @@ function registerCdpMigrationOption2Routes (router) {
       cancelledTab: tabFor('Cancelled'),
       searchTerm: searchTerm,
       // Searched across every lane, not only this one — see allRegistrations.
-      searchResults: filterBy(
+      // Per-field matching rules — see searchRegistrations.
+      searchResults: searchRegistrations(
         withStatusOverrides(allRegistrations(), req),
-        searchTerm,
-        ['orgName', 'orgId', 'refNumber']
+        searchTerm
       ),
       version: version
     })
