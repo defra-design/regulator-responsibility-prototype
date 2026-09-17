@@ -1,0 +1,26 @@
+{
+  "slug": "option-2-certificate-detail-pages",
+  "title": "Open a certificate in option 2 and see main's design",
+  "type": "new",
+  "categories": ["visual", "logic"],
+  "date": "2026-09-17",
+  "why": "Option 2's certificate details and cancelled submission pages were placeholders, so every row in its certificates list opened onto a heading and `[Content to go here]`.\n\n**What changed**\n\n- Both pages now show the design signed off on the main certificates journey: the status summary, the declaration, recycling obligations with the glass breakdown, the current year history and previous years.\n- The cancelled submission page names who cancelled it, when, and the reason, and links to the email sent to the producer.\n- A pending certificate carries its Accept and Cancel buttons, as it does in main.\n- The current year history stays inside option 2. Accept, cancel and previous years still open main's pages — option 2 has no copy of those.\n\n**Why the two cannot drift apart**\n\n- The pages do not hold a copy of main's design. They render main's own page body under option 2's header and back link, and read their data through main's own helpers. A change to the certificate design in main now appears in option 2 with no second edit.\n- The certificates list header — heading, deadline banner, search box and the producer type sub-navigation — is now one shared piece too, used by both of main's certificates lists and by option 2's. It had been three copies of the same 130 lines, so a change to the search results table had to be made three times.\n- Nothing on those three list pages looks any different. The page they produce is unchanged.\n\n**Also**\n\n- Both back links keep the wording they had, \"Back\" rather than \"Back to home\", because they return to the certificates list.\n- Both pages keep the English and Cymraeg switcher.",
+  "milestones": ["cdp-migration-option-2"],
+  "pages": [
+    { "label": "Option 2 — certificate details", "url": "/v3/cdp-migration/option-2/certificates-of-compliance/certificate-details?orgId=100032" },
+    { "label": "Option 2 — cancelled submission", "url": "/v3/cdp-migration/option-2/certificates-of-compliance/cancelled-submission?orgId=100245" },
+    { "label": "Option 2 — certificates list", "url": "/v3/cdp-migration/option-2/certificates-of-compliance/certificates" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Certificate details",
+      "before": "changes/option-2-certificate-detail-pages/before--certificate-details.png",
+      "after": "changes/option-2-certificate-detail-pages/after--certificate-details.png"
+    },
+    {
+      "label": "Cancelled submission",
+      "before": "changes/option-2-certificate-detail-pages/before--cancelled-submission.png",
+      "after": "changes/option-2-certificate-detail-pages/after--cancelled-submission.png"
+    }
+  ]
+}
