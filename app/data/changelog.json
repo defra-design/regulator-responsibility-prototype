@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-17T11:53:37.354Z",
+  "generatedAt": "2026-09-17T12:03:04.305Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7199,6 +7199,23 @@
     ],
     "cdp-migration-option-1": [
       {
+        "slug": "organisation-details-on-the-cdp-indexes",
+        "title": "fix(cdp-migration): list organisation details submissions on every option index",
+        "body": "Why main and the allocation index list seven services; all four CDP migration\noption indexes listed six. The one missing was \"Manage organisation details\nsubmissions\", which sits between packaging data and \"Manage organisation and\ntheir approved person\".\n\nIt was dropped on purpose when the section was split into four options, so the\noptions matched one another — and they did, but none of them matched main,\nwhich is the design they are options on. Reported from option 2 and option 3;\noptions 1 and 4 had the same gap.\n\nThe item goes back on all four, in main's position, wording carried across\nunchanged, linking to \"#\" exactly as main's does — no option has an\norganisation details page, and neither has main. Options 3 and 4 build their\nindex from one service list per option, so both roles get it together.\n\nThe four comments and READMEs that said the item was removed are corrected, so\nthe stated reasoning no longer contradicts the pages. Option 2's README also\nclaimed its reporting link opens main's report; that link came off earlier\ntoday, so the line goes with it.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T13:02:46+01:00",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "3a80e1cde2fdc76d1a823cf0c032a3dda4fd4e78",
+            "shortSha": "3a80e1c",
+            "subject": "fix(cdp-migration): list organisation details submissions on every option index",
+            "isoDate": "2026-09-17T13:02:46+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3a80e1cde2fdc76d1a823cf0c032a3dda4fd4e78"
+          }
+        ]
+      },
+      {
         "slug": "option-1-not-proceeding",
         "title": "change(cdp-migration): mark option 1 as not being taken forward",
         "body": "The option 1 card described lift and shift as a live option and linked to its\nprototype. We are not taking it forward: nothing in the Azure front end is\nportable, so every page would be rebuilt whichever option is chosen.\n\nThe card now says what the option is and that we are not doing it, drawn from\nthe CDP replatform options paper, which rates option 1 \"reject — costs more,\ndoes less, and we cannot achieve it\". The \"View prototype\" link is removed, and\nwith it the prototypeUrl on the milestone, so the same link no longer appears\nat the top of /changes?milestone=cdp-migration-option-1.\n\nThat field was rendered unguarded, so removing it would have produced a link\nwith an empty href. changes.njk now checks for it, which also makes\nprototypeUrl optional for any future milestone that has no prototype.\n\nThe option 1 prototype itself is untouched and still works — it stays as a\nrecord of what was explored. Both folder READMEs now carry the decision so the\ndocumentation does not contradict the card.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
@@ -7258,6 +7275,23 @@
       }
     ],
     "cdp-migration-option-2": [
+      {
+        "slug": "organisation-details-on-the-cdp-indexes",
+        "title": "fix(cdp-migration): list organisation details submissions on every option index",
+        "body": "Why main and the allocation index list seven services; all four CDP migration\noption indexes listed six. The one missing was \"Manage organisation details\nsubmissions\", which sits between packaging data and \"Manage organisation and\ntheir approved person\".\n\nIt was dropped on purpose when the section was split into four options, so the\noptions matched one another — and they did, but none of them matched main,\nwhich is the design they are options on. Reported from option 2 and option 3;\noptions 1 and 4 had the same gap.\n\nThe item goes back on all four, in main's position, wording carried across\nunchanged, linking to \"#\" exactly as main's does — no option has an\norganisation details page, and neither has main. Options 3 and 4 build their\nindex from one service list per option, so both roles get it together.\n\nThe four comments and READMEs that said the item was removed are corrected, so\nthe stated reasoning no longer contradicts the pages. Option 2's README also\nclaimed its reporting link opens main's report; that link came off earlier\ntoday, so the line goes with it.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T13:02:46+01:00",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "3a80e1cde2fdc76d1a823cf0c032a3dda4fd4e78",
+            "shortSha": "3a80e1c",
+            "subject": "fix(cdp-migration): list organisation details submissions on every option index",
+            "isoDate": "2026-09-17T13:02:46+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3a80e1cde2fdc76d1a823cf0c032a3dda4fd4e78"
+          }
+        ]
+      },
       {
         "slug": "csoc-reporting-in-the-workflow",
         "title": "change(coc): drop the archived reporting link from the regulator indexes",
@@ -7671,6 +7705,23 @@
     ],
     "cdp-migration-option-3": [
       {
+        "slug": "organisation-details-on-the-cdp-indexes",
+        "title": "fix(cdp-migration): list organisation details submissions on every option index",
+        "body": "Why main and the allocation index list seven services; all four CDP migration\noption indexes listed six. The one missing was \"Manage organisation details\nsubmissions\", which sits between packaging data and \"Manage organisation and\ntheir approved person\".\n\nIt was dropped on purpose when the section was split into four options, so the\noptions matched one another — and they did, but none of them matched main,\nwhich is the design they are options on. Reported from option 2 and option 3;\noptions 1 and 4 had the same gap.\n\nThe item goes back on all four, in main's position, wording carried across\nunchanged, linking to \"#\" exactly as main's does — no option has an\norganisation details page, and neither has main. Options 3 and 4 build their\nindex from one service list per option, so both roles get it together.\n\nThe four comments and READMEs that said the item was removed are corrected, so\nthe stated reasoning no longer contradicts the pages. Option 2's README also\nclaimed its reporting link opens main's report; that link came off earlier\ntoday, so the line goes with it.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T13:02:46+01:00",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "3a80e1cde2fdc76d1a823cf0c032a3dda4fd4e78",
+            "shortSha": "3a80e1c",
+            "subject": "fix(cdp-migration): list organisation details submissions on every option index",
+            "isoDate": "2026-09-17T13:02:46+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3a80e1cde2fdc76d1a823cf0c032a3dda4fd4e78"
+          }
+        ]
+      },
+      {
         "slug": "csoc-reporting-in-the-workflow",
         "title": "change(coc): drop the archived reporting link from the regulator indexes",
         "body": "Why the separate reporting page is archived — reporting now sits inside the\ncertificates workflow, on the list itself. The index still offered it as a\nbullet under \"View certificates and statements of compliance\", so the journey\nled to a design that has been superseded.\n\nThe bullet comes off all four indexes: main, the allocation admin user, CDP\nmigration option 2, and option 3 — where it came from the shared service list,\nso both roles lose it together. Each certificates item now reads exactly like\nthe six services above it.\n\nThe report page itself is untouched and still served; it stays reachable from\nthe \"Reporting design exploration\" list on the prototype index, which is where\nthe archived options already live.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
@@ -7891,6 +7942,23 @@
       }
     ],
     "cdp-migration-option-4": [
+      {
+        "slug": "organisation-details-on-the-cdp-indexes",
+        "title": "fix(cdp-migration): list organisation details submissions on every option index",
+        "body": "Why main and the allocation index list seven services; all four CDP migration\noption indexes listed six. The one missing was \"Manage organisation details\nsubmissions\", which sits between packaging data and \"Manage organisation and\ntheir approved person\".\n\nIt was dropped on purpose when the section was split into four options, so the\noptions matched one another — and they did, but none of them matched main,\nwhich is the design they are options on. Reported from option 2 and option 3;\noptions 1 and 4 had the same gap.\n\nThe item goes back on all four, in main's position, wording carried across\nunchanged, linking to \"#\" exactly as main's does — no option has an\norganisation details page, and neither has main. Options 3 and 4 build their\nindex from one service list per option, so both roles get it together.\n\nThe four comments and READMEs that said the item was removed are corrected, so\nthe stated reasoning no longer contradicts the pages. Option 2's README also\nclaimed its reporting link opens main's report; that link came off earlier\ntoday, so the line goes with it.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T13:02:46+01:00",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "3a80e1cde2fdc76d1a823cf0c032a3dda4fd4e78",
+            "shortSha": "3a80e1c",
+            "subject": "fix(cdp-migration): list organisation details submissions on every option index",
+            "isoDate": "2026-09-17T13:02:46+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3a80e1cde2fdc76d1a823cf0c032a3dda4fd4e78"
+          }
+        ]
+      },
       {
         "slug": "cdp-migration-design-options",
         "title": "change(cdp-migration): put option 1 on the v3 layout",
