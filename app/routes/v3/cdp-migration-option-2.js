@@ -497,6 +497,58 @@ function registerCdpMigrationOption2Routes (router) {
   })
 
   // ------------------------------------------
+  // Certificate details, and the cancelled submission snapshot behind it
+  // ------------------------------------------
+  //
+  // Both pages render main's own body template under this option's chrome, and
+  // both read their data through main's own helpers — so a certificate reads
+  // here exactly as it reads in main, and neither page can drift from the
+  // signed-off design.
+  //
+  // Only the links change, the same swap repointRows makes on the list: the
+  // Current year history points at this option's pages rather than main's.
+  //
+  // Accept, cancel and email-cancelled still link to main's action routes, and
+  // Previous years still opens main's historical certificate page — this option
+  // has no copy of either. That is the convention in CLAUDE.md: feature detail
+  // pages link to the shared main action routes rather than copying them.
+  var OPTION_LIST_PATH = '/' + version + BASE + '/certificates-of-compliance/certificates'
+  var OPTION_DETAIL_PATH = '/' + version + BASE + '/certificates-of-compliance/certificate-details'
+
+  function repointHistory (cert) {
+    if (!cert || !cert.submissionHistory) return cert
+    return Object.assign({}, cert, {
+      submissionHistory: cert.submissionHistory.map(function (entry) {
+        if (!entry.viewUrl) return entry
+        return Object.assign({}, entry, {
+          viewUrl: entry.viewUrl.replace(MAIN_PAGES, OPTION_PAGES)
+        })
+      })
+    })
+  }
+
+  router.get(BASE + '/certificates-of-compliance/certificate-details', function (req, res) {
+    var data = mainCoc.helpers.getCertificateDetailsData(req, res, {
+      listPath: OPTION_LIST_PATH
+    })
+    if (!data) return
+
+    data.cert = repointHistory(data.cert)
+    res.render(VIEW + '/certificates-of-compliance/certificate-details', data)
+  })
+
+  router.get(BASE + '/certificates-of-compliance/cancelled-submission', function (req, res) {
+    var data = mainCoc.helpers.getCancelledSubmissionData(req, res, {
+      listPath: OPTION_LIST_PATH,
+      detailPath: OPTION_DETAIL_PATH
+    })
+    if (!data) return
+
+    data.cert = repointHistory(data.cert)
+    res.render(VIEW + '/certificates-of-compliance/cancelled-submission', data)
+  })
+
+  // ------------------------------------------
   // Registration — Pending / Queried / Granted / Refused
   // ------------------------------------------
   //

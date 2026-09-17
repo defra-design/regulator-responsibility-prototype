@@ -1,0 +1,173 @@
+{#
+  The certificate details page body: everything inside the content block.
+
+  Rendered by main/certificate-details and by CDP migration option 2, which
+  wraps it in its own CDP chrome back link. main is the signed-off design and
+  this is it; there is no second copy to keep in step.
+
+  An include, not a macro: it is rendered once per page, and a macro would lose
+  the caller's context — every value below would have to be passed by hand.
+
+  The allocation folders are NOT callers. Each has its own wrapper template and
+  pulls in the same detail-* section includes this one does.
+
+  Accept, cancel and email-cancelled links point at main's action routes on
+  purpose — see "Accept/cancel actions" in CLAUDE.md: feature detail pages link
+  to the shared main action routes rather than copying them.
+
+  Reads from the caller's context, all set by the route:
+    cert, obligationStatus, breakdown, activeTab, acceptSuccess, cancelSuccess,
+    isMonitoring, deadlinePassed, previousCertificates, stickyFooter
+#}
+{% set docType = "Certificate" if cert.type != "compliance-scheme" else "Statement" %}
+{% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
+{% set producerType = "producer" if cert.type != "compliance-scheme" else "compliance scheme" %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    {# Notification banners (one-time display after accept or cancel action) #}
+    {% if acceptSuccess %}
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          {% set acceptBannerHtml %}
+          <p class="govuk-body govuk-!-margin-bottom-0">{{ docType }} has been accepted.</p>
+          {% endset %}
+          {{ govukNotificationBanner({
+            html: acceptBannerHtml,
+            titleText: docType + " accepted",
+            titleHeadingLevel: 3,
+            classes: ""
+          }) }}
+        </div>
+      </div>
+    {% elif cancelSuccess %}
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          {% set cancelBannerHtml %}
+          <p class="govuk-body">{{ docType }} has been cancelled and an email sent to the {{ producerType }}.</p>
+          {% endset %}
+          {{ govukNotificationBanner({
+            html: cancelBannerHtml,
+            titleText: docType + " cancelled",
+            classes: "v3-notification-banner--grey"
+          }) }}
+        </div>
+      </div>
+    {% endif %}
+
+    {# Page heading with caption #}
+    <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ cert.complianceYear }}
+      {{ docTypeLower }} of compliance</span>
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ cert.orgName }}</h1>
+
+    {# Page-level data freshness disclaimer.
+       Submitted state: snapshot — frozen at submission time.
+       Not-submitted/cancelled state: live — figures change as the producer reports data. #}
+    {% if not isMonitoring %}
+      {% set snapshotInsetHtml %}
+      <p class="govuk-body">The information on this {{ docTypeLower }} was correct at the time of submission.</p>
+      {% endset %}
+      {{ govukInsetText({
+        html: snapshotInsetHtml,
+        classes: "govuk-!-margin-top-0 govuk-!-margin-bottom-6"
+      }) }}
+    {% else %}
+      {% set liveInsetHtml %}
+      <p class="govuk-body">This {{ docTypeLower }} is not submitted so the information will update if changed by the {{ producerType }}.</p>
+      {% endset %}
+      {{ govukInsetText({
+        html: liveInsetHtml,
+        classes: "govuk-!-margin-top-0 govuk-!-margin-bottom-6"
+      }) }}
+    {% endif %}
+
+    {% include version + "/certificates-of-compliance/main/includes/detail-status-block.njk" %}
+
+    <hr class="govuk-section-break govuk-section-break--l">
+
+    {% if cert.type == 'compliance-scheme' %}
+      <h2 class="govuk-heading-m">Regulation 43</h2>
+      {% if cert.submissionStatus == 'Not submitted' or cert.submissionStatus == 'Late' %}
+        <p class="govuk-body"><span class="govuk-hint">No data</span></p>
+      {% elif cert.reg43Status == 'compliant' %}
+        <p class="govuk-body">{{ cert.orgName }} declared they have complied with all other requirements in regulation 43.</p>
+      {% else %}
+        <p class="govuk-body">{{ cert.orgName }} declared they have not complied with all other requirements in regulation 43.</p>
+      {% endif %}
+    {% endif %}
+
+    <hr class="govuk-section-break govuk-section-break--l">
+
+    {# Declaration section — the signed text for a submitted cert. A cert
+       that hasn't been submitted has no declaration yet, so the section
+       still shows with a "No data" empty state rather than disappearing:
+       the declaration is expected later, it isn't inapplicable. Applies to
+       direct producers and compliance schemes alike. #}
+    <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Declaration</h2>
+    {% if not isMonitoring %}
+      <p class="govuk-body">{{ cert.signer.name }} signed the declaration to verify that:</p>
+      <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+        <li>they are an approved or delegated person who is eligible to submit this {{ docTypeLower }} of compliance on behalf of {{ cert.orgName }}</li>
+        <li>the information they submitted is accurate</li>
+        <li>they understand that they may face enforcement action if they submit false or misleading information</li>
+        <!--  {% if obligationStatus == 'met' %}
+            <li>{{ cert.orgName }} has complied with its recycling obligations under the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024</li>
+          {% else %}
+            <li>{{ cert.orgName }} has not complied with its recycling obligations under the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024</li>
+          {% endif %} -->
+      </ul>
+    {% else %}
+      <p class="govuk-body"><span class="govuk-hint">No data</span></p>
+    {% endif %}
+
+    <hr class="govuk-section-break govuk-section-break--l">
+
+    {# Material obligations section #}
+    <h2 class="govuk-heading-m">Recycling obligations</h2>
+    {% include version + "/certificates-of-compliance/main/includes/detail-materials.njk" %}
+
+    <hr class="govuk-section-break govuk-section-break--l">
+
+    {# Submission history section #}
+    <h2 class="govuk-heading-m">Current year</h2>
+    {% include version + "/certificates-of-compliance/main/includes/detail-submission-history.njk" %}
+
+    <hr class="govuk-section-break govuk-section-break--l">
+
+    {# Previous certificates of compliance section #}
+    <h2 class="govuk-heading-m">Previous years</h2>
+    {% include version + "/certificates-of-compliance/main/includes/detail-previous-certificates.njk" %}
+
+    {# Action buttons — at the bottom of the page so regulators read all
+       the information before deciding. The sticky-footer variant
+       (?layout=sticky-footer) keeps the same buttons pinned to the
+       viewport bottom on a light-grey strip so they're always visible. #}
+    {% if not isMonitoring and cert.reviewStatus != 'Cancelled' and(cert.reviewStatus == 'Pending' or(cert.reviewStatus == 'Accepted' and not deadlinePassed)) %}
+      {% if not stickyFooter %}
+        <hr class="govuk-section-break govuk-section-break--l">
+        {% include version + "/certificates-of-compliance/main/includes/detail-action-buttons.njk" %}
+      {% endif %}
+    {% endif %}
+
+    {# Prototype helper: persistent link to view the email sent to the organisation #}
+    {% if cert.reviewStatus == 'Cancelled' %}
+      <p class="govuk-body-s govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+        <a href="/{{ version }}/certificates-of-compliance/main/email-cancelled?orgId={{ cert.orgId }}" class="govuk-link">View the email sent to {{ cert.orgName }}</a>
+      </p>
+    {% endif %}
+
+  </div>
+</div>
+
+{# Sticky-footer variant — pins the action buttons to the viewport
+   bottom on a light-grey strip so regulators always see them while
+   scrolling. Activated when stickyFooter is set by the route. #}
+{% if stickyFooter and not isMonitoring and cert.reviewStatus != 'Cancelled' and(cert.reviewStatus == 'Pending' or(cert.reviewStatus == 'Accepted' and not deadlinePassed)) %}
+  <div class="v3-sticky-actions" role="region" aria-label="Actions">
+    <div class="govuk-width-container">
+      {% set secondaryClass = "govuk-button--inverse" %}
+      {% include version + "/certificates-of-compliance/main/includes/detail-action-buttons.njk" %}
+    </div>
+  </div>
+{% endif %}

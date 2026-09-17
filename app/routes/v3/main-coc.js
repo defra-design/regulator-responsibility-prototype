@@ -379,12 +379,15 @@ function closeV2Period (certs) {
 // HELPER: Look up a certificate by orgId or redirect to list
 // ============================================
 
-function findCertOrRedirect (req, res) {
+// listPath is where an unknown orgId lands. Defaults to main's list; CDP
+// migration option 2 passes its own so a walkthrough never drops out of the
+// option.
+function findCertOrRedirect (req, res, listPath) {
   var orgId = req.query.orgId || req.body.orgId
   var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
   var cert = allCerts.find(function (c) { return c.orgId === orgId })
   if (!cert) {
-    res.redirect('/' + version + '/certificates-of-compliance/main/certificates')
+    res.redirect(listPath || '/' + version + '/certificates-of-compliance/main/certificates')
     return null
   }
   return cert
@@ -402,6 +405,8 @@ var helpers = {}
 function registerMainCocRoutes (router) {
   helpers.getSimplifiedTabsData = getSimplifiedTabsData
   helpers.buildCancellationsTab = buildCancellationsTab
+  helpers.getCertificateDetailsData = getCertificateDetailsData
+  helpers.getCancelledSubmissionData = getCancelledSubmissionData
 
 
   // ------------------------------------------
@@ -1742,10 +1747,15 @@ function registerMainCocRoutes (router) {
   // ------------------------------------------
   // GET /main/certificate-details — Detail page
   // ------------------------------------------
-  router.get('/certificates-of-compliance/main/certificate-details', function (req, res) {
+  // Built as a helper rather than inline so CDP migration option 2, which
+  // renders the same body template under its own chrome, reads the certificate
+  // exactly as main does. opts.listPath is where an unknown orgId lands.
+  // Returns null when it has already redirected.
+  function getCertificateDetailsData (req, res, opts) {
+    var options = opts || {}
     var activeTab = req.query[SESSION_KEYS.TAB] || 'submitted'
-    var cert = findCertOrRedirect(req, res)
-    if (!cert) return
+    var cert = findCertOrRedirect(req, res, options.listPath)
+    if (!cert) return null
 
     var acceptSuccess = req.session.data[SESSION_KEYS.ACCEPT_SUCCESS]
     var cancelSuccess = req.session.data[SESSION_KEYS.CANCEL_SUCCESS]
@@ -1824,7 +1834,7 @@ function registerMainCocRoutes (router) {
       renderedCert = Object.assign({}, cert, { submissionHistory: [] })
     }
 
-    res.render(version + '/certificates-of-compliance/main/certificate-details', {
+    return {
       cert: renderedCert,
       obligationStatus: renderedCert.obligationStatus,
       breakdown: breakdown,
@@ -1838,7 +1848,13 @@ function registerMainCocRoutes (router) {
       previousCertificates: previousCertificates,
       stickyFooter: req.query.layout === 'sticky-footer',
       version: version
-    })
+    }
+  }
+
+  router.get('/certificates-of-compliance/main/certificate-details', function (req, res) {
+    var data = getCertificateDetailsData(req, res)
+    if (!data) return
+    res.render(version + '/certificates-of-compliance/main/certificate-details', data)
   })
 
   // ------------------------------------------
@@ -1867,16 +1883,24 @@ function registerMainCocRoutes (router) {
   // The certificate's reviewedBy / reviewDate / cancelReason describe its LAST
   // decision, so on a producer now waiting on a review they are either blank or
   // describe something else entirely.
-  router.get('/certificates-of-compliance/main/cancelled-submission', function (req, res) {
-    var cert = findCertOrRedirect(req, res)
-    if (!cert) return
+  // Built as a helper for the same reason as the details page above: CDP
+  // migration option 2 renders the same body template under its own chrome.
+  // opts.listPath and opts.detailPath are where an unknown orgId and a producer
+  // with nothing cancelled land. Returns null when it has already redirected.
+  function getCancelledSubmissionData (req, res, opts) {
+    var options = opts || {}
+    var cert = findCertOrRedirect(req, res, options.listPath)
+    if (!cert) return null
 
     var cancellations = (cert.submissionHistory || []).filter(function (entry) {
       return entry.action === 'Cancelled'
     })
     // Nothing was ever cancelled, so there is no snapshot to show.
     if (!cancellations.length) {
-      return res.redirect('/' + version + '/certificates-of-compliance/main/certificate-details?orgId=' + cert.orgId)
+      var detailPath = options.detailPath ||
+        '/' + version + '/certificates-of-compliance/main/certificate-details'
+      res.redirect(detailPath + '?orgId=' + cert.orgId)
+      return null
     }
 
     var at = parseInt(req.query.cancellation, 10)
@@ -1899,13 +1923,19 @@ function registerMainCocRoutes (router) {
       submissionTime: isCurrent ? cert.submissionTime : null
     })
 
-    res.render(version + '/certificates-of-compliance/main/cancelled-submission', {
+    return {
       cert: snapshot,
       obligationStatus: snapshot.obligationStatus,
       breakdown: snapshot.breakdown,
       isMonitoring: false,
       version: version
-    })
+    }
+  }
+
+  router.get('/certificates-of-compliance/main/cancelled-submission', function (req, res) {
+    var data = getCancelledSubmissionData(req, res)
+    if (!data) return
+    res.render(version + '/certificates-of-compliance/main/cancelled-submission', data)
   })
 
   // ------------------------------------------

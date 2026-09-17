@@ -1,25 +1,20 @@
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  [Heading] – pEPR – GOV.UK
+  {{ cert.orgName }} – {{ "Certificate" if cert.type != "compliance-scheme" else "Statement" }} of compliance – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
   {# "Back", not "Back to home" — this returns to the certificates list. #}
   {% set showBackLink = true %}
   {% set backLinkText = "Back" %}
-  {% set backLinkHref = "/" + version + "/cdp-migration/option-2/certificates-of-compliance/certificates" %}
+  {% set backLinkHref = "/" + version + "/cdp-migration/option-2/certificates-of-compliance/certificates?mvp-coc-tab=" + activeTab %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-
-    <h1 class="govuk-heading-l">[Heading]</h1>
-
-    <p class="govuk-body">[Content to go here]</p>
-
-  </div>
-</div>
+  {# The same body main renders, under this option's own chrome. The route
+     repoints the history links onto this option's pages; everything else is
+     main's signed-off design, so the two cannot drift. #}
+  {% include version + "/certificates-of-compliance/main/includes/detail-body.njk" %}
 {% endblock %}
