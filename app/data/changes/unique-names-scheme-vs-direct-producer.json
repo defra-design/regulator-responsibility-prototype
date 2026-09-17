@@ -1,0 +1,29 @@
+{
+  "slug": "unique-names-scheme-vs-direct-producer",
+  "title": "Stop direct producers sharing a name with a compliance scheme",
+  "type": "fix",
+  "categories": ["data", "content"],
+  "date": "2026-09-17",
+  "why": "Twenty-two names were used by both a compliance scheme and a direct producer, so a search could not tell a scheme apart from a producer that might belong to it.\n\n**The problem**\n\n- A compliance scheme and a direct producer are different organisations doing different jobs.\n- A scheme registers twice, once per producer size. A direct producer registers once. A shared name put all three rows together under one name with nothing to separate them.\n- Searching Biffa Waste Management returned three rows: one direct producer and the scheme's two submissions.\n\n**What changed**\n\n- The compliance scheme keeps the name in every pair. Schemes are the branded entities here, so renaming that side would be the wrong way round.\n- 27 direct-producer records across 25 organisations take new names. Two of them have a cancellation record beside the live one, and both rows take the same name.\n- Where the original was a real company, such as Biffa, Suez or PCI, the new name is a neutral one rather than a near-copy.\n- The new names have not been through content design.\n\n**Also**\n\n- Companies House Company records still carry some of the old names. Those describe how an organisation was identified at registration rather than a producer, so they were left alone.",
+  "pages": [
+    {
+      "label": "A scheme name that no longer returns a producer",
+      "url": "/v3/cdp-migration/option-2/registration/index?producer-type=large-producer&reg-search=Biffa%20Waste%20Management"
+    },
+    {
+      "label": "Direct producers: Large",
+      "url": "/v3/cdp-migration/option-2/registration/index?producer-type=large-producer"
+    },
+    {
+      "label": "Compliance schemes: Large",
+      "url": "/v3/cdp-migration/option-2/registration/index?producer-type=compliance-scheme-large"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Same name as a scheme",
+      "before": "changes/unique-names-scheme-vs-direct-producer/before--same-name-as-a-scheme.png",
+      "after": "changes/unique-names-scheme-vs-direct-producer/after--same-name-as-a-scheme.png"
+    }
+  ]
+}
