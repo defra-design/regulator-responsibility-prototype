@@ -62,7 +62,9 @@
                   {% if reg.resubmissionStatus %}
                     {{ govukTag({ text: reg.resubmissionStatus, classes: "govuk-tag--" + reg.resubmissionStatusColour + " govuk-!-font-size-16" }) }}
                   {% else %}
-                    <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Not submitted</span>
+                    {# The same grey tag the certificates lists use, so a status
+                       is the same word in the same colour wherever it appears. #}
+                    {{ govukTag({ text: "Not submitted", classes: "govuk-tag--grey govuk-!-font-size-16" }) }}
                   {% endif %}
                 </td>
               {% endif %}
