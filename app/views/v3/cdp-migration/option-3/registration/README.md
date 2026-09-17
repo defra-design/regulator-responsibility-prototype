@@ -1,77 +1,45 @@
 # Registration
 
-**Status:** Active
+**Status:** Taken out, placeholder only
 
-**Entry points:**
-- `/v3/cdp-migration/option-3/registration/admin-user/scenario` — Admin user "About this scenario" interstitial → regulator-index → registrations list.
-- `/v3/cdp-migration/option-3/registration/admin-user/regulator-index` — the journey's service picker; the live link opens the admin list on its Pending tab.
-- `/v3/cdp-migration/option-3/registration/admin-user/registrations` — admin list with the allocation-first overview (To assign / Assigned figures + Team workload table), search, producer-type sub-nav, and the status tabs.
-- `/v3/cdp-migration/option-3/registration/basic-user/registrations` — basic user "Your tasks" list (own caseload split into to-action / completed; allocation is managed by the admin user).
+**Entry point:**
+- `/v3/cdp-migration/option-3/registration/index` — `[Content to go here]`,
+  the same placeholder shape option 4's unbuilt sections use.
 
-**Route file:** `app/routes/v3/registration.js`
+**Route file:** none. `app/routes/v3/registration.js` was removed with the
+pages; the placeholder is auto-served.
 
-## What this folder explores
+## Why the pages went
 
-Applies the CoC allocation working model (iteration 2 — see
-`app/views/v3/certificates-of-compliance/allocation/README.md`) to
-**registration** submissions, using the same
-data the v1 manage-registration list shows. Started as a copy of the
-manage-registration allocation mirror
-(`app/views/v3/caseworking/manage-registration/allocation/`), then tailored:
+Option 2 is where registration is being designed. Option 3 held a second,
+separately-maintained registration design, so every change to option 2 had to
+be mirrored here or the two drifted — and they had: option 3's list carried a
+Relevant year column and a Resubmission status column that option 2 did not.
 
-- **Admin user / Basic user personas** (CoC allocation naming), with the CoC
-  Team workload panel: To assign / Assigned headline figures plus a
-  per-basic-user Queried / Pending / Granted / Refused breakdown, an
-  Assigned to me row and column totals.
-- **Keyed by organisation ID, not reference number.** orgId is unique per
-  registration submission; reference numbers are not shown anywhere.
-- **Producer-type sub-nav** splits direct producers from compliance schemes
-  instead of a type label in one list.
-- **v1 list columns**: Organisation name, Organisation ID, Date submitted,
-  Relevant year, Status (mixed-status tabs only), Resubmission status,
-  Assigned to.
-- **No filter panel** — the v1 filter's seven groups are all expressed
-  elsewhere: organisation name/ID are the search box, registration type is
-  the sub-nav, submission status is the tabs, producer size and relevant
-  year are dropped (sortable columns cover ordering), and resubmission
-  statuses use the registration vocabulary (Pending, Queried, Granted,
-  Refused) so they match the tabs too.
+The pages come back once option 2's design is settled, ported in with
+allocation on top, rather than being kept in step in the meantime.
 
-| Persona | Sub-folder | Model |
-|---------|------------|-------|
-| **Admin user** | `admin-user/` | Oversees the queue. Assign (two-step picker), Unassign and Assign to me on multi-select; bulk distribute; quick allocate-by-count per basic user. |
-| **Basic user** | `basic-user/` | Reviews the cases assigned to them, split into to-action and completed. No self-allocation. Grants/refuses registrations. |
+To read what was here, see the commit that removed it — the whole allocation
+journey is in git history: admin-user and basic-user lists, registration
+details, grant and refuse, the two-step assign picker, bulk distribute and
+allocate-by-count, and the `dr3-*` session keys.
 
-## Tabs (admin)
+## What stayed
 
-Assigned to me / Queried / Pending / Granted / Refused, with Pending the
-default. Every registration submission sits in exactly one status tab —
-Cancelled is not a registration status (it belongs to the CSoC process),
-so there is no out-of-tabs bucket.
+- **`file-download.njk`** — the "Your file is downloading" interstitial. It is
+  a utility page, not a registration design, and four things link to it: the
+  compliance-checks exploration (organisation, brand and partner details), the
+  option 2 packaging data list, and the legacy
+  `/v3/manage-registration/file-download` redirect.
 
-## Session keys (all `dr3-*`)
+## What moved
 
-`dr3-allocations` (orgId → memberId), `dr3-reg-status-overrides`,
-`dr3-allocation-success`, `dr3-assign-error`, `dr3-case-comments`,
-`dr3-unassign-events`, `dr3-grant-success`, `dr3-refuse-success`,
-`dr3-bulk-assign-status`, `dr3-custom-counts`, `dr3-proposed-allocations`,
-`dr3-comment-error` and `dr3-team-lead-pending-assignment`. Fully
-isolated from the
-CoC (`m3-*`) and manage-registration (`mr3-*`) allocation features.
-
-## Data
-
-**Resubmission-status invariant** (must stay internally consistent when
-mocking data — applies to top-level records and the nested scheme
-submissions alike):
-
-- **Pending** registration → resubmission status anything except Granted
-  (a granted resubmission would make the registration itself Granted)
-- **Queried** → nothing or Queried
-- **Granted** → nothing or Granted
-- **Refused** → nothing or Refused
-
-Raw `app/data/submissions.json` (not the flattening loader) — every
-registration submission the v1 list shows: 103 direct producers and 22
-compliance schemes. Rendered against the EA compliance-schemes roster in
-`app/data/team-config.json`.
+- The regulator index item **Manage registration submissions** points at the
+  placeholder, for both roles.
+- The legacy `/v3/registration/*` and `/v3/direct-registrants/registration/*`
+  redirects land on the placeholder rather than a page that no longer exists.
+- The **compliance-checks** explorations
+  (`app/views/v3/compliance-checks/`) now read option 2's registration: their
+  back links open option 2's list, and Grant and Refuse open option 2's
+  decision pages. Option 2 keys a decision by reference number, not
+  organisation ID.

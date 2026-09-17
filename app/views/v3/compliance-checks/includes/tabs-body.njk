@@ -18,7 +18,7 @@
      section         'submission-details' | 'compliance-checks' |
                       'payment-details' | 'submission-history' |
                       'decision'
-     journeyBase      "/v3/cdp-migration/option-3/registration/admin-user"
+     journeyBase      "/v3/cdp-migration/option-2/registration"
      isTeamLead
      grantSuccess, refuseSuccess
      canCompare, compareUrl
@@ -92,7 +92,7 @@
   <div class="govuk-width-container">
     {{ govukBackLink({
       text: "Back to all submissions",
-      href: journeyBase + "/registrations"
+      href: journeyBase + "/index"
     }) }}
 
     <span class="govuk-caption-xl">Manage registration submissions</span>
@@ -174,7 +174,7 @@
     {% endif %}
 
       <p class="govuk-body govuk-!-margin-top-6">
-        <a href="{{ journeyBase }}/registrations" class="govuk-link">Go back to all submissions</a>
+        <a href="{{ journeyBase }}/index" class="govuk-link">Go back to all submissions</a>
       </p>
     </div>
   </div>

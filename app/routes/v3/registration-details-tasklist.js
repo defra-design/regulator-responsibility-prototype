@@ -38,7 +38,12 @@ var version = 'v3'
 // folder. JOURNEY is the registration journey they read and act on — grant,
 // refuse and the list itself still belong to it.
 var BASE = '/' + version + '/compliance-checks'
-var JOURNEY = '/' + version + '/cdp-migration/option-3/registration'
+// Registration was taken out of option 3 while option 2's design is settled,
+// so the journey these explorations read and act on is option 2's. Option 2
+// has no persona segment and keys a decision by reference number rather than
+// organisation ID, so JOURNEY carries no '/admin-user' and the grant and
+// refuse links pass ref.
+var JOURNEY = '/' + version + '/cdp-migration/option-2/registration'
 var VIEW = version + '/compliance-checks'
 var ROUTE_BASE = '/compliance-checks'
 
@@ -510,6 +515,13 @@ function taskListStatus (rollUp) {
 }
 
 // Build the full sections + tasks view model for the task-list page.
+// Option 2 keys a decision by reference number, and this page is keyed by
+// organisation ID, so the decision link has to resolve one to the other.
+function refNumberFor (orgId) {
+  var match = allSubmissions.filter(function (s) { return s.orgId === orgId })[0]
+  return (match && match.refNumber) || ''
+}
+
 function buildSections (orgId, checkResults, checkStates) {
   var orgStates = checkStates[orgId] || {}
   var allSatisfied = true
@@ -535,7 +547,7 @@ function buildSections (orgId, checkResults, checkStates) {
     allSatisfied
       ? {
           title: { text: 'Grant or refuse the registration' },
-          href: JOURNEY + '/admin-user/grant-registration?orgId=' + encodeURIComponent(orgId)
+          href: JOURNEY + '/grant-registration?ref=' + encodeURIComponent(refNumberFor(orgId))
         }
       : {
           title: { text: 'Grant or refuse the registration' },
@@ -557,7 +569,7 @@ function registerRegistrationDetailsTasklistRoutes (router) {
 
     var raw = findSubmissionRaw(orgId)
     if (!raw) {
-      return res.redirect(JOURNEY + '/admin-user/registrations')
+      return res.redirect(JOURNEY + '/index')
     }
 
     var sub = enrichSubmission(raw, req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
@@ -583,7 +595,7 @@ function registerRegistrationDetailsTasklistRoutes (router) {
       submission: sub,
       sections: sections,
       section: navSection,
-      journeyBase: JOURNEY + '/admin-user',
+      journeyBase: JOURNEY,
       version: version
     })
   })
@@ -626,7 +638,7 @@ function registerRegistrationDetailsTasklistRoutes (router) {
       checks: checks,
       reviewed: reviewed,
       autoState: autoState,
-      journeyBase: JOURNEY + '/admin-user',
+      journeyBase: JOURNEY,
       taskListUrl: BASE + '/registration-details--task-list?orgId=' + encodeURIComponent(orgId) + '&section=compliance-checklist',
       version: version
     })

@@ -1,0 +1,29 @@
+{
+  "slug": "remove-registration-from-option-3",
+  "title": "Take registration out of option 3 while option 2 is settled",
+  "type": "change",
+  "categories": ["visual", "logic"],
+  "date": "2026-09-17",
+  "why": "Two options held a registration design at once, and keeping them in step was costing more than it was worth — so option 3's comes out until option 2 is finished.\n\n**The drift**\n\n- Option 3's list carried a Relevant year column and a Resubmission status column. Option 2's carried neither until this week.\n- Option 3 keyed a submission by organisation ID, option 2 by reference number. The same submission was identified two different ways.\n- Every change to option 2 had to be mirrored, or the two drifted further.\n\n**What changed**\n\n- Option 3's registration pages are gone: both persona lists, the details page, grant and refuse, the assign picker, bulk distribute and allocate-by-count.\n- The regulator index still lists Manage registration submissions. It now opens a placeholder reading [Content to go here], the same shape option 3's other unbuilt sections use.\n- Old registration links land on that placeholder rather than failing.\n\n**What stayed**\n\n- The file-download page. It is a utility, not a registration design, and the compliance-checks pages and the packaging data list both link to it.\n- The compliance-checks explorations now read option 2 instead: their back links open option 2's list, and Grant and Refuse open option 2's decision pages.\n\n**Coming back**\n\n- Registration returns to option 3 once option 2's design is settled, ported in with allocation on top rather than maintained in parallel. Nothing is lost in the meantime — the old pages are in the prototype's history.",
+  "pages": [
+    {
+      "label": "Option 3 regulator index",
+      "url": "/v3/cdp-migration/option-3/admin-user/regulator-index"
+    },
+    {
+      "label": "Option 3 registration placeholder",
+      "url": "/v3/cdp-migration/option-3/registration/index"
+    },
+    {
+      "label": "Option 2 registration, where the design is being settled",
+      "url": "/v3/cdp-migration/option-2/registration/index?producer-type=large-producer&tab=pending"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Option 3 registration list",
+      "before": "changes/remove-registration-from-option-3/before--option-3-registration-list.png",
+      "after": "changes/remove-registration-from-option-3/after--option-3-registration-list.png"
+    }
+  ]
+}

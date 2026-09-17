@@ -11,6 +11,9 @@
    details submissions" has no page in any option, so its href is "#" — the
    same placeholder main gives it. #}
 
+{# Registration was taken out of option 3 while option 2's design is settled,
+   so its item points at the placeholder for both roles rather than a page that
+   would drift from option 2. #}
 {% set base = "/" + version + "/cdp-migration" %}
 
 {% set services = [
@@ -28,7 +31,7 @@
   {
     heading: "Manage registration submissions",
     body: "View, accept or reject registration application submissions",
-    href: base + "/registration/admin-user/registrations?producer-type=direct-producer&tab=pending" if roleKey == "admin-user" else base + "/registration/basic-user/registrations"
+    href: "/" + version + "/cdp-migration/option-3/registration/index"
   },
   {
     heading: "Manage packaging data submissions",

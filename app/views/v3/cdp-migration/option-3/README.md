@@ -3,9 +3,13 @@
 Part of the CDP migration design options — see
 `app/views/v3/cdp-migration/README.md`.
 
-**Status:** In progress. Registration, certificates of compliance, packaging
-data and approved persons are built. Manage account and manage organisation are
-still placeholders.
+**Status:** In progress. Certificates of compliance, packaging data and
+approved persons are built. Manage account, manage organisation and
+registration are placeholders.
+
+Registration was taken out on 17 September 2026 while option 2's design is
+settled, so the two cannot drift. It is ported back, with allocation on top,
+once option 2 is complete — see `registration/README.md`.
 
 **Entry points:**
 - `/v3/cdp-migration/option-3/admin-user/regulator-index`
@@ -42,7 +46,7 @@ submissions" has no page in any option, so it links to `#`, as it does on main.
 
 ## Sub-folder pages
 
-Four of the six are built, and they are built the same way.
+Three of the six are built, and they are built the same way.
 
 Three of them — approved persons, packaging data, certificates — hold no list
 page, table or detail page of their own. Those are
@@ -57,18 +61,18 @@ shows plus a data adapter:
 | `app/lib/allocation-journey.js` | the allocation model and every route |
 | `app/routes/v3/cdp-*.js` | one data adapter per workflow |
 
-Registration draws on the same shared components but keeps its own route file,
-`app/routes/v3/registration.js`.
-
-`manage-account/` and `manage-organisation/` still hold a placeholder
-`index.njk` with `[Content to go here]`.
+`manage-account/`, `manage-organisation/` and `registration/` hold a
+placeholder `index.njk` with `[Content to go here]`. `registration/` also keeps
+`file-download.njk`, which four other pages link to.
 
 ## Session keys
 
-`dr3-*` (registration), `cdp-ap-*`, `cdp-pd-*` and `cdp-coc-*`.
+`cdp-ap-*`, `cdp-pd-*` and `cdp-coc-*`. The registration keys (`dr3-*`) went
+with its pages.
 
 ## Old URLs
 
 `/v3/cdp-migration/<section>/…` 301s to `/v3/cdp-migration/option-3/<section>/…`.
 The older `/v3/registration/…` and `/v3/direct-registrants/registration/…`
-redirects land here too.
+redirects land on the registration placeholder, because the pages they named no
+longer exist.

@@ -11,14 +11,15 @@
 
    Expects:
      submission    full registration submission (displayStatus applied)
-     journeyBase   persona-specific base, e.g.
-                   "/v3/cdp-migration/option-3/registration/basic-user"
+     journeyBase   the registration journey a decision is taken in, e.g.
+                   "/v3/cdp-migration/option-2/registration". Option 2 keys a
+                   decision by reference number, not organisation ID.
    ============================================================ #}
 <div class="govuk-button-group">
   {% if submission.displayStatus !== "Granted" or (submission.displayStatus === "Granted" and submission.resubmissionStatus and submission.resubmissionStatus !== "Granted") %}
     {{ govukButton({
       text: "Grant registration",
-      href: journeyBase + "/grant-registration?orgId=" + submission.orgId
+      href: journeyBase + "/grant-registration?ref=" + submission.refNumber
     }) }}
   {% endif %}
 
@@ -32,7 +33,7 @@
     {{ govukButton({
       text: "Refuse registration",
       classes: "govuk-button--warning",
-      href: journeyBase + "/refuse-registration?orgId=" + submission.orgId
+      href: journeyBase + "/refuse-registration?ref=" + submission.refNumber
     }) }}
   {% endif %}
 </div>

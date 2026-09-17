@@ -32,7 +32,6 @@ const { registerDataComparisonRoutes } = require('./data-comparison');
 const { registerComplianceCheckingRoutes } = require('./compliance-checking');
 const { registerBasicUserHomepageRoutes } = require('./basic-user-homepage');
 const { registerSubmissionFilesRoutes } = require('./submission-files');
-const { registerRegistrationRoutes } = require('./registration');
 const { registerCdpPackagingDataRoutes } = require('./cdp-packaging-data');
 const { registerCdpApprovedPersonsRoutes } = require('./cdp-approved-persons');
 const { registerCdpCertificatesRoutes } = require('./cdp-certificates');
@@ -102,7 +101,6 @@ registerDataComparisonRoutes(router);
 registerComplianceCheckingRoutes(router);
 registerBasicUserHomepageRoutes(router);
 registerSubmissionFilesRoutes(router);
-registerRegistrationRoutes(router);
 registerCdpPackagingDataRoutes(router);
 registerCdpApprovedPersonsRoutes(router);
 registerCdpCertificatesRoutes(router);
@@ -119,12 +117,14 @@ registerRegistrationDetailsTasklistRoutes(router);
 // carry the old paths, so redirect rather than break them.
 //
 // Registered last so a real page always wins over a redirect.
-router.get('/direct-registrants/registration/*', function (req, res) {
-  res.redirect(301, '/v3/cdp-migration/option-3/registration/' + req.params[0] + urlSuffix(req));
-});
-
-router.get('/direct-registrants/registration', function (req, res) {
-  res.redirect(301, '/v3/cdp-migration/option-3/registration' + urlSuffix(req));
+//
+// Option 3's registration pages were taken out while option 2's design is
+// settled, so these no longer have a page each to land on. They collapse onto
+// the placeholder, which says the section is not built rather than 404-ing.
+// The file-download redirect below is unaffected — that page stayed.
+const OPTION_3_REGISTRATION = '/v3/cdp-migration/option-3/registration/index';
+router.get(['/direct-registrants/registration', '/direct-registrants/registration/*'], function (req, res) {
+  res.redirect(301, OPTION_3_REGISTRATION);
 });
 
 router.get('/manage-registration/file-download', function (req, res) {
@@ -134,12 +134,8 @@ router.get('/manage-registration/file-download', function (req, res) {
 // The registration journey moved again, into cdp-migration/ — it was the
 // first workflow migrated, so it belongs with the rest of the end-to-end
 // journey rather than beside the exploratory folders.
-router.get('/registration/*', function (req, res) {
-  res.redirect(301, '/v3/cdp-migration/option-3/registration/' + req.params[0] + urlSuffix(req));
-});
-
-router.get('/registration', function (req, res) {
-  res.redirect(301, '/v3/cdp-migration/option-3/registration' + urlSuffix(req));
+router.get(['/registration', '/registration/*'], function (req, res) {
+  res.redirect(301, OPTION_3_REGISTRATION);
 });
 
 // The compliance-checks explorations moved out to their own root folder.

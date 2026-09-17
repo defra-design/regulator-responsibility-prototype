@@ -5,15 +5,18 @@
 // Exploration variant of the registration details page:
 // a sectioned layout using MoJ sub-navigation (Submission details / Compliance
 // checks / Payment details / Submission history) instead of the canonical
-// page's single long scroll. The existing page
-// (app/views/v3/cdp-migration/option-3/registration/admin-user/registration-details.njk)
+// page's single long scroll. The canonical page
+// (app/views/v3/cdp-migration/option-2/registration/registration-details.njk)
 // is untouched.
 //
-// Reads the SAME submissions.json record and the SAME dr3-* session keys as
-// app/routes/v3/registration.js, so grant/refuse actions
-// and case notes made on the canonical page are visible here and vice versa.
+// Reads the same submissions.json record as option 2's registration pages.
 // This route adds no grant/refuse handlers of its own — the action buttons
-// link into the existing journey pages.
+// link into option 2's decision pages, which key a decision by reference
+// number rather than organisation ID.
+//
+// It used to read option 3's registration journey and its dr3-* session keys.
+// Those pages were taken out on 17 September 2026 while option 2's design is
+// settled, so a decision taken here no longer shows on a list beside it.
 //
 // Compliance checks section is net-new and read-only: it renders the stored
 // outcomes from app/data/compliance-checking.json for the registration
@@ -33,7 +36,12 @@ var version = 'v3'
 // folder. JOURNEY is the registration journey they read and act on — grant,
 // refuse and the list itself still belong to it.
 var BASE = '/' + version + '/compliance-checks'
-var JOURNEY = '/' + version + '/cdp-migration/option-3/registration'
+// Registration was taken out of option 3 while option 2's design is settled,
+// so the journey these explorations read and act on is option 2's. Option 2
+// has no persona segment and keys a decision by reference number rather than
+// organisation ID, so JOURNEY carries no '/admin-user' and the grant and
+// refuse links pass ref.
+var JOURNEY = '/' + version + '/cdp-migration/option-2/registration'
 var VIEW = version + '/compliance-checks'
 var ROUTE_PATH = '/compliance-checks/registration-details--tabs'
 
@@ -284,7 +292,7 @@ function registerRegistrationDetailsTabsRoutes (router) {
 
     var raw = findSubmissionRaw(orgId)
     if (!raw) {
-      return res.redirect(JOURNEY + '/admin-user/registrations')
+      return res.redirect(JOURNEY + '/index')
     }
 
     var sub = enrichSubmission(raw, req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
@@ -322,7 +330,7 @@ function registerRegistrationDetailsTabsRoutes (router) {
       refuseSuccess: refuseSuccess,
       canCompare: canCompare,
       compareUrl: compareUrl,
-      journeyBase: JOURNEY + '/admin-user',
+      journeyBase: JOURNEY,
       complianceGroups: buildComplianceGroups(),
       activity: buildActivityFor(req, orgId, sub),
       commentError: takeCommentError(req),
