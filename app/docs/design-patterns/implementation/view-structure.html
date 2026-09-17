@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <!-- Index metadata — read by the /docs listing. Keep these accurate. -->
+  <title>Where reusable view code lives</title>
+  <meta name="description" content="One rule for placing shared Nunjucks — scope comes from folder position — and an audit of what currently sits in the wrong place.">
+  <meta name="artifact-type" content="reference">
+  <meta name="artifact-date" content="2026-09-17">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    pre { background: #0b0c0c; color: #f3f2f1; padding: 16px 18px; border-radius: 6px; overflow: auto; font-size: 14px; }
+    pre code { background: none; color: inherit; padding: 0; }
+    .vs-yes { color: #00703c; font-weight: 700; }
+    .vs-no { color: #d4351c; font-weight: 700; }
+  </style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#rule">The rule</a></li>
+              <li class="moj-side-navigation__item"><a href="#shared">Why not a shared folder</a></li>
+              <li class="moj-side-navigation__item"><a href="#audit">Does the code match</a></li>
+              <li class="moj-side-navigation__item"><a href="#misplaced">What is in the wrong place</a></li>
+              <li class="moj-side-navigation__item"><a href="#fixed">What cannot move</a></li>
+              <li class="moj-side-navigation__item"><a href="#plan">The plan</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+
+          <h1 class="govuk-heading-xl">Where reusable view code lives</h1>
+          <p class="govuk-body-l">A fragment lives at the lowest folder that can see everything using it. Its position is what says how widely it is shared, so no folder needs the word "shared" in its name.</p>
+
+          <section id="rule">
+            <h2 class="govuk-heading-l">The rule</h2>
+            <p class="govuk-body">Two folder names, repeated at every level. The level supplies the scope.</p>
+            <pre><code>app/views/includes/                                     whole prototype
+app/views/macros/                                       whole prototype
+app/views/v3/includes/                                  all of v3
+app/views/v3/certificates-of-compliance/includes/       all of CSoC
+app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
+
+            <table class="govuk-table">
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Use</th>
+                  <th scope="col" class="govuk-table__header">When</th>
+                  <th scope="col" class="govuk-table__header">Shape</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>includes/</code></td>
+                  <td class="govuk-table__cell">Rendered once per page, reads the caller's context.</td>
+                  <td class="govuk-table__cell">One <code>.njk</code> file.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>macros/</code></td>
+                  <td class="govuk-table__cell">Rendered more than once on a page, or takes a params API.</td>
+                  <td class="govuk-table__cell"><code>macro.njk</code> + <code>template.njk</code> + <code>README.md</code>, as govuk-frontend lays its own out.</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p class="govuk-body">Anything rendered twice on one page must be a macro. With an include, the second caller's <code>{% set %}</code> block overwrites the first and the second render silently shows the first's data.</p>
+            <p class="govuk-body">Each component folder keeps its own <code>README.md</code> next to the code, holding its params contract. <code>app/views/macros/defra-internal/README.md</code> is the worked example. This page is the index; it does not repeat what those READMEs say.</p>
+          </section>
+
+          <section id="shared">
+            <h2 class="govuk-heading-l">Why not a shared folder</h2>
+            <p class="govuk-body">Once position carries the scope, a <code>shared/</code> segment restates what the path already says. <code>v3/certificates-of-compliance/shared/x.njk</code> and <code>v3/certificates-of-compliance/includes/x.njk</code> describe the same reach, but only the second also says what the file is.</p>
+            <p class="govuk-body">The one job a marker folder does is keep the file from being served as a page — everything under <code>app/views/**</code> is auto-routed to a URL by the Prototype Kit, so a loose fragment answers at one. <code>includes/</code> does that job and names the thing; <code>shared/</code> does only the first half.</p>
+            <p class="govuk-body">GOV.UK Frontend and MoJ Frontend have no equivalent folder. Every component is <code>components/&lt;name&gt;/</code> with a <code>macro.njk</code> and a <code>template.njk</code>, and nothing is split by whether it happens to be an include.</p>
+          </section>
+
+          <section id="audit">
+            <h2 class="govuk-heading-l">Does the code match</h2>
+            <p class="govuk-body">Partly. Every row below was measured from actual callers, not from where the file sits.</p>
+
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Current placement against real reach</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">File or folder</th>
+                  <th scope="col" class="govuk-table__header">Who uses it</th>
+                  <th scope="col" class="govuk-table__header">Belongs at</th>
+                  <th scope="col" class="govuk-table__header">Right place</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>includes/defra-chrome/</code></td>
+                  <td class="govuk-table__cell">Layouts, and every doc page</td>
+                  <td class="govuk-table__cell">Prototype</td>
+                  <td class="govuk-table__cell"><span class="vs-yes">Yes</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>includes/page-context-card.njk</code></td>
+                  <td class="govuk-table__cell">Layouts</td>
+                  <td class="govuk-table__cell">Prototype</td>
+                  <td class="govuk-table__cell"><span class="vs-yes">Yes</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>includes/milestone-changes.njk</code></td>
+                  <td class="govuk-table__cell">The home page</td>
+                  <td class="govuk-table__cell">Prototype</td>
+                  <td class="govuk-table__cell"><span class="vs-yes">Yes</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>macros/defra-internal/</code></td>
+                  <td class="govuk-table__cell">Layouts, branding, error pages, docs chrome</td>
+                  <td class="govuk-table__cell">Prototype</td>
+                  <td class="govuk-table__cell"><span class="vs-yes">Yes</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>includes/data-table.njk</code></td>
+                  <td class="govuk-table__cell">Caseworking only, 4 pages</td>
+                  <td class="govuk-table__cell">Caseworking</td>
+                  <td class="govuk-table__cell"><span class="vs-no">No</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>includes/caseworking-patterns/</code></td>
+                  <td class="govuk-table__cell">Producer view version 2 only, 2 files</td>
+                  <td class="govuk-table__cell">One feature</td>
+                  <td class="govuk-table__cell"><span class="vs-no">No</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>includes/scenario-panel.njk</code></td>
+                  <td class="govuk-table__cell">Caseworking and CSoC</td>
+                  <td class="govuk-table__cell">v3</td>
+                  <td class="govuk-table__cell"><span class="vs-no">No</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>macros/report-chart/</code></td>
+                  <td class="govuk-table__cell">CSoC only, 5 pages</td>
+                  <td class="govuk-table__cell">CSoC</td>
+                  <td class="govuk-table__cell"><span class="vs-no">No</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>macros/coc-submissions-tabs/</code></td>
+                  <td class="govuk-table__cell">CSoC and cdp-migration</td>
+                  <td class="govuk-table__cell">v3</td>
+                  <td class="govuk-table__cell"><span class="vs-no">No</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>macros/coc-cancelled-panel/</code>, <code>macros/coc-report-download/</code></td>
+                  <td class="govuk-table__cell">Only the two shared lists above</td>
+                  <td class="govuk-table__cell">v3</td>
+                  <td class="govuk-table__cell"><span class="vs-no">No</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>v3/shared/allocation/</code></td>
+                  <td class="govuk-table__cell">CSoC and cdp-migration</td>
+                  <td class="govuk-table__cell">v3</td>
+                  <td class="govuk-table__cell">Right level, wrong name</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>main/includes/detail-body.njk</code> and its two siblings</td>
+                  <td class="govuk-table__cell">CSoC main and cdp-migration option 2</td>
+                  <td class="govuk-table__cell">v3</td>
+                  <td class="govuk-table__cell"><span class="vs-no">No</span></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p class="govuk-body">There is no <code>certificates-of-compliance/includes/</code> or <code>certificates-of-compliance/macros/</code> at all. The CSoC level of the model does not exist yet, which is why CSoC-wide pieces have collected at the prototype root instead.</p>
+          </section>
+
+          <section id="misplaced">
+            <h2 class="govuk-heading-l">What is in the wrong place</h2>
+            <p class="govuk-body">Seven moves. Each is a folder move plus a path rewrite; none changes any rendered page.</p>
+            <table class="govuk-table">
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Move</th>
+                  <th scope="col" class="govuk-table__header">To</th>
+                  <th scope="col" class="govuk-table__header">Files to edit</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>macros/report-chart/</code></td>
+                  <td class="govuk-table__cell"><code>v3/certificates-of-compliance/macros/</code></td>
+                  <td class="govuk-table__cell">5</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>macros/coc-submissions-tabs/</code> and the two panels it calls</td>
+                  <td class="govuk-table__cell"><code>v3/macros/</code></td>
+                  <td class="govuk-table__cell">4</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>includes/data-table.njk</code></td>
+                  <td class="govuk-table__cell"><code>v3/caseworking/includes/</code></td>
+                  <td class="govuk-table__cell">4</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>includes/caseworking-patterns/</code></td>
+                  <td class="govuk-table__cell"><code>v3/caseworking/producer-view/version-2/includes/</code></td>
+                  <td class="govuk-table__cell">2</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>includes/scenario-panel.njk</code></td>
+                  <td class="govuk-table__cell"><code>v3/includes/</code></td>
+                  <td class="govuk-table__cell">3</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>v3/shared/allocation/</code></td>
+                  <td class="govuk-table__cell"><code>v3/includes/allocation/</code></td>
+                  <td class="govuk-table__cell">41, of which 5 are README mentions and 3 are lib files</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>main/includes/detail-body.njk</code>, <code>cancelled-submission-body.njk</code>, <code>certificates-page-header.njk</code></td>
+                  <td class="govuk-table__cell"><code>v3/includes/</code></td>
+                  <td class="govuk-table__cell">7</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="govuk-body">The last row is from work done on 17 September 2026. Those three were put under <code>main/</code> because main is where the design is signed off, but cdp-migration option 2 renders them too, so v3 is their level.</p>
+          </section>
+
+          <section id="fixed">
+            <h2 class="govuk-heading-l">What cannot move</h2>
+            <table class="govuk-table">
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Thing</th>
+                  <th scope="col" class="govuk-table__header">Why it is pinned</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>&lt;version&gt;/includes/before-content.njk</code>, <code>footer.njk</code>, <code>language-selector.njk</code>, <code>changelog-modal.njk</code></td>
+                  <td class="govuk-table__cell">Layout chrome, not a shared library. All four layouts resolve <code>version ~ "/includes/…"</code>, so one expression serves v0 to v3 and each version holds its own copy. Renaming the folder is a 105-file edit for nothing. Moving <code>v3/shared/allocation/</code> <em>into</em> <code>v3/includes/</code> does not disturb this — it only adds a subfolder.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">The allocation file names</td>
+                  <td class="govuk-table__cell"><code>app/lib/allocation-journey.js:569</code> builds a template path at runtime: <code>'v3/shared/allocation/action-' + action.kind + '.njk'</code>. A rename that does not account for the constructed path fails only when that action runs, not at boot.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Anything directly under a served folder</td>
+                  <td class="govuk-table__cell">The Prototype Kit auto-routes every file under <code>app/views/**</code> to a URL. A fragment must sit in <code>includes/</code> or <code>macros/</code> or it answers as a page.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">SCSS scope</td>
+                  <td class="govuk-table__cell"><code>_v3.scss</code> wraps everything in <code>.v3</code>, so <code>.v3-allocation-panel</code> and <code>.v3-compact-table</code> only style pages inside v3. A component promoted to prototype level needs those rules lifted out first.</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="plan">
+            <h2 class="govuk-heading-l">The plan</h2>
+            <p class="govuk-body">In this order, because each step is provable before the next starts.</p>
+            <ol class="govuk-list govuk-list--number">
+              <li>Capture the rendered HTML of one page per affected component as a baseline.</li>
+              <li>Create the missing tiers: <code>v3/macros/</code>, <code>v3/certificates-of-compliance/macros/</code>, <code>v3/caseworking/includes/</code>.</li>
+              <li>Move one component at a time, rewriting its path references, and diff the rendered HTML against the baseline. Whitespace-normalised, it must be identical — these moves change no page.</li>
+              <li>Rename <code>v3/shared/allocation/</code> to <code>v3/includes/allocation/</code> last, because it is the largest and the only one with a runtime-constructed path.</li>
+              <li>Give each component folder a <code>README.md</code> holding its params contract, if it does not have one.</li>
+              <li>Replace the <code>Shared includes</code> section of <code>CLAUDE-REFERENCE.md</code>, which currently describes five v2-era organisation includes as though they were the general rule, with a pointer to this page.</li>
+            </ol>
+            <p class="govuk-body">No change record is needed for any of it. These are refactors with no visual change, and the diff in step 3 is the evidence.</p>
+
+            <h3 class="govuk-heading-m">Not in this plan</h3>
+            <p class="govuk-body">Three caseworking folders — <code>manage-registration</code>, <code>manage-enrolment</code>, <code>manage-packaging-data</code> — hand-copied the allocation markup instead of rendering the shared set, and have since diverged from it: their workload table collapses the per-status columns into one and drops the "Assigned to me" row. <code>app/lib/allocation-workflows.js</code> already holds finished <code>registration</code>, <code>packagingData</code> and <code>approvedPersons</code> configs for them, so the migration was set up and never finished. <code>getWorkloadBreakdown</code> is also written out five times across route files.</p>
+            <p class="govuk-body">That is a larger piece of work with its own visible consequences, and it needs its own change record. Moving files first makes it smaller, not harder.</p>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { initAll } from '/plugin-assets/govuk-frontend/dist/govuk/govuk-frontend.min.js'
+    initAll()
+  </script>
+</body>
+</html>

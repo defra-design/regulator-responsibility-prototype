@@ -418,12 +418,11 @@ All variants receive the **same data** — only the presentation differs. This e
 
 ### Shared includes
 
-Extract repeated section content into `includes/` files to avoid duplicating logic across variants:
-- `includes/org-banners.njk` — Notification banners
-- `includes/org-tasks-table.njk` — Tasks summary table
-- `includes/org-roles-list.njk` — Roles and permissions
-- `includes/org-payments.njk` — Payment details
-- `includes/org-submissions.njk` — Previous submissions table
+**Where a reusable fragment goes: `/docs/design-patterns/implementation/view-structure`.** That page is the single source of truth — the rule, what is currently in the wrong place, and what is pinned and must not move. Do not restate it here.
+
+The rule in one line: a fragment lives at the lowest folder that can see everything using it, in an `includes/` folder there (or `macros/`, if it takes params or renders twice on a page). The position is what says how widely it is shared.
+
+The v2 organisation page is the original worked example, extracting its repeated sections into `v2/includes/` — `org-banners.njk`, `org-tasks-table.njk`, `org-roles-list.njk`, `org-payments.njk`, `org-submissions.njk`. Those are v2-only and stay there.
 
 ### Current design explorations
 
