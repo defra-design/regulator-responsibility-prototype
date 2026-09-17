@@ -88,7 +88,12 @@ var STATUS_TAG_CLASSES = {
   'Queried': 'govuk-tag--purple',
   'Granted': 'govuk-tag--green',
   'Refused': 'govuk-tag--red',
-  'Cancelled': 'govuk-tag--yellow'
+  'Cancelled': 'govuk-tag--yellow',
+  // An organisation whose registration for this cycle has not arrived yet
+  // — small producers before the 1 April window, and any scheme that has
+  // not filed. No status tab matches it, so it only appears in a search
+  // result. Grey, as "Not submitted" is everywhere else in the prototype.
+  'Not submitted': 'govuk-tag--grey'
 }
 
 // ============================================

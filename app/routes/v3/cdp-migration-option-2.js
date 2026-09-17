@@ -101,8 +101,17 @@ var REGISTRATION_TAG_CLASSES = {
   'Queried': 'govuk-tag--purple',
   'Granted': 'govuk-tag--green',
   'Refused': 'govuk-tag--red',
-  'Cancelled': 'govuk-tag--yellow'
+  'Cancelled': 'govuk-tag--yellow',
+  // An organisation whose registration for this cycle has not arrived yet
+  // — small producers before the 1 April window, and any scheme that has
+  // not filed. No status tab matches it, so it only appears in a search
+  // result. Grey, as "Not submitted" is everywhere else in the prototype.
+  'Not submitted': 'govuk-tag--grey'
 }
+
+// The five the list has a tab for. "Not submitted" is deliberately absent —
+// it is the absence of a submission, not a state one can be in.
+var REGISTRATION_TAB_STATUSES = ['Pending', 'Queried', 'Granted', 'Refused', 'Cancelled']
 
 var REVIEW_TAG_CLASSES = {
   'Pending': 'govuk-tag--blue',
@@ -616,7 +625,11 @@ function registerCdpMigrationOption2Routes (router) {
     var producerType = LEGACY_SUB_NAV[requested] ||
       (REGISTRATION_SUB_NAV[requested] ? requested : 'large-producer')
 
+    // Every tab at once, and nothing the tabs do not hold: an organisation
+    // that has not registered this cycle carries "Not submitted", which no
+    // tab matches, so the file would otherwise list rows the page does not.
     var rows = withStatusOverrides(scopedRegistrations(producerType), req)
+      .filter(function (r) { return REGISTRATION_TAB_STATUSES.indexOf(r.registrationStatus) !== -1 })
       .sort(newestFirst('submissionDateIso', 'orgName'))
 
     // The list's own columns, then the contact details a regulator chases a
