@@ -7,7 +7,7 @@
 
   <!-- Index metadata — read by the /docs listing. Keep these accurate. -->
   <title>Where reusable view code lives</title>
-  <meta name="description" content="One rule for placing shared Nunjucks — scope comes from folder position — and an audit of what currently sits in the wrong place.">
+  <meta name="description" content="One rule for placing shared Nunjucks — scope comes from folder position — plus an audit of what sits in the wrong place and which includes should be macros.">
   <meta name="artifact-type" content="reference">
   <meta name="artifact-date" content="2026-09-17">
 
@@ -53,6 +53,7 @@
               <li class="moj-side-navigation__item"><a href="#shared">Why not a shared folder</a></li>
               <li class="moj-side-navigation__item"><a href="#audit">Does the code match</a></li>
               <li class="moj-side-navigation__item"><a href="#misplaced">What is in the wrong place</a></li>
+              <li class="moj-side-navigation__item"><a href="#macros">Which should be macros</a></li>
               <li class="moj-side-navigation__item"><a href="#fixed">What cannot move</a></li>
               <li class="moj-side-navigation__item"><a href="#plan">The plan</a></li>
             </ol>
@@ -251,6 +252,80 @@ app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
             <p class="govuk-body">The last row is from work done on 17 September 2026. Those three were put under <code>main/</code> because main is where the design is signed off, but cdp-migration option 2 renders them too, so v3 is their level.</p>
           </section>
 
+          <section id="macros">
+            <h2 class="govuk-heading-l">Which should be macros</h2>
+            <p class="govuk-body">Where a fragment sits is one question. What form it takes is another. An include reads its data from whatever is in scope; a macro takes it as arguments. Two things decide it: whether the data changes per call site, and whether the fragment renders more than once on a page.</p>
+
+            <h3 class="govuk-heading-m">Two must become macros</h3>
+            <table class="govuk-table">
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Fragment</th>
+                  <th scope="col" class="govuk-table__header">Call sites</th>
+                  <th scope="col" class="govuk-table__header">What decides it</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>report-summary-table.njk</code></td>
+                  <td class="govuk-table__cell">4, across 2 pages</td>
+                  <td class="govuk-table__cell">Both pages render it twice with nothing guarding the pair — <code>report--tables.njk:135</code> and <code>:143</code>, <code>report--tables-stacked.njk:68</code> and <code>:76</code>.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>report-table.njk</code></td>
+                  <td class="govuk-table__cell">5, across 4 pages</td>
+                  <td class="govuk-table__cell">Rendered twice in <code>report-schemes.njk</code> — once for the period chart at <code>:90</code>, once for the cancellation reasons at <code>:124</code>. Both run.</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p class="govuk-body">Every call is preceded by the same seven lines: <code>tableHeading</code>, <code>tableHeadingLevel</code>, <code>tableSegments</code>, <code>tableTotal</code>, <code>tableTotalLabel</code>, <code>tableCountLabel</code>, <code>tableCaption</code>. That is an argument list written the long way round.</p>
+
+            <p class="govuk-body">It works today only because all seven are reset before each call. Add an eighth, set it in the first block and not the second, and the second render inherits the first's value. Nothing errors; the figures are just wrong, and reordering the page changes them.</p>
+
+            <p class="govuk-body">The two read an identical set of seven variables and differ only in whether a proportional bar is drawn on each row. They are two skins of one component, kept apart here because both designs are still under review as alternatives. Every call site is in certificates of compliance, so by the rule above they belong at <code>v3/certificates-of-compliance/macros/</code>.</p>
+
+            <h3 class="govuk-heading-m">Checked, and staying includes</h3>
+            <p class="govuk-body">These also render more than once in a template. Each pair was read: the branches are mutually exclusive, so only one ever runs, and the include stays correct.</p>
+            <table class="govuk-table">
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Fragment</th>
+                  <th scope="col" class="govuk-table__header">What separates the calls</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>submissions-tabs.njk</code></td>
+                  <td class="govuk-table__cell"><code>list-body.njk</code> splits on <code>not mineOnly</code>. <code>assignment.njk</code> has a three-way branch on a route-supplied <code>part</code>, with no loop around it, so one of the three renders per request.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>sub-nav-table.njk</code></td>
+                  <td class="govuk-table__cell"><code>activeSection == 'accepted'</code> against its else, in both the CSoC and the dashboard copy.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>section-overview.njk</code></td>
+                  <td class="govuk-table__cell">Named section against the fallback else.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>flash-banner.njk</code></td>
+                  <td class="govuk-table__cell">Two different <code>mode</code> branches.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>detail-action-buttons.njk</code></td>
+                  <td class="govuk-table__cell"><code>stickyFooter</code> against its negation.</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="govuk-body">The rest render once and read one object the route already put in scope: <code>detail-body.njk</code> and <code>cancelled-submission-body.njk</code> read <code>cert</code>, the allocation set reads <code>wf</code>, and <code>certificates-page-header.njk</code> takes a single variable set once per page.</p>
+
+            <h3 class="govuk-heading-m">Neither</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><code>_typeface-specimen.njk</code> renders twice with <code>specimenId</code> set differently before each call, but the file never reads <code>specimenId</code>. Delete the parameter, not the include.</li>
+              <li><code>historical-certificate-details.njk</code> sets <code>breakdown = historicalBreakdown</code> before including <code>detail-materials.njk</code>. Aliasing a variable to reuse an include is a params API in disguise, but there is one call site, so it stays as it is.</li>
+            </ul>
+          </section>
+
           <section id="fixed">
             <h2 class="govuk-heading-l">What cannot move</h2>
             <table class="govuk-table">
@@ -289,6 +364,7 @@ app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
               <li>Create the missing tiers: <code>v3/macros/</code>, <code>v3/certificates-of-compliance/macros/</code>, <code>v3/caseworking/includes/</code>.</li>
               <li>Move one component at a time, rewriting its path references, and diff the rendered HTML against the baseline. Whitespace-normalised, it must be identical — these moves change no page.</li>
               <li>Rename <code>v3/shared/allocation/</code> to <code>v3/includes/allocation/</code> last, because it is the largest and the only one with a runtime-constructed path.</li>
+              <li>Convert the two report tables to macros, to the govuk-frontend shape — a <code>macro.njk</code> taking params, a <code>template.njk</code> reading only <code>params.*</code>, and a <code>README.md</code>. Import the govuk component macros the template uses explicitly: a macro renders without the caller's context, so <code>govukTable</code> and the rest stop resolving and fail at runtime, not at boot.</li>
               <li>Give each component folder a <code>README.md</code> holding its params contract, if it does not have one.</li>
               <li>Replace the <code>Shared includes</code> section of <code>CLAUDE-REFERENCE.md</code>, which currently describes five v2-era organisation includes as though they were the general rule, with a pointer to this page.</li>
             </ol>
