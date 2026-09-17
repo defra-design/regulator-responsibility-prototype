@@ -145,12 +145,17 @@
 
 {# The download, above the tabs, because it is a download of all of them.
 
-   A link rather than a button: it submits nothing, it leaves the page with the
-   whole population. Named for the format it actually serves, as the per-tab
-   links it replaced were. Mirrors certificates--v2 in main. #}
-<p class="govuk-body govuk-!-margin-bottom-4">
-  <a class="govuk-link" href="/{{ version }}/certificates-of-compliance/main/export-all?producer-type={{ producerType }}">Download report (CSV)</a>
-</p>
+   A button rather than a link: as a link it sat immediately under the
+   producer-type sub-navigation, in the same blue, and read as a third item in
+   it. Secondary rather than default, because Search is the page's primary
+   action and this should not compete with it. Named for the format it actually
+   serves, as the per-tab links it replaced were. Mirrors certificates--v2 in
+   main. #}
+{{ govukButton({
+  text: "Download report (CSV)",
+  href: "/" + version + "/certificates-of-compliance/main/export-all?producer-type=" + producerType,
+  classes: "govuk-button--secondary govuk-!-margin-top-6 govuk-!-margin-bottom-6"
+}) }}
 
 <div class="govuk-tabs" data-module="govuk-tabs">
 
