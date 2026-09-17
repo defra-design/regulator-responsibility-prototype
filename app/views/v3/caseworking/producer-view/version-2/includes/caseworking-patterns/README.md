@@ -35,12 +35,12 @@ content wrapper class, and pass the data the context strip needs:
 {% set containerClasses = "caseworking-patterns" %}
 
 {% block header %}
-  {% include "includes/caseworking-patterns/defra-header.njk" %}
-  {% include "includes/caseworking-patterns/context-strip.njk" %}
-  {% include "includes/caseworking-patterns/case-nav.njk" %}
+  {% include "v3/caseworking/producer-view/version-2/includes/caseworking-patterns/defra-header.njk" %}
+  {% include "v3/caseworking/producer-view/version-2/includes/caseworking-patterns/context-strip.njk" %}
+  {% include "v3/caseworking/producer-view/version-2/includes/caseworking-patterns/case-nav.njk" %}
 {% endblock %}
 
-{% block footer %}{% include "includes/caseworking-patterns/footer.njk" %}{% endblock %}
+{% block footer %}{% include "v3/caseworking/producer-view/version-2/includes/caseworking-patterns/footer.njk" %}{% endblock %}
 
 {% block content %}
   <div class="caseworking-patterns">

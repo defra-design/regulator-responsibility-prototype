@@ -250,7 +250,7 @@ Styles are scoped to `.defra-internal` and the `.defra-internal-*` block classes
 which only appear on branded pages. Standard GDS-branded pages are untouched.
 
 Do not confuse them with `.cw-chrome-*` in
-`app/views/includes/caseworking-patterns/`. That is a separate, older Defra
+`app/views/v3/caseworking/producer-view/version-2/includes/caseworking-patterns/`. That is a separate, older Defra
 chrome used by one caseworking page. This one is the reusable set.
 
 ## Used by

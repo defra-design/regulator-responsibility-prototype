@@ -8,13 +8,13 @@
 
   Demonstrates the shared data-table component. Any POC can render a large
   dataset the same way:
-    {% from "includes/data-table.njk" import dataTable %}
+    {% from "v3/caseworking/includes/data-table.njk" import dataTable %}
     {{ dataTable({ headers: headers, rows: rows, caption: "..." }) }}
 #}
 
 {% extends "layouts/" + version + ".njk" %}
 
-{% from "includes/data-table.njk" import dataTable %}
+{% from "v3/caseworking/includes/data-table.njk" import dataTable %}
 
 {% block pageTitle %}
   {% if mode == 'file' %}{{ file.title }}{% else %}Submission files{% endif %} – pEPR: Regulators' Service – GOV.UK
