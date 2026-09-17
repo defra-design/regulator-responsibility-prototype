@@ -167,9 +167,9 @@ app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><code>macros/report-chart/</code></td>
-                  <td class="govuk-table__cell">CSoC only, 5 pages</td>
-                  <td class="govuk-table__cell">CSoC</td>
-                  <td class="govuk-table__cell"><span class="vs-no">No</span></td>
+                  <td class="govuk-table__cell">CSoC only today, 5 pages</td>
+                  <td class="govuk-table__cell">Prototype, by exception</td>
+                  <td class="govuk-table__cell"><span class="vs-yes">Yes</span></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><code>macros/coc-submissions-tabs/</code></td>
@@ -203,7 +203,7 @@ app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
 
           <section id="misplaced">
             <h2 class="govuk-heading-l">What is in the wrong place</h2>
-            <p class="govuk-body">Seven moves. Each is a folder move plus a path rewrite; none changes any rendered page.</p>
+            <p class="govuk-body">Six moves. Each is a folder move plus a path rewrite; none changes any rendered page.</p>
             <table class="govuk-table">
               <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
@@ -213,11 +213,6 @@ app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
                 </tr>
               </thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><code>macros/report-chart/</code></td>
-                  <td class="govuk-table__cell"><code>v3/certificates-of-compliance/macros/</code></td>
-                  <td class="govuk-table__cell">5</td>
-                </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><code>macros/coc-submissions-tabs/</code> and the two panels it calls</td>
                   <td class="govuk-table__cell"><code>v3/macros/</code></td>
@@ -250,6 +245,11 @@ app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
                 </tr>
               </tbody>
             </table>
+            <h3 class="govuk-heading-m">The exception: report-chart</h3>
+            <p class="govuk-body"><code>macros/report-chart/</code> stays at the prototype root even though all five of its callers are in certificates of compliance today. The charts are meant to be reused with different data behind them, so the reach to plan for is wider than the reach it currently has.</p>
+            <p class="govuk-body">This is already a recorded decision rather than an accident. <code>_report-chart.scss</code> opens by saying the styles are not version-scoped on purpose, because rules that only applied inside <code>.v3</code> would not follow the macro to a v1 or v2 page. Placing the component by where it is used today would quietly undo that.</p>
+            <p class="govuk-body">The move was made and reverted on 17 September 2026 for this reason. Before moving anything, check whether its current position is a decision someone already took — the component or its stylesheet usually says so. Nothing else in the list above carries such a note.</p>
+
             <p class="govuk-body">The last row is from work done on 17 September 2026. Those three were put under <code>main/</code> because main is where the design is signed off, but cdp-migration option 2 renders them too, so v3 is their level.</p>
           </section>
 
