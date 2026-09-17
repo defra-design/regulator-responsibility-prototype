@@ -190,8 +190,14 @@ app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
                   <td class="govuk-table__cell"><span class="vs-yes">Yes</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><code>main/includes/detail-body.njk</code> and its two siblings</td>
+                  <td class="govuk-table__cell"><code>v3/includes/detail-body.njk</code> and its two siblings</td>
                   <td class="govuk-table__cell">CSoC main and cdp-migration option 2</td>
+                  <td class="govuk-table__cell">v3</td>
+                  <td class="govuk-table__cell"><span class="vs-yes">Yes</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>main/includes/detail-materials.njk</code> and four <code>detail-*</code> siblings</td>
+                  <td class="govuk-table__cell">CSoC main, allocation, exploration, caseworking, and <code>v3/includes/detail-body.njk</code></td>
                   <td class="govuk-table__cell">v3</td>
                   <td class="govuk-table__cell"><span class="vs-no">No</span></td>
                 </tr>
@@ -240,21 +246,6 @@ app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
                   <td class="govuk-table__cell"><code>v3/includes/allocation/</code></td>
                   <td class="govuk-table__cell">41 referencing files; 15 files moved</td>
                 </tr>
-              </tbody>
-            </table>
-            <p class="govuk-body">All 26 affected pages render identical HTML against baselines captured before the first move, whitespace and blank-line normalised. <code>app/views/includes/</code> now holds only what is genuinely prototype-wide: <code>defra-chrome/</code>, <code>milestone-changes.njk</code> and <code>page-context-card.njk</code>.</p>
-            <p class="govuk-body">The allocation move was verified the same way, against 15 URLs: the six list pages, three detail pages and six action pages of the three option 3 journeys. All 15 are identical. The two decision screens were also driven by POST — an empty body re-renders each with its error summary, and answering "no" to a confirmation still redirects back to the detail page. With <code>v3/shared/</code> now removed, no folder in the prototype carries the word "shared".</p>
-
-            <h3 class="govuk-heading-m">Still to do</h3>
-            <table class="govuk-table">
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">Move</th>
-                  <th scope="col" class="govuk-table__header">To</th>
-                  <th scope="col" class="govuk-table__header">Files to edit</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><code>main/includes/detail-body.njk</code>, <code>cancelled-submission-body.njk</code>, <code>certificates-page-header.njk</code></td>
                   <td class="govuk-table__cell"><code>v3/includes/</code></td>
@@ -262,6 +253,15 @@ app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
                 </tr>
               </tbody>
             </table>
+            <p class="govuk-body">All 26 affected pages render identical HTML against baselines captured before the first move, whitespace and blank-line normalised. <code>app/views/includes/</code> now holds only what is genuinely prototype-wide: <code>defra-chrome/</code>, <code>milestone-changes.njk</code> and <code>page-context-card.njk</code>.</p>
+            <p class="govuk-body">The allocation move was verified the same way, against 15 URLs: the six list pages, three detail pages and six action pages of the three option 3 journeys. All 15 are identical. The two decision screens were also driven by POST — an empty body re-renders each with its error summary, and answering "no" to a confirmation still redirects back to the detail page. With <code>v3/shared/</code> now removed, no folder in the prototype carries the word "shared".</p>
+
+            <p class="govuk-body">The last of these was verified against 10 URLs — both certificates lists and a producer-type variant of each, two certificate detail pages, and a cancelled submission, under both main and cdp-migration option 2. All 10 are identical.</p>
+
+            <h3 class="govuk-heading-m">Still to do</h3>
+            <p class="govuk-body">None of the original six. Every move identified in this audit has been made and verified.</p>
+            <p class="govuk-body">Moving <code>detail-body.njk</code> up to v3 did expose one more, though. It still reaches back down into <code>main/includes/</code> for five sibling fragments — <code>detail-status-block</code>, <code>detail-materials</code>, <code>detail-submission-history</code>, <code>detail-previous-certificates</code> and <code>detail-action-buttons</code>. They resolve, because the paths are absolute and those files did not move, but a file at v3 level depending on files at feature level means those five have v3 reach and are sitting one tier too low.</p>
+            <p class="govuk-body">One of them was already misplaced before any of this work: <code>detail-materials.njk</code> is included by <code>v3/caseworking/historical-certificates/certificate-details.njk</code>, which is outside certificates of compliance altogether. Its reach has been v3 all along.</p>
             <h3 class="govuk-heading-m">The allocation move, and a wrong reason for stopping</h3>
             <p class="govuk-body">This move was held back once, on the grounds that the two decision screens could not be reached by fetching pages. That reasoning was wrong, and it is written down here because the way it was wrong is the useful part.</p>
             <p class="govuk-body">The claim was that the option 3 queues seed per session, so a scripted request gets an empty list and no record to act on. The queues were never empty. The list page for that workflow is <code>certificates</code>, and the URL being fetched was <code>list</code> — which is not a route at all. The Prototype Kit auto-routes every file under <code>app/views/**</code>, so <code>list.njk</code> answered as a page with no route data behind it: full chrome, no rows, HTTP 200. A wrong URL returning 200 reads exactly like a real empty list.</p>
