@@ -43,7 +43,7 @@
             <th class="govuk-table__header" scope="col" aria-sort="descending" data-type="date">Date submitted</th>
             {# A cancellation leaves the producer owing a new registration, so the
                Cancelled panel tracks whether that has arrived yet. #}
-            {% if id == 'cancelled' %}
+            {% if id == 'cancelled' or id == 'refused' %}
               <th class="govuk-table__header" scope="col" aria-sort="none">Re-submission status</th>
             {% endif %}
           </tr>
@@ -56,7 +56,7 @@
               <td class="govuk-table__cell">{{ reg.orgId }}</td>
               <td class="govuk-table__cell">{{ reg.refNumber }}</td>
               <td class="govuk-table__cell" data-sort-value="{{ reg.submissionDateIso }}">{{ reg.date or '—' }}</td>
-              {% if id == 'cancelled' %}
+              {% if id == 'cancelled' or id == 'refused' %}
                 {# Tags are indicators, never controls — no link wrapped around them. #}
                 <td class="govuk-table__cell" data-sort-value="{{ reg.resubmissionStatus or 'zzz' }}">
                   {% if reg.resubmissionStatus %}

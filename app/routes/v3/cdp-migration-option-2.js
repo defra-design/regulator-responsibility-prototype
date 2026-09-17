@@ -608,13 +608,11 @@ function registerCdpMigrationOption2Routes (router) {
     var match = findRegistrationByRef(req.query.ref, req.query.size)
     if (!match) return res.redirect(REG_LIST_URL)
 
-    // A re-submission only exists because the submission it replaces was
-    // cancelled — a pending one has nothing to re-submit against, and a refused
-    // one is a dead end. Held here rather than in submissions.json, which the
-    // other options and the allocation mirrors share.
-    var status = match.record.resubmissionStatus
-      ? 'Cancelled'
-      : (match.record.registrationStatus || 'Pending')
+    // The submission a re-submission replaces was either refused, meaning it
+    // was never accepted, or cancelled, meaning it was accepted and then had to
+    // be withdrawn. Both are held in the data, so the page reads it rather than
+    // deciding for itself.
+    var status = match.record.registrationStatus || 'Pending'
     var fileName = ORG_DETAILS_FILES[match.typeLabel]
     var row = Object.assign({}, match.record, {
       typeLabel: match.typeLabel,

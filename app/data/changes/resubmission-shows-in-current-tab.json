@@ -1,0 +1,39 @@
+{
+  "slug": "resubmission-shows-in-current-tab",
+  "title": "Show a producer's re-submission in the tab it is actually in",
+  "type": "change",
+  "categories": ["data", "logic"],
+  "date": "2026-09-17",
+  "why": "A producer with a re-submission only appeared under the tab of the submission it had replaced, so the list said a submission had been cancelled or refused but never where the producer had got to since.\n\n**What changed**\n\n- A producer with a re-submission now also appears under the tab its re-submission is in, as its current submission. Packaging Solutions Ireland is in Cancelled as R25EP9876543210-C1 and in Pending as the submission that replaced it, which is what ties the history to the current state.\n- The Refused tab now carries the Re-submission status column. Only the Cancelled tab had it.\n\n**Refused and cancelled are different things**\n\n- Refused means the first submission was never accepted. Cancelled means it was accepted, then something changed and it had to be cancelled so a new one could be sent.\n- Both leave a re-submission in the pot, so originals are now a mixture rather than all cancelled: two cancelled and two refused, across a large producer, a small producer and a scheme.\n- The details page now reads the original's status from the data instead of assuming it was cancelled, so a refused original reads as refused.\n\n**Also**\n\n- One re-submission was dated 19 February, five weeks before the 4 March cancellation it answered. It now follows its original.",
+  "pages": [
+    {
+      "label": "Refused submissions, with their re-submission status",
+      "url": "/v3/cdp-migration/option-2/registration/index?producer-type=small-producer&tab=refused"
+    },
+    {
+      "label": "Cancelled submissions",
+      "url": "/v3/cdp-migration/option-2/registration/index?producer-type=large-producer&tab=cancelled"
+    },
+    {
+      "label": "Pending, showing the re-submission as current",
+      "url": "/v3/cdp-migration/option-2/registration/index?producer-type=large-producer"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Refused tab",
+      "before": "changes/resubmission-shows-in-current-tab/before--refused-tab.png",
+      "after": "changes/resubmission-shows-in-current-tab/after--refused-tab.png"
+    },
+    {
+      "label": "Cancelled tab",
+      "before": "changes/resubmission-shows-in-current-tab/before--cancelled-tab.png",
+      "after": "changes/resubmission-shows-in-current-tab/after--cancelled-tab.png"
+    },
+    {
+      "label": "Pending tab",
+      "before": "changes/resubmission-shows-in-current-tab/before--pending-tab.png",
+      "after": "changes/resubmission-shows-in-current-tab/after--pending-tab.png"
+    }
+  ]
+}
