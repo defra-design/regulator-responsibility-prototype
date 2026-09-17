@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-17T07:29:44.448Z",
+  "generatedAt": "2026-09-17T08:17:57.229Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7260,12 +7260,19 @@
     "cdp-migration-option-2": [
       {
         "slug": "registration-search-all-lanes",
-        "title": "fix(cdp-migration): search registration across every producer type",
-        "body": "Why the registration search only looked in the producer-type lane on screen,\none of four. A reference number is an exact identifier, so a correct\nreference found nothing three times out of four and the empty state told the\nreader to check the spelling — when the spelling was right and the\nsubmission was one lane over.\n\nA search now runs across all four lanes. Results carry a Producer type\ncolumn naming the lane each row belongs to, because a result can sit outside\nthe list on screen, and the organisation name is a link as the list's own\nrows are, so a result found elsewhere opens without hunting for it.\n\nProducer type is a new column heading and has not been through content\ndesign. Packaging data and approved persons keep their lane-scoped search:\nneither shows a reference number, so the exact-identifier problem does not\narise there in the same way.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "title": "fix(cdp-migration): match an organisation ID exactly, a reference by its start",
+        "body": "Why every search field was matched as a substring, so an organisation ID\nmatched any reference number carrying the same run of digits. A search for\n565758 returned four organisations; three matched only because\nR26EP5455565758 and R26EP5556575859 contain those digits.\n\nAn ID is an exact value and now matches exactly. A reference matches on its\nstart, so a reference still brings back its own cancellations —\nR25EP4567823456 returns R25EP4567823456-C2 beside it. An organisation name\nstill matches anywhere inside the name.\n\nRegistration has its own matcher rather than changing filterBy, which\napproved persons and packaging data share; neither carries a reference\nnumber for this to bite on, and both still search as before.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
         "date": "2026-09-17",
-        "isoDate": "2026-09-17T08:27:39+01:00",
-        "fileCount": 5,
+        "isoDate": "2026-09-17T09:12:10+01:00",
+        "fileCount": 7,
         "commits": [
+          {
+            "sha": "4f3207a747237ef6435a6471bc976e68ac778960",
+            "shortSha": "4f3207a",
+            "subject": "fix(cdp-migration): match an organisation ID exactly, a reference by its start",
+            "isoDate": "2026-09-17T09:12:10+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4f3207a747237ef6435a6471bc976e68ac778960"
+          },
           {
             "sha": "ce685283c2d92b88cb624eb58e90d10b95781c6c",
             "shortSha": "ce68528",
