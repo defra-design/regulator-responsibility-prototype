@@ -1,0 +1,29 @@
+{
+  "slug": "organisations-from-the-register",
+  "title": "Give every organisation a real Companies House identity",
+  "type": "fix",
+  "categories": ["data", "content"],
+  "date": "2026-09-17",
+  "why": "Forty-two organisations carried invented names on real companies' registration numbers, so a producer that does not exist was shown at an address belonging to one that does.\n\n**What changed**\n\n- Those 42 now take a real organisation from the public register. Name, Companies House number and registered address come from one row, so they cannot disagree with each other.\n- The 22 compliance schemes are now the real scheme operators: Valpak, REPIC, Ecosurety, Beyondly, Comply Direct, Clarity, ERP UK, Kite, Paperpak, Smart Comply, Recycling Lives, Wastepack, Biffa and Veolia. They were ordinary companies before, which disagreed with the certificates list, where the real scheme names were already in use.\n- Organisation IDs are untouched, so existing links, session data and earlier change records still work.\n\n**One place to look**\n\n- app/data/organisations.json now holds all 125 organisations, keyed by organisation ID, with the name, number, address and type for each.\n- It is data only. The pages still read their own records; pointing them at this file is a separate piece of work.\n\n**Still open**\n\n- 14 names are used by more than one organisation. Every one is a Companies House Company or Sole Trader record, which were out of scope for the earlier de-duplication.\n- The register's own large and small flag is unusable here: it holds 11,809 large and 2 small, so the prototype keeps its own size split. DS Smith Corrugated Packaging is a small producer as a result.",
+  "pages": [
+    {
+      "label": "Direct producers: Large",
+      "url": "/v3/cdp-migration/option-2/registration/index?producer-type=large-producer"
+    },
+    {
+      "label": "Compliance schemes: Large",
+      "url": "/v3/cdp-migration/option-2/registration/index?producer-type=compliance-scheme-large"
+    },
+    {
+      "label": "A producer's details",
+      "url": "/v3/cdp-migration/option-2/registration/registration-details?ref=R26EP5657585960"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Registration list",
+      "before": "changes/organisations-from-the-register/before--registration-list.png",
+      "after": "changes/organisations-from-the-register/after--registration-list.png"
+    }
+  ]
+}
