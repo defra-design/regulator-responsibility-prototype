@@ -1,9 +1,33 @@
 {
-  "generatedAt": "2026-09-17T09:54:13.753Z",
+  "generatedAt": "2026-09-17T11:53:37.354Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": "csoc-reporting-in-the-workflow",
+        "title": "change(coc): drop the archived reporting link from the regulator indexes",
+        "body": "Why the separate reporting page is archived — reporting now sits inside the\ncertificates workflow, on the list itself. The index still offered it as a\nbullet under \"View certificates and statements of compliance\", so the journey\nled to a design that has been superseded.\n\nThe bullet comes off all four indexes: main, the allocation admin user, CDP\nmigration option 2, and option 3 — where it came from the shared service list,\nso both roles lose it together. Each certificates item now reads exactly like\nthe six services above it.\n\nThe report page itself is untouched and still served; it stays reachable from\nthe \"Reporting design exploration\" list on the prototype index, which is where\nthe archived options already live.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T12:53:36+01:00",
+        "fileCount": 25,
+        "commits": [
+          {
+            "sha": "fa478114bdc00747f2c1e339d0df7637697c229c",
+            "shortSha": "fa47811",
+            "subject": "change(coc): drop the archived reporting link from the regulator indexes",
+            "isoDate": "2026-09-17T12:53:36+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fa478114bdc00747f2c1e339d0df7637697c229c"
+          },
+          {
+            "sha": "a4bbc1f8b81f791118572a6da99ca5adc9a13af9",
+            "shortSha": "a4bbc1f",
+            "subject": "feat(coc): one cancelled tab and one report download on every certificates list",
+            "isoDate": "2026-09-17T12:53:36+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a4bbc1f8b81f791118572a6da99ca5adc9a13af9"
+          }
+        ]
+      },
       {
         "slug": "download-report-button",
         "title": "change(main): make the report download a button on the certificates list",
@@ -1721,26 +1745,33 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/773bb708d71613b9686a166ff96963b58a16e342"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "feat(report): carry contact name and email on the lists that need chasing",
-        "body": "The report spreadsheet ended every sheet at the organisation and the\ndecision, so a row that needed following up was a name to go and look up\none at a time. The list download from the certificates page has carried\ncontact details since AMCR-215.\n\nNot submitted and Cancelled now end with Contact name and Contact email.\nAccepted carries none, the same rule the list download follows — an\naccepted case needs no chasing — and that holds for both accepted\nsheets, whether or not the producer met its obligations.\n\nThe schemes workbook and the combined report CSV follow from the same\ncolumn definitions, so the three exports cannot describe one list\ndifferently. On the combined CSV an accepted row is blank rather than\n\"No data\": the contact is not missing there, it is not a column that\nlist carries.\n\nbuildEventLog dropped the certificate's contact, so it is carried\nthrough the event and the report row to reach the columns.\n\nAlso gives each padded producer its own contact. The report is\ndemonstrated at 390 producers by cloning one certificate, which would\nhave put one name and address against forty organisations.",
-        "date": "2026-08-13",
-        "isoDate": "2026-08-13T09:07:50+01:00",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "0c4f0f7b799c85e05bb413b026f1ac846987a16d",
-            "shortSha": "0c4f0f7",
-            "subject": "feat(report): carry contact name and email on the lists that need chasing",
-            "isoDate": "2026-08-13T09:07:50+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0c4f0f7b799c85e05bb413b026f1ac846987a16d"
-          }
-        ]
       }
     ],
     "coc-iteration-2": [
+      {
+        "slug": "csoc-reporting-in-the-workflow",
+        "title": "change(coc): drop the archived reporting link from the regulator indexes",
+        "body": "Why the separate reporting page is archived — reporting now sits inside the\ncertificates workflow, on the list itself. The index still offered it as a\nbullet under \"View certificates and statements of compliance\", so the journey\nled to a design that has been superseded.\n\nThe bullet comes off all four indexes: main, the allocation admin user, CDP\nmigration option 2, and option 3 — where it came from the shared service list,\nso both roles lose it together. Each certificates item now reads exactly like\nthe six services above it.\n\nThe report page itself is untouched and still served; it stays reachable from\nthe \"Reporting design exploration\" list on the prototype index, which is where\nthe archived options already live.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T12:53:36+01:00",
+        "fileCount": 25,
+        "commits": [
+          {
+            "sha": "fa478114bdc00747f2c1e339d0df7637697c229c",
+            "shortSha": "fa47811",
+            "subject": "change(coc): drop the archived reporting link from the regulator indexes",
+            "isoDate": "2026-09-17T12:53:36+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fa478114bdc00747f2c1e339d0df7637697c229c"
+          },
+          {
+            "sha": "a4bbc1f8b81f791118572a6da99ca5adc9a13af9",
+            "shortSha": "a4bbc1f",
+            "subject": "feat(coc): one cancelled tab and one report download on every certificates list",
+            "isoDate": "2026-09-17T12:53:36+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a4bbc1f8b81f791118572a6da99ca5adc9a13af9"
+          }
+        ]
+      },
       {
         "slug": "report-download-as-csv-for-analysis",
         "title": "change(coc-report): serve the period file as a CSV, and say so on the link",
@@ -3414,23 +3445,6 @@
             "subject": "style(coc): show the cancelled status tag in yellow",
             "isoDate": "2026-07-17T12:09:39+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/aafa7eb7d50c75df20ef5d6f48b17f131916679c"
-          }
-        ]
-      },
-      {
-        "slug": "compact-team-workload",
-        "title": "style(allocation): make the team workload table compact",
-        "body": "Why the workload table rendered a size larger than the submission tables\non the same page, so the two read as different components.\n\nThe caseworker names are row headers, which the shared compact rule does\nnot cover, so the rule is extended for the allocation panel only. The two\nother tables built this way are left alone.",
-        "date": "2026-07-17",
-        "isoDate": "2026-07-17T12:03:00+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "cc43e0a6addb6adbb1f9dc9031215c4c5b827a0e",
-            "shortSha": "cc43e0a",
-            "subject": "style(allocation): make the team workload table compact",
-            "isoDate": "2026-07-17T12:03:00+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/cc43e0a6addb6adbb1f9dc9031215c4c5b827a0e"
           }
         ]
       }
@@ -7245,6 +7259,30 @@
     ],
     "cdp-migration-option-2": [
       {
+        "slug": "csoc-reporting-in-the-workflow",
+        "title": "change(coc): drop the archived reporting link from the regulator indexes",
+        "body": "Why the separate reporting page is archived — reporting now sits inside the\ncertificates workflow, on the list itself. The index still offered it as a\nbullet under \"View certificates and statements of compliance\", so the journey\nled to a design that has been superseded.\n\nThe bullet comes off all four indexes: main, the allocation admin user, CDP\nmigration option 2, and option 3 — where it came from the shared service list,\nso both roles lose it together. Each certificates item now reads exactly like\nthe six services above it.\n\nThe report page itself is untouched and still served; it stays reachable from\nthe \"Reporting design exploration\" list on the prototype index, which is where\nthe archived options already live.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T12:53:36+01:00",
+        "fileCount": 25,
+        "commits": [
+          {
+            "sha": "fa478114bdc00747f2c1e339d0df7637697c229c",
+            "shortSha": "fa47811",
+            "subject": "change(coc): drop the archived reporting link from the regulator indexes",
+            "isoDate": "2026-09-17T12:53:36+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fa478114bdc00747f2c1e339d0df7637697c229c"
+          },
+          {
+            "sha": "a4bbc1f8b81f791118572a6da99ca5adc9a13af9",
+            "shortSha": "a4bbc1f",
+            "subject": "feat(coc): one cancelled tab and one report download on every certificates list",
+            "isoDate": "2026-09-17T12:53:36+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a4bbc1f8b81f791118572a6da99ca5adc9a13af9"
+          }
+        ]
+      },
+      {
         "slug": null,
         "title": "change(cdp-migration): make the report download a button in option 2",
         "body": "Carries the certificates--v2 change across to the two option 2 lists, so\nall three treat the download the same way. Registration and certificates\neach had Download report (CSV) as a link immediately under the\nproducer-type sub-navigation, in the same blue, reading as a third item\nin it.\n\nBoth are now a grey secondary button in the same place, above the tabs,\nwith the same spacing above and below as main. Each keeps its own export\nURL and its own wording, unchanged.\n\nNo change record: this applies a design already recorded at\n/changes/download-report-button rather than introducing a new one.\n\nClaude-Session: https://claude.ai/code/session_01AHFqxUk3gSVF9hjgamPMXz",
@@ -7632,6 +7670,30 @@
       }
     ],
     "cdp-migration-option-3": [
+      {
+        "slug": "csoc-reporting-in-the-workflow",
+        "title": "change(coc): drop the archived reporting link from the regulator indexes",
+        "body": "Why the separate reporting page is archived — reporting now sits inside the\ncertificates workflow, on the list itself. The index still offered it as a\nbullet under \"View certificates and statements of compliance\", so the journey\nled to a design that has been superseded.\n\nThe bullet comes off all four indexes: main, the allocation admin user, CDP\nmigration option 2, and option 3 — where it came from the shared service list,\nso both roles lose it together. Each certificates item now reads exactly like\nthe six services above it.\n\nThe report page itself is untouched and still served; it stays reachable from\nthe \"Reporting design exploration\" list on the prototype index, which is where\nthe archived options already live.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T12:53:36+01:00",
+        "fileCount": 25,
+        "commits": [
+          {
+            "sha": "fa478114bdc00747f2c1e339d0df7637697c229c",
+            "shortSha": "fa47811",
+            "subject": "change(coc): drop the archived reporting link from the regulator indexes",
+            "isoDate": "2026-09-17T12:53:36+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fa478114bdc00747f2c1e339d0df7637697c229c"
+          },
+          {
+            "sha": "a4bbc1f8b81f791118572a6da99ca5adc9a13af9",
+            "shortSha": "a4bbc1f",
+            "subject": "feat(coc): one cancelled tab and one report download on every certificates list",
+            "isoDate": "2026-09-17T12:53:36+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a4bbc1f8b81f791118572a6da99ca5adc9a13af9"
+          }
+        ]
+      },
       {
         "slug": "option-1-not-proceeding",
         "title": "change(cdp-migration): mark option 1 as not being taken forward",
