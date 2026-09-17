@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-16T20:12:24.086Z",
+  "generatedAt": "2026-09-17T07:27:47.665Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7258,6 +7258,23 @@
       }
     ],
     "cdp-migration-option-2": [
+      {
+        "slug": "registration-search-all-lanes",
+        "title": "fix(cdp-migration): search registration across every producer type",
+        "body": "Why the registration search only looked in the producer-type lane on screen,\none of four. A reference number is an exact identifier, so a correct\nreference found nothing three times out of four and the empty state told the\nreader to check the spelling — when the spelling was right and the\nsubmission was one lane over.\n\nA search now runs across all four lanes. Results carry a Producer type\ncolumn naming the lane each row belongs to, because a result can sit outside\nthe list on screen, and the organisation name is a link as the list's own\nrows are, so a result found elsewhere opens without hunting for it.\n\nProducer type is a new column heading and has not been through content\ndesign. Packaging data and approved persons keep their lane-scoped search:\nneither shows a reference number, so the exact-identifier problem does not\narise there in the same way.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T08:27:39+01:00",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "ce685283c2d92b88cb624eb58e90d10b95781c6c",
+            "shortSha": "ce68528",
+            "subject": "fix(cdp-migration): search registration across every producer type",
+            "isoDate": "2026-09-17T08:27:39+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/ce685283c2d92b88cb624eb58e90d10b95781c6c"
+          }
+        ]
+      },
       {
         "slug": "option-2-download-report-csv",
         "title": "feat(cdp-migration): add a report download to option 2's registration list",
