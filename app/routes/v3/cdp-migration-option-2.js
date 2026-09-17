@@ -223,6 +223,29 @@ function schemeRow (scheme, submission) {
   })
 }
 
+// The sub-navigation's four lanes, by the label each one shows.
+var SUB_NAV_LABELS = {
+  'large-producer': 'Direct producers: Large',
+  'small-producer': 'Direct producers: Small',
+  'compliance-scheme-large': 'Compliance schemes: Large',
+  'compliance-scheme-small': 'Compliance schemes: Small'
+}
+
+// Search runs across every lane, not only the one being viewed. A reference
+// number is an exact identifier, so a search scoped to the current lane missed
+// three times out of four and answered "check the spelling" — when the
+// spelling was right and the submission was one lane over. Each row carries
+// the lane it came from, because a result can sit outside the list on screen.
+function allRegistrations () {
+  var rows = []
+  Object.keys(SUB_NAV_LABELS).forEach(function (lane) {
+    scopedRegistrations(lane).forEach(function (row) {
+      rows.push(Object.assign({}, row, { lane: lane, laneLabel: SUB_NAV_LABELS[lane] }))
+    })
+  })
+  return rows
+}
+
 // Direct producers scope by typeLabel, schemes by submission size.
 function scopedRegistrations (producerType) {
   var SCHEME_PREFIX = 'compliance-scheme-'
@@ -478,7 +501,12 @@ function registerCdpMigrationOption2Routes (router) {
       // a Re-submission status column so a regulator can see who still owes one.
       cancelledTab: tabFor('Cancelled'),
       searchTerm: searchTerm,
-      searchResults: filterBy(scoped, searchTerm, ['orgName', 'orgId', 'refNumber']),
+      // Searched across every lane, not only this one — see allRegistrations.
+      searchResults: filterBy(
+        withStatusOverrides(allRegistrations(), req),
+        searchTerm,
+        ['orgName', 'orgId', 'refNumber']
+      ),
       version: version
     })
   })

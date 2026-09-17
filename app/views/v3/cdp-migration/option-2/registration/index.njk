@@ -89,15 +89,22 @@
                     <th class="govuk-table__header" scope="col">Organisation name</th>
                     <th class="govuk-table__header" scope="col">Organisation ID</th>
                     <th class="govuk-table__header" scope="col">Reference number</th>
+                    {# A search covers all four lanes, so a result can sit
+                       outside the list on screen — the row has to say which
+                       lane it belongs to. #}
+                    <th class="govuk-table__header" scope="col">Producer type</th>
                     <th class="govuk-table__header" scope="col">Submission status</th>
                   </tr>
                 </thead>
                 <tbody class="govuk-table__body">
                   {% for reg in searchResults %}
                     <tr class="govuk-table__row">
-                      <td class="govuk-table__cell">{{ reg.orgName }}</td>
+                      {# Linked as the list's rows are, so a result found in
+                         another lane opens without hunting for it. #}
+                      <td class="govuk-table__cell"><a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/cdp-migration/option-2/registration/registration-details?ref={{ reg.refNumber | urlencode }}{% if reg.size %}&size={{ reg.size }}{% endif %}">{{ reg.orgName }}</a></td>
                       <td class="govuk-table__cell">{{ reg.orgId }}</td>
                       <td class="govuk-table__cell">{{ reg.refNumber }}</td>
+                      <td class="govuk-table__cell">{{ reg.laneLabel }}</td>
                       <td class="govuk-table__cell">
                         {{ govukTag({ text: reg.displayStatus, classes: reg.displayStatusClass + " govuk-!-font-size-16" }) }}
                       </td>
