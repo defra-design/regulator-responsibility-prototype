@@ -39,6 +39,12 @@
 
 {% import "v3/shared/allocation/_table-cells.njk" as cells with context %}
 
+{# The Cancelled panel and the report download are components, shared with
+   main and CDP migration option 2 — the certificates list is the same design
+   wherever it appears, so each piece has one definition. #}
+{% from "macros/coc-cancelled-panel/macro.njk" import cocCancelledPanel %}
+{% from "macros/coc-report-download/macro.njk" import cocReportDownload %}
+
 {# ----- Macro: one tab panel -----
    Everything the panel varies by is derived from the tab and the single option
    bag, so the two branches below cannot pass a different set of options.
@@ -171,6 +177,13 @@
 </script>
 {% endif %}
 
+{# Only where the calling page names an export route, and never on the basic
+   user's own-work view — that list is their caseload, not a population to
+   report on. #}
+{% if reportDownloadHref and not mineOnly %}
+  {{ cocReportDownload({ href: reportDownloadHref }) }}
+{% endif %}
+
 <div class="govuk-tabs" data-module="govuk-tabs">
 
   <h2 class="govuk-tabs__title">Contents</h2>
@@ -183,10 +196,24 @@
         </a>
       </li>
     {% endfor %}
+    {# The count is cancellations, not producers — this tab is the only one
+       whose rows are not one per record, and its label has to say the figure
+       its own list is of. #}
+    {% if cancellationsTab and not mineOnly %}
+      <li class="govuk-tabs__list-item{% if _panelOpts.activeTab == 'cancelled' %} govuk-tabs__list-item--selected{% endif %}">
+        <a class="govuk-tabs__tab" href="#cancelled" id="tab-cancelled">
+          Cancelled ({{ cancellationsTab.count | numComma }})
+        </a>
+      </li>
+    {% endif %}
   </ul>
 
   {% for tab in listTabs %}
     {{ renderTabPanel(tab, _panelOpts) }}
   {% endfor %}
+
+  {% if cancellationsTab and not mineOnly %}
+    {{ cocCancelledPanel({ tab: cancellationsTab, activeTab: _panelOpts.activeTab }) }}
+  {% endif %}
 
 </div>

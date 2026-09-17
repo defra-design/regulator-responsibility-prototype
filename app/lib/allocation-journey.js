@@ -517,7 +517,7 @@ function registerAllocationJourney (router, cfg) {
       successBanner: successBanner,
       assignError: assignError,
       version: version
-    }, cfg.listLocals ? cfg.listLocals(req, { personaKey: personaKey, records: scoped }) : {}))
+    }, cfg.listLocals ? cfg.listLocals(req, { personaKey: personaKey, records: scoped, subNavValue: subNavValue }) : {}))
   }
 
   // ============================================

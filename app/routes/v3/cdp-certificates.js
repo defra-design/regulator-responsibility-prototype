@@ -27,6 +27,7 @@ var certificatesData = require('../../data/certificates.json')
 var cocUtils = require('../../lib/coc-utils')
 var workflows = require('../../lib/allocation-workflows')
 var journey = require('../../lib/allocation-journey')
+var mainCoc = require('./main-coc')
 
 var version = 'v3'
 var WF = workflows.cdpCertificates
@@ -81,6 +82,23 @@ function registerCdpCertificatesRoutes (router) {
     routeBase: '/cdp-migration/option-3/certificates-of-compliance',
     viewPath: version + '/cdp-migration/option-3/certificates-of-compliance',
     sessionPrefix: 'cdp-coc',
+
+    // The Cancelled tab and the report download, matching main. The rows come
+    // from main's builder, so a producer's cancellations read the same here as
+    // in every other journey, and the links point at main's cancelled-
+    // submission page exactly as the standalone allocation journey's do —
+    // this option carries no copy of that page.
+    //
+    // Admin users only: a basic user's list is their own caseload, not a
+    // population to report on.
+    listLocals: function (req, ctx) {
+      if (ctx.personaKey !== 'admin-user') return {}
+      return {
+        cancellationsTab: mainCoc.helpers.buildCancellationsTab(req, ctx.subNavValue),
+        reportDownloadHref: '/' + version +
+          '/certificates-of-compliance/main/export-all?producer-type=' + ctx.subNavValue
+      }
+    },
 
     personas: {
       'admin-user': {

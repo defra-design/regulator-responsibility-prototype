@@ -583,10 +583,138 @@ function buildEventLog (cert, urls) {
 }
 
 // ============================================
+// CANCELLATIONS — ONE ROW PER CANCELLATION
+// ============================================
+//
+// The Cancelled tab every certificates list renders. It lives here rather than
+// in a route because four journeys show it — main, the allocation admin user,
+// and CDP migration options 2 and 3 — and a tab built separately in each is a
+// tab that drifts. Each journey passes its own URL builder; nothing else about
+// the rows differs between them.
+//
+// ONE ROW PER CANCELLATION, not per producer. The two are not the same list:
+// several producers have been cancelled more than once, and a row each could
+// name only the most recent reason and the most recent caseworker — which is
+// the one thing this list exists to show.
+//
+// THE RE-SUBMISSION'S STATUS, not the producer's. The other tabs are lists of
+// PRODUCERS, one row each, so a bare status column here got read as the
+// producer's status — and that is the one thing a row here cannot tell you,
+// because the producer's live submission is a different row in a different
+// tab. What each row carries instead is the submission that REPLACED this one.
+//
+// ONLY THE MOST RECENT CANCELLATION CARRIES IT. That is the only row whose
+// replacement is the submission the producer is actually on; an earlier one was
+// replaced by a submission that was itself cancelled. Those rows take the
+// not-applicable empty state, so a producer's re-submission status appears once
+// however many times they were cancelled.
+//
+// Both halves come off buildCurrentYearSubmissions, which is what the tabs
+// themselves are built from, so a row here and the tab a producer appears in
+// cannot disagree. It splits the year at each cancellation: submissions 0..n-1
+// are the cancelled ones in order, and submission n is the live one. So the
+// cancelled submission at index i is replaced by the submission at i + 1.
+//
+// @param {Array} certs - enriched certificates, already scoped to one population
+// @param {Function} urlsFor - (cert) => { detailsUrl, snapshotUrl }
+// @param {Number} [limit] - display cap, applied without splitting a producer
+// @returns {Object} { data, count }
+function buildCancellationRows (certs, urlsFor, limit) {
+  var rows = []
+
+  ;(certs || []).forEach(function (cert) {
+    var urls = urlsFor(cert)
+    var submissions = buildCurrentYearSubmissions(cert, urls)
+    // One per cancelled submission, in the same order, so an index into one
+    // list is an index into the other.
+    var cancellations = buildEventLog(cert, urls).filter(function (entry) {
+      return entry.action === 'Cancelled'
+    })
+
+    submissions.forEach(function (submission, index) {
+      if (submission.status !== 'Cancelled') return
+      var event = cancellations[index]
+      if (!event) return
+      var replacedBy = submissions[index + 1]
+      if (!replacedBy) return
+
+      rows.push({
+        orgName: event.orgName,
+        orgId: event.orgId,
+        date: event.date,
+        dateIso: event.dateIso,
+        by: event.by,
+        reason: event.reason,
+        // Whether this is the producer's most recent cancellation, and so the
+        // one row of theirs that has a re-submission status to state.
+        isLatestCancellation: index === cancellations.length - 1,
+        // Pending, Accepted or Not submitted. Not submitted means the
+        // re-submission has not arrived — the producer never came back.
+        replacedByStatus: replacedBy.status,
+        replacedByClass: replacedBy.statusClass,
+        // THIS cancelled submission, named by its position in the producer's
+        // cancellations. Without the index a producer cancelled twice has one
+        // link for both rows, and it can only ever open one of them.
+        viewUrl: event.viewUrl + '&cancellation=' + index
+      })
+    })
+  })
+
+  // Organisation ascending, and newest first within a producer — the order the
+  // cancelled table on the period report opens in, so a reader moving between
+  // the two pages finds the same names in the same places. The header claims
+  // this sort, so the rows have to arrive in it.
+  rows.sort(function (a, b) {
+    if (a.orgName !== b.orgName) return a.orgName.localeCompare(b.orgName)
+    return String(b.dateIso || '').localeCompare(String(a.dateIso || ''))
+  })
+
+  var shown = limit ? capToWholeProducers(rows, limit) : rows
+  return { data: shown, count: shown.length }
+}
+
+// How many cancelled submissions the tab shows, per population.
+//
+// A count rather than a share, because the two populations are different sizes
+// and a proportion of each would read wrongly at both ends. The live data holds
+// 45 cancellations across 336 direct producers and 5 across 14 compliance
+// schemes — a third of each, neither of which reads as a year of casework. The
+// period report closes its own window on the same judgement.
+//
+// A display cap and nothing else. The Not submitted tab and the downloads all
+// still count every cancellation.
+var CANCELLED_TAB_LIMIT = {
+  'direct-producer': 8,
+  'compliance-scheme': 1
+}
+
+// Cut the list to the limit WITHOUT splitting a producer.
+//
+// The rows arrive grouped by producer, so cutting at a row number would show
+// one of a producer's two cancellations and hide the other — and the hidden one
+// is where the re-submission status the reader is looking at came from.
+// Producers are taken whole, in the order the table opens, until the next one
+// would take the list past the limit.
+function capToWholeProducers (rows, limit) {
+  var out = []
+  var at = 0
+  while (at < rows.length) {
+    var end = at
+    while (end < rows.length && rows[end].orgId === rows[at].orgId) end++
+    if (out.length + (end - at) > limit) break
+    out = out.concat(rows.slice(at, end))
+    at = end
+  }
+  return out
+}
+
+// ============================================
 // EXPORTS
 // ============================================
 
 module.exports = {
+  buildCancellationRows,
+  CANCELLED_TAB_LIMIT,
   getObligationStatus,
   isAutoAcceptCandidate,
   getMaterialBreakdown,

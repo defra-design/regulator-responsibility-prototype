@@ -25,9 +25,12 @@
   {# Admin users can assign or unassign a searched submission straight from the
      results — the actions reuse the assign picker and inline unassign flows. #}
   {% set searchAllocationActions = true %}
-  {# Each status tab downloads its own list: the tabs are the only view of the
-     caseload split by status, and a tab paginates at 50 rows. #}
-  {% set tabDownloadBase = journeyBase + "/export-submissions" %}
+  {# One download of the whole population, above the tabs, in place of the
+     per-tab CSVs — the reporting design main carries. The per-tab links came
+     off because three of the four overlap and none of them answered a question
+     about the year as a whole. The export route itself is unchanged and still
+     reachable; nothing on this page links to it now. #}
+  {% set reportDownloadHref = "/" + version + "/certificates-of-compliance/main/export-all?producer-type=" + producerType %}
   {# Live panel: the allocation-first design (Option 6). Other panel variants
      are kept as includes and compared in
      /docs/certificates-of-compliance/design-options/allocation-panel-design-options #}

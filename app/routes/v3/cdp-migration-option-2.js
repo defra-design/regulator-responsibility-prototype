@@ -482,7 +482,13 @@ function registerCdpMigrationOption2Routes (router) {
   router.get(BASE + '/certificates-of-compliance/certificates', function (req, res) {
     var data = mainCoc.helpers.getSimplifiedTabsData(req)
 
-    ;['pendingTab', 'acceptedTab', 'cancelledTab', 'notSubmittedTab'].forEach(function (key) {
+    // The Cancelled tab, built by the same helper main uses — same rows, same
+    // order, same display cap — so the two lists cannot describe a producer's
+    // cancellations differently. Only the links differ, and repointRows below
+    // swaps those onto this option's own pages.
+    data.cancellationsTab = mainCoc.helpers.buildCancellationsTab(req, data.producerType)
+
+    ;['pendingTab', 'acceptedTab', 'cancelledTab', 'notSubmittedTab', 'cancellationsTab'].forEach(function (key) {
       data[key] = Object.assign({}, data[key], { data: repointRows(data[key].data) })
     })
     data.searchResults = repointRows(data.searchResults)

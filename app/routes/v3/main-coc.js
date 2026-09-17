@@ -401,6 +401,7 @@ var helpers = {}
 
 function registerMainCocRoutes (router) {
   helpers.getSimplifiedTabsData = getSimplifiedTabsData
+  helpers.buildCancellationsTab = buildCancellationsTab
 
 
   // ------------------------------------------
@@ -1116,6 +1117,11 @@ function registerMainCocRoutes (router) {
       data.activeTab = emptyTab
     }
 
+    // The Cancelled tab, built exactly as certificates--v2 builds it. No
+    // transform: this page reads the period as it stands, mid-year, and only
+    // the tab and the download button are being carried across.
+    data.cancellationsTab = buildCancellationsTab(req, data.producerType)
+
     res.render(version + '/certificates-of-compliance/main/certificates', data)
   })
 
@@ -1189,99 +1195,20 @@ function registerMainCocRoutes (router) {
   // are the cancelled ones in order, and submission n is the live one. So the
   // cancelled submission at index i is replaced by the submission at i + 1,
   // and the last cancellation is the only one whose replacement is live.
+  // The rows themselves are built in app/lib/coc-utils.js, because four
+  // journeys render this tab — main, the allocation admin user, and CDP
+  // migration options 2 and 3 — and a tab assembled separately in each is a tab
+  // that drifts. All this adds is main's own scope and URLs.
   function buildCancellationsTab (req, producerType, opts) {
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     if (opts && opts.transform) allCerts = opts.transform(allCerts)
     allCerts = allCerts.filter(function (cert) { return cert.type === producerType })
 
-    var rows = []
-    allCerts.forEach(function (cert) {
-      var submissions = buildCurrentYearSubmissions(cert)
-      // One per cancelled submission, in the same order, so an index into one
-      // list is an index into the other.
-      var cancellations = buildEventLog(cert).filter(function (entry) {
-        return entry.action === 'Cancelled'
-      })
-
-      submissions.forEach(function (submission, index) {
-        if (submission.status !== 'Cancelled') return
-        var event = cancellations[index]
-        if (!event) return
-        var replacedBy = submissions[index + 1]
-
-        rows.push({
-          orgName: event.orgName,
-          orgId: event.orgId,
-          date: event.date,
-          dateIso: event.dateIso,
-          by: event.by,
-          reason: event.reason,
-          // Whether this is the producer's most recent cancellation, and so the
-          // one row of theirs that has a re-submission status to state.
-          isLatestCancellation: index === cancellations.length - 1,
-          // Pending, Accepted or Not submitted. Not submitted means the
-          // re-submission has not arrived — the producer never came back.
-          replacedByStatus: replacedBy.status,
-          replacedByClass: replacedBy.statusClass,
-          // THIS cancelled submission, named by its position in the producer's
-          // cancellations. Without the index a producer cancelled twice has one
-          // link for both rows, and it can only ever open one of them.
-          viewUrl: event.viewUrl + '&cancellation=' + index
-        })
-      })
-    })
-
-    // Organisation ascending, and newest first within a producer — the order
-    // the cancelled table on the report opens in, so a reader moving between
-    // the two pages finds the same names in the same places. The header claims
-    // this sort, so the rows have to arrive in it.
-    rows.sort(function (a, b) {
-      if (a.orgName !== b.orgName) return a.orgName.localeCompare(b.orgName)
-      return String(b.dateIso || '').localeCompare(String(a.dateIso || ''))
-    })
-
-    var shown = capToWholeProducers(rows, CANCELLED_TAB_LIMIT[producerType])
-    return { data: shown, count: shown.length }
-  }
-
-  // How many cancelled submissions the tab shows, per population.
-  //
-  // A count rather than a share, because the two populations are different
-  // sizes and a proportion of each would read wrongly at both ends. The live
-  // data holds 45 cancellations across 336 direct producers and 5 across 14
-  // compliance schemes — a third of the producers cancelled and a third of the
-  // schemes, neither of which reads as a year of casework. The period report
-  // closes its own window on the same judgement: eight cancellations for the
-  // producers, two for the schemes.
-  //
-  // Fourteen schemes is a list to read rather than a period to report on, so
-  // one cancellation is enough to show the shape of it.
-  //
-  // A display cap and nothing else. The Not submitted tab, the Download all and
-  // the period report all still count every cancellation.
-  var CANCELLED_TAB_LIMIT = {
-    'direct-producer': 8,
-    'compliance-scheme': 1
-  }
-
-  // Cut the list to the limit WITHOUT splitting a producer.
-  //
-  // The rows arrive grouped by producer, so cutting at a row number would show
-  // one of a producer's two cancellations and hide the other — and the hidden
-  // one is where the re-submission status the reader is looking at came from.
-  // Producers are taken whole, in the order the table opens, until the next one
-  // would take the list past the limit.
-  function capToWholeProducers (rows, limit) {
-    var out = []
-    var at = 0
-    while (at < rows.length) {
-      var end = at
-      while (end < rows.length && rows[end].orgId === rows[at].orgId) end++
-      if (out.length + (end - at) > limit) break
-      out = out.concat(rows.slice(at, end))
-      at = end
-    }
-    return out
+    return cocUtils.buildCancellationRows(
+      allCerts,
+      submissionUrlsFor,
+      cocUtils.CANCELLED_TAB_LIMIT[producerType]
+    )
   }
 
   // ------------------------------------------

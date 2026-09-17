@@ -145,7 +145,23 @@
         </ul>
       </nav>
 
-      {% include "v3/cdp-migration/option-2/certificates-of-compliance/includes/submissions-tabs.njk" %}
+      {# The same macro main renders. Only the detail page differs — this option
+         has its own copy of it — so nothing about the list can drift from the
+         signed-off design. #}
+      {% from "macros/coc-submissions-tabs/macro.njk" import cocSubmissionsTabs %}
+      {{ cocSubmissionsTabs({
+        activeTab: activeTab,
+        pendingTab: pendingTab,
+        acceptedTab: acceptedTab,
+        notSubmittedTab: notSubmittedTab,
+        cancellationsTab: cancellationsTab,
+        pendingCount: pendingCount,
+        acceptedCount: acceptedCount,
+        notSubmittedCount: notSubmittedCount,
+        producerType: producerType,
+        detailBasePath: "/" + version + "/cdp-migration/option-2/certificates-of-compliance/certificate-details",
+        exportHref: "/" + version + "/certificates-of-compliance/main/export-all?producer-type=" + producerType
+      }) }}
 
     </div>
   </div>

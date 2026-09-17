@@ -1,0 +1,179 @@
+{#
+  The certificates list: four tabs over one population.
+
+  Pending, Accepted, Cancelled and Not submitted, with one Download report above
+  them. Rendered by main/certificates, main/certificates--v2 and CDP migration
+  option 2 — the journeys whose list is a plain list. The allocation journeys
+  render their own allocation-aware table and take only the Cancelled panel and
+  the download button from here, as their own macros.
+
+  main is the signed-off design and this is it. A journey that wants this list
+  renders this macro; there is no second copy to keep in step.
+
+  The Cancelled tab is one row per CANCELLATION rather than one row per
+  producer, and there are no per-tab download links — see the two component
+  macros it calls for why.
+
+  SNAPSHOT-SAFE: every panel is rendered into the DOM. Inactive panels carry
+  govuk-tabs__panel--hidden so the GOV.UK Tabs JS can toggle them. See "Tabbed
+  list pages — snapshot rule" in CLAUDE.md.
+
+  STYLING. v3-table-scroll and v3-compact-table are defined inside `.v3` in
+  _v3.scss. Every page that renders this is a v3 page, so they resolve. A caller
+  outside v3 would need those rules lifted out of that scope.
+
+  Params:
+    activeTab        — 'pending' | 'accepted' | 'cancelled' | 'not-submitted'
+    pendingTab       — { data, count }
+    acceptedTab      — { data, count }
+    notSubmittedTab  — { data, count }
+    cancellationsTab — { data, count } from buildCancellationRows
+    pendingCount, acceptedCount, notSubmittedCount — population totals
+    producerType     — 'direct-producer' | 'compliance-scheme'
+    detailBasePath   — this journey's certificate-details page, no query string
+    exportHref       — this journey's export route, with its query string
+#}
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+{% from "macros/coc-cancelled-panel/macro.njk" import cocCancelledPanel %}
+{% from "macros/coc-report-download/macro.njk" import cocReportDownload %}
+
+{# ----- One producer-list tab panel -----
+   Everything it varies by is an argument. An imported macro cannot see the
+   calling template's scope, so nothing here reads an ambient variable. ----- #}
+{% macro renderTabPanel (id, tab, summaryText, captionText, includeDateColumn, activeTab, detailBasePath, producerType) %}
+  {% set isCs = (producerType == 'compliance-scheme') %}
+  <div class="govuk-tabs__panel{% if id != activeTab %} govuk-tabs__panel--hidden{% endif %}" id="{{ id }}">
+    <p class="govuk-body-l govuk-!-margin-bottom-4">
+      <strong>{{ tab.count }}</strong> {{ summaryText | replace("{n}", tab.count) | safe }}
+    </p>
+
+    {% if tab.data and tab.data.length > 0 %}
+      {# Horizontal scroll on narrow viewports so the table never overflows the page. #}
+      <div class="v3-table-scroll">
+      <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
+        <caption class="govuk-table__caption govuk-visually-hidden">{{ captionText }}</caption>
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th class="govuk-table__header govuk-!-width-one-quarter" scope="col">Organisation name</th>
+            <th class="govuk-table__header" scope="col">Organisation ID</th>
+            {% if not isCs %}
+              <th class="govuk-table__header" scope="col" aria-sort="none">Recycling obligations</th>
+              <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if id == 'not-submitted' else 'none' }}">Percentage met</th>
+            {% else %}
+              <th class="govuk-table__header" scope="col" aria-sort="none">Regulation 43</th>
+              <th class="govuk-table__header" scope="col" aria-sort="none">Recycling obligations</th>
+            {% endif %}
+            {% if includeDateColumn %}
+              <th class="govuk-table__header" scope="col" aria-sort="{{ 'descending' if id == 'pending' or id == 'accepted' else 'none' }}" data-type="date">Date submitted</th>
+            {% endif %}
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          {% for cert in tab.data %}
+            <tr class="govuk-table__row" data-org-id="{{ cert.orgId }}">
+              <td class="govuk-table__cell">
+                {# viewUrl is set per row where the link isn't simply the
+                   producer's certificate — a cancelled producer's Not
+                   submitted row opens the new submission they now owe. #}
+                <a href="{{ cert.viewUrl or (detailBasePath + '?orgId=' + cert.orgId) }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
+              </td>
+              <td class="govuk-table__cell">{{ cert.orgId }}</td>
+              {% if not isCs %}
+                <td class="govuk-table__cell" data-sort-value="{{ '1' if cert.obligationStatus == 'met' else '0' }}">
+                  {% if cert.obligationStatus == 'met' %}
+                    {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                  {% else %}
+                    {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                  {% endif %}
+                </td>
+                <td class="govuk-table__cell" data-sort-value="{{ cert.obligationPercent }}">{{ cert.obligationPercent }}%</td>
+              {% else %}
+                {% if cert.submissionStatus == 'Not submitted' or cert.submissionStatus == 'Late' %}
+                  <td class="govuk-table__cell" data-sort-value="-1"><span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">No data</span></td>
+                {% else %}
+                  <td class="govuk-table__cell" data-sort-value="{{ '1' if cert.reg43Status == 'compliant' else '0' }}">
+                    {% if cert.reg43Status == 'compliant' %}
+                      {{ govukTag({ text: "Compliant", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                    {% else %}
+                      {{ govukTag({ text: "Not compliant", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                    {% endif %}
+                  </td>
+                {% endif %}
+                <td class="govuk-table__cell" data-sort-value="{{ '1' if cert.obligationStatus == 'met' else '0' }}">
+                  {% if cert.obligationStatus == 'met' %}
+                    {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                  {% else %}
+                    {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                  {% endif %}
+                </td>
+              {% endif %}
+              {% if includeDateColumn %}
+                <td class="govuk-table__cell" data-sort-value="{{ cert.submissionDate | isoDate }}">
+                  {% if cert.submissionDate %}{{ cert.submissionDate | displayDate }}{% else %}<span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">No data</span>{% endif %}
+                </td>
+              {% endif %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+
+      {# Visual pagination is layered on by application.js
+         (PaginatedSortableTable) — driven by the data-paginate-rows
+         attribute on the table above. JS appends a govuk-pagination nav
+         after the table and toggles row visibility per page. #}
+
+    {% endif %}
+  </div>
+{% endmacro %}
+
+{{ cocReportDownload({ href: params.exportHref }) }}
+
+<div class="govuk-tabs" data-module="govuk-tabs">
+
+  <h2 class="govuk-tabs__title">Contents</h2>
+
+  <ul class="govuk-tabs__list">
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if params.activeTab == 'pending' }}">
+      <a class="govuk-tabs__tab" href="#pending" id="tab-pending">
+        Pending ({{ params.pendingCount | numComma }})
+      </a>
+    </li>
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if params.activeTab == 'accepted' }}">
+      <a class="govuk-tabs__tab" href="#accepted" id="tab-accepted">
+        Accepted ({{ params.acceptedCount | numComma }})
+      </a>
+    </li>
+    {# The count is cancellations, not producers — this tab is the only one
+       whose rows are not one per organisation, and its label has to say the
+       figure its own list is of. #}
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if params.activeTab == 'cancelled' }}">
+      <a class="govuk-tabs__tab" href="#cancelled" id="tab-cancelled">
+        Cancelled ({{ params.cancellationsTab.count | numComma }})
+      </a>
+    </li>
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if params.activeTab == 'not-submitted' }}">
+      <a class="govuk-tabs__tab" href="#not-submitted" id="tab-not-submitted">
+        Not submitted ({{ params.notSubmittedCount | numComma }})
+      </a>
+    </li>
+  </ul>
+
+  {{ renderTabPanel('pending', params.pendingTab,
+       'pending submission{n_s}' | replace("{n_s}", "s" if params.pendingTab.count != 1 else ""),
+       'Pending submissions',
+       true, params.activeTab, params.detailBasePath, params.producerType) }}
+
+  {{ renderTabPanel('accepted', params.acceptedTab,
+       'accepted submission{n_s}' | replace("{n_s}", "s" if params.acceptedTab.count != 1 else ""),
+       'Accepted submissions',
+       true, params.activeTab, params.detailBasePath, params.producerType) }}
+
+  {{ cocCancelledPanel({ tab: params.cancellationsTab, activeTab: params.activeTab }) }}
+
+  {{ renderTabPanel('not-submitted', params.notSubmittedTab,
+       'not submitted' | replace("{n_s}", "s" if params.notSubmittedTab.count != 1 else ""),
+       'Not submitted',
+       false, params.activeTab, params.detailBasePath, params.producerType) }}
+
+</div>

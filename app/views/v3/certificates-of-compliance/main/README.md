@@ -25,8 +25,7 @@ Shared includes in `includes/` are used by other feature folders:
 - `detail-materials.njk` — material obligations table
 - `detail-submission-history.njk` — submission history timeline
 - `email-preview.njk` — reusable email preview component
-- `submissions-tabs.njk` — main tabbed submissions table (4-tab Pending/Accepted/Cancelled/Not submitted)
-- `submissions-tabs--v2.njk` — the v2 tabs: same four lists, Cancelled built per cancellation, no per-tab downloads
+- `submissions-tabs.njk` — the tabbed submissions table (Pending/Accepted/Cancelled/Not submitted). Cancelled is one row per cancellation; one Download report above the tabs, no per-tab downloads. Rendered by both `certificates.njk` and `certificates--v2.njk`
 - `submissions-tabs--archive.njk` — earlier 5-tab variant kept for reference
 
 ## Design history

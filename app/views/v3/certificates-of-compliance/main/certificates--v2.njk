@@ -8,8 +8,10 @@
    than of the tab being read, so a regulator who wanted only the tab in front
    of them now filters the file. The tabs' own counts are what they came for.
 
-   certificates.njk is untouched — this sits beside it so the two can be
-   compared. #}
+   Both changes are now on certificates.njk too, and both pages render the same
+   submissions-tabs.njk. What is left between them is the data their routes
+   build: this page closes the period so the year reads as finished, the page
+   beside it shows the period as it stands. #}
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
@@ -157,7 +159,20 @@
         </ul>
       </nav>
 
-      {% include "v3/certificates-of-compliance/main/includes/submissions-tabs--v2.njk" %}
+      {% from "macros/coc-submissions-tabs/macro.njk" import cocSubmissionsTabs %}
+      {{ cocSubmissionsTabs({
+        activeTab: activeTab,
+        pendingTab: pendingTab,
+        acceptedTab: acceptedTab,
+        notSubmittedTab: notSubmittedTab,
+        cancellationsTab: cancellationsTab,
+        pendingCount: pendingCount,
+        acceptedCount: acceptedCount,
+        notSubmittedCount: notSubmittedCount,
+        producerType: producerType,
+        detailBasePath: "/" + version + "/certificates-of-compliance/main/certificate-details",
+        exportHref: "/" + version + "/certificates-of-compliance/main/export-all?producer-type=" + producerType
+      }) }}
 
     </div>
   </div>
