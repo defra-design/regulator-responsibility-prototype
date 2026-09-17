@@ -1,9 +1,94 @@
 {
-  "generatedAt": "2026-09-17T13:53:28.885Z",
+  "generatedAt": "2026-09-17T19:52:36.719Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": null,
+        "title": "refactor(coc): convert the two report tables to macros",
+        "body": "Both render twice on a single page — report-summary-table on each of\nmain/report--tables and main/report--tables-stacked, report-table on\nmain/report. As includes that only worked because each caller's {% set %} block\nran immediately before its include: reorder either page and the second table\nwould have silently shown the first's figures, with no error. They take a\nparams object now, so the data cannot leak between renders.\n\nThey sit at v3/certificates-of-compliance/main/macros/, each as macro.njk, a\ntemplate.njk reading only params.*, and a README.md holding its params\ncontract. The plan had named v3/certificates-of-compliance/macros/ on the\ngrounds that every call site is in certificates of compliance, but measured\nreach is narrower: report-table renders only on main/report, and\nreport-summary-table only on the two main tables pages. Main is the lowest\nfolder that sees every caller, so no CSoC macros tier was created.\n\nNeither template uses a govuk component macro — both are raw table markup — so\nnothing needed re-importing to survive the loss of the caller's context.\nnumComma is registered on the environment rather than passed through the render\ncontext, so it still resolves.\n\nFour files go. report-table.njk and report-summary-table.njk are replaced by the\nmacros. report-cancellations--stats.njk was dead: no reference anywhere, and the\nreport-cancellations--charts.njk its own comment named does not exist.\nreport-summary--stats.njk was six {% set %} lines and one include, which is an\nargument list written the long way round, so its values became params at its\nsingle call site in report-body.njk. Their design rationale moved into the\nmacros' READMEs. main/includes drops from 14 files to 10.\n\nVerified against 13 URLs, not the 7 first chosen. The first set missed\n?producer-type=compliance-scheme, which is the only thing that makes\nreport-schemes.njk render — and that file holds two of report-table's four call\nsites, so half the conversion was covered by a diff that could not see it. The\ncount column is the discriminator: \"Schemes\" where the schemes half drew the\ntable, \"Producers\" where the producers half did. Baselines for the scheme URLs\nwere taken from HEAD by stashing the work, and HEAD's output for the original 7\nwas cross-checked against the earlier baselines to prove the server was serving\nthe pre-change design.\n\nNo visual change: all 13 URLs render byte-identical HTML whitespace-normalised.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T20:20:40+01:00",
+        "fileCount": 14,
+        "commits": [
+          {
+            "sha": "85b8da27e62f31e9676b9294f660bc8fa9736a2f",
+            "shortSha": "85b8da2",
+            "subject": "refactor(coc): convert the two report tables to macros",
+            "isoDate": "2026-09-17T20:20:40+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/85b8da27e62f31e9676b9294f660bc8fa9736a2f"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "refactor(views): lift the five detail fragments to v3 alongside their body",
+        "body": "detail-body.njk moved up to v3/includes in the previous commit but kept\nreaching down into main/includes for the five fragments it renders —\ndetail-status-block, detail-materials, detail-submission-history,\ndetail-previous-certificates and detail-action-buttons. A file at v3 level\ndepending on files at feature level means those five have v3 reach too, so they\nmove to sit beside it. 5 files move, 25 include lines across 10 caller files are\nrewritten, and nothing at v3 level now depends on main/.\n\nVerifying this one needed more care than the other moves, because four of the\nfive render conditionally. detail-submission-history wraps its table in\n{% if cert.submissionHistory %} with a \"No data\" fallback, so the records first\ntried exercised the empty branch and the fragment looked unreached. Certificates\ncarrying history (orgId 100167, 100245) render the table. The baseline set is\n14 URLs chosen so every one of the five is provably exercised: status-block on\n14, materials on 12, submission-history on 2, previous-certificates on 9,\naction-buttons on 10.\n\nCorrects an overstatement in the plan doc on the way. detail-materials is\nincluded from v3/caseworking/historical-certificates, which was given as proof\nits reach was already v3. The include line is real, so the path has to be\nmaintained — but that page renders none of it today: its list comes back with\nno rows and the detail page shows no materials table for any organisation or\nyear tried. The doc now says the reach is structural rather than demonstrated,\nand flags the empty caseworking list as a separate thing to look at.\n\nAlso records two hand-copies the move could not touch, because neither points\nat the shared file: exploration/auto-accept/includes/ keeps its own copies of\nfour of the five, and allocation/includes/detail-action-buttons.njk duplicates\nthe markup with no include at all. A hand-copy is invisible to a path rewrite,\nso it cannot fail loudly — it just stops matching. Both belong to the\nconsolidation step, not to a move.\n\nNo visual change: all 14 URLs render byte-identical HTML whitespace-normalised\nacross main, four allocation personas, two exploration folders, caseworking and\ncdp-migration option 2.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T19:42:40+01:00",
+        "fileCount": 16,
+        "commits": [
+          {
+            "sha": "898c9062633542f7e679605eebb3b6f94973fb6b",
+            "shortSha": "898c906",
+            "subject": "refactor(views): lift the five detail fragments to v3 alongside their body",
+            "isoDate": "2026-09-17T19:42:40+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/898c9062633542f7e679605eebb3b6f94973fb6b"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "refactor(views): lift the shared certificate page bodies to v3",
+        "body": "detail-body.njk, cancelled-submission-body.njk and certificates-page-header.njk\nwere under main/ because main is where the design is signed off, but\ncdp-migration option 2 renders all three. The lowest folder that sees both\ncallers is v3, so that is where they belong. 3 files move, 7 callers rewritten.\n\nThis empties the audit's \"still to do\" table: every move the audit identified\nhas now been made and verified.\n\nMoving detail-body up exposed one more misplacement, recorded in the plan but\nnot acted on here. It still reaches down into main/includes/ for five detail-*\nsiblings, so those five have v3 reach while sitting at feature level. One of\nthem, detail-materials.njk, was already included from\nv3/caseworking/historical-certificates/ — outside certificates of compliance\naltogether — so its reach was v3 before any of this work.\n\nNo visual change: all 10 affected URLs render byte-identical HTML\nwhitespace-normalised — both certificates lists plus a producer-type variant of\neach, two certificate detail pages and a cancelled submission, under both main\nand option 2.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T19:35:36+01:00",
+        "fileCount": 11,
+        "commits": [
+          {
+            "sha": "3ca0abc85802e1d47ab68ce57cc425c94e16d3b0",
+            "shortSha": "3ca0abc",
+            "subject": "refactor(views): lift the shared certificate page bodies to v3",
+            "isoDate": "2026-09-17T19:35:36+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3ca0abc85802e1d47ab68ce57cc425c94e16d3b0"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "refactor(views): move report-chart into the v3 macros folder",
+        "body": "The charts may want to differ per version, and a component whose design can\ndiverge by version belongs inside the version folder. Moves\napp/views/macros/report-chart/ to app/views/v3/macros/report-chart/ and\nrewrites its five importing files.\n\nAn earlier pass left it at the prototype root on the argument that any version\ncould then import it. That reach was anticipated rather than real: all five\nimporters are in certificates of compliance and no other version draws a chart.\napp/views/macros/ now holds only the Defra chrome, which is genuinely\ncross-version.\n\n_report-chart.scss stays unscoped, so a version wanting this chart gets the\nstyles along with the macros, and one wanting a different chart takes its own\npartial. The stylesheet's header comment claimed the opposite and is corrected.\n\nAlso updates the view-structure plan, where report-chart is no longer a\ndocumented exception, the donut-chart implementation doc, the include-or-macro\nskill's placement rule, and coc-iteration-1's historicalPaths so the milestone\ncard keeps its history across the move.\n\nNo visual change: all six pages that render these macros are byte-identical\nwhitespace-normalised, and the compiled stylesheet still carries the chart\nrules.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T16:55:37+01:00",
+        "fileCount": 16,
+        "commits": [
+          {
+            "sha": "666e62e4b080e7ece2a80e34c4042ad80404445a",
+            "shortSha": "666e62e",
+            "subject": "refactor(views): move report-chart into the v3 macros folder",
+            "isoDate": "2026-09-17T16:55:37+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/666e62e4b080e7ece2a80e34c4042ad80404445a"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "refactor(views): place shared fragments by the scope that uses them",
+        "body": "Why shared Nunjucks sat in four homes, two named after a technique and two\nafter scope, so \"is it a macro?\" and \"who can use it?\" competed for the same\nlevel of the tree. Each fragment now lives at the lowest folder that can see\neverything using it.\n\n  coc-submissions-tabs, coc-cancelled-panel, coc-report-download\n    macros/ -> v3/macros/        used by CSoC and cdp-migration\n  data-table.njk\n    includes/ -> v3/caseworking/includes/          3 callers, all caseworking\n  caseworking-patterns/\n    includes/ -> v3/caseworking/producer-view/version-2/includes/\n                                 2 callers, both in that one feature\n  scenario-panel.njk\n    includes/ -> v3/includes/    caseworking and CSoC, so v3 is the level\n\napp/views/includes/ now holds only what is genuinely prototype-wide:\ndefra-chrome/, milestone-changes.njk and page-context-card.njk.\n\nThe three coc macros moved together because coc-submissions-tabs/template.njk\nimports the other two by absolute path; internal cross-references were\nrewritten alongside the callers.\n\nNo visual change. All 26 affected pages render identical HTML against\nbaselines captured before the first move, whitespace and blank-line\nnormalised. report-chart was moved and reverted — its stylesheet records a\ndeliberate decision to keep it version-agnostic, and it stays at the root.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T16:29:44+01:00",
+        "fileCount": 27,
+        "commits": [
+          {
+            "sha": "1c5e610e2c26579530c456835fc73856d5f00da6",
+            "shortSha": "1c5e610",
+            "subject": "refactor(views): place shared fragments by the scope that uses them",
+            "isoDate": "2026-09-17T16:29:44+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1c5e610e2c26579530c456835fc73856d5f00da6"
+          }
+        ]
+      },
       {
         "slug": "option-2-certificate-detail-pages",
         "title": "feat(cdp-migration): build option 2's certificate detail pages on main's design",
@@ -1618,129 +1703,77 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f3308cfa3f8c28e44cc7518e26cb64af3661365d"
           }
         ]
-      },
-      {
-        "slug": "manage-your-account-back-on-the-index",
-        "title": "docs(design-patterns): bring the header pattern in line with the empty band",
-        "body": "Why the pattern page and the implementation notes both described a band\ncarrying links, and embedded a live example that still rendered two.\n\nThe example at /v3/branding/examples/header-with-navigation now passes an\nempty navigation list, which is what every branded page renders. The\nservice-navigation example next door keeps its two links — the component\nis what that one is showing.\n\nBoth pages say the band answers where you are and who you are, that a\ntask belongs on the index page rather than in the chrome, and that sub\nnavigation links can be added to either page whenever one earns its\nplace: they are data on res.locals, so one entry in buildNavigation puts\na link on every branded page with no template change.\n\nThe service-navigation pattern page offered \"managing an account\" as its\nexample of a service-wide link, which is now the counter-example. That\nbullet is reworded and a \"when not to use\" bullet says so outright.",
-        "date": "2026-08-24",
-        "isoDate": "2026-08-24T17:29:34+01:00",
-        "fileCount": 19,
-        "commits": [
-          {
-            "sha": "943868ff610d2329245e2d8f7e5cb5e16dd30533",
-            "shortSha": "943868f",
-            "subject": "docs(design-patterns): bring the header pattern in line with the empty band",
-            "isoDate": "2026-08-24T17:29:34+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/943868ff610d2329245e2d8f7e5cb5e16dd30533"
-          },
-          {
-            "sha": "d05e6b7fc9a6a648f99904cb35d5d7f0fdcbea72",
-            "shortSha": "d05e6b7",
-            "subject": "docs(defra-internal): say the service navigation is empty and why",
-            "isoDate": "2026-08-24T17:15:43+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d05e6b7fc9a6a648f99904cb35d5d7f0fdcbea72"
-          },
-          {
-            "sha": "1679cf89187d3795c1939c3cca9a7c47447c99d7",
-            "shortSha": "1679cf8",
-            "subject": "change(v3): put Manage your account back on the index pages",
-            "isoDate": "2026-08-24T17:14:29+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1679cf89187d3795c1939c3cca9a7c47447c99d7"
-          },
-          {
-            "sha": "e535dd09209fc807ef64532411bb2123f303ca64",
-            "shortSha": "e535dd0",
-            "subject": "change(v3): empty the service navigation",
-            "isoDate": "2026-08-24T17:14:21+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e535dd09209fc807ef64532411bb2123f303ca64"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(sass): rename the chart classes from v3- to app-",
-        "body": "The styles came out of the version scope but the class names did not, so an\napp-wide component was still telling anyone who used it to write v3- on a v1\npage. app- matches the data-module attributes these already carry, and the\nservice components in the implementation doc.\n\nFour families renamed across six files: report-summary-row, report-donut,\nreport-pie and report-chart-table. The other v3-report-* families are untouched\n— bars, figure, section-row and summary-table are v3-only and stay that way,\nas does the shared v3-table-scroll.\n\nRendered HTML on all three chart pages is identical once the rename is applied\nto the before copy, and both drawings were re-checked in a browser for arc\ncolour, swatch colour and the hover highlight.",
-        "date": "2026-08-20",
-        "isoDate": "2026-08-20T11:20:33+01:00",
-        "fileCount": 6,
-        "commits": [
-          {
-            "sha": "dce31d7692eee45e7994e9ae35d99fc31be77132",
-            "shortSha": "dce31d7",
-            "subject": "refactor(sass): rename the chart classes from v3- to app-",
-            "isoDate": "2026-08-20T11:20:33+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/dce31d7692eee45e7994e9ae35d99fc31be77132"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(sass): lift the chart styles out of the v3 scope",
-        "body": "The macros live at app/views/macros/ so any version can import them, but their\nstyles were inside .v3 { } in _v3.scss. The markup would have rendered on a v1\nor v2 page and come out uncoloured and unlaid-out — the macro was portable and\nthe component was not.\n\nMoved to _report-chart.scss, unscoped, imported from application.scss. Every\ndeclaration is unchanged; only the .v3 ancestor is gone, which drops each\nselector by one class of specificity. Nothing in _v3.scss competes for these\nproperties.\n\nThe figures table also borrowed .v3-table-scroll, which is itself defined inside\n.v3, so off a v3 page it would have had a wrapper with no overflow rule and the\ntable would have pushed the page sideways. It now carries its own\n.v3-report-chart-table__scroll in the same partial.\n\nVerified by removing the v3 class from body at runtime: arc fill, swatch colour,\nchart max-width, row flex and table overflow all identical with the scope gone.\nRendered HTML is unchanged apart from that one wrapper class on each table.\n\nThe class names still read v3-. That is a misnomer now rather than a scope, and\nrenaming means touching the macro templates, every selector in report-pie.js and\nthe doc, so it is left as its own change.",
-        "date": "2026-08-20",
-        "isoDate": "2026-08-20T10:20:57+01:00",
-        "fileCount": 6,
-        "commits": [
-          {
-            "sha": "b790d01c9f7930a34ef7bdf344ffa2120fc30627",
-            "shortSha": "b790d01",
-            "subject": "refactor(sass): lift the chart styles out of the v3 scope",
-            "isoDate": "2026-08-20T10:20:57+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b790d01c9f7930a34ef7bdf344ffa2120fc30627"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(v3): make the report ring a macro instead of an include",
-        "body": "The report draws this ring twice, and the schemes section twice more. With\nincludes that only worked because each caller's {% set %} block ran before its\ninclude and after the previous one — reorder the page and the second ring\nsilently renders the first ring's figures. No error, just wrong numbers.\n\nThree includes become two macros. report-pie, report-donut and\nreport-chart-table move to app/views/macros/report-chart/ as macro + template\npairs, taking one params object. The two caller files go: report-summary--charts\nand report-cancellations--charts were blocks of {% set %} lines naming what one\nring is of, which is an argument list written the long way round, so those lines\nare now the params at the call site in report-body.njk.\n\nfigures-table has to import govukTable even though the Prototype Kit makes it\nglobal. A macro imported with {% from %} renders without the calling template's\ncontext, and the kit's globals arrive through that context. That isolation is\nthe point of the change and also the one thing that bites on the way over.\n\nNo visual change: all seven affected pages render byte-identical HTML\nwhitespace-normalised, and the hover highlight was re-checked on both drawings.",
-        "date": "2026-08-20",
-        "isoDate": "2026-08-20T09:59:50+01:00",
-        "fileCount": 11,
-        "commits": [
-          {
-            "sha": "fa7c00f7c2a388d6b8bb2662abbafd793e048bf6",
-            "shortSha": "fa7c00f",
-            "subject": "refactor(v3): make the report ring a macro instead of an include",
-            "isoDate": "2026-08-20T09:59:50+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fa7c00f7c2a388d6b8bb2662abbafd793e048bf6"
-          }
-        ]
-      },
-      {
-        "slug": "index-pages-drop-the-repeated-heading",
-        "title": "fix(v3): point the header's Manage account at the real page",
-        "body": "Why it was a \"#\" placeholder, and the index-page link removed alongside it\nwas the last working route into the four-page manage-account journey.\nRemoving that link only makes it duplication if this one goes somewhere.\n\nThe current-page marker matches on `originalUrl`, not `req.path`. This\nmiddleware runs inside the router setupRouter(\"/v3\") mounts at /v3, and\nExpress strips a mount prefix from `req.path` — so the page saw only\n/manage-account/manage-account and never matched an href that has to carry\nthe prefix to work as a link. Search stays a placeholder.",
-        "date": "2026-08-19",
-        "isoDate": "2026-08-19T12:51:18+01:00",
-        "fileCount": 13,
-        "commits": [
-          {
-            "sha": "de5efd9636ce16ae5f30fd76ad20be8285a3710b",
-            "shortSha": "de5efd9",
-            "subject": "fix(v3): point the header's Manage account at the real page",
-            "isoDate": "2026-08-19T12:51:18+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de5efd9636ce16ae5f30fd76ad20be8285a3710b"
-          },
-          {
-            "sha": "98e64485af8cab58137c67e4b8522728259081dc",
-            "shortSha": "98e6448",
-            "subject": "feat(v3): remove Manage your account from the index pages",
-            "isoDate": "2026-08-19T12:51:18+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/98e64485af8cab58137c67e4b8522728259081dc"
-          },
-          {
-            "sha": "1c235ac6aea3739aca629663e3d25b3f36e715be",
-            "shortSha": "1c235ac",
-            "subject": "feat(v3): drop the repeated heading block from the index pages",
-            "isoDate": "2026-08-19T12:46:19+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1c235ac6aea3739aca629663e3d25b3f36e715be"
-          }
-        ]
       }
     ],
     "coc-iteration-2": [
+      {
+        "slug": null,
+        "title": "refactor(views): lift the five detail fragments to v3 alongside their body",
+        "body": "detail-body.njk moved up to v3/includes in the previous commit but kept\nreaching down into main/includes for the five fragments it renders —\ndetail-status-block, detail-materials, detail-submission-history,\ndetail-previous-certificates and detail-action-buttons. A file at v3 level\ndepending on files at feature level means those five have v3 reach too, so they\nmove to sit beside it. 5 files move, 25 include lines across 10 caller files are\nrewritten, and nothing at v3 level now depends on main/.\n\nVerifying this one needed more care than the other moves, because four of the\nfive render conditionally. detail-submission-history wraps its table in\n{% if cert.submissionHistory %} with a \"No data\" fallback, so the records first\ntried exercised the empty branch and the fragment looked unreached. Certificates\ncarrying history (orgId 100167, 100245) render the table. The baseline set is\n14 URLs chosen so every one of the five is provably exercised: status-block on\n14, materials on 12, submission-history on 2, previous-certificates on 9,\naction-buttons on 10.\n\nCorrects an overstatement in the plan doc on the way. detail-materials is\nincluded from v3/caseworking/historical-certificates, which was given as proof\nits reach was already v3. The include line is real, so the path has to be\nmaintained — but that page renders none of it today: its list comes back with\nno rows and the detail page shows no materials table for any organisation or\nyear tried. The doc now says the reach is structural rather than demonstrated,\nand flags the empty caseworking list as a separate thing to look at.\n\nAlso records two hand-copies the move could not touch, because neither points\nat the shared file: exploration/auto-accept/includes/ keeps its own copies of\nfour of the five, and allocation/includes/detail-action-buttons.njk duplicates\nthe markup with no include at all. A hand-copy is invisible to a path rewrite,\nso it cannot fail loudly — it just stops matching. Both belong to the\nconsolidation step, not to a move.\n\nNo visual change: all 14 URLs render byte-identical HTML whitespace-normalised\nacross main, four allocation personas, two exploration folders, caseworking and\ncdp-migration option 2.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T19:42:40+01:00",
+        "fileCount": 16,
+        "commits": [
+          {
+            "sha": "898c9062633542f7e679605eebb3b6f94973fb6b",
+            "shortSha": "898c906",
+            "subject": "refactor(views): lift the five detail fragments to v3 alongside their body",
+            "isoDate": "2026-09-17T19:42:40+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/898c9062633542f7e679605eebb3b6f94973fb6b"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "fix(allocation): give the preassigned landing page a page heading",
+        "body": "The page rendered with full service chrome but no h1 — its top heading was a\ntile title, so the document started at h2 and a screen-reader user had no page\nheading to land on. Every other page in the preassigned journey has one.\n\nAdds the visually-hidden h1 the other regulator landing pages use, carrying the\nservice name this page's own pageTitle already states. 21 files in v3 follow\nthat pattern, including the allocation journey's own admin-user regulator-index.\n\nNo visual change and no new copy: the heading is screen-reader only and its\nwording already exists verbatim on three sibling landing pages. No change\nrecord for that reason — the rendered page is identical but for the added\nelement.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T17:15:05+01:00",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "9a2026cef2d40a3f6488539f47b965e76636817d",
+            "shortSha": "9a2026c",
+            "subject": "fix(allocation): give the preassigned landing page a page heading",
+            "isoDate": "2026-09-17T17:15:05+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9a2026cef2d40a3f6488539f47b965e76636817d"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "refactor(views): move the allocation set into v3/includes",
+        "body": "Retires the last folder named \"shared\". Position already says how widely a\nfragment reaches, so v3/shared/allocation/ restated the scope and left the\nfiles unnamed; v3/includes/allocation/ does both jobs. 15 files move, 41\nreferencing files are rewritten, and app/views/v3/shared/ is removed.\n\nThe risk was app/lib/allocation-journey.js:569, which builds its template path\nat run time from the action kind, so a wrong prefix throws when someone presses\nAccept or Reject rather than when a page loads. Both kinds are now exercised\ndirectly: the six action pages of the three option 3 journeys render, an empty\nPOST re-renders each with its error summary, and answering \"no\" to a\nconfirmation still redirects back to the detail page.\n\nThis move was held back earlier on the belief that those screens could not be\nreached by script, because the option 3 queues looked empty. They were not. The\nlist page is \"certificates\" and the URL being fetched was \"list\", which is not\na route — the Prototype Kit auto-serves app/views/**, so list.njk answered as a\npage with no route data behind it and returned 200 with no rows. At the real\nURL the admin list carries 351 rows. The plan doc now records that, since a 200\nfrom a wrong URL reads exactly like a real empty list.\n\nNo visual change: all 15 URLs covering the six list pages, three detail pages\nand six action pages render byte-identical HTML whitespace-normalised.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T17:03:42+01:00",
+        "fileCount": 57,
+        "commits": [
+          {
+            "sha": "0363796b699ab9db4da915e1d407f1cccb8dbbf5",
+            "shortSha": "0363796",
+            "subject": "refactor(views): move the allocation set into v3/includes",
+            "isoDate": "2026-09-17T17:03:42+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0363796b699ab9db4da915e1d407f1cccb8dbbf5"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "refactor(views): move report-chart into the v3 macros folder",
+        "body": "The charts may want to differ per version, and a component whose design can\ndiverge by version belongs inside the version folder. Moves\napp/views/macros/report-chart/ to app/views/v3/macros/report-chart/ and\nrewrites its five importing files.\n\nAn earlier pass left it at the prototype root on the argument that any version\ncould then import it. That reach was anticipated rather than real: all five\nimporters are in certificates of compliance and no other version draws a chart.\napp/views/macros/ now holds only the Defra chrome, which is genuinely\ncross-version.\n\n_report-chart.scss stays unscoped, so a version wanting this chart gets the\nstyles along with the macros, and one wanting a different chart takes its own\npartial. The stylesheet's header comment claimed the opposite and is corrected.\n\nAlso updates the view-structure plan, where report-chart is no longer a\ndocumented exception, the donut-chart implementation doc, the include-or-macro\nskill's placement rule, and coc-iteration-1's historicalPaths so the milestone\ncard keeps its history across the move.\n\nNo visual change: all six pages that render these macros are byte-identical\nwhitespace-normalised, and the compiled stylesheet still carries the chart\nrules.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T16:55:37+01:00",
+        "fileCount": 16,
+        "commits": [
+          {
+            "sha": "666e62e4b080e7ece2a80e34c4042ad80404445a",
+            "shortSha": "666e62e",
+            "subject": "refactor(views): move report-chart into the v3 macros folder",
+            "isoDate": "2026-09-17T16:55:37+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/666e62e4b080e7ece2a80e34c4042ad80404445a"
+          }
+        ]
+      },
       {
         "slug": "csoc-reporting-in-the-workflow",
         "title": "change(coc): drop the archived reporting link from the regulator indexes",
@@ -3358,91 +3391,26 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6e3738fc3804b67780d2068e093a77044e16dd05"
           }
         ]
-      },
-      {
-        "slug": "cancelled-submission-keeps-its-caseworker",
-        "title": "feat(allocation): keep the caseworker on a cancelled submission in admin search",
-        "body": "Why a cancelled submission showed \"Not applicable\" where its caseworker\nshould be, so the search results lost who had been working the case — and\nthe Not submitted submission the cancellation leaves owing showed nobody\neither, even though the case had not changed hands.",
-        "date": "2026-07-20",
-        "isoDate": "2026-07-20T11:30:36+01:00",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "0b03a08eb0df1c643d6847bf581ea86e0d25f2db",
-            "shortSha": "0b03a08",
-            "subject": "feat(allocation): keep the caseworker on a cancelled submission in admin search",
-            "isoDate": "2026-07-20T11:30:36+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0b03a08eb0df1c643d6847bf581ea86e0d25f2db"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "case notes - no data",
-        "body": "",
-        "date": "2026-07-20",
-        "isoDate": "2026-07-20T10:55:14+01:00",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "bde222f93341b8b6ab7a1099325573ab30ee775a",
-            "shortSha": "bde222f",
-            "subject": "case notes - no data",
-            "isoDate": "2026-07-20T10:55:14+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/bde222f93341b8b6ab7a1099325573ab30ee775a"
-          }
-        ]
-      },
-      {
-        "slug": "compact-search-results-table",
-        "title": "fix(coc): size the empty-state labels with the compact table rows",
-        "body": "Why \"Not applicable\" and \"No data\" set their own font size, so they stayed\nat 19px inside the 16px tables and wrapped onto two lines.\n\nCovers the search results on the admin, basic and self-organising views\nand in main, and the submission tables on the same pages, which had the\nsame problem before the compact change.",
-        "date": "2026-07-17",
-        "isoDate": "2026-07-17T14:05:19+01:00",
-        "fileCount": 7,
-        "commits": [
-          {
-            "sha": "da4fb1479484ffee4cf75424f43fd217a1858176",
-            "shortSha": "da4fb14",
-            "subject": "fix(coc): size the empty-state labels with the compact table rows",
-            "isoDate": "2026-07-17T14:05:19+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/da4fb1479484ffee4cf75424f43fd217a1858176"
-          },
-          {
-            "sha": "cde8e7f0400784b2e49874f991f9d53204939780",
-            "shortSha": "cde8e7f",
-            "subject": "style(main): match search results table to the submission tables",
-            "isoDate": "2026-07-17T13:06:49+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/cde8e7f0400784b2e49874f991f9d53204939780"
-          },
-          {
-            "sha": "4779407ce9b6210039025d96cec05a7567feebb9",
-            "shortSha": "4779407",
-            "subject": "style(allocation): match search results table to the submission tables",
-            "isoDate": "2026-07-17T11:58:15+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4779407ce9b6210039025d96cec05a7567feebb9"
-          }
-        ]
-      },
-      {
-        "slug": "cancelled-tag-yellow",
-        "title": "style(coc): show the cancelled status tag in yellow",
-        "body": "Why cancelled was grey in most places and red in some, so the same status\nlooked like two different things depending on the page.\n\nCovers every surface that renders the tag: the certificate lists and\nsearch, the detail and history views, notifications, auto-accept,\nproducer view, registration allocation and v2.",
-        "date": "2026-07-17",
-        "isoDate": "2026-07-17T12:09:39+01:00",
-        "fileCount": 31,
-        "commits": [
-          {
-            "sha": "aafa7eb7d50c75df20ef5d6f48b17f131916679c",
-            "shortSha": "aafa7eb",
-            "subject": "style(coc): show the cancelled status tag in yellow",
-            "isoDate": "2026-07-17T12:09:39+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/aafa7eb7d50c75df20ef5d6f48b17f131916679c"
-          }
-        ]
       }
     ],
     "coc-auto-accept": [
+      {
+        "slug": null,
+        "title": "refactor(views): lift the five detail fragments to v3 alongside their body",
+        "body": "detail-body.njk moved up to v3/includes in the previous commit but kept\nreaching down into main/includes for the five fragments it renders —\ndetail-status-block, detail-materials, detail-submission-history,\ndetail-previous-certificates and detail-action-buttons. A file at v3 level\ndepending on files at feature level means those five have v3 reach too, so they\nmove to sit beside it. 5 files move, 25 include lines across 10 caller files are\nrewritten, and nothing at v3 level now depends on main/.\n\nVerifying this one needed more care than the other moves, because four of the\nfive render conditionally. detail-submission-history wraps its table in\n{% if cert.submissionHistory %} with a \"No data\" fallback, so the records first\ntried exercised the empty branch and the fragment looked unreached. Certificates\ncarrying history (orgId 100167, 100245) render the table. The baseline set is\n14 URLs chosen so every one of the five is provably exercised: status-block on\n14, materials on 12, submission-history on 2, previous-certificates on 9,\naction-buttons on 10.\n\nCorrects an overstatement in the plan doc on the way. detail-materials is\nincluded from v3/caseworking/historical-certificates, which was given as proof\nits reach was already v3. The include line is real, so the path has to be\nmaintained — but that page renders none of it today: its list comes back with\nno rows and the detail page shows no materials table for any organisation or\nyear tried. The doc now says the reach is structural rather than demonstrated,\nand flags the empty caseworking list as a separate thing to look at.\n\nAlso records two hand-copies the move could not touch, because neither points\nat the shared file: exploration/auto-accept/includes/ keeps its own copies of\nfour of the five, and allocation/includes/detail-action-buttons.njk duplicates\nthe markup with no include at all. A hand-copy is invisible to a path rewrite,\nso it cannot fail loudly — it just stops matching. Both belong to the\nconsolidation step, not to a move.\n\nNo visual change: all 14 URLs render byte-identical HTML whitespace-normalised\nacross main, four allocation personas, two exploration folders, caseworking and\ncdp-migration option 2.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T19:42:40+01:00",
+        "fileCount": 16,
+        "commits": [
+          {
+            "sha": "898c9062633542f7e679605eebb3b6f94973fb6b",
+            "shortSha": "898c906",
+            "subject": "refactor(views): lift the five detail fragments to v3 alongside their body",
+            "isoDate": "2026-09-17T19:42:40+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/898c9062633542f7e679605eebb3b6f94973fb6b"
+          }
+        ]
+      },
       {
         "slug": "manage-your-account-back-on-the-index",
         "title": "docs(design-patterns): bring the header pattern in line with the empty band",
@@ -3905,6 +3873,23 @@
       }
     ],
     "coc-notifications": [
+      {
+        "slug": null,
+        "title": "refactor(views): lift the five detail fragments to v3 alongside their body",
+        "body": "detail-body.njk moved up to v3/includes in the previous commit but kept\nreaching down into main/includes for the five fragments it renders —\ndetail-status-block, detail-materials, detail-submission-history,\ndetail-previous-certificates and detail-action-buttons. A file at v3 level\ndepending on files at feature level means those five have v3 reach too, so they\nmove to sit beside it. 5 files move, 25 include lines across 10 caller files are\nrewritten, and nothing at v3 level now depends on main/.\n\nVerifying this one needed more care than the other moves, because four of the\nfive render conditionally. detail-submission-history wraps its table in\n{% if cert.submissionHistory %} with a \"No data\" fallback, so the records first\ntried exercised the empty branch and the fragment looked unreached. Certificates\ncarrying history (orgId 100167, 100245) render the table. The baseline set is\n14 URLs chosen so every one of the five is provably exercised: status-block on\n14, materials on 12, submission-history on 2, previous-certificates on 9,\naction-buttons on 10.\n\nCorrects an overstatement in the plan doc on the way. detail-materials is\nincluded from v3/caseworking/historical-certificates, which was given as proof\nits reach was already v3. The include line is real, so the path has to be\nmaintained — but that page renders none of it today: its list comes back with\nno rows and the detail page shows no materials table for any organisation or\nyear tried. The doc now says the reach is structural rather than demonstrated,\nand flags the empty caseworking list as a separate thing to look at.\n\nAlso records two hand-copies the move could not touch, because neither points\nat the shared file: exploration/auto-accept/includes/ keeps its own copies of\nfour of the five, and allocation/includes/detail-action-buttons.njk duplicates\nthe markup with no include at all. A hand-copy is invisible to a path rewrite,\nso it cannot fail loudly — it just stops matching. Both belong to the\nconsolidation step, not to a move.\n\nNo visual change: all 14 URLs render byte-identical HTML whitespace-normalised\nacross main, four allocation personas, two exploration folders, caseworking and\ncdp-migration option 2.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T19:42:40+01:00",
+        "fileCount": 16,
+        "commits": [
+          {
+            "sha": "898c9062633542f7e679605eebb3b6f94973fb6b",
+            "shortSha": "898c906",
+            "subject": "refactor(views): lift the five detail fragments to v3 alongside their body",
+            "isoDate": "2026-09-17T19:42:40+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/898c9062633542f7e679605eebb3b6f94973fb6b"
+          }
+        ]
+      },
       {
         "slug": "manage-your-account-back-on-the-index",
         "title": "docs(design-patterns): bring the header pattern in line with the empty band",
@@ -4401,6 +4386,23 @@
       }
     ],
     "caseworking-compliance-workflows": [
+      {
+        "slug": null,
+        "title": "refactor(views): place shared fragments by the scope that uses them",
+        "body": "Why shared Nunjucks sat in four homes, two named after a technique and two\nafter scope, so \"is it a macro?\" and \"who can use it?\" competed for the same\nlevel of the tree. Each fragment now lives at the lowest folder that can see\neverything using it.\n\n  coc-submissions-tabs, coc-cancelled-panel, coc-report-download\n    macros/ -> v3/macros/        used by CSoC and cdp-migration\n  data-table.njk\n    includes/ -> v3/caseworking/includes/          3 callers, all caseworking\n  caseworking-patterns/\n    includes/ -> v3/caseworking/producer-view/version-2/includes/\n                                 2 callers, both in that one feature\n  scenario-panel.njk\n    includes/ -> v3/includes/    caseworking and CSoC, so v3 is the level\n\napp/views/includes/ now holds only what is genuinely prototype-wide:\ndefra-chrome/, milestone-changes.njk and page-context-card.njk.\n\nThe three coc macros moved together because coc-submissions-tabs/template.njk\nimports the other two by absolute path; internal cross-references were\nrewritten alongside the callers.\n\nNo visual change. All 26 affected pages render identical HTML against\nbaselines captured before the first move, whitespace and blank-line\nnormalised. report-chart was moved and reverted — its stylesheet records a\ndeliberate decision to keep it version-agnostic, and it stays at the root.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T16:29:44+01:00",
+        "fileCount": 27,
+        "commits": [
+          {
+            "sha": "1c5e610e2c26579530c456835fc73856d5f00da6",
+            "shortSha": "1c5e610",
+            "subject": "refactor(views): place shared fragments by the scope that uses them",
+            "isoDate": "2026-09-17T16:29:44+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1c5e610e2c26579530c456835fc73856d5f00da6"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "refactor(assets): keep every example submission file in one folder",
@@ -4928,26 +4930,26 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c854f306755b54dec293b482684ee55d6e818be3"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "Render the H1 packaging data from the GOV.UK example file",
-        "body": "The registration checklist's H1 part now shows the full large-producer\nexample submission file (106 rows, 15 columns) through the shared\nscrollable data-table component, replacing the 10-row mock table.",
-        "date": "2026-07-07",
-        "isoDate": "2026-07-07T12:52:48+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "3b426658ceaf05d5ea5679d030840299b1e23fee",
-            "shortSha": "3b42665",
-            "subject": "Render the H1 packaging data from the GOV.UK example file",
-            "isoDate": "2026-07-07T12:52:48+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3b426658ceaf05d5ea5679d030840299b1e23fee"
-          }
-        ]
       }
     ],
     "caseworking-submission-allocation": [
+      {
+        "slug": null,
+        "title": "data(registration): set the registration pool to the 2026 cycle as it stands in September",
+        "body": "Why a registration list read as if nothing much was happening: seven pending\nlarge producers, thirty-one small ones mid-cycle, and dates spread over two\nyears. On 17 September the large-producer deadline is a fortnight away and the\nsmall-producer window closed in April, so the shape on screen was telling the\nopposite story to the one the cycle is in.\n\n- Direct producers: Large now holds 100 submissions, 80 of them pending.\n  Seventy-three organisations added from the public register — real names,\n  Companies House numbers and registered addresses — each with its own approved\n  and delegated people and a fee breakdown.\n- Direct producers: Small holds none. Their next window is 1 April 2027, so the\n  thirty-one records carry \"Not submitted\" rather than a status. The records\n  themselves stay, so their packaging data, people and organisation details are\n  untouched.\n- Compliance schemes: Large holds 14 — twelve live submissions, two of them\n  re-submissions following a cancellation, plus the two cancellations. The ten\n  schemes that have not filed carry \"Not submitted\".\n- Compliance schemes: Small holds none, for the same April reason.\n- Dates moved into the cycle and onto working days: pending in the fortnight to\n  16 September, decided submissions back through July and August, cancellations\n  in June and always before the re-submission they left behind.\n\n\"Not submitted\" is grey wherever a search surfaces it, and the lane's CSV now\ncarries what the tabs carry rather than every row in the pool.",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T20:37:39+01:00",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "fd910bbba2a143cfc878abdf9947da8835798ab1",
+            "shortSha": "fd910bb",
+            "subject": "data(registration): set the registration pool to the 2026 cycle as it stands in September",
+            "isoDate": "2026-09-17T20:37:39+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fd910bbba2a143cfc878abdf9947da8835798ab1"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "fix(packaging-data): close the self-assign banner's macro call",
@@ -5580,23 +5582,6 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/746ee88001f5c9304e0ae0e1386a3310773c5d54"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "fix(a11y): scenario panels are page content, not complementary — aside to div, drop duplicate aria-label",
-        "body": "",
-        "date": "2026-07-06",
-        "isoDate": "2026-07-06T09:18:10+01:00",
-        "fileCount": 9,
-        "commits": [
-          {
-            "sha": "a064ddf2b01bd87aa42842dc9480ef939926bef2",
-            "shortSha": "a064ddf",
-            "subject": "fix(a11y): scenario panels are page content, not complementary — aside to div, drop duplicate aria-label",
-            "isoDate": "2026-07-06T09:18:10+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a064ddf2b01bd87aa42842dc9480ef939926bef2"
-          }
-        ]
       }
     ],
     "caseworking-end-to-end": [
@@ -6113,6 +6098,23 @@
     ],
     "caseworking-dashboards": [
       {
+        "slug": null,
+        "title": "refactor(views): place shared fragments by the scope that uses them",
+        "body": "Why shared Nunjucks sat in four homes, two named after a technique and two\nafter scope, so \"is it a macro?\" and \"who can use it?\" competed for the same\nlevel of the tree. Each fragment now lives at the lowest folder that can see\neverything using it.\n\n  coc-submissions-tabs, coc-cancelled-panel, coc-report-download\n    macros/ -> v3/macros/        used by CSoC and cdp-migration\n  data-table.njk\n    includes/ -> v3/caseworking/includes/          3 callers, all caseworking\n  caseworking-patterns/\n    includes/ -> v3/caseworking/producer-view/version-2/includes/\n                                 2 callers, both in that one feature\n  scenario-panel.njk\n    includes/ -> v3/includes/    caseworking and CSoC, so v3 is the level\n\napp/views/includes/ now holds only what is genuinely prototype-wide:\ndefra-chrome/, milestone-changes.njk and page-context-card.njk.\n\nThe three coc macros moved together because coc-submissions-tabs/template.njk\nimports the other two by absolute path; internal cross-references were\nrewritten alongside the callers.\n\nNo visual change. All 26 affected pages render identical HTML against\nbaselines captured before the first move, whitespace and blank-line\nnormalised. report-chart was moved and reverted — its stylesheet records a\ndeliberate decision to keep it version-agnostic, and it stays at the root.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T16:29:44+01:00",
+        "fileCount": 27,
+        "commits": [
+          {
+            "sha": "1c5e610e2c26579530c456835fc73856d5f00da6",
+            "shortSha": "1c5e610",
+            "subject": "refactor(views): place shared fragments by the scope that uses them",
+            "isoDate": "2026-09-17T16:29:44+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1c5e610e2c26579530c456835fc73856d5f00da6"
+          }
+        ]
+      },
+      {
         "slug": "manage-your-account-back-on-the-index",
         "title": "docs(design-patterns): bring the header pattern in line with the empty band",
         "body": "Why the pattern page and the implementation notes both described a band\ncarrying links, and embedded a live example that still rendered two.\n\nThe example at /v3/branding/examples/header-with-navigation now passes an\nempty navigation list, which is what every branded page renders. The\nservice-navigation example next door keeps its two links — the component\nis what that one is showing.\n\nBoth pages say the band answers where you are and who you are, that a\ntask belongs on the index page rather than in the chrome, and that sub\nnavigation links can be added to either page whenever one earns its\nplace: they are data on res.locals, so one entry in buildNavigation puts\na link on every branded page with no template change.\n\nThe service-navigation pattern page offered \"managing an account\" as its\nexample of a service-wide link, which is now the counter-example. That\nbullet is reworded and a \"when not to use\" bullet says so outright.",
@@ -6421,6 +6423,40 @@
       }
     ],
     "caseworking-historical-certificates": [
+      {
+        "slug": null,
+        "title": "refactor(views): lift the five detail fragments to v3 alongside their body",
+        "body": "detail-body.njk moved up to v3/includes in the previous commit but kept\nreaching down into main/includes for the five fragments it renders —\ndetail-status-block, detail-materials, detail-submission-history,\ndetail-previous-certificates and detail-action-buttons. A file at v3 level\ndepending on files at feature level means those five have v3 reach too, so they\nmove to sit beside it. 5 files move, 25 include lines across 10 caller files are\nrewritten, and nothing at v3 level now depends on main/.\n\nVerifying this one needed more care than the other moves, because four of the\nfive render conditionally. detail-submission-history wraps its table in\n{% if cert.submissionHistory %} with a \"No data\" fallback, so the records first\ntried exercised the empty branch and the fragment looked unreached. Certificates\ncarrying history (orgId 100167, 100245) render the table. The baseline set is\n14 URLs chosen so every one of the five is provably exercised: status-block on\n14, materials on 12, submission-history on 2, previous-certificates on 9,\naction-buttons on 10.\n\nCorrects an overstatement in the plan doc on the way. detail-materials is\nincluded from v3/caseworking/historical-certificates, which was given as proof\nits reach was already v3. The include line is real, so the path has to be\nmaintained — but that page renders none of it today: its list comes back with\nno rows and the detail page shows no materials table for any organisation or\nyear tried. The doc now says the reach is structural rather than demonstrated,\nand flags the empty caseworking list as a separate thing to look at.\n\nAlso records two hand-copies the move could not touch, because neither points\nat the shared file: exploration/auto-accept/includes/ keeps its own copies of\nfour of the five, and allocation/includes/detail-action-buttons.njk duplicates\nthe markup with no include at all. A hand-copy is invisible to a path rewrite,\nso it cannot fail loudly — it just stops matching. Both belong to the\nconsolidation step, not to a move.\n\nNo visual change: all 14 URLs render byte-identical HTML whitespace-normalised\nacross main, four allocation personas, two exploration folders, caseworking and\ncdp-migration option 2.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T19:42:40+01:00",
+        "fileCount": 16,
+        "commits": [
+          {
+            "sha": "898c9062633542f7e679605eebb3b6f94973fb6b",
+            "shortSha": "898c906",
+            "subject": "refactor(views): lift the five detail fragments to v3 alongside their body",
+            "isoDate": "2026-09-17T19:42:40+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/898c9062633542f7e679605eebb3b6f94973fb6b"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "refactor(views): place shared fragments by the scope that uses them",
+        "body": "Why shared Nunjucks sat in four homes, two named after a technique and two\nafter scope, so \"is it a macro?\" and \"who can use it?\" competed for the same\nlevel of the tree. Each fragment now lives at the lowest folder that can see\neverything using it.\n\n  coc-submissions-tabs, coc-cancelled-panel, coc-report-download\n    macros/ -> v3/macros/        used by CSoC and cdp-migration\n  data-table.njk\n    includes/ -> v3/caseworking/includes/          3 callers, all caseworking\n  caseworking-patterns/\n    includes/ -> v3/caseworking/producer-view/version-2/includes/\n                                 2 callers, both in that one feature\n  scenario-panel.njk\n    includes/ -> v3/includes/    caseworking and CSoC, so v3 is the level\n\napp/views/includes/ now holds only what is genuinely prototype-wide:\ndefra-chrome/, milestone-changes.njk and page-context-card.njk.\n\nThe three coc macros moved together because coc-submissions-tabs/template.njk\nimports the other two by absolute path; internal cross-references were\nrewritten alongside the callers.\n\nNo visual change. All 26 affected pages render identical HTML against\nbaselines captured before the first move, whitespace and blank-line\nnormalised. report-chart was moved and reverted — its stylesheet records a\ndeliberate decision to keep it version-agnostic, and it stays at the root.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T16:29:44+01:00",
+        "fileCount": 27,
+        "commits": [
+          {
+            "sha": "1c5e610e2c26579530c456835fc73856d5f00da6",
+            "shortSha": "1c5e610",
+            "subject": "refactor(views): place shared fragments by the scope that uses them",
+            "isoDate": "2026-09-17T16:29:44+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1c5e610e2c26579530c456835fc73856d5f00da6"
+          }
+        ]
+      },
       {
         "slug": "manage-your-account-back-on-the-index",
         "title": "docs(design-patterns): bring the header pattern in line with the empty band",
@@ -6747,6 +6783,40 @@
       }
     ],
     "direct-registrants-registration": [
+      {
+        "slug": null,
+        "title": "data(registration): set the registration pool to the 2026 cycle as it stands in September",
+        "body": "Why a registration list read as if nothing much was happening: seven pending\nlarge producers, thirty-one small ones mid-cycle, and dates spread over two\nyears. On 17 September the large-producer deadline is a fortnight away and the\nsmall-producer window closed in April, so the shape on screen was telling the\nopposite story to the one the cycle is in.\n\n- Direct producers: Large now holds 100 submissions, 80 of them pending.\n  Seventy-three organisations added from the public register — real names,\n  Companies House numbers and registered addresses — each with its own approved\n  and delegated people and a fee breakdown.\n- Direct producers: Small holds none. Their next window is 1 April 2027, so the\n  thirty-one records carry \"Not submitted\" rather than a status. The records\n  themselves stay, so their packaging data, people and organisation details are\n  untouched.\n- Compliance schemes: Large holds 14 — twelve live submissions, two of them\n  re-submissions following a cancellation, plus the two cancellations. The ten\n  schemes that have not filed carry \"Not submitted\".\n- Compliance schemes: Small holds none, for the same April reason.\n- Dates moved into the cycle and onto working days: pending in the fortnight to\n  16 September, decided submissions back through July and August, cancellations\n  in June and always before the re-submission they left behind.\n\n\"Not submitted\" is grey wherever a search surfaces it, and the lane's CSV now\ncarries what the tabs carry rather than every row in the pool.",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T20:37:39+01:00",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "fd910bbba2a143cfc878abdf9947da8835798ab1",
+            "shortSha": "fd910bb",
+            "subject": "data(registration): set the registration pool to the 2026 cycle as it stands in September",
+            "isoDate": "2026-09-17T20:37:39+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fd910bbba2a143cfc878abdf9947da8835798ab1"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "refactor(views): move the allocation set into v3/includes",
+        "body": "Retires the last folder named \"shared\". Position already says how widely a\nfragment reaches, so v3/shared/allocation/ restated the scope and left the\nfiles unnamed; v3/includes/allocation/ does both jobs. 15 files move, 41\nreferencing files are rewritten, and app/views/v3/shared/ is removed.\n\nThe risk was app/lib/allocation-journey.js:569, which builds its template path\nat run time from the action kind, so a wrong prefix throws when someone presses\nAccept or Reject rather than when a page loads. Both kinds are now exercised\ndirectly: the six action pages of the three option 3 journeys render, an empty\nPOST re-renders each with its error summary, and answering \"no\" to a\nconfirmation still redirects back to the detail page.\n\nThis move was held back earlier on the belief that those screens could not be\nreached by script, because the option 3 queues looked empty. They were not. The\nlist page is \"certificates\" and the URL being fetched was \"list\", which is not\na route — the Prototype Kit auto-serves app/views/**, so list.njk answered as a\npage with no route data behind it and returned 200 with no rows. At the real\nURL the admin list carries 351 rows. The plan doc now records that, since a 200\nfrom a wrong URL reads exactly like a real empty list.\n\nNo visual change: all 15 URLs covering the six list pages, three detail pages\nand six action pages render byte-identical HTML whitespace-normalised.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T17:03:42+01:00",
+        "fileCount": 57,
+        "commits": [
+          {
+            "sha": "0363796b699ab9db4da915e1d407f1cccb8dbbf5",
+            "shortSha": "0363796",
+            "subject": "refactor(views): move the allocation set into v3/includes",
+            "isoDate": "2026-09-17T17:03:42+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0363796b699ab9db4da915e1d407f1cccb8dbbf5"
+          }
+        ]
+      },
       {
         "slug": "cdp-migration-design-options",
         "title": "change(cdp-migration): put option 1 on the v3 layout",
@@ -7269,6 +7339,74 @@
     ],
     "cdp-migration-option-2": [
       {
+        "slug": "relevant-year-on-registration-list",
+        "title": "feat(registration): show the relevant year on the submissions list",
+        "body": "Why the list gave no way to tell which registration year a submission was for.\nProducers register by 1 October for the year after, and a late one registers for\na year already under way, so sorting on Date submitted interleaves the years\nrather than separating them: the 14 compliance-scheme rows carry three different\nrelevant years in date order.\n\n- Relevant year sits after Date submitted on every tab, and is sortable.\n- On Cancelled and Refused it sits between Date submitted and Re-submission\n  status, so the two date-ish columns stay together.\n- The lane's CSV carries the column in the same place.\n\nThe value is the `year` already held against every submission. The previous\ncommit had re-derived it from the submission date while moving the dates into\nthe 2026 cycle, which collapsed relevant year onto submission year on 18\nrecords — those are restored, and the 73 records added then are stamped 2027,\nthe year a submission arriving before 1 October 2026 is for.",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T20:43:31+01:00",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "7a6926282e9b85e89110bb775c0faf2ffb9641d2",
+            "shortSha": "7a69262",
+            "subject": "feat(registration): show the relevant year on the submissions list",
+            "isoDate": "2026-09-17T20:43:31+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7a6926282e9b85e89110bb775c0faf2ffb9641d2"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "data(registration): set the registration pool to the 2026 cycle as it stands in September",
+        "body": "Why a registration list read as if nothing much was happening: seven pending\nlarge producers, thirty-one small ones mid-cycle, and dates spread over two\nyears. On 17 September the large-producer deadline is a fortnight away and the\nsmall-producer window closed in April, so the shape on screen was telling the\nopposite story to the one the cycle is in.\n\n- Direct producers: Large now holds 100 submissions, 80 of them pending.\n  Seventy-three organisations added from the public register — real names,\n  Companies House numbers and registered addresses — each with its own approved\n  and delegated people and a fee breakdown.\n- Direct producers: Small holds none. Their next window is 1 April 2027, so the\n  thirty-one records carry \"Not submitted\" rather than a status. The records\n  themselves stay, so their packaging data, people and organisation details are\n  untouched.\n- Compliance schemes: Large holds 14 — twelve live submissions, two of them\n  re-submissions following a cancellation, plus the two cancellations. The ten\n  schemes that have not filed carry \"Not submitted\".\n- Compliance schemes: Small holds none, for the same April reason.\n- Dates moved into the cycle and onto working days: pending in the fortnight to\n  16 September, decided submissions back through July and August, cancellations\n  in June and always before the re-submission they left behind.\n\n\"Not submitted\" is grey wherever a search surfaces it, and the lane's CSV now\ncarries what the tabs carry rather than every row in the pool.",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T20:37:39+01:00",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "fd910bbba2a143cfc878abdf9947da8835798ab1",
+            "shortSha": "fd910bb",
+            "subject": "data(registration): set the registration pool to the 2026 cycle as it stands in September",
+            "isoDate": "2026-09-17T20:37:39+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fd910bbba2a143cfc878abdf9947da8835798ab1"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "refactor(views): lift the shared certificate page bodies to v3",
+        "body": "detail-body.njk, cancelled-submission-body.njk and certificates-page-header.njk\nwere under main/ because main is where the design is signed off, but\ncdp-migration option 2 renders all three. The lowest folder that sees both\ncallers is v3, so that is where they belong. 3 files move, 7 callers rewritten.\n\nThis empties the audit's \"still to do\" table: every move the audit identified\nhas now been made and verified.\n\nMoving detail-body up exposed one more misplacement, recorded in the plan but\nnot acted on here. It still reaches down into main/includes/ for five detail-*\nsiblings, so those five have v3 reach while sitting at feature level. One of\nthem, detail-materials.njk, was already included from\nv3/caseworking/historical-certificates/ — outside certificates of compliance\naltogether — so its reach was v3 before any of this work.\n\nNo visual change: all 10 affected URLs render byte-identical HTML\nwhitespace-normalised — both certificates lists plus a producer-type variant of\neach, two certificate detail pages and a cancelled submission, under both main\nand option 2.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T19:35:36+01:00",
+        "fileCount": 11,
+        "commits": [
+          {
+            "sha": "3ca0abc85802e1d47ab68ce57cc425c94e16d3b0",
+            "shortSha": "3ca0abc",
+            "subject": "refactor(views): lift the shared certificate page bodies to v3",
+            "isoDate": "2026-09-17T19:35:36+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3ca0abc85802e1d47ab68ce57cc425c94e16d3b0"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "refactor(views): place shared fragments by the scope that uses them",
+        "body": "Why shared Nunjucks sat in four homes, two named after a technique and two\nafter scope, so \"is it a macro?\" and \"who can use it?\" competed for the same\nlevel of the tree. Each fragment now lives at the lowest folder that can see\neverything using it.\n\n  coc-submissions-tabs, coc-cancelled-panel, coc-report-download\n    macros/ -> v3/macros/        used by CSoC and cdp-migration\n  data-table.njk\n    includes/ -> v3/caseworking/includes/          3 callers, all caseworking\n  caseworking-patterns/\n    includes/ -> v3/caseworking/producer-view/version-2/includes/\n                                 2 callers, both in that one feature\n  scenario-panel.njk\n    includes/ -> v3/includes/    caseworking and CSoC, so v3 is the level\n\napp/views/includes/ now holds only what is genuinely prototype-wide:\ndefra-chrome/, milestone-changes.njk and page-context-card.njk.\n\nThe three coc macros moved together because coc-submissions-tabs/template.njk\nimports the other two by absolute path; internal cross-references were\nrewritten alongside the callers.\n\nNo visual change. All 26 affected pages render identical HTML against\nbaselines captured before the first move, whitespace and blank-line\nnormalised. report-chart was moved and reverted — its stylesheet records a\ndeliberate decision to keep it version-agnostic, and it stays at the root.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T16:29:44+01:00",
+        "fileCount": 27,
+        "commits": [
+          {
+            "sha": "1c5e610e2c26579530c456835fc73856d5f00da6",
+            "shortSha": "1c5e610",
+            "subject": "refactor(views): place shared fragments by the scope that uses them",
+            "isoDate": "2026-09-17T16:29:44+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1c5e610e2c26579530c456835fc73856d5f00da6"
+          }
+        ]
+      },
+      {
         "slug": "option-2-certificate-detail-pages",
         "title": "feat(cdp-migration): build option 2's certificate detail pages on main's design",
         "body": "Why option 2's certificate details and cancelled submission pages were\nplaceholder stubs reading \"[Heading]\" and \"[Content to go here]\". Every row\nin its certificates list opened onto one, so the option could not be walked\nthrough.\n\nBoth now render main's signed-off body under option 2's own chrome, and read\ntheir data through main's own helpers, so neither page can drift from main.\nOnly the links change: the Current year history points at option 2's own\npages, the same swap repointRows already makes on the list.\n\nAccept, cancel and the previous years still open main's pages — option 2 has\nno copy of either, and that is the convention in CLAUDE.md.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
@@ -7721,6 +7859,40 @@
       }
     ],
     "cdp-migration-option-3": [
+      {
+        "slug": null,
+        "title": "data(registration): set the registration pool to the 2026 cycle as it stands in September",
+        "body": "Why a registration list read as if nothing much was happening: seven pending\nlarge producers, thirty-one small ones mid-cycle, and dates spread over two\nyears. On 17 September the large-producer deadline is a fortnight away and the\nsmall-producer window closed in April, so the shape on screen was telling the\nopposite story to the one the cycle is in.\n\n- Direct producers: Large now holds 100 submissions, 80 of them pending.\n  Seventy-three organisations added from the public register — real names,\n  Companies House numbers and registered addresses — each with its own approved\n  and delegated people and a fee breakdown.\n- Direct producers: Small holds none. Their next window is 1 April 2027, so the\n  thirty-one records carry \"Not submitted\" rather than a status. The records\n  themselves stay, so their packaging data, people and organisation details are\n  untouched.\n- Compliance schemes: Large holds 14 — twelve live submissions, two of them\n  re-submissions following a cancellation, plus the two cancellations. The ten\n  schemes that have not filed carry \"Not submitted\".\n- Compliance schemes: Small holds none, for the same April reason.\n- Dates moved into the cycle and onto working days: pending in the fortnight to\n  16 September, decided submissions back through July and August, cancellations\n  in June and always before the re-submission they left behind.\n\n\"Not submitted\" is grey wherever a search surfaces it, and the lane's CSV now\ncarries what the tabs carry rather than every row in the pool.",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T20:37:39+01:00",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "fd910bbba2a143cfc878abdf9947da8835798ab1",
+            "shortSha": "fd910bb",
+            "subject": "data(registration): set the registration pool to the 2026 cycle as it stands in September",
+            "isoDate": "2026-09-17T20:37:39+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fd910bbba2a143cfc878abdf9947da8835798ab1"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "refactor(views): move the allocation set into v3/includes",
+        "body": "Retires the last folder named \"shared\". Position already says how widely a\nfragment reaches, so v3/shared/allocation/ restated the scope and left the\nfiles unnamed; v3/includes/allocation/ does both jobs. 15 files move, 41\nreferencing files are rewritten, and app/views/v3/shared/ is removed.\n\nThe risk was app/lib/allocation-journey.js:569, which builds its template path\nat run time from the action kind, so a wrong prefix throws when someone presses\nAccept or Reject rather than when a page loads. Both kinds are now exercised\ndirectly: the six action pages of the three option 3 journeys render, an empty\nPOST re-renders each with its error summary, and answering \"no\" to a\nconfirmation still redirects back to the detail page.\n\nThis move was held back earlier on the belief that those screens could not be\nreached by script, because the option 3 queues looked empty. They were not. The\nlist page is \"certificates\" and the URL being fetched was \"list\", which is not\na route — the Prototype Kit auto-serves app/views/**, so list.njk answered as a\npage with no route data behind it and returned 200 with no rows. At the real\nURL the admin list carries 351 rows. The plan doc now records that, since a 200\nfrom a wrong URL reads exactly like a real empty list.\n\nNo visual change: all 15 URLs covering the six list pages, three detail pages\nand six action pages render byte-identical HTML whitespace-normalised.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T17:03:42+01:00",
+        "fileCount": 57,
+        "commits": [
+          {
+            "sha": "0363796b699ab9db4da915e1d407f1cccb8dbbf5",
+            "shortSha": "0363796",
+            "subject": "refactor(views): move the allocation set into v3/includes",
+            "isoDate": "2026-09-17T17:03:42+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0363796b699ab9db4da915e1d407f1cccb8dbbf5"
+          }
+        ]
+      },
       {
         "slug": "organisation-details-on-the-cdp-indexes",
         "title": "fix(cdp-migration): list organisation details submissions on every option index",
@@ -8377,6 +8549,23 @@
     ],
     "design-system-branding": [
       {
+        "slug": null,
+        "title": "refactor(views): place shared fragments by the scope that uses them",
+        "body": "Why shared Nunjucks sat in four homes, two named after a technique and two\nafter scope, so \"is it a macro?\" and \"who can use it?\" competed for the same\nlevel of the tree. Each fragment now lives at the lowest folder that can see\neverything using it.\n\n  coc-submissions-tabs, coc-cancelled-panel, coc-report-download\n    macros/ -> v3/macros/        used by CSoC and cdp-migration\n  data-table.njk\n    includes/ -> v3/caseworking/includes/          3 callers, all caseworking\n  caseworking-patterns/\n    includes/ -> v3/caseworking/producer-view/version-2/includes/\n                                 2 callers, both in that one feature\n  scenario-panel.njk\n    includes/ -> v3/includes/    caseworking and CSoC, so v3 is the level\n\napp/views/includes/ now holds only what is genuinely prototype-wide:\ndefra-chrome/, milestone-changes.njk and page-context-card.njk.\n\nThe three coc macros moved together because coc-submissions-tabs/template.njk\nimports the other two by absolute path; internal cross-references were\nrewritten alongside the callers.\n\nNo visual change. All 26 affected pages render identical HTML against\nbaselines captured before the first move, whitespace and blank-line\nnormalised. report-chart was moved and reverted — its stylesheet records a\ndeliberate decision to keep it version-agnostic, and it stays at the root.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T16:29:44+01:00",
+        "fileCount": 27,
+        "commits": [
+          {
+            "sha": "1c5e610e2c26579530c456835fc73856d5f00da6",
+            "shortSha": "1c5e610",
+            "subject": "refactor(views): place shared fragments by the scope that uses them",
+            "isoDate": "2026-09-17T16:29:44+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1c5e610e2c26579530c456835fc73856d5f00da6"
+          }
+        ]
+      },
+      {
         "slug": "cdp-migration-design-options",
         "title": "change(cdp-migration): put option 1 on the v3 layout",
         "body": "Why option 1 is a lift and shift of the page designs, not of the old\nchrome. It shipped on a copy of the v0 layout with the GOV.UK header,\nso it read as a different service from options 2 to 4.\n\nEvery option-1 page now extends the v3 layout and gets the Defra header\nand typeface. The copied v0 layout, before-content, footer and language\nselector are gone, along with the branding exception that kept option 1\non GDS chrome. The filter still renders: its classes are styled in\n_v3.scss too. submission-details drops its own private beta banner, as\nthe v3 layout already shows one.\n\nThe design options change record is corrected and gains before/after\nshots of the option 1 regulator index and registration list.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
@@ -8992,23 +9181,6 @@
             "subject": "refactor(defra-internal): split the header from the service navigation",
             "isoDate": "2026-08-14T09:49:44+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/30807f77204c5c13138b0f4972c10c7fa72bfee6"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(defra-internal): lay the footer out the way the GDS footer does",
-        "body": "Three changes to the footer, all pulling it back towards the GOV.UK original.\n\nDrop the departmental service line\n\n\"A Department for Environment, Food & Rural Affairs Digital, Data and Technology\nservice\" no longer renders. The `meta` param stays, so the line can come back\nwithout touching the component; nothing passes it now.\n\nAdd the crest, and fix the layout it exposed\n\nThe Crown copyright link now carries the crest above it, as it does in the GOV.UK\nfooter. Putting it there surfaced a structural difference: the GOV.UK footer\nwraps its whole content in `govuk-footer__meta-item--grow` with the copyright as\nthe only sibling, while this footer kept Get help and the support links outside\nthe meta row. That left the row holding a single line of licence text next to a\n102px crest, and `align-items: flex-end` bottom-aligned that one line, opening a\ngap above it. Everything now sits in the growing column, matching GOV.UK.\n\nThe licence line also needed `govuk-!-margin-bottom-0`. The span is inline-block,\nso the 15px bottom margin `govuk-body-s` brings made the column taller than its\ntext and lifted the line clear of the Crown copyright it should sit level with.\n\nStop redeclaring GOV.UK's footer styles\n\nThe markup now uses govuk-frontend's own `govuk-footer__meta`, `__meta-item`,\n`__licence-logo`, `__licence-description` and `__copyright-logo` classes. They\nare top-level selectors rather than nested under `.govuk-footer`, so they apply\nhere as-is. That removes ~50 lines of custom SCSS whose spacing could drift from\nthe GOV.UK footer it was copying. Only the link colour is still ours.",
-        "date": "2026-08-13",
-        "isoDate": "2026-08-13T20:57:38+01:00",
-        "fileCount": 6,
-        "commits": [
-          {
-            "sha": "c4654b8e61783df1ad4e3df52307eb09287334ae",
-            "shortSha": "c4654b8",
-            "subject": "fix(defra-internal): lay the footer out the way the GDS footer does",
-            "isoDate": "2026-08-13T20:57:38+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c4654b8e61783df1ad4e3df52307eb09287334ae"
           }
         ]
       }
