@@ -41,6 +41,13 @@
             {# descending must match the route's newest-first sort — MoJ's
                sortable table honours aria-sort on init, it does not re-sort. #}
             <th class="govuk-table__header" scope="col" aria-sort="descending" data-type="date">Date submitted</th>
+            {# The registration year the submission is FOR, which is not the year
+               it arrived in: a producer registers by 1 October for the year after,
+               and a late one registers for a year already under way. Sorting on
+               Date submitted therefore interleaves the years rather than
+               separating them, which is why the column is here and not implied.
+               Not format: "numeric" — a year is a label, not a quantity. #}
+            <th class="govuk-table__header" scope="col" aria-sort="none">Relevant year</th>
             {# A cancellation leaves the producer owing a new registration, so the
                Cancelled panel tracks whether that has arrived yet. #}
             {% if id == 'cancelled' or id == 'refused' %}
@@ -56,6 +63,7 @@
               <td class="govuk-table__cell">{{ reg.orgId }}</td>
               <td class="govuk-table__cell">{{ reg.refNumber }}</td>
               <td class="govuk-table__cell" data-sort-value="{{ reg.submissionDateIso }}">{{ reg.date or '—' }}</td>
+              <td class="govuk-table__cell">{{ reg.year or '—' }}</td>
               {% if id == 'cancelled' or id == 'refused' %}
                 {# Tags are indicators, never controls — no link wrapped around them. #}
                 <td class="govuk-table__cell" data-sort-value="{{ reg.resubmissionStatus or 'zzz' }}">

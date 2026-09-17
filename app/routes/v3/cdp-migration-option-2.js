@@ -640,6 +640,7 @@ function registerCdpMigrationOption2Routes (router) {
       { label: 'Organisation ID', value: function (r) { return r.orgId } },
       { label: 'Reference number', value: function (r) { return r.refNumber } },
       { label: 'Date submitted', value: function (r) { return r.date } },
+      { label: 'Relevant year', value: function (r) { return r.year } },
       { label: 'Status', value: function (r) { return r.registrationStatus } },
       { label: 'Telephone', value: function (r) { return r.telephone } },
       { label: 'Email', value: function (r) { return r.email } }
