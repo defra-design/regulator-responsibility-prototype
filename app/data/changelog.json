@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-17T20:26:12.009Z",
+  "generatedAt": "2026-09-17T20:29:40.695Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -1707,6 +1707,37 @@
     ],
     "coc-iteration-2": [
       {
+        "slug": "shared-allocation-for-caseworking-journeys",
+        "title": "refactor(allocation): count every workload table through one function",
+        "body": "Why the certificates list kept its own copy of the workload count, so the\nfigures on the busiest page in the prototype were computed separately from the\nfour lists that already share the count.\n\nA certificate's figures are not a single status — they are read from the\nsubmission and the review together, and a cancellation counts as a submission\nthe producer still owes. Those tests move into the workflow config as a\npredicate per column, alongside the active-caseload predicate behind the\nheaviest-first sort, so the shared function serves them without knowing\nanything about certificates.\n\nThe count also takes a status field from the caller now, so a workflow whose\nrecords carry their own status field needs no remapping.\n\nVerified against the live page before and after: the direct producer workload\ntotals read 4 not submitted, 65 pending and 8 accepted either way, and the\ncompliance scheme view 1, 5 and 1, with the admin user's own row unchanged.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T21:29:40+01:00",
+        "fileCount": 80,
+        "commits": [
+          {
+            "sha": "406af7d495e69e964dd545230c41dc3c639f96cc",
+            "shortSha": "406af7d",
+            "subject": "refactor(allocation): count every workload table through one function",
+            "isoDate": "2026-09-17T21:29:40+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/406af7d495e69e964dd545230c41dc3c639f96cc"
+          },
+          {
+            "sha": "750e02bf91b2e41e8c56cf0ba7fb6ecbac054dc6",
+            "shortSha": "750e02b",
+            "subject": "change(caseworking): show what kind of work each person is carrying",
+            "isoDate": "2026-09-17T21:26:11+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/750e02bf91b2e41e8c56cf0ba7fb6ecbac054dc6"
+          },
+          {
+            "sha": "baf6a2e6418929058d4ad27a6d5f37da16b70ab5",
+            "shortSha": "baf6a2e",
+            "subject": "refactor(allocation): declare the caseworking journeys' list shape in config",
+            "isoDate": "2026-09-17T21:26:11+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/baf6a2e6418929058d4ad27a6d5f37da16b70ab5"
+          }
+        ]
+      },
+      {
         "slug": null,
         "title": "refactor(views): lift the five detail fragments to v3 alongside their body",
         "body": "detail-body.njk moved up to v3/includes in the previous commit but kept\nreaching down into main/includes for the five fragments it renders —\ndetail-status-block, detail-materials, detail-submission-history,\ndetail-previous-certificates and detail-action-buttons. A file at v3 level\ndepending on files at feature level means those five have v3 reach too, so they\nmove to sit beside it. 5 files move, 25 include lines across 10 caller files are\nrewritten, and nothing at v3 level now depends on main/.\n\nVerifying this one needed more care than the other moves, because four of the\nfive render conditionally. detail-submission-history wraps its table in\n{% if cert.submissionHistory %} with a \"No data\" fallback, so the records first\ntried exercised the empty branch and the fragment looked unreached. Certificates\ncarrying history (orgId 100167, 100245) render the table. The baseline set is\n14 URLs chosen so every one of the five is provably exercised: status-block on\n14, materials on 12, submission-history on 2, previous-certificates on 9,\naction-buttons on 10.\n\nCorrects an overstatement in the plan doc on the way. detail-materials is\nincluded from v3/caseworking/historical-certificates, which was given as proof\nits reach was already v3. The include line is real, so the path has to be\nmaintained — but that page renders none of it today: its list comes back with\nno rows and the detail page shows no materials table for any organisation or\nyear tried. The doc now says the reach is structural rather than demonstrated,\nand flags the empty caseworking list as a separate thing to look at.\n\nAlso records two hand-copies the move could not touch, because neither points\nat the shared file: exploration/auto-accept/includes/ keeps its own copies of\nfour of the five, and allocation/includes/detail-action-buttons.njk duplicates\nthe markup with no include at all. A hand-copy is invisible to a path rewrite,\nso it cannot fail loudly — it just stops matching. Both belong to the\nconsolidation step, not to a move.\n\nNo visual change: all 14 URLs render byte-identical HTML whitespace-normalised\nacross main, four allocation personas, two exploration folders, caseworking and\ncdp-migration option 2.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
@@ -3367,30 +3398,6 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2f35a5f548bdb11b90a7518953dec56f18f2c7f3"
           }
         ]
-      },
-      {
-        "slug": "cancelled-case-stays-assigned",
-        "title": "feat(allocation): keep a cancelled case assigned to whoever cancelled it",
-        "body": "Why cancelling ends a submission and leaves the producer owing a new one,\nso the case is still live work — but it showed as unassigned, offering\nAssign on a case someone was already working. It now stays with the person\nwho cancelled it, seeded and on a live cancel, so the search results offer\nUnassign and the case counts towards that caseworker's workload.\n\nThe cancelled submission keeps the name of whoever cancelled it as a record\nof who worked it; the Not submitted submission it leaves owing shows the\nlive assignment, so unassigning clears it.",
-        "date": "2026-07-20",
-        "isoDate": "2026-07-20T11:39:55+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "2f7d639922ed3f4bd07840d9a55583d26d22408c",
-            "shortSha": "2f7d639",
-            "subject": "feat(allocation): keep a cancelled case assigned to whoever cancelled it",
-            "isoDate": "2026-07-20T11:39:55+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2f7d639922ed3f4bd07840d9a55583d26d22408c"
-          },
-          {
-            "sha": "6e3738fc3804b67780d2068e093a77044e16dd05",
-            "shortSha": "6e3738f",
-            "subject": "fix(data): cancel the cancelled certificates as roster caseworkers",
-            "isoDate": "2026-07-20T11:39:55+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6e3738fc3804b67780d2068e093a77044e16dd05"
-          }
-        ]
       }
     ],
     "coc-auto-accept": [
@@ -4935,12 +4942,19 @@
     "caseworking-submission-allocation": [
       {
         "slug": "shared-allocation-for-caseworking-journeys",
-        "title": "change(caseworking): show what kind of work each person is carrying",
-        "body": "Why the three caseworking allocation lists showed who held work but not what\nkind, and left the admin user's own cases out of the total. They now render the\nshared allocation list, so the Team workload table has a column per status, an\n\"Assigned to me\" row and a Total that reconciles with the Assigned figure above\nit — registration reads 3 queried and 41 pending against an Assigned of 41.\n\nThe persona URLs move to /admin-user/ and /basic-user/ to match every other\njourney, and the grant, refuse, accept and reject screens are now the shared\npair with each journey's wording declared in config. Enrolment keeps its own\nbehaviour: Accept posts with no confirmation step, its rejection reason stays\noptional at 200 characters, and its timeline stays \"Application history\".\n\nEach detail page keeps its own body — a registration case has Payment details\nand a packaging one has Compare data, neither of which the shared detail body\nhas a slot for.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "title": "refactor(allocation): count every workload table through one function",
+        "body": "Why the certificates list kept its own copy of the workload count, so the\nfigures on the busiest page in the prototype were computed separately from the\nfour lists that already share the count.\n\nA certificate's figures are not a single status — they are read from the\nsubmission and the review together, and a cancellation counts as a submission\nthe producer still owes. Those tests move into the workflow config as a\npredicate per column, alongside the active-caseload predicate behind the\nheaviest-first sort, so the shared function serves them without knowing\nanything about certificates.\n\nThe count also takes a status field from the caller now, so a workflow whose\nrecords carry their own status field needs no remapping.\n\nVerified against the live page before and after: the direct producer workload\ntotals read 4 not submitted, 65 pending and 8 accepted either way, and the\ncompliance scheme view 1, 5 and 1, with the admin user's own row unchanged.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
         "date": "2026-09-17",
-        "isoDate": "2026-09-17T21:26:11+01:00",
-        "fileCount": 79,
+        "isoDate": "2026-09-17T21:29:40+01:00",
+        "fileCount": 80,
         "commits": [
+          {
+            "sha": "406af7d495e69e964dd545230c41dc3c639f96cc",
+            "shortSha": "406af7d",
+            "subject": "refactor(allocation): count every workload table through one function",
+            "isoDate": "2026-09-17T21:29:40+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/406af7d495e69e964dd545230c41dc3c639f96cc"
+          },
           {
             "sha": "750e02bf91b2e41e8c56cf0ba7fb6ecbac054dc6",
             "shortSha": "750e02b",
@@ -8435,12 +8449,19 @@
     "caseworking-data-comparison": [
       {
         "slug": "shared-allocation-for-caseworking-journeys",
-        "title": "change(caseworking): show what kind of work each person is carrying",
-        "body": "Why the three caseworking allocation lists showed who held work but not what\nkind, and left the admin user's own cases out of the total. They now render the\nshared allocation list, so the Team workload table has a column per status, an\n\"Assigned to me\" row and a Total that reconciles with the Assigned figure above\nit — registration reads 3 queried and 41 pending against an Assigned of 41.\n\nThe persona URLs move to /admin-user/ and /basic-user/ to match every other\njourney, and the grant, refuse, accept and reject screens are now the shared\npair with each journey's wording declared in config. Enrolment keeps its own\nbehaviour: Accept posts with no confirmation step, its rejection reason stays\noptional at 200 characters, and its timeline stays \"Application history\".\n\nEach detail page keeps its own body — a registration case has Payment details\nand a packaging one has Compare data, neither of which the shared detail body\nhas a slot for.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "title": "refactor(allocation): count every workload table through one function",
+        "body": "Why the certificates list kept its own copy of the workload count, so the\nfigures on the busiest page in the prototype were computed separately from the\nfour lists that already share the count.\n\nA certificate's figures are not a single status — they are read from the\nsubmission and the review together, and a cancellation counts as a submission\nthe producer still owes. Those tests move into the workflow config as a\npredicate per column, alongside the active-caseload predicate behind the\nheaviest-first sort, so the shared function serves them without knowing\nanything about certificates.\n\nThe count also takes a status field from the caller now, so a workflow whose\nrecords carry their own status field needs no remapping.\n\nVerified against the live page before and after: the direct producer workload\ntotals read 4 not submitted, 65 pending and 8 accepted either way, and the\ncompliance scheme view 1, 5 and 1, with the admin user's own row unchanged.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
         "date": "2026-09-17",
-        "isoDate": "2026-09-17T21:26:11+01:00",
-        "fileCount": 79,
+        "isoDate": "2026-09-17T21:29:40+01:00",
+        "fileCount": 80,
         "commits": [
+          {
+            "sha": "406af7d495e69e964dd545230c41dc3c639f96cc",
+            "shortSha": "406af7d",
+            "subject": "refactor(allocation): count every workload table through one function",
+            "isoDate": "2026-09-17T21:29:40+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/406af7d495e69e964dd545230c41dc3c639f96cc"
+          },
           {
             "sha": "750e02bf91b2e41e8c56cf0ba7fb6ecbac054dc6",
             "shortSha": "750e02b",
