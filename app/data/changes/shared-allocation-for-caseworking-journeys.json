@@ -1,0 +1,105 @@
+{
+  "slug": "shared-allocation-for-caseworking-journeys",
+  "title": "Show what kind of work each person is carrying on the caseworking lists",
+  "type": "change",
+  "categories": ["visual", "logic", "content"],
+  "date": "2026-09-17",
+  "why": "The registration, packaging data and enrolment lists showed who was carrying work, but not what kind of work it was.\n\n**What changed**\n\n- All three admin lists now render the same allocation page as certificates of compliance, so the four processes look and behave alike.\n- The Team workload table replaces \"Assigned to caseworkers\". It has a column per status, an \"Assigned to me\" row and a Total.\n- Registration now shows Queried, Pending, Granted and Refused for each person. Before it showed a single \"Active caseload\" figure.\n- The admin user's own cases are counted. They were left out, so the Total under-reported what the team was carrying.\n- Registration's Total reads 3 queried and 41 pending, matching the Assigned figure above it.\n\n**Also**\n\n- The persona URLs move from `/team-lead/` and `/caseworker/` to `/admin-user/` and `/basic-user/`, matching every other journey. The role labels now read Admin user and Basic user.\n- The grant, refuse, accept and reject screens are now one shared pair, with each journey's wording declared in a single config file. No wording on them changed.\n- Enrolment keeps its own behaviour: Accept still posts with no confirmation step, its rejection reason is still optional and capped at 200 characters, and its timeline is still called \"Application history\".\n- Success banners now match the certificates wording — \"3 submissions assigned to Rachel Adams\", with no full stop.\n\n**Still open**\n\n- \"Query registration\" is still a button with no journey behind it.\n- The refuse banner still reads \"registrationsubmission\". That typo was carried across as-is rather than quietly corrected — it needs a content decision.",
+  "milestones": ["caseworking-submission-allocation"],
+  "needs": ["CM-2", "CM-3", "CM-3.3"],
+  "pages": [
+    { "label": "Admin user — registration submissions", "url": "/v3/caseworking/manage-registration/allocation/admin-user/registrations" },
+    { "label": "Basic user — registration submissions", "url": "/v3/caseworking/manage-registration/allocation/basic-user/registrations" },
+    { "label": "Admin user — packaging data submissions", "url": "/v3/caseworking/manage-packaging-data/allocation/admin-user/submissions" },
+    { "label": "Basic user — packaging data submissions", "url": "/v3/caseworking/manage-packaging-data/allocation/basic-user/submissions" },
+    { "label": "Admin user — approved and delegated people", "url": "/v3/caseworking/manage-enrolment/allocation/admin-user/applications" },
+    { "label": "Basic user — approved and delegated people", "url": "/v3/caseworking/manage-enrolment/allocation/basic-user/applications" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Registration team workload",
+      "before": "changes/shared-allocation-for-caseworking-journeys/before--registration-team-workload.png",
+      "after": "changes/shared-allocation-for-caseworking-journeys/after--registration-team-workload.png"
+    },
+    {
+      "label": "Packaging data team workload",
+      "before": "changes/shared-allocation-for-caseworking-journeys/before--packaging-team-workload.png",
+      "after": "changes/shared-allocation-for-caseworking-journeys/after--packaging-team-workload.png"
+    },
+    {
+      "label": "Enrolment team workload",
+      "before": "changes/shared-allocation-for-caseworking-journeys/before--enrolment-team-workload.png",
+      "after": "changes/shared-allocation-for-caseworking-journeys/after--enrolment-team-workload.png"
+    },
+    {
+      "label": "Registration headline figures",
+      "before": "changes/shared-allocation-for-caseworking-journeys/before--registration-headline-figures.png",
+      "after": "changes/shared-allocation-for-caseworking-journeys/after--registration-headline-figures.png"
+    },
+    {
+      "label": "Packaging data headline figures",
+      "before": "changes/shared-allocation-for-caseworking-journeys/before--packaging-headline-figures.png",
+      "after": "changes/shared-allocation-for-caseworking-journeys/after--packaging-headline-figures.png"
+    },
+    {
+      "label": "Enrolment headline figures",
+      "before": "changes/shared-allocation-for-caseworking-journeys/before--enrolment-headline-figures.png",
+      "after": "changes/shared-allocation-for-caseworking-journeys/after--enrolment-headline-figures.png"
+    },
+    {
+      "label": "Registration — basic user's own work",
+      "before": "changes/shared-allocation-for-caseworking-journeys/before--registration-your-tasks.png",
+      "after": "changes/shared-allocation-for-caseworking-journeys/after--registration-your-tasks.png"
+    },
+    {
+      "label": "Packaging data — basic user's own work",
+      "before": "changes/shared-allocation-for-caseworking-journeys/before--packaging-your-tasks.png",
+      "after": "changes/shared-allocation-for-caseworking-journeys/after--packaging-your-tasks.png"
+    },
+    {
+      "label": "Enrolment — basic user's own work",
+      "before": "changes/shared-allocation-for-caseworking-journeys/before--enrolment-your-tasks.png",
+      "after": "changes/shared-allocation-for-caseworking-journeys/after--enrolment-your-tasks.png"
+    },
+    {
+      "label": "Registration case detail",
+      "before": "changes/shared-allocation-for-caseworking-journeys/before--registration-case-detail.png",
+      "after": "changes/shared-allocation-for-caseworking-journeys/after--registration-case-detail.png"
+    },
+    {
+      "label": "Packaging data case detail",
+      "before": "changes/shared-allocation-for-caseworking-journeys/before--packaging-case-detail.png",
+      "after": "changes/shared-allocation-for-caseworking-journeys/after--packaging-case-detail.png"
+    },
+    {
+      "label": "Enrolment case detail",
+      "before": "changes/shared-allocation-for-caseworking-journeys/before--enrolment-case-detail.png",
+      "after": "changes/shared-allocation-for-caseworking-journeys/after--enrolment-case-detail.png"
+    },
+    {
+      "label": "Grant registration",
+      "before": "changes/shared-allocation-for-caseworking-journeys/before--grant-registration.png",
+      "after": "changes/shared-allocation-for-caseworking-journeys/after--grant-registration.png"
+    },
+    {
+      "label": "Refuse registration",
+      "before": "changes/shared-allocation-for-caseworking-journeys/before--refuse-registration.png",
+      "after": "changes/shared-allocation-for-caseworking-journeys/after--refuse-registration.png"
+    },
+    {
+      "label": "Accept packaging data submission",
+      "before": "changes/shared-allocation-for-caseworking-journeys/before--accept-packaging-submission.png",
+      "after": "changes/shared-allocation-for-caseworking-journeys/after--accept-packaging-submission.png"
+    },
+    {
+      "label": "Reject packaging data submission",
+      "before": "changes/shared-allocation-for-caseworking-journeys/before--reject-packaging-submission.png",
+      "after": "changes/shared-allocation-for-caseworking-journeys/after--reject-packaging-submission.png"
+    },
+    {
+      "label": "Reject application",
+      "before": "changes/shared-allocation-for-caseworking-journeys/before--reject-application.png",
+      "after": "changes/shared-allocation-for-caseworking-journeys/after--reject-application.png"
+    }
+  ]
+}
