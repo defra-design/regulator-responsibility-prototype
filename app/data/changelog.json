@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-17T08:53:36.696Z",
+  "generatedAt": "2026-09-17T09:36:36.235Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7244,6 +7244,23 @@
       }
     ],
     "cdp-migration-option-2": [
+      {
+        "slug": "resubmission-shows-in-current-tab",
+        "title": "change(cdp-migration): show a re-submission in the tab it is actually in",
+        "body": "Why a producer with a re-submission only appeared under the tab of the\nsubmission it had replaced. The list said a submission had been cancelled or\nrefused, but never where the producer had got to since.\n\nThe producer's current record now carries the re-submission's own status, so\nit appears under that tab as well. Packaging Solutions Ireland is in\nCancelled as R25EP9876543210-C1 and in Pending as the submission that\nreplaced it, which is what ties the history to the current state.\n\nRefused and cancelled are different things and both leave a re-submission in\nthe pot: refused means the first submission was never accepted, cancelled\nmeans it was accepted and then had to be withdrawn. Originals are now a\nmixture rather than all cancelled — two of each, across a large producer, a\nsmall producer and a scheme — so the Refused tab carries the Re-submission\nstatus column too, and the details page reads the original's status from the\ndata instead of assuming it was cancelled.\n\nAlso: one re-submission was dated 19 February, five weeks before the 4 March\ncancellation it answered. It now follows its original.\n\nCLAUDE.md is corrected — it carried the earlier rule that a re-submission\nonly ever sat under a cancelled original.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T10:36:26+01:00",
+        "fileCount": 11,
+        "commits": [
+          {
+            "sha": "1a37970a588cf679bbba6593fcb34611f9e6646b",
+            "shortSha": "1a37970",
+            "subject": "change(cdp-migration): show a re-submission in the tab it is actually in",
+            "isoDate": "2026-09-17T10:36:26+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1a37970a588cf679bbba6593fcb34611f9e6646b"
+          }
+        ]
+      },
       {
         "slug": "registration-search-all-lanes",
         "title": "fix(cdp-migration): match an organisation ID exactly, a reference by its start",
