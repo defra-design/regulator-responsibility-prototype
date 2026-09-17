@@ -25,6 +25,7 @@
 #}
 {% from "v3/macros/report-chart/pie/macro.njk" import reportPie %}
 {% from "v3/macros/report-chart/donut/macro.njk" import reportDonut %}
+{% from "v3/certificates-of-compliance/main/macros/report-table/macro.njk" import reportTable %}
 
 {# Both ring designs draw the same figures in the same places, so the branches
    below ask whether this is a chart design at all, not which one. #}
@@ -81,13 +82,14 @@
   {% elif summaryVariant == 'charts' %}
     {{ reportDonut(schemePeriodChart) }}
   {% else %}
-    {% set tableHeading = schemePeriodChart.heading %}
-    {% set tableSegments = schemeReport.segments %}
-    {% set tableTotal = schemeReport.totals.totalSchemes %}
-    {% set tableTotalLabel = "Total" %}
-    {% set tableCountLabel = "Schemes" %}
-    {% set tableCaption = schemePeriodChart.caption %}
-    {% include version ~ "/certificates-of-compliance/main/includes/report-table.njk" %}
+    {{ reportTable({
+      heading: schemePeriodChart.heading,
+      segments: schemeReport.segments,
+      total: schemeReport.totals.totalSchemes,
+      totalLabel: "Total",
+      countLabel: "Schemes",
+      caption: schemePeriodChart.caption
+    }) }}
   {% endif %}
 </section>
 
@@ -115,13 +117,14 @@
   {% elif summaryVariant == 'charts' %}
     {{ reportDonut(schemeReasonChart) }}
   {% else %}
-    {% set tableHeading = schemeReasonChart.heading %}
-    {% set tableSegments = schemeReport.cancellationReasonSegments %}
-    {% set tableTotal = schemeReport.cancelledBreakdown.cancellations %}
-    {% set tableTotalLabel = "Cancelled submissions" %}
-    {% set tableCountLabel = "Submissions" %}
-    {% set tableCaption = schemeReasonChart.caption %}
-    {% include version ~ "/certificates-of-compliance/main/includes/report-table.njk" %}
+    {{ reportTable({
+      heading: schemeReasonChart.heading,
+      segments: schemeReport.cancellationReasonSegments,
+      total: schemeReport.cancelledBreakdown.cancellations,
+      totalLabel: "Cancelled submissions",
+      countLabel: "Submissions",
+      caption: schemeReasonChart.caption
+    }) }}
   {% endif %}
 </section>
 

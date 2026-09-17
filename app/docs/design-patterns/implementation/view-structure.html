@@ -204,7 +204,7 @@ app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
               </tbody>
             </table>
 
-            <p class="govuk-body">There is no <code>certificates-of-compliance/includes/</code> or <code>certificates-of-compliance/macros/</code> at all. The CSoC level of the model does not exist yet, which is why CSoC-wide pieces have collected at the prototype root instead.</p>
+            <p class="govuk-body">There is no <code>certificates-of-compliance/includes/</code> or <code>certificates-of-compliance/macros/</code> at all. The CSoC level of the model does not exist yet, which is why CSoC-wide pieces had collected at the prototype root instead. Nothing has needed it since: every piece measured so far has turned out to belong either at v3, because cdp-migration renders it too, or at main, because only main does.</p>
           </section>
 
           <section id="misplaced">
@@ -313,7 +313,15 @@ app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
 
             <p class="govuk-body">It works today only because all seven are reset before each call. Add an eighth, set it in the first block and not the second, and the second render inherits the first's value. Nothing errors; the figures are just wrong, and reordering the page changes them.</p>
 
-            <p class="govuk-body">The two read an identical set of seven variables and differ only in whether a proportional bar is drawn on each row. They are two skins of one component, kept apart here because both designs are still under review as alternatives. Every call site is in certificates of compliance, so by the rule above they belong at <code>v3/certificates-of-compliance/macros/</code>.</p>
+            <p class="govuk-body">The two read an identical set of seven variables and differ only in whether a proportional bar is drawn on each row. They are two skins of one component, kept apart because both designs are still under review as alternatives.</p>
+
+            <p class="govuk-body">Both were converted on 17 September 2026 and now sit at <code>v3/certificates-of-compliance/main/macros/</code>, each as a <code>macro.njk</code>, a <code>template.njk</code> reading only <code>params.*</code>, and a <code>README.md</code> holding its params contract. An earlier draft of this page said they belonged at <code>v3/certificates-of-compliance/macros/</code> on the grounds that every call site is in certificates of compliance. Measured, the reach is narrower than that: <code>report-table</code> renders only on <code>main/report</code>, and <code>report-summary-table</code> only on <code>main/report--tables</code> and <code>main/report--tables-stacked</code>. Main is the lowest folder that sees every caller, so no CSoC macros tier was needed.</p>
+
+            <p class="govuk-body">Neither template uses a govuk component macro — both are raw <code>&lt;table&gt;</code> markup — so the usual trap did not apply: nothing had to be re-imported to survive the loss of the caller's context. <code>numComma</code> is registered on the environment rather than passed through the render context, so it still resolves inside a macro.</p>
+
+            <p class="govuk-body">Two files went with the conversion. <code>report-cancellations--stats.njk</code> was dead: no reference anywhere, and the <code>report-cancellations--charts.njk</code> its comment named did not exist. <code>report-summary--stats.njk</code> was six <code>{% set %}</code> lines and one include — an argument list written the long way round — so its values became params at its single call site in <code>report-body.njk</code> and the file went. Their design rationale is in the macros' READMEs, which is where a params contract belongs.</p>
+
+            <p class="govuk-body">Verifying it took thirteen URLs, not seven. The first set missed <code>?producer-type=compliance-scheme</code>, which is the only thing that makes <code>report-schemes.njk</code> render — and that file holds two of the four <code>reportTable</code> call sites. Without it, half the conversion was covered by a diff that could not see it. The count column is the discriminator: it reads "Schemes" where the schemes half drew the table and "Producers" where the producers half did.</p>
 
             <h3 class="govuk-heading-m">Checked, and staying includes</h3>
             <p class="govuk-body">These also render more than once in a template. Each pair was read: the branches are mutually exclusive, so only one ever runs, and the include stays correct.</p>
@@ -475,7 +483,7 @@ app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
               <li>Create the missing tiers: <code>v3/macros/</code>, <code>v3/certificates-of-compliance/macros/</code>, <code>v3/caseworking/includes/</code>.</li>
               <li>Move one component at a time, rewriting its path references, and diff the rendered HTML against the baseline. Whitespace-normalised, it must be identical — these moves change no page.</li>
               <li>Move <code>v3/shared/allocation/</code> to <code>v3/includes/allocation/</code> last, because it is the largest and the only one with a runtime-constructed path. Done on 17 September 2026.</li>
-              <li>Convert the two report tables to macros, to the govuk-frontend shape — a <code>macro.njk</code> taking params, a <code>template.njk</code> reading only <code>params.*</code>, and a <code>README.md</code>. Import the govuk component macros the template uses explicitly: a macro renders without the caller's context, so <code>govukTable</code> and the rest stop resolving and fail at runtime, not at boot.</li>
+              <li>Convert the two report tables to macros, to the govuk-frontend shape — a <code>macro.njk</code> taking params, a <code>template.njk</code> reading only <code>params.*</code>, and a <code>README.md</code>. Import the govuk component macros the template uses explicitly: a macro renders without the caller's context, so <code>govukTable</code> and the rest stop resolving and fail at runtime, not at boot. Done on 17 September 2026, at <code>main/macros/</code> rather than the CSoC tier named in step 2 — see above for why.</li>
               <li>Give each component folder a <code>README.md</code> holding its params contract, if it does not have one.</li>
               <li>Replace the <code>Shared includes</code> section of <code>CLAUDE-REFERENCE.md</code>, which currently describes five v2-era organisation includes as though they were the general rule, with a pointer to this page.</li>
             </ol>

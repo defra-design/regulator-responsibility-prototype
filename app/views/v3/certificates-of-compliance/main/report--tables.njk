@@ -123,24 +123,27 @@
         <a class="govuk-link" href="{{ journeyBase }}/export-report-workbook">Download report (spreadsheet)</a>
       </p>
 
-      {% set tableHeading = "Obligated producers" %}
-      {% set tableSegments = report.segments %}
+      {% from "v3/certificates-of-compliance/main/macros/report-summary-table/macro.njk" import reportSummaryTable %}
       {# Producers, not submissions: the Total is the organisations the period
          expected a certificate from, so the column has to be named for what
          its total counts. #}
-      {% set tableTotal = report.totals.totalProducers %}
-      {% set tableTotalLabel = "Total" %}
-      {% set tableCountLabel = "Producers" %}
-      {% set tableCaption = "[Summary table caption]" %}
-      {% include version ~ "/certificates-of-compliance/main/includes/report-summary-table.njk" %}
+      {{ reportSummaryTable({
+        heading: "Obligated producers",
+        segments: report.segments,
+        total: report.totals.totalProducers,
+        totalLabel: "Total",
+        countLabel: "Producers",
+        caption: "[Summary table caption]"
+      }) }}
 
-      {% set tableHeading = "Cancelled submissions" %}
-      {% set tableSegments = report.cancellationSegments %}
-      {% set tableTotal = report.cancellations.organisations %}
-      {% set tableTotalLabel = "Total" %}
-      {% set tableCountLabel = "Producers" %}
-      {% set tableCaption = "[Cancellations table caption]" %}
-      {% include version ~ "/certificates-of-compliance/main/includes/report-summary-table.njk" %}
+      {{ reportSummaryTable({
+        heading: "Cancelled submissions",
+        segments: report.cancellationSegments,
+        total: report.cancellations.organisations,
+        totalLabel: "Total",
+        countLabel: "Producers",
+        caption: "[Cancellations table caption]"
+      }) }}
 
     </div>
   </div>

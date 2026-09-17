@@ -44,6 +44,7 @@
 #}
 {% from "v3/macros/report-chart/pie/macro.njk" import reportPie %}
 {% from "v3/macros/report-chart/donut/macro.njk" import reportDonut %}
+{% from "v3/certificates-of-compliance/main/macros/report-table/macro.njk" import reportTable %}
 
 
 <span class="govuk-caption-l">{{ report.periodLabel }} relevant year</span>
@@ -185,7 +186,18 @@
       {{ reportDonut(periodChart) }}
     {% endif %}
   {% else %}
-    {% include version ~ "/certificates-of-compliance/main/includes/report-summary--stats.njk" %}
+    {# The three states every obligated producer ends the period in, so the
+       counts are the obligated total and the percentages sum to 100. Cancelled
+       is not among them: it is not an outcome, and those producers are already
+       counted in one of the three. See the macro's README. #}
+    {{ reportTable({
+      heading: "Obligated producers",
+      segments: report.segments,
+      total: report.totals.totalProducers,
+      totalLabel: "Total",
+      countLabel: "Producers",
+      caption: "[Summary table caption]"
+    }) }}
   {% endif %}
 
 </section>
@@ -225,13 +237,14 @@
   {% elif summaryVariant == 'charts' %}
     {{ reportDonut(reasonChart) }}
   {% else %}
-    {% set tableHeading = reasonChart.heading %}
-    {% set tableSegments = report.cancellationReasonSegments %}
-    {% set tableTotal = report.cancelledBreakdown.cancellations %}
-    {% set tableTotalLabel = "Cancelled submissions" %}
-    {% set tableCountLabel = "Submissions" %}
-    {% set tableCaption = reasonChart.caption %}
-    {% include version ~ "/certificates-of-compliance/main/includes/report-table.njk" %}
+    {{ reportTable({
+      heading: reasonChart.heading,
+      segments: report.cancellationReasonSegments,
+      total: report.cancelledBreakdown.cancellations,
+      totalLabel: "Cancelled submissions",
+      countLabel: "Submissions",
+      caption: reasonChart.caption
+    }) }}
   {% endif %}
 </section>
 

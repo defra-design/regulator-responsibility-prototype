@@ -1,48 +1,43 @@
 {#
   One set of figures as a plain table (design options 3 and 4).
 
-  The counterpart to report-table.njk and report-donut.njk — the same figures in
-  the same order, with nothing drawn. No bar, no ring, no colour: a regulator
-  reading down a column of counts and percentages, which is the shape the
-  spreadsheets this replaces already have.
+  Params:
+    heading       — what this set is of, or false for no heading
+    segments      — the rows, in order
+    caption       — caption for the table
+    countLabel    — what the count column counts
+    total         — the whole, the 100% the rows are shares of
+    totalLabel    — what that whole is
+    headingLevel  — optional, 2 by default
 
-  The count column is named by the caller, because the two sections count
-  different things: submissions in one, schemes in the other.
-
-  Requires in the parent scope:
-    tableHeading    — what this set is of, or false for no heading
-    tableSegments   — the rows, in order
-    tableCaption    — caption for the table
-    tableCountLabel — what the count column counts
-    tableTotal      — the whole, the 100% the rows are shares of
-    tableTotalLabel — what that whole is
+  See README.md for why nothing is drawn.
 #}
 
-{% if tableHeading %}
+{% if params.heading %}
   {# govuk-heading-s. Both tables in a tab now carry a heading, and at -m two of
      them competed with the tab label above them for the same job. #}
   {# The level is the caller's, because only the caller knows what sits above
    this table. It was a fixed h3, which put an h3 directly under the page h1
    and skipped a level. The size class is set here either way, so the level
    never changes how it looks. #}
-{% set tableHeadingLevel = tableHeadingLevel | default(2) %}
-<h{{ tableHeadingLevel }} class="govuk-heading-s govuk-!-margin-bottom-2">{{ tableHeading }}</h{{ tableHeadingLevel }}>
+{% set headingLevel = params.headingLevel | default(2) %}
+<h{{ headingLevel }} class="govuk-heading-s govuk-!-margin-bottom-2">{{ params.heading }}</h{{ headingLevel }}>
 {% endif %}
 
 {# margin-bottom-9, not -6. Two of these sit one under the other in a tab, and
    at -6 the gap between a table's Total row and the next table's heading read
    as part of the same set. #}
 <table class="govuk-table v3-report-summary-table govuk-!-margin-bottom-9">
-  <caption class="govuk-table__caption govuk-visually-hidden">{{ tableCaption }}</caption>
+  <caption class="govuk-table__caption govuk-visually-hidden">{{ params.caption }}</caption>
   <thead class="govuk-table__head">
     <tr class="govuk-table__row">
       <th class="govuk-table__header" scope="col">Status</th>
-      <th class="govuk-table__header govuk-table__header--numeric" scope="col">{{ tableCountLabel }}</th>
+      <th class="govuk-table__header govuk-table__header--numeric" scope="col">{{ params.countLabel }}</th>
       <th class="govuk-table__header govuk-table__header--numeric" scope="col">Percentage</th>
     </tr>
   </thead>
   <tbody class="govuk-table__body">
-    {% for segment in tableSegments %}
+    {% for segment in params.segments %}
       <tr class="govuk-table__row">
         <th class="govuk-table__header" scope="row">{{ segment.label }}</th>
         <td class="govuk-table__cell govuk-table__cell--numeric">{{ segment.count | numComma }}</td>
@@ -50,8 +45,8 @@
       </tr>
     {% endfor %}
     <tr class="govuk-table__row v3-report-bars__total">
-      <th class="govuk-table__header" scope="row">{{ tableTotalLabel }}</th>
-      <td class="govuk-table__cell govuk-table__cell--numeric">{{ tableTotal | numComma }}</td>
+      <th class="govuk-table__header" scope="row">{{ params.totalLabel }}</th>
+      <td class="govuk-table__cell govuk-table__cell--numeric">{{ params.total | numComma }}</td>
       <td class="govuk-table__cell govuk-table__cell--numeric">100%</td>
     </tr>
   </tbody>
