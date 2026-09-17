@@ -10,7 +10,7 @@
 
    Inputs (from the route):
      submission     enriched packaging data submission (displayStatus applied)
-     journeyBase    e.g. "/v3/caseworking/manage-packaging-data/allocation/caseworker"
+     journeyBase    e.g. "/v3/caseworking/manage-packaging-data/allocation/basic-user"
      isMine, isUnallocated, isTeamLead
      acceptSuccess, rejectSuccess
      activity, addCommentUrl, commentError
@@ -234,7 +234,7 @@
     <hr class="govuk-section-break govuk-section-break--l">
 
     {# Activity — system events + case notes (allocation extra) #}
-    {% include "v3/caseworking/manage-packaging-data/allocation/includes/activity.njk" %}
+    {% include "v3/includes/allocation/activity.njk" %}
 
     {# Action buttons (Accept / Reject) — allocation flow.
        Caseworker: only on their own cases. Team lead: always. #}

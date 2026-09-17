@@ -1,16 +1,16 @@
 {# ============================================================
-   EA Team Lead — packaging data submissions list page.
-   Wraps the shared team-lead-list-body include. Mirrors the
-   registration allocation team-lead list:
-   - showDistributeButton: true (per-row Bulk assign links)
-   - "split by submission status" allocation panel
-   Multi-select on each tab: "Assign to caseworker", "Unassign cases"
-   and "Assign to me".
+   Admin user — packaging data submissions list page.
+   Renders the shared allocation list body: the same page the certificates,
+   registration and approved persons lists render. Everything that makes this
+   packaging data is in the workflow config, not here.
+     - showDistributeButton: true (bulk Assign + per-person Assign links)
+     - allocation-first panel (to assign / assigned + Team workload)
+   Multi-select on each tab: Assign, Assign to me, Unassign.
    ============================================================ #}
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  Manage packaging data submissions — Team lead — pEPR – GOV.UK
+  Manage packaging data submissions — Admin user — pEPR – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -18,12 +18,9 @@
 {% endblock %}
 
 {% block content %}
-  {% set journeyBase = "/" + version + "/caseworking/manage-packaging-data/allocation/team-lead" %}
+  {% set journeyBase = "/" + version + "/caseworking/manage-packaging-data/allocation/admin-user" %}
   {% set dataSourceId = "pd-team-lead-search" %}
   {% set showDistributeButton = true %}
-  {# Live panel: the allocation-first overview (to assign / in progress headline
-     figures plus the caseworker active-caseload breakdown surfaced inline).
-     The "split by submission status" block remains as an alternative include. #}
-  {% set allocationPanelInclude = "v3/caseworking/manage-packaging-data/allocation/includes/allocation-panel-block--allocation-first.njk" %}
-  {% include "v3/caseworking/manage-packaging-data/allocation/includes/team-lead-list-body.njk" %}
+  {% set allocationPanelInclude = "v3/includes/allocation/allocation-panel--allocation-first.njk" %}
+  {% include "v3/includes/allocation/list-body.njk" %}
 {% endblock %}

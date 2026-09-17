@@ -28,6 +28,17 @@ var allSubmissions = require('../../data/submissions.json')
 // button can be shown for this producer (deep-links out, never modifies state).
 var dataComparison = require('../../lib/data-comparison-engine')
 
+// Shared allocation view layer — the workflow's declared list shape, and the
+// helpers that turn it into the rows and workload the shared components
+// render. This journey draws its list table, search panel, sub-nav, allocation
+// panel, assign and distribute screens, grant/refuse screens and activity
+// timeline from app/views/v3/includes/allocation/, the same set the
+// certificates journey uses, so the two cannot drift apart.
+var workflows = require('../../lib/allocation-workflows')
+var listView = require('../../lib/allocation-list-view')
+var workloadLib = require('../../lib/allocation-workload')
+var WF = workflows.caseworkingRegistration
+
 var SESSION_KEYS = {
   ALLOCATIONS: 'mr3-allocations',
   PROPOSED: 'mr3-proposed-allocations',
@@ -110,6 +121,9 @@ function enrichRegistrations (sessionOverrides) {
       return Object.assign({}, s, {
         producerType: _producerTypeFor(s),
         registrationStatus: status,
+        // `status` is the field every shared allocation component reads, so a
+        // registration record carries it alongside its own status field.
+        status: status,
         displayStatus: status,
         displayStatusClass: STATUS_TAG_CLASSES[status] || 'govuk-tag--blue',
         actionedBy: (override && override.actionedBy) || null,
@@ -421,32 +435,14 @@ function seedAllocationsIfEmpty (req) {
 // HELPER: Workload breakdown per caseworker
 // ============================================
 
+// One row per member, counted against the workflow's declared workload
+// columns. The count itself is the shared one — what varies between workflows
+// is the columns, and those are declared in the config.
 function getWorkloadBreakdown (regs, allocations, teamMembers) {
-  return teamMembers.map(function (member) {
-    var allocated = regs.filter(function (r) {
-      return allocations[r.refNumber] === member.id
-    })
-
-    var awaitingReview = allocated.filter(function (r) {
-      return r.registrationStatus === 'Pending'
-    }).length
-
-    var granted = allocated.filter(function (r) {
-      return r.registrationStatus === 'Granted'
-    }).length
-
-    var refused = allocated.filter(function (r) {
-      return r.registrationStatus === 'Refused'
-    }).length
-
-    return {
-      id: member.id,
-      name: member.name,
-      totalAllocated: allocated.length,
-      awaitingReview: awaitingReview,
-      granted: granted,
-      refused: refused
-    }
+  return workloadLib.workloadFor(regs, allocations, teamMembers, {
+    idField: WF.idField,
+    columns: WF.workloadColumns,
+    activeStatuses: ['Pending']
   })
 }
 
@@ -677,24 +673,24 @@ function formatRegistrationFees (sub) {
 // ============================================
 
 var PERSONAS = {
-  'team-lead': {
+  'admin-user': {
     currentUser: {
       id: 'cs-tl-01',
       name: 'Rachel Adams',
       role: 'team-lead',
       team: 'compliance-schemes',
       teamLabel: 'Environment Agency',
-      roleLabel: 'Team Lead'
+      roleLabel: 'Admin user'
     }
   },
-  'caseworker': {
+  'basic-user': {
     currentUser: {
       id: 'cs-cw-01',
       name: 'Sarah Sheridan',
       role: 'caseworker',
       team: 'compliance-schemes',
       teamLabel: 'Environment Agency',
-      roleLabel: 'Caseworker'
+      roleLabel: 'Basic user'
     }
   }
 }
@@ -760,7 +756,7 @@ function registerManageRegistrationAllocationRoutes (router) {
     // dateSortKey drives the Date submitted column data-sort-value so the
     // client-side re-sort matches the server order; no date → '9999-99-99' so it
     // sorts last when oldest-first.
-    if (personaKey === 'caseworker') {
+    if (personaKey === 'basic-user') {
       var ACTIVE_STATUSES = { 'Pending': true, 'Queried': true }
       var mineWithDateKey = mineRegs.map(function (reg) {
         var iso = reg.submissionDateIso || '9999-99-99'
@@ -777,7 +773,7 @@ function registerManageRegistrationAllocationRoutes (router) {
       data.mineCount = mineActive.length
     }
 
-    if (personaKey === 'team-lead') {
+    if (personaKey === 'admin-user') {
       // Caseworker allocation breakdown for the team-lead allocation-first
       // overview. Scoped to the current producer-type view, sorted heaviest
       // active caseload first so whoever is carrying the most pending work
@@ -791,6 +787,9 @@ function registerManageRegistrationAllocationRoutes (router) {
       data.caseworkerActiveTotal = data.caseworkerAllocations.reduce(function (sum, cw) {
         return sum + cw.awaitingReview
       }, 0)
+      // The admin user's own caseload — pinned below the sorted basic-user
+      // rows in the Team workload table and counted in the column totals.
+      data.myAllocation = getWorkloadBreakdown(typeFilteredRegs, allocations, [{ id: currentUser.id, name: currentUser.name }])[0]
       // Allocation-first headline figures: pending split by allocation state.
       data.allocationStats.toAllocate = data.allocationStats.pendingUnassigned
       data.allocationStats.inProgress = data.allocationStats.pendingAssigned
@@ -803,17 +802,20 @@ function registerManageRegistrationAllocationRoutes (router) {
     var assignError = req.session.data[SESSION_KEYS.ASSIGN_ERROR]
     delete req.session.data[SESSION_KEYS.ASSIGN_ERROR]
 
-    // The caseworker "Your tasks" list is active-focused: completed reviews drop
-    // into a separate audit tab, so the copy emphasises work to do.
-    var caseworkerLabels = personaKey === 'caseworker' ? {
-      mineTabLabel: 'Your tasks',
-      mineSummaryBase: 'submission{n_s} to action',
-      mineCaptionText: 'Active submissions',
-      mineEmptyText: 'You have no submissions to action.'
-    } : {}
+    // The basic user's list is their own caseload split into work to action
+    // and work done, so it renders the workflow's own-work tabs rather than
+    // the status pool tabs. The tab wording comes from the config.
+    var isAdmin = personaKey === 'admin-user'
 
-    res.render(VIEW + '/' + personaKey + '/registrations', Object.assign(data, search, caseworkerLabels, {
-      activeTab: req.query.tab || (personaKey === 'team-lead' ? 'pending' : 'mine'),
+    var listLocals = listView.buildListLocals(WF, data, {
+      tabSpecs: isAdmin ? WF.tabs : WF.ownWorkTabs,
+      columns: WF.columnsFor(producerType),
+      subNavValue: producerType,
+      base: BASE
+    })
+
+    res.render(VIEW + '/' + personaKey + '/registrations', Object.assign(data, search, listLocals, {
+      activeTab: req.query.tab || (isAdmin ? 'pending' : 'mine'),
       currentUserId: currentUser.id,
       producerType: producerType,
       directProducerCount: directProducerCount,
@@ -869,7 +871,7 @@ function registerManageRegistrationAllocationRoutes (router) {
       submission: sub,
       isMine: isMine,
       isUnallocated: isUnallocated,
-      isTeamLead: personaKey === 'team-lead',
+      isTeamLead: personaKey === 'admin-user',
       grantSuccess: grantSuccess,
       refuseSuccess: refuseSuccess,
       canCompare: canCompare,
@@ -877,6 +879,11 @@ function registerManageRegistrationAllocationRoutes (router) {
       journeyBase: BASE + '/' + personaKey,
       comments: getCommentsFor(req, refNumber),
       activity: buildActivityFor(req, refNumber, sub),
+      // The activity timeline is the shared component; its event wording and
+      // heading come from this workflow's config.
+      wf: WF,
+      activityLabels: WF.activityLabels,
+      recordId: sub.refNumber,
       commentError: takeCommentError(req),
       addCommentUrl: BASE + '/' + personaKey + '/add-note',
       version: version
@@ -891,6 +898,29 @@ function registerManageRegistrationAllocationRoutes (router) {
   // existing manage-registration grant/refuse pages' content. State is
   // written to the feature's own STATUS_OVERRIDES bag.
 
+  // Both decision screens are the shared pair — a yes/no confirmation, or a
+  // reason the organisation will be told. This journey's wording for them is
+  // declared in its workflow config, so the screens hold no copy of their own.
+  function actionFor (key) {
+    return WF.actions.filter(function (a) { return a.key === key })[0]
+  }
+
+  function actionView (action) {
+    return 'v3/includes/allocation/action-' + action.kind + '.njk'
+  }
+
+  function actionLocals (sub, action, journeyBase, errors) {
+    return {
+      record: sub,
+      wf: WF,
+      action: action,
+      recordId: sub.refNumber,
+      journeyBase: journeyBase,
+      version: version,
+      errors: errors
+    }
+  }
+
   function registerActionRoutes (personaKey) {
     var journeyBase = BASE + '/' + personaKey
     var routeBase = '/caseworking/manage-registration/allocation/' + personaKey
@@ -899,32 +929,23 @@ function registerManageRegistrationAllocationRoutes (router) {
       applyPersonaForJourney(req, personaKey)
       var sub = _findSubmissionRaw(req.query.ref)
       if (!sub) return res.redirect(journeyBase + '/registrations')
-      res.render(VIEW + '/grant-registration', {
-        submission: sub,
-        ref: sub.refNumber,
-        journeyBase: journeyBase,
-        version: version
-      })
+      var action = actionFor('grant')
+      res.render(actionView(action), actionLocals(sub, action, journeyBase))
     })
 
     router.post(routeBase + '/grant-registration', function (req, res) {
       var refNumber = req.body.ref
       var sub = _findSubmissionRaw(refNumber)
       if (!sub) return res.redirect(journeyBase + '/registrations')
-      var choice = req.body['confirm-grant']
+      var action = actionFor('grant')
+      var choice = req.body[action.field]
       if (choice !== 'yes' && choice !== 'no') {
-        var errText = 'Select yes or no'
-        return res.render(VIEW + '/grant-registration', {
-          submission: sub,
-          ref: sub.refNumber,
-          journeyBase: journeyBase,
-          version: version,
-          errors: {
-            summary: [{ text: errText, href: '#confirm-grant' }],
-            confirmGrant: { text: errText }
-          }
-        })
+        return res.render(actionView(action), actionLocals(sub, action, journeyBase, {
+          summary: [{ text: action.errorText, href: '#' + action.field }],
+          field: { text: action.errorText }
+        }))
       }
+      // "No" is a way out, not a decision.
       if (choice !== 'yes') {
         return res.redirect(journeyBase + '/registration-details?ref=' + encodeURIComponent(refNumber))
       }
@@ -937,40 +958,32 @@ function registerManageRegistrationAllocationRoutes (router) {
       applyPersonaForJourney(req, personaKey)
       var sub = _findSubmissionRaw(req.query.ref)
       if (!sub) return res.redirect(journeyBase + '/registrations')
-      res.render(VIEW + '/refuse-registration', {
-        submission: sub,
-        ref: sub.refNumber,
-        journeyBase: journeyBase,
-        version: version
-      })
+      var action = actionFor('refuse')
+      res.render(actionView(action), actionLocals(sub, action, journeyBase))
     })
 
     router.post(routeBase + '/refuse-registration', function (req, res) {
       var refNumber = req.body.ref
       var sub = _findSubmissionRaw(refNumber)
       if (!sub) return res.redirect(journeyBase + '/registrations')
-      var reason = (req.body['refuse-reason'] || '').trim()
+      var action = actionFor('refuse')
+      var reason = (req.body[action.field] || '').trim()
       if (!reason) {
-        var errText = 'Enter why you are refusing this registration'
-        return res.render(VIEW + '/refuse-registration', {
-          submission: sub,
-          ref: sub.refNumber,
-          journeyBase: journeyBase,
-          version: version,
-          errors: {
-            summary: [{ text: errText, href: '#refuse-reason' }],
-            refuseReason: { text: errText }
-          }
-        })
+        return res.render(actionView(action), actionLocals(sub, action, journeyBase, {
+          summary: [{ text: action.errorText, href: '#' + action.field }],
+          field: { text: action.errorText }
+        }))
       }
       applyRefuseOverride(req, refNumber, reason)
       req.session.data[SESSION_KEYS.REFUSE_SUCCESS] = refNumber
       res.redirect(journeyBase + '/registration-details?ref=' + encodeURIComponent(refNumber))
     })
 
-    // Add-note POST for the activity timeline.
+    // Add-note POST for the activity timeline. The shared timeline names its
+    // hidden id field `orgId`; this journey's cases are keyed by refNumber, so
+    // accept either rather than making the shared component workflow-aware.
     router.post(routeBase + '/add-note', function (req, res) {
-      var refNumber = req.body.ref
+      var refNumber = req.body.ref || req.body.orgId
       var text = req.body['comment-text']
       var currentUser = req.session.data['currentUser'] || {}
       var detailsUrl = journeyBase + '/registration-details?ref=' + encodeURIComponent(refNumber)
@@ -987,30 +1000,30 @@ function registerManageRegistrationAllocationRoutes (router) {
   // EA TEAM LEAD JOURNEY
   // ============================================
 
-  router.get('/caseworking/manage-registration/allocation/team-lead/scenario', function (req, res) {
-    applyPersonaForJourney(req, 'team-lead')
-    res.render(VIEW + '/team-lead/scenario', { version: version })
+  router.get('/caseworking/manage-registration/allocation/admin-user/scenario', function (req, res) {
+    applyPersonaForJourney(req, 'admin-user')
+    res.render(VIEW + '/admin-user/scenario', { version: version })
   })
 
-  router.get('/caseworking/manage-registration/allocation/team-lead/registrations', function (req, res) {
-    renderListPage(req, res, 'team-lead')
+  router.get('/caseworking/manage-registration/allocation/admin-user/registrations', function (req, res) {
+    renderListPage(req, res, 'admin-user')
   })
 
-  router.get('/caseworking/manage-registration/allocation/team-lead/registration-details', function (req, res) {
-    renderDetailsPage(req, res, 'team-lead')
+  router.get('/caseworking/manage-registration/allocation/admin-user/registration-details', function (req, res) {
+    renderDetailsPage(req, res, 'admin-user')
   })
 
   // ------------------------------------------
-  // Multi-select assign-to-caseworker flow (two steps, mirrors CoC):
-  //   POST /assign-to-caseworker          — stash selected refs in session
-  //   GET  /assign-to-caseworker          — render the caseworker radio picker
-  //   POST /assign-to-caseworker/confirm  — apply allocations, banner, redirect
+  // Multi-select assign-to-basic-user flow (two steps, mirrors CoC):
+  //   POST /assign-to-basic-user          — stash selected refs in session
+  //   GET  /assign-to-basic-user          — render the caseworker radio picker
+  //   POST /assign-to-basic-user/confirm  — apply allocations, banner, redirect
   // ------------------------------------------
 
-  router.post('/caseworking/manage-registration/allocation/team-lead/assign-to-caseworker', function (req, res) {
-    var selected = cleanSelection(req.body['selected-refs'])
+  router.post('/caseworking/manage-registration/allocation/admin-user/assign-to-basic-user', function (req, res) {
+    var selected = cleanSelection(req.body['selected-orgs'])
     var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
-    var listUrl = BASE + '/team-lead/registrations?producer-type=' + producerType + '&tab=pending'
+    var listUrl = BASE + '/admin-user/registrations?producer-type=' + producerType + '&tab=pending'
 
     if (selected.length === 0) {
       req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'assign-caseworker', problem: 'empty' }
@@ -1027,7 +1040,7 @@ function registerManageRegistrationAllocationRoutes (router) {
     }
 
     req.session.data[SESSION_KEYS.PENDING_ASSIGN] = { refs: selected, producerType: producerType }
-    res.redirect(BASE + '/team-lead/assign-to-caseworker')
+    res.redirect(BASE + '/admin-user/assign-to-basic-user')
   })
 
   // Build the locals object used by both the GET picker and the POST
@@ -1059,29 +1072,32 @@ function registerManageRegistrationAllocationRoutes (router) {
     })
 
     return {
-      selectedRegs: selectedRegs,
+      wf: WF,
+      selectedRecords: selectedRegs,
       selectedCount: selectedRegs.length,
       members: radioMembers,
+      subNavValue: pending.producerType,
       producerType: pending.producerType,
-      cancelHref: BASE + '/team-lead/registrations?producer-type=' + pending.producerType + '&tab=pending',
+      cancelHref: BASE + '/admin-user/registrations?producer-type=' + pending.producerType + '&tab=pending',
+      confirmUrl: BASE + '/admin-user/assign-to-basic-user/confirm',
       version: version
     }
   }
 
-  router.get('/caseworking/manage-registration/allocation/team-lead/assign-to-caseworker', function (req, res) {
-    applyPersonaForJourney(req, 'team-lead')
+  router.get('/caseworking/manage-registration/allocation/admin-user/assign-to-basic-user', function (req, res) {
+    applyPersonaForJourney(req, 'admin-user')
     var locals = buildAssignPickerLocals(req)
     if (!locals) {
-      return res.redirect(BASE + '/team-lead/registrations')
+      return res.redirect(BASE + '/admin-user/registrations')
     }
-    res.render(VIEW + '/team-lead/assign-to-caseworker', locals)
+    res.render('v3/includes/allocation/assign-to-basic-user.njk', locals)
   })
 
-  router.post('/caseworking/manage-registration/allocation/team-lead/assign-to-caseworker/confirm', function (req, res) {
+  router.post('/caseworking/manage-registration/allocation/admin-user/assign-to-basic-user/confirm', function (req, res) {
     var pending = req.session.data[SESSION_KEYS.PENDING_ASSIGN]
     var memberId = req.body['assign-to']
     if (!pending || !pending.refs || pending.refs.length === 0) {
-      return res.redirect(BASE + '/team-lead/assign-to-caseworker')
+      return res.redirect(BASE + '/admin-user/assign-to-basic-user')
     }
 
     var members = getTeamMembers()
@@ -1091,13 +1107,13 @@ function registerManageRegistrationAllocationRoutes (router) {
     if (!validMember) {
       var locals = buildAssignPickerLocals(req)
       if (!locals) {
-        return res.redirect(BASE + '/team-lead/assign-to-caseworker')
+        return res.redirect(BASE + '/admin-user/assign-to-basic-user')
       }
       locals.errors = {
         summary: [{ text: 'Select a caseworker', href: '#assign-to' }],
         assignTo: { text: 'Select a caseworker' }
       }
-      return res.render(VIEW + '/team-lead/assign-to-caseworker', locals)
+      return res.render('v3/includes/allocation/assign-to-basic-user.njk', locals)
     }
 
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
@@ -1114,16 +1130,16 @@ function registerManageRegistrationAllocationRoutes (router) {
     }
     delete req.session.data[SESSION_KEYS.PENDING_ASSIGN]
 
-    res.redirect(BASE + '/team-lead/registrations?producer-type=' + pending.producerType + '&tab=pending')
+    res.redirect(BASE + '/admin-user/registrations?producer-type=' + pending.producerType + '&tab=pending')
   })
 
   // ------------------------------------------
   // POST /team-lead/unassign — bulk unassign back to the pool.
   // ------------------------------------------
-  router.post('/caseworking/manage-registration/allocation/team-lead/unassign', function (req, res) {
-    var selected = cleanSelection(req.body['selected-refs'])
+  router.post('/caseworking/manage-registration/allocation/admin-user/unassign', function (req, res) {
+    var selected = cleanSelection(req.body['selected-orgs'])
     var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
-    var listUrl = BASE + '/team-lead/registrations?producer-type=' + producerType + '&tab=pending'
+    var listUrl = BASE + '/admin-user/registrations?producer-type=' + producerType + '&tab=pending'
 
     if (selected.length === 0) {
       req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'unassign', problem: 'empty' }
@@ -1155,8 +1171,8 @@ function registerManageRegistrationAllocationRoutes (router) {
   // ------------------------------------------
   // POST /team-lead/assign-to-me — team leads can pick up unassigned work.
   // ------------------------------------------
-  router.post('/caseworking/manage-registration/allocation/team-lead/assign-to-me', function (req, res) {
-    handleAssignToMe(req, res, 'team-lead')
+  router.post('/caseworking/manage-registration/allocation/admin-user/assign-to-me', function (req, res) {
+    handleAssignToMe(req, res, 'admin-user')
   })
 
   // ------------------------------------------
@@ -1176,35 +1192,38 @@ function registerManageRegistrationAllocationRoutes (router) {
       .find(function (x) { return x.id === memberId }) || { awaitingReview: 0 }
 
     return {
+      wf: WF,
       memberId: member.id,
       memberName: member.name,
+      subNavValue: producerType,
       producerType: producerType,
       poolCount: poolCount,
       currentCaseload: w.awaitingReview,
-      cancelHref: BASE + '/team-lead/registrations?producer-type=' + producerType + '&tab=pending',
+      formAction: BASE + '/admin-user/assign-count',
+      cancelHref: BASE + '/admin-user/registrations?producer-type=' + producerType + '&tab=pending',
       version: version
     }
   }
 
-  router.get('/caseworking/manage-registration/allocation/team-lead/assign-count', function (req, res) {
-    applyPersonaForJourney(req, 'team-lead')
+  router.get('/caseworking/manage-registration/allocation/admin-user/assign-count', function (req, res) {
+    applyPersonaForJourney(req, 'admin-user')
     seedAllocationsIfEmpty(req)
     var producerType = req.query['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
     var locals = buildAssignCountLocals(req, req.query.member, producerType)
     if (!locals) {
-      return res.redirect(BASE + '/team-lead/registrations')
+      return res.redirect(BASE + '/admin-user/registrations')
     }
-    res.render(VIEW + '/team-lead/assign-count', locals)
+    res.render('v3/includes/allocation/assign-count.njk', locals)
   })
 
-  router.post('/caseworking/manage-registration/allocation/team-lead/assign-count', function (req, res) {
-    applyPersonaForJourney(req, 'team-lead')
+  router.post('/caseworking/manage-registration/allocation/admin-user/assign-count', function (req, res) {
+    applyPersonaForJourney(req, 'admin-user')
     seedAllocationsIfEmpty(req)
     var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
     var memberId = req.body['member']
     var locals = buildAssignCountLocals(req, memberId, producerType)
     if (!locals) {
-      return res.redirect(BASE + '/team-lead/registrations')
+      return res.redirect(BASE + '/admin-user/registrations')
     }
 
     var raw = (req.body['assign-count'] || '').toString().trim()
@@ -1221,7 +1240,7 @@ function registerManageRegistrationAllocationRoutes (router) {
     if (error) {
       locals.errors = { summary: [{ text: error, href: '#assign-count' }], count: { text: error } }
       locals.countValue = raw
-      return res.render(VIEW + '/team-lead/assign-count', locals)
+      return res.render('v3/includes/allocation/assign-count.njk', locals)
     }
 
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
@@ -1237,24 +1256,24 @@ function registerManageRegistrationAllocationRoutes (router) {
       count: assigned,
       memberName: locals.memberName
     }
-    res.redirect(BASE + '/team-lead/registrations?producer-type=' + producerType + '&tab=pending')
+    res.redirect(BASE + '/admin-user/registrations?producer-type=' + producerType + '&tab=pending')
   })
 
   // ============================================
   // EA CASEWORKER JOURNEY
   // ============================================
 
-  router.get('/caseworking/manage-registration/allocation/caseworker/scenario', function (req, res) {
-    applyPersonaForJourney(req, 'caseworker')
-    res.render(VIEW + '/caseworker/scenario', { version: version })
+  router.get('/caseworking/manage-registration/allocation/basic-user/scenario', function (req, res) {
+    applyPersonaForJourney(req, 'basic-user')
+    res.render(VIEW + '/basic-user/scenario', { version: version })
   })
 
-  router.get('/caseworking/manage-registration/allocation/caseworker/registrations', function (req, res) {
-    renderListPage(req, res, 'caseworker')
+  router.get('/caseworking/manage-registration/allocation/basic-user/registrations', function (req, res) {
+    renderListPage(req, res, 'basic-user')
   })
 
-  router.get('/caseworking/manage-registration/allocation/caseworker/registration-details', function (req, res) {
-    renderDetailsPage(req, res, 'caseworker')
+  router.get('/caseworking/manage-registration/allocation/basic-user/registration-details', function (req, res) {
+    renderDetailsPage(req, res, 'basic-user')
   })
 
   // Caseworker self-allocation removed — allocation is now managed by the team
@@ -1270,7 +1289,7 @@ function registerManageRegistrationAllocationRoutes (router) {
       return res.redirect('/')
     }
 
-    var selected = cleanSelection(req.body['selected-refs'])
+    var selected = cleanSelection(req.body['selected-orgs'])
     var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
     var listUrl = BASE + '/' + personaKey + '/registrations?producer-type=' + producerType + '&tab=pending'
 
@@ -1309,8 +1328,8 @@ function registerManageRegistrationAllocationRoutes (router) {
   }
 
   // Grant / refuse / add-note routes for both personas.
-  registerActionRoutes('team-lead')
-  registerActionRoutes('caseworker')
+  registerActionRoutes('admin-user')
+  registerActionRoutes('basic-user')
 
   // ============================================
   // TEAM-LEAD BULK DISTRIBUTE
@@ -1339,10 +1358,13 @@ function registerManageRegistrationAllocationRoutes (router) {
       }
     })
 
-    res.render(VIEW + '/distribute-settings', {
+    res.render('v3/includes/allocation/distribute-settings.njk', {
+      wf: WF,
       teamMembers: teamMembers,
       unallocatedCount: unallocated.length,
       statusCaption: statusCaption,
+      formAction: BASE + '/distribute-settings',
+      backHref: BASE + '/admin-user/registrations',
       version: version
     })
   })
@@ -1382,9 +1404,12 @@ function registerManageRegistrationAllocationRoutes (router) {
       totalToAssign += reviewData[i].casesToAssign
     }
 
-    res.render(VIEW + '/distribute-review', {
+    res.render('v3/includes/allocation/distribute-review.njk', {
+      wf: WF,
       reviewData: reviewData,
       totalToAssign: totalToAssign,
+      settingsHref: BASE + '/distribute-settings',
+      formAction: BASE + '/distribute-review',
       version: version
     })
   })
@@ -1401,7 +1426,7 @@ function registerManageRegistrationAllocationRoutes (router) {
     delete req.session.data[SESSION_KEYS.BULK_STATUS]
 
     req.session.data[SESSION_KEYS.SUCCESS_BANNER] = { type: 'distribute', count: count }
-    res.redirect(BASE + '/team-lead/registrations')
+    res.redirect(BASE + '/admin-user/registrations')
   })
 }
 
@@ -1433,7 +1458,7 @@ function getCaseworkerActiveItems (req, currentUserId, ver) {
         dateLabel: r.date || '',
         dateIso: r.submissionDateIso || '',
         dateHeader: 'Date submitted',
-        detailHref: '/' + ver + '/caseworking/manage-registration/allocation/caseworker/registration-details?ref=' + encodeURIComponent(r.refNumber)
+        detailHref: '/' + ver + '/caseworking/manage-registration/allocation/basic-user/registration-details?ref=' + encodeURIComponent(r.refNumber)
       }
     })
 }

@@ -1,48 +1,23 @@
 {# ============================================================
-   EA Caseworker — approved/delegated person applications list page.
-   Mirrors the registration/packaging allocation caseworker "Your tasks"
-   view: caseworkers no longer allocate their own work — the team lead
-   manages allocation — so the page shows only their own caseload, split
-   across "Applications to action" and "Completed applications" tabs.
-   No checkboxes, no "Assign to me", no pool tabs.
+   Basic user — approved and delegated people applications list page.
+   Renders the shared allocation list body in its own-work shape: basic users
+   do not allocate their own work — the admin user manages allocation — so the
+   page shows only their own caseload, split across "Applications to action"
+   and "Completed applications". No checkboxes, no "Assign to me", no pool tabs.
    ============================================================ #}
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  Applications for approved and delegated people — Caseworker — pEPR – GOV.UK
+  Applications for approved and delegated people — Basic user — pEPR – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
-  {{ govukBackLink({
-    text: "Back",
-    href: "/"
-  }) }}
+  {{ govukBackLink({ text: "Back", href: "/" }) }}
 {% endblock %}
 
 {% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-full">
-
-    <span class="govuk-caption-xl">Environment Agency</span>
-    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Applications for approved and delegated people</h1>
-
-    {# ── Search ───────────────────────────────────── #}
-    {% set pagePath = "/" + version + "/caseworking/manage-enrolment/allocation/caseworker/applications" %}
-    {% set detailBasePath = "/" + version + "/caseworking/manage-enrolment/allocation/caseworker/application-details" %}
-    {% set dataSourceId = "ap-caseworker-search" %}
-    {% include "v3/caseworking/manage-enrolment/allocation/includes/search-panel.njk" %}
-
-    {# ── Application-type sub-navigation ───────────────── #}
-    {% include "v3/caseworking/manage-enrolment/allocation/includes/application-type-sub-nav.njk" %}
-
-    {# ── Your tasks ─────────────────────────────────
-       Caseworkers no longer allocate their own work — the team lead manages
-       allocation — so the page shows only the applications assigned to them.
-       No checkboxes, no "Assign to me" action, and no pool tabs. ── #}
-    {% set multiSelect = false %}
-    {% set mineOnly = true %}
-    {% include "v3/caseworking/manage-enrolment/allocation/includes/applications-tabs--allocation.njk" %}
-
-  </div>
-</div>
+  {% set journeyBase = "/" + version + "/caseworking/manage-enrolment/allocation/basic-user" %}
+  {% set dataSourceId = "ap-caseworker-search" %}
+  {% set mineOnly = true %}
+  {% include "v3/includes/allocation/list-body.njk" %}
 {% endblock %}

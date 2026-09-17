@@ -12,7 +12,7 @@
 
    Inputs (from the route):
      application    enriched application (displayStatus applied)
-     journeyBase    e.g. "/v3/caseworking/manage-enrolment/allocation/caseworker"
+     journeyBase    e.g. "/v3/caseworking/manage-enrolment/allocation/basic-user"
      isMine, isUnallocated, isTeamLead
      acceptSuccess, rejectSuccess
      activity, addCommentUrl, commentError
@@ -177,7 +177,7 @@
         <hr class="govuk-section-break govuk-section-break--l">
 
         {# Activity — system events + case notes (allocation extra) #}
-        {% include "v3/caseworking/manage-enrolment/allocation/includes/activity.njk" %}
+        {% include "v3/includes/allocation/activity.njk" %}
 
         {# Go back link #}
         <p class="govuk-body govuk-!-margin-top-4">

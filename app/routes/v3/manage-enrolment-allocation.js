@@ -21,6 +21,17 @@ var version = 'v3'
 
 var allSubmissions = require('../../data/submissions.json')
 
+// Shared allocation view layer — the workflow's declared list shape, and the
+// helpers that turn it into the rows and workload the shared components
+// render. This journey draws its list table, search panel, sub-nav, allocation
+// panel, assign and distribute screens, the reject screen and the activity
+// timeline from app/views/v3/includes/allocation/, the same set the
+// certificates journey uses, so the two cannot drift apart.
+var workflows = require('../../lib/allocation-workflows')
+var listView = require('../../lib/allocation-list-view')
+var workloadLib = require('../../lib/allocation-workload')
+var WF = workflows.caseworkingEnrolment
+
 // The allocation pool is applications for approved and delegated people —
 // the same records the v1 approved-person-applications list renders.
 // Admin/Basic user person records belong to account management, not the
@@ -126,6 +137,11 @@ function enrichApplications (sessionOverrides) {
     return Object.assign({}, a, {
       applicationType: _applicationTypeFor(a),
       applicationStatus: status,
+      // `status` and `orgName` are the fields every shared allocation
+      // component reads. An application record carries them alongside its own
+      // `applicationStatus` and `organisation`.
+      status: status,
+      orgName: a.organisation,
       displayStatus: status,
       displayStatusClass: STATUS_TAG_CLASSES[status] || 'govuk-tag--blue',
       actionedBy: (override && override.actionedBy) || null,
@@ -429,32 +445,14 @@ function seedAllocationsIfEmpty (req) {
 // HELPER: Workload breakdown per caseworker
 // ============================================
 
+// One row per member, counted against the workflow's declared workload
+// columns. The count itself is the shared one — what varies between workflows
+// is the columns, and those are declared in the config.
 function getWorkloadBreakdown (apps, allocations, teamMembers) {
-  return teamMembers.map(function (member) {
-    var allocated = apps.filter(function (a) {
-      return allocations[a.id] === member.id
-    })
-
-    var awaitingReview = allocated.filter(function (a) {
-      return a.applicationStatus === 'Pending'
-    }).length
-
-    var accepted = allocated.filter(function (a) {
-      return a.applicationStatus === 'Accepted'
-    }).length
-
-    var rejected = allocated.filter(function (a) {
-      return a.applicationStatus === 'Rejected'
-    }).length
-
-    return {
-      id: member.id,
-      name: member.name,
-      totalAllocated: allocated.length,
-      awaitingReview: awaitingReview,
-      accepted: accepted,
-      rejected: rejected
-    }
+  return workloadLib.workloadFor(apps, allocations, teamMembers, {
+    idField: WF.idField,
+    columns: WF.workloadColumns,
+    activeStatuses: ['Pending']
   })
 }
 
@@ -633,24 +631,24 @@ function buildSearchVars (req, scopedApps) {
 // ============================================
 
 var PERSONAS = {
-  'team-lead': {
+  'admin-user': {
     currentUser: {
       id: 'cs-tl-01',
       name: 'Rachel Adams',
       role: 'team-lead',
       team: 'compliance-schemes',
       teamLabel: 'Environment Agency',
-      roleLabel: 'Team Lead'
+      roleLabel: 'Admin user'
     }
   },
-  'caseworker': {
+  'basic-user': {
     currentUser: {
       id: 'cs-cw-01',
       name: 'Sarah Sheridan',
       role: 'caseworker',
       team: 'compliance-schemes',
       teamLabel: 'Environment Agency',
-      roleLabel: 'Caseworker'
+      roleLabel: 'Basic user'
     }
   }
 }
@@ -716,7 +714,7 @@ function registerManageEnrolmentAllocationRoutes (router) {
     // dateSortKey drives the Application date column data-sort-value so the
     // client-side re-sort matches the server order; no date → '9999-99-99' so it
     // sorts last when oldest-first.
-    if (personaKey === 'caseworker') {
+    if (personaKey === 'basic-user') {
       var ACTIVE_STATUSES = { 'Pending': true }
       var mineWithDateKey = mineApps.map(function (app) {
         var iso = app.applicationDateIso || '9999-99-99'
@@ -733,7 +731,7 @@ function registerManageEnrolmentAllocationRoutes (router) {
       data.mineCount = mineActive.length
     }
 
-    if (personaKey === 'team-lead') {
+    if (personaKey === 'admin-user') {
       // Caseworker allocation breakdown for the team-lead allocation-first
       // overview. Scoped to the current application-type view, sorted heaviest
       // active caseload first so whoever is carrying the most pending work
@@ -747,6 +745,9 @@ function registerManageEnrolmentAllocationRoutes (router) {
       data.caseworkerActiveTotal = data.caseworkerAllocations.reduce(function (sum, cw) {
         return sum + cw.awaitingReview
       }, 0)
+      // The admin user's own caseload — pinned below the sorted basic-user
+      // rows in the Team workload table and counted in the column totals.
+      data.myAllocation = getWorkloadBreakdown(typeFilteredApps, allocations, [{ id: currentUser.id, name: currentUser.name }])[0]
       // Allocation-first headline figures: pending split by allocation state.
       data.allocationStats.toAllocate = data.allocationStats.pendingUnassigned
       data.allocationStats.inProgress = data.allocationStats.pendingAssigned
@@ -759,17 +760,19 @@ function registerManageEnrolmentAllocationRoutes (router) {
     var assignError = req.session.data[SESSION_KEYS.ASSIGN_ERROR]
     delete req.session.data[SESSION_KEYS.ASSIGN_ERROR]
 
-    // The caseworker "Your tasks" list is active-focused: completed reviews drop
-    // into a separate audit tab, so the copy emphasises work to do.
-    var caseworkerLabels = personaKey === 'caseworker' ? {
-      mineTabLabel: 'Your tasks',
-      mineSummaryBase: 'application{n_s} to action',
-      mineCaptionText: 'Active applications',
-      mineEmptyText: 'You have no applications to action.'
-    } : {}
+    // The basic user's list is their own caseload split into work to action
+    // and work done, so it renders the workflow's own-work tabs rather than
+    // the status pool tabs. The tab wording comes from the config.
+    var isAdmin = personaKey === 'admin-user'
 
-    res.render(VIEW + '/' + personaKey + '/applications', Object.assign(data, search, caseworkerLabels, {
-      activeTab: req.query.tab || (personaKey === 'team-lead' ? 'pending' : 'mine'),
+    var listLocals = listView.buildListLocals(WF, data, {
+      tabSpecs: isAdmin ? WF.tabs : WF.ownWorkTabs,
+      subNavValue: applicationType,
+      base: BASE
+    })
+
+    res.render(VIEW + '/' + personaKey + '/applications', Object.assign(data, search, listLocals, {
+      activeTab: req.query.tab || (isAdmin ? 'pending' : 'mine'),
       currentUserId: currentUser.id,
       applicationType: applicationType,
       approvedPersonCount: approvedPersonCount,
@@ -805,12 +808,17 @@ function registerManageEnrolmentAllocationRoutes (router) {
       application: app,
       isMine: isMine,
       isUnallocated: isUnallocated,
-      isTeamLead: personaKey === 'team-lead',
+      isTeamLead: personaKey === 'admin-user',
       acceptSuccess: acceptSuccess,
       rejectSuccess: rejectSuccess,
       journeyBase: BASE + '/' + personaKey,
       comments: getCommentsFor(req, id),
       activity: buildActivityFor(req, id, app),
+      // The activity timeline is the shared component; its event wording and
+      // its "Application history" heading come from this workflow's config.
+      wf: WF,
+      activityLabels: WF.activityLabels,
+      recordId: app.id,
       commentError: takeCommentError(req),
       addCommentUrl: BASE + '/' + personaKey + '/add-note',
       version: version
@@ -827,6 +835,30 @@ function registerManageEnrolmentAllocationRoutes (router) {
   // feature's own STATUS_OVERRIDES bag — deliberately separate from the v1
   // pages' session flags.
 
+  // The reject screen is the shared reason page; this journey's wording for it
+  // is declared in its workflow config, so the screen holds no copy of its own.
+  // Accept stays a direct post from the detail page — there is nothing to
+  // confirm beyond the button, exactly as the v1 pages work.
+  function actionFor (key) {
+    return WF.actions.filter(function (a) { return a.key === key })[0]
+  }
+
+  function actionView (action) {
+    return 'v3/includes/allocation/action-' + action.kind + '.njk'
+  }
+
+  function actionLocals (app, action, journeyBase, errors) {
+    return {
+      record: app,
+      wf: WF,
+      action: action,
+      recordId: app.id,
+      journeyBase: journeyBase,
+      version: version,
+      errors: errors
+    }
+  }
+
   function registerActionRoutes (personaKey) {
     var journeyBase = BASE + '/' + personaKey
     var routeBase = '/caseworking/manage-enrolment/allocation/' + personaKey
@@ -842,30 +874,33 @@ function registerManageEnrolmentAllocationRoutes (router) {
       res.redirect(journeyBase + '/application-details?id=' + encodeURIComponent(id))
     })
 
+    // The reject screen is the shared reason page. This journey's wording for
+    // it — including the applicant's name in the label and hint, its 200
+    // character limit and its optional reason — is declared in the config.
     router.get(routeBase + '/reject-application', function (req, res) {
       applyPersonaForJourney(req, personaKey)
       var app = _findApplicationRaw(req.query.id)
       if (!app) return res.redirect(journeyBase + '/applications')
-      res.render(VIEW + '/reject-application', {
-        application: app,
-        journeyBase: journeyBase,
-        version: version
-      })
+      var action = actionFor('reject')
+      res.render(actionView(action), actionLocals(app, action, journeyBase))
     })
 
     router.post(routeBase + '/reject-application', function (req, res) {
       var id = req.query.id || req.body.id
       var app = _findApplicationRaw(id)
       if (!app) return res.redirect(journeyBase + '/applications')
-      var reason = (req.body.reasonForRejection || '').trim()
+      var action = actionFor('reject')
+      var reason = (req.body[action.field] || '').trim()
       applyRejectOverride(req, id, reason || null)
       req.session.data[SESSION_KEYS.REJECT_SUCCESS] = id
       res.redirect(journeyBase + '/application-details?id=' + encodeURIComponent(id))
     })
 
-    // Add-note POST for the activity timeline.
+    // Add-note POST for the activity timeline. The shared timeline names its
+    // hidden id field `orgId`, so accept either rather than making the shared
+    // component workflow-aware.
     router.post(routeBase + '/add-note', function (req, res) {
-      var id = req.body.ref
+      var id = req.body.ref || req.body.orgId
       var text = req.body['comment-text']
       var currentUser = req.session.data['currentUser'] || {}
       var detailsUrl = journeyBase + '/application-details?id=' + encodeURIComponent(id)
@@ -882,30 +917,30 @@ function registerManageEnrolmentAllocationRoutes (router) {
   // EA TEAM LEAD JOURNEY
   // ============================================
 
-  router.get('/caseworking/manage-enrolment/allocation/team-lead/scenario', function (req, res) {
-    applyPersonaForJourney(req, 'team-lead')
-    res.render(VIEW + '/team-lead/scenario', { version: version })
+  router.get('/caseworking/manage-enrolment/allocation/admin-user/scenario', function (req, res) {
+    applyPersonaForJourney(req, 'admin-user')
+    res.render(VIEW + '/admin-user/scenario', { version: version })
   })
 
-  router.get('/caseworking/manage-enrolment/allocation/team-lead/applications', function (req, res) {
-    renderListPage(req, res, 'team-lead')
+  router.get('/caseworking/manage-enrolment/allocation/admin-user/applications', function (req, res) {
+    renderListPage(req, res, 'admin-user')
   })
 
-  router.get('/caseworking/manage-enrolment/allocation/team-lead/application-details', function (req, res) {
-    renderDetailsPage(req, res, 'team-lead')
+  router.get('/caseworking/manage-enrolment/allocation/admin-user/application-details', function (req, res) {
+    renderDetailsPage(req, res, 'admin-user')
   })
 
   // ------------------------------------------
-  // Multi-select assign-to-caseworker flow (two steps, mirrors CoC):
-  //   POST /assign-to-caseworker          — stash selected ids in session
-  //   GET  /assign-to-caseworker          — render the caseworker radio picker
-  //   POST /assign-to-caseworker/confirm  — apply allocations, banner, redirect
+  // Multi-select assign-to-basic-user flow (two steps, mirrors CoC):
+  //   POST /assign-to-basic-user          — stash selected ids in session
+  //   GET  /assign-to-basic-user          — render the caseworker radio picker
+  //   POST /assign-to-basic-user/confirm  — apply allocations, banner, redirect
   // ------------------------------------------
 
-  router.post('/caseworking/manage-enrolment/allocation/team-lead/assign-to-caseworker', function (req, res) {
-    var selected = cleanSelection(req.body['selected-refs'])
+  router.post('/caseworking/manage-enrolment/allocation/admin-user/assign-to-basic-user', function (req, res) {
+    var selected = cleanSelection(req.body['selected-orgs'])
     var applicationType = req.body['application-type'] === 'delegated-person' ? 'delegated-person' : 'approved-person'
-    var listUrl = BASE + '/team-lead/applications?application-type=' + applicationType + '&tab=pending'
+    var listUrl = BASE + '/admin-user/applications?application-type=' + applicationType + '&tab=pending'
 
     if (selected.length === 0) {
       req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'assign-caseworker', problem: 'empty' }
@@ -922,7 +957,7 @@ function registerManageEnrolmentAllocationRoutes (router) {
     }
 
     req.session.data[SESSION_KEYS.PENDING_ASSIGN] = { refs: selected, applicationType: applicationType }
-    res.redirect(BASE + '/team-lead/assign-to-caseworker')
+    res.redirect(BASE + '/admin-user/assign-to-basic-user')
   })
 
   // Build the locals object used by both the GET picker and the POST
@@ -954,29 +989,32 @@ function registerManageEnrolmentAllocationRoutes (router) {
     })
 
     return {
-      selectedApps: selectedApps,
+      wf: WF,
+      selectedRecords: selectedApps,
       selectedCount: selectedApps.length,
       members: radioMembers,
+      subNavValue: pending.applicationType,
       applicationType: pending.applicationType,
-      cancelHref: BASE + '/team-lead/applications?application-type=' + pending.applicationType + '&tab=pending',
+      cancelHref: BASE + '/admin-user/applications?application-type=' + pending.applicationType + '&tab=pending',
+      confirmUrl: BASE + '/admin-user/assign-to-basic-user/confirm',
       version: version
     }
   }
 
-  router.get('/caseworking/manage-enrolment/allocation/team-lead/assign-to-caseworker', function (req, res) {
-    applyPersonaForJourney(req, 'team-lead')
+  router.get('/caseworking/manage-enrolment/allocation/admin-user/assign-to-basic-user', function (req, res) {
+    applyPersonaForJourney(req, 'admin-user')
     var locals = buildAssignPickerLocals(req)
     if (!locals) {
-      return res.redirect(BASE + '/team-lead/applications')
+      return res.redirect(BASE + '/admin-user/applications')
     }
-    res.render(VIEW + '/team-lead/assign-to-caseworker', locals)
+    res.render('v3/includes/allocation/assign-to-basic-user.njk', locals)
   })
 
-  router.post('/caseworking/manage-enrolment/allocation/team-lead/assign-to-caseworker/confirm', function (req, res) {
+  router.post('/caseworking/manage-enrolment/allocation/admin-user/assign-to-basic-user/confirm', function (req, res) {
     var pending = req.session.data[SESSION_KEYS.PENDING_ASSIGN]
     var memberId = req.body['assign-to']
     if (!pending || !pending.refs || pending.refs.length === 0) {
-      return res.redirect(BASE + '/team-lead/assign-to-caseworker')
+      return res.redirect(BASE + '/admin-user/assign-to-basic-user')
     }
 
     var members = getTeamMembers()
@@ -986,13 +1024,13 @@ function registerManageEnrolmentAllocationRoutes (router) {
     if (!validMember) {
       var locals = buildAssignPickerLocals(req)
       if (!locals) {
-        return res.redirect(BASE + '/team-lead/assign-to-caseworker')
+        return res.redirect(BASE + '/admin-user/assign-to-basic-user')
       }
       locals.errors = {
         summary: [{ text: 'Select a caseworker', href: '#assign-to' }],
         assignTo: { text: 'Select a caseworker' }
       }
-      return res.render(VIEW + '/team-lead/assign-to-caseworker', locals)
+      return res.render('v3/includes/allocation/assign-to-basic-user.njk', locals)
     }
 
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
@@ -1009,16 +1047,16 @@ function registerManageEnrolmentAllocationRoutes (router) {
     }
     delete req.session.data[SESSION_KEYS.PENDING_ASSIGN]
 
-    res.redirect(BASE + '/team-lead/applications?application-type=' + pending.applicationType + '&tab=pending')
+    res.redirect(BASE + '/admin-user/applications?application-type=' + pending.applicationType + '&tab=pending')
   })
 
   // ------------------------------------------
   // POST /team-lead/unassign — bulk unassign back to the pool.
   // ------------------------------------------
-  router.post('/caseworking/manage-enrolment/allocation/team-lead/unassign', function (req, res) {
-    var selected = cleanSelection(req.body['selected-refs'])
+  router.post('/caseworking/manage-enrolment/allocation/admin-user/unassign', function (req, res) {
+    var selected = cleanSelection(req.body['selected-orgs'])
     var applicationType = req.body['application-type'] === 'delegated-person' ? 'delegated-person' : 'approved-person'
-    var listUrl = BASE + '/team-lead/applications?application-type=' + applicationType + '&tab=pending'
+    var listUrl = BASE + '/admin-user/applications?application-type=' + applicationType + '&tab=pending'
 
     if (selected.length === 0) {
       req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'unassign', problem: 'empty' }
@@ -1050,8 +1088,8 @@ function registerManageEnrolmentAllocationRoutes (router) {
   // ------------------------------------------
   // POST /team-lead/assign-to-me — team leads can pick up unassigned work.
   // ------------------------------------------
-  router.post('/caseworking/manage-enrolment/allocation/team-lead/assign-to-me', function (req, res) {
-    handleAssignToMe(req, res, 'team-lead')
+  router.post('/caseworking/manage-enrolment/allocation/admin-user/assign-to-me', function (req, res) {
+    handleAssignToMe(req, res, 'admin-user')
   })
 
   // ------------------------------------------
@@ -1071,35 +1109,38 @@ function registerManageEnrolmentAllocationRoutes (router) {
       .find(function (x) { return x.id === memberId }) || { awaitingReview: 0 }
 
     return {
+      wf: WF,
       memberId: member.id,
       memberName: member.name,
+      subNavValue: applicationType,
       applicationType: applicationType,
       poolCount: poolCount,
       currentCaseload: w.awaitingReview,
-      cancelHref: BASE + '/team-lead/applications?application-type=' + applicationType + '&tab=pending',
+      formAction: BASE + '/admin-user/assign-count',
+      cancelHref: BASE + '/admin-user/applications?application-type=' + applicationType + '&tab=pending',
       version: version
     }
   }
 
-  router.get('/caseworking/manage-enrolment/allocation/team-lead/assign-count', function (req, res) {
-    applyPersonaForJourney(req, 'team-lead')
+  router.get('/caseworking/manage-enrolment/allocation/admin-user/assign-count', function (req, res) {
+    applyPersonaForJourney(req, 'admin-user')
     seedAllocationsIfEmpty(req)
     var applicationType = req.query['application-type'] === 'delegated-person' ? 'delegated-person' : 'approved-person'
     var locals = buildAssignCountLocals(req, req.query.member, applicationType)
     if (!locals) {
-      return res.redirect(BASE + '/team-lead/applications')
+      return res.redirect(BASE + '/admin-user/applications')
     }
-    res.render(VIEW + '/team-lead/assign-count', locals)
+    res.render('v3/includes/allocation/assign-count.njk', locals)
   })
 
-  router.post('/caseworking/manage-enrolment/allocation/team-lead/assign-count', function (req, res) {
-    applyPersonaForJourney(req, 'team-lead')
+  router.post('/caseworking/manage-enrolment/allocation/admin-user/assign-count', function (req, res) {
+    applyPersonaForJourney(req, 'admin-user')
     seedAllocationsIfEmpty(req)
     var applicationType = req.body['application-type'] === 'delegated-person' ? 'delegated-person' : 'approved-person'
     var memberId = req.body['member']
     var locals = buildAssignCountLocals(req, memberId, applicationType)
     if (!locals) {
-      return res.redirect(BASE + '/team-lead/applications')
+      return res.redirect(BASE + '/admin-user/applications')
     }
 
     var raw = (req.body['assign-count'] || '').toString().trim()
@@ -1116,7 +1157,7 @@ function registerManageEnrolmentAllocationRoutes (router) {
     if (error) {
       locals.errors = { summary: [{ text: error, href: '#assign-count' }], count: { text: error } }
       locals.countValue = raw
-      return res.render(VIEW + '/team-lead/assign-count', locals)
+      return res.render('v3/includes/allocation/assign-count.njk', locals)
     }
 
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
@@ -1132,24 +1173,24 @@ function registerManageEnrolmentAllocationRoutes (router) {
       count: assigned,
       memberName: locals.memberName
     }
-    res.redirect(BASE + '/team-lead/applications?application-type=' + applicationType + '&tab=pending')
+    res.redirect(BASE + '/admin-user/applications?application-type=' + applicationType + '&tab=pending')
   })
 
   // ============================================
   // EA CASEWORKER JOURNEY
   // ============================================
 
-  router.get('/caseworking/manage-enrolment/allocation/caseworker/scenario', function (req, res) {
-    applyPersonaForJourney(req, 'caseworker')
-    res.render(VIEW + '/caseworker/scenario', { version: version })
+  router.get('/caseworking/manage-enrolment/allocation/basic-user/scenario', function (req, res) {
+    applyPersonaForJourney(req, 'basic-user')
+    res.render(VIEW + '/basic-user/scenario', { version: version })
   })
 
-  router.get('/caseworking/manage-enrolment/allocation/caseworker/applications', function (req, res) {
-    renderListPage(req, res, 'caseworker')
+  router.get('/caseworking/manage-enrolment/allocation/basic-user/applications', function (req, res) {
+    renderListPage(req, res, 'basic-user')
   })
 
-  router.get('/caseworking/manage-enrolment/allocation/caseworker/application-details', function (req, res) {
-    renderDetailsPage(req, res, 'caseworker')
+  router.get('/caseworking/manage-enrolment/allocation/basic-user/application-details', function (req, res) {
+    renderDetailsPage(req, res, 'basic-user')
   })
 
   // Caseworker self-allocation removed — allocation is now managed by the team
@@ -1164,7 +1205,7 @@ function registerManageEnrolmentAllocationRoutes (router) {
       return res.redirect('/')
     }
 
-    var selected = cleanSelection(req.body['selected-refs'])
+    var selected = cleanSelection(req.body['selected-orgs'])
     var applicationType = req.body['application-type'] === 'delegated-person' ? 'delegated-person' : 'approved-person'
     var listUrl = BASE + '/' + personaKey + '/applications?application-type=' + applicationType + '&tab=pending'
 
@@ -1203,8 +1244,8 @@ function registerManageEnrolmentAllocationRoutes (router) {
   }
 
   // Accept / reject / add-note routes for both personas.
-  registerActionRoutes('team-lead')
-  registerActionRoutes('caseworker')
+  registerActionRoutes('admin-user')
+  registerActionRoutes('basic-user')
 
   // ============================================
   // TEAM-LEAD BULK DISTRIBUTE
@@ -1230,9 +1271,12 @@ function registerManageEnrolmentAllocationRoutes (router) {
       }
     })
 
-    res.render(VIEW + '/distribute-settings', {
+    res.render('v3/includes/allocation/distribute-settings.njk', {
+      wf: WF,
       teamMembers: teamMembers,
       unallocatedCount: unallocated.length,
+      formAction: BASE + '/distribute-settings',
+      backHref: BASE + '/admin-user/applications',
       version: version
     })
   })
@@ -1271,9 +1315,12 @@ function registerManageEnrolmentAllocationRoutes (router) {
       totalToAssign += reviewData[i].casesToAssign
     }
 
-    res.render(VIEW + '/distribute-review', {
+    res.render('v3/includes/allocation/distribute-review.njk', {
+      wf: WF,
       reviewData: reviewData,
       totalToAssign: totalToAssign,
+      settingsHref: BASE + '/distribute-settings',
+      formAction: BASE + '/distribute-review',
       version: version
     })
   })
@@ -1290,7 +1337,7 @@ function registerManageEnrolmentAllocationRoutes (router) {
     delete req.session.data[SESSION_KEYS.BULK_STATUS]
 
     req.session.data[SESSION_KEYS.SUCCESS_BANNER] = { type: 'distribute', count: count }
-    res.redirect(BASE + '/team-lead/applications')
+    res.redirect(BASE + '/admin-user/applications')
   })
 }
 
@@ -1323,7 +1370,7 @@ function getCaseworkerActiveItems (req, currentUserId, ver) {
         dateLabel: a.applicationDate || '',
         dateIso: a.applicationDateIso || '',
         dateHeader: 'Application date',
-        detailHref: '/' + ver + '/caseworking/manage-enrolment/allocation/caseworker/application-details?id=' + encodeURIComponent(a.id)
+        detailHref: '/' + ver + '/caseworking/manage-enrolment/allocation/basic-user/application-details?id=' + encodeURIComponent(a.id)
       }
     })
 }

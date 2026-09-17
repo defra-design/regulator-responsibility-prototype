@@ -1,47 +1,23 @@
 {# ============================================================
-   EA Caseworker — packaging data submissions list page.
-   Mirrors the CoC allocation caseworker "Your tasks" view: caseworkers
-   no longer allocate their own work — the team lead manages allocation —
-   so the page shows only their own caseload, split across "Submissions to
-   action" and "Completed submissions" tabs. No checkboxes, no "Assign to
-   me", no pool tabs.
+   Basic user — packaging data submissions list page.
+   Renders the shared allocation list body in its own-work shape: basic users
+   do not allocate their own work — the admin user manages allocation — so the
+   page shows only their own caseload, split across "Submissions to action" and
+   "Completed submissions". No checkboxes, no "Assign to me", no pool tabs.
    ============================================================ #}
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  Manage packaging data submissions — Caseworker — pEPR – GOV.UK
+  Manage packaging data submissions — Basic user — pEPR – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
-  {{ govukBackLink({
-    text: "Back",
-    href: "/"
-  }) }}
+  {{ govukBackLink({ text: "Back", href: "/" }) }}
 {% endblock %}
 
 {% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-full">
-
-    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Manage packaging data submissions</h1>
-
-    {# ── Search ───────────────────────────────────── #}
-    {% set pagePath = "/" + version + "/caseworking/manage-packaging-data/allocation/caseworker/submissions" %}
-    {% set detailBasePath = "/" + version + "/caseworking/manage-packaging-data/allocation/caseworker/submission-details" %}
-    {% set dataSourceId = "pd-caseworker-search" %}
-    {% include "v3/caseworking/manage-packaging-data/allocation/includes/search-panel.njk" %}
-
-    {# ── Producer-type sub-navigation ───────────────── #}
-    {% include "v3/caseworking/manage-packaging-data/allocation/includes/producer-type-sub-nav.njk" %}
-
-    {# ── Your tasks ─────────────────────────────────
-       Caseworkers no longer allocate their own work — the team lead manages
-       allocation — so the page shows only the submissions assigned to them.
-       No checkboxes, no "Assign to me" action, and no pool tabs. ── #}
-    {% set multiSelect = false %}
-    {% set mineOnly = true %}
-    {% include "v3/caseworking/manage-packaging-data/allocation/includes/submissions-tabs--allocation.njk" %}
-
-  </div>
-</div>
+  {% set journeyBase = "/" + version + "/caseworking/manage-packaging-data/allocation/basic-user" %}
+  {% set dataSourceId = "pd-caseworker-search" %}
+  {% set mineOnly = true %}
+  {% include "v3/includes/allocation/list-body.njk" %}
 {% endblock %}
