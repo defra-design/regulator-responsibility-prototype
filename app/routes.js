@@ -831,7 +831,8 @@ const DOCS_AREAS = {
       docs: [
         'problem-statement-supporting-regulators',
         'vision-outcomes-and-measures-diagram',
-        'opportunity-areas'
+        'opportunity-areas',
+        'regulator-tooling-opportunities'
       ]
     },
     {
