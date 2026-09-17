@@ -7,7 +7,7 @@
 //
 // Every v3 allocation journey — certificates of compliance and each
 // cdp-migration workflow — draws its list table from
-// `app/views/v3/shared/allocation/submissions-tabs.njk`. That component takes
+// `app/views/v3/includes/allocation/submissions-tabs.njk`. That component takes
 // no workflow knowledge of its own: it iterates a `columns` array and a `tabs`
 // array built here. Adding a workflow is a config entry, not a new template,
 // so the table markup cannot drift between workflows.

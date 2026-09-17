@@ -62,7 +62,7 @@
     {% set pagePath = "/" + version + "/certificates-of-compliance/allocation/self-organising/certificates" %}
     {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/self-organising/certificate-details" %}
     {% set dataSourceId = "self-organising-search-data" %}
-    {% include "v3/shared/allocation/search-panel.njk" %}
+    {% include "v3/includes/allocation/search-panel.njk" %}
 
     {# ── Action form wraps the tabs so checkbox selections submit together.
        Pending tab: "Assign to me" → assign-to-me. Every row is selectable —
@@ -79,7 +79,7 @@
       {% set selectableWhen = 'all' %}
       {% set showSelectAll = true %}
       {% set mineFormAction = "/" + version + "/certificates-of-compliance/allocation/self-organising/unassign-self" %}
-      {% include "v3/shared/allocation/submissions-tabs.njk" %}
+      {% include "v3/includes/allocation/submissions-tabs.njk" %}
     </form>
 
   </div>

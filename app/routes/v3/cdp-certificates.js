@@ -7,7 +7,7 @@
 // user who allocates the queue, a basic user who reviews what they are given.
 //
 // There is no journey logic here. The pages come from
-// app/views/v3/shared/allocation/, the routes from app/lib/allocation-journey.js
+// app/views/v3/includes/allocation/, the routes from app/lib/allocation-journey.js
 // and the list shape from app/lib/allocation-workflows.js — where this workflow
 // shares the certificates column builders outright, so the two certificate
 // lists cannot show different things.

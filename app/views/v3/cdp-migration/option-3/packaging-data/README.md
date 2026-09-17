@@ -18,7 +18,7 @@ Part of the `cdp-migration/option-3/` end-to-end journey — see
 ## What is in this folder
 
 Almost nothing, and that is the point. The pages are
-`app/views/v3/shared/allocation/` — the same list body, table, search panel,
+`app/views/v3/includes/allocation/` — the same list body, table, search panel,
 sub-nav, allocation panel, activity timeline and detail page the certificates,
 registration and approved-persons journeys render. These four files only name
 the shared body and set the journey's own base path.

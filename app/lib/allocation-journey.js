@@ -15,7 +15,7 @@
 // Pairs with:
 //   app/lib/allocation-workflows.js    what the list shows
 //   app/lib/allocation-list-view.js    turning that into rows
-//   app/views/v3/shared/allocation/    the pages themselves
+//   app/views/v3/includes/allocation/    the pages themselves
 //
 // Exports: registerAllocationJourney
 // ============================================
@@ -566,7 +566,7 @@ function registerAllocationJourney (router, cfg) {
   // Both decision shapes are shared pages: a yes/no confirmation, or a reason
   // the organisation will be told.
   function actionView (action) {
-    return 'v3/shared/allocation/action-' + action.kind + '.njk'
+    return 'v3/includes/allocation/action-' + action.kind + '.njk'
   }
 
   ;['admin-user', 'basic-user'].forEach(function (personaKey) {
@@ -715,7 +715,7 @@ function registerAllocationJourney (router, cfg) {
     applyPersona(req, 'admin-user')
     var locals = assignPickerLocals(req)
     if (!locals) return res.redirect(adminBase + '/' + wf.listPage)
-    res.render('v3/shared/allocation/assign-to-basic-user.njk', locals)
+    res.render('v3/includes/allocation/assign-to-basic-user.njk', locals)
   })
 
   router.post(adminRoute + '/assign-to-basic-user/confirm', function (req, res) {
@@ -733,7 +733,7 @@ function registerAllocationJourney (router, cfg) {
         summary: [{ text: 'Select a caseworker', href: '#assign-to' }],
         assignTo: { text: 'Select a caseworker' }
       }
-      return res.render('v3/shared/allocation/assign-to-basic-user.njk', locals)
+      return res.render('v3/includes/allocation/assign-to-basic-user.njk', locals)
     }
 
     var allocations = req.session.data[KEYS.ALLOCATIONS] || {}
@@ -824,7 +824,7 @@ function registerAllocationJourney (router, cfg) {
     var subNavValue = req.query[wf.subNav.param] || wf.subNav.items[0].value
     var locals = assignCountLocals(req, req.query.member, subNavValue)
     if (!locals) return res.redirect(adminBase + '/' + wf.listPage)
-    res.render('v3/shared/allocation/assign-count.njk', locals)
+    res.render('v3/includes/allocation/assign-count.njk', locals)
   })
 
   router.post(adminRoute + '/assign-count', function (req, res) {
@@ -846,7 +846,7 @@ function registerAllocationJourney (router, cfg) {
     if (error) {
       locals.errors = { summary: [{ text: error, href: '#assign-count' }], count: { text: error } }
       locals.countValue = raw
-      return res.render('v3/shared/allocation/assign-count.njk', locals)
+      return res.render('v3/includes/allocation/assign-count.njk', locals)
     }
 
     var allocations = req.session.data[KEYS.ALLOCATIONS] || {}
@@ -869,7 +869,7 @@ function registerAllocationJourney (router, cfg) {
     var members = cfg.teamMembers()
     var allocations = req.session.data[KEYS.ALLOCATIONS] || {}
     var workload = workloadFor(all, allocations, members)
-    res.render('v3/shared/allocation/distribute-settings.njk', {
+    res.render('v3/includes/allocation/distribute-settings.njk', {
       wf: wf,
       teamMembers: members.map(function (m, i) {
         return { id: m.id, name: m.name, currentWorkload: workload[i] ? workload[i].totalAllocated : 0 }
@@ -907,7 +907,7 @@ function registerAllocationJourney (router, cfg) {
     var rows = cfg.teamMembers().map(function (m) {
       return { name: m.name, casesToAssign: counts[m.id] || 0 }
     })
-    res.render('v3/shared/allocation/distribute-review.njk', {
+    res.render('v3/includes/allocation/distribute-review.njk', {
       wf: wf,
       reviewData: rows,
       totalToAssign: rows.reduce(function (sum, r) { return sum + r.casesToAssign }, 0),

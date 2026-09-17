@@ -26,7 +26,7 @@ var version = 'v3'
 // Shared allocation view layer — the same components, column set and tab shape
 // the registration, packaging data and approved persons lists render. What is
 // particular to certificates is declared in allocation-workflows.js, not in a
-// copy of the page. See app/views/v3/shared/allocation/.
+// copy of the page. See app/views/v3/includes/allocation/.
 var workflows = require('../../lib/allocation-workflows')
 var listView = require('../../lib/allocation-list-view')
 var WF = workflows.certificates

@@ -52,7 +52,7 @@
         {% set selectableWhen = 'unallocated' %}
         <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/examples/assignment-action?part=self-assign" novalidate>
           <input type="hidden" name="producer-type" value="direct-producer">
-          {% include "v3/shared/allocation/submissions-tabs.njk" %}
+          {% include "v3/includes/allocation/submissions-tabs.njk" %}
         </form>
 
       {% elif part == 'unassign' %}
@@ -61,7 +61,7 @@
         {% set showSelectAll = true %}
         <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/examples/assignment-action?part=unassign" novalidate>
           <input type="hidden" name="producer-type" value="direct-producer">
-          {% include "v3/shared/allocation/submissions-tabs.njk" %}
+          {% include "v3/includes/allocation/submissions-tabs.njk" %}
         </form>
 
       {% else %}
@@ -70,7 +70,7 @@
         {% set showSelectAll = true %}
         <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/examples/assignment-action?part=bulk-assign" novalidate>
           <input type="hidden" name="producer-type" value="direct-producer">
-          {% include "v3/shared/allocation/submissions-tabs.njk" %}
+          {% include "v3/includes/allocation/submissions-tabs.njk" %}
         </form>
       {% endif %}
 

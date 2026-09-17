@@ -46,12 +46,12 @@ Four of the six are built, and they are built the same way.
 
 Three of them — approved persons, packaging data, certificates — hold no list
 page, table or detail page of their own. Those are
-`app/views/v3/shared/allocation/`, and each workflow is a declaration of what it
+`app/views/v3/includes/allocation/`, and each workflow is a declaration of what it
 shows plus a data adapter:
 
 | Where | What it holds |
 |-------|---------------|
-| `app/views/v3/shared/allocation/` | every page and component |
+| `app/views/v3/includes/allocation/` | every page and component |
 | `app/lib/allocation-workflows.js` | columns, tabs, headings, status vocabulary |
 | `app/lib/allocation-list-view.js` | turning that into rows and sort values |
 | `app/lib/allocation-journey.js` | the allocation model and every route |

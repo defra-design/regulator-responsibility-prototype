@@ -32,7 +32,7 @@ var dataComparison = require('../../lib/data-comparison-engine')
 // Shared allocation view layer — the workflow's declared list shape, and the
 // helper that turns it into the tabs the shared components render. Registration
 // draws its list table, search panel, sub-nav, allocation panel and activity
-// timeline from app/views/v3/shared/allocation/, the same set the certificates
+// timeline from app/views/v3/includes/allocation/, the same set the certificates
 // journey uses, so the two cannot drift apart.
 var workflows = require('../../lib/allocation-workflows')
 var listView = require('../../lib/allocation-list-view')

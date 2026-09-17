@@ -97,10 +97,10 @@
     {% set pagePath = journeyBase + "/" + wf.listPage %}
     {% set detailBasePath = journeyBase + "/" + wf.detailPage %}
     {% set searchActionBase = journeyBase %}
-    {% include "v3/shared/allocation/search-panel.njk" %}
+    {% include "v3/includes/allocation/search-panel.njk" %}
 
     {# ── Sub-navigation ───────────────────────────── #}
-    {% include "v3/shared/allocation/sub-nav.njk" %}
+    {% include "v3/includes/allocation/sub-nav.njk" %}
 
     {% if not mineOnly %}
       {# ── Allocation progress + bulk assign ─────────
@@ -126,7 +126,7 @@
         {% set selectableWhen = 'all' %}
         {% set showSelectAll = true %}
         {% set mineActionable = true %}
-        {% include "v3/shared/allocation/submissions-tabs.njk" %}
+        {% include "v3/includes/allocation/submissions-tabs.njk" %}
       </form>
     {% else %}
       {# ── Your tasks ─────────────────────────────────
@@ -134,7 +134,7 @@
            allocation — so this is their own caseload only. No checkboxes, no
            "Assign to me", no pool tabs. ── #}
       {% set multiSelect = false %}
-      {% include "v3/shared/allocation/submissions-tabs.njk" %}
+      {% include "v3/includes/allocation/submissions-tabs.njk" %}
     {% endif %}
 
   </div>

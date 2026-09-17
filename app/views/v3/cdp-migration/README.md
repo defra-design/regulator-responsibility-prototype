@@ -51,7 +51,7 @@ never show up in another.
 - **Views** — an option only includes files from its own folder. To reuse a
   page from elsewhere, copy it in; don't include it from its source, or a later
   change there leaks into the option. The one shared set is
-  `app/views/v3/shared/allocation/`, which option 3 renders through its route
+  `app/views/v3/includes/allocation/`, which option 3 renders through its route
   adapters.
 - **Links** — absolute links carry the option in the path,
   `/v3/cdp-migration/option-N/…`. Option 1 keeps v0's relative links, which
@@ -83,7 +83,7 @@ never show up in another.
 4. **Routes, if the pages need data or a POST handler:**
    - *An allocation workflow* (as option 3 has): copy its adapter from
      `app/routes/v3/cdp-*.js` and change `base`, `routeBase`, `viewPath` and
-     `sessionPrefix`. The pages come from `app/views/v3/shared/allocation/`, so
+     `sessionPrefix`. The pages come from `app/views/v3/includes/allocation/`, so
      only the small per-role files in the section folder need copying.
    - *Anything else*: add the routes to the option's route file. If it has none
      yet, create `app/routes/v3/cdp-migration-option-N.js` and register it in

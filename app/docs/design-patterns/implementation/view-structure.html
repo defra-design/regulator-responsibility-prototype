@@ -184,10 +184,10 @@ app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
                   <td class="govuk-table__cell"><span class="vs-yes">Yes</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><code>v3/shared/allocation/</code></td>
+                  <td class="govuk-table__cell"><code>v3/includes/allocation/</code></td>
                   <td class="govuk-table__cell">CSoC and cdp-migration</td>
                   <td class="govuk-table__cell">v3</td>
-                  <td class="govuk-table__cell">Right level, wrong name</td>
+                  <td class="govuk-table__cell"><span class="vs-yes">Yes</span></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><code>main/includes/detail-body.njk</code> and its two siblings</td>
@@ -235,9 +235,15 @@ app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
                   <td class="govuk-table__cell"><code>v3/includes/</code></td>
                   <td class="govuk-table__cell">3</td>
                 </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>v3/shared/allocation/</code></td>
+                  <td class="govuk-table__cell"><code>v3/includes/allocation/</code></td>
+                  <td class="govuk-table__cell">41 referencing files; 15 files moved</td>
+                </tr>
               </tbody>
             </table>
             <p class="govuk-body">All 26 affected pages render identical HTML against baselines captured before the first move, whitespace and blank-line normalised. <code>app/views/includes/</code> now holds only what is genuinely prototype-wide: <code>defra-chrome/</code>, <code>milestone-changes.njk</code> and <code>page-context-card.njk</code>.</p>
+            <p class="govuk-body">The allocation move was verified the same way, against 15 URLs: the six list pages, three detail pages and six action pages of the three option 3 journeys. All 15 are identical. The two decision screens were also driven by POST — an empty body re-renders each with its error summary, and answering "no" to a confirmation still redirects back to the detail page. With <code>v3/shared/</code> now removed, no folder in the prototype carries the word "shared".</p>
 
             <h3 class="govuk-heading-m">Still to do</h3>
             <table class="govuk-table">
@@ -250,30 +256,17 @@ app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
               </thead>
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><code>v3/shared/allocation/</code></td>
-                  <td class="govuk-table__cell"><code>v3/includes/allocation/</code></td>
-                  <td class="govuk-table__cell">41, of which 5 are README mentions and 3 are lib files</td>
-                </tr>
-                <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><code>main/includes/detail-body.njk</code>, <code>cancelled-submission-body.njk</code>, <code>certificates-page-header.njk</code></td>
                   <td class="govuk-table__cell"><code>v3/includes/</code></td>
                   <td class="govuk-table__cell">7</td>
                 </tr>
               </tbody>
             </table>
-            <h3 class="govuk-heading-m">Why the allocation move stopped</h3>
-            <p class="govuk-body">It was not attempted, because the part of it most likely to break cannot be checked by fetching pages.</p>
-            <p class="govuk-body"><code>app/lib/allocation-journey.js:569</code> builds a template path at run time: <code>'v3/shared/allocation/action-' + action.kind + '.njk'</code>. The kind is only ever <code>confirm</code> or <code>reason</code>, so the set is closed and both files exist — but a wrong prefix would throw when someone presses Accept or Reject, not when a page loads. Every other file in the move is reached by loading a list or a detail page, and those are covered.</p>
-            <p class="govuk-body">Three things together close off the check:</p>
-            <ul class="govuk-list govuk-list--bullet">
-              <li>Only the three factory journeys under cdp-migration option 3 render those two templates.</li>
-              <li>Those journeys seed their queue into the session on first view, and seeding does not happen for a scripted request, so their lists come back empty and offer no record to act on.</li>
-              <li>The standalone certificates journey does have working Accept and Cancel pages, but <code>allocation.js</code> renders its own copies of them, so exercising it proves nothing about the shared pair.</li>
-            </ul>
-            <p class="govuk-body">So the move is safe to make, and then needs a person to open a seeded option 3 journey in a browser and press Accept and Reject once each. Until that is possible, moving 41 files on a check that cannot see the two riskiest of them is the wrong trade.</p>
-
-            <h3 class="govuk-heading-m">Open question: the option 3 queues</h3>
-            <p class="govuk-body">The option 3 admin lists render with no records for a scripted request, even with a session cookie held across calls. This looks like the per-session seeding above rather than a fault, and it is not caused by the moves — but that has not been proved against an earlier commit, so it is written down rather than assumed. Worth a look on its own.</p>
+            <h3 class="govuk-heading-m">The allocation move, and a wrong reason for stopping</h3>
+            <p class="govuk-body">This move was held back once, on the grounds that the two decision screens could not be reached by fetching pages. That reasoning was wrong, and it is written down here because the way it was wrong is the useful part.</p>
+            <p class="govuk-body">The claim was that the option 3 queues seed per session, so a scripted request gets an empty list and no record to act on. The queues were never empty. The list page for that workflow is <code>certificates</code>, and the URL being fetched was <code>list</code> — which is not a route at all. The Prototype Kit auto-routes every file under <code>app/views/**</code>, so <code>list.njk</code> answered as a page with no route data behind it: full chrome, no rows, HTTP 200. A wrong URL returning 200 reads exactly like a real empty list.</p>
+            <p class="govuk-body">At the right URL the admin list returns 351 rows, and <code>?producer-type=compliance-scheme</code> narrows it to 29. The decision screens never needed a populated list either: the action route resolves its record through <code>cfg.loadRecords({})</code>, which reads the data files rather than the session, so any real id reaches them.</p>
+            <p class="govuk-body">The lesson is that a 200 is not evidence a page did anything. Check for the content you expect, not the status code — and when a page looks empty, confirm the URL is a route before concluding the data is missing.</p>
 
             <h3 class="govuk-heading-m">report-chart, and why it is no longer an exception</h3>
             <p class="govuk-body"><code>report-chart</code> now sits at <code>v3/macros/report-chart/</code>, moved there from the prototype root on 17 September 2026. The reason is that the chart design may want to change per version, and a component that can differ by version belongs inside the version folder.</p>
@@ -369,11 +362,11 @@ app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><code>&lt;version&gt;/includes/before-content.njk</code>, <code>footer.njk</code>, <code>language-selector.njk</code>, <code>changelog-modal.njk</code></td>
-                  <td class="govuk-table__cell">Layout chrome, not a shared library. All four layouts resolve <code>version ~ "/includes/…"</code>, so one expression serves v0 to v3 and each version holds its own copy. Renaming the folder is a 105-file edit for nothing. Moving <code>v3/shared/allocation/</code> <em>into</em> <code>v3/includes/</code> does not disturb this — it only adds a subfolder.</td>
+                  <td class="govuk-table__cell">Layout chrome, not a shared library. All four layouts resolve <code>version ~ "/includes/…"</code>, so one expression serves v0 to v3 and each version holds its own copy. Renaming the folder is a 105-file edit for nothing. Moving the allocation set <em>into</em> <code>v3/includes/</code> did not disturb this — it only added a subfolder.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell">The allocation file names</td>
-                  <td class="govuk-table__cell"><code>app/lib/allocation-journey.js:569</code> builds a template path at runtime: <code>'v3/shared/allocation/action-' + action.kind + '.njk'</code>. A rename that does not account for the constructed path fails only when that action runs, not at boot.</td>
+                  <td class="govuk-table__cell"><code>app/lib/allocation-journey.js:569</code> builds a template path at runtime: <code>'v3/includes/allocation/action-' + action.kind + '.njk'</code>. A rename that does not account for the constructed path fails only when that action runs, not at boot. The prefix was updated with the move and both kinds were exercised by GET and POST, but the constructed path is still the one thing here that a page fetch alone would not catch.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell">Anything directly under a served folder</td>
@@ -455,9 +448,9 @@ app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
               </tbody>
             </table>
 
-            <p class="govuk-body">Only <code>app/lib/allocation-journey.js</code> renders the <code>v3/shared/</code> copies. Every route file's own <code>VIEW</code> constant points at its own folder, so the standalone certificates journey and option 3's registration journey each render a bespoke copy while sharing the list views above them.</p>
+            <p class="govuk-body">Only <code>app/lib/allocation-journey.js</code> renders the <code>v3/includes/allocation/</code> copies. Every route file's own <code>VIEW</code> constant points at its own folder, so the standalone certificates journey and option 3's registration journey each render a bespoke copy while sharing the list views above them.</p>
 
-            <p class="govuk-body">The three caseworking folders went further: <code>manage-registration</code>, <code>manage-enrolment</code> and <code>manage-packaging-data</code> reference <code>shared/allocation</code> and <code>allocation-workflows</code> <strong>zero</strong> times each. They hand-copied the markup, and have since diverged in substance rather than wording — their workload table collapses the per-status columns into a single "Active caseload" and drops the "Assigned to me" row, so a team lead there sees less than one on the certificates journey.</p>
+            <p class="govuk-body">The three caseworking folders went further: <code>manage-registration</code>, <code>manage-enrolment</code> and <code>manage-packaging-data</code> reference <code>includes/allocation</code> and <code>allocation-workflows</code> <strong>zero</strong> times each. They hand-copied the markup, and have since diverged in substance rather than wording — their workload table collapses the per-status columns into a single "Active caseload" and drops the "Assigned to me" row, so a team lead there sees less than one on the certificates journey.</p>
 
             <p class="govuk-body">Their configuration already exists and is complete. <code>allocation-workflows.js</code> exports <code>registration</code> with 4 workload columns and 7 list columns, <code>packagingData</code> with 3 and 6, and <code>approvedPersons</code> with 3 and 6 — none of which any caseworking route reads. Its own header says that where two workflows look different on screen and it is not declared in that file, "that is drift, not design". This is a migration that was set up and never finished.</p>
 
@@ -471,7 +464,7 @@ app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
               <li>Capture the rendered HTML of one page per affected component as a baseline.</li>
               <li>Create the missing tiers: <code>v3/macros/</code>, <code>v3/certificates-of-compliance/macros/</code>, <code>v3/caseworking/includes/</code>.</li>
               <li>Move one component at a time, rewriting its path references, and diff the rendered HTML against the baseline. Whitespace-normalised, it must be identical — these moves change no page.</li>
-              <li>Rename <code>v3/shared/allocation/</code> to <code>v3/includes/allocation/</code> last, because it is the largest and the only one with a runtime-constructed path.</li>
+              <li>Move <code>v3/shared/allocation/</code> to <code>v3/includes/allocation/</code> last, because it is the largest and the only one with a runtime-constructed path. Done on 17 September 2026.</li>
               <li>Convert the two report tables to macros, to the govuk-frontend shape — a <code>macro.njk</code> taking params, a <code>template.njk</code> reading only <code>params.*</code>, and a <code>README.md</code>. Import the govuk component macros the template uses explicitly: a macro renders without the caller's context, so <code>govukTable</code> and the rest stop resolving and fail at runtime, not at boot.</li>
               <li>Give each component folder a <code>README.md</code> holding its params contract, if it does not have one.</li>
               <li>Replace the <code>Shared includes</code> section of <code>CLAUDE-REFERENCE.md</code>, which currently describes five v2-era organisation includes as though they were the general rule, with a pointer to this page.</li>

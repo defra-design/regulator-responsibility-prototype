@@ -4,7 +4,7 @@
 //
 // Every v3 allocation journey — certificates of compliance, registration,
 // packaging data, approved persons — renders the same shared components in
-// app/views/v3/shared/allocation/. This file is the ONLY place their
+// app/views/v3/includes/allocation/. This file is the ONLY place their
 // differences live: which columns the table shows, which tabs it has, what the
 // list is called, which field identifies a case.
 //
