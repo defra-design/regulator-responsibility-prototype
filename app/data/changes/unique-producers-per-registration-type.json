@@ -1,0 +1,25 @@
+{
+  "slug": "unique-producers-per-registration-type",
+  "title": "Give large and small producers their own organisation names",
+  "type": "fix",
+  "categories": ["data", "content"],
+  "date": "2026-09-17",
+  "why": "Seventeen organisations appeared as both a large producer and a small producer under the same name, so one producer looked as though it had registered twice.\n\n**The problem**\n\n- A large producer and a small producer are always different organisations.\n- Only a compliance scheme registers twice, once per producer size. A name sitting in both direct-producer lanes made a producer look like a scheme.\n- Each pair already had its own organisation ID, so the records were always separate. Only the name said otherwise.\n\n**What changed**\n\n- In every pair the large producer keeps the name and the small producer takes its own.\n- 18 records across 17 organisations. A.& S. Donaldson has two small records sharing one ID, and both take the same new name.\n- Where the original was a real company, such as Biffa, Suez, Veolia or Valpak, the new name is a neutral one rather than a near-copy, so the data does not imply a real company that does not exist.\n- The new names have not been through content design.\n\n**Also**\n\n- One of the four cancel-and-re-submit records is affected. The small producer's is now Donaldson Packaging (Midlands) Limited, distinct from the large producer's, so a re-submission is clearly a different producer in each lane.",
+  "pages": [
+    {
+      "label": "A name that now returns only the large producer",
+      "url": "/v3/cdp-migration/option-2/registration/index?producer-type=large-producer&reg-search=Packaging%20Solutions%20Ireland"
+    },
+    {
+      "label": "Direct producers: Small",
+      "url": "/v3/cdp-migration/option-2/registration/index?producer-type=small-producer"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Same name in both lanes",
+      "before": "changes/unique-producers-per-registration-type/before--same-name-in-both-lanes.png",
+      "after": "changes/unique-producers-per-registration-type/after--same-name-in-both-lanes.png"
+    }
+  ]
+}
