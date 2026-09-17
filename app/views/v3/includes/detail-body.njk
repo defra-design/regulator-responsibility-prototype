@@ -82,7 +82,7 @@
       }) }}
     {% endif %}
 
-    {% include version + "/certificates-of-compliance/main/includes/detail-status-block.njk" %}
+    {% include version + "/includes/detail-status-block.njk" %}
 
     <hr class="govuk-section-break govuk-section-break--l">
 
@@ -125,19 +125,19 @@
 
     {# Material obligations section #}
     <h2 class="govuk-heading-m">Recycling obligations</h2>
-    {% include version + "/certificates-of-compliance/main/includes/detail-materials.njk" %}
+    {% include version + "/includes/detail-materials.njk" %}
 
     <hr class="govuk-section-break govuk-section-break--l">
 
     {# Submission history section #}
     <h2 class="govuk-heading-m">Current year</h2>
-    {% include version + "/certificates-of-compliance/main/includes/detail-submission-history.njk" %}
+    {% include version + "/includes/detail-submission-history.njk" %}
 
     <hr class="govuk-section-break govuk-section-break--l">
 
     {# Previous certificates of compliance section #}
     <h2 class="govuk-heading-m">Previous years</h2>
-    {% include version + "/certificates-of-compliance/main/includes/detail-previous-certificates.njk" %}
+    {% include version + "/includes/detail-previous-certificates.njk" %}
 
     {# Action buttons — at the bottom of the page so regulators read all
        the information before deciding. The sticky-footer variant
@@ -146,7 +146,7 @@
     {% if not isMonitoring and cert.reviewStatus != 'Cancelled' and(cert.reviewStatus == 'Pending' or(cert.reviewStatus == 'Accepted' and not deadlinePassed)) %}
       {% if not stickyFooter %}
         <hr class="govuk-section-break govuk-section-break--l">
-        {% include version + "/certificates-of-compliance/main/includes/detail-action-buttons.njk" %}
+        {% include version + "/includes/detail-action-buttons.njk" %}
       {% endif %}
     {% endif %}
 
@@ -167,7 +167,7 @@
   <div class="v3-sticky-actions" role="region" aria-label="Actions">
     <div class="govuk-width-container">
       {% set secondaryClass = "govuk-button--inverse" %}
-      {% include version + "/certificates-of-compliance/main/includes/detail-action-buttons.njk" %}
+      {% include version + "/includes/detail-action-buttons.njk" %}
     </div>
   </div>
 {% endif %}

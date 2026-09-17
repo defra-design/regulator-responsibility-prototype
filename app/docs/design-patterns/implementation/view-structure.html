@@ -196,10 +196,10 @@ app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
                   <td class="govuk-table__cell"><span class="vs-yes">Yes</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><code>main/includes/detail-materials.njk</code> and four <code>detail-*</code> siblings</td>
+                  <td class="govuk-table__cell"><code>v3/includes/detail-materials.njk</code> and four <code>detail-*</code> siblings</td>
                   <td class="govuk-table__cell">CSoC main, allocation, exploration, caseworking, and <code>v3/includes/detail-body.njk</code></td>
                   <td class="govuk-table__cell">v3</td>
-                  <td class="govuk-table__cell"><span class="vs-no">No</span></td>
+                  <td class="govuk-table__cell"><span class="vs-yes">Yes</span></td>
                 </tr>
               </tbody>
             </table>
@@ -251,6 +251,11 @@ app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
                   <td class="govuk-table__cell"><code>v3/includes/</code></td>
                   <td class="govuk-table__cell">7</td>
                 </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">The five <code>detail-*</code> fragments <code>detail-body</code> renders</td>
+                  <td class="govuk-table__cell"><code>v3/includes/</code></td>
+                  <td class="govuk-table__cell">10 files, 25 include lines</td>
+                </tr>
               </tbody>
             </table>
             <p class="govuk-body">All 26 affected pages render identical HTML against baselines captured before the first move, whitespace and blank-line normalised. <code>app/views/includes/</code> now holds only what is genuinely prototype-wide: <code>defra-chrome/</code>, <code>milestone-changes.njk</code> and <code>page-context-card.njk</code>.</p>
@@ -260,8 +265,9 @@ app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
 
             <h3 class="govuk-heading-m">Still to do</h3>
             <p class="govuk-body">None of the original six. Every move identified in this audit has been made and verified.</p>
-            <p class="govuk-body">Moving <code>detail-body.njk</code> up to v3 did expose one more, though. It still reaches back down into <code>main/includes/</code> for five sibling fragments — <code>detail-status-block</code>, <code>detail-materials</code>, <code>detail-submission-history</code>, <code>detail-previous-certificates</code> and <code>detail-action-buttons</code>. They resolve, because the paths are absolute and those files did not move, but a file at v3 level depending on files at feature level means those five have v3 reach and are sitting one tier too low.</p>
-            <p class="govuk-body">One of them was already misplaced before any of this work: <code>detail-materials.njk</code> is included by <code>v3/caseworking/historical-certificates/certificate-details.njk</code>, which is outside certificates of compliance altogether. Its reach has been v3 all along.</p>
+            <p class="govuk-body">Moving <code>detail-body.njk</code> up to v3 exposed one more, which has since been made. It had reached back down into <code>main/includes/</code> for five sibling fragments — <code>detail-status-block</code>, <code>detail-materials</code>, <code>detail-submission-history</code>, <code>detail-previous-certificates</code> and <code>detail-action-buttons</code>. Those paths resolved, because they are absolute and the files had not moved, but a file at v3 level depending on files at feature level meant the five had v3 reach while sitting a tier below it. All five now sit in <code>v3/includes/</code> alongside the body that renders them, and nothing at v3 level depends on <code>main/</code> any more.</p>
+            <p class="govuk-body">Proving that move needed more care than the others, because four of the five only render conditionally. <code>detail-submission-history</code> wraps its whole table in <code>{% if cert.submissionHistory %}</code> and falls back to "No data", so the first records tried exercised the empty branch and the fragment looked unreached. A certificate with history in it — one that has been cancelled, or re-submitted — renders the table. Pick the record that exercises the branch you are trying to verify, or the diff proves nothing.</p>
+            <p class="govuk-body">One of them reaches outside certificates of compliance on paper: <code>detail-materials.njk</code> is included by <code>v3/caseworking/historical-certificates/certificate-details.njk</code>. That include line is real, so the path has to be maintained wherever the file sits — but the reach is structural rather than demonstrated. That caseworking page renders none of it today: its list at <code>regulator-index--historical</code> comes back with no rows, and the detail page returns 200 with no materials table for any organisation and year tried. Worth a separate look; it is not something these moves caused.</p>
             <h3 class="govuk-heading-m">The allocation move, and a wrong reason for stopping</h3>
             <p class="govuk-body">This move was held back once, on the grounds that the two decision screens could not be reached by fetching pages. That reasoning was wrong, and it is written down here because the way it was wrong is the useful part.</p>
             <p class="govuk-body">The claim was that the option 3 queues seed per session, so a scripted request gets an empty list and no record to act on. The queues were never empty. The list page for that workflow is <code>certificates</code>, and the URL being fetched was <code>list</code> — which is not a route at all. The Prototype Kit auto-routes every file under <code>app/views/**</code>, so <code>list.njk</code> answered as a page with no route data behind it: full chrome, no rows, HTTP 200. A wrong URL returning 200 reads exactly like a real empty list.</p>
@@ -453,6 +459,10 @@ app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
             <p class="govuk-body">The three caseworking folders went further: <code>manage-registration</code>, <code>manage-enrolment</code> and <code>manage-packaging-data</code> reference <code>includes/allocation</code> and <code>allocation-workflows</code> <strong>zero</strong> times each. They hand-copied the markup, and have since diverged in substance rather than wording — their workload table collapses the per-status columns into a single "Active caseload" and drops the "Assigned to me" row, so a team lead there sees less than one on the certificates journey.</p>
 
             <p class="govuk-body">Their configuration already exists and is complete. <code>allocation-workflows.js</code> exports <code>registration</code> with 4 workload columns and 7 list columns, <code>packagingData</code> with 3 and 6, and <code>approvedPersons</code> with 3 and 6 — none of which any caseworking route reads. Its own header says that where two workflows look different on screen and it is not declared in that file, "that is drift, not design". This is a migration that was set up and never finished.</p>
+
+            <p class="govuk-body">Moving the five <code>detail-*</code> fragments turned up the same pattern twice more, on a smaller scale. <code>exploration/auto-accept/includes/</code> holds its own copies of four of the five — <code>detail-materials</code>, <code>detail-submission-history</code>, <code>detail-previous-certificates</code> and <code>detail-action-buttons</code> — and takes only <code>detail-status-block</code> from the shared set. And <code>allocation/includes/detail-action-buttons.njk</code> contains no include at all: it duplicates the markup outright, its header saying it "mirrors" main's copy but routes through the allocation journey instead.</p>
+
+            <p class="govuk-body">Neither was touched by the moves, because neither points at the shared file — which is the point. A hand-copy is invisible to a path rewrite, so it cannot drift into a build error the way a stale include would. It just quietly stops matching. Both belong in the consolidation below rather than in a move.</p>
 
             <p class="govuk-body"><code>getWorkloadBreakdown</code> is written out five times — in <code>allocation.js</code>, <code>registration.js</code> and the three caseworking route files — and exists in no shared library. The five differ only in which status field they read and what they name the output buckets, so a fix to one has to be made by hand in four more.</p>
           </section>

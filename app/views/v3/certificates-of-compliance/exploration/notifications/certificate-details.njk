@@ -190,7 +190,7 @@
 
       {# Material obligations section #}
       <h2 class="govuk-heading-m">Material obligations</h2>
-      {% include version + "/certificates-of-compliance/main/includes/detail-materials.njk" %}
+      {% include version + "/includes/detail-materials.njk" %}
 
       {# Sticky action panel — only for pending/accepted, not monitoring or cancelled #}
       {% if not isMonitoring and cert.reviewStatus != 'Cancelled' %}
