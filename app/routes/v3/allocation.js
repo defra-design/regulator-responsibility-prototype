@@ -28,6 +28,7 @@ var version = 'v3'
 // particular to certificates is declared in allocation-workflows.js, not in a
 // copy of the page. See app/views/v3/includes/allocation/.
 var workflows = require('../../lib/allocation-workflows')
+var workloadLib = require('../../lib/allocation-workload')
 var listView = require('../../lib/allocation-list-view')
 var WF = workflows.certificates
 // The relevant year the list page is scoped to ("2026 relevant year" in the
@@ -812,51 +813,15 @@ function seedAllocationsIfEmpty (req) {
 // HELPER: Workload breakdown per caseworker
 // ============================================
 
+// One row per member, counted against the workflow's declared workload
+// columns. The count itself is the shared one; what makes a certificate's
+// figures particular — that they are read from the submission and the review
+// together — is declared as a predicate per column in the workflow config.
 function getWorkloadBreakdown (certs, allocations, teamMembers) {
-  return teamMembers.map(function (member) {
-    var allocated = certs.filter(function (c) {
-      return allocations[c.orgId] === member.id
-    })
-
-    var awaitingReview = allocated.filter(function (c) {
-      return c.reviewStatus === 'Pending' && c.submissionStatus !== 'Not submitted'
-    }).length
-
-    // Distribution by submission status — mirrors the tab definitions in
-    // buildListPageData so the per-caseworker figures reconcile with the
-    // Not submitted / Pending / Accepted tab counts. That includes counting
-    // the submission a cancellation leaves the producer owing, exactly as the
-    // Not submitted tab now lists it.
-    var notSubmitted = allocated.filter(function (c) {
-      return c.submissionStatus === 'Not submitted' ||
-             c.submissionStatus === 'Late' ||
-             c.reviewStatus === 'Cancelled'
-    }).length
-
-    var pending = allocated.filter(function (c) {
-      return c.submissionStatus !== 'Not submitted' &&
-             c.submissionStatus !== 'Late' &&
-             c.reviewStatus === 'Pending'
-    }).length
-
-    var accepted = allocated.filter(function (c) {
-      return c.reviewStatus === 'Accepted'
-    }).length
-
-    var cancelled = allocated.filter(function (c) {
-      return c.reviewStatus === 'Cancelled'
-    }).length
-
-    return {
-      id: member.id,
-      name: member.name,
-      totalAllocated: allocated.length,
-      awaitingReview: awaitingReview,
-      notSubmitted: notSubmitted,
-      pending: pending,
-      accepted: accepted,
-      cancelled: cancelled
-    }
+  return workloadLib.workloadFor(certs, allocations, teamMembers, {
+    idField: 'orgId',
+    columns: WF.workloadColumns,
+    activePredicate: WF.workloadActivePredicate
   })
 }
 

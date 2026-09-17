@@ -343,11 +343,42 @@ var certificates = {
   ownWorkTabs: ownWorkTabs({ toAction: 'To action', completed: 'Completed' }),
 
   headlineHeading: 'Pending submissions',
+  // A certificate's figure is not a single status: it is read from the
+  // submission and the review together, so each column carries its own test.
+  // These mirror the tab definitions, so the per-person figures reconcile with
+  // the Not submitted / Pending / Accepted tab counts above them — including
+  // counting the submission a cancellation leaves the producer owing, exactly
+  // as the Not submitted tab lists it.
   workloadColumns: [
-    { key: 'notSubmitted', label: 'Not submitted' },
-    { key: 'pending', label: 'Pending' },
-    { key: 'accepted', label: 'Accepted' }
+    {
+      key: 'notSubmitted',
+      label: 'Not submitted',
+      predicate: function (c) {
+        return c.submissionStatus === 'Not submitted' ||
+               c.submissionStatus === 'Late' ||
+               c.reviewStatus === 'Cancelled'
+      }
+    },
+    {
+      key: 'pending',
+      label: 'Pending',
+      predicate: function (c) {
+        return c.submissionStatus !== 'Not submitted' &&
+               c.submissionStatus !== 'Late' &&
+               c.reviewStatus === 'Pending'
+      }
+    },
+    {
+      key: 'accepted',
+      label: 'Accepted',
+      predicate: function (c) { return c.reviewStatus === 'Accepted' }
+    }
   ],
+  // The active caseload behind the heaviest-first sort: a certificate awaiting
+  // review, but not one that was never submitted.
+  workloadActivePredicate: function (c) {
+    return c.reviewStatus === 'Pending' && c.submissionStatus !== 'Not submitted'
+  },
   workloadRowAction: false,
   workloadCaption: 'Caseload by caseworker and submission status',
   distributeHref: function (base, subNavValue) {

@@ -23,10 +23,12 @@
 // Exports: workloadFor
 // ============================================
 
-// Does this record count towards this column?
-function matchesColumn (record, col) {
+// Does this record count towards this column? A column names its own field
+// where it needs to; otherwise the caller's `statusField` decides, so a
+// workflow whose records carry `registrationStatus` needs no remapping.
+function matchesColumn (record, col, defaultField) {
   if (typeof col.predicate === 'function') return col.predicate(record)
-  return record[col.statusField || 'status'] === col.status
+  return record[col.statusField || defaultField || 'status'] === col.status
 }
 
 // members  [{ id, name }] — everyone who could be holding one of these cases
@@ -51,7 +53,7 @@ function workloadFor (records, allocations, members, opts) {
 
     columns.forEach(function (col) {
       row[col.key] = held.filter(function (record) {
-        return matchesColumn(record, col)
+        return matchesColumn(record, col, o.statusField)
       }).length
     })
 
