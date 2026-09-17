@@ -41,11 +41,7 @@
   {
     heading: "View certificates and statements of compliance",
     body: "View, accept or cancel certificates and statements of compliance",
-    href: base + "/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=pending" if roleKey == "admin-user" else base + "/certificates-of-compliance/basic-user/certificates",
-    child: {
-      heading: "View reporting for certificates and statements of compliance",
-      href: "/" + version + "/certificates-of-compliance/allocation/admin-user/dp-report"
-    }
+    href: base + "/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=pending" if roleKey == "admin-user" else base + "/certificates-of-compliance/basic-user/certificates"
   }
 ] %}
 
@@ -54,20 +50,7 @@
     {% if not (service.adminOnly and roleKey != "admin-user") %}
       <li>
         <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ service.href }}">{{ service.heading }}</a>
-        <p class="govuk-body govuk-!-margin-top-2{% if service.child %} govuk-!-margin-bottom-2{% endif %}">{{ service.body }}</p>
-
-        {% if service.child %}
-          {# The report is not a service of its own — it reports on the
-             certificates the link above manages. At the same size and weight
-             as the things a regulator comes here to do, it read as one more of
-             them. A bullet under its parent says what it is: somewhere you go
-             from certificates, not somewhere you start. #}
-          <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
-            <li>
-              <a class="govuk-link govuk-link--no-visited-state" href="{{ service.child.href }}">{{ service.child.heading }}</a>
-            </li>
-          </ul>
-        {% endif %}
+        <p class="govuk-body govuk-!-margin-top-2">{{ service.body }}</p>
       </li>
     {% endif %}
   {% endfor %}
