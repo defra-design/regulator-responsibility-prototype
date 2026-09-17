@@ -7,7 +7,7 @@
 
   <!-- Index metadata — read by the /docs listing. Keep these accurate. -->
   <title>Where reusable view code lives</title>
-  <meta name="description" content="One rule for placing shared Nunjucks — scope comes from folder position — plus an audit of what sits in the wrong place and which includes should be macros.">
+  <meta name="description" content="One rule for placing shared Nunjucks — scope comes from folder position — plus an audit of what sits in the wrong place, which includes should be macros, and where copies have drifted apart.">
   <meta name="artifact-type" content="reference">
   <meta name="artifact-date" content="2026-09-17">
 
@@ -55,6 +55,7 @@
               <li class="moj-side-navigation__item"><a href="#misplaced">What is in the wrong place</a></li>
               <li class="moj-side-navigation__item"><a href="#macros">Which should be macros</a></li>
               <li class="moj-side-navigation__item"><a href="#fixed">What cannot move</a></li>
+              <li class="moj-side-navigation__item"><a href="#drift">Where copies have drifted</a></li>
               <li class="moj-side-navigation__item"><a href="#plan">The plan</a></li>
             </ol>
           </nav>
@@ -356,6 +357,83 @@ app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
             </table>
           </section>
 
+          <section id="drift">
+            <h2 class="govuk-heading-l">Where copies have drifted</h2>
+            <p class="govuk-body">Putting a fragment in the right folder is only half the goal. Reuse holds only if the copies that already exist stay in step. Every figure below was measured by diffing the files, not by reading them, and the answer came back opposite in the two places it was asked.</p>
+
+            <h3 class="govuk-heading-m">Deliberate, and staying that way</h3>
+            <p class="govuk-body">The version chrome differs between v0, v1, v2 and v3, and it is meant to.</p>
+            <table class="govuk-table">
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">File</th>
+                  <th scope="col" class="govuk-table__header">Lines differing from v3</th>
+                  <th scope="col" class="govuk-table__header">Why</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>before-content.njk</code></td>
+                  <td class="govuk-table__cell">v0: 15, v1: 9, v2: 29</td>
+                  <td class="govuk-table__cell">v2's is a phase banner. v3's is a grid holding the back link and the language selector, because the v3 layout renders its own banner inline. Two different components that happen to share a filename.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>footer.njk</code></td>
+                  <td class="govuk-table__cell">v0: 14, v1: 14, v2: 14</td>
+                  <td class="govuk-table__cell">v3's carries an "Advance past deadline" prototype tool that posts to <code>/v3/certificates-of-compliance/main/advance-deadline</code>. No other version has that route, so no other version can carry the tool.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>language-selector.njk</code></td>
+                  <td class="govuk-table__cell">None</td>
+                  <td class="govuk-table__cell">Identical in v0, v1 and v3. v2 has no copy and its layout does not ask for one.</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="govuk-body">v1 and v2 are finished. A completed version standing still while v3 moves on is the design, not a defect. It is written down here so that nobody reads the diff later and "fixes" it.</p>
+
+            <h3 class="govuk-heading-m">Drift, to be consolidated</h3>
+            <p class="govuk-body">The allocation action pages exist in up to six copies each, and the copies have pulled apart.</p>
+            <table class="govuk-table">
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Page</th>
+                  <th scope="col" class="govuk-table__header">Copies</th>
+                  <th scope="col" class="govuk-table__header">Lines differing from the shared one</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>distribute-settings.njk</code></td>
+                  <td class="govuk-table__cell">6</td>
+                  <td class="govuk-table__cell">24 to 68, out of about 95</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>distribute-review.njk</code></td>
+                  <td class="govuk-table__cell">5</td>
+                  <td class="govuk-table__cell">18 to 35</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>assign-count.njk</code></td>
+                  <td class="govuk-table__cell">5</td>
+                  <td class="govuk-table__cell">30 to 36</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>assign-to-basic-user.njk</code></td>
+                  <td class="govuk-table__cell">3</td>
+                  <td class="govuk-table__cell">47 to 57</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p class="govuk-body">Only <code>app/lib/allocation-journey.js</code> renders the <code>v3/shared/</code> copies. Every route file's own <code>VIEW</code> constant points at its own folder, so the standalone certificates journey and option 3's registration journey each render a bespoke copy while sharing the list views above them.</p>
+
+            <p class="govuk-body">The three caseworking folders went further: <code>manage-registration</code>, <code>manage-enrolment</code> and <code>manage-packaging-data</code> reference <code>shared/allocation</code> and <code>allocation-workflows</code> <strong>zero</strong> times each. They hand-copied the markup, and have since diverged in substance rather than wording — their workload table collapses the per-status columns into a single "Active caseload" and drops the "Assigned to me" row, so a team lead there sees less than one on the certificates journey.</p>
+
+            <p class="govuk-body">Their configuration already exists and is complete. <code>allocation-workflows.js</code> exports <code>registration</code> with 4 workload columns and 7 list columns, <code>packagingData</code> with 3 and 6, and <code>approvedPersons</code> with 3 and 6 — none of which any caseworking route reads. Its own header says that where two workflows look different on screen and it is not declared in that file, "that is drift, not design". This is a migration that was set up and never finished.</p>
+
+            <p class="govuk-body"><code>getWorkloadBreakdown</code> is written out five times — in <code>allocation.js</code>, <code>registration.js</code> and the three caseworking route files — and exists in no shared library. The five differ only in which status field they read and what they name the output buckets, so a fix to one has to be made by hand in four more.</p>
+          </section>
+
           <section id="plan">
             <h2 class="govuk-heading-l">The plan</h2>
             <p class="govuk-body">In this order, because each step is provable before the next starts.</p>
@@ -370,9 +448,14 @@ app/views/v3/certificates-of-compliance/main/includes/  one feature</code></pre>
             </ol>
             <p class="govuk-body">No change record is needed for any of it. These are refactors with no visual change, and the diff in step 3 is the evidence.</p>
 
-            <h3 class="govuk-heading-m">Not in this plan</h3>
-            <p class="govuk-body">Three caseworking folders — <code>manage-registration</code>, <code>manage-enrolment</code>, <code>manage-packaging-data</code> — hand-copied the allocation markup instead of rendering the shared set, and have since diverged from it: their workload table collapses the per-status columns into one and drops the "Assigned to me" row. <code>app/lib/allocation-workflows.js</code> already holds finished <code>registration</code>, <code>packagingData</code> and <code>approvedPersons</code> configs for them, so the migration was set up and never finished. <code>getWorkloadBreakdown</code> is also written out five times across route files.</p>
-            <p class="govuk-body">That is a larger piece of work with its own visible consequences, and it needs its own change record. Moving files first makes it smaller, not harder.</p>
+            <h3 class="govuk-heading-m">Then the consolidation</h3>
+            <p class="govuk-body">The drift above is the second piece, and it runs after the moves rather than beside them, because moving the files first makes it smaller.</p>
+            <ol class="govuk-list govuk-list--number">
+              <li>Point <code>manage-registration</code>, <code>manage-enrolment</code> and <code>manage-packaging-data</code> at the shared components and the configs already written for them. This is the one step with visible consequences: it restores the per-status workload columns and the "Assigned to me" row those pages lost.</li>
+              <li>Retire the bespoke copies of the four allocation action pages once every journey renders the shared one, checking each journey's own wording is declared in <code>allocation-workflows.js</code> before its copy goes.</li>
+              <li>Extract <code>getWorkloadBreakdown</code> into one config-driven function — the status field and the output keys are the only things that vary — and delete the five hand-copies.</li>
+            </ol>
+            <p class="govuk-body">Step 1 changes what a user sees, so unlike everything above it, it needs a change record and before-and-after screenshots.</p>
           </section>
 
         </div>
