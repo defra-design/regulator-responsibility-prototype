@@ -541,17 +541,40 @@ var PACKAGING_SIZE_TOKENS = {
   'Compliance scheme': 'cs'
 }
 
-// The live service names the file <orgId>-<year>_<size>_<half>_producer_POM.csv
-// — "170520-2026_large_H1_producer_POM.csv" (screenshot, 15 September 2026).
-// A full-year period has no half, and the live token for one is not known from
-// the screenshot, so "full" stands in until someone can check a real file.
+// The live service names the file two different ways, by organisation type:
+//   direct producer    <orgId>-<year>_<size>_<half>_producer_POM.csv
+//                      "170520-2026_large_H1_producer_POM.csv"
+//   compliance scheme  POM_CS_<SCHEME>_<year>P<n>.csv
+//                      "POM_CS_VALPAK_2024P1.csv"
+// (screenshots, 15 and 18 September 2026.) The scheme token is the name with
+// its company suffix and spaces dropped — VALPAK LIMITED becomes VALPAK.
+//
+// A full-year period has no half, and neither screenshot shows one, so "full"
+// stands in on both shapes until someone can check a real file.
+function packagingHalf (period) {
+  if (period.indexOf('January to June') === 0) return 'H1'
+  if (period.indexOf('July to December') === 0) return 'H2'
+  return 'full'
+}
+
+function schemeToken (orgName) {
+  return String(orgName || '')
+    .toUpperCase()
+    .replace(/\b(LIMITED|LTD|PLC)\b/g, '')
+    .replace(/[^A-Z0-9]/g, '')
+}
+
 function packagingFileName (row) {
   var period = String(row.SubmissionPeriod || '')
   var yearMatch = period.match(/(20\d\d)/)
   var year = yearMatch ? yearMatch[1] : (row.year || '')
-  var half = 'full'
-  if (period.indexOf('January to June') === 0) half = 'H1'
-  else if (period.indexOf('July to December') === 0) half = 'H2'
+  var half = packagingHalf(period)
+
+  if (row.typeLabel === 'Compliance scheme') {
+    var part = half === 'H1' ? 'P1' : (half === 'H2' ? 'P2' : 'full')
+    return 'POM_CS_' + schemeToken(row.orgName) + '_' + year + part + '.csv'
+  }
+
   return row.orgId + '-' + year + '_' + (PACKAGING_SIZE_TOKENS[row.typeLabel] || 'large') +
     '_' + half + '_producer_POM.csv'
 }
