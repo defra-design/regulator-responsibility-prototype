@@ -765,6 +765,11 @@ const DOCS_TOPICS = [
     description: 'Design options and thinking for the registration journeys.'
   },
   {
+    slug: 'packaging-data',
+    title: 'Packaging data',
+    description: 'Audits and thinking for the packaging data submission journeys.'
+  },
+  {
     slug: 'design-patterns',
     title: 'Design patterns',
     description: 'The pattern library — experimental design patterns for circular economy regulator caseworking services, and the Defra internal branding components they are built from.'
