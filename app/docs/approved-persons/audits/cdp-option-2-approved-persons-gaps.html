@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b0c0c">
 
   <title>Approved and delegated people list — gaps between the current service and option 2</title>
-  <meta name="description" content="What the option 2 list of applications for approved and delegated people changes from the current service: the order it opens in, and status tabs the live list does not have.">
+  <meta name="description" content="What the option 2 list of applications for approved and delegated people changes from the current service: no application type filter, the order it opens in, and status tabs the live list does not have.">
   <meta name="artifact-type" content="audit">
   <meta name="artifact-date" content="2026-09-18">
 
@@ -77,12 +77,12 @@
         <div class="govuk-grid-column-three-quarters">
 
           <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Approved and delegated people list — gaps between the current service and option 2</h1>
-          <p class="govuk-body-l">Reviewed 18 September 2026. Option 2 now lists one row per request, as the live service does, and filters by application type with the live service&rsquo;s own checkboxes. The gaps left are the order the list opens in, and status tabs the live list does not have.</p>
+          <p class="govuk-body-l">Reviewed 18 September 2026. Option 2 lists one row per request, as the live service does, newest first, and has no application type filter: the Type cell says whether a request is a single or multiple application instead. The gaps are that missing filter, the order the list opens in, and status tabs the live list does not have.</p>
 
           <section id="compare">
             <h2 class="govuk-heading-l govuk-!-margin-top-6">Side by side</h2>
 
-            <p class="govuk-body">Both lists open unfiltered, with both application types together; option 2 opens on its Pending tab. The organisations differ because the prototype holds its own data.</p>
+            <p class="govuk-body">Both lists open with both application types together; option 2 opens on its Pending tab. The organisations differ because the prototype holds its own data.</p>
 
             <div class="govuk-grid-row compare">
               <div class="govuk-grid-column-one-half">
@@ -91,20 +91,16 @@
               </div>
               <div class="govuk-grid-column-one-half">
                 <p class="compare__label">Option 2</p>
-                                <img class="compare__shot" src="/public/images/docs/cdp-option-2-approved-persons-gaps/after--option-2-list-pending.png" alt="Option 2&#39;s Manage applications for approved and delegated people page on its Pending tab. A search box labelled Search by organisation name or ID, then a grey filter panel with Application type checkboxes for Approved person and Delegated person, an Apply filters button and a Clear filters link. Three status tabs: Pending 144, Accepted 198 and Rejected 0. The Pending tab lists 144 requests with sortable columns Organisation, Application date and Type, newest first, each organisation name a link. A request holding both people lists Approved person and Delegated person on two lines in its Type cell.">
+                                                <img class="compare__shot" src="/public/images/docs/cdp-option-2-approved-persons-gaps/after--option-2-list-pending.png" alt="Option 2&#39;s Manage applications for approved and delegated people page on its Pending tab. A search box labelled Search by organisation name or ID, then three status tabs: Pending 144, Accepted 198 and Rejected 0. The Pending tab lists 144 requests with sortable columns Organisation, Application date and Type, newest first, each organisation name a link. Each Type cell starts with Single application or Multiple applications in bold, then lists the request&#39;s types beneath.">
               </div>
             </div>
 
-            <h3 class="govuk-heading-m">Filtered to delegated people</h3>
-            <p class="govuk-body">A request matches if it holds the selected type, so requests holding both people stay in the list on both services.</p>
+            <h3 class="govuk-heading-m">The live list filtered to delegated people</h3>
+            <p class="govuk-body">The live filter keeps a request if it holds the selected type, so requests holding both people stay in. Option 2 has no equivalent view.</p>
             <div class="govuk-grid-row compare">
               <div class="govuk-grid-column-one-half">
                 <p class="compare__label">Current service</p>
                 <img class="compare__shot" src="/public/images/docs/cdp-option-2-approved-persons-gaps/before--current-service-delegated-filter.png" alt="The current service's list with the Delegated person checkbox ticked. Twenty rows, every one dated 1 January 2030, and every Type cell lists Approved person and Delegated person on two lines. Pagination runs to 4 pages.">
-              </div>
-              <div class="govuk-grid-column-one-half">
-                <p class="compare__label">Option 2</p>
-                <img class="compare__shot" src="/public/images/docs/cdp-option-2-approved-persons-gaps/after--option-2-list-delegated-filter.png" alt="Option 2's list with the Delegated person checkbox ticked. Tabs read Pending 113, Accepted 180 and Rejected 0. The rows are requests holding a delegated person, some listing Delegated person alone and some listing Approved person and Delegated person on two lines.">
               </div>
             </div>
           </section>
@@ -155,7 +151,7 @@
           <section id="filter">
             <h2 class="govuk-heading-l govuk-!-margin-top-6">Filter gaps</h2>
 
-            <p class="govuk-body">The current service has a <strong>Filter options</strong> panel of 2 controls plus Apply and Clear. Option 2 has the same two controls, split into a search box and a filter panel, and adds three status tabs.</p>
+            <p class="govuk-body">The current service has a <strong>Filter options</strong> panel of 2 controls plus Apply and Clear. Option 2 keeps the name search as a search box, drops the type filter, and adds three status tabs.</p>
 
             <div class="doc-scroll">
             <table class="govuk-table">
@@ -171,12 +167,12 @@
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Organisation name<span class="src">Free-text input</span></th>
                   <td class="govuk-table__cell">The search box</td>
-                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">Also matches the organisation ID and either person&rsquo;s name. The label says &ldquo;organisation name or ID&rdquo;, so the name match is not signposted. Unlike the live service, it sits apart from the type filter, with its own button.</span></td>
+                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">Also matches the organisation ID and either person&rsquo;s name. The label says &ldquo;organisation name or ID&rdquo;, so the name match is not signposted.</span></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Application type<span class="src">Checkboxes: Approved person, Delegated person</span></th>
-                  <td class="govuk-table__cell">The same checkboxes, with a &ldquo;Select all that apply&rdquo; hint</td>
-                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">A request matches if it holds any selected type; none selected shows every request. The hint is this prototype&rsquo;s rule for checkboxes and is not on the live page.</span></td>
+                  <td class="govuk-table__cell">None. The Type cell says whether a request is a single or multiple application</td>
+                  <td class="govuk-table__cell"><span class="status status--warn">Question for users</span><span class="src">Dropped on the assumption that regulators find a request by date, not type (design decision, 18 September 2026 &mdash; not yet tested with users). Sorting the Type column groups multiple applications together, then single ones by type.</span></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">—</th>
@@ -185,8 +181,8 @@
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Apply filters / Clear filters</th>
-                  <td class="govuk-table__cell">The same button and link in the filter panel, and a Clear search link for the search box</td>
-                  <td class="govuk-table__cell"><span class="status status--good">Covered</span></td>
+                  <td class="govuk-table__cell">Search button, and a Clear search link while a term is active</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">Both only ever applied to the search.</span></td>
                 </tr>
               </tbody>
             </table>
@@ -221,8 +217,8 @@
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Type<span class="src">One or two types, stacked</span></th>
-                  <td class="govuk-table__cell">The same, as a list</td>
-                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">A screen reader hears the two types as a two-item list. Sorting groups approved only, both, then delegated only.</span></td>
+                  <td class="govuk-table__cell">&ldquo;Single application&rdquo; or &ldquo;Multiple applications&rdquo;, then the types as a list</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">The first line is beyond the live page. A screen reader hears the types as a list.</span></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Action<span class="src">A View link on every row</span></th>
@@ -258,7 +254,7 @@
             <ul class="govuk-list govuk-list--bullet">
               <li><strong>Does the live list hold decided applications, or pending ones only?</strong> This decides whether the Accepted and Rejected tabs replace something or add something.</li>
               <li><strong>Oldest or newest first?</strong> The live list works a queue from the oldest. Option 2 follows its own other lists.</li>
-              <li><strong>One filter panel or two?</strong> The live service holds the name search and the type checkboxes in one Filter options panel. Option 2 keeps its search box and adds the type filter beside it.</li>
+              <li><strong>Do regulators need to narrow the list by type?</strong> Option 2 assumes they find a request by date and has no type filter. The live service has one.</li>
               <li><strong>Seed some rejected applications</strong>, so the Rejected tab can be seen without taking a decision first.</li>
             </ul>
           </section>
