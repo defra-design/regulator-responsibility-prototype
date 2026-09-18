@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>Approved and delegated people details — gaps between the current service and option 2</title>
+  <meta name="description" content="The option 2 application details page carries every field the live page shows. What is unresolved is what the live page shows after a decision, and the organisation fields the prototype data does not hold.">
+  <meta name="artifact-type" content="audit">
+  <meta name="artifact-date" content="2026-09-18">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    .status { display: inline-block; font-size: 14px; font-weight: 700; padding: 1px 8px; border-radius: 3px; white-space: nowrap; }
+    .status--good { background: #cce2d8; color: #00703c; }
+    .status--warn { background: #fcd7b3; color: #b35900; }
+    .status--bad { background: #f6d7d2; color: #d4351c; }
+
+    .src { font-size: 14px; color: #505a5f; display: block; margin-top: 4px; }
+    .src code { font-size: 13px; }
+    table.govuk-table { font-size: 16px; }
+    table.govuk-table td, table.govuk-table th { vertical-align: top; }
+    .doc-scroll { overflow-x: auto; }
+
+    .compare__label { font-size: 14px; font-weight: 700; color: #505a5f; text-transform: uppercase; letter-spacing: .03em; margin: 0 0 6px; }
+    .compare__shot { display: block; width: 100%; height: auto; border: 1px solid #b1b4b6; }
+    .compare .govuk-grid-column-one-half { margin-bottom: 30px; }
+
+    @media print {
+      .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; All notes and thinking</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#compare">Side by side</a></li>
+              <li class="moj-side-navigation__item"><a href="#summary">What this compares</a></li>
+              <li class="moj-side-navigation__item"><a href="#fields">Field gaps</a></li>
+              <li class="moj-side-navigation__item"><a href="#actions">Accept and reject</a></li>
+              <li class="moj-side-navigation__item"><a href="#close">What it would take to close</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+
+          <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Approved and delegated people details — gaps between the current service and option 2</h1>
+          <p class="govuk-body-l">Reviewed 18 September 2026, the day the page was built from one screenshot of the live page. Every field the live page shows is present. What needs settling is what the live page does after a decision, and the organisation fields most prototype records do not hold.</p>
+
+          <section id="compare">
+            <h2 class="govuk-heading-l govuk-!-margin-top-6">Side by side</h2>
+
+            <p class="govuk-body">Different organisations, because the live one is not in the prototype&rsquo;s data. Both pages are the organisation, with its applications listed as cards underneath. The live one has one pending approved person. The option 2 one has two approved and two delegated people, one of each pending.</p>
+
+            <div class="govuk-grid-row compare">
+              <div class="govuk-grid-column-one-half">
+                <p class="compare__label">Current service</p>
+                <img class="compare__shot" src="/public/images/docs/cdp-option-2-approved-persons-details-gaps/before--current-service-pending.png" alt="The current service's page for SOFTWARE QUALITY SOLUTIONS LIMITED, with no caption above the heading. It lists organisation type Companies House Company, a registered address over three lines, Companies House number 06695311 and a View on Companies House register link. Between two rules, Registered nation: England, with a Transfer to another environmental regulator link on the right. Under an Applications heading and an Approved person subheading, one card headed Matt Hayhurst lists company role Director, telephone and email, then an inset warning that rejecting the approved person stops the organisation submitting data and could delete the organisation, then Accept and Reject buttons. A Go back to all applications link ends the page.">
+              </div>
+              <div class="govuk-grid-column-one-half">
+                <p class="compare__label">Option 2</p>
+                <img class="compare__shot" src="/public/images/docs/cdp-option-2-approved-persons-details-gaps/after--option-2-details.png" alt="Option 2's page for Packaging Recycling UK Limited, captioned Manage applications for approved and delegated people. A summary list gives organisation type Companies House Company, the registered address on one line, Companies House number with the register link, and registered nation England with the transfer link beneath it. Under Applications, an Approved person heading holds two cards, one Accepted and one Pending, and a Delegated person heading holds two more, one of each. Each card lists status, company role, telephone and email. The pending approved person carries the same inset warning, and both pending cards carry Accept and Reject. A Go back to all applications link ends the page.">
+              </div>
+            </div>
+          </section>
+
+          <section id="summary">
+            <h2 class="govuk-heading-l govuk-!-margin-top-6">What this compares</h2>
+
+            <div class="doc-scroll">
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Sources compared in this audit</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Side</th>
+                  <th scope="col" class="govuk-table__header">What it is</th>
+                  <th scope="col" class="govuk-table__header">Provenance</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Current service</th>
+                  <td class="govuk-table__cell">The details page for an organisation&rsquo;s applications, as it runs today. Its browser tab calls it Enrolment requests.</td>
+                  <td class="govuk-table__cell">
+                    <span class="status status--good">Grounded</span>
+                    <span class="src">One screenshot of the live page, 18 September 2026, of an organisation with a single pending approved person. Nothing shows a delegated person or a decided application.</span>
+                  </td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Option 2</th>
+                  <td class="govuk-table__cell">The new details page and its reject journey, built 18 September 2026.</td>
+                  <td class="govuk-table__cell">
+                    <span class="status status--good">Grounded</span>
+                    <span class="src">Read from <code>app/views/v3/cdp-migration/option-2/approved-persons/</code> and <code>app/routes/v3/cdp-migration-option-2.js</code>. Live at <a class="govuk-link" href="/v3/cdp-migration/option-2/approved-persons/application-details?id=app-8153">the option 2 details page</a>, and recorded at <a class="govuk-link" href="/changes/approved-persons-application-details">the change record</a>.</span>
+                  </td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Where the page came from</th>
+                  <td class="govuk-table__cell">Field list from the live screenshot. Page structure from this option&rsquo;s registration details page. Accept, reject and the banners from v1.</td>
+                  <td class="govuk-table__cell">
+                    <span class="status status--good">Grounded</span>
+                    <span class="src">Ported from <code>app/views/v1/approved-person-applications/approved-person-details.njk</code> and <code>reject-person-details.njk</code>, wording carried across unchanged.</span>
+                  </td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Data</th>
+                  <td class="govuk-table__cell">204 organisations hold at least one application. All 204 carry a registered address and Companies House number. 49 carry an organisation type and a registered nation.</td>
+                  <td class="govuk-table__cell">
+                    <span class="status status--good">Grounded</span>
+                    <span class="src">Counted from <code>app/data/submissions.json</code>, 18 September 2026.</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+          </section>
+
+          <section id="fields">
+            <h2 class="govuk-heading-l govuk-!-margin-top-6">Field gaps</h2>
+
+            <p class="govuk-body">Nothing the live page shows is missing. Four things differ in where they sit or what they hold.</p>
+
+            <div class="doc-scroll">
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Fields compared</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">On the live page</th>
+                  <th scope="col" class="govuk-table__header">Option 2</th>
+                  <th scope="col" class="govuk-table__header">Gap</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Heading<span class="src">The organisation name, no caption</span></th>
+                  <td class="govuk-table__cell">The organisation name, captioned with the list&rsquo;s heading</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">The caption follows this option&rsquo;s registration and packaging data details pages.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Organisation type</th>
+                  <td class="govuk-table__cell">Organisation type</td>
+                  <td class="govuk-table__cell"><span class="status status--warn">Placeholder</span><span class="src">Held on 49 of 204 organisations. The rest say &ldquo;Not provided&rdquo;.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Registered address<span class="src">Over three lines</span></th>
+                  <td class="govuk-table__cell">On one line</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">The data holds the address as one string, so it cannot be broken into lines.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Companies House number and View on Companies House register</th>
+                  <td class="govuk-table__cell">The same number and link</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Covered</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Registered nation and Transfer to another environmental regulator<span class="src">Between two rules, the link on the right</span></th>
+                  <td class="govuk-table__cell">A summary list row, the link beneath the value</td>
+                  <td class="govuk-table__cell"><span class="status status--warn">Placeholder</span><span class="src">Held on 49 of 204 organisations. The transfer link points nowhere, and where it leads on the live service is not evidenced.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Applications, grouped by type<span class="src">An Approved person subheading</span></th>
+                  <td class="govuk-table__cell">Approved person and Delegated person subheadings</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">The live screenshot shows only the Approved person group. That delegated people get their own group is inferred.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">A card per person<span class="src">Company role, Telephone, Email</span></th>
+                  <td class="govuk-table__cell">Status, then the same three rows</td>
+                  <td class="govuk-table__cell"><span class="status status--warn">Beyond the live page</span><span class="src">Status is added because option 2 shows decided applications as well as pending ones.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Rejection warning<span class="src">Inset text, three sentences</span></th>
+                  <td class="govuk-table__cell">The same text, carried verbatim, on pending approved people only</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">Only on approved people, following v1. Whether the live page shows it on delegated people is not evidenced. The wording has not been through content design: &ldquo;CSO&rdquo; is not spelled out, and &ldquo;Rejecting&rdquo; and &ldquo;Nations&rdquo; carry capitals mid-sentence.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Accept and Reject<span class="src">Inside the card</span></th>
+                  <td class="govuk-table__cell">Inside the card, on pending applications only</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Covered</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Go back to all applications</th>
+                  <td class="govuk-table__cell">The same link</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">Returns to the lane the opened application sits in.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">—</th>
+                  <td class="govuk-table__cell">Who accepted or rejected it, when, and the reason for a rejection</td>
+                  <td class="govuk-table__cell"><span class="status status--warn">Beyond the live page</span><span class="src">Added because a decision taken in the prototype has to show somewhere.</span></td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+          </section>
+
+          <section id="actions">
+            <h2 class="govuk-heading-l govuk-!-margin-top-6">Accept and reject</h2>
+
+            <p class="govuk-body">The live screenshot shows the two buttons and stops there. Option 2 follows v1, the closest thing the repo has to the live journey.</p>
+
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Accept</strong> takes effect straight away, with no confirmation page, and returns to the details page with a success banner. This option&rsquo;s registration and packaging data pages both ask for confirmation first.</li>
+              <li><strong>Reject</strong> asks why, in up to 200 characters, then returns with a banner saying the organisation cannot submit data. The reason shows on the card afterwards.</li>
+              <li><strong>Reject does not validate.</strong> An empty reason still rejects. That is v1&rsquo;s behaviour, carried across rather than corrected.</li>
+              <li><strong>A decision moves the row</strong> to its new tab on the list, and is held for the session only, in this option&rsquo;s own store.</li>
+            </ul>
+          </section>
+
+          <section id="close">
+            <h2 class="govuk-heading-l govuk-!-margin-top-6">What it would take to close</h2>
+
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>What does the live page show once an application is decided?</strong> The one screenshot is pending, so option 2&rsquo;s status row and decision rows are a guess.</li>
+              <li><strong>Does the live page show a delegated person&rsquo;s card, and the warning on it?</strong> Not evidenced.</li>
+              <li><strong>Does Accept confirm on the live service, and does Reject validate?</strong> Option 2 follows v1 on both.</li>
+              <li><strong>Where does Transfer to another environmental regulator lead?</strong></li>
+              <li><strong>Organisation type and registered nation on every record</strong>, so the page stops saying &ldquo;Not provided&rdquo; on 155 of 204 organisations.</li>
+              <li><strong>Content design on the rejection warning</strong>, which is carried verbatim from the live service.</li>
+            </ul>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>

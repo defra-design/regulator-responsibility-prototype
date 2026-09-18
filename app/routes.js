@@ -770,6 +770,11 @@ const DOCS_TOPICS = [
     description: 'Audits and thinking for the packaging data submission journeys.'
   },
   {
+    slug: 'approved-persons',
+    title: 'Approved and delegated people',
+    description: 'Audits and thinking for the applications for approved and delegated people.'
+  },
+  {
     slug: 'design-patterns',
     title: 'Design patterns',
     description: 'The pattern library — experimental design patterns for circular economy regulator caseworking services, and the Defra internal branding components they are built from.'
