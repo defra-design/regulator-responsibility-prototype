@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-18T09:51:24.501Z",
+  "generatedAt": "2026-09-18T11:22:33.156Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7377,6 +7377,23 @@
     ],
     "cdp-migration-option-2": [
       {
+        "slug": "cdp-option-card-headings",
+        "title": "change(cdp-migration): rename the option headings to match their descriptions",
+        "body": "Why three of the four headings described something different from the card\nunderneath them. The descriptions were rewritten yesterday; the headings were\nnot, so \"small improvements\" sat above a description about best practice design\nand engineering.\n\n- Option 2: small improvements -> best practice approach.\n- Option 3: include allocation -> allocation.\n- Option 4: include initial compliance checks -> allocation and compliance\n  checks. \"Initial\" read as though the checks were half-built, when the card\n  says they are at early analysis and research stage — a stage of the work, not\n  of the feature.\n- Option 1 is unchanged: the heading names the approach and the description says\n  why it is a non-starter.\n\nOptions 3 and 4 now read as a progression, which is the point when the four are\ncompared as a set.\n\nThe same names are carried by the planned improvements table columns (built from\nthe same list, so they followed automatically), the four milestone titles in\nmilestones.json, and the README in each option folder. All updated together.\n\nThe milestone prototypeUrl values are deliberately left alone: /changes still\nlinks options 3 and 4 to their prototypes even though the section does not. A\nmilestone card is a work history and that link is how someone opens what a\ncommit changed.",
+        "date": "2026-09-18",
+        "isoDate": "2026-09-18T12:21:49+01:00",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "83326a340f3f710c93a322aba383a886f0e71ba1",
+            "shortSha": "83326a3",
+            "subject": "change(cdp-migration): rename the option headings to match their descriptions",
+            "isoDate": "2026-09-18T12:21:49+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/83326a340f3f710c93a322aba383a886f0e71ba1"
+          }
+        ]
+      },
+      {
         "slug": "relevant-year-on-registration-list",
         "title": "feat(registration): show the relevant year on the submissions list",
         "body": "Why the list gave no way to tell which registration year a submission was for.\nProducers register by 1 October for the year after, and a late one registers for\na year already under way, so sorting on Date submitted interleaves the years\nrather than separating them: the 14 compliance-scheme rows carry three different\nrelevant years in date order.\n\n- Relevant year sits after Date submitted on every tab, and is sortable.\n- On Cancelled and Refused it sits between Date submitted and Re-submission\n  status, so the two date-ish columns stay together.\n- The lane's CSV carries the column in the same place.\n\nThe value is the `year` already held against every submission. The previous\ncommit had re-derived it from the submission date while moving the dates into\nthe 2026 cycle, which collapsed relevant year onto submission year on 18\nrecords — those are restored, and the 73 records added then are stamped 2027,\nthe year a submission arriving before 1 October 2026 is for.",
@@ -7898,6 +7915,23 @@
     ],
     "cdp-migration-option-3": [
       {
+        "slug": "cdp-option-card-headings",
+        "title": "change(cdp-migration): rename the option headings to match their descriptions",
+        "body": "Why three of the four headings described something different from the card\nunderneath them. The descriptions were rewritten yesterday; the headings were\nnot, so \"small improvements\" sat above a description about best practice design\nand engineering.\n\n- Option 2: small improvements -> best practice approach.\n- Option 3: include allocation -> allocation.\n- Option 4: include initial compliance checks -> allocation and compliance\n  checks. \"Initial\" read as though the checks were half-built, when the card\n  says they are at early analysis and research stage — a stage of the work, not\n  of the feature.\n- Option 1 is unchanged: the heading names the approach and the description says\n  why it is a non-starter.\n\nOptions 3 and 4 now read as a progression, which is the point when the four are\ncompared as a set.\n\nThe same names are carried by the planned improvements table columns (built from\nthe same list, so they followed automatically), the four milestone titles in\nmilestones.json, and the README in each option folder. All updated together.\n\nThe milestone prototypeUrl values are deliberately left alone: /changes still\nlinks options 3 and 4 to their prototypes even though the section does not. A\nmilestone card is a work history and that link is how someone opens what a\ncommit changed.",
+        "date": "2026-09-18",
+        "isoDate": "2026-09-18T12:21:49+01:00",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "83326a340f3f710c93a322aba383a886f0e71ba1",
+            "shortSha": "83326a3",
+            "subject": "change(cdp-migration): rename the option headings to match their descriptions",
+            "isoDate": "2026-09-18T12:21:49+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/83326a340f3f710c93a322aba383a886f0e71ba1"
+          }
+        ]
+      },
+      {
         "slug": "remove-registration-from-option-3",
         "title": "refactor(option-3): take registration out while option 2 is settled",
         "body": "Why two options held a registration design at once and keeping them in step was\ncosting more than it was worth. They had already drifted: option 3's list\ncarried a Relevant year column and a Resubmission status column that option 2\ndid not, and the two identified the same submission differently — option 3 by\norganisation ID, option 2 by reference number.\n\n- Option 3's registration pages and app/routes/v3/registration.js are gone:\n  both persona lists, the details page, grant and refuse, the assign picker,\n  bulk distribute, allocate-by-count and the dr3-* journey.\n- The section keeps a placeholder index.njk, the same [Content to go here]\n  shape option 3's other unbuilt sections use, so the regulator index still\n  lists all seven services.\n- The legacy /v3/registration and /v3/direct-registrants/registration\n  redirects land on that placeholder rather than a page that no longer exists.\n\nfile-download.njk stays. It is a utility page, not a registration design, and\nfour things link to it: the compliance-checks explorations, option 2's\npackaging data list and the /v3/manage-registration/file-download redirect.\n\nThe compliance-checks explorations now read option 2's registration instead of\noption 3's — back links open option 2's list, and Grant and Refuse open option\n2's decision pages, keyed by reference number. The registration details design\noptions doc points at option 2's details page for the same reason.\n\nRegistration is ported back into option 3, with allocation on top, once option\n2's design is settled.",
@@ -8186,6 +8220,23 @@
       }
     ],
     "cdp-migration-option-4": [
+      {
+        "slug": "cdp-option-card-headings",
+        "title": "change(cdp-migration): rename the option headings to match their descriptions",
+        "body": "Why three of the four headings described something different from the card\nunderneath them. The descriptions were rewritten yesterday; the headings were\nnot, so \"small improvements\" sat above a description about best practice design\nand engineering.\n\n- Option 2: small improvements -> best practice approach.\n- Option 3: include allocation -> allocation.\n- Option 4: include initial compliance checks -> allocation and compliance\n  checks. \"Initial\" read as though the checks were half-built, when the card\n  says they are at early analysis and research stage — a stage of the work, not\n  of the feature.\n- Option 1 is unchanged: the heading names the approach and the description says\n  why it is a non-starter.\n\nOptions 3 and 4 now read as a progression, which is the point when the four are\ncompared as a set.\n\nThe same names are carried by the planned improvements table columns (built from\nthe same list, so they followed automatically), the four milestone titles in\nmilestones.json, and the README in each option folder. All updated together.\n\nThe milestone prototypeUrl values are deliberately left alone: /changes still\nlinks options 3 and 4 to their prototypes even though the section does not. A\nmilestone card is a work history and that link is how someone opens what a\ncommit changed.",
+        "date": "2026-09-18",
+        "isoDate": "2026-09-18T12:21:49+01:00",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "83326a340f3f710c93a322aba383a886f0e71ba1",
+            "shortSha": "83326a3",
+            "subject": "change(cdp-migration): rename the option headings to match their descriptions",
+            "isoDate": "2026-09-18T12:21:49+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/83326a340f3f710c93a322aba383a886f0e71ba1"
+          }
+        ]
+      },
       {
         "slug": "remove-registration-from-option-3",
         "title": "refactor(option-3): take registration out while option 2 is settled",
