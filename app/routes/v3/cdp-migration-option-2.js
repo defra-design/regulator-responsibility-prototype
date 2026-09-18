@@ -625,34 +625,112 @@ function applyApplicationOverride (req, personId, status, reason) {
   req.session.data[AP_SESSION.STATUS_OVERRIDES] = bag
 }
 
-// One row per PERSON's application, not per organisation: a producer can have
-// several people waiting on a decision at once. Decisions taken on the details
-// page are laid over the data, so the row moves tab on the way back.
-function loadApplications (req) {
+// A person's application with this session's decision laid over it.
+function withApplicationOverride (person, bag) {
+  var override = bag[person.id]
+  var status = (override && override.status) || person.applicationStatus || 'Pending'
+  return Object.assign({}, person, {
+    status: status,
+    displayStatusClass: REVIEW_TAG_CLASSES[status] || 'govuk-tag--blue',
+    actionedBy: override ? override.actionedBy : null,
+    actionStamp: override ? override.stamp : null,
+    actionReason: override ? override.reason : null
+  })
+}
+
+// Approved person before delegated person, wherever people are listed.
+function byApplicationType (a, b) {
+  return APPLICATION_TYPE_LABELS.indexOf(a.type) - APPLICATION_TYPE_LABELS.indexOf(b.type)
+}
+
+// A request's status, from its people's. Anyone still waiting keeps the whole
+// request Pending, so a request never leaves the queue half decided.
+function requestStatus (people) {
+  var statuses = people.map(function (p) { return p.status })
+  if (statuses.indexOf('Pending') !== -1) return 'Pending'
+  if (statuses.indexOf('Rejected') !== -1) return 'Rejected'
+  return 'Accepted'
+}
+
+// One row per REQUEST, as on the live service: an organisation's enrolment
+// request, holding an approved person, a delegated person, or both.
+//
+// The data holds people, not requests, so a request is rebuilt from them: an
+// organisation's people who are still pending in the data make up its open
+// request, and the ones already decided make up an earlier one. Decisions
+// taken in this session are laid over afterwards and do not regroup anyone —
+// accepting the approved person leaves them in the same request as the
+// delegated person still waiting.
+//
+// Live records are read before cancelled ones, and a request whose people
+// have already been seen is skipped. A cancelled registration repeats the live
+// record's people under a -C reference, and two organisations are held on two
+// records each, so without this the same people would be listed twice.
+function loadRequests (req) {
   var bag = req ? getApplicationOverrides(req) : {}
-  var apps = []
-  allSubmissions.forEach(function (submission) {
-    ;(submission.persons || []).forEach(function (person) {
+  var records = allSubmissions.filter(function (r) { return r.registrationStatus !== 'Cancelled' })
+    .concat(allSubmissions.filter(function (r) { return r.registrationStatus === 'Cancelled' }))
+  var seen = {}
+  var requests = []
+
+  records.forEach(function (record) {
+    var buckets = { open: [], decided: [] }
+    ;(record.persons || []).forEach(function (person) {
       if (APPLICATION_TYPE_LABELS.indexOf(person.type) === -1) return
-      var override = bag[person.id]
-      var status = (override && override.status) || person.applicationStatus || 'Pending'
-      var applicationDate = person.applicationDate || submission.date || ''
-      apps.push({
-        id: person.id,
-        name: person.name,
-        organisation: submission.orgName,
-        submissionId: submission.orgId,
-        applicationDate: applicationDate,
-        applicationDateIso: toIsoDate(applicationDate),
-        type: person.type,
-        applicationType: person.type === 'Delegated person' ? 'delegated-person' : 'approved-person',
+      if (seen[person.id]) return
+      seen[person.id] = true
+      var bucket = (person.applicationStatus || 'Pending') === 'Pending' ? 'open' : 'decided'
+      buckets[bucket].push(person)
+    })
+
+    ;['open', 'decided'].forEach(function (bucket) {
+      var people = buckets[bucket].slice().sort(byApplicationType).map(function (p) {
+        return withApplicationOverride(p, bag)
+      })
+      if (!people.length) return
+
+      // The request is dated by its most recent application.
+      var latest = people.reduce(function (acc, p) {
+        var iso = toIsoDate(p.applicationDate)
+        return iso > acc.iso ? { iso: iso, text: p.applicationDate } : acc
+      }, { iso: '', text: '' })
+      var status = requestStatus(people)
+
+      requests.push({
+        id: people[0].id,
+        organisation: record.orgName,
+        submissionId: record.orgId,
+        record: record,
+        people: people,
+        types: people.map(function (p) { return p.type }).filter(function (t, i, all) {
+          return all.indexOf(t) === i
+        }),
+        personNames: people.map(function (p) { return p.name }).join(' '),
+        // Sorting the Type column clusters approved only, both, then
+        // delegated only.
+        typeSortValue: people.map(function (p) { return p.type }).filter(function (t, i, all) {
+          return all.indexOf(t) === i
+        }).join(', ').toLowerCase(),
+        applicationDate: latest.text || record.date || '',
+        applicationDateIso: latest.iso || toIsoDate(record.date),
         applicationStatus: status,
         displayStatus: status,
         displayStatusClass: REVIEW_TAG_CLASSES[status] || 'govuk-tag--blue'
       })
     })
   })
-  return apps
+  return requests
+}
+
+// The request a person belongs to — any of its people opens it.
+function findRequest (personId, req) {
+  if (!personId) return null
+  var match = null
+  loadRequests(req).forEach(function (request) {
+    if (match) return
+    if (request.people.some(function (p) { return p.id === personId })) match = request
+  })
+  return match
 }
 
 // The record an application belongs to. A cancelled registration repeats the
@@ -670,28 +748,6 @@ function findApplicationRecord (personId) {
     }
   })
   return match
-}
-
-// The live page is the organisation, with every application it has open or
-// decided, grouped by type — not the one person the list row names.
-function applicationsFor (record, req) {
-  var bag = getApplicationOverrides(req)
-  return APPLICATION_TYPE_LABELS.map(function (type) {
-    var people = (record.persons || [])
-      .filter(function (p) { return p.type === type })
-      .map(function (p) {
-        var override = bag[p.id]
-        var status = (override && override.status) || p.applicationStatus || 'Pending'
-        return Object.assign({}, p, {
-          status: status,
-          displayStatusClass: REVIEW_TAG_CLASSES[status] || 'govuk-tag--blue',
-          actionedBy: override ? override.actionedBy : null,
-          actionStamp: override ? override.stamp : null,
-          actionReason: override ? override.reason : null
-        })
-      })
-    return { type: type, people: people }
-  }).filter(function (group) { return group.people.length > 0 })
 }
 
 function findPerson (record, personId) {
@@ -1023,14 +1079,32 @@ function registerCdpMigrationOption2Routes (router) {
   // ------------------------------------------
   // Approved and delegated people — Pending / Accepted / Rejected
   // ------------------------------------------
+  // One row per request, not per person. A request can hold both types, so the
+  // types are a filter a regulator can combine, not a sub-navigation that
+  // splits them apart. A request matches if it holds ANY selected type — so
+  // filtering to delegated people still shows a request with both, as the live
+  // service does.
+  var APPLICATION_TYPE_SLUGS = {
+    'approved-person': 'Approved person',
+    'delegated-person': 'Delegated person'
+  }
+
   router.get([BASE + '/approved-persons', BASE + '/approved-persons/index'], function (req, res) {
-    var applicationType = req.query['application-type'] === 'delegated-person' ? 'delegated-person' : 'approved-person'
-    var scoped = loadApplications(req).filter(function (a) { return a.applicationType === applicationType })
+    var selectedTypes = [].concat(req.query['application-type'] || [])
+      .filter(function (v) { return v && v !== '_unchecked' && APPLICATION_TYPE_SLUGS[v] })
+    var selectedLabels = selectedTypes.map(function (v) { return APPLICATION_TYPE_SLUGS[v] })
+
+    var requests = loadRequests(req)
+    if (selectedLabels.length) {
+      requests = requests.filter(function (r) {
+        return r.types.some(function (t) { return selectedLabels.indexOf(t) !== -1 })
+      })
+    }
     var sort = newestFirst('applicationDateIso', 'organisation')
 
     function tabFor (status) {
-      return buildTab(scoped.filter(function (a) {
-        return a.applicationStatus === status
+      return buildTab(requests.filter(function (r) {
+        return r.applicationStatus === status
       }).sort(sort))
     }
 
@@ -1038,12 +1112,14 @@ function registerCdpMigrationOption2Routes (router) {
 
     res.render(VIEW + '/approved-persons/index', {
       activeTab: normaliseTab(req.query.tab, ['pending', 'accepted', 'rejected'], 'pending'),
-      applicationType: applicationType,
       pendingTab: tabFor('Pending'),
       acceptedTab: tabFor('Accepted'),
       rejectedTab: tabFor('Rejected'),
+      selectedTypes: selectedTypes,
+      approvedChecked: selectedTypes.indexOf('approved-person') !== -1,
+      delegatedChecked: selectedTypes.indexOf('delegated-person') !== -1,
       searchTerm: searchTerm,
-      searchResults: filterBy(scoped, searchTerm, ['organisation', 'submissionId', 'name']),
+      searchResults: filterBy(requests, searchTerm, ['organisation', 'submissionId', 'personNames']),
       version: version
     })
   })
@@ -1056,32 +1132,57 @@ function registerCdpMigrationOption2Routes (router) {
   // approved-person-details and reject-person-details, which are the closest
   // the repo has to the live page. Accept posts straight from the details page
   // with no confirmation, as in v1 and on the live service's two buttons.
+  // A delegated person waits for the approved person on the same request.
+  function heldBack (personId, req) {
+    var request = findRequest(personId, req)
+    if (!request) return false
+    var person = request.people.filter(function (p) { return p.id === personId })[0]
+    return !!person && person.type === 'Delegated person' && request.people.some(function (p) {
+      return p.type === 'Approved person' && p.status === 'Pending'
+    })
+  }
+
   function apDetailsUrlFor (personId) {
     return AP_DETAILS_BASE + '/application-details?id=' + encodeURIComponent(personId)
   }
 
   router.get(BASE + '/approved-persons/application-details', function (req, res) {
-    var record = findApplicationRecord(req.query.id)
-    if (!record) return res.redirect(AP_LIST_URL)
+    var request = findRequest(req.query.id, req)
+    if (!request) return res.redirect(AP_LIST_URL)
 
     var acceptedId = req.session.data[AP_SESSION.ACCEPT_SUCCESS]
     var rejectedId = req.session.data[AP_SESSION.REJECT_SUCCESS]
     delete req.session.data[AP_SESSION.ACCEPT_SUCCESS]
     delete req.session.data[AP_SESSION.REJECT_SUCCESS]
 
-    var opened = findPerson(record, req.query.id)
-    var accepted = acceptedId ? findPerson(record, acceptedId) : null
-    var rejected = rejectedId ? findPerson(record, rejectedId) : null
+    function inRequest (id) {
+      var found = null
+      request.people.forEach(function (p) { if (!found && p.id === id) found = p })
+      return found
+    }
+
+    // The live page holds a delegated person back until the approved person
+    // on the same request is decided.
+    var approvedPending = request.people.some(function (p) {
+      return p.type === 'Approved person' && p.status === 'Pending'
+    })
+
+    var groups = APPLICATION_TYPE_LABELS.map(function (type) {
+      return {
+        type: type,
+        people: request.people.filter(function (p) { return p.type === type })
+      }
+    }).filter(function (group) { return group.people.length > 0 })
 
     res.render(VIEW + '/approved-persons/application-details', {
-      organisation: record,
-      applicationGroups: applicationsFor(record, req),
+      organisation: request.record,
+      applicationGroups: groups,
+      approvedPending: approvedPending,
       detailsBase: AP_DETAILS_BASE,
-      // Back to the lane the opened application sits in.
-      listUrl: AP_LIST_URL + '?application-type=' +
-        (opened && opened.type === 'Delegated person' ? 'delegated-person' : 'approved-person'),
-      acceptedPerson: accepted,
-      rejectedPerson: rejected,
+      // Back to the tab the request now sits in.
+      listUrl: AP_LIST_URL + '?tab=' + request.applicationStatus.toLowerCase(),
+      acceptedPerson: acceptedId ? inRequest(acceptedId) : null,
+      rejectedPerson: rejectedId ? inRequest(rejectedId) : null,
       version: version
     })
   })
@@ -1090,6 +1191,10 @@ function registerCdpMigrationOption2Routes (router) {
     var personId = req.body.id
     var record = findApplicationRecord(personId)
     if (!record) return res.redirect(AP_LIST_URL)
+
+    // The page offers no Accept on a delegated person while the approved
+    // person is pending, and the route holds to the same rule.
+    if (heldBack(personId, req)) return res.redirect(apDetailsUrlFor(personId))
 
     applyApplicationOverride(req, personId, 'Accepted')
     req.session.data[AP_SESSION.ACCEPT_SUCCESS] = personId
@@ -1102,6 +1207,7 @@ function registerCdpMigrationOption2Routes (router) {
 
     var person = findPerson(record, req.query.id)
     if (!person) return res.redirect(AP_LIST_URL)
+    if (heldBack(person.id, req)) return res.redirect(apDetailsUrlFor(person.id))
 
     res.render(VIEW + '/approved-persons/reject-application', {
       person: person,
@@ -1116,6 +1222,8 @@ function registerCdpMigrationOption2Routes (router) {
     var personId = req.body.id
     var record = findApplicationRecord(personId)
     if (!record) return res.redirect(AP_LIST_URL)
+
+    if (heldBack(personId, req)) return res.redirect(apDetailsUrlFor(personId))
 
     var reason = String(req.body['rejection-reason'] || '').trim()
     applyApplicationOverride(req, personId, 'Rejected', reason)

@@ -27,7 +27,18 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
 
-      <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Manage packaging data submissions</h1>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Manage packaging data submissions</h1>
+
+      {# The current service says up front that the list is partial — current
+         pending plus six months of actioned — and where the rest lives. Without
+         it the tab counts read as the whole picture. Wording carried from the
+         live service, which scopes packaging data to 6 months where it scopes
+         registration to "the latest". The Power BI destination is a placeholder:
+         there is no real URL to point at from the prototype.
+
+         The heading's bottom margin moved onto this paragraph so the distance
+         down to the search panel is unchanged, as on the registration list. #}
+      <p class="govuk-body govuk-!-margin-bottom-7">This list shows the current pending submissions and the actioned submissions for the last 6 months. To view older submissions <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.</p>
 
       {# ============================================================ #}
       {# Search                                                        #}
@@ -117,6 +128,16 @@
           </li>
         </ul>
       </nav>
+
+      {# The download, above the tabs, because it is a download of all of them.
+         Same placement, styling and wording as the registration list — the
+         current service carries an Export on this page and none on
+         registration, so option 2 had the two the wrong way round. #}
+      {{ govukButton({
+        text: "Download report (CSV)",
+        href: "/" + version + "/cdp-migration/option-2/packaging-data/export-all?producer-type=" + producerType,
+        classes: "govuk-button--secondary govuk-!-margin-top-6 govuk-!-margin-bottom-6"
+      }) }}
 
       {% include "v3/cdp-migration/option-2/packaging-data/includes/submissions-tabs.njk" %}
 
