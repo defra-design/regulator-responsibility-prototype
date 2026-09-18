@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-18T16:05:14.238Z",
+  "generatedAt": "2026-09-18T16:13:23.120Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7378,12 +7378,19 @@
     "cdp-migration-option-2": [
       {
         "slug": "approved-persons-list-by-request",
-        "title": "feat(cdp-migration): list approved and delegated people by request, and show both on one page",
-        "body": "Why option 2 listed a request holding both an approved and a delegated person\nas two rows, split by a sub-navigation, where the live service lists the\nrequest once and shows both people on one page.\n\nOne row per request. The Type cell lists every type the request holds, as a\nlist, stacked like the live service. The sub-navigation is replaced by the live\nservice's own Application type checkboxes; a request matches if it holds any\nselected type. The details page shows the opened request's people only, a\ndelegated person with the live service's rows, and holds the delegated person\nback with \"You must accept or reject the approved person first.\" until the\napproved person is decided. List design chosen by a three-proposal, two-judge\nworkflow against GDS guidance, existing components only.\n\nThe route half of this change (request model, filter, hold-back guard) was\ncommitted inside 6bb54b66 by a parallel session.",
+        "title": "change(cdp-migration): replace the approved persons type filter with a single or multiple line",
+        "body": "Why the Application type filter did not help regulators, who find a request by\nwhen it arrived rather than by type — what they need is to see at a glance\nwhen a request holds more than one person.\n\nThe filter panel is gone. Each Type cell now opens with \"Single application\"\nor \"Multiple applications\" in bold, then lists the request's types. The list\nstill opens on application date, newest first, and sorting Type now puts\nmultiple applications together.",
         "date": "2026-09-18",
-        "isoDate": "2026-09-18T17:00:42+01:00",
-        "fileCount": 4,
+        "isoDate": "2026-09-18T17:12:33+01:00",
+        "fileCount": 6,
         "commits": [
+          {
+            "sha": "f07d74fc8cb463250d42328c04f432c5c622b8d2",
+            "shortSha": "f07d74f",
+            "subject": "change(cdp-migration): replace the approved persons type filter with a single or multiple line",
+            "isoDate": "2026-09-18T17:12:33+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f07d74fc8cb463250d42328c04f432c5c622b8d2"
+          },
           {
             "sha": "6a8c614c196cdbc5fe0aa353b574e3f863eefb72",
             "shortSha": "6a8c614",

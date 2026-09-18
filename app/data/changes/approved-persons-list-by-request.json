@@ -2,13 +2,24 @@
   "slug": "approved-persons-list-by-request",
   "title": "List approved and delegated people by request, and show both on one page",
   "type": "change",
-  "categories": ["logic", "visual"],
+  "categories": [
+    "logic",
+    "visual"
+  ],
   "date": "2026-09-18",
-  "milestones": ["cdp-migration-option-2"],
-  "why": "Option 2 listed a request holding both an approved and a delegated person as two separate rows.\n\n**The list**\n\n- One row per request, as on the live service. A request holds an approved person, a delegated person, or both.\n- The Type column lists every type the request holds, stacked on two lines when there are two.\n- The Approved people / Delegated people sub-navigation is gone. An Application type checkbox filter, the live service's own, replaces it. A request matches if it holds any selected type, so filtering to delegated people still shows a request with both.\n- A request stays in Pending until everyone on it is decided. The date is its most recent application.\n- Search also matches either person's name.\n\n**The details page**\n\n- Shows the people on the opened request only, grouped by type. It no longer mixes in the organisation's earlier, decided people.\n- A delegated person shows the live service's own rows: telephone, email, employee of organisation and job title.\n- While the approved person is pending, the delegated person cannot be decided. Their card says \"You must accept or reject the approved person first.\", as on the live service.\n\n**Placeholders**\n\n- No record holds whether a delegated person is an employee, so that row says \"Not provided\". Job title shows the person's role.\n- The data holds people, not requests. A request is rebuilt as an organisation's people still pending, and an earlier one as those already decided.",
+  "milestones": [
+    "cdp-migration-option-2"
+  ],
+  "why": "Option 2 listed a request holding both an approved and a delegated person as two separate rows.\n\n**The list**\n\n- One row per request, as on the live service. A request holds an approved person, a delegated person, or both.\n- The Type column says whether the request is a single or multiple application, then lists its types, stacked on two lines when there are two.\n- The Approved people / Delegated people sub-navigation is gone, and there is no type filter in its place. Regulators are expected to find a request by date, so the list opens newest first.\n- A request stays in Pending until everyone on it is decided. The date is its most recent application.\n- Search also matches either person's name.\n\n**The details page**\n\n- Shows the people on the opened request only, grouped by type. It no longer mixes in the organisation's earlier, decided people.\n- A delegated person shows the live service's own rows: telephone, email, employee of organisation and job title.\n- While the approved person is pending, the delegated person cannot be decided. Their card says \"You must accept or reject the approved person first.\", as on the live service.\n\n**Placeholders**\n\n- No record holds whether a delegated person is an employee, so that row says \"Not provided\". Job title shows the person's role.\n- The data holds people, not requests. A request is rebuilt as an organisation's people still pending, and an earlier one as those already decided.",
   "pages": [
-    { "label": "Approved and delegated people list", "url": "/v3/cdp-migration/option-2/approved-persons/index" },
-    { "label": "Request with both people", "url": "/v3/cdp-migration/option-2/approved-persons/application-details?id=app-8073" }
+    {
+      "label": "Approved and delegated people list",
+      "url": "/v3/cdp-migration/option-2/approved-persons/index"
+    },
+    {
+      "label": "Request with both people",
+      "url": "/v3/cdp-migration/option-2/approved-persons/application-details?id=app-8073"
+    }
   ],
   "beforeAfter": [
     {
