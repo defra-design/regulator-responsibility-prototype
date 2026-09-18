@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b0c0c">
 
   <title>Packaging data submission details — gaps between the current service and option 2</title>
-  <meta name="description" content="The option 2 details page carries every field the live page shows. What is unresolved is what happens after Accept and Reject, and how a file is named for a period that is not a clean half-year.">
+  <meta name="description" content="The option 2 details page carries every field the live page shows. What is unresolved is what happens after Accept and Reject, and which of the three file naming shapes the live service actually uses.">
   <meta name="artifact-type" content="audit">
   <meta name="artifact-date" content="2026-09-18">
 
@@ -67,7 +67,6 @@
               <li class="moj-side-navigation__item"><a href="#compare">Side by side</a></li>
               <li class="moj-side-navigation__item"><a href="#summary">What this compares</a></li>
               <li class="moj-side-navigation__item"><a href="#fields">Field gaps</a></li>
-              <li class="moj-side-navigation__item"><a href="#variation">Why one live page looks different</a></li>
               <li class="moj-side-navigation__item"><a href="#actions">Accept and reject</a></li>
               <li class="moj-side-navigation__item"><a href="#close">What it would take to close</a></li>
             </ol>
@@ -77,7 +76,7 @@
         <div class="govuk-grid-column-three-quarters">
 
           <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Packaging data submission details — gaps between the current service and option 2</h1>
-          <p class="govuk-body-l">Reviewed 18 September 2026, the day the page was built from two screenshots of the live one. Every field the live page shows is present, so this audit is mostly the other way round from <a class="govuk-link" href="/docs/packaging-data/audits/cdp-option-2-packaging-data-gaps">the list audit</a>: what needs settling is what happens after Accept and Reject, and how a file is named for a period that is not a clean half-year.</p>
+          <p class="govuk-body-l">Reviewed 18 September 2026, the day the page was built from four screenshots of the live one. Every field the live page shows is present, so this audit is mostly the other way round from <a class="govuk-link" href="/docs/packaging-data/audits/cdp-option-2-packaging-data-gaps">the list audit</a>: what needs settling is what happens after Accept and Reject, and which of the three file naming shapes the live service actually uses.</p>
 
           <!-- ============================================ -->
           <section id="compare">
@@ -117,7 +116,7 @@
                   <td class="govuk-table__cell">The packaging data submission details page, as it runs today.</td>
                   <td class="govuk-table__cell">
                     <span class="status status--good">Grounded</span>
-                    <span class="src">Three screenshots of the live page: a large direct producer with a packaging data file, 15 September 2026; a direct producer with no file and no period in the card title, 18 September 2026; and the compliance scheme shown above, 18 September 2026. The second is stub data — see below. Option 1's page for this section is a <code>[Content to go here]</code> placeholder, so there is no in-repo reproduction to read.</span>
+                    <span class="src">Four screenshots of the live page, all of pending submissions: a large direct producer, 15 September 2026; a direct producer with no file and no period in the card title, 18 September 2026; the compliance scheme shown above, 18 September 2026; and a second direct producer, 18 September 2026. The no-file one is stub data — the live service will not accept a submission without a file, confirmed by the team on 18 September 2026 — so the state it shows cannot occur in service. Option 1's page for this section is a <code>[Content to go here]</code> placeholder, so there is no in-repo reproduction to read.</span>
                   </td>
                 </tr>
                 <tr class="govuk-table__row">
@@ -174,7 +173,7 @@
                   <td class="govuk-table__cell">The producer size — "Large producer", "Small producer" or "Compliance scheme"</td>
                   <td class="govuk-table__cell">
                     <span class="status status--warn">Question for users</span>
-                    <span class="src">On a direct producer, option 2 says something narrower under the same label. Large and small are what the prototype holds and what the list's own Organisation type column shows, so the page is at least internally consistent. On a compliance scheme the two match exactly, as the side-by-side above shows. Whether a regulator wants the type, the size, or both is not settled by any of the screenshots.</span>
+                    <span class="src">The live page only ever says "Direct Producer" or "Compliance scheme" — confirmed across all four screenshots, 18 September 2026. Option 2 says something narrower on a direct producer, because large and small are what the prototype holds and what the list's own Organisation type column shows; on a compliance scheme the two match exactly. Held as it is for now, to check with regulators whether the size is worth having here.</span>
                   </td>
                 </tr>
                 <tr class="govuk-table__row">
@@ -224,7 +223,7 @@
                   <td class="govuk-table__cell">Always shown, with a Download link</td>
                   <td class="govuk-table__cell">
                     <span class="status status--warn">Placeholder</span>
-                    <span class="src">No record holds a file, so the name is generated. The live service names them two ways, by organisation type, and both are now reproduced: a direct producer's <code>101112-2025_large_H2_producer_POM.csv</code>, and a scheme's <code>POM_CS_VALPAK_2025P1.csv</code>. Download serves the published example file for that producer size, not the organisation's own data. Periods that are not a clean half-year have no live example, so "full" stands in on 12 of the 155 rows — 3 schemes and 9 producers. Ten are full-year periods; the other two are "April to June 2024" and "January to December 2024", and the live filter panel offers a "May to June 2024" as well, so the half-year assumption does not hold across the board.</span>
+                    <span class="src">No record holds a file, so the name is generated — and the four screenshots show three different shapes, two of them on direct producers: <code>170520-2026_large_H1_producer_POM.csv</code>, <code>POM-104737-2024P4.csv</code> and the scheme's <code>POM_CS_VALPAK_2024P1.csv</code>. So the shape does not follow from the organisation type, and the period digit does not follow from the half either: January to June 2024 is P1 on the scheme, July to December 2024 is P4 on the producer. Option 2 reproduces two of the three, picked by organisation type, which is a placeholder rather than a rule. Download serves the published example file for that producer size, not the organisation's own data.</span>
                   </td>
                 </tr>
                 <tr class="govuk-table__row">
@@ -254,46 +253,6 @@
           </section>
 
           <!-- ============================================ -->
-          <section id="variation">
-            <h2 class="govuk-heading-l govuk-!-margin-top-6">Why one live page looks different</h2>
-
-            <p class="govuk-body">Two of the three live screenshots carry a file row and name the submission period in the card title. The third carries neither, which read as two competing rules until it was checked. It is stub data: the live service will not accept a submission without a file, so the state that screenshot shows cannot occur in service. Both therefore appear on every real submission, which is what option 2 does.</p>
-
-            <p class="govuk-body"><span class="status status--good">Grounded</span> <span class="src">Confirmed by the team, 18 September 2026 — not something the screenshots could settle, since the page that looks different is the evidence in question.</span></p>
-
-            <div class="doc-scroll">
-            <table class="govuk-table">
-              <caption class="govuk-table__caption govuk-visually-hidden">Differences between the live screenshots</caption>
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">Two of the three screenshots</th>
-                  <th scope="col" class="govuk-table__header">The third, which is stub data</th>
-                  <th scope="col" class="govuk-table__header">What option 2 does</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">Card headed "Submission details - &lt;period&gt; submission period"<span class="src">"January to June 2026" on the producer, "January to June 2024" on the scheme</span></th>
-                  <td class="govuk-table__cell">Card headed "Submission details"</td>
-                  <td class="govuk-table__cell">
-                    <span class="status status--good">Names the period</span>
-                    <span class="src">All 155 rows hold a period, so the title always names one. That matches every submission the live service can actually hold.</span>
-                  </td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">A packaging data file row, with Download</th>
-                  <td class="govuk-table__cell">No file row at all</td>
-                  <td class="govuk-table__cell">
-                    <span class="status status--good">Always shows one</span>
-                    <span class="src">A submission cannot be made without a file, so there is no real state in which the row would be dropped. What the row names is still a placeholder — see the packaging data file row above.</span>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-            </div>
-          </section>
-
-          <!-- ============================================ -->
           <section id="actions">
             <h2 class="govuk-heading-l govuk-!-margin-top-6">Accept and reject</h2>
 
@@ -312,10 +271,11 @@
             <h2 class="govuk-heading-l govuk-!-margin-top-6">What it would take to close</h2>
 
             <ul class="govuk-list govuk-list--bullet">
-              <li><strong>How is a file named when the period is not a clean half-year?</strong> The name encodes H1 or H2 for a producer and P1 or P2 for a scheme. Twelve of the 155 submissions are neither — ten full-year, plus an April to June 2024 and a January to December 2024 — and the live filter panel offers a May to June 2024 as well. "full" stands in on all twelve.</li>
+              <li><strong>Which file naming shape is the real one?</strong> Three appear across four live submissions, two of them on direct producers, and the period digit does not track the half. Option 2 picks a shape by organisation type, which the evidence does not support.</li>
+              <li><strong>The prototype holds submission periods that cannot occur.</strong> Live periods are always six months, confirmed by the team on 18 September 2026. Twelve of the 155 records are not — ten full-year, plus an April to June 2024 and a January to December 2024 — so the data, not the page, is what is wrong there.</li>
               <li><strong>Where do Accept and Reject lead in the live service, and do they validate?</strong> Option 2 is following v1 on faith here.</li>
-              <li><strong>Should Organisation type say "Direct producer" or the producer size?</strong> The live page says the first, the prototype says the second, under the same label.</li>
-              <li><strong>What does the live page show once a submission is accepted or rejected?</strong> Both screenshots are pending, so option 2's decision rows are a guess at a page nobody has seen.</li>
+              <li><strong>Should Organisation type say "Direct producer" or the producer size?</strong> The live page says the first, the prototype says the second, under the same label. Held as it is until regulators can say whether the size earns its place.</li>
+              <li><strong>What does the live page show once a submission is accepted or rejected?</strong> All four screenshots are pending, so option 2's decision rows are a guess at a page nobody has seen.</li>
               <li><strong>A real file behind Download.</strong> Today it serves a published example for that producer size, under a generated name.</li>
             </ul>
 
