@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b0c0c">
 
   <title>Packaging data submission details — gaps between the current service and option 2</title>
-  <meta name="description" content="The option 2 details page carries every field the live page shows. What is unresolved is where the live screenshots disagree with each other, and what happens after Accept and Reject.">
+  <meta name="description" content="The option 2 details page carries every field the live page shows. What is unresolved is what happens after Accept and Reject, and how a file is named for a period that is not a clean half-year.">
   <meta name="artifact-type" content="audit">
   <meta name="artifact-date" content="2026-09-18">
 
@@ -67,7 +67,7 @@
               <li class="moj-side-navigation__item"><a href="#compare">Side by side</a></li>
               <li class="moj-side-navigation__item"><a href="#summary">What this compares</a></li>
               <li class="moj-side-navigation__item"><a href="#fields">Field gaps</a></li>
-              <li class="moj-side-navigation__item"><a href="#variation">Where the live pages disagree</a></li>
+              <li class="moj-side-navigation__item"><a href="#variation">Why one live page looks different</a></li>
               <li class="moj-side-navigation__item"><a href="#actions">Accept and reject</a></li>
               <li class="moj-side-navigation__item"><a href="#close">What it would take to close</a></li>
             </ol>
@@ -77,7 +77,7 @@
         <div class="govuk-grid-column-three-quarters">
 
           <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Packaging data submission details — gaps between the current service and option 2</h1>
-          <p class="govuk-body-l">Reviewed 18 September 2026, the day the page was built from two screenshots of the live one. Every field the live page shows is present, so this audit is mostly the other way round from <a class="govuk-link" href="/docs/packaging-data/audits/cdp-option-2-packaging-data-gaps">the list audit</a>: what needs settling is where the live screenshots disagree with each other, and what happens after Accept and Reject.</p>
+          <p class="govuk-body-l">Reviewed 18 September 2026, the day the page was built from two screenshots of the live one. Every field the live page shows is present, so this audit is mostly the other way round from <a class="govuk-link" href="/docs/packaging-data/audits/cdp-option-2-packaging-data-gaps">the list audit</a>: what needs settling is what happens after Accept and Reject, and how a file is named for a period that is not a clean half-year.</p>
 
           <!-- ============================================ -->
           <section id="compare">
@@ -117,7 +117,7 @@
                   <td class="govuk-table__cell">The packaging data submission details page, as it runs today.</td>
                   <td class="govuk-table__cell">
                     <span class="status status--good">Grounded</span>
-                    <span class="src">Three screenshots of the live page: a large direct producer with a packaging data file, 15 September 2026; a direct producer with no file and no period in the card title, 18 September 2026; and the compliance scheme shown above, 18 September 2026. They do not all show the same thing — see below. Option 1's page for this section is a <code>[Content to go here]</code> placeholder, so there is no in-repo reproduction to read.</span>
+                    <span class="src">Three screenshots of the live page: a large direct producer with a packaging data file, 15 September 2026; a direct producer with no file and no period in the card title, 18 September 2026; and the compliance scheme shown above, 18 September 2026. The second is stub data — see below. Option 1's page for this section is a <code>[Content to go here]</code> placeholder, so there is no in-repo reproduction to read.</span>
                   </td>
                 </tr>
                 <tr class="govuk-table__row">
@@ -220,7 +220,7 @@
                   <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">Held on all 155 rows.</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">Packaging data file<span class="src">Present on one screenshot, absent on the other</span></th>
+                  <th scope="row" class="govuk-table__header">Packaging data file<span class="src">Present on both screenshots of a real submission</span></th>
                   <td class="govuk-table__cell">Always shown, with a Download link</td>
                   <td class="govuk-table__cell">
                     <span class="status status--warn">Placeholder</span>
@@ -255,9 +255,11 @@
 
           <!-- ============================================ -->
           <section id="variation">
-            <h2 class="govuk-heading-l govuk-!-margin-top-6">Where the live pages disagree</h2>
+            <h2 class="govuk-heading-l govuk-!-margin-top-6">Why one live page looks different</h2>
 
-            <p class="govuk-body">Two of the three live screenshots carry a file row and name the submission period in the card title. The third carries neither. What is missing is the rule behind the difference. Option 2 had to pick one behaviour for all 155 submissions.</p>
+            <p class="govuk-body">Two of the three live screenshots carry a file row and name the submission period in the card title. The third carries neither, which read as two competing rules until it was checked. It is stub data: the live service will not accept a submission without a file, so the state that screenshot shows cannot occur in service. Both therefore appear on every real submission, which is what option 2 does.</p>
+
+            <p class="govuk-body"><span class="status status--good">Grounded</span> <span class="src">Confirmed by the team, 18 September 2026 — not something the screenshots could settle, since the page that looks different is the evidence in question.</span></p>
 
             <div class="doc-scroll">
             <table class="govuk-table">
@@ -265,7 +267,7 @@
               <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
                   <th scope="col" class="govuk-table__header">Two of the three screenshots</th>
-                  <th scope="col" class="govuk-table__header">The third</th>
+                  <th scope="col" class="govuk-table__header">The third, which is stub data</th>
                   <th scope="col" class="govuk-table__header">What option 2 does</th>
                 </tr>
               </thead>
@@ -274,16 +276,16 @@
                   <th scope="row" class="govuk-table__header">Card headed "Submission details - &lt;period&gt; submission period"<span class="src">"January to June 2026" on the producer, "January to June 2024" on the scheme</span></th>
                   <td class="govuk-table__cell">Card headed "Submission details"</td>
                   <td class="govuk-table__cell">
-                    <span class="status status--warn">Names the period</span>
-                    <span class="src">All 155 rows hold a period, so the title always carries one — which matches two screenshots out of three. If the live rule is that the period only appears alongside a file, option 2 differs on every submission without one.</span>
+                    <span class="status status--good">Names the period</span>
+                    <span class="src">All 155 rows hold a period, so the title always names one. That matches every submission the live service can actually hold.</span>
                   </td>
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">A packaging data file row, with Download</th>
                   <td class="govuk-table__cell">No file row at all</td>
                   <td class="govuk-table__cell">
-                    <span class="status status--warn">Always shows one</span>
-                    <span class="src">The reading that fits all three is that the row appears when a file is held and is dropped when it is not — the two that name the period are the two that carry a file. A pending packaging data submission with no file to open is still worth asking about rather than assuming.</span>
+                    <span class="status status--good">Always shows one</span>
+                    <span class="src">A submission cannot be made without a file, so there is no real state in which the row would be dropped. What the row names is still a placeholder — see the packaging data file row above.</span>
                   </td>
                 </tr>
               </tbody>
@@ -310,7 +312,7 @@
             <h2 class="govuk-heading-l govuk-!-margin-top-6">What it would take to close</h2>
 
             <ul class="govuk-list govuk-list--bullet">
-              <li><strong>What is the rule for the file row and the period in the card title?</strong> Three screenshots, two answers — and the two that name the period are the two carrying a file, which points at one rule rather than two. One look at a live submission with no file would confirm it.</li>
+              <li><strong>How is a file named when the period is not a clean half-year?</strong> The name encodes H1 or H2 for a producer and P1 or P2 for a scheme. Twelve of the 155 submissions are neither — ten full-year, plus an April to June 2024 and a January to December 2024 — and the live filter panel offers a May to June 2024 as well. "full" stands in on all twelve.</li>
               <li><strong>Where do Accept and Reject lead in the live service, and do they validate?</strong> Option 2 is following v1 on faith here.</li>
               <li><strong>Should Organisation type say "Direct producer" or the producer size?</strong> The live page says the first, the prototype says the second, under the same label.</li>
               <li><strong>What does the live page show once a submission is accepted or rejected?</strong> Both screenshots are pending, so option 2's decision rows are a guess at a page nobody has seen.</li>
