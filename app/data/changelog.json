@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-18T11:48:59.421Z",
+  "generatedAt": "2026-09-18T13:25:00.501Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7378,12 +7378,19 @@
     "cdp-migration-option-2": [
       {
         "slug": "packaging-data-submission-details",
-        "title": "feat(cdp-migration): open a packaging data submission from the option 2 list",
-        "body": "Why the option 2 packaging data list showed 155 submissions and opened none of\nthem, where the live service links every row to the submission it describes.\n\nThe details page carries the live service's own field list — organisation type\nand ID, the Power BI line, and a card naming the submission period. Accept and\nReject are ported from v1's packaging-data-accept and packaging-data-reject,\nwhich are where the live service's two buttons lead, so neither validates.\nDecisions write to this option's own session store, so a row moves tab here\nwithout moving anywhere else in the prototype.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "title": "fix(cdp-migration): name scheme packaging files the way the live service does",
+        "body": "Why a third screenshot of the live details page showed a compliance scheme's\nfile, and it is named nothing like a producer's: POM_CS_VALPAK_2024P1.csv\nagainst 170520-2026_large_H1_producer_POM.csv. The page generated the producer\nshape for all 24 scheme submissions.\n\nSchemes now get POM_CS_<SCHEME>_<year>P<n>.csv, with the company suffix and\nspaces dropped from the name. The full-year token is still unknown on both\nshapes, so \"full\" stands in.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
         "date": "2026-09-18",
-        "isoDate": "2026-09-18T12:48:58+01:00",
+        "isoDate": "2026-09-18T14:24:59+01:00",
         "fileCount": 5,
         "commits": [
+          {
+            "sha": "71638ca396fa8f696447147d0dc2592526adf7a5",
+            "shortSha": "71638ca",
+            "subject": "fix(cdp-migration): name scheme packaging files the way the live service does",
+            "isoDate": "2026-09-18T14:24:59+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/71638ca396fa8f696447147d0dc2592526adf7a5"
+          },
           {
             "sha": "b36a908f310d4eb0a32a5871d33bd109a25ce51c",
             "shortSha": "b36a908",
