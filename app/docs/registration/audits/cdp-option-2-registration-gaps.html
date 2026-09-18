@@ -86,38 +86,26 @@
         <div class="govuk-grid-column-three-quarters">
 
           <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Registration list — gaps between the current service and option 2</h1>
-          <p class="govuk-body-l">Reviewed 16 September 2026, updated 17 September when the Relevant year column was added and submissions became openable. Every filter control is accounted for. Two questions are left for users: whether the submission time is needed, and whether the year needs filtering as well as sorting.</p>
+          <p class="govuk-body-l">Reviewed 16 September 2026, updated 17 September when the Relevant year column was added and submissions became openable, and 18 September when the screenshots were refreshed to show each list as it opens. Every filter control is accounted for. Two questions are left for users: whether the submission time is needed, and whether the year needs filtering as well as sorting.</p>
 
           <!-- ============================================ -->
           <section id="compare">
             <h2 class="govuk-heading-l govuk-!-margin-top-6">Side by side</h2>
 
-            <p class="govuk-body">The current service screenshots are the two the rest of this audit is read from. Option 2 replaces the filter panel with a search box and tabs, so it is shown on the tab that answers the same question. The height difference is not a cropping choice: the filter panel and twenty rows are what the current service puts on one screen.</p>
+            <p class="govuk-body">The two are not the same slice, and cannot be. The current service opens unfiltered — every registration type, every producer size, every status — and option 2 has no such view: it opens on one of four lanes and one status. So the left is the page as it arrives, and the right is the lane and tab it arrives on. The height difference is not a cropping choice: the filter panel and twenty rows are what the current service puts on one screen.</p>
 
-            <h3 class="govuk-heading-m">Submission status: queried</h3>
+            <h3 class="govuk-heading-m">The list as it opens</h3>
             <div class="govuk-grid-row compare">
               <div class="govuk-grid-column-one-half">
                 <p class="compare__label">Current service</p>
-                <img class="compare__shot" src="/public/images/docs/cdp-option-2-registration-gaps/before--current-service-queried.png" alt="The current service's Manage registration submissions page filtered to Submission status: Queried. A Filter options panel holds organisation name, organisation ID or reference number, registration type, producer size, submission status, resubmission status and relevant year. Below it a table of twenty rows with columns for organisation and registration type, organisation ID and reference number, submission date and time, relevant year, submission status and resubmission status. Every row shows a Queried tag and an empty resubmission status.">
+                <img class="compare__shot" src="/public/images/docs/cdp-option-2-registration-gaps/before--current-service.png" alt="The current service's Manage registration submissions page as it opens, with nothing filtered. A line says the list shows the current pending submissions and the latest actioned submissions, with a link to log in to Power BI. A Filter options panel holds organisation name, organisation ID or reference number, registration type, producer size, submission status across five checkboxes, resubmission status, and relevant year 2025 to 2027, above Apply filters and Clear filters. Below it a table of twenty rows with columns for organisation and registration type, organisation ID and reference number, submission date and time, relevant year, submission status and resubmission status. Every organisation name is a link with its registration type beneath it — large producer, small producer, or compliance scheme large or small. Every row carries a blue PENDING tag and an empty resubmission status, newest submission first. Pagination runs to 249 pages.">
               </div>
               <div class="govuk-grid-column-one-half">
                 <p class="compare__label">Option 2</p>
-                <img class="compare__shot" src="/public/images/docs/cdp-option-2-registration-gaps/after--option-2-list-queried.png" alt="Option 2's Manage registration submissions page on the Queried tab. One search box, a four-way sub-navigation of Direct producers Large and Small and Compliance schemes Large and Small, a Download report CSV button, and five status tabs showing their counts. The Queried tab holds three rows with columns for organisation name, organisation ID, reference number, date submitted and relevant year.">
+                <img class="compare__shot" src="/public/images/docs/cdp-option-2-registration-gaps/after--option-2-list-pending.png" alt="Option 2's Manage registration submissions page as it opens, on the Direct producers: Large lane and the Pending tab. The same Power BI line, then one search box covering organisation name, ID or reference number, a four-way sub-navigation of Direct producers Large and Small and Compliance schemes Large and Small, a Download report (CSV) button, and five status tabs showing their counts: Pending 80, Queried 3, Granted 4, Refused 11 and Cancelled 2. The Pending tab holds 80 rows with sortable columns for organisation name, organisation ID, reference number, date submitted and relevant year, newest submission first, each organisation name a link to the submission.">
               </div>
             </div>
 
-            <h3 class="govuk-heading-m">Resubmission status: pending</h3>
-            <p class="govuk-body">Option 2 has no resubmission filter. The Cancelled tab is where the same question is asked, because it is the tab that carries the re-submission status column.</p>
-            <div class="govuk-grid-row compare">
-              <div class="govuk-grid-column-one-half">
-                <p class="compare__label">Current service</p>
-                <img class="compare__shot" src="/public/images/docs/cdp-option-2-registration-gaps/before--current-service-resubmission-pending.png" alt="The current service's list filtered to Resubmission status: Pending, showing the same Filter options panel above twenty rows. Each row carries a green Granted submission status tag and a blue Pending resubmission status tag.">
-              </div>
-              <div class="govuk-grid-column-one-half">
-                <p class="compare__label">Option 2</p>
-                <img class="compare__shot" src="/public/images/docs/cdp-option-2-registration-gaps/after--option-2-list-cancelled.png" alt="Option 2's list on the Cancelled tab, holding two rows. Columns are organisation name, organisation ID, reference number, date submitted, relevant year and re-submission status, the last showing a blue Pending tag on one row and a grey Not submitted tag on the other.">
-              </div>
-            </div>
           </section>
 
           <!-- ============================================ -->
@@ -140,7 +128,7 @@
                   <td class="govuk-table__cell">Manage registration submissions, as it runs today.</td>
                   <td class="govuk-table__cell">
                     <span class="status status--good">Grounded</span>
-                    <span class="src">Two screenshots of the live service, 16 September 2026. Option 1's <a class="govuk-link" href="/v3/cdp-migration/option-1/registration/manage-registration">in-repo reproduction</a> is not faithful — no Producer size group, different resubmission statuses, two relevant years — so this audit follows the screenshots.</span>
+                    <span class="src">A screenshot of the live service as the list opens, 18 September 2026, which replaced the two filtered views this audit was first read from on 16 September. Nothing in the filter panel changed between them. Option 1's <a class="govuk-link" href="/v3/cdp-migration/option-1/registration/manage-registration">in-repo reproduction</a> is not faithful — no Producer size group, different resubmission statuses, two relevant years — so this audit follows the screenshots.</span>
                   </td>
                 </tr>
                 <tr class="govuk-table__row">
@@ -306,7 +294,7 @@
                   <td class="govuk-table__cell"><code>date</code>, <code>time</code></td>
                   <td class="govuk-table__cell">
                     <span class="status status--warn">Question for users</span>
-                    <span class="src">Held on all 114 rows, not shown — a display decision, not missing data. It tells same-day submissions apart, and the screenshot shows five on 16 July 2026.</span>
+                    <span class="src">Held on all 114 rows, not shown — a display decision, not missing data. It tells same-day submissions apart, and on the live service it has to: fifteen of the twenty rows on the first page were submitted on 18 September 2026, twelve of them between 06:33 and 06:49.</span>
                   </td>
                 </tr>
                 <tr class="govuk-table__row">
