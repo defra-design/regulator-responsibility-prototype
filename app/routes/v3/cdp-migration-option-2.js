@@ -460,6 +460,114 @@ function loadPackagingData () {
     })
 }
 
+// ============================================
+// PACKAGING DATA DETAILS AND DECISIONS
+// ============================================
+//
+// Option 2 keeps its own session bag, so accepting a submission here does not
+// move a row in the packaging data allocation mirror (pd3-*) or in v1.
+var PD_SESSION = {
+  STATUS_OVERRIDES: 'o2p-status-overrides',
+  ACCEPT_SUCCESS: 'o2p-accept-success',
+  REJECT_SUCCESS: 'o2p-reject-success'
+}
+
+var PD_LIST_URL = '/' + version + BASE + '/packaging-data/index'
+var PD_DETAILS_BASE = '/' + version + BASE + '/packaging-data'
+
+// Every packaging row carries its own reference and all 155 are distinct, so
+// one query parameter identifies a submission — no lane hint needed, unlike
+// registration, where a scheme's nested submissions share a reference.
+function findPackagingByRef (refNumber) {
+  if (!refNumber) return null
+  var match = null
+  loadPackagingData().forEach(function (row) {
+    if (!match && row.refNumber === refNumber) match = row
+  })
+  return match
+}
+
+function getPackagingOverrides (req) {
+  return req.session.data[PD_SESSION.STATUS_OVERRIDES] || {}
+}
+
+function applyPackagingOverride (req, refNumber, status, reason, resubmission) {
+  var bag = getPackagingOverrides(req)
+  var user = req.session.data.currentUser || {}
+  var now = new Date()
+  bag[refNumber] = {
+    status: status,
+    reason: reason || null,
+    resubmissionRequired: resubmission || null,
+    actionedBy: user.name || user.roleLabel || 'You',
+    stamp: now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) +
+      ' at ' + now.toTimeString().slice(0, 5)
+  }
+  req.session.data[PD_SESSION.STATUS_OVERRIDES] = bag
+}
+
+// A decision taken on the details page has to move the row between tabs on
+// the list, so both read the same bag.
+function withPackagingOverrides (rows, req) {
+  var bag = getPackagingOverrides(req)
+  return rows.map(function (row) {
+    var override = bag[row.refNumber]
+    if (!override) return row
+    return Object.assign({}, row, {
+      packagingStatus: override.status,
+      displayStatus: override.status,
+      displayStatusClass: REVIEW_TAG_CLASSES[override.status] || 'govuk-tag--blue',
+      actionedBy: override.actionedBy,
+      actionVerb: override.status,
+      actionStamp: override.stamp,
+      actionReason: override.reason,
+      resubmissionRequired: override.resubmissionRequired
+    })
+  })
+}
+
+// No record holds a packaging data file, so Download serves the published
+// example file for that producer size — a real CSV behind the name the page
+// shows. Same approach as ORG_DETAILS_FILES on registration.
+var PACKAGING_EXAMPLE_FILES = {
+  'Large producer': 'example-2025-large-producer.csv',
+  'Small producer': 'example-2025-small-producer.csv',
+  'Compliance scheme': 'example-2025-compliance-scheme.csv'
+}
+
+var PACKAGING_SIZE_TOKENS = {
+  'Large producer': 'large',
+  'Small producer': 'small',
+  'Compliance scheme': 'cs'
+}
+
+// The live service names the file <orgId>-<year>_<size>_<half>_producer_POM.csv
+// — "170520-2026_large_H1_producer_POM.csv" (screenshot, 15 September 2026).
+// A full-year period has no half, and the live token for one is not known from
+// the screenshot, so "full" stands in until someone can check a real file.
+function packagingFileName (row) {
+  var period = String(row.SubmissionPeriod || '')
+  var yearMatch = period.match(/(20\d\d)/)
+  var year = yearMatch ? yearMatch[1] : (row.year || '')
+  var half = 'full'
+  if (period.indexOf('January to June') === 0) half = 'H1'
+  else if (period.indexOf('July to December') === 0) half = 'H2'
+  return row.orgId + '-' + year + '_' + (PACKAGING_SIZE_TOKENS[row.typeLabel] || 'large') +
+    '_' + half + '_producer_POM.csv'
+}
+
+// The live service shows a 12-hour time — "9:44am on 09 July 2026" — where the
+// data holds "10:55:51".
+function formatSubmittedStamp (row) {
+  if (!row.time || !row.date) return row.date || ''
+  var parts = String(row.time).split(':')
+  var hour24 = Number(parts[0])
+  if (isNaN(hour24)) return row.date
+  var hour12 = hour24 % 12 || 12
+  var suffix = hour24 >= 12 ? 'pm' : 'am'
+  return hour12 + ':' + (parts[1] || '00') + suffix + ' on ' + row.date
+}
+
 // One row per PERSON's application, not per organisation: a producer can have
 // several people waiting on a decision at once.
 function loadApplications () {
@@ -838,7 +946,12 @@ function registerCdpMigrationOption2Routes (router) {
   // ------------------------------------------
   router.get([BASE + '/packaging-data', BASE + '/packaging-data/index'], function (req, res) {
     var producerType = req.query['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
-    var scoped = loadPackagingData().filter(function (s) { return s.producerType === producerType })
+    // Overrides first, so a submission accepted on the details page has already
+    // moved tab by the time the tabs are counted.
+    var scoped = withPackagingOverrides(
+      loadPackagingData().filter(function (s) { return s.producerType === producerType }),
+      req
+    )
     var sort = newestFirst('submissionDateIso', 'orgName')
 
     function tabFor (status) {
@@ -859,6 +972,102 @@ function registerCdpMigrationOption2Routes (router) {
       searchResults: filterBy(scoped, searchTerm, ['orgName', 'orgId', 'refNumber']),
       version: version
     })
+  })
+
+  // ------------------------------------------
+  // Packaging data details, and the accept / reject journeys
+  // ------------------------------------------
+  //
+  // Reached from the organisation name on the list. Decisions write to option
+  // 2's own overrides bag, so the row moves tab on the way back.
+  //
+  // The accept and reject pages are ported from v1's packaging-data-accept and
+  // packaging-data-reject, which carry no validation: submitting the accept
+  // page without choosing returns to the details page unchanged, as it does in
+  // v1. No error states have been invented here.
+  function pdDetailsUrlFor (refNumber) {
+    return PD_DETAILS_BASE + '/submission-details?ref=' + encodeURIComponent(refNumber)
+  }
+
+  // Back to the lane and tab the row now sits in, not the one it came from.
+  function pdListUrlFor (submission) {
+    return PD_LIST_URL + '?producer-type=' + submission.producerType +
+      '&tab=' + String(submission.displayStatus || 'Pending').toLowerCase()
+  }
+
+  router.get(BASE + '/packaging-data/submission-details', function (req, res) {
+    var row = findPackagingByRef(req.query.ref)
+    if (!row) return res.redirect(PD_LIST_URL)
+
+    var submission = withPackagingOverrides([row], req)[0]
+    submission = Object.assign({}, submission, {
+      submittedStamp: formatSubmittedStamp(submission),
+      packagingDataFile: packagingFileName(submission)
+    })
+    var ref = submission.refNumber
+
+    var acceptSuccess = req.session.data[PD_SESSION.ACCEPT_SUCCESS] === ref
+    var rejectSuccess = req.session.data[PD_SESSION.REJECT_SUCCESS] === ref
+    if (acceptSuccess) delete req.session.data[PD_SESSION.ACCEPT_SUCCESS]
+    if (rejectSuccess) delete req.session.data[PD_SESSION.REJECT_SUCCESS]
+
+    res.render(VIEW + '/packaging-data/submission-details', {
+      submission: submission,
+      detailsBase: PD_DETAILS_BASE,
+      listUrl: pdListUrlFor(submission),
+      downloadUrl: '/public/submission-files/packaging-data/' +
+        (PACKAGING_EXAMPLE_FILES[submission.typeLabel] || PACKAGING_EXAMPLE_FILES['Large producer']),
+      acceptSuccess: acceptSuccess,
+      rejectSuccess: rejectSuccess,
+      version: version
+    })
+  })
+
+  router.get(BASE + '/packaging-data/accept-submission', function (req, res) {
+    var row = findPackagingByRef(req.query.ref)
+    if (!row) return res.redirect(PD_LIST_URL)
+
+    res.render(VIEW + '/packaging-data/accept-submission', {
+      submission: row,
+      ref: row.refNumber,
+      detailsBase: PD_DETAILS_BASE,
+      version: version
+    })
+  })
+
+  router.post(BASE + '/packaging-data/accept-submission', function (req, res) {
+    var row = findPackagingByRef(req.body.ref)
+    if (!row) return res.redirect(PD_LIST_URL)
+
+    if (req.body['confirm-accept'] !== 'yes') return res.redirect(pdDetailsUrlFor(row.refNumber))
+
+    applyPackagingOverride(req, row.refNumber, 'Accepted')
+    req.session.data[PD_SESSION.ACCEPT_SUCCESS] = row.refNumber
+    res.redirect(pdDetailsUrlFor(row.refNumber))
+  })
+
+  router.get(BASE + '/packaging-data/reject-submission', function (req, res) {
+    var row = findPackagingByRef(req.query.ref)
+    if (!row) return res.redirect(PD_LIST_URL)
+
+    res.render(VIEW + '/packaging-data/reject-submission', {
+      submission: row,
+      ref: row.refNumber,
+      detailsBase: PD_DETAILS_BASE,
+      version: version
+    })
+  })
+
+  router.post(BASE + '/packaging-data/reject-submission', function (req, res) {
+    var row = findPackagingByRef(req.body.ref)
+    if (!row) return res.redirect(PD_LIST_URL)
+
+    var reason = String(req.body['rejection-reason'] || '').trim()
+    var resubmission = req.body['require-resubmission']
+
+    applyPackagingOverride(req, row.refNumber, 'Rejected', reason, resubmission)
+    req.session.data[PD_SESSION.REJECT_SUCCESS] = row.refNumber
+    res.redirect(pdDetailsUrlFor(row.refNumber))
   })
 }
 

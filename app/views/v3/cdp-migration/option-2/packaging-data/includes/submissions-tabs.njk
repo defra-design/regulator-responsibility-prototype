@@ -48,7 +48,7 @@
         <tbody class="govuk-table__body">
           {% for sub in tab.data %}
             <tr class="govuk-table__row">
-              <td class="govuk-table__cell" data-sort-value="{{ sub.orgName | lower }}">{{ sub.orgName }}</td>
+              <td class="govuk-table__cell" data-sort-value="{{ sub.orgName | lower }}"><a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/cdp-migration/option-2/packaging-data/submission-details?ref={{ sub.refNumber | urlencode }}">{{ sub.orgName }}</a></td>
               <td class="govuk-table__cell">{{ sub.orgId }}</td>
               {% if not isCs %}
                 <td class="govuk-table__cell" data-sort-value="{{ sub.typeLabel }}">{{ sub.typeLabel }}</td>
