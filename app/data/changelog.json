@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-18T15:23:12.466Z",
+  "generatedAt": "2026-09-18T16:00:43.292Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7377,6 +7377,40 @@
     ],
     "cdp-migration-option-2": [
       {
+        "slug": "approved-persons-list-by-request",
+        "title": "feat(cdp-migration): list approved and delegated people by request, and show both on one page",
+        "body": "Why option 2 listed a request holding both an approved and a delegated person\nas two rows, split by a sub-navigation, where the live service lists the\nrequest once and shows both people on one page.\n\nOne row per request. The Type cell lists every type the request holds, as a\nlist, stacked like the live service. The sub-navigation is replaced by the live\nservice's own Application type checkboxes; a request matches if it holds any\nselected type. The details page shows the opened request's people only, a\ndelegated person with the live service's rows, and holds the delegated person\nback with \"You must accept or reject the approved person first.\" until the\napproved person is decided. List design chosen by a three-proposal, two-judge\nworkflow against GDS guidance, existing components only.\n\nThe route half of this change (request model, filter, hold-back guard) was\ncommitted inside 6bb54b66 by a parallel session.",
+        "date": "2026-09-18",
+        "isoDate": "2026-09-18T17:00:42+01:00",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "6a8c614c196cdbc5fe0aa353b574e3f863eefb72",
+            "shortSha": "6a8c614",
+            "subject": "feat(cdp-migration): list approved and delegated people by request, and show both on one page",
+            "isoDate": "2026-09-18T17:00:42+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6a8c614c196cdbc5fe0aa353b574e3f863eefb72"
+          }
+        ]
+      },
+      {
+        "slug": "packaging-list-export-and-scope-line",
+        "title": "feat(cdp-migration): give the option 2 packaging data list a report download",
+        "body": "Why the current service carries an Export in this page's filter panel and\nnone on registration, and option 2 had the two the wrong way round. The list\nalso said nothing about holding only pending submissions plus six months of\nactioned ones, so its tab counts read as the whole picture.\n\nThe download is registration's: one file for the whole lane being read,\nwhatever state each submission is in, built from the same overridden rows the\nlist renders. The sentence is the live service's own wording, which scopes\npackaging data to six months where it scopes registration to \"the latest\".\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-18",
+        "isoDate": "2026-09-18T16:58:14+01:00",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "6bb54b66ecfcf6fcb9b294aec67b8f34123311c9",
+            "shortSha": "6bb54b6",
+            "subject": "feat(cdp-migration): give the option 2 packaging data list a report download",
+            "isoDate": "2026-09-18T16:58:14+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6bb54b66ecfcf6fcb9b294aec67b8f34123311c9"
+          }
+        ]
+      },
+      {
         "slug": "approved-persons-application-details",
         "title": "feat(cdp-migration): open an approved or delegated person's application from the option 2 list",
         "body": "Why the option 2 list of applications for approved and delegated people\nshowed 609 applications and opened none of them, where the live service links\nevery row to the organisation it belongs to.\n\nThe details page is the organisation, as it is live: type, address, Companies\nHouse number, registered nation, then every approved and delegated person it\nhas, one card each, grouped by type. Pending cards carry Accept and Reject;\na pending approved person carries the live service's rejection warning,\nverbatim. Accept, reject and the banners are ported from v1's\napproved-person-details and reject-person-details. Decisions write to this\noption's own session store (o2a-*), so a row moves tab here and nowhere else.",
@@ -7926,30 +7960,6 @@
             "subject": "feat(cdp-migration): put option 2's three remaining sections on the certificates list template",
             "isoDate": "2026-09-16T12:52:19+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/ae3f19b3c609713d38590f8d007d33eb31965277"
-          }
-        ]
-      },
-      {
-        "slug": "cdp-migration-design-options",
-        "title": "change(cdp-migration): put option 1 on the v3 layout",
-        "body": "Why option 1 is a lift and shift of the page designs, not of the old\nchrome. It shipped on a copy of the v0 layout with the GOV.UK header,\nso it read as a different service from options 2 to 4.\n\nEvery option-1 page now extends the v3 layout and gets the Defra header\nand typeface. The copied v0 layout, before-content, footer and language\nselector are gone, along with the branding exception that kept option 1\non GDS chrome. The filter still renders: its classes are styled in\n_v3.scss too. submission-details drops its own private beta banner, as\nthe v3 layout already shows one.\n\nThe design options change record is corrected and gains before/after\nshots of the option 1 regulator index and registration list.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-15",
-        "isoDate": "2026-09-15T16:44:33+01:00",
-        "fileCount": 113,
-        "commits": [
-          {
-            "sha": "9ff8fd9f8e1cd7ff578037aad0986328075bf7ba",
-            "shortSha": "9ff8fd9",
-            "subject": "change(cdp-migration): put option 1 on the v3 layout",
-            "isoDate": "2026-09-15T16:44:33+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9ff8fd9f8e1cd7ff578037aad0986328075bf7ba"
-          },
-          {
-            "sha": "c2adde27f077d36350b90625f4ee6912bec49ad5",
-            "shortSha": "c2adde2",
-            "subject": "change(cdp-migration): split the section into four design options",
-            "isoDate": "2026-09-15T15:54:27+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c2adde27f077d36350b90625f4ee6912bec49ad5"
           }
         ]
       }

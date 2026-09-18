@@ -2,13 +2,24 @@
   "slug": "approved-persons-application-details",
   "title": "Open an approved or delegated person's application from the list",
   "type": "new",
-  "categories": ["logic", "visual"],
+  "categories": [
+    "logic",
+    "visual"
+  ],
   "date": "2026-09-18",
-  "milestones": ["cdp-migration-option-2"],
-  "why": "Option 2's list of applications for approved and delegated people let a regulator open none of them.\n\n**What changed**\n\n- Every organisation name on the list is now a link.\n- The details page is the organisation, as on the live service: organisation type, registered address, Companies House number with a link to the register, and registered nation with a link to transfer to another regulator.\n- Under Applications, every approved and delegated person the organisation has, grouped by type, one card each: status, company role, telephone and email.\n- A pending card has its own Accept and Reject buttons. A pending approved person also shows the live service's warning that rejecting can stop the organisation submitting data.\n- Accept takes effect straight away, with no confirmation page. Reject asks why, in up to 200 characters.\n- A decision moves the row to its new tab on the list, and the card then shows who made it, when, and the reason for a rejection.\n\n**Placeholders**\n\n- The transfer link points nowhere.\n- 155 of the 204 organisations hold no organisation type or registered nation, so those rows say \"Not provided\".\n\n**Not built**\n\n- The reject page does not validate: an empty reason still rejects, as on the v1 page it was ported from.\n- Decisions are held for the session only, in this option's own store, so they do not move a row anywhere else in the prototype.",
+  "milestones": [
+    "cdp-migration-option-2"
+  ],
+  "why": "Option 2's list of applications for approved and delegated people let a regulator open none of them.\n\n**What changed**\n\n- Every organisation name on the list is now a link.\n- The details page is the organisation, as on the live service: organisation type, registered address, Companies House number with a link to the register, and registered nation with a link to transfer to another regulator.\n- Under Applications, the people on that request, grouped by type, one card each, with a status on every card.\n- A pending card has its own Accept and Reject buttons. A pending approved person also shows the live service's warning that rejecting can stop the organisation submitting data.\n- Accept takes effect straight away, with no confirmation page. Reject asks why, in up to 200 characters.\n- A decision moves the row to its new tab on the list, and the card then shows who made it, when, and the reason for a rejection.\n\n**Placeholders**\n\n- The transfer link points nowhere.\n- 155 of the 204 organisations hold no organisation type or registered nation, so those rows say \"Not provided\".\n\n**Not built**\n\n- The reject page does not validate: an empty reason still rejects, as on the v1 page it was ported from.\n- Decisions are held for the session only, in this option's own store, so they do not move a row anywhere else in the prototype.",
   "pages": [
-    { "label": "Approved and delegated people list", "url": "/v3/cdp-migration/option-2/approved-persons/index" },
-    { "label": "Application details", "url": "/v3/cdp-migration/option-2/approved-persons/application-details?id=app-8153" }
+    {
+      "label": "Approved and delegated people list",
+      "url": "/v3/cdp-migration/option-2/approved-persons/index"
+    },
+    {
+      "label": "Application details",
+      "url": "/v3/cdp-migration/option-2/approved-persons/application-details?id=app-8153"
+    }
   ],
   "beforeAfter": [
     {
@@ -23,8 +34,8 @@
       "image": "changes/approved-persons-application-details/after--details-page.png",
       "url": "/v3/cdp-migration/option-2/approved-persons/application-details?id=app-8153",
       "fit": true,
-      "caption": "The new page, on an organisation with one pending approved person and one pending delegated person.",
-      "alt": "The application details page for Packaging Recycling UK Limited, under the caption Manage applications for approved and delegated people. A summary list gives organisation type Companies House Company, the registered address, Companies House number 06522071 with a View on Companies House register link, and registered nation England with a Transfer to another environmental regulator link. Under an Applications heading, an Approved person heading holds two cards: Arron Sykes, Accepted, and Richard Daniels, Pending, each listing status, company role, telephone and email. Richard Daniels' card carries an inset warning that rejecting the approved person stops the organisation submitting data and could delete the organisation, then Accept and Reject buttons. A Delegated person heading holds two more cards, Karen Sykes, Accepted, and Arron Sykes, Pending, the pending one with Accept and Reject. A Go back to all applications link ends the page."
+      "caption": "On a request with a pending approved person and a pending delegated person.",
+      "alt": "The application details page for Packaging Recycling UK Limited, under the caption Manage applications for approved and delegated people. A summary list gives organisation type Companies House Company, the registered address, Companies House number 06522071 with a View on Companies House register link, and registered nation England with a Transfer to another environmental regulator link. Under an Applications heading, an Approved person heading holds a card for Richard Daniels: status Pending, company role, telephone and email, an inset warning that rejecting the approved person stops the organisation submitting data and could delete the organisation, then Accept and Reject buttons. A Delegated person heading holds a card for Arron Sykes: status Pending, telephone, email, employee of organisation and job title, then an inset saying You must accept or reject the approved person first, and no buttons. A Go back to all applications link ends the page."
     }
   ]
 }
