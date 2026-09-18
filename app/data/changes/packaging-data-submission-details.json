@@ -1,0 +1,30 @@
+{
+  "slug": "packaging-data-submission-details",
+  "title": "Open a packaging data submission from the list",
+  "type": "new",
+  "categories": ["logic", "visual"],
+  "date": "2026-09-18",
+  "milestones": ["cdp-migration-option-2"],
+  "why": "Option 2's packaging data list showed 155 submissions and let a regulator open none of them.\n\n**What changed**\n\n- Every organisation name on the list is now a link to that submission.\n- The submission details page shows the organisation type and ID, the Power BI line, and a card naming the submission period: status, time and date of submission, who submitted it, their account role, telephone, email, and the packaging data file with a Download link.\n- A pending submission also shows the warning that the organisation cannot resubmit until the submission has been actioned, and Accept and Reject buttons.\n- Accept asks for confirmation. Reject asks why, and whether a resubmission is required.\n- A decision moves the row to its new tab on the list, and the details page then shows the decision, who made it, when, and the reason for a rejection.\n\n**Placeholders**\n\n- The packaging data file name is generated in the shape the live service uses — 101112-2025_large_H2_producer_POM.csv. Download serves a published example file for that producer size, not the organisation's own data.\n- A full-year submission period has no H1 or H2 and the live service's token for one is not known, so \"full\" stands in.\n- The Power BI link points nowhere, as it does elsewhere in this option.\n\n**Not built**\n\n- Neither action page validates. Submitting the accept page without choosing returns to the details page unchanged, as it does on the v1 page this was ported from.\n- Decisions are held for the session only, and in this option's own store, so they do not move a row anywhere else in the prototype.",
+  "pages": [
+    { "label": "Packaging data list", "url": "/v3/cdp-migration/option-2/packaging-data/index" },
+    { "label": "Submission details", "url": "/v3/cdp-migration/option-2/packaging-data/submission-details?ref=R25EP1011121314" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "List rows",
+      "before": "changes/packaging-data-submission-details/before--list-rows.png",
+      "after": "changes/packaging-data-submission-details/after--list-rows.png"
+    }
+  ],
+  "samples": [
+    {
+      "label": "Submission details",
+      "image": "changes/packaging-data-submission-details/after--details-page.png",
+      "url": "/v3/cdp-migration/option-2/packaging-data/submission-details?ref=R25EP1011121314",
+      "fit": true,
+      "caption": "The new page, on a pending submission.",
+      "alt": "The packaging data submission details page for A to Z Catering Supplies Limited. Under the caption Manage packaging data submissions, a summary list gives organisation type Large producer, organisation ID 101112, and a Packaging data row saying that to view a summary of the packaging data and any previous submissions, log in to Power BI. A card headed Submission details - July to December 2025 submission period lists status Pending, time and date of submission 10:55am on 25 August 2026, submitted by Clare Belcher, account role Approved Person, telephone, email, and the packaging data file 101112-2025_large_H2_producer_POM.csv with a Download link. Below the card a warning says the organisation cannot resubmit until this submission has been actioned, followed by Accept and Reject buttons and a Go back to all submissions link."
+    }
+  ]
+}
