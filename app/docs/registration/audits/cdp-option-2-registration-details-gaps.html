@@ -38,6 +38,10 @@
     table.govuk-table td, table.govuk-table th { vertical-align: top; }
     .doc-scroll { overflow-x: auto; }
 
+    .compare__label { font-size: 14px; font-weight: 700; color: #505a5f; text-transform: uppercase; letter-spacing: .03em; margin: 0 0 6px; }
+    .compare__shot { display: block; width: 100%; height: auto; border: 1px solid #b1b4b6; }
+    .compare .govuk-grid-column-one-half { margin-bottom: 30px; }
+
     @media print {
       .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
     }
@@ -69,6 +73,7 @@
           <nav class="moj-side-navigation" aria-label="Contents">
             <p class="moj-side-navigation__title">Contents</p>
             <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#compare">Side by side</a></li>
               <li class="moj-side-navigation__item"><a href="#summary">What this compares</a></li>
               <li class="moj-side-navigation__item"><a href="#organisation">Organisation details</a></li>
               <li class="moj-side-navigation__item"><a href="#submission">Submission details</a></li>
@@ -83,6 +88,24 @@
 
           <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Registration details — gaps between the current service and option 2</h1>
           <p class="govuk-body-l">The companion to the list audit, same method. The organisation's own details are covered, the payment breakdown matches the live service line for line, and the three decisions work. What is left is the paperwork around the decision — the application reference, whether the submission arrived on time, who declared it, and anything anyone has said about it. Nothing behind the payment table is real: no payment can be recorded, so no total can ever fall.</p>
+
+          <!-- ============================================ -->
+          <section id="compare">
+            <h2 class="govuk-heading-l govuk-!-margin-top-6">Side by side</h2>
+
+            <p class="govuk-body">Two different organisations: the current service screenshot is JVR Hospitality Ltd, the prototype record is A to Z Catering Supplies Limited. No prototype record reproduces JVR, so the pair compares the design rather than the same submission. The fields, and the gaps between them, are what the tables below set out.</p>
+
+            <div class="govuk-grid-row compare">
+              <div class="govuk-grid-column-one-half">
+                <p class="compare__label">Current service</p>
+                <img class="compare__shot" src="/public/images/docs/cdp-option-2-registration-details-gaps/before--current-service-details.png" alt="The current service's registration submission details for JVR Hospitality Ltd. Registration type, organisation ID, then the application reference number as a UUID in a highlighted box, registered address over four lines, Companies House number and a Power BI line. A Submission details card shows the status tag and timestamp in its header, Submitted on time: No, Submitted by and Declared by both Auto Tester, and a named CSV to download. A Payment details card carries an Application fee group and a Subsidiary fee group totalling £10,074, then an offline payment box. Producer comment and Regulator comment cards, then Grant, Query and Refuse buttons.">
+              </div>
+              <div class="govuk-grid-column-one-half">
+                <p class="compare__label">Option 2</p>
+                <img class="compare__shot" src="/public/images/docs/cdp-option-2-registration-details-gaps/after--option-2-details.png" alt="Option 2's registration details for A to Z Catering Supplies Limited. The same fields as a summary list — registration type, organisation ID, application reference showing the R-number rather than a UUID, registered address on one line, Companies House number and Power BI. A Submission details card shows Status as its own row, Submitted on time: Yes, and Declared by repeating Submitted by. A Payment details card totals £2,842 with an offline payment box. Producer comments and Regulator comments cards hold sample text, then Grant, Query and Refuse buttons.">
+              </div>
+            </div>
+          </section>
 
           <!-- ============================================ -->
           <section id="summary">

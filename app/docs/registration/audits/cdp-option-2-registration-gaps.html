@@ -38,6 +38,10 @@
     table.govuk-table td, table.govuk-table th { vertical-align: top; }
     .doc-scroll { overflow-x: auto; }
 
+    .compare__label { font-size: 14px; font-weight: 700; color: #505a5f; text-transform: uppercase; letter-spacing: .03em; margin: 0 0 6px; }
+    .compare__shot { display: block; width: 100%; height: auto; border: 1px solid #b1b4b6; }
+    .compare .govuk-grid-column-one-half { margin-bottom: 30px; }
+
     @media print {
       .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
     }
@@ -69,6 +73,7 @@
           <nav class="moj-side-navigation" aria-label="Contents">
             <p class="moj-side-navigation__title">Contents</p>
             <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#compare">Side by side</a></li>
               <li class="moj-side-navigation__item"><a href="#summary">What this compares</a></li>
               <li class="moj-side-navigation__item"><a href="#filter">Filter gaps</a></li>
               <li class="moj-side-navigation__item"><a href="#combining">Combining filters</a></li>
@@ -82,6 +87,38 @@
 
           <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Registration list — gaps between the current service and option 2</h1>
           <p class="govuk-body-l">Reviewed 16 September 2026, updated 17 September when the Relevant year column was added and submissions became openable. Every filter control is accounted for. Two questions are left for users: whether the submission time is needed, and whether the year needs filtering as well as sorting.</p>
+
+          <!-- ============================================ -->
+          <section id="compare">
+            <h2 class="govuk-heading-l govuk-!-margin-top-6">Side by side</h2>
+
+            <p class="govuk-body">The current service screenshots are the two the rest of this audit is read from. Option 2 is shown on the tab that answers the same question. The height difference is not a cropping choice: the filter panel and twenty rows are what the current service puts on one screen.</p>
+
+            <h3 class="govuk-heading-m">Submission status: queried</h3>
+            <div class="govuk-grid-row compare">
+              <div class="govuk-grid-column-one-half">
+                <p class="compare__label">Current service</p>
+                <img class="compare__shot" src="/public/images/docs/cdp-option-2-registration-gaps/before--current-service-queried.png" alt="The current service's Manage registration submissions page filtered to Submission status: Queried. A Filter options panel holds organisation name, organisation ID or reference number, registration type, producer size, submission status, resubmission status and relevant year. Below it a table of twenty rows with columns for organisation and registration type, organisation ID and reference number, submission date and time, relevant year, submission status and resubmission status. Every row shows a Queried tag and an empty resubmission status.">
+              </div>
+              <div class="govuk-grid-column-one-half">
+                <p class="compare__label">Option 2</p>
+                <img class="compare__shot" src="/public/images/docs/cdp-option-2-registration-gaps/after--option-2-list-queried.png" alt="Option 2's Manage registration submissions page on the Queried tab. One search box, a four-way sub-navigation of Direct producers Large and Small and Compliance schemes Large and Small, a Download report CSV button, and five status tabs showing their counts. The Queried tab holds three rows with columns for organisation name, organisation ID, reference number, date submitted and relevant year.">
+              </div>
+            </div>
+
+            <h3 class="govuk-heading-m">Resubmission status: pending</h3>
+            <p class="govuk-body">Option 2 has no resubmission filter. The Cancelled tab is where the same question is asked, because it is the tab that carries the re-submission status column.</p>
+            <div class="govuk-grid-row compare">
+              <div class="govuk-grid-column-one-half">
+                <p class="compare__label">Current service</p>
+                <img class="compare__shot" src="/public/images/docs/cdp-option-2-registration-gaps/before--current-service-resubmission-pending.png" alt="The current service's list filtered to Resubmission status: Pending, showing the same Filter options panel above twenty rows. Each row carries a green Granted submission status tag and a blue Pending resubmission status tag.">
+              </div>
+              <div class="govuk-grid-column-one-half">
+                <p class="compare__label">Option 2</p>
+                <img class="compare__shot" src="/public/images/docs/cdp-option-2-registration-gaps/after--option-2-list-cancelled.png" alt="Option 2's list on the Cancelled tab, holding two rows. Columns are organisation name, organisation ID, reference number, date submitted, relevant year and re-submission status, the last showing a blue Pending tag on one row and a grey Not submitted tag on the other.">
+              </div>
+            </div>
+          </section>
 
           <!-- ============================================ -->
           <section id="summary">
