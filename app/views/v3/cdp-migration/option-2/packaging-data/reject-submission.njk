@@ -27,6 +27,19 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
+      {% if errorList %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: errorList
+        }) }}
+      {% endif %}
+
+      <h1 class="govuk-heading-l">Reject submission</h1>
+
+      {# The live page names the person who submitted it, not the
+         organisation, and says the reason is emailed to them. #}
+      <p class="govuk-body">We'll use this information in an email to {{ submission.submittedBy if submission.submittedBy else "the submitter" }} and add it to the submission details.</p>
+
       <form class="form" method="post" action="reject-submission">
         <input type="hidden" name="ref" value="{{ ref }}">
 
@@ -36,11 +49,7 @@
           maxlength: 500,
           label: {
             text: "Why are you rejecting this submission?",
-            classes: "govuk-label--l",
-            isPageHeading: true
-          },
-          hint: {
-            html: "We'll use this information in an email to " ~ submission.orgName ~ " and add it to the submission details."
+            classes: "govuk-label--m"
           },
           errorMessage: errors.rejectionReason if errors
         }) }}
@@ -68,15 +77,10 @@
 
         <div class="govuk-button-group">
           {{ govukButton({
-            text: "Reject submission",
-            classes: "govuk-button--warning"
+            text: "Continue"
           }) }}
 
-          {{ govukButton({
-            text: "Cancel",
-            href: detailsBase + "/submission-details?ref=" + ref,
-            classes: "govuk-button--secondary"
-          }) }}
+          <a class="govuk-link" href="{{ detailsBase }}/submission-details?ref={{ ref }}">Cancel</a>
         </div>
 
       </form>

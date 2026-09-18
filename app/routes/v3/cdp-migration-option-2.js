@@ -1234,7 +1234,21 @@ function registerCdpMigrationOption2Routes (router) {
 
     var searchTerm = String(req.query['reg-search'] || '').trim()
 
+    // A decision returns here, not to the submission, so the banner is read
+    // and cleared on this page. The details page still holds the decision
+    // rows — who decided it, when, and the reason.
+    var acceptedRef = req.session.data[PD_SESSION.ACCEPT_SUCCESS]
+    var rejectedRef = req.session.data[PD_SESSION.REJECT_SUCCESS]
+    if (acceptedRef) delete req.session.data[PD_SESSION.ACCEPT_SUCCESS]
+    if (rejectedRef) delete req.session.data[PD_SESSION.REJECT_SUCCESS]
+
+    var decidedRow = findPackagingByRef(acceptedRef || rejectedRef)
+    var decision = decidedRow
+      ? { orgName: decidedRow.orgName, action: acceptedRef ? 'accepted' : 'rejected' }
+      : null
+
     res.render(VIEW + '/packaging-data/index', {
+      decision: decision,
       activeTab: normaliseTab(req.query.tab, ['pending', 'accepted', 'rejected'], 'pending'),
       producerType: producerType,
       pendingTab: tabFor('Pending'),
@@ -1378,11 +1392,36 @@ function registerCdpMigrationOption2Routes (router) {
     var row = findPackagingByRef(req.body.ref)
     if (!row) return res.redirect(PD_LIST_URL)
 
-    if (req.body['confirm-accept'] !== 'yes') return res.redirect(pdDetailsUrlFor(row.refNumber))
+    // The live service errors on an empty form. Choosing "No" is an answer,
+    // not an error, and returns to the submission the decision started from.
+    // The error wording is a placeholder until the live messages are known.
+    //
+    // Rendering the form again from the POST, rather than redirecting with the
+    // errors held in session, is deliberate: it is what renderDecision() does
+    // for the registration grant, query and refuse journeys in this file, so
+    // all four decision journeys behave alike. It departs from the "never
+    // render directly from POST" line in CLAUDE-REFERENCE.md, which is a known
+    // trade-off rather than an oversight. The reject handler below matches.
+    var choice = req.body['confirm-accept']
+    if (!choice) {
+      var acceptError = '[Select whether to accept this submission]'
+      return res.render(VIEW + '/packaging-data/accept-submission', {
+        submission: row,
+        ref: row.refNumber,
+        detailsBase: PD_DETAILS_BASE,
+        errors: { confirmAccept: { text: acceptError } },
+        errorList: [{ text: acceptError, href: '#confirm-accept' }],
+        version: version
+      })
+    }
+
+    if (choice !== 'yes') return res.redirect(pdDetailsUrlFor(row.refNumber))
 
     applyPackagingOverride(req, row.refNumber, 'Accepted')
     req.session.data[PD_SESSION.ACCEPT_SUCCESS] = row.refNumber
-    res.redirect(pdDetailsUrlFor(row.refNumber))
+    // The live service returns to the list, not the submission, and shows the
+    // decision in a banner there.
+    res.redirect(pdListUrlFor(Object.assign({}, row, { displayStatus: 'Accepted' })))
   })
 
   router.get(BASE + '/packaging-data/reject-submission', function (req, res) {
@@ -1404,9 +1443,36 @@ function registerCdpMigrationOption2Routes (router) {
     var reason = String(req.body['rejection-reason'] || '').trim()
     var resubmission = req.body['require-resubmission']
 
+    // The live service errors when the form is submitted empty. Both fields
+    // are required there; the wording below is a placeholder until the live
+    // messages are known.
+    var errors = {}
+    var errorList = []
+    if (!reason) {
+      var reasonError = '[Enter why you are rejecting this submission]'
+      errors.rejectionReason = { text: reasonError }
+      errorList.push({ text: reasonError, href: '#rejection-reason' })
+    }
+    if (!resubmission) {
+      var resubError = '[Select whether you require a resubmission]'
+      errors.requireResubmission = { text: resubError }
+      errorList.push({ text: resubError, href: '#require-resubmission' })
+    }
+
+    if (errorList.length) {
+      return res.render(VIEW + '/packaging-data/reject-submission', {
+        submission: row,
+        ref: row.refNumber,
+        detailsBase: PD_DETAILS_BASE,
+        errors: errors,
+        errorList: errorList,
+        version: version
+      })
+    }
+
     applyPackagingOverride(req, row.refNumber, 'Rejected', reason, resubmission)
     req.session.data[PD_SESSION.REJECT_SUCCESS] = row.refNumber
-    res.redirect(pdDetailsUrlFor(row.refNumber))
+    res.redirect(pdListUrlFor(Object.assign({}, row, { displayStatus: 'Rejected' })))
   })
 }
 

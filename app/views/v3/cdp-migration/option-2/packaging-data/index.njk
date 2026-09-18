@@ -27,6 +27,19 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
 
+      {# A decision returns to this list, as it does in the live service, and
+         says what was decided in a success banner. Read and cleared by the
+         route, so it shows once. #}
+      {% if decision %}
+        {% set decisionBannerHtml %}
+          <p class="govuk-notification-banner__heading">You have {{ decision.action }} {{ decision.orgName }}'s packaging data submission.</p>
+        {% endset %}
+        {{ govukNotificationBanner({
+          html: decisionBannerHtml,
+          type: "success"
+        }) }}
+      {% endif %}
+
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Manage packaging data submissions</h1>
 
       {# The current service says up front that the list is partial — current

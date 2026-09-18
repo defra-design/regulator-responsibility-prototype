@@ -27,6 +27,13 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
+      {% if errorList %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: errorList
+        }) }}
+      {% endif %}
+
       <form class="form" method="post" action="accept-submission">
         <input type="hidden" name="ref" value="{{ ref }}">
 
