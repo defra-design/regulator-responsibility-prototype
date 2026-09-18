@@ -39,8 +39,10 @@ sub-navigation, rather than being forced into the certificates one:
 What "without allocation" removes from each: the "Assigned to me" tab, the
 "Assigned to" column, the checkbox column, the assign buttons and the
 allocation progress panel. Each tab is a single status, so there is no status
-column either. Organisation names are not links — no detail page for these
-three sections is ported in yet.
+column either. Each organisation name opens that section's details page:
+`registration/registration-details`, `approved-persons/application-details`
+and `packaging-data/submission-details`. Decisions write to this option's own
+session keys (`o2r-*`, `o2a-*`, `o2p-*`).
 
 `certificates-of-compliance/certificate-details` and `cancelled-submission` are
 placeholders, so the list's links open somewhere inside this option.

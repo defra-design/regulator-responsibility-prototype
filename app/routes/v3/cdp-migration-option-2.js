@@ -591,14 +591,51 @@ function formatSubmittedStamp (row) {
   return hour12 + ':' + (parts[1] || '00') + suffix + ' on ' + row.date
 }
 
+// ============================================
+// APPROVED AND DELEGATED PEOPLE — DETAILS AND DECISIONS
+// ============================================
+//
+// Option 2 keeps its own session bag, so accepting an application here does
+// not move a row in the enrolment allocation mirror (ap3-*), in option 3
+// (cdp-ap-*) or in v1.
+var AP_SESSION = {
+  STATUS_OVERRIDES: 'o2a-status-overrides',
+  ACCEPT_SUCCESS: 'o2a-accept-success',
+  REJECT_SUCCESS: 'o2a-reject-success'
+}
+
+var AP_LIST_URL = '/' + version + BASE + '/approved-persons/index'
+var AP_DETAILS_BASE = '/' + version + BASE + '/approved-persons'
+
+function getApplicationOverrides (req) {
+  return req.session.data[AP_SESSION.STATUS_OVERRIDES] || {}
+}
+
+function applyApplicationOverride (req, personId, status, reason) {
+  var bag = getApplicationOverrides(req)
+  var user = req.session.data.currentUser || {}
+  var now = new Date()
+  bag[personId] = {
+    status: status,
+    reason: reason || null,
+    actionedBy: user.name || user.roleLabel || 'You',
+    stamp: now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) +
+      ' at ' + now.toTimeString().slice(0, 5)
+  }
+  req.session.data[AP_SESSION.STATUS_OVERRIDES] = bag
+}
+
 // One row per PERSON's application, not per organisation: a producer can have
-// several people waiting on a decision at once.
-function loadApplications () {
+// several people waiting on a decision at once. Decisions taken on the details
+// page are laid over the data, so the row moves tab on the way back.
+function loadApplications (req) {
+  var bag = req ? getApplicationOverrides(req) : {}
   var apps = []
   allSubmissions.forEach(function (submission) {
     ;(submission.persons || []).forEach(function (person) {
       if (APPLICATION_TYPE_LABELS.indexOf(person.type) === -1) return
-      var status = person.applicationStatus || 'Pending'
+      var override = bag[person.id]
+      var status = (override && override.status) || person.applicationStatus || 'Pending'
       var applicationDate = person.applicationDate || submission.date || ''
       apps.push({
         id: person.id,
@@ -616,6 +653,53 @@ function loadApplications () {
     })
   })
   return apps
+}
+
+// The record an application belongs to. A cancelled registration repeats the
+// live record's persons under a -C reference, so the same person id can sit on
+// two records; the live one is preferred, as it is the organisation as it now
+// stands.
+function findApplicationRecord (personId) {
+  if (!personId) return null
+  var match = null
+  allSubmissions.forEach(function (record) {
+    var holds = (record.persons || []).some(function (p) { return p.id === personId })
+    if (!holds) return
+    if (!match || (match.registrationStatus === 'Cancelled' && record.registrationStatus !== 'Cancelled')) {
+      match = record
+    }
+  })
+  return match
+}
+
+// The live page is the organisation, with every application it has open or
+// decided, grouped by type — not the one person the list row names.
+function applicationsFor (record, req) {
+  var bag = getApplicationOverrides(req)
+  return APPLICATION_TYPE_LABELS.map(function (type) {
+    var people = (record.persons || [])
+      .filter(function (p) { return p.type === type })
+      .map(function (p) {
+        var override = bag[p.id]
+        var status = (override && override.status) || p.applicationStatus || 'Pending'
+        return Object.assign({}, p, {
+          status: status,
+          displayStatusClass: REVIEW_TAG_CLASSES[status] || 'govuk-tag--blue',
+          actionedBy: override ? override.actionedBy : null,
+          actionStamp: override ? override.stamp : null,
+          actionReason: override ? override.reason : null
+        })
+      })
+    return { type: type, people: people }
+  }).filter(function (group) { return group.people.length > 0 })
+}
+
+function findPerson (record, personId) {
+  var found = null
+  ;(record.persons || []).forEach(function (p) {
+    if (!found && p.id === personId) found = p
+  })
+  return found
 }
 
 function registerCdpMigrationOption2Routes (router) {
@@ -941,7 +1025,7 @@ function registerCdpMigrationOption2Routes (router) {
   // ------------------------------------------
   router.get([BASE + '/approved-persons', BASE + '/approved-persons/index'], function (req, res) {
     var applicationType = req.query['application-type'] === 'delegated-person' ? 'delegated-person' : 'approved-person'
-    var scoped = loadApplications().filter(function (a) { return a.applicationType === applicationType })
+    var scoped = loadApplications(req).filter(function (a) { return a.applicationType === applicationType })
     var sort = newestFirst('applicationDateIso', 'organisation')
 
     function tabFor (status) {
@@ -962,6 +1046,81 @@ function registerCdpMigrationOption2Routes (router) {
       searchResults: filterBy(scoped, searchTerm, ['organisation', 'submissionId', 'name']),
       version: version
     })
+  })
+
+  // ------------------------------------------
+  // Application details, and the accept / reject journeys
+  // ------------------------------------------
+  //
+  // Reached from the organisation name on the list. Ported from v1's
+  // approved-person-details and reject-person-details, which are the closest
+  // the repo has to the live page. Accept posts straight from the details page
+  // with no confirmation, as in v1 and on the live service's two buttons.
+  function apDetailsUrlFor (personId) {
+    return AP_DETAILS_BASE + '/application-details?id=' + encodeURIComponent(personId)
+  }
+
+  router.get(BASE + '/approved-persons/application-details', function (req, res) {
+    var record = findApplicationRecord(req.query.id)
+    if (!record) return res.redirect(AP_LIST_URL)
+
+    var acceptedId = req.session.data[AP_SESSION.ACCEPT_SUCCESS]
+    var rejectedId = req.session.data[AP_SESSION.REJECT_SUCCESS]
+    delete req.session.data[AP_SESSION.ACCEPT_SUCCESS]
+    delete req.session.data[AP_SESSION.REJECT_SUCCESS]
+
+    var opened = findPerson(record, req.query.id)
+    var accepted = acceptedId ? findPerson(record, acceptedId) : null
+    var rejected = rejectedId ? findPerson(record, rejectedId) : null
+
+    res.render(VIEW + '/approved-persons/application-details', {
+      organisation: record,
+      applicationGroups: applicationsFor(record, req),
+      detailsBase: AP_DETAILS_BASE,
+      // Back to the lane the opened application sits in.
+      listUrl: AP_LIST_URL + '?application-type=' +
+        (opened && opened.type === 'Delegated person' ? 'delegated-person' : 'approved-person'),
+      acceptedPerson: accepted,
+      rejectedPerson: rejected,
+      version: version
+    })
+  })
+
+  router.post(BASE + '/approved-persons/application-details', function (req, res) {
+    var personId = req.body.id
+    var record = findApplicationRecord(personId)
+    if (!record) return res.redirect(AP_LIST_URL)
+
+    applyApplicationOverride(req, personId, 'Accepted')
+    req.session.data[AP_SESSION.ACCEPT_SUCCESS] = personId
+    res.redirect(apDetailsUrlFor(personId))
+  })
+
+  router.get(BASE + '/approved-persons/reject-application', function (req, res) {
+    var record = findApplicationRecord(req.query.id)
+    if (!record) return res.redirect(AP_LIST_URL)
+
+    var person = findPerson(record, req.query.id)
+    if (!person) return res.redirect(AP_LIST_URL)
+
+    res.render(VIEW + '/approved-persons/reject-application', {
+      person: person,
+      organisation: record,
+      detailsBase: AP_DETAILS_BASE,
+      version: version
+    })
+  })
+
+  // No validation, as in v1: an empty reason still rejects.
+  router.post(BASE + '/approved-persons/reject-application', function (req, res) {
+    var personId = req.body.id
+    var record = findApplicationRecord(personId)
+    if (!record) return res.redirect(AP_LIST_URL)
+
+    var reason = String(req.body['rejection-reason'] || '').trim()
+    applyApplicationOverride(req, personId, 'Rejected', reason)
+    req.session.data[AP_SESSION.REJECT_SUCCESS] = personId
+    res.redirect(apDetailsUrlFor(personId))
   })
 
   // ------------------------------------------
@@ -995,6 +1154,73 @@ function registerCdpMigrationOption2Routes (router) {
       searchResults: filterBy(scoped, searchTerm, ['orgName', 'orgId', 'refNumber']),
       version: version
     })
+  })
+
+  // ------------------------------------------
+  // GET /packaging-data/export-all — the sub-navigation's whole lane
+  // ------------------------------------------
+  //
+  // The current service carries an Export in this page's filter panel and none
+  // on registration; option 2 had it the other way round. Built the same way as
+  // registration's, so the two lists behave alike: one file of every submission
+  // in the lane being read, whatever state each one is in, from the same
+  // overridden rows the list renders — so a decision taken in option 2 reads
+  // the same in the file as on screen.
+  var PACKAGING_SUB_NAV = {
+    'direct-producer': 'Direct producers',
+    'compliance-scheme': 'Compliance schemes'
+  }
+
+  var PACKAGING_TAB_STATUSES = ['Pending', 'Accepted', 'Rejected']
+
+  router.get(BASE + '/packaging-data/export-all', function (req, res) {
+    var producerType = req.query['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+
+    var rows = withPackagingOverrides(
+      loadPackagingData().filter(function (s) { return s.producerType === producerType }),
+      req
+    )
+      .filter(function (s) { return PACKAGING_TAB_STATUSES.indexOf(s.packagingStatus) !== -1 })
+      .sort(newestFirst('submissionDateIso', 'orgName'))
+
+    // The list's own columns, then the contact details a regulator chases a
+    // submission on. Status is a column here and not on screen, because each
+    // tab is a single status and this file is all of them at once. Organisation
+    // type is in the file on both lanes, though the schemes lane hides it on
+    // screen — every row there holds the same value.
+    var columns = [
+      { label: 'Organisation name', value: function (r) { return r.orgName } },
+      { label: 'Organisation ID', value: function (r) { return r.orgId } },
+      { label: 'Organisation type', value: function (r) { return r.typeLabel } },
+      { label: 'Date submitted', value: function (r) { return r.date } },
+      { label: 'Submission period', value: function (r) { return r.SubmissionPeriod } },
+      { label: 'Status', value: function (r) { return r.packagingStatus } },
+      { label: 'Telephone', value: function (r) { return r.telephone } },
+      { label: 'Email', value: function (r) { return r.email } }
+    ]
+
+    var downloadedOn = new Date()
+    var titleDate = downloadedOn.toLocaleDateString('en-GB', {
+      weekday: 'long', day: 'numeric', month: 'long'
+    })
+
+    // A title row above the header, so a file opened away from the service
+    // still says which list it is and when it was taken.
+    var lines = [csvEscape((PACKAGING_SUB_NAV[producerType] || 'Direct producers') +
+      ' packaging data submissions, ' + titleDate)]
+    lines.push(columns.map(function (col) { return csvEscape(col.label) }).join(','))
+    rows.forEach(function (row) {
+      lines.push(columns.map(function (col) { return csvEscape(col.value(row)) }).join(','))
+    })
+
+    var pad = function (n) { return String(n).padStart(2, '0') }
+    var fileDate = pad(downloadedOn.getDate()) + '-' + pad(downloadedOn.getMonth() + 1) +
+      '-' + downloadedOn.getFullYear()
+
+    res.setHeader('Content-Type', 'text/csv')
+    res.setHeader('Content-Disposition', 'attachment; filename="packaging-data-' +
+      producerType + '-all-' + fileDate + '.csv"')
+    res.send(lines.join('\n'))
   })
 
   // ------------------------------------------
