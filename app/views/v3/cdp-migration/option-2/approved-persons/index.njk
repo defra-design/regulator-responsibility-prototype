@@ -1,18 +1,17 @@
 {% extends "layouts/" + version + ".njk" %}
 
 {# Applications for approved and delegated people on the certificates and
-   statements of compliance page template — search, an application type
-   filter and status tabs. The list and its wording come from the
-   enrolment allocation mirror at
+   statements of compliance page template — search and status tabs. The
+   list and its wording come from the enrolment allocation mirror at
    app/views/v3/caseworking/manage-enrolment/allocation/, with allocation
    taken out: no "Assigned to me" tab, no "Assigned to" column, no assign
    actions.
 
    A row is one REQUEST, as on the live service: an organisation's
    enrolment request, holding an approved person, a delegated person, or
-   both. Because one request can hold both, application type is a
-   checkbox filter (the live service's own) rather than a sub-navigation
-   that would split a request in two.
+   both. Newest first, with no type filter — regulators find a request
+   by when it arrived. The Type cell says whether a request holds one
+   application or several.
 
    Each organisation name opens the request's details page
    (application-details.njk). #}
@@ -30,8 +29,6 @@
 
 {% block content %}
   {% set pagePath = "/" + version + "/cdp-migration/option-2/approved-persons/index" %}
-  {% set _typeSuffix = "" %}
-  {% for t in selectedTypes %}{% set _typeSuffix = _typeSuffix + "&application-type=" + t %}{% endfor %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
 
@@ -47,7 +44,6 @@
              instead of jumping to the tab panel anchor. #}
           <form method="get" action="{{ pagePath }}">
             <input type="hidden" name="tab" value="{{ activeTab }}">
-            {% for t in selectedTypes %}<input type="hidden" name="application-type" value="{{ t }}">{% endfor %}
             {{ govukInput({
               id: "option-2-ap-search",
               name: "reg-search",
@@ -74,7 +70,7 @@
           {% if searchTerm %}
             <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
               {{ searchResults | length }} result{{ "s" if searchResults | length != 1 }} for "<strong>{{ searchTerm }}</strong>".
-              <a href="{{ pagePath }}?tab={{ activeTab }}{{ _typeSuffix }}" class="govuk-link govuk-!-margin-left-2">Clear search</a>
+              <a href="{{ pagePath }}?tab={{ activeTab }}" class="govuk-link govuk-!-margin-left-2">Clear search</a>
             </p>
             {% if searchResults | length > 0 %}
               <table class="govuk-table v3-compact-table govuk-!-margin-top-3 govuk-!-margin-bottom-0">
@@ -105,45 +101,9 @@
         </div>
       </div>
 
-      {# ============================================================ #}
-      {# Application type filter                                        #}
-      {# ============================================================ #}
-      {# The live service's own filter and wording. A request matches if
-         it holds any selected type; none selected shows every request. #}
-      {% set _searchSuffix = ("&reg-search=" + searchTerm) if searchTerm else "" %}
-      <div class="regulator-filter govuk-!-padding-4 govuk-!-margin-bottom-5 govuk-!-margin-top-6">
-        <form method="get" action="{{ pagePath }}">
-          <input type="hidden" name="tab" value="{{ activeTab }}">
-          {% if searchTerm %}<input type="hidden" name="reg-search" value="{{ searchTerm }}">{% endif %}
-          {{ govukCheckboxes({
-            idPrefix: "application-type",
-            name: "application-type",
-            classes: "govuk-checkboxes--small",
-            fieldset: {
-              legend: {
-                text: "Application type",
-                classes: "govuk-fieldset__legend--s"
-              }
-            },
-            hint: {
-              text: "Select all that apply"
-            },
-            items: [
-              { value: "approved-person", text: "Approved person", checked: approvedChecked },
-              { value: "delegated-person", text: "Delegated person", checked: delegatedChecked }
-            ]
-          }) }}
-          <div class="govuk-button-group govuk-!-margin-bottom-0">
-            {{ govukButton({
-              text: "Apply filters",
-              classes: "govuk-button--secondary govuk-!-margin-bottom-0"
-            }) }}
-            <a class="govuk-link" href="{{ pagePath }}?tab={{ activeTab }}{{ _searchSuffix }}">Clear filters</a>
-          </div>
-        </form>
-      </div>
-
+      <div class="govuk-!-margin-top-6">
       {% include "v3/cdp-migration/option-2/approved-persons/includes/applications-tabs.njk" %}
+      </div>
 
     </div>
   </div>

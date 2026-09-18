@@ -706,11 +706,12 @@ function loadRequests (req) {
           return all.indexOf(t) === i
         }),
         personNames: people.map(function (p) { return p.name }).join(' '),
-        // Sorting the Type column clusters approved only, both, then
-        // delegated only.
-        typeSortValue: people.map(function (p) { return p.type }).filter(function (t, i, all) {
-          return all.indexOf(t) === i
-        }).join(', ').toLowerCase(),
+        // Sorting the Type column puts multiple applications together, then
+        // single ones by type.
+        typeSortValue: (people.length > 1 ? 'multiple ' : 'single ') +
+          people.map(function (p) { return p.type }).filter(function (t, i, all) {
+            return all.indexOf(t) === i
+          }).join(', ').toLowerCase(),
         applicationDate: latest.text || record.date || '',
         applicationDateIso: latest.iso || toIsoDate(record.date),
         applicationStatus: status,
@@ -1079,27 +1080,11 @@ function registerCdpMigrationOption2Routes (router) {
   // ------------------------------------------
   // Approved and delegated people — Pending / Accepted / Rejected
   // ------------------------------------------
-  // One row per request, not per person. A request can hold both types, so the
-  // types are a filter a regulator can combine, not a sub-navigation that
-  // splits them apart. A request matches if it holds ANY selected type — so
-  // filtering to delegated people still shows a request with both, as the live
-  // service does.
-  var APPLICATION_TYPE_SLUGS = {
-    'approved-person': 'Approved person',
-    'delegated-person': 'Delegated person'
-  }
-
+  // One row per request, not per person. Newest first: regulators find a
+  // request by when it arrived, not by type, so the list has no type filter.
+  // The Type cell says instead whether a request holds one person or several.
   router.get([BASE + '/approved-persons', BASE + '/approved-persons/index'], function (req, res) {
-    var selectedTypes = [].concat(req.query['application-type'] || [])
-      .filter(function (v) { return v && v !== '_unchecked' && APPLICATION_TYPE_SLUGS[v] })
-    var selectedLabels = selectedTypes.map(function (v) { return APPLICATION_TYPE_SLUGS[v] })
-
     var requests = loadRequests(req)
-    if (selectedLabels.length) {
-      requests = requests.filter(function (r) {
-        return r.types.some(function (t) { return selectedLabels.indexOf(t) !== -1 })
-      })
-    }
     var sort = newestFirst('applicationDateIso', 'organisation')
 
     function tabFor (status) {
@@ -1115,9 +1100,6 @@ function registerCdpMigrationOption2Routes (router) {
       pendingTab: tabFor('Pending'),
       acceptedTab: tabFor('Accepted'),
       rejectedTab: tabFor('Rejected'),
-      selectedTypes: selectedTypes,
-      approvedChecked: selectedTypes.indexOf('approved-person') !== -1,
-      delegatedChecked: selectedTypes.indexOf('delegated-person') !== -1,
       searchTerm: searchTerm,
       searchResults: filterBy(requests, searchTerm, ['organisation', 'submissionId', 'personNames']),
       version: version

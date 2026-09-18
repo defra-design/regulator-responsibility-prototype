@@ -2,8 +2,8 @@
    Approved and delegated person application tabs — option 2,
    no allocation
 
-   One row per request, not per person. A request holding both an
-   approved and a delegated person lists both types in its Type cell,
+   One row per request, not per person. The Type cell says whether the
+   request is a single or multiple application, then lists its types,
    stacked as on the live service, as a list so a screen reader hears
    "list, 2 items".
 
@@ -51,6 +51,9 @@
               <td class="govuk-table__cell" data-sort-value="{{ app.organisation | lower }}"><a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/cdp-migration/option-2/approved-persons/application-details?id={{ app.id | urlencode }}">{{ app.organisation }}</a></td>
               <td class="govuk-table__cell" data-sort-value="{{ app.applicationDateIso }}">{{ app.applicationDate or '—' }}</td>
               <td class="govuk-table__cell" data-sort-value="{{ app.typeSortValue }}">
+                {# Whether the request holds one application or several, so a
+                   two-person request stands out without a type filter. #}
+                <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-1">{{ "Multiple applications" if app.people | length > 1 else "Single application" }}</p>
                 <ul class="govuk-list govuk-!-margin-bottom-0">
                   {% for t in app.types %}<li>{{ t }}</li>{% endfor %}
                 </ul>
