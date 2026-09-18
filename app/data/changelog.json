@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-18T16:13:23.120Z",
+  "generatedAt": "2026-09-18T16:43:57.052Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7377,6 +7377,23 @@
     ],
     "cdp-migration-option-2": [
       {
+        "slug": "packaging-decision-matches-live",
+        "title": "change(cdp-migration): match the live accept and reject journey",
+        "body": "Why option 2's decision pages were ported from v1 on faith, with no\nscreenshot of the live journey to check them against. Screenshots of the\nlive service now show three differences.\n\nA decision returns to the list rather than the submission, with a success\nbanner naming the organisation and what was decided. The reject page takes\nthe live structure: \"Reject submission\" as the heading, the question below\nit as a label, Continue and a Cancel link in place of a red warning button,\nand the submitting person named in the email sentence rather than the\norganisation. Both pages now error on an empty form, where before they\naccepted one silently.\n\nError wording is a bracketed placeholder until the live messages are known.\nRendering the form again from the POST matches renderDecision() and the\nthree registration decision journeys in this file.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-18",
+        "isoDate": "2026-09-18T17:43:56+01:00",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "d6d688546a11b680fb75ec7627e29a22355ba60e",
+            "shortSha": "d6d6885",
+            "subject": "change(cdp-migration): match the live accept and reject journey",
+            "isoDate": "2026-09-18T17:43:56+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d6d688546a11b680fb75ec7627e29a22355ba60e"
+          }
+        ]
+      },
+      {
         "slug": "approved-persons-list-by-request",
         "title": "change(cdp-migration): replace the approved persons type filter with a single or multiple line",
         "body": "Why the Application type filter did not help regulators, who find a request by\nwhen it arrived rather than by type — what they need is to see at a glance\nwhen a request holds more than one person.\n\nThe filter panel is gone. Each Type cell now opens with \"Single application\"\nor \"Multiple applications\" in bold, then lists the request's types. The list\nstill opens on application date, newest first, and sorting Type now puts\nmultiple applications together.",
@@ -7943,30 +7960,6 @@
             "subject": "feat(cdp-migration): add a Cancelled tab to registration, restore it for certificates",
             "isoDate": "2026-09-16T14:47:27+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/60880f876f2eb31c4b56ad4bea2c96598671b74d"
-          }
-        ]
-      },
-      {
-        "slug": "option-2-section-lists",
-        "title": "fix(cdp-migration): serve option 2's section lists on the bare path too",
-        "body": "The three section pages are index.njk, so the Prototype Kit auto-served them\nat the bare section path as well as at /index. An auto-served render gets\nnone of the data the route builds: the tabs showed empty counts and no table\nat all, on a URL a reader reaches just by trimming /index off the address.\n\nEach handler is now bound to both paths, so either URL renders the real list.\nCaught by the route audit on the previous commit.\n\nAlso tightens two bullets in the change record that said \"no allocation\" and\n\"no detail page\" twice in consecutive sentences.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-16",
-        "isoDate": "2026-09-16T12:56:27+01:00",
-        "fileCount": 17,
-        "commits": [
-          {
-            "sha": "8aaaef4597fa2c1c95e5fc413007b308f910bb68",
-            "shortSha": "8aaaef4",
-            "subject": "fix(cdp-migration): serve option 2's section lists on the bare path too",
-            "isoDate": "2026-09-16T12:56:27+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/8aaaef4597fa2c1c95e5fc413007b308f910bb68"
-          },
-          {
-            "sha": "ae3f19b3c609713d38590f8d007d33eb31965277",
-            "shortSha": "ae3f19b",
-            "subject": "feat(cdp-migration): put option 2's three remaining sections on the certificates list template",
-            "isoDate": "2026-09-16T12:52:19+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/ae3f19b3c609713d38590f8d007d33eb31965277"
           }
         ]
       }
