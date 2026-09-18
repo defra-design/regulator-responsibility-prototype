@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b0c0c">
 
   <title>Packaging data list — gaps between the current service and option 2</title>
-  <meta name="description" content="What the option 2 packaging data list drops from the current service: the link out of every row, the export, the year filter, and the line saying what the list holds.">
+  <meta name="description" content="What the option 2 packaging data list drops from the current service: the year filter, the submission time, and — until 18 September 2026 — the export and the line saying what the list holds.">
   <meta name="artifact-type" content="audit">
   <meta name="artifact-date" content="2026-09-18">
 
@@ -78,7 +78,7 @@
         <div class="govuk-grid-column-three-quarters">
 
           <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Packaging data list — gaps between the current service and option 2</h1>
-          <p class="govuk-body-l">Reviewed 18 September 2026. Every filter control and every column is accounted for. Two things the current service does are still not done anywhere in option 2: exporting the list, and saying what the list holds. Two more are left as questions for users. Opening a submission was the third, and was built on 18 September.</p>
+          <p class="govuk-body-l">Reviewed 18 September 2026. Every filter control and every column is accounted for. The three things the current service did that option 2 had no equivalent for — opening a submission from a row, exporting the list, and saying what the list holds — were all built on 18 September. What is left is two questions for users, and one limit of the pattern itself: a year filter arriving as a fourth tab could not be combined with a producer type or a status.</p>
 
           <!-- ============================================ -->
           <section id="compare">
@@ -225,10 +225,10 @@
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Export<span class="src">A link in the filter panel, beside Apply filters</span></th>
-                  <td class="govuk-table__cell">Nothing</td>
+                  <td class="govuk-table__cell">A <strong>Download report (CSV)</strong> button, above the tabs</td>
                   <td class="govuk-table__cell">
-                    <span class="status status--bad">Missing</span>
-                    <span class="src">Option 2's registration list carries a <strong>Download report (CSV)</strong> button — <code>app/views/v3/cdp-migration/option-2/registration/index.njk</code>. The packaging data list has no equivalent, so whatever the export is for is not available here. What the live export contains cannot be read from a screenshot.</span>
+                    <span class="status status--good">Covered</span>
+                    <span class="src">Built 18 September 2026, in the same place and wording as the registration list — <code>app/views/v3/cdp-migration/option-2/packaging-data/index.njk</code>. One file per lane, holding every submission in it whatever tab it sits in: 131 rows for direct producers, which is what the three tabs count between them. Columns are the list's own, then status, telephone and email. What the live export contains still cannot be read from a screenshot, so that column list is an inference from what the page shows rather than a copy of the live file, and is recorded as one at <a class="govuk-link" href="/changes/packaging-list-export-and-scope-line">the change record</a>.</span>
                   </td>
                 </tr>
               </tbody>
@@ -336,10 +336,10 @@
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Says what the list holds<span class="src">"This list shows the current pending submissions and the actioned submissions for the last 6 months. To view older submissions log in to Power BI."</span></th>
-                  <td class="govuk-table__cell">Nothing above the search box</td>
+                  <td class="govuk-table__cell">The same sentence, under the heading</td>
                   <td class="govuk-table__cell">
-                    <span class="status status--bad">Missing</span>
-                    <span class="src">The tab counts are read as the whole picture without it — a regulator has no way to know that actioned submissions drop off at 6 months and older work lives in Power BI. Option 2's registration list restored the same sentence in the live service's own wording, so the two sibling pages in one option now differ. Likely drift rather than a decision, but worth confirming before it is copied.</span>
+                    <span class="status status--good">Covered</span>
+                    <span class="src">Built 18 September 2026, in the live service's own wording. Without it the tab counts read as the whole picture, with no way to know that actioned submissions drop off at 6 months and older work lives in Power BI. The Power BI destination is a placeholder, as it is on the registration list. The live service scopes this page to 6 months where it scopes registration to "the latest", so the two sibling pages still differ in wording — that difference is in the current service, not drift in option 2.</span>
                   </td>
                 </tr>
               </tbody>
@@ -355,8 +355,8 @@
 
             <ul class="govuk-list govuk-list--bullet">
               <li><strong>Rows became openable a day later.</strong> Registration's on 17 September 2026, packaging data's on 18 September. Both lists now open a submission from the organisation name.</li>
-              <li><strong>No export.</strong> Registration carries Download report (CSV); packaging data carries no export at all, while the current service offers one on both.</li>
-              <li><strong>No Power BI line.</strong> Registration restored it; packaging data did not.</li>
+              <li><strong>Option 2 exports both lists; the current service exports only this one.</strong> Registration got its Download report (CSV) on 16 September 2026, packaging data on 18 September. Whether registration should carry one at all is a question for the teams, because the current service gives it none.</li>
+              <li><strong>The Power BI line differs in wording.</strong> Packaging data says the last 6 months; registration says the latest actioned submissions. Each carries the live service's own wording for that page.</li>
               <li><strong>Two lanes, not four.</strong> Registration splits both producer types by size; packaging data keeps the live service's two-way split, and shows size in a column instead. Deliberate, and recorded in the option 2 README.</li>
               <li><strong>The status vocabularies match.</strong> Registration had to add a Cancelled tab to match the live service. Packaging data's Pending, Accepted and Rejected line up exactly, and packaging data has no cancellation concept.</li>
             </ul>
@@ -367,13 +367,12 @@
             <h2 class="govuk-heading-l govuk-!-margin-top-6">What it would take to close</h2>
 
             <ul class="govuk-list govuk-list--bullet">
-              <li><strong>Decide on the export.</strong> Registration's CSV is the pattern to copy. What the live export holds needs checking with the teams rather than guessing from the button.</li>
-              <li><strong>Restore the Power BI line, or say why the two lists differ.</strong> Template work, no data behind it — the destination is a placeholder on registration too.</li>
+              <li><strong>What does the live export hold?</strong> Option 2's file carries the list's own columns plus status, telephone and email, which is an inference from the page rather than a reading of the live file. What regulators do with the file once they have it would settle whether those are the right columns.</li>
               <li><strong>Do regulators need the submission time?</strong> Held on all 155 rows, not shown, and 81 of 94 pending rows share a date with another row.</li>
               <li><strong>Do regulators need to filter by year or period?</strong> Both sort; neither narrows. On 155 rows sorting reaches everything, on 9,000 it means paging.</li>
             </ul>
 
-            <p class="govuk-body">This audit does not say option 2 is worse — it has sortable columns, a status count on every tab, and a type column the current service buries under the organisation name. The finding is that two capabilities of the current page still have no equivalent anywhere in the option, and that a navigation pattern cannot express the queries the filter panel could.</p>
+            <p class="govuk-body">This audit does not say option 2 is worse — it has sortable columns, a status count on every tab, and a type column the current service buries under the organisation name. The finding is narrower than it was on 18 September: the two capabilities that had no equivalent anywhere in the option were built that day, and what remains is that a navigation pattern cannot express the queries the filter panel could.</p>
           </section>
 
         </div>
