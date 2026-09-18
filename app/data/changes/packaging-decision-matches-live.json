@@ -1,0 +1,29 @@
+{
+  "slug": "packaging-decision-matches-live",
+  "title": "Match the live service when accepting or rejecting packaging data",
+  "type": "change",
+  "categories": ["logic", "content", "visual"],
+  "date": "2026-09-18",
+  "why": "Option 2's accept and reject pages were copied from v1 on faith, because no screenshot of the live journey existed. Screenshots of the live service now show it, and three things were wrong.\n\n**What changed**\n\n- A decision now returns to the list, not to the submission. A green banner there reads \"You have rejected [organisation]'s packaging data submission.\" It shows once, then clears.\n- The reject page matches the live one: \"Reject submission\" is the heading, the question sits below it as a label, and the buttons are Continue and a Cancel link rather than a red \"Reject submission\" button.\n- The reject page names the person who submitted the data, not the organisation, in the sentence saying the reason will be emailed to them.\n- Both pages now show an error when submitted empty. Before, an empty form was accepted and returned you to the submission unchanged.\n\n**Placeholders**\n\n- The three error messages are bracketed placeholders — \"[Enter why you are rejecting this submission]\" and the like. The live service's own error wording has not been captured yet.\n- The accept banner's wording is inferred. The live screenshot shows a rejection only, so the accepted version mirrors it.\n\n**Unchanged**\n\n- The accept page already matched the live one — same question, same Yes and No, same Continue. Choosing No still returns to the submission, because that is an answer rather than a mistake.\n- The details page still records the decision, who made it, when, and the reason for a rejection.\n\n**Not pictured**\n\n- The success banner cannot be screenshotted. It exists only after a real decision, and the capture tool starts a fresh session each run, so the before and after show the reject page instead.",
+  "pages": [
+    {
+      "label": "Option 2 — reject a packaging data submission",
+      "url": "/v3/cdp-migration/option-2/packaging-data/reject-submission?ref=R25EP1011121314"
+    },
+    {
+      "label": "Option 2 — accept a packaging data submission",
+      "url": "/v3/cdp-migration/option-2/packaging-data/accept-submission?ref=R25EP1011121314"
+    },
+    {
+      "label": "Option 2 — packaging data list, where a decision now lands",
+      "url": "/v3/cdp-migration/option-2/packaging-data/index?producer-type=direct-producer"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Reject page",
+      "before": "changes/packaging-decision-matches-live/before--reject-page.png",
+      "after": "changes/packaging-decision-matches-live/after--reject-page.png"
+    }
+  ]
+}
