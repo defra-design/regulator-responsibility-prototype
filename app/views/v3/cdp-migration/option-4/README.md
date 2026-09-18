@@ -1,4 +1,4 @@
-# Option 4: include initial compliance checks
+# Option 4: allocation and compliance checks
 
 Part of the CDP migration design options — see
 `app/views/v3/cdp-migration/README.md`.

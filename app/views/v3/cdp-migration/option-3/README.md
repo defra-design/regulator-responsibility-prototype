@@ -1,4 +1,4 @@
-# Option 3: include allocation
+# Option 3: allocation
 
 Part of the CDP migration design options — see
 `app/views/v3/cdp-migration/README.md`.

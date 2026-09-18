@@ -1,4 +1,4 @@
-# Option 2: small improvements
+# Option 2: best practice approach
 
 Part of the CDP migration design options — see
 `app/views/v3/cdp-migration/README.md`.
