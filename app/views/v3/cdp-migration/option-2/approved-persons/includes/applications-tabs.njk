@@ -2,6 +2,11 @@
    Approved and delegated person application tabs — option 2,
    no allocation
 
+   One row per request, not per person. A request holding both an
+   approved and a delegated person lists both types in its Type cell,
+   stacked as on the live service, as a list so a screen reader hears
+   "list, 2 items".
+
    The enrolment allocation mirror's tabs with the allocation
    removed: no "Assigned to me" tab, no "Assigned to" column, no
    checkbox column and no assign buttons. Each tab is a single
@@ -16,7 +21,6 @@
      pendingTab       { data, count }
      acceptedTab      { data, count }
      rejectedTab      { data, count }
-     applicationType  'approved-person' | 'delegated-person'
      version
    ============================================================ #}
 
@@ -46,7 +50,11 @@
             <tr class="govuk-table__row">
               <td class="govuk-table__cell" data-sort-value="{{ app.organisation | lower }}"><a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/cdp-migration/option-2/approved-persons/application-details?id={{ app.id | urlencode }}">{{ app.organisation }}</a></td>
               <td class="govuk-table__cell" data-sort-value="{{ app.applicationDateIso }}">{{ app.applicationDate or '—' }}</td>
-              <td class="govuk-table__cell" data-sort-value="{{ app.type }}">{{ app.type }}</td>
+              <td class="govuk-table__cell" data-sort-value="{{ app.typeSortValue }}">
+                <ul class="govuk-list govuk-!-margin-bottom-0">
+                  {% for t in app.types %}<li>{{ t }}</li>{% endfor %}
+                </ul>
+              </td>
             </tr>
           {% endfor %}
         </tbody>

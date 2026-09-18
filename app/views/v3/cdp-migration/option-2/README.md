@@ -33,7 +33,7 @@ sub-navigation, rather than being forced into the certificates one:
 | Section | Sub-navigation | Status tabs |
 |---------|----------------|-------------|
 | Registration | Direct producers / Compliance schemes | Pending, Queried, Granted, Refused |
-| Approved persons | Approved people / Delegated people | Pending, Accepted, Rejected |
+| Approved persons | None — an Application type checkbox filter, because one request can hold both types | Pending, Accepted, Rejected |
 | Packaging data | Direct producers / Compliance schemes | Pending, Accepted, Rejected |
 
 What "without allocation" removes from each: the "Assigned to me" tab, the

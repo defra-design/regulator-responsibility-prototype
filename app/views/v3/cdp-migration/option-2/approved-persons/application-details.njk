@@ -5,12 +5,13 @@
    requests page (screenshot, 18 September 2026): the organisation's
    type, registered address and Companies House number, its
    registered nation with the transfer link, then an Applications
-   section with one card per person, grouped by application type,
-   each carrying its own Accept and Reject.
+   section with one card per person on the REQUEST, grouped by
+   application type (screenshots, 18 September 2026).
 
-   The page is the ORGANISATION, as it is on the live service — every
-   approved and delegated application it holds, not only the one the
-   list row named.
+   A request holds an approved person, a delegated person, or both. A
+   pending delegated person cannot be decided until the approved person
+   on the same request has been — the live service's own rule and
+   wording.
 
    Built in the style of this option's registration details page
    (registration/registration-details.njk) — caption, heading,
@@ -23,8 +24,9 @@
    Inputs (from the route):
      organisation       the submissions.json record the people sit on
      applicationGroups  [{ type, people: [person + status, action fields] }]
+     approvedPending    the request's approved person is still pending
      detailsBase        "/v3/cdp-migration/option-2/approved-persons"
-     listUrl            back to the list, on the opened person's lane
+     listUrl            back to the list, on the request's tab
      acceptedPerson, rejectedPerson   one-time banner subjects, or null
    ============================================================ #}
 
@@ -126,12 +128,22 @@
       <h3 class="govuk-heading-m">{{ group.type }}</h3>
 
       {% for person in group.people %}
+        {# Rows as the live service shows them: an approved person carries a
+           company role, a delegated person whether they are an employee and
+           their job title. Status leads both, because this page also shows
+           decided requests. #}
         {% set personRows = [
-          { key: { text: "Status" }, value: { html: '<strong class="govuk-tag ' + person.displayStatusClass + '">' + person.status + '</strong>' } },
-          { key: { text: "Company role" }, value: { text: person.role or "Not provided" } },
-          { key: { text: "Telephone" }, value: { text: person.telephone or "Not provided" } },
-          { key: { text: "Email" }, value: { text: person.email or "Not provided" } }
+          { key: { text: "Status" }, value: { html: '<strong class="govuk-tag ' + person.displayStatusClass + '">' + person.status + '</strong>' } }
         ] %}
+        {% if person.type == "Approved person" %}
+          {% set _ = personRows.push({ key: { text: "Company role" }, value: { text: person.role or "Not provided" } }) %}
+        {% endif %}
+        {% set _ = personRows.push({ key: { text: "Telephone" }, value: { text: person.telephone or "Not provided" } }) %}
+        {% set _ = personRows.push({ key: { text: "Email" }, value: { text: person.email or "Not provided" } }) %}
+        {% if person.type == "Delegated person" %}
+          {% set _ = personRows.push({ key: { text: "Employee of organisation" }, value: { text: person.employeeOfOrganisation or "Not provided" } }) %}
+          {% set _ = personRows.push({ key: { text: "Job title" }, value: { text: person.role or "Not provided" } }) %}
+        {% endif %}
 
         {# Who accepted or rejected it, and when — held in session. #}
         {% if person.actionedBy %}
@@ -152,29 +164,35 @@
           <div class="govuk-summary-card__content">
             {{ govukSummaryList({ rows: personRows }) }}
 
-            {% if person.status == "Pending" %}
+            {% if person.status == "Pending" and person.type == "Delegated person" and approvedPending %}
+              {# The live service holds a delegated person back until the
+                 approved person on the same request is decided. #}
+              {{ govukInsetText({
+                text: "You must accept or reject the approved person first."
+              }) }}
+            {% elif person.status == "Pending" %}
               {% if person.type == "Approved person" %}
                 {{ govukInsetText({
                   html: "If you reject the approved person, the organisation will not be able to submit data.<br>It could also result in the deletion of an entire organisation if the request is coming from a CSO with Compliance Schemes in different Nations.<br>Before Rejecting, please check with regulators in all impacted Nations so that they are aware of this application."
                 }) }}
               {% endif %}
 
-              {# Accept posts; Reject opens its own page, so it sits outside
-                 the form. A page can carry several pending cards, so each
-                 button's accessible name carries the person's name. #}
-              <div class="govuk-button-group govuk-!-margin-bottom-0">
-                <form class="form" method="post" action="{{ detailsBase }}/application-details">
-                  <input type="hidden" name="id" value="{{ person.id }}">
+              {# Accept posts; Reject is a link to its own page. A request can
+                 carry two pending cards, so each button's accessible name
+                 carries the person's name. #}
+              <form class="form" method="post" action="{{ detailsBase }}/application-details">
+                <input type="hidden" name="id" value="{{ person.id }}">
+                <div class="govuk-button-group govuk-!-margin-bottom-0">
                   {{ govukButton({
                     html: 'Accept<span class="govuk-visually-hidden"> ' + person.name + '</span>'
                   }) }}
-                </form>
-                {{ govukButton({
-                  html: 'Reject<span class="govuk-visually-hidden"> ' + person.name + '</span>',
-                  classes: "govuk-button--warning",
-                  href: detailsBase + "/reject-application?id=" + person.id
-                }) }}
-              </div>
+                  {{ govukButton({
+                    html: 'Reject<span class="govuk-visually-hidden"> ' + person.name + '</span>',
+                    classes: "govuk-button--warning",
+                    href: detailsBase + "/reject-application?id=" + person.id
+                  }) }}
+                </div>
+              </form>
             {% endif %}
           </div>
         </div>
