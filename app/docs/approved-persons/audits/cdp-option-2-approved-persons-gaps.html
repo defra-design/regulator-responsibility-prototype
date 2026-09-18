@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b0c0c">
 
   <title>Approved and delegated people list — gaps between the current service and option 2</title>
-  <meta name="description" content="What the option 2 list of applications for approved and delegated people changes from the current service: the order it opens in, status tabs the live list does not have, and 20 people listed twice.">
+  <meta name="description" content="What the option 2 list of applications for approved and delegated people changes from the current service: the order it opens in, and status tabs the live list does not have.">
   <meta name="artifact-type" content="audit">
   <meta name="artifact-date" content="2026-09-18">
 
@@ -77,12 +77,12 @@
         <div class="govuk-grid-column-three-quarters">
 
           <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Approved and delegated people list — gaps between the current service and option 2</h1>
-          <p class="govuk-body-l">Reviewed 18 September 2026. Every filter control and column is accounted for. The gaps are the order the list opens in, status tabs the live list does not have, and 20 people the prototype lists twice.</p>
+          <p class="govuk-body-l">Reviewed 18 September 2026. Option 2 now lists one row per request, as the live service does, and filters by application type with the live service&rsquo;s own checkboxes. The gaps left are the order the list opens in, and status tabs the live list does not have.</p>
 
           <section id="compare">
             <h2 class="govuk-heading-l govuk-!-margin-top-6">Side by side</h2>
 
-            <p class="govuk-body">The live list opens unfiltered, with both application types together. Option 2 opens on Approved people and the Pending tab. The organisations differ because the prototype holds its own data.</p>
+            <p class="govuk-body">Both lists open unfiltered, with both application types together; option 2 opens on its Pending tab. The organisations differ because the prototype holds its own data.</p>
 
             <div class="govuk-grid-row compare">
               <div class="govuk-grid-column-one-half">
@@ -91,7 +91,20 @@
               </div>
               <div class="govuk-grid-column-one-half">
                 <p class="compare__label">Option 2</p>
-                <img class="compare__shot" src="/public/images/docs/cdp-option-2-approved-persons-gaps/after--option-2-list-pending.png" alt="Option 2's Manage applications for approved and delegated people page, on the Approved people lane and the Pending tab. A search box labelled Search by organisation name or ID, a sub-navigation of Approved people and Delegated people, and three status tabs: Pending 100, Accepted 204 and Rejected 0. The Pending tab lists 100 applications with sortable columns Organisation, Application date and Type, newest first, each organisation name a link to the application.">
+                                <img class="compare__shot" src="/public/images/docs/cdp-option-2-approved-persons-gaps/after--option-2-list-pending.png" alt="Option 2&#39;s Manage applications for approved and delegated people page on its Pending tab. A search box labelled Search by organisation name or ID, then a grey filter panel with Application type checkboxes for Approved person and Delegated person, an Apply filters button and a Clear filters link. Three status tabs: Pending 144, Accepted 198 and Rejected 0. The Pending tab lists 144 requests with sortable columns Organisation, Application date and Type, newest first, each organisation name a link. A request holding both people lists Approved person and Delegated person on two lines in its Type cell.">
+              </div>
+            </div>
+
+            <h3 class="govuk-heading-m">Filtered to delegated people</h3>
+            <p class="govuk-body">A request matches if it holds the selected type, so requests holding both people stay in the list on both services.</p>
+            <div class="govuk-grid-row compare">
+              <div class="govuk-grid-column-one-half">
+                <p class="compare__label">Current service</p>
+                <img class="compare__shot" src="/public/images/docs/cdp-option-2-approved-persons-gaps/before--current-service-delegated-filter.png" alt="The current service's list with the Delegated person checkbox ticked. Twenty rows, every one dated 1 January 2030, and every Type cell lists Approved person and Delegated person on two lines. Pagination runs to 4 pages.">
+              </div>
+              <div class="govuk-grid-column-one-half">
+                <p class="compare__label">Option 2</p>
+                <img class="compare__shot" src="/public/images/docs/cdp-option-2-approved-persons-gaps/after--option-2-list-delegated-filter.png" alt="Option 2's list with the Delegated person checkbox ticked. Tabs read Pending 113, Accepted 180 and Rejected 0. The rows are requests holding a delegated person, some listing Delegated person alone and some listing Approved person and Delegated person on two lines.">
               </div>
             </div>
           </section>
@@ -115,7 +128,7 @@
                   <td class="govuk-table__cell">Applications for approved and delegated people, as it runs today.</td>
                   <td class="govuk-table__cell">
                     <span class="status status--good">Grounded</span>
-                    <span class="src">A screenshot of the live list as it opens, 18 September 2026. There is no in-repo reproduction of this list to check it against.</span>
+                    <span class="src">Two screenshots of the live list, 18 September 2026: as it opens, and filtered to delegated people. There is no in-repo reproduction of this list to check it against.</span>
                   </td>
                 </tr>
                 <tr class="govuk-table__row">
@@ -128,10 +141,10 @@
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Data</th>
-                  <td class="govuk-table__cell">609 application rows: approved people 100 pending and 204 accepted, delegated people 119 pending and 186 accepted. None is rejected.</td>
+                  <td class="govuk-table__cell">342 requests: 144 pending (67 with both people, 31 approved only, 46 delegated only) and 198 accepted. None is rejected.</td>
                   <td class="govuk-table__cell">
                     <span class="status status--good">Grounded</span>
-                    <span class="src">Counted from the <code>persons</code> on each record in <code>app/data/submissions.json</code>, 18 September 2026, the way the route builds the list.</span>
+                    <span class="src">Counted from the <code>persons</code> on each record in <code>app/data/submissions.json</code>, 18 September 2026, the way the route builds the list. The data holds people, not requests: a request is rebuilt as an organisation&rsquo;s people still pending, and an earlier one as those already decided.</span>
                   </td>
                 </tr>
               </tbody>
@@ -142,7 +155,7 @@
           <section id="filter">
             <h2 class="govuk-heading-l govuk-!-margin-top-6">Filter gaps</h2>
 
-            <p class="govuk-body">The current service has a <strong>Filter options</strong> panel of 2 controls plus Apply and Clear. Option 2 replaces it with one search box, a two-way sub-navigation and three status tabs.</p>
+            <p class="govuk-body">The current service has a <strong>Filter options</strong> panel of 2 controls plus Apply and Clear. Option 2 has the same two controls, split into a search box and a filter panel, and adds three status tabs.</p>
 
             <div class="doc-scroll">
             <table class="govuk-table">
@@ -158,21 +171,21 @@
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Organisation name<span class="src">Free-text input</span></th>
                   <td class="govuk-table__cell">The search box</td>
-                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">Also matches the organisation ID and the person&rsquo;s name. The label says &ldquo;organisation name or ID&rdquo;, so the name match is not signposted, and the results table does not show the person it matched.</span></td>
+                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">Also matches the organisation ID and either person&rsquo;s name. The label says &ldquo;organisation name or ID&rdquo;, so the name match is not signposted. Unlike the live service, it sits apart from the type filter, with its own button.</span></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Application type<span class="src">Checkboxes: Approved person, Delegated person</span></th>
-                  <td class="govuk-table__cell">The sub-navigation</td>
-                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">One type at a time, so there is no view of both together. The live list opens on both.</span></td>
+                  <td class="govuk-table__cell">The same checkboxes, with a &ldquo;Select all that apply&rdquo; hint</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">A request matches if it holds any selected type; none selected shows every request. The hint is this prototype&rsquo;s rule for checkboxes and is not on the live page.</span></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">—</th>
                   <td class="govuk-table__cell">Status tabs: Pending, Accepted, Rejected</td>
-                  <td class="govuk-table__cell"><span class="status status--warn">Beyond the live page</span><span class="src">The live list has no status filter and no status column, so which applications it holds is not evidenced. If it holds pending ones only, the Accepted and Rejected tabs are new.</span></td>
+                  <td class="govuk-table__cell"><span class="status status--warn">Beyond the live page</span><span class="src">The live list has no status filter and no status column, so which requests it holds is not evidenced. A request stays in Pending until everyone on it is decided.</span></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Apply filters / Clear filters</th>
-                  <td class="govuk-table__cell">Search button, and a Clear search link while a term is active</td>
+                  <td class="govuk-table__cell">The same button and link in the filter panel, and a Clear search link for the search box</td>
                   <td class="govuk-table__cell"><span class="status status--good">Covered</span></td>
                 </tr>
               </tbody>
@@ -183,7 +196,7 @@
           <section id="table">
             <h2 class="govuk-heading-l govuk-!-margin-top-6">Table data gaps</h2>
 
-            <p class="govuk-body">The current service shows 4 columns. Option 2 shows 3 and puts the fourth, the View link, on the organisation name.</p>
+            <p class="govuk-body">The current service shows 4 columns. Option 2 shows 3 and puts the fourth, the View link, on the organisation name. The date is the request&rsquo;s most recent application.</p>
 
             <div class="doc-scroll">
             <table class="govuk-table">
@@ -207,9 +220,9 @@
                   <td class="govuk-table__cell"><span class="status status--warn">Question for users</span><span class="src">The live list runs oldest first: 14 November to 29 November 2025 down the first page. Option 2 opens newest first, as every other option 2 list does. Oldest first puts the longest wait at the top.</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">Type</th>
-                  <td class="govuk-table__cell">Type</td>
-                  <td class="govuk-table__cell"><span class="status status--warn">Difference to settle</span><span class="src">Kept, although the sub-navigation already names the type, so every row in a lane says the same thing. The registration list dropped its type column for that reason.</span></td>
+                  <th scope="row" class="govuk-table__header">Type<span class="src">One or two types, stacked</span></th>
+                  <td class="govuk-table__cell">The same, as a list</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">A screen reader hears the two types as a two-item list. Sorting groups approved only, both, then delegated only.</span></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Action<span class="src">A View link on every row</span></th>
@@ -219,7 +232,7 @@
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Pagination<span class="src">20 rows a page, 255 pages</span></th>
                   <td class="govuk-table__cell">50 rows a page</td>
-                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">About 5,100 rows live, against 609 in the prototype.</span></td>
+                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">About 5,100 requests live, against 342 in the prototype.</span></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Heading<span class="src">&ldquo;Applications for approved and delegated people&rdquo;, captioned with the regulator</span></th>
@@ -235,7 +248,6 @@
             <h2 class="govuk-heading-l govuk-!-margin-top-6">Data problems</h2>
 
             <ul class="govuk-list govuk-list--bullet">
-              <li><strong>20 people are listed twice.</strong> 13 because a cancelled registration repeats the live record&rsquo;s people, and 7 because Derryadd Pallets Limited and LAPORTE INDUSTRIES UK LTD are each held on two records. Deciding one row moves both: rejecting one delegated person at VALPAK LIMITED showed Rejected (2).</li>
               <li><strong>The Rejected tab is always empty</strong> until someone rejects an application in the session. No record holds a rejected application.</li>
             </ul>
           </section>
@@ -246,8 +258,7 @@
             <ul class="govuk-list govuk-list--bullet">
               <li><strong>Does the live list hold decided applications, or pending ones only?</strong> This decides whether the Accepted and Rejected tabs replace something or add something.</li>
               <li><strong>Oldest or newest first?</strong> The live list works a queue from the oldest. Option 2 follows its own other lists.</li>
-              <li><strong>Keep the Type column?</strong> It repeats the sub-navigation on every row.</li>
-              <li><strong>List each person once.</strong> A list built from people should not repeat a person because their organisation is held on two records.</li>
+              <li><strong>One filter panel or two?</strong> The live service holds the name search and the type checkboxes in one Filter options panel. Option 2 keeps its search box and adds the type filter beside it.</li>
               <li><strong>Seed some rejected applications</strong>, so the Rejected tab can be seen without taking a decision first.</li>
             </ul>
           </section>
