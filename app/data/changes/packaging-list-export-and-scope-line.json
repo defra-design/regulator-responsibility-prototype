@@ -1,0 +1,34 @@
+{
+  "slug": "packaging-list-export-and-scope-line",
+  "title": "Give the packaging data list a report download and say what it holds",
+  "type": "new",
+  "categories": ["logic", "content"],
+  "date": "2026-09-18",
+  "why": "The packaging data list had no way to download what it showed, and said nothing about how much of the record it was showing.\n\n**What changed**\n\n- The list carries a **Download report (CSV)** button, above the tabs, in the same place and style as the registration list.\n- One file covers the whole lane being read — direct producers, or compliance schemes — whatever tab each submission sits in.\n- The direct producers file holds 131 rows: 94 pending, 20 accepted and 17 rejected. That is exactly what the three tabs count, so the file and the screen cannot disagree.\n- The file carries the list's own columns, then Status, Telephone and Email. Status is in the file though it is not on screen, because each tab is a single status and the file is all of them at once.\n- A line under the heading now says the list holds current pending submissions plus six months of actioned ones, and that older ones live in Power BI.\n\n**It was the wrong way round**\n\n- The current service carries an Export on this page and none on the registration page. Option 2 had it exactly inverted: registration had a download, packaging data had none.\n- The Power BI link is a placeholder. There is no real destination to point at from the prototype, the same as on the registration list.\n\n**Wording**\n\n- The sentence is the live service's own, carried across word for word.\n- It scopes packaging data to six months where the registration page says only \"the latest\". That difference is in the live service, so the two lists are meant to differ here.",
+  "pages": [
+    {
+      "label": "Option 2 — packaging data, compliance schemes",
+      "url": "/v3/cdp-migration/option-2/packaging-data/index?producer-type=compliance-scheme"
+    },
+    {
+      "label": "Option 2 — packaging data, direct producers",
+      "url": "/v3/cdp-migration/option-2/packaging-data/index?producer-type=direct-producer"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Schemes lane",
+      "before": "changes/packaging-list-export-and-scope-line/before--schemes-lane.png",
+      "after": "changes/packaging-list-export-and-scope-line/after--schemes-lane.png"
+    }
+  ],
+  "samples": [
+    {
+      "label": "Direct producers file",
+      "image": "changes/packaging-list-export-and-scope-line/csv--direct-producers-file.png",
+      "caption": "Every submission in the direct producers lane, whatever tab it sits in.",
+      "url": "/v3/cdp-migration/option-2/packaging-data/export-all?producer-type=direct-producer",
+      "alt": "A table showing the contents of the CSV the packaging data list downloads. A title row reads \"Direct producers packaging data submissions, Friday 18 September\". The table has eight columns: Organisation name, Organisation ID, Organisation type, Date submitted, Submission period, Status, Telephone and Email. Six rows are shown — Beckenham Optical Limited, Carron Bathrooms Ltd, Crediton Dairy Limited, GLOBAL TRADING U K LIMITED, Target Components Ltd and Wrexham Lager Beer Company Ltd — each a large producer, each submitted on 16 September 2026 for the January to June 2025 submission period, each pending, and each with a telephone number and an email address. A line below the table says there are 125 more rows."
+    }
+  ]
+}
