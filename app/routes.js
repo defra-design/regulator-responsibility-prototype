@@ -844,6 +844,12 @@ const DOCS_AREAS = {
       ]
     },
     {
+      title: 'Single producer view',
+      docs: [
+        'registration-details-design-options'
+      ]
+    },
+    {
       title: 'How the teams work today',
       docs: [
         'CW_REGULATOR_TEAMS',
