@@ -330,15 +330,29 @@
            own folder under app/views/v3/cdp-migration/, isolated from the
            others, so the same section can be shown four ways. That folder's
            README says what the option holds and how to port a design into it. #}
+        {# One drawing per option, keyed off `key`. #}
+        {% from "macros/cdp-option-icon/macro.njk" import cdpOptionIcon %}
+
+        {# `state` drives the whole visual treatment: "current" is the option
+           being settled — in colour, with its prototype open to walk through —
+           and "concept" is an idea, shown muted and with nothing to click. #}
         {% set cdpOptions = [
           {
             key: "option-1",
+            number: "1",
+            state: "concept",
+            status: "Not viable",
+            statusClass: "govuk-tag--red",
             heading: "Option 1: lift and shift",
             body: "Reproduces the current look with custom CSS and code. A non-starter: nothing in the Azure front end is portable, so we would rebuild every page regardless.",
             links: []
           },
           {
             key: "option-2",
+            number: "2",
+            state: "current",
+            status: "Prototype",
+            statusClass: "govuk-tag--green",
             heading: "Option 2: best practice approach",
             body: "The same functionality, using best practice design and engineering.",
             links: [
@@ -347,40 +361,73 @@
           },
           {
             key: "option-3",
+            number: "3",
+            state: "concept",
+            status: "Concept",
+            statusClass: "govuk-tag--grey",
             heading: "Option 3: allocation",
             body: "Adds caseworking functionality, starting with allocation. Initial research and design are complete.",
             links: []
           },
           {
             key: "option-4",
+            number: "4",
+            state: "concept",
+            status: "Concept",
+            statusClass: "govuk-tag--grey",
             heading: "Option 4: allocation and compliance checks",
             body: "Adds caseworking functionality: allocation and compliance checks. Compliance checks are at early analysis and research stage.",
             links: []
           }
         ] %}
 
-        {% for option in cdpOptions %}
-        <div class="index__card--milestone govuk-!-margin-top-4">
-          <h3 class="govuk-heading-m govuk-!-margin-bottom-2">{{ option.heading }}</h3>
-          <p class="govuk-body govuk-!-margin-bottom-4">{{ option.body }}</p>
+        <p class="govuk-body-s index__ladder-scale govuk-!-margin-top-6">Increasing change and scope</p>
 
-          {# Only option 2 is linked while it is the one being settled. The
-             option 1, 3 and 4 prototypes still exist and still work; they are
-             simply not linked from here for now. #}
-          {% if option.links.length %}
-            <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-2">
-              {% for link in option.links %}
-                <li>
-                  <a href="{{ link.href }}" class="govuk-link">{{ link.text }}</a>
-                  {% if link.hint %}<br><span class="govuk-body-s">{{ link.hint }}</span>{% endif %}
-                </li>
-              {% endfor %}
-            </ul>
-          {% endif %}
+        <ol class="index__ladder">
+          {% for option in cdpOptions %}
+          <li class="index__ladder-rung index__ladder-rung--{{ option.state }}">
+            {# The number repeats what the heading already says, so it is
+               decoration for anyone listening rather than reading. #}
+            <span class="index__ladder-marker" aria-hidden="true">{{ option.number }}</span>
 
-          {{ milestoneChanges(changesByMilestone, "cdp-migration-" + option.key) }}
-        </div>
-        {% endfor %}
+            <div class="index__card--milestone{% if option.state == 'current' %} index__card--current{% endif %}">
+              <div class="index__ladder-body">
+                <div class="index__ladder-text">
+                  <div class="govuk-!-margin-bottom-2">
+                    <strong class="govuk-tag {{ option.statusClass }}">{{ option.status }}</strong>
+                  </div>
+                  <h3 class="govuk-heading-m govuk-!-margin-bottom-2">{{ option.heading }}</h3>
+                  <p class="govuk-body govuk-!-margin-bottom-4">{{ option.body }}</p>
+
+                  {# Only option 2 is linked while it is the one being settled. The
+                     option 1, 3 and 4 prototypes still exist and still work; they are
+                     simply not linked from here for now. #}
+                  {% if option.links.length %}
+                    <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-2">
+                      {% for link in option.links %}
+                        <li>
+                          <a href="{{ link.href }}" class="govuk-link">{{ link.text }}</a>
+                          {% if link.hint %}<br><span class="govuk-body-s">{{ link.hint }}</span>{% endif %}
+                        </li>
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
+
+                </div>
+
+                <div class="index__ladder-figure">
+                  {{ cdpOptionIcon({ key: option.key }) }}
+                </div>
+              </div>
+
+              {# At the foot of the card, below the shot. The screenshot belongs
+                 with the description of the option, not pushed under a fold-out
+                 of change history. #}
+              {{ milestoneChanges(changesByMilestone, "cdp-migration-" + option.key) }}
+            </div>
+          </li>
+          {% endfor %}
+        </ol>
 
         {# ── Planned improvements ────────────────────── #}
         {# One row per item on the regulator index, one column per design

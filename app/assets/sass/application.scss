@@ -156,6 +156,125 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
     }
 }
 
+// ── CDP migration: the design-option ladder ──────────────────────────────
+// The four options are not alternatives sitting side by side — each takes on
+// more change than the one above it. So the ordering is the layout: a
+// numbered spine, rungs in scope order. The option being settled is in
+// colour and can be opened; the other three are muted concepts.
+.index__ladder {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.index__ladder-scale {
+    color: $govuk-secondary-text-colour;
+    margin-bottom: govuk-spacing(2);
+}
+
+.index__ladder-rung {
+    position: relative;
+    padding-left: govuk-spacing(8);
+    padding-bottom: govuk-spacing(6);
+
+    // The spine, running marker to marker behind the numbers. The last rung
+    // drops it so the ladder ends at option 4 rather than trailing away.
+    &:before {
+        content: "";
+        position: absolute;
+        // Centred under the marker: its 2px border, then half of the 36px
+        // inner width, less half the 2px spine.
+        left: 19px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background-color: $govuk-border-colour;
+    }
+
+    &:last-child {
+        padding-bottom: 0;
+
+        &:before {
+            display: none;
+        }
+    }
+}
+
+.index__ladder-marker {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 40px;
+    height: 40px;
+    box-sizing: border-box;
+    background-color: govuk-colour("white");
+    border: 2px solid $govuk-border-colour;
+    color: $govuk-secondary-text-colour;
+    text-align: center;
+    line-height: 36px;
+    font-weight: bold;
+    // Over the spine, so the line runs between the markers rather than
+    // through them.
+    z-index: 1;
+}
+
+// The option being settled: green, to match the MVP card's treatment
+// elsewhere on the index.
+.index__card--current {
+    background-color: govuk-colour("white");
+    border: 1px solid rgba(#00A33B, 0.35);
+    border-bottom: 4px solid #00A33B;
+}
+
+.index__ladder-rung--current .index__ladder-marker {
+    background-color: #00A33B;
+    border-color: #00A33B;
+    color: govuk-colour("white");
+}
+
+// A concept rung sets its text beside a small shot; the current rung gives
+// the shot the full width of the card, because it is the one being looked at.
+.index__ladder-body {
+    @include govuk-media-query($from: tablet) {
+        display: flex;
+        align-items: flex-start;
+
+        > * {
+            min-width: 0;
+        }
+    }
+}
+
+.index__ladder-text {
+    flex: 1 1 auto;
+}
+
+// The icon follows the text in the markup, and sits beside it from tablet up.
+.index__ladder-figure {
+    margin: govuk-spacing(3) 0 0;
+
+    @include govuk-media-query($from: tablet) {
+        flex: 0 0 auto;
+        margin: 0 0 0 govuk-spacing(6);
+    }
+}
+
+// Drawn in currentColor, so a rung's state sets the colour once here rather
+// than in the drawing itself.
+.index__ladder-icon {
+    display: block;
+    width: 80px;
+    height: 80px;
+    color: $govuk-secondary-text-colour;
+}
+
+// The option being settled: larger, and in the green its marker carries.
+.index__ladder-rung--current .index__ladder-icon {
+    width: 112px;
+    height: 112px;
+    color: #00A33B;
+}
+
 .index__container--variants {
     background-color: govuk-colour("light-grey");
     border: 1px solid $govuk-border-colour;
