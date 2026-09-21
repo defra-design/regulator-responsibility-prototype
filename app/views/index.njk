@@ -429,49 +429,6 @@
           {% endfor %}
         </ol>
 
-        {# ── Planned improvements ────────────────────── #}
-        {# One row per item on the regulator index, one column per design
-           option. Bullets are placeholders until the improvements are agreed:
-           add them to a section's `improvements` under the option's key, and
-           any option left out keeps the placeholder. #}
-        {% set improvementSections = [
-          { heading: "Manage your account", improvements: {} },
-          { heading: "Manage applications for approved and delegated people", improvements: {} },
-          { heading: "Manage registration submissions", improvements: {} },
-          { heading: "Manage packaging data submissions", improvements: {} },
-          { heading: "Manage organisation and their approved person", improvements: {} },
-          { heading: "View certificates and statements of compliance", improvements: {} }
-        ] %}
-
-        {% set improvementHead = [{ text: "Section", classes: "govuk-!-width-one-quarter" }] %}
-        {% for option in cdpOptions %}
-          {% set improvementHead = (improvementHead.push({ text: option.heading }), improvementHead) %}
-        {% endfor %}
-
-        {% set improvementRows = [] %}
-        {% for section in improvementSections %}
-          {% set improvementRow = [{ text: section.heading }] %}
-          {% for option in cdpOptions %}
-            {% set improvementsHtml %}
-              <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
-                {% for improvement in (section.improvements[option.key] or ["[Improvement]"]) %}
-                  <li>{{ improvement }}</li>
-                {% endfor %}
-              </ul>
-            {% endset %}
-            {% set improvementRow = (improvementRow.push({ html: improvementsHtml }), improvementRow) %}
-          {% endfor %}
-          {% set improvementRows = (improvementRows.push(improvementRow), improvementRows) %}
-        {% endfor %}
-
-        {{ govukTable({
-          caption: "[Table caption]",
-          captionClasses: "govuk-table__caption--m govuk-!-margin-top-8",
-          firstCellIsHeader: true,
-          head: improvementHead,
-          rows: improvementRows
-        }) }}
-
         {% endif %}
 
         {% if caseworkingSection == 'experiments' %}
