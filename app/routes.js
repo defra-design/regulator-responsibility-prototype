@@ -786,6 +786,26 @@ const DOCS_TOPICS = [
   }
 ];
 
+// Topics that read as one item in the index navigation. Several folders on
+// disk, one entry in the nav, and each folder becomes a section inside it in
+// the order given here. Presentation only: every member keeps its own folder
+// and its own /docs/<topic>/<type>/<file> URLs, so nothing that links to a doc
+// has to change. A member listed here stops appearing as a top-level item.
+const DOCS_TOPIC_GROUPS = [
+  {
+    slug: 'cdp-migration',
+    title: 'CDP migration',
+    description: 'Audits and design thinking for the registration, packaging data, and approved and delegated people journeys as they move to CDP.',
+    members: ['registration', 'packaging-data', 'approved-persons']
+  }
+];
+
+// member slug -> group slug, built once from the list above.
+const DOCS_TOPIC_GROUP_OF = {};
+DOCS_TOPIC_GROUPS.forEach(function (group) {
+  group.members.forEach(function (slug) { DOCS_TOPIC_GROUP_OF[slug] = group.slug; });
+});
+
 // Type sub-folders in display order. Unknown types fall to the end, and
 // 'archive' (retired docs) always sorts last of all.
 const DOCS_TYPE_LABELS = {
@@ -950,7 +970,7 @@ function groupTopicByArea (topicSlug, types) {
  */
 function buildDocsTree () {
   const typeOrder = Object.keys(DOCS_TYPE_LABELS);
-  return DOCS_TOPICS.map(function (topic) {
+  const built = DOCS_TOPICS.map(function (topic) {
     const topicPath = path.join(docsDir, topic.slug);
     let types = [];
     if (fs.existsSync(topicPath)) {
@@ -983,6 +1003,63 @@ function buildDocsTree () {
       docCount: docCount
     };
   }).filter(function (t) { return t.docCount; });
+
+  return foldTopicGroups(built);
+}
+
+/**
+ * Fold the members of a topic group into one synthetic topic, so several
+ * folders read as a single item in the index navigation. The group takes the
+ * position of its first member, each member becomes one section inside it, and
+ * members with no docs are left out. Members keep their own folders and URLs —
+ * this only changes how the index lists them.
+ */
+function foldTopicGroups (topics) {
+  const out = [];
+  const done = {};
+  topics.forEach(function (topic) {
+    const groupSlug = DOCS_TOPIC_GROUP_OF[topic.slug];
+    if (!groupSlug) {
+      out.push(topic);
+      return;
+    }
+    if (done[groupSlug]) return;
+    done[groupSlug] = true;
+
+    const group = DOCS_TOPIC_GROUPS.find(function (g) { return g.slug === groupSlug; });
+    const members = group.members
+      .map(function (slug) {
+        return topics.find(function (t) { return t.slug === slug; });
+      })
+      .filter(Boolean);
+
+    // One section per member, its type sub-folders flattened into a single
+    // list so the section reads as "everything we have on registration".
+    const areas = members.map(function (member) {
+      const docs = [];
+      member.types.forEach(function (type) {
+        if (type.slug === 'archive') return;
+        type.docs.forEach(function (doc) { docs.push(doc); });
+      });
+      return { title: member.title, docs: docs };
+    }).filter(function (area) { return area.docs.length; });
+
+    const archive = [];
+    members.forEach(function (member) {
+      member.archive.forEach(function (doc) { archive.push(doc); });
+    });
+
+    out.push({
+      slug: group.slug,
+      title: group.title,
+      description: group.description,
+      types: [],
+      areas: areas,
+      archive: archive,
+      docCount: members.reduce(function (n, member) { return n + member.docCount; }, 0)
+    });
+  });
+  return out;
 }
 
 /**
