@@ -1,13 +1,30 @@
+{# ============================================================
+   Search for an organisation — option 2, manage organisation.
+
+   The journey's entry point. This is the one section of option 2 that is
+   NOT a work queue: it starts from a search for a named organisation, so
+   the certificates list template does not apply here. The search screens
+   carry over from v1 as they are, wording unchanged (screenshot,
+   22 September 2026).
+
+   Replaces this section's "[Content to go here]" placeholder.
+
+   Inputs (from the route):
+     moBase   — "/v3/cdp-migration/option-2/manage-organisation"
+     backHref — back to the regulator index
+     errors, errorSummary — set when the search box is submitted empty
+   ============================================================ #}
+
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  Manage organisation and their approved person – pEPR – GOV.UK
+  {{ "Error: " if errorSummary }}What is the name or ID of the organisation you want to manage? – pEPR: Regulators' Service – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
   {% set showBackLink = true %}
   {% set backLinkText = "Back" %}
-  {% set backLinkHref = "/" + version + "/cdp-migration/option-2/regulator-index" %}
+  {% set backLinkHref = backHref %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
@@ -15,9 +32,36 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    <h1 class="govuk-heading-l">Manage organisation and their approved person</h1>
+    {% if errorSummary %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: errorSummary
+      }) }}
+    {% endif %}
 
-    <p class="govuk-body">[Content to go here]</p>
+    <form method="post" action="{{ moBase }}/index">
+
+      {{ govukInput({
+        label: {
+          text: "What is the name or ID of the organisation you want to manage?",
+          isPageHeading: true,
+          classes: "govuk-label--l"
+        },
+        hint: {
+          text: "For example, Acme Org Ltd or 123 456"
+        },
+        id: "o2org-search",
+        name: "o2org-search",
+        value: data['o2org-search'],
+        spellcheck: false,
+        errorMessage: errors['o2org-search'] if errors
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
 
   </div>
 </div>

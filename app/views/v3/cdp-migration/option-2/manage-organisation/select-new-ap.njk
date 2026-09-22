@@ -1,0 +1,68 @@
+{# ============================================================
+   Who has been nominated to apply as the new approved person? — option 2.
+
+   The radio list is built from the organisation's own members, with
+   "Someone new" always last. The captured organisation has no eligible
+   members, so "Someone new" is its only option there (screenshot,
+   22 September 2026) — the route builds the list from persons[], so an
+   organisation that has members shows them.
+
+   Inputs (from the route):
+     radioItems — the organisation's members, then "Someone new"
+     moBase     — "/v3/cdp-migration/option-2/manage-organisation"
+     backHref   — back to the nomination question
+     errors, errorSummary — set when submitted with nothing chosen
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  {{ "Error: " if errorSummary }}Who has been nominated to apply as the new approved person? – pEPR: Regulators' Service – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkText = "Back" %}
+  {% set backLinkHref = backHref %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if errorSummary %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: errorSummary
+      }) }}
+    {% endif %}
+
+    <form method="post" action="{{ moBase }}/select-new-ap">
+
+      {{ govukRadios({
+        name: "o2org-new-ap-selection",
+        id: "o2org-new-ap-selection",
+        fieldset: {
+          legend: {
+            text: "Who has been nominated to apply as the new approved person?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          text: "Select an existing member of this account, or someone new."
+        },
+        errorMessage: errors['o2org-new-ap-selection'] if errors,
+        items: radioItems
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}
