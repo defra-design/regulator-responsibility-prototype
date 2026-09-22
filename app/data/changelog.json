@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-22T09:33:47.826Z",
+  "generatedAt": "2026-09-22T10:15:57.306Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7377,6 +7377,57 @@
     ],
     "cdp-migration-option-2": [
       {
+        "slug": "option-2-packaging-data-decision-corrections",
+        "title": "fix(cdp-migration): show an inset and real errors on the option 2 packaging data decision",
+        "body": "Why the cannot-resubmit line rendered as a warning, with a black icon and\nbold text, where the live service shows a plain grey-bar inset. It states a\nconsequence of the submission's state rather than warning the reader off an\naction. The wording is unchanged; only the component around it is. The accept\nand reject forms also failed with bracketed placeholder errors, which are now\nreal messages carried word for word from the CDP packaging data route and\norg-single-view-poc, so nothing here is invented.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-22",
+        "isoDate": "2026-09-22T11:15:22+01:00",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "189dcb60f94c15971f0d67e457493b99220fcb68",
+            "shortSha": "189dcb6",
+            "subject": "fix(cdp-migration): show an inset and real errors on the option 2 packaging data decision",
+            "isoDate": "2026-09-22T11:15:22+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/189dcb60f94c15971f0d67e457493b99220fcb68"
+          }
+        ]
+      },
+      {
+        "slug": "option-2-organisation-type-vocabulary",
+        "title": "fix(cdp-migration): show Direct producer as the organisation type in option 2",
+        "body": "Why the live service shows Organisation type as Direct producer or Compliance\nscheme. organisations.json holds five values instead and none of them is\n\"Direct producer\", so every side-by-side of this journey had a mismatched row.\nThe two pages that mirror live screens now map the stored value for display\nonly. The data is untouched, because registration splits its lanes on the same\nfield and packaging data builds its file names from it.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-22",
+        "isoDate": "2026-09-22T11:15:22+01:00",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "52c3cbbd9dc24b928dd104dd0af37787c089fa74",
+            "shortSha": "52c3cbb",
+            "subject": "fix(cdp-migration): show Direct producer as the organisation type in option 2",
+            "isoDate": "2026-09-22T11:15:22+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/52c3cbbd9dc24b928dd104dd0af37787c089fa74"
+          }
+        ]
+      },
+      {
+        "slug": "option-2-removal-banners-and-hidden-caption",
+        "title": "fix(cdp-migration): fill the option 2 removal banners and hide the unwritten caption",
+        "body": "Why removing a person from either the regulator's own account or an\norganisation ended on a banner reading [Banner heading]. Both now carry\nwording ported verbatim from the caseworking flash banner, which already words\nthis same event. Removing an organisation's approved person also says the\norganisation has been notified by email; removing one of the regulator's own\nteam does not, because no external organisation is told.\n\nBoth headings were paragraphs styled to look like headings and are now real\nh3 elements, so screen reader users can find them the way sighted users see\nthem. The invitations table's caption was printed on the page as the literal\ntext [Invitations table caption]; it is now hidden from sight but still read\nout, matching how the search results table holds its own unwritten caption.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-22",
+        "isoDate": "2026-09-22T11:15:22+01:00",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "e5d4e9dfc158428f847f3c6edb8bbf000139422c",
+            "shortSha": "e5d4e9d",
+            "subject": "fix(cdp-migration): fill the option 2 removal banners and hide the unwritten caption",
+            "isoDate": "2026-09-22T11:15:22+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e5d4e9dfc158428f847f3c6edb8bbf000139422c"
+          }
+        ]
+      },
+      {
         "slug": "option-2-manage-organisation-approved-person",
         "title": "fix(cdp-migration): build the nomination list by person, not by record",
         "body": "Why one person can hold two records against the same organisation — an\napproved person who is also a delegated person, as Clare Belcher is on 101112\n(app-1018 and del-5097). The nomination list was built from records, which\ncaused two faults, both found after the journey shipped.\n\nThe person being removed was offered as their own replacement. The list\nexcluded the removed id only, so removing the approved record left the\ndelegated record — the same person — in the pool.\n\nA person holding two records was listed twice. Two radios, the same name, no\ndifference on screen to tell them apart, and whichever was picked the check\npage showed the same answer.\n\nThe list is now built by person: excluded by name as well as by id, and\nde-duplicated by name. The four tabs are read approved, delegated, admin,\nbasic, so the most senior record is the one offered. Selecting an existing\nmember still prefills their name and email and reaches the check page.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
@@ -7916,57 +7967,6 @@
             "subject": "fix(cdp-migration): say the registration list is partial and where the rest lives",
             "isoDate": "2026-09-16T15:56:04+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f79546fb2f58fafbbe9e6538764364620918b657"
-          }
-        ]
-      },
-      {
-        "slug": "registration-producer-size-sub-nav",
-        "title": "change(cdp-migration): split registration's sub-navigation by producer size",
-        "body": "The registration list put large and small direct producers in one view and then\nrepeated the size on every row. The sub-navigation now splits three ways —\nDirect producers: Large (27), Direct producers: Small (31) and Compliance\nschemes (24) — and the Registration type column is removed, because the\nsub-navigation already names the type.\n\nThe three values map onto typeLabel rather than the two-way producerType split,\nso the route filters on that instead. An old ?producer-type=direct-producer\nlink falls back to Direct producers: Large rather than erroring or rendering an\nempty list.\n\nThe cost is that no view now shows large and small together: Direct producers\nopened on 14 pending, Direct producers: Large opens on 6. The type is also\nstated once per view rather than per row, so a copied row no longer carries it.\n\nThis page only, as asked. Packaging data keeps its two-way split and its\nOrganisation type column, so the two pages deliberately differ.\n\nAlso updates the option 2 gaps audit, which listed producer size as a missing\nfilter and described the column as hidden on the schemes view. Its headline\ndrops from 3 missing filter controls to 2.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-16",
-        "isoDate": "2026-09-16T15:23:55+01:00",
-        "fileCount": 9,
-        "commits": [
-          {
-            "sha": "4880ef5a6863f2a33cbe51107ae76eb1e9acd04a",
-            "shortSha": "4880ef5",
-            "subject": "change(cdp-migration): split registration's sub-navigation by producer size",
-            "isoDate": "2026-09-16T15:23:55+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4880ef5a6863f2a33cbe51107ae76eb1e9acd04a"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "revert(cdp-migration): put the Cancelled tab column back to Re-submission status",
-        "body": "Reverts the rename made earlier today. Option 2's registration and certificates\nCancelled tabs read \"Re-submission status\" again, as they did before. The route\ncomment and the cancelled-tab change record go back with them.\n\nThe change record for the rename, app/data/changes/final-submission-status-label.json,\nis deleted along with its four screenshots. The prototype ends up exactly where\nit started, so there is no design change left to describe, and a record of a\nrename undone the same day would only mislead anyone reading /changes. The\ncommits remain in git history.\n\nNothing outside option 2 was touched at any point: main's certificates list and\nthe shared workflow config in app/lib/allocation-workflows.js were never part of\nthe rename and are unchanged.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-16",
-        "isoDate": "2026-09-16T15:18:50+01:00",
-        "fileCount": 9,
-        "commits": [
-          {
-            "sha": "3652042a5817ae67a11b2d66d2a9159ca6d01c3b",
-            "shortSha": "3652042",
-            "subject": "revert(cdp-migration): put the Cancelled tab column back to Re-submission status",
-            "isoDate": "2026-09-16T15:18:50+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3652042a5817ae67a11b2d66d2a9159ca6d01c3b"
-          }
-        ]
-      },
-      {
-        "slug": "registration-search-reference-number-label",
-        "title": "fix(cdp-migration): say that registration search matches reference numbers",
-        "body": "The search on option 2's registration list already matched reference numbers —\nit filters on organisation name, organisation ID and reference number — but the\nlabel read \"Search by organisation name or ID\", so nobody would have known to\ntry one. It now reads \"Search by organisation name, ID or reference number\".\n\nNo functional change. R25EP1718192021 returned that submission before this\ncommit and returns it after; a partial R26EP still returns 21; name and ID\nsearches are untouched.\n\nRegistration only, as asked. Packaging data matches reference numbers too but\nkeeps the shorter label, so the two pages now describe the same behaviour\ndifferently — worth settling if the wording spreads.\n\nAlso updates the option 2 gaps audit, which listed this as outstanding work and\ndescribed the label as hiding the capability. The related gap it still records:\nthe current service has two separate search boxes, so a caseworker can search a\nname and a reference number at once, where option 2 takes a single term.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-16",
-        "isoDate": "2026-09-16T15:16:19+01:00",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "733b6373ee9100b569f3c273004746d6a546d7af",
-            "shortSha": "733b637",
-            "subject": "fix(cdp-migration): say that registration search matches reference numbers",
-            "isoDate": "2026-09-16T15:16:19+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/733b6373ee9100b569f3c273004746d6a546d7af"
           }
         ]
       }
