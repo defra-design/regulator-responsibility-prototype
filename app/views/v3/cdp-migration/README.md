@@ -15,7 +15,7 @@ the options can be shown side by side.
 | Option | Folder | What it is | Entry points | Built so far |
 |--------|--------|------------|--------------|--------------|
 | 1 | `option-1/` | Lift and shift. No design improvements; follows the v0 designs. **Not being taken forward** — the service cannot be lifted and shifted, so new code has to be written either way. | `/v3/cdp-migration/option-1/regulator-index` | Registration and manage account, copied from v0 |
-| 2 | `option-2/` | Small improvements. Pages follow the certificates and statements of compliance template, without allocation. | `/v3/cdp-migration/option-2/regulator-index` | Certificates, registration, approved persons and packaging data lists |
+| 2 | `option-2/` | Small improvements. Pages follow the certificates and statements of compliance template, without allocation. | `/v3/cdp-migration/option-2/regulator-index` | All seven sections — certificates, registration, approved persons, packaging data, manage account, organisation details and manage organisation |
 | 3 | `option-3/` | Includes allocation. The end-to-end journey built before the split. | `/v3/cdp-migration/option-3/admin-user/regulator-index`, `…/basic-user/regulator-index` | Registration, approved persons, packaging data, certificates |
 | 4 | `option-4/` | Option 3 plus initial compliance checks. | `/v3/cdp-migration/option-4/admin-user/regulator-index`, `…/basic-user/regulator-index` | Regulator indexes only |
 
@@ -24,7 +24,7 @@ Each option's README says what it holds and where its designs came from.
 ## Same shape in every option
 
 Every option has the same six section folders, one per item on the regulator
-index:
+index — plus a seventh in option 2 only:
 
 ```
 option-N/
@@ -35,9 +35,15 @@ option-N/
 ├── approved-persons/
 ├── registration/
 ├── packaging-data/
+├── organisation-details/      # option 2 only — see below
 ├── manage-organisation/
 └── certificates-of-compliance/
 ```
+
+The regulator index lists seven items, not six: "Manage organisation details
+submissions" has no page on main or in options 1, 3 and 4, so it links to `#`
+there. Option 2 is the only place it resolves, so `organisation-details/` exists
+in that option alone.
 
 A section that is not built yet holds an `index.njk` with the section heading
 and `[Content to go here]`, so every regulator index link resolves and each
@@ -66,8 +72,11 @@ never show up in another.
   | 4 | none yet |
 
 - **Session keys** — every option that acts on data has its own prefix. Option
-  3 uses `dr3-*`, `cdp-ap-*`, `cdp-pd-*` and `cdp-coc-*`. Option 2's list reads
-  main's `mvp-coc-*` keys but has no actions yet.
+  3 uses `dr3-*`, `cdp-ap-*`, `cdp-pd-*` and `cdp-coc-*`. Option 2 carries one
+  prefix per section — `o2r-*`, `o2a-*`, `o2p-*`, `o2od-*`, `o2acc-*` and
+  `o2org-*` — tabulated in that option's README. Its certificates list is the
+  one exception: it still reads main's `mvp-coc-*` keys, so a certificate
+  accepted in main shows as accepted there too.
 - **Chrome** — every option uses the v3 layout, with the Defra header and
   typeface. Option 1 keeps v0's page designs inside it.
 

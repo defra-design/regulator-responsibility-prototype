@@ -1,0 +1,34 @@
+{
+  "slug": "option-2-organisation-details-submissions",
+  "title": "Build the organisation details submissions journey in option 2",
+  "type": "new",
+  "categories": [
+    "visual",
+    "logic"
+  ],
+  "date": "2026-09-22",
+  "why": "Option 2's regulator index listed \"Manage organisation details submissions\" but the link went nowhere. No option had the page, so the seventh item on the index was a dead end and the option could not be walked through end to end.\n\n**What changed**\n\n- The section now exists as four screens: a list, a submission, and the accept and reject pages behind it.\n- The list follows the same template as the other option 2 lists — one search box, a Direct producers / Compliance schemes sub-navigation, Pending, Accepted and Rejected tabs, sortable columns and a Download report (CSV) button.\n- The live service's filter panel collapses into that: its two free-text filters become the one search box, organisation type becomes the sub-navigation, and submission status becomes the tabs.\n- Submission year and submission period become sortable columns rather than filters. Whether sorting is enough, or regulators need to narrow by period, is an open question for usability testing.\n- The sub-navigation is a two-way split. There is no Large and Small division here, which is where this list and registration's deliberately differ.\n\n**It has no data, by decision**\n\n- Every tab shows zero and every panel shows its empty state. There is no organisation details dataset in the prototype and none was created.\n- Reusing the registration data would have put registration rows under an organisation details heading, invented a submission history, and given the status tabs a vocabulary that can never match.\n- The full design is built around the empty pool, so a real feed drops straight in with no other change.\n\n**Placeholders to fill in**\n\n- The submission page shows `[Organisation name]` where the live page shows the organisation's name, and the accept and reject error messages are bracketed. The live error wording is not captured. Do not write a requirement around either.",
+  "milestones": [
+    "cdp-migration-option-2"
+  ],
+  "pages": [
+    {
+      "label": "Option 2 — organisation details submissions",
+      "url": "/v3/cdp-migration/option-2/organisation-details/index"
+    },
+    {
+      "label": "Option 2 — an organisation details submission",
+      "url": "/v3/cdp-migration/option-2/organisation-details/submission-details"
+    }
+  ],
+  "samples": [
+    {
+      "label": "The new list, rendered empty",
+      "image": "changes/option-2-organisation-details-submissions/after--organisation-details-list.png",
+      "fit": true,
+      "url": "/v3/cdp-migration/option-2/organisation-details/index",
+      "caption": "There is no before: the regulator index link went nowhere, so no page existed to compare against.",
+      "alt": "The new Manage organisation details submissions page. Under the heading, a line saying the list shows current pending submissions and the latest actioned submissions, with a link to log in to Power BI. Then a search box labelled Search by organisation name or ID with a Search button, a sub-navigation offering Direct producers and Compliance schemes with Direct producers selected, a Download report (CSV) button, and three tabs reading Pending (0), Accepted (0) and Rejected (0). The Pending tab shows 0 pending submissions and the empty state No pending submissions."
+    }
+  ]
+}

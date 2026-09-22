@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>Organisation details submissions list — gaps between the current service and option 2</title>
+  <meta name="description" content="What the option 2 list of organisation details submissions changes from the current service: six filters become a search box, a sub-navigation, status tabs and sortable columns, and the list opens newest first and empty.">
+  <meta name="artifact-type" content="audit">
+  <meta name="artifact-date" content="2026-09-22">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    .status { display: inline-block; font-size: 14px; font-weight: 700; padding: 1px 8px; border-radius: 3px; white-space: nowrap; }
+    .status--good { background: #cce2d8; color: #00703c; }
+    .status--warn { background: #fcd7b3; color: #b35900; }
+    .status--bad { background: #f6d7d2; color: #d4351c; }
+
+    .src { font-size: 14px; color: #505a5f; display: block; margin-top: 4px; }
+    .src code { font-size: 13px; }
+    table.govuk-table { font-size: 16px; }
+    table.govuk-table td, table.govuk-table th { vertical-align: top; }
+    .doc-scroll { overflow-x: auto; }
+
+    .compare__label { font-size: 14px; font-weight: 700; color: #505a5f; text-transform: uppercase; letter-spacing: .03em; margin: 0 0 6px; }
+    .compare__shot { display: block; width: 100%; height: auto; border: 1px solid #b1b4b6; }
+    .compare .govuk-grid-column-one-half { margin-bottom: 30px; }
+
+    @media print {
+      .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; All notes and thinking</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#compare">Side by side</a></li>
+              <li class="moj-side-navigation__item"><a href="#summary">What this compares</a></li>
+              <li class="moj-side-navigation__item"><a href="#filter">Filter gaps</a></li>
+              <li class="moj-side-navigation__item"><a href="#table">Table data gaps</a></li>
+              <li class="moj-side-navigation__item"><a href="#data">Data problems</a></li>
+              <li class="moj-side-navigation__item"><a href="#close">What it would take to close</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+
+          <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Organisation details submissions list &mdash; gaps between the current service and option 2</h1>
+          <p class="govuk-body-l">Reviewed 22 September 2026. The live service filters this list through a panel of six controls. Option 2 spreads those six across four mechanisms &mdash; a search box, a sub-navigation, status tabs and sortable columns &mdash; and opens newest first rather than oldest first. The open question is whether sorting is enough where the live service filtered.</p>
+
+          <section id="compare">
+            <h2 class="govuk-heading-l govuk-!-margin-top-6">Side by side</h2>
+
+            <p class="govuk-body">Option 2 renders empty, by decision: there is no organisation details dataset in the repo and none was created. The design is built in full so it can be read against the live screenshot, and so a real feed drops straight in. The absent rows are not a finding in this audit &mdash; they are recorded under <a class="govuk-link" href="#data">Data problems</a> as the deliberate state they are.</p>
+
+            <div class="govuk-grid-row compare">
+              <div class="govuk-grid-column-one-half">
+                <p class="compare__label">Current service</p>
+                <img class="compare__shot" src="/public/images/docs/cdp-option-2-organisation-details-gaps/before--current-service.png" alt="The current service's Manage organisation details submissions page, under the caption Environment Agency and a Back to home link. A line says the list shows current pending submissions and the latest actioned submissions, and links to log in to Power BI. A Filter options panel holds text boxes for organisation name and organisation ID, then checkboxes for organisation type (Direct producer, Compliance scheme), submission status (Pending, Accepted, Rejected), submission year (2023, 2024) and submission period (January to June 2023, July to December 2023, January to June 2024, July to December 2024), above Apply filters, Export and Clear filters. Below it a table of twenty rows with columns Organisation, Organisation ID, Submission date and time, Submission period and Status. Each organisation name is a link with its type printed beneath. Dates run from 13 February 2024 down to 8 November 2024, oldest first, and every row is tagged PENDING. Pagination runs to 34 pages.">
+              </div>
+              <div class="govuk-grid-column-one-half">
+                <p class="compare__label">Option 2</p>
+                <img class="compare__shot" src="/public/images/docs/cdp-option-2-organisation-details-gaps/after--option-2-list-pending.png" alt="Option 2's Manage organisation details submissions page. The same Power BI line, then a search box labelled Search by organisation name or ID with a Search button, a sub-navigation of Direct producers and Compliance schemes with Direct producers selected, a secondary Download report (CSV) button, and three status tabs: Pending (0), Accepted (0) and Rejected (0). The Pending panel reads 0 pending submissions and, beneath it, No pending submissions. There is no Environment Agency caption and no filter panel.">
+              </div>
+            </div>
+          </section>
+
+          <section id="summary">
+            <h2 class="govuk-heading-l govuk-!-margin-top-6">What this compares</h2>
+
+            <div class="doc-scroll">
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Sources compared in this audit</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Side</th>
+                  <th scope="col" class="govuk-table__header">What it is</th>
+                  <th scope="col" class="govuk-table__header">Provenance</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Current service</th>
+                  <td class="govuk-table__cell">Manage organisation details submissions, as it runs today.</td>
+                  <td class="govuk-table__cell">
+                    <span class="status status--good">Grounded</span>
+                    <span class="src">One screenshot of the live list as it opens, <code>app/assets/images/docs/cdp-option-2-organisation-details-gaps/before--current-service.png</code>. It is the authority for this audit. v1&rsquo;s <code>manage-organisation-submissions</code> is a reproduction, not a source, and was not used to settle anything here.</span>
+                  </td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Option 2</th>
+                  <td class="govuk-table__cell">The new list, built on the certificates page template and copied from the packaging data list.</td>
+                  <td class="govuk-table__cell">
+                    <span class="status status--good">Grounded</span>
+                    <span class="src">Read from <code>app/views/v3/cdp-migration/option-2/organisation-details/index.njk</code> and <code>includes/submissions-tabs.njk</code>, and the ORGANISATION DETAILS block of <code>app/routes/v3/cdp-migration-option-2.js</code>. Live at <a class="govuk-link" href="/v3/cdp-migration/option-2/organisation-details/index">the option 2 list</a>.</span>
+                  </td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Data</th>
+                  <td class="govuk-table__cell">None. <code>loadOrganisationDetails()</code> returns an empty array, so all three tabs read 0 and every panel shows its empty state.</td>
+                  <td class="govuk-table__cell">
+                    <span class="status status--good">Grounded</span>
+                    <span class="src">The function is 1 line in <code>app/routes/v3/cdp-migration-option-2.js</code>. The prototype&rsquo;s own <code>app/data/submissions.json</code> was not reused: it holds 252 registration and packaging rows &mdash; 204 top level plus 48 nested in <code>largeProducerSubmissions</code> and <code>smallProducerSubmissions</code> &mdash; whose statuses and periods do not fit this list. See <a class="govuk-link" href="#data">Data problems</a>.</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+          </section>
+
+          <section id="filter">
+            <h2 class="govuk-heading-l govuk-!-margin-top-6">Filter gaps</h2>
+
+            <p class="govuk-body">The current service has a <strong>Filter options</strong> panel of 6 controls, plus Apply filters, Export and Clear filters. Option 2 has no filter panel. The 6 controls land in 4 different mechanisms, and 2 of them stop being filters at all.</p>
+
+            <div class="doc-scroll">
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Filter controls compared</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Control in the current service</th>
+                  <th scope="col" class="govuk-table__header">Option 2 equivalent</th>
+                  <th scope="col" class="govuk-table__header">Gap</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Organisation name<span class="src">Free-text input</span></th>
+                  <td class="govuk-table__cell">The search box, labelled &ldquo;Search by organisation name or ID&rdquo;</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">Substring match, case-insensitive, via <code>filterBy(scoped, searchTerm, ['orgName', 'orgId'])</code> in the route.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Organisation ID<span class="src">A second, separate free-text input</span></th>
+                  <td class="govuk-table__cell">The same search box</td>
+                  <td class="govuk-table__cell"><span class="status status--warn">Narrowed</span><span class="src">Two boxes become one, so name and ID can no longer be combined, and an ID typed into the box also matches any organisation name containing those digits. The label says &ldquo;name or ID&rdquo;, so the merge is signposted. Risk: a regulator who knows the exact ID gets a result set they have to read rather than a single row.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Organisation type<span class="src">Checkboxes: Direct producer, Compliance scheme</span></th>
+                  <td class="govuk-table__cell">The sub-navigation: Direct producers, Compliance schemes</td>
+                  <td class="govuk-table__cell"><span class="status status--warn">Narrowed</span><span class="src">A two-way split, with no Large and Small division &mdash; which is where this list and registration&rsquo;s deliberately differ (<code>OD_SUB_NAV</code> in the route). The live checkboxes can show both types at once, and the opening screenshot proves it: Direct Producer and Compliance Scheme rows are interleaved with no filter applied. Option 2 always shows exactly one lane and defaults to <code>direct-producer</code>, so there is no both-types view.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Submission status<span class="src">Checkboxes: Pending, Accepted, Rejected</span></th>
+                  <td class="govuk-table__cell">The three status tabs, the same three and in the same order</td>
+                  <td class="govuk-table__cell"><span class="status status--warn">Narrowed</span><span class="src">Same vocabulary, different mechanism. Ticking no status box on the live panel shows every status together; tabs show one at a time, so option 2 has no all-statuses view. The tab is also the reason there is no Status column &mdash; see <a class="govuk-link" href="#table">Table data gaps</a>.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Submission year<span class="src">Checkboxes: 2023, 2024</span></th>
+                  <td class="govuk-table__cell">A sortable <strong>Submission year</strong> column</td>
+                  <td class="govuk-table__cell"><span class="status status--warn">Question for users</span><span class="src">Stops being a filter. Sorting groups a year together but does not remove the other year, so a regulator working 2024 still pages through 2023. Decision of 22 September 2026, held open for usability testing &mdash; not yet tested with users. This is the most consequential open question in this audit.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Submission period<span class="src">Checkboxes: the 4 half-year periods across 2023 and 2024</span></th>
+                  <td class="govuk-table__cell">A sortable <strong>Submission period</strong> column</td>
+                  <td class="govuk-table__cell"><span class="status status--warn">Question for users</span><span class="src">Same decision, same date, same open question. The column sorts on the period string, so it orders alphabetically (January before July) rather than chronologically within a year &mdash; read from <code>data-sort-value="{{ sub.SubmissionPeriod }}"</code> in <code>includes/submissions-tabs.njk</code>.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Export<span class="src">A link inside the filter panel, beside Apply filters</span></th>
+                  <td class="govuk-table__cell">A secondary <strong>Download report (CSV)</strong> button above the tabs</td>
+                  <td class="govuk-table__cell"><span class="status status--warn">Different scope</span><span class="src">Option 2&rsquo;s export takes the whole sub-navigation lane across all three statuses, whatever tab is open: the <code>export-all</code> route filters on <code>producer-type</code> only. Its position inside the live filter panel suggests the live Export takes the filtered set instead, but one screenshot cannot prove that &mdash; <span class="status status--warn">inferred</span>.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Apply filters / Clear filters</th>
+                  <td class="govuk-table__cell">The Search button, and a Clear search link while a term is active</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">Both only ever apply to the search. The sub-navigation and tabs act on click, so there is nothing to apply.</span></td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+          </section>
+
+          <section id="table">
+            <h2 class="govuk-heading-l govuk-!-margin-top-6">Table data gaps</h2>
+
+            <p class="govuk-body">The current service shows 5 columns. Option 2 shows 5 too, but not the same 5: it drops Status, which the tab now carries, and adds Submission year, which was only ever a filter. Every option 2 column is sortable.</p>
+
+            <div class="doc-scroll">
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Table columns compared</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Column in the current service</th>
+                  <th scope="col" class="govuk-table__header">Option 2</th>
+                  <th scope="col" class="govuk-table__header">Gap</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Organisation<span class="src">A link, with the organisation type printed beneath it</span></th>
+                  <td class="govuk-table__cell">Organisation, as a link, sortable. No type beneath</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">The type moved to the sub-navigation, and a lane holds only one type, so printing it on every row would repeat the lane. Unlike registration, where one lane holds large and small producers together. Opens the submission details page, audited separately in <code>cdp-option-2-organisation-details-submission-gaps.html</code>.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Organisation ID</th>
+                  <td class="govuk-table__cell">Organisation ID, sortable</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Covered</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Submission date and time<span class="src">Date and time on two lines, oldest first</span></th>
+                  <td class="govuk-table__cell">Submission date and time, sortable, opening descending</td>
+                  <td class="govuk-table__cell"><span class="status status--warn">Question for users</span><span class="src">The live list runs oldest first: 13 February 2024 at the top down to 8 November 2024 at the foot of page 1. Option 2 opens newest first &mdash; <code>newestFirst('submissionDateIso', 'orgName')</code> in the route &mdash; matching every other option 2 list. Oldest first puts the longest wait at the top of a queue.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">&mdash;</th>
+                  <td class="govuk-table__cell">Submission year, sortable</td>
+                  <td class="govuk-table__cell"><span class="status status--warn">Beyond the live page</span><span class="src">A new column, added because the live Submission year filter had to land somewhere. The live table has no such column, so what it should hold is not evidenced. The build reads <code>sub.year</code>; in <code>submissions.json</code> that field holds 2025 to 2027 while the periods sit in 2024 and 2025, so year and period there are not the same year &mdash; <span class="status status--warn">inferred</span> that the intended value is the year of the submission date. Risk: a column whose meaning is ambiguous beside a Submission period column that already names a year.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Submission period</th>
+                  <td class="govuk-table__cell">Submission period, sortable</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Covered</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Status<span class="src">A tag on every row; every visible row reads PENDING</span></th>
+                  <td class="govuk-table__cell">No column. The tab is the status</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">Each tab is a single status, so a column would repeat the tab. The search results table keeps a Submission status column instead, because a search crosses all three tabs.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Pagination<span class="src">20 rows a page, 34 pages</span></th>
+                  <td class="govuk-table__cell">50 rows a page</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">Between 661 and 680 rows live, in the unfiltered list, against 0 in the prototype. <code>data-paginate-rows="50"</code> on the table, layered on by <code>PaginatedSortableTable</code>.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Heading<span class="src">&ldquo;Manage organisation details submissions&rdquo;, captioned &ldquo;Environment Agency&rdquo;</span></th>
+                  <td class="govuk-table__cell">The same heading, no caption</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">The heading is carried verbatim &mdash; it already begins &ldquo;Manage&rdquo;, so unlike the approved people list it gains no prefix. The caption is dropped under the &ldquo;Page sub-captions&rdquo; rule in <code>CLAUDE.md</code>: a caption names the subject of the page, not the regulator reading it. No other option 2 list carries one.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Power BI line<span class="src">&ldquo;This list shows the current pending submissions and the latest actioned submissions. To view older submissions log in to Power BI.&rdquo;</span></th>
+                  <td class="govuk-table__cell">Carried verbatim</td>
+                  <td class="govuk-table__cell"><span class="status status--warn">Dead link</span><span class="src">The link is <code>href="#"</code>: there is no real Power BI URL to point a prototype at. The sentence also states a scope rule &mdash; current pending plus latest actioned only &mdash; that nothing in option 2 enforces, because there are no rows to scope.</span></td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+          </section>
+
+          <section id="data">
+            <h2 class="govuk-heading-l govuk-!-margin-top-6">Data problems</h2>
+
+            <p class="govuk-body"><strong>The list renders completely empty, and that is the decision, not a defect.</strong> There is no organisation details dataset in the repo and none was created: <code>loadOrganisationDetails()</code> returns <code>[]</code>, so all 3 tabs read 0 and every panel shows its empty state. The design is built in full around it, so giving that one function a source is all it would take to populate the list. Decision of 22 September 2026, <a class="govuk-link" href="/docs/manage-organisation/plans/cdp-option-2-remaining-journeys-playbook#journey-2">playbook §journey&nbsp;2</a>.</p>
+
+            <p class="govuk-body">The prototype&rsquo;s own <code>submissions.json</code> was not reused. Two things stop it, and both are evidence that the live list and the prototype data have drifted apart. Counts below are from <code>app/data/submissions.json</code> on 22 September 2026, taken across all 252 rows &mdash; the 204 top-level records plus the 48 nested in <code>largeProducerSubmissions</code> and <code>smallProducerSubmissions</code>.</p>
+
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>The status filter could not work.</strong> The live list offers Pending, Accepted and Rejected. <code>submissions.json</code> holds the registration vocabulary: Pending (184), Refused (28), Granted (22), Queried (14) and Cancelled (4). There is no Accepted and no Rejected in it at all, so the Accepted and Rejected tabs would have been permanently empty and Pending would have held rows that are really registration applications.</li>
+              <li><strong>The periods do not line up.</strong> The live screen shows 2023 and 2024 and the 4 half-year periods across them. <code>submissions.json</code> runs January to June 2025 (152), July to December 2025 (75) and January to December 2025 (22), with 3 rows left over in 2024 periods and none at all in 2023. Its <code>year</code> field is 2025 (3), 2026 (128) and 2027 (121). Reusing it would put an organisation details heading over registration rows and invent a submission history that does not exist.</li>
+              <li><strong>The export is a header on its own.</strong> While the list is empty, Download report (CSV) returns its title row and its column row and nothing else. That is the honest state: the export exists, there is nothing to put in it.</li>
+              <li><strong>Whether the live list holds anything but pending rows is unknown.</strong> Every row in the one screenshot is tagged PENDING, with no filter applied. Whether that is all 34 pages or only the top of a date-ordered list cannot be told from a single capture &mdash; <span class="status status--warn">inferred either way</span>, so it is left open below.</li>
+            </ul>
+          </section>
+
+          <section id="close">
+            <h2 class="govuk-heading-l govuk-!-margin-top-6">What it would take to close</h2>
+
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Is sorting enough for submission year and submission period?</strong> The live service lets a regulator remove every other year and period from the list; option 2 only lets them group. This is the single most important open question in this audit, and it is held open deliberately for usability testing with regulators &mdash; decision of 22 September 2026, not yet tested with users. If the answer is no, the two columns need to become filters, which is the one change here that would alter the page&rsquo;s shape rather than its detail.</li>
+              <li><strong>Oldest or newest first?</strong> The live list works the queue from the oldest. Option 2 follows its own other lists and opens newest first.</li>
+              <li><strong>Will a real organisation details feed ever exist, and what is its status vocabulary?</strong> Everything below the design depends on this. If the feed arrives with Pending, Accepted and Rejected, the tabs stand as built; any other vocabulary changes the tabs, the export&rsquo;s Status column and the accept and reject journeys together.</li>
+              <li><strong>Does anyone need more than one lane, or more than one status, at once?</strong> The live checkboxes allow both organisation types and any mix of statuses in a single list, including all of them. The sub-navigation and tabs allow exactly one of each.</li>
+              <li><strong>What does Submission year mean?</strong> A column the live table does not have, sitting beside a Submission period column that already names a year.</li>
+              <li><strong>Does the live list hold decided submissions, or pending ones only?</strong> The Power BI line says current pending plus latest actioned, and every visible row is pending. Confirming this decides whether the Accepted and Rejected tabs replace something or add something.</li>
+            </ul>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>

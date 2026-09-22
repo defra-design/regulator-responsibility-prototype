@@ -1,0 +1,149 @@
+{# ============================================================
+   Organisation details submissions tabs — option 2, no allocation
+
+   Pending / Accepted / Rejected, the same three the live filter
+   panel's Submission status offers and the same three packaging
+   data uses. Each tab is a single status, so there is no status
+   column — the live list's fifth column.
+
+   Columns come from the live table (Organisation, Organisation ID,
+   Submission date and time, Submission period), plus a Submission
+   year column: submission year and submission period are live
+   filters, and in option 2 they become sortable columns instead.
+   Decision 22 September 2026, not yet tested with users.
+
+   There is no organisation type column on either lane. The live
+   list prints the type under the organisation name, but the
+   sub-navigation already answers it here and neither lane holds
+   more than one type — unlike registration, where a lane holds
+   large and small producers together.
+
+   RENDERS EMPTY. There is no organisation details dataset, so
+   every panel shows its empty state. The table is built anyway,
+   so the design can be compared against the live screenshot and
+   so a real feed drops straight in.
+
+   SNAPSHOT-SAFE: every panel is rendered into the DOM. Inactive
+   panels carry govuk-tabs__panel--hidden so the GOV.UK Tabs JS
+   can toggle them. See "Tabbed list pages" in CLAUDE.md.
+
+   Expects:
+     activeTab       'pending' | 'accepted' | 'rejected'
+     pendingTab      { data, count }
+     acceptedTab     { data, count }
+     rejectedTab     { data, count }
+     producerType    'direct-producer' | 'compliance-scheme'
+     version
+   ============================================================ #}
+
+{# ----- Macro: render one tab panel ----- #}
+{% macro renderTabPanel (id, tab, summaryText, captionText, emptyText, activeTab) %}
+  <div class="govuk-tabs__panel{% if id != activeTab %} govuk-tabs__panel--hidden{% endif %}" id="{{ id }}">
+    <p class="govuk-body-l govuk-!-margin-bottom-4">
+      <strong>{{ tab.count }}</strong> {{ summaryText | replace("{n}", tab.count) | safe }}
+    </p>
+
+    {% if tab.data and tab.data.length > 0 %}
+      {# Horizontal scroll on narrow viewports so the table never overflows the page. #}
+      <div class="v3-table-scroll">
+      <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
+        <caption class="govuk-table__caption govuk-visually-hidden">{{ captionText }}</caption>
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="none">Organisation</th>
+            <th class="govuk-table__header" scope="col" aria-sort="none">Organisation ID</th>
+            {# descending must match the route's newest-first sort — MoJ's
+               sortable table honours aria-sort on init, it does not re-sort. #}
+            <th class="govuk-table__header" scope="col" aria-sort="descending" data-type="date">Submission date and time</th>
+            <th class="govuk-table__header" scope="col" aria-sort="none">Submission year</th>
+            <th class="govuk-table__header" scope="col" aria-sort="none">Submission period</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          {% for sub in tab.data %}
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell" data-sort-value="{{ sub.orgName | lower }}"><a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/cdp-migration/option-2/organisation-details/submission-details?ref={{ sub.refNumber | urlencode }}">{{ sub.orgName }}</a></td>
+              <td class="govuk-table__cell">{{ sub.orgId }}</td>
+              <td class="govuk-table__cell" data-sort-value="{{ sub.submissionDateIso }}">{{ sub.submittedStamp or sub.date or '—' }}</td>
+              <td class="govuk-table__cell" data-sort-value="{{ sub.year }}">{{ sub.year or '—' }}</td>
+              <td class="govuk-table__cell" data-sort-value="{{ sub.SubmissionPeriod }}">{{ sub.SubmissionPeriod or '—' }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+
+      {# Visual pagination is layered on by application.js
+         (PaginatedSortableTable) — driven by the data-paginate-rows
+         attribute on the table above. #}
+
+    {% else %}
+      {# A plain paragraph, exactly as the packaging data sibling renders
+         it. .app-empty-state is for an in-cell absence — a table cell
+         reading "No data" — not for a whole empty panel. #}
+      <p class="govuk-body">{{ emptyText }}</p>
+    {% endif %}
+  </div>
+{% endmacro %}
+
+{# govuk-frontend's tabs JS reads window.location.hash on init and falls
+   back to the FIRST tab if it's empty. Wait for the tabs JS to initialise,
+   then synthesise a click on the desired tab — that goes through
+   govuk-tabs' own id-removal trick so the hash gets updated without the
+   browser scrolling. #}
+<script>
+  (function () {
+    if (window.location.hash) return
+    document.addEventListener('DOMContentLoaded', function () {
+      setTimeout(function () {
+        var desired = document.querySelector('a.govuk-tabs__tab[href="#{{ activeTab }}"]')
+        if (!desired) return
+        var li = desired.closest('.govuk-tabs__list-item')
+        if (li && li.classList.contains('govuk-tabs__list-item--selected')) return
+        desired.click()
+      }, 0)
+    })
+  })()
+</script>
+
+<div class="govuk-tabs" data-module="govuk-tabs">
+
+  <h2 class="govuk-tabs__title">Contents</h2>
+
+  <ul class="govuk-tabs__list">
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'pending' }}">
+      <a class="govuk-tabs__tab" href="#pending" id="tab-pending">
+        Pending ({{ pendingTab.count | numComma }})
+      </a>
+    </li>
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'accepted' }}">
+      <a class="govuk-tabs__tab" href="#accepted" id="tab-accepted">
+        Accepted ({{ acceptedTab.count | numComma }})
+      </a>
+    </li>
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'rejected' }}">
+      <a class="govuk-tabs__tab" href="#rejected" id="tab-rejected">
+        Rejected ({{ rejectedTab.count | numComma }})
+      </a>
+    </li>
+  </ul>
+
+  {{ renderTabPanel('pending', pendingTab,
+       'pending submission{n_s}' | replace("{n_s}", "s" if pendingTab.count != 1 else ""),
+       'Pending submissions',
+       'No pending submissions.',
+       activeTab) }}
+
+  {{ renderTabPanel('accepted', acceptedTab,
+       'accepted submission{n_s}' | replace("{n_s}", "s" if acceptedTab.count != 1 else ""),
+       'Accepted submissions',
+       'No accepted submissions.',
+       activeTab) }}
+
+  {{ renderTabPanel('rejected', rejectedTab,
+       'rejected submission{n_s}' | replace("{n_s}", "s" if rejectedTab.count != 1 else ""),
+       'Rejected submissions',
+       'No rejected submissions.',
+       activeTab) }}
+
+</div>
