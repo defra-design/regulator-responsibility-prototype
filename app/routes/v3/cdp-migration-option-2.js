@@ -1090,11 +1090,30 @@ function findPersonOnRecord (record, personId) {
 // shows them.
 function nominationItems (orgId, req) {
   var removedId = req.session.data[ORG_SESSION.SELECTED_PERSON_ID]
+  var removedName = req.session.data[ORG_SESSION.SELECTED_PERSON_NAME]
   var chosen = req.session.data[ORG_SESSION.SELECTION]
   var items = []
 
+  // One person can hold two records against the same organisation — an
+  // approved person who is also a delegated person, as Clare Belcher is on
+  // 101112 (app-1018 and del-5097). That caused two faults here, so the list
+  // is built by person rather than by record:
+  //
+  //   Excluded by name as well as by id, because excluding the removed id
+  //   alone left the person's other record in the pool, and the page offered
+  //   the person being removed as their own replacement.
+  //
+  //   De-duplicated by name, because a person holding two records was
+  //   otherwise listed twice — two radios, same name, different values, with
+  //   nothing on screen to tell them apart. The first record wins, and the
+  //   four tabs are read approved, delegated, admin, basic, so the most
+  //   senior record is the one offered.
+  var seenNames = {}
   membersFor(orgId, req).forEach(function (person) {
     if (person.id === removedId) return
+    if (removedName && person.name === removedName) return
+    if (seenNames[person.name]) return
+    seenNames[person.name] = true
     items.push({
       value: person.id,
       text: person.name,
