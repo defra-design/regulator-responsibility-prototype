@@ -145,57 +145,6 @@
     white-space: nowrap;
   }
 
-  // The manage account page stacks two tables — Pending invitations above
-  // Your team — and they have to line up column for column.
-  //
-  // Two things are needed. Fixed layout, because in the default auto layout a
-  // browser treats a declared width as a suggestion and stretches columns to
-  // fit their content: the members table's twenty long email addresses pushed
-  // its columns out of step with the two-row table above it. And a shared set
-  // of widths, so both tables are laid out identically by construction rather
-  // than by two lists of classes kept in step by hand.
-  //
-  // The proportions are not available as GOV.UK width utilities. A half is too
-  // narrow for the first column — the longest address here needs about 336px
-  // and a half gave it roughly 330, breaking it across two lines mid-domain —
-  // while two-thirds leaves so little for the rest that "Admin user" and the
-  // "User type" heading both wrap. Hence explicit percentages.
-  //
-  // 60/22/18 is the set that holds all three at once: 60 fits the longest
-  // address on this page (karthik.vishwanathan@northfieldpackaging.co.uk,
-  // which still broke by a single character at 58), 22 keeps "Admin user" and
-  // the "User type" heading on one line, and 18 is ample for a "Remove" link
-  // or a short tag. Re-check the first column if a longer address is added.
-  //
-  // Deliberately its own class rather than folded into .v3-compact-table,
-  // which around twenty other tables across v3 use — they size themselves
-  // from their content and should go on doing so.
-  .v3-account-table {
-    table-layout: fixed;
-  }
-
-  .v3-account-table .govuk-table__header:nth-child(1),
-  .v3-account-table .govuk-table__cell:nth-child(1) {
-    width: 60%;
-  }
-
-  .v3-account-table .govuk-table__header:nth-child(2),
-  .v3-account-table .govuk-table__cell:nth-child(2) {
-    width: 22%;
-  }
-
-  .v3-account-table .govuk-table__header:nth-child(3),
-  .v3-account-table .govuk-table__cell:nth-child(3) {
-    width: 18%;
-  }
-
-  // Fixed layout gives a cell a hard width, and an email address has no
-  // natural break point, so let one wrap rather than spill out of its column.
-  .v3-account-table .govuk-table__header,
-  .v3-account-table .govuk-table__cell {
-    overflow-wrap: break-word;
-  }
-
   .flex-right {
     justify-content: right;
     display: flex;

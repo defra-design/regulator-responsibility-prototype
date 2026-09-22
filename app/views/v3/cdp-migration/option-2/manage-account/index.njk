@@ -86,29 +86,23 @@
       {# ============================================================ #}
       {# Pending invitations                                           #}
       {# ============================================================ #}
-      {# Built to the same shape as the members table below: the person in the
-         first cell with their email smaller beneath, a plain user type, then
-         a third column. Asked for on 22 September 2026.
+      {# An invitation has no name to show: the invite journey only ever asks
+         for an email address and a user type, and none is captured anywhere
+         else either. So this table leads on the email address. An earlier pass
+         on 22 September 2026 put names against the two seeded invitations;
+         that was wrong and was taken back out, data included.
 
          Two deliberate departures from the live wording, both requested:
            caption   "Pending invitations" — the live table has no caption
            tag       "Pending" — the live tag says "Pending invitation
-                     acceptance", and the tag now sits in the Action column
-                     rather than under the user type.
-
-         A seeded invitation carries a name. One sent during this session does
-         not: the invite journey only ever asks for an email address and a
-         user type, so those rows lead on the email instead. #}
+                     acceptance", and it now sits in its own column rather
+                     than stacked under the user type. #}
       {% set invitationRows = [] %}
       {% for invitation in invitations %}
-        {% set invitationNameHtml %}
-          {% if invitation.name %}
-            <span spellcheck="false">{{ invitation.name }}</span>
-            <span class="govuk-!-display-block govuk-!-font-size-16 govuk-!-font-weight-regular" spellcheck="false">{{ invitation.email }}</span>
-          {% else %}
-            <span spellcheck="false">{{ invitation.email }}</span>
-          {% endif %}
-        {% endset %}
+        {# 16px, matching the name and email columns on the members table. The
+           class is needed because this cell is a row header, and the 16px rule
+           on .v3-compact-table covers cells only. #}
+        {% set invitationEmailHtml %}<span class="govuk-!-font-size-16" spellcheck="false">{{ invitation.email }}</span>{% endset %}
         {% set invitationStatusHtml %}
           {{ govukTag({
             text: "Pending",
@@ -116,31 +110,31 @@
           }) }}
         {% endset %}
         {% set invitationRows = (invitationRows.push([
-          { html: invitationNameHtml },
+          { html: invitationEmailHtml },
           { text: invitation.userType },
           { html: invitationStatusHtml }
         ]), invitationRows) %}
       {% endfor %}
 
-      {# Both tables on this page carry .v3-account-table, which holds their
-         shared column layout — see _v3.scss. The widths live there rather than
-         as classes on these headings so the two tables cannot drift apart.
+      {# Stock GOV.UK table, no column widths set. The two tables therefore
+         size their own columns from their own content and do not line up with
+         each other — accepted deliberately on 22 September 2026 in preference
+         to the custom fixed layout that forcing them to align required.
 
-         The third column is headed "Status" here and "Action" on the members
-         table. A design review on 22 September 2026 pointed out that a column
-         headed Action should hold something actionable, and this one holds a
-         read-only tag: a screen reader user hearing "Action, Pending" expects
-         a control and finds a label. The widths still match, so the two tables
-         line up despite the different heading. #}
+         The third column is headed "Status" here and "Action" below. A design
+         review on 22 September 2026 pointed out that a column headed Action
+         should hold something actionable, and this one holds a read-only tag:
+         a screen reader user hearing "Action, Pending" expects a control and
+         finds a label. #}
       {% if invitationRows.length %}
         {{ govukTable({
           caption: "Pending invitations",
           captionClasses: "govuk-table__caption--m",
-          classes: "v3-compact-table v3-account-table govuk-!-margin-bottom-9",
+          classes: "v3-compact-table govuk-!-margin-bottom-9",
           firstCellIsHeader: true,
           head: [
             {
-              text: "Team members"
+              text: "Email address"
             },
             {
               text: "User type"
@@ -158,30 +152,39 @@
       {# ============================================================ #}
       {% set memberRows = [] %}
       {% for member in members %}
-        {% set memberNameHtml %}
-          <span spellcheck="false">{{ member.name }}</span>
-          <span class="govuk-!-display-block govuk-!-font-size-16 govuk-!-font-weight-regular" spellcheck="false">{{ member.email }}</span>
-        {% endset %}
+        {# Name and email are their own columns, asked for on 22 September
+           2026. They used to share the first cell, name over a smaller
+           email. #}
+        {# Both at 16px. The name needs the class because it sits in a row
+           header, which .v3-compact-table's 16px rule covers cells only, so it
+           would otherwise render at the default 19px. #}
+        {% set memberNameHtml %}<span class="govuk-!-font-size-16" spellcheck="false">{{ member.name }}</span>{% endset %}
+        {% set memberEmailHtml %}<span class="govuk-!-font-size-16" spellcheck="false">{{ member.email }}</span>{% endset %}
         {% set memberActionHtml %}<a class="govuk-link govuk-link--no-visited-state" href="{{ sectionPath }}/remove-team-member?id={{ member.id }}">Remove<span class="govuk-visually-hidden"> {{ member.name }}</span></a>{% endset %}
         {% set memberRows = (memberRows.push([
           { html: memberNameHtml },
+          { html: memberEmailHtml },
           { text: member.userType },
           { html: memberActionHtml }
         ]), memberRows) %}
       {% endfor %}
 
-      {# Same three widths as the invitations table above, so the two line up.
-         Keep them in step. This table's third column really is an action, so
-         it keeps the "Action" heading. #}
+      {# Four columns here against the invitations table's three. Stock GOV.UK
+         table, no column widths set — see the note on that table.
+
+         This table's last column really is an action, so it keeps "Action". #}
       {% if memberRows.length %}
         {{ govukTable({
           caption: "Your team",
           captionClasses: "govuk-table__caption--m",
-          classes: "v3-compact-table v3-account-table",
+          classes: "v3-compact-table",
           firstCellIsHeader: true,
           head: [
             {
               text: "Team members"
+            },
+            {
+              text: "Email address"
             },
             {
               text: "User type"
