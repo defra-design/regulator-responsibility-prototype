@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-22T11:47:51.012Z",
+  "generatedAt": "2026-09-22T12:42:16.221Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7377,6 +7377,23 @@
     ],
     "cdp-migration-option-2": [
       {
+        "slug": "option-2-stock-components",
+        "title": "refactor(cdp-migration): build option 2's lists from stock GOV.UK and MoJ components",
+        "body": "Why option 2 was hand-writing markup the design systems already ship. The\nproducer-type filter on three lists is now MoJ's sub-navigation macro, the\nsearch-results table on four lists is the GOV.UK table macro, the two status\ntags on a registration submission are the tag macro, and the organisation\npanel on manage organisation is a summary list.\n\nOutput is byte-identical everywhere except the organisation panel, which was\na hand-built definition list with bold terms and margin utilities on every\nvalue — exactly what govukSummaryList already does — and now renders as its\nbordered two-column list. No user-facing wording changed anywhere.\n\nMoJ's macros needed no import: the kit collects every plugin-registered macro\ninto the branded layout these pages extend, the same way the govuk ones\narrive. Verified in the generated layout and in the rendered HTML.\n\nAlso moves the two tag variables inside the registration detail page's content\nblock. That injected scope reaches a child's blocks but not statements outside\nthem, so setting them at the top level left govukTag undefined and 500d the\npage.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-22",
+        "isoDate": "2026-09-22T13:41:17+01:00",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "9bb4b03e4803a6acac87765dc518cf17063cc03b",
+            "shortSha": "9bb4b03",
+            "subject": "refactor(cdp-migration): build option 2's lists from stock GOV.UK and MoJ components",
+            "isoDate": "2026-09-22T13:41:17+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9bb4b03e4803a6acac87765dc518cf17063cc03b"
+          }
+        ]
+      },
+      {
         "slug": "option-2-pending-invitations-table",
         "title": "feat(cdp-migration): give option 2's pending invitations a headed table matching the team",
         "body": "Why the invitations table looked nothing like the team table directly below\nit and had no heading saying what it was. It now carries the caption\n\"Pending invitations\", shows a name over a smaller email as the team table\ndoes, and has a third column. The tag reads \"Pending\" at 16px and sits in\nthat column rather than stacked under the user type. The two seeded\ninvitations gained names so they can be shown; one sent during a session\nstill has none, because that journey only asks for an email and a user type,\nso those rows lead on the email.\n\nThe third column is headed Status here and Action on the team table. A design\nreview found a column headed Action should hold something actionable, and\nthis one holds a read-only tag.\n\nBoth tables share one column layout in .v3-account-table. Width classes alone\ncould not line them up: in the default auto layout a browser treats a declared\nwidth as a suggestion and stretches columns to fit, so the team table's long\nemail addresses pushed its columns out of step. 60/22/18 fits the longest\naddress on one line while keeping \"Admin user\" and \"User type\" unwrapped. Kept\noff .v3-compact-table, which around twenty other v3 tables use.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
@@ -7943,30 +7960,6 @@
             "subject": "fix(cdp-migration): restore the English / Cymraeg switcher across option 2",
             "isoDate": "2026-09-16T16:20:55+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/78a6fddb523b82c7511e3091b339c0b70eb40a21"
-          }
-        ]
-      },
-      {
-        "slug": "list-page-spacing-and-back-link",
-        "title": "fix(cdp-migration): give the registration intro line more room below",
-        "body": "The gap between the Power BI intro line and the search box goes from 30px to\n40px, so the line is no longer tight against the search input. The heading gap\nabove it is unchanged from the previous commit.\n\n.v3-search-panel is an empty rule — no padding, no top margin — so the paragraph\nmargin is the only thing governing this gap and the change shows directly, with\nno margin collapse.\n\nNo value was specified, so this is one more step up the GOV.UK spacing scale\nrather than a measured choice.\n\nUpdates the existing change record rather than adding a second one for the same\ndesign area, and re-captures its after screenshot, which this change made stale.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-16",
-        "isoDate": "2026-09-16T16:15:09+01:00",
-        "fileCount": 9,
-        "commits": [
-          {
-            "sha": "3dfa0b60c546a18ded279b854ca9636b4ca4a18c",
-            "shortSha": "3dfa0b6",
-            "subject": "fix(cdp-migration): give the registration intro line more room below",
-            "isoDate": "2026-09-16T16:15:09+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3dfa0b60c546a18ded279b854ca9636b4ca4a18c"
-          },
-          {
-            "sha": "a8df4059c73c09c9270a758efa312dc2933b24e9",
-            "shortSha": "a8df405",
-            "subject": "fix(cdp-migration): say \"Back to home\" on the list pages and space the intro line",
-            "isoDate": "2026-09-16T16:08:41+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a8df4059c73c09c9270a758efa312dc2933b24e9"
           }
         ]
       }
