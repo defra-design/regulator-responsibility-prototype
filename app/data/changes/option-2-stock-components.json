@@ -1,0 +1,30 @@
+{
+  "slug": "option-2-stock-components",
+  "title": "Build option 2's lists from stock GOV.UK and MoJ components",
+  "type": "change",
+  "categories": [
+    "visual"
+  ],
+  "date": "2026-09-22",
+  "why": "Option 2 was hand-writing markup that the GOV.UK and MoJ design systems already provide as ready-made components.\n\n**What changed**\n\n- The producer-type filter above the registration, packaging data and organisation details lists is now MoJ's own sub-navigation component. It looks and behaves exactly as it did.\n- The search-results table on four lists is now the standard GOV.UK table.\n- The two status tags on a registration submission are now the standard tag component. They already looked right — they were being drawn by hand.\n- The organisation panel on the manage organisation page is now a standard summary list. **This is the only visible difference.** Its four details now sit in two columns with a line between each row, instead of a bold label with the value underneath.\n\n**What it does not change**\n\n- Nothing anyone reads has changed. Every heading, label, column name and value is word for word what it was.\n- Apart from the organisation panel, the pages render exactly the same markup as before, so no other screen looks different.\n\n**Also**\n\n- A picture on the earlier record \"Build the manage organisation and approved person journey in option 2\" showed the old organisation panel. It has been re-taken so the history does not contradict the prototype.\n\n**Still open**\n\n- A MoJ style for scrolling tables was considered for the four list tables and deliberately not applied. It adds a shadow at the edge, but it also stops long organisation names wrapping, which makes those tables much wider on a small screen. That is a design decision in its own right rather than a tidy-up, so it is left for a separate call.",
+  "milestones": [
+    "cdp-migration-option-2"
+  ],
+  "pages": [
+    {
+      "label": "Option 2 — registration submissions list",
+      "url": "/v3/cdp-migration/option-2/registration/index"
+    },
+    {
+      "label": "Option 2 — an organisation and its four tabs",
+      "url": "/v3/cdp-migration/option-2/manage-organisation/organisation-details?id=101112"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Organisation summary",
+      "before": "changes/option-2-stock-components/before--organisation-summary.png",
+      "after": "changes/option-2-stock-components/after--organisation-summary.png"
+    }
+  ]
+}
