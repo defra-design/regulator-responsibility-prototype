@@ -760,6 +760,11 @@ const DOCS_TOPICS = [
     description: 'Overview, data audits, research and reference for the caseworking prototype.'
   },
   {
+    slug: 'cdp-across-journeys',
+    title: 'Across the journeys',
+    description: 'Comparisons and thinking that span every CDP journey rather than sitting inside one of them.'
+  },
+  {
     slug: 'registration',
     title: 'Registration',
     description: 'Design options and thinking for the registration journeys.'
@@ -806,7 +811,7 @@ const DOCS_TOPIC_GROUPS = [
     slug: 'cdp-migration',
     title: 'CDP migration',
     description: 'Audits and design thinking for the regulator journeys as they move to CDP — registration, packaging data, approved and delegated people, manage your account, and organisations and their approved people.',
-    members: ['registration', 'packaging-data', 'approved-persons', 'manage-account', 'manage-organisation']
+    members: ['cdp-across-journeys', 'registration', 'packaging-data', 'approved-persons', 'manage-account', 'manage-organisation']
   }
 ];
 
