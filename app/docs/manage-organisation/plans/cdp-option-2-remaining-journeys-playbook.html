@@ -142,7 +142,7 @@
             </div>
 
             <h3 class="govuk-heading-m">Order of work</h3>
-            <p class="govuk-body">Organisation details submissions first. It is the only legacy journey, so it is built to the full design and left empty &mdash; no data wiring at all &mdash; and it is the only one of the 3 whose every screen has a live screenshot. Packaging data is a near-exact structural match to copy from: a list with an organisation-type sub-navigation, Pending, Accepted and Rejected tabs, a details page, and accept and reject pages. Manage your account second: 3 question pages and a team list, small, and the improvement is a visual one. Manage organisation and their approved person last: 10 pages wired to real data, of which only 3 have a live screenshot.</p>
+            <p class="govuk-body">Organisation details submissions first. It is the only legacy journey, so it is built to the full design and left empty &mdash; no data wiring at all &mdash; and it is the only one of the 3 whose every screen has a live screenshot. Packaging data is a near-exact structural match to copy from: a list with an organisation-type sub-navigation, Pending, Accepted and Rejected tabs, a details page, and accept and reject pages. Manage your account second: 3 question pages, a team list and a remove confirmation, small, and the improvement is a visual one. Manage organisation and their approved person last: 10 pages wired to real data, of which only 3 have a live screenshot.</p>
           </section>
 
           <!-- ============================================ -->
@@ -152,7 +152,7 @@
             <p class="govuk-body">Each journey runs the same 7 steps. Steps 1 to 4 are in <code>app/views/v3/cdp-migration/README.md</code> under "Porting a design into an option". Follow that &mdash; it is the source of truth. Steps 5 to 7 are what makes the journey auditable afterwards.</p>
 
             <ol class="govuk-list govuk-list--number">
-              <li><strong>Capture the before.</strong> Done for the 10 screens that have a live screenshot &mdash; they are already in <code>app/assets/images/docs/&lt;audit-slug&gt;/before--*.png</code> and named per journey below. The 4 screens with no live screenshot are listed in <a class="govuk-link" href="#evidence">Evidence and data</a>.</li>
+              <li><strong>Capture the before.</strong> Done for the 11 screens that have a live screenshot &mdash; they are already in <code>app/assets/images/docs/&lt;audit-slug&gt;/before--*.png</code> and named per journey below. The 8 screens with no live screenshot are listed in <a class="govuk-link" href="#evidence">Evidence and data</a>.</li>
               <li><strong>Copy the closest built pattern</strong> into the option's section folder, then repoint links, form actions, back links and include paths at that folder. Grep the copies for the source path afterwards to catch anything left. Never include a file across options.</li>
               <li><strong>Replace the placeholder</strong> &mdash; delete the section's <code>index.njk</code> holding page and point the regulator index at the real page.</li>
               <li><strong>Add routes</strong> to <code>app/routes/v3/cdp-migration-option-2.js</code>, with the journey's own session prefix so acting in option 2 never changes another option.</li>
@@ -283,7 +283,9 @@
           <section id="journey-1">
             <h2 class="govuk-heading-l govuk-!-margin-top-6">2. Manage your account</h2>
 
-            <p class="govuk-body">3 linear question pages and a team list. The question pages are already one-thing-per-page GDS pages, so what option 2 changes here is visual: layout, spacing, and the use of tags. The live screens are poorly laid out; v1 shows how they could look. Option 1 holds a v0 copy of this journey at <code>option-1/manage-account/</code>; read it, but do not include from it.</p>
+            <p class="govuk-body">3 linear question pages, a team list and a remove confirmation. The question pages are already one-thing-per-page GDS pages, so what option 2 changes here is visual: layout, spacing, and the use of tags. The live screens are poorly laid out; v1 shows how they could look. Option 1 holds a v0 copy of this journey at <code>option-1/manage-account/</code>; read it, but do not include from it.</p>
+
+            <p class="govuk-body">The remove confirmation has no v1 page behind it. v1's team table renders an empty action cell (<code>href="#"</code> with no link text) and <code>manage-account.js</code> has no remove route, so the live screenshot is the only source for that screen &mdash; build it from the screenshot, not from v1.</p>
 
             <div class="shots">
               <figure>
@@ -297,6 +299,10 @@
               <figure>
                 <img src="/public/images/docs/cdp-option-2-manage-account-gaps/before--check-details.png" alt="The current service's Check invitation details page: a summary list of email and user type, each with a Change link, and a Send Invite button.">
                 <figcaption>Check invitation details</figcaption>
+              </figure>
+              <figure>
+                <img src="/public/images/docs/cdp-option-2-manage-account-gaps/before--remove.png" alt="The current service's remove page, headed Remove Ash Modi from your team. Two paragraphs say that if you remove them from your team they cannot access your organisation's account, and that if you need them to work on the account in the future you must invite them again. Below is a red Remove button.">
+                <figcaption>Remove a team member</figcaption>
               </figure>
             </div>
 
@@ -336,15 +342,21 @@
                   <td class="govuk-table__cell"><span class="status status--good">Captured</span></td>
                   <td class="govuk-table__cell"><code>manage-account/check-details.njk</code></td>
                 </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Remove a team member</th>
+                  <td class="govuk-table__cell"><span class="status status--bad">No v1 page</span><span class="src">v1 has no remove journey at all. Build from the live screenshot.</span></td>
+                  <td class="govuk-table__cell"><span class="status status--good">Captured</span></td>
+                  <td class="govuk-table__cell"><code>manage-account/remove-team-member.njk</code></td>
+                </tr>
               </tbody>
             </table>
             </div>
 
-            <p class="govuk-body">Routes to port from <code>app/routes/v1/manage-account.js</code>: 3 POST handlers chaining email &rarr; user type &rarr; check details, then a success banner on the team list. Watch the v1 page's heading &mdash; it says "Manage account details" while the regulator index calls the service "Manage your account". Carry across whichever the live service uses and record the difference in the audit; do not reconcile them silently.</p>
+            <p class="govuk-body">Routes to port from <code>app/routes/v1/manage-account.js</code>: 3 POST handlers chaining email &rarr; user type &rarr; check details, then a success banner on the team list. Remove needs a 4th, written fresh &mdash; there is nothing to port. Watch the v1 page's heading &mdash; it says "Manage account details" while the regulator index calls the service "Manage your account". Carry across whichever the live service uses and record the difference in the audit; do not reconcile them silently.</p>
 
             <h3 class="govuk-heading-m">Audit to write</h3>
             <ul class="govuk-list govuk-list--bullet">
-              <li><code>app/docs/manage-account/audits/cdp-option-2-manage-account-gaps.html</code> &mdash; the whole journey in one audit; it is too short to split list from detail. 3 of 4 screenshots in place.</li>
+              <li><code>app/docs/manage-account/audits/cdp-option-2-manage-account-gaps.html</code> &mdash; the whole journey in one audit; it is too short to split list from detail. 4 of 5 screenshots in place.</li>
             </ul>
             <p class="govuk-body">Data: nothing stored backs this journey. v1 builds the team table from <code>invitations</code> in session, so it starts empty and fills as you invite. <code>team-config.json</code> is <strong>not</strong> this data &mdash; it holds regulator allocation teams, caseworkers and team leads used for assigning work, which is a different concept from account users being invited. Decide whether to keep the session-only behaviour or seed the team list from the current user's <code>team-config</code> members.</p>
             <p class="govuk-body">Session prefix: <code>o2acc-*</code>.</p>
@@ -449,7 +461,7 @@
           <section id="evidence">
             <h2 class="govuk-heading-l govuk-!-margin-top-6">Evidence and data</h2>
 
-            <p class="govuk-body">10 live screenshots are in the repo, filed 22 September 2026 under the audit slug that will use them. 4 screens have none. The registration audit sets the precedent for what to do about that: where option 1's in-repo reproduction disagreed with the live service, the audit followed the screenshot and said so. Apply the same rule &mdash; v1 is a reproduction, not the service.</p>
+            <p class="govuk-body">11 live screenshots are in the repo, filed 22 September 2026 under the audit slug that will use them. 8 screens have none. The registration audit sets the precedent for what to do about that: where option 1's in-repo reproduction disagreed with the live service, the audit followed the screenshot and said so. Apply the same rule &mdash; v1 is a reproduction, not the service.</p>
 
             <div class="doc-scroll">
             <table class="govuk-table">
@@ -469,7 +481,7 @@
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Manage your account</th>
-                  <td class="govuk-table__cell"><span class="status status--warn">3 of 4</span><span class="src">Email, user type, check invitation details.</span></td>
+                  <td class="govuk-table__cell"><span class="status status--warn">4 of 5</span><span class="src">Email, user type, check invitation details, remove a team member.</span></td>
                   <td class="govuk-table__cell">The team list &mdash; the page the journey starts and ends on</td>
                 </tr>
                 <tr class="govuk-table__row">
@@ -572,7 +584,7 @@
             <ul class="govuk-list govuk-list--bullet">
               <li><strong>Is sorting enough for year and period?</strong> The one decision above that is explicitly held open for usability testing. Record it in the list audit as a question for users.</li>
               <li><strong>Manage your account: where does the team list get its rows?</strong> Keep v1's session-only behaviour, so the list starts empty, or seed it from the current user's <code>team-config</code> members. Nothing stored holds account users today.</li>
-              <li><strong>4 screens still have no live screenshot</strong> &mdash; the manage account team list, and the 7-page remove-and-replace flow. Worth capturing before those 2 audits are written.</li>
+              <li><strong>8 screens still have no live screenshot</strong> &mdash; the manage account team list, and the 7-page remove-and-replace flow on manage organisation. Worth capturing before those 2 audits are written.</li>
             </ul>
           </section>
 
