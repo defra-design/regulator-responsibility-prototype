@@ -152,7 +152,7 @@
             <p class="govuk-body">Each journey runs the same 7 steps. Steps 1 to 4 are in <code>app/views/v3/cdp-migration/README.md</code> under "Porting a design into an option". Follow that &mdash; it is the source of truth. Steps 5 to 7 are what makes the journey auditable afterwards.</p>
 
             <ol class="govuk-list govuk-list--number">
-              <li><strong>Capture the before.</strong> Done for the 12 screens that have a live screenshot &mdash; they are already in <code>app/assets/images/docs/&lt;audit-slug&gt;/before--*.png</code> and named per journey below. The 7 screens with no live screenshot are listed in <a class="govuk-link" href="#evidence">Evidence and data</a>.</li>
+              <li><strong>Capture the before.</strong> Done for the 19 screens that have a live screenshot &mdash; they are already in <code>app/assets/images/docs/&lt;audit-slug&gt;/before--*.png</code> and named per journey below. One screen still has none; it is named in <a class="govuk-link" href="#evidence">Evidence and data</a>.</li>
               <li><strong>Copy the closest built pattern</strong> into the option's section folder, then repoint links, form actions, back links and include paths at that folder. Grep the copies for the source path afterwards to catch anything left. Never include a file across options.</li>
               <li><strong>Replace the placeholder</strong> &mdash; delete the section's <code>index.njk</code> holding page and point the regulator index at the real page.</li>
               <li><strong>Add routes</strong> to <code>app/routes/v3/cdp-migration-option-2.js</code>, with the journey's own session prefix so acting in option 2 never changes another option.</li>
@@ -372,7 +372,7 @@
           <section id="journey-3">
             <h2 class="govuk-heading-l govuk-!-margin-top-6">3. Manage organisation and their approved person</h2>
 
-            <p class="govuk-body">The biggest of the 3 and the least evidenced: 10 pages, of which 3 have a live screenshot. It is live, not legacy, so every page wires to real data. It is also the only one that is not a work queue &mdash; it starts from a search for a named organisation. That means the certificates list template does not apply to its entry point. Carry the search screens over as they are; they are not being redesigned.</p>
+            <p class="govuk-body">The biggest of the 3: 11 screens, 10 of which have a live screenshot. It is live, not legacy, so every page wires to real data. It is also the only one that is not a work queue &mdash; it starts from a search for a named organisation. That means the certificates list template does not apply to its entry point. Carry the search screens over as they are; they are not being redesigned.</p>
 
             <div class="shots">
               <figure>
@@ -386,6 +386,34 @@
               <figure>
                 <img src="/public/images/docs/cdp-option-2-manage-organisation-gaps/before--organisation-details.png" alt="The current service's organisation page: the organisation name as a heading, its ID, type, registered address and Companies House number with a link to the Companies House register, then tabs for approved person, delegated persons, admin users and basic users. The approved person tab holds a summary card naming the person with a Remove link and rows for company role, telephone and email.">
                 <figcaption>Organisation, with its 4 tabs</figcaption>
+              </figure>
+              <figure>
+                <img src="/public/images/docs/cdp-option-2-manage-organisation-gaps/before--confirm-remove.png" alt="The current service's confirm remove page, headed You have selected the named person to be removed from the named organisation's account. A warning icon introduces a line saying the organisation will not be able to submit packaging data until it has a new approved person, then a line saying any delegated persons linked to the organisation will receive an email telling them they are basic users and unable to submit data. Below is a Continue button.">
+                <figcaption>Confirm remove</figcaption>
+              </figure>
+              <figure>
+                <img src="/public/images/docs/cdp-option-2-manage-organisation-gaps/before--nominated.png" alt="The current service asking has the organisation nominated a new approved person, with Yes and No radios and a Continue button.">
+                <figcaption>Nominated a new approved person</figcaption>
+              </figure>
+              <figure>
+                <img src="/public/images/docs/cdp-option-2-manage-organisation-gaps/before--select-new-ap.png" alt="The current service asking who has been nominated to apply as the new approved person, with a hint saying select an existing member of this account, or someone new. For this organisation the only radio offered is Someone new, above a Continue button.">
+                <figcaption>Select the new approved person</figcaption>
+              </figure>
+              <figure>
+                <img src="/public/images/docs/cdp-option-2-manage-organisation-gaps/before--new-ap-name.png" alt="The current service asking what is the name of the nominated approved person, with separate First name and Last name text inputs and a Continue button.">
+                <figcaption>Name</figcaption>
+              </figure>
+              <figure>
+                <img src="/public/images/docs/cdp-option-2-manage-organisation-gaps/before--new-ap-email.png" alt="The current service asking what is their email address, with a hint saying an email will be sent to them telling them how to apply to be a nominated person and that you will need to accept or reject their application, a text input and a Continue button.">
+                <figcaption>Email address</figcaption>
+              </figure>
+              <figure>
+                <img src="/public/images/docs/cdp-option-2-manage-organisation-gaps/before--check-answers-yes.png" alt="The current service's check page on the nominated path, headed Check the details of the nominated approved person before confirming. A summary list shows has a new approved person been nominated as Yes, the name, and the email address, each with a Change link. The button is Continue.">
+                <figcaption>Check answers, nominated</figcaption>
+              </figure>
+              <figure>
+                <img src="/public/images/docs/cdp-option-2-manage-organisation-gaps/before--check-answers-no.png" alt="The current service's check page on the not-nominated path, headed Check your answers before confirming nominated approved person. The summary list holds one row, has a new approved person been nominated, answered No, with a Change link. The button is Confirm.">
+                <figcaption>Check answers, not nominated</figcaption>
               </figure>
             </div>
 
@@ -422,42 +450,64 @@
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Confirm remove</th>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v1/change-org-and-approved-persons/confirm-remove">v1 confirm-remove</a></td>
-                  <td class="govuk-table__cell"><span class="status status--bad">Missing</span></td>
+                  <td class="govuk-table__cell"><span class="status status--good">Captured</span></td>
                   <td class="govuk-table__cell"><code>manage-organisation/confirm-remove.njk</code></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Nominated a new approved person</th>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v1/change-org-and-approved-persons/nominated-new-ap">v1 nominated-new-ap</a></td>
-                  <td class="govuk-table__cell"><span class="status status--bad">Missing</span></td>
+                  <td class="govuk-table__cell"><span class="status status--good">Captured</span></td>
                   <td class="govuk-table__cell"><code>manage-organisation/nominated-new-ap.njk</code></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Select the new approved person</th>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v1/change-org-and-approved-persons/select-new-ap">v1 select-new-ap</a></td>
-                  <td class="govuk-table__cell"><span class="status status--bad">Missing</span></td>
-                  <td class="govuk-table__cell"><code>manage-organisation/select-new-ap.njk</code></td>
+                  <td class="govuk-table__cell"><span class="status status--good">Captured</span></td>
+                  <td class="govuk-table__cell"><code>manage-organisation/select-new-ap.njk</code><span class="src">The radio list is built from the organisation's existing members, plus "Someone new". The captured organisation has no eligible members, so "Someone new" is its only option.</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">New approved person name, then email</th>
-                  <td class="govuk-table__cell">v1 new-ap-name, new-ap-email</td>
-                  <td class="govuk-table__cell"><span class="status status--bad">Missing</span></td>
-                  <td class="govuk-table__cell"><code>manage-organisation/new-ap-name.njk</code><br><code>manage-organisation/new-ap-email.njk</code></td>
+                  <th scope="row" class="govuk-table__header">Name</th>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v1/change-org-and-approved-persons/new-ap-name">v1 new-ap-name</a></td>
+                  <td class="govuk-table__cell"><span class="status status--good">Captured</span></td>
+                  <td class="govuk-table__cell"><code>manage-organisation/new-ap-name.njk</code></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">Check answers, then confirmation</th>
-                  <td class="govuk-table__cell">v1 check-answers, confirmation</td>
+                  <th scope="row" class="govuk-table__header">Email address</th>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v1/change-org-and-approved-persons/new-ap-email">v1 new-ap-email</a></td>
+                  <td class="govuk-table__cell"><span class="status status--good">Captured</span></td>
+                  <td class="govuk-table__cell"><code>manage-organisation/new-ap-email.njk</code></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Check answers, nominated<span class="src">The Yes path</span></th>
+                  <td class="govuk-table__cell">v1 check-answers</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Captured</span></td>
+                  <td class="govuk-table__cell"><code>manage-organisation/check-answers.njk</code></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Check answers, not nominated<span class="src">The No path</span></th>
+                  <td class="govuk-table__cell">v1 check-answers</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Captured</span></td>
+                  <td class="govuk-table__cell"><code>manage-organisation/check-answers-not-nominated.njk</code><span class="src">A separate page, not a variant &mdash; see below.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Confirmation</th>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v1/change-org-and-approved-persons/confirmation">v1 confirmation</a></td>
                   <td class="govuk-table__cell"><span class="status status--bad">Missing</span></td>
-                  <td class="govuk-table__cell"><code>manage-organisation/check-answers.njk</code><br><code>manage-organisation/confirmation.njk</code></td>
+                  <td class="govuk-table__cell"><code>manage-organisation/confirmation.njk</code></td>
                 </tr>
               </tbody>
             </table>
             </div>
 
-            <p class="govuk-body">Routes to port from <code>app/routes/v1/change-org-and-approved-persons.js</code>. The branch that matters: after confirming a removal, the journey asks whether a new approved person has been nominated. Yes routes to selecting one of the organisation's existing users; no routes to entering a new name and email. Both meet at check answers. Carry the branch across rather than flattening it.</p>
+            <p class="govuk-body">Routes to port from <code>app/routes/v1/change-org-and-approved-persons.js</code>. The branch that matters, corrected against the screenshots: after confirming a removal, the journey asks whether a new approved person has been nominated. <strong>No</strong> goes straight to a check page holding that single answer, and ends on Confirm. <strong>Yes</strong> goes to a choice of the organisation's existing members or "Someone new"; choosing someone new asks for their name, then their email, then shows a check page holding all 3 answers. Carry the branch across rather than flattening it.</p>
+
+            <p class="govuk-body">The two check pages are separate pages, not one page with a variable summary list. They differ in heading and in button: the nominated path is headed "Check the details of the nominated approved person before confirming" and its button is Continue, while the not-nominated path is headed "Check your answers before confirming nominated approved person" and its button is Confirm. Build them as two templates and carry both headings verbatim; do not unify them.</p>
+
+            <p class="govuk-body">Worth carrying into the audit: the confirm remove page states the regulatory consequence of the action, not just a warning to be careful. It says the organisation cannot submit packaging data until it has a new approved person, and that any delegated persons will be emailed to say they are now basic users and cannot submit data. That content is the reason the nomination question follows, so it has to survive the port intact.</p>
 
             <h3 class="govuk-heading-m">Audit to write</h3>
             <ul class="govuk-list govuk-list--bullet">
-              <li><code>app/docs/manage-organisation/audits/cdp-option-2-manage-organisation-gaps.html</code> &mdash; the whole journey. 3 of 10 screenshots in place, so most of the audit's "current service" side is v1, not live. Say so in the provenance column.</li>
+              <li><code>app/docs/manage-organisation/audits/cdp-option-2-manage-organisation-gaps.html</code> &mdash; the whole journey. 10 of 11 screenshots in place, so the audit's "current service" side is grounded in the live service throughout, except the confirmation page. Mark that one row as v1-sourced in the provenance column.</li>
             </ul>
             <p class="govuk-body">Data: fully backed by what is stored. <code>organisations.json</code> holds 198 organisations with the exact fields the search results and organisation page need &mdash; <code>orgName</code>, <code>orgId</code>, <code>companyNumber</code>, <code>registeredAddress</code>, <code>typeLabel</code>. <code>submissions.json</code> carries <code>persons[]</code> on 252 records, typed as Approved person, Delegated person, Admin user and Basic user &mdash; the 4 tabs on the live organisation page &mdash; each with name, role, telephone and email, which is what the summary card shows.</p>
             <p class="govuk-body">Session prefix: <code>o2org-*</code>.</p>
@@ -467,7 +517,7 @@
           <section id="evidence">
             <h2 class="govuk-heading-l govuk-!-margin-top-6">Evidence and data</h2>
 
-            <p class="govuk-body">12 live screenshots are in the repo, filed 22 September 2026 under the audit slug that will use them. 7 screens have none, all of them on one journey. The registration audit sets the precedent for what to do about that: where option 1's in-repo reproduction disagreed with the live service, the audit followed the screenshot and said so. Apply the same rule &mdash; v1 is a reproduction, not the service.</p>
+            <p class="govuk-body">19 live screenshots are in the repo, filed 22 September 2026 under the audit slug that will use them. One screen has none. The registration audit sets the precedent for what to do about that: where option 1's in-repo reproduction disagreed with the live service, the audit followed the screenshot and said so. Apply the same rule &mdash; v1 is a reproduction, not the service.</p>
 
             <div class="doc-scroll">
             <table class="govuk-table">
@@ -492,8 +542,8 @@
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Manage organisation and their approved person</th>
-                  <td class="govuk-table__cell"><span class="status status--bad">3 of 10</span><span class="src">Search, results, organisation with its 4 tabs.</span></td>
-                  <td class="govuk-table__cell">The whole remove-and-replace flow: confirm remove, nominated, select, new name, new email, check answers, confirmation</td>
+                  <td class="govuk-table__cell"><span class="status status--warn">10 of 11</span><span class="src">Search, results, organisation with its 4 tabs, and the whole remove-and-replace flow.</span></td>
+                  <td class="govuk-table__cell">The confirmation page at the end of the flow</td>
                 </tr>
               </tbody>
             </table>
@@ -590,7 +640,7 @@
             <ul class="govuk-list govuk-list--bullet">
               <li><strong>Is sorting enough for year and period?</strong> The one decision above that is explicitly held open for usability testing. Record it in the list audit as a question for users.</li>
               <li><strong>Manage your account: where does the team list get its rows?</strong> Keep v1's session-only behaviour, so the list starts empty, or seed it from the current user's <code>team-config</code> members. Nothing stored holds account users today.</li>
-              <li><strong>7 screens still have no live screenshot</strong>, all of them the remove-and-replace flow on manage organisation: confirm remove, nominated, select, new name, new email, check answers, confirmation. Worth capturing before that audit is written.</li>
+              <li><strong>One screen still has no live screenshot</strong>: the confirmation page that ends the manage organisation remove-and-replace flow. Everything else is captured.</li>
             </ul>
           </section>
 
