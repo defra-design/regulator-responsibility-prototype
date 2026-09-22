@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-21T14:23:21.518Z",
+  "generatedAt": "2026-09-22T09:21:15.753Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7377,6 +7377,57 @@
     ],
     "cdp-migration-option-2": [
       {
+        "slug": "option-2-manage-organisation-approved-person",
+        "title": "feat(cdp-migration): build the manage organisation and approved person journey in option 2",
+        "body": "Why option 2's \"Manage organisation and their approved person\" was a heading\nand the words [Content to go here], so the one journey that starts from a\nsearch rather than a work queue could not be demonstrated.\n\nTen screens: a search, a results table, the organisation page with its four\ntabs, and the flow that removes an approved person and replaces them. Because\nthis journey starts by looking up a named organisation, it keeps the live\nservice's own search and results screens rather than the list template the\nother sections use.\n\nThe branch is carried across rather than flattened. No goes straight to a check\npage holding that single answer and ends on Confirm; Yes offers the\norganisation's existing members or someone new, then name, then email, then a\ncheck page holding all three answers, ending on Continue. These are two\nseparate templates, not one page with a varying summary list, because the live\nservice gives them different headings and different buttons.\n\nThere is no confirmation page. Both paths return to the organisation page,\nwhich shows a one-time success banner, so the journey is ten screens rather\nthan eleven and v1's confirmation page is not ported.\n\nEvery screen is wired to stored data, joining organisations.json to the people\nheld against each organisation in submissions.json, typed as the same four tabs\nthe live page shows. The success banner's wording and the results table's\ncaption are bracketed placeholders: the live service evidences neither.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-22",
+        "isoDate": "2026-09-22T10:21:15+01:00",
+        "fileCount": 25,
+        "commits": [
+          {
+            "sha": "f54f26bd7273b87b45ba8faab7888102e1565192",
+            "shortSha": "f54f26b",
+            "subject": "feat(cdp-migration): build the manage organisation and approved person journey in option 2",
+            "isoDate": "2026-09-22T10:21:15+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f54f26bd7273b87b45ba8faab7888102e1565192"
+          }
+        ]
+      },
+      {
+        "slug": "option-2-manage-your-account",
+        "title": "feat(cdp-migration): replace the manage your account placeholder with the team and invitation journey",
+        "body": "Why option 2's \"Manage your account\" was a heading and the words\n[Content to go here], so the first item on the regulator index could not be\ndemonstrated.\n\nFive screens: the team list, the three question pages that invite someone, and\na remove confirmation. The journey itself is unchanged from the live service —\nwhat option 2 changes is the team list's visual design.\n\nThe live list is one table holding two kinds of row with nothing separating\nthem but a tag: unaccepted invitations showing only an email address and no\naction, above active members showing a name over an email with a Remove link.\nThat is now two tables, so each holds one kind of row and no empty cells, and\nthe invitations table drops the Action column outright.\n\nNothing stored backs this journey, so it reads a new mock account-users.json of\n20 active members and 2 pending invitations. team-config.json is not this data.\n\nTwo things preserved deliberately: the page is headed \"Manage account details\"\nwhile the regulator index calls the service \"Manage your account\", a mismatch\nthe live service has; and the pending tag is written in sentence case, because\nthe live capitals come from an older GOV.UK Frontend uppercasing tags in CSS and\nv5.13 does not.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-22",
+        "isoDate": "2026-09-22T10:20:03+01:00",
+        "fileCount": 15,
+        "commits": [
+          {
+            "sha": "362e74b9adf26682a3e6313d9a99dc72df2ccaab",
+            "shortSha": "362e74b",
+            "subject": "feat(cdp-migration): replace the manage your account placeholder with the team and invitation journey",
+            "isoDate": "2026-09-22T10:20:03+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/362e74b9adf26682a3e6313d9a99dc72df2ccaab"
+          }
+        ]
+      },
+      {
+        "slug": "option-2-organisation-details-submissions",
+        "title": "feat(cdp-migration): build the organisation details submissions journey in option 2",
+        "body": "Why the regulator index listed \"Manage organisation details submissions\" but\nthe link went nowhere in any option, so the seventh item was a dead end and\noption 2 could not be walked through end to end.\n\nFour screens on this option's list template: a list with one search box, a\nDirect producers / Compliance schemes sub-navigation, status tabs and a CSV\ndownload, then a submission with its accept and reject pages. Submission year\nand period become sortable columns rather than filters.\n\nRenders empty by decision. No organisation details dataset exists and none was\ncreated; reusing the registration data would have invented a submission history\nand given the tabs a vocabulary that can never match. The design is built around\nthe empty pool so a real feed drops straight in.\n\nThis adds a seventh section folder to option 2 alone, so both CDP migration\nREADMEs and the regulator index are updated here. The option's single route\nfile also lands in this commit because it is one file: it already carries the\nmanage account and manage organisation routes committed alongside it.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-22",
+        "isoDate": "2026-09-22T10:20:02+01:00",
+        "fileCount": 17,
+        "commits": [
+          {
+            "sha": "0ebaf26ebf236246cc331f346d0863b2112e510c",
+            "shortSha": "0ebaf26",
+            "subject": "feat(cdp-migration): build the organisation details submissions journey in option 2",
+            "isoDate": "2026-09-22T10:20:02+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0ebaf26ebf236246cc331f346d0863b2112e510c"
+          }
+        ]
+      },
+      {
         "slug": "packaging-decision-matches-live",
         "title": "change(cdp-migration): match the live accept and reject journey",
         "body": "Why option 2's decision pages were ported from v1 on faith, with no\nscreenshot of the live journey to check them against. Screenshots of the\nlive service now show three differences.\n\nA decision returns to the list rather than the submission, with a success\nbanner naming the organisation and what was decided. The reject page takes\nthe live structure: \"Reject submission\" as the heading, the question below\nit as a label, Continue and a Cancel link in place of a red warning button,\nand the submitting person named in the email sentence rather than the\norganisation. Both pages now error on an empty form, where before they\naccepted one silently.\n\nError wording is a bracketed placeholder until the live messages are known.\nRendering the form again from the POST matches renderDecision() and the\nthree registration decision journeys in this file.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
@@ -7911,60 +7962,26 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/733b6373ee9100b569f3c273004746d6a546d7af"
           }
         ]
-      },
-      {
-        "slug": "final-submission-status-label",
-        "title": "change(cdp-migration): rename the Cancelled tab column to Final submission status",
-        "body": "Option 2's two Cancelled tabs — registration and certificates — called their\nlast column \"Re-submission status\". Both now read \"Final submission status\".\nThe column holds the same values, in the same order, with the same tags.\n\nScoped to option 2 deliberately. The main certificates list still reads\n\"Re-submission status\", and option 3's registration list and the caseworking\nallocation mirrors still read \"Resubmission status\" — those labels come from\napp/lib/allocation-workflows.js, which is shared, so renaming there would have\nchanged pages nobody asked about. Option 3 has no Cancelled tab at all, so the\noriginal request had no target there.\n\nAlso updates the route comment and the cancelled-tab change record, so neither\ndescribes a column name that no longer exists.\n\nLeft alone: the \"View re-submission\" links inside the certificates Cancelled\ntab. Only the header was in scope, so that column now reads \"Final submission\nstatus\" above links saying \"View re-submission\" — recorded as an open point.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-16",
-        "isoDate": "2026-09-16T15:06:01+01:00",
-        "fileCount": 9,
-        "commits": [
-          {
-            "sha": "9abe573f4a585b845915c8c9bf1691ef32adb581",
-            "shortSha": "9abe573",
-            "subject": "change(cdp-migration): rename the Cancelled tab column to Final submission status",
-            "isoDate": "2026-09-16T15:06:01+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9abe573f4a585b845915c8c9bf1691ef32adb581"
-          }
-        ]
-      },
-      {
-        "slug": "option-2-lists-newest-first",
-        "title": "change(cdp-migration): sort option 2's lists newest first",
-        "body": "The three lists opened with the oldest submission at the top, so a regulator\nlanded on work from last November rather than what arrived this week.\nRegistration's Pending tab opened on 5 November 2025 and ran down to 14 August\n2026; it now opens on 14 August 2026.\n\nRegistration, approved persons and packaging data now sort by date descending\non every tab, with organisation name A to Z as the tiebreak and undated rows\nlast. The certificates list already opened newest first, so it is untouched and\nthe three now match it.\n\nThe column header had to move with the data. MoJ's sortable table honours\naria-sort on init rather than re-sorting the rows, so leaving the header at\nascending would have shown a descending arrow above ascending rows. Both sides\nare now descending, and clicking the header still flips to oldest first.\n\nAlso corrects the earlier option-2-section-lists record, which stated every tab\nsorted oldest first — that line would otherwise contradict this change.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-16",
-        "isoDate": "2026-09-16T14:57:04+01:00",
-        "fileCount": 12,
-        "commits": [
-          {
-            "sha": "d501c24558d2e87c979ebfac9996345187068fec",
-            "shortSha": "d501c24",
-            "subject": "change(cdp-migration): sort option 2's lists newest first",
-            "isoDate": "2026-09-16T14:57:04+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d501c24558d2e87c979ebfac9996345187068fec"
-          }
-        ]
-      },
-      {
-        "slug": "cancelled-tab-registration-and-csoc",
-        "title": "feat(cdp-migration): add a Cancelled tab to registration, restore it for certificates",
-        "body": "Option 2 had no way to see a cancelled submission. Registration had four status\ntabs and no Cancelled; the certificates list had one, commented out for a\nstakeholder demo.\n\nRegistration now has a fifth tab. Its panel carries a Re-submission status\ncolumn, because a cancellation leaves the producer owing a new registration —\nPending, Queried or Granted, or \"Not submitted\" where nothing has arrived yet.\nThe column and its wording are carried across from the certificates Cancelled\ntab rather than invented.\n\nCancelled applies to registration and certificates only. Packaging data and\napproved and delegated people have no cancellation concept: no record carries\nthe status and no field models it, so a tab there would sit permanently empty.\n\nThis corrects a documented rule. claude.md stated Cancelled was NOT a\nregistration status. The live service has always offered it as a filter, and\nthat is now the agreed position, so the status vocabulary is updated and scoped\nto the two sections it applies to.\n\nsubmissions.json gains 6 cancelled registrations — 4 direct producers, 2\nschemes — because it had none, and the tab would have been empty. Their\nre-submission states are spread deliberately so the new column shows every\nstate it can render. Appended as a text splice, not by restringifying the\narray, so the diff is additive with no reformatting.\n\nmain's certificates list keeps its Cancelled tab hidden. Only option 2 was\nrestored, so the two folders differ here on purpose until the demo is over.\n\nThe option 2 gaps audit is updated: the missing-Cancelled finding is closed and\nthe Cancelled vocabulary conflict is marked settled, leaving two open.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-16",
-        "isoDate": "2026-09-16T14:47:27+01:00",
-        "fileCount": 11,
-        "commits": [
-          {
-            "sha": "60880f876f2eb31c4b56ad4bea2c96598671b74d",
-            "shortSha": "60880f8",
-            "subject": "feat(cdp-migration): add a Cancelled tab to registration, restore it for certificates",
-            "isoDate": "2026-09-16T14:47:27+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/60880f876f2eb31c4b56ad4bea2c96598671b74d"
-          }
-        ]
       }
     ],
     "cdp-migration-option-3": [
+      {
+        "slug": "option-2-organisation-details-submissions",
+        "title": "feat(cdp-migration): build the organisation details submissions journey in option 2",
+        "body": "Why the regulator index listed \"Manage organisation details submissions\" but\nthe link went nowhere in any option, so the seventh item was a dead end and\noption 2 could not be walked through end to end.\n\nFour screens on this option's list template: a list with one search box, a\nDirect producers / Compliance schemes sub-navigation, status tabs and a CSV\ndownload, then a submission with its accept and reject pages. Submission year\nand period become sortable columns rather than filters.\n\nRenders empty by decision. No organisation details dataset exists and none was\ncreated; reusing the registration data would have invented a submission history\nand given the tabs a vocabulary that can never match. The design is built around\nthe empty pool so a real feed drops straight in.\n\nThis adds a seventh section folder to option 2 alone, so both CDP migration\nREADMEs and the regulator index are updated here. The option's single route\nfile also lands in this commit because it is one file: it already carries the\nmanage account and manage organisation routes committed alongside it.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-22",
+        "isoDate": "2026-09-22T10:20:02+01:00",
+        "fileCount": 17,
+        "commits": [
+          {
+            "sha": "0ebaf26ebf236246cc331f346d0863b2112e510c",
+            "shortSha": "0ebaf26",
+            "subject": "feat(cdp-migration): build the organisation details submissions journey in option 2",
+            "isoDate": "2026-09-22T10:20:02+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0ebaf26ebf236246cc331f346d0863b2112e510c"
+          }
+        ]
+      },
       {
         "slug": "cdp-option-card-headings",
         "title": "change(cdp-migration): rename the option headings to match their descriptions",
