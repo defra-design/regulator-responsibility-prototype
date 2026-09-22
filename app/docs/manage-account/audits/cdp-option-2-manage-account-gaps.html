@@ -84,6 +84,8 @@
 
             <p class="govuk-body">Five screens, all five captured on both sides. The people differ because the prototype holds its own mock data.</p>
 
+            <p class="govuk-body"><strong>The option 2 team list was retaken on 22 September 2026, after the invitations table gained its Status column and the members table split name from email address. The other four option 2 captures were re-checked the same day and still match the page.</strong></p>
+
             <h3 class="govuk-heading-m">Team list</h3>
             <div class="govuk-grid-row compare">
               <div class="govuk-grid-column-one-half">
@@ -92,7 +94,7 @@
               </div>
               <div class="govuk-grid-column-one-half">
                 <p class="compare__label">Option 2</p>
-                <img class="compare__shot" src="/public/images/docs/cdp-option-2-manage-account-gaps/after--option-2-team-list.png" alt="Option 2's Manage account details page. The Add team member link sits under the heading, then a first table captioned [Invitations table caption], a placeholder that was printed on the page when this was captured and has since been hidden from sight, with columns Team members and User type only, holding two invitation rows, each a bold email address and a user type with a yellow Pending invitation acceptance tag in sentence case beneath it. Below it a second table captioned Your team with columns Team members, User type and Action, holding twenty active members, each a bold name above their email and a Remove link.">
+                <img class="compare__shot" src="/public/images/docs/cdp-option-2-manage-account-gaps/after--option-2-team-list.png" alt="Option 2's Manage account details page. The Add team member link sits under the heading, then a first table captioned Pending invitations, with columns Email address, User type and Status, holding two invitation rows, each a bold email address, a user type, and a yellow Pending tag in sentence case in its own Status cell. Below it a second table captioned Your team with columns Team members, Email address, User type and Action, holding twenty active members, each a bold name, their email address in its own column, their user type and a Remove link. The two tables size their own columns, so they do not line up with each other.">
               </div>
             </div>
 
@@ -245,7 +247,7 @@
           <section id="table">
             <h2 class="govuk-heading-l govuk-!-margin-top-6">Table data gaps</h2>
 
-            <p class="govuk-body"><strong>The central change: one table becomes two.</strong> The live page puts unaccepted invitations and active members in a single table, distinguished only by a tag. An invitation shows an email address, a user type and the tag, and its Action cell is empty; a member shows a name over an email, a user type and a Remove link. Option 2 splits them, so each table holds one kind of row and each column means one thing. A design review on 22 September 2026 judged this a sound accessibility improvement: it removes a distinction carried by colour alone and removes the empty cells. The invitations table at first dropped the Action column outright, on the grounds that an invitation never has an action; later the same day it gained a third column headed <strong>Status</strong> holding the Pending tag, so the two tables run three columns wide and line up. It is headed Status rather than Action because the cell holds a read-only tag, not a control. <strong>Inferred:</strong> that judgement is a review position, not a test with users.</p>
+            <p class="govuk-body"><strong>The central change: one table becomes two.</strong> The live page puts unaccepted invitations and active members in a single table, distinguished only by a tag. An invitation shows an email address, a user type and the tag, and its Action cell is empty; a member shows a name over an email, a user type and a Remove link. Option 2 splits them, so each table holds one kind of row and each column means one thing. A design review on 22 September 2026 judged this a sound accessibility improvement: it removes a distinction carried by colour alone and removes the empty cells. The invitations table at first dropped the Action column outright, on the grounds that an invitation never has an action; later the same day it gained a third column headed <strong>Status</strong> holding the Pending tag. The members table then took a fourth column, the email address moving out of the name cell into its own, so the invitations table runs three columns wide and the members table four. It is headed Status rather than Action because the cell holds a read-only tag, not a control. <strong>Inferred:</strong> that judgement is a review position, not a test with users.</p>
 
             <div class="doc-scroll">
             <table class="govuk-table">
@@ -265,17 +267,17 @@
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Team members<span class="src">An email on an invitation row; a name above an email on a member row</span></th>
-                  <td class="govuk-table__cell">Name above email in both tables since 22 September 2026. The invitations table showed an email on its own until then; the two seeded invitations were given names, though one sent during a session still has none and leads on its email</td>
-                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">Same content, one meaning per column now. Both are row headers (<code>firstCellIsHeader</code>) and carry <code>spellcheck="false"</code> (<code>index.njk</code> lines 84, 122&ndash;125).</span></td>
+                  <td class="govuk-table__cell">The members table splits the name and the email address into two columns, asked for on 22 September 2026. The invitations table has no name column at all: an invitation only ever carries an email address and a user type, so it leads on the email address</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">Same content, one meaning per column now. The first cell of each table is a row header (<code>firstCellIsHeader</code>) and the name, email and invitation cells all carry <code>spellcheck="false"</code> (<code>index.njk</code> lines 105, 161&ndash;162).</span></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">User type<span class="src">Admin user or Basic user, with the tag stacked under it on invitations</span></th>
                   <td class="govuk-table__cell">The same. The tag was stacked under the user type until 22 September 2026; it now sits in its own Status column</td>
-                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">Rendered as a block tag beneath the type (<code>index.njk</code> lines 85&ndash;91). Casing differs &mdash; see <a class="govuk-link" href="#filter">controls and actions</a>.</span></td>
+                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">Rendered as a tag in the Status column (<code>index.njk</code> lines 106&ndash;111). Casing differs &mdash; see <a class="govuk-link" href="#filter">controls and actions</a>.</span></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Action<span class="src">Present on every row; empty on every invitation row</span></th>
-                  <td class="govuk-table__cell">A third column on both tables: Action on the members table, Status on the invitations table</td>
+                  <td class="govuk-table__cell">A Status column, third of three, on the invitations table; an Action column, fourth of four, on the members table</td>
                   <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">The main finding. No cell in either option 2 table is empty. v1 keeps an Action column on rows that are all invitations and fills it with a link that has no text (<code>v1/manage-account/manage-account.njk</code> line 64); option 2 carries neither that empty cell nor that link. From 22 September 2026 the invitations table does carry a third column, but it is headed Status and holds the Pending tag, so it is never empty and never promises an action it does not offer.</span></td>
                 </tr>
                 <tr class="govuk-table__row">
