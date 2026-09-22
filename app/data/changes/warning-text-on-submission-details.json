@@ -1,0 +1,35 @@
+{
+  "slug": "warning-text-on-submission-details",
+  "title": "Show the cannot-resubmit line as warning text, not an inset",
+  "type": "change",
+  "categories": [
+    "visual"
+  ],
+  "date": "2026-09-22",
+  "why": "The line telling a caseworker that an organisation cannot resubmit sat in a plain grey inset on both option 2 submission-details pages. It now uses the warning component, with the warning icon and bold text.\n\n**What changed**\n\n- The cannot-resubmit line now renders as warning text on the packaging data submission details page and on the organisation details submission details page.\n- The wording has not changed by a single character. Only the component around it has.\n- Both pages still show the line on pending submissions only, with the Accept and Reject buttons beneath it.\n\n**This reverses a change made earlier the same day**\n\n- That change swapped the same line the other way, from warning text to an inset, because the live service renders it as a plain grey bar.\n- Option 2 now departs from the live service here on purpose. The icon and bold text make it harder to miss that the organisation is blocked until someone actions the submission.\n- The earlier record has been updated so it no longer says the inset is the right component, and its screenshot has been re-taken.\n\n**Worth knowing before writing a requirement**\n\n- This is a deliberate difference from the live service, not a fidelity gap. Anyone holding option 2 against a live screenshot will see a grey inset there and a warning here.\n- Where the message sits is still unsettled. The live page puts it and both buttons inside the submission details card; option 2 puts them below it. That is a separate question, and it is recorded in the organisation details submission audit.\n- Four other pages in the prototype already showed this same sentence as warning text. All six now agree.",
+  "milestones": [
+    "cdp-migration-option-2"
+  ],
+  "pages": [
+    {
+      "label": "Option 2 — a pending packaging data submission",
+      "url": "/v3/cdp-migration/option-2/packaging-data/submission-details?ref=R26EP9045344948"
+    },
+    {
+      "label": "Option 2 — an organisation details submission",
+      "url": "/v3/cdp-migration/option-2/organisation-details/submission-details"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Packaging data submission details",
+      "before": "changes/warning-text-on-submission-details/before--packaging-data-submission-details.png",
+      "after": "changes/warning-text-on-submission-details/after--packaging-data-submission-details.png"
+    },
+    {
+      "label": "Organisation details submission",
+      "before": "changes/warning-text-on-submission-details/before--organisation-details-submission.png",
+      "after": "changes/warning-text-on-submission-details/after--organisation-details-submission.png"
+    }
+  ]
+}

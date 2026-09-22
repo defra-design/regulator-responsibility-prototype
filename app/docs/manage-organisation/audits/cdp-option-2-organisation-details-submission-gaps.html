@@ -251,10 +251,10 @@
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Cannot-resubmit message<span class="src">A grey-bar inset, inside the card</span></th>
-                  <td class="govuk-table__cell">The same sentence, as <code>govukInsetText</code>, below the card</td>
+                  <td class="govuk-table__cell">The same sentence, as <code>govukWarningText</code>, below the card</td>
                   <td class="govuk-table__cell">
                     <span class="status status--warn">Difference to settle</span>
-                    <span class="src">The component is right: the live page renders this as an inset, not a warning, and it was corrected to match during the build (<code>submission-details.njk</code> lines 287&ndash;293). What differs is where it sits. On the live page the inset and both buttons are inside the card's border; in option 2 the card closes after the last row and the inset and buttons sit below it. Grounded in the two screenshots above.</span>
+                    <span class="src">Two departures, one of them decided. The component: the live page renders this as an inset, and option 2 renders it as a warning by decision, so the line carries an icon and bold text. The placement is still open &mdash; on the live page the message and both buttons are inside the card's border; in option 2 the card closes after the last row and they sit below it. Grounded in the two screenshots above.</span>
                   </td>
                 </tr>
                 <tr class="govuk-table__row">
@@ -376,8 +376,8 @@
             <h3 class="govuk-heading-m">Error wording is a placeholder</h3>
             <p class="govuk-body">Both action pages validate, and both error messages are bracketed placeholders: <code>[Select whether to accept this submission]</code> and <code>[Enter why you are rejecting this submission]</code>. No live error state was captured, so there is nothing to copy. <strong>Do not write a requirement around this wording</strong> &mdash; it is a marker for a content gap, not proposed copy. <span class="status status--good">Grounded</span> &mdash; route lines 2169 and 2213.</p>
 
-            <h3 class="govuk-heading-m">A finding for the packaging data audit, not this one</h3>
-            <p class="govuk-body">The cannot-resubmit message was corrected to <code>govukInsetText</code> here after checking the live screenshot. This option's packaging data details page still renders the same message as <code>govukWarningText</code>, at <code>app/views/v3/cdp-migration/option-2/packaging-data/submission-details.njk</code> line 232 &mdash; while its own live service shows a grey-bar inset for the same message, verified in <code>app/assets/images/docs/cdp-option-2-packaging-data-details-gaps/before--current-service-pending.png</code> and discussed in <a class="govuk-link" href="/docs/packaging-data/audits/cdp-option-2-packaging-data-details-gaps">the packaging data details audit</a>. So that sibling page has a fidelity mismatch this one does not. <span class="status status--good">Grounded</span> on both counts. Out of scope to fix here; flagged for the packaging data audit to pick up.</p>
+            <h3 class="govuk-heading-m">The cannot-resubmit message went to an inset and back again</h3>
+            <p class="govuk-body">This page and the packaging data details page carry the same sentence, and for part of 22 September 2026 they disagreed on the component: this one was changed to <code>govukInsetText</code> to match the live grey-bar inset, while the sibling still rendered <code>govukWarningText</code>. Both are now <code>govukWarningText</code>, <a class="govuk-link" href="/changes/warning-text-on-submission-details">by decision</a> rather than to match the live service, so the two pages agree again and the departure from live is deliberate on both. <span class="status status--good">Grounded</span> &mdash; the live inset is verified in <code>app/assets/images/docs/cdp-option-2-packaging-data-details-gaps/before--current-service-pending.png</code>.</p>
           </section>
 
           <!-- ============================================ -->
@@ -387,7 +387,7 @@
             <ul class="govuk-list govuk-list--bullet">
               <li><strong>An organisation details feed.</strong> Everything else about the empty state follows from there being no data; the design is built to take it.</li>
               <li><strong>Why does the live page say "Go back to all registrations"?</strong> A question for the content designer about the live service, not a change to make in the prototype. Carried verbatim in the meantime.</li>
-              <li><strong>Should the inset and the buttons sit inside the card?</strong> The live page puts them there; option 2 puts them below it. Settle it alongside the status-tag placement, since both come from the same summary-card constraint.</li>
+              <li><strong>Should the cannot-resubmit message and the buttons sit inside the card?</strong> The live page puts them there; option 2 puts them below it. Settle it alongside the status-tag placement, since both come from the same summary-card constraint.</li>
               <li><strong>Does "Not listed" earn a place in the empty-state vocabulary?</strong> The live service uses it for an absent Companies House Number; the prototype has no equivalent.</li>
               <li><strong>What do the live error messages say?</strong> Both placeholders are waiting on a captured error state.</li>
               <li><strong>What does the live page show once a submission is accepted or rejected, and does the live reject page really ask only one question?</strong> All three screenshots are of one pending submission on one direct producer. The single-question reject is what the screenshot shows, but a compliance scheme or a different status has not been seen.</li>

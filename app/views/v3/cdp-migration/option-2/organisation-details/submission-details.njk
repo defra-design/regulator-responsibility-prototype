@@ -287,12 +287,15 @@
        buttons still render — the point of this build is that the whole
        design can be read against the live screenshot. #}
     {% if not submission.displayStatus or submission.displayStatus == "Pending" %}
-      {# Inset text, not a warning. The live page renders this as a grey-bar
-         inset (screenshot, 22 September 2026) — it states a consequence of the
-         submission's state, it does not warn the reader off an action. The
-         wording is unchanged either way. #}
-      {{ govukInsetText({
-        text: (submission.orgName or "[Organisation name]") + " cannot resubmit until this submission has been actioned."
+      {# Warning text, a deliberate departure from the live page, which renders
+         this as a grey-bar inset (screenshot, 22 September 2026). Option 2
+         gives the line the warning component's icon and bold text, so a
+         caseworker cannot miss that the organisation is blocked until someone
+         actions it. The wording is unchanged either way. Matches the packaging
+         data submission page, which carries the same line. #}
+      {{ govukWarningText({
+        text: (submission.orgName or "[Organisation name]") + " cannot resubmit until this submission has been actioned.",
+        iconFallbackText: "Warning"
       }) }}
 
       <div class="govuk-button-group">
