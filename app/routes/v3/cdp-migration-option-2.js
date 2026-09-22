@@ -1917,7 +1917,7 @@ function registerCdpMigrationOption2Routes (router) {
 
     // The live service errors on an empty form. Choosing "No" is an answer,
     // not an error, and returns to the submission the decision started from.
-    // The error wording is a placeholder until the live messages are known.
+    // The error wording is ported, not invented — see the comment on it below.
     //
     // Rendering the form again from the POST, rather than redirecting with the
     // errors held in session, is deliberate: it is what renderDecision() does
@@ -1927,7 +1927,9 @@ function registerCdpMigrationOption2Routes (router) {
     // trade-off rather than an oversight. The reject handler below matches.
     var choice = req.body['confirm-accept']
     if (!choice) {
-      var acceptError = '[Select whether to accept this submission]'
+      // Carried verbatim from the CDP packaging data route, which asks the
+      // same question (cdp-packaging-data.js, accept action).
+      var acceptError = 'Select yes or no'
       return res.render(VIEW + '/packaging-data/accept-submission', {
         submission: row,
         ref: row.refNumber,
@@ -1967,17 +1969,20 @@ function registerCdpMigrationOption2Routes (router) {
     var resubmission = req.body['require-resubmission']
 
     // The live service errors when the form is submitted empty. Both fields
-    // are required there; the wording below is a placeholder until the live
-    // messages are known.
+    // are required there. Both messages are ported, not invented — see the
+    // comments on them below.
     var errors = {}
     var errorList = []
     if (!reason) {
-      var reasonError = '[Enter why you are rejecting this submission]'
+      // Carried verbatim from the CDP packaging data route, which rejects the
+      // same thing (cdp-packaging-data.js, reject action).
+      var reasonError = 'Enter why you are rejecting this packaging data submission'
       errors.rejectionReason = { text: reasonError }
       errorList.push({ text: reasonError, href: '#rejection-reason' })
     }
     if (!resubmission) {
-      var resubError = '[Select whether you require a resubmission]'
+      // Verbatim from org-single-view-poc.js, which asks this same question.
+      var resubError = 'Select whether you require a resubmission'
       errors.requireResubmission = { text: resubError }
       errorList.push({ text: resubError, href: '#require-resubmission' })
     }

@@ -1,0 +1,31 @@
+{
+  "slug": "option-2-packaging-data-decision-corrections",
+  "title": "Correct the packaging data submission warning and its decision errors",
+  "type": "fix",
+  "categories": [
+    "visual",
+    "content"
+  ],
+  "date": "2026-09-22",
+  "why": "The packaging data submission page showed a warning where the live service shows a plain inset, and its accept and reject forms failed with bracketed placeholder errors instead of real messages.\n\n**The warning that was not a warning**\n\n- The line \"<organisation> cannot resubmit until this submission has been actioned.\" was rendered as a warning: a black exclamation icon and bold text.\n- The live service renders it as a grey-bar inset with no icon.\n- It states a consequence of the submission's state. It does not warn the reader off an action, which is what the warning component is for.\n- The wording has not changed by a single character. Only the component around it has.\n- The same fault was fixed on the organisation details submission page earlier in the day. The two pages now match.\n\n**Errors that told the user nothing**\n\n- Submitting the accept form empty produced \"[Select whether to accept this submission]\". Submitting the reject form empty produced \"[Enter why you are rejecting this submission]\" and \"[Select whether you require a resubmission]\".\n- All three now carry real wording, taken word for word from routes already in this prototype that ask the same questions, so nothing here was invented:\n  - \"Select yes or no\"\n  - \"Enter why you are rejecting this packaging data submission\"\n  - \"Select whether you require a resubmission\"\n\n**Worth knowing before writing a requirement**\n\n- \"Select yes or no\" does not name what is being accepted, which is weaker than the GOV.UK style guide asks for. It was carried across rather than improved, because the route it came from has the same weakness. Fixing it means fixing both.\n- The organisation details accept and reject forms still show bracketed placeholders. They have no equivalent route to copy from, so writing them would mean inventing wording.",
+  "milestones": [
+    "cdp-migration-option-2"
+  ],
+  "pages": [
+    {
+      "label": "Option 2 — a pending packaging data submission",
+      "url": "/v3/cdp-migration/option-2/packaging-data/submission-details?ref=R26EP9045344948"
+    },
+    {
+      "label": "Option 2 — packaging data submissions",
+      "url": "/v3/cdp-migration/option-2/packaging-data/index"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Packaging data submission details",
+      "before": "changes/option-2-packaging-data-decision-corrections/before--packaging-data-submission-details.png",
+      "after": "changes/option-2-packaging-data-decision-corrections/after--packaging-data-submission-details.png"
+    }
+  ]
+}

@@ -229,9 +229,14 @@
     }) }}
 
     {% if submission.displayStatus == "Pending" %}
-      {{ govukWarningText({
-        text: submission.orgName + " cannot resubmit until this submission has been actioned.",
-        iconFallbackText: "Warning"
+      {# Inset text, not a warning. The live page renders this as a grey-bar
+         inset (screenshot, cdp-option-2-packaging-data-details-gaps/
+         before--current-service-pending.png) — it states a consequence of the
+         submission's state, it does not warn the reader off an action. The
+         wording is unchanged. Matches the organisation details details page,
+         which was corrected the same way. #}
+      {{ govukInsetText({
+        text: submission.orgName + " cannot resubmit until this submission has been actioned."
       }) }}
 
       <div class="govuk-button-group">
