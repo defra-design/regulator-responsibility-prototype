@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-22T13:48:36.387Z",
+  "generatedAt": "2026-09-22T14:55:48.647Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7377,6 +7377,23 @@
     ],
     "cdp-migration-option-2": [
       {
+        "slug": "warning-text-on-submission-details",
+        "title": "change(cdp-migration): show the cannot-resubmit line as warning text",
+        "body": "Why the line telling a caseworker that an organisation cannot resubmit sat in\na plain grey inset on both option 2 submission-details pages. It now uses the\nwarning component, so the icon and bold text make it harder to miss that the\norganisation is blocked until someone actions the submission.\n\nThis reverses a change made earlier today, which swapped the same line the\nother way to match the live service. Option 2 now departs from live here by\ndecision rather than by oversight. The wording is unchanged, character for\ncharacter, on both pages.\n\nAlso brings the record of it into line: the two audits and the earlier change\nrecord all asserted the inset was the right component, and that record's after\nshot has been re-taken so its picture matches its words.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-22",
+        "isoDate": "2026-09-22T15:55:47+01:00",
+        "fileCount": 12,
+        "commits": [
+          {
+            "sha": "209bfeea693955cabb4e09b012d60e8601aa85eb",
+            "shortSha": "209bfee",
+            "subject": "change(cdp-migration): show the cannot-resubmit line as warning text",
+            "isoDate": "2026-09-22T15:55:47+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/209bfeea693955cabb4e09b012d60e8601aa85eb"
+          }
+        ]
+      },
+      {
         "slug": "option-2-pending-invitations-table",
         "title": "change(cdp-migration): size the account tables with stock GOV.UK widths",
         "body": "Why forcing the two manage-account tables to line up needed custom CSS that\nearned less than it cost. .v3-account-table set a fixed table layout, three\npercentage column widths and an overflow-wrap rule, all to stop the team\ntable's long email addresses pushing its columns out of step with the\ninvitations table above. Both tables now take stock govukTable sizing and\nsize their own columns from their own content, so they no longer line up\nwith each other. That was accepted deliberately in preference to keeping the\ncustom layout.\n\nThe invitations table leads on the email address, in a column headed \"Email\naddress\". An invitation has no name to show: the invite journey only asks for\nan email and a user type, and no name is captured anywhere else, so the two\nseeded invitations lose the names an earlier pass gave them, data included.\n\nThe team table splits name and email into their own columns, making it four\nwide against the invitations table's three.\n\nAfter screenshot re-captured to match.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
@@ -7950,23 +7967,6 @@
             "subject": "feat(cdp-migration): split the compliance schemes lane by producer size",
             "isoDate": "2026-09-16T16:41:55+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7ab0457b0a35ccecba2a3a70ebd972276d70185e"
-          }
-        ]
-      },
-      {
-        "slug": "option-2-language-switcher",
-        "title": "fix(cdp-migration): restore the English / Cymraeg switcher across option 2",
-        "body": "Only the option 2 regulator index offered a Welsh language switcher. Every other\npage in the option went without one.\n\nThe index renders app/views/v3/includes/before-content.njk, which lays out the\nback link and the language selector as two halves of one row. The other eight\npages called govukBackLink directly, which draws the link and nothing else — so\nthe switcher was never removed from them, it was never there. All eight now use\nthe shared include, so that row can only be built in one place.\n\nEach page keeps the back link wording and destination it already had: four read\n\"Back to home\" and go to the regulator index, and four read \"Back\" — two of\nwhich return to the certificates list rather than home, so renaming them would\nhave made the link lie.\n\nThe switcher does not translate anything; Cymraeg is a link that goes nowhere,\nas it is on the regulator index and in option 1's reproduction of the old\nservice. Welsh is a statutory requirement for a service used by Natural\nResources Wales, so the gap mattered more than a missing control.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-16",
-        "isoDate": "2026-09-16T16:20:55+01:00",
-        "fileCount": 8,
-        "commits": [
-          {
-            "sha": "78a6fddb523b82c7511e3091b339c0b70eb40a21",
-            "shortSha": "78a6fdd",
-            "subject": "fix(cdp-migration): restore the English / Cymraeg switcher across option 2",
-            "isoDate": "2026-09-16T16:20:55+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/78a6fddb523b82c7511e3091b339c0b70eb40a21"
           }
         ]
       }
