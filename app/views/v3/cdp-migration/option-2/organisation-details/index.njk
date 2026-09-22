@@ -111,29 +111,31 @@
               <a href="{{ pagePath }}?tab={{ activeTab }}&producer-type={{ producerType }}" class="govuk-link govuk-!-margin-left-2">Clear search</a>
             </p>
             {% if searchResults | length > 0 %}
-              <table class="govuk-table v3-compact-table govuk-!-margin-top-3 govuk-!-margin-bottom-0">
-                <caption class="govuk-table__caption govuk-visually-hidden">Search results</caption>
-                <thead class="govuk-table__head">
-                  <tr class="govuk-table__row">
-                    {# No reference number column: refNumber applies to
-                       registration submissions only. #}
-                    <th class="govuk-table__header" scope="col">Organisation</th>
-                    <th class="govuk-table__header" scope="col">Organisation ID</th>
-                    <th class="govuk-table__header" scope="col">Submission status</th>
-                  </tr>
-                </thead>
-                <tbody class="govuk-table__body">
-                  {% for sub in searchResults %}
-                    <tr class="govuk-table__row">
-                      <td class="govuk-table__cell">{{ sub.orgName }}</td>
-                      <td class="govuk-table__cell">{{ sub.orgId }}</td>
-                      <td class="govuk-table__cell">
-                        {{ govukTag({ text: sub.displayStatus, classes: sub.displayStatusClass + " govuk-!-font-size-16" }) }}
-                      </td>
-                    </tr>
-                  {% endfor %}
-                </tbody>
-              </table>
+              {# Rows are built first, then handed to govukTable — Nunjucks has
+                 no array filters, so .push() is the way. #}
+              {% set searchRows = [] %}
+              {% for sub in searchResults %}
+                {% set subStatusHtml %}{{ govukTag({ text: sub.displayStatus, classes: sub.displayStatusClass + " govuk-!-font-size-16" }) }}{% endset %}
+                {% set searchRows = (searchRows.push([
+                  { text: sub.orgName },
+                  { text: sub.orgId },
+                  { html: subStatusHtml }
+                ]), searchRows) %}
+              {% endfor %}
+
+              {# No reference number column: refNumber applies to
+                 registration submissions only. #}
+              {{ govukTable({
+                caption: "Search results",
+                captionClasses: "govuk-visually-hidden",
+                classes: "v3-compact-table govuk-!-margin-top-3 govuk-!-margin-bottom-0",
+                head: [
+                  { text: "Organisation" },
+                  { text: "Organisation ID" },
+                  { text: "Submission status" }
+                ],
+                rows: searchRows
+              }) }}
             {% else %}
               <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Check the spelling, or search for part of the organisation name or ID.</p>
             {% endif %}
@@ -149,20 +151,24 @@
          division here, which is where this list and registration's
          deliberately differ. #}
       {% set _searchSuffix = ("&reg-search=" + searchTerm) if searchTerm else "" %}
-      <nav class="moj-sub-navigation govuk-!-margin-bottom-5 govuk-!-margin-top-6" aria-label="Filter by organisation type">
-        <ul class="moj-sub-navigation__list">
-          <li class="moj-sub-navigation__item">
-            <a class="moj-sub-navigation__link"
-              {% if producerType == 'direct-producer' %}aria-current="page"{% endif %}
-              href="?producer-type=direct-producer&tab={{ activeTab }}{{ _searchSuffix }}">Direct producers</a>
-          </li>
-          <li class="moj-sub-navigation__item">
-            <a class="moj-sub-navigation__link"
-              {% if producerType == 'compliance-scheme' %}aria-current="page"{% endif %}
-              href="?producer-type=compliance-scheme&tab={{ activeTab }}{{ _searchSuffix }}">Compliance schemes</a>
-          </li>
-        </ul>
-      </nav>
+      {# MoJ's own sub-navigation macro — globally available, no import needed.
+         Renders exactly the markup this block used to spell out. #}
+      {{ mojSubNavigation({
+        label: "Filter by organisation type",
+        classes: "govuk-!-margin-bottom-5 govuk-!-margin-top-6",
+        items: [
+          {
+            text: "Direct producers",
+            href: "?producer-type=direct-producer&tab=" + activeTab + _searchSuffix,
+            active: producerType == 'direct-producer'
+          },
+          {
+            text: "Compliance schemes",
+            href: "?producer-type=compliance-scheme&tab=" + activeTab + _searchSuffix,
+            active: producerType == 'compliance-scheme'
+          }
+        ]
+      }) }}
 
       {# The download, above the tabs, because it is a download of all of
          them. The live filter panel carries an Export beside Apply filters;

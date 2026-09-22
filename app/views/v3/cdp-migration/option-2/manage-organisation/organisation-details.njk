@@ -73,32 +73,49 @@
 
     <h1 class="govuk-heading-l">{{ organisation.orgName }}</h1>
 
-    <dl class="govuk-body">
-      <dt class="govuk-!-font-weight-bold">Organisation ID</dt>
-      <dd class="govuk-!-margin-left-0 govuk-!-margin-bottom-4">{{ organisation.orgId }}</dd>
+    {# The two rows carrying markup are built first — a summary list row takes
+       either text or html, and these need a line break and a link. #}
+    {% set addressHtml %}
+      {% if addressLines.length %}
+        {% for line in addressLines %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}
+      {% else %}
+        Not provided
+      {% endif %}
+    {% endset %}
 
-      <dt class="govuk-!-font-weight-bold">Organisation type</dt>
-      {# displayType, not typeLabel — the live vocabulary. See liveOrgType()
-         in the route. #}
-      <dd class="govuk-!-margin-left-0 govuk-!-margin-bottom-4">{{ organisation.displayType }}</dd>
+    {% set companiesHouseHtml %}
+      {{ organisation.companyNumber or "Not available" }}
+      {% if organisation.companyNumber %}
+        <br><a href="https://find-and-update.company-information.service.gov.uk/company/{{ organisation.companyNumber }}" class="govuk-link govuk-!-font-size-16">View on Companies House register</a>
+      {% endif %}
+    {% endset %}
 
-      <dt class="govuk-!-font-weight-bold">Registered address</dt>
-      <dd class="govuk-!-margin-left-0 govuk-!-margin-bottom-4">
-        {% if addressLines.length %}
-          {% for line in addressLines %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}
-        {% else %}
-          Not provided
-        {% endif %}
-      </dd>
+    {# Was a hand-built <dl> with bold terms and margin utilities on every
+       value, which is what govukSummaryList already does. No actions on these
+       rows — the organisation's own details are not editable from here.
 
-      <dt class="govuk-!-font-weight-bold">Companies House number</dt>
-      <dd class="govuk-!-margin-left-0 govuk-!-margin-bottom-4">
-        {{ organisation.companyNumber or "Not available" }}
-        {% if organisation.companyNumber %}
-          <br><a href="https://find-and-update.company-information.service.gov.uk/company/{{ organisation.companyNumber }}" class="govuk-link govuk-!-font-size-16">View on Companies House register</a>
-        {% endif %}
-      </dd>
-    </dl>
+       Organisation type uses displayType, not typeLabel — the live vocabulary.
+       See liveOrgType() in the route. #}
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: { text: "Organisation ID" },
+          value: { text: organisation.orgId }
+        },
+        {
+          key: { text: "Organisation type" },
+          value: { text: organisation.displayType }
+        },
+        {
+          key: { text: "Registered address" },
+          value: { html: addressHtml }
+        },
+        {
+          key: { text: "Companies House number" },
+          value: { html: companiesHouseHtml }
+        }
+      ]
+    }) }}
 
     <hr class="govuk-section-break govuk-section-break--m">
 

@@ -33,10 +33,6 @@
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
-{% set submissionStatusHtml %}
-<strong class="govuk-tag {{ submission.displayStatusClass }}">
-  {{ submission.displayStatus }}</strong>{% endset %}
-
 {% set submissionDateHtml %}
   {% if submission.time and submission.date %}
     {{ submission.time }} on {{ submission.date }}
@@ -47,11 +43,22 @@
   {% endif %}
 {% endset %}
 
-{% set resubmissionStatusHtml %}
-<strong class="govuk-tag govuk-tag--{{ submission.resubmissionStatusColour }}">
-  {{ submission.resubmissionStatus }}</strong>{% endset %}
-
 {% block content %}
+
+{# These two are set inside the block on purpose. The kit injects the govuk and
+   moj macros into the layout this page extends, and that scope reaches a
+   child's blocks but not statements outside them — set at the top level,
+   govukTag is undefined and the page 500s. submissionDateHtml calls no macro,
+   so it can stay above. #}
+{% set submissionStatusHtml %}{{ govukTag({
+  text: submission.displayStatus,
+  classes: submission.displayStatusClass
+}) }}{% endset %}
+
+{% set resubmissionStatusHtml %}{{ govukTag({
+  text: submission.resubmissionStatus,
+  classes: "govuk-tag--" + submission.resubmissionStatusColour
+}) }}{% endset %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
 

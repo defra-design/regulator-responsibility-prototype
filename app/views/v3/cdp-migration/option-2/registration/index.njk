@@ -82,36 +82,39 @@
               <a href="{{ pagePath }}?tab={{ activeTab }}&producer-type={{ producerType }}" class="govuk-link govuk-!-margin-left-2">Clear search</a>
             </p>
             {% if searchResults | length > 0 %}
-              <table class="govuk-table v3-compact-table govuk-!-margin-top-3 govuk-!-margin-bottom-0">
-                <caption class="govuk-table__caption govuk-visually-hidden">Search results</caption>
-                <thead class="govuk-table__head">
-                  <tr class="govuk-table__row">
-                    <th class="govuk-table__header" scope="col">Organisation name</th>
-                    <th class="govuk-table__header" scope="col">Organisation ID</th>
-                    <th class="govuk-table__header" scope="col">Reference number</th>
-                    {# A search covers all four lanes, so a result can sit
-                       outside the list on screen — the row has to say which
-                       lane it belongs to. #}
-                    <th class="govuk-table__header" scope="col">Producer type</th>
-                    <th class="govuk-table__header" scope="col">Submission status</th>
-                  </tr>
-                </thead>
-                <tbody class="govuk-table__body">
-                  {% for reg in searchResults %}
-                    <tr class="govuk-table__row">
-                      {# Linked as the list's rows are, so a result found in
-                         another lane opens without hunting for it. #}
-                      <td class="govuk-table__cell"><a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/cdp-migration/option-2/registration/registration-details?ref={{ reg.refNumber | urlencode }}{% if reg.size %}&size={{ reg.size }}{% endif %}">{{ reg.orgName }}</a></td>
-                      <td class="govuk-table__cell">{{ reg.orgId }}</td>
-                      <td class="govuk-table__cell">{{ reg.refNumber }}</td>
-                      <td class="govuk-table__cell">{{ reg.laneLabel }}</td>
-                      <td class="govuk-table__cell">
-                        {{ govukTag({ text: reg.displayStatus, classes: reg.displayStatusClass + " govuk-!-font-size-16" }) }}
-                      </td>
-                    </tr>
-                  {% endfor %}
-                </tbody>
-              </table>
+              {# Rows are built first, then handed to govukTable — Nunjucks has
+                 no array filters, so .push() is the way. #}
+              {% set searchRows = [] %}
+              {% for reg in searchResults %}
+                {# Linked as the list's rows are, so a result found in
+                   another lane opens without hunting for it. #}
+                {% set regNameHtml %}<a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/cdp-migration/option-2/registration/registration-details?ref={{ reg.refNumber | urlencode }}{% if reg.size %}&size={{ reg.size }}{% endif %}">{{ reg.orgName }}</a>{% endset %}
+                {% set regStatusHtml %}{{ govukTag({ text: reg.displayStatus, classes: reg.displayStatusClass + " govuk-!-font-size-16" }) }}{% endset %}
+                {% set searchRows = (searchRows.push([
+                  { html: regNameHtml },
+                  { text: reg.orgId },
+                  { text: reg.refNumber },
+                  { text: reg.laneLabel },
+                  { html: regStatusHtml }
+                ]), searchRows) %}
+              {% endfor %}
+
+              {# Producer type is here because a search covers all four lanes,
+                 so a result can sit outside the list on screen — the row has
+                 to say which lane it belongs to. #}
+              {{ govukTable({
+                caption: "Search results",
+                captionClasses: "govuk-visually-hidden",
+                classes: "v3-compact-table govuk-!-margin-top-3 govuk-!-margin-bottom-0",
+                head: [
+                  { text: "Organisation name" },
+                  { text: "Organisation ID" },
+                  { text: "Reference number" },
+                  { text: "Producer type" },
+                  { text: "Submission status" }
+                ],
+                rows: searchRows
+              }) }}
             {% else %}
               <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Check the spelling, or search for part of the organisation name or ID.</p>
             {% endif %}
@@ -123,30 +126,36 @@
       {# Producer-type sub-navigation                                  #}
       {# ============================================================ #}
       {% set _searchSuffix = ("&reg-search=" + searchTerm) if searchTerm else "" %}
-      <nav class="moj-sub-navigation govuk-!-margin-bottom-5 govuk-!-margin-top-6" aria-label="Filter by producer type">
-        <ul class="moj-sub-navigation__list">
-          <li class="moj-sub-navigation__item">
-            <a class="moj-sub-navigation__link"
-              {% if producerType == 'large-producer' %}aria-current="page"{% endif %}
-              href="?producer-type=large-producer&tab={{ activeTab }}{{ _searchSuffix }}">Direct producers: Large</a>
-          </li>
-          <li class="moj-sub-navigation__item">
-            <a class="moj-sub-navigation__link"
-              {% if producerType == 'small-producer' %}aria-current="page"{% endif %}
-              href="?producer-type=small-producer&tab={{ activeTab }}{{ _searchSuffix }}">Direct producers: Small</a>
-          </li>
-          <li class="moj-sub-navigation__item">
-            <a class="moj-sub-navigation__link"
-              {% if producerType == 'compliance-scheme-large' %}aria-current="page"{% endif %}
-              href="?producer-type=compliance-scheme-large&tab={{ activeTab }}{{ _searchSuffix }}">Compliance schemes: Large</a>
-          </li>
-          <li class="moj-sub-navigation__item">
-            <a class="moj-sub-navigation__link"
-              {% if producerType == 'compliance-scheme-small' %}aria-current="page"{% endif %}
-              href="?producer-type=compliance-scheme-small&tab={{ activeTab }}{{ _searchSuffix }}">Compliance schemes: Small</a>
-          </li>
-        </ul>
-      </nav>
+      {# MoJ's own sub-navigation macro. It is globally available — the kit
+         injects every plugin-registered macro into the branded layout this page
+         extends, the same way govukTable and the rest arrive — so no import is
+         needed. Renders exactly the markup this block used to spell out. #}
+      {{ mojSubNavigation({
+        label: "Filter by producer type",
+        classes: "govuk-!-margin-bottom-5 govuk-!-margin-top-6",
+        items: [
+          {
+            text: "Direct producers: Large",
+            href: "?producer-type=large-producer&tab=" + activeTab + _searchSuffix,
+            active: producerType == 'large-producer'
+          },
+          {
+            text: "Direct producers: Small",
+            href: "?producer-type=small-producer&tab=" + activeTab + _searchSuffix,
+            active: producerType == 'small-producer'
+          },
+          {
+            text: "Compliance schemes: Large",
+            href: "?producer-type=compliance-scheme-large&tab=" + activeTab + _searchSuffix,
+            active: producerType == 'compliance-scheme-large'
+          },
+          {
+            text: "Compliance schemes: Small",
+            href: "?producer-type=compliance-scheme-small&tab=" + activeTab + _searchSuffix,
+            active: producerType == 'compliance-scheme-small'
+          }
+        ]
+      }) }}
 
       {# The download, above the tabs, because it is a download of all of them.
 
