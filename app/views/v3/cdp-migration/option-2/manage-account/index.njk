@@ -1,24 +1,164 @@
+{# ============================================================
+   Manage account details — option 2's team list.
+
+   Replaces the "[Content to go here]" placeholder. Built from v1's
+   manage-account.njk, with the live screenshot
+   (app/assets/images/docs/cdp-option-2-manage-account-gaps/before--team-list.png)
+   as the authority on wording. Every visible string on this page is
+   live copy, apart from the two bracketed placeholders noted below.
+
+   What option 2 changes is visual only — the journey is untouched.
+   The live page carries ONE table holding two kinds of row: unaccepted
+   invitations (email, user type, a yellow tag, no action) above active
+   members (name over email, user type, Remove). Nothing separates them
+   but the tag, and the invitation rows leave the Action column empty.
+   Here they are two tables, so each one has a single kind of row, a
+   single meaning per column, and no empty cells. The invitations table
+   drops the Action column outright — an invitation never has one.
+
+   Placeholders — no live wording exists for either:
+     [Invitations table caption]  the second table's caption
+     [Banner heading]             the banner shown after a removal; the
+                                  live service has no captured equivalent
+
+   Inputs:
+     invitations      — pending rows, sorted by email A to Z
+     members          — active rows, sorted by name A to Z
+     inviteSentEmail  — set for one render after an invitation is sent
+     removedName      — set for one render after a member is removed
+   ============================================================ #}
+
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  Manage your account – pEPR – GOV.UK
+  Manage account details – pEPR – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% set backLinkText = "Back" %}
+  {% set backLinkText = "Back to home" %}
   {% set backLinkHref = "/" + version + "/cdp-migration/option-2/regulator-index" %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
+  {% set sectionPath = "/" + version + "/cdp-migration/option-2/manage-account" %}
+  <div class="govuk-grid-row">
+    {# Three columns read better on a measure than at full width, which is
+       part of what the live page gets wrong. #}
+    <div class="govuk-grid-column-two-thirds">
 
-    <h1 class="govuk-heading-l">Manage your account</h1>
+      {# Banners are read and cleared by the route, so each shows once. #}
+      {% if inviteSentEmail %}
+        {% set inviteBannerHtml %}
+          <p class="govuk-notification-banner__heading">You sent an invitation to {{ inviteSentEmail }}</p>
+          <p class="govuk-body">The organisation has been notified by email.</p>
+        {% endset %}
+        {{ govukNotificationBanner({
+          html: inviteBannerHtml,
+          type: "success"
+        }) }}
+      {% endif %}
 
-    <p class="govuk-body">[Content to go here]</p>
+      {% if removedName %}
+        {% set removedBannerHtml %}
+          <p class="govuk-notification-banner__heading">[Banner heading]</p>
+        {% endset %}
+        {{ govukNotificationBanner({
+          html: removedBannerHtml,
+          type: "success"
+        }) }}
+      {% endif %}
 
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Manage account details</h1>
+
+      <p class="govuk-body govuk-!-margin-bottom-7">
+        <a href="{{ sectionPath }}/add-team-member" class="govuk-link govuk-link--no-visited-state">Add team member</a>
+      </p>
+
+      {# ============================================================ #}
+      {# Unaccepted invitations                                        #}
+      {# ============================================================ #}
+      {% set invitationRows = [] %}
+      {% for invitation in invitations %}
+        {% set invitationEmailHtml %}<span spellcheck="false">{{ invitation.email }}</span>{% endset %}
+        {% set invitationTypeHtml %}
+          {{ invitation.userType }}
+          {{ govukTag({
+            text: "Pending invitation acceptance",
+            classes: "govuk-tag--yellow govuk-!-display-block govuk-!-margin-top-1 govuk-!-font-size-16"
+          }) }}
+        {% endset %}
+        {% set invitationRows = (invitationRows.push([
+          { html: invitationEmailHtml },
+          { html: invitationTypeHtml }
+        ]), invitationRows) %}
+      {% endfor %}
+
+      {% if invitationRows.length %}
+        {{ govukTable({
+          caption: "[Invitations table caption]",
+          captionClasses: "govuk-table__caption--m",
+          classes: "v3-compact-table govuk-!-margin-bottom-9",
+          firstCellIsHeader: true,
+          head: [
+            {
+              text: "Team members",
+              classes: "govuk-!-width-two-thirds"
+            },
+            {
+              text: "User type"
+            }
+          ],
+          rows: invitationRows
+        }) }}
+      {% endif %}
+
+      {# ============================================================ #}
+      {# Active members                                                #}
+      {# ============================================================ #}
+      {% set memberRows = [] %}
+      {% for member in members %}
+        {% set memberNameHtml %}
+          <span spellcheck="false">{{ member.name }}</span>
+          <span class="govuk-!-display-block govuk-!-font-size-16 govuk-!-font-weight-regular" spellcheck="false">{{ member.email }}</span>
+        {% endset %}
+        {% set memberActionHtml %}<a class="govuk-link govuk-link--no-visited-state" href="{{ sectionPath }}/remove-team-member?id={{ member.id }}">Remove<span class="govuk-visually-hidden"> {{ member.name }}</span></a>{% endset %}
+        {% set memberRows = (memberRows.push([
+          { html: memberNameHtml },
+          { text: member.userType },
+          { html: memberActionHtml }
+        ]), memberRows) %}
+      {% endfor %}
+
+      {% if memberRows.length %}
+        {{ govukTable({
+          caption: "Your team",
+          captionClasses: "govuk-table__caption--m",
+          classes: "v3-compact-table",
+          firstCellIsHeader: true,
+          head: [
+            {
+              text: "Team members",
+              classes: "govuk-!-width-one-half"
+            },
+            {
+              text: "User type"
+            },
+            {
+              text: "Action"
+            }
+          ],
+          rows: memberRows
+        }) }}
+      {% endif %}
+
+      {# v1's empty state, carried verbatim. Only reachable once every
+         member has been removed and no invitation is outstanding. #}
+      {% if not invitationRows.length and not memberRows.length %}
+        <p class="govuk-body">No team members have been invited yet.</p>
+      {% endif %}
+
+    </div>
   </div>
-</div>
 {% endblock %}
