@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-22T12:42:16.221Z",
+  "generatedAt": "2026-09-22T13:46:54.888Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7377,6 +7377,30 @@
     ],
     "cdp-migration-option-2": [
       {
+        "slug": "option-2-pending-invitations-table",
+        "title": "change(cdp-migration): size the account tables with stock GOV.UK widths",
+        "body": "Why forcing the two manage-account tables to line up needed custom CSS that\nearned less than it cost. .v3-account-table set a fixed table layout, three\npercentage column widths and an overflow-wrap rule, all to stop the team\ntable's long email addresses pushing its columns out of step with the\ninvitations table above. Both tables now take stock govukTable sizing and\nsize their own columns from their own content, so they no longer line up\nwith each other. That was accepted deliberately in preference to keeping the\ncustom layout.\n\nThe invitations table leads on the email address, in a column headed \"Email\naddress\". An invitation has no name to show: the invite journey only asks for\nan email and a user type, and no name is captured anywhere else, so the two\nseeded invitations lose the names an earlier pass gave them, data included.\n\nThe team table splits name and email into their own columns, making it four\nwide against the invitations table's three.\n\nAfter screenshot re-captured to match.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-22",
+        "isoDate": "2026-09-22T14:46:54+01:00",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "0e4435f147f5458d698d4edcd844fc462d8b5de5",
+            "shortSha": "0e4435f",
+            "subject": "change(cdp-migration): size the account tables with stock GOV.UK widths",
+            "isoDate": "2026-09-22T14:46:54+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0e4435f147f5458d698d4edcd844fc462d8b5de5"
+          },
+          {
+            "sha": "c895ce97d2f2274c2f3e42f33daffe5bf715dc10",
+            "shortSha": "c895ce9",
+            "subject": "feat(cdp-migration): give option 2's pending invitations a headed table matching the team",
+            "isoDate": "2026-09-22T12:47:50+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c895ce97d2f2274c2f3e42f33daffe5bf715dc10"
+          }
+        ]
+      },
+      {
         "slug": "option-2-stock-components",
         "title": "refactor(cdp-migration): build option 2's lists from stock GOV.UK and MoJ components",
         "body": "Why option 2 was hand-writing markup the design systems already ship. The\nproducer-type filter on three lists is now MoJ's sub-navigation macro, the\nsearch-results table on four lists is the GOV.UK table macro, the two status\ntags on a registration submission are the tag macro, and the organisation\npanel on manage organisation is a summary list.\n\nOutput is byte-identical everywhere except the organisation panel, which was\na hand-built definition list with bold terms and margin utilities on every\nvalue — exactly what govukSummaryList already does — and now renders as its\nbordered two-column list. No user-facing wording changed anywhere.\n\nMoJ's macros needed no import: the kit collects every plugin-registered macro\ninto the branded layout these pages extend, the same way the govuk ones\narrive. Verified in the generated layout and in the rendered HTML.\n\nAlso moves the two tag variables inside the registration detail page's content\nblock. That injected scope reaches a child's blocks but not statements outside\nthem, so setting them at the top level left govukTag undefined and 500d the\npage.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
@@ -7390,23 +7414,6 @@
             "subject": "refactor(cdp-migration): build option 2's lists from stock GOV.UK and MoJ components",
             "isoDate": "2026-09-22T13:41:17+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9bb4b03e4803a6acac87765dc518cf17063cc03b"
-          }
-        ]
-      },
-      {
-        "slug": "option-2-pending-invitations-table",
-        "title": "feat(cdp-migration): give option 2's pending invitations a headed table matching the team",
-        "body": "Why the invitations table looked nothing like the team table directly below\nit and had no heading saying what it was. It now carries the caption\n\"Pending invitations\", shows a name over a smaller email as the team table\ndoes, and has a third column. The tag reads \"Pending\" at 16px and sits in\nthat column rather than stacked under the user type. The two seeded\ninvitations gained names so they can be shown; one sent during a session\nstill has none, because that journey only asks for an email and a user type,\nso those rows lead on the email.\n\nThe third column is headed Status here and Action on the team table. A design\nreview found a column headed Action should hold something actionable, and\nthis one holds a read-only tag.\n\nBoth tables share one column layout in .v3-account-table. Width classes alone\ncould not line them up: in the default auto layout a browser treats a declared\nwidth as a suggestion and stretches columns to fit, so the team table's long\nemail addresses pushed its columns out of step. 60/22/18 fits the longest\naddress on one line while keeping \"Admin user\" and \"User type\" unwrapped. Kept\noff .v3-compact-table, which around twenty other v3 tables use.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-22",
-        "isoDate": "2026-09-22T12:47:50+01:00",
-        "fileCount": 6,
-        "commits": [
-          {
-            "sha": "c895ce97d2f2274c2f3e42f33daffe5bf715dc10",
-            "shortSha": "c895ce9",
-            "subject": "feat(cdp-migration): give option 2's pending invitations a headed table matching the team",
-            "isoDate": "2026-09-22T12:47:50+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c895ce97d2f2274c2f3e42f33daffe5bf715dc10"
           }
         ]
       },
