@@ -142,7 +142,7 @@
             </div>
 
             <h3 class="govuk-heading-m">Order of work</h3>
-            <p class="govuk-body">Organisation details submissions first. It is the only legacy journey, so it is built to the full design and left empty &mdash; no data wiring at all &mdash; and it is the only one of the 3 whose every screen has a live screenshot. Packaging data is a near-exact structural match to copy from: a list with an organisation-type sub-navigation, Pending, Accepted and Rejected tabs, a details page, and accept and reject pages. Manage your account second: 3 question pages, a team list and a remove confirmation, small, and the improvement is a visual one. Manage organisation and their approved person last: 10 pages wired to real data, of which only 3 have a live screenshot.</p>
+            <p class="govuk-body">Organisation details submissions first. It is the only legacy journey, so it is built to the full design and left empty &mdash; no data wiring at all &mdash; and it is the only one of the 3 whose every screen has a live screenshot. Packaging data is a near-exact structural match to copy from: a list with an organisation-type sub-navigation, Pending, Accepted and Rejected tabs, a details page, and accept and reject pages. Manage your account second: 3 question pages, a team list and a remove confirmation, small, and the improvement is a visual one. Manage organisation and their approved person last: 10 screens wired to real data, all captured.</p>
           </section>
 
           <!-- ============================================ -->
@@ -152,7 +152,7 @@
             <p class="govuk-body">Each journey runs the same 7 steps. Steps 1 to 4 are in <code>app/views/v3/cdp-migration/README.md</code> under "Porting a design into an option". Follow that &mdash; it is the source of truth. Steps 5 to 7 are what makes the journey auditable afterwards.</p>
 
             <ol class="govuk-list govuk-list--number">
-              <li><strong>Capture the before.</strong> Done for the 19 screens that have a live screenshot &mdash; they are already in <code>app/assets/images/docs/&lt;audit-slug&gt;/before--*.png</code> and named per journey below. One screen still has none; it is named in <a class="govuk-link" href="#evidence">Evidence and data</a>.</li>
+              <li><strong>Capture the before.</strong> Done, for all 19 screens across the 3 journeys &mdash; they are already in <code>app/assets/images/docs/&lt;audit-slug&gt;/before--*.png</code> and named per journey below. Nothing is left to capture; see <a class="govuk-link" href="#evidence">Evidence and data</a>.</li>
               <li><strong>Copy the closest built pattern</strong> into the option's section folder, then repoint links, form actions, back links and include paths at that folder. Grep the copies for the source path afterwards to catch anything left. Never include a file across options.</li>
               <li><strong>Replace the placeholder</strong> &mdash; delete the section's <code>index.njk</code> holding page and point the regulator index at the real page.</li>
               <li><strong>Add routes</strong> to <code>app/routes/v3/cdp-migration-option-2.js</code>, with the journey's own session prefix so acting in option 2 never changes another option.</li>
@@ -364,7 +364,15 @@
             <ul class="govuk-list govuk-list--bullet">
               <li><code>app/docs/manage-account/audits/cdp-option-2-manage-account-gaps.html</code> &mdash; the whole journey in one audit; it is too short to split list from detail. All 5 screenshots in place.</li>
             </ul>
-            <p class="govuk-body">Data: nothing stored backs this journey. v1 builds the team table from <code>invitations</code> in session, so it starts empty and fills as you invite. <code>team-config.json</code> is <strong>not</strong> this data &mdash; it holds regulator allocation teams, caseworkers and team leads used for assigning work, which is a different concept from account users being invited. Decide whether to keep the session-only behaviour or seed the team list from the current user's <code>team-config</code> members.</p>
+            <p class="govuk-body">Data: mock it. Nothing stored backs this journey &mdash; v1 builds the team table from <code>invitations</code> in session, so it starts empty, and <code>team-config.json</code> is <strong>not</strong> this data (it holds regulator allocation teams, caseworkers and team leads used for assigning work, not account users). Create <code>app/data/account-users.json</code> with <strong>22 records: 20 active members and 2 pending invitations</strong>. Enough to show the two row types and the sort order without a screenful of noise.</p>
+
+            <p class="govuk-body">Record shape, taken from what the live table renders:</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><code>id</code>, <code>email</code>, <code>userType</code> (<code>Admin user</code> or <code>Basic user</code>) and <code>status</code> (<code>active</code> or <code>pending</code>) on every record.</li>
+              <li><code>name</code> on active members only. An unaccepted invitation shows just an email address on the live page, so a pending record has no name to show.</li>
+              <li>Active rows carry the Remove link; pending rows carry the yellow tag and no action. Mix Admin and Basic across both groups.</li>
+              <li>Sort invitations above members, each group alphabetically, as the live page does.</li>
+            </ul>
             <p class="govuk-body">Session prefix: <code>o2acc-*</code>.</p>
           </section>
 
@@ -372,7 +380,7 @@
           <section id="journey-3">
             <h2 class="govuk-heading-l govuk-!-margin-top-6">3. Manage organisation and their approved person</h2>
 
-            <p class="govuk-body">The biggest of the 3: 11 screens, 10 of which have a live screenshot. It is live, not legacy, so every page wires to real data. It is also the only one that is not a work queue &mdash; it starts from a search for a named organisation. That means the certificates list template does not apply to its entry point. Carry the search screens over as they are; they are not being redesigned.</p>
+            <p class="govuk-body">The biggest of the 3: 10 screens, all of them captured. It is live, not legacy, so every page wires to real data. It is also the only one that is not a work queue &mdash; it starts from a search for a named organisation. That means the certificates list template does not apply to its entry point. Carry the search screens over as they are; they are not being redesigned.</p>
 
             <div class="shots">
               <figure>
@@ -489,17 +497,15 @@
                   <td class="govuk-table__cell"><span class="status status--good">Captured</span></td>
                   <td class="govuk-table__cell"><code>manage-organisation/check-answers-not-nominated.njk</code><span class="src">A separate page, not a variant &mdash; see below.</span></td>
                 </tr>
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">Confirmation</th>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v1/change-org-and-approved-persons/confirmation">v1 confirmation</a></td>
-                  <td class="govuk-table__cell"><span class="status status--bad">Missing</span></td>
-                  <td class="govuk-table__cell"><code>manage-organisation/confirmation.njk</code></td>
-                </tr>
               </tbody>
             </table>
             </div>
 
             <p class="govuk-body">Routes to port from <code>app/routes/v1/change-org-and-approved-persons.js</code>. The branch that matters, corrected against the screenshots: after confirming a removal, the journey asks whether a new approved person has been nominated. <strong>No</strong> goes straight to a check page holding that single answer, and ends on Confirm. <strong>Yes</strong> goes to a choice of the organisation's existing members or "Someone new"; choosing someone new asks for their name, then their email, then shows a check page holding all 3 answers. Carry the branch across rather than flattening it.</p>
+
+            <p class="govuk-body">There is no confirmation page. Both check pages end by returning to the organisation page, which renders a success notification banner. So the journey is 10 screens, not 11, and <code>confirmation.njk</code> is not created &mdash; v1's confirmation page is not ported. The organisation page needs a banner state, and its route needs a flag to show it: set it on the POST, show it, clear it, as the prototype does elsewhere.</p>
+
+            <p class="govuk-body">The banner's wording is <strong>not</strong> captured. The screenshot evidences the destination, not the message, so use a bracketed placeholder (<code>[Banner heading]</code>) rather than inventing copy, and capture the real wording before the audit reports on it.</p>
 
             <p class="govuk-body">The two check pages are separate pages, not one page with a variable summary list. They differ in heading and in button: the nominated path is headed "Check the details of the nominated approved person before confirming" and its button is Continue, while the not-nominated path is headed "Check your answers before confirming nominated approved person" and its button is Confirm. Build them as two templates and carry both headings verbatim; do not unify them.</p>
 
@@ -507,7 +513,7 @@
 
             <h3 class="govuk-heading-m">Audit to write</h3>
             <ul class="govuk-list govuk-list--bullet">
-              <li><code>app/docs/manage-organisation/audits/cdp-option-2-manage-organisation-gaps.html</code> &mdash; the whole journey. 10 of 11 screenshots in place, so the audit's "current service" side is grounded in the live service throughout, except the confirmation page. Mark that one row as v1-sourced in the provenance column.</li>
+              <li><code>app/docs/manage-organisation/audits/cdp-option-2-manage-organisation-gaps.html</code> &mdash; the whole journey. All 10 screenshots in place, so the audit's "current service" side is grounded in the live service throughout. The one thing it cannot evidence is the success banner's wording.</li>
             </ul>
             <p class="govuk-body">Data: fully backed by what is stored. <code>organisations.json</code> holds 198 organisations with the exact fields the search results and organisation page need &mdash; <code>orgName</code>, <code>orgId</code>, <code>companyNumber</code>, <code>registeredAddress</code>, <code>typeLabel</code>. <code>submissions.json</code> carries <code>persons[]</code> on 252 records, typed as Approved person, Delegated person, Admin user and Basic user &mdash; the 4 tabs on the live organisation page &mdash; each with name, role, telephone and email, which is what the summary card shows.</p>
             <p class="govuk-body">Session prefix: <code>o2org-*</code>.</p>
@@ -517,7 +523,7 @@
           <section id="evidence">
             <h2 class="govuk-heading-l govuk-!-margin-top-6">Evidence and data</h2>
 
-            <p class="govuk-body">19 live screenshots are in the repo, filed 22 September 2026 under the audit slug that will use them. One screen has none. The registration audit sets the precedent for what to do about that: where option 1's in-repo reproduction disagreed with the live service, the audit followed the screenshot and said so. Apply the same rule &mdash; v1 is a reproduction, not the service.</p>
+            <p class="govuk-body">19 live screenshots are in the repo, filed 22 September 2026 under the audit slug that will use them. Every screen across all 3 journeys is captured. The registration audit sets the precedent for what to do about that: where option 1's in-repo reproduction disagreed with the live service, the audit followed the screenshot and said so. Apply the same rule &mdash; v1 is a reproduction, not the service.</p>
 
             <div class="doc-scroll">
             <table class="govuk-table">
@@ -542,14 +548,14 @@
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Manage organisation and their approved person</th>
-                  <td class="govuk-table__cell"><span class="status status--warn">10 of 11</span><span class="src">Search, results, organisation with its 4 tabs, and the whole remove-and-replace flow.</span></td>
-                  <td class="govuk-table__cell">The confirmation page at the end of the flow</td>
+                  <td class="govuk-table__cell"><span class="status status--good">10 of 10</span><span class="src">Search, results, organisation with its 4 tabs, and the whole remove-and-replace flow.</span></td>
+                  <td class="govuk-table__cell">&mdash;<span class="src">The success banner's wording is not evidenced, but it is not a screen.</span></td>
                 </tr>
               </tbody>
             </table>
             </div>
 
-            <p class="govuk-body">Both gaps are worth closing with a screenshot before the audit is written, not after. An audit whose "current service" column is sourced from v1 cannot tell you whether option 2 drops something the live service has &mdash; only whether it drops something the prototype has.</p>
+            <p class="govuk-body">All 3 audits can therefore be written against the live service rather than against v1. That distinction matters: an audit whose "current service" column is sourced from v1 cannot tell you whether option 2 drops something the live service has &mdash; only whether it drops something the prototype has.</p>
 
             <h3 class="govuk-heading-m">What data backs each journey</h3>
             <p class="govuk-body">Checked against <code>app/data/</code> on 22 September 2026.</p>
@@ -572,8 +578,8 @@
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Manage your account</th>
-                  <td class="govuk-table__cell"><span class="status status--warn">None stored</span><span class="src">Session-driven today.</span></td>
-                  <td class="govuk-table__cell">v1 builds the team table from <code>invitations</code> in session, starting empty. <code>team-config.json</code> is not this data: it holds regulator allocation teams &mdash; caseworkers and team leads used for assigning work &mdash; not account users being invited.</td>
+                  <td class="govuk-table__cell"><span class="status status--warn">Mock it</span><span class="src">20 active, 2 pending.</span></td>
+                  <td class="govuk-table__cell">Nothing stored backs it. v1 builds the team table from <code>invitations</code> in session, starting empty, and <code>team-config.json</code> is not this data: it holds regulator allocation teams &mdash; caseworkers and team leads used for assigning work &mdash; not account users. A new <code>app/data/account-users.json</code> supplies the rows; the shape is in the journey section above.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Manage organisation and their approved person</th>
@@ -622,7 +628,7 @@
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Manage organisation: does the standalone organisation search survive?</th>
-                  <td class="govuk-table__cell">Yes. The search screens carry over as they are and are not redesigned. All 10 pages get built, wired to real data.</td>
+                  <td class="govuk-table__cell">Yes. The search screens carry over as they are and are not redesigned. All 10 screens get built, wired to real data.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Do the new lists open newest first?</th>
@@ -630,7 +636,11 @@
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Is there data to seed?</th>
-                  <td class="govuk-table__cell">Nothing for organisation details or manage your account. Manage organisation is fully backed by <code>organisations.json</code> and <code>submissions.json</code>. See <a class="govuk-link" href="#evidence">Evidence and data</a>.</td>
+                  <td class="govuk-table__cell">Nothing for organisation details, which stays empty. Manage your account gets a mock <code>account-users.json</code> of 20 active members and 2 pending invitations. Manage organisation is fully backed by <code>organisations.json</code> and <code>submissions.json</code>. See <a class="govuk-link" href="#evidence">Evidence and data</a>.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Manage organisation: what ends the remove-and-replace flow?</th>
+                  <td class="govuk-table__cell">A success notification banner on the organisation page, not a confirmation page. v1's <code>confirmation</code> page is not ported, and the journey is 10 screens rather than 11. The banner's wording is not captured, so it goes in as a placeholder.</td>
                 </tr>
               </tbody>
             </table>
@@ -639,8 +649,7 @@
             <h3 class="govuk-heading-m">Still open</h3>
             <ul class="govuk-list govuk-list--bullet">
               <li><strong>Is sorting enough for year and period?</strong> The one decision above that is explicitly held open for usability testing. Record it in the list audit as a question for users.</li>
-              <li><strong>Manage your account: where does the team list get its rows?</strong> Keep v1's session-only behaviour, so the list starts empty, or seed it from the current user's <code>team-config</code> members. Nothing stored holds account users today.</li>
-              <li><strong>One screen still has no live screenshot</strong>: the confirmation page that ends the manage organisation remove-and-replace flow. Everything else is captured.</li>
+              <li><strong>The success banner's wording on manage organisation.</strong> The destination is evidenced but the message is not, so it goes in as a bracketed placeholder. Capture it before the audit reports on it.</li>
             </ul>
           </section>
 
