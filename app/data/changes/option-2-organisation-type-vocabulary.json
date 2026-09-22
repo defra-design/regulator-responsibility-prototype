@@ -1,0 +1,31 @@
+{
+  "slug": "option-2-organisation-type-vocabulary",
+  "title": "Show Direct producer as the organisation type, as the live service does",
+  "type": "fix",
+  "categories": [
+    "content",
+    "data"
+  ],
+  "date": "2026-09-22",
+  "why": "The organisation page and the search results showed an organisation type the live service never shows, so every side-by-side comparison had a row that did not match.\n\n**The problem**\n\n- The live service shows Organisation type as \"Direct producer\" for a producer, and \"Compliance scheme\" for a scheme. Two values.\n- The stored data holds five: Large producer (98 organisations), Companies House Company (47), Small producer (29), Compliance scheme (22) and Sole Trader (2). The words \"Direct producer\" appear nowhere in it.\n- So the page showed \"Large producer\" where the live capture showed \"Direct producer\".\n- Two of the five stored values, Companies House Company and Sole Trader, describe what kind of legal entity an organisation is, not what kind of producer. They are a different question sharing one field.\n\n**What changed**\n\n- The two pages that mirror live screens — the organisation page and the search results beneath each organisation's name — now show \"Compliance scheme\" for a scheme and \"Direct producer\" for everything else.\n- This is a display mapping only. The stored value is untouched.\n- That matters because the finer split is load-bearing elsewhere: registration splits its lanes into Large and Small, and packaging data builds its file names from the same field. Overwriting the data would have broken both.\n\n**Worth knowing before writing a requirement**\n\n- This settles how the page reads, not how the data is modelled. Whether the stored data should separate producer type from legal-entity type is still open, and is a question about the data model rather than about these two pages.\n- No other page was changed. Registration, packaging data and organisation details submissions still show the stored value, because those pages show a submission's type rather than an organisation's.",
+  "milestones": [
+    "cdp-migration-option-2"
+  ],
+  "pages": [
+    {
+      "label": "Option 2 — an organisation and its four tabs",
+      "url": "/v3/cdp-migration/option-2/manage-organisation/organisation-details?id=101112"
+    },
+    {
+      "label": "Option 2 — search for an organisation",
+      "url": "/v3/cdp-migration/option-2/manage-organisation/index"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Organisation page",
+      "before": "changes/option-2-organisation-type-vocabulary/before--organisation-page.png",
+      "after": "changes/option-2-organisation-type-vocabulary/after--organisation-page.png"
+    }
+  ]
+}

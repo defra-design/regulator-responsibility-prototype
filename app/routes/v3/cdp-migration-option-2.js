@@ -955,6 +955,25 @@ function withOrganisationDetailsOverrides (rows, req) {
 // Session prefix o2org-*, so removing an approved person here leaves v1 and
 // the other options untouched. The input `name` attributes carry the prefix
 // too, because the Prototype Kit stores every field under its own name.
+// The live service shows Organisation type as "Direct producer" for everything
+// that is not a compliance scheme. organisations.json stores a finer split —
+// Large producer (98), Companies House Company (47), Small producer (29),
+// Compliance scheme (22), Sole Trader (2) — and two of those are legal-entity
+// types rather than producer types.
+//
+// Mapped for display only, and only on the two pages that mirror the live
+// screens. The stored typeLabel is untouched, so registration's Large / Small
+// lanes and the packaging data file names still work off it.
+function liveOrgType (org) {
+  if (!org) return ''
+  return org.typeLabel === 'Compliance scheme' ? 'Compliance scheme' : 'Direct producer'
+}
+
+function withLiveType (org) {
+  if (!org) return org
+  return Object.assign({}, org, { displayType: liveOrgType(org) })
+}
+
 var ORG_SESSION = {
   SEARCH: 'o2org-search',
   SELECTED_ORG_ID: 'o2org-selected-org-id',
@@ -2305,7 +2324,7 @@ function registerCdpMigrationOption2Routes (router) {
 
     res.render(VIEW + '/manage-organisation/search-results',
       moView('search-results', MO_INDEX_URL, {
-        results: searchOrganisations(searchTerm)
+        results: searchOrganisations(searchTerm).map(withLiveType)
       }))
   })
 
@@ -2324,7 +2343,7 @@ function registerCdpMigrationOption2Routes (router) {
 
     res.render(VIEW + '/manage-organisation/organisation-details',
       moView('organisation-details', MO_BASE + '/search-results', {
-        organisation: organisation,
+        organisation: withLiveType(organisation),
         addressLines: addressLinesFor(organisation.registeredAddress),
         people: peopleFor(organisation.orgId, req),
         removed: removed || null

@@ -37,7 +37,7 @@
       {% set tableRows = [] %}
       {% for result in results %}
         {% set orgLink %}
-          <a href="{{ moBase }}/organisation-details?id={{ result.orgId }}" class="govuk-link">{{ result.orgName }}</a><br>{{ result.typeLabel }}
+          <a href="{{ moBase }}/organisation-details?id={{ result.orgId }}" class="govuk-link">{{ result.orgName }}</a><br>{{ result.displayType }}
         {% endset %}
         {% set tableRows = (tableRows.push([
           { html: orgLink },

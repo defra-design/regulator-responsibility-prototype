@@ -69,7 +69,9 @@
       <dd class="govuk-!-margin-left-0 govuk-!-margin-bottom-4">{{ organisation.orgId }}</dd>
 
       <dt class="govuk-!-font-weight-bold">Organisation type</dt>
-      <dd class="govuk-!-margin-left-0 govuk-!-margin-bottom-4">{{ organisation.typeLabel }}</dd>
+      {# displayType, not typeLabel — the live vocabulary. See liveOrgType()
+         in the route. #}
+      <dd class="govuk-!-margin-left-0 govuk-!-margin-bottom-4">{{ organisation.displayType }}</dd>
 
       <dt class="govuk-!-font-weight-bold">Registered address</dt>
       <dd class="govuk-!-margin-left-0 govuk-!-margin-bottom-4">
