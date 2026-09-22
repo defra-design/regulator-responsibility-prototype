@@ -74,8 +74,8 @@
               <li class="moj-side-navigation__item"><a href="#journey-2">1. Manage organisation details submissions</a></li>
               <li class="moj-side-navigation__item"><a href="#journey-1">2. Manage your account</a></li>
               <li class="moj-side-navigation__item"><a href="#journey-3">3. Manage organisation and their approved person</a></li>
-              <li class="moj-side-navigation__item"><a href="#evidence">Evidence and provenance</a></li>
-              <li class="moj-side-navigation__item"><a href="#questions">Open questions</a></li>
+              <li class="moj-side-navigation__item"><a href="#evidence">Evidence and data</a></li>
+              <li class="moj-side-navigation__item"><a href="#decisions">Decisions</a></li>
             </ol>
           </nav>
         </div>
@@ -142,7 +142,7 @@
             </div>
 
             <h3 class="govuk-heading-m">Order of work</h3>
-            <p class="govuk-body">Organisation details submissions first. It is the only one of the 3 whose every screen has a live screenshot behind it. Packaging data is a near-exact structural match to copy from &mdash; a list with an organisation-type sub-navigation, Pending, Accepted and Rejected tabs, a details page, and accept and reject pages. Manage your account second: 3 pages, small, and mostly already GDS-shaped. Manage organisation and their approved person last: 10 pages, of which only 3 have a live screenshot.</p>
+            <p class="govuk-body">Organisation details submissions first. It is the only legacy journey, so it is built to the full design and left empty &mdash; no data wiring at all &mdash; and it is the only one of the 3 whose every screen has a live screenshot. Packaging data is a near-exact structural match to copy from: a list with an organisation-type sub-navigation, Pending, Accepted and Rejected tabs, a details page, and accept and reject pages. Manage your account second: 3 question pages and a team list, small, and the improvement is a visual one. Manage organisation and their approved person last: 10 pages wired to real data, of which only 3 have a live screenshot.</p>
           </section>
 
           <!-- ============================================ -->
@@ -152,7 +152,7 @@
             <p class="govuk-body">Each journey runs the same 7 steps. Steps 1 to 4 are in <code>app/views/v3/cdp-migration/README.md</code> under "Porting a design into an option". Follow that &mdash; it is the source of truth. Steps 5 to 7 are what makes the journey auditable afterwards.</p>
 
             <ol class="govuk-list govuk-list--number">
-              <li><strong>Capture the before.</strong> Done for the 10 screens that have a live screenshot &mdash; they are already in <code>app/assets/images/docs/&lt;audit-slug&gt;/before--*.png</code> and named per journey below. The 4 screens with no live screenshot are listed in <a class="govuk-link" href="#evidence">Evidence and provenance</a>.</li>
+              <li><strong>Capture the before.</strong> Done for the 10 screens that have a live screenshot &mdash; they are already in <code>app/assets/images/docs/&lt;audit-slug&gt;/before--*.png</code> and named per journey below. The 4 screens with no live screenshot are listed in <a class="govuk-link" href="#evidence">Evidence and data</a>.</li>
               <li><strong>Copy the closest built pattern</strong> into the option's section folder, then repoint links, form actions, back links and include paths at that folder. Grep the copies for the source path afterwards to catch anything left. Never include a file across options.</li>
               <li><strong>Replace the placeholder</strong> &mdash; delete the section's <code>index.njk</code> holding page and point the regulator index at the real page.</li>
               <li><strong>Add routes</strong> to <code>app/routes/v3/cdp-migration-option-2.js</code>, with the journey's own session prefix so acting in option 2 never changes another option.</li>
@@ -172,7 +172,7 @@
           <section id="journey-2">
             <h2 class="govuk-heading-l govuk-!-margin-top-6">1. Manage organisation details submissions</h2>
 
-            <p class="govuk-body">The only one of the 3 with a complete set of live screenshots, and the one with the most to copy. It has no folder in any of the 4 options, so option 2 gets a new section folder: <code>app/views/v3/cdp-migration/option-2/organisation-details/</code>. That makes 7 section folders in the option rather than the 6 the README describes &mdash; update it.</p>
+            <p class="govuk-body">The only legacy journey, and the only one of the 3 with a complete set of live screenshots. It is built to the full design &mdash; search, sub-navigation, status tabs, sortable columns &mdash; and rendered empty: no rows, no seeded data. It has no folder in any of the 4 options, so option 2 gets a new section folder: <code>app/views/v3/cdp-migration/option-2/organisation-details/</code>. That makes 7 section folders in the option rather than the 6 the README describes &mdash; update it.</p>
 
             <div class="shots">
               <figure>
@@ -260,7 +260,7 @@
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Submission year, Submission period<span class="src">2023, 2024; and the 4 half-year periods</span></th>
-                  <td class="govuk-table__cell"><span class="status status--bad">No equivalent</span><span class="src">The biggest open gap on this journey. The other option 2 lists have nothing that narrows by period. See <a class="govuk-link" href="#questions">open questions</a>.</span></td>
+                  <td class="govuk-table__cell"><span class="status status--good">Sortable columns</span><span class="src">Both become sortable table columns rather than filters, which is how the need is met for now. Whether sorting is enough, or regulators need to narrow by period, is an open question for usability testing &mdash; decision 22 September 2026, not yet tested with users.</span></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Export</th>
@@ -275,6 +275,7 @@
               <li><code>app/docs/manage-organisation/audits/cdp-option-2-organisation-details-gaps.html</code> &mdash; the list. Screenshots already in place.</li>
               <li><code>app/docs/manage-organisation/audits/cdp-option-2-organisation-details-submission-gaps.html</code> &mdash; the submission details page and its accept and reject pages. Screenshots already in place.</li>
             </ul>
+            <p class="govuk-body">Data: none, by decision. The list, all 3 status tabs and the submission details page render their empty state. There is nothing to seed in any case &mdash; see <a class="govuk-link" href="#evidence">Evidence and data</a>. The audits compare the design against the live screenshots; they should not report the absent rows as a finding.</p>
             <p class="govuk-body">Session prefix: <code>o2od-*</code>.</p>
           </section>
 
@@ -282,7 +283,7 @@
           <section id="journey-1">
             <h2 class="govuk-heading-l govuk-!-margin-top-6">2. Manage your account</h2>
 
-            <p class="govuk-body">3 linear question pages and a team list. The question pages are already one-thing-per-page GDS pages, so there is little for option 2 to improve &mdash; the design question is what, if anything, changes on the landing page. Option 1 holds a v0 copy of this journey at <code>option-1/manage-account/</code>; read it, but do not include from it.</p>
+            <p class="govuk-body">3 linear question pages and a team list. The question pages are already one-thing-per-page GDS pages, so what option 2 changes here is visual: layout, spacing, and the use of tags. The live screens are poorly laid out; v1 shows how they could look. Option 1 holds a v0 copy of this journey at <code>option-1/manage-account/</code>; read it, but do not include from it.</p>
 
             <div class="shots">
               <figure>
@@ -345,6 +346,7 @@
             <ul class="govuk-list govuk-list--bullet">
               <li><code>app/docs/manage-account/audits/cdp-option-2-manage-account-gaps.html</code> &mdash; the whole journey in one audit; it is too short to split list from detail. 3 of 4 screenshots in place.</li>
             </ul>
+            <p class="govuk-body">Data: nothing stored backs this journey. v1 builds the team table from <code>invitations</code> in session, so it starts empty and fills as you invite. <code>team-config.json</code> is <strong>not</strong> this data &mdash; it holds regulator allocation teams, caseworkers and team leads used for assigning work, which is a different concept from account users being invited. Decide whether to keep the session-only behaviour or seed the team list from the current user's <code>team-config</code> members.</p>
             <p class="govuk-body">Session prefix: <code>o2acc-*</code>.</p>
           </section>
 
@@ -352,7 +354,7 @@
           <section id="journey-3">
             <h2 class="govuk-heading-l govuk-!-margin-top-6">3. Manage organisation and their approved person</h2>
 
-            <p class="govuk-body">The biggest of the 3 and the least evidenced: 10 pages, of which 3 have a live screenshot. It is also the only one that is not a work queue &mdash; it starts from a search for a named organisation. That means the certificates list template does not apply to its entry point.</p>
+            <p class="govuk-body">The biggest of the 3 and the least evidenced: 10 pages, of which 3 have a live screenshot. It is live, not legacy, so every page wires to real data. It is also the only one that is not a work queue &mdash; it starts from a search for a named organisation. That means the certificates list template does not apply to its entry point. Carry the search screens over as they are; they are not being redesigned.</p>
 
             <div class="shots">
               <figure>
@@ -439,12 +441,13 @@
             <ul class="govuk-list govuk-list--bullet">
               <li><code>app/docs/manage-organisation/audits/cdp-option-2-manage-organisation-gaps.html</code> &mdash; the whole journey. 3 of 10 screenshots in place, so most of the audit's "current service" side is v1, not live. Say so in the provenance column.</li>
             </ul>
+            <p class="govuk-body">Data: fully backed by what is stored. <code>organisations.json</code> holds 198 organisations with the exact fields the search results and organisation page need &mdash; <code>orgName</code>, <code>orgId</code>, <code>companyNumber</code>, <code>registeredAddress</code>, <code>typeLabel</code>. <code>submissions.json</code> carries <code>persons[]</code> on 252 records, typed as Approved person, Delegated person, Admin user and Basic user &mdash; the 4 tabs on the live organisation page &mdash; each with name, role, telephone and email, which is what the summary card shows.</p>
             <p class="govuk-body">Session prefix: <code>o2org-*</code>.</p>
           </section>
 
           <!-- ============================================ -->
           <section id="evidence">
-            <h2 class="govuk-heading-l govuk-!-margin-top-6">Evidence and provenance</h2>
+            <h2 class="govuk-heading-l govuk-!-margin-top-6">Evidence and data</h2>
 
             <p class="govuk-body">10 live screenshots are in the repo, filed 22 September 2026 under the audit slug that will use them. 4 screens have none. The registration audit sets the precedent for what to do about that: where option 1's in-repo reproduction disagreed with the live service, the audit followed the screenshot and said so. Apply the same rule &mdash; v1 is a reproduction, not the service.</p>
 
@@ -479,51 +482,98 @@
             </div>
 
             <p class="govuk-body">Both gaps are worth closing with a screenshot before the audit is written, not after. An audit whose "current service" column is sourced from v1 cannot tell you whether option 2 drops something the live service has &mdash; only whether it drops something the prototype has.</p>
-          </section>
 
-          <!-- ============================================ -->
-          <section id="questions">
-            <h2 class="govuk-heading-l govuk-!-margin-top-6">Open questions</h2>
-
-            <p class="govuk-body">Settle the first 3 before building. The rest can be recorded in the audits as questions for users, as the 4 existing audits do.</p>
+            <h3 class="govuk-heading-m">What data backs each journey</h3>
+            <p class="govuk-body">Checked against <code>app/data/</code> on 22 September 2026.</p>
 
             <div class="doc-scroll">
             <table class="govuk-table">
-              <caption class="govuk-table__caption govuk-visually-hidden">Open questions, by journey</caption>
+              <caption class="govuk-table__caption govuk-visually-hidden">Data available for each journey</caption>
               <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">Question</th>
-                  <th scope="col" class="govuk-table__header">Why it blocks</th>
+                  <th scope="col" class="govuk-table__header">Journey</th>
+                  <th scope="col" class="govuk-table__header">Data</th>
+                  <th scope="col" class="govuk-table__header">What is there</th>
                 </tr>
               </thead>
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">Organisation details: what replaces the submission year and period filters?<span class="src">A period sub-navigation, a filter alongside the search, a sortable column, or nothing</span></th>
-                  <td class="govuk-table__cell">It decides the shape of the list page. No other option 2 list has a period control to copy, so this one sets the pattern.</td>
+                  <th scope="row" class="govuk-table__header">Organisation details submissions</th>
+                  <td class="govuk-table__cell"><span class="status status--bad">None</span><span class="src">By decision, and none exists anyway.</span></td>
+                  <td class="govuk-table__cell">No organisation details dataset exists. v1's list has none of its own &mdash; it calls <code>loadSubmissions()</code> and re-presents <code>submissions.json</code>, the registration data. <code>previous-submissions.json</code> holds only <code>Packaging data</code> (137) and <code>Registration</code> (124) records, and is already read by the producer view and the v2 dashboard, so it is not free to repurpose.</td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">Manage organisation: does the standalone organisation search survive?<span class="src">Or does managing an organisation's people start from the organisation record</span></th>
-                  <td class="govuk-table__cell">It decides whether <code>manage-organisation/index.njk</code> is a search page at all, and so whether the regulator index keeps a separate item for it.</td>
+                  <th scope="row" class="govuk-table__header">Manage your account</th>
+                  <td class="govuk-table__cell"><span class="status status--warn">None stored</span><span class="src">Session-driven today.</span></td>
+                  <td class="govuk-table__cell">v1 builds the team table from <code>invitations</code> in session, starting empty. <code>team-config.json</code> is not this data: it holds regulator allocation teams &mdash; caseworkers and team leads used for assigning work &mdash; not account users being invited.</td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">Manage your account: what does option 2 change?<span class="src">The 3 question pages are already GDS-shaped</span></th>
-                  <td class="govuk-table__cell">If the answer is nothing, this journey is a straight port and its audit will be short. Worth knowing before building.</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">Organisation details: does the list hold decided submissions, or pending only?</th>
-                  <td class="govuk-table__cell">The live list carries a status filter with all 3 values and opens unfiltered, so this looks answerable from the screenshot &mdash; confirm it rather than assume.</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">Do the new lists open newest first?</th>
-                  <td class="govuk-table__cell">The same question the approved persons audit left open. The live organisation details list runs oldest first; every option 2 list opens newest first.</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">Is there data to seed?</th>
-                  <td class="govuk-table__cell">The approved persons audit found the Rejected tab is always empty until someone rejects something in session. Check the same for organisation details before the audit reports an empty tab as a finding.</td>
+                  <th scope="row" class="govuk-table__header">Manage organisation and their approved person</th>
+                  <td class="govuk-table__cell"><span class="status status--good">Fully backed</span></td>
+                  <td class="govuk-table__cell"><code>organisations.json</code>: 198 organisations with <code>orgName</code>, <code>orgId</code>, <code>companyNumber</code>, <code>registeredAddress</code> and <code>typeLabel</code> &mdash; the 3 columns on the live Results screen plus the organisation page's fields. <code>submissions.json</code>: <code>persons[]</code> on 252 records, typed Approved person (384), Delegated person (385), Admin user (211) and Basic user (206), each with name, role, telephone and email.</td>
                 </tr>
               </tbody>
             </table>
             </div>
+
+            <h3 class="govuk-heading-m">Two reasons not to reuse v1's data</h3>
+            <p class="govuk-body">Both are worth recording in the organisation details list audit, as evidence that the live list and the prototype's data have drifted apart.</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>The status filter cannot work.</strong> v1 offers Pending, Accepted and Rejected, but <code>submissions.json</code> holds the registration vocabulary &mdash; Pending (184), Refused (28), Granted (22), Queried (14), Cancelled (4). There is no Accepted or Rejected, so those two filters can never match a row.</li>
+              <li><strong>The periods do not line up.</strong> <code>submissions.json</code> runs <code>January to June 2025</code> (152) and <code>July to December 2025</code> (75), with years 2025 to 2027. The live screen shows 2023 and 2024, and the 4 half-year periods across them.</li>
+            </ul>
+          </section>
+
+          <!-- ============================================ -->
+          <section id="decisions">
+            <h2 class="govuk-heading-l govuk-!-margin-top-6">Decisions</h2>
+
+            <p class="govuk-body">Taken 22 September 2026. None is tested with users, so each is a starting position for the build, not a finding.</p>
+
+            <div class="doc-scroll">
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Decisions taken, by journey</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Question</th>
+                  <th scope="col" class="govuk-table__header">Decision</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Organisation details: what replaces the submission year and period filters?</th>
+                  <td class="govuk-table__cell">Neither becomes a filter. Both become sortable table columns, which meets the need for now. Whether that is enough goes to usability testing with regulators.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Which of the 3 journeys are legacy?</th>
+                  <td class="govuk-table__cell">Organisation details submissions only. It is built to the full design and rendered empty, with no data. The other 2 are live and wire to stored data.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Manage your account: what does option 2 change?</th>
+                  <td class="govuk-table__cell">The visual design &mdash; layout, spacing and the use of tags. The live screens are poorly laid out; v1 shows how they could look. The journey itself does not change.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Manage organisation: does the standalone organisation search survive?</th>
+                  <td class="govuk-table__cell">Yes. The search screens carry over as they are and are not redesigned. All 10 pages get built, wired to real data.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Do the new lists open newest first?</th>
+                  <td class="govuk-table__cell">Newest first, matching every other option 2 list. The live organisation details list runs oldest first, so record the difference in the audit.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Is there data to seed?</th>
+                  <td class="govuk-table__cell">Nothing for organisation details or manage your account. Manage organisation is fully backed by <code>organisations.json</code> and <code>submissions.json</code>. See <a class="govuk-link" href="#evidence">Evidence and data</a>.</td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="govuk-heading-m">Still open</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Is sorting enough for year and period?</strong> The one decision above that is explicitly held open for usability testing. Record it in the list audit as a question for users.</li>
+              <li><strong>Manage your account: where does the team list get its rows?</strong> Keep v1's session-only behaviour, so the list starts empty, or seed it from the current user's <code>team-config</code> members. Nothing stored holds account users today.</li>
+              <li><strong>4 screens still have no live screenshot</strong> &mdash; the manage account team list, and the 7-page remove-and-replace flow. Worth capturing before those 2 audits are written.</li>
+            </ul>
           </section>
 
         </div>
