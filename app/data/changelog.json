@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-22T10:15:57.306Z",
+  "generatedAt": "2026-09-22T11:47:51.012Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7377,6 +7377,23 @@
     ],
     "cdp-migration-option-2": [
       {
+        "slug": "option-2-pending-invitations-table",
+        "title": "feat(cdp-migration): give option 2's pending invitations a headed table matching the team",
+        "body": "Why the invitations table looked nothing like the team table directly below\nit and had no heading saying what it was. It now carries the caption\n\"Pending invitations\", shows a name over a smaller email as the team table\ndoes, and has a third column. The tag reads \"Pending\" at 16px and sits in\nthat column rather than stacked under the user type. The two seeded\ninvitations gained names so they can be shown; one sent during a session\nstill has none, because that journey only asks for an email and a user type,\nso those rows lead on the email.\n\nThe third column is headed Status here and Action on the team table. A design\nreview found a column headed Action should hold something actionable, and\nthis one holds a read-only tag.\n\nBoth tables share one column layout in .v3-account-table. Width classes alone\ncould not line them up: in the default auto layout a browser treats a declared\nwidth as a suggestion and stretches columns to fit, so the team table's long\nemail addresses pushed its columns out of step. 60/22/18 fits the longest\naddress on one line while keeping \"Admin user\" and \"User type\" unwrapped. Kept\noff .v3-compact-table, which around twenty other v3 tables use.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-22",
+        "isoDate": "2026-09-22T12:47:50+01:00",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "c895ce97d2f2274c2f3e42f33daffe5bf715dc10",
+            "shortSha": "c895ce9",
+            "subject": "feat(cdp-migration): give option 2's pending invitations a headed table matching the team",
+            "isoDate": "2026-09-22T12:47:50+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c895ce97d2f2274c2f3e42f33daffe5bf715dc10"
+          }
+        ]
+      },
+      {
         "slug": "option-2-packaging-data-decision-corrections",
         "title": "fix(cdp-migration): show an inset and real errors on the option 2 packaging data decision",
         "body": "Why the cannot-resubmit line rendered as a warning, with a black icon and\nbold text, where the live service shows a plain grey-bar inset. It states a\nconsequence of the submission's state rather than warning the reader off an\naction. The wording is unchanged; only the component around it is. The accept\nand reject forms also failed with bracketed placeholder errors, which are now\nreal messages carried word for word from the CDP packaging data route and\norg-single-view-poc, so nothing here is invented.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
@@ -7950,23 +7967,6 @@
             "subject": "fix(cdp-migration): say \"Back to home\" on the list pages and space the intro line",
             "isoDate": "2026-09-16T16:08:41+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a8df4059c73c09c9270a758efa312dc2933b24e9"
-          }
-        ]
-      },
-      {
-        "slug": "registration-power-bi-note",
-        "title": "fix(cdp-migration): say the registration list is partial and where the rest lives",
-        "body": "The list holds current pending and latest actioned submissions but said nothing\nabout it, so it read as the complete record. A line now sits under the heading,\nin the live service's own wording:\n\n  This list shows the current pending submissions and the latest actioned\n  submissions. To view older submissions log in to Power BI.\n\n\"Log in to Power BI\" is a link, as it is in the current service. It points\nnowhere — there is no Power BI destination to give the prototype, so it is a\nplaceholder, matching the copy of the old page held in option 1.\n\nThe heading's bottom margin moved onto the new paragraph so the distance down to\nthe search box is unchanged; the before and after shots line up on everything\nbelow the heading.\n\nRegistration only. Packaging data, approved persons and certificates have the\nsame gap and still present their lists as if complete.\n\nAlso updates the option 2 gaps audit, where this was logged as missing. It moves\nto covered, leaving one entry on its \"template only, no new data\" list: adding\nthe submission time.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-16",
-        "isoDate": "2026-09-16T15:56:04+01:00",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "f79546fb2f58fafbbe9e6538764364620918b657",
-            "shortSha": "f79546f",
-            "subject": "fix(cdp-migration): say the registration list is partial and where the rest lives",
-            "isoDate": "2026-09-16T15:56:04+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f79546fb2f58fafbbe9e6538764364620918b657"
           }
         ]
       }
