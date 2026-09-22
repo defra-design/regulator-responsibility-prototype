@@ -4,8 +4,8 @@
    Replaces the "[Content to go here]" placeholder. Built from v1's
    manage-account.njk, with the live screenshot
    (app/assets/images/docs/cdp-option-2-manage-account-gaps/before--team-list.png)
-   as the authority on wording. Every visible string on this page is
-   live copy, apart from the two bracketed placeholders noted below.
+   as the authority on wording, apart from the invitations table's caption
+   and tag, which were asked for directly and depart from it — noted below.
 
    What option 2 changes is visual only — the journey is untouched.
    The live page carries ONE table holding two kinds of row: unaccepted
@@ -16,12 +16,11 @@
    single meaning per column, and no empty cells. The invitations table
    drops the Action column outright — an invitation never has one.
 
-   Placeholder — no live wording exists for it:
-     [Invitations table caption]  the second table's caption
-
-   The removal banner was a placeholder too. It now carries the wording the
-   caseworking flash banner uses for the same event, ported verbatim — see
-   the comment above the banner itself.
+   No bracketed placeholders are left on this page. The invitations table's
+   caption now reads "Pending invitations", and its tag "Pending", both asked
+   for on 22 September 2026 — see the comment above that table. The removal
+   banner carries the wording the caseworking flash banner uses for the same
+   event, ported verbatim — see the comment above the banner itself.
 
    Inputs:
      invitations      — pending rows, sorted by email A to Z
@@ -85,43 +84,69 @@
       </p>
 
       {# ============================================================ #}
-      {# Unaccepted invitations                                        #}
+      {# Pending invitations                                           #}
       {# ============================================================ #}
+      {# Built to the same shape as the members table below: the person in the
+         first cell with their email smaller beneath, a plain user type, then
+         a third column. Asked for on 22 September 2026.
+
+         Two deliberate departures from the live wording, both requested:
+           caption   "Pending invitations" — the live table has no caption
+           tag       "Pending" — the live tag says "Pending invitation
+                     acceptance", and the tag now sits in the Action column
+                     rather than under the user type.
+
+         A seeded invitation carries a name. One sent during this session does
+         not: the invite journey only ever asks for an email address and a
+         user type, so those rows lead on the email instead. #}
       {% set invitationRows = [] %}
       {% for invitation in invitations %}
-        {% set invitationEmailHtml %}<span spellcheck="false">{{ invitation.email }}</span>{% endset %}
-        {% set invitationTypeHtml %}
-          {{ invitation.userType }}
+        {% set invitationNameHtml %}
+          {% if invitation.name %}
+            <span spellcheck="false">{{ invitation.name }}</span>
+            <span class="govuk-!-display-block govuk-!-font-size-16 govuk-!-font-weight-regular" spellcheck="false">{{ invitation.email }}</span>
+          {% else %}
+            <span spellcheck="false">{{ invitation.email }}</span>
+          {% endif %}
+        {% endset %}
+        {% set invitationStatusHtml %}
           {{ govukTag({
-            text: "Pending invitation acceptance",
-            classes: "govuk-tag--yellow govuk-!-display-block govuk-!-margin-top-1 govuk-!-font-size-16"
+            text: "Pending",
+            classes: "govuk-tag--yellow govuk-!-font-size-16"
           }) }}
         {% endset %}
         {% set invitationRows = (invitationRows.push([
-          { html: invitationEmailHtml },
-          { html: invitationTypeHtml }
+          { html: invitationNameHtml },
+          { text: invitation.userType },
+          { html: invitationStatusHtml }
         ]), invitationRows) %}
       {% endfor %}
 
-      {# Hidden, not visible, while it is still a placeholder: a visible
-         "[Invitations table caption]" shows up in every demo of this page.
-         Every table needs a caption, so it stays in the markup for screen
-         readers and matches how search-results.njk holds its own placeholder.
-         Make it govuk-table__caption--m, to match the members table below,
-         once a content designer has written it. #}
+      {# Both tables on this page carry .v3-account-table, which holds their
+         shared column layout — see _v3.scss. The widths live there rather than
+         as classes on these headings so the two tables cannot drift apart.
+
+         The third column is headed "Status" here and "Action" on the members
+         table. A design review on 22 September 2026 pointed out that a column
+         headed Action should hold something actionable, and this one holds a
+         read-only tag: a screen reader user hearing "Action, Pending" expects
+         a control and finds a label. The widths still match, so the two tables
+         line up despite the different heading. #}
       {% if invitationRows.length %}
         {{ govukTable({
-          caption: "[Invitations table caption]",
-          captionClasses: "govuk-visually-hidden",
-          classes: "v3-compact-table govuk-!-margin-bottom-9",
+          caption: "Pending invitations",
+          captionClasses: "govuk-table__caption--m",
+          classes: "v3-compact-table v3-account-table govuk-!-margin-bottom-9",
           firstCellIsHeader: true,
           head: [
             {
-              text: "Team members",
-              classes: "govuk-!-width-two-thirds"
+              text: "Team members"
             },
             {
               text: "User type"
+            },
+            {
+              text: "Status"
             }
           ],
           rows: invitationRows
@@ -145,16 +170,18 @@
         ]), memberRows) %}
       {% endfor %}
 
+      {# Same three widths as the invitations table above, so the two line up.
+         Keep them in step. This table's third column really is an action, so
+         it keeps the "Action" heading. #}
       {% if memberRows.length %}
         {{ govukTable({
           caption: "Your team",
           captionClasses: "govuk-table__caption--m",
-          classes: "v3-compact-table",
+          classes: "v3-compact-table v3-account-table",
           firstCellIsHeader: true,
           head: [
             {
-              text: "Team members",
-              classes: "govuk-!-width-one-half"
+              text: "Team members"
             },
             {
               text: "User type"
