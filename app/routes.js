@@ -775,6 +775,16 @@ const DOCS_TOPICS = [
     description: 'Audits and thinking for the applications for approved and delegated people.'
   },
   {
+    slug: 'manage-account',
+    title: 'Manage your account',
+    description: 'Audits and thinking for the regulator account and team member journeys.'
+  },
+  {
+    slug: 'manage-organisation',
+    title: 'Organisations and their approved people',
+    description: 'Audits and thinking for the organisation details submissions and the manage organisation and approved person journeys.'
+  },
+  {
     slug: 'design-patterns',
     title: 'Design patterns',
     description: 'The pattern library — experimental design patterns for circular economy regulator caseworking services, and the Defra internal branding components they are built from.'
@@ -795,8 +805,8 @@ const DOCS_TOPIC_GROUPS = [
   {
     slug: 'cdp-migration',
     title: 'CDP migration',
-    description: 'Audits and design thinking for the registration, packaging data, and approved and delegated people journeys as they move to CDP.',
-    members: ['registration', 'packaging-data', 'approved-persons']
+    description: 'Audits and design thinking for the regulator journeys as they move to CDP — registration, packaging data, approved and delegated people, manage your account, and organisations and their approved people.',
+    members: ['registration', 'packaging-data', 'approved-persons', 'manage-account', 'manage-organisation']
   }
 ];
 
