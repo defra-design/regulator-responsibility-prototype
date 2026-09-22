@@ -16,10 +16,12 @@
    single meaning per column, and no empty cells. The invitations table
    drops the Action column outright — an invitation never has one.
 
-   Placeholders — no live wording exists for either:
+   Placeholder — no live wording exists for it:
      [Invitations table caption]  the second table's caption
-     [Banner heading]             the banner shown after a removal; the
-                                  live service has no captured equivalent
+
+   The removal banner was a placeholder too. It now carries the wording the
+   caseworking flash banner uses for the same event, ported verbatim — see
+   the comment above the banner itself.
 
    Inputs:
      invitations      — pending rows, sorted by email A to Z
@@ -60,9 +62,15 @@
         }) }}
       {% endif %}
 
+      {# The live service's wording is not captured. This follows the pattern
+         the caseworking flash banner uses for the same event
+         (producer-view/version-2/includes/flash-banner.njk): "<name> has been
+         removed." Its second line, "The organisation has been notified by
+         email.", is deliberately not carried — that banner announces a change
+         to an external organisation, and this is the regulator's own team. #}
       {% if removedName %}
         {% set removedBannerHtml %}
-          <p class="govuk-notification-banner__heading">[Banner heading]</p>
+          <h3 class="govuk-notification-banner__heading">{{ removedName }} has been removed.</h3>
         {% endset %}
         {{ govukNotificationBanner({
           html: removedBannerHtml,
@@ -95,10 +103,16 @@
         ]), invitationRows) %}
       {% endfor %}
 
+      {# Hidden, not visible, while it is still a placeholder: a visible
+         "[Invitations table caption]" shows up in every demo of this page.
+         Every table needs a caption, so it stays in the markup for screen
+         readers and matches how search-results.njk holds its own placeholder.
+         Make it govuk-table__caption--m, to match the members table below,
+         once a content designer has written it. #}
       {% if invitationRows.length %}
         {{ govukTable({
           caption: "[Invitations table caption]",
-          captionClasses: "govuk-table__caption--m",
+          captionClasses: "govuk-visually-hidden",
           classes: "v3-compact-table govuk-!-margin-bottom-9",
           firstCellIsHeader: true,
           head: [

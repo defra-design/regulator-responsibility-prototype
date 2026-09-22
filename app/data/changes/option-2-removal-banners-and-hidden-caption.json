@@ -1,0 +1,24 @@
+{
+  "slug": "option-2-removal-banners-and-hidden-caption",
+  "title": "Fill the removal banners and stop the unwritten caption showing on the page",
+  "type": "fix",
+  "categories": [
+    "content",
+    "visual"
+  ],
+  "date": "2026-09-22",
+  "why": "Removing a person from either the regulator's own account or an organisation ended on a success banner reading \"[Banner heading]\", and a second placeholder was printed on the account page for anyone to see.\n\n**The banners**\n\n- Both now say \"<name> has been removed.\", taken word for word from the wording this prototype already uses for exactly this event elsewhere. Nothing was invented.\n- Removing an organisation's approved person also says \"The organisation has been notified by email.\", as that wording does.\n- Removing one of the regulator's own team members does not. No external organisation is told, so the line would be untrue.\n- Only the removal is announced, never the nomination that can follow it. The journey discards the nominated person's name before it reaches the page. Wording for a nomination banner already exists if that is wanted, but announcing it would be a change to the journey, not to the words.\n\n**The caption nobody had written**\n\n- The invitations table's caption was the literal text \"[Invitations table caption]\", visible on the page, so it appeared in every demo of the account page.\n- It is now hidden from the page but still read out by screen readers, matching how the search results table holds its own unwritten caption.\n- It is still a placeholder and still needs a content designer. Hiding it changes where it shows, not whether it is finished.\n\n**Also**\n\n- Both banner headings were paragraphs styled to look like headings. They are now real headings, so screen reader users can find them the way sighted users see them.\n\n**Worth knowing before writing a requirement**\n\n- No before and after picture: the banner only appears in the moment after a removal, which a screenshot taken from a standing start cannot reach. Both were checked by walking the journey.",
+  "milestones": [
+    "cdp-migration-option-2"
+  ],
+  "pages": [
+    {
+      "label": "Option 2 — manage account details",
+      "url": "/v3/cdp-migration/option-2/manage-account/index"
+    },
+    {
+      "label": "Option 2 — an organisation and its four tabs",
+      "url": "/v3/cdp-migration/option-2/manage-organisation/organisation-details?id=101112"
+    }
+  ]
+}

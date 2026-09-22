@@ -47,12 +47,21 @@
   <div class="govuk-grid-column-full">
 
     {# One-time banner, cleared by the route once read. The live service's
-       wording is not captured, so the heading is a placeholder. #}
+       wording is not captured, so both lines follow the pattern the caseworking
+       flash banner uses for this same event, carried verbatim from
+       producer-view/version-2/includes/flash-banner.njk.
+
+       Only the removal is announced, never the nomination. completeRemoval()
+       clears the nomination answers and keeps just the removed person's name,
+       so no nominated name reaches this page. The same flash banner has
+       "<name> has been nominated as the approved person." ready to carry if
+       that is ever wanted. #}
     {% if removed %}
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
           {% set removedBannerHtml %}
-            <p class="govuk-notification-banner__heading">[Banner heading]</p>
+            <h3 class="govuk-notification-banner__heading">{{ removed }} has been removed.</h3>
+            <p class="govuk-body">The organisation has been notified by email.</p>
           {% endset %}
           {{ govukNotificationBanner({
             type: "success",
