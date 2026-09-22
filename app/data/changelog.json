@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-22T09:21:15.753Z",
+  "generatedAt": "2026-09-22T09:33:47.826Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7378,12 +7378,19 @@
     "cdp-migration-option-2": [
       {
         "slug": "option-2-manage-organisation-approved-person",
-        "title": "feat(cdp-migration): build the manage organisation and approved person journey in option 2",
-        "body": "Why option 2's \"Manage organisation and their approved person\" was a heading\nand the words [Content to go here], so the one journey that starts from a\nsearch rather than a work queue could not be demonstrated.\n\nTen screens: a search, a results table, the organisation page with its four\ntabs, and the flow that removes an approved person and replaces them. Because\nthis journey starts by looking up a named organisation, it keeps the live\nservice's own search and results screens rather than the list template the\nother sections use.\n\nThe branch is carried across rather than flattened. No goes straight to a check\npage holding that single answer and ends on Confirm; Yes offers the\norganisation's existing members or someone new, then name, then email, then a\ncheck page holding all three answers, ending on Continue. These are two\nseparate templates, not one page with a varying summary list, because the live\nservice gives them different headings and different buttons.\n\nThere is no confirmation page. Both paths return to the organisation page,\nwhich shows a one-time success banner, so the journey is ten screens rather\nthan eleven and v1's confirmation page is not ported.\n\nEvery screen is wired to stored data, joining organisations.json to the people\nheld against each organisation in submissions.json, typed as the same four tabs\nthe live page shows. The success banner's wording and the results table's\ncaption are bracketed placeholders: the live service evidences neither.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "title": "fix(cdp-migration): build the nomination list by person, not by record",
+        "body": "Why one person can hold two records against the same organisation — an\napproved person who is also a delegated person, as Clare Belcher is on 101112\n(app-1018 and del-5097). The nomination list was built from records, which\ncaused two faults, both found after the journey shipped.\n\nThe person being removed was offered as their own replacement. The list\nexcluded the removed id only, so removing the approved record left the\ndelegated record — the same person — in the pool.\n\nA person holding two records was listed twice. Two radios, the same name, no\ndifference on screen to tell them apart, and whichever was picked the check\npage showed the same answer.\n\nThe list is now built by person: excluded by name as well as by id, and\nde-duplicated by name. The four tabs are read approved, delegated, admin,\nbasic, so the most senior record is the one offered. Selecting an existing\nmember still prefills their name and email and reaches the check page.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
         "date": "2026-09-22",
-        "isoDate": "2026-09-22T10:21:15+01:00",
-        "fileCount": 25,
+        "isoDate": "2026-09-22T10:29:17+01:00",
+        "fileCount": 26,
         "commits": [
+          {
+            "sha": "bf61c618ff31c08fd6389c8359bcccf266315f31",
+            "shortSha": "bf61c61",
+            "subject": "fix(cdp-migration): build the nomination list by person, not by record",
+            "isoDate": "2026-09-22T10:29:17+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/bf61c618ff31c08fd6389c8359bcccf266315f31"
+          },
           {
             "sha": "f54f26bd7273b87b45ba8faab7888102e1565192",
             "shortSha": "f54f26b",
