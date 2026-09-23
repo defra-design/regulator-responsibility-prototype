@@ -17,10 +17,12 @@ description: >
 
 Drive a real, signed-in website with Playwright and capture every screen of
 every user flow into
-`~/Desktop/<host>-screens/<NN-journey>/<NN-sub-journey>/<NN-step>.png`, with a
+`~/Desktop/<site>-screens/<NN-journey>/<NN-sub-journey>/<NN-step>.png`, with a
 `manifest.json`, a `README.md` table per journey and sub-journey, and an
-`index.html` with the screens inline. Works for any URL; the flow file
-describes the journeys.
+`index.html` with the screens inline. `<site>` is the first part of the host
+name, for example `~/Desktop/rwd-dev9-screens/` for
+`rwd-dev9.azure.defra.cloud`. Works for any URL; the flow file describes the
+journeys.
 
 ## The credential rule
 
@@ -43,6 +45,25 @@ site from last time. Use the page they would land on after signing in, for
 example a home or dashboard page. Once answered, look in `flows/` for a flow
 file whose `start` matches that host and say whether one exists.
 
+### 1b. Ask whether to change data — every time
+Once the URL is answered, ask one more question with `AskUserQuestion`, on
+every invocation and never carried over from an earlier run:
+
+> Do you want the capture to stop before any action that changes data, or to
+> run through and press the final confirm?
+
+- **Stop before changing data (Recommended)** — every branch ends on its
+  confirmation page; nothing on the site changes. This is the default.
+- **Run through and change data** — the final confirms are pressed, so records
+  change and the site may email real people (reason text often goes straight
+  into an email). Only on a test environment the user may change, ideally with
+  records they own.
+
+If they choose to change data, confirm which environment it is and, where the
+flow picks "the first row", whether any record is off limits. Then run with
+`--change-data`. Without that flag nothing is ever pressed, whatever the flow
+file says.
+
 ### 2. The user signs in (they run this, not you)
 Tell the user to run, in the Claude Code prompt, with the URL from step 1:
 ```
@@ -56,8 +77,10 @@ Do not run the login yourself unless the user asks you to; the password goes
 into the browser window either way, never into a tool call.
 
 ### 3. The capture threshold
-Capture **every journey up to and including its confirmation step, and never
-press the final confirm**. That means:
+Capture **every journey up to and including its confirmation step**. In stop
+mode (the default) **never press the final confirm**. In change-data mode the
+final confirm is pressed, and only ever through `s.commit()` (see "Writing a
+flow file"), which does nothing without `--change-data`. That means:
 
 - Follow every action button and link from every page state (list, filtered
   list, each detail status): Accept, Reject, Grant, Query, Refuse, Cancel,
@@ -70,11 +93,14 @@ press the final confirm**. That means:
 - Capture each form's validation error too (submit it empty) **only when the
   form is known to validate**. Some real services accept an empty submit and
   act on it (see "Known behaviour"); on those, fill the field instead.
-- The confirmation page is the last capture of a branch. Do not click "Yes",
-  "Confirm", "Accept", "Save" or similar on it. If a button's effect cannot be
+- In stop mode the confirmation page is the last capture of a branch. Do not
+  click "Yes", "Confirm", "Accept", "Save" or similar on it. In change-data
+  mode, press it with `s.commit()` and capture the page that follows. If a button's effect cannot be
   predicted (no confirmation page has been seen for it), click it once, and if
   a confirmation page appears capture it; if the action happens immediately,
-  record that in the manifest note as a `SITE BUG:` and in the handover.
+  record that in the manifest note as a `SITE BUG:` and in the handover. A
+  button already known to act at once (no confirmation page) is itself the
+  final confirm: wrap it in `s.commit()`.
 - Only ask the user about scope when the site has more journeys than a single
   run can sensibly cover; otherwise capture everything.
 
@@ -91,6 +117,7 @@ sub-journey (see "Naming and organisation" and "Writing a flow file").
 node .claude/skills/capture-a-site/capture.js scripts/site-flows/<host>.js
 node .claude/skills/capture-a-site/capture.js <flow-file> --only 03-applications,05-packaging   # re-run some flows
 node .claude/skills/capture-a-site/capture.js <flow-file> --fresh                               # wipe and start again
+node .claude/skills/capture-a-site/capture.js <flow-file> --change-data                         # only if chosen in step 1b
 ```
 Run from the repo root so `playwright` resolves. The start URL comes from
 `LIVE_SERVICE_URL`, else the flow file's `start`, else the last sign-in.
@@ -106,8 +133,9 @@ node .claude/skills/capture-a-site/build-index.js <flow-file>
 
 ### 7. Hand over
 Give the folder path, the screen count per flow, what was deliberately not
-captured and why, and anything that changed on the site (it should be
-nothing). Suggest deleting the session when done:
+captured and why, and anything that changed on the site. In stop mode that
+should be nothing. In change-data mode, list every `DATA CHANGED:` capture
+from the manifest: the record, the action and the page it landed on. Suggest deleting the session when done:
 `rm ~/.config/capture-a-site/<host>.auth.json`.
 
 ## Naming and organisation
@@ -171,6 +199,8 @@ where `s` is the session from `lib.js`:
 | `clickRow(selector?)` | click the first row control on a list (rows may be submit buttons styled as links; detail pages may be session-scoped so direct URLs fail) |
 | `clearFilters(listUrl)` / `applyFilter(listUrl, [names])` | GOV.UK-style filters; some services POST them and they **stick in the session**, so every filter run clears first |
 | `submitEmpty()` | submit the visible form with nothing filled in. **Only on forms known to validate** |
+| `commit(folder, name, fn, note)` | the final confirm of a branch. Stop mode: not pressed, logged, returns `false`. Change-data mode: runs `fn` via `nav`, captures the result with a `DATA CHANGED:` note, returns `true`. **The only way a flow file may press a final confirm** |
+| `changeData` | `true` when the run was started with `--change-data` |
 | `dismissCookies()` | reject analytics and hide the banner |
 | `page` | the raw Playwright page for anything else |
 

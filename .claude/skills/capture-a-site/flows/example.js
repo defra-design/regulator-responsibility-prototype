@@ -11,7 +11,9 @@
  *                reason, reason-error, choose-<thing>, confirm
  *
  * Threshold: follow every action to its confirmation page, filling required
- * fields with placeholder text, and NEVER press the final confirm.
+ * fields with placeholder text. Press the final confirm ONLY through
+ * s.commit(): it does nothing unless the run was started with --change-data,
+ * which the user chooses at setup. Never click a final confirm directly.
  *
  * Put what you learn about the site in this header: sign-in quirks, filters
  * that stick in the session, forms that do not validate, known bugs.
@@ -40,6 +42,8 @@ module.exports = {
         await s.clickLink('[Action link text]'); await s.shot(j + '/03-[action]', 'reason', 'Not submitted')
         await s.submitEmpty(); await s.shot(j + '/03-[action]', 'reason-error', 'Empty submit validation') // only if the form is known to validate
         await s.page.locator('textarea').fill('capture-a-site test — do not action'); await s.clickButton('Continue'); await s.shot(j + '/03-[action]', 'confirm', 'Reached with placeholder reason; not submitted')
+        await s.page.getByRole('radio', { name: 'Yes' }).check()
+        await s.commit(j + '/03-[action]', 'success', function () { return s.page.getByRole('button', { name: 'Continue' }).click() }, '[What changed, and on which record]')
       }
     }
   }

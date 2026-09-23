@@ -7,7 +7,11 @@
  *   const { open } = require('./lib')
  *   const s = await open({ start: 'https://service.example/home' })   // throws with instructions if no valid session
  *   await s.go('/some/page'); await s.shot('01-home', 'home', 'note')
+ *   await s.commit('03-apps/04-reject', 'success', () => s.page.getByRole('button', { name: 'Continue' }).click(), 'Rejected')
  *   await s.close()
+ *
+ * opts.changeData (capture.js --change-data) decides whether commit() presses a
+ * final confirm. It is false unless the user chose it at setup.
  *
  * Env:
  *   LIVE_SERVICE_URL   start URL (origin is used for relative paths)
@@ -103,8 +107,18 @@ async function open (opts) {
   // Submits the visible form with NOTHING filled in, to capture a validation error. Only use on forms known to validate — see SKILL.md.
   const submitEmpty = async function () { const b = page.locator('main form button[type=submit], main button.govuk-button').last(); await b.scrollIntoViewIfNeeded(); await nav(function () { return b.click() }) }
 
+  // The final confirm of a branch. Stop mode (default): not pressed, logged only. Change-data mode: pressed, and the
+  // resulting page captured with a DATA CHANGED note so the index highlights it and the handover can list it.
+  const changeData = !!opts.changeData
+  const commit = async function (flow, name, action, note) {
+    if (!changeData) { console.log('  ⏹ ' + flow + ': stopped before the final confirm (' + name + ')'); return false }
+    await nav(action)
+    await shot(flow, name, 'DATA CHANGED: ' + (note || 'final confirm pressed') + ' (' + page.url() + ')')
+    return true
+  }
+
   const close = async function () { await context.storageState({ path: S.AUTH }); await browser.close() }
-  return Object.assign({ browser: browser, context: context, page: page, go: go, shot: shot, nav: nav, dismissCookies: dismissCookies, clearFilters: clearFilters, applyFilter: applyFilter, clickRow: clickRow, clickLink: clickLink, clickButton: clickButton, submitEmpty: submitEmpty, close: close }, S)
+  return Object.assign({ browser: browser, context: context, page: page, go: go, shot: shot, nav: nav, dismissCookies: dismissCookies, clearFilters: clearFilters, applyFilter: applyFilter, clickRow: clickRow, clickLink: clickLink, clickButton: clickButton, submitEmpty: submitEmpty, commit: commit, changeData: changeData, close: close }, S)
 }
 
 module.exports = { open: open, settings: settings, loadManifest: loadManifest, CONFIG_DIR: CONFIG_DIR }
