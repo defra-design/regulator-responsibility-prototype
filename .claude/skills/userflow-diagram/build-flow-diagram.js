@@ -238,26 +238,65 @@ function buildScenarioSvg (scenario, sIndex) {
 }
 
 // ---- assemble the page ----
+// Scenarios may carry an optional "group" (e.g. the workflow they belong to).
+// Consecutive scenarios with the same group sit under one group heading, with a
+// section break between groups, and the scenario headings drop a level. A flow
+// with no groups renders exactly as before.
+const hasGroups = flow.scenarios.some(function (s) { return s.group })
+const groupSlug = function (g) { return 'group-' + String(g).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') }
+
 const contentsLinks = flow.scenarios.length > 1
-  ? [
-      '<nav id="flow-contents" aria-label="Contents" class="govuk-!-margin-bottom-6 govuk-!-margin-top-8">',
-      '  <h2 class="govuk-heading-s govuk-!-margin-bottom-1">Contents</h2>',
-      '  <ul class="govuk-list govuk-!-margin-bottom-0">',
-      flow.scenarios.map(function (s, i) {
-        return '    <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-' + (i + 1) + '">' + esc(s.name) + '</a></li>'
-      }).join('\n'),
-      '  </ul>',
-      '</nav>'
-    ].join('\n')
+  ? (function () {
+      const scenarioLi = function (s, i) {
+        return '<li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-' + (i + 1) + '">' + esc(s.name) + '</a></li>'
+      }
+      let body
+      if (hasGroups) {
+        const items = []
+        let current = null
+        flow.scenarios.forEach(function (s, i) {
+          if (s.group !== current) {
+            if (current !== null) items.push('      </ul>', '    </li>')
+            current = s.group
+            items.push('    <li class="govuk-!-margin-bottom-2"><a class="govuk-link govuk-link--no-visited-state govuk-!-font-weight-bold" href="#' + groupSlug(current) + '">' + esc(current) + '</a>',
+              '      <ul class="govuk-list govuk-!-margin-top-1 govuk-!-margin-bottom-0 govuk-!-padding-left-4">')
+          }
+          items.push('        ' + scenarioLi(s, i))
+        })
+        items.push('      </ul>', '    </li>')
+        body = items.join('\n')
+      } else {
+        body = flow.scenarios.map(function (s, i) { return '    ' + scenarioLi(s, i) }).join('\n')
+      }
+      return [
+        '<nav id="flow-contents" aria-label="Contents" class="govuk-!-margin-bottom-6 govuk-!-margin-top-8">',
+        '  <h2 class="govuk-heading-s govuk-!-margin-bottom-1">Contents</h2>',
+        '  <ul class="govuk-list govuk-!-margin-bottom-0">',
+        body,
+        '  </ul>',
+        '</nav>'
+      ].join('\n')
+    })()
   : ''
 
+let lastGroup = null
 const scenarioBlocks = flow.scenarios.map(function (scenario, si) {
   const built = buildScenarioSvg(scenario, si)
   const modelJson = built.model ? JSON.stringify(built.model).replace(/</g, '\\u003c') : null
+  const hTag = hasGroups ? 'h3' : 'h2'
+  let groupHead = ''
+  if (hasGroups && scenario.group !== lastGroup) {
+    groupHead = [
+      '<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible flow-group__break">',
+      '<h2 class="govuk-heading-l flow-group__heading" id="' + groupSlug(scenario.group) + '">' + esc(scenario.group) + '</h2>'
+    ].join('\n')
+    lastGroup = scenario.group
+  }
   return [
+    groupHead,
     '<section class="flow-scenario" aria-labelledby="scenario-h-' + (si + 1) + '">',
     '  <div class="flow-scenario__head">',
-    '    <h2 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-' + (si + 1) + '">' + esc(scenario.name) + '</h2>',
+    '    <' + hTag + ' class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-' + (si + 1) + '">' + esc(scenario.name) + '</' + hTag + '>',
     scenario.description ? '    <p class="govuk-hint govuk-!-margin-bottom-3 flow-scenario__description">' + esc(scenario.description) + '</p>' : '',
     '  </div>',
     '  <div class="flow-scenario__actions">',
@@ -311,6 +350,8 @@ const html = `<!DOCTYPE html>
       font-size: 14px;
       line-height: 1.25;
     }
+    .flow-group__break { margin-top: 60px; margin-bottom: 40px; border-bottom-width: 4px; border-bottom-color: #0b0c0c; }
+    .flow-group__heading { margin-bottom: 30px; }
     .flow-scroll { overflow-x: auto; padding: 10px; background: #f3f2f1; }
     .flow-scroll svg { display: block; }
     @media print {

@@ -85,6 +85,11 @@ Manifest rules:
   the click landed somewhere else (catches wrong selectors).
 - Prefer robust selectors: `text="Accept certificate"`, `a[href*="..."]`,
   `main .govuk-button` — not nth-child chains.
+- `group` (optional, on a scenario) sections the page: consecutive scenarios
+  with the same `group` sit under one large heading with a heavy section break
+  before it, and the contents list nests them. Use it when a flow covers
+  several workflows; give scenarios short names that make sense under the
+  group heading. Flows without groups render as before.
 - `maxHeight` (CSS px) on a step crops very tall pages in the diagram; the
   crop auto-extends to keep the arrow's source button visible and renders a
   "Page continues" note.
