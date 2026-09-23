@@ -173,7 +173,8 @@
             {% elif person.status == "Pending" %}
               {% if person.type == "Approved person" %}
                 {{ govukInsetText({
-                  html: "If you reject the approved person, the organisation will not be able to submit data.<br>It could also result in the deletion of an entire organisation if the request is coming from a CSO with Compliance Schemes in different Nations.<br>Before Rejecting, please check with regulators in all impacted Nations so that they are aware of this application."
+                  html: "If you reject the approved person, the organisation will not be able to submit data.<br>It could also result in the deletion of an entire organisation if the request is coming from a CSO with Compliance Schemes in different Nations.<br>Before Rejecting, please check with regulators in all impacted Nations so that they are aware of this application.",
+                  classes: "govuk-!-margin-bottom-0"
                 }) }}
               {% endif %}
 
@@ -182,7 +183,7 @@
                  carries the person's name. #}
               <form class="form" method="post" action="{{ detailsBase }}/application-details">
                 <input type="hidden" name="id" value="{{ person.id }}">
-                <div class="govuk-button-group govuk-!-margin-bottom-0">
+                <div class="govuk-button-group govuk-!-margin-top-6 govuk-!-margin-bottom-0">
                   {{ govukButton({
                     html: 'Accept<span class="govuk-visually-hidden"> ' + person.name + '</span>'
                   }) }}
