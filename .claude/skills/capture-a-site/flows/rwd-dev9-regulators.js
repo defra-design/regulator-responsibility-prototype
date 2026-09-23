@@ -9,9 +9,13 @@
  *     the record from Pending to Queried),
  *   - registration "Refuse registration" (advances to an "Are you sure" step),
  *   - registration "Cancel registration" (advances to a "What date" step).
- * Also not included: the Accept button on an application (POSTs straight from
- * the detail page; no known safe way to see if a confirmation step exists),
- * Submit offline payment, Export, Download, Sign out.
+ * TODO (threshold raised 23 Sep 2026 — see SKILL.md "The capture threshold"):
+ * follow every action to its confirmation page, filling required fields with
+ * placeholder text and never pressing the final confirm. Not yet done here:
+ * applications Accept and filled Reject/Transfer; registration Query/Refuse/
+ * Cancel with a placeholder reason; packaging and org-details Reject with a
+ * filled reason; add-team-member through to its check page.
+ * Also not included: Submit offline payment, Export, Download, Sign out.
  */
 const { chromium } = require('playwright')
 const fs = require('fs')

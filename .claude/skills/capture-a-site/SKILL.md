@@ -33,11 +33,13 @@ measure.
 
 ## Workflow
 
-### 1. Ask which URL to capture
-If the user has not given one, ask: "Which URL do you want to capture?" (one
-question, nothing else). Use the page they would land on after signing in, for
-example a home or dashboard page. Look in `flows/` for an existing flow file
-whose `start` matches that host; say so if there is one.
+### 1. Ask which URL to capture — every time
+**Always ask, on every invocation, even if a URL was mentioned earlier in the
+conversation or a session already exists:** "Which URL do you want to
+capture?" One question, nothing else, then wait. The user may want a different
+site from last time. Use the page they would land on after signing in, for
+example a home or dashboard page. Once answered, look in `flows/` for a flow
+file whose `start` matches that host and say whether one exists.
 
 ### 2. The user signs in (they run this, not you)
 Tell the user to run, in the Claude Code prompt, with the URL from step 1:
@@ -51,12 +53,28 @@ in `~/.config/capture-a-site/last.json`, which the capture scripts fall back to.
 Do not run the login yourself unless the user asks you to; the password goes
 into the browser window either way, never into a tool call.
 
-### 3. Confirm scope (one short question at most)
-Which flows, and how far into actions to go. The default and strongly
-recommended rule: **stop at the confirmation step, never submit an action**.
-Real services can have forms with no server-side validation (see "Known
-behaviour"), so an "empty submit to capture the error" can change a record.
-Only use `submitEmpty()` on forms the flow file already marks as validating.
+### 3. The capture threshold
+Capture **every journey up to and including its confirmation step, and never
+press the final confirm**. That means:
+
+- Follow every action button and link from every page state (list, filtered
+  list, each detail status): Accept, Reject, Grant, Query, Refuse, Cancel,
+  Transfer, Remove, Add, and so on. A journey is not covered until its last
+  screen before the irreversible step has been captured.
+- When a step needs input to move on (a reason, a radio, a date), fill it with
+  obvious placeholder text such as `capture-a-site test — do not action` and
+  continue, so the next step and the confirmation page are reached. Placeholder
+  input is fine because the final confirm is never pressed.
+- Capture each form's validation error too (submit it empty) **only when the
+  form is known to validate**. Some real services accept an empty submit and
+  act on it (see "Known behaviour"); on those, fill the field instead.
+- The confirmation page is the last capture of a branch. Do not click "Yes",
+  "Confirm", "Accept", "Save" or similar on it. If a button's effect cannot be
+  predicted (no confirmation page has been seen for it), click it once, and if
+  a confirmation page appears capture it; if the action happens immediately,
+  record that in the manifest note as a `SITE BUG:` and in the handover.
+- Only ask the user about scope when the site has more journeys than a single
+  run can sensibly cover; otherwise capture everything.
 
 ### 4. Discover, then write or reuse a flow file
 For a new site, explore before scripting: for each page dump the H1s, `main a`
@@ -127,8 +145,14 @@ Flow file: `flows/rwd-dev9-regulators.js`.
   on 23 Sep 2026 to ZAAFAN FOR TRADING LIMITED. "Refuse registration" and
   "Cancel registration" also accept an empty reason and advance to a further
   step. The flow file captures those pages but never submits them.
-- The Accept button on an application POSTs straight from the detail page;
-  there is no known safe way to find out whether a confirmation step follows.
-  Not captured.
+- The Accept button on an application POSTs straight from the detail page
+  (`journeyType=Accept`). Not yet followed; the threshold above says to follow
+  it once and capture the confirmation page if there is one.
+- Gaps still to close in `flows/rwd-dev9-regulators.js` so it meets the
+  threshold: applications Accept and the confirmation after a filled reject
+  reason and a filled transfer; registration query / refuse / cancel with a
+  placeholder reason through to their confirmation pages; packaging and
+  organisation-details reject with a filled reason through to confirmation;
+  add-team-member with a placeholder email through to the check page.
 - An empty organisation search returns the generic "Something has gone wrong"
   page rather than a validation message.
