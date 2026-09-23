@@ -1,0 +1,36 @@
+{
+  "title": "CDP option 2 — sitemap extra screens",
+  "description": "Screens the sitemap shows that the journeys flow does not drive: the regulator index and the certificates workflow. Captured for cdp-option-2-sitemap only; not a flow diagram.",
+  "topic": "cdp-across-journeys",
+  "slug": "cdp-option-2-sitemap-extra",
+  "date": "2026-09-23",
+  "scenarios": [
+    {
+      "group": "Regulator index",
+      "name": "Regulator index",
+      "steps": [
+        { "id": "index", "url": "/v3/cdp-migration/option-2/regulator-index", "label": "Regulator index" }
+      ]
+    },
+    {
+      "group": "View certificates and statements of compliance",
+      "name": "Accept or cancel",
+      "steps": [
+        { "id": "list", "url": "/v3/cdp-migration/option-2/certificates-of-compliance/certificates", "label": "Certificates list",
+          "next": [ { "click": "main a[href*=\"certificate-details?orgId=101411\"]", "label": "Organisation name" } ] },
+        { "id": "details", "url": "/v3/cdp-migration/option-2/certificates-of-compliance/certificate-details?orgId=101411", "label": "Certificate details",
+          "next": [ { "click": "main a[href*=\"accept-certificate\"]", "label": "Accept or Cancel" } ] },
+        { "id": "accept", "url": "/v3/certificates-of-compliance/main/accept-certificate?orgId=101411", "label": "Accept or cancel" }
+      ]
+    },
+    {
+      "group": "View certificates and statements of compliance",
+      "name": "Submission history",
+      "steps": [
+        { "id": "details", "url": "/v3/cdp-migration/option-2/certificates-of-compliance/certificate-details?orgId=100167", "label": "Certificate details",
+          "next": [ { "click": "main a[href*=\"cancelled-submission\"]", "label": "Submission history" } ] },
+        { "id": "cancelled", "label": "Cancelled submission" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "title": "CDP option 2 — sitemap",
+  "description": "Every page in option 2 on one map: the regulator index, its 7 workflows, and where each button leads.",
+  "topic": "cdp-across-journeys",
+  "slug": "cdp-option-2-sitemap",
+  "date": "2026-09-23",
+  "captures": [
+    "cdp-option-2-journeys.flow.json",
+    "cdp-option-2-sitemap-certificates.flow.json"
+  ],
+  "hub": {
+    "id": "index",
+    "title": "Regulator index",
+    "sub": "pEPR: Regulators' Service",
+    "url": "/v3/cdp-migration/option-2/regulator-index",
+    "shot": "Regulator index|Regulator index|index"
+  },
+  "bands": [
+    {
+      "id": "manage-account",
+      "title": "Manage your account",
+      "gapsLinks": [
+        { "text": "Manage your account gaps", "href": "/docs/manage-account/audits/cdp-option-2-manage-account-gaps" }
+      ],
+      "nodes": [
+        { "id": "team", "type": "hub", "col": 0, "row": 0, "title": "Team list", "sub": "Pending invitations and your team", "url": "/v3/cdp-migration/option-2/manage-account/index", "shot": "Manage your account|Invite a team member|team" },
+        { "id": "email", "type": "page", "col": 1, "row": 0, "title": "Email address", "url": "/v3/cdp-migration/option-2/manage-account/add-team-member", "shot": "Manage your account|Invite a team member|email" },
+        { "id": "type", "type": "page", "col": 2, "row": 0, "title": "User type", "sub": "Basic user or Admin user", "url": "/v3/cdp-migration/option-2/manage-account/add-account-type", "shot": "Manage your account|Invite a team member|type" },
+        { "id": "check", "type": "decision", "col": 3, "row": 0, "title": "Check invitation details", "url": "/v3/cdp-migration/option-2/manage-account/check-details", "shot": "Manage your account|Invite a team member|check" },
+        { "id": "sent", "type": "outcome", "col": 4, "row": 0, "title": "Invitation sent", "sub": "Team list, with a banner", "shot": "Manage your account|Invite a team member|sent" },
+        { "id": "remove", "type": "decision", "col": 1, "row": 1, "title": "Remove a team member", "url": "/v3/cdp-migration/option-2/manage-account/remove-team-member?id=au-03", "shot": "Manage your account|Remove a team member|remove" },
+        { "id": "removed", "type": "outcome", "col": 2, "row": 1, "title": "Team member removed", "sub": "Team list, with a banner", "shot": "Manage your account|Remove a team member|removed" }
+      ],
+      "edges": [
+        { "from": "team", "to": "email", "label": "Add team member" },
+        { "from": "email", "to": "type", "label": "Continue" },
+        { "from": "type", "to": "check", "label": "Continue" },
+        { "from": "check", "to": "sent", "label": "Send Invite" },
+        { "from": "team", "to": "remove", "label": "Remove" },
+        { "from": "remove", "to": "removed", "label": "Remove" }
+      ]
+    },
+    {
+      "id": "approved-persons",
+      "title": "Manage applications for approved and delegated people",
+      "gapsLinks": [
+        { "text": "List gaps", "href": "/docs/approved-persons/audits/cdp-option-2-approved-persons-gaps" },
+        { "text": "Details gaps", "href": "/docs/approved-persons/audits/cdp-option-2-approved-persons-details-gaps" }
+      ],
+      "nodes": [
+        { "id": "list", "type": "hub", "col": 0, "row": 0, "title": "Applications list", "sub": "Pending, Accepted, Rejected tabs", "url": "/v3/cdp-migration/option-2/approved-persons/index", "shot": "Manage applications for approved and delegated people|Accept an application|list" },
+        { "id": "details", "type": "page", "col": 1, "row": 0, "title": "Application details", "sub": "Approved and delegated people", "url": "/v3/cdp-migration/option-2/approved-persons/application-details?id=app-8153", "shot": "Manage applications for approved and delegated people|Accept an application|details" },
+        { "id": "accepted", "type": "outcome", "col": 2, "row": 0, "title": "Application accepted", "sub": "Details, with a banner", "shot": "Manage applications for approved and delegated people|Accept an application|accepted" },
+        { "id": "reject", "type": "decision", "col": 2, "row": 1, "title": "Reason for rejecting", "url": "/v3/cdp-migration/option-2/approved-persons/reject-application?id=app-8153", "shot": "Manage applications for approved and delegated people|Reject an application|reason" },
+        { "id": "rejected", "type": "outcome", "col": 3, "row": 1, "title": "Application rejected", "sub": "Details, with a banner", "shot": "Manage applications for approved and delegated people|Reject an application|rejected" }
+      ],
+      "edges": [
+        { "from": "list", "to": "details", "label": "Organisation name" },
+        { "from": "details", "to": "accepted", "label": "Accept" },
+        { "from": "details", "to": "reject", "label": "Reject" },
+        { "from": "reject", "to": "rejected", "label": "Reject application" }
+      ]
+    },
+    {
+      "id": "registration",
+      "title": "Manage registration submissions",
+      "gapsLinks": [
+        { "text": "List gaps", "href": "/docs/registration/audits/cdp-option-2-registration-gaps" },
+        { "text": "Details gaps", "href": "/docs/registration/audits/cdp-option-2-registration-details-gaps" }
+      ],
+      "nodes": [
+        { "id": "list", "type": "hub", "col": 0, "row": 1, "title": "Registration list", "sub": "4 producer types, 5 status tabs, CSV report", "url": "/v3/cdp-migration/option-2/registration/index", "shot": "Manage registration submissions|Grant a registration|list" },
+        { "id": "details", "type": "page", "col": 1, "row": 1, "title": "Registration details", "sub": "Includes payment details", "url": "/v3/cdp-migration/option-2/registration/registration-details?ref=R26EP9045344948", "shot": "Manage registration submissions|Grant a registration|details" },
+        { "id": "grant", "type": "decision", "col": 2, "row": 0, "title": "Confirm grant", "url": "/v3/cdp-migration/option-2/registration/grant-registration?ref=R26EP9045344948", "shot": "Manage registration submissions|Grant a registration|grant" },
+        { "id": "query", "type": "decision", "col": 2, "row": 1, "title": "Reason for querying", "url": "/v3/cdp-migration/option-2/registration/query-registration?ref=R26EP9045344948", "shot": "Manage registration submissions|Query a registration|query" },
+        { "id": "refuse", "type": "decision", "col": 2, "row": 2, "title": "Reason for refusing", "url": "/v3/cdp-migration/option-2/registration/refuse-registration?ref=R26EP9045344948", "shot": "Manage registration submissions|Refuse a registration|refuse" },
+        { "id": "granted", "type": "outcome", "col": 3, "row": 0, "title": "Registration granted", "sub": "Details, with a banner", "shot": "Manage registration submissions|Grant a registration|granted" },
+        { "id": "queried", "type": "outcome", "col": 3, "row": 1, "title": "Registration queried", "sub": "Details, with a banner", "shot": "Manage registration submissions|Query a registration|queried" },
+        { "id": "refused", "type": "outcome", "col": 3, "row": 2, "title": "Registration refused", "sub": "Details, with a banner", "shot": "Manage registration submissions|Refuse a registration|refused" }
+      ],
+      "edges": [
+        { "from": "list", "to": "details", "label": "Organisation name" },
+        { "from": "details", "to": "grant", "label": "Grant registration" },
+        { "from": "details", "to": "query", "label": "Query registration" },
+        { "from": "details", "to": "refuse", "label": "Refuse registration" },
+        { "from": "grant", "to": "granted", "label": "Yes" },
+        { "from": "query", "to": "queried", "label": "Query registration" },
+        { "from": "refuse", "to": "refused", "label": "Refuse registration" }
+      ]
+    },
+    {
+      "id": "packaging-data",
+      "title": "Manage packaging data submissions",
+      "gapsLinks": [
+        { "text": "List gaps", "href": "/docs/packaging-data/audits/cdp-option-2-packaging-data-gaps" },
+        { "text": "Details gaps", "href": "/docs/packaging-data/audits/cdp-option-2-packaging-data-details-gaps" }
+      ],
+      "nodes": [
+        { "id": "list", "type": "hub", "col": 0, "row": 0.5, "title": "Packaging data list", "sub": "2 producer types, 3 status tabs, CSV report", "url": "/v3/cdp-migration/option-2/packaging-data/index", "shot": "Manage packaging data submissions|Accept a submission|list" },
+        { "id": "details", "type": "page", "col": 1, "row": 0.5, "title": "Submission details", "url": "/v3/cdp-migration/option-2/packaging-data/submission-details?ref=R26EP9045344948", "shot": "Manage packaging data submissions|Accept a submission|details" },
+        { "id": "accept", "type": "decision", "col": 2, "row": 0, "title": "Confirm accept", "url": "/v3/cdp-migration/option-2/packaging-data/accept-submission?ref=R26EP9045344948", "shot": "Manage packaging data submissions|Accept a submission|accept" },
+        { "id": "reject", "type": "decision", "col": 2, "row": 1, "title": "Reason for rejecting", "sub": "And whether to resubmit", "url": "/v3/cdp-migration/option-2/packaging-data/reject-submission?ref=R26EP9045344948", "shot": "Manage packaging data submissions|Reject a submission|reject" },
+        { "id": "accepted", "type": "outcome", "col": 3, "row": 0, "title": "Submission accepted", "sub": "List, Accepted tab, with a banner", "shot": "Manage packaging data submissions|Accept a submission|accepted" },
+        { "id": "rejected", "type": "outcome", "col": 3, "row": 1, "title": "Submission rejected", "sub": "List, Rejected tab, with a banner", "shot": "Manage packaging data submissions|Reject a submission|rejected" }
+      ],
+      "edges": [
+        { "from": "list", "to": "details", "label": "Organisation name" },
+        { "from": "details", "to": "accept", "label": "Accept" },
+        { "from": "details", "to": "reject", "label": "Reject" },
+        { "from": "accept", "to": "accepted", "label": "Yes" },
+        { "from": "reject", "to": "rejected", "label": "Continue" }
+      ]
+    },
+    {
+      "id": "organisation-details",
+      "title": "Manage organisation details submissions",
+      "gapsLinks": [
+        { "text": "List gaps", "href": "/docs/organisation-details/audits/cdp-option-2-organisation-details-gaps" },
+        { "text": "Submission gaps", "href": "/docs/organisation-details/audits/cdp-option-2-organisation-details-submission-gaps" }
+      ],
+      "nodes": [
+        { "id": "list", "type": "hub", "col": 0, "row": 0.5, "title": "Organisation details list", "sub": "Empty by decision", "url": "/v3/cdp-migration/option-2/organisation-details/index", "shot": "Manage organisation details submissions|Accept a submission|list" },
+        { "id": "details", "type": "page", "col": 1, "row": 0.5, "title": "Submission details", "sub": "No data to show", "url": "/v3/cdp-migration/option-2/organisation-details/submission-details", "shot": "Manage organisation details submissions|Accept a submission|details" },
+        { "id": "accept", "type": "decision", "col": 2, "row": 0, "title": "Confirm accept", "url": "/v3/cdp-migration/option-2/organisation-details/accept-submission?ref=", "shot": "Manage organisation details submissions|Accept a submission|decide" },
+        { "id": "reject", "type": "decision", "col": 2, "row": 1, "title": "Reason for rejecting", "url": "/v3/cdp-migration/option-2/organisation-details/reject-submission?ref=", "shot": "Manage organisation details submissions|Reject a submission|decide" },
+        { "id": "accepted", "type": "outcome", "col": 3, "row": 0, "title": "Back on the list", "sub": "Accepted tab", "shot": "Manage organisation details submissions|Accept a submission|back" },
+        { "id": "rejected", "type": "outcome", "col": 3, "row": 1, "title": "Back on the list", "sub": "Rejected tab", "shot": "Manage organisation details submissions|Reject a submission|back" }
+      ],
+      "edges": [
+        { "from": "list", "to": "details", "label": "No rows to open", "style": "dashed" },
+        { "from": "details", "to": "accept", "label": "Accept" },
+        { "from": "details", "to": "reject", "label": "Reject" },
+        { "from": "accept", "to": "accepted", "label": "Yes" },
+        { "from": "reject", "to": "rejected", "label": "Continue" }
+      ]
+    },
+    {
+      "id": "manage-organisation",
+      "title": "Manage organisation and their approved person",
+      "gapsLinks": [
+        { "text": "Manage organisation and their approved person gaps", "href": "/docs/manage-organisation/audits/cdp-option-2-manage-organisation-gaps" }
+      ],
+      "nodes": [
+        { "id": "search", "type": "hub", "col": 0, "row": 0, "title": "Search", "sub": "Organisation name or ID", "url": "/v3/cdp-migration/option-2/manage-organisation/index", "shot": "Manage organisation and their approved person|Remove the approved person, none nominated|search" },
+        { "id": "results", "type": "page", "col": 1, "row": 0, "title": "Results", "url": "/v3/cdp-migration/option-2/manage-organisation/search-results", "shot": "Manage organisation and their approved person|Remove the approved person, none nominated|results" },
+        { "id": "org", "type": "page", "col": 2, "row": 0, "title": "Organisation", "sub": "4 tabs of people", "url": "/v3/cdp-migration/option-2/manage-organisation/organisation-details?id=101112", "shot": "Manage organisation and their approved person|Remove the approved person, none nominated|org" },
+        { "id": "confirm", "type": "decision", "col": 3, "row": 0, "title": "Confirm remove", "sub": "States what removal means", "url": "/v3/cdp-migration/option-2/manage-organisation/confirm-remove?id=101112", "shot": "Manage organisation and their approved person|Remove the approved person, none nominated|confirm" },
+        { "id": "nominated", "type": "decision", "col": 4, "row": 0, "title": "Nomination", "sub": "Has a new approved person been nominated", "url": "/v3/cdp-migration/option-2/manage-organisation/nominated-new-ap", "shot": "Manage organisation and their approved person|Remove the approved person, none nominated|nominated" },
+        { "id": "check-no", "type": "decision", "col": 5, "row": 0, "title": "Check answers", "sub": "One answer, Confirm", "url": "/v3/cdp-migration/option-2/manage-organisation/check-answers-not-nominated", "shot": "Manage organisation and their approved person|Remove the approved person, none nominated|check" },
+        { "id": "removed-no", "type": "outcome", "col": 6, "row": 0, "title": "Approved person removed", "sub": "Organisation, with a banner", "shot": "Manage organisation and their approved person|Remove the approved person, none nominated|done" },
+        { "id": "select", "type": "decision", "col": 4, "row": 1, "title": "Nominated person", "sub": "An existing member or someone new", "url": "/v3/cdp-migration/option-2/manage-organisation/select-new-ap", "shot": "Manage organisation and their approved person|Remove the approved person, someone new nominated|select" },
+        { "id": "name", "type": "page", "col": 5, "row": 1, "title": "Name", "url": "/v3/cdp-migration/option-2/manage-organisation/new-ap-name", "shot": "Manage organisation and their approved person|Remove the approved person, someone new nominated|name" },
+        { "id": "email", "type": "page", "col": 6, "row": 1, "title": "Email address", "url": "/v3/cdp-migration/option-2/manage-organisation/new-ap-email", "shot": "Manage organisation and their approved person|Remove the approved person, someone new nominated|email" },
+        { "id": "check-yes", "type": "decision", "col": 7, "row": 1, "title": "Check answers", "sub": "Three answers, Continue", "url": "/v3/cdp-migration/option-2/manage-organisation/check-answers", "shot": "Manage organisation and their approved person|Remove the approved person, someone new nominated|check" },
+        { "id": "removed-yes", "type": "outcome", "col": 8, "row": 1, "title": "Approved person removed", "sub": "Organisation, with a banner", "shot": "Manage organisation and their approved person|Remove the approved person, someone new nominated|done" }
+      ],
+      "edges": [
+        { "from": "search", "to": "results", "label": "Continue" },
+        { "from": "results", "to": "org", "label": "Organisation name" },
+        { "from": "org", "to": "confirm", "label": "Remove" },
+        { "from": "confirm", "to": "nominated", "label": "Continue" },
+        { "from": "nominated", "to": "check-no", "label": "No" },
+        { "from": "check-no", "to": "removed-no", "label": "Confirm" },
+        { "from": "nominated", "to": "select", "label": "Yes", "route": "down" },
+        { "from": "select", "to": "name", "label": "Someone new" },
+        { "from": "name", "to": "email", "label": "Continue" },
+        { "from": "email", "to": "check-yes", "label": "Continue" },
+        { "from": "select", "to": "check-yes", "label": "Existing member", "route": "under" },
+        { "from": "check-yes", "to": "removed-yes", "label": "Continue" }
+      ]
+    },
+    {
+      "id": "certificates",
+      "title": "View certificates and statements of compliance",
+      "gapsLinks": [],
+      "nodes": [
+        { "id": "list", "type": "hub", "col": 0, "row": 0, "title": "Certificates list", "sub": "Status tabs and report download", "url": "/v3/cdp-migration/option-2/certificates-of-compliance/certificates", "shot": "View certificates and statements of compliance|Accept or cancel|list" },
+        { "id": "details", "type": "page", "col": 1, "row": 0, "title": "Certificate details", "sub": "Same body as the main pages", "url": "/v3/cdp-migration/option-2/certificates-of-compliance/certificate-details?orgId=101411", "shot": "View certificates and statements of compliance|Accept or cancel|details" },
+        { "id": "accept", "type": "external", "col": 2, "row": 0, "title": "Accept or cancel", "sub": "Leaves option 2 for the main certificate pages", "url": "/v3/certificates-of-compliance/main/accept-certificate?orgId=101411", "shot": "View certificates and statements of compliance|Accept or cancel|accept" },
+        { "id": "cancelled", "type": "page", "col": 2, "row": 1, "title": "Cancelled submission", "sub": "An earlier submission", "shot": "View certificates and statements of compliance|Submission history|cancelled" }
+      ],
+      "edges": [
+        { "from": "list", "to": "details", "label": "Organisation name" },
+        { "from": "details", "to": "accept", "label": "Accept or Cancel", "style": "dashed" },
+        { "from": "details", "to": "cancelled", "label": "Submission history" }
+      ]
+    }
+  ]
+}
