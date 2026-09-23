@@ -480,11 +480,11 @@ function renderHtml (svgDiagram, svgShots, svgLive) {
               <legend class="govuk-fieldset__legend govuk-fieldset__legend--s govuk-!-margin-bottom-1">Show pages as</legend>
               <div class="govuk-radios govuk-radios--inline govuk-radios--small" data-module="govuk-radios">
                 <div class="govuk-radios__item">
-                  <input class="govuk-radios__input" id="sm-view-diagram" name="sm-view" type="radio" value="diagram" checked>
+                  <input class="govuk-radios__input" id="sm-view-diagram" name="sm-view" type="radio" value="diagram">
                   <label class="govuk-label govuk-radios__label" for="sm-view-diagram">Boxes</label>
                 </div>
                 <div class="govuk-radios__item">
-                  <input class="govuk-radios__input" id="sm-view-live" name="sm-view" type="radio" value="live">
+                  <input class="govuk-radios__input" id="sm-view-live" name="sm-view" type="radio" value="live" checked>
                   <label class="govuk-label govuk-radios__label" for="sm-view-live">Current service screenshots</label>
                 </div>
                 <div class="govuk-radios__item">
@@ -502,13 +502,13 @@ function renderHtml (svgDiagram, svgShots, svgLive) {
             <li><span class="sm-key sm-key--external"></span>Outside option 2</li>
           </ul>
         </div>
-        <div class="sm-scroll" id="sm-map-diagram">
+        <div class="sm-scroll" id="sm-map-diagram" hidden>
 ${svgDiagram}
         </div>
         <div class="sm-scroll" id="sm-map-shots" hidden>
 ${svgShots}
         </div>
-        <div class="sm-scroll" id="sm-map-live" hidden>
+        <div class="sm-scroll" id="sm-map-live">
 ${svgLive}
         </div>
         <p class="govuk-body govuk-!-font-size-16">Arrow labels are the button or link that goes there. Every question page also has a Back link, and Cancel or No returns to the page before. Screenshots show the top of each page. Current service screenshots show the same map with each option 2 page replaced by the equivalent screen from the current service (rwd-dev9), captured for the gap audits. Where there is no equivalent, the box says so.</p>
@@ -527,10 +527,10 @@ ${renderTables()}
       var radios = document.querySelectorAll('input[name="sm-view"]')
       function show (view) {
         views.forEach(function (v) { document.getElementById('sm-map-' + v).hidden = v !== view })
-        try { localStorage.setItem('sm-view', view) } catch (e) {}
+        try { localStorage.setItem('sm-view-2', view) } catch (e) {}
       }
       var saved = null
-      try { saved = localStorage.getItem('sm-view') } catch (e) {}
+      try { saved = localStorage.getItem('sm-view-2') } catch (e) {}
       for (var i = 0; i < radios.length; i++) {
         radios[i].addEventListener('change', function () { show(this.value) })
         if (saved && radios[i].value === saved) { radios[i].checked = true; show(saved) }

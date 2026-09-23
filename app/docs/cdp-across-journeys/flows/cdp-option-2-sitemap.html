@@ -88,11 +88,11 @@
               <legend class="govuk-fieldset__legend govuk-fieldset__legend--s govuk-!-margin-bottom-1">Show pages as</legend>
               <div class="govuk-radios govuk-radios--inline govuk-radios--small" data-module="govuk-radios">
                 <div class="govuk-radios__item">
-                  <input class="govuk-radios__input" id="sm-view-diagram" name="sm-view" type="radio" value="diagram" checked>
+                  <input class="govuk-radios__input" id="sm-view-diagram" name="sm-view" type="radio" value="diagram">
                   <label class="govuk-label govuk-radios__label" for="sm-view-diagram">Boxes</label>
                 </div>
                 <div class="govuk-radios__item">
-                  <input class="govuk-radios__input" id="sm-view-live" name="sm-view" type="radio" value="live">
+                  <input class="govuk-radios__input" id="sm-view-live" name="sm-view" type="radio" value="live" checked>
                   <label class="govuk-label govuk-radios__label" for="sm-view-live">Current service screenshots</label>
                 </div>
                 <div class="govuk-radios__item">
@@ -110,7 +110,7 @@
             <li><span class="sm-key sm-key--external"></span>Outside option 2</li>
           </ul>
         </div>
-        <div class="sm-scroll" id="sm-map-diagram">
+        <div class="sm-scroll" id="sm-map-diagram" hidden>
 <svg xmlns="http://www.w3.org/2000/svg" width="3520" height="2168" viewBox="0 0 3520 2168" role="img" aria-labelledby="sm-title-diagram"><title id="sm-title-diagram">Sitemap of CDP option 2: the regulator index and the pages in each of its 7 workflows</title>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d70b8"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#505a5f"/></marker><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#ffffff" stop-opacity="1"/></linearGradient></defs>
 <rect x="376" y="20" width="3134" height="258" rx="6" fill="#f3f2f1"/>
@@ -428,7 +428,7 @@
 <rect x="1140.8" y="4867.5" width="127.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1204.4" y="4882.5" class="sm-elabel" text-anchor="middle">Submission history</text>
 </svg>
         </div>
-        <div class="sm-scroll" id="sm-map-live" hidden>
+        <div class="sm-scroll" id="sm-map-live">
 <svg xmlns="http://www.w3.org/2000/svg" width="4040" height="5039" viewBox="0 0 4040 5039" role="img" aria-labelledby="sm-title-live"><title id="sm-title-live">Sitemap of CDP option 2: the regulator index and the pages in each of its 7 workflows, each shown as the equivalent screen of the current service</title>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d70b8"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#505a5f"/></marker><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#ffffff" stop-opacity="1"/></linearGradient></defs>
 <rect x="436" y="20" width="3594" height="640" rx="6" fill="#f3f2f1"/>
@@ -636,10 +636,10 @@
       var radios = document.querySelectorAll('input[name="sm-view"]')
       function show (view) {
         views.forEach(function (v) { document.getElementById('sm-map-' + v).hidden = v !== view })
-        try { localStorage.setItem('sm-view', view) } catch (e) {}
+        try { localStorage.setItem('sm-view-2', view) } catch (e) {}
       }
       var saved = null
-      try { saved = localStorage.getItem('sm-view') } catch (e) {}
+      try { saved = localStorage.getItem('sm-view-2') } catch (e) {}
       for (var i = 0; i < radios.length; i++) {
         radios[i].addEventListener('change', function () { show(this.value) })
         if (saved && radios[i].value === saved) { radios[i].checked = true; show(saved) }
