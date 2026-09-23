@@ -50,6 +50,8 @@ function waitForEnter (hint) {
   if (!/^https?:\/\//.test(url)) url = 'https://' + url
   const host = new URL(url).hostname
   const out = process.env.LIVE_AUTH_STATE || path.join(CONFIG_DIR, host.split('.')[0] + '.auth.json')
+  const rel = path.relative(process.cwd(), path.resolve(out))
+  if (!rel.startsWith('..') && !path.isAbsolute(rel)) { console.error('Refusing to save a session inside the working directory (' + out + '). Leave LIVE_AUTH_STATE unset to use ' + CONFIG_DIR + '.'); process.exit(1) }
 
   const browser = await chromium.launch({ headless: false })
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } })

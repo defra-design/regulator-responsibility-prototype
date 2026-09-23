@@ -48,6 +48,14 @@
  * - Refuse and cancel registration accept an empty reason and advance, so
  *   they are filled with placeholder text and never submitted empty.
  * - SITE BUG: an empty organisation search returns the generic error page.
+ *
+ * EMPTY SUBMITS (security review, 23 Sep 2026)
+ *   Only the two add-team-member forms are submitted empty: their next page
+ *   is another form. Removed: the empty submits on the grant, packaging
+ *   accept and org-details accept confirmation pages, and on the applications
+ *   reject, transfer, packaging reject and org-details reject reason pages.
+ *   Each was one step from changing data and relied on the site's
+ *   validation, which already failed once (Query).
  * Not included by design: Submit offline payment, Export, Download, Sign out.
  */
 const { chromium } = require('playwright')
@@ -67,7 +75,8 @@ async function search (s, listUrl, field, term) {
   await s.page.locator('input[name=' + field + ']').fill(term)
   await s.nav(function () { return s.page.getByRole('button', { name: 'Apply filters' }).click() })
 }
-// Empty-submit a form that is believed to validate, but prove it stayed put; if the site acted instead, say so in the note.
+// Empty-submit a form, then prove it stayed put. ONLY on a form whose next page is known not to act (see SKILL.md "The data rule");
+// never on a confirmation page or on a reason page whose Continue acts at once or leads somewhere unverified.
 async function submitEmptyChecked (s, stayOn, folder, name) {
   await s.submitEmpty()
   const stayed = s.page.url().includes(stayOn)
@@ -133,10 +142,8 @@ module.exports = {
         await s.applyFilter(APPS, ['IsDelegatedUserTypeChecked']); await s.nav(function () { return s.page.getByRole('button', { name: 'View' }).nth(1).click() }); await s.shot(j + '/02-view', 'detail-delegated-person')
         await s.shot(j + '/03-accept', 'detail-accept-button', 'Accept has no page of its own: it posts journeyType=Accept from the detail page. Not pressed — Reject from the same page acts with no confirmation, so Accept is assumed to as well')
         await s.clickButton('Reject'); await s.shot(j + '/04-reject', 'reason', 'Not submitted. SITE BUG: Continue rejects the application at once with no confirmation page (verified 23 Sep 2026)')
-        await submitEmptyChecked(s, 'enrolment-decision', j + '/04-reject', 'reason-error')
         await s.go(APPS); await s.applyFilter(APPS, ['IsApprovedUserTypeChecked']); await s.nav(function () { return s.page.getByRole('button', { name: 'View' }).nth(1).click() })
         await s.clickLink('Transfer to another environmental regulator'); await s.shot(j + '/05-transfer', 'choose-regulator', 'Not submitted. Not followed past this step: the step after choosing a regulator is unverified and sibling forms act at once')
-        await submitEmptyChecked(s, 'transfer-application', j + '/05-transfer', 'choose-regulator-error')
         await s.clearFilters(APPS)
       }
     },
@@ -154,7 +161,7 @@ module.exports = {
         await s.applyFilter(REG, ['IsResubmissionPendingRegistrationChecked']); await s.clickRow(REG_ROW); await s.shot(j + '/02-view', 'detail-granted-resubmission-pending')
         // actions on a pending record
         await s.applyFilter(REG, ['IsStatusPendingChecked']); await s.clickRow(REG_ROW)
-        await s.clickLink('Grant registration'); await s.shot(j + '/03-grant', 'confirm', 'Not submitted'); await submitEmptyChecked(s, 'submissions-grant', j + '/03-grant', 'confirm-error')
+        await s.clickLink('Grant registration'); await s.shot(j + '/03-grant', 'confirm', 'Not submitted')
         await s.page.goBack(); await s.page.goBack(); await s.page.waitForLoadState('networkidle')
         await s.clickLink('Query registration'); await s.shot(j + '/04-query', 'reason', 'Not submitted. SITE BUG: an empty submit is accepted and changes the status to Queried, so there is no empty-submit capture and no confirmation page')
         await s.page.goBack(); await s.page.waitForLoadState('networkidle')
@@ -182,9 +189,8 @@ module.exports = {
         await search(s, PKG, 'SearchOrganisationName', 'LTD'); await s.shot(j + '/01-browse', 'list-searched', 'Search term: LTD')
         for (const st of statuses.slice(0, 4)) { await s.applyFilter(PKG, [st[0]]); await s.clickRow(); await s.shot(j + '/02-view', 'detail-' + st[1]) }
         await s.applyFilter(PKG, ['IsPendingSubmissionChecked']); await s.clickRow()
-        await s.clickLink('Accept'); await s.shot(j + '/03-accept', 'confirm', 'Not submitted'); await submitEmptyChecked(s, 'submission-confirm', j + '/03-accept', 'confirm-error')
+        await s.clickLink('Accept'); await s.shot(j + '/03-accept', 'confirm', 'Not submitted')
         await s.go(PKG); await s.clickRow(); await s.clickLink('Reject'); await s.shot(j + '/04-reject', 'reason', 'Not submitted. Not followed past this step: whether Continue confirms or rejects at once is unverified, and the org-details Reject form of the same shape rejects at once')
-        await submitEmptyChecked(s, 'submission-reject', j + '/04-reject', 'reason-error')
         await s.clearFilters(PKG)
       }
     },
@@ -203,9 +209,8 @@ module.exports = {
           if (await s.page.locator('main form[method=post] button').count()) { await s.clickRow('main form[method=post] button'); await s.shot(j + '/02-view', 'detail-' + st[1]) } else console.log('  – no ' + st[1] + ' rows, no detail captured')
         }
         await s.go(ORG + '?clearFilters=True'); await s.clickRow('main form[method=post] button')
-        await s.clickButton('Accept'); await s.shot(j + '/03-accept', 'confirm', 'Not submitted'); await submitEmptyChecked(s, 'submission-confirm', j + '/03-accept', 'confirm-error')
+        await s.clickButton('Accept'); await s.shot(j + '/03-accept', 'confirm', 'Not submitted')
         await s.go('/regulators/organisation-details-submission'); await s.clickButton('Reject'); await s.shot(j + '/04-reject', 'reason', 'Not submitted. SITE BUG: Continue rejects the submission at once with no confirmation page (verified 23 Sep 2026)')
-        await submitEmptyChecked(s, 'submission-reject', j + '/04-reject', 'reason-error')
         await s.go(ORG + '?clearFilters=True')
       }
     },

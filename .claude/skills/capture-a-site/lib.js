@@ -7,16 +7,18 @@
  *   const { open } = require('./lib')
  *   const s = await open({ start: 'https://service.example/home' })   // throws with instructions if no valid session
  *   await s.go('/some/page'); await s.shot('01-home', 'home', 'note')
- *   await s.commit('03-apps/04-reject', 'success', () => s.page.getByRole('button', { name: 'Continue' }).click(), 'Rejected')
  *   await s.close()
- *
- * opts.changeData (capture.js --change-data) decides whether commit() presses a
- * final confirm. It is false unless the user chose it at setup.
  *
  * Env:
  *   LIVE_SERVICE_URL   start URL (origin is used for relative paths)
  *   LIVE_AUTH_STATE    session file (default ~/.config/capture-a-site/<host>.auth.json)
- *   LIVE_OUT_DIR       output folder (default ~/Desktop/<host>-screens)
+ *   LIVE_OUT_DIR       output folder (default ~/Desktop/<site>-screens)
+ *
+ * Safety (see SKILL.md "The data rule" and "The credential rule"):
+ *   - the session file must sit outside the current working directory (the repo)
+ *   - clickButton/clickLink refuse final-confirm names (Yes, Confirm, Delete, Send, Submit, Save ...)
+ *   - submitEmpty refuses on a confirmation page ("Are you sure", or a Yes radio)
+ * These are a safety net, not permission: flow files must still never reach for a final confirm.
  */
 const fs = require('fs')
 const path = require('path')
@@ -44,6 +46,15 @@ function settings (start) {
   }
 }
 
+// Never keep a session inside the working directory: it is a bearer credential and could be committed.
+function assertOutsideRepo (file) {
+  const rel = path.relative(process.cwd(), path.resolve(file))
+  if (!rel.startsWith('..') && !path.isAbsolute(rel)) throw new Error('Refusing to use a session file inside the working directory (' + file + '). Keep sessions in ' + CONFIG_DIR + '.')
+}
+
+// Button and link names that press a final confirm. Refused outright; the capture stops on the page before.
+const FINAL_CONFIRM = /^\s*(yes\b|confirm|delete|send\b|send invitation|submit|save\b|save and|approve|pay\b|sign out)/i
+
 function loadManifest (OUT) { try { return JSON.parse(fs.readFileSync(path.join(OUT, 'manifest.json'), 'utf8')) } catch (e) { return [] } }
 
 function noSession (why, url) {
@@ -53,6 +64,7 @@ function noSession (why, url) {
 async function open (opts) {
   opts = opts || {}
   const S = settings(opts.start)
+  assertOutsideRepo(S.AUTH)
   if (!fs.existsSync(S.AUTH)) throw noSession('No saved session at ' + S.AUTH, S.START)
   const browser = await chromium.launch({ headless: opts.headless !== false })
   const context = await browser.newContext({ storageState: S.AUTH, viewport: { width: 1280, height: 900 } })
@@ -63,7 +75,7 @@ async function open (opts) {
   // Validate the session once: an expired one bounces to the identity provider or a sign-in path.
   await page.goto(S.START, { waitUntil: 'networkidle' })
   const landed = new URL(page.url())
-  if (landed.hostname !== S.HOST || /sign[-_]?in|login/i.test(landed.pathname)) { await browser.close(); throw noSession('Session at ' + S.AUTH + ' has expired (landed on ' + page.url() + ').', S.START) }
+  if (landed.hostname !== S.HOST || /sign[-_]?in|login/i.test(landed.pathname)) { await browser.close(); throw noSession('Session at ' + S.AUTH + ' has expired (landed on ' + landed.origin + landed.pathname + ').', S.START) }
 
   const MANIFEST = path.join(S.OUT, 'manifest.json')
   const go = async function (u) { await page.goto(u.startsWith('http') ? u : S.ORIGIN + u, { waitUntil: 'networkidle' }) }
@@ -102,23 +114,18 @@ async function open (opts) {
   }
   // Rows may be <button type=submit> styled as links and detail pages session-scoped, so click through rather than open URLs.
   const clickRow = async function (selector) { await nav(function () { return page.locator(selector || 'main form[method=post] button:not([name])').first().click() }) }
-  const clickLink = async function (name) { await nav(function () { return page.getByRole('link', { name: name }).click() }) }
-  const clickButton = async function (name) { await nav(function () { return page.getByRole('button', { name: name }).first().click() }) }
+  const guard = function (name) { if (FINAL_CONFIRM.test(name)) throw new Error('Refused to press "' + name + '": it looks like a final confirm, and this skill never changes data. Capture the page before it instead.') }
+  const clickLink = async function (name) { guard(name); await nav(function () { return page.getByRole('link', { name: name }).click() }) }
+  const clickButton = async function (name) { guard(name); await nav(function () { return page.getByRole('button', { name: name }).first().click() }) }
   // Submits the visible form with NOTHING filled in, to capture a validation error. Only use on forms known to validate — see SKILL.md.
-  const submitEmpty = async function () { const b = page.locator('main form button[type=submit], main button.govuk-button').last(); await b.scrollIntoViewIfNeeded(); await nav(function () { return b.click() }) }
-
-  // The final confirm of a branch. Stop mode (default): not pressed, logged only. Change-data mode: pressed, and the
-  // resulting page captured with a DATA CHANGED note so the index highlights it and the handover can list it.
-  const changeData = !!opts.changeData
-  const commit = async function (flow, name, action, note) {
-    if (!changeData) { console.log('  ⏹ ' + flow + ': stopped before the final confirm (' + name + ')'); return false }
-    await nav(action)
-    await shot(flow, name, 'DATA CHANGED: ' + (note || 'final confirm pressed') + ' (' + page.url() + ')')
-    return true
+  const submitEmpty = async function () {
+    const h1 = await page.locator('h1').first().innerText().catch(function () { return '' })
+    if (/are you sure/i.test(h1) || await page.getByRole('radio', { name: /^yes$/i }).count()) throw new Error('Refused to submit "' + h1.trim() + '": it is a confirmation page, one step from changing data.')
+    const b = page.locator('main form button[type=submit], main button.govuk-button').last(); await b.scrollIntoViewIfNeeded(); const label = (await b.innerText().catch(function () { return '' })).trim(); guard(label); await nav(function () { return b.click() })
   }
 
   const close = async function () { await context.storageState({ path: S.AUTH }); await browser.close() }
-  return Object.assign({ browser: browser, context: context, page: page, go: go, shot: shot, nav: nav, dismissCookies: dismissCookies, clearFilters: clearFilters, applyFilter: applyFilter, clickRow: clickRow, clickLink: clickLink, clickButton: clickButton, submitEmpty: submitEmpty, commit: commit, changeData: changeData, close: close }, S)
+  return Object.assign({ browser: browser, context: context, page: page, go: go, shot: shot, nav: nav, dismissCookies: dismissCookies, clearFilters: clearFilters, applyFilter: applyFilter, clickRow: clickRow, clickLink: clickLink, clickButton: clickButton, submitEmpty: submitEmpty, close: close }, S)
 }
 
-module.exports = { open: open, settings: settings, loadManifest: loadManifest, CONFIG_DIR: CONFIG_DIR }
+module.exports = { open: open, settings: settings, loadManifest: loadManifest, assertOutsideRepo: assertOutsideRepo, CONFIG_DIR: CONFIG_DIR }
