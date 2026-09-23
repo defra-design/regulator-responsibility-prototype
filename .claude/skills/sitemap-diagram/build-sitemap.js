@@ -1,46 +1,58 @@
 #!/usr/bin/env node
 /*
- * build-option-2-sitemap.js — render the CDP option 2 sitemap doc from its
- * model, in three views the reader toggles between:
- *   - diagram: one box per page, typed by its role (start, page, question,
- *     result, outside option 2)
- *   - shots: the same layout with a cropped screenshot of each option 2 page
+ * build-sitemap.js — render a sitemap doc from its model, in up to three views
+ * the reader toggles between:
+ *   - diagram: one box per page, typed by its role (hub, page, decision,
+ *     outcome, external)
+ *   - shots: the same layout with a cropped screenshot of each prototype page
  *     in place of the box
- *   - live: the same layout again, with the equivalent screen of the current
- *     service (rwd-dev9) in place of each box, so the two can be compared
- *     page for page; pages with no equivalent show a note instead
+ *   - live: the same layout again, with the equivalent screen of another
+ *     service (e.g. the current live service) in place of each box, so the two
+ *     can be compared page for page; pages with no equivalent show a note
  *
- * The model (app/docs/cdp-across-journeys/flows/cdp-option-2-sitemap.sitemap.json)
- * holds the bands, nodes and edges. Each node's `shot` names the captured
- * screen it shows, as "<group>|<scenario name>|<step id>" — a step in one of
- * the userflow captures produced by .claude/skills/userflow-diagram/capture-flow.js.
- * Each node's `live` is the repo path of the current-service screenshot for
- * that page (the "before" screenshots the gap audits use, plus a few under
- * app/assets/images/docs/cdp-option-2-sitemap/); `liveNote` replaces it
- * where there is no equivalent screen.
+ * The model (app/docs/<topic>/flows/<slug>.sitemap.json) holds the bands,
+ * nodes and edges, plus the doc's own copy (intro, links, legend, view labels,
+ * footnote). Each node's `shot` names the captured screen it shows, as
+ * "<group>|<scenario name>|<step id>" — a step in one of the userflow captures
+ * produced by .claude/skills/userflow-diagram/capture-flow.js. Each node's
+ * `live` is the repo path of an equivalent screenshot; `liveNote` replaces it
+ * where there is no equivalent screen. A view is only drawn when the model
+ * lists it in `views`.
  *
  * Usage (dev server running):
- *   node .claude/skills/userflow-diagram/capture-flow.js app/docs/cdp-across-journeys/flows/cdp-option-2-journeys.flow.json <scratch>/shots
- *   node .claude/skills/userflow-diagram/capture-flow.js app/docs/cdp-across-journeys/flows/cdp-option-2-sitemap-extra.flow.json <scratch>/shots-extra
- *   node scripts/build-option-2-sitemap.js <scratch>/shots <scratch>/shots-extra
+ *   node .claude/skills/userflow-diagram/capture-flow.js <journeys.flow.json> <scratch>/shots
+ *   node .claude/skills/sitemap-diagram/build-sitemap.js <model.sitemap.json> <scratch>/shots [<more captureDirs>...]
  *
- * Writes app/docs/cdp-across-journeys/flows/cdp-option-2-sitemap.html.
- * Capture at CAPTURE_SCALE=1 — the tiles are downscaled anyway.
+ * Writes <slug>.html next to the model. Capture at CAPTURE_SCALE=1 — the
+ * tiles are downscaled anyway.
  */
 const fs = require('fs')
 const path = require('path')
 const { chromium } = require('playwright')
 
-const ROOT = path.join(__dirname, '..')
-const MODEL = path.join(ROOT, 'app/docs/cdp-across-journeys/flows/cdp-option-2-sitemap.sitemap.json')
-const OUT = path.join(ROOT, 'app/docs/cdp-across-journeys/flows/cdp-option-2-sitemap.html')
+const ROOT = path.join(__dirname, '../../..')
 
-const captureDirs = process.argv.slice(2)
-if (!captureDirs.length) {
-  console.error('Usage: node scripts/build-option-2-sitemap.js <captureDir> [<captureDir>...]')
+const MODEL = process.argv[2] ? path.resolve(process.argv[2]) : null
+const captureDirs = process.argv.slice(3)
+if (!MODEL || !/\.sitemap\.json$/.test(MODEL)) {
+  console.error('Usage: node .claude/skills/sitemap-diagram/build-sitemap.js <model.sitemap.json> [<captureDir>...]')
   process.exit(1)
 }
 const model = JSON.parse(fs.readFileSync(MODEL, 'utf8'))
+const OUT = path.join(path.dirname(MODEL), model.slug + '.html')
+const DOC_URL = '/docs/' + path.relative(path.join(ROOT, 'app/docs'), OUT).replace(/\.html$/, '')
+
+// Views in the order their maps sit in the page; the model's `views` array
+// sets which are drawn, their radio labels and order, and `defaultView` the
+// one shown first.
+const VIEW_ORDER = ['diagram', 'shots', 'live']
+const viewConfig = {}
+;(model.views || [{ id: 'diagram', label: 'Boxes' }, { id: 'shots', label: 'Screenshots' }]).forEach(function (v) { viewConfig[v.id] = v })
+const activeViews = VIEW_ORDER.filter(function (v) { return viewConfig[v] })
+const radioViews = (model.views || []).map(function (v) { return v.id }).filter(function (v) { return viewConfig[v] })
+const defaultView = model.defaultView || activeViews[0]
+const storageKey = model.storageKey || 'sm-view-' + model.slug
+const LEGEND_ORDER = ['hub', 'page', 'decision', 'outcome', 'external']
 
 // ---------------------------------------------------------------------------
 // Captured screens, keyed "group|scenario|step"
@@ -87,6 +99,10 @@ function esc (s) {
   return String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#x27;')
+}
+// Body copy only needs &, < and > escaped, so apostrophes stay as written.
+function escText (s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 }
 function r1 (n) { return Math.round(n * 10) / 10 }
 
@@ -276,8 +292,8 @@ function renderSvg (view, images) {
   const g = L.g
   const out = []
   out.push('<svg xmlns="http://www.w3.org/2000/svg" width="' + L.width + '" height="' + L.height + '" viewBox="0 0 ' + L.width + ' ' + L.height +
-    '" role="img" aria-labelledby="sm-title-' + view + '"><title id="sm-title-' + view + '">Sitemap of CDP option 2: the regulator index and the pages in each of its 7 workflows' +
-    (view === 'shots' ? ', shown as screenshots' : view === 'live' ? ', each shown as the equivalent screen of the current service' : '') + '</title>')
+    '" role="img" aria-labelledby="sm-title-' + view + '"><title id="sm-title-' + view + '">' + esc(model.mapLabel || model.title) +
+    esc(viewConfig[view].labelSuffix || '') + '</title>')
   out.push('<defs>' +
     '<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="' + COLOURS.blue + '"/></marker>' +
     '<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="' + COLOURS.grey + '"/></marker>' +
@@ -357,7 +373,7 @@ async function buildImages () {
 // ---------------------------------------------------------------------------
 // Page
 // ---------------------------------------------------------------------------
-function renderHtml (svgDiagram, svgShots, svgLive) {
+function renderHtml (svgs) {
   const pageCount = model.bands.reduce(function (n, b) { return n + b.nodes.filter(function (x) { return x.type !== 'outcome' }).length }, 0)
   return `<!DOCTYPE html>
 <html lang="en" class="govuk-template">
@@ -438,9 +454,7 @@ function renderHtml (svgDiagram, svgShots, svgLive) {
 
     <main class="govuk-main-wrapper" id="main-content">
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">${esc(model.title)}</h1>
-      <p class="govuk-body-l">${pageCount} pages across the 7 workflows on option 2's regulator index. Select a page on the map to open it in the prototype.</p>
-      <p class="govuk-body"><a class="govuk-link" href="/docs/cdp-across-journeys/flows/cdp-option-2-journeys">Every journey, screen by screen</a> &middot; <a class="govuk-link" href="/docs/cdp-across-journeys/audits/cdp-option-2-every-screen-side-by-side">Every screen side by side with the current service</a></p>
-
+${model.intro ? '      <p class="govuk-body-l">' + escText(model.intro.replace('{pageCount}', pageCount)) + '</p>\n' : ''}${(model.links || []).length ? '      <p class="govuk-body">' + model.links.map(function (l) { return '<a class="govuk-link" href="' + esc(l.href) + '">' + escText(l.text) + '</a>' }).join(' &middot; ') + '</p>\n' : ''}
       <section id="map" class="sm-bleed">
         <h2 class="govuk-heading-l govuk-!-margin-top-6">The map</h2>
         <div class="sm-controls">
@@ -448,39 +462,23 @@ function renderHtml (svgDiagram, svgShots, svgLive) {
             <fieldset class="govuk-fieldset">
               <legend class="govuk-fieldset__legend govuk-fieldset__legend--s govuk-!-margin-bottom-1">Show pages as</legend>
               <div class="govuk-radios govuk-radios--inline govuk-radios--small" data-module="govuk-radios">
-                <div class="govuk-radios__item">
-                  <input class="govuk-radios__input" id="sm-view-diagram" name="sm-view" type="radio" value="diagram">
-                  <label class="govuk-label govuk-radios__label" for="sm-view-diagram">Boxes</label>
+${radioViews.map(function (v) {
+    return `                <div class="govuk-radios__item">
+                  <input class="govuk-radios__input" id="sm-view-${v}" name="sm-view" type="radio" value="${v}"${v === defaultView ? ' checked' : ''}>
+                  <label class="govuk-label govuk-radios__label" for="sm-view-${v}">${escText(viewConfig[v].label)}</label>
                 </div>
-                <div class="govuk-radios__item">
-                  <input class="govuk-radios__input" id="sm-view-live" name="sm-view" type="radio" value="live" checked>
-                  <label class="govuk-label govuk-radios__label" for="sm-view-live">Current service screenshots</label>
-                </div>
-                <div class="govuk-radios__item">
-                  <input class="govuk-radios__input" id="sm-view-shots" name="sm-view" type="radio" value="shots">
-                  <label class="govuk-label govuk-radios__label" for="sm-view-shots">CDP screenshots</label>
-                </div>
-              </div>
+`
+  }).join('')}              </div>
             </fieldset>
           </div>
           <ul class="sm-legend">
-            <li><span class="sm-key sm-key--hub"></span>Where a workflow starts</li>
-            <li><span class="sm-key sm-key--page"></span>Page</li>
-            <li><span class="sm-key sm-key--decision"></span>Question or confirmation</li>
-            <li><span class="sm-key sm-key--outcome"></span>Result of a decision</li>
-            <li><span class="sm-key sm-key--external"></span>Outside option 2</li>
-          </ul>
+${LEGEND_ORDER.filter(function (k) { return model.legend && model.legend[k] }).map(function (k) {
+    return '            <li><span class="sm-key sm-key--' + k + '"></span>' + escText(model.legend[k]) + '</li>\n'
+  }).join('')}          </ul>
         </div>
-        <div class="sm-scroll" id="sm-map-diagram" hidden>
-${svgDiagram}
-        </div>
-        <div class="sm-scroll" id="sm-map-shots" hidden>
-${svgShots}
-        </div>
-        <div class="sm-scroll" id="sm-map-live">
-${svgLive}
-        </div>
-        <p class="govuk-body govuk-!-font-size-16">Arrow labels are the button or link that goes there. Every question page also has a Back link, and Cancel or No returns to the page before. Screenshots show the top of each page. Current service screenshots show the same map with each option 2 page replaced by the equivalent screen from the current service (rwd-dev9), captured for the gap audits. Where there is no equivalent, the box says so.</p>
+${activeViews.map(function (v) {
+    return '        <div class="sm-scroll" id="sm-map-' + v + '"' + (v === defaultView ? '' : ' hidden') + '>\n' + svgs[v] + '\n        </div>\n'
+  }).join('')}${model.footnote ? '        <p class="govuk-body govuk-!-font-size-16">' + escText(model.footnote) + '</p>' : ''}
       </section>
 
     </main>
@@ -488,14 +486,14 @@ ${svgLive}
 
   <script>
     (function () {
-      var views = ['diagram', 'shots', 'live']
+      var views = ${JSON.stringify(activeViews).replace(/"/g, "'").replace(/,/g, ', ')}
       var radios = document.querySelectorAll('input[name="sm-view"]')
       function show (view) {
         views.forEach(function (v) { document.getElementById('sm-map-' + v).hidden = v !== view })
-        try { localStorage.setItem('sm-view-2', view) } catch (e) {}
+        try { localStorage.setItem('${storageKey}', view) } catch (e) {}
       }
       var saved = null
-      try { saved = localStorage.getItem('sm-view-2') } catch (e) {}
+      try { saved = localStorage.getItem('${storageKey}') } catch (e) {}
       for (var i = 0; i < radios.length; i++) {
         radios[i].addEventListener('change', function () { show(this.value) })
         if (saved && radios[i].value === saved) { radios[i].checked = true; show(saved) }
@@ -508,8 +506,11 @@ ${svgLive}
 }
 
 ;(async () => {
-  const images = await buildImages()
-  const html = renderHtml(renderSvg('diagram', {}), renderSvg('shots', images), renderSvg('live', images))
+  const needsImages = activeViews.some(function (v) { return v !== 'diagram' })
+  const images = needsImages ? await buildImages() : {}
+  const svgs = {}
+  activeViews.forEach(function (v) { svgs[v] = renderSvg(v, v === 'diagram' ? {} : images) })
+  const html = renderHtml(svgs)
   fs.writeFileSync(OUT, html)
-  console.log('Wrote ' + path.relative(ROOT, OUT) + ' (' + Math.round(html.length / 1024) + ' KB) → /docs/cdp-across-journeys/flows/cdp-option-2-sitemap')
+  console.log('Wrote ' + path.relative(ROOT, OUT) + ' (' + Math.round(html.length / 1024) + ' KB) → ' + DOC_URL)
 })().catch(function (err) { console.error(err); process.exit(1) })
