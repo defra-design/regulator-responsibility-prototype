@@ -485,7 +485,7 @@ function renderHtml (svgDiagram, svgShots, svgLive) {
                 </div>
                 <div class="govuk-radios__item">
                   <input class="govuk-radios__input" id="sm-view-shots" name="sm-view" type="radio" value="shots">
-                  <label class="govuk-label govuk-radios__label" for="sm-view-shots">Option 2 screenshots</label>
+                  <label class="govuk-label govuk-radios__label" for="sm-view-shots">CDP screenshots</label>
                 </div>
                 <div class="govuk-radios__item">
                   <input class="govuk-radios__input" id="sm-view-live" name="sm-view" type="radio" value="live">
