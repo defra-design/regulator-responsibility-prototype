@@ -785,9 +785,14 @@ const DOCS_TOPICS = [
     description: 'Audits and thinking for the regulator account and team member journeys.'
   },
   {
+    slug: 'organisation-details',
+    title: 'Organisation details',
+    description: 'Audits and thinking for the organisation details submissions journey.'
+  },
+  {
     slug: 'manage-organisation',
-    title: 'Organisations and their approved people',
-    description: 'Audits and thinking for the organisation details submissions and the manage organisation and approved person journeys.'
+    title: 'Manage organisation and their approved person',
+    description: 'Audits and thinking for the manage organisation and approved person journey.'
   },
   {
     slug: 'design-patterns',
@@ -810,8 +815,8 @@ const DOCS_TOPIC_GROUPS = [
   {
     slug: 'cdp-migration',
     title: 'CDP migration',
-    description: 'Audits and design thinking for the regulator journeys as they move to CDP — registration, packaging data, approved and delegated people, manage your account, and organisations and their approved people.',
-    members: ['cdp-across-journeys', 'registration', 'packaging-data', 'approved-persons', 'manage-account', 'manage-organisation']
+    description: 'Audits and design thinking for the regulator journeys as they move to CDP — registration, packaging data, approved and delegated people, manage your account, organisation details, and manage organisation and their approved person.',
+    members: ['cdp-across-journeys', 'registration', 'packaging-data', 'approved-persons', 'manage-account', 'organisation-details', 'manage-organisation']
   }
 ];
 
