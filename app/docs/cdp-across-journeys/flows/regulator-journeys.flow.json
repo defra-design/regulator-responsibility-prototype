@@ -1,0 +1,1688 @@
+{
+  "title": "Every journey for regulators",
+  "description": "What happens in each regulator journey, screen by screen, from the list to the decision, in the current service and in the CDP design.",
+  "topic": "cdp-across-journeys",
+  "slug": "regulator-journeys",
+  "date": "2026-09-23",
+  "tileWidth": 550,
+  "viewsLegend": "Show journeys in",
+  "defaultView": "current",
+  "views": [
+    {
+      "id": "current",
+      "label": "Current service",
+      "scenarios": [
+        {
+          "group": "Manage your account",
+          "name": "Invite a team member",
+          "steps": [
+            {
+              "id": "team",
+              "screenshot": "app/assets/images/docs/cdp-option-2-manage-account-gaps/before--team-list.png",
+              "label": "Team list",
+              "maxHeight": 900,
+              "next": [
+                {
+                  "label": "Add team member",
+                  "rect": {
+                    "x": 60,
+                    "y": 340,
+                    "w": 150,
+                    "h": 22
+                  }
+                }
+              ]
+            },
+            {
+              "id": "email",
+              "screenshot": "app/assets/images/docs/cdp-option-2-manage-account-gaps/before--email.png",
+              "label": "Email address",
+              "next": [
+                {
+                  "label": "Continue",
+                  "rect": {
+                    "x": 202,
+                    "y": 343,
+                    "w": 99,
+                    "h": 37
+                  }
+                }
+              ]
+            },
+            {
+              "id": "type",
+              "screenshot": "app/assets/images/docs/cdp-option-2-manage-account-gaps/before--user-type.png",
+              "label": "User type",
+              "next": [
+                {
+                  "label": "Continue",
+                  "rect": {
+                    "x": 202,
+                    "y": 441,
+                    "w": 99,
+                    "h": 37
+                  }
+                }
+              ]
+            },
+            {
+              "id": "check",
+              "screenshot": "app/assets/images/docs/cdp-option-2-manage-account-gaps/before--check-details.png",
+              "label": "Check invitation details",
+              "next": [
+                {
+                  "label": "Send invite",
+                  "rect": {
+                    "x": 202,
+                    "y": 399,
+                    "w": 115,
+                    "h": 37
+                  }
+                }
+              ]
+            },
+            {
+              "id": "sent",
+              "screenshot": "app/assets/images/docs/cdp-option-2-sitemap/current-service--manage-account-invitation-sent.png",
+              "label": "Team list",
+              "note": "Invitation sent, with a success banner",
+              "maxHeight": 900
+            }
+          ]
+        },
+        {
+          "group": "Manage your account",
+          "name": "Remove a team member",
+          "steps": [
+            {
+              "id": "team",
+              "screenshot": "app/assets/images/docs/cdp-option-2-manage-account-gaps/before--team-list.png",
+              "label": "Team list",
+              "maxHeight": 900,
+              "next": [
+                {
+                  "label": "Remove",
+                  "rect": {
+                    "x": 954,
+                    "y": 2587,
+                    "w": 66,
+                    "h": 22
+                  }
+                }
+              ]
+            },
+            {
+              "id": "remove",
+              "screenshot": "app/assets/images/docs/cdp-option-2-manage-account-gaps/before--remove.png",
+              "label": "Remove a team member",
+              "next": [
+                {
+                  "label": "Remove",
+                  "rect": {
+                    "x": 298,
+                    "y": 408,
+                    "w": 89,
+                    "h": 37
+                  }
+                }
+              ]
+            },
+            {
+              "id": "removed",
+              "label": "Team list",
+              "missing": "Not captured on the current service",
+              "note": "Team member removed"
+            }
+          ]
+        },
+        {
+          "group": "Manage applications for approved and delegated people",
+          "name": "Accept an application",
+          "steps": [
+            {
+              "id": "list",
+              "screenshot": "app/assets/images/docs/cdp-option-2-approved-persons-gaps/before--current-service.png",
+              "label": "Applications list",
+              "maxHeight": 900,
+              "next": [
+                {
+                  "label": "View",
+                  "rect": {
+                    "x": 951,
+                    "y": 848,
+                    "w": 40,
+                    "h": 22
+                  }
+                }
+              ]
+            },
+            {
+              "id": "details",
+              "screenshot": "app/assets/images/docs/cdp-option-2-approved-persons-details-gaps/before--current-service-pending.png",
+              "label": "Application details",
+              "next": [
+                {
+                  "label": "Accept",
+                  "rect": {
+                    "x": 109,
+                    "y": 1194,
+                    "w": 81,
+                    "h": 37
+                  }
+                }
+              ]
+            },
+            {
+              "id": "accepted",
+              "screenshot": "app/assets/images/docs/cdp-option-2-sitemap/current-service--approved-persons-accepted.png",
+              "label": "Application details",
+              "note": "Application accepted, with a banner",
+              "maxHeight": 900
+            }
+          ]
+        },
+        {
+          "group": "Manage applications for approved and delegated people",
+          "name": "Reject an application",
+          "steps": [
+            {
+              "id": "list",
+              "screenshot": "app/assets/images/docs/cdp-option-2-approved-persons-gaps/before--current-service.png",
+              "label": "Applications list",
+              "maxHeight": 900,
+              "next": [
+                {
+                  "label": "View",
+                  "rect": {
+                    "x": 951,
+                    "y": 848,
+                    "w": 40,
+                    "h": 22
+                  }
+                }
+              ]
+            },
+            {
+              "id": "details",
+              "screenshot": "app/assets/images/docs/cdp-option-2-approved-persons-details-gaps/before--current-service-pending.png",
+              "label": "Application details",
+              "next": [
+                {
+                  "label": "Reject",
+                  "rect": {
+                    "x": 206,
+                    "y": 1194,
+                    "w": 76,
+                    "h": 37
+                  }
+                }
+              ]
+            },
+            {
+              "id": "reason",
+              "screenshot": "app/assets/images/docs/cdp-option-2-approved-persons-details-gaps/before--current-service-reject.png",
+              "label": "Reason for rejecting",
+              "next": [
+                {
+                  "label": "Continue",
+                  "rect": {
+                    "x": 49,
+                    "y": 486,
+                    "w": 99,
+                    "h": 37
+                  }
+                }
+              ]
+            },
+            {
+              "id": "rejected",
+              "label": "Application details",
+              "missing": "Not captured on the current service",
+              "note": "Application rejected"
+            }
+          ]
+        },
+        {
+          "group": "Manage registration submissions",
+          "name": "Grant a registration",
+          "steps": [
+            {
+              "id": "list",
+              "screenshot": "app/assets/images/docs/cdp-option-2-registration-gaps/before--current-service.png",
+              "label": "Registration list",
+              "maxHeight": 900,
+              "next": [
+                {
+                  "label": "Open submission",
+                  "rect": {
+                    "x": 224,
+                    "y": 1534,
+                    "w": 206,
+                    "h": 48
+                  }
+                }
+              ]
+            },
+            {
+              "id": "details",
+              "screenshot": "app/assets/images/docs/cdp-option-2-registration-details-gaps/before--current-service-details.png",
+              "label": "Registration details",
+              "maxHeight": 900,
+              "next": [
+                {
+                  "label": "Grant registration",
+                  "rect": {
+                    "x": 142,
+                    "y": 2817,
+                    "w": 169,
+                    "h": 37
+                  }
+                }
+              ]
+            },
+            {
+              "id": "grant",
+              "screenshot": "app/assets/images/docs/cdp-option-2-registration-details-gaps/before--current-service-grant.png",
+              "label": "Confirm grant",
+              "next": [
+                {
+                  "label": "Continue",
+                  "rect": {
+                    "x": 49,
+                    "y": 448,
+                    "w": 99,
+                    "h": 37
+                  }
+                }
+              ]
+            },
+            {
+              "id": "granted",
+              "label": "Registration details",
+              "missing": "Not captured on the current service",
+              "note": "Registration granted"
+            }
+          ]
+        },
+        {
+          "group": "Manage registration submissions",
+          "name": "Query a registration",
+          "steps": [
+            {
+              "id": "details",
+              "screenshot": "app/assets/images/docs/cdp-option-2-registration-details-gaps/before--current-service-details.png",
+              "label": "Registration details",
+              "maxHeight": 900,
+              "next": [
+                {
+                  "label": "Query registration",
+                  "rect": {
+                    "x": 331,
+                    "y": 2817,
+                    "w": 171,
+                    "h": 37
+                  }
+                }
+              ]
+            },
+            {
+              "id": "query",
+              "screenshot": "app/assets/images/docs/cdp-option-2-registration-details-gaps/before--current-service-query.png",
+              "label": "Reason for querying",
+              "next": [
+                {
+                  "label": "Continue",
+                  "rect": {
+                    "x": 49,
+                    "y": 611,
+                    "w": 100,
+                    "h": 38
+                  }
+                }
+              ]
+            },
+            {
+              "id": "queried",
+              "label": "Registration details",
+              "missing": "Not captured on the current service",
+              "note": "Registration queried"
+            }
+          ]
+        },
+        {
+          "group": "Manage registration submissions",
+          "name": "Refuse a registration",
+          "steps": [
+            {
+              "id": "details",
+              "screenshot": "app/assets/images/docs/cdp-option-2-registration-details-gaps/before--current-service-details.png",
+              "label": "Registration details",
+              "maxHeight": 900,
+              "next": [
+                {
+                  "label": "Refuse registration",
+                  "rect": {
+                    "x": 562,
+                    "y": 2817,
+                    "w": 178,
+                    "h": 37
+                  }
+                }
+              ]
+            },
+            {
+              "id": "refuse",
+              "screenshot": "app/assets/images/docs/cdp-option-2-registration-details-gaps/before--current-service-refuse.png",
+              "label": "Reason for refusing",
+              "next": [
+                {
+                  "label": "Continue",
+                  "rect": {
+                    "x": 49,
+                    "y": 611,
+                    "w": 100,
+                    "h": 38
+                  }
+                }
+              ]
+            },
+            {
+              "id": "refused",
+              "label": "Registration details",
+              "missing": "Not captured on the current service",
+              "note": "Registration refused"
+            }
+          ]
+        },
+        {
+          "group": "Manage packaging data submissions",
+          "name": "Accept a submission",
+          "steps": [
+            {
+              "id": "list",
+              "screenshot": "app/assets/images/docs/cdp-option-2-packaging-data-gaps/before--current-service-pending.png",
+              "label": "Packaging data list",
+              "maxHeight": 900,
+              "next": [
+                {
+                  "label": "Open submission",
+                  "rect": {
+                    "x": 202,
+                    "y": 1566,
+                    "w": 152,
+                    "h": 68
+                  }
+                }
+              ]
+            },
+            {
+              "id": "details",
+              "screenshot": "app/assets/images/docs/cdp-option-2-packaging-data-details-gaps/before--current-service-pending.png",
+              "label": "Submission details",
+              "next": [
+                {
+                  "label": "Accept",
+                  "rect": {
+                    "x": 224,
+                    "y": 1105,
+                    "w": 82,
+                    "h": 37
+                  }
+                }
+              ]
+            },
+            {
+              "id": "accept",
+              "screenshot": "app/assets/images/docs/cdp-option-2-packaging-data-details-gaps/before--current-service-accept.png",
+              "label": "Confirm accept",
+              "next": [
+                {
+                  "label": "Continue",
+                  "rect": {
+                    "x": 49,
+                    "y": 413,
+                    "w": 99,
+                    "h": 37
+                  }
+                }
+              ]
+            },
+            {
+              "id": "accepted",
+              "screenshot": "app/assets/images/docs/cdp-option-2-sitemap/current-service--packaging-data-accepted.png",
+              "label": "Packaging data list",
+              "note": "Submission accepted, with a success banner",
+              "maxHeight": 900
+            }
+          ]
+        },
+        {
+          "group": "Manage packaging data submissions",
+          "name": "Reject a submission",
+          "steps": [
+            {
+              "id": "details",
+              "screenshot": "app/assets/images/docs/cdp-option-2-packaging-data-details-gaps/before--current-service-pending.png",
+              "label": "Submission details",
+              "next": [
+                {
+                  "label": "Reject",
+                  "rect": {
+                    "x": 322,
+                    "y": 1105,
+                    "w": 75,
+                    "h": 37
+                  }
+                }
+              ]
+            },
+            {
+              "id": "reject",
+              "screenshot": "app/assets/images/docs/cdp-option-2-packaging-data-details-gaps/before--current-service-reject.png",
+              "label": "Reason for rejecting",
+              "next": [
+                {
+                  "label": "Continue",
+                  "rect": {
+                    "x": 49,
+                    "y": 776,
+                    "w": 99,
+                    "h": 37
+                  }
+                }
+              ]
+            },
+            {
+              "id": "rejected",
+              "screenshot": "app/assets/images/docs/cdp-option-2-sitemap/current-service--packaging-data-rejected.png",
+              "label": "Packaging data list",
+              "note": "Submission rejected, with a success banner",
+              "maxHeight": 900
+            }
+          ]
+        },
+        {
+          "group": "Manage organisation details submissions",
+          "name": "Accept a submission",
+          "steps": [
+            {
+              "id": "list",
+              "screenshot": "app/assets/images/docs/cdp-option-2-organisation-details-gaps/before--current-service.png",
+              "label": "Organisation details list",
+              "maxHeight": 900,
+              "next": [
+                {
+                  "label": "Open submission",
+                  "rect": {
+                    "x": 213,
+                    "y": 1412,
+                    "w": 127,
+                    "h": 22
+                  }
+                }
+              ]
+            },
+            {
+              "id": "details",
+              "screenshot": "app/assets/images/docs/cdp-option-2-organisation-details-submission-gaps/before--submission-details.png",
+              "label": "Submission details",
+              "next": [
+                {
+                  "label": "Accept",
+                  "rect": {
+                    "x": 235,
+                    "y": 1320,
+                    "w": 81,
+                    "h": 37
+                  }
+                }
+              ]
+            },
+            {
+              "id": "decide",
+              "screenshot": "app/assets/images/docs/cdp-option-2-organisation-details-submission-gaps/before--accept.png",
+              "label": "Confirm accept",
+              "next": [
+                {
+                  "label": "Continue",
+                  "rect": {
+                    "x": 214,
+                    "y": 413,
+                    "w": 98,
+                    "h": 37
+                  }
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "screenshot": "app/assets/images/docs/cdp-option-2-sitemap/current-service--organisation-details-accepted.png",
+              "label": "Organisation details list",
+              "note": "Submission accepted, with a success banner"
+            }
+          ]
+        },
+        {
+          "group": "Manage organisation details submissions",
+          "name": "Reject a submission",
+          "steps": [
+            {
+              "id": "list",
+              "screenshot": "app/assets/images/docs/cdp-option-2-organisation-details-gaps/before--current-service.png",
+              "label": "Organisation details list",
+              "maxHeight": 900,
+              "next": [
+                {
+                  "label": "Open submission",
+                  "rect": {
+                    "x": 213,
+                    "y": 1412,
+                    "w": 127,
+                    "h": 22
+                  }
+                }
+              ]
+            },
+            {
+              "id": "details",
+              "screenshot": "app/assets/images/docs/cdp-option-2-organisation-details-submission-gaps/before--submission-details.png",
+              "label": "Submission details",
+              "next": [
+                {
+                  "label": "Reject",
+                  "rect": {
+                    "x": 332,
+                    "y": 1320,
+                    "w": 76,
+                    "h": 37
+                  }
+                }
+              ]
+            },
+            {
+              "id": "decide",
+              "screenshot": "app/assets/images/docs/cdp-option-2-organisation-details-submission-gaps/before--reject.png",
+              "label": "Reason for rejecting",
+              "next": [
+                {
+                  "label": "Continue",
+                  "rect": {
+                    "x": 214,
+                    "y": 536,
+                    "w": 98,
+                    "h": 37
+                  }
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "screenshot": "app/assets/images/docs/cdp-option-2-sitemap/current-service--organisation-details-rejected.png",
+              "label": "Organisation details list",
+              "note": "Submission rejected, with a success banner"
+            }
+          ]
+        },
+        {
+          "group": "Manage organisation and their approved person",
+          "name": "Remove the approved person, none nominated",
+          "steps": [
+            {
+              "id": "search",
+              "screenshot": "app/assets/images/docs/cdp-option-2-manage-organisation-gaps/before--search.png",
+              "label": "Search",
+              "next": [
+                {
+                  "label": "Continue",
+                  "rect": {
+                    "x": 202,
+                    "y": 378,
+                    "w": 99,
+                    "h": 37
+                  }
+                }
+              ]
+            },
+            {
+              "id": "results",
+              "screenshot": "app/assets/images/docs/cdp-option-2-manage-organisation-gaps/before--results.png",
+              "label": "Results",
+              "next": [
+                {
+                  "label": "Open organisation",
+                  "rect": {
+                    "x": 202,
+                    "y": 381,
+                    "w": 356,
+                    "h": 22
+                  }
+                }
+              ]
+            },
+            {
+              "id": "org",
+              "screenshot": "app/assets/images/docs/cdp-option-2-manage-organisation-gaps/before--organisation-details.png",
+              "label": "Organisation",
+              "note": "On the approved person tab",
+              "next": [
+                {
+                  "label": "Remove",
+                  "rect": {
+                    "x": 1054,
+                    "y": 757,
+                    "w": 66,
+                    "h": 22
+                  }
+                }
+              ]
+            },
+            {
+              "id": "confirm",
+              "screenshot": "app/assets/images/docs/cdp-option-2-manage-organisation-gaps/before--confirm-remove.png",
+              "label": "Confirm remove",
+              "next": [
+                {
+                  "label": "Continue",
+                  "rect": {
+                    "x": 60,
+                    "y": 458,
+                    "w": 98,
+                    "h": 37
+                  }
+                }
+              ]
+            },
+            {
+              "id": "nominated",
+              "screenshot": "app/assets/images/docs/cdp-option-2-manage-organisation-gaps/before--nominated.png",
+              "label": "New approved person nominated?",
+              "note": "No",
+              "next": [
+                {
+                  "label": "Continue",
+                  "rect": {
+                    "x": 60,
+                    "y": 353,
+                    "w": 98,
+                    "h": 37
+                  }
+                }
+              ]
+            },
+            {
+              "id": "check",
+              "screenshot": "app/assets/images/docs/cdp-option-2-manage-organisation-gaps/before--check-answers-no.png",
+              "label": "Check answers",
+              "next": [
+                {
+                  "label": "Confirm",
+                  "rect": {
+                    "x": 60,
+                    "y": 404,
+                    "w": 89,
+                    "h": 37
+                  }
+                }
+              ]
+            },
+            {
+              "id": "done",
+              "label": "Organisation",
+              "missing": "Not captured on the current service",
+              "note": "Approved person removed"
+            }
+          ]
+        },
+        {
+          "group": "Manage organisation and their approved person",
+          "name": "Remove the approved person, someone new nominated",
+          "steps": [
+            {
+              "id": "search",
+              "screenshot": "app/assets/images/docs/cdp-option-2-manage-organisation-gaps/before--search.png",
+              "label": "Search",
+              "next": [
+                {
+                  "label": "Continue",
+                  "rect": {
+                    "x": 202,
+                    "y": 378,
+                    "w": 99,
+                    "h": 37
+                  }
+                }
+              ]
+            },
+            {
+              "id": "results",
+              "screenshot": "app/assets/images/docs/cdp-option-2-manage-organisation-gaps/before--results.png",
+              "label": "Results",
+              "next": [
+                {
+                  "label": "Open organisation",
+                  "rect": {
+                    "x": 202,
+                    "y": 381,
+                    "w": 356,
+                    "h": 22
+                  }
+                }
+              ]
+            },
+            {
+              "id": "org",
+              "screenshot": "app/assets/images/docs/cdp-option-2-manage-organisation-gaps/before--organisation-details.png",
+              "label": "Organisation",
+              "next": [
+                {
+                  "label": "Remove",
+                  "rect": {
+                    "x": 1054,
+                    "y": 757,
+                    "w": 66,
+                    "h": 22
+                  }
+                }
+              ]
+            },
+            {
+              "id": "confirm",
+              "screenshot": "app/assets/images/docs/cdp-option-2-manage-organisation-gaps/before--confirm-remove.png",
+              "label": "Confirm remove",
+              "next": [
+                {
+                  "label": "Continue",
+                  "rect": {
+                    "x": 60,
+                    "y": 458,
+                    "w": 98,
+                    "h": 37
+                  }
+                }
+              ]
+            },
+            {
+              "id": "nominated",
+              "screenshot": "app/assets/images/docs/cdp-option-2-manage-organisation-gaps/before--nominated.png",
+              "label": "New approved person nominated?",
+              "note": "Yes",
+              "next": [
+                {
+                  "label": "Continue",
+                  "rect": {
+                    "x": 60,
+                    "y": 353,
+                    "w": 98,
+                    "h": 37
+                  }
+                }
+              ]
+            },
+            {
+              "id": "select",
+              "screenshot": "app/assets/images/docs/cdp-option-2-manage-organisation-gaps/before--select-new-ap.png",
+              "label": "Who was nominated",
+              "note": "Someone new",
+              "next": [
+                {
+                  "label": "Continue",
+                  "rect": {
+                    "x": 60,
+                    "y": 433,
+                    "w": 98,
+                    "h": 37
+                  }
+                }
+              ]
+            },
+            {
+              "id": "name",
+              "screenshot": "app/assets/images/docs/cdp-option-2-manage-organisation-gaps/before--new-ap-name.png",
+              "label": "Name",
+              "next": [
+                {
+                  "label": "Continue",
+                  "rect": {
+                    "x": 60,
+                    "y": 468,
+                    "w": 98,
+                    "h": 37
+                  }
+                }
+              ]
+            },
+            {
+              "id": "email",
+              "screenshot": "app/assets/images/docs/cdp-option-2-manage-organisation-gaps/before--new-ap-email.png",
+              "label": "Email address",
+              "next": [
+                {
+                  "label": "Continue",
+                  "rect": {
+                    "x": 60,
+                    "y": 363,
+                    "w": 98,
+                    "h": 37
+                  }
+                }
+              ]
+            },
+            {
+              "id": "check",
+              "screenshot": "app/assets/images/docs/cdp-option-2-manage-organisation-gaps/before--check-answers-yes.png",
+              "label": "Check answers",
+              "next": [
+                {
+                  "label": "Continue",
+                  "rect": {
+                    "x": 60,
+                    "y": 496,
+                    "w": 98,
+                    "h": 37
+                  }
+                }
+              ]
+            },
+            {
+              "id": "done",
+              "label": "Organisation",
+              "missing": "Not captured on the current service",
+              "note": "Approved person removed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "option-2",
+      "label": "CDP design",
+      "scenarios": [
+        {
+          "group": "Manage your account",
+          "name": "Invite a team member",
+          "steps": [
+            {
+              "id": "team",
+              "url": "/v3/cdp-migration/option-2/manage-account/index",
+              "label": "Team list",
+              "maxHeight": 900,
+              "next": [
+                {
+                  "click": "main a[href$=\"/add-team-member\"]",
+                  "label": "Add team member"
+                }
+              ]
+            },
+            {
+              "id": "email",
+              "url": "/v3/cdp-migration/option-2/manage-account/add-team-member",
+              "label": "Email address",
+              "setup": [
+                {
+                  "fill": [
+                    "#o2acc-email",
+                    "sam.patel@example.com"
+                  ]
+                }
+              ],
+              "next": [
+                {
+                  "click": "main button:text-is(\"Continue\")",
+                  "label": "Continue"
+                }
+              ]
+            },
+            {
+              "id": "type",
+              "url": "/v3/cdp-migration/option-2/manage-account/add-account-type",
+              "label": "User type",
+              "setup": [
+                {
+                  "check": "input[name=\"o2acc-user-type\"][value=\"admin\"]"
+                }
+              ],
+              "next": [
+                {
+                  "click": "main button:text-is(\"Continue\")",
+                  "label": "Continue"
+                }
+              ]
+            },
+            {
+              "id": "check",
+              "url": "/v3/cdp-migration/option-2/manage-account/check-details",
+              "label": "Check invitation details",
+              "next": [
+                {
+                  "click": "main button:text-is(\"Send Invite\")",
+                  "label": "Send invite"
+                }
+              ]
+            },
+            {
+              "id": "sent",
+              "url": "/v3/cdp-migration/option-2/manage-account/index",
+              "label": "Team list",
+              "note": "Invitation sent, shown under pending invitations",
+              "maxHeight": 900
+            }
+          ]
+        },
+        {
+          "group": "Manage your account",
+          "name": "Remove a team member",
+          "steps": [
+            {
+              "id": "team",
+              "url": "/v3/cdp-migration/option-2/manage-account/index",
+              "label": "Team list",
+              "maxHeight": 1200,
+              "next": [
+                {
+                  "click": "main a[href*=\"remove-team-member?id=au-03\"]",
+                  "label": "Remove"
+                }
+              ]
+            },
+            {
+              "id": "remove",
+              "url": "/v3/cdp-migration/option-2/manage-account/remove-team-member?id=au-03",
+              "label": "Remove a team member",
+              "next": [
+                {
+                  "click": "main button:text-is(\"Remove\")",
+                  "label": "Remove"
+                }
+              ]
+            },
+            {
+              "id": "removed",
+              "url": "/v3/cdp-migration/option-2/manage-account/index",
+              "label": "Team list",
+              "note": "Team member removed",
+              "maxHeight": 900
+            }
+          ]
+        },
+        {
+          "group": "Manage applications for approved and delegated people",
+          "name": "Accept an application",
+          "steps": [
+            {
+              "id": "list",
+              "url": "/v3/cdp-migration/option-2/approved-persons/index",
+              "label": "Applications list",
+              "note": "Pending applications, newest first",
+              "maxHeight": 1200,
+              "next": [
+                {
+                  "click": "main a[href*=\"application-details?id=app-8153\"]",
+                  "label": "Open application"
+                }
+              ]
+            },
+            {
+              "id": "details",
+              "url": "/v3/cdp-migration/option-2/approved-persons/application-details?id=app-8153",
+              "label": "Application details",
+              "next": [
+                {
+                  "click": "main form button.govuk-button:not(.govuk-button--warning)",
+                  "label": "Accept"
+                }
+              ]
+            },
+            {
+              "id": "accepted",
+              "url": "/v3/cdp-migration/option-2/approved-persons/application-details?id=app-8153",
+              "label": "Application details",
+              "note": "Application accepted"
+            }
+          ]
+        },
+        {
+          "group": "Manage applications for approved and delegated people",
+          "name": "Reject an application",
+          "steps": [
+            {
+              "id": "list",
+              "url": "/v3/cdp-migration/option-2/approved-persons/index",
+              "label": "Applications list",
+              "maxHeight": 1200,
+              "next": [
+                {
+                  "click": "main a[href*=\"application-details?id=app-8153\"]",
+                  "label": "Open application"
+                }
+              ]
+            },
+            {
+              "id": "details",
+              "url": "/v3/cdp-migration/option-2/approved-persons/application-details?id=app-8153",
+              "label": "Application details",
+              "next": [
+                {
+                  "click": "main a[href*=\"reject-application?id=app-8153\"]",
+                  "label": "Reject"
+                }
+              ]
+            },
+            {
+              "id": "reason",
+              "url": "/v3/cdp-migration/option-2/approved-persons/reject-application?id=app-8153",
+              "label": "Reason for rejecting",
+              "setup": [
+                {
+                  "fill": [
+                    "#rejection-reason",
+                    "The person named is not an employee of the organisation."
+                  ]
+                }
+              ],
+              "next": [
+                {
+                  "click": "main button:text-is(\"Reject application\")",
+                  "label": "Reject application"
+                }
+              ]
+            },
+            {
+              "id": "rejected",
+              "url": "/v3/cdp-migration/option-2/approved-persons/application-details?id=app-8153",
+              "label": "Application details",
+              "note": "Application rejected, with the reason"
+            }
+          ]
+        },
+        {
+          "group": "Manage registration submissions",
+          "name": "Grant a registration",
+          "steps": [
+            {
+              "id": "list",
+              "url": "/v3/cdp-migration/option-2/registration/index",
+              "label": "Registration list",
+              "note": "Direct producers: Large, pending",
+              "maxHeight": 1400,
+              "next": [
+                {
+                  "click": "main a[href*=\"registration-details?ref=R26EP9045344948\"]",
+                  "label": "Open submission"
+                }
+              ]
+            },
+            {
+              "id": "details",
+              "url": "/v3/cdp-migration/option-2/registration/registration-details?ref=R26EP9045344948",
+              "label": "Registration details",
+              "next": [
+                {
+                  "click": "main a[href*=\"grant-registration\"]",
+                  "label": "Grant registration"
+                }
+              ]
+            },
+            {
+              "id": "grant",
+              "url": "/v3/cdp-migration/option-2/registration/grant-registration?ref=R26EP9045344948",
+              "label": "Confirm grant",
+              "setup": [
+                {
+                  "check": "input[name=\"confirm-grant\"][value=\"yes\"]"
+                }
+              ],
+              "next": [
+                {
+                  "click": "main button:text-is(\"Continue\")",
+                  "label": "Continue"
+                }
+              ]
+            },
+            {
+              "id": "granted",
+              "url": "/v3/cdp-migration/option-2/registration/registration-details?ref=R26EP9045344948",
+              "label": "Registration details",
+              "note": "Registration granted",
+              "maxHeight": 1400
+            }
+          ]
+        },
+        {
+          "group": "Manage registration submissions",
+          "name": "Query a registration",
+          "steps": [
+            {
+              "id": "details",
+              "url": "/v3/cdp-migration/option-2/registration/registration-details?ref=R26EP9045344948",
+              "label": "Registration details",
+              "next": [
+                {
+                  "click": "main a[href*=\"query-registration\"]",
+                  "label": "Query registration"
+                }
+              ]
+            },
+            {
+              "id": "query",
+              "url": "/v3/cdp-migration/option-2/registration/query-registration?ref=R26EP9045344948",
+              "label": "Reason for querying",
+              "setup": [
+                {
+                  "fill": [
+                    "#query-reason",
+                    "The subsidiary list does not match Companies House."
+                  ]
+                }
+              ],
+              "next": [
+                {
+                  "click": "main button:text-is(\"Query registration\")",
+                  "label": "Query registration"
+                }
+              ]
+            },
+            {
+              "id": "queried",
+              "url": "/v3/cdp-migration/option-2/registration/registration-details?ref=R26EP9045344948",
+              "label": "Registration details",
+              "note": "Registration queried, with the reason",
+              "maxHeight": 1400
+            }
+          ]
+        },
+        {
+          "group": "Manage registration submissions",
+          "name": "Refuse a registration",
+          "steps": [
+            {
+              "id": "details",
+              "url": "/v3/cdp-migration/option-2/registration/registration-details?ref=R26EP9045344948",
+              "label": "Registration details",
+              "next": [
+                {
+                  "click": "main a[href*=\"refuse-registration\"]",
+                  "label": "Refuse registration"
+                }
+              ]
+            },
+            {
+              "id": "refuse",
+              "url": "/v3/cdp-migration/option-2/registration/refuse-registration?ref=R26EP9045344948",
+              "label": "Reason for refusing",
+              "setup": [
+                {
+                  "fill": [
+                    "#refuse-reason",
+                    "The registration fee has not been paid."
+                  ]
+                }
+              ],
+              "next": [
+                {
+                  "click": "main button:text-is(\"Refuse registration\")",
+                  "label": "Refuse registration"
+                }
+              ]
+            },
+            {
+              "id": "refused",
+              "url": "/v3/cdp-migration/option-2/registration/registration-details?ref=R26EP9045344948",
+              "label": "Registration details",
+              "note": "Registration refused, with the reason",
+              "maxHeight": 1400
+            }
+          ]
+        },
+        {
+          "group": "Manage packaging data submissions",
+          "name": "Accept a submission",
+          "steps": [
+            {
+              "id": "list",
+              "url": "/v3/cdp-migration/option-2/packaging-data/index",
+              "label": "Packaging data list",
+              "note": "Direct producers, pending",
+              "maxHeight": 1400,
+              "next": [
+                {
+                  "click": "main a[href*=\"submission-details?ref=R26EP9045344948\"]",
+                  "label": "Open submission"
+                }
+              ]
+            },
+            {
+              "id": "details",
+              "url": "/v3/cdp-migration/option-2/packaging-data/submission-details?ref=R26EP9045344948",
+              "label": "Submission details",
+              "next": [
+                {
+                  "click": "main a[href*=\"accept-submission\"]",
+                  "label": "Accept"
+                }
+              ]
+            },
+            {
+              "id": "accept",
+              "url": "/v3/cdp-migration/option-2/packaging-data/accept-submission?ref=R26EP9045344948",
+              "label": "Confirm accept",
+              "setup": [
+                {
+                  "check": "input[name=\"confirm-accept\"][value=\"yes\"]"
+                }
+              ],
+              "next": [
+                {
+                  "click": "main button:text-is(\"Continue\")",
+                  "label": "Continue"
+                }
+              ]
+            },
+            {
+              "id": "accepted",
+              "label": "Packaging data list",
+              "note": "Back on the list, on the Accepted tab",
+              "maxHeight": 1000
+            }
+          ]
+        },
+        {
+          "group": "Manage packaging data submissions",
+          "name": "Reject a submission",
+          "steps": [
+            {
+              "id": "details",
+              "url": "/v3/cdp-migration/option-2/packaging-data/submission-details?ref=R26EP9045344948",
+              "label": "Submission details",
+              "next": [
+                {
+                  "click": "main a[href*=\"reject-submission\"]",
+                  "label": "Reject"
+                }
+              ]
+            },
+            {
+              "id": "reject",
+              "url": "/v3/cdp-migration/option-2/packaging-data/reject-submission?ref=R26EP9045344948",
+              "label": "Reason for rejecting",
+              "setup": [
+                {
+                  "fill": [
+                    "#rejection-reason",
+                    "Aluminium tonnage is 10 times last period's."
+                  ]
+                },
+                {
+                  "check": "input[name=\"require-resubmission\"][value=\"yes\"]"
+                }
+              ],
+              "next": [
+                {
+                  "click": "main button:text-is(\"Continue\")",
+                  "label": "Continue"
+                }
+              ]
+            },
+            {
+              "id": "rejected",
+              "label": "Packaging data list",
+              "note": "Back on the list, on the Rejected tab",
+              "maxHeight": 1000
+            }
+          ]
+        },
+        {
+          "group": "Manage organisation details submissions",
+          "name": "Accept a submission",
+          "steps": [
+            {
+              "id": "list",
+              "url": "/v3/cdp-migration/option-2/organisation-details/index",
+              "label": "Organisation details list",
+              "note": "No submissions yet",
+              "next": [
+                {
+                  "style": "dashed",
+                  "label": "Open submission"
+                }
+              ]
+            },
+            {
+              "id": "details",
+              "url": "/v3/cdp-migration/option-2/organisation-details/submission-details",
+              "label": "Submission details",
+              "note": "No data to show",
+              "next": [
+                {
+                  "click": "main a[href*=\"accept-submission\"]",
+                  "label": "Accept"
+                }
+              ]
+            },
+            {
+              "id": "decide",
+              "url": "/v3/cdp-migration/option-2/organisation-details/accept-submission?ref=",
+              "label": "Confirm accept",
+              "setup": [
+                {
+                  "check": "input[name=\"confirm-accept\"][value=\"yes\"]"
+                }
+              ],
+              "next": [
+                {
+                  "click": "main button:text-is(\"Continue\")",
+                  "label": "Continue"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "label": "Organisation details list",
+              "note": "Back on the list"
+            }
+          ],
+          "description": "The list is empty by decision, so the submission pages show no data."
+        },
+        {
+          "group": "Manage organisation details submissions",
+          "name": "Reject a submission",
+          "steps": [
+            {
+              "id": "list",
+              "url": "/v3/cdp-migration/option-2/organisation-details/index",
+              "label": "Organisation details list",
+              "note": "No submissions yet",
+              "next": [
+                {
+                  "style": "dashed",
+                  "label": "Open submission"
+                }
+              ]
+            },
+            {
+              "id": "details",
+              "url": "/v3/cdp-migration/option-2/organisation-details/submission-details",
+              "label": "Submission details",
+              "note": "No data to show",
+              "next": [
+                {
+                  "click": "main a[href*=\"reject-submission\"]",
+                  "label": "Reject"
+                }
+              ]
+            },
+            {
+              "id": "decide",
+              "url": "/v3/cdp-migration/option-2/organisation-details/reject-submission?ref=",
+              "label": "Reason for rejecting",
+              "setup": [
+                {
+                  "fill": [
+                    "#rejection-reason",
+                    "The head office address is incomplete."
+                  ]
+                }
+              ],
+              "next": [
+                {
+                  "click": "main button:text-is(\"Continue\")",
+                  "label": "Continue"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "label": "Organisation details list",
+              "note": "Back on the list"
+            }
+          ]
+        },
+        {
+          "group": "Manage organisation and their approved person",
+          "name": "Remove the approved person, none nominated",
+          "steps": [
+            {
+              "id": "search",
+              "url": "/v3/cdp-migration/option-2/manage-organisation/index",
+              "label": "Search",
+              "setup": [
+                {
+                  "goto": "/v3/cdp-migration/option-2/manage-organisation/clear"
+                },
+                {
+                  "fill": [
+                    "#o2org-search",
+                    "A to Z Catering"
+                  ]
+                }
+              ],
+              "next": [
+                {
+                  "click": "main button:text-is(\"Continue\")",
+                  "label": "Continue"
+                }
+              ]
+            },
+            {
+              "id": "results",
+              "url": "/v3/cdp-migration/option-2/manage-organisation/search-results",
+              "label": "Results",
+              "next": [
+                {
+                  "click": "main a[href*=\"organisation-details?id=\"]",
+                  "label": "Open organisation"
+                }
+              ]
+            },
+            {
+              "id": "org",
+              "label": "Organisation",
+              "note": "On the approved person tab",
+              "next": [
+                {
+                  "click": "main a[href*=\"confirm-remove\"]",
+                  "label": "Remove"
+                }
+              ]
+            },
+            {
+              "id": "confirm",
+              "label": "Confirm remove",
+              "next": [
+                {
+                  "click": "main button:text-is(\"Continue\")",
+                  "label": "Continue"
+                }
+              ]
+            },
+            {
+              "id": "nominated",
+              "url": "/v3/cdp-migration/option-2/manage-organisation/nominated-new-ap",
+              "label": "New approved person nominated?",
+              "note": "No",
+              "setup": [
+                {
+                  "check": "input[name=\"o2org-nominated-new-ap\"][value=\"no\"]"
+                }
+              ],
+              "next": [
+                {
+                  "click": "main button:text-is(\"Continue\")",
+                  "label": "Continue"
+                }
+              ]
+            },
+            {
+              "id": "check",
+              "url": "/v3/cdp-migration/option-2/manage-organisation/check-answers-not-nominated",
+              "label": "Check answers",
+              "next": [
+                {
+                  "click": "main button:text-is(\"Confirm\")",
+                  "label": "Confirm"
+                }
+              ]
+            },
+            {
+              "id": "done",
+              "label": "Organisation",
+              "note": "Approved person removed"
+            }
+          ]
+        },
+        {
+          "group": "Manage organisation and their approved person",
+          "name": "Remove the approved person, someone new nominated",
+          "steps": [
+            {
+              "id": "search",
+              "url": "/v3/cdp-migration/option-2/manage-organisation/index",
+              "label": "Search",
+              "setup": [
+                {
+                  "goto": "/v3/cdp-migration/option-2/manage-organisation/clear"
+                },
+                {
+                  "fill": [
+                    "#o2org-search",
+                    "A to Z Catering"
+                  ]
+                }
+              ],
+              "next": [
+                {
+                  "click": "main button:text-is(\"Continue\")",
+                  "label": "Continue"
+                }
+              ]
+            },
+            {
+              "id": "results",
+              "url": "/v3/cdp-migration/option-2/manage-organisation/search-results",
+              "label": "Results",
+              "next": [
+                {
+                  "click": "main a[href*=\"organisation-details?id=\"]",
+                  "label": "Open organisation"
+                }
+              ]
+            },
+            {
+              "id": "org",
+              "label": "Organisation",
+              "next": [
+                {
+                  "click": "main a[href*=\"confirm-remove\"]",
+                  "label": "Remove"
+                }
+              ]
+            },
+            {
+              "id": "confirm",
+              "label": "Confirm remove",
+              "next": [
+                {
+                  "click": "main button:text-is(\"Continue\")",
+                  "label": "Continue"
+                }
+              ]
+            },
+            {
+              "id": "nominated",
+              "url": "/v3/cdp-migration/option-2/manage-organisation/nominated-new-ap",
+              "label": "New approved person nominated?",
+              "note": "Yes",
+              "setup": [
+                {
+                  "check": "input[name=\"o2org-nominated-new-ap\"][value=\"yes\"]"
+                }
+              ],
+              "next": [
+                {
+                  "click": "main button:text-is(\"Continue\")",
+                  "label": "Continue"
+                }
+              ]
+            },
+            {
+              "id": "select",
+              "url": "/v3/cdp-migration/option-2/manage-organisation/select-new-ap",
+              "label": "Who was nominated",
+              "note": "Someone new",
+              "setup": [
+                {
+                  "check": "input[name=\"o2org-new-ap-selection\"][value=\"someone-new\"]"
+                }
+              ],
+              "next": [
+                {
+                  "click": "main button:text-is(\"Continue\")",
+                  "label": "Continue"
+                }
+              ]
+            },
+            {
+              "id": "name",
+              "url": "/v3/cdp-migration/option-2/manage-organisation/new-ap-name",
+              "label": "Name",
+              "setup": [
+                {
+                  "fill": [
+                    "#o2org-new-ap-first-name",
+                    "Priya"
+                  ]
+                },
+                {
+                  "fill": [
+                    "#o2org-new-ap-last-name",
+                    "Shah"
+                  ]
+                }
+              ],
+              "next": [
+                {
+                  "click": "main button:text-is(\"Continue\")",
+                  "label": "Continue"
+                }
+              ]
+            },
+            {
+              "id": "email",
+              "url": "/v3/cdp-migration/option-2/manage-organisation/new-ap-email",
+              "label": "Email address",
+              "setup": [
+                {
+                  "fill": [
+                    "#o2org-new-ap-email",
+                    "priya.shah@example.com"
+                  ]
+                }
+              ],
+              "next": [
+                {
+                  "click": "main button:text-is(\"Continue\")",
+                  "label": "Continue"
+                }
+              ]
+            },
+            {
+              "id": "check",
+              "url": "/v3/cdp-migration/option-2/manage-organisation/check-answers",
+              "label": "Check answers",
+              "next": [
+                {
+                  "click": "main button:text-is(\"Continue\")",
+                  "label": "Continue"
+                }
+              ]
+            },
+            {
+              "id": "done",
+              "label": "Organisation",
+              "note": "Approved person removed"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -90,6 +90,21 @@ Manifest rules:
   before it, and the contents list nests them. Use it when a flow covers
   several workflows; give scenarios short names that make sense under the
   group heading. Flows without groups render as before.
+- `views` (optional, in place of top-level `scenarios`) puts several
+  services in one doc — e.g. `[{ "id": "current", "label": "Current service",
+  "scenarios": [...] }, { "id": "option-2", "label": "CDP design", "scenarios": [...] }]`.
+  Radios at the top switch views (`viewsLegend` is their legend,
+  `defaultView` the first shown; the choice is remembered per browser).
+  A sitemap model that captures a views manifest names the view it uses with
+  `captureView`. Example: `app/docs/cdp-across-journeys/flows/regulator-journeys.flow.json`.
+- **Fixed screens** for a service the script can't drive (the live service):
+  give a step `"screenshot": "<repo path to PNG>"` (2× by default,
+  `screenshotScale` to override) and each `next` a `"rect": {x,y,w,h}` in
+  CSS px of that screenshot, found by eye. They are cropped to what the
+  diagram shows and resampled to the capture scale. A step with `"missing":
+  "<text>"` and no screenshot draws a dashed placeholder tile carrying that
+  text — for outcomes nobody captured. Capture and refresh multi-view flows
+  with `CAPTURE_SCALE=1`, or the doc passes 60MB.
 - `maxHeight` (CSS px) on a step crops very tall pages in the diagram; the
   crop auto-extends to keep the arrow's source button visible and renders a
   "Page continues" note.

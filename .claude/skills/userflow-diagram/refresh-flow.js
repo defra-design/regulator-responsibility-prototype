@@ -80,7 +80,10 @@ function readBaseline (htmlPath) {
 }
 
 function fingerprintOf (capture) {
-  return capture.scenarios.reduce(function (acc, sc, si) {
+  const scenarios = capture.views
+    ? capture.views.reduce(function (a, v) { return a.concat(v.scenarios) }, [])
+    : capture.scenarios
+  return scenarios.reduce(function (acc, sc, si) {
     (sc.steps || []).forEach(function (st, i) {
       acc.push({ s: si + 1, i: i + 1, id: st.id, sig: st.contentSig || null, h: st.pageH || null, w: st.pageW || null })
     })

@@ -60,7 +60,14 @@ const LEGEND_ORDER = ['hub', 'page', 'decision', 'outcome', 'external']
 const shots = {}
 captureDirs.forEach(function (dir) {
   const cap = JSON.parse(fs.readFileSync(path.join(dir, 'flow-capture.json'), 'utf8'))
-  cap.scenarios.forEach(function (sc) {
+  // A capture with views holds several services; take the one the model names
+  let scenarios = cap.scenarios
+  if (cap.views) {
+    const view = cap.views.find(function (v) { return v.id === model.captureView })
+    if (!view) throw new Error(dir + ' has views; set "captureView" in the model to one of: ' + cap.views.map(function (v) { return v.id }).join(', '))
+    scenarios = view.scenarios
+  }
+  scenarios.forEach(function (sc) {
     sc.steps.forEach(function (st) {
       if (!st.image) return
       shots[[sc.group || '', sc.name, st.id].join('|')] = {

@@ -1,15 +1,15 @@
 {
-  "title": "CDP option 2 — sitemap",
-  "description": "Every page in option 2 on one map: the regulator index, its 7 workflows, and where each button leads.",
+  "title": "CDP design — sitemap",
+  "description": "Every page in the CDP design on one map: the regulator index, its 7 workflows, and where each button leads.",
   "topic": "cdp-across-journeys",
   "slug": "cdp-option-2-sitemap",
   "date": "2026-09-23",
-  "intro": "{pageCount} pages across the 7 workflows on option 2's regulator index. Select a page on the map to open it in the prototype.",
+  "intro": "{pageCount} pages across the 7 workflows on the CDP design's regulator index. Select a page on the map to open it in the prototype.",
   "links": [
-    { "text": "Every journey, screen by screen", "href": "/docs/cdp-across-journeys/flows/cdp-option-2-journeys" },
+    { "text": "Every journey, screen by screen", "href": "/docs/cdp-across-journeys/flows/regulator-journeys" },
     { "text": "Every screen side by side with the current service", "href": "/docs/cdp-across-journeys/audits/cdp-option-2-every-screen-side-by-side" }
   ],
-  "mapLabel": "Sitemap of CDP option 2: the regulator index and the pages in each of its 7 workflows",
+  "mapLabel": "Sitemap of the CDP design: the regulator index and the pages in each of its 7 workflows",
   "views": [
     { "id": "diagram", "label": "Boxes" },
     { "id": "live", "label": "Current service screenshots", "labelSuffix": ", each shown as the equivalent screen of the current service" },
@@ -22,11 +22,12 @@
     "page": "Page",
     "decision": "Question or confirmation",
     "outcome": "Result of a decision",
-    "external": "Outside option 2"
+    "external": "Outside the CDP design"
   },
-  "footnote": "Arrow labels are the button or link that goes there. Every question page also has a Back link, and Cancel or No returns to the page before. Screenshots show the top of each page. Current service screenshots show the same map with each option 2 page replaced by the equivalent screen from the current service (rwd-dev9), captured for the gap audits. Where there is no equivalent, the box says so.",
+  "footnote": "Arrow labels are the button or link that goes there. Every question page also has a Back link, and Cancel or No returns to the page before. Screenshots show the top of each page. Current service screenshots show the same map with each CDP design page replaced by the equivalent screen from the current service (rwd-dev9), captured for the gap audits. Where there is no equivalent, the box says so.",
+  "captureView": "option-2",
   "captures": [
-    "cdp-option-2-journeys.flow.json",
+    "regulator-journeys.flow.json",
     "cdp-option-2-sitemap-extra.flow.json"
   ],
   "hub": {
@@ -198,7 +199,7 @@
       "nodes": [
         { "id": "list", "type": "hub", "col": 0, "row": 0, "title": "Certificates list", "sub": "Status tabs and report download", "url": "/v3/cdp-migration/option-2/certificates-of-compliance/certificates", "shot": "View certificates and statements of compliance|Accept or cancel|list", "liveNote": "Not in the current service" },
         { "id": "details", "type": "page", "col": 1, "row": 0, "title": "Certificate details", "sub": "Same body as the main pages", "url": "/v3/cdp-migration/option-2/certificates-of-compliance/certificate-details?orgId=101411", "shot": "View certificates and statements of compliance|Accept or cancel|details", "liveNote": "Not in the current service" },
-        { "id": "accept", "type": "external", "col": 2, "row": 0, "title": "Accept or cancel", "sub": "Leaves option 2 for the main certificate pages", "url": "/v3/certificates-of-compliance/main/accept-certificate?orgId=101411", "shot": "View certificates and statements of compliance|Accept or cancel|accept", "liveNote": "Not in the current service" },
+        { "id": "accept", "type": "external", "col": 2, "row": 0, "title": "Accept or cancel", "sub": "Leaves the CDP design for the main certificate pages", "url": "/v3/certificates-of-compliance/main/accept-certificate?orgId=101411", "shot": "View certificates and statements of compliance|Accept or cancel|accept", "liveNote": "Not in the current service" },
         { "id": "cancelled", "type": "page", "col": 2, "row": 1, "title": "Cancelled submission", "sub": "An earlier submission", "shot": "View certificates and statements of compliance|Submission history|cancelled", "liveNote": "Not in the current service" }
       ],
       "edges": [

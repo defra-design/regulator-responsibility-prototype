@@ -22,6 +22,16 @@
  * Requires the dev server running (npm run dev) and playwright resolvable
  * (run from repo root, or NODE_PATH=<repo>/node_modules).
  *
+ * Views: a manifest may hold "views" (each with its own "scenarios") in place
+ * of top-level "scenarios", so one doc can switch between, say, the current
+ * service and a redesign. Scenarios are numbered across all views.
+ *
+ * Fixed screens: a step with "screenshot" (a repo path to a PNG, captured at
+ * "screenshotScale", default 2) is copied, not captured — for services the
+ * script cannot drive, such as the live service. Its next[].rect is given in
+ * the manifest in CSS px. A step with "missing" (and no screenshot) is a
+ * screen nobody has captured; the diagram draws a placeholder with that text.
+ *
  * Output: <outDir>/<s>-<i>-<stepId>.png per step, plus
  * <outDir>/flow-capture.json — the manifest enriched with image filenames,
  * page dimensions (CSS px) and button rects, consumed by the builder.
@@ -58,6 +68,16 @@ if (!flowPath || !outDir) {
 }
 const flow = JSON.parse(fs.readFileSync(flowPath, 'utf8'))
 fs.mkdirSync(outDir, { recursive: true })
+const repoRoot = path.resolve(__dirname, '..', '..', '..')
+const scenarios = flow.views
+  ? flow.views.reduce(function (acc, v) { return acc.concat(v.scenarios) }, [])
+  : flow.scenarios
+
+// Width and height of a PNG from its IHDR chunk.
+function pngSize (file) {
+  const buf = fs.readFileSync(file)
+  return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20), buf: buf }
+}
 
 const warnings = []
 function warn (msg) {
@@ -93,9 +113,10 @@ async function runSetup (page, actions) {
 
 ;(async () => {
   const browser = await chromium.launch({ headless: true })
+  let fixedPage = await browser.newPage() // resamples fixed screenshots
 
-  for (let si = 0; si < flow.scenarios.length; si++) {
-    const scenario = flow.scenarios[si]
+  for (let si = 0; si < scenarios.length; si++) {
+    const scenario = scenarios[si]
     console.log('Scenario ' + (si + 1) + ': ' + scenario.name)
     const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: SCALE })
     const page = await context.newPage()
@@ -103,6 +124,59 @@ async function runSetup (page, actions) {
 
     for (let i = 0; i < scenario.steps.length; i++) {
       const step = scenario.steps[i]
+      if (step.screenshot || step.missing) {
+        arrivedByClick = false
+        if (!step.screenshot) { console.log('  - ' + step.id + ' (not captured)'); continue }
+        try {
+          const src = path.join(repoRoot, step.screenshot)
+          const size = pngSize(src)
+          const scale = Number(step.screenshotScale) || 2
+          step.pageW = size.w / scale
+          step.pageH = size.h / scale
+          step.contentSig = crypto.createHash('sha1').update(size.buf).digest('hex').slice(0, 16)
+          step.image = (si + 1) + '-' + (i + 1) + '-' + step.id + '.png'
+          // Keep only what the diagram shows (maxHeight, stretched to reach the
+          // lowest arrow source) at the capture scale, so tall full-page
+          // screenshots don't bloat the doc
+          let keepH = step.pageH
+          if (step.maxHeight && step.maxHeight < keepH) {
+            keepH = step.maxHeight
+            for (const nx of step.next || []) {
+              if (nx.rect) keepH = Math.max(keepH, Math.min(step.pageH, nx.rect.y + nx.rect.h + 40))
+            }
+          }
+          step.shotH = keepH
+          // Decoding a very tall PNG can fail under memory pressure; retry on a fresh page
+          const resample = function () { return fixedPage.evaluate(async function (a) {
+            const img = new Image()
+            img.src = a.uri
+            await img.decode()
+            const c = document.createElement('canvas')
+            c.width = Math.round(a.w * a.scale)
+            c.height = Math.round(a.h * a.scale)
+            const ctx = c.getContext('2d')
+            ctx.imageSmoothingQuality = 'high'
+            ctx.drawImage(img, 0, 0, img.width, a.h * a.srcScale, 0, 0, c.width, c.height)
+            return c.toDataURL('image/png')
+          }, { uri: 'data:image/png;base64,' + size.buf.toString('base64'), w: step.pageW, h: keepH, scale: SCALE, srcScale: scale }) }
+          let png
+          for (let attempt = 0; !png; attempt++) {
+            try {
+              png = await resample()
+            } catch (e) {
+              if (attempt >= 2) throw e
+              await fixedPage.close()
+              fixedPage = await browser.newPage()
+            }
+          }
+          fs.writeFileSync(path.join(outDir, step.image), Buffer.from(png.split(',')[1], 'base64'))
+          console.log('  = ' + step.image + ' (fixed, ' + step.pageW + 'x' + step.pageH + ', kept ' + keepH + ')')
+        } catch (e) {
+          warn('step "' + step.id + '" FAILED: ' + e.message.split('\n')[0])
+          step.error = e.message.split('\n')[0]
+        }
+        continue
+      }
       try {
         if (!arrivedByClick) {
           if (!step.url) throw new Error('step "' + step.id + '" has no url and was not reached by a click')
