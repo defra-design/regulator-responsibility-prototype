@@ -820,6 +820,11 @@ const DOCS_TOPIC_GROUPS = [
   }
 ];
 
+// Old doc filename -> new filename, for docs whose file was renamed.
+const DOCS_RENAMED = {
+  'cdp-option-2-journeys': 'regulator-journeys'
+};
+
 // member slug -> group slug, built once from the list above.
 const DOCS_TOPIC_GROUP_OF = {};
 DOCS_TOPIC_GROUPS.forEach(function (group) {
@@ -1093,9 +1098,13 @@ function foldTopicGroups (topics) {
  */
 function findDocByFilename (filename) {
   const tree = buildDocsTree();
+  // A grouped topic keeps its docs in areas, not types, and archived docs sit
+  // apart from both, so search all three.
   for (let i = 0; i < tree.length; i++) {
-    for (let j = 0; j < tree[i].types.length; j++) {
-      const hit = tree[i].types[j].docs.find(function (d) { return d.filename === filename; });
+    const lists = tree[i].types.concat(tree[i].areas || []).map(function (t) { return t.docs; });
+    lists.push(tree[i].archive || []);
+    for (let j = 0; j < lists.length; j++) {
+      const hit = lists[j].find(function (d) { return d.filename === filename; });
       if (hit) return hit;
     }
   }
@@ -1180,6 +1189,10 @@ router.get('/docs/:topic/:type/:file', function (req, res) {
   // across the tree, so look the file up wherever it landed before giving up.
   const moved = findDocByFilename(file);
   if (moved) return res.redirect(301, moved.href);
+
+  // Renaming a doc's file breaks older links too. Never remove an entry.
+  const renamed = DOCS_RENAMED[file] && findDocByFilename(DOCS_RENAMED[file]);
+  if (renamed) return res.redirect(301, renamed.href);
 
   return res.status(404).render('error', {
     error: 'Page not found',
