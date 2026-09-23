@@ -1,16 +1,23 @@
 #!/usr/bin/env node
 /*
  * build-option-2-sitemap.js — render the CDP option 2 sitemap doc from its
- * model, in two views the reader toggles between:
+ * model, in three views the reader toggles between:
  *   - diagram: one box per page, typed by its role (start, page, question,
  *     result, outside option 2)
- *   - screenshots: the same layout with a cropped screenshot of each page
+ *   - shots: the same layout with a cropped screenshot of each option 2 page
  *     in place of the box
+ *   - live: the same layout again, with the equivalent screen of the current
+ *     service (rwd-dev9) in place of each box, so the two can be compared
+ *     page for page; pages with no equivalent show a note instead
  *
  * The model (app/docs/cdp-across-journeys/flows/cdp-option-2-sitemap.sitemap.json)
  * holds the bands, nodes and edges. Each node's `shot` names the captured
  * screen it shows, as "<group>|<scenario name>|<step id>" — a step in one of
  * the userflow captures produced by .claude/skills/userflow-diagram/capture-flow.js.
+ * Each node's `live` is the repo path of the current-service screenshot for
+ * that page (the "before" screenshots the gap audits use, plus a few under
+ * app/assets/images/docs/cdp-option-2-sitemap/); `liveNote` replaces it
+ * where there is no equivalent screen.
  *
  * Usage (dev server running):
  *   node .claude/skills/userflow-diagram/capture-flow.js app/docs/cdp-across-journeys/flows/cdp-option-2-journeys.flow.json <scratch>/shots
@@ -63,6 +70,7 @@ VIEWS.shots.tileH = Math.round(CROP_H * (VIEWS.shots.nodeW / 1280))
 VIEWS.shots.nodeH = VIEWS.shots.titleH + VIEWS.shots.tileH + VIEWS.shots.subH
 VIEWS.diagram.rowPitch = VIEWS.diagram.nodeH + VIEWS.diagram.rowGap
 VIEWS.shots.rowPitch = VIEWS.shots.nodeH + VIEWS.shots.rowGap
+VIEWS.live = VIEWS.shots // same geometry, different pictures
 
 const BAND_PAD_TOP = 58
 const BAND_PAD_BOTTOM = 8
@@ -218,10 +226,11 @@ function boxNode (n, isIndex) {
 }
 
 // ---------------------------------------------------------------------------
-// Nodes — screenshot view
+// Nodes — screenshot views (option 2 shots, or the current service)
 // ---------------------------------------------------------------------------
-function tileNode (n, g, images, isIndex) {
-  const img = images[n.shot]
+function tileNode (n, g, images, isIndex, view) {
+  const key = view === 'live' ? n.live : n.shot
+  const img = key ? images[key] : null
   const parts = []
   const outcome = n.type === 'outcome'
   const tileY = n.y + g.titleH
@@ -234,6 +243,8 @@ function tileNode (n, g, images, isIndex) {
     }
   } else {
     parts.push('<rect x="' + n.x + '" y="' + r1(tileY) + '" width="' + n.w + '" height="' + g.tileH + '" fill="' + COLOURS.band + '"/>')
+    const note = view === 'live' ? (n.liveNote || 'Not captured') : 'Not captured'
+    parts.push('<text x="' + r1(n.cx) + '" y="' + r1(tileY + g.tileH / 2 + 4) + '" class="sm-sub" text-anchor="middle">' + esc(note) + '</text>')
   }
   const th = img ? img.h : g.tileH
   let frame
@@ -266,7 +277,7 @@ function renderSvg (view, images) {
   const out = []
   out.push('<svg xmlns="http://www.w3.org/2000/svg" width="' + L.width + '" height="' + L.height + '" viewBox="0 0 ' + L.width + ' ' + L.height +
     '" role="img" aria-labelledby="sm-title-' + view + '"><title id="sm-title-' + view + '">Sitemap of CDP option 2: the regulator index and the pages in each of its 7 workflows' +
-    (view === 'shots' ? ', shown as screenshots' : '') + '</title>')
+    (view === 'shots' ? ', shown as screenshots' : view === 'live' ? ', each shown as the equivalent screen of the current service' : '') + '</title>')
   out.push('<defs>' +
     '<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="' + COLOURS.blue + '"/></marker>' +
     '<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="' + COLOURS.grey + '"/></marker>' +
@@ -285,11 +296,11 @@ function renderSvg (view, images) {
       labels.push(edgeLabel(e.label, r.lx, r.ly, r.anchor))
     })
   })
-  out.push(view === 'shots' ? tileNode(L.hub, g, images, true) : boxNode(L.hub, true))
+  out.push(view === 'diagram' ? boxNode(L.hub, true) : tileNode(L.hub, g, images, true, view))
   L.bands.forEach(function (b) {
     Object.keys(b.nodes).forEach(function (id) {
       const n = b.nodes[id]
-      out.push(view === 'shots' ? tileNode(n, g, images) : boxNode(n))
+      out.push(view === 'diagram' ? boxNode(n) : tileNode(n, g, images, false, view))
     })
   })
   out.push(labels.join('\n'))
@@ -329,39 +340,46 @@ function renderTables () {
 }
 
 // ---------------------------------------------------------------------------
-// Screenshot tiles: crop each page to CROP_H CSS px and downscale to 2x the
-// tile width, so the doc stays a few MB rather than tens.
+// Screenshot tiles: crop each page to the top CROP_H CSS px (of a 1280px-wide
+// page, so the same proportion whatever the capture's width or pixel ratio)
+// and downscale to 2x the tile width, so the doc stays a few MB rather than
+// tens. Works from the PNG's own pixel size, so option 2 captures and the
+// current-service screenshots (retina, assorted window widths) go through
+// the same path.
 // ---------------------------------------------------------------------------
 async function buildImages () {
   const g = VIEWS.shots
-  const keys = {}
-  keys[model.hub.shot] = true
-  model.bands.forEach(function (b) { b.nodes.forEach(function (n) { if (n.shot) keys[n.shot] = true }) })
+  const sources = {}
+  function addShot (key) { if (key && !sources[key]) sources[key] = shots[key] ? shots[key].file : null }
+  function addLive (rel) { if (rel && !sources[rel]) sources[rel] = path.join(ROOT, rel) }
+  addShot(model.hub.shot); addLive(model.hub.live)
+  model.bands.forEach(function (b) { b.nodes.forEach(function (n) { addShot(n.shot); addLive(n.live) }) })
   const browser = await chromium.launch({ headless: true })
   const page = await browser.newPage()
   await page.setContent('<html><body></body></html>')
   const images = {}
-  for (const key of Object.keys(keys)) {
-    const s = shots[key]
-    if (!s) { console.warn('  ! no captured screen for "' + key + '"'); continue }
-    const cropH = Math.min(s.pageH, CROP_H)
-    const scale = (g.nodeW * 2) / s.pageW
-    const src = 'data:image/png;base64,' + fs.readFileSync(s.file).toString('base64')
-    const dataUri = await page.evaluate(function (args) {
+  for (const key of Object.keys(sources)) {
+    const file = sources[key]
+    if (!file || !fs.existsSync(file)) { console.warn('  ! no screen for "' + key + '"'); continue }
+    const src = 'data:image/png;base64,' + fs.readFileSync(file).toString('base64')
+    const r = await page.evaluate(function (args) {
       return new Promise(function (resolve, reject) {
         const img = new Image()
         img.onload = function () {
+          const natW = img.naturalWidth; const natH = img.naturalHeight
+          const cropH = Math.min(natH, Math.round(natW * args.cropRatio))
+          const scale = args.outW / natW
           const c = document.createElement('canvas')
-          c.width = args.w; c.height = args.h
+          c.width = args.outW; c.height = Math.round(cropH * scale)
           const ctx = c.getContext('2d')
-          ctx.drawImage(img, 0, 0, args.srcW, args.srcH, 0, 0, args.w, args.h)
-          resolve(c.toDataURL('image/png'))
+          ctx.drawImage(img, 0, 0, natW, cropH, 0, 0, c.width, c.height)
+          resolve({ dataUri: c.toDataURL('image/png'), natW: natW, natH: natH, cropH: cropH })
         }
         img.onerror = reject
         img.src = args.src
       })
-    }, { src: src, srcW: s.pageW, srcH: cropH, w: Math.round(s.pageW * scale), h: Math.round(cropH * scale) })
-    images[key] = { dataUri: dataUri, h: Math.round(cropH * (g.nodeW / s.pageW)), cropped: s.pageH > CROP_H }
+    }, { src: src, cropRatio: CROP_H / 1280, outW: g.nodeW * 2 })
+    images[key] = { dataUri: r.dataUri, h: Math.round(r.cropH * (g.nodeW / r.natW)), cropped: r.natH > r.cropH }
   }
   await browser.close()
   return images
@@ -370,7 +388,7 @@ async function buildImages () {
 // ---------------------------------------------------------------------------
 // Page
 // ---------------------------------------------------------------------------
-function renderHtml (svgDiagram, svgShots) {
+function renderHtml (svgDiagram, svgShots, svgLive) {
   const pageCount = model.bands.reduce(function (n, b) { return n + b.nodes.filter(function (x) { return x.type !== 'outcome' }).length }, 0)
   return `<!DOCTYPE html>
 <html lang="en" class="govuk-template">
@@ -467,7 +485,11 @@ function renderHtml (svgDiagram, svgShots) {
                 </div>
                 <div class="govuk-radios__item">
                   <input class="govuk-radios__input" id="sm-view-shots" name="sm-view" type="radio" value="shots">
-                  <label class="govuk-label govuk-radios__label" for="sm-view-shots">Screenshots</label>
+                  <label class="govuk-label govuk-radios__label" for="sm-view-shots">Option 2 screenshots</label>
+                </div>
+                <div class="govuk-radios__item">
+                  <input class="govuk-radios__input" id="sm-view-live" name="sm-view" type="radio" value="live">
+                  <label class="govuk-label govuk-radios__label" for="sm-view-live">Current service screenshots</label>
                 </div>
               </div>
             </fieldset>
@@ -486,7 +508,10 @@ ${svgDiagram}
         <div class="sm-scroll" id="sm-map-shots" hidden>
 ${svgShots}
         </div>
-        <p class="govuk-body govuk-!-font-size-16">Arrow labels are the button or link that goes there. Every question page also has a Back link, and Cancel or No returns to the page before. Screenshots show the top of each page.</p>
+        <div class="sm-scroll" id="sm-map-live" hidden>
+${svgLive}
+        </div>
+        <p class="govuk-body govuk-!-font-size-16">Arrow labels are the button or link that goes there. Every question page also has a Back link, and Cancel or No returns to the page before. Screenshots show the top of each page. Current service screenshots show the same map with each option 2 page replaced by the equivalent screen from the current service (rwd-dev9), captured for the gap audits. Where there is no equivalent, the box says so.</p>
       </section>
 
       <section id="pages">
@@ -498,12 +523,10 @@ ${renderTables()}
 
   <script>
     (function () {
-      var diagram = document.getElementById('sm-map-diagram')
-      var shots = document.getElementById('sm-map-shots')
+      var views = ['diagram', 'shots', 'live']
       var radios = document.querySelectorAll('input[name="sm-view"]')
       function show (view) {
-        diagram.hidden = view !== 'diagram'
-        shots.hidden = view !== 'shots'
+        views.forEach(function (v) { document.getElementById('sm-map-' + v).hidden = v !== view })
         try { localStorage.setItem('sm-view', view) } catch (e) {}
       }
       var saved = null
@@ -521,7 +544,7 @@ ${renderTables()}
 
 ;(async () => {
   const images = await buildImages()
-  const html = renderHtml(renderSvg('diagram', {}), renderSvg('shots', images))
+  const html = renderHtml(renderSvg('diagram', {}), renderSvg('shots', images), renderSvg('live', images))
   fs.writeFileSync(OUT, html)
   console.log('Wrote ' + path.relative(ROOT, OUT) + ' (' + Math.round(html.length / 1024) + ' KB) → /docs/cdp-across-journeys/flows/cdp-option-2-sitemap')
 })().catch(function (err) { console.error(err); process.exit(1) })
