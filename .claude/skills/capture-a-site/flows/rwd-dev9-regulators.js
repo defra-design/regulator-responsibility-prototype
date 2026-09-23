@@ -24,12 +24,13 @@ const ORG = '/regulators/manage-registrations'
 
 module.exports = {
   title: 'pEPR Regulators’ Service (rwd-dev9)',
+  start: 'https://rwd-dev9.azure.defra.cloud/regulators/home', // the URL the session must have been created for (LIVE_SERVICE_URL overrides)
   intro: 'Signed in as the Environment Agency test regulator. Every action flow stops at its confirmation step; nothing is submitted. Screens marked "Empty submit validation" show the error state of a form submitted with nothing filled in.',
 
   // Unauthenticated sign-in page, captured with a fresh context before the session opens.
   before: async function (ctx) {
     const b = await chromium.launch(); const p = await b.newPage()
-    await p.goto('https://rwd-dev9.azure.defra.cloud/regulators/applications', { waitUntil: 'networkidle' })
+    await p.goto(ctx.ORIGIN + '/regulators/applications', { waitUntil: 'networkidle' })
     const dir = path.join(ctx.OUT, '00-sign-in'); fs.mkdirSync(dir, { recursive: true })
     await p.screenshot({ path: path.join(dir, '01-sign-in.png'), fullPage: true }); await b.close()
     const mf = path.join(ctx.OUT, 'manifest.json'); const m = fs.existsSync(mf) ? JSON.parse(fs.readFileSync(mf, 'utf8')) : []
