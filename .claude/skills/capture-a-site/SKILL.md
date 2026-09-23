@@ -6,8 +6,8 @@ description: >
   Asks which URL to capture, the user signs in once in a visible browser, only
   the session cookies are saved outside the repo, then Playwright walks the
   site and captures each screen. Use when the user says "capture a site",
-  "screenshot the live service", "go through dev9 / the real service and grab
-  every screen", "capture every user flow on <url>", wants to compare the
+  "screenshot the live service", "go through the real service and grab every
+  screen", "capture every user flow on <url>", wants to compare a
   prototype against the built service, or wants to re-run a previous site
   capture. Not for the local prototype — use confluence-snapshot or
   screenshot-page for that.
@@ -16,9 +16,11 @@ description: >
 # capture-a-site
 
 Drive a real, signed-in website with Playwright and capture every screen of
-every user flow into `~/Desktop/<host>-screens/<flow>/<NN>-<name>.png`, with a
-`manifest.json`, a `README.md` table per flow and an `index.html` with the
-screens inline. Works for any URL; the flow file describes the journeys.
+every user flow into
+`~/Desktop/<host>-screens/<NN-journey>/<NN-sub-journey>/<NN-step>.png`, with a
+`manifest.json`, a `README.md` table per journey and sub-journey, and an
+`index.html` with the screens inline. Works for any URL; the flow file
+describes the journeys.
 
 ## The credential rule
 
@@ -77,15 +79,16 @@ press the final confirm**. That means:
   run can sensibly cover; otherwise capture everything.
 
 ### 4. Discover, then write or reuse a flow file
-For a new site, explore before scripting: for each page dump the H1s, `main a`
+For a known site, reuse its flow file (see "Where flow files live"). For a
+new site, explore before scripting: for each page dump the H1s, `main a`
 links, and every `form` with its field names and buttons, and click through
-once in a throwaway script in the scratchpad. Then write
-`flows/<host>.js` (see "Writing a flow file"). For a known site, reuse its
-flow file.
+once in a throwaway script in the scratchpad. Then copy `flows/example.js` to
+the project's `scripts/site-flows/<host>.js` and describe every journey and
+sub-journey (see "Naming and organisation" and "Writing a flow file").
 
 ### 5. Capture
 ```
-node .claude/skills/capture-a-site/capture.js .claude/skills/capture-a-site/flows/<host>.js
+node .claude/skills/capture-a-site/capture.js scripts/site-flows/<host>.js
 node .claude/skills/capture-a-site/capture.js <flow-file> --only 03-applications,05-packaging   # re-run some flows
 node .claude/skills/capture-a-site/capture.js <flow-file> --fresh                               # wipe and start again
 ```
@@ -107,16 +110,62 @@ captured and why, and anything that changed on the site (it should be
 nothing). Suggest deleting the session when done:
 `rm ~/.config/capture-a-site/<host>.auth.json`.
 
+## Naming and organisation
+
+Three levels, all numbered so they sort in reading order:
+
+```
+03-applications/                     journey  = one item on the home page / main nav
+  01-browse/                         sub-journey = one thing the user can do in it
+    01-list.png
+    02-list-page-2.png
+    03-list-filtered-delegated-person.png
+  02-view/
+    01-detail-approved-person.png
+    02-detail-delegated-person.png
+  03-accept/
+    01-confirm.png                   last screen before the irreversible step
+  04-reject/
+    01-reason.png
+    02-reason-error.png              empty submit validation
+    03-confirm.png                   reached with placeholder text; not submitted
+  05-transfer/
+    01-choose-regulator.png
+    02-choose-regulator-error.png
+    03-confirm.png
+```
+
+- **Journey** (`NN-journey`): one per top-level thing the site offers, in the
+  order the site lists them. `00-sign-in` and `01-home` come first.
+- **Sub-journey** (`NN-verb`): one per distinct thing the user can do inside a
+  journey, named by the site's own verb: `browse` (list, filters, paging,
+  search), `view` (detail page per status), then one per action (`accept`,
+  `reject`, `grant`, `query`, `refuse`, `cancel`, `transfer`, `remove`, `add`,
+  `invite`, `export`). Every action button on every page state gets its own
+  sub-journey folder, even if it is one screen.
+- **Step** (`NN-step`): the screen's role, not its H1: `list`,
+  `list-filtered-<value>`, `detail-<status>`, `reason`, `reason-error`,
+  `choose-<thing>`, `date`, `confirm`, `success` (only if it happened without
+  a confirm, which is a `SITE BUG:`).
+- Pass the folder to `shot()` as `'03-applications/04-reject'`. Give each
+  sub-journey a label in the flow file (`subs: { '04-reject': 'Reject an
+  application' }`) so the index reads well; the label defaults to the folder
+  name humanised.
+- Notes on each capture say how it was reached: "Not submitted", "Empty submit
+  validation", "Reached with placeholder reason; not submitted", or
+  `SITE BUG: …`.
+
 ## Writing a flow file
 
 A flow file exports `{ title, intro, start, before?, flows }`. `start` is the
-signed-in landing URL. Each flow is `{ label, run: async (s, folder) => {} }`
+signed-in landing URL. Each flow (journey) is
+`{ label, subs?: { '<NN-sub>': 'Label' }, run: async (s, journeyFolder) => {} }`
 where `s` is the session from `lib.js`:
 
 | helper | does |
 |---|---|
 | `go(path)` | navigate (path or full URL), wait for network idle |
-| `shot(folder, name, note?)` | full-page PNG, numbered in order, recorded in the manifest |
+| `shot('NN-journey/NN-sub', name, note?)` | full-page PNG, numbered within that sub-journey folder, recorded in the manifest |
 | `nav(fn)` | run a click that navigates and wait for the **new** page (a bare `waitForLoadState` resolves against the old one and gives blank screenshots) |
 | `clickLink(name)` / `clickButton(name)` | by accessible name, via `nav` |
 | `clickRow(selector?)` | click the first row control on a list (rows may be submit buttons styled as links; detail pages may be session-scoped so direct URLs fail) |
@@ -131,28 +180,15 @@ name. Put a short note on every capture that is an action page ("Not
 submitted") or a validation state ("Empty submit validation"); prefix site
 defects with `SITE BUG:` so the index highlights them.
 
-## Known behaviour: pEPR Regulators' Service (rwd-dev9, Sep 2026)
+## Where flow files live
 
-Flow file: `flows/rwd-dev9-regulators.js`.
+The skill folder is generic and shareable; it holds only `flows/example.js`,
+a template. Site-specific flow files belong to the project that captures that
+site, for example `scripts/site-flows/<host>.js`, and each one carries what is
+known about its site in its header comment: sign-in quirks, filters that stick
+in the session, forms that do not validate, known bugs. When asked to capture
+a site, look there first for a flow file whose `start` matches the host.
 
-- Azure B2C sign-in fields are `#email`, `#password`, `#next`. `networkidle`
-  resolves before the redirect; wait for the URL to return to the service host.
-- Six journeys from home: manage account, applications for approved and
-  delegated people, registration submissions, packaging data submissions,
-  organisation details submissions, organisations search.
-- **Registration "Query registration" has no server-side validation**: an
-  empty submit is accepted and sets the record to Queried. This happened once
-  on 23 Sep 2026 to ZAAFAN FOR TRADING LIMITED. "Refuse registration" and
-  "Cancel registration" also accept an empty reason and advance to a further
-  step. The flow file captures those pages but never submits them.
-- The Accept button on an application POSTs straight from the detail page
-  (`journeyType=Accept`). Not yet followed; the threshold above says to follow
-  it once and capture the confirmation page if there is one.
-- Gaps still to close in `flows/rwd-dev9-regulators.js` so it meets the
-  threshold: applications Accept and the confirmation after a filled reject
-  reason and a filled transfer; registration query / refuse / cancel with a
-  placeholder reason through to their confirmation pages; packaging and
-  organisation-details reject with a filled reason through to confirmation;
-  add-team-member with a placeholder email through to the check page.
-- An empty organisation search returns the generic "Something has gone wrong"
-  page rather than a validation message.
+Sessions and the last-used URL live in `~/.config/capture-a-site/`, never in
+a repo. `npm run site-login` is a convenience alias; the script can also be run
+directly with `node .claude/skills/capture-a-site/login.js <url>`.

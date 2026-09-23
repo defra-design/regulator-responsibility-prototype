@@ -30,7 +30,7 @@ const spec = require(path.resolve(flowFile))
   if (fresh && fs.existsSync(OUT)) fs.rmSync(OUT, { recursive: true, force: true })
   fs.mkdirSync(OUT, { recursive: true })
   if (only) { // drop earlier captures for the folders being re-run so numbering restarts
-    const keep = loadManifest(OUT).filter(function (m) { return !only.includes(m.flow) })
+    const keep = loadManifest(OUT).filter(function (m) { return !only.includes(m.flow.split('/')[0]) })
     fs.writeFileSync(MANIFEST, JSON.stringify(keep, null, 1))
     for (const f of only) fs.rmSync(path.join(OUT, f), { recursive: true, force: true })
   }

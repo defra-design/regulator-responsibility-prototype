@@ -64,6 +64,7 @@ async function open (opts) {
   const MANIFEST = path.join(S.OUT, 'manifest.json')
   const go = async function (u) { await page.goto(u.startsWith('http') ? u : S.ORIGIN + u, { waitUntil: 'networkidle' }) }
 
+  // flow is 'NN-journey' or 'NN-journey/NN-sub-journey'; steps are numbered within that folder
   const shot = async function (flow, name, note) {
     const manifest = loadManifest(S.OUT) // re-read each time: other steps may have written to it
     const dir = path.join(S.OUT, flow); fs.mkdirSync(dir, { recursive: true })
@@ -72,7 +73,7 @@ async function open (opts) {
     await page.evaluate(function () { window.scrollTo(0, 0) })
     await page.screenshot({ path: path.join(dir, file), fullPage: true })
     const h1 = (await page.locator('h1').first().innerText().catch(function () { return '' })).trim().replace(/\s+/g, ' ')
-    manifest.push({ flow: flow, file: file, url: page.url(), title: await page.title(), h1: h1, note: note || '' })
+    manifest.push({ flow: flow, journey: flow.split('/')[0], sub: flow.split('/')[1] || '', file: file, url: page.url(), title: await page.title(), h1: h1, note: note || '' })
     fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 1))
     console.log('  📸 ' + flow + '/' + file + '  ← ' + h1)
   }
