@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0c0c">
 
-  <title>Approved and delegated people list: gaps in option 2</title>
-  <meta name="description" content="What the option 2 list of applications for approved and delegated people changes from the current service: no application type filter, the order it opens in, and status tabs the live list does not have.">
+  <title>Approved and delegated people list: gaps in the CDP design</title>
+  <meta name="description" content="What the CDP design list of applications for approved and delegated people changes from the current service: no application type filter, the order it opens in, and status tabs the live list does not have.">
   <meta name="artifact-type" content="audit">
   <meta name="artifact-date" content="2026-09-18">
 
@@ -76,13 +76,13 @@
 
         <div class="govuk-grid-column-three-quarters">
 
-          <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Approved and delegated people list: gaps in option 2</h1>
-          <p class="govuk-body-l">Reviewed 18 September 2026. Option 2 lists one row per request, as the live service does, newest first, and has no application type filter: the Type cell says whether a request is a single or multiple application instead. The gaps are that missing filter, the order the list opens in, and status tabs the live list does not have.</p>
+          <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Approved and delegated people list: gaps in the CDP design</h1>
+          <p class="govuk-body-l">Reviewed 18 September 2026. The CDP design lists one row per request, as the live service does, newest first, and has no application type filter: the Type cell says whether a request is a single or multiple application instead. The gaps are that missing filter, the order the list opens in, and status tabs the live list does not have.</p>
 
           <section id="compare">
             <h2 class="govuk-heading-l govuk-!-margin-top-6">Side by side</h2>
 
-            <p class="govuk-body">Both lists open with both application types together; option 2 opens on its Pending tab. The organisations differ because the prototype holds its own data.</p>
+            <p class="govuk-body">Both lists open with both application types together; the CDP design opens on its Pending tab. The organisations differ because the prototype holds its own data.</p>
 
             <div class="govuk-grid-row compare">
               <div class="govuk-grid-column-one-half">
@@ -90,13 +90,13 @@
                 <img class="compare__shot" src="/public/images/docs/cdp-option-2-approved-persons-gaps/before--current-service.png" alt="The current service's Applications for approved and delegated people page, under the caption Environment Agency and a Back to home link. A Filter options panel holds an organisation name text box and Application type checkboxes for Approved person and Delegated person, above Apply filters and Clear filters. Below it a table of twenty rows with columns Organisation, Application date, Type and Action. Every row is an approved person, dated 14 to 29 November 2025, oldest first, each with a View link. Pagination runs to 255 pages.">
               </div>
               <div class="govuk-grid-column-one-half">
-                <p class="compare__label">Option 2</p>
-                                                <img class="compare__shot" src="/public/images/docs/cdp-option-2-approved-persons-gaps/after--option-2-list-pending.png" alt="Option 2&#39;s Manage applications for approved and delegated people page on its Pending tab. A search box labelled Search by organisation name or ID, then three status tabs: Pending 144, Accepted 198 and Rejected 0. The Pending tab lists 144 requests with sortable columns Organisation, Application date and Type, newest first, each organisation name a link. Each Type cell starts with Single application or Multiple applications in bold, then lists the request&#39;s types beneath.">
+                <p class="compare__label">CDP design</p>
+                                                <img class="compare__shot" src="/public/images/docs/cdp-option-2-approved-persons-gaps/after--option-2-list-pending.png" alt="The CDP design&#39;s Manage applications for approved and delegated people page on its Pending tab. A search box labelled Search by organisation name or ID, then three status tabs: Pending 144, Accepted 198 and Rejected 0. The Pending tab lists 144 requests with sortable columns Organisation, Application date and Type, newest first, each organisation name a link. Each Type cell starts with Single application or Multiple applications in bold, then lists the request&#39;s types beneath.">
               </div>
             </div>
 
             <h3 class="govuk-heading-m">The live list filtered to delegated people</h3>
-            <p class="govuk-body">The live filter keeps a request if it holds the selected type, so requests holding both people stay in. Option 2 has no equivalent view.</p>
+            <p class="govuk-body">The live filter keeps a request if it holds the selected type, so requests holding both people stay in. The CDP design has no equivalent view.</p>
             <div class="govuk-grid-row compare">
               <div class="govuk-grid-column-one-half">
                 <p class="compare__label">Current service</p>
@@ -128,11 +128,11 @@
                   </td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">Option 2</th>
+                  <th scope="row" class="govuk-table__header">CDP design</th>
                   <td class="govuk-table__cell">The new list, built on the certificates page template.</td>
                   <td class="govuk-table__cell">
                     <span class="status status--good">Grounded</span>
-                    <span class="src">Read from <code>app/views/v3/cdp-migration/option-2/approved-persons/</code> and <code>app/routes/v3/cdp-migration-option-2.js</code>. Live at <a class="govuk-link" href="/v3/cdp-migration/option-2/approved-persons/index">the option 2 list</a>.</span>
+                    <span class="src">Read from <code>app/views/v3/cdp-migration/option-2/approved-persons/</code> and <code>app/routes/v3/cdp-migration-option-2.js</code>. Live at <a class="govuk-link" href="/v3/cdp-migration/option-2/approved-persons/index">the CDP design list</a>.</span>
                   </td>
                 </tr>
                 <tr class="govuk-table__row">
@@ -151,7 +151,7 @@
           <section id="filter">
             <h2 class="govuk-heading-l govuk-!-margin-top-6">Filter gaps</h2>
 
-            <p class="govuk-body">The current service has a <strong>Filter options</strong> panel of 2 controls plus Apply and Clear. Option 2 keeps the name search as a search box, drops the type filter, and adds three status tabs.</p>
+            <p class="govuk-body">The current service has a <strong>Filter options</strong> panel of 2 controls plus Apply and Clear. The CDP design keeps the name search as a search box, drops the type filter, and adds three status tabs.</p>
 
             <div class="doc-scroll">
             <table class="govuk-table">
@@ -159,7 +159,7 @@
               <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
                   <th scope="col" class="govuk-table__header">Control in the current service</th>
-                  <th scope="col" class="govuk-table__header">Option 2 equivalent</th>
+                  <th scope="col" class="govuk-table__header">CDP design equivalent</th>
                   <th scope="col" class="govuk-table__header">Gap</th>
                 </tr>
               </thead>
@@ -192,7 +192,7 @@
           <section id="table">
             <h2 class="govuk-heading-l govuk-!-margin-top-6">Table data gaps</h2>
 
-            <p class="govuk-body">The current service shows 4 columns. Option 2 shows 3 and puts the fourth, the View link, on the organisation name. The date is the request&rsquo;s most recent application.</p>
+            <p class="govuk-body">The current service shows 4 columns. The CDP design shows 3 and puts the fourth, the View link, on the organisation name. The date is the request&rsquo;s most recent application.</p>
 
             <div class="doc-scroll">
             <table class="govuk-table">
@@ -200,7 +200,7 @@
               <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
                   <th scope="col" class="govuk-table__header">Column in the current service</th>
-                  <th scope="col" class="govuk-table__header">Option 2</th>
+                  <th scope="col" class="govuk-table__header">CDP design</th>
                   <th scope="col" class="govuk-table__header">Gap</th>
                 </tr>
               </thead>
@@ -213,7 +213,7 @@
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Application date</th>
                   <td class="govuk-table__cell">Application date, sortable</td>
-                  <td class="govuk-table__cell"><span class="status status--warn">Question for users</span><span class="src">The live list runs oldest first: 14 November to 29 November 2025 down the first page. Option 2 opens newest first, as every other option 2 list does. Oldest first puts the longest wait at the top.</span></td>
+                  <td class="govuk-table__cell"><span class="status status--warn">Question for users</span><span class="src">The live list runs oldest first: 14 November to 29 November 2025 down the first page. The CDP design opens newest first, as every other CDP design list does. Oldest first puts the longest wait at the top.</span></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Type<span class="src">One or two types, stacked</span></th>
@@ -233,7 +233,7 @@
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Heading<span class="src">&ldquo;Applications for approved and delegated people&rdquo;, captioned with the regulator</span></th>
                   <td class="govuk-table__cell">&ldquo;Manage applications for approved and delegated people&rdquo;, no caption</td>
-                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">Matches the other option 2 lists, which lead with &ldquo;Manage&rdquo; and do not name the regulator.</span></td>
+                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">Matches the other CDP design lists, which lead with &ldquo;Manage&rdquo; and do not name the regulator.</span></td>
                 </tr>
               </tbody>
             </table>
@@ -253,8 +253,8 @@
 
             <ul class="govuk-list govuk-list--bullet">
               <li><strong>Does the live list hold decided applications, or pending ones only?</strong> This decides whether the Accepted and Rejected tabs replace something or add something.</li>
-              <li><strong>Oldest or newest first?</strong> The live list works a queue from the oldest. Option 2 follows its own other lists.</li>
-              <li><strong>Do regulators need to narrow the list by type?</strong> Option 2 assumes they find a request by date and has no type filter. The live service has one.</li>
+              <li><strong>Oldest or newest first?</strong> The live list works a queue from the oldest. The CDP design follows its own other lists.</li>
+              <li><strong>Do regulators need to narrow the list by type?</strong> The CDP design assumes they find a request by date and has no type filter. The live service has one.</li>
               <li><strong>Seed some rejected applications</strong>, so the Rejected tab can be seen without taking a decision first.</li>
             </ul>
           </section>

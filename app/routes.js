@@ -814,7 +814,7 @@ const DOCS_TOPICS = [
 const DOCS_TOPIC_GROUPS = [
   {
     slug: 'cdp-migration',
-    title: 'CDP migration',
+    title: 'CDP move & improve',
     description: 'Audits and design thinking for the regulator journeys as they move to CDP — registration, packaging data, approved and delegated people, manage your account, organisation details, and manage organisation and their approved person.',
     members: ['cdp-across-journeys', 'registration', 'packaging-data', 'approved-persons', 'manage-account', 'organisation-details', 'manage-organisation']
   }

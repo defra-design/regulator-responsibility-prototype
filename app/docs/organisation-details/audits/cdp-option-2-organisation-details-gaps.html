@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0c0c">
 
-  <title>Organisation details list: gaps in option 2</title>
-  <meta name="description" content="What the option 2 list of organisation details submissions changes from the current service: six filters become a search box, a sub-navigation, status tabs and sortable columns, and the list opens newest first and empty.">
+  <title>Organisation details list: gaps in the CDP design</title>
+  <meta name="description" content="What the CDP design list of organisation details submissions changes from the current service: six filters become a search box, a sub-navigation, status tabs and sortable columns, and the list opens newest first and empty.">
   <meta name="artifact-type" content="audit">
   <meta name="artifact-date" content="2026-09-22">
 
@@ -76,13 +76,13 @@
 
         <div class="govuk-grid-column-three-quarters">
 
-          <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Organisation details list: gaps in option 2</h1>
-          <p class="govuk-body-l">Reviewed 22 September 2026. The live service filters this list through a panel of six controls. Option 2 spreads those six across four mechanisms &mdash; a search box, a sub-navigation, status tabs and sortable columns &mdash; and opens newest first rather than oldest first. The open question is whether sorting is enough where the live service filtered.</p>
+          <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Organisation details list: gaps in the CDP design</h1>
+          <p class="govuk-body-l">Reviewed 22 September 2026. The live service filters this list through a panel of six controls. The CDP design spreads those six across four mechanisms &mdash; a search box, a sub-navigation, status tabs and sortable columns &mdash; and opens newest first rather than oldest first. The open question is whether sorting is enough where the live service filtered.</p>
 
           <section id="compare">
             <h2 class="govuk-heading-l govuk-!-margin-top-6">Side by side</h2>
 
-            <p class="govuk-body">Option 2 renders empty, by decision: there is no organisation details dataset in the repo and none was created. The design is built in full so it can be read against the live screenshot, and so a real feed drops straight in. The absent rows are not a finding in this audit &mdash; they are recorded under <a class="govuk-link" href="#data">Data problems</a> as the deliberate state they are.</p>
+            <p class="govuk-body">The CDP design renders empty, by decision: there is no organisation details dataset in the repo and none was created. The design is built in full so it can be read against the live screenshot, and so a real feed drops straight in. The absent rows are not a finding in this audit &mdash; they are recorded under <a class="govuk-link" href="#data">Data problems</a> as the deliberate state they are.</p>
 
             <div class="govuk-grid-row compare">
               <div class="govuk-grid-column-one-half">
@@ -90,8 +90,8 @@
                 <img class="compare__shot" src="/public/images/docs/cdp-option-2-organisation-details-gaps/before--current-service.png" alt="The current service's Manage organisation details submissions page, under the caption Environment Agency and a Back to home link. A line says the list shows current pending submissions and the latest actioned submissions, and links to log in to Power BI. A Filter options panel holds text boxes for organisation name and organisation ID, then checkboxes for organisation type (Direct producer, Compliance scheme), submission status (Pending, Accepted, Rejected), submission year (2023, 2024) and submission period (January to June 2023, July to December 2023, January to June 2024, July to December 2024), above Apply filters, Export and Clear filters. Below it a table of twenty rows with columns Organisation, Organisation ID, Submission date and time, Submission period and Status. Each organisation name is a link with its type printed beneath. Dates run from 13 February 2024 down to 8 November 2024, oldest first, and every row is tagged PENDING. Pagination runs to 34 pages.">
               </div>
               <div class="govuk-grid-column-one-half">
-                <p class="compare__label">Option 2</p>
-                <img class="compare__shot" src="/public/images/docs/cdp-option-2-organisation-details-gaps/after--option-2-list-pending.png" alt="Option 2's Manage organisation details submissions page. The same Power BI line, then a search box labelled Search by organisation name or ID with a Search button, a sub-navigation of Direct producers and Compliance schemes with Direct producers selected, a secondary Download report (CSV) button, and three status tabs: Pending (0), Accepted (0) and Rejected (0). The Pending panel reads 0 pending submissions and, beneath it, No pending submissions. There is no Environment Agency caption and no filter panel.">
+                <p class="compare__label">CDP design</p>
+                <img class="compare__shot" src="/public/images/docs/cdp-option-2-organisation-details-gaps/after--option-2-list-pending.png" alt="The CDP design's Manage organisation details submissions page. The same Power BI line, then a search box labelled Search by organisation name or ID with a Search button, a sub-navigation of Direct producers and Compliance schemes with Direct producers selected, a secondary Download report (CSV) button, and three status tabs: Pending (0), Accepted (0) and Rejected (0). The Pending panel reads 0 pending submissions and, beneath it, No pending submissions. There is no Environment Agency caption and no filter panel.">
               </div>
             </div>
           </section>
@@ -119,11 +119,11 @@
                   </td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">Option 2</th>
+                  <th scope="row" class="govuk-table__header">CDP design</th>
                   <td class="govuk-table__cell">The new list, built on the certificates page template and copied from the packaging data list.</td>
                   <td class="govuk-table__cell">
                     <span class="status status--good">Grounded</span>
-                    <span class="src">Read from <code>app/views/v3/cdp-migration/option-2/organisation-details/index.njk</code> and <code>includes/submissions-tabs.njk</code>, and the ORGANISATION DETAILS block of <code>app/routes/v3/cdp-migration-option-2.js</code>. Live at <a class="govuk-link" href="/v3/cdp-migration/option-2/organisation-details/index">the option 2 list</a>.</span>
+                    <span class="src">Read from <code>app/views/v3/cdp-migration/option-2/organisation-details/index.njk</code> and <code>includes/submissions-tabs.njk</code>, and the ORGANISATION DETAILS block of <code>app/routes/v3/cdp-migration-option-2.js</code>. Live at <a class="govuk-link" href="/v3/cdp-migration/option-2/organisation-details/index">the CDP design list</a>.</span>
                   </td>
                 </tr>
                 <tr class="govuk-table__row">
@@ -142,7 +142,7 @@
           <section id="filter">
             <h2 class="govuk-heading-l govuk-!-margin-top-6">Filter gaps</h2>
 
-            <p class="govuk-body">The current service has a <strong>Filter options</strong> panel of 6 controls, plus Apply filters, Export and Clear filters. Option 2 has no filter panel. The 6 controls land in 4 different mechanisms, and 2 of them stop being filters at all.</p>
+            <p class="govuk-body">The current service has a <strong>Filter options</strong> panel of 6 controls, plus Apply filters, Export and Clear filters. The CDP design has no filter panel. The 6 controls land in 4 different mechanisms, and 2 of them stop being filters at all.</p>
 
             <div class="doc-scroll">
             <table class="govuk-table">
@@ -150,7 +150,7 @@
               <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
                   <th scope="col" class="govuk-table__header">Control in the current service</th>
-                  <th scope="col" class="govuk-table__header">Option 2 equivalent</th>
+                  <th scope="col" class="govuk-table__header">CDP design equivalent</th>
                   <th scope="col" class="govuk-table__header">Gap</th>
                 </tr>
               </thead>
@@ -168,12 +168,12 @@
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Organisation type<span class="src">Checkboxes: Direct producer, Compliance scheme</span></th>
                   <td class="govuk-table__cell">The sub-navigation: Direct producers, Compliance schemes</td>
-                  <td class="govuk-table__cell"><span class="status status--warn">Narrowed</span><span class="src">A two-way split, with no Large and Small division &mdash; which is where this list and registration&rsquo;s deliberately differ (<code>OD_SUB_NAV</code> in the route). The live checkboxes can show both types at once, and the opening screenshot proves it: Direct Producer and Compliance Scheme rows are interleaved with no filter applied. Option 2 always shows exactly one lane and defaults to <code>direct-producer</code>, so there is no both-types view.</span></td>
+                  <td class="govuk-table__cell"><span class="status status--warn">Narrowed</span><span class="src">A two-way split, with no Large and Small division &mdash; which is where this list and registration&rsquo;s deliberately differ (<code>OD_SUB_NAV</code> in the route). The live checkboxes can show both types at once, and the opening screenshot proves it: Direct Producer and Compliance Scheme rows are interleaved with no filter applied. The CDP design always shows exactly one lane and defaults to <code>direct-producer</code>, so there is no both-types view.</span></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Submission status<span class="src">Checkboxes: Pending, Accepted, Rejected</span></th>
                   <td class="govuk-table__cell">The three status tabs, the same three and in the same order</td>
-                  <td class="govuk-table__cell"><span class="status status--warn">Narrowed</span><span class="src">Same vocabulary, different mechanism. Ticking no status box on the live panel shows every status together; tabs show one at a time, so option 2 has no all-statuses view. The tab is also the reason there is no Status column &mdash; see <a class="govuk-link" href="#table">Table data gaps</a>.</span></td>
+                  <td class="govuk-table__cell"><span class="status status--warn">Narrowed</span><span class="src">Same vocabulary, different mechanism. Ticking no status box on the live panel shows every status together; tabs show one at a time, so the CDP design has no all-statuses view. The tab is also the reason there is no Status column &mdash; see <a class="govuk-link" href="#table">Table data gaps</a>.</span></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Submission year<span class="src">Checkboxes: 2023, 2024</span></th>
@@ -188,7 +188,7 @@
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Export<span class="src">A link inside the filter panel, beside Apply filters</span></th>
                   <td class="govuk-table__cell">A secondary <strong>Download report (CSV)</strong> button above the tabs</td>
-                  <td class="govuk-table__cell"><span class="status status--warn">Different scope</span><span class="src">Option 2&rsquo;s export takes the whole sub-navigation lane across all three statuses, whatever tab is open: the <code>export-all</code> route filters on <code>producer-type</code> only. Its position inside the live filter panel suggests the live Export takes the filtered set instead, but one screenshot cannot prove that &mdash; <span class="status status--warn">inferred</span>.</span></td>
+                  <td class="govuk-table__cell"><span class="status status--warn">Different scope</span><span class="src">The CDP design&rsquo;s export takes the whole sub-navigation lane across all three statuses, whatever tab is open: the <code>export-all</code> route filters on <code>producer-type</code> only. Its position inside the live filter panel suggests the live Export takes the filtered set instead, but one screenshot cannot prove that &mdash; <span class="status status--warn">inferred</span>.</span></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Apply filters / Clear filters</th>
@@ -203,7 +203,7 @@
           <section id="table">
             <h2 class="govuk-heading-l govuk-!-margin-top-6">Table data gaps</h2>
 
-            <p class="govuk-body">The current service shows 5 columns. Option 2 shows 5 too, but not the same 5: it drops Status, which the tab now carries, and adds Submission year, which was only ever a filter. Every option 2 column is sortable.</p>
+            <p class="govuk-body">The current service shows 5 columns. The CDP design shows 5 too, but not the same 5: it drops Status, which the tab now carries, and adds Submission year, which was only ever a filter. Every CDP design column is sortable.</p>
 
             <div class="doc-scroll">
             <table class="govuk-table">
@@ -211,7 +211,7 @@
               <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
                   <th scope="col" class="govuk-table__header">Column in the current service</th>
-                  <th scope="col" class="govuk-table__header">Option 2</th>
+                  <th scope="col" class="govuk-table__header">CDP design</th>
                   <th scope="col" class="govuk-table__header">Gap</th>
                 </tr>
               </thead>
@@ -229,7 +229,7 @@
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Submission date and time<span class="src">Date and time on two lines, oldest first</span></th>
                   <td class="govuk-table__cell">Submission date and time, sortable, opening descending</td>
-                  <td class="govuk-table__cell"><span class="status status--warn">Question for users</span><span class="src">The live list runs oldest first: 13 February 2024 at the top down to 8 November 2024 at the foot of page 1. Option 2 opens newest first &mdash; <code>newestFirst('submissionDateIso', 'orgName')</code> in the route &mdash; matching every other option 2 list. Oldest first puts the longest wait at the top of a queue.</span></td>
+                  <td class="govuk-table__cell"><span class="status status--warn">Question for users</span><span class="src">The live list runs oldest first: 13 February 2024 at the top down to 8 November 2024 at the foot of page 1. The CDP design opens newest first &mdash; <code>newestFirst('submissionDateIso', 'orgName')</code> in the route &mdash; matching every other CDP design list. Oldest first puts the longest wait at the top of a queue.</span></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">&mdash;</th>
@@ -254,12 +254,12 @@
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Heading<span class="src">&ldquo;Manage organisation details submissions&rdquo;, captioned &ldquo;Environment Agency&rdquo;</span></th>
                   <td class="govuk-table__cell">The same heading, no caption</td>
-                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">The heading is carried verbatim &mdash; it already begins &ldquo;Manage&rdquo;, so unlike the approved people list it gains no prefix. The caption is dropped under the &ldquo;Page sub-captions&rdquo; rule in <code>CLAUDE.md</code>: a caption names the subject of the page, not the regulator reading it. No other option 2 list carries one.</span></td>
+                  <td class="govuk-table__cell"><span class="status status--good">Covered</span><span class="src">The heading is carried verbatim &mdash; it already begins &ldquo;Manage&rdquo;, so unlike the approved people list it gains no prefix. The caption is dropped under the &ldquo;Page sub-captions&rdquo; rule in <code>CLAUDE.md</code>: a caption names the subject of the page, not the regulator reading it. No other CDP design list carries one.</span></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Power BI line<span class="src">&ldquo;This list shows the current pending submissions and the latest actioned submissions. To view older submissions log in to Power BI.&rdquo;</span></th>
                   <td class="govuk-table__cell">Carried verbatim</td>
-                  <td class="govuk-table__cell"><span class="status status--warn">Dead link</span><span class="src">The link is <code>href="#"</code>: there is no real Power BI URL to point a prototype at. The sentence also states a scope rule &mdash; current pending plus latest actioned only &mdash; that nothing in option 2 enforces, because there are no rows to scope.</span></td>
+                  <td class="govuk-table__cell"><span class="status status--warn">Dead link</span><span class="src">The link is <code>href="#"</code>: there is no real Power BI URL to point a prototype at. The sentence also states a scope rule &mdash; current pending plus latest actioned only &mdash; that nothing in the CDP design enforces, because there are no rows to scope.</span></td>
                 </tr>
               </tbody>
             </table>
@@ -285,8 +285,8 @@
             <h2 class="govuk-heading-l govuk-!-margin-top-6">What it would take to close</h2>
 
             <ul class="govuk-list govuk-list--bullet">
-              <li><strong>Is sorting enough for submission year and submission period?</strong> The live service lets a regulator remove every other year and period from the list; option 2 only lets them group. This is the single most important open question in this audit, and it is held open deliberately for usability testing with regulators &mdash; decision of 22 September 2026, not yet tested with users. If the answer is no, the two columns need to become filters, which is the one change here that would alter the page&rsquo;s shape rather than its detail.</li>
-              <li><strong>Oldest or newest first?</strong> The live list works the queue from the oldest. Option 2 follows its own other lists and opens newest first.</li>
+              <li><strong>Is sorting enough for submission year and submission period?</strong> The live service lets a regulator remove every other year and period from the list; the CDP design only lets them group. This is the single most important open question in this audit, and it is held open deliberately for usability testing with regulators &mdash; decision of 22 September 2026, not yet tested with users. If the answer is no, the two columns need to become filters, which is the one change here that would alter the page&rsquo;s shape rather than its detail.</li>
+              <li><strong>Oldest or newest first?</strong> The live list works the queue from the oldest. The CDP design follows its own other lists and opens newest first.</li>
               <li><strong>Will a real organisation details feed ever exist, and what is its status vocabulary?</strong> Everything below the design depends on this. If the feed arrives with Pending, Accepted and Rejected, the tabs stand as built; any other vocabulary changes the tabs, the export&rsquo;s Status column and the accept and reject journeys together.</li>
               <li><strong>Does anyone need more than one lane, or more than one status, at once?</strong> The live checkboxes allow both organisation types and any mix of statuses in a single list, including all of them. The sub-navigation and tabs allow exactly one of each.</li>
               <li><strong>What does Submission year mean?</strong> A column the live table does not have, sitting beside a Submission period column that already names a year.</li>

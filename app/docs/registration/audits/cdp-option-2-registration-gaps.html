@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0c0c">
 
-  <title>Registration list: gaps in option 2</title>
-  <meta name="description" content="What the option 2 registration list drops from the current service: one table column whose data sits unused, and the ability to combine filters at all.">
+  <title>Registration list: gaps in the CDP design</title>
+  <meta name="description" content="What the CDP design registration list drops from the current service: one table column whose data sits unused, and the ability to combine filters at all.">
   <meta name="artifact-type" content="audit">
   <meta name="artifact-date" content="2026-09-17">
 
@@ -85,14 +85,14 @@
 
         <div class="govuk-grid-column-three-quarters">
 
-          <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Registration list: gaps in option 2</h1>
+          <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Registration list: gaps in the CDP design</h1>
           <p class="govuk-body-l">Reviewed 18 September 2026. Relevant year is now a column and submissions are openable. Every filter control is accounted for. Two questions are left for users: whether the submission time is needed, and whether the year needs filtering as well as sorting.</p>
 
           <!-- ============================================ -->
           <section id="compare">
             <h2 class="govuk-heading-l govuk-!-margin-top-6">Side by side</h2>
 
-            <p class="govuk-body">The two are not the same slice, and cannot be. The current service opens unfiltered — every registration type, every producer size, every status — and option 2 has no such view: it opens on one of four lanes and one status. So the left is the page as it arrives, and the right is the lane and tab it arrives on. The height difference is not a cropping choice: the filter panel and twenty rows are what the current service puts on one screen.</p>
+            <p class="govuk-body">The two are not the same slice, and cannot be. The current service opens unfiltered — every registration type, every producer size, every status — and the CDP design has no such view: it opens on one of four lanes and one status. So the left is the page as it arrives, and the right is the lane and tab it arrives on. The height difference is not a cropping choice: the filter panel and twenty rows are what the current service puts on one screen.</p>
 
             <h3 class="govuk-heading-m">The list as it opens</h3>
             <div class="govuk-grid-row compare">
@@ -101,8 +101,8 @@
                 <img class="compare__shot" src="/public/images/docs/cdp-option-2-registration-gaps/before--current-service.png" alt="The current service's Manage registration submissions page as it opens, with nothing filtered. A line says the list shows the current pending submissions and the latest actioned submissions, with a link to log in to Power BI. A Filter options panel holds organisation name, organisation ID or reference number, registration type, producer size, submission status across five checkboxes, resubmission status, and relevant year 2025 to 2027, above Apply filters and Clear filters. Below it a table of twenty rows with columns for organisation and registration type, organisation ID and reference number, submission date and time, relevant year, submission status and resubmission status. Every organisation name is a link with its registration type beneath it — large producer, small producer, or compliance scheme large or small. Every row carries a blue PENDING tag and an empty resubmission status, newest submission first. Pagination runs to 249 pages.">
               </div>
               <div class="govuk-grid-column-one-half">
-                <p class="compare__label">Option 2</p>
-                <img class="compare__shot" src="/public/images/docs/cdp-option-2-registration-gaps/after--option-2-list-pending.png" alt="Option 2's Manage registration submissions page as it opens, on the Direct producers: Large lane and the Pending tab. The same Power BI line, then one search box covering organisation name, ID or reference number, a four-way sub-navigation of Direct producers Large and Small and Compliance schemes Large and Small, a Download report (CSV) button, and five status tabs showing their counts: Pending 80, Queried 3, Granted 4, Refused 11 and Cancelled 2. The Pending tab holds 80 rows with sortable columns for organisation name, organisation ID, reference number, date submitted and relevant year, newest submission first, each organisation name a link to the submission.">
+                <p class="compare__label">CDP design</p>
+                <img class="compare__shot" src="/public/images/docs/cdp-option-2-registration-gaps/after--option-2-list-pending.png" alt="The CDP design's Manage registration submissions page as it opens, on the Direct producers: Large lane and the Pending tab. The same Power BI line, then one search box covering organisation name, ID or reference number, a four-way sub-navigation of Direct producers Large and Small and Compliance schemes Large and Small, a Download report (CSV) button, and five status tabs showing their counts: Pending 80, Queried 3, Granted 4, Refused 11 and Cancelled 2. The Pending tab holds 80 rows with sortable columns for organisation name, organisation ID, reference number, date submitted and relevant year, newest submission first, each organisation name a link to the submission.">
               </div>
             </div>
 
@@ -132,14 +132,14 @@
                   </td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">Option 2</th>
+                  <th scope="row" class="govuk-table__header">CDP design</th>
                   <td class="govuk-table__cell">The new registration list, built on the certificates page template.</td>
                   <td class="govuk-table__cell">
                     <span class="status status--good">Grounded</span>
                     <span class="src">Read from
                       <code>app/views/v3/cdp-migration/option-2/registration/</code> and
                       <code>app/routes/v3/cdp-migration-option-2.js</code>.
-                      Live at <a class="govuk-link" href="/v3/cdp-migration/option-2/registration/index">the option 2 registration list</a>.</span>
+                      Live at <a class="govuk-link" href="/v3/cdp-migration/option-2/registration/index">the CDP design registration list</a>.</span>
                   </td>
                 </tr>
                 <tr class="govuk-table__row">
@@ -159,7 +159,7 @@
           <section id="filter">
             <h2 class="govuk-heading-l govuk-!-margin-top-6">Filter gaps</h2>
 
-            <p class="govuk-body">The current service has a <strong>Filter options</strong> panel of 7 controls plus Apply and Clear. Option 2 replaces it with one search box, a four-way sub-navigation and five status tabs.</p>
+            <p class="govuk-body">The current service has a <strong>Filter options</strong> panel of 7 controls plus Apply and Clear. The CDP design replaces it with one search box, a four-way sub-navigation and five status tabs.</p>
 
             <div class="doc-scroll">
             <table class="govuk-table">
@@ -167,7 +167,7 @@
               <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
                   <th scope="col" class="govuk-table__header">Control in the current service</th>
-                  <th scope="col" class="govuk-table__header">Option 2 equivalent</th>
+                  <th scope="col" class="govuk-table__header">CDP design equivalent</th>
                   <th scope="col" class="govuk-table__header">Gap</th>
                 </tr>
               </thead>
@@ -245,7 +245,7 @@
             <p class="govuk-body">
               In the current service every control is a checkbox or text box in one form, applied by one button, so
               <em>large direct producers, granted or refused, relevant year 2026, resubmission pending</em> is a single query.
-              Option 2 expresses three things at once: one search term, one producer type, one status.
+              The CDP design expresses three things at once: one search term, one producer type, one status.
               Most of that is accepted — two statuses together is not a user need, and the type is known before the list is opened.
             </p>
 
@@ -259,7 +259,7 @@
           <section id="table">
             <h2 class="govuk-heading-l govuk-!-margin-top-6">Table data gaps</h2>
 
-            <p class="govuk-body">The current service shows 6 columns. Option 2 shows 5, and they are not 5 of the same 6. The Cancelled and Refused tabs add a sixth, re-submission status.</p>
+            <p class="govuk-body">The current service shows 6 columns. The CDP design shows 5, and they are not 5 of the same 6. The Cancelled and Refused tabs add a sixth, re-submission status.</p>
 
             <div class="doc-scroll">
             <table class="govuk-table">
@@ -267,7 +267,7 @@
               <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
                   <th scope="col" class="govuk-table__header">Column in the current service</th>
-                  <th scope="col" class="govuk-table__header">Option 2</th>
+                  <th scope="col" class="govuk-table__header">CDP design</th>
                   <th scope="col" class="govuk-table__header">Field</th>
                   <th scope="col" class="govuk-table__header">Gap</th>
                 </tr>
@@ -356,7 +356,7 @@
               <li><strong>Do regulators need to filter to one relevant year?</strong> The column says which year a row is for. It does not narrow the list, and sorting cannot, because the 2026 and 2027 date ranges overlap.</li>
             </ul>
 
-            <p class="govuk-body">This audit does not say option 2 is worse — it has real links, sortable columns, and a status count on every tab. The finding is narrower: a navigation pattern cannot express the queries the panel could, and <code>time</code> is the one value still held but unshown.</p>
+            <p class="govuk-body">This audit does not say the CDP design is worse — it has real links, sortable columns, and a status count on every tab. The finding is narrower: a navigation pattern cannot express the queries the panel could, and <code>time</code> is the one value still held but unshown.</p>
           </section>
 
         </div>
