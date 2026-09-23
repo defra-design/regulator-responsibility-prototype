@@ -309,37 +309,6 @@ function renderSvg (view, images) {
 }
 
 // ---------------------------------------------------------------------------
-// Tables — the same content as text
-// ---------------------------------------------------------------------------
-function renderTables () {
-  return model.bands.map(function (band) {
-    const byId = {}
-    band.nodes.forEach(function (n) { byId[n.id] = n })
-    const rows = band.nodes.filter(function (n) { return n.type !== 'outcome' }).map(function (n) {
-      const edges = band.edges.filter(function (e) { return e.from === n.id })
-      const goes = edges.length ? edges.map(function (e) {
-        const t = byId[e.to]
-        const target = t.type === 'outcome' && t.sub ? t.title + ' (' + t.sub + ')' : t.title
-        return '<strong>' + esc(e.label) + '</strong> &rarr; ' + esc(target)
-      }).join('<br>') : '&mdash;'
-      const page = (n.url ? '<a class="govuk-link" href="' + esc(n.url) + '">' + esc(n.title) + '</a>' : esc(n.title)) +
-        (n.sub ? '<br><span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">' + esc(n.sub) + '</span>' : '')
-      return '<tr class="govuk-table__row"><td class="govuk-table__cell">' + page + '</td><td class="govuk-table__cell">' + goes + '</td></tr>'
-    })
-    const gaps = (band.gapsLinks || []).map(function (l) {
-      return '<a class="govuk-link" href="' + esc(l.href) + '">' + esc(l.text) + '</a>'
-    }).join(' &middot; ')
-    return '<section id="' + esc(band.id) + '" class="govuk-!-margin-bottom-6">\n' +
-      '<h3 class="govuk-heading-m">' + esc(band.title) + '</h3>\n' +
-      '<div class="doc-scroll"><table class="govuk-table"><caption class="govuk-table__caption govuk-visually-hidden">Pages in ' + esc(band.title) + '</caption>' +
-      '<thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Page</th><th scope="col" class="govuk-table__header">Goes to</th></tr></thead>' +
-      '<tbody class="govuk-table__body">' + rows.join('') + '</tbody></table></div>\n' +
-      (gaps ? '<p class="govuk-body govuk-!-font-size-16">' + gaps + '</p>\n' : '') +
-      '</section>'
-  }).join('\n')
-}
-
-// ---------------------------------------------------------------------------
 // Screenshot tiles: crop each page to the top CROP_H CSS px (of a 1280px-wide
 // page, so the same proportion whatever the capture's width or pixel ratio)
 // and downscale to 2x the tile width, so the doc stays a few MB rather than
@@ -514,10 +483,6 @@ ${svgLive}
         <p class="govuk-body govuk-!-font-size-16">Arrow labels are the button or link that goes there. Every question page also has a Back link, and Cancel or No returns to the page before. Screenshots show the top of each page. Current service screenshots show the same map with each option 2 page replaced by the equivalent screen from the current service (rwd-dev9), captured for the gap audits. Where there is no equivalent, the box says so.</p>
       </section>
 
-      <section id="pages">
-        <h2 class="govuk-heading-l govuk-!-margin-top-8">Every page, as text</h2>
-${renderTables()}
-      </section>
     </main>
   </div>
 
