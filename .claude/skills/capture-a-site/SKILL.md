@@ -50,8 +50,10 @@ exception. If a capture cannot be done within them, stop and say so.
 5. **Never paste sign-in URLs.** An identity provider's URL carries one-time
    tokens (`csrf_token`, `code`, `state`). If the user pastes one, don't use
    it: ask for the service's signed-in landing page instead.
-6. **Sessions are short-lived and deleted after use.** When one expires, the
-   scripts stop and ask the user to sign in again. At handover, always give
+6. **Sessions are short-lived and deleted after use.** On rwd-dev9 a session
+   lasted about 30 minutes, so start the capture as soon as the user has
+   signed in. When one expires, the scripts stop and ask the user to sign in
+   again. At handover, always give
    the `rm` command for the session.
 
 ## The data rule
@@ -140,7 +142,9 @@ node .claude/skills/capture-a-site/capture.js scripts/site-flows/<host>.js
 node .claude/skills/capture-a-site/capture.js <flow-file> --only 03-applications,05-packaging   # re-run some flows
 node .claude/skills/capture-a-site/capture.js <flow-file> --fresh                               # wipe and start again
 ```
-Run from the repo root so `playwright` resolves. The start URL comes from
+`--only` replaces those journeys' earlier screens; `--fresh` replaces the whole
+folder. Both check the session first, so an expired session leaves the earlier
+screens in place. Run from the repo root so `playwright` resolves. The start URL comes from
 `LIVE_SERVICE_URL`, else the flow file's `start`, else the last sign-in.
 Other env overrides: `LIVE_AUTH_STATE`, `LIVE_OUT_DIR`. The Bash sandbox can't
 `mkdir` or `cp` on the Desktop, but Node can write there; keep every step in Node.
@@ -157,6 +161,25 @@ Give the folder path, the screen count per flow, what was deliberately not
 captured and why, and confirm that nothing changed on the site. If anything
 did, report it first. Suggest deleting the session when done:
 `rm ~/.config/capture-a-site/<host>.auth.json`.
+
+## Security review (23 Sep 2026)
+
+What was checked, and what enforces each rule, so a later change doesn't
+quietly undo it:
+
+| Rule | Checked | Enforced by |
+|---|---|---|
+| No password is seen or stored | `login.js` opens a visible browser and saves `storageState` only; the saved dev9 session had no password or email address in it | Credential rule 1–3 |
+| Session never in the repo | `*.auth.json` git-ignored; none ever committed | `login.js` and `lib.js` refuse a session path inside the working directory |
+| No sign-in tokens in output | The expired-session message printed the identity provider's `state` and `nonce` | `lib.js` now prints origin and path only |
+| No final confirm pressed | The old threshold said "click once" on unknown buttons, which rejected three dev9 records and set a fourth to Queried | Data rules 1–2; `clickButton`/`clickLink` refuse final-confirm names |
+| No empty submit that could act | Seven dev9 captures empty-submitted a confirmation page or a reason page that acts at once | Data rule 3; `submitEmpty` refuses on a confirmation page; the seven removed from the flow |
+| Earlier captures kept on failure | `--only` deleted screens before checking the session | `capture.js` checks the session first |
+| No change-data mode | Added, then withdrawn at the user's request the same day | Data rule; no `--change-data` flag exists |
+
+Records already changed on a site stay listed in that site's flow-file header,
+so the team can reset them. Changing a guard or a rule needs the user's
+explicit say-so.
 
 ## Naming and organisation
 
