@@ -34,6 +34,8 @@
       font-size: 14px;
       line-height: 1.25;
     }
+    .flow-group__break { margin-top: 60px; margin-bottom: 40px; border-bottom-width: 4px; border-bottom-color: #0b0c0c; }
+    .flow-group__heading { margin-bottom: 30px; }
     .flow-scroll { overflow-x: auto; padding: 10px; background: #f3f2f1; }
     .flow-scroll svg { display: block; }
     @media print {
@@ -71,33 +73,59 @@
 <nav id="flow-contents" aria-label="Contents" class="govuk-!-margin-bottom-6 govuk-!-margin-top-8">
   <h2 class="govuk-heading-s govuk-!-margin-bottom-1">Contents</h2>
   <ul class="govuk-list govuk-!-margin-bottom-0">
-    <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-1">Manage your account — invite a team member</a></li>
-    <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-2">Manage your account — remove a team member</a></li>
-    <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-3">Approved and delegated people — accept an application</a></li>
-    <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-4">Approved and delegated people — reject an application</a></li>
-    <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-5">Registration submissions — grant</a></li>
-    <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-6">Registration submissions — query</a></li>
-    <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-7">Registration submissions — refuse</a></li>
-    <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-8">Packaging data submissions — accept</a></li>
-    <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-9">Packaging data submissions — reject</a></li>
-    <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-10">Organisation details submissions — accept</a></li>
-    <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-11">Organisation details submissions — reject</a></li>
-    <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-12">Manage organisation — remove the approved person, none nominated</a></li>
-    <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-13">Manage organisation — remove the approved person, someone new nominated</a></li>
+    <li class="govuk-!-margin-bottom-2"><a class="govuk-link govuk-link--no-visited-state govuk-!-font-weight-bold" href="#group-manage-your-account">Manage your account</a>
+      <ul class="govuk-list govuk-!-margin-top-1 govuk-!-margin-bottom-0 govuk-!-padding-left-4">
+        <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-1">Invite a team member</a></li>
+        <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-2">Remove a team member</a></li>
+      </ul>
+    </li>
+    <li class="govuk-!-margin-bottom-2"><a class="govuk-link govuk-link--no-visited-state govuk-!-font-weight-bold" href="#group-manage-applications-for-approved-and-delegated-people">Manage applications for approved and delegated people</a>
+      <ul class="govuk-list govuk-!-margin-top-1 govuk-!-margin-bottom-0 govuk-!-padding-left-4">
+        <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-3">Accept an application</a></li>
+        <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-4">Reject an application</a></li>
+      </ul>
+    </li>
+    <li class="govuk-!-margin-bottom-2"><a class="govuk-link govuk-link--no-visited-state govuk-!-font-weight-bold" href="#group-manage-registration-submissions">Manage registration submissions</a>
+      <ul class="govuk-list govuk-!-margin-top-1 govuk-!-margin-bottom-0 govuk-!-padding-left-4">
+        <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-5">Grant a registration</a></li>
+        <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-6">Query a registration</a></li>
+        <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-7">Refuse a registration</a></li>
+      </ul>
+    </li>
+    <li class="govuk-!-margin-bottom-2"><a class="govuk-link govuk-link--no-visited-state govuk-!-font-weight-bold" href="#group-manage-packaging-data-submissions">Manage packaging data submissions</a>
+      <ul class="govuk-list govuk-!-margin-top-1 govuk-!-margin-bottom-0 govuk-!-padding-left-4">
+        <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-8">Accept a submission</a></li>
+        <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-9">Reject a submission</a></li>
+      </ul>
+    </li>
+    <li class="govuk-!-margin-bottom-2"><a class="govuk-link govuk-link--no-visited-state govuk-!-font-weight-bold" href="#group-manage-organisation-details-submissions">Manage organisation details submissions</a>
+      <ul class="govuk-list govuk-!-margin-top-1 govuk-!-margin-bottom-0 govuk-!-padding-left-4">
+        <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-10">Accept a submission</a></li>
+        <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-11">Reject a submission</a></li>
+      </ul>
+    </li>
+    <li class="govuk-!-margin-bottom-2"><a class="govuk-link govuk-link--no-visited-state govuk-!-font-weight-bold" href="#group-manage-organisation-and-their-approved-person">Manage organisation and their approved person</a>
+      <ul class="govuk-list govuk-!-margin-top-1 govuk-!-margin-bottom-0 govuk-!-padding-left-4">
+        <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-12">Remove the approved person, none nominated</a></li>
+        <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-13">Remove the approved person, someone new nominated</a></li>
+      </ul>
+    </li>
   </ul>
 </nav>
 
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible flow-group__break">
+<h2 class="govuk-heading-l flow-group__heading" id="group-manage-your-account">Manage your account</h2>
 <section class="flow-scenario" aria-labelledby="scenario-h-1">
   <div class="flow-scenario__head">
-    <h2 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-1">Manage your account — invite a team member</h2>
+    <h3 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-1">Invite a team member</h3>
   </div>
   <div class="flow-scenario__actions">
     <button type="button" class="govuk-button govuk-button--secondary" data-copy-mural="flow-svg-1">Copy to Mural</button>
     <button type="button" class="govuk-button govuk-button--secondary" data-download-svg="flow-svg-1" data-filename="cdp-option-2-journeys-1.png">Download scenario as PNG</button>
   </div>
-  <script type="application/json" data-mural-model="flow-svg-1">{"name":"Manage your account — invite a team member","tiles":[{"x":32,"y":96,"w":550,"h":386.71875,"label":"1. Team list","note":""},{"x":712,"y":96,"w":550,"h":386.71875,"label":"2. Email address","note":""},{"x":1392,"y":96,"w":550,"h":393.59375,"label":"3. User type","note":""},{"x":2072,"y":96,"w":550,"h":386.71875,"label":"4. Check invitation details","note":""},{"x":2752,"y":96,"w":550,"h":386.71875,"label":"5. Team list","note":"Invitation sent, shown under pending invitations"}],"arrows":[{"from":0,"to":1,"label":"Add team member","dashed":false,"sx":171.9088134765625,"sy":252.62109375,"ex":706,"ey":122},{"from":1,"to":2,"label":"Continue","dashed":false,"sx":827.74560546875,"sy":296.234375,"ex":1386,"ey":122},{"from":2,"to":3,"label":"Continue","dashed":false,"sx":1507.74560546875,"sy":329.75,"ex":2066,"ey":122},{"from":3,"to":4,"label":"Send invite","dashed":false,"sx":2195.9163818359375,"sy":307.8359375,"ex":2746,"ey":122}]}</script>
+  <script type="application/json" data-mural-model="flow-svg-1">{"name":"Invite a team member","tiles":[{"x":32,"y":96,"w":550,"h":386.71875,"label":"1. Team list","note":""},{"x":712,"y":96,"w":550,"h":386.71875,"label":"2. Email address","note":""},{"x":1392,"y":96,"w":550,"h":393.59375,"label":"3. User type","note":""},{"x":2072,"y":96,"w":550,"h":386.71875,"label":"4. Check invitation details","note":""},{"x":2752,"y":96,"w":550,"h":386.71875,"label":"5. Team list","note":"Invitation sent, shown under pending invitations"}],"arrows":[{"from":0,"to":1,"label":"Add team member","dashed":false,"sx":171.9088134765625,"sy":252.62109375,"ex":706,"ey":122},{"from":1,"to":2,"label":"Continue","dashed":false,"sx":827.74560546875,"sy":296.234375,"ex":1386,"ey":122},{"from":2,"to":3,"label":"Continue","dashed":false,"sx":1507.74560546875,"sy":329.75,"ex":2066,"ey":122},{"from":3,"to":4,"label":"Send invite","dashed":false,"sx":2195.9163818359375,"sy":307.8359375,"ex":2746,"ey":122}]}</script>
   <div class="flow-scroll">
-<svg id="flow-svg-1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="3334" height="522" viewBox="0 0 3334 522" role="img" aria-label="Manage your account — invite a team member — userflow diagram">
+<svg id="flow-svg-1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="3334" height="522" viewBox="0 0 3334 522" role="img" aria-label="Invite a team member — userflow diagram">
 <defs><marker id="arr-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d70b8"/></marker></defs>
 <rect x="0" y="0" width="3334" height="522" fill="#f3f2f1"/>
 <circle cx="45" cy="48" r="13" fill="#0b0c0c"/>
@@ -162,15 +190,15 @@
 
 <section class="flow-scenario" aria-labelledby="scenario-h-2">
   <div class="flow-scenario__head">
-    <h2 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-2">Manage your account — remove a team member</h2>
+    <h3 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-2">Remove a team member</h3>
   </div>
   <div class="flow-scenario__actions">
     <button type="button" class="govuk-button govuk-button--secondary" data-copy-mural="flow-svg-2">Copy to Mural</button>
     <button type="button" class="govuk-button govuk-button--secondary" data-download-svg="flow-svg-2" data-filename="cdp-option-2-journeys-2.png">Download scenario as PNG</button>
   </div>
-  <script type="application/json" data-mural-model="flow-svg-2">{"name":"Manage your account — remove a team member","tiles":[{"x":32,"y":96,"w":550,"h":515.625,"label":"1. Team list","note":""},{"x":712,"y":96,"w":550,"h":386.71875,"label":"2. Remove a team member","note":""},{"x":1392,"y":96,"w":550,"h":386.71875,"label":"3. Team list","note":"Team member removed"}],"arrows":[{"from":0,"to":1,"label":"Remove","dashed":false,"sx":375.4464111328125,"sy":442.7645263671875,"ex":706,"ey":122},{"from":1,"to":2,"label":"Remove","dashed":false,"sx":825.462890625,"sy":315.5703125,"ex":1386,"ey":122}]}</script>
+  <script type="application/json" data-mural-model="flow-svg-2">{"name":"Remove a team member","tiles":[{"x":32,"y":96,"w":550,"h":515.625,"label":"1. Team list","note":""},{"x":712,"y":96,"w":550,"h":386.71875,"label":"2. Remove a team member","note":""},{"x":1392,"y":96,"w":550,"h":386.71875,"label":"3. Team list","note":"Team member removed"}],"arrows":[{"from":0,"to":1,"label":"Remove","dashed":false,"sx":375.4464111328125,"sy":442.7645263671875,"ex":706,"ey":122},{"from":1,"to":2,"label":"Remove","dashed":false,"sx":825.462890625,"sy":315.5703125,"ex":1386,"ey":122}]}</script>
   <div class="flow-scroll">
-<svg id="flow-svg-2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1974" height="644" viewBox="0 0 1974 644" role="img" aria-label="Manage your account — remove a team member — userflow diagram">
+<svg id="flow-svg-2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1974" height="644" viewBox="0 0 1974 644" role="img" aria-label="Remove a team member — userflow diagram">
 <defs><marker id="arr-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d70b8"/></marker></defs>
 <rect x="0" y="0" width="1974" height="644" fill="#f3f2f1"/>
 <circle cx="45" cy="48" r="13" fill="#0b0c0c"/>
@@ -211,17 +239,19 @@
   <p class="flow-scenario__backtotop govuk-!-margin-top-2"><a class="govuk-link govuk-link--no-visited-state" href="#flow-contents">&uarr; Back to contents</a></p>
 </section>
 
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible flow-group__break">
+<h2 class="govuk-heading-l flow-group__heading" id="group-manage-applications-for-approved-and-delegated-people">Manage applications for approved and delegated people</h2>
 <section class="flow-scenario" aria-labelledby="scenario-h-3">
   <div class="flow-scenario__head">
-    <h2 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-3">Approved and delegated people — accept an application</h2>
+    <h3 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-3">Accept an application</h3>
   </div>
   <div class="flow-scenario__actions">
     <button type="button" class="govuk-button govuk-button--secondary" data-copy-mural="flow-svg-3">Copy to Mural</button>
     <button type="button" class="govuk-button govuk-button--secondary" data-download-svg="flow-svg-3" data-filename="cdp-option-2-journeys-3.png">Download scenario as PNG</button>
   </div>
-  <script type="application/json" data-mural-model="flow-svg-3">{"name":"Approved and delegated people — accept an application","tiles":[{"x":32,"y":96,"w":550,"h":1171.328125,"label":"1. Applications list","note":"Pending applications, newest first"},{"x":712,"y":96,"w":550,"h":977.96875,"label":"2. Application details","note":""},{"x":1392,"y":96,"w":550,"h":975.8203125,"label":"3. Application details","note":"Application accepted"}],"arrows":[{"from":0,"to":1,"label":"Open application","dashed":false,"sx":189.0560302734375,"sy":1241.9664916992188,"ex":706,"ey":122},{"from":1,"to":2,"label":"Accept","dashed":false,"sx":829.048095703125,"sy":655.8828125,"ex":1386,"ey":122}]}</script>
+  <script type="application/json" data-mural-model="flow-svg-3">{"name":"Accept an application","tiles":[{"x":32,"y":96,"w":550,"h":1171.328125,"label":"1. Applications list","note":"Pending applications, newest first"},{"x":712,"y":96,"w":550,"h":977.96875,"label":"2. Application details","note":""},{"x":1392,"y":96,"w":550,"h":975.8203125,"label":"3. Application details","note":"Application accepted"}],"arrows":[{"from":0,"to":1,"label":"Open application","dashed":false,"sx":189.0560302734375,"sy":1241.9664916992188,"ex":706,"ey":122},{"from":1,"to":2,"label":"Accept","dashed":false,"sx":829.048095703125,"sy":655.8828125,"ex":1386,"ey":122}]}</script>
   <div class="flow-scroll">
-<svg id="flow-svg-3" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1974" height="1300" viewBox="0 0 1974 1300" role="img" aria-label="Approved and delegated people — accept an application — userflow diagram">
+<svg id="flow-svg-3" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1974" height="1300" viewBox="0 0 1974 1300" role="img" aria-label="Accept an application — userflow diagram">
 <defs><marker id="arr-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d70b8"/></marker></defs>
 <rect x="0" y="0" width="1974" height="1300" fill="#f3f2f1"/>
 <circle cx="45" cy="48" r="13" fill="#0b0c0c"/>
@@ -264,15 +294,15 @@
 
 <section class="flow-scenario" aria-labelledby="scenario-h-4">
   <div class="flow-scenario__head">
-    <h2 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-4">Approved and delegated people — reject an application</h2>
+    <h3 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-4">Reject an application</h3>
   </div>
   <div class="flow-scenario__actions">
     <button type="button" class="govuk-button govuk-button--secondary" data-copy-mural="flow-svg-4">Copy to Mural</button>
     <button type="button" class="govuk-button govuk-button--secondary" data-download-svg="flow-svg-4" data-filename="cdp-option-2-journeys-4.png">Download scenario as PNG</button>
   </div>
-  <script type="application/json" data-mural-model="flow-svg-4">{"name":"Approved and delegated people — reject an application","tiles":[{"x":32,"y":96,"w":550,"h":1171.328125,"label":"1. Applications list","note":""},{"x":712,"y":96,"w":550,"h":977.96875,"label":"2. Application details","note":""},{"x":1392,"y":96,"w":550,"h":430.1171875,"label":"3. Reason for rejecting","note":""},{"x":2072,"y":96,"w":550,"h":1019.21875,"label":"4. Application details","note":"Application rejected, with the reason"}],"arrows":[{"from":0,"to":1,"label":"Open application","dashed":false,"sx":189.0560302734375,"sy":1241.9664916992188,"ex":706,"ey":122},{"from":1,"to":2,"label":"Reject","dashed":false,"sx":868.9486083984375,"sy":655.8828125,"ex":1386,"ey":122},{"from":2,"to":3,"label":"Reject application","dashed":false,"sx":1539.5089111328125,"sy":366.166015625,"ex":2066,"ey":122}]}</script>
+  <script type="application/json" data-mural-model="flow-svg-4">{"name":"Reject an application","tiles":[{"x":32,"y":96,"w":550,"h":1171.328125,"label":"1. Applications list","note":""},{"x":712,"y":96,"w":550,"h":977.96875,"label":"2. Application details","note":""},{"x":1392,"y":96,"w":550,"h":430.1171875,"label":"3. Reason for rejecting","note":""},{"x":2072,"y":96,"w":550,"h":1019.21875,"label":"4. Application details","note":"Application rejected, with the reason"}],"arrows":[{"from":0,"to":1,"label":"Open application","dashed":false,"sx":189.0560302734375,"sy":1241.9664916992188,"ex":706,"ey":122},{"from":1,"to":2,"label":"Reject","dashed":false,"sx":868.9486083984375,"sy":655.8828125,"ex":1386,"ey":122},{"from":2,"to":3,"label":"Reject application","dashed":false,"sx":1539.5089111328125,"sy":366.166015625,"ex":2066,"ey":122}]}</script>
   <div class="flow-scroll">
-<svg id="flow-svg-4" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2654" height="1300" viewBox="0 0 2654 1300" role="img" aria-label="Approved and delegated people — reject an application — userflow diagram">
+<svg id="flow-svg-4" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2654" height="1300" viewBox="0 0 2654 1300" role="img" aria-label="Reject an application — userflow diagram">
 <defs><marker id="arr-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d70b8"/></marker></defs>
 <rect x="0" y="0" width="2654" height="1300" fill="#f3f2f1"/>
 <circle cx="45" cy="48" r="13" fill="#0b0c0c"/>
@@ -323,17 +353,19 @@
   <p class="flow-scenario__backtotop govuk-!-margin-top-2"><a class="govuk-link govuk-link--no-visited-state" href="#flow-contents">&uarr; Back to contents</a></p>
 </section>
 
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible flow-group__break">
+<h2 class="govuk-heading-l flow-group__heading" id="group-manage-registration-submissions">Manage registration submissions</h2>
 <section class="flow-scenario" aria-labelledby="scenario-h-5">
   <div class="flow-scenario__head">
-    <h2 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-5">Registration submissions — grant</h2>
+    <h3 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-5">Grant a registration</h3>
   </div>
   <div class="flow-scenario__actions">
     <button type="button" class="govuk-button govuk-button--secondary" data-copy-mural="flow-svg-5">Copy to Mural</button>
     <button type="button" class="govuk-button govuk-button--secondary" data-download-svg="flow-svg-5" data-filename="cdp-option-2-journeys-5.png">Download scenario as PNG</button>
   </div>
-  <script type="application/json" data-mural-model="flow-svg-5">{"name":"Registration submissions — grant","tiles":[{"x":32,"y":96,"w":550,"h":601.5625,"label":"1. Registration list","note":"Direct producers: Large, pending"},{"x":712,"y":96,"w":550,"h":1203.5546875,"label":"2. Registration details","note":""},{"x":1392,"y":96,"w":550,"h":386.71875,"label":"3. Confirm grant","note":""},{"x":2072,"y":96,"w":550,"h":601.5625,"label":"4. Registration details","note":"Registration granted"}],"arrows":[{"from":0,"to":1,"label":"Open submission","dashed":false,"sx":197.4617919921875,"sy":509.57421875,"ex":706,"ey":122},{"from":1,"to":2,"label":"Grant registration","dashed":false,"sx":858.1392822265625,"sy":1120.375,"ex":1386,"ey":122},{"from":2,"to":3,"label":"Continue","dashed":false,"sx":1507.74560546875,"sy":321.15625,"ex":2066,"ey":122}]}</script>
+  <script type="application/json" data-mural-model="flow-svg-5">{"name":"Grant a registration","tiles":[{"x":32,"y":96,"w":550,"h":601.5625,"label":"1. Registration list","note":"Direct producers: Large, pending"},{"x":712,"y":96,"w":550,"h":1203.5546875,"label":"2. Registration details","note":""},{"x":1392,"y":96,"w":550,"h":386.71875,"label":"3. Confirm grant","note":""},{"x":2072,"y":96,"w":550,"h":601.5625,"label":"4. Registration details","note":"Registration granted"}],"arrows":[{"from":0,"to":1,"label":"Open submission","dashed":false,"sx":197.4617919921875,"sy":509.57421875,"ex":706,"ey":122},{"from":1,"to":2,"label":"Grant registration","dashed":false,"sx":858.1392822265625,"sy":1120.375,"ex":1386,"ey":122},{"from":2,"to":3,"label":"Continue","dashed":false,"sx":1507.74560546875,"sy":321.15625,"ex":2066,"ey":122}]}</script>
   <div class="flow-scroll">
-<svg id="flow-svg-5" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2654" height="1332" viewBox="0 0 2654 1332" role="img" aria-label="Registration submissions — grant — userflow diagram">
+<svg id="flow-svg-5" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2654" height="1332" viewBox="0 0 2654 1332" role="img" aria-label="Grant a registration — userflow diagram">
 <defs><marker id="arr-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d70b8"/></marker></defs>
 <rect x="0" y="0" width="2654" height="1332" fill="#f3f2f1"/>
 <circle cx="45" cy="48" r="13" fill="#0b0c0c"/>
@@ -388,15 +420,15 @@
 
 <section class="flow-scenario" aria-labelledby="scenario-h-6">
   <div class="flow-scenario__head">
-    <h2 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-6">Registration submissions — query</h2>
+    <h3 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-6">Query a registration</h3>
   </div>
   <div class="flow-scenario__actions">
     <button type="button" class="govuk-button govuk-button--secondary" data-copy-mural="flow-svg-6">Copy to Mural</button>
     <button type="button" class="govuk-button govuk-button--secondary" data-download-svg="flow-svg-6" data-filename="cdp-option-2-journeys-6.png">Download scenario as PNG</button>
   </div>
-  <script type="application/json" data-mural-model="flow-svg-6">{"name":"Registration submissions — query","tiles":[{"x":32,"y":96,"w":550,"h":1203.5546875,"label":"1. Registration details","note":""},{"x":712,"y":96,"w":550,"h":430.1171875,"label":"2. Reason for querying","note":""},{"x":1392,"y":96,"w":550,"h":601.5625,"label":"3. Registration details","note":"Registration queried, with the reason"}],"arrows":[{"from":0,"to":1,"label":"Query registration","dashed":false,"sx":259.78662109375,"sy":1120.375,"ex":706,"ey":122},{"from":1,"to":2,"label":"Query registration","dashed":false,"sx":859.9520263671875,"sy":366.166015625,"ex":1386,"ey":122}]}</script>
+  <script type="application/json" data-mural-model="flow-svg-6">{"name":"Query a registration","tiles":[{"x":32,"y":96,"w":550,"h":1203.5546875,"label":"1. Registration details","note":""},{"x":712,"y":96,"w":550,"h":430.1171875,"label":"2. Reason for querying","note":""},{"x":1392,"y":96,"w":550,"h":601.5625,"label":"3. Registration details","note":"Registration queried, with the reason"}],"arrows":[{"from":0,"to":1,"label":"Query registration","dashed":false,"sx":259.78662109375,"sy":1120.375,"ex":706,"ey":122},{"from":1,"to":2,"label":"Query registration","dashed":false,"sx":859.9520263671875,"sy":366.166015625,"ex":1386,"ey":122}]}</script>
   <div class="flow-scroll">
-<svg id="flow-svg-6" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1974" height="1332" viewBox="0 0 1974 1332" role="img" aria-label="Registration submissions — query — userflow diagram">
+<svg id="flow-svg-6" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1974" height="1332" viewBox="0 0 1974 1332" role="img" aria-label="Query a registration — userflow diagram">
 <defs><marker id="arr-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d70b8"/></marker></defs>
 <rect x="0" y="0" width="1974" height="1332" fill="#f3f2f1"/>
 <circle cx="45" cy="48" r="13" fill="#0b0c0c"/>
@@ -438,15 +470,15 @@
 
 <section class="flow-scenario" aria-labelledby="scenario-h-7">
   <div class="flow-scenario__head">
-    <h2 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-7">Registration submissions — refuse</h2>
+    <h3 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-7">Refuse a registration</h3>
   </div>
   <div class="flow-scenario__actions">
     <button type="button" class="govuk-button govuk-button--secondary" data-copy-mural="flow-svg-7">Copy to Mural</button>
     <button type="button" class="govuk-button govuk-button--secondary" data-download-svg="flow-svg-7" data-filename="cdp-option-2-journeys-7.png">Download scenario as PNG</button>
   </div>
-  <script type="application/json" data-mural-model="flow-svg-7">{"name":"Registration submissions — refuse","tiles":[{"x":32,"y":96,"w":550,"h":1203.5546875,"label":"1. Registration details","note":""},{"x":712,"y":96,"w":550,"h":440.859375,"label":"2. Reason for refusing","note":""},{"x":1392,"y":96,"w":550,"h":601.5625,"label":"3. Registration details","note":"Registration refused, with the reason"}],"arrows":[{"from":0,"to":1,"label":"Refuse registration","dashed":false,"sx":345.066162109375,"sy":1120.375,"ex":706,"ey":122},{"from":1,"to":2,"label":"Refuse registration","dashed":false,"sx":863.584228515625,"sy":376.908203125,"ex":1386,"ey":122}]}</script>
+  <script type="application/json" data-mural-model="flow-svg-7">{"name":"Refuse a registration","tiles":[{"x":32,"y":96,"w":550,"h":1203.5546875,"label":"1. Registration details","note":""},{"x":712,"y":96,"w":550,"h":440.859375,"label":"2. Reason for refusing","note":""},{"x":1392,"y":96,"w":550,"h":601.5625,"label":"3. Registration details","note":"Registration refused, with the reason"}],"arrows":[{"from":0,"to":1,"label":"Refuse registration","dashed":false,"sx":345.066162109375,"sy":1120.375,"ex":706,"ey":122},{"from":1,"to":2,"label":"Refuse registration","dashed":false,"sx":863.584228515625,"sy":376.908203125,"ex":1386,"ey":122}]}</script>
   <div class="flow-scroll">
-<svg id="flow-svg-7" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1974" height="1332" viewBox="0 0 1974 1332" role="img" aria-label="Registration submissions — refuse — userflow diagram">
+<svg id="flow-svg-7" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1974" height="1332" viewBox="0 0 1974 1332" role="img" aria-label="Refuse a registration — userflow diagram">
 <defs><marker id="arr-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d70b8"/></marker></defs>
 <rect x="0" y="0" width="1974" height="1332" fill="#f3f2f1"/>
 <circle cx="45" cy="48" r="13" fill="#0b0c0c"/>
@@ -486,17 +518,19 @@
   <p class="flow-scenario__backtotop govuk-!-margin-top-2"><a class="govuk-link govuk-link--no-visited-state" href="#flow-contents">&uarr; Back to contents</a></p>
 </section>
 
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible flow-group__break">
+<h2 class="govuk-heading-l flow-group__heading" id="group-manage-packaging-data-submissions">Manage packaging data submissions</h2>
 <section class="flow-scenario" aria-labelledby="scenario-h-8">
   <div class="flow-scenario__head">
-    <h2 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-8">Packaging data submissions — accept</h2>
+    <h3 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-8">Accept a submission</h3>
   </div>
   <div class="flow-scenario__actions">
     <button type="button" class="govuk-button govuk-button--secondary" data-copy-mural="flow-svg-8">Copy to Mural</button>
     <button type="button" class="govuk-button govuk-button--secondary" data-download-svg="flow-svg-8" data-filename="cdp-option-2-journeys-8.png">Download scenario as PNG</button>
   </div>
-  <script type="application/json" data-mural-model="flow-svg-8">{"name":"Packaging data submissions — accept","tiles":[{"x":32,"y":96,"w":550,"h":601.5625,"label":"1. Packaging data list","note":"Direct producers, pending"},{"x":712,"y":96,"w":550,"h":675.8984375,"label":"2. Submission details","note":""},{"x":1392,"y":96,"w":550,"h":386.71875,"label":"3. Confirm accept","note":""},{"x":2072,"y":96,"w":550,"h":429.6875,"label":"4. Packaging data list","note":"Back on the list, on the Accepted tab"}],"arrows":[{"from":0,"to":1,"label":"Open submission","dashed":false,"sx":197.4617919921875,"sy":498.83203125,"ex":706,"ey":122},{"from":1,"to":2,"label":"Accept","dashed":false,"sx":820.024658203125,"sy":592.71875,"ex":1386,"ey":122},{"from":2,"to":3,"label":"Continue","dashed":false,"sx":1507.74560546875,"sy":321.15625,"ex":2066,"ey":122}]}</script>
+  <script type="application/json" data-mural-model="flow-svg-8">{"name":"Accept a submission","tiles":[{"x":32,"y":96,"w":550,"h":601.5625,"label":"1. Packaging data list","note":"Direct producers, pending"},{"x":712,"y":96,"w":550,"h":675.8984375,"label":"2. Submission details","note":""},{"x":1392,"y":96,"w":550,"h":386.71875,"label":"3. Confirm accept","note":""},{"x":2072,"y":96,"w":550,"h":429.6875,"label":"4. Packaging data list","note":"Back on the list, on the Accepted tab"}],"arrows":[{"from":0,"to":1,"label":"Open submission","dashed":false,"sx":197.4617919921875,"sy":498.83203125,"ex":706,"ey":122},{"from":1,"to":2,"label":"Accept","dashed":false,"sx":820.024658203125,"sy":592.71875,"ex":1386,"ey":122},{"from":2,"to":3,"label":"Continue","dashed":false,"sx":1507.74560546875,"sy":321.15625,"ex":2066,"ey":122}]}</script>
   <div class="flow-scroll">
-<svg id="flow-svg-8" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2654" height="804" viewBox="0 0 2654 804" role="img" aria-label="Packaging data submissions — accept — userflow diagram">
+<svg id="flow-svg-8" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2654" height="804" viewBox="0 0 2654 804" role="img" aria-label="Accept a submission — userflow diagram">
 <defs><marker id="arr-7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d70b8"/></marker></defs>
 <rect x="0" y="0" width="2654" height="804" fill="#f3f2f1"/>
 <circle cx="45" cy="48" r="13" fill="#0b0c0c"/>
@@ -551,15 +585,15 @@
 
 <section class="flow-scenario" aria-labelledby="scenario-h-9">
   <div class="flow-scenario__head">
-    <h2 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-9">Packaging data submissions — reject</h2>
+    <h3 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-9">Reject a submission</h3>
   </div>
   <div class="flow-scenario__actions">
     <button type="button" class="govuk-button govuk-button--secondary" data-copy-mural="flow-svg-9">Copy to Mural</button>
     <button type="button" class="govuk-button govuk-button--secondary" data-download-svg="flow-svg-9" data-filename="cdp-option-2-journeys-9.png">Download scenario as PNG</button>
   </div>
-  <script type="application/json" data-mural-model="flow-svg-9">{"name":"Packaging data submissions — reject","tiles":[{"x":32,"y":96,"w":550,"h":675.8984375,"label":"1. Submission details","note":""},{"x":712,"y":96,"w":550,"h":525.9375,"label":"2. Reason for rejecting","note":""},{"x":1392,"y":96,"w":550,"h":429.6875,"label":"3. Packaging data list","note":"Back on the list, on the Rejected tab"}],"arrows":[{"from":0,"to":1,"label":"Reject","dashed":false,"sx":179.9251708984375,"sy":592.71875,"ex":706,"ey":122},{"from":1,"to":2,"label":"Continue","dashed":false,"sx":827.74560546875,"sy":461.986328125,"ex":1386,"ey":122}]}</script>
+  <script type="application/json" data-mural-model="flow-svg-9">{"name":"Reject a submission","tiles":[{"x":32,"y":96,"w":550,"h":675.8984375,"label":"1. Submission details","note":""},{"x":712,"y":96,"w":550,"h":525.9375,"label":"2. Reason for rejecting","note":""},{"x":1392,"y":96,"w":550,"h":429.6875,"label":"3. Packaging data list","note":"Back on the list, on the Rejected tab"}],"arrows":[{"from":0,"to":1,"label":"Reject","dashed":false,"sx":179.9251708984375,"sy":592.71875,"ex":706,"ey":122},{"from":1,"to":2,"label":"Continue","dashed":false,"sx":827.74560546875,"sy":461.986328125,"ex":1386,"ey":122}]}</script>
   <div class="flow-scroll">
-<svg id="flow-svg-9" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1974" height="804" viewBox="0 0 1974 804" role="img" aria-label="Packaging data submissions — reject — userflow diagram">
+<svg id="flow-svg-9" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1974" height="804" viewBox="0 0 1974 804" role="img" aria-label="Reject a submission — userflow diagram">
 <defs><marker id="arr-8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d70b8"/></marker></defs>
 <rect x="0" y="0" width="1974" height="804" fill="#f3f2f1"/>
 <circle cx="45" cy="48" r="13" fill="#0b0c0c"/>
@@ -599,18 +633,20 @@
   <p class="flow-scenario__backtotop govuk-!-margin-top-2"><a class="govuk-link govuk-link--no-visited-state" href="#flow-contents">&uarr; Back to contents</a></p>
 </section>
 
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible flow-group__break">
+<h2 class="govuk-heading-l flow-group__heading" id="group-manage-organisation-details-submissions">Manage organisation details submissions</h2>
 <section class="flow-scenario" aria-labelledby="scenario-h-10">
   <div class="flow-scenario__head">
-    <h2 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-10">Organisation details submissions — accept</h2>
+    <h3 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-10">Accept a submission</h3>
     <p class="govuk-hint govuk-!-margin-bottom-3 flow-scenario__description">The list is empty by decision, so the submission pages show no data.</p>
   </div>
   <div class="flow-scenario__actions">
     <button type="button" class="govuk-button govuk-button--secondary" data-copy-mural="flow-svg-10">Copy to Mural</button>
     <button type="button" class="govuk-button govuk-button--secondary" data-download-svg="flow-svg-10" data-filename="cdp-option-2-journeys-10.png">Download scenario as PNG</button>
   </div>
-  <script type="application/json" data-mural-model="flow-svg-10">{"name":"Organisation details submissions — accept","tiles":[{"x":32,"y":96,"w":550,"h":540.1171875,"label":"1. Organisation details list","note":"No submissions yet"},{"x":712,"y":96,"w":550,"h":733.90625,"label":"2. Submission details","note":"No data to show"},{"x":1392,"y":96,"w":550,"h":386.71875,"label":"3. Confirm accept","note":""},{"x":2072,"y":96,"w":550,"h":540.1171875,"label":"4. Organisation details list","note":"Back on the list"}],"arrows":[{"from":0,"to":1,"label":"Open submission","dashed":true,"sx":584,"sy":156,"ex":706,"ey":122},{"from":1,"to":2,"label":"Accept","dashed":false,"sx":820.024658203125,"sy":650.7265625,"ex":1386,"ey":122},{"from":2,"to":3,"label":"Continue","dashed":false,"sx":1507.74560546875,"sy":321.15625,"ex":2066,"ey":122}]}</script>
+  <script type="application/json" data-mural-model="flow-svg-10">{"name":"Accept a submission","tiles":[{"x":32,"y":96,"w":550,"h":540.1171875,"label":"1. Organisation details list","note":"No submissions yet"},{"x":712,"y":96,"w":550,"h":733.90625,"label":"2. Submission details","note":"No data to show"},{"x":1392,"y":96,"w":550,"h":386.71875,"label":"3. Confirm accept","note":""},{"x":2072,"y":96,"w":550,"h":540.1171875,"label":"4. Organisation details list","note":"Back on the list"}],"arrows":[{"from":0,"to":1,"label":"Open submission","dashed":true,"sx":584,"sy":156,"ex":706,"ey":122},{"from":1,"to":2,"label":"Accept","dashed":false,"sx":820.024658203125,"sy":650.7265625,"ex":1386,"ey":122},{"from":2,"to":3,"label":"Continue","dashed":false,"sx":1507.74560546875,"sy":321.15625,"ex":2066,"ey":122}]}</script>
   <div class="flow-scroll">
-<svg id="flow-svg-10" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2654" height="862" viewBox="0 0 2654 862" role="img" aria-label="Organisation details submissions — accept — userflow diagram">
+<svg id="flow-svg-10" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2654" height="862" viewBox="0 0 2654 862" role="img" aria-label="Accept a submission — userflow diagram">
 <defs><marker id="arr-9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d70b8"/></marker></defs>
 <rect x="0" y="0" width="2654" height="862" fill="#f3f2f1"/>
 <circle cx="45" cy="48" r="13" fill="#0b0c0c"/>
@@ -663,15 +699,15 @@
 
 <section class="flow-scenario" aria-labelledby="scenario-h-11">
   <div class="flow-scenario__head">
-    <h2 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-11">Organisation details submissions — reject</h2>
+    <h3 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-11">Reject a submission</h3>
   </div>
   <div class="flow-scenario__actions">
     <button type="button" class="govuk-button govuk-button--secondary" data-copy-mural="flow-svg-11">Copy to Mural</button>
     <button type="button" class="govuk-button govuk-button--secondary" data-download-svg="flow-svg-11" data-filename="cdp-option-2-journeys-11.png">Download scenario as PNG</button>
   </div>
-  <script type="application/json" data-mural-model="flow-svg-11">{"name":"Organisation details submissions — reject","tiles":[{"x":32,"y":96,"w":550,"h":540.1171875,"label":"1. Organisation details list","note":"No submissions yet"},{"x":712,"y":96,"w":550,"h":733.90625,"label":"2. Submission details","note":"No data to show"},{"x":1392,"y":96,"w":550,"h":440.859375,"label":"3. Reason for rejecting","note":""},{"x":2072,"y":96,"w":550,"h":540.1171875,"label":"4. Organisation details list","note":"Back on the list"}],"arrows":[{"from":0,"to":1,"label":"Open submission","dashed":true,"sx":584,"sy":156,"ex":706,"ey":122},{"from":1,"to":2,"label":"Reject","dashed":false,"sx":859.9251708984375,"sy":650.7265625,"ex":1386,"ey":122},{"from":2,"to":3,"label":"Continue","dashed":false,"sx":1507.74560546875,"sy":376.908203125,"ex":2066,"ey":122}]}</script>
+  <script type="application/json" data-mural-model="flow-svg-11">{"name":"Reject a submission","tiles":[{"x":32,"y":96,"w":550,"h":540.1171875,"label":"1. Organisation details list","note":"No submissions yet"},{"x":712,"y":96,"w":550,"h":733.90625,"label":"2. Submission details","note":"No data to show"},{"x":1392,"y":96,"w":550,"h":440.859375,"label":"3. Reason for rejecting","note":""},{"x":2072,"y":96,"w":550,"h":540.1171875,"label":"4. Organisation details list","note":"Back on the list"}],"arrows":[{"from":0,"to":1,"label":"Open submission","dashed":true,"sx":584,"sy":156,"ex":706,"ey":122},{"from":1,"to":2,"label":"Reject","dashed":false,"sx":859.9251708984375,"sy":650.7265625,"ex":1386,"ey":122},{"from":2,"to":3,"label":"Continue","dashed":false,"sx":1507.74560546875,"sy":376.908203125,"ex":2066,"ey":122}]}</script>
   <div class="flow-scroll">
-<svg id="flow-svg-11" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2654" height="862" viewBox="0 0 2654 862" role="img" aria-label="Organisation details submissions — reject — userflow diagram">
+<svg id="flow-svg-11" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2654" height="862" viewBox="0 0 2654 862" role="img" aria-label="Reject a submission — userflow diagram">
 <defs><marker id="arr-10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d70b8"/></marker></defs>
 <rect x="0" y="0" width="2654" height="862" fill="#f3f2f1"/>
 <circle cx="45" cy="48" r="13" fill="#0b0c0c"/>
@@ -722,17 +758,19 @@
   <p class="flow-scenario__backtotop govuk-!-margin-top-2"><a class="govuk-link govuk-link--no-visited-state" href="#flow-contents">&uarr; Back to contents</a></p>
 </section>
 
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible flow-group__break">
+<h2 class="govuk-heading-l flow-group__heading" id="group-manage-organisation-and-their-approved-person">Manage organisation and their approved person</h2>
 <section class="flow-scenario" aria-labelledby="scenario-h-12">
   <div class="flow-scenario__head">
-    <h2 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-12">Manage organisation — remove the approved person, none nominated</h2>
+    <h3 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-12">Remove the approved person, none nominated</h3>
   </div>
   <div class="flow-scenario__actions">
     <button type="button" class="govuk-button govuk-button--secondary" data-copy-mural="flow-svg-12">Copy to Mural</button>
     <button type="button" class="govuk-button govuk-button--secondary" data-download-svg="flow-svg-12" data-filename="cdp-option-2-journeys-12.png">Download scenario as PNG</button>
   </div>
-  <script type="application/json" data-mural-model="flow-svg-12">{"name":"Manage organisation — remove the approved person, none nominated","tiles":[{"x":32,"y":96,"w":550,"h":386.71875,"label":"1. Search","note":""},{"x":712,"y":96,"w":550,"h":386.71875,"label":"2. Results","note":""},{"x":1392,"y":96,"w":550,"h":708.5546875,"label":"3. Organisation","note":"On the approved person tab"},{"x":2072,"y":96,"w":550,"h":426.6796875,"label":"4. Confirm remove","note":""},{"x":2752,"y":96,"w":550,"h":386.71875,"label":"5. New approved person nominated?","note":"No"},{"x":3432,"y":96,"w":550,"h":407.7734375,"label":"6. Check answers","note":""},{"x":4112,"y":96,"w":550,"h":681.9140625,"label":"7. Organisation","note":"Approved person removed"}],"arrows":[{"from":0,"to":1,"label":"Continue","dashed":false,"sx":147.74560546875,"sy":313.421875,"ex":706,"ey":122},{"from":1,"to":2,"label":"Open organisation","dashed":false,"sx":901.3765869140625,"sy":276.68359375,"ex":1386,"ey":122},{"from":2,"to":3,"label":"Remove","dashed":false,"sx":1859.203125,"sy":439.96484375,"ex":2066,"ey":122},{"from":3,"to":4,"label":"Continue","dashed":false,"sx":2187.74560546875,"sy":362.8359375,"ex":2746,"ey":122},{"from":4,"to":5,"label":"Continue","dashed":false,"sx":2867.74560546875,"sy":321.15625,"ex":3426,"ey":122},{"from":5,"to":6,"label":"Confirm","dashed":false,"sx":3543.6434326171875,"sy":343.9296875,"ex":4106,"ey":122}]}</script>
+  <script type="application/json" data-mural-model="flow-svg-12">{"name":"Remove the approved person, none nominated","tiles":[{"x":32,"y":96,"w":550,"h":386.71875,"label":"1. Search","note":""},{"x":712,"y":96,"w":550,"h":386.71875,"label":"2. Results","note":""},{"x":1392,"y":96,"w":550,"h":708.5546875,"label":"3. Organisation","note":"On the approved person tab"},{"x":2072,"y":96,"w":550,"h":426.6796875,"label":"4. Confirm remove","note":""},{"x":2752,"y":96,"w":550,"h":386.71875,"label":"5. New approved person nominated?","note":"No"},{"x":3432,"y":96,"w":550,"h":407.7734375,"label":"6. Check answers","note":""},{"x":4112,"y":96,"w":550,"h":681.9140625,"label":"7. Organisation","note":"Approved person removed"}],"arrows":[{"from":0,"to":1,"label":"Continue","dashed":false,"sx":147.74560546875,"sy":313.421875,"ex":706,"ey":122},{"from":1,"to":2,"label":"Open organisation","dashed":false,"sx":901.3765869140625,"sy":276.68359375,"ex":1386,"ey":122},{"from":2,"to":3,"label":"Remove","dashed":false,"sx":1859.203125,"sy":439.96484375,"ex":2066,"ey":122},{"from":3,"to":4,"label":"Continue","dashed":false,"sx":2187.74560546875,"sy":362.8359375,"ex":2746,"ey":122},{"from":4,"to":5,"label":"Continue","dashed":false,"sx":2867.74560546875,"sy":321.15625,"ex":3426,"ey":122},{"from":5,"to":6,"label":"Confirm","dashed":false,"sx":3543.6434326171875,"sy":343.9296875,"ex":4106,"ey":122}]}</script>
   <div class="flow-scroll">
-<svg id="flow-svg-12" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="4694" height="837" viewBox="0 0 4694 837" role="img" aria-label="Manage organisation — remove the approved person, none nominated — userflow diagram">
+<svg id="flow-svg-12" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="4694" height="837" viewBox="0 0 4694 837" role="img" aria-label="Remove the approved person, none nominated — userflow diagram">
 <defs><marker id="arr-11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d70b8"/></marker></defs>
 <rect x="0" y="0" width="4694" height="837" fill="#f3f2f1"/>
 <circle cx="45" cy="48" r="13" fill="#0b0c0c"/>
@@ -819,15 +857,15 @@
 
 <section class="flow-scenario" aria-labelledby="scenario-h-13">
   <div class="flow-scenario__head">
-    <h2 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-13">Manage organisation — remove the approved person, someone new nominated</h2>
+    <h3 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-13">Remove the approved person, someone new nominated</h3>
   </div>
   <div class="flow-scenario__actions">
     <button type="button" class="govuk-button govuk-button--secondary" data-copy-mural="flow-svg-13">Copy to Mural</button>
     <button type="button" class="govuk-button govuk-button--secondary" data-download-svg="flow-svg-13" data-filename="cdp-option-2-journeys-13.png">Download scenario as PNG</button>
   </div>
-  <script type="application/json" data-mural-model="flow-svg-13">{"name":"Manage organisation — remove the approved person, someone new nominated","tiles":[{"x":32,"y":96,"w":550,"h":386.71875,"label":"1. Search","note":""},{"x":712,"y":96,"w":550,"h":386.71875,"label":"2. Results","note":""},{"x":1392,"y":96,"w":550,"h":708.5546875,"label":"3. Organisation","note":""},{"x":2072,"y":96,"w":550,"h":426.6796875,"label":"4. Confirm remove","note":""},{"x":2752,"y":96,"w":550,"h":386.71875,"label":"5. New approved person nominated?","note":"Yes"},{"x":3432,"y":96,"w":550,"h":446.4453125,"label":"6. Who was nominated","note":"Someone new"},{"x":4112,"y":96,"w":550,"h":415.9375,"label":"7. Name","note":""},{"x":4792,"y":96,"w":550,"h":386.71875,"label":"8. Email address","note":""},{"x":5472,"y":96,"w":550,"h":430.1171875,"label":"9. Check answers","note":""},{"x":6152,"y":96,"w":550,"h":681.9140625,"label":"10. Organisation","note":"Approved person removed"}],"arrows":[{"from":0,"to":1,"label":"Continue","dashed":false,"sx":147.74560546875,"sy":313.421875,"ex":706,"ey":122},{"from":1,"to":2,"label":"Open organisation","dashed":false,"sx":901.3765869140625,"sy":276.68359375,"ex":1386,"ey":122},{"from":2,"to":3,"label":"Remove","dashed":false,"sx":1859.203125,"sy":439.96484375,"ex":2066,"ey":122},{"from":3,"to":4,"label":"Continue","dashed":false,"sx":2187.74560546875,"sy":362.8359375,"ex":2746,"ey":122},{"from":4,"to":5,"label":"Continue","dashed":false,"sx":2867.74560546875,"sy":321.15625,"ex":3426,"ey":122},{"from":5,"to":6,"label":"Continue","dashed":false,"sx":3547.74560546875,"sy":382.6015625,"ex":4106,"ey":122},{"from":6,"to":7,"label":"Continue","dashed":false,"sx":4227.74560546875,"sy":352.09375,"ex":4786,"ey":122},{"from":7,"to":8,"label":"Continue","dashed":false,"sx":4907.74560546875,"sy":306.9765625,"ex":5466,"ey":122},{"from":8,"to":9,"label":"Continue","dashed":false,"sx":5587.74560546875,"sy":366.2734375,"ex":6146,"ey":122}]}</script>
+  <script type="application/json" data-mural-model="flow-svg-13">{"name":"Remove the approved person, someone new nominated","tiles":[{"x":32,"y":96,"w":550,"h":386.71875,"label":"1. Search","note":""},{"x":712,"y":96,"w":550,"h":386.71875,"label":"2. Results","note":""},{"x":1392,"y":96,"w":550,"h":708.5546875,"label":"3. Organisation","note":""},{"x":2072,"y":96,"w":550,"h":426.6796875,"label":"4. Confirm remove","note":""},{"x":2752,"y":96,"w":550,"h":386.71875,"label":"5. New approved person nominated?","note":"Yes"},{"x":3432,"y":96,"w":550,"h":446.4453125,"label":"6. Who was nominated","note":"Someone new"},{"x":4112,"y":96,"w":550,"h":415.9375,"label":"7. Name","note":""},{"x":4792,"y":96,"w":550,"h":386.71875,"label":"8. Email address","note":""},{"x":5472,"y":96,"w":550,"h":430.1171875,"label":"9. Check answers","note":""},{"x":6152,"y":96,"w":550,"h":681.9140625,"label":"10. Organisation","note":"Approved person removed"}],"arrows":[{"from":0,"to":1,"label":"Continue","dashed":false,"sx":147.74560546875,"sy":313.421875,"ex":706,"ey":122},{"from":1,"to":2,"label":"Open organisation","dashed":false,"sx":901.3765869140625,"sy":276.68359375,"ex":1386,"ey":122},{"from":2,"to":3,"label":"Remove","dashed":false,"sx":1859.203125,"sy":439.96484375,"ex":2066,"ey":122},{"from":3,"to":4,"label":"Continue","dashed":false,"sx":2187.74560546875,"sy":362.8359375,"ex":2746,"ey":122},{"from":4,"to":5,"label":"Continue","dashed":false,"sx":2867.74560546875,"sy":321.15625,"ex":3426,"ey":122},{"from":5,"to":6,"label":"Continue","dashed":false,"sx":3547.74560546875,"sy":382.6015625,"ex":4106,"ey":122},{"from":6,"to":7,"label":"Continue","dashed":false,"sx":4227.74560546875,"sy":352.09375,"ex":4786,"ey":122},{"from":7,"to":8,"label":"Continue","dashed":false,"sx":4907.74560546875,"sy":306.9765625,"ex":5466,"ey":122},{"from":8,"to":9,"label":"Continue","dashed":false,"sx":5587.74560546875,"sy":366.2734375,"ex":6146,"ey":122}]}</script>
   <div class="flow-scroll">
-<svg id="flow-svg-13" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="6734" height="837" viewBox="0 0 6734 837" role="img" aria-label="Manage organisation — remove the approved person, someone new nominated — userflow diagram">
+<svg id="flow-svg-13" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="6734" height="837" viewBox="0 0 6734 837" role="img" aria-label="Remove the approved person, someone new nominated — userflow diagram">
 <defs><marker id="arr-12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d70b8"/></marker></defs>
 <rect x="0" y="0" width="6734" height="837" fill="#f3f2f1"/>
 <circle cx="45" cy="48" r="13" fill="#0b0c0c"/>
