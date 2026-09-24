@@ -34,13 +34,13 @@
         <ul class="moj-sub-navigation__list">
           <li class="moj-sub-navigation__item">
             <a class="moj-sub-navigation__link"
-              {% if activeTab == 'coc' %}aria-current="page"{% endif %}
-              href="/?tab=coc">Certificates of compliance</a>
+              {% if activeTab == 'caseworking' and caseworkingSection == 'cdp-migration' %}aria-current="page"{% endif %}
+              href="/?tab=caseworking&section=cdp-migration">CDP migration</a>
           </li>
           <li class="moj-sub-navigation__item">
             <a class="moj-sub-navigation__link"
-              {% if activeTab == 'caseworking' and caseworkingSection == 'cdp-migration' %}aria-current="page"{% endif %}
-              href="/?tab=caseworking&section=cdp-migration">CDP migration</a>
+              {% if activeTab == 'coc' %}aria-current="page"{% endif %}
+              href="/?tab=coc">Certificates of compliance</a>
           </li>
           <li class="moj-sub-navigation__item">
             <a class="moj-sub-navigation__link"
