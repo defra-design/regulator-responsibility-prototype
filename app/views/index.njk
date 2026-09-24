@@ -328,7 +328,7 @@
         {# ── Design options ──────────────────────────── #}
         {# One card per design option for the move to CDP. Each option is its
            own folder under app/views/v3/cdp-migration/, isolated from the
-           others, so the same section can be shown four ways. That folder's
+           others, so the same section can be shown several ways. That folder's
            README says what the option holds and how to port a design into it. #}
         {# One drawing per option, keyed off `key`. #}
         {% from "macros/cdp-option-icon/macro.njk" import cdpOptionIcon %}
@@ -351,9 +351,10 @@
             key: "option-2",
             number: "2",
             state: "current",
-            status: "Prototype",
+            status: "Viable",
             statusClass: "govuk-tag--green",
-            heading: "Option 2: best practice approach",
+            viable: true,
+            heading: "Option 2: move and improve",
             body: "The same functionality, using best practice design and engineering.",
             links: [
               { text: "View prototype", href: "/v3/cdp-migration/option-2/regulator-index" }
@@ -363,28 +364,25 @@
             key: "option-3",
             number: "3",
             state: "concept",
-            status: "Concept",
-            statusClass: "govuk-tag--grey",
-            heading: "Option 3: allocation",
+            status: "Not viable",
+            statusClass: "govuk-tag--red",
+            heading: "Option 3: transformation",
             body: "Adds caseworking functionality, starting with allocation. Initial research and design are complete.",
-            links: []
-          },
-          {
-            key: "option-4",
-            number: "4",
-            state: "concept",
-            status: "Concept",
-            statusClass: "govuk-tag--grey",
-            heading: "Option 4: allocation and compliance checks",
-            body: "Adds caseworking functionality: allocation and compliance checks. Compliance checks are at early analysis and research stage.",
             links: []
           }
         ] %}
 
-        <p class="govuk-body-s index__ladder-scale govuk-!-margin-top-6">Increasing change and scope</p>
+        {# The viable option first, then the ones ruled out. #}
+        {% set cdpSections = [
+          { heading: "Viable option", viable: true },
+          { heading: "Not viable options", viable: false }
+        ] %}
 
+        {% for section in cdpSections %}
+        <h3 class="govuk-heading-m {% if loop.first %}govuk-!-margin-top-6{% else %}govuk-!-margin-top-8{% endif %}">{{ section.heading }}</h3>
         <ol class="index__ladder">
           {% for option in cdpOptions %}
+          {% if (option.viable or false) == section.viable %}
           <li class="index__ladder-rung index__ladder-rung--{{ option.state }}">
             {# The number repeats what the heading already says, so it is
                decoration for anyone listening rather than reading. #}
@@ -396,12 +394,12 @@
                   <div class="govuk-!-margin-bottom-2">
                     <strong class="govuk-tag {{ option.statusClass }}">{{ option.status }}</strong>
                   </div>
-                  <h3 class="govuk-heading-m govuk-!-margin-bottom-2">{{ option.heading }}</h3>
+                  <h4 class="govuk-heading-m govuk-!-margin-bottom-2">{{ option.heading }}</h4>
                   <p class="govuk-body govuk-!-margin-bottom-4">{{ option.body }}</p>
 
-                  {# Only option 2 is linked while it is the one being settled. The
-                     option 1, 3 and 4 prototypes still exist and still work; they are
-                     simply not linked from here for now. #}
+                  {# Only the viable option is linked. The option 1, 3 and 4
+                     prototypes still exist and still work; they are simply not
+                     linked from here. #}
                   {% if option.links.length %}
                     <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-2">
                       {% for link in option.links %}
@@ -426,8 +424,10 @@
               {{ milestoneChanges(changesByMilestone, "cdp-migration-" + option.key) }}
             </div>
           </li>
+          {% endif %}
           {% endfor %}
         </ol>
+        {% endfor %}
 
         {% endif %}
 

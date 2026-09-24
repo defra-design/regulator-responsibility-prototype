@@ -157,10 +157,10 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
 }
 
 // ── CDP migration: the design-option ladder ──────────────────────────────
-// The four options are not alternatives sitting side by side — each takes on
+// Within each section the options sit in scope order — each takes on
 // more change than the one above it. So the ordering is the layout: a
 // numbered spine, rungs in scope order. The option being settled is in
-// colour and can be opened; the other three are muted concepts.
+// colour and can be opened; the ruled-out options are muted.
 .index__ladder {
     list-style: none;
     margin: 0;
@@ -178,7 +178,7 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
     padding-bottom: govuk-spacing(6);
 
     // The spine, running marker to marker behind the numbers. The last rung
-    // drops it so the ladder ends at option 4 rather than trailing away.
+    // drops it so the ladder ends at its last option rather than trailing away.
     &:before {
         content: "";
         position: absolute;
