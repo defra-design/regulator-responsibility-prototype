@@ -1,9 +1,43 @@
 {
-  "generatedAt": "2026-09-22T19:44:45.086Z",
+  "generatedAt": "2026-09-24T10:42:11.979Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": "scheme-reg43-no-data-until-submitted",
+        "title": "fix(coc-schemes): show Regulation 43 only once a statement is submitted",
+        "body": "Why cancelled schemes waiting to re-submit showed the Regulation 43\nresult from their cancelled statement on the Not submitted tab. A scheme\ndeclares Regulation 43 in its statement, so until one arrives there is\nno data. Applies in main, allocation and CDP option 2, and to the Not\nsubmitted tab CSV.\n\nNot compliant is rare, so there are two examples: Biffpack (obligations\nmet, not compliant) and Smart Comply (EA), now short on plastic so its\nobligations are not met and it is not compliant. Closing the review\nperiod no longer lifts a scheme's obligations to met, so the two stay\nconsistent in the period downloads.",
+        "date": "2026-09-24",
+        "isoDate": "2026-09-24T11:42:11+01:00",
+        "fileCount": 11,
+        "commits": [
+          {
+            "sha": "5d96fb17ed35c85527b4e589e5539080ba59d295",
+            "shortSha": "5d96fb1",
+            "subject": "fix(coc-schemes): show Regulation 43 only once a statement is submitted",
+            "isoDate": "2026-09-24T11:42:11+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5d96fb17ed35c85527b4e589e5539080ba59d295"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(coc-csv): move contact columns to the end of the sheet",
+        "body": "Contact name, email and phone sat in front of the cancellation and\ndecision blocks. They now come last in the Download all CSV and in the\nperiod report's Cancelled (by producer/scheme) sheet, for direct\nproducers and compliance schemes alike.",
+        "date": "2026-09-24",
+        "isoDate": "2026-09-24T10:53:14+01:00",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "6b780cded9e194fd2095dc341c89185f3f1eb8b5",
+            "shortSha": "6b780cd",
+            "subject": "feat(coc-csv): move contact columns to the end of the sheet",
+            "isoDate": "2026-09-24T10:53:14+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6b780cded9e194fd2095dc341c89185f3f1eb8b5"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "refactor(coc): convert the two report tables to macros",
@@ -1662,50 +1696,26 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de73b38abd81d03969c0792ce842f03e0e4954cd"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "content(coc-report): shorten the second download link to Download sheet (CSV)",
-        "body": "Wording supplied by the content designer. Both populations and both journeys,\nfrom the two shared includes.",
-        "date": "2026-08-25",
-        "isoDate": "2026-08-25T08:22:16+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "063e254c13c50777f8daa78f27e8a76d73b7f1bd",
-            "shortSha": "063e254",
-            "subject": "content(coc-report): shorten the second download link to Download sheet (CSV)",
-            "isoDate": "2026-08-25T08:22:16+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/063e254c13c50777f8daa78f27e8a76d73b7f1bd"
-          }
-        ]
-      },
-      {
-        "slug": "report-download-labels-csv",
-        "title": "content(allocation): drop \"Direct producer\" from the report link on the index",
-        "body": "The report carries both populations behind a sub-navigation, so naming one of\nthem in the link was wrong. Matches main, which already read this way.",
-        "date": "2026-08-25",
-        "isoDate": "2026-08-25T08:19:00+01:00",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "940892eca9e95d4aae3cadd2fc848c9039971698",
-            "shortSha": "940892e",
-            "subject": "content(allocation): drop \"Direct producer\" from the report link on the index",
-            "isoDate": "2026-08-25T08:19:00+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/940892eca9e95d4aae3cadd2fc848c9039971698"
-          },
-          {
-            "sha": "f3308cfa3f8c28e44cc7518e26cb64af3661365d",
-            "shortSha": "f3308cf",
-            "subject": "content(coc-report): label the workbook link Download report (CSV)",
-            "isoDate": "2026-08-25T08:18:13+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f3308cfa3f8c28e44cc7518e26cb64af3661365d"
-          }
-        ]
       }
     ],
     "coc-iteration-2": [
+      {
+        "slug": "scheme-reg43-no-data-until-submitted",
+        "title": "fix(coc-schemes): show Regulation 43 only once a statement is submitted",
+        "body": "Why cancelled schemes waiting to re-submit showed the Regulation 43\nresult from their cancelled statement on the Not submitted tab. A scheme\ndeclares Regulation 43 in its statement, so until one arrives there is\nno data. Applies in main, allocation and CDP option 2, and to the Not\nsubmitted tab CSV.\n\nNot compliant is rare, so there are two examples: Biffpack (obligations\nmet, not compliant) and Smart Comply (EA), now short on plastic so its\nobligations are not met and it is not compliant. Closing the review\nperiod no longer lifts a scheme's obligations to met, so the two stay\nconsistent in the period downloads.",
+        "date": "2026-09-24",
+        "isoDate": "2026-09-24T11:42:11+01:00",
+        "fileCount": 11,
+        "commits": [
+          {
+            "sha": "5d96fb17ed35c85527b4e589e5539080ba59d295",
+            "shortSha": "5d96fb1",
+            "subject": "fix(coc-schemes): show Regulation 43 only once a statement is submitted",
+            "isoDate": "2026-09-24T11:42:11+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5d96fb17ed35c85527b4e589e5539080ba59d295"
+          }
+        ]
+      },
       {
         "slug": "shared-allocation-for-caseworking-journeys",
         "title": "refactor(allocation): count every workload table through one function",
@@ -3379,23 +3389,6 @@
             "subject": "feat(allocation): show the owed submission in the admin user's own work",
             "isoDate": "2026-07-20T11:49:10+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/8ba3d06dd82e6eb756303d348924a41dcd506249"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Team leader 'name' on workload and bulk allocation",
-        "body": "",
-        "date": "2026-07-20",
-        "isoDate": "2026-07-20T11:42:04+01:00",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "2f35a5f548bdb11b90a7518953dec56f18f2c7f3",
-            "shortSha": "2f35a5f",
-            "subject": "Team leader 'name' on workload and bulk allocation",
-            "isoDate": "2026-07-20T11:42:04+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2f35a5f548bdb11b90a7518953dec56f18f2c7f3"
           }
         ]
       }
@@ -7377,6 +7370,23 @@
     ],
     "cdp-migration-option-2": [
       {
+        "slug": null,
+        "title": "style(cdp-migration): add top margin to accept and reject buttons on option 2 application details",
+        "body": "Why the button group sat flush against the last summary row on a\ndelegated-person card, because a summary list inside a summary card has\nno bottom margin. The group now carries govuk-!-margin-top-6, and the\napproved-person inset text drops its own bottom margin so the gap above\nthe buttons stays the same size in both cases.",
+        "date": "2026-09-23",
+        "isoDate": "2026-09-23T11:59:59+01:00",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "5f197aa50f0e55fedd28423beaf706f0453a9053",
+            "shortSha": "5f197aa",
+            "subject": "style(cdp-migration): add top margin to accept and reject buttons on option 2 application details",
+            "isoDate": "2026-09-23T11:59:59+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5f197aa50f0e55fedd28423beaf706f0453a9053"
+          }
+        ]
+      },
+      {
         "slug": "warning-text-on-submission-details",
         "title": "change(cdp-migration): show the cannot-resubmit line as warning text",
         "body": "Why the line telling a caseworker that an organisation cannot resubmit sat in\na plain grey inset on both option 2 submission-details pages. It now uses the\nwarning component, so the icon and bold text make it harder to miss that the\norganisation is blocked until someone actions the submission.\n\nThis reverses a change made earlier today, which swapped the same line the\nother way to match the live service. Option 2 now departs from live here by\ndecision rather than by oversight. The wording is unchanged, character for\ncharacter, on both pages.\n\nAlso brings the record of it into line: the two audits and the earlier change\nrecord all asserted the inset was the right component, and that record's after\nshot has been re-taken so its picture matches its words.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
@@ -7950,23 +7960,6 @@
             "subject": "feat(cdp-migration): open a registration submission and decide it",
             "isoDate": "2026-09-16T17:19:22+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0ad1540dd8db5342f2d4bdd7e516ba198514a20b"
-          }
-        ]
-      },
-      {
-        "slug": "compliance-scheme-size-split",
-        "title": "feat(cdp-migration): split the compliance schemes lane by producer size",
-        "body": "Why a scheme registers twice — once covering its large producers, once its\nsmall — and the list showed one row per scheme, so only one of the two\nsubmissions was ever visible. The sub-navigation now splits them and a row\ncarries that submission's own reference, date and status.\n\nA cancelled scheme is the exception: the cancellation is its own parent\nrecord, repeating the live scheme's organisation and holding the same two\nnested submissions. Expanding it would list the scheme twice under Pending,\nso it renders as itself, in the Large lane only.",
-        "date": "2026-09-16",
-        "isoDate": "2026-09-16T16:41:55+01:00",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "7ab0457b0a35ccecba2a3a70ebd972276d70185e",
-            "shortSha": "7ab0457",
-            "subject": "feat(cdp-migration): split the compliance schemes lane by producer size",
-            "isoDate": "2026-09-16T16:41:55+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7ab0457b0a35ccecba2a3a70ebd972276d70185e"
           }
         ]
       }
