@@ -1,0 +1,26 @@
+{
+  "slug": "scheme-reg43-no-data-until-submitted",
+  "title": "Show Regulation 43 only once a scheme's statement is submitted",
+  "type": "bug",
+  "categories": ["logic", "data"],
+  "date": "2026-09-24",
+  "why": "Schemes waiting on a re-submission showed a Regulation 43 result they had not declared yet.\n\n**The problem**\n\n- A scheme declares Regulation 43 in its statement. Until the statement arrives there is nothing to show.\n- On the Not submitted tab, REPIC showed No data. The three cancelled schemes waiting to re-submit showed the result from their cancelled statement instead: Veolia said Not compliant, Ecosurety and ERP UK said Compliant.\n\n**What changed**\n\n- Every scheme on the Not submitted tab now shows No data for Regulation 43, including cancelled schemes waiting to re-submit.\n- Once a statement is submitted, the existing rules apply. A scheme that has not met its recycling obligations is always not compliant. A scheme that has met them can still be not compliant.\n- Not compliant is rare, so there are now 2 examples:\n  - Biffpack (accepted): obligations met, but not compliant\n  - Smart Comply (EA) (pending): 96% of its plastic obligation acquired, so obligations not met and not compliant\n- This applies in main, allocation and CDP option 2, and to the Not submitted tab download.\n\n**Also**\n\n- Closing the review period used to raise some accepted organisations' obligations to met. It no longer does this for schemes, so Smart Comply stays not met in the period's downloads.",
+  "milestones": ["coc-iteration-2", "cdp-migration-option-2"],
+  "pages": [
+    { "label": "Compliance schemes — main", "url": "/v3/certificates-of-compliance/main/certificates?producer-type=compliance-scheme#not-submitted" },
+    { "label": "Compliance schemes — allocation admin user", "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?producer-type=compliance-scheme&tab=pending#not-submitted" },
+    { "label": "Compliance schemes — CDP option 2", "url": "/v3/cdp-migration/option-2/certificates-of-compliance/certificates?producer-type=compliance-scheme#not-submitted" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Not submitted tab",
+      "before": "changes/scheme-reg43-no-data-until-submitted/before--not-submitted-tab.png",
+      "after": "changes/scheme-reg43-no-data-until-submitted/after--not-submitted-tab.png"
+    },
+    {
+      "label": "Pending tab",
+      "before": "changes/scheme-reg43-no-data-until-submitted/before--pending-tab.png",
+      "after": "changes/scheme-reg43-no-data-until-submitted/after--pending-tab.png"
+    }
+  ]
+}

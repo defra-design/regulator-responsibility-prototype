@@ -88,7 +88,7 @@
                 </td>
                 <td class="govuk-table__cell" data-sort-value="{{ cert.obligationPercent }}">{{ cert.obligationPercent }}%</td>
               {% else %}
-                {% if cert.submissionStatus == 'Not submitted' or cert.submissionStatus == 'Late' %}
+                {% if cert.submissionStatus == 'Not submitted' or cert.submissionStatus == 'Late' or not cert.reg43Status %}
                   <td class="govuk-table__cell" data-sort-value="-1"><span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">No data</span></td>
                 {% else %}
                   <td class="govuk-table__cell" data-sort-value="{{ '1' if cert.reg43Status == 'compliant' else '0' }}">

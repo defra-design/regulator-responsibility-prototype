@@ -939,7 +939,11 @@ function buildListPageData (allCerts, currentUserId, journeyBase) {
     var submissions = cocUtils.buildCurrentYearSubmissions(cert, submissionUrlsFor(cert, journeyBase))
     return Object.assign({}, cert, {
       viewUrl: submissions[submissions.length - 1].viewUrl,
-      notSubmittedSortKey: padPercent(cert.obligationPercent) + '-' + cert.orgName
+      notSubmittedSortKey: padPercent(cert.obligationPercent) + '-' + cert.orgName,
+      // Regulation 43 is declared in the submission, and this one has not
+      // arrived. A cancelled scheme's old declaration belongs to the
+      // cancelled submission, not to the one this row is waiting for.
+      reg43Status: null
     })
   }).sort(function (a, b) { return a.notSubmittedSortKey.localeCompare(b.notSubmittedSortKey) })
 
@@ -1929,7 +1933,8 @@ function registerM3AllocationRoutes (router) {
         // A cert that was never submitted has not declared reg 43 — that is
         // absent data, not a compliance judgement.
         value: function (c) {
-          return notSubmitted(c) ? 'No data' : (c.reg43Status === 'compliant' ? 'Compliant' : 'Not compliant')
+          if (notSubmitted(c) || !c.reg43Status) return 'No data'
+          return c.reg43Status === 'compliant' ? 'Compliant' : 'Not compliant'
         }
       })
     }

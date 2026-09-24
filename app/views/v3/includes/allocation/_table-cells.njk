@@ -28,7 +28,7 @@
    attribute (which is what the sortable table expects).
    ----- #}
 {% macro renderCell (row, col, detailBasePath, wf) %}
-  {%- set _empty = col.emptyWhen and (row[col.emptyWhen.field] in col.emptyWhen.in) -%}
+  {%- set _empty = (col.emptyWhen and (row[col.emptyWhen.field] in col.emptyWhen.in)) or (col.emptyWhenBlank and not row[col.field]) -%}
   {%- if col.kind == 'link' %}
   <td class="govuk-table__cell"{% if col.sortValue %} data-sort-value="{{ row.sortValues[col.key] }}"{% endif %}>
     <a href="{% if col.hrefField and row[col.hrefField] %}{{ row[col.hrefField] }}{% else %}{{ detailBasePath }}?{{ wf.idParam }}={{ row[wf.idField] }}{% endif %}" class="govuk-link govuk-link--no-visited-state">{{ row[col.field] }}</a>

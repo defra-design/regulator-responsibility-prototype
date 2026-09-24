@@ -248,6 +248,8 @@ var certificates = {
           // A statement that was never submitted has not declared Regulation 43,
           // so there is nothing to be compliant or non-compliant about.
           emptyWhen: { field: 'submissionStatus', in: ['Not submitted', 'Late'] },
+          // A row waiting on a re-submission carries no declaration either.
+          emptyWhenBlank: true,
           emptyText: 'No data',
           emptySortValue: '-1',
           sortValue: { binary: { field: 'reg43Status', equals: 'compliant' } }

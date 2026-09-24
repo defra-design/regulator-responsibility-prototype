@@ -332,7 +332,7 @@ function spinAcceptedObligations (certs) {
   // The real shortfalls, ranked. The first `notMetTarget` of them stay short.
   var staysNotMet = {}
   accepted
-    .filter(function (cert) { return cert.obligationStatus !== 'met' })
+    .filter(function (cert) { return cert.obligationStatus !== 'met' && cert.type !== 'compliance-scheme' })
     .map(function (cert) { return { orgId: cert.orgId, rank: stableHash(cert.orgId + '-obligation') } })
     .sort(function (a, b) {
       if (a.rank !== b.rank) return a.rank - b.rank
@@ -345,6 +345,9 @@ function spinAcceptedObligations (certs) {
     if (cert.reviewStatus !== 'Accepted') return cert
     if (cert.obligationStatus === 'met') return cert
     if (staysNotMet[cert.orgId]) return cert
+    // A scheme's shortfall is left alone: it is what makes the scheme not
+    // compliant with Regulation 43, and the two must not disagree.
+    if (cert.type === 'compliance-scheme') return cert
 
     // The materials move with the status. A met overall status means every
     // material was met — see the obligation-status rules in CLAUDE.md — so the
@@ -578,7 +581,11 @@ function registerMainCocRoutes (router) {
     }).map(function (cert) {
       var submissions = buildCurrentYearSubmissions(cert)
       return Object.assign({}, cert, {
-        viewUrl: submissions[submissions.length - 1].viewUrl
+        viewUrl: submissions[submissions.length - 1].viewUrl,
+        // Regulation 43 is declared in the submission, and this one has not
+        // arrived. A cancelled scheme's old declaration belongs to the
+        // cancelled submission, not to the one this row is waiting for.
+        reg43Status: null
       })
     }).sort(function (a, b) {
       return (a.obligationPercent || 0) - (b.obligationPercent || 0)
@@ -2461,7 +2468,10 @@ function registerMainCocRoutes (router) {
         // A cert that was never submitted has not declared reg 43 — that is
         // absent data, not a compliance judgement.
         value: function (c) {
-          return notSubmitted(c) ? 'No data' : (c.reg43Status === 'compliant' ? 'Compliant' : 'Not compliant')
+          // Every row on Not submitted is waiting on a submission, including a
+          // cancelled scheme's re-submission, so none has declared anything yet.
+          if (tabId === 'not-submitted' || notSubmitted(c) || !c.reg43Status) return 'No data'
+          return c.reg43Status === 'compliant' ? 'Compliant' : 'Not compliant'
         }
       })
     }
