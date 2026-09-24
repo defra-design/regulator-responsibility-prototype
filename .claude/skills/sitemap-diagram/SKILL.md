@@ -38,14 +38,21 @@ The model's `views` array sets which views are drawn, what their radio
 labels say and what order they come in. `defaultView` sets the one shown
 first. A diagram-only sitemap needs no dev server and no captures.
 
+A **Download as PNG** button beside the legend saves whichever view is
+showing as `<slug>-<view>.png`, at up to 2× (lower on very large maps, to keep
+within browser canvas limits). It is client-side and needs no libraries.
+
 ## Workflow
 
 Keep intermediates in the scratchpad. Only the model, any extra capture
 manifest, `live` PNGs and the built HTML go into the repo.
 
 ### 1. Agree the scope
-Establish what the hub is, which workflows become bands, and whether a
-current-service comparison (`live`) is wanted. Read the routes and
+If the user hasn't given one, ask for the URL of the root page the map starts
+from. That page is the hub. (The `userflow-diagram` skill asks this up front
+and hands over here when the user picks "All user flows".) Establish which
+workflows become bands, and whether a current-service comparison (`live`) is
+wanted. Read the routes and
 templates to find each page's real URL and the button that leads on from it.
 Only ask the user if the scope is genuinely unclear.
 

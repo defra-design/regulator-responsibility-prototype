@@ -52,7 +52,7 @@
     .doc-scroll { overflow-x: auto; }
 
     @media print {
-      .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer, .sm-controls .govuk-form-group { display: none; }
+      .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer, .sm-controls .govuk-form-group, .sm-download { display: none; }
     }
   </style>
 </head>
@@ -109,6 +109,7 @@
             <li><span class="sm-key sm-key--outcome"></span>Result of a decision</li>
             <li><span class="sm-key sm-key--external"></span>Outside the CDP design</li>
           </ul>
+          <button type="button" class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0 sm-download" data-sm-download data-filename="cdp-option-2-sitemap">Download as PNG</button>
         </div>
         <div class="sm-scroll" id="sm-map-diagram" hidden>
 <svg xmlns="http://www.w3.org/2000/svg" width="3520" height="2168" viewBox="0 0 3520 2168" role="img" aria-labelledby="sm-title-diagram"><title id="sm-title-diagram">Sitemap of the CDP design: the regulator index and the pages in each of its 7 workflows</title>
@@ -607,6 +608,48 @@
         radios[i].addEventListener('change', function () { show(this.value) })
         if (saved && radios[i].value === saved) { radios[i].checked = true; show(saved) }
       }
+
+      // Download as PNG: serialise the view that is showing and rasterise it
+      // onto a canvas. Every image is a data URI, so the canvas never taints.
+      var SVG_CSS = ".sm-band { font: 700 19px \"GDS Transport\", arial, sans-serif; fill: #0b0c0c; } .sm-title { font: 700 15px \"GDS Transport\", arial, sans-serif; fill: #0b0c0c; } .sm-title--inv { fill: #ffffff; } .sm-title--good { fill: #005a30; } .sm-sub { font: 400 12.5px \"GDS Transport\", arial, sans-serif; fill: #505a5f; } .sm-sub--inv { fill: #ffffff; } .sm-elabel { font: 400 12.5px \"GDS Transport\", arial, sans-serif; fill: #0b0c0c; }"
+      var EXPORT_SCALE = 2 // tiles are embedded at 2x, so more adds nothing
+      var MAX_SIDE = 32000 // browsers reject canvases beyond ~32767px per side
+      var MAX_AREA = 100e6 // and very large areas, depending on the browser
+      var btn = document.querySelector('[data-sm-download]')
+      btn.addEventListener('click', function () {
+        var view = views.filter(function (v) { return !document.getElementById('sm-map-' + v).hidden })[0] || views[0]
+        var svg = document.querySelector('#sm-map-' + view + ' svg')
+        var w = svg.viewBox.baseVal.width
+        var h = svg.viewBox.baseVal.height
+        var scale = Math.min(EXPORT_SCALE, MAX_SIDE / w, MAX_SIDE / h, Math.sqrt(MAX_AREA / (w * h)))
+        var clone = svg.cloneNode(true)
+        clone.setAttribute('width', Math.round(w * scale))
+        clone.setAttribute('height', Math.round(h * scale))
+        var style = document.createElementNS('http://www.w3.org/2000/svg', 'style')
+        style.textContent = SVG_CSS
+        clone.insertBefore(style, clone.firstChild)
+        var img = new Image()
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(clone))
+        img.decode().then(function () {
+          var canvas = document.createElement('canvas')
+          canvas.width = Math.round(w * scale)
+          canvas.height = Math.round(h * scale)
+          var ctx = canvas.getContext('2d')
+          ctx.imageSmoothingQuality = 'high'
+          ctx.fillStyle = '#ffffff'
+          ctx.fillRect(0, 0, canvas.width, canvas.height)
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
+          canvas.toBlob(function (blob) {
+            var a = document.createElement('a')
+            a.href = URL.createObjectURL(blob)
+            a.download = btn.getAttribute('data-filename') + '-' + view + '.png'
+            document.body.appendChild(a)
+            a.click()
+            document.body.removeChild(a)
+            setTimeout(function () { URL.revokeObjectURL(a.href) }, 5000)
+          }, 'image/png')
+        })
+      })
     })()
   </script>
 </body>

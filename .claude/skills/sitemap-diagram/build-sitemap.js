@@ -52,6 +52,18 @@ const activeViews = VIEW_ORDER.filter(function (v) { return viewConfig[v] })
 const radioViews = (model.views || []).map(function (v) { return v.id }).filter(function (v) { return viewConfig[v] })
 const defaultView = model.defaultView || activeViews[0]
 const storageKey = model.storageKey || 'sm-view-' + model.slug
+
+// Text styles the SVG depends on. The page carries them in its <style>, and
+// the PNG export writes them into the serialised SVG, which can't see the page.
+const SVG_CSS = [
+  '.sm-band { font: 700 19px "GDS Transport", arial, sans-serif; fill: #0b0c0c; }',
+  '.sm-title { font: 700 15px "GDS Transport", arial, sans-serif; fill: #0b0c0c; }',
+  '.sm-title--inv { fill: #ffffff; }',
+  '.sm-title--good { fill: #005a30; }',
+  '.sm-sub { font: 400 12.5px "GDS Transport", arial, sans-serif; fill: #505a5f; }',
+  '.sm-sub--inv { fill: #ffffff; }',
+  '.sm-elabel { font: 400 12.5px "GDS Transport", arial, sans-serif; fill: #0b0c0c; }'
+]
 const LEGEND_ORDER = ['hub', 'page', 'decision', 'outcome', 'external']
 
 // ---------------------------------------------------------------------------
@@ -405,14 +417,7 @@ function renderHtml (svgs) {
     .sm-bleed { width: 100vw; margin-left: calc(50% - 50vw); padding: 0 30px; box-sizing: border-box; }
     .sm-scroll { overflow-x: auto; border: 1px solid #b1b4b6; background: #ffffff; margin-bottom: 10px; }
     .sm-scroll svg { display: block; }
-    .sm-band { font: 700 19px "GDS Transport", arial, sans-serif; fill: #0b0c0c; }
-    .sm-title { font: 700 15px "GDS Transport", arial, sans-serif; fill: #0b0c0c; }
-    .sm-title--inv { fill: #ffffff; }
-    .sm-title--good { fill: #005a30; }
-    .sm-sub { font: 400 12.5px "GDS Transport", arial, sans-serif; fill: #505a5f; }
-    .sm-sub--inv { fill: #ffffff; }
-    .sm-elabel { font: 400 12.5px "GDS Transport", arial, sans-serif; fill: #0b0c0c; }
-    .sm-link:hover rect:first-of-type, .sm-link:focus rect:first-of-type { stroke: #0b0c0c; stroke-width: 3; }
+${SVG_CSS.map(function (r) { return '    ' + r + '\n' }).join('')}    .sm-link:hover rect:first-of-type, .sm-link:focus rect:first-of-type { stroke: #0b0c0c; stroke-width: 3; }
     .sm-link--tile:hover rect, .sm-link--tile:focus rect { stroke: #0b0c0c; stroke-width: 3; }
     .sm-link--tile:hover text:first-of-type, .sm-link--tile:focus text:first-of-type { text-decoration: underline; }
     .sm-link:focus { outline: none; }
@@ -436,7 +441,7 @@ function renderHtml (svgs) {
     .doc-scroll { overflow-x: auto; }
 
     @media print {
-      .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer, .sm-controls .govuk-form-group { display: none; }
+      .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer, .sm-controls .govuk-form-group, .sm-download { display: none; }
     }
   </style>
 </head>
@@ -482,6 +487,7 @@ ${radioViews.map(function (v) {
 ${LEGEND_ORDER.filter(function (k) { return model.legend && model.legend[k] }).map(function (k) {
     return '            <li><span class="sm-key sm-key--' + k + '"></span>' + escText(model.legend[k]) + '</li>\n'
   }).join('')}          </ul>
+          <button type="button" class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0 sm-download" data-sm-download data-filename="${esc(model.slug)}">Download as PNG</button>
         </div>
 ${activeViews.map(function (v) {
     return '        <div class="sm-scroll" id="sm-map-' + v + '"' + (v === defaultView ? '' : ' hidden') + '>\n' + svgs[v] + '\n        </div>\n'
@@ -505,6 +511,48 @@ ${activeViews.map(function (v) {
         radios[i].addEventListener('change', function () { show(this.value) })
         if (saved && radios[i].value === saved) { radios[i].checked = true; show(saved) }
       }
+
+      // Download as PNG: serialise the view that is showing and rasterise it
+      // onto a canvas. Every image is a data URI, so the canvas never taints.
+      var SVG_CSS = ${JSON.stringify(SVG_CSS.join(' '))}
+      var EXPORT_SCALE = 2 // tiles are embedded at 2x, so more adds nothing
+      var MAX_SIDE = 32000 // browsers reject canvases beyond ~32767px per side
+      var MAX_AREA = 100e6 // and very large areas, depending on the browser
+      var btn = document.querySelector('[data-sm-download]')
+      btn.addEventListener('click', function () {
+        var view = views.filter(function (v) { return !document.getElementById('sm-map-' + v).hidden })[0] || views[0]
+        var svg = document.querySelector('#sm-map-' + view + ' svg')
+        var w = svg.viewBox.baseVal.width
+        var h = svg.viewBox.baseVal.height
+        var scale = Math.min(EXPORT_SCALE, MAX_SIDE / w, MAX_SIDE / h, Math.sqrt(MAX_AREA / (w * h)))
+        var clone = svg.cloneNode(true)
+        clone.setAttribute('width', Math.round(w * scale))
+        clone.setAttribute('height', Math.round(h * scale))
+        var style = document.createElementNS('http://www.w3.org/2000/svg', 'style')
+        style.textContent = SVG_CSS
+        clone.insertBefore(style, clone.firstChild)
+        var img = new Image()
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(clone))
+        img.decode().then(function () {
+          var canvas = document.createElement('canvas')
+          canvas.width = Math.round(w * scale)
+          canvas.height = Math.round(h * scale)
+          var ctx = canvas.getContext('2d')
+          ctx.imageSmoothingQuality = 'high'
+          ctx.fillStyle = '#ffffff'
+          ctx.fillRect(0, 0, canvas.width, canvas.height)
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
+          canvas.toBlob(function (blob) {
+            var a = document.createElement('a')
+            a.href = URL.createObjectURL(blob)
+            a.download = btn.getAttribute('data-filename') + '-' + view + '.png'
+            document.body.appendChild(a)
+            a.click()
+            document.body.removeChild(a)
+            setTimeout(function () { URL.revokeObjectURL(a.href) }, 5000)
+          }, 'image/png')
+        })
+      })
     })()
   </script>
 </body>
