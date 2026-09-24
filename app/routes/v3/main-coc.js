@@ -1355,10 +1355,7 @@ function registerMainCocRoutes (router) {
       // How many times this producer has been cancelled, and nothing else about
       // it. Above zero is the Cancelled tab's membership; what happened next,
       // when and why are in the decision columns at the end of the row.
-      { label: 'Cancellations', value: function (r) { return r.cancellationEvents.length } },
-      { label: 'Contact name', value: function (r) { return (r.cert.contact || {}).name || '' } },
-      { label: 'Contact email', value: function (r) { return (r.cert.contact || {}).email || '' } },
-      { label: 'Contact phone', value: function (r) { return (r.cert.contact || {}).phone || '' } }
+      { label: 'Cancellations', value: function (r) { return r.cancellationEvents.length } }
     )
 
     // ONE BLOCK PER CANCELLATION, four columns each, as far as the most
@@ -1395,6 +1392,13 @@ function registerMainCocRoutes (router) {
         )
       })(step)
     }
+
+    // The contact goes at the very end, after the cancellation blocks.
+    columns.push(
+      { label: 'Contact name', value: function (r) { return (r.cert.contact || {}).name || '' } },
+      { label: 'Contact email', value: function (r) { return (r.cert.contact || {}).email || '' } },
+      { label: 'Contact phone', value: function (r) { return (r.cert.contact || {}).phone || '' } }
+    )
 
     // A NUMBER IS WRITTEN AS A NUMBER, unquoted.
     //

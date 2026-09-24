@@ -1632,7 +1632,7 @@ const SUBMISSION_HISTORY_COLUMNS = [
   { label: 'Most recent cancellation', value: function (r) { return r.date || 'No data' } },
   { label: 'Count', value: function (r) { return r.cancellations } },
   { label: 'Ended on', value: function (r) { return r.endedOn } }
-].concat(CONTACT_COLUMNS)
+]
 
 function submissionHistoryColumns (rows) {
   const longest = (rows || []).reduce(function (most, row) {
@@ -1653,7 +1653,8 @@ function submissionHistoryColumns (rows) {
     // rather than "No data" — the same rule the other sheets follow.
     columns.push({ label: label + ' reason', value: function (r) { return decision(r).reason || '' } })
   }
-  return columns
+  // The contact goes at the very end, after the decision columns.
+  return columns.concat(CONTACT_COLUMNS)
 }
 
 // What each list is CALLED, for the sheet tab and for the title row above the
