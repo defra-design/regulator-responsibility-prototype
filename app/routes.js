@@ -552,7 +552,10 @@ router.get('/', function (req, res) {
   // ============================================
   // STEP 7: Render the index template
   // ============================================
-  var activeTab = req.query.tab || 'coc';
+  // A bare visit to the homepage opens on CDP migration, the first item in
+  // the sub-navigation.
+  var isBareVisit = !req.query.tab;
+  var activeTab = req.query.tab || 'caseworking';
   // The All tab was split into Design system and Previous versions, and
   // Design system then folded into Experiments — keep older links pointing at
   // something rather than an empty page.
@@ -563,7 +566,7 @@ router.get('/', function (req, res) {
   if (wasDesignSystemTab) {
     activeTab = 'caseworking';
   }
-  var caseworkingSection = wasDesignSystemTab ? 'experiments' : (req.query.section || 'experiments');
+  var caseworkingSection = wasDesignSystemTab ? 'experiments' : (req.query.section || (isBareVisit ? 'cdp-migration' : 'experiments'));
   // The compliance-checks, allocation and caseworking sections were merged
   // into one Experiments section — keep older links working.
   if (['compliance-checklists', 'allocation', 'caseworking'].indexOf(caseworkingSection) !== -1) {
