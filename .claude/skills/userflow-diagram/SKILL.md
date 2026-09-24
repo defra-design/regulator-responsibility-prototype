@@ -6,8 +6,10 @@ description: >
   to the next screen, and a label per screen. Output is one self-contained
   HTML doc in the docs library (viewable at /docs/<topic>/flows/<slug>) with
   "Download as PNG" buttons so it can be dropped into slides, Confluence or
-  Mural. Use when the user wants to "show the userflow", "map the scenarios
-  of a journey", "diagram how these screens link together", or share a
+  Mural. Starts by asking whether to map every user flow as a sitemap or a
+  single user journey, and which URL to start from. Use when the user wants
+  to "show the userflow", "map the scenarios of a journey", "diagram how
+  these screens link together", "map all the user flows", or share a
   journey's paths with the team in a simple visual way.
 ---
 
@@ -18,6 +20,35 @@ left-to-right per scenario, orange highlight on the button that was clicked,
 blue arrow from that button to the next screen, label above every screen.
 Viewable in the browser from the docs library; downloadable as PNG (whole
 diagram or per scenario) with no external libraries.
+
+## Start here: all user flows or a single journey?
+
+Before anything else, ask two things. Skip a question only when the user's
+request already answers it.
+
+1. **Scope** — use `AskUserQuestion` (header `Flow scope`) with two options:
+   - **All user flows (sitemap)** — every page in an area on one map, grouped
+     into a band per workflow that fans out from a root page.
+   - **A single user journey** — one journey drawn as lanes of screenshots,
+     one lane per scenario (happy path, error path, cancel path…).
+2. **Start URL** — ask in plain text (a URL can't be a fixed option):
+   - Sitemap: "What's the URL of the root page the map starts from?" — e.g. a
+     regulator index. It becomes the sitemap's `hub`.
+   - Single journey: "What's the URL of the page the journey starts from?" —
+     it becomes the first step of every scenario.
+
+Accept a full `http://localhost:3000/...` URL or a path, and store it as a
+path (`/v3/...`). Check it responds before going on:
+`curl -s -o /dev/null -w "%{http_code}" http://localhost:3000<path>`.
+
+Then branch:
+- **All user flows** → follow the `sitemap-diagram` skill
+  (`.claude/skills/sitemap-diagram/SKILL.md`) from its step 1, with the root
+  URL as the hub. Work out the workflows (bands) by following the links out
+  of the root page. The sitemap reuses this skill's `capture-flow.js` for its
+  screenshot view. Reference build:
+  `/docs/cdp-across-journeys/flows/cdp-option-2-sitemap`.
+- **A single user journey** → carry on below.
 
 ## Mental model
 
@@ -36,8 +67,8 @@ Work in a dated scratchpad folder for intermediates; only the final HTML (and
 the flow manifest) land in the repo.
 
 ### 1. Agree the flow
-Establish: which journey, which persona/context, and which scenarios (paths)
-to show. Read the relevant routes/templates to find real URLs and the
+Start from the URL the user gave. Establish: which journey, which
+persona/context, and which scenarios (paths) to show. Read the relevant routes/templates to find real URLs and the
 selectors of the buttons that link the screens. If a page needs data (e.g.
 `?orgId=`), pull a valid id from the relevant list/data file first. Confirm
 scope with the user only if genuinely ambiguous.
