@@ -1301,6 +1301,42 @@ router.get('/changes', function (req, res) {
   var milestoneTitles = {};
   milestones.forEach(function (m) { milestoneTitles[m.id] = m.title; });
 
+  // The filter, grouped the way the homepage groups its cards, so a milestone
+  // reads under the section that explains it ("Option 2" under CDP migration).
+  // A milestone with no records has nothing to filter to, so it is left out —
+  // unless it is the one in the URL.
+  var recordCounts = {};
+  findChanges().forEach(function (change) {
+    if (!change.hasRecord) return;
+    change.milestoneIds.forEach(function (id) { recordCounts[id] = (recordCounts[id] || 0) + 1; });
+  });
+  var MILESTONE_GROUPS = [
+    { key: 'cdp-migration', title: 'CDP migration' },
+    { key: 'coc', title: 'Certificates of compliance' },
+    { key: 'experiments', title: 'Experiments' }
+  ];
+  var groupKeyFor = function (m) {
+    if (m.tab === 'coc') return 'coc';
+    if (m.section === 'cdp-migration') return 'cdp-migration';
+    return 'experiments';
+  };
+  // Within a group, the homepage's card order. A milestone with no card there
+  // goes last.
+  var indexSource = fs.readFileSync(path.join(__dirname, 'views', 'index.njk'), 'utf8');
+  var cardPosition = function (m) {
+    var at = indexSource.indexOf(m.title);
+    return at === -1 ? Infinity : at;
+  };
+  var milestoneGroups = MILESTONE_GROUPS.map(function (group) {
+    return {
+      title: group.title,
+      milestones: milestones
+        .filter(function (m) { return groupKeyFor(m) === group.key; })
+        .filter(function (m) { return recordCounts[m.id] || (selected && selected.id === m.id); })
+        .sort(function (a, b) { return cardPosition(a) - cardPosition(b); })
+    };
+  }).filter(function (group) { return group.milestones.length; });
+
   // Themes bundle related records into one impact view. Shown only on the
   // unfiltered list — they span milestones, so they don't belong under a
   // single milestone filter.
@@ -1310,6 +1346,7 @@ router.get('/changes', function (req, res) {
     changes: changes,
     themes: themes,
     milestones: milestones,
+    milestoneGroups: milestoneGroups,
     milestoneTitles: milestoneTitles,
     selectedMilestone: selected
   });
