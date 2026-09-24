@@ -60,7 +60,9 @@
               <th class="govuk-table__header" scope="col" aria-sort="none">Recycling obligations</th>
               <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if id == 'not-submitted' else 'none' }}">Percentage met</th>
             {% else %}
-              <th class="govuk-table__header" scope="col" aria-sort="none">Regulation 43</th>
+              {# Nothing on Not submitted has declared Regulation 43 — every row says
+                 No data — so the column has nothing to sort there. #}
+              <th class="govuk-table__header" scope="col"{% if id != 'not-submitted' %} aria-sort="none"{% endif %}>Regulation 43</th>
               <th class="govuk-table__header" scope="col" aria-sort="none">Recycling obligations</th>
             {% endif %}
             {% if includeDateColumn %}

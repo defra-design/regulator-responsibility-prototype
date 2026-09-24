@@ -250,6 +250,8 @@ var certificates = {
           emptyWhen: { field: 'submissionStatus', in: ['Not submitted', 'Late'] },
           // A row waiting on a re-submission carries no declaration either.
           emptyWhenBlank: true,
+          // Every row on Not submitted says No data, so nothing to sort there.
+          noSortTabs: ['not-submitted'],
           emptyText: 'No data',
           emptySortValue: '-1',
           sortValue: { binary: { field: 'reg43Status', equals: 'compliant' } }

@@ -21,6 +21,7 @@
 //     ariaSort:   true,              // render aria-sort on the header
 //     tabs:       ['mine'],          // render only on these tabs (optional)
 //     omitTabs:   ['not-submitted'], // never render on these tabs (optional)
+//     noSortTabs: ['not-submitted'], // render, but not sortable, on these tabs (optional)
 //     sortValue:  { ... }            // how to derive data-sort-value — see below
 //   }
 //

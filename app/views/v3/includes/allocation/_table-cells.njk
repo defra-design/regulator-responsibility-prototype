@@ -116,7 +116,7 @@
           </th>
         {% endif %}
         {% for col in tab.columns %}
-          <th class="govuk-table__header{% if col.headerClasses %} {{ col.headerClasses }}{% endif %}" scope="col"{% if col.ariaSort %} aria-sort="{% if col.key == tab.sortColumn %}{{ _sortDir }}{% else %}none{% endif %}"{% endif %}{% if col.dataType %} data-type="{{ col.dataType }}"{% endif %}>{{ col.label }}</th>
+          <th class="govuk-table__header{% if col.headerClasses %} {{ col.headerClasses }}{% endif %}" scope="col"{% if col.ariaSort and not (col.noSortTabs and tab.id in col.noSortTabs) %} aria-sort="{% if col.key == tab.sortColumn %}{{ _sortDir }}{% else %}none{% endif %}"{% endif %}{% if col.dataType %} data-type="{{ col.dataType }}"{% endif %}>{{ col.label }}</th>
         {% endfor %}
       </tr>
     </thead>
