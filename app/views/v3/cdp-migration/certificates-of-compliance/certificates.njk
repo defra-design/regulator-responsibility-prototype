@@ -1,0 +1,45 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Certificates and statements of compliance – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkText = "Back to home" %}
+  {% set backLinkHref = "/" + version + "/cdp-migration/regulator-index" %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      {# The same header main renders — caption, heading, deadline banner,
+         search and the producer-type sub-navigation. Only the search form's
+         action differs, so nothing above the tabs can drift from the
+         signed-off design. #}
+      {% set searchAction = "/" + version + "/cdp-migration/certificates-of-compliance/certificates" %}
+      {% include version + "/includes/certificates-page-header.njk" %}
+
+      {# The same macro main renders. Only the links differ — they point at this
+         option's own pages — so nothing about the list can drift from the
+         signed-off design. #}
+      {% from "v3/macros/coc-submissions-tabs/macro.njk" import cocSubmissionsTabs %}
+      {{ cocSubmissionsTabs({
+        activeTab: activeTab,
+        pendingTab: pendingTab,
+        acceptedTab: acceptedTab,
+        notSubmittedTab: notSubmittedTab,
+        cancellationsTab: cancellationsTab,
+        pendingCount: pendingCount,
+        acceptedCount: acceptedCount,
+        notSubmittedCount: notSubmittedCount,
+        producerType: producerType,
+        detailBasePath: "/" + version + "/cdp-migration/certificates-of-compliance/certificate-details",
+        exportHref: "/" + version + "/certificates-of-compliance/main/export-all?producer-type=" + producerType
+      }) }}
+
+    </div>
+  </div>
+{% endblock %}

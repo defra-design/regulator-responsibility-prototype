@@ -1,0 +1,84 @@
+{# ============================================================
+   Add a team member — step 3 of 3, check the invitation.
+
+   Built from v1's check-details.njk, with the live screenshot
+   (before--check-details.png) as the authority on wording. The live
+   button reads "Send Invite", which is carried across as it is.
+
+   Change links return to the question pages, which then continue
+   forward as v1 does — there is no return-to-check shortcut on the
+   live service to copy.
+
+   Inputs:
+     email     — data['o2acc-email']
+     userType  — "Admin user" or "Basic user", resolved by the route
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Check invitation details – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkText = "Back" %}
+  {% set backLinkHref = "/" + version + "/cdp-migration/manage-account/add-account-type" %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+  {% set sectionPath = "/" + version + "/cdp-migration/manage-account" %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-l">Check invitation details</h1>
+
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: {
+              text: "Email"
+            },
+            value: {
+              text: email
+            },
+            actions: {
+              items: [
+                {
+                  href: sectionPath + "/add-team-member",
+                  text: "Change",
+                  visuallyHiddenText: "email"
+                }
+              ]
+            }
+          },
+          {
+            key: {
+              text: "User type"
+            },
+            value: {
+              text: userType
+            },
+            actions: {
+              items: [
+                {
+                  href: sectionPath + "/add-account-type",
+                  text: "Change",
+                  visuallyHiddenText: "user type"
+                }
+              ]
+            }
+          }
+        ]
+      }) }}
+
+      <form class="form" method="post" action="check-details">
+        {{ govukButton({
+          text: "Send Invite"
+        }) }}
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

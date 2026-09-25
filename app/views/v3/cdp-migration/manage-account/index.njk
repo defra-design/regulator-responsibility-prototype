@@ -1,0 +1,208 @@
+{# ============================================================
+   Manage account details — option 2's team list.
+
+   Replaces the "[Content to go here]" placeholder. Built from v1's
+   manage-account.njk, with the live screenshot
+   (app/assets/images/docs/cdp-option-2-manage-account-gaps/before--team-list.png)
+   as the authority on wording, apart from the invitations table's caption
+   and tag, which were asked for directly and depart from it — noted below.
+
+   What option 2 changes is visual only — the journey is untouched.
+   The live page carries ONE table holding two kinds of row: unaccepted
+   invitations (email, user type, a yellow tag, no action) above active
+   members (name over email, user type, Remove). Nothing separates them
+   but the tag, and the invitation rows leave the Action column empty.
+   Here they are two tables, so each one has a single kind of row, a
+   single meaning per column, and no empty cells. The invitations table
+   drops the Action column outright — an invitation never has one.
+
+   No bracketed placeholders are left on this page. The invitations table's
+   caption now reads "Pending invitations", and its tag "Pending", both asked
+   for on 22 September 2026 — see the comment above that table. The removal
+   banner carries the wording the caseworking flash banner uses for the same
+   event, ported verbatim — see the comment above the banner itself.
+
+   Inputs:
+     invitations      — pending rows, sorted by email A to Z
+     members          — active rows, sorted by name A to Z
+     inviteSentEmail  — set for one render after an invitation is sent
+     removedName      — set for one render after a member is removed
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Manage account details – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkText = "Back to home" %}
+  {% set backLinkHref = "/" + version + "/cdp-migration/regulator-index" %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+  {% set sectionPath = "/" + version + "/cdp-migration/manage-account" %}
+  <div class="govuk-grid-row">
+    {# Three columns read better on a measure than at full width, which is
+       part of what the live page gets wrong. #}
+    <div class="govuk-grid-column-two-thirds">
+
+      {# Banners are read and cleared by the route, so each shows once. #}
+      {% if inviteSentEmail %}
+        {% set inviteBannerHtml %}
+          <p class="govuk-notification-banner__heading">You sent an invitation to {{ inviteSentEmail }}</p>
+          <p class="govuk-body">The organisation has been notified by email.</p>
+        {% endset %}
+        {{ govukNotificationBanner({
+          html: inviteBannerHtml,
+          type: "success"
+        }) }}
+      {% endif %}
+
+      {# The live service's wording is not captured. This follows the pattern
+         the caseworking flash banner uses for the same event
+         (producer-view/version-2/includes/flash-banner.njk): "<name> has been
+         removed." Its second line, "The organisation has been notified by
+         email.", is deliberately not carried — that banner announces a change
+         to an external organisation, and this is the regulator's own team. #}
+      {% if removedName %}
+        {% set removedBannerHtml %}
+          <h3 class="govuk-notification-banner__heading">{{ removedName }} has been removed.</h3>
+        {% endset %}
+        {{ govukNotificationBanner({
+          html: removedBannerHtml,
+          type: "success"
+        }) }}
+      {% endif %}
+
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Manage account details</h1>
+
+      <p class="govuk-body govuk-!-margin-bottom-7">
+        <a href="{{ sectionPath }}/add-team-member" class="govuk-link govuk-link--no-visited-state">Add team member</a>
+      </p>
+
+      {# ============================================================ #}
+      {# Pending invitations                                           #}
+      {# ============================================================ #}
+      {# An invitation has no name to show: the invite journey only ever asks
+         for an email address and a user type, and none is captured anywhere
+         else either. So this table leads on the email address. An earlier pass
+         on 22 September 2026 put names against the two seeded invitations;
+         that was wrong and was taken back out, data included.
+
+         Two deliberate departures from the live wording, both requested:
+           caption   "Pending invitations" — the live table has no caption
+           tag       "Pending" — the live tag says "Pending invitation
+                     acceptance", and it now sits in its own column rather
+                     than stacked under the user type. #}
+      {% set invitationRows = [] %}
+      {% for invitation in invitations %}
+        {# 16px, matching the name and email columns on the members table. The
+           class is needed because this cell is a row header, and the 16px rule
+           on .v3-compact-table covers cells only. #}
+        {% set invitationEmailHtml %}<span class="govuk-!-font-size-16" spellcheck="false">{{ invitation.email }}</span>{% endset %}
+        {% set invitationStatusHtml %}
+          {{ govukTag({
+            text: "Pending",
+            classes: "govuk-tag--yellow govuk-!-font-size-16"
+          }) }}
+        {% endset %}
+        {% set invitationRows = (invitationRows.push([
+          { html: invitationEmailHtml },
+          { text: invitation.userType },
+          { html: invitationStatusHtml }
+        ]), invitationRows) %}
+      {% endfor %}
+
+      {# Stock GOV.UK table, no column widths set. The two tables therefore
+         size their own columns from their own content and do not line up with
+         each other — accepted deliberately on 22 September 2026 in preference
+         to the custom fixed layout that forcing them to align required.
+
+         The third column is headed "Status" here and "Action" below. A design
+         review on 22 September 2026 pointed out that a column headed Action
+         should hold something actionable, and this one holds a read-only tag:
+         a screen reader user hearing "Action, Pending" expects a control and
+         finds a label. #}
+      {% if invitationRows.length %}
+        {{ govukTable({
+          caption: "Pending invitations",
+          captionClasses: "govuk-table__caption--m",
+          classes: "v3-compact-table govuk-!-margin-bottom-9",
+          firstCellIsHeader: true,
+          head: [
+            {
+              text: "Email address"
+            },
+            {
+              text: "User type"
+            },
+            {
+              text: "Status"
+            }
+          ],
+          rows: invitationRows
+        }) }}
+      {% endif %}
+
+      {# ============================================================ #}
+      {# Active members                                                #}
+      {# ============================================================ #}
+      {% set memberRows = [] %}
+      {% for member in members %}
+        {# Name and email are their own columns, asked for on 22 September
+           2026. They used to share the first cell, name over a smaller
+           email. #}
+        {# Both at 16px. The name needs the class because it sits in a row
+           header, which .v3-compact-table's 16px rule covers cells only, so it
+           would otherwise render at the default 19px. #}
+        {% set memberNameHtml %}<span class="govuk-!-font-size-16" spellcheck="false">{{ member.name }}</span>{% endset %}
+        {% set memberEmailHtml %}<span class="govuk-!-font-size-16" spellcheck="false">{{ member.email }}</span>{% endset %}
+        {% set memberActionHtml %}<a class="govuk-link govuk-link--no-visited-state" href="{{ sectionPath }}/remove-team-member?id={{ member.id }}">Remove<span class="govuk-visually-hidden"> {{ member.name }}</span></a>{% endset %}
+        {% set memberRows = (memberRows.push([
+          { html: memberNameHtml },
+          { html: memberEmailHtml },
+          { text: member.userType },
+          { html: memberActionHtml }
+        ]), memberRows) %}
+      {% endfor %}
+
+      {# Four columns here against the invitations table's three. Stock GOV.UK
+         table, no column widths set — see the note on that table.
+
+         This table's last column really is an action, so it keeps "Action". #}
+      {% if memberRows.length %}
+        {{ govukTable({
+          caption: "Your team",
+          captionClasses: "govuk-table__caption--m",
+          classes: "v3-compact-table",
+          firstCellIsHeader: true,
+          head: [
+            {
+              text: "Team members"
+            },
+            {
+              text: "Email address"
+            },
+            {
+              text: "User type"
+            },
+            {
+              text: "Action"
+            }
+          ],
+          rows: memberRows
+        }) }}
+      {% endif %}
+
+      {# v1's empty state, carried verbatim. Only reachable once every
+         member has been removed and no invitation is outstanding. #}
+      {% if not invitationRows.length and not memberRows.length %}
+        <p class="govuk-body">No team members have been invited yet.</p>
+      {% endif %}
+
+    </div>
+  </div>
+{% endblock %}

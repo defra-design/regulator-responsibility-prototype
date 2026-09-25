@@ -9,16 +9,16 @@
       "group": "Regulator index",
       "name": "Regulator index",
       "steps": [
-        { "id": "index", "url": "/v3/cdp-migration/option-2/regulator-index", "label": "Regulator index" }
+        { "id": "index", "url": "/v3/cdp-migration/regulator-index", "label": "Regulator index" }
       ]
     },
     {
       "group": "View certificates and statements of compliance",
       "name": "Accept or cancel",
       "steps": [
-        { "id": "list", "url": "/v3/cdp-migration/option-2/certificates-of-compliance/certificates", "label": "Certificates list",
+        { "id": "list", "url": "/v3/cdp-migration/certificates-of-compliance/certificates", "label": "Certificates list",
           "next": [ { "click": "main a[href*=\"certificate-details?orgId=101411\"]", "label": "Organisation name" } ] },
-        { "id": "details", "url": "/v3/cdp-migration/option-2/certificates-of-compliance/certificate-details?orgId=101411", "label": "Certificate details",
+        { "id": "details", "url": "/v3/cdp-migration/certificates-of-compliance/certificate-details?orgId=101411", "label": "Certificate details",
           "next": [ { "click": "main a[href*=\"accept-certificate\"]", "label": "Accept or Cancel" } ] },
         { "id": "accept", "url": "/v3/certificates-of-compliance/main/accept-certificate?orgId=101411", "label": "Accept or cancel" }
       ]
@@ -27,7 +27,7 @@
       "group": "View certificates and statements of compliance",
       "name": "Submission history",
       "steps": [
-        { "id": "details", "url": "/v3/cdp-migration/option-2/certificates-of-compliance/certificate-details?orgId=100167", "label": "Certificate details",
+        { "id": "details", "url": "/v3/cdp-migration/certificates-of-compliance/certificate-details?orgId=100167", "label": "Certificate details",
           "next": [ { "click": "main a[href*=\"cancelled-submission\"]", "label": "Submission history" } ] },
         { "id": "cancelled", "label": "Cancelled submission" }
       ]

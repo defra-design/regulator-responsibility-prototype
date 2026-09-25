@@ -32,11 +32,7 @@ const { registerDataComparisonRoutes } = require('./data-comparison');
 const { registerComplianceCheckingRoutes } = require('./compliance-checking');
 const { registerBasicUserHomepageRoutes } = require('./basic-user-homepage');
 const { registerSubmissionFilesRoutes } = require('./submission-files');
-const { registerCdpPackagingDataRoutes } = require('./cdp-packaging-data');
-const { registerCdpApprovedPersonsRoutes } = require('./cdp-approved-persons');
-const { registerCdpCertificatesRoutes } = require('./cdp-certificates');
-const { registerCdpMigrationOption1Routes } = require('./cdp-migration-option-1');
-const { registerCdpMigrationOption2Routes } = require('./cdp-migration-option-2');
+const { registerCdpMigrationRoutes } = require('./cdp-migration');
 const { registerRegistrationDetailsTabsRoutes } = require('./registration-details-tabs');
 const { registerRegistrationDetailsTasklistRoutes } = require('./registration-details-tasklist');
 
@@ -101,11 +97,7 @@ registerDataComparisonRoutes(router);
 registerComplianceCheckingRoutes(router);
 registerBasicUserHomepageRoutes(router);
 registerSubmissionFilesRoutes(router);
-registerCdpPackagingDataRoutes(router);
-registerCdpApprovedPersonsRoutes(router);
-registerCdpCertificatesRoutes(router);
-registerCdpMigrationOption1Routes(router);
-registerCdpMigrationOption2Routes(router);
+registerCdpMigrationRoutes(router);
 registerRegistrationDetailsTabsRoutes(router);
 registerRegistrationDetailsTasklistRoutes(router);
 
@@ -118,24 +110,22 @@ registerRegistrationDetailsTasklistRoutes(router);
 //
 // Registered last so a real page always wins over a redirect.
 //
-// Option 3's registration pages were taken out while option 2's design is
-// settled, so these no longer have a page each to land on. They collapse onto
-// the placeholder, which says the section is not built rather than 404-ing.
-// The file-download redirect below is unaffected — that page stayed.
-const OPTION_3_REGISTRATION = '/v3/cdp-migration/option-3/registration/index';
+// That journey's per-page URLs have no equivalent in the agreed CDP design,
+// so they all land on its registration list.
+const CDP_REGISTRATION = '/v3/cdp-migration/registration/index';
 router.get(['/direct-registrants/registration', '/direct-registrants/registration/*'], function (req, res) {
-  res.redirect(301, OPTION_3_REGISTRATION);
+  res.redirect(301, CDP_REGISTRATION);
 });
 
 router.get('/manage-registration/file-download', function (req, res) {
-  res.redirect(301, '/v3/cdp-migration/option-3/registration/file-download' + urlSuffix(req));
+  res.redirect(301, '/v3/cdp-migration/registration/file-download' + urlSuffix(req));
 });
 
 // The registration journey moved again, into cdp-migration/ — it was the
 // first workflow migrated, so it belongs with the rest of the end-to-end
 // journey rather than beside the exploratory folders.
 router.get(['/registration', '/registration/*'], function (req, res) {
-  res.redirect(301, OPTION_3_REGISTRATION);
+  res.redirect(301, CDP_REGISTRATION);
 });
 
 // The compliance-checks explorations moved out to their own root folder.
@@ -156,11 +146,15 @@ router.get(['/registration', '/registration/*'], function (req, res) {
   });
 });
 
-// CDP migration split into four design options. Everything built before the
-// split is option 3, so its old URLs land there. Registered after the
-// compliance-checks redirects above, which carve three of these pages out.
-router.get(/^\/cdp-migration\/(admin-user|basic-user|registration|certificates-of-compliance|approved-persons|packaging-data|manage-account|manage-organisation)(\/.*)?$/, function (req, res) {
-  res.redirect(301, '/v3/cdp-migration/option-3/' + req.params[0] + (req.params[1] || '') + urlSuffix(req));
+// CDP migration was explored as four design options, each in its own
+// cdp-migration/option-N/ folder. Option 2 was agreed and moved up to
+// cdp-migration/ itself; the other three were deleted. Option 2's old URLs
+// keep working, and the deleted options' land on the regulator index.
+router.get(/^\/cdp-migration\/option-2(\/.*)?$/, function (req, res) {
+  res.redirect(301, '/v3/cdp-migration' + (req.params[0] || '/regulator-index') + urlSuffix(req));
+});
+router.get(/^\/cdp-migration\/(option-[134]|admin-user|basic-user)(\/.*)?$/, function (req, res) {
+  res.redirect(301, '/v3/cdp-migration/regulator-index');
 });
 
 // Query strings carry the orgId, tab and producer-type these pages need,

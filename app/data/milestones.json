@@ -171,7 +171,7 @@
       "title": "Manage registration submissions",
       "tab": "caseworking",
       "section": "cdp-migration",
-      "prototypeUrl": "/v3/cdp-migration/option-3/registration/admin-user/scenario",
+      "prototypeUrl": "/v3/cdp-migration/registration/index",
       "paths": [
         "app/views/v3/cdp-migration/option-3/registration/",
         "app/routes/v3/registration"
@@ -211,8 +211,20 @@
       "title": "Option 2: best practice approach",
       "tab": "caseworking",
       "section": "cdp-migration",
-      "prototypeUrl": "/v3/cdp-migration/option-2/regulator-index",
+      "prototypeUrl": "/v3/cdp-migration/regulator-index",
       "paths": [
+        "app/views/v3/cdp-migration/",
+        "app/routes/v3/cdp-migration.js"
+      ],
+      "excludePaths": [
+        "app/views/v3/cdp-migration/option-1/",
+        "app/views/v3/cdp-migration/option-3/",
+        "app/views/v3/cdp-migration/option-4/",
+        "app/views/v3/cdp-migration/admin-user/",
+        "app/views/v3/cdp-migration/basic-user/",
+        "app/views/v3/cdp-migration/includes/"
+      ],
+      "historicalPaths": [
         "app/views/v3/cdp-migration/option-2/",
         "app/routes/v3/cdp-migration-option-2.js"
       ]
@@ -222,7 +234,6 @@
       "title": "Option 3: allocation",
       "tab": "caseworking",
       "section": "cdp-migration",
-      "prototypeUrl": "/v3/cdp-migration/option-3/admin-user/regulator-index",
       "paths": [
         "app/views/v3/cdp-migration/option-3/",
         "app/routes/v3/registration.js",
@@ -248,7 +259,6 @@
       "title": "Option 4: allocation and compliance checks",
       "tab": "caseworking",
       "section": "cdp-migration",
-      "prototypeUrl": "/v3/cdp-migration/option-4/admin-user/regulator-index",
       "paths": [
         "app/views/v3/cdp-migration/option-4/"
       ]

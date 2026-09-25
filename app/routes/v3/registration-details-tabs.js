@@ -6,7 +6,7 @@
 // a sectioned layout using MoJ sub-navigation (Submission details / Compliance
 // checks / Payment details / Submission history) instead of the canonical
 // page's single long scroll. The canonical page
-// (app/views/v3/cdp-migration/option-2/registration/registration-details.njk)
+// (app/views/v3/cdp-migration/registration/registration-details.njk)
 // is untouched.
 //
 // Reads the same submissions.json record as option 2's registration pages.
@@ -41,7 +41,7 @@ var BASE = '/' + version + '/compliance-checks'
 // has no persona segment and keys a decision by reference number rather than
 // organisation ID, so JOURNEY carries no '/admin-user' and the grant and
 // refuse links pass ref.
-var JOURNEY = '/' + version + '/cdp-migration/option-2/registration'
+var JOURNEY = '/' + version + '/cdp-migration/registration'
 var VIEW = version + '/compliance-checks'
 var ROUTE_PATH = '/compliance-checks/registration-details--tabs'
 

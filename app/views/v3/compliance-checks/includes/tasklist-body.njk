@@ -10,7 +10,7 @@
                   fully built by the route, including computed status tags
      section      'submission-details' | 'compliance-checklist' — which
                   sub-navigation section to render
-     journeyBase  e.g. "/v3/cdp-migration/option-2/registration"
+     journeyBase  e.g. "/v3/cdp-migration/registration"
    ============================================================ #}
 
 {% set submissionStatusHtml %}
@@ -47,21 +47,21 @@
       {% set _ = overviewRows.push({
         key: { text: "Organisation details" },
         value: { html: submission.organisationDetailsFile },
-        actions: { items: [ { href: "/" + version + "/cdp-migration/option-3/registration/file-download?file=organisation-details", text: "Download", visuallyHiddenText: "organisation details file" } ] }
+        actions: { items: [ { href: "/" + version + "/cdp-migration/registration/file-download?file=organisation-details", text: "Download", visuallyHiddenText: "organisation details file" } ] }
       }) %}
     {% endif %}
     {% if submission.brandDetailsFile %}
       {% set _ = overviewRows.push({
         key: { text: "Brand details" },
         value: { html: submission.brandDetailsFile },
-        actions: { items: [ { href: "/" + version + "/cdp-migration/option-3/registration/file-download?file=brand-details", text: "Download", visuallyHiddenText: "brand details file" } ] }
+        actions: { items: [ { href: "/" + version + "/cdp-migration/registration/file-download?file=brand-details", text: "Download", visuallyHiddenText: "brand details file" } ] }
       }) %}
     {% endif %}
     {% if submission.partnerDetailsFile %}
       {% set _ = overviewRows.push({
         key: { text: "Partner details" },
         value: { html: submission.partnerDetailsFile },
-        actions: { items: [ { href: "/" + version + "/cdp-migration/option-3/registration/file-download?file=partner-details", text: "Download", visuallyHiddenText: "partner details file" } ] }
+        actions: { items: [ { href: "/" + version + "/cdp-migration/registration/file-download?file=partner-details", text: "Download", visuallyHiddenText: "partner details file" } ] }
       }) %}
     {% endif %}
 

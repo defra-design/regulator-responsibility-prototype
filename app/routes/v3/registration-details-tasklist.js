@@ -43,7 +43,7 @@ var BASE = '/' + version + '/compliance-checks'
 // has no persona segment and keys a decision by reference number rather than
 // organisation ID, so JOURNEY carries no '/admin-user' and the grant and
 // refuse links pass ref.
-var JOURNEY = '/' + version + '/cdp-migration/option-2/registration'
+var JOURNEY = '/' + version + '/cdp-migration/registration'
 var VIEW = version + '/compliance-checks'
 var ROUTE_BASE = '/compliance-checks'
 

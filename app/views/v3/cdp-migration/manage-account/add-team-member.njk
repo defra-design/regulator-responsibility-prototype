@@ -1,0 +1,56 @@
+{# ============================================================
+   Add a team member — step 1 of 3, their email address.
+
+   Built from v1's add-team-member.njk, with the live screenshot
+   (before--email.png) as the authority on wording. Already a
+   one-thing-per-page GDS question, so only the chrome changes.
+
+   The field name doubles as the session key, so it carries option 2's
+   own o2acc- prefix rather than v1's teamMemberEmail.
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  What is their email address? – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkText = "Back" %}
+  {% set backLinkHref = "/" + version + "/cdp-migration/manage-account/index" %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" method="post" action="add-team-member">
+
+        {{ govukInput({
+          label: {
+            text: "What is their email address?",
+            isPageHeading: true,
+            classes: "govuk-label--l"
+          },
+          hint: {
+            text: "We ask for this so we can invite them to join your team."
+          },
+          id: "o2acc-email",
+          name: "o2acc-email",
+          type: "email",
+          autocomplete: "email",
+          spellcheck: false,
+          value: data['o2acc-email']
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

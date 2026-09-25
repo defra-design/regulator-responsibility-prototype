@@ -1,0 +1,61 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{# Copied from certificates-of-compliance/main/regulator-index.njk — the
+   agreed CDP design puts every section on the certificates and statements of
+   compliance template, and every link points inside this folder.
+   "Manage organisation details submissions" has no page anywhere else — main
+   still links it to "#" — so it is built here as its own section folder and
+   this is the only place the link resolves. #}
+
+{% block pageTitle %}
+  pEPR: Regulators' Service – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+{% set base = "/" + version + "/cdp-migration" %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-visually-hidden">pEPR: Regulators' Service</h1>
+
+    <ul class="govuk-list">
+      <li>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/manage-account/index">Manage your account</a>
+        <p class="govuk-body govuk-!-margin-top-2">Add or remove team members from your account</p>
+      </li>
+      <li>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/approved-persons/index">Manage applications for approved and delegated people</a>
+        <p class="govuk-body govuk-!-margin-top-2">View, accept or reject applications for approved and delegated persons</p>
+      </li>
+      <li>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/registration/index">Manage registration submissions</a>
+        <p class="govuk-body govuk-!-margin-top-2">View, accept or reject registration application submissions</p>
+      </li>
+      <li>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/packaging-data/index">Manage packaging data submissions</a>
+        <p class="govuk-body govuk-!-margin-top-2">View, accept or reject packaging data submissions</p>
+      </li>
+      <li>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/organisation-details/index">Manage organisation details submissions</a>
+        <p class="govuk-body govuk-!-margin-top-2">View, accept or reject organisation details submissions</p>
+      </li>
+      <li>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/manage-organisation/index">Manage organisation and their approved person</a>
+        <p class="govuk-body govuk-!-margin-top-2">Remove or invite approved persons</p>
+      </li>
+      <li>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/certificates-of-compliance/certificates">View certificates and statements of compliance</a>
+        {# The separate reporting page is archived. Reporting now sits inside
+           this workflow — the certificates list carries the Cancelled tab and
+           the report download — so there is nothing to link to beside it. #}
+        <p class="govuk-body govuk-!-margin-top-2">View, accept or cancel certificates and statements of compliance</p>
+      </li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

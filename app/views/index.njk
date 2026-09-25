@@ -326,10 +326,9 @@
         <p class="govuk-body">Documenting how we transition regulator services from Azure to CDP.</p>
 
         {# ── Design options ──────────────────────────── #}
-        {# One card per design option for the move to CDP. Each option is its
-           own folder under app/views/v3/cdp-migration/, isolated from the
-           others, so the same section can be shown several ways. That folder's
-           README says what the option holds and how to port a design into it. #}
+        {# One card per design option for the move to CDP. Option 2 was agreed
+           and its prototype is app/views/v3/cdp-migration/; the others were
+           deleted and stay here as unlinked cards recording the decision. #}
         {# One drawing per option, keyed off `key`. #}
         {% from "macros/cdp-option-icon/macro.njk" import cdpOptionIcon %}
 
@@ -357,7 +356,7 @@
             heading: "Option 2: move and improve",
             body: "The same functionality, using best practice design and engineering.",
             links: [
-              { text: "View prototype", href: "/v3/cdp-migration/option-2/regulator-index" }
+              { text: "View prototype", href: "/v3/cdp-migration/regulator-index" }
             ]
           },
           {
@@ -397,9 +396,8 @@
                   <h4 class="govuk-heading-m govuk-!-margin-bottom-2">{{ option.heading }}</h4>
                   <p class="govuk-body govuk-!-margin-bottom-4">{{ option.body }}</p>
 
-                  {# Only the viable option is linked. The option 1, 3 and 4
-                     prototypes still exist and still work; they are simply not
-                     linked from here. #}
+                  {# Only the viable option is linked. The other options'
+                     prototypes were deleted once option 2 was agreed. #}
                   {% if option.links.length %}
                     <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-2">
                       {% for link in option.links %}

@@ -1,118 +1,112 @@
 # CDP migration
 
-**Status:** In progress. Four design options, each a skeleton with some pages
-ported in.
+The agreed design for moving regulator services from Azure to CDP.
 
-**Entry point:** the CDP migration section of the prototype index,
-`/?tab=caseworking&section=cdp-migration` — one card per option.
+Four design options were explored, each in its own `option-N/` folder. Option 2
+(move and improve) was agreed on 25 September 2026: its files moved up into this
+folder and options 1, 3 and 4 were deleted. The prototype index still shows the
+options that were ruled out, as unlinked cards. Old `/v3/cdp-migration/option-2/…`
+URLs 301 to the same page here; the deleted options' URLs land on the regulator
+index. See git history before that date for the other options' pages.
 
-## What this folder is for
+**Status:** All seven sections built. Certificates, registration, approved
+persons, packaging data, manage account, organisation details and manage
+organisation each open a real page, so the whole journey can be walked through.
 
-Moving regulator services from Azure to CDP means deciding how much to change
-on the way. Each option is one answer to that, built as its own prototype so
-the options can be shown side by side.
+**Entry point:** `/v3/cdp-migration/regulator-index`
 
-| Option | Folder | What it is | Entry points | Built so far |
-|--------|--------|------------|--------------|--------------|
-| 1 | `option-1/` | Lift and shift. No design improvements; follows the v0 designs. **Not being taken forward** — the service cannot be lifted and shifted, so new code has to be written either way. | `/v3/cdp-migration/option-1/regulator-index` | Registration and manage account, copied from v0 |
-| 2 | `option-2/` | Small improvements. Pages follow the certificates and statements of compliance template, without allocation. | `/v3/cdp-migration/option-2/regulator-index` | All seven sections — certificates, registration, approved persons, packaging data, manage account, organisation details and manage organisation |
-| 3 | `option-3/` | Includes allocation. The end-to-end journey built before the split. | `/v3/cdp-migration/option-3/admin-user/regulator-index`, `…/basic-user/regulator-index` | Registration, approved persons, packaging data, certificates |
-| 4 | `option-4/` | Option 3 plus initial compliance checks. | `/v3/cdp-migration/option-4/admin-user/regulator-index`, `…/basic-user/regulator-index` | Regulator indexes only |
+## What this design is
 
-Each option's README says what it holds and where its designs came from.
+Small improvements, without allocation. Every section's pages follow the
+certificates and statements of compliance template —
+`/v3/certificates-of-compliance/main/certificates` — with search, a producer-type
+sub-navigation and status tabs.
 
-## Same shape in every option
+## Where each section came from
 
-Every option has the same six section folders, one per item on the regulator
-index — plus a seventh in option 2 only:
+| Section | Pages | Source |
+|---------|-------|--------|
+| Manage your account | `manage-account/index`, `add-team-member`, `add-account-type`, `check-details`, `remove-team-member` | v1 `manage-account/`, with the live screenshots as the authority on wording. Remove has no v1 page and is built from the screenshot alone |
+| Approved persons | `approved-persons/index` and `includes/applications-tabs.njk` | `caseworking/manage-enrolment/allocation/`, allocation removed |
+| Registration | `registration/index` and `includes/submissions-tabs.njk` | `caseworking/manage-registration/allocation/`, allocation removed |
+| Packaging data | `packaging-data/index` and `includes/submissions-tabs.njk` | `caseworking/manage-packaging-data/allocation/`, allocation removed |
+| Organisation details | `organisation-details/index` and `includes/submissions-tabs.njk`, `submission-details`, `accept-submission`, `reject-submission` | The live service's own screens, on this list template. Patterned on `packaging-data/`. **Renders empty — there is no organisation details dataset** |
+| Manage organisation | `manage-organisation/index`, `search-results`, `organisation-details`, `confirm-remove`, `nominated-new-ap`, `select-new-ap`, `new-ap-name`, `new-ap-email`, `check-answers`, `check-answers-not-nominated` | v1 `change-org-and-approved-persons/`, with the live screenshots as the authority. Not a work queue — it starts from a search, so it keeps its own screens rather than the list template |
+| Certificates of compliance | `certificates-of-compliance/certificates` and `includes/submissions-tabs.njk` | `certificates-of-compliance/main/` |
+
+Each of the four list sections keeps its own status vocabulary and its own
+sub-navigation, rather than being forced into the certificates one:
+
+| Section | Sub-navigation | Status tabs |
+|---------|----------------|-------------|
+| Registration | Direct producers / Compliance schemes | Pending, Queried, Granted, Refused |
+| Approved persons | None — the Type cell says whether a request is a single or multiple application | Pending, Accepted, Rejected |
+| Packaging data | Direct producers / Compliance schemes | Pending, Accepted, Rejected |
+| Organisation details | Direct producers / Compliance schemes — a two-way split, with no Large / Small division as registration has | Pending, Accepted, Rejected |
+
+What "without allocation" removes from each: the "Assigned to me" tab, the
+"Assigned to" column, the checkbox column, the assign buttons and the
+allocation progress panel. Each tab is a single status, so there is no status
+column either. Each organisation name opens that section's details page:
+`registration/registration-details`, `approved-persons/application-details`,
+`packaging-data/submission-details` and
+`organisation-details/submission-details`.
+
+Every section that acts on data writes to its own session prefix, so a decision
+taken in one section — or in v1 — never moves a row
+anywhere else:
+
+| Section | Prefix |
+|---------|--------|
+| Registration | `o2r-*` |
+| Approved persons | `o2a-*` |
+| Packaging data | `o2p-*` |
+| Organisation details | `o2od-*` |
+| Manage your account | `o2acc-*` |
+| Manage organisation | `o2org-*` |
+
+`certificates-of-compliance/certificate-details` and `cancelled-submission` are
+placeholders, so the list's links open somewhere inside this folder.
+
+## The regulator index
+
+Copied from `certificates-of-compliance/main/regulator-index.njk`, so it lists
+the same services main does. All seven links resolve inside this folder.
+
+"Manage organisation details submissions" is the exception to that heritage:
+main still links it to `#`, because it has no such page. It is built here as
+its own section folder.
+
+There is no reporting link. That report is archived and reporting now sits on
+the certificates list itself.
+
+## Routes and data
+
+`app/routes/v3/cdp-migration.js` carries every section.
+
+The certificates list reads the same data as main, through main's own list
+helper (exported from `main-coc.js` as `helpers.getSimplifiedTabsData`), then
+points every row link at this folder's page of the same name. Registration,
+approved persons and packaging data read `submissions.json` directly. Manage
+organisation joins `organisations.json` to the `persons[]` on `submissions.json`.
+Manage your account reads a mock `account-users.json` — nothing stored backs that
+journey. Organisation details reads nothing at all: there is no organisation
+details dataset, so `loadOrganisationDetails()` returns an empty pool by
+decision, and the whole section renders its empty state.
+
+Still pointing at main:
+
+- **Download list (CSV)** — main's export. It is the same list.
+- **Session** — the list reads main's `mvp-coc-*` keys, so a certificate
+  accepted in main shows as accepted here. When the detail page and its accept
+  and cancel actions are ported in, give them their own session prefix.
+
+## Porting more in
+
+Copy the page into its section folder and run:
 
 ```
-option-N/
-├── README.md
-├── regulator-index.njk        # options 1 and 2 — no roles without allocation
-├── admin-user/ basic-user/    # options 3 and 4 — one regulator index per role
-├── manage-account/
-├── approved-persons/
-├── registration/
-├── packaging-data/
-├── organisation-details/      # option 2 only — see below
-├── manage-organisation/
-└── certificates-of-compliance/
+perl -pi -e 's#certificates-of-compliance/main/#cdp-migration/certificates-of-compliance/#g' <files>
 ```
 
-The regulator index lists seven items, not six: "Manage organisation details
-submissions" has no page on main or in options 1, 3 and 4, so it links to `#`
-there. Option 2 is the only place it resolves, so `organisation-details/` exists
-in that option alone.
-
-A section that is not built yet holds an `index.njk` with the section heading
-and `[Content to go here]`, so every regulator index link resolves and each
-option can be walked through.
-
-## Keeping options isolated
-
-The point is to show the same section four ways, so a change to one option must
-never show up in another.
-
-- **Views** — an option only includes files from its own folder. To reuse a
-  page from elsewhere, copy it in; don't include it from its source, or a later
-  change there leaks into the option. The one shared set is
-  `app/views/v3/includes/allocation/`, which option 3 renders through its route
-  adapters.
-- **Links** — absolute links carry the option in the path,
-  `/v3/cdp-migration/option-N/…`. Option 1 keeps v0's relative links, which
-  resolve inside its folder.
-- **Routes** — pages with no data or POST handler are auto-served. Otherwise:
-
-  | Option | Route files |
-  |--------|-------------|
-  | 1 | `app/routes/v3/cdp-migration-option-1.js` |
-  | 2 | `app/routes/v3/cdp-migration-option-2.js` |
-  | 3 | `registration.js`, `cdp-approved-persons.js`, `cdp-packaging-data.js`, `cdp-certificates.js` (names kept from before the split) |
-  | 4 | none yet |
-
-- **Session keys** — every option that acts on data has its own prefix. Option
-  3 uses `dr3-*`, `cdp-ap-*`, `cdp-pd-*` and `cdp-coc-*`. Option 2 carries one
-  prefix per section — `o2r-*`, `o2a-*`, `o2p-*`, `o2od-*`, `o2acc-*` and
-  `o2org-*` — tabulated in that option's README. Its certificates list is the
-  one exception: it still reads main's `mvp-coc-*` keys, so a certificate
-  accepted in main shows as accepted there too.
-- **Chrome** — every option uses the v3 layout, with the Defra header and
-  typeface. Option 1 keeps v0's page designs inside it.
-
-## Porting a design into an option
-
-1. **Copy the pages** into the option's section folder.
-2. **Repoint paths** — links, form actions, back links and include paths — at
-   the option's folder, e.g.
-   `perl -pi -e 's#certificates-of-compliance/main/#cdp-migration/option-2/certificates-of-compliance/#g' <files>`.
-   Then grep the copies for the source path to catch anything left.
-3. **Replace the placeholder** — delete the section's `index.njk` and point the
-   option's regulator index at the new page.
-4. **Routes, if the pages need data or a POST handler:**
-   - *An allocation workflow* (as option 3 has): copy its adapter from
-     `app/routes/v3/cdp-*.js` and change `base`, `routeBase`, `viewPath` and
-     `sessionPrefix`. The pages come from `app/views/v3/includes/allocation/`, so
-     only the small per-role files in the section folder need copying.
-   - *Anything else*: add the routes to the option's route file. If it has none
-     yet, create `app/routes/v3/cdp-migration-option-N.js` and register it in
-     `app/routes/v3/index.js`.
-5. **Give its actions a new session prefix**, so acting in one option doesn't
-   change another.
-6. **Keep the change log in step** — add any new route file to that option's
-   `paths` in `app/data/milestones.json` (`cdp-migration-option-N`).
-7. **Update the option's README** — "Built so far" and where the design came
-   from.
-
-## Prototype index
-
-The cards and the planned improvements table are in `app/views/index.njk`
-(`cdpOptions` and `improvementSections`). The table has one column per option;
-add a section's improvements under the option's key to replace its
-`[Improvement]` placeholder.
-
-## Old URLs
-
-Everything built before the split is option 3, so
-`/v3/cdp-migration/<section>/…` 301s to `/v3/cdp-migration/option-3/<section>/…`,
-keeping its query string.
+Routes for ported pages go in `cdp-migration.js`.
