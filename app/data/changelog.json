@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-24T20:12:02.005Z",
+  "generatedAt": "2026-09-25T13:00:40.956Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -6798,6 +6798,23 @@
     ],
     "direct-registrants-registration": [
       {
+        "slug": null,
+        "title": "refactor(cdp-migration): keep only the agreed option 2 design",
+        "body": "Option 2 (move and improve) is the agreed approach for the move to CDP.\nIts pages move up from cdp-migration/option-2/ into cdp-migration/\nitself, and options 1, 3 and 4 are deleted with their route files\n(cdp-migration-option-1, cdp-approved-persons, cdp-packaging-data,\ncdp-certificates), the option 3 journey engine (lib/allocation-journey)\nand the cdpCertificates workflow config — all had no other consumer.\n\nThe one page other work still used, option 3's registration\nfile-download, moves into cdp-migration/registration/ and the\ncompliance-checks links follow it. cdp-migration-option-2.js becomes\ncdp-migration.js. Old option-2 URLs 301 to the same page; options 1, 3\nand 4 land on the regulator index. Docs links are repointed.\n\nThe home page keeps its viable / not viable cards; only the option 2\nlink changes. No visual change to any prototype page.",
+        "date": "2026-09-25",
+        "isoDate": "2026-09-25T14:00:40+01:00",
+        "fileCount": 133,
+        "commits": [
+          {
+            "sha": "88cfc75bd1ddda216e07918daec62790555deb61",
+            "shortSha": "88cfc75",
+            "subject": "refactor(cdp-migration): keep only the agreed option 2 design",
+            "isoDate": "2026-09-25T14:00:40+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/88cfc75bd1ddda216e07918daec62790555deb61"
+          }
+        ]
+      },
+      {
         "slug": "remove-registration-from-option-3",
         "title": "refactor(option-3): take registration out while option 2 is settled",
         "body": "Why two options held a registration design at once and keeping them in step was\ncosting more than it was worth. They had already drifted: option 3's list\ncarried a Relevant year column and a Resubmission status column that option 2\ndid not, and the two identified the same submission differently — option 3 by\norganisation ID, option 2 by reference number.\n\n- Option 3's registration pages and app/routes/v3/registration.js are gone:\n  both persona lists, the details page, grant and refuse, the assign picker,\n  bulk distribute, allocate-by-count and the dr3-* journey.\n- The section keeps a placeholder index.njk, the same [Content to go here]\n  shape option 3's other unbuilt sections use, so the regulator index still\n  lists all seven services.\n- The legacy /v3/registration and /v3/direct-registrants/registration\n  redirects land on that placeholder rather than a page that no longer exists.\n\nfile-download.njk stays. It is a utility page, not a registration design, and\nfour things link to it: the compliance-checks explorations, option 2's\npackaging data list and the /v3/manage-registration/file-download redirect.\n\nThe compliance-checks explorations now read option 2's registration instead of\noption 3's — back links open option 2's list, and Grant and Refuse open option\n2's decision pages, keyed by reference number. The registration details design\noptions doc points at option 2's details page for the same reason.\n\nRegistration is ported back into option 3, with allocation on top, once option\n2's design is settled.",
@@ -7293,6 +7310,23 @@
     ],
     "cdp-migration-option-1": [
       {
+        "slug": null,
+        "title": "refactor(cdp-migration): keep only the agreed option 2 design",
+        "body": "Option 2 (move and improve) is the agreed approach for the move to CDP.\nIts pages move up from cdp-migration/option-2/ into cdp-migration/\nitself, and options 1, 3 and 4 are deleted with their route files\n(cdp-migration-option-1, cdp-approved-persons, cdp-packaging-data,\ncdp-certificates), the option 3 journey engine (lib/allocation-journey)\nand the cdpCertificates workflow config — all had no other consumer.\n\nThe one page other work still used, option 3's registration\nfile-download, moves into cdp-migration/registration/ and the\ncompliance-checks links follow it. cdp-migration-option-2.js becomes\ncdp-migration.js. Old option-2 URLs 301 to the same page; options 1, 3\nand 4 land on the regulator index. Docs links are repointed.\n\nThe home page keeps its viable / not viable cards; only the option 2\nlink changes. No visual change to any prototype page.",
+        "date": "2026-09-25",
+        "isoDate": "2026-09-25T14:00:40+01:00",
+        "fileCount": 133,
+        "commits": [
+          {
+            "sha": "88cfc75bd1ddda216e07918daec62790555deb61",
+            "shortSha": "88cfc75",
+            "subject": "refactor(cdp-migration): keep only the agreed option 2 design",
+            "isoDate": "2026-09-25T14:00:40+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/88cfc75bd1ddda216e07918daec62790555deb61"
+          }
+        ]
+      },
+      {
         "slug": "organisation-details-on-the-cdp-indexes",
         "title": "fix(cdp-migration): list organisation details submissions on every option index",
         "body": "Why main and the allocation index list seven services; all four CDP migration\noption indexes listed six. The one missing was \"Manage organisation details\nsubmissions\", which sits between packaging data and \"Manage organisation and\ntheir approved person\".\n\nIt was dropped on purpose when the section was split into four options, so the\noptions matched one another — and they did, but none of them matched main,\nwhich is the design they are options on. Reported from option 2 and option 3;\noptions 1 and 4 had the same gap.\n\nThe item goes back on all four, in main's position, wording carried across\nunchanged, linking to \"#\" exactly as main's does — no option has an\norganisation details page, and neither has main. Options 3 and 4 build their\nindex from one service list per option, so both roles get it together.\n\nThe four comments and READMEs that said the item was removed are corrected, so\nthe stated reasoning no longer contradicts the pages. Option 2's README also\nclaimed its reporting link opens main's report; that link came off earlier\ntoday, so the line goes with it.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
@@ -7369,6 +7403,23 @@
       }
     ],
     "cdp-migration-option-2": [
+      {
+        "slug": null,
+        "title": "refactor(cdp-migration): keep only the agreed option 2 design",
+        "body": "Option 2 (move and improve) is the agreed approach for the move to CDP.\nIts pages move up from cdp-migration/option-2/ into cdp-migration/\nitself, and options 1, 3 and 4 are deleted with their route files\n(cdp-migration-option-1, cdp-approved-persons, cdp-packaging-data,\ncdp-certificates), the option 3 journey engine (lib/allocation-journey)\nand the cdpCertificates workflow config — all had no other consumer.\n\nThe one page other work still used, option 3's registration\nfile-download, moves into cdp-migration/registration/ and the\ncompliance-checks links follow it. cdp-migration-option-2.js becomes\ncdp-migration.js. Old option-2 URLs 301 to the same page; options 1, 3\nand 4 land on the regulator index. Docs links are repointed.\n\nThe home page keeps its viable / not viable cards; only the option 2\nlink changes. No visual change to any prototype page.",
+        "date": "2026-09-25",
+        "isoDate": "2026-09-25T14:00:40+01:00",
+        "fileCount": 133,
+        "commits": [
+          {
+            "sha": "88cfc75bd1ddda216e07918daec62790555deb61",
+            "shortSha": "88cfc75",
+            "subject": "refactor(cdp-migration): keep only the agreed option 2 design",
+            "isoDate": "2026-09-25T14:00:40+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/88cfc75bd1ddda216e07918daec62790555deb61"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "style(cdp-migration): add top margin to accept and reject buttons on option 2 application details",
@@ -7722,6 +7773,23 @@
       },
       {
         "slug": null,
+        "title": "refactor(views): move the allocation set into v3/includes",
+        "body": "Retires the last folder named \"shared\". Position already says how widely a\nfragment reaches, so v3/shared/allocation/ restated the scope and left the\nfiles unnamed; v3/includes/allocation/ does both jobs. 15 files move, 41\nreferencing files are rewritten, and app/views/v3/shared/ is removed.\n\nThe risk was app/lib/allocation-journey.js:569, which builds its template path\nat run time from the action kind, so a wrong prefix throws when someone presses\nAccept or Reject rather than when a page loads. Both kinds are now exercised\ndirectly: the six action pages of the three option 3 journeys render, an empty\nPOST re-renders each with its error summary, and answering \"no\" to a\nconfirmation still redirects back to the detail page.\n\nThis move was held back earlier on the belief that those screens could not be\nreached by script, because the option 3 queues looked empty. They were not. The\nlist page is \"certificates\" and the URL being fetched was \"list\", which is not\na route — the Prototype Kit auto-serves app/views/**, so list.njk answered as a\npage with no route data behind it and returned 200 with no rows. At the real\nURL the admin list carries 351 rows. The plan doc now records that, since a 200\nfrom a wrong URL reads exactly like a real empty list.\n\nNo visual change: all 15 URLs covering the six list pages, three detail pages\nand six action pages render byte-identical HTML whitespace-normalised.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
+        "date": "2026-09-17",
+        "isoDate": "2026-09-17T17:03:42+01:00",
+        "fileCount": 57,
+        "commits": [
+          {
+            "sha": "0363796b699ab9db4da915e1d407f1cccb8dbbf5",
+            "shortSha": "0363796",
+            "subject": "refactor(views): move the allocation set into v3/includes",
+            "isoDate": "2026-09-17T17:03:42+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0363796b699ab9db4da915e1d407f1cccb8dbbf5"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "refactor(views): place shared fragments by the scope that uses them",
         "body": "Why shared Nunjucks sat in four homes, two named after a technique and two\nafter scope, so \"is it a macro?\" and \"who can use it?\" competed for the same\nlevel of the tree. Each fragment now lives at the lowest folder that can see\neverything using it.\n\n  coc-submissions-tabs, coc-cancelled-panel, coc-report-download\n    macros/ -> v3/macros/        used by CSoC and cdp-migration\n  data-table.njk\n    includes/ -> v3/caseworking/includes/          3 callers, all caseworking\n  caseworking-patterns/\n    includes/ -> v3/caseworking/producer-view/version-2/includes/\n                                 2 callers, both in that one feature\n  scenario-panel.njk\n    includes/ -> v3/includes/    caseworking and CSoC, so v3 is the level\n\napp/views/includes/ now holds only what is genuinely prototype-wide:\ndefra-chrome/, milestone-changes.njk and page-context-card.njk.\n\nThe three coc macros moved together because coc-submissions-tabs/template.njk\nimports the other two by absolute path; internal cross-references were\nrewritten alongside the callers.\n\nNo visual change. All 26 affected pages render identical HTML against\nbaselines captured before the first move, whitespace and blank-line\nnormalised. report-chart was moved and reverted — its stylesheet records a\ndeliberate decision to keep it version-agnostic, and it stays at the root.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
         "date": "2026-09-17",
@@ -7900,71 +7968,26 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e1787470b5e377ec71d2230da5999938a5f1bf6e"
           }
         ]
-      },
-      {
-        "slug": "previous-submission-status-label",
-        "title": "fix(cdp-migration): name the previous submission's status on a re-submission",
-        "body": "Why the Submission details card showed Resubmission status and Status one\nabove the other, both reading Pending, with nothing to say which submission\neach one described. A re-submission only exists because the submission it\nreplaces was cancelled, so the row is now labelled Previous submission and\nreads Cancelled.\n\nScoped to option 2's details page, not the shared submissions data, so the\nallocation mirrors and the other migration options are untouched.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-16",
-        "isoDate": "2026-09-16T20:45:18+01:00",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "2836b088b268e83e54044f4b48405ef0840e6526",
-            "shortSha": "2836b08",
-            "subject": "fix(cdp-migration): name the previous submission's status on a re-submission",
-            "isoDate": "2026-09-16T20:45:18+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2836b088b268e83e54044f4b48405ef0840e6526"
-          }
-        ]
-      },
-      {
-        "slug": "registration-details-page",
-        "title": "fix(cdp-migration): size the offline payment hint and amount field",
-        "body": "Why both ran the full width of the payment card. The hint made a long line\nto read, and the amount field was set to twenty characters for a figure that\nnever exceeds ten — the largest total on any of these pages is £185,438.00.\n\nThe hint is held to two-thirds and the field drops to ten characters, both\nusing the width classes govuk-frontend already ships. The wording is\nunchanged.",
-        "date": "2026-09-16",
-        "isoDate": "2026-09-16T20:30:12+01:00",
-        "fileCount": 8,
-        "commits": [
-          {
-            "sha": "c787590f04521593bb1e6a84e76b215023d30edb",
-            "shortSha": "c787590",
-            "subject": "fix(cdp-migration): size the offline payment hint and amount field",
-            "isoDate": "2026-09-16T20:30:12+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c787590f04521593bb1e6a84e76b215023d30edb"
-          },
-          {
-            "sha": "a4a7449ede4a02ac5b1526c0e0bb5782174a173a",
-            "shortSha": "a4a7449",
-            "subject": "fix(cdp-migration): keep the sub-total amount at normal weight",
-            "isoDate": "2026-09-16T20:28:10+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a4a7449ede4a02ac5b1526c0e0bb5782174a173a"
-          },
-          {
-            "sha": "f3bba6bebf8c5f2baef462a55323bd3d0429787d",
-            "shortSha": "f3bba6b",
-            "subject": "fix(cdp-migration): open the scheme submission the row came from",
-            "isoDate": "2026-09-16T19:38:00+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f3bba6bebf8c5f2baef462a55323bd3d0429787d"
-          },
-          {
-            "sha": "1dbc0ea2f68a5ee6a1539543558444911bcba5c5",
-            "shortSha": "1dbc0ea",
-            "subject": "feat(cdp-migration): match the live payment table and use summary cards",
-            "isoDate": "2026-09-16T17:27:44+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1dbc0ea2f68a5ee6a1539543558444911bcba5c5"
-          },
-          {
-            "sha": "0ad1540dd8db5342f2d4bdd7e516ba198514a20b",
-            "shortSha": "0ad1540",
-            "subject": "feat(cdp-migration): open a registration submission and decide it",
-            "isoDate": "2026-09-16T17:19:22+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0ad1540dd8db5342f2d4bdd7e516ba198514a20b"
-          }
-        ]
       }
     ],
     "cdp-migration-option-3": [
+      {
+        "slug": null,
+        "title": "refactor(cdp-migration): keep only the agreed option 2 design",
+        "body": "Option 2 (move and improve) is the agreed approach for the move to CDP.\nIts pages move up from cdp-migration/option-2/ into cdp-migration/\nitself, and options 1, 3 and 4 are deleted with their route files\n(cdp-migration-option-1, cdp-approved-persons, cdp-packaging-data,\ncdp-certificates), the option 3 journey engine (lib/allocation-journey)\nand the cdpCertificates workflow config — all had no other consumer.\n\nThe one page other work still used, option 3's registration\nfile-download, moves into cdp-migration/registration/ and the\ncompliance-checks links follow it. cdp-migration-option-2.js becomes\ncdp-migration.js. Old option-2 URLs 301 to the same page; options 1, 3\nand 4 land on the regulator index. Docs links are repointed.\n\nThe home page keeps its viable / not viable cards; only the option 2\nlink changes. No visual change to any prototype page.",
+        "date": "2026-09-25",
+        "isoDate": "2026-09-25T14:00:40+01:00",
+        "fileCount": 133,
+        "commits": [
+          {
+            "sha": "88cfc75bd1ddda216e07918daec62790555deb61",
+            "shortSha": "88cfc75",
+            "subject": "refactor(cdp-migration): keep only the agreed option 2 design",
+            "isoDate": "2026-09-25T14:00:40+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/88cfc75bd1ddda216e07918daec62790555deb61"
+          }
+        ]
+      },
       {
         "slug": "option-2-organisation-details-submissions",
         "title": "feat(cdp-migration): build the organisation details submissions journey in option 2",
@@ -8289,6 +8312,23 @@
     ],
     "cdp-migration-option-4": [
       {
+        "slug": null,
+        "title": "refactor(cdp-migration): keep only the agreed option 2 design",
+        "body": "Option 2 (move and improve) is the agreed approach for the move to CDP.\nIts pages move up from cdp-migration/option-2/ into cdp-migration/\nitself, and options 1, 3 and 4 are deleted with their route files\n(cdp-migration-option-1, cdp-approved-persons, cdp-packaging-data,\ncdp-certificates), the option 3 journey engine (lib/allocation-journey)\nand the cdpCertificates workflow config — all had no other consumer.\n\nThe one page other work still used, option 3's registration\nfile-download, moves into cdp-migration/registration/ and the\ncompliance-checks links follow it. cdp-migration-option-2.js becomes\ncdp-migration.js. Old option-2 URLs 301 to the same page; options 1, 3\nand 4 land on the regulator index. Docs links are repointed.\n\nThe home page keeps its viable / not viable cards; only the option 2\nlink changes. No visual change to any prototype page.",
+        "date": "2026-09-25",
+        "isoDate": "2026-09-25T14:00:40+01:00",
+        "fileCount": 133,
+        "commits": [
+          {
+            "sha": "88cfc75bd1ddda216e07918daec62790555deb61",
+            "shortSha": "88cfc75",
+            "subject": "refactor(cdp-migration): keep only the agreed option 2 design",
+            "isoDate": "2026-09-25T14:00:40+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/88cfc75bd1ddda216e07918daec62790555deb61"
+          }
+        ]
+      },
+      {
         "slug": "cdp-option-card-headings",
         "title": "change(cdp-migration): rename the option headings to match their descriptions",
         "body": "Why three of the four headings described something different from the card\nunderneath them. The descriptions were rewritten yesterday; the headings were\nnot, so \"small improvements\" sat above a description about best practice design\nand engineering.\n\n- Option 2: small improvements -> best practice approach.\n- Option 3: include allocation -> allocation.\n- Option 4: include initial compliance checks -> allocation and compliance\n  checks. \"Initial\" read as though the checks were half-built, when the card\n  says they are at early analysis and research stage — a stage of the work, not\n  of the feature.\n- Option 1 is unchanged: the heading names the approach and the description says\n  why it is a non-starter.\n\nOptions 3 and 4 now read as a progression, which is the point when the four are\ncompared as a set.\n\nThe same names are carried by the planned improvements table columns (built from\nthe same list, so they followed automatically), the four milestone titles in\nmilestones.json, and the README in each option folder. All updated together.\n\nThe milestone prototypeUrl values are deliberately left alone: /changes still\nlinks options 3 and 4 to their prototypes even though the section does not. A\nmilestone card is a work history and that link is how someone opens what a\ncommit changed.",
@@ -8365,6 +8405,23 @@
       }
     ],
     "direct-registrants-compliance-checks": [
+      {
+        "slug": null,
+        "title": "refactor(cdp-migration): keep only the agreed option 2 design",
+        "body": "Option 2 (move and improve) is the agreed approach for the move to CDP.\nIts pages move up from cdp-migration/option-2/ into cdp-migration/\nitself, and options 1, 3 and 4 are deleted with their route files\n(cdp-migration-option-1, cdp-approved-persons, cdp-packaging-data,\ncdp-certificates), the option 3 journey engine (lib/allocation-journey)\nand the cdpCertificates workflow config — all had no other consumer.\n\nThe one page other work still used, option 3's registration\nfile-download, moves into cdp-migration/registration/ and the\ncompliance-checks links follow it. cdp-migration-option-2.js becomes\ncdp-migration.js. Old option-2 URLs 301 to the same page; options 1, 3\nand 4 land on the regulator index. Docs links are repointed.\n\nThe home page keeps its viable / not viable cards; only the option 2\nlink changes. No visual change to any prototype page.",
+        "date": "2026-09-25",
+        "isoDate": "2026-09-25T14:00:40+01:00",
+        "fileCount": 133,
+        "commits": [
+          {
+            "sha": "88cfc75bd1ddda216e07918daec62790555deb61",
+            "shortSha": "88cfc75",
+            "subject": "refactor(cdp-migration): keep only the agreed option 2 design",
+            "isoDate": "2026-09-25T14:00:40+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/88cfc75bd1ddda216e07918daec62790555deb61"
+          }
+        ]
+      },
       {
         "slug": "remove-registration-from-option-3",
         "title": "refactor(option-3): take registration out while option 2 is settled",
