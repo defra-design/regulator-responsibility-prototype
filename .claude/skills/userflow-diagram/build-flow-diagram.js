@@ -577,7 +577,7 @@ ${DOC_EXPORT_JS}
           }))
         })
 
-        muralPayloadCache[svgId] = M.clipboardHtml(widgets)
+        muralPayloadCache[svgId] = M.clipboardHtml(M.inArea(widgets, now))
         return muralPayloadCache[svgId]
       })
     }

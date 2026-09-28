@@ -608,6 +608,7 @@
  * Exposes window.DocExport:
  *   downloadSvgAsPng(svgEl, { filename, maxScale, css })
  *   mural.text / photo / arrow   — one Mural widget each
+ *   mural.inArea(widgets, now)   — wrap them all in one Mural area
  *   mural.decodeImage / cropAndScale
  *   mural.wireButton(btn, buildHtml, plainText)
  */
@@ -749,6 +750,35 @@
     }, props)
   }
 
+  // Put every widget inside one Mural area (a ClusterWidget), styled as a
+  // user set one up by hand: light grey, black border. Copied from a real
+  // area (28 Sep 2026): children carry parentId = the area's id. That copy
+  // had the area at 0,0, so it can't show whether children are placed on
+  // the board or relative to the area — the area goes at 0,0 here too, which
+  // makes both readings the same.
+  var AREA_PAD = 120
+
+  function inArea (widgets, now) {
+    var minX = Infinity; var minY = Infinity; var maxX = -Infinity; var maxY = -Infinity
+    widgets.forEach(function (w) {
+      minX = Math.min(minX, w.x); minY = Math.min(minY, w.y)
+      maxX = Math.max(maxX, w.x + w.width); maxY = Math.max(maxY, w.y + w.height)
+    })
+    var id = 'area-' + now
+    var dx = AREA_PAD - minX; var dy = AREA_PAD - minY
+    widgets.forEach(function (w) {
+      w.x += dx; w.y += dy
+      w.properties.parentId = id
+    })
+    var props = baseProps(now)
+    props.strokeColor = '#000000'; props.strokeWidth = 3; props.strokeStyle = 'solid'
+    props.background = '#f7f7f7'
+    props.showTitle = false; props.titleFontSize = 36; props.layout = 'free'; props.group = false
+    return [widget('murally.widget.ClusterWidget', {
+      id: id, order: 0, x: 0, y: 0, w: maxX - minX + AREA_PAD * 2, h: maxY - minY + AREA_PAD * 2
+    }, props)].concat(widgets)
+  }
+
   function clipboardHtml (widgets) {
     var payload = {
       canvasLink: MURAL_SOURCE_LINK, isAleActivated: false, isTemplate: false, labels: [],
@@ -817,7 +847,7 @@
   window.DocExport = {
     downloadSvgAsPng: downloadSvgAsPng,
     mural: {
-      text: text, photo: photo, arrow: arrow, clipboardHtml: clipboardHtml,
+      text: text, photo: photo, arrow: arrow, inArea: inArea, clipboardHtml: clipboardHtml,
       decodeImage: decodeImage, cropAndScale: cropAndScale, wireButton: wireButton
     }
   }
@@ -931,7 +961,7 @@
             }))
           })
 
-          muralCache[view] = M.clipboardHtml(widgets)
+          muralCache[view] = M.clipboardHtml(M.inArea(widgets, now))
           return muralCache[view]
         })
       }

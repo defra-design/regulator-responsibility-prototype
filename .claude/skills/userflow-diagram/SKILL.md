@@ -227,7 +227,8 @@ button is fully self-contained. Screenshots are cut to the tile's shape
 (Mural doesn't crop a PhotoWidget, so a full-length page would be squashed)
 and downscaled to 1280px wide at copy time to keep payloads sensible
 (~2–3MB per scenario). A heading above the screens carries the journey
-(group) and sub-journey (scenario) names.
+(group) and sub-journey (scenario) names. Everything arrives inside one Mural
+area (light grey, black border), so the scenario moves as one.
 
 The browser code for Copy to Mural and Download as PNG lives in
 `.claude/skills/_shared/doc-export-client.js`, shared with sitemap-diagram.

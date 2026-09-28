@@ -702,7 +702,7 @@ ${DOC_EXPORT_JS}
             }))
           })
 
-          muralCache[view] = M.clipboardHtml(widgets)
+          muralCache[view] = M.clipboardHtml(M.inArea(widgets, now))
           return muralCache[view]
         })
       }

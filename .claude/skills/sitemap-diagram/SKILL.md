@@ -171,7 +171,7 @@ position, so a change to the page code or copy rebuilds with no capture.
 
 The page has a "Copy to Mural" button that copies the view on show, with the
 map title, band titles, page titles and subs, frames or screenshots, and
-arrows. Its browser code, and Download as PNG's, lives in
+arrows, all inside one Mural area (light grey, black border). Its browser code, and Download as PNG's, lives in
 `.claude/skills/_shared/doc-export-client.js`, shared with userflow-diagram,
 which documents the clipboard format.
 
