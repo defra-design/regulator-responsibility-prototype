@@ -1917,18 +1917,23 @@
       })
     }
 
-    function downscaleDataUri (href) {
+    // Crop the screenshot to the tile's aspect ratio (from the top, as the
+    // SVG clipPath does) and downscale. Mural doesn't crop a PhotoWidget, so
+    // sending the full-length page squashes it into the cropped tile.
+    function cropAndScaleDataUri (href, tileW, tileH) {
       return decodeImage(href, 0).then(function (img) {
-        if (img.naturalWidth <= MURAL_IMG_MAX_W) {
-          return { uri: href, w: img.naturalWidth, h: img.naturalHeight }
+        var srcW = img.naturalWidth
+        var srcH = Math.min(img.naturalHeight, Math.round(srcW * (tileH / tileW)))
+        if (srcW <= MURAL_IMG_MAX_W && srcH >= img.naturalHeight) {
+          return { uri: href, w: srcW, h: img.naturalHeight }
         }
-        var w = MURAL_IMG_MAX_W
-        var h = Math.round(img.naturalHeight * (w / img.naturalWidth))
+        var w = Math.min(srcW, MURAL_IMG_MAX_W)
+        var h = Math.round(srcH * (w / srcW))
         var c = document.createElement('canvas')
         c.width = w; c.height = h
         var ctx = c.getContext('2d')
         ctx.imageSmoothingQuality = 'high'
-        ctx.drawImage(img, 0, 0, w, h)
+        ctx.drawImage(img, 0, 0, srcW, srcH, 0, 0, w, h)
         var uri = c.toDataURL('image/png')
         c.width = 0; c.height = 0 // release canvas memory before the next tile
         return { uri: uri, w: w, h: h }
@@ -1951,7 +1956,7 @@
       return model.tiles.reduce(function (chain, t, i) {
         return chain.then(function (imgs) {
           if (t.missing) { imgs.push(null); return imgs }
-          return downscaleDataUri(imageEls[imageIdx++].getAttribute('href')).then(function (r) {
+          return cropAndScaleDataUri(imageEls[imageIdx++].getAttribute('href'), t.w, t.h).then(function (r) {
             imgs.push(r)
             return imgs
           })
