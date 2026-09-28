@@ -1,0 +1,68 @@
+{
+  "slug": "cdp-transfer-to-another-regulator",
+  "title": "Transfer an organisation to another environmental regulator",
+  "type": "new",
+  "categories": [
+    "logic",
+    "visual"
+  ],
+  "date": "2026-09-28",
+  "why": "On the approved and delegated people details page, the \"Transfer to another environmental regulator\" link went nowhere.\n\n**What changed**\n\n- The link opens a transfer page, built from the live service's screens. The wording is carried across word for word.\n- The page asks \"Transfer [organisation]?\" and offers the three other regulators: NIEA, SEPA and NRW. The signed-in user is Environment Agency, so it is not offered.\n- Choosing a regulator reveals a reason box, up to 200 characters.\n- A regulator and a reason are both required. Leaving either out shows an error.\n- Continue returns to the list with a success banner: \"You’ve transferred [organisation] to the [regulator]\".\n- The organisation then leaves the list, including any decided requests. It is no longer the Environment Agency's to decide.\n\n**Worth knowing**\n\n- The error messages are new wording, written to the GOV.UK pattern, because the live service's are not known: \"Select which regulator to transfer this application to\" and \"Enter why you’re transferring this application\". They need content sign-off.\n- The live service names NIEA differently in two places: \"Northern Ireland Environment (NIEA)\" on the radio, \"Northern Ireland Environment Agency (NIEA)\" in the banner. Both are kept as found.\n- A transfer lasts for the session only. Clearing session data brings the organisation back.",
+  "milestones": [
+    "cdp-migration-option-2"
+  ],
+  "pages": [
+    {
+      "label": "Application details",
+      "url": "/v3/cdp-migration/approved-persons/application-details?id=del-9120"
+    },
+    {
+      "label": "Transfer page",
+      "url": "/v3/cdp-migration/approved-persons/transfer-organisation?id=del-9120"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Organisation summary — the transfer link now opens a page",
+      "before": "changes/cdp-transfer-to-another-regulator/before--organisation-summary.png",
+      "after": "changes/cdp-transfer-to-another-regulator/after--organisation-summary.png"
+    }
+  ],
+  "samples": [
+    {
+      "label": "Transfer page",
+      "alt": "Transfer Target Components Ltd? page with three radios: Northern Ireland Environment (NIEA), Scottish Environment Protection Agency (SEPA), Natural Resources Wales (NRW), then Continue and Cancel.",
+      "image": "changes/cdp-transfer-to-another-regulator/after--transfer-page.png",
+      "fit": true,
+      "url": "/v3/cdp-migration/approved-persons/transfer-organisation?id=del-9120"
+    },
+    {
+      "label": "Regulator chosen, reason revealed",
+      "alt": "NIEA selected, revealing a 'Tell us why you’re transferring this application' box with a 200-character count.",
+      "image": "changes/cdp-transfer-to-another-regulator/after--transfer-page-regulator-chosen.png",
+      "fit": true,
+      "url": "/v3/cdp-migration/approved-persons/transfer-organisation?id=del-9120"
+    },
+    {
+      "label": "Error: no regulator chosen",
+      "image": "changes/cdp-transfer-to-another-regulator/after--transfer-page-no-regulator.png",
+      "alt": "Error summary and inline error on the radios: Select which regulator to transfer this application to.",
+      "fit": true,
+      "url": "/v3/cdp-migration/approved-persons/transfer-organisation?id=del-9120"
+    },
+    {
+      "label": "Error: no reason given",
+      "image": "changes/cdp-transfer-to-another-regulator/after--transfer-page-no-reason.png",
+      "alt": "NIEA selected with an empty reason box. Error summary and inline error: Enter why you’re transferring this application.",
+      "fit": true,
+      "url": "/v3/cdp-migration/approved-persons/transfer-organisation?id=del-9120"
+    },
+    {
+      "label": "Success banner on the list",
+      "alt": "Green success banner: You’ve transferred Target Components Ltd to the Northern Ireland Environment Agency (NIEA).",
+      "image": "changes/cdp-transfer-to-another-regulator/after--success-banner.png",
+      "fit": true,
+      "url": "/v3/cdp-migration/approved-persons/index"
+    }
+  ]
+}

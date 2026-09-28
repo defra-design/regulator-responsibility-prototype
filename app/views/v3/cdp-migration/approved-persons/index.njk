@@ -32,6 +32,17 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
 
+      {# Straight after a transfer. Wording from the live service. #}
+      {% if transferred %}
+        {% set transferBannerHtml %}
+          <p class="govuk-notification-banner__heading">You’ve transferred {{ transferred.orgName }} to the {{ transferred.regulatorName }}</p>
+        {% endset %}
+        {{ govukNotificationBanner({
+          type: "success",
+          html: transferBannerHtml
+        }) }}
+      {% endif %}
+
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Manage applications for approved and delegated people</h1>
 
       {# ============================================================ #}

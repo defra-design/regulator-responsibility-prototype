@@ -603,8 +603,21 @@ function formatSubmittedStamp (row) {
 var AP_SESSION = {
   STATUS_OVERRIDES: 'o2a-status-overrides',
   ACCEPT_SUCCESS: 'o2a-accept-success',
-  REJECT_SUCCESS: 'o2a-reject-success'
+  REJECT_SUCCESS: 'o2a-reject-success',
+  TRANSFERS: 'o2a-transfers',
+  TRANSFER_SUCCESS: 'o2a-transfer-success'
 }
+
+// The regulators an application can be transferred to, from the signed-in
+// Environment Agency user. Wording from the live service's transfer page:
+// `label` is the radio, `name` is how the success banner names it — the live
+// service says "Northern Ireland Environment (NIEA)" on the radio and
+// "Northern Ireland Environment Agency (NIEA)" in the banner.
+var TRANSFER_REGULATORS = [
+  { value: 'niea', label: 'Northern Ireland Environment (NIEA)', name: 'Northern Ireland Environment Agency (NIEA)' },
+  { value: 'sepa', label: 'Scottish Environment Protection Agency (SEPA)', name: 'Scottish Environment Protection Agency (SEPA)' },
+  { value: 'nrw', label: 'Natural Resources Wales (NRW)', name: 'Natural Resources Wales (NRW)' }
+]
 
 var AP_LIST_URL = '/' + version + BASE + '/approved-persons/index'
 var AP_DETAILS_BASE = '/' + version + BASE + '/approved-persons'
@@ -668,10 +681,15 @@ function requestStatus (people) {
 // have already been seen is skipped. A cancelled registration repeats the live
 // record's people under a -C reference, and two organisations are held on two
 // records each, so without this the same people would be listed twice.
+//
+// An organisation transferred to another regulator this session leaves the
+// list altogether: it is no longer the Environment Agency's to decide.
 function loadRequests (req) {
   var bag = req ? getApplicationOverrides(req) : {}
+  var transfers = req ? (req.session.data[AP_SESSION.TRANSFERS] || {}) : {}
   var records = allSubmissions.filter(function (r) { return r.registrationStatus !== 'Cancelled' })
     .concat(allSubmissions.filter(function (r) { return r.registrationStatus === 'Cancelled' }))
+    .filter(function (r) { return !transfers[r.orgId] })
   var seen = {}
   var requests = []
 
@@ -1637,7 +1655,12 @@ function registerCdpMigrationRoutes (router) {
 
     var searchTerm = String(req.query['reg-search'] || '').trim()
 
+    // Shown once, straight after a transfer.
+    var transferred = req.session.data[AP_SESSION.TRANSFER_SUCCESS] || null
+    delete req.session.data[AP_SESSION.TRANSFER_SUCCESS]
+
     res.render(VIEW + '/approved-persons/index', {
+      transferred: transferred,
       activeTab: normaliseTab(req.query.tab, ['pending', 'accepted', 'rejected'], 'pending'),
       pendingTab: tabFor('Pending'),
       acceptedTab: tabFor('Accepted'),
@@ -1699,6 +1722,7 @@ function registerCdpMigrationRoutes (router) {
     }).filter(function (group) { return group.people.length > 0 })
 
     res.render(VIEW + '/approved-persons/application-details', {
+      requestId: request.id,
       organisation: request.record,
       applicationGroups: groups,
       approvedPending: approvedPending,
@@ -1753,6 +1777,66 @@ function registerCdpMigrationRoutes (router) {
     applyApplicationOverride(req, personId, 'Rejected', reason)
     req.session.data[AP_SESSION.REJECT_SUCCESS] = personId
     res.redirect(apDetailsUrlFor(personId))
+  })
+
+  // Transfer an organisation's applications to another environmental
+  // regulator. Built from the live service's screens: pick a regulator, give a
+  // reason, then land back on the list with a success banner. The reason sits
+  // under each radio, so each regulator has its own field.
+  function renderTransfer (res, personId, request, extra) {
+    res.render(VIEW + '/approved-persons/transfer-organisation', Object.assign({
+      personId: personId,
+      organisation: request.record,
+      regulators: TRANSFER_REGULATORS,
+      detailsBase: AP_DETAILS_BASE,
+      version: version
+    }, extra || {}))
+  }
+
+  router.get(BASE + '/approved-persons/transfer-organisation', function (req, res) {
+    var request = findRequest(req.query.id, req)
+    if (!request) return res.redirect(AP_LIST_URL)
+    renderTransfer(res, req.query.id, request)
+  })
+
+  // A regulator and a reason are both required. The live service's error
+  // messages are not known, so these follow the GOV.UK pattern.
+  router.post(BASE + '/approved-persons/transfer-organisation', function (req, res) {
+    var personId = req.body.id
+    var request = findRequest(personId, req)
+    if (!request) return res.redirect(AP_LIST_URL)
+
+    var regulator = TRANSFER_REGULATORS.filter(function (r) {
+      return r.value === req.body['transfer-regulator']
+    })[0]
+    var reason = regulator ? String(req.body['transfer-reason-' + regulator.value] || '').trim() : ''
+
+    if (!regulator || !reason) {
+      var errors = {}
+      var errorList = []
+      if (!regulator) {
+        errors.regulator = { text: 'Select which regulator to transfer this application to' }
+        errorList.push({ text: errors.regulator.text, href: '#transfer-regulator' })
+      } else {
+        errors.reason = { text: 'Enter why you’re transferring this application' }
+        errorList.push({ text: errors.reason.text, href: '#transfer-reason-' + regulator.value })
+      }
+      return renderTransfer(res, personId, request, {
+        errors: errors,
+        errorList: errorList,
+        selectedRegulator: regulator ? regulator.value : null,
+        reasons: req.body
+      })
+    }
+
+    var transfers = req.session.data[AP_SESSION.TRANSFERS] || {}
+    transfers[request.record.orgId] = { regulator: regulator.value, reason: reason }
+    req.session.data[AP_SESSION.TRANSFERS] = transfers
+    req.session.data[AP_SESSION.TRANSFER_SUCCESS] = {
+      orgName: request.record.orgName,
+      regulatorName: regulator.name
+    }
+    res.redirect(AP_LIST_URL)
   })
 
   // ------------------------------------------

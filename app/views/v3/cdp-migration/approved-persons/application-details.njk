@@ -26,6 +26,7 @@
      applicationGroups  [{ type, people: [person + status, action fields] }]
      approvedPending    the request's approved person is still pending
      detailsBase        "/v3/cdp-migration/approved-persons"
+     requestId          a person on the request, to open the transfer page
      listUrl            back to the list, on the request's tab
      acceptedPerson, rejectedPerson   one-time banner subjects, or null
    ============================================================ #}
@@ -116,7 +117,7 @@
                     text: "Registered nation"
                 },
                 value: {
-                    html: (organisation.registeredNation or "Not provided") + '<br><a href="#" class="govuk-link govuk-link--no-visited-state">Transfer to another environmental regulator</a>'
+                    html: (organisation.registeredNation or "Not provided") + '<br><a href="' + detailsBase + '/transfer-organisation?id=' + requestId + '" class="govuk-link govuk-link--no-visited-state">Transfer to another environmental regulator</a>'
                 }
             }
         ]
