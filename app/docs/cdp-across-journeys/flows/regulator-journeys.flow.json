@@ -890,6 +890,75 @@
               "note": "Approved person removed"
             }
           ]
+        },
+        {
+          "group": "View certificates and statements of compliance",
+          "name": "Accept or cancel",
+          "steps": [
+            {
+              "id": "list",
+              "screenshot": "app/assets/images/docs/cdp-option-2-sitemap/current-service--certificates-list.png",
+              "screenshotScale": 1,
+              "label": "Certificates list",
+              "next": [
+                {
+                  "label": "Organisation name",
+                  "rect": {
+                    "x": 181,
+                    "y": 887,
+                    "w": 209,
+                    "h": 42
+                  }
+                }
+              ]
+            },
+            {
+              "id": "details",
+              "screenshot": "app/assets/images/docs/cdp-option-2-sitemap/current-service--certificate-details.png",
+              "screenshotScale": 1,
+              "label": "Certificate details",
+              "next": [
+                {
+                  "label": "Accept certificate",
+                  "rect": {
+                    "x": 160,
+                    "y": 2398,
+                    "w": 169,
+                    "h": 42
+                  }
+                }
+              ]
+            },
+            {
+              "id": "accept",
+              "screenshot": "app/assets/images/docs/cdp-option-2-sitemap/current-service--certificate-accept.png",
+              "screenshotScale": 1,
+              "label": "Confirm accept"
+            }
+          ]
+        },
+        {
+          "group": "View certificates and statements of compliance",
+          "name": "Submission history",
+          "steps": [
+            {
+              "id": "details",
+              "screenshot": "app/assets/images/docs/cdp-option-2-sitemap/current-service--certificate-details.png",
+              "screenshotScale": 1,
+              "label": "Certificate details",
+              "next": [
+                {
+                  "label": "Submission history",
+                  "style": "dashed"
+                }
+              ]
+            },
+            {
+              "id": "cancelled",
+              "missing": "Not captured on the current service",
+              "label": "Cancelled submission"
+            }
+          ]
         }
       ]
     },
@@ -1679,6 +1748,61 @@
               "id": "done",
               "label": "Organisation",
               "note": "Approved person removed"
+            }
+          ]
+        },
+        {
+          "group": "View certificates and statements of compliance",
+          "name": "Accept or cancel",
+          "steps": [
+            {
+              "id": "list",
+              "url": "/v3/cdp-migration/certificates-of-compliance/certificates",
+              "label": "Certificates list",
+              "maxHeight": 1400,
+              "next": [
+                {
+                  "click": "main a[href*=\"certificate-details?orgId=101411\"]",
+                  "label": "Organisation name"
+                }
+              ]
+            },
+            {
+              "id": "details",
+              "url": "/v3/cdp-migration/certificates-of-compliance/certificate-details?orgId=101411",
+              "label": "Certificate details",
+              "next": [
+                {
+                  "click": "main a[href*=\"accept-certificate\"]",
+                  "label": "Accept or Cancel"
+                }
+              ]
+            },
+            {
+              "id": "accept",
+              "url": "/v3/certificates-of-compliance/main/accept-certificate?orgId=101411",
+              "label": "Accept or cancel"
+            }
+          ]
+        },
+        {
+          "group": "View certificates and statements of compliance",
+          "name": "Submission history",
+          "steps": [
+            {
+              "id": "details",
+              "url": "/v3/cdp-migration/certificates-of-compliance/certificate-details?orgId=100167",
+              "label": "Certificate details",
+              "next": [
+                {
+                  "click": "main a[href*=\"cancelled-submission\"]",
+                  "label": "Submission history"
+                }
+              ]
+            },
+            {
+              "id": "cancelled",
+              "label": "Cancelled submission"
             }
           ]
         }
