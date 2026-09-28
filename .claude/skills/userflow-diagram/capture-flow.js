@@ -41,7 +41,8 @@ const fs = require('fs')
 const crypto = require('crypto')
 const { chromium } = require('playwright')
 
-const BASE = process.env.PROTOTYPE_URL || 'http://localhost:3000'
+const project = require('./project')
+const BASE = process.env.PROTOTYPE_URL || project.config.baseUrl
 const VIEWPORT = { width: 1280, height: 900 }
 const SCALE = Number(process.env.CAPTURE_SCALE || 2)
 
@@ -68,7 +69,7 @@ if (!flowPath || !outDir) {
 }
 const flow = JSON.parse(fs.readFileSync(flowPath, 'utf8'))
 fs.mkdirSync(outDir, { recursive: true })
-const repoRoot = path.resolve(__dirname, '..', '..', '..')
+const repoRoot = project.root
 const scenarios = flow.views
   ? flow.views.reduce(function (acc, v) { return acc.concat(v.scenarios) }, [])
   : flow.scenarios

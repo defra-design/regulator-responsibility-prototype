@@ -11,9 +11,8 @@
  * Usage:
  *   node build-flow-diagram.js <shotsDir>/flow-capture.json [outHtml]
  *
- * Default output: app/docs/<topic>/flows/<slug>.html (served at
- * /docs/<topic>/flows/<slug> by the docs router — unknown type folders are
- * picked up automatically).
+ * Default output: the "out" setting filled in for the flow (see project.js),
+ * served at its "url" setting.
  *
  * A flow with "views" renders one set of scenarios per view, with radios at
  * the top to switch between them (e.g. the current service and a redesign).
@@ -33,11 +32,16 @@ if (!capturePath) {
 const shotsDir = path.dirname(path.resolve(capturePath))
 const flow = JSON.parse(fs.readFileSync(capturePath, 'utf8'))
 
-const repoRoot = path.resolve(__dirname, '..', '..', '..')
-// Browser side of Download as PNG and Copy to Mural, shared with sitemap-diagram
-const DOC_EXPORT_JS = fs.readFileSync(path.join(__dirname, '..', '_shared', 'doc-export-client.js'), 'utf8')
+const project = require('./project')
+const repoRoot = project.root
+// Browser side of Download as PNG and Copy to Mural
+// (beside this script in a shared copy of the skill, in ../_shared in the repo)
+const DOC_EXPORT_JS = fs.readFileSync([
+  path.join(__dirname, 'doc-export-client.js'),
+  path.join(__dirname, '..', '_shared', 'doc-export-client.js')
+].find(function (f) { return fs.existsSync(f) }), 'utf8')
 const outHtml = process.argv[3] ||
-  path.join(repoRoot, 'app', 'docs', flow.topic || 'shared', 'flows', (flow.slug || 'userflow') + '.html')
+  project.outPath(flow)
 
 // ---- layout constants (CSS px inside the SVG) ----
 // Tile width is the legibility lever: bigger tiles = more readable screens,
@@ -442,7 +446,7 @@ const html = `<!DOCTYPE html>
   <header class="govuk-header" data-module="govuk-header">
     <div class="govuk-header__container govuk-width-container">
       <div class="govuk-header__content">
-        <a href="/docs" class="govuk-header__link govuk-header__service-name">pEPR: Regulator capability</a>
+        <a href="${esc(project.config.homeHref)}" class="govuk-header__link govuk-header__service-name">${esc(project.config.serviceName)}</a>
       </div>
     </div>
   </header>
@@ -455,7 +459,7 @@ const html = `<!DOCTYPE html>
       </p>
     </div>
 
-    <a href="/docs" class="govuk-back-link">&larr; Documentation</a>
+    <a href="${esc(project.config.homeHref)}" class="govuk-back-link">&larr; ${esc(project.config.homeLabel)}</a>
 
     <main class="govuk-main-wrapper" id="main-content">
       <span class="govuk-caption-xl">Userflow diagram</span>
@@ -471,7 +475,7 @@ ${viewBlocks}
       <div class="govuk-footer__meta">
         <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
           <ul class="govuk-footer__inline-list">
-            <li class="govuk-footer__inline-list-item"><a class="govuk-footer__link" href="/docs">Documentation</a></li>
+            <li class="govuk-footer__inline-list-item"><a class="govuk-footer__link" href="${esc(project.config.homeHref)}">${esc(project.config.homeLabel)}</a></li>
           </ul>
         </div>
       </div>
@@ -480,7 +484,7 @@ ${viewBlocks}
 
   <script>
 ${DOC_EXPORT_JS}
-  </script>
+${project.config.mural ? '    DocExport.mural.setIds(' + JSON.stringify(project.config.mural).replace(/</g, '\\u003c') + ')\n' : ''}  </script>
   <script>
   (function () {
     // ---- View radios ----
@@ -507,7 +511,7 @@ ${DOC_EXPORT_JS}
 
     // ---- Copy to Mural ----
     // The clipboard format and each widget's proven properties live in
-    // .claude/skills/_shared/doc-export-client.js; this lays out one scenario.
+    // doc-export-client.js; this lays out one scenario.
     var M = DocExport.mural
     var MURAL_SCALE = 2            // SVG CSS px -> Mural board px
     var MURAL_IMG_MAX_W = 1280     // downscale embedded screenshots for payload size
@@ -609,7 +613,7 @@ const htmlOut = html.replace('</body>', fpScript + '</body>')
 fs.mkdirSync(path.dirname(outHtml), { recursive: true })
 fs.writeFileSync(outHtml, htmlOut)
 const relOut = path.relative(repoRoot, outHtml)
-const urlPath = '/' + relOut.replace(/^app\//, '').replace(/\.html$/, '')
+const urlPath = project.urlFor(flow)
 console.log('Wrote ' + relOut + ' (' + Math.round(fs.statSync(outHtml).size / 1024) + ' KB)')
 console.log('View at ' + urlPath)
 if (flow.warnings && flow.warnings.length) {

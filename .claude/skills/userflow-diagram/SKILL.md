@@ -4,9 +4,9 @@ description: >
   Build a visual userflow diagram from prototype screens: each scenario is a
   lane of screenshots with arrows drawn from the actual button on one screen
   to the next screen, and a label per screen. Output is one self-contained
-  HTML doc in the docs library (viewable at /docs/<topic>/flows/<slug>) with
-  "Download as PNG" buttons so it can be dropped into slides, Confluence or
-  Mural. Starts by asking whether to map every user flow as a sitemap or a
+  HTML page served by the prototype, with "Download as PNG" and "Copy to
+  Mural" buttons so it can be dropped into slides, Confluence or a Mural
+  board as editable objects. Starts by asking whether to map every user flow as a sitemap or a
   single user journey, and which URL to start from. Use when the user wants
   to "show the userflow", "map the scenarios of a journey", "diagram how
   these screens link together", "map all the user flows", or share a
@@ -18,8 +18,32 @@ description: >
 Turn a journey in the prototype into a **userflow diagram**: screens laid out
 left-to-right per scenario, orange highlight on the button that was clicked,
 blue arrow from that button to the next screen, label above every screen.
-Viewable in the browser from the docs library; downloadable as PNG (whole
-diagram or per scenario) with no external libraries.
+Viewable in the browser from the prototype; downloadable as PNG and
+copyable into Mural per scenario, with no external libraries.
+
+## Project settings
+
+The scripts find the project from the current directory (the nearest folder
+with a `package.json`) and read an optional `userflow-diagram.config.json`
+from its root. Without one, the defaults suit any GOV.UK Prototype Kit:
+
+| Setting | Default | What it sets |
+|---|---|---|
+| `baseUrl` | `http://localhost:3000` | Where the prototype runs (`PROTOTYPE_URL` overrides) |
+| `out` | `app/assets/flows/{slug}.html` | Where a built diagram is written; `{topic}` and `{slug}` come from the manifest |
+| `url` | `/public/flows/{slug}.html` | Where the prototype serves it |
+| `serviceName` | `Userflow diagrams` | Header of the diagram page |
+| `homeHref`, `homeLabel` | `/`, `Prototype` | Header, back and footer links |
+| `mural` | built-in | `{ "owner", "muralId", "canvasLink" }` stamped on Mural pastes |
+
+Below, **`<out>`** and **`<url>`** mean those settings filled in for the flow,
+and **`<skill>`** is this skill's folder.
+
+<!-- repo-only -->
+In this repo, `userflow-diagram.config.json` writes flows into the docs
+library: `out` is `app/docs/{topic}/flows/{slug}.html`, served at
+`/docs/{topic}/flows/{slug}`, and `<skill>` is `.claude/skills/userflow-diagram`.
+<!-- /repo-only -->
 
 ## Start here: all user flows or a single journey?
 
@@ -37,17 +61,21 @@ request already answers it.
    - Single journey: "What's the URL of the page the journey starts from?" —
      it becomes the first step of every scenario.
 
-Accept a full `http://localhost:3000/...` URL or a path, and store it as a
-path (`/v3/...`). Check it responds before going on:
-`curl -s -o /dev/null -w "%{http_code}" http://localhost:3000<path>`.
+Accept a full URL or a path, and store it as a path. Check it responds
+before going on: `curl -s -o /dev/null -w "%{http_code}" <baseUrl><path>`.
 
 Then branch:
+<!-- repo-only -->
 - **All user flows** → follow the `sitemap-diagram` skill
   (`.claude/skills/sitemap-diagram/SKILL.md`) from its step 1, with the root
   URL as the hub. Work out the workflows (bands) by following the links out
   of the root page. The sitemap reuses this skill's `capture-flow.js` for its
   screenshot view. Reference build:
   `/docs/cdp-across-journeys/flows/cdp-option-2-sitemap`.
+<!-- /repo-only -->
+- **All user flows**, where no sitemap skill is installed → one flow with a
+  `group` per workflow (see manifest rules), each workflow's paths as its
+  scenarios.
 - **A single user journey** → carry on below.
 
 ## Mental model
@@ -63,8 +91,8 @@ Then branch:
 
 ## Workflow
 
-Work in a dated scratchpad folder for intermediates; only the final HTML (and
-the flow manifest) land in the repo.
+Work in a scratch folder for intermediates; only the final HTML and the flow
+manifest land in the project.
 
 ### 1. Agree the flow
 Start from the URL the user gave. Establish: which journey, which
@@ -74,8 +102,8 @@ selectors of the buttons that link the screens. If a page needs data (e.g.
 scope with the user only if genuinely ambiguous.
 
 ### 2. Write the flow manifest
-Save as `app/docs/<topic>/flows/<slug>.flow.json` (committed, so the flow can
-be re-captured after design changes; the docs index ignores non-md/html files):
+Save it beside the built page, as `<out>` with `.flow.json` in place of
+`.html` (committed, so the flow can be re-captured after design changes):
 
 ```json
 {
@@ -91,13 +119,13 @@ be re-captured after design changes; the docs index ignores non-md/html files):
       "steps": [
         {
           "id": "certificates",
-          "url": "/v3/certificates-of-compliance/main/certificates",
+          "url": "/certificates",
           "label": "Certificates list",
           "note": "Optional short line under the label",
-          "setup": [ { "goto": "/v3/..." }, { "check": "#chk" }, { "fill": ["#field", "value"] }, { "click": "text=Continue" } ],
+          "setup": [ { "goto": "/..." }, { "check": "#chk" }, { "fill": ["#field", "value"] }, { "click": "text=Continue" } ],
           "next": [ { "click": "a[href*=\"certificate-details\"]", "to": "details", "label": "View certificate" } ]
         },
-        { "id": "details", "url": "/v3/...", "label": "Certificate details", "next": [ { "click": "text=Accept certificate", "label": "Accept" } ] },
+        { "id": "details", "url": "/certificate-details", "label": "Certificate details", "next": [ { "click": "text=Accept certificate", "label": "Accept" } ] },
         { "id": "confirm", "label": "Confirmation" }
       ]
     }
@@ -127,7 +155,7 @@ Manifest rules:
   Radios at the top switch views (`viewsLegend` is their legend,
   `defaultView` the first shown; the choice is remembered per browser).
   A sitemap model that captures a views manifest names the view it uses with
-  `captureView`. Example: `app/docs/cdp-across-journeys/flows/regulator-journeys.flow.json`.
+  `captureView`.<!-- repo-only --> Example: `app/docs/cdp-across-journeys/flows/regulator-journeys.flow.json`.<!-- /repo-only -->
 - **Fixed screens** for a service the script can't drive (the live service):
   give a step `"screenshot": "<repo path to PNG>"` (2× by default,
   `screenshotScale` to override) and each `next` a `"rect": {x,y,w,h}` in
@@ -139,18 +167,19 @@ Manifest rules:
 - `maxHeight` (CSS px) on a step crops very tall pages in the diagram; the
   crop auto-extends to keep the arrow's source button visible and renders a
   "Page continues" note.
-- `label`/`note`/arrow `label`s are **new copy you are writing** — run the
-  `content-designer` agent over them. Do not touch prototype copy.
+- `label`/`note`/arrow `label`s are **new copy you are writing** — keep them
+  short and plain<!-- repo-only -->, and run the `content-designer` agent over them<!-- /repo-only -->. Do not touch
+  prototype copy.
 - **No meta-copy.** Omit `intro` (supported but off by default) — never use it
   to explain what the document is or how to read it; the title, scenario
   headings and diagram carry that. Same goes for notes: state what the screen
   shows, not how the diagram works.
 
 ### 3. Capture
-Dev server must be running (`npm run dev`; check with `curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/`).
+The prototype must be running (`npm run dev`; check with `curl -s -o /dev/null -w "%{http_code}" <baseUrl>/`).
 
 ```
-node .claude/skills/userflow-diagram/capture-flow.js <flow.json> <scratchDir>
+node <skill>/capture-flow.js <flow.json> <scratchDir>
 ```
 
 Exit code 2 = captured with warnings. **Resolve warnings before building** —
@@ -160,25 +189,24 @@ element. Spot-check one or two PNGs (Read them) to confirm the intended state.
 
 ### 4. Build the diagram
 ```
-node .claude/skills/userflow-diagram/build-flow-diagram.js <scratchDir>/flow-capture.json
+node <skill>/build-flow-diagram.js <scratchDir>/flow-capture.json
 ```
-Writes `app/docs/<topic>/flows/<slug>.html` (self-contained — screenshots
-embedded as data URIs) and prints the `/docs/...` URL. The docs index picks up
-a new `flows/` folder automatically.
+Writes `<out>` (self-contained — screenshots embedded as data URIs) and
+prints `<url>`.
 
 ### 5. Verify visually
 Screenshot the served doc and **read the image**: check arrows start at the
 highlighted buttons, labels aren't truncated badly, lanes read left-to-right.
 
 ```
-node scripts/screenshot-page.js /docs/<topic>/flows/<slug> <scratchDir>/verify.png
+node -e "require('playwright').chromium.launch().then(async b => { const p = await b.newPage({ viewport: { width: 1400, height: 1000 } }); await p.goto(process.argv[1]); await p.screenshot({ path: process.argv[2] }); await b.close() })" <baseUrl><url> <scratchDir>/verify.png
 ```
 
 Iterate on the manifest + re-run capture/build until it reads well.
 
 ### 6. Hand over and commit
 Tell the user:
-- View: `http://localhost:3000/docs/<topic>/flows/<slug>` (also listed on `/docs`)
+- View: `<baseUrl><url>`
 - Download: per-scenario "Download scenario as PNG" buttons; screenshots in the
   diagram are clickable links to the live pages.
 - Navigate: multi-scenario flows show a Contents list, and each scenario has a
@@ -191,9 +219,9 @@ The prototype UI keeps moving, so a flow's screenshots go stale. To check a
 built flow against the **live** prototype and refresh it if anything changed:
 
 ```
-node .claude/skills/userflow-diagram/refresh-flow.js <slug|flow.json|.html>
-node .claude/skills/userflow-diagram/refresh-flow.js <slug> --check   # report only, no write
-node .claude/skills/userflow-diagram/refresh-flow.js --all            # every flow
+node <skill>/refresh-flow.js <slug|flow.json|.html>
+node <skill>/refresh-flow.js <slug> --check   # report only, no write
+node <skill>/refresh-flow.js --all            # every flow
 ```
 
 How it works: `build-flow-diagram.js` embeds a per-page **content fingerprint**
@@ -218,7 +246,8 @@ screens as images, labels as editable text, arrows as real Mural connectors
 bound to the screens (they stay attached when dragged), with arrow labels.
 
 How it works (reverse-engineered 9 Jul 2026 by copying a mixed selection out
-of Mural and inspecting the clipboard with `app/assets/clipboard-inspector.html`):
+of Mural and inspecting the clipboard with the clipboard inspector —
+<!-- repo-only -->`app/assets/clipboard-inspector.html`, <!-- /repo-only -->`tools/clipboard-inspector.html` in a shared copy of this skill):
 Mural pastes by reading `text/html` containing
 `<murally hiddenContent="mly://<base64 widget JSON>">`. Verified live:
 text widgets arrive editable, `startRefId`/`endRefId` bind arrows to widgets,
@@ -231,19 +260,22 @@ and downscaled to 1280px wide at copy time to keep payloads sensible
 area (light grey, black border), so the scenario moves as one.
 
 The browser code for Copy to Mural and Download as PNG lives in
-`.claude/skills/_shared/doc-export-client.js`, shared with sitemap-diagram.
-The builder inlines it, so a fix there reaches a doc when it is next built
+`doc-export-client.js`<!-- repo-only --> (`.claude/skills/_shared/`, shared with sitemap-diagram)<!-- /repo-only -->.
+The builder inlines it, so a fix there reaches a diagram when it is next built
 (`refresh-flow.js <flow> --force`, with the `CAPTURE_SCALE` it was captured at).
 
 Caveats:
 - **Undocumented format** — Mural could change it without notice. If pasting
   stops working, re-run the inspector against a fresh Mural copy and diff
-  (`app/assets/mural-paste-test.html` is the minimal synthesis test).
+  (`mural-paste-test.html`, beside the inspector, is the minimal synthesis test).
 - The arrowHEAD renders at the `points[0]`/`startRefId` end — `startRefId`
   is the TARGET screen, `endRefId` the source.
-- Payload carries provenance constants (owner/muralId/canvasLink) from the
-  session it was reverse-engineered in; Mural accepted them pasting into
-  other boards, but they may need refreshing if Mural tightens validation.
+- Payload carries provenance constants (owner/muralId/canvasLink), set by
+  the `mural` setting. Mural accepted the built-in ones pasting into other
+  boards, but they may need refreshing if Mural tightens validation.
+- A **successful copy proves nothing**: a malformed widget still copies
+  cleanly and then silently fails to arrive. Only a paste into a real board
+  proves a change to the payload.
 
 ## Notes & caveats
 
@@ -260,12 +292,13 @@ Caveats:
 - Capture runs at `deviceScaleFactor: 2` by default so exported tiles stay
   oversampled. Set `CAPTURE_SCALE=1` to halve the HTML file size for very
   long journeys where PNG close-ups matter less.
-- Long journeys make big HTML files (base64 screenshots) — fine for the docs
-  library, but keep scenarios to ~4–8 screens for readability.
+- Long journeys make big HTML files (base64 screenshots) — keep scenarios to
+  ~4–8 screens for readability.
 - Element positions are recorded with the page scrolled to the top; below-fold
   buttons work because full-page screenshots share the same coordinate space.
-- `playwright` is a devDependency; run scripts from the repo root (or set
-  `NODE_PATH=<repo>/node_modules`).
+- Needs `playwright` in the project (`npm install --save-dev playwright &&
+  npx playwright install chromium`); run scripts from the project root (or set
+  `NODE_PATH=<project>/node_modules`).
 - In-page interactions that don't navigate (tabs, accordions) can't be a
   `next` step — use `setup` actions to put a screen into the wanted state
   instead.

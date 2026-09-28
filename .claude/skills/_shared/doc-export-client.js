@@ -8,6 +8,7 @@
  *   downloadSvgAsPng(svgEl, { filename, maxScale, css })
  *   mural.text / photo / arrow   — one Mural widget each
  *   mural.inArea(widgets, now)   — wrap them all in one Mural area
+ *   mural.setIds({ owner, muralId, canvasLink }) — the provenance IDs a paste carries
  *   mural.decodeImage / cropAndScale
  *   mural.wireButton(btn, buildHtml, plainText)
  */
@@ -70,10 +71,16 @@
   //
   // Provenance constants a real Mural copy carries; the values below were
   // proven to paste successfully (they are not secrets — muralId/canvasLink
-  // appear in every board URL). Nulls here are untested with Mural's parser.
+  // appear in every board URL). A page can swap them with setIds().
   var MURAL_OWNER = 'uc5ab6691c4958a0886fb5970'
   var MURAL_SOURCE_ID = 'coredefra2548.1782737732912'
   var MURAL_SOURCE_LINK = 'https://app.mural.co/t/coredefra2548/m/coredefra2548/1782737732912/23b26e2d7b17617f5d6b3601d2e054cd1263e0a1'
+
+  function setIds (ids) {
+    if ('owner' in ids) MURAL_OWNER = ids.owner
+    if ('muralId' in ids) MURAL_SOURCE_ID = ids.muralId
+    if ('canvasLink' in ids) MURAL_SOURCE_LINK = ids.canvasLink
+  }
 
   function baseProps (now) {
     return {
@@ -246,7 +253,7 @@
   window.DocExport = {
     downloadSvgAsPng: downloadSvgAsPng,
     mural: {
-      text: text, photo: photo, arrow: arrow, inArea: inArea, clipboardHtml: clipboardHtml,
+      setIds: setIds, text: text, photo: photo, arrow: arrow, inArea: inArea, clipboardHtml: clipboardHtml,
       decodeImage: decodeImage, cropAndScale: cropAndScale, wireButton: wireButton
     }
   }

@@ -15,7 +15,7 @@
  *   node refresh-flow.js <flow>            re-capture, rebuild only if changed
  *   node refresh-flow.js <flow> --check    report only, never write (exit 1 if changed)
  *   node refresh-flow.js <flow> --force    always rebuild
- *   node refresh-flow.js --all [--check]   every flow under app/docs/**\/flows
+ *   node refresh-flow.js --all [--check]   every flow under the "out" setting's folder
  *
  * <flow> is a .flow.json path, a built .html path, or a flow slug.
  * Requires the dev server running (npm run dev).
@@ -26,7 +26,8 @@ const os = require('os')
 const { execFileSync } = require('child_process')
 
 const SKILL = __dirname
-const repoRoot = path.resolve(SKILL, '..', '..', '..')
+const project = require('./project')
+const repoRoot = project.root
 const CAPTURE = path.join(SKILL, 'capture-flow.js')
 const BUILD = path.join(SKILL, 'build-flow-diagram.js')
 
@@ -46,7 +47,7 @@ function findFlowManifests () {
       if (e.isDirectory()) { if (e.name !== 'node_modules' && e.name.charAt(0) !== '.') walk(p) }
       else if (e.name.endsWith('.flow.json')) out.push(p)
     }
-  })(path.join(repoRoot, 'app', 'docs'))
+  })(project.flowsDir())
   return out
 }
 
