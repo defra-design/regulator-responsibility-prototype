@@ -31,6 +31,8 @@ const path = require('path')
 const { chromium } = require('playwright')
 
 const ROOT = path.join(__dirname, '../../..')
+// Browser side of Download as PNG and Copy to Mural, shared with userflow-diagram
+const DOC_EXPORT_JS = fs.readFileSync(path.join(__dirname, '..', '_shared', 'doc-export-client.js'), 'utf8')
 
 const MODEL = process.argv[2] ? path.resolve(process.argv[2]) : null
 // --reuse-images <doc.html>: take the already-cropped tiles from a previous
@@ -591,6 +593,9 @@ ${activeViews.map(function (v) {
   </div>
 
   <script>
+${DOC_EXPORT_JS}
+  </script>
+  <script>
     (function () {
       var views = ${JSON.stringify(activeViews).replace(/"/g, "'").replace(/,/g, ', ')}
       var radios = document.querySelectorAll('input[name="sm-view"]')
@@ -605,55 +610,26 @@ ${activeViews.map(function (v) {
         if (saved && radios[i].value === saved) { radios[i].checked = true; show(saved) }
       }
 
-      // Download as PNG: serialise the view that is showing and rasterise it
-      // onto a canvas. Every image is a data URI, so the canvas never taints.
+      function viewShowing () {
+        return views.filter(function (v) { return !document.getElementById('sm-map-' + v).hidden })[0] || views[0]
+      }
+
+      // Download as PNG: the view that is showing. Tiles are embedded at 2x,
+      // so a larger scale adds nothing.
       var SVG_CSS = ${JSON.stringify(SVG_CSS.join(' '))}
-      var EXPORT_SCALE = 2 // tiles are embedded at 2x, so more adds nothing
-      var MAX_SIDE = 32000 // browsers reject canvases beyond ~32767px per side
-      var MAX_AREA = 100e6 // and very large areas, depending on the browser
       var btn = document.querySelector('[data-sm-download]')
       btn.addEventListener('click', function () {
-        var view = views.filter(function (v) { return !document.getElementById('sm-map-' + v).hidden })[0] || views[0]
-        var svg = document.querySelector('#sm-map-' + view + ' svg')
-        var w = svg.viewBox.baseVal.width
-        var h = svg.viewBox.baseVal.height
-        var scale = Math.min(EXPORT_SCALE, MAX_SIDE / w, MAX_SIDE / h, Math.sqrt(MAX_AREA / (w * h)))
-        var clone = svg.cloneNode(true)
-        clone.setAttribute('width', Math.round(w * scale))
-        clone.setAttribute('height', Math.round(h * scale))
-        var style = document.createElementNS('http://www.w3.org/2000/svg', 'style')
-        style.textContent = SVG_CSS
-        clone.insertBefore(style, clone.firstChild)
-        var img = new Image()
-        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(clone))
-        img.decode().then(function () {
-          var canvas = document.createElement('canvas')
-          canvas.width = Math.round(w * scale)
-          canvas.height = Math.round(h * scale)
-          var ctx = canvas.getContext('2d')
-          ctx.imageSmoothingQuality = 'high'
-          ctx.fillStyle = '#ffffff'
-          ctx.fillRect(0, 0, canvas.width, canvas.height)
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
-          canvas.toBlob(function (blob) {
-            var a = document.createElement('a')
-            a.href = URL.createObjectURL(blob)
-            a.download = btn.getAttribute('data-filename') + '-' + view + '.png'
-            document.body.appendChild(a)
-            a.click()
-            document.body.removeChild(a)
-            setTimeout(function () { URL.revokeObjectURL(a.href) }, 5000)
-          }, 'image/png')
+        var view = viewShowing()
+        DocExport.downloadSvgAsPng(document.querySelector('#sm-map-' + view + ' svg'), {
+          filename: btn.getAttribute('data-filename') + '-' + view + '.png', maxScale: 2, css: SVG_CSS
         })
       })
 
-      // Copy to Mural: writes Mural's own clipboard format for the view that
-      // is showing. Format, provenance constants and the proven widget props
-      // are the ones the userflow-diagram skill worked out (build-flow-diagram.js).
+      // Copy to Mural: the view that is showing. The clipboard format and each
+      // widget's proven properties live in .claude/skills/_shared/doc-export-client.js;
+      // this lays out the map.
+      var M = DocExport.mural
       var MURAL_SCALE = 2 // SVG CSS px -> Mural board px; tiles are embedded at 2x
-      var MURAL_OWNER = 'uc5ab6691c4958a0886fb5970'
-      var MURAL_SOURCE_ID = 'coredefra2548.1782737732912'
-      var MURAL_SOURCE_LINK = 'https://app.mural.co/t/coredefra2548/m/coredefra2548/1782737732912/23b26e2d7b17617f5d6b3601d2e054cd1263e0a1'
       var MURAL_BOX = {
         index: { bg: 'rgba(29,112,184,1)', border: '#1d70b8', thick: 2 },
         hub: { bg: 'rgba(255,255,255,1)', border: '#1d70b8', thick: 6 },
@@ -664,17 +640,6 @@ ${activeViews.map(function (v) {
       }
       var muralCache = {}
 
-      function muralBaseProps (now) {
-        return {
-          appMetadataUpdatedAt: null, createdAt: now, hidden: false, hideEditor: false,
-          hideOwner: false, instruction: '', lastContentEdited: null, lastContentEditedBy: null,
-          lastUpdate: now, lastUpdateBy: MURAL_OWNER, lastUpdateWithAI: null, lastUpdateWithAIBy: null,
-          locked: false, lockedByFacilitator: false, parentId: null, partOf: null,
-          presentationIndex: -1, title: '', withAI: null
-        }
-      }
-      function muralEsc (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;') }
-
       function buildMuralPayload (view) {
         if (muralCache[view]) return Promise.resolve(muralCache[view])
         var model = JSON.parse(document.querySelector('script[data-mural-model="' + view + '"]').textContent)
@@ -683,31 +648,20 @@ ${activeViews.map(function (v) {
         var widgets = []
         var ids = {}
         var order = 100
-
         function textWidget (id, x, y, w, h, lines, o) {
-          var props = muralBaseProps(now)
-          props.fontFamily = 'proxima-nova'; props.textAlign = o.align || 'left'; props.fontSize = o.size
-          props.backgroundColor = o.bg || 'rgba(255,255,255,0)'; props.textType = 'stickyNote'
-          props.bold = false; props.italic = false; props.strike = false; props.underline = false
-          props.text = '<html v="1">' + lines.map(function (l) {
-            return '<div>' + (l.bold ? '<b><span>' + muralEsc(l.text) + '</span></b>' : '<span>' + muralEsc(l.text) + '</span>') + '</div>'
-          }).join('') + '</html>'
-          props.link = null; props.borderColor = o.border || null; props.borderThickness = o.thick || 0
-          props.cornerRadius = 0; props.fixedWidth = true; props.padding = null; props.shadow = false
-          widgets.push({
-            height: h, id: id, invisible: false, owner: MURAL_OWNER, rotation: 0,
-            stackingOrder: order++, type: 'murally.widget.TextWidget', width: w, x: x, y: y, properties: props
-          })
+          widgets.push(M.text({
+            id: id, now: now, order: order++, x: x, y: y, w: w, h: h, lines: lines,
+            size: o.size, align: o.align, bg: o.bg, border: o.border, thick: o.thick
+          }))
         }
 
-        // Sequential decode, as in the userflow copy, to keep memory flat
+        // One image at a time, to keep memory flat
         return model.nodes.reduce(function (chain, n) {
           return chain.then(function (sizes) {
             if (!n.img) { sizes.push(null); return sizes }
-            var img = new Image()
-            img.src = document.querySelector('#sm-map-' + view + ' image[data-node="' + n.uid + '"]').getAttribute('href')
-            return img.decode().then(function () {
-              sizes.push({ uri: img.src, w: img.naturalWidth, h: img.naturalHeight })
+            var href = document.querySelector('#sm-map-' + view + ' image[data-node="' + n.uid + '"]').getAttribute('href')
+            return M.decodeImage(href, 0).then(function (img) {
+              sizes.push({ uri: href, w: img.naturalWidth, h: img.naturalHeight })
               return sizes
             })
           })
@@ -732,18 +686,7 @@ ${activeViews.map(function (v) {
             }
             textWidget('l' + i + '-' + now, x, n.labelY * S, w, (n.y - n.labelY) * S, [{ text: n.title, bold: true }], { size: 26 })
             if (sizes[i]) {
-              var props = muralBaseProps(now)
-              props.aspectRatio = w / h
-              props.border = true; props.contentPrivate = false; props.footer = ''
-              props.link = null; props.mask = null
-              props.naturalHeight = sizes[i].h; props.naturalWidth = sizes[i].w
-              props.photoURL = sizes[i].uri
-              props.privateImage = false; props.scanning = false; props.showCaption = true
-              props.tags = []; props.thumbURL = ''
-              widgets.push({
-                height: h, id: id, invisible: false, owner: MURAL_OWNER, rotation: 0,
-                stackingOrder: order++, type: 'murally.widget.PhotoWidget', width: w, x: x, y: y, properties: props
-              })
+              widgets.push(M.photo({ id: id, now: now, order: order++, x: x, y: y, w: w, h: h, image: sizes[i] }))
             } else {
               textWidget(id, x, y, w, h, [{ text: n.note }], { size: 24, align: 'center', bg: 'rgba(243,242,241,1)', border: '#b1b4b6', thick: 2 })
             }
@@ -751,61 +694,20 @@ ${activeViews.map(function (v) {
           })
 
           model.arrows.forEach(function (a, i) {
-            var pts = a.points.map(function (p) { return { x: p.x * S, y: p.y * S } })
-            var bx = Math.min.apply(null, pts.map(function (p) { return p.x }))
-            var by = Math.min.apply(null, pts.map(function (p) { return p.y }))
-            var mx = Math.max.apply(null, pts.map(function (p) { return p.x }))
-            var my = Math.max.apply(null, pts.map(function (p) { return p.y }))
-            var props = muralBaseProps(now)
-            props.title = a.label
-            props.arrowType = 2
-            props.startRefId = ids[a.to]   // arrowhead end = the target page
-            props.endRefId = ids[a.from]
-            props.startTipType = 'arrow-solid'; props.endTipType = 'circle-solid'
-            props.tip = 2
-            props.points = pts.map(function (p) { return { x: p.x - bx, y: p.y - by } })
-            props.stackable = true
-            props.strategy = { fixed: false, type: 'orthogonal' }
-            props.strokeColor = a.dashed ? '#505a5f' : '#1d70b8'
-            props.strokeStyle = a.dashed ? 'dashed' : 'solid'
-            props.strokeWidth = 3
-            widgets.push({
-              height: Math.max(1, my - by), id: 'a' + i + '-' + now, invisible: false,
-              owner: MURAL_OWNER, rotation: 0, stackingOrder: 1000 + i, type: 'murally.widget.arrow',
-              width: Math.max(1, mx - bx), x: bx, y: by, properties: props
-            })
+            widgets.push(M.arrow({
+              id: 'a' + i + '-' + now, now: now, order: 1000 + i,
+              points: a.points.map(function (p) { return { x: p.x * S, y: p.y * S } }),
+              fromId: ids[a.from], toId: ids[a.to], label: a.label, dashed: a.dashed,
+              color: a.dashed ? '#505a5f' : '#1d70b8'
+            }))
           })
 
-          var payload = {
-            canvasLink: MURAL_SOURCE_LINK, isAleActivated: false, isTemplate: false, labels: [],
-            muralId: MURAL_SOURCE_ID, tags: [], widgets: widgets, zone: 'eu'
-          }
-          var b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/=+$/, '')
-          var html = "<meta charset='utf-8'>" + '<murally hiddenContent="mly://' + b64 + '"></murally>'
-          muralCache[view] = html
-          return html
+          muralCache[view] = M.clipboardHtml(widgets)
+          return muralCache[view]
         })
       }
 
-      var muralBtn = document.querySelector('[data-sm-mural]')
-      var muralLabel = muralBtn.textContent
-      muralBtn.addEventListener('click', function () {
-        var view = views.filter(function (v) { return !document.getElementById('sm-map-' + v).hidden })[0] || views[0]
-        muralBtn.textContent = 'Preparing…'
-        buildMuralPayload(view).then(function (html) {
-          return navigator.clipboard.write([new ClipboardItem({
-            'text/html': new Blob([html], { type: 'text/html' }),
-            'text/plain': new Blob(['Sitemap — paste into Mural'], { type: 'text/plain' })
-          })])
-        }).then(function () {
-          muralBtn.textContent = 'Copied — paste into Mural'
-          setTimeout(function () { muralBtn.textContent = muralLabel }, 4000)
-        }).catch(function (err) {
-          muralBtn.textContent = 'Copy failed — click again'
-          console.error('Copy to Mural failed:', err)
-          setTimeout(function () { muralBtn.textContent = muralLabel }, 4000)
-        })
-      })
+      M.wireButton(document.querySelector('[data-sm-mural]'), function () { return buildMuralPayload(viewShowing()) }, 'Sitemap — paste into Mural')
     })()
   </script>
 </body>

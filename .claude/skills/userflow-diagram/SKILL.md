@@ -223,8 +223,16 @@ Mural pastes by reading `text/html` containing
 `<murally hiddenContent="mly://<base64 widget JSON>">`. Verified live:
 text widgets arrive editable, `startRefId`/`endRefId` bind arrows to widgets,
 and `PhotoWidget.photoURL` accepts **data URIs** and external URLs — so the
-button is fully self-contained. Screenshots are downscaled to 1280px wide at
-copy time to keep payloads sensible (~2–3MB per scenario).
+button is fully self-contained. Screenshots are cut to the tile's shape
+(Mural doesn't crop a PhotoWidget, so a full-length page would be squashed)
+and downscaled to 1280px wide at copy time to keep payloads sensible
+(~2–3MB per scenario). A heading above the screens carries the journey
+(group) and sub-journey (scenario) names.
+
+The browser code for Copy to Mural and Download as PNG lives in
+`.claude/skills/_shared/doc-export-client.js`, shared with sitemap-diagram.
+The builder inlines it, so a fix there reaches a doc when it is next built
+(`refresh-flow.js <flow> --force`, with the `CAPTURE_SCALE` it was captured at).
 
 Caveats:
 - **Undocumented format** — Mural could change it without notice. If pasting

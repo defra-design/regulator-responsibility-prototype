@@ -171,7 +171,9 @@ position, so a change to the page code or copy rebuilds with no capture.
 
 The page has a "Copy to Mural" button that copies the view on show, with the
 map title, band titles, page titles and subs, frames or screenshots, and
-arrows. It uses the clipboard format the userflow-diagram skill worked out.
+arrows. Its browser code, and Download as PNG's, lives in
+`.claude/skills/_shared/doc-export-client.js`, shared with userflow-diagram,
+which documents the clipboard format.
 
 ## Notes
 - Geometry lives in the `VIEWS` constant in `build-sitemap.js`. Tiles are 260px
