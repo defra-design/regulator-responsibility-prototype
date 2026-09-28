@@ -344,7 +344,8 @@
             statusClass: "govuk-tag--red",
             heading: "Option 1: lift and shift",
             body: "Reproduces the current look with custom CSS and code. A non-starter: nothing in the Azure front end is portable, so we would rebuild every page regardless.",
-            links: []
+            links: [],
+            hideChanges: true
           },
           {
             key: "option-2",
@@ -357,7 +358,8 @@
             body: "The same functionality, using best practice design and engineering.",
             links: [
               { text: "View prototype", href: "/v3/cdp-migration/regulator-index" }
-            ]
+            ],
+            hideChanges: true
           },
           {
             key: "option-3",
@@ -398,16 +400,13 @@
 
                   {# Only the viable option is linked. The other options'
                      prototypes were deleted once option 2 was agreed. #}
-                  {% if option.links.length %}
-                    <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-2">
-                      {% for link in option.links %}
-                        <li>
-                          <a href="{{ link.href }}" class="govuk-link">{{ link.text }}</a>
-                          {% if link.hint %}<br><span class="govuk-body-s">{{ link.hint }}</span>{% endif %}
-                        </li>
-                      {% endfor %}
-                    </ul>
-                  {% endif %}
+                  {% for link in option.links %}
+                    {{ govukButton({
+                      text: link.text,
+                      href: link.href,
+                      classes: "govuk-!-margin-bottom-2"
+                    }) }}
+                  {% endfor %}
 
                 </div>
 
@@ -419,7 +418,9 @@
               {# At the foot of the card, below the shot. The screenshot belongs
                  with the description of the option, not pushed under a fold-out
                  of change history. #}
-              {{ milestoneChanges(changesByMilestone, "cdp-migration-" + option.key) }}
+              {% if not option.hideChanges %}
+                {{ milestoneChanges(changesByMilestone, "cdp-migration-" + option.key) }}
+              {% endif %}
             </div>
           </li>
           {% endif %}
