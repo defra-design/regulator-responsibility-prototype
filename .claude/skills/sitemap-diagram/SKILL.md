@@ -164,7 +164,14 @@ This is a docs change, so it needs no change record.
 Pages change, so re-run steps 3 and 4 after a design change. If only the
 model changed (labels, layout, `live` paths), the diagram view rebuilds
 without captures. Rebuilding the image views still needs the captures,
-because the builder embeds every tile.
+because the builder embeds every tile — unless the screens themselves have
+not changed: then `--reuse-images <slug>.html` (copy the current doc to the
+scratchpad first) takes the tiles from the previous build, matched by
+position, so a change to the page code or copy rebuilds with no capture.
+
+The page has a "Copy to Mural" button that copies the view on show, with the
+map title, band titles, page titles and subs, frames or screenshots, and
+arrows. It uses the clipboard format the userflow-diagram skill worked out.
 
 ## Notes
 - Geometry lives in the `VIEWS` constant in `build-sitemap.js`. Tiles are 260px

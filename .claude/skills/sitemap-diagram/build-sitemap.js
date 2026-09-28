@@ -33,9 +33,15 @@ const { chromium } = require('playwright')
 const ROOT = path.join(__dirname, '../../..')
 
 const MODEL = process.argv[2] ? path.resolve(process.argv[2]) : null
-const captureDirs = process.argv.slice(3)
+// --reuse-images <doc.html>: take the already-cropped tiles from a previous
+// build of this doc instead of from captures, so a change to the page (not
+// the screens) can be rebuilt without capturing again.
+const extraArgs = process.argv.slice(3)
+const reuseAt = extraArgs.indexOf('--reuse-images')
+const REUSE_HTML = reuseAt >= 0 ? path.resolve(extraArgs[reuseAt + 1]) : null
+const captureDirs = reuseAt >= 0 ? extraArgs.slice(0, reuseAt).concat(extraArgs.slice(reuseAt + 2)) : extraArgs
 if (!MODEL || !/\.sitemap\.json$/.test(MODEL)) {
-  console.error('Usage: node .claude/skills/sitemap-diagram/build-sitemap.js <model.sitemap.json> [<captureDir>...]')
+  console.error('Usage: node .claude/skills/sitemap-diagram/build-sitemap.js <model.sitemap.json> [<captureDir>...] [--reuse-images <doc.html>]')
   process.exit(1)
 }
 const model = JSON.parse(fs.readFileSync(MODEL, 'utf8'))
@@ -150,7 +156,7 @@ function layout (view) {
 
   let y = MARGIN
   let maxRight = 0
-  const bands = model.bands.map(function (band) {
+  const bands = model.bands.map(function (band, bi) {
     const rows = Math.max.apply(null, band.nodes.map(function (n) { return n.row })) + 1
     const hasUnder = band.edges.some(function (e) { return e.route === 'under' })
     const h = BAND_PAD_TOP + Math.ceil(rows) * g.rowPitch - g.rowGap + BAND_PAD_BOTTOM + (hasUnder ? LOOP_EXTRA : 0)
@@ -158,7 +164,7 @@ function layout (view) {
     band.nodes.forEach(function (n) {
       const nx = colX(n.col)
       const ny = y + BAND_PAD_TOP + n.row * g.rowPitch
-      nodes[n.id] = Object.assign({}, n, { x: nx, y: ny, w: g.nodeW, h: g.nodeH, cx: nx + g.nodeW / 2, cy: ny + g.nodeH / 2 })
+      nodes[n.id] = Object.assign({}, n, { uid: bi + ':' + n.id, x: nx, y: ny, w: g.nodeW, h: g.nodeH, cx: nx + g.nodeW / 2, cy: ny + g.nodeH / 2 })
       maxRight = Math.max(maxRight, nx + g.nodeW)
     })
     const b = Object.assign({}, band, { x: bandX, y: y, h: h, nodes: nodes, entry: nodes[band.nodes[0].id] })
@@ -169,7 +175,7 @@ function layout (view) {
   const bandW = maxRight + g.bandInset + 6 - bandX
   bands.forEach(function (b) { b.w = bandW })
   const hub = Object.assign({}, model.hub, {
-    x: hubX, y: (totalH - g.nodeH) / 2, w: g.nodeW, h: g.nodeH, cx: hubX + g.nodeW / 2, cy: totalH / 2
+    uid: 'hub', x: hubX, y: (totalH - g.nodeH) / 2, w: g.nodeW, h: g.nodeH, cx: hubX + g.nodeW / 2, cy: totalH / 2
   })
   return { g: g, bands: bands, hub: hub, width: bandX + bandW + 10, height: totalH }
 }
@@ -272,7 +278,7 @@ function tileNode (n, g, images, isIndex, view) {
   const titleClass = 'sm-title' + (outcome ? ' sm-title--good' : '')
   parts.push('<text x="' + n.x + '" y="' + r1(n.y + 16) + '" class="' + titleClass + '">' + esc(n.title) + '</text>')
   if (img) {
-    parts.push('<image x="' + n.x + '" y="' + r1(tileY) + '" width="' + n.w + '" height="' + img.h + '" preserveAspectRatio="none" href="' + img.dataUri + '"/>')
+    parts.push('<image x="' + n.x + '" y="' + r1(tileY) + '" width="' + n.w + '" height="' + img.h + '" preserveAspectRatio="none" data-node="' + n.uid + '" href="' + img.dataUri + '"/>')
     if (img.cropped) {
       parts.push('<rect x="' + n.x + '" y="' + r1(tileY + img.h - 28) + '" width="' + n.w + '" height="28" fill="url(#fade)"/>')
     }
@@ -390,9 +396,94 @@ async function buildImages () {
 }
 
 // ---------------------------------------------------------------------------
+// Mural model: what the in-page "Copy to Mural" handler needs for one view —
+// each page's frame (the tile or the box), its title and sub, the band titles,
+// and every arrow as an orthogonal route, target end first, as Mural draws it.
+// ---------------------------------------------------------------------------
+function muralModel (view, images) {
+  const L = layout(view)
+  const g = L.g
+  const nodes = []
+  const rects = {}
+  function addNode (n, isIndex) {
+    const key = view === 'live' ? n.live : n.shot
+    const img = view !== 'diagram' && key ? images[key] : null
+    const r = view === 'diagram'
+      ? { x: n.x, y: r1(n.y), w: n.w, h: n.h }
+      : { x: n.x, y: r1(n.y + g.titleH), w: n.w, h: img ? img.h : g.tileH }
+    rects[n.uid] = r
+    nodes.push(Object.assign({
+      uid: n.uid, type: isIndex ? 'index' : (n.type || 'page'), title: n.title || '', sub: n.sub || '',
+      labelY: r1(n.y), img: !!img,
+      note: img || view === 'diagram' ? '' : view === 'live' ? (n.liveNote || 'Not captured') : 'Not captured'
+    }, r))
+  }
+  addNode(L.hub, true)
+  L.bands.forEach(function (b) { Object.keys(b.nodes).forEach(function (id) { addNode(b.nodes[id]) }) })
+
+  function route (s, t, via) { return [t, { x: via.tx, y: via.ty }, { x: via.sx, y: via.sy }, s] }
+  const arrows = []
+  L.bands.forEach(function (b) {
+    const hs = rects.hub; const ht = rects[b.entry.uid]
+    const s0 = { x: hs.x + hs.w, y: r1(hs.y + hs.h / 2) }; const t0 = { x: ht.x, y: r1(ht.y + ht.h / 2) }
+    const m0 = r1((s0.x + t0.x) / 2)
+    arrows.push({ from: 'hub', to: b.entry.uid, label: '', dashed: false, points: route(s0, t0, { tx: m0, ty: t0.y, sx: m0, sy: s0.y }) })
+    b.edges.forEach(function (e) {
+      const fr = rects[b.nodes[e.from].uid]; const tr = rects[b.nodes[e.to].uid]
+      let s, t, via
+      if (e.route === 'down') {
+        s = { x: fr.x + fr.w / 2, y: r1(fr.y + fr.h) }; t = { x: tr.x + tr.w / 2, y: tr.y }
+        const my = r1((s.y + t.y) / 2)
+        via = { tx: t.x, ty: my, sx: s.x, sy: my }
+      } else if (e.route === 'under') {
+        const yU = b.y + b.h - 14
+        s = { x: fr.x + fr.w / 2, y: r1(fr.y + fr.h) }; t = { x: tr.x + tr.w / 2, y: r1(tr.y + tr.h) }
+        via = { tx: t.x, ty: yU, sx: s.x, sy: yU }
+      } else {
+        s = { x: fr.x + fr.w, y: r1(fr.y + fr.h / 2) }; t = { x: tr.x, y: r1(tr.y + tr.h / 2) }
+        const mx = r1((s.x + t.x) / 2)
+        via = { tx: mx, ty: t.y, sx: mx, sy: s.y }
+      }
+      arrows.push({ from: b.nodes[e.from].uid, to: b.nodes[e.to].uid, label: e.label || '', dashed: e.style === 'dashed', points: route(s, t, via) })
+    })
+  })
+  return {
+    title: model.title, viewLabel: viewConfig[view].label || '', tiles: view !== 'diagram',
+    left: L.hub.x, top: MARGIN,
+    bands: L.bands.map(function (b) { return { title: b.title, x: b.x + 18, y: b.y + 10 } }),
+    nodes: nodes, arrows: arrows
+  }
+}
+
+// Tiles from a previous build, matched to their node by the tile's position in
+// that view's SVG (the same layout places it in the same spot).
+function reuseImages () {
+  const html = fs.readFileSync(REUSE_HTML, 'utf8')
+  const images = {}
+  activeViews.filter(function (v) { return v !== 'diagram' }).forEach(function (view) {
+    const start = html.indexOf('id="sm-map-' + view + '"')
+    if (start < 0) return
+    const svg = html.slice(start, html.indexOf('</svg>', start))
+    const L = layout(view)
+    const nodes = [L.hub]
+    L.bands.forEach(function (b) { Object.keys(b.nodes).forEach(function (id) { nodes.push(b.nodes[id]) }) })
+    nodes.forEach(function (n) {
+      const key = view === 'live' ? n.live : n.shot
+      if (!key || images[key]) return
+      const tileY = r1(n.y + L.g.titleH)
+      const m = svg.match(new RegExp('<image x="' + n.x + '" y="' + tileY + '"[^>]*? height="([\\d.]+)"[^>]*? href="([^"]+)"'))
+      if (!m) { console.warn('  ! no tile in ' + path.basename(REUSE_HTML) + ' for "' + key + '"'); return }
+      const h = Number(m[1])
+      images[key] = { dataUri: m[2], h: h, cropped: svg.indexOf('y="' + r1(tileY + h - 28) + '" width="' + n.w + '" height="28" fill="url(#fade)"') >= 0 }
+    })
+  })
+  return images
+}
+
+// ---------------------------------------------------------------------------
 // Page
 // ---------------------------------------------------------------------------
-function renderHtml (svgs) {
+function renderHtml (svgs, muralModels) {
   const pageCount = model.bands.reduce(function (n, b) { return n + b.nodes.filter(function (x) { return x.type !== 'outcome' }).length }, 0)
   return `<!DOCTYPE html>
 <html lang="en" class="govuk-template">
@@ -441,7 +532,7 @@ ${SVG_CSS.map(function (r) { return '    ' + r + '\n' }).join('')}    .sm-link:h
     .doc-scroll { overflow-x: auto; }
 
     @media print {
-      .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer, .sm-controls .govuk-form-group, .sm-download { display: none; }
+      .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer, .sm-controls .govuk-form-group, .sm-download, .sm-mural { display: none; }
     }
   </style>
 </head>
@@ -488,9 +579,11 @@ ${LEGEND_ORDER.filter(function (k) { return model.legend && model.legend[k] }).m
     return '            <li><span class="sm-key sm-key--' + k + '"></span>' + escText(model.legend[k]) + '</li>\n'
   }).join('')}          </ul>
           <button type="button" class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0 sm-download" data-sm-download data-filename="${esc(model.slug)}">Download as PNG</button>
+          <button type="button" class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0 sm-mural" data-sm-mural>Copy to Mural</button>
         </div>
 ${activeViews.map(function (v) {
-    return '        <div class="sm-scroll" id="sm-map-' + v + '"' + (v === defaultView ? '' : ' hidden') + '>\n' + svgs[v] + '\n        </div>\n'
+    return '        <div class="sm-scroll" id="sm-map-' + v + '"' + (v === defaultView ? '' : ' hidden') + '>\n' + svgs[v] + '\n        </div>\n' +
+      '        <script type="application/json" data-mural-model="' + v + '">' + JSON.stringify(muralModels[v]).replace(/</g, '\\u003c') + '</script>\n'
   }).join('')}${model.footnote ? '        <p class="govuk-body govuk-!-font-size-16">' + escText(model.footnote) + '</p>' : ''}
       </section>
 
@@ -553,6 +646,166 @@ ${activeViews.map(function (v) {
           }, 'image/png')
         })
       })
+
+      // Copy to Mural: writes Mural's own clipboard format for the view that
+      // is showing. Format, provenance constants and the proven widget props
+      // are the ones the userflow-diagram skill worked out (build-flow-diagram.js).
+      var MURAL_SCALE = 2 // SVG CSS px -> Mural board px; tiles are embedded at 2x
+      var MURAL_OWNER = 'uc5ab6691c4958a0886fb5970'
+      var MURAL_SOURCE_ID = 'coredefra2548.1782737732912'
+      var MURAL_SOURCE_LINK = 'https://app.mural.co/t/coredefra2548/m/coredefra2548/1782737732912/23b26e2d7b17617f5d6b3601d2e054cd1263e0a1'
+      var MURAL_BOX = {
+        index: { bg: 'rgba(29,112,184,1)', border: '#1d70b8', thick: 2 },
+        hub: { bg: 'rgba(255,255,255,1)', border: '#1d70b8', thick: 6 },
+        page: { bg: 'rgba(255,255,255,1)', border: '#0b0c0c', thick: 2 },
+        decision: { bg: 'rgba(255,255,255,1)', border: '#f47738', thick: 4 },
+        outcome: { bg: 'rgba(204,226,216,1)', border: '#00703c', thick: 2 },
+        external: { bg: 'rgba(255,255,255,1)', border: '#505a5f', thick: 2 }
+      }
+      var muralCache = {}
+
+      function muralBaseProps (now) {
+        return {
+          appMetadataUpdatedAt: null, createdAt: now, hidden: false, hideEditor: false,
+          hideOwner: false, instruction: '', lastContentEdited: null, lastContentEditedBy: null,
+          lastUpdate: now, lastUpdateBy: MURAL_OWNER, lastUpdateWithAI: null, lastUpdateWithAIBy: null,
+          locked: false, lockedByFacilitator: false, parentId: null, partOf: null,
+          presentationIndex: -1, title: '', withAI: null
+        }
+      }
+      function muralEsc (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;') }
+
+      function buildMuralPayload (view) {
+        if (muralCache[view]) return Promise.resolve(muralCache[view])
+        var model = JSON.parse(document.querySelector('script[data-mural-model="' + view + '"]').textContent)
+        var S = MURAL_SCALE
+        var now = Date.now()
+        var widgets = []
+        var ids = {}
+        var order = 100
+
+        function textWidget (id, x, y, w, h, lines, o) {
+          var props = muralBaseProps(now)
+          props.fontFamily = 'proxima-nova'; props.textAlign = o.align || 'left'; props.fontSize = o.size
+          props.backgroundColor = o.bg || 'rgba(255,255,255,0)'; props.textType = 'stickyNote'
+          props.bold = false; props.italic = false; props.strike = false; props.underline = false
+          props.text = '<html v="1">' + lines.map(function (l) {
+            return '<div>' + (l.bold ? '<b><span>' + muralEsc(l.text) + '</span></b>' : '<span>' + muralEsc(l.text) + '</span>') + '</div>'
+          }).join('') + '</html>'
+          props.link = null; props.borderColor = o.border || null; props.borderThickness = o.thick || 0
+          props.cornerRadius = 0; props.fixedWidth = true; props.padding = null; props.shadow = false
+          widgets.push({
+            height: h, id: id, invisible: false, owner: MURAL_OWNER, rotation: 0,
+            stackingOrder: order++, type: 'murally.widget.TextWidget', width: w, x: x, y: y, properties: props
+          })
+        }
+
+        // Sequential decode, as in the userflow copy, to keep memory flat
+        return model.nodes.reduce(function (chain, n) {
+          return chain.then(function (sizes) {
+            if (!n.img) { sizes.push(null); return sizes }
+            var img = new Image()
+            img.src = document.querySelector('#sm-map-' + view + ' image[data-node="' + n.uid + '"]').getAttribute('href')
+            return img.decode().then(function () {
+              sizes.push({ uri: img.src, w: img.naturalWidth, h: img.naturalHeight })
+              return sizes
+            })
+          })
+        }, Promise.resolve([])).then(function (sizes) {
+          // Map title, then the view, above everything
+          textWidget('h-' + now, model.left * S, model.top * S - 260, 2400, 200,
+            [{ text: model.title, bold: true }, { text: model.viewLabel }], { size: 64 })
+          model.bands.forEach(function (b, i) {
+            textWidget('b' + i + '-' + now, b.x * S, b.y * S, 1600, 70, [{ text: b.title, bold: true }], { size: 40 })
+          })
+
+          model.nodes.forEach(function (n, i) {
+            var id = 'n' + i + '-' + now
+            ids[n.uid] = id
+            var x = n.x * S; var y = n.y * S; var w = n.w * S; var h = n.h * S
+            if (!model.tiles) {
+              var box = MURAL_BOX[n.type] || MURAL_BOX.page
+              var lines = [{ text: n.title, bold: true }]
+              if (n.sub) lines.push({ text: n.sub })
+              textWidget(id, x, y, w, h, lines, { size: 24, bg: box.bg, border: box.border, thick: box.thick, align: n.type === 'outcome' ? 'center' : 'left' })
+              return
+            }
+            textWidget('l' + i + '-' + now, x, n.labelY * S, w, (n.y - n.labelY) * S, [{ text: n.title, bold: true }], { size: 26 })
+            if (sizes[i]) {
+              var props = muralBaseProps(now)
+              props.aspectRatio = w / h
+              props.border = true; props.contentPrivate = false; props.footer = ''
+              props.link = null; props.mask = null
+              props.naturalHeight = sizes[i].h; props.naturalWidth = sizes[i].w
+              props.photoURL = sizes[i].uri
+              props.privateImage = false; props.scanning = false; props.showCaption = true
+              props.tags = []; props.thumbURL = ''
+              widgets.push({
+                height: h, id: id, invisible: false, owner: MURAL_OWNER, rotation: 0,
+                stackingOrder: order++, type: 'murally.widget.PhotoWidget', width: w, x: x, y: y, properties: props
+              })
+            } else {
+              textWidget(id, x, y, w, h, [{ text: n.note }], { size: 24, align: 'center', bg: 'rgba(243,242,241,1)', border: '#b1b4b6', thick: 2 })
+            }
+            if (n.sub) textWidget('s' + i + '-' + now, x, y + h + 8, w, 64, [{ text: n.sub }], { size: 20 })
+          })
+
+          model.arrows.forEach(function (a, i) {
+            var pts = a.points.map(function (p) { return { x: p.x * S, y: p.y * S } })
+            var bx = Math.min.apply(null, pts.map(function (p) { return p.x }))
+            var by = Math.min.apply(null, pts.map(function (p) { return p.y }))
+            var mx = Math.max.apply(null, pts.map(function (p) { return p.x }))
+            var my = Math.max.apply(null, pts.map(function (p) { return p.y }))
+            var props = muralBaseProps(now)
+            props.title = a.label
+            props.arrowType = 2
+            props.startRefId = ids[a.to]   // arrowhead end = the target page
+            props.endRefId = ids[a.from]
+            props.startTipType = 'arrow-solid'; props.endTipType = 'circle-solid'
+            props.tip = 2
+            props.points = pts.map(function (p) { return { x: p.x - bx, y: p.y - by } })
+            props.stackable = true
+            props.strategy = { fixed: false, type: 'orthogonal' }
+            props.strokeColor = a.dashed ? '#505a5f' : '#1d70b8'
+            props.strokeStyle = a.dashed ? 'dashed' : 'solid'
+            props.strokeWidth = 3
+            widgets.push({
+              height: Math.max(1, my - by), id: 'a' + i + '-' + now, invisible: false,
+              owner: MURAL_OWNER, rotation: 0, stackingOrder: 1000 + i, type: 'murally.widget.arrow',
+              width: Math.max(1, mx - bx), x: bx, y: by, properties: props
+            })
+          })
+
+          var payload = {
+            canvasLink: MURAL_SOURCE_LINK, isAleActivated: false, isTemplate: false, labels: [],
+            muralId: MURAL_SOURCE_ID, tags: [], widgets: widgets, zone: 'eu'
+          }
+          var b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/=+$/, '')
+          var html = "<meta charset='utf-8'>" + '<murally hiddenContent="mly://' + b64 + '"></murally>'
+          muralCache[view] = html
+          return html
+        })
+      }
+
+      var muralBtn = document.querySelector('[data-sm-mural]')
+      var muralLabel = muralBtn.textContent
+      muralBtn.addEventListener('click', function () {
+        var view = views.filter(function (v) { return !document.getElementById('sm-map-' + v).hidden })[0] || views[0]
+        muralBtn.textContent = 'Preparing…'
+        buildMuralPayload(view).then(function (html) {
+          return navigator.clipboard.write([new ClipboardItem({
+            'text/html': new Blob([html], { type: 'text/html' }),
+            'text/plain': new Blob(['Sitemap — paste into Mural'], { type: 'text/plain' })
+          })])
+        }).then(function () {
+          muralBtn.textContent = 'Copied — paste into Mural'
+          setTimeout(function () { muralBtn.textContent = muralLabel }, 4000)
+        }).catch(function (err) {
+          muralBtn.textContent = 'Copy failed — click again'
+          console.error('Copy to Mural failed:', err)
+          setTimeout(function () { muralBtn.textContent = muralLabel }, 4000)
+        })
+      })
     })()
   </script>
 </body>
@@ -562,10 +815,12 @@ ${activeViews.map(function (v) {
 
 ;(async () => {
   const needsImages = activeViews.some(function (v) { return v !== 'diagram' })
-  const images = needsImages ? await buildImages() : {}
+  const images = !needsImages ? {} : REUSE_HTML ? reuseImages() : await buildImages()
   const svgs = {}
   activeViews.forEach(function (v) { svgs[v] = renderSvg(v, v === 'diagram' ? {} : images) })
-  const html = renderHtml(svgs)
+  const muralModels = {}
+  activeViews.forEach(function (v) { muralModels[v] = muralModel(v, v === 'diagram' ? {} : images) })
+  const html = renderHtml(svgs, muralModels)
   fs.writeFileSync(OUT, html)
   console.log('Wrote ' + path.relative(ROOT, OUT) + ' (' + Math.round(html.length / 1024) + ' KB) → ' + DOC_URL)
 })().catch(function (err) { console.error(err); process.exit(1) })
