@@ -247,6 +247,7 @@ function buildScenarioSvg (scenario, sIndex) {
   parts.push('</svg>')
 
   const model = {
+    group: scenario.group || '',
     name: scenario.name,
     tiles: steps.map(function (st, i) {
       return {
@@ -683,6 +684,28 @@ ${viewBlocks}
             width: t.w * MURAL_SCALE, x: t.x * MURAL_SCALE, y: t.y * MURAL_SCALE - 120,
             properties: tprops
           })
+        })
+
+        // Journey (group) and sub-journey (scenario) names above the tile labels
+        var hprops = muralBaseProps(now)
+        hprops.fontFamily = 'proxima-nova'; hprops.textAlign = 'left'; hprops.fontSize = 56
+        hprops.backgroundColor = 'rgba(255,255,255,0)'; hprops.textType = 'stickyNote'
+        hprops.bold = false; hprops.italic = false; hprops.strike = false; hprops.underline = false
+        var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;') }
+        var hhtml = '<html v="1">'
+        if (model.group) hhtml += '<div><b><span>' + esc(model.group) + '</span></b></div>'
+        hhtml += '<div><span>' + esc(model.name) + '</span></div></html>'
+        hprops.text = hhtml
+        hprops.link = null; hprops.borderColor = null; hprops.borderThickness = 0
+        hprops.cornerRadius = 0; hprops.fixedWidth = true; hprops.padding = null; hprops.shadow = false
+        var first = model.tiles[0]
+        var headH = model.group ? 180 : 100
+        widgets.push({
+          height: headH, id: 'h-' + now, invisible: false, owner: MURAL_OWNER, rotation: 0,
+          stackingOrder: 400, type: 'murally.widget.TextWidget',
+          width: 1600, x: first.x * MURAL_SCALE,
+          y: first.y * MURAL_SCALE - 120 - 40 - headH,
+          properties: hprops
         })
 
         model.arrows.forEach(function (a, i) {
