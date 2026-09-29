@@ -4,13 +4,17 @@
  * skill for other Prototype Kit teams, from the live skill in this repo, so
  * the two never drift.
  *
- * Usage: node scripts/package-userflow-skill.js [<outDir>]   (default ~/Downloads)
+ * Usage: node scripts/package-userflow-skill.js [<outDir>] [--no-zip]   (default ~/Downloads)
+ *
+ * To update the plugin in the skills repo (alex-colbeck/claude-skills):
+ *   node scripts/package-userflow-skill.js ../claude-skills/plugins --no-zip
  *
  * Writes <outDir>/userflow-diagram/ and <outDir>/userflow-diagram-skill.zip:
  * the skill's scripts, the shared Mural/PNG script beside them, the Mural
  * inspector and paste test under tools/, and SKILL.md with every
  * <!-- repo-only --> block removed. Fails if anything specific to this repo
- * is left in the copy.
+ * is left in the copy. A .claude-plugin/ folder already in the output (the
+ * plugin manifest, kept in the skills repo) is left alone.
  */
 const fs = require('fs')
 const path = require('path')
@@ -19,7 +23,9 @@ const { execFileSync } = require('child_process')
 
 const ROOT = path.join(__dirname, '..')
 const SKILL = path.join(ROOT, '.claude', 'skills', 'userflow-diagram')
-const outDir = path.resolve(process.argv[2] || path.join(os.homedir(), 'Downloads'))
+const args = process.argv.slice(2)
+const noZip = args.includes('--no-zip')
+const outDir = path.resolve(args.filter(function (a) { return a.charAt(0) !== '-' })[0] || path.join(os.homedir(), 'Downloads'))
 const dest = path.join(outDir, 'userflow-diagram')
 const zipPath = path.join(outDir, 'userflow-diagram-skill.zip')
 
@@ -38,7 +44,10 @@ const FILES = [
 // Strings that only make sense in this repo. None may reach the copy.
 const REPO_ONLY = [/repo-only/, /pEPR/, /\/v3\//, /app\/docs/, /\.claude\/skills\/_shared/, /sitemap-diagram/, /content-designer/, /cdp-/]
 
-fs.rmSync(dest, { recursive: true, force: true })
+fs.mkdirSync(dest, { recursive: true })
+fs.readdirSync(dest).forEach(function (name) {
+  if (name !== '.claude-plugin') fs.rmSync(path.join(dest, name), { recursive: true, force: true })
+})
 fs.mkdirSync(path.join(dest, 'tools'), { recursive: true })
 
 for (const [from, to] of FILES) fs.copyFileSync(from, path.join(dest, to))
@@ -58,6 +67,9 @@ if (problems.length) {
   process.exit(1)
 }
 
-fs.rmSync(zipPath, { force: true })
-execFileSync('zip', ['-rq', zipPath, 'userflow-diagram'], { cwd: outDir })
-console.log('Wrote ' + dest + '\nWrote ' + zipPath)
+console.log('Wrote ' + dest)
+if (!noZip) {
+  fs.rmSync(zipPath, { force: true })
+  execFileSync('zip', ['-rq', zipPath, 'userflow-diagram'], { cwd: outDir })
+  console.log('Wrote ' + zipPath)
+}
