@@ -49,5 +49,10 @@ module.exports = {
   outPath: function (flow) { return path.join(root, fill(config.out, flow)) },
   urlFor: function (flow) { return fill(config.url, flow) },
   // The folder flows are built into, above any {topic} — searched for .flow.json
-  flowsDir: function () { return path.join(root, config.out.split('{')[0]) }
+  flowsDir: function () { return path.join(root, config.out.split('{')[0]) },
+  // Load a package (playwright) from the project, not from wherever this
+  // skill is installed — a plugin lives outside the project's node_modules.
+  requireFromProject: function (name) {
+    return require('module').createRequire(path.join(root, 'package.json'))(name)
+  }
 }

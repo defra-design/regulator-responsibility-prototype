@@ -4,6 +4,10 @@ Turns a journey in your GOV.UK Prototype Kit prototype into a userflow
 diagram. Each scenario is a row of screenshots, with an arrow from the button
 that was clicked to the screen it opens.
 
+This skill is for GOV.UK Prototype Kit prototypes only. It relies on how the
+kit serves pages and files, and on its GOV.UK Frontend styles, so it will not
+work in other projects.
+
 Each diagram is one HTML page served by your prototype. Every scenario has 2
 buttons:
 
@@ -30,6 +34,9 @@ buttons:
    `~/.claude/skills/` instead.
 2. Start your prototype with `npm run dev`.
 3. Start Claude Code from the prototype folder.
+
+The first time you use it, Claude checks your prototype is set up (the
+kit, Playwright, the prototype running) and helps you fix anything missing.
 
 ## Use it
 
@@ -76,10 +83,14 @@ inspecting the clipboard, and has been tested by pasting into real boards.
 If a Mural update breaks it, use `tools/clipboard-inspector.html` to capture
 what Mural copies now, and compare it with what `doc-export-client.js` writes.
 
+You don't need to set anything up for Mural: click Copy to Mural, then
+paste into any board you can edit.
+
 Each paste carries 3 IDs that Mural adds to anything copied: an owner, a
 board ID and a board link. They're blank by default, which pastes fine. To
-fill them in, copy an object out of your own Mural board with the clipboard
-inspector and use the `mural` setting:
+fill them in, ask Claude to "connect the userflow skill to my Mural". It
+walks you through copying an object out of your board with the clipboard
+inspector, then adds the `mural` setting:
 
 ```json
 "mural": { "owner": "<your user id>", "muralId": "<board id>", "canvasLink": "<board link>" }

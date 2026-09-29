@@ -41,8 +41,21 @@ const FILES = [
   [path.join(ROOT, 'app', 'assets', 'mural-paste-test.html'), 'tools/mural-paste-test.html']
 ]
 
-// Strings that only make sense in this repo. None may reach the copy.
-const REPO_ONLY = [/repo-only/, /pEPR/, /\/v3\//, /app\/docs/, /\.claude\/skills\/_shared/, /sitemap-diagram/, /content-designer/, /cdp-/]
+// Anything that identifies this prototype, Defra or its people. None may
+// reach the copy — every copied file is checked.
+const REPO_ONLY = [
+  /repo-only/, /pEPR/, /\/v3\//, /app\/docs/, /\.claude\/skills\/_shared/, /sitemap-diagram/, /content-designer/, /cdp-/i,
+  /defra/i, /environment agency/i, /regulator/i, /uc5ab/, /mural\.co\/t\//, /orgId/, /certificat/i, /complian/i, /colbeck/i
+]
+
+// The Mural provenance IDs this repo pastes with (a user id and a board in
+// the Defra workspace) are blanked in the copy. Empty strings paste fine;
+// null does not (tested 28 Sep 2026).
+function blankMuralIds (text) {
+  return text
+    .replace(/(var (?:MURAL_OWNER|MURAL_SOURCE_ID|MURAL_SOURCE_LINK|OWNER) = )'[^']*'/g, "$1''")
+    .replace(/((?:canvasLink|muralId): )'[^']*'/g, "$1''")
+}
 
 fs.mkdirSync(dest, { recursive: true })
 fs.readdirSync(dest).forEach(function (name) {
@@ -50,13 +63,16 @@ fs.readdirSync(dest).forEach(function (name) {
 })
 fs.mkdirSync(path.join(dest, 'tools'), { recursive: true })
 
-for (const [from, to] of FILES) fs.copyFileSync(from, path.join(dest, to))
+for (const [from, to] of FILES) fs.writeFileSync(path.join(dest, to), blankMuralIds(fs.readFileSync(from, 'utf8')))
+// A block that fills whole lines goes with its lines; one inside a line
+// leaves the rest of the line alone.
 const skillMd = fs.readFileSync(path.join(SKILL, 'SKILL.md'), 'utf8')
-  .replace(/<!-- repo-only -->[\s\S]*?<!-- \/repo-only -->\n?/g, '')
+  .replace(/^[ \t]*<!-- repo-only -->[\s\S]*?<!-- \/repo-only -->[ \t]*\n/gm, '')
+  .replace(/<!-- repo-only -->[\s\S]*?<!-- \/repo-only -->/g, '')
 fs.writeFileSync(path.join(dest, 'SKILL.md'), skillMd)
 
 const problems = []
-for (const f of ['SKILL.md', 'README.md', 'capture-flow.js', 'build-flow-diagram.js', 'refresh-flow.js', 'project.js']) {
+for (const f of ['SKILL.md'].concat(FILES.map(function (x) { return x[1] }))) {
   const text = fs.readFileSync(path.join(dest, f), 'utf8')
   REPO_ONLY.forEach(function (re) {
     text.split('\n').forEach(function (line, i) { if (re.test(line)) problems.push(f + ':' + (i + 1) + '  ' + line.trim()) })

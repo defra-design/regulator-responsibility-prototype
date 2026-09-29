@@ -434,7 +434,7 @@ const html = `<!DOCTYPE html>
     .flow-scroll svg { display: block; }
     .flow-views .govuk-radios__label { white-space: nowrap; }
     @media print {
-      .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer, .govuk-button, .flow-views { display: none; }
+      .govuk-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .govuk-footer, .govuk-button, .flow-views { display: none; }
     }
   </style>
 </head>
@@ -444,12 +444,17 @@ const html = `<!DOCTYPE html>
   <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
 
   <header class="govuk-header" data-module="govuk-header">
-    <div class="govuk-header__container govuk-width-container">
-      <div class="govuk-header__content">
-        <a href="${esc(project.config.homeHref)}" class="govuk-header__link govuk-header__service-name">${esc(project.config.serviceName)}</a>
+    <div class="govuk-header__container govuk-width-container"></div>
+  </header>
+  <section class="govuk-service-navigation" aria-label="Service information" data-module="govuk-service-navigation">
+    <div class="govuk-width-container">
+      <div class="govuk-service-navigation__container">
+        <span class="govuk-service-navigation__service-name">
+          <a href="${esc(project.config.homeHref)}" class="govuk-service-navigation__link">${esc(project.config.serviceName)}</a>
+        </span>
       </div>
     </div>
-  </header>
+  </section>
 
   <div class="flow-container">
     <div class="govuk-phase-banner">
@@ -459,7 +464,7 @@ const html = `<!DOCTYPE html>
       </p>
     </div>
 
-    <a href="${esc(project.config.homeHref)}" class="govuk-back-link">&larr; ${esc(project.config.homeLabel)}</a>
+    <a href="${esc(project.config.homeHref)}" class="govuk-back-link">${esc(project.config.homeLabel)}</a>
 
     <main class="govuk-main-wrapper" id="main-content">
       <span class="govuk-caption-xl">Userflow diagram</span>

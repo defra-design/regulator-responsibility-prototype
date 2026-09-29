@@ -39,9 +39,8 @@
 const path = require('path')
 const fs = require('fs')
 const crypto = require('crypto')
-const { chromium } = require('playwright')
-
 const project = require('./project')
+const { chromium } = project.requireFromProject('playwright')
 const BASE = process.env.PROTOTYPE_URL || project.config.baseUrl
 const VIEWPORT = { width: 1280, height: 900 }
 const SCALE = Number(process.env.CAPTURE_SCALE || 2)

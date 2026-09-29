@@ -1,7 +1,8 @@
 ---
 name: userflow-diagram
 description: >
-  Build a visual userflow diagram from prototype screens: each scenario is a
+  For GOV.UK Prototype Kit prototypes only. Build a visual userflow diagram
+  from prototype screens: each scenario is a
   lane of screenshots with arrows drawn from the actual button on one screen
   to the next screen, and a label per screen. Output is one self-contained
   HTML page served by the prototype, with "Download as PNG" and "Copy to
@@ -45,6 +46,55 @@ library: `out` is `app/docs/{topic}/flows/{slug}.html`, served at
 `/docs/{topic}/flows/{slug}`, and `<skill>` is `.claude/skills/userflow-diagram`.
 <!-- /repo-only -->
 
+## First-time setup: connect the skill to the project
+
+Run these checks at the start of every use; they take seconds, and after
+the first time they all pass. Fix what fails with the user, then carry on.
+Work from the project root (the folder with `package.json`).
+
+1. **It is a GOV.UK Prototype Kit.** `package.json` lists
+   `govuk-prototype-kit` in `dependencies`. If it doesn't, stop: tell the user
+   this skill is for GOV.UK Prototype Kit prototypes only, and why (it relies
+   on how the kit serves `app/assets/` at `/public/` and on its GOV.UK
+   Frontend styles).
+2. **Playwright is installed.** Check with
+   `node -e "require.resolve('playwright')"`. If it fails, ask before
+   installing, then run
+   `npm install --save-dev playwright && npx playwright install chromium`.
+   It is a development tool only; it is never part of the prototype itself.
+3. **The prototype is running.** `curl -s -o /dev/null -w "%{http_code}" <baseUrl>/`
+   should give `200`. If not, ask the user to start it with `npm run dev` in
+   another terminal (it keeps running, so don't start it yourself). If it
+   runs on a port other than 3000, set `baseUrl` (step 4).
+4. **Settings, only if needed.** The defaults suit most prototypes: diagrams
+   are saved to `app/assets/flows/` and open at `/public/flows/<slug>.html`.
+   Only when the user wants something different (another port, another
+   folder, their service name in the diagram header), copy
+   `<skill>/userflow-diagram.config.example.json` to the project root as
+   `userflow-diagram.config.json` and change just those settings. Commit it,
+   so colleagues get the same setup.
+
+**Mural is optional.** Copy to Mural needs no setup and no Mural account on
+the prototype's side: the button copies to the clipboard and the user
+pastes into any board they can edit. Each paste carries 3 blank IDs (owner,
+board ID, board link), which Mural accepts. Only if the user asks for
+pastes to carry their own Mural details:
+
+1. Ask them to copy any object out of their Mural board (select it, then
+   Cmd+C or Ctrl+C).
+2. Open `<skill>/tools/clipboard-inspector.html` in their browser (it works
+   straight from the file), paste into it, click **Download JSON**, and give
+   you the file's full path.
+3. Read the file. Its `mly://` value is base64 JSON: take `muralId`,
+   `canvasLink` and any widget's `owner`, and put them in the settings as
+   `"mural": { "owner": "…", "muralId": "…", "canvasLink": "…" }`. Use empty
+   strings, never `null`, for any left blank: `null` stops the paste working.
+4. Rebuild the diagram and ask the user to paste one scenario into a board.
+   Only a real paste proves it works.
+
+These details identify the user and their board, so they belong in the
+project's settings file, never in the skill's own files.
+
 ## Start here: all user flows or a single journey?
 
 Before anything else, ask two things. Skip a question only when the user's
@@ -57,7 +107,7 @@ request already answers it.
      one lane per scenario (happy path, error path, cancel path…).
 2. **Start URL** — ask in plain text (a URL can't be a fixed option):
    - Sitemap: "What's the URL of the root page the map starts from?" — e.g. a
-     regulator index. It becomes the sitemap's `hub`.
+     service's start page. It becomes the sitemap's `hub`.
    - Single journey: "What's the URL of the page the journey starts from?" —
      it becomes the first step of every scenario.
 
@@ -87,7 +137,7 @@ Then branch:
   errors) are captured exactly as a user reaches them. Each scenario gets a
   fresh browser session.
 - Screens shared by several scenarios are captured per scenario, so
-  session-dependent state (allocation, banners) is always accurate.
+  session-dependent state (answers, banners) is always accurate.
 
 ## Workflow
 
@@ -98,7 +148,7 @@ manifest land in the project.
 Start from the URL the user gave. Establish: which journey, which
 persona/context, and which scenarios (paths) to show. Read the relevant routes/templates to find real URLs and the
 selectors of the buttons that link the screens. If a page needs data (e.g.
-`?orgId=`), pull a valid id from the relevant list/data file first. Confirm
+`?id=`), pull a valid id from the relevant list/data file first. Confirm
 scope with the user only if genuinely ambiguous.
 
 ### 2. Write the flow manifest
@@ -107,26 +157,27 @@ Save it beside the built page, as `<out>` with `.flow.json` in place of
 
 ```json
 {
-  "title": "Accept a certificate",
-  "description": "One-line summary shown in the docs index.",
-  "topic": "certificates-of-compliance",
-  "slug": "accept-certificate",
+  "title": "Apply for a licence",
+  "description": "One-line summary.",
+  "topic": "apply",
+  "slug": "apply-for-a-licence",
   "date": "YYYY-MM-DD",
   "scenarios": [
     {
-      "name": "Happy path — Basic user accepts",
+      "name": "Happy path — applicant sends their application",
       "description": "Optional context line.",
       "steps": [
         {
-          "id": "certificates",
-          "url": "/certificates",
-          "label": "Certificates list",
+          "id": "start",
+          "url": "/start",
+          "label": "Start page",
           "note": "Optional short line under the label",
           "setup": [ { "goto": "/..." }, { "check": "#chk" }, { "fill": ["#field", "value"] }, { "click": "text=Continue" } ],
-          "next": [ { "click": "a[href*=\"certificate-details\"]", "to": "details", "label": "View certificate" } ]
+          "next": [ { "click": "text=Start now", "to": "name", "label": "Start now" } ]
         },
-        { "id": "details", "url": "/certificate-details", "label": "Certificate details", "next": [ { "click": "text=Accept certificate", "label": "Accept" } ] },
-        { "id": "confirm", "label": "Confirmation" }
+        { "id": "name", "url": "/name", "label": "Your name", "next": [ { "click": "text=Continue", "label": "Continue" } ] },
+        { "id": "check", "url": "/check-answers", "label": "Check your answers", "next": [ { "click": "text=Accept and send", "label": "Accept and send" } ] },
+        { "id": "confirmation", "label": "Application complete" }
       ]
     }
   ]
@@ -142,7 +193,7 @@ Manifest rules:
   entries beyond the first draw arrows only, they don't drive.
 - `url` on a click-reached step is optional but recommended — capture warns if
   the click landed somewhere else (catches wrong selectors).
-- Prefer robust selectors: `text="Accept certificate"`, `a[href*="..."]`,
+- Prefer robust selectors: `text="Start now"`, `a[href*="..."]`,
   `main .govuk-button` — not nth-child chains.
 - `group` (optional, on a scenario) sections the page: consecutive scenarios
   with the same `group` sit under one large heading with a heavy section break
@@ -151,11 +202,11 @@ Manifest rules:
   group heading. Flows without groups render as before.
 - `views` (optional, in place of top-level `scenarios`) puts several
   services in one doc — e.g. `[{ "id": "current", "label": "Current service",
-  "scenarios": [...] }, { "id": "option-2", "label": "CDP design", "scenarios": [...] }]`.
+  "scenarios": [...] }, { "id": "redesign", "label": "Redesign", "scenarios": [...] }]`.
   Radios at the top switch views (`viewsLegend` is their legend,
   `defaultView` the first shown; the choice is remembered per browser).
-  A sitemap model that captures a views manifest names the view it uses with
-  `captureView`.<!-- repo-only --> Example: `app/docs/cdp-across-journeys/flows/regulator-journeys.flow.json`.<!-- /repo-only -->
+  <!-- repo-only -->A sitemap model that captures a views manifest names the view it uses with
+  `captureView`. Example: `app/docs/cdp-across-journeys/flows/regulator-journeys.flow.json`.<!-- /repo-only -->
 - **Fixed screens** for a service the script can't drive (the live service):
   give a step `"screenshot": "<repo path to PNG>"` (2× by default,
   `screenshotScale` to override) and each `next` a `"rect": {x,y,w,h}` in
@@ -297,8 +348,9 @@ Caveats:
 - Element positions are recorded with the page scrolled to the top; below-fold
   buttons work because full-page screenshots share the same coordinate space.
 - Needs `playwright` in the project (`npm install --save-dev playwright &&
-  npx playwright install chromium`); run scripts from the project root (or set
-  `NODE_PATH=<project>/node_modules`).
+  npx playwright install chromium`). The scripts load it from the project,
+  so they work wherever the skill is installed; run them from the project
+  root.
 - In-page interactions that don't navigate (tabs, accordions) can't be a
   `next` step — use `setup` actions to put a screen into the wanted state
   instead.

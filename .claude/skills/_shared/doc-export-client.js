@@ -1,6 +1,6 @@
 /*
  * doc-export-client.js — the browser side of "Download as PNG" and
- * "Copy to Mural", shared by the userflow-diagram and sitemap-diagram skills.
+ * "Copy to Mural", shared by the diagram skills.
  * Each builder inlines this file into the page it writes (the docs are
  * self-contained), so a fix here reaches a doc the next time it is built.
  *
