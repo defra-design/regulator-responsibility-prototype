@@ -42,6 +42,20 @@ const crypto = require('crypto')
 const project = require('./project')
 const { chromium } = project.requireFromProject('playwright')
 const BASE = process.env.PROTOTYPE_URL || project.config.baseUrl
+
+// A capture clicks through and submits forms, which is fine on a prototype
+// and would change real records on a live service. So it only runs against an
+// address on this computer, unless the settings say it is a hosted prototype.
+const ORIGIN = new URL(BASE).origin
+const hosted = typeof project.config.hostedPrototype === 'string' && project.config.hostedPrototype
+  ? new URL(project.config.hostedPrototype).origin : null
+if (!['localhost', '127.0.0.1', '[::1]'].includes(new URL(BASE).hostname) && ORIGIN !== hosted) {
+  console.error('Refusing to capture ' + ORIGIN + ': it is not on this computer.\n' +
+    'A capture clicks buttons and submits forms, which would change data on a live service, so it only runs against a prototype.\n' +
+    'If this is a prototype hosted online, set "hostedPrototype": "' + ORIGIN + '" in userflow-diagram.config.json.\n' +
+    'To screenshot a live service, use the capture-a-site skill, which never changes data.')
+  process.exit(1)
+}
 const VIEWPORT = { width: 1280, height: 900 }
 const SCALE = Number(process.env.CAPTURE_SCALE || 2)
 
@@ -69,6 +83,26 @@ if (!flowPath || !outDir) {
 const flow = JSON.parse(fs.readFileSync(flowPath, 'utf8'))
 fs.mkdirSync(outDir, { recursive: true })
 const repoRoot = project.root
+
+// Every address the capture opens stays on the prototype. Built with URL, so
+// a path like "@other.example/x" can't turn into another host.
+function onPrototype (p) {
+  const to = new URL(p, BASE)
+  if (to.origin !== ORIGIN) throw new Error('refused to leave the prototype for ' + to.origin)
+  return to.href
+}
+// Fixed screenshots must come from inside the project: screens of a live
+// service captured elsewhere can show real people's details, and whatever is
+// read here is built into a page the project commits.
+function projectFile (p) {
+  const root = fs.realpathSync(repoRoot)
+  const file = fs.realpathSync(path.resolve(repoRoot, p))
+  const rel = path.relative(root, file)
+  if (rel.startsWith('..') || path.isAbsolute(rel)) throw new Error('screenshot ' + p + ' is outside the project')
+  return file
+}
+// Step ids name files, so only safe characters
+function safeId (id) { return String(id).replace(/[^A-Za-z0-9_-]/g, '-') }
 const scenarios = flow.views
   ? flow.views.reduce(function (acc, v) { return acc.concat(v.scenarios) }, [])
   : flow.scenarios
@@ -96,7 +130,7 @@ async function visibleLocator (page, selector) {
 async function runSetup (page, actions) {
   for (const a of actions || []) {
     if (a.goto) {
-      await page.goto(BASE + a.goto, { waitUntil: 'load', timeout: 20000 })
+      await page.goto(onPrototype(a.goto), { waitUntil: 'load', timeout: 20000 })
     } else if (a.click) {
       const loc = await visibleLocator(page, a.click)
       await Promise.all([
@@ -119,6 +153,16 @@ async function runSetup (page, actions) {
     const scenario = scenarios[si]
     console.log('Scenario ' + (si + 1) + ': ' + scenario.name)
     const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: SCALE })
+    // A click or redirect that would take the capture off the prototype is
+    // stopped, so setup steps never run on another site.
+    await context.route('**/*', function (route) {
+      const req = route.request()
+      if (req.isNavigationRequest() && req.frame() === req.frame().page().mainFrame() && new URL(req.url()).origin !== ORIGIN) {
+        warn('blocked a page leaving the prototype for ' + new URL(req.url()).origin)
+        return route.abort('blockedbyclient')
+      }
+      return route.continue()
+    })
     const page = await context.newPage()
     let arrivedByClick = false
 
@@ -128,13 +172,13 @@ async function runSetup (page, actions) {
         arrivedByClick = false
         if (!step.screenshot) { console.log('  - ' + step.id + ' (not captured)'); continue }
         try {
-          const src = path.join(repoRoot, step.screenshot)
+          const src = projectFile(step.screenshot)
           const size = pngSize(src)
           const scale = Number(step.screenshotScale) || 2
           step.pageW = size.w / scale
           step.pageH = size.h / scale
           step.contentSig = crypto.createHash('sha1').update(size.buf).digest('hex').slice(0, 16)
-          step.image = (si + 1) + '-' + (i + 1) + '-' + step.id + '.png'
+          step.image = (si + 1) + '-' + (i + 1) + '-' + safeId(step.id) + '.png'
           // Keep only what the diagram shows (maxHeight, stretched to reach the
           // lowest arrow source) at the capture scale, so tall full-page
           // screenshots don't bloat the doc
@@ -180,7 +224,7 @@ async function runSetup (page, actions) {
       try {
         if (!arrivedByClick) {
           if (!step.url) throw new Error('step "' + step.id + '" has no url and was not reached by a click')
-          const res = await page.goto(BASE + step.url, { waitUntil: 'load', timeout: 20000 })
+          const res = await page.goto(onPrototype(step.url), { waitUntil: 'load', timeout: 20000 })
           if (!res || res.status() !== 200) throw new Error('HTTP ' + (res ? res.status() : 'none') + ' for ' + step.url)
         } else if (step.url) {
           const actualPath = new URL(page.url()).pathname
@@ -223,7 +267,7 @@ async function runSetup (page, actions) {
           }
         }
 
-        step.image = (si + 1) + '-' + (i + 1) + '-' + step.id + '.png'
+        step.image = (si + 1) + '-' + (i + 1) + '-' + safeId(step.id) + '.png'
         await page.screenshot({ path: path.join(outDir, step.image), fullPage: true })
         console.log('  ✓ ' + step.image + ' (' + dims.w + 'x' + dims.h + ')')
 

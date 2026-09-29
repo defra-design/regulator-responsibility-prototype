@@ -30,6 +30,7 @@ from its root. Without one, the defaults suit any GOV.UK Prototype Kit:
 | Setting | Default | What it sets |
 |---|---|---|
 | `baseUrl` | `http://localhost:3000` | Where the prototype runs (`PROTOTYPE_URL` overrides) |
+| `hostedPrototype` | none | The address of a prototype hosted online, for example `"https://my-prototype.example.com"`, to allow capturing it. A capture clicks and submits forms, so it refuses any other address that isn't on this computer |
 | `out` | `app/assets/flows/{slug}.html` | Where a built diagram is written; `{topic}` and `{slug}` come from the manifest |
 | `url` | `/public/flows/{slug}.html` | Where the prototype serves it |
 | `serviceName` | `Userflow diagrams` | Header of the diagram page |
@@ -79,12 +80,13 @@ pastes into any board they can edit. Each paste carries 3 blank IDs (owner,
 board ID, board link), which Mural accepts. Only if the user asks for
 pastes to carry their own Mural details:
 
-1. Ask them to copy any object out of their Mural board (select it, then
-   Cmd+C or Ctrl+C).
+1. Ask them to add one empty sticky note to their Mural board, then select
+   it and copy it (Cmd+C or Ctrl+C). The copy carries whatever is selected,
+   so an empty note keeps their board's content out of it.
 2. Open `<skill>/tools/clipboard-inspector.html` in their browser (it works
    straight from the file), paste into it, click **Download JSON**, and give
    you the file's full path.
-3. Read the file. Its `mly://` value is base64 JSON: take `muralId`,
+3. Read the file, then ask them to delete it. Its `mly://` value is base64 JSON: take `muralId`,
    `canvasLink` and any widget's `owner`, and put them in the settings as
    `"mural": { "owner": "<user id>", "muralId": "<board id>", "canvasLink": "<board link>" }`. Use empty
    strings, never `null`, for any left blank: `null` stops the paste working.
@@ -92,7 +94,10 @@ pastes to carry their own Mural details:
    Only a real paste proves it works.
 
 These details identify the user and their board, so they belong in the
-project's settings file, never in the skill's own files.
+project's settings file, never in the skill's own files. Before adding them,
+tell the user they're built into every diagram page, which the project
+commits and may host online where others can read them. Blank IDs work, so
+only add them if the user is happy with that.
 
 ## Start here: all user flows or a single journey?
 
@@ -206,7 +211,11 @@ Manifest rules:
   `defaultView` the first shown; the choice is remembered per browser).
   <!-- repo-only -->A sitemap model that captures a views manifest names the view it uses with
   `captureView`. Example: `app/docs/cdp-across-journeys/flows/regulator-journeys.flow.json`.<!-- /repo-only -->
-- **Fixed screens** for a service the script can't drive (the live service):
+- **Fixed screens** for a service the script can't drive (the live service).
+  The PNG must be inside the project, and it is built into a page the
+  project commits, so only use screens that show test or made-up data.
+  Check each one by eye for real people's names, emails, addresses or
+  references first:
   give a step `"screenshot": "<repo path to PNG>"` (2× by default,
   `screenshotScale` to override) and each `next` a `"rect": {x,y,w,h}` in
   CSS px of that screenshot, found by eye. They are cropped to what the
@@ -217,6 +226,8 @@ Manifest rules:
 - `maxHeight` (CSS px) on a step crops very tall pages in the diagram; the
   crop auto-extends to keep the arrow's source button visible and renders a
   "Page continues" note.
+- `setup` `fill` values are test data: use made-up details, never a real
+  person's name, email or reference.
 - `label`/`note`/arrow `label`s are **new copy you are writing** — keep them
   short and plain<!-- repo-only -->, and run the `content-designer` agent over them<!-- /repo-only -->. Do not touch
   prototype copy.

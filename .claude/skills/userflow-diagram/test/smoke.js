@@ -23,6 +23,9 @@ const KIT = process.env.KIT_DIR
 const SKILL = process.env.SKILL_DIR
 const URL = process.env.PROTOTYPE_URL
 if (!KIT || !SKILL || !URL) { console.error('Set KIT_DIR, SKILL_DIR and PROTOTYPE_URL'); process.exit(1) }
+// Only ever run inside a kit made by the skills repo's test runner: this test
+// copies pages over the kit's own.
+if (!fs.existsSync(path.join(KIT, '.skills-new-kit'))) { console.error('KIT_DIR is not a kit made by scripts/test-in-new-kit.js: refusing to change it'); process.exit(1) }
 
 function check (ok, what) {
   console.log((ok ? '  ✓ ' : '  ✗ ') + what)
@@ -52,6 +55,29 @@ function check (ok, what) {
       ]
     }]
   }, null, 2))
+
+  // A capture clicks and submits, so it must refuse an address that isn't local
+  let refusedRemote = false
+  try {
+    execFileSync('node', [path.join(SKILL, 'capture-flow.js'), path.join(flowsDir, 'smoke-test.flow.json'), os.tmpdir()], {
+      cwd: KIT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: Object.assign({}, process.env, { PROTOTYPE_URL: 'https://www.example.com' })
+    })
+  } catch (e) { refusedRemote = /Refusing to capture/.test(String(e.stderr)) }
+  check(refusedRemote, 'refuses to capture an address that is not on this computer')
+
+  // A step can't take the capture to another site: a full address is refused,
+  // and "@other.example" (which glued onto the base would change the host)
+  // stays a path on the prototype
+  const offsite = path.join(os.tmpdir(), 'userflow-offsite-' + process.pid + '.flow.json')
+  fs.writeFileSync(offsite, JSON.stringify({ title: 'Offsite', slug: 'offsite', scenarios: [
+    { name: 'full', steps: [{ id: 'a', url: 'https://www.example.com/', label: 'a' }] },
+    { name: 'at', steps: [{ id: 'b', url: '@www.example.com/', label: 'b' }] }
+  ] }))
+  let out = ''
+  try { out = execFileSync('node', [path.join(SKILL, 'capture-flow.js'), offsite, fs.mkdtempSync(path.join(os.tmpdir(), 'offsite-'))], { cwd: KIT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }) } catch (e) { out = String(e.stdout) + String(e.stderr) }
+  fs.rmSync(offsite)
+  check(/refused to leave the prototype for https:\/\/www\.example\.com/.test(out), 'refuses a step address on another site')
+  check(/HTTP 404 for @www\.example\.com/.test(out) && !/step "b" FAILED: refused/.test(out), 'an "@other-site" step address stays on the prototype')
 
   const shots = fs.mkdtempSync(path.join(os.tmpdir(), 'userflow-smoke-'))
   const run = function (script, args) {

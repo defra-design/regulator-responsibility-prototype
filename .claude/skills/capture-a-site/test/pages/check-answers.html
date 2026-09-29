@@ -1,0 +1,8 @@
+{% extends "layouts/main.html" %}
+{% block content %}
+<div class="govuk-grid-row"><div class="govuk-grid-column-two-thirds">
+  <h1 class="govuk-heading-l">[Heading]</h1>
+  {{ govukSummaryList({ rows: [{ key: { text: "[Key]" }, value: { text: data['full-name'] } }] }) }}
+  {{ govukButton({ text: "Accept and send", href: "/confirmation" }) }}
+</div></div>
+{% endblock %}

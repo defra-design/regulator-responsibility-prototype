@@ -19,11 +19,11 @@ description: >
 
 Drive a real, signed-in website with Playwright and capture every screen of
 every user flow into
-`~/Desktop/<site>-screens/<NN-journey>/<NN-sub-journey>/<NN-step>.png`, with a
+`~/capture-a-site/<host>-screens/<NN-journey>/<NN-sub-journey>/<NN-step>.png`, with a
 `manifest.json`, a `README.md` table per journey and sub-journey, and an
-`index.html` with the screens inline. `<site>` is the first part of the host
-name, for example `~/Desktop/service-screens/` for
-`service.example.gov.uk`. Works for any URL; the flow file describes the
+`index.html` with the screens inline. `<host>` is the service's host name,
+for example `~/capture-a-site/service.example.gov.uk-screens/`. The screens
+don't go on the Desktop, which is often synced to a cloud service. Works for any URL; the flow file describes the
 journeys. **`<skill>`** below means this skill's folder: use its full path in
 every command you give the user.
 
@@ -41,7 +41,7 @@ exception. If a capture cannot be done within them, stop and say so.
    never passes a credential in a command, a URL, an environment variable or
    a file.
 3. **Only the session is saved**: cookies and local storage, never a password.
-   It is saved at `~/.config/capture-a-site/<site>.auth.json` with mode 600, in a
+   It is saved at `~/.config/capture-a-site/<host>.auth.json` with mode 600, in a
    folder with mode 700. It still works like a key: until it expires, anyone
    who has the file is signed in as the user, and it can include the identity
    provider's single sign-on cookie. Treat it like a password.
@@ -81,10 +81,13 @@ exception. If a capture cannot be done within them, stop and say so.
 5. **No actions with side effects outside the page**: no sign out, invite,
    email, payment, upload, download of personal data, export, or change to
    account settings.
-6. **Code guards back this up, but don't replace it.** `clickButton` and
-   `clickLink` refuse final-confirm names, and `submitEmpty` refuses on a
-   confirmation page. Never work around a guard. If one blocks a step, the
-   branch ends there.
+6. **Code guards back this up, but don't replace it.** The capture browser
+   blocks every request that could change data unless a helper has just
+   checked the button and allowed that one submit. `clickButton` and
+   `clickLink` refuse final-confirm names, and follow actions like Accept or
+   Remove only when they open the next page without submitting.
+   `submitEmpty` refuses on a confirmation page. Never work around a guard,
+   including through `s.page`. If one blocks a step, the branch ends there.
 7. **If anything did change, stop the run** and tell the user at once: which
    record, which action, and the page it landed on. Record it as `SITE BUG:`
    in the manifest note if the site acted without a confirmation page.
@@ -106,8 +109,15 @@ folder with `package.json`). Fix what fails with the user, then carry on.
    `scripts/site-flows/`. Create the folder if it is missing. Flow files are
    safe to commit: they hold paths and button names, never a login.
 4. **Nothing else goes in the project.** Sessions stay in
-   `~/.config/capture-a-site/` and screens go to `~/Desktop/<site>-screens/`,
-   both outside it. The scripts refuse a session file inside the project.
+   `~/.config/capture-a-site/` and screens go to `~/capture-a-site/<host>-screens/`,
+   both outside it and readable only by the user. The scripts refuse a
+   session file inside the project.
+5. **Screens can show real people's details.** A live service shows real
+   records. Keep the screens on the user's computer: never commit them,
+   upload them, or repeat personal details from them in chat. Tell the user
+   to check each one before sharing it.
+6. **Flow files are code that runs.** Only run flow files the user or their
+   team wrote.
 
 The prototype does not need to be running: this skill captures the live
 service, not the prototype.
@@ -177,7 +187,7 @@ screens in place. Run from the project root: the scripts load
 `playwright` from the project. The start URL comes from
 `LIVE_SERVICE_URL`, else the flow file's `start`, else the last sign-in.
 Other env overrides: `LIVE_AUTH_STATE`, `LIVE_OUT_DIR`. The Bash sandbox can't
-`mkdir` or `cp` on the Desktop, but Node can write there; keep every step in Node.
+`mkdir` or `cp` outside the project, but Node can write there; keep every step in Node.
 
 ### 6. Verify, then build the index
 Read three or four PNGs (a list, a detail, an error state) to confirm they show
@@ -194,14 +204,40 @@ did, report it first. Suggest deleting the session when done:
 
 ## How the rules are enforced
 
+- The capture browser refuses every POST, PUT, PATCH and DELETE, and every
+  sign-out address, unless a guarded helper has just verified the button
+  being clicked and issued a one-time permit for that one submit.
+  Permits go only to buttons named like Continue, Search or Apply filters,
+  and to row links inside a table. The capture closes WebSockets and blocks
+  service workers. Flows get a wrapped `s.page` without Playwright's request, context
+  or routing tools. So ordinary clicks and page scripts can't change data. A
+  flow file is still code: one written to cause harm could get round any
+  guard, so only run flow files the user or their team wrote. A blocked form
+  submit stops the flow. Calls a page's own scripts make in the background,
+  such as analytics or keep-alive, are blocked too and reported, and the
+  capture carries on.
 - `login.js` opens a visible browser and saves the session only: cookies and
-  local storage, never a password.
+  local storage, never a password. Only the user can read
+  either file, from the moment it's created.
 - `login.js` and `lib.js` refuse a session path inside the working
-  directory.
-- Expired-session messages print the service's origin and path only, never
-  the identity provider's sign-in tokens.
-- `clickButton` and `clickLink` refuse final-confirm names, and
-  `submitEmpty` refuses on a confirmation page.
+  directory or the project.
+- Addresses are saved and printed without their query or fragment, so
+  sign-in codes never appear in the terminal or a file. Expired-session
+  messages show only the service's origin and path.
+- `clickButton` and `clickLink` check both the name asked for and the name
+  of the element actually clicked. They refuse final-confirm names wherever
+  they appear, so "Accept and send" is refused too. Actions like Accept,
+  Reject, Remove or Assign are followed only when they open the next page
+  without submitting. `submitEmpty` refuses on a confirmation page (an "Are
+  you sure", "Confirm", "Check your answers" or "Declaration" heading, or a
+  Yes radio) and on a button with no name.
+- `go` stays on the service's own address. A screens folder inside the
+  project is refused. `--only` and `--fresh` only touch the capture's own
+  screens folder, marked with a `.capture-a-site` file.
+- A plain link that changes data when opened isn't blocked, apart from
+  sign-out links: web pages aren't meant to work that way, and data rule 2
+  (never click something to find out what it does) covers it.
+- The screens folder is readable by the user only.
 - `capture.js` checks the session before it deletes earlier screens, so an
   expired session never loses a capture.
 - There is no mode that changes data.

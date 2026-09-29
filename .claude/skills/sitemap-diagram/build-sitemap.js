@@ -64,9 +64,14 @@ const VIEW_ORDER = ['diagram', 'shots', 'live']
 const viewConfig = {}
 ;(model.views || [{ id: 'diagram', label: 'Boxes' }, { id: 'shots', label: 'Screenshots' }]).forEach(function (v) { viewConfig[v.id] = v })
 const activeViews = VIEW_ORDER.filter(function (v) { return viewConfig[v] })
-const radioViews = (model.views || []).map(function (v) { return v.id }).filter(function (v) { return viewConfig[v] })
+const radioViews = (model.views || []).map(function (v) { return v.id }).filter(function (v) { return VIEW_ORDER.includes(v) && viewConfig[v] })
 const defaultView = model.defaultView || activeViews[0]
-const storageKey = model.storageKey || 'sm-view-' + model.slug
+// IDs go into attributes, selectors and a page script: letters, numbers, _ and - only
+const SAFE_ID = /^[A-Za-z0-9_-]+$/
+;[model.hub].concat(model.bands).concat([].concat.apply([], model.bands.map(function (b) { return b.nodes }))).forEach(function (x) {
+  if (!SAFE_ID.test(String(x.id))) throw new Error('id "' + x.id + '" may use letters, numbers, _ and - only')
+})
+const storageKey = SAFE_ID.test(model.storageKey || '') ? model.storageKey : 'sm-view-' + String(model.slug).replace(/[^A-Za-z0-9_-]/g, '-')
 
 // Text styles the SVG depends on. The page carries them in its <style>, and
 // the PNG export writes them into the serialised SVG, which can't see the page.
@@ -272,7 +277,7 @@ function boxNode (n, isIndex) {
     ty += 14
   })
   const body = parts.join('')
-  return n.url ? '<a href="' + esc(n.url) + '" class="sm-link"><title>' + esc(n.title) + '</title>' + body + '</a>' : body
+  return n.url ? '<a href="' + esc(project.safeHref(n.url)) + '" class="sm-link"><title>' + esc(n.title) + '</title>' + body + '</a>' : body
 }
 
 // ---------------------------------------------------------------------------
@@ -315,7 +320,7 @@ function tileNode (n, g, images, isIndex, view) {
     sy += 14
   })
   const body = parts.join('')
-  return n.url ? '<a href="' + esc(n.url) + '" class="sm-link sm-link--tile"><title>' + esc(n.title) + '</title>' + body + '</a>' : body
+  return n.url ? '<a href="' + esc(project.safeHref(n.url)) + '" class="sm-link sm-link--tile"><title>' + esc(n.title) + '</title>' + body + '</a>' : body
 }
 
 // ---------------------------------------------------------------------------
@@ -370,7 +375,17 @@ async function buildImages () {
   const g = VIEWS.shots
   const sources = {}
   function addShot (key) { if (key && !sources[key]) sources[key] = shots[key] ? shots[key].file : null }
-  function addLive (rel) { if (rel && !sources[rel]) sources[rel] = path.join(ROOT, rel) }
+  // Live screens must come from inside the project: they're built into a page
+  // the project commits, and captures of a live service kept elsewhere can
+  // show real people's details.
+  function addLive (rel) {
+    if (!rel || sources[rel]) return
+    const file = path.resolve(ROOT, rel)
+    const fromRoot = fs.existsSync(file) ? path.relative(fs.realpathSync(ROOT), fs.realpathSync(file)) : '..'
+    const inside = !fromRoot.startsWith('..') && !path.isAbsolute(fromRoot)
+    if (!inside) { console.warn('  ! "' + rel + '" is missing or outside the project, so it is left out'); sources[rel] = null; return }
+    sources[rel] = file
+  }
   addShot(model.hub.shot); addLive(model.hub.live)
   model.bands.forEach(function (b) { b.nodes.forEach(function (n) { addShot(n.shot); addLive(n.live) }) })
   const browser = await chromium.launch({ headless: true })
@@ -561,11 +576,11 @@ ${SM.chrome ? '  ' + SM.chrome + '\n' : project.pageHeader(esc)}
       </p>
     </div>
 
-    <a href="${esc(SM.backHref || project.config.homeHref)}" class="govuk-back-link">${esc(SM.backLabel || project.config.homeLabel)}</a>
+    <a href="${esc(project.safeHref(SM.backHref || project.config.homeHref))}" class="govuk-back-link">${esc(SM.backLabel || project.config.homeLabel)}</a>
 
     <main class="govuk-main-wrapper" id="main-content">
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">${esc(model.title)}</h1>
-${model.intro ? '      <p class="govuk-body-l">' + escText(model.intro.replace('{pageCount}', pageCount)) + '</p>\n' : ''}${(model.links || []).length ? '      <p class="govuk-body">' + model.links.map(function (l) { return '<a class="govuk-link" href="' + esc(l.href) + '">' + escText(l.text) + '</a>' }).join(' &middot; ') + '</p>\n' : ''}
+${model.intro ? '      <p class="govuk-body-l">' + escText(model.intro.replace('{pageCount}', pageCount)) + '</p>\n' : ''}${(model.links || []).length ? '      <p class="govuk-body">' + model.links.map(function (l) { return '<a class="govuk-link" href="' + esc(project.safeHref(l.href)) + '">' + escText(l.text) + '</a>' }).join(' &middot; ') + '</p>\n' : ''}
       <section id="map" class="sm-bleed">
         <h2 class="govuk-heading-l govuk-!-margin-top-6">The map</h2>
         <div class="sm-controls">

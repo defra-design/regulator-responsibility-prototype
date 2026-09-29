@@ -25,7 +25,8 @@ const fs = require('fs')
 const path = require('path')
 const os = require('os')
 const readline = require('readline')
-const { chromium } = require('./lib').requireFromProject('playwright')
+const { requireFromProject, writePrivate, withoutQuery, assertOutsideRepo } = require('./lib')
+const { chromium } = requireFromProject('playwright')
 
 const CONFIG_DIR = path.join(os.homedir(), '.config', 'capture-a-site')
 
@@ -49,14 +50,13 @@ function waitForEnter (hint) {
   if (!url) { console.error('Usage: node ' + path.join(__dirname, 'login.js') + ' <url>'); process.exit(1) }
   if (!/^https?:\/\//.test(url)) url = 'https://' + url
   const host = new URL(url).hostname
-  const out = process.env.LIVE_AUTH_STATE || path.join(CONFIG_DIR, host.split('.')[0] + '.auth.json')
-  const rel = path.relative(process.cwd(), path.resolve(out))
-  if (!rel.startsWith('..') && !path.isAbsolute(rel)) { console.error('Refusing to save a session inside the working directory (' + out + '). Leave LIVE_AUTH_STATE unset to use ' + CONFIG_DIR + '.'); process.exit(1) }
+  const out = process.env.LIVE_AUTH_STATE || path.join(CONFIG_DIR, host.replace(/[^a-z0-9.-]/gi, '') + '.auth.json')
+  assertOutsideRepo(out) // throws: a session must never be saved inside the project
 
   const browser = await chromium.launch({ headless: false })
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } })
   const page = await context.newPage()
-  console.log('Opening ' + url)
+  console.log('Opening ' + withoutQuery(url))
   console.log('Sign in in the browser window. I will finish when the site returns to ' + host + ',')
   await page.goto(url, { waitUntil: 'domcontentloaded' })
   const startedOnHost = new URL(page.url()).hostname === host
@@ -69,12 +69,15 @@ function waitForEnter (hint) {
   })
   const signal = await Promise.race([backOnHost, waitForEnter('or press Enter here once you are signed in. ')])
   await page.waitForLoadState('networkidle').catch(function () {})
+  // Owner-only from the moment each file is created. The address is kept and
+  // shown without its query: sign-in codes can ride on it.
   fs.mkdirSync(CONFIG_DIR, { recursive: true, mode: 0o700 })
-  await context.storageState({ path: out })
-  fs.chmodSync(out, 0o600)
-  fs.writeFileSync(path.join(CONFIG_DIR, 'last.json'), JSON.stringify({ url: page.url(), auth: out, savedAt: new Date().toISOString() }, null, 1))
+  fs.chmodSync(CONFIG_DIR, 0o700)
+  writePrivate(out, JSON.stringify(await context.storageState()))
+  const landed = withoutQuery(page.url())
+  writePrivate(path.join(CONFIG_DIR, 'last.json'), JSON.stringify({ url: landed, auth: out, savedAt: new Date().toISOString() }, null, 1))
   await browser.close()
-  console.log('\nSigned-in page: ' + page.url() + (signal === 'redirect' ? ' (detected the redirect back)' : ''))
+  console.log('\nSigned-in page: ' + landed + (signal === 'redirect' ? ' (detected the redirect back)' : ''))
   console.log('Session saved to ' + out)
   console.log('It holds cookies and tokens only, no password. Delete it when you are done: rm "' + out + '"')
   process.exit(0)

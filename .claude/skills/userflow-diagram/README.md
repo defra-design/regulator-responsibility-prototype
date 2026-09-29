@@ -74,6 +74,7 @@ in the header:
 | `url` | `/public/flows/{slug}.html` | The address they're served at |
 | `serviceName` | `Userflow diagrams` | The name in the diagram page header |
 | `homeHref`, `homeLabel` | `/`, `Prototype` | Where the header, back and footer links go |
+| `hostedPrototype` | none | Only if your prototype is hosted online: its address, like `"https://my-prototype.example.com"`. A capture clicks buttons and submits forms, so by default it only runs against a prototype on your computer |
 | `mural` | empty | Mural IDs added to each paste, see below |
 
 `out` and `url` can use `{slug}` and `{topic}` from the flow file.
@@ -89,18 +90,21 @@ what Mural copies now, and compare it with what `doc-export-client.js` writes.
 You don't need to set anything up for Mural: click Copy to Mural, then
 paste into any board you can edit.
 
-Each paste carries 3 IDs that Mural adds to anything copied: an owner, a
-board ID and a board link. They're blank by default, which pastes fine. To
+A copy made in Mural carries 3 IDs: an owner, a board ID and a board link.
+Copy to Mural leaves them blank by default, and Mural accepts that. To
 fill them in, ask Claude to "connect the userflow skill to my Mural". It
-walks you through copying an object out of your board with the clipboard
-inspector, then adds the `mural` setting:
+walks you through copying one empty sticky note out of your board with the
+clipboard inspector, then adds the `mural` setting. Delete the file the
+inspector saves once Claude has read it:
 
 ```json
 "mural": { "owner": "<your user id>", "muralId": "<board id>", "canvasLink": "<board link>" }
 ```
 
 Use empty strings, not `null`, for any you leave blank: `null` stops the
-paste working.
+paste working. The IDs are built into every diagram page, which you commit
+and may host online, so anyone who can see a diagram can read them. Blank
+IDs work, so only add them if you're happy with that.
 
 A copy that looks fine can still fail to paste. After changing anything
 about the Mural copy, test it by pasting into a real board.

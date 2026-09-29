@@ -164,6 +164,9 @@ nodes' `shot` values exactly.
 
 For the `live` view, save a screenshot of each equivalent live screen in the
 project, for example `app/assets/images/<slug>/current-service--<page>.png`.
+These are committed with the project, so only use screens that show test or
+made-up data. Check each one by eye for real people's names, emails,
+addresses or references before saving it.
 Screens of a live service that needs a login come from the `capture-a-site`
 skill. Never ask for or handle login details.
 <!-- repo-only -->

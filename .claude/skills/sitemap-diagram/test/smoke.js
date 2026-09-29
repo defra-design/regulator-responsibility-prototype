@@ -23,6 +23,9 @@ const KIT = process.env.KIT_DIR
 const SKILL = process.env.SKILL_DIR
 const URL = process.env.PROTOTYPE_URL
 if (!KIT || !SKILL || !URL) { console.error('Set KIT_DIR, SKILL_DIR and PROTOTYPE_URL'); process.exit(1) }
+// Only ever run inside a kit made by the skills repo's test runner: this test
+// copies pages over the kit's own.
+if (!fs.existsSync(path.join(KIT, '.skills-new-kit'))) { console.error('KIT_DIR is not a kit made by scripts/test-in-new-kit.js: refusing to change it'); process.exit(1) }
 const USERFLOW = path.join(SKILL, '..', 'userflow-diagram')
 
 function check (ok, what) {

@@ -16,7 +16,10 @@ const { OUT, HOST, ORIGIN } = settings(spec.start)
 const m = loadManifest(OUT)
 if (!m.length) { console.error('No manifest at ' + OUT); process.exit(1) }
 const date = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
-const esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;') }
+// Headings and notes come from the live service, so escape everything that
+// could open a tag or leave an attribute, and encode link paths.
+const esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;') }
+const encPath = function (p) { return p.split('/').map(encodeURIComponent).join('/') }
 const rel = function (u) { return u.replace(ORIGIN, '') }
 const title = spec.title || HOST
 
@@ -35,9 +38,9 @@ for (const key of Object.keys(spec.flows)) {
     if (sub) { const sl = (spec.flows[key].subs && spec.flows[key].subs[sub]) || human(sub); md.push('### ' + sub + ' — ' + sl, ''); html.push('<h3>' + esc(sub + ' — ' + sl) + '</h3>') }
     md.push('| # | Screen | H1 | URL | Note |', '|---|---|---|---|---|')
     for (const e of subRows) {
-      const warn = /BUG|DATA CHANGE/.test(e.note); const href = e.flow + '/' + e.file
+      const warn = /BUG|DATA CHANGE/.test(e.note); const href = e.flow + '/' + e.file; const link = encPath(href)
       md.push('| ' + e.file.slice(0, 2) + ' | [' + e.file + '](' + href + ') | ' + e.h1 + ' | `' + rel(e.url) + '` | ' + (warn ? '**' + e.note + '**' : e.note) + ' |')
-      html.push('<figure><figcaption><strong>' + esc(href) + '</strong> — ' + esc(e.h1) + '<br><code>' + esc(rel(e.url)) + '</code>' + (e.note ? '<p' + (warn ? ' class="warn"' : '') + '>' + esc(e.note) + '</p>' : '') + '</figcaption><a href="' + href + '"><img loading="lazy" src="' + href + '" alt="' + esc(e.h1) + '"></a></figure>')
+      html.push('<figure><figcaption><strong>' + esc(href) + '</strong> — ' + esc(e.h1) + '<br><code>' + esc(rel(e.url)) + '</code>' + (e.note ? '<p' + (warn ? ' class="warn"' : '') + '>' + esc(e.note) + '</p>' : '') + '</figcaption><a href="' + esc(link) + '"><img loading="lazy" src="' + esc(link) + '" alt="' + esc(e.h1) + '"></a></figure>')
     }
     md.push('')
   }

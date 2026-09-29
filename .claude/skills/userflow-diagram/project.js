@@ -22,6 +22,7 @@ function findRoot () {
 
 const DEFAULTS = {
   baseUrl: 'http://localhost:3000',
+  hostedPrototype: null, // the address of a prototype hosted online, to allow capturing it
   out: 'app/assets/flows/{slug}.html', // where a built diagram is written
   url: '/public/flows/{slug}.html', // where the prototype serves it
   serviceName: 'Userflow diagrams', // header of the diagram page
@@ -41,15 +42,29 @@ const CONFIG_FILE = path.join(root, 'userflow-diagram.config.json')
 const config = Object.assign({}, DEFAULTS,
   fs.existsSync(CONFIG_FILE) ? JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8')) : {})
 
+// slug and topic name files and folders, so only safe characters
+function safeName (value, fallback, what) {
+  const v = value || fallback
+  if (!/^[a-z0-9][a-z0-9-]*$/i.test(v)) throw new Error(what + ' "' + v + '" may use letters, numbers and - only')
+  return v
+}
 function fill (template, flow) {
   return template
-    .replace(/\{slug\}/g, flow.slug || 'userflow')
-    .replace(/\{topic\}/g, flow.topic || 'shared')
+    .replace(/\{slug\}/g, safeName(flow.slug, 'userflow', 'slug'))
+    .replace(/\{topic\}/g, safeName(flow.topic, 'shared', 'topic'))
+}
+// A link the pages may use: http(s), a path or an anchor. Anything else
+// (javascript:, data:) becomes "#".
+function safeHref (u) {
+  const s = String(u == null ? '' : u).trim()
+  if (s.includes('\\')) return '#' // browsers read "/\\other.site" as "//other.site"
+  return /^(https?:\/\/|\/(?!\/)|#|\.{1,2}\/)/i.test(s) || /^[\w-]+(\.html)?([?#].*)?$/.test(s) ? s : '#'
 }
 
 module.exports = {
   root: root,
   config: config,
+  safeHref: safeHref,
   outPath: function (flow) { return path.join(root, fill(config.out, flow)) },
   urlFor: function (flow) { return fill(config.url, flow) },
   // The folder flows are built into, above any {topic} — searched for .flow.json
@@ -68,7 +83,7 @@ module.exports = {
       '    <div class="govuk-width-container">',
       '      <div class="govuk-service-navigation__container">',
       '        <span class="govuk-service-navigation__service-name">',
-      '          <a href="' + esc(config.homeHref) + '" class="govuk-service-navigation__link">' + esc(config.serviceName) + '</a>',
+      '          <a href="' + esc(safeHref(config.homeHref)) + '" class="govuk-service-navigation__link">' + esc(config.serviceName) + '</a>',
       '        </span>',
       '      </div>',
       '    </div>',

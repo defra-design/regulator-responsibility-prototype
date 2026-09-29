@@ -179,7 +179,7 @@ function buildScenarioSvg (scenario, sIndex) {
     const clipId = 'clip-' + sIndex + '-' + i
     parts.push('<clipPath id="' + clipId + '"><rect x="' + x + '" y="' + tileTop + '" width="' + TILE_W + '" height="' + st._tileH + '"/></clipPath>')
     const href = st.capturedUrl || st.url
-    if (href) parts.push('<a href="' + esc(href) + '" target="_blank">')
+    if (href) parts.push('<a href="' + esc(project.safeHref(href)) + '" target="_blank" rel="noopener">')
     parts.push('<image x="' + x + '" y="' + tileTop + '" width="' + TILE_W + '" height="' + ((st.shotH || st.pageH) * st._scale) + '" clip-path="url(#' + clipId + ')" preserveAspectRatio="xMidYMin meet" href="' + dataUri(st.image) + '"/>')
     if (href) parts.push('</a>')
     parts.push('<rect x="' + x + '" y="' + tileTop + '" width="' + TILE_W + '" height="' + st._tileH + '" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>')
@@ -279,9 +279,11 @@ function buildScenarioSvg (scenario, sIndex) {
 // all views so every id on the page stays unique. A flow without views is a
 // single unnamed view.
 const views = flow.views || [{ id: null, scenarios: flow.scenarios }]
+// View ids go into ids, links and file names: letters, numbers, _ and - only
+views.forEach(function (v) { if (v.id != null && !/^[A-Za-z0-9_-]+$/.test(String(v.id))) throw new Error('view id "' + v.id + '" may use letters, numbers, _ and - only') })
 const defaultView = flow.defaultView || views[0].id
 const groupSlug = function (viewId, g) {
-  return 'group-' + (viewId ? viewId + '-' : '') + String(g).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  return 'group-' + (viewId ? String(viewId).replace(/[^A-Za-z0-9_-]/g, '-') + '-' : '') + String(g).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 }
 
 function renderView (view, offset) {
@@ -452,7 +454,7 @@ ${project.pageHeader(esc)}
       </p>
     </div>
 
-    <a href="${esc(project.config.homeHref)}" class="govuk-back-link">${esc(project.config.homeLabel)}</a>
+    <a href="${esc(project.safeHref(project.config.homeHref))}" class="govuk-back-link">${esc(project.config.homeLabel)}</a>
 
     <main class="govuk-main-wrapper" id="main-content">
       <span class="govuk-caption-xl">Userflow diagram</span>
@@ -468,7 +470,7 @@ ${viewBlocks}
       <div class="govuk-footer__meta">
         <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
           <ul class="govuk-footer__inline-list">
-            <li class="govuk-footer__inline-list-item"><a class="govuk-footer__link" href="${esc(project.config.homeHref)}">${esc(project.config.homeLabel)}</a></li>
+            <li class="govuk-footer__inline-list-item"><a class="govuk-footer__link" href="${esc(project.safeHref(project.config.homeHref))}">${esc(project.config.homeLabel)}</a></li>
           </ul>
         </div>
       </div>
@@ -482,7 +484,7 @@ ${project.config.mural ? '    DocExport.mural.setIds(' + JSON.stringify(project.
   (function () {
     // ---- View radios ----
     var viewRadios = document.querySelectorAll('input[name="flow-view"]')
-    var VIEW_KEY = 'flow-view-${esc(flow.slug || 'userflow')}'
+    var VIEW_KEY = ${JSON.stringify('flow-view-' + (flow.slug || 'userflow')).replace(/</g, '\\u003c')}
     function showView (id) {
       document.querySelectorAll('.flow-view').forEach(function (el) { el.hidden = el.id !== 'flow-view-' + id })
       try { localStorage.setItem(VIEW_KEY, id) } catch (e) {}
