@@ -61,8 +61,12 @@ if a page changed.
 ## Settings
 
 Everything works without settings. To change where diagrams go, or the name
-in the header, copy `userflow-diagram.config.example.json` to your
-prototype's root folder as `userflow-diagram.config.json` and edit it:
+in the header:
+
+1. Copy `userflow-diagram.config.example.json` into your prototype's root
+   folder.
+2. Rename it `userflow-diagram.config.json`.
+3. Change the settings you need:
 
 | Setting | Default | What it changes |
 |---|---|---|
@@ -71,7 +75,7 @@ prototype's root folder as `userflow-diagram.config.json` and edit it:
 | `url` | `/public/flows/{slug}.html` | The address they're served at |
 | `serviceName` | `Userflow diagrams` | The name in the diagram page header |
 | `homeHref`, `homeLabel` | `/`, `Prototype` | Where the header, back and footer links go |
-| `mural` | blank | Mural IDs added to each paste, see below |
+| `mural` | empty | Mural IDs added to each paste, see below |
 
 `out` and `url` can use `{slug}` and `{topic}` from the flow file.
 

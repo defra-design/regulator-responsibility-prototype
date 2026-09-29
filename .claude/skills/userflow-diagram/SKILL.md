@@ -1,10 +1,9 @@
 ---
 name: userflow-diagram
 description: >
-  For GOV.UK Prototype Kit prototypes only. Build a visual userflow diagram
-  from prototype screens: each scenario is a
-  lane of screenshots with arrows drawn from the actual button on one screen
-  to the next screen, and a label per screen. Output is one self-contained
+  For GOV.UK Prototype Kit prototypes only. Userflow diagrams show each
+  scenario as a lane of screenshots, with an arrow from the button that was
+  clicked to the next screen. Each screen has a label above it. Output is one self-contained
   HTML page served by the prototype, with "Download as PNG" and "Copy to
   Mural" buttons so it can be dropped into slides, Confluence or a Mural
   board as editable objects. Starts by asking whether to map every user flow as a sitemap or a
@@ -87,7 +86,7 @@ pastes to carry their own Mural details:
    you the file's full path.
 3. Read the file. Its `mly://` value is base64 JSON: take `muralId`,
    `canvasLink` and any widget's `owner`, and put them in the settings as
-   `"mural": { "owner": "…", "muralId": "…", "canvasLink": "…" }`. Use empty
+   `"mural": { "owner": "<user id>", "muralId": "<board id>", "canvasLink": "<board link>" }`. Use empty
    strings, never `null`, for any left blank: `null` stops the paste working.
 4. Rebuild the diagram and ask the user to paste one scenario into a board.
    Only a real paste proves it works.

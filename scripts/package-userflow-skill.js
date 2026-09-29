@@ -11,7 +11,8 @@
  *
  * Writes <outDir>/userflow-diagram/ and <outDir>/userflow-diagram-skill.zip:
  * the skill's scripts, the shared Mural/PNG script beside them, the Mural
- * inspector and paste test under tools/, and SKILL.md with every
+ * inspector and paste test under tools/, the smoke test the skills repo
+ * runs in a brand-new kit under test/, and SKILL.md with every
  * <!-- repo-only --> block removed. Fails if anything specific to this repo
  * is left in the copy. A .claude-plugin/ folder already in the output (the
  * plugin manifest, kept in the skills repo) is left alone.
@@ -38,8 +39,11 @@ const FILES = [
   [path.join(SKILL, 'userflow-diagram.config.example.json'), 'userflow-diagram.config.example.json'],
   [path.join(ROOT, '.claude', 'skills', '_shared', 'doc-export-client.js'), 'doc-export-client.js'],
   [path.join(ROOT, 'app', 'assets', 'clipboard-inspector.html'), 'tools/clipboard-inspector.html'],
-  [path.join(ROOT, 'app', 'assets', 'mural-paste-test.html'), 'tools/mural-paste-test.html']
-]
+  [path.join(ROOT, 'app', 'assets', 'mural-paste-test.html'), 'tools/mural-paste-test.html'],
+  [path.join(SKILL, 'test', 'smoke.js'), 'test/smoke.js']
+].concat(fs.readdirSync(path.join(SKILL, 'test', 'pages')).map(function (f) {
+  return [path.join(SKILL, 'test', 'pages', f), 'test/pages/' + f]
+}))
 
 // Anything that identifies this prototype, Defra or its people. None may
 // reach the copy — every copied file is checked.
@@ -62,6 +66,7 @@ fs.readdirSync(dest).forEach(function (name) {
   if (name !== '.claude-plugin') fs.rmSync(path.join(dest, name), { recursive: true, force: true })
 })
 fs.mkdirSync(path.join(dest, 'tools'), { recursive: true })
+fs.mkdirSync(path.join(dest, 'test', 'pages'), { recursive: true })
 
 for (const [from, to] of FILES) fs.writeFileSync(path.join(dest, to), blankMuralIds(fs.readFileSync(from, 'utf8')))
 // A block that fills whole lines goes with its lines; one inside a line
