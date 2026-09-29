@@ -29,9 +29,8 @@ buttons:
 
 ## Install
 
-1. Copy this `userflow-diagram` folder into your prototype's
-   `.claude/skills/` folder. To use it in every project, copy it into
-   `~/.claude/skills/` instead.
+1. Install the `prototype-diagrams` plugin, which holds this skill and
+   sitemap-diagram. Its README has the commands.
 2. Start your prototype with `npm run dev`.
 3. Start Claude Code from the prototype folder.
 

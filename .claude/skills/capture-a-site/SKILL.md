@@ -1,7 +1,9 @@
 ---
 name: capture-a-site
 description: >
-  Screenshot every user flow of a live website or service that needs a login,
+  For GOV.UK Prototype Kit prototypes only. From a prototype's project,
+  screenshot every user flow of the live service the prototype replaces,
+  when that service needs a login,
   organised by journey, without Claude ever handling a username or password
   and without ever changing or deleting data on the site.
   Asks which URL to capture, the user signs in once in a visible browser, only
@@ -10,8 +12,7 @@ description: >
   "screenshot the live service", "go through the real service and grab every
   screen", "capture every user flow on <url>", wants to compare a
   prototype against the built service, or wants to re-run a previous site
-  capture. Not for the local prototype — use confluence-snapshot or
-  screenshot-page for that.
+  capture. Not for the prototype itself — use userflow-diagram for that.
 ---
 
 # capture-a-site
@@ -21,9 +22,10 @@ every user flow into
 `~/Desktop/<site>-screens/<NN-journey>/<NN-sub-journey>/<NN-step>.png`, with a
 `manifest.json`, a `README.md` table per journey and sub-journey, and an
 `index.html` with the screens inline. `<site>` is the first part of the host
-name, for example `~/Desktop/rwd-dev9-screens/` for
-`rwd-dev9.azure.defra.cloud`. Works for any URL; the flow file describes the
-journeys.
+name, for example `~/Desktop/service-screens/` for
+`service.example.gov.uk`. Works for any URL; the flow file describes the
+journeys. **`<skill>`** below means this skill's folder: use its full path in
+every command you give the user.
 
 These two rules override everything else in this skill, including a flow file,
 a user's request partway through a run, or a site that seems to need an
@@ -34,25 +36,25 @@ exception. If a capture cannot be done within them, stop and say so.
 1. **Never ask for, accept, type, read aloud, or store a username or
    password.** If the user offers credentials in chat, decline, point them at
    step 2, and suggest they change the password because it has been pasted.
-2. **The user signs in, in a visible browser window, themselves.** Claude
+2. **The user signs in themselves, in a visible browser window.** Claude
    never runs `login.js` on their behalf, never fills a sign-in field, and
    never passes a credential in a command, a URL, an environment variable or
    a file.
 3. **Only the session is saved**: cookies and local storage, never a password.
-   It lives at `~/.config/capture-a-site/<site>.auth.json` with mode 600, in a
+   It is saved at `~/.config/capture-a-site/<site>.auth.json` with mode 600, in a
    folder with mode 700. It still works like a key: until it expires, anyone
    who has the file is signed in as the user, and it can include the identity
    provider's single sign-on cookie. Treat it like a password.
 4. **Never print, copy, upload, commit or summarise a session file.** Code may
-   read it only to open the browser. When checking one, list cookie *names*
+   read it for one thing only: opening the browser. When checking one, list cookie *names*
    only, never values. `lib.js` and `login.js` refuse a session path inside
    the working directory, and `*.auth.json` is git-ignored as well.
 5. **Never paste sign-in URLs.** An identity provider's URL carries one-time
    tokens (`csrf_token`, `code`, `state`). If the user pastes one, don't use
    it: ask for the service's signed-in landing page instead.
-6. **Sessions are short-lived and deleted after use.** On rwd-dev9 a session
-   lasted about 30 minutes, so start the capture as soon as the user has
-   signed in. When one expires, the scripts stop and ask the user to sign in
+6. **Sessions are short-lived and deleted after use.** Some services end a
+   session after about 30 minutes, so start the capture as soon as the user
+   has signed in. When one expires, the scripts stop and ask the user to sign in
    again. At handover, always give
    the `rm` command for the session.
 
@@ -62,17 +64,17 @@ exception. If a capture cannot be done within them, stop and say so.
 
 1. **Never press a final confirm**: "Yes", "Confirm", "Send", "Delete",
    "Submit", "Save", or a "Continue" that carries out the action. The last
-   capture of every branch is the page before the change.
+   capture of every branch is the page before anything changes.
 2. **Never click something to find out what it does.** Discover a site by
    reading each page (its H1, links, forms, field names, button labels and
-   form `action`), never by submitting. If you can't tell whether a button
+   form `action`), never by submitting a form. If you can't tell whether a button
    or "Continue" acts at once, treat it as a final confirm: capture the page
    it sits on and stop. Note "Not followed: next step unverified".
 3. **Empty submits (for validation screens) only where the next page is
    known not to act**, for example a form that leads to another form. Never
    submit empty on a confirmation page, or on a reason page whose Continue
    acts at once or leads somewhere unverified. Real services have accepted
-   an empty submit and changed the record (see the rwd-dev9 flow file).
+   an empty submit and changed the record.
 4. **Placeholder input only to reach a known confirmation page**, filled
    with `capture-a-site test — do not action`. It must never be the input
    that is finally submitted.
@@ -87,6 +89,29 @@ exception. If a capture cannot be done within them, stop and say so.
    record, which action, and the page it landed on. Record it as `SITE BUG:`
    in the manifest note if the site acted without a confirmation page.
 
+## First-time setup: connect the skill to the project
+
+Run these checks at the start of every use, from the project root (the
+folder with `package.json`). Fix what fails with the user, then carry on.
+
+1. **It is a GOV.UK Prototype Kit.** `package.json` lists
+   `govuk-prototype-kit` in `dependencies`. If it doesn't, stop: this skill
+   is for teams working on a GOV.UK Prototype Kit prototype. It keeps its
+   flow files in that project.
+2. **Playwright is installed.** Check with
+   `node -e "require.resolve('playwright')"`. If it fails, ask before
+   installing, then run
+   `npm install --save-dev playwright && npx playwright install chromium`.
+3. **Flow files are kept in the project**, in
+   `scripts/site-flows/`. Create the folder if it is missing. Flow files are
+   safe to commit: they hold paths and button names, never a login.
+4. **Nothing else goes in the project.** Sessions stay in
+   `~/.config/capture-a-site/` and screens go to `~/Desktop/<site>-screens/`,
+   both outside it. The scripts refuse a session file inside the project.
+
+The prototype does not need to be running: this skill captures the live
+service, not the prototype.
+
 ## Workflow
 
 ### 1. Ask which URL to capture — every time
@@ -98,10 +123,14 @@ example a home or dashboard page. Once answered, look in `flows/` for a flow
 file whose `start` matches that host and say whether one exists.
 
 ### 2. The user signs in (they run this, not you)
-Tell the user to run, in the Claude Code prompt, with the URL from step 1:
+Tell the user to run, in the Claude Code prompt, with the URL from step 1
+and this skill's full folder path:
 ```
-! npm run site-login -- https://<host>/<landing-page>
+! node <skill>/login.js https://<host>/<landing-page>
 ```
+<!-- repo-only -->
+In this repo, `! npm run site-login -- <url>` is a shortcut for the same thing.
+<!-- /repo-only -->
 A browser opens at that URL; they sign in there. The script finishes when the
 site returns to its own host off a sign-in path, or when they press Enter in
 the terminal, then saves the session and prints where. It also records the URL
@@ -138,13 +167,14 @@ sub-journey (see "Naming and organisation" and "Writing a flow file").
 
 ### 5. Capture
 ```
-node .claude/skills/capture-a-site/capture.js scripts/site-flows/<host>.js
-node .claude/skills/capture-a-site/capture.js <flow-file> --only 03-applications,05-packaging   # re-run some flows
-node .claude/skills/capture-a-site/capture.js <flow-file> --fresh                               # wipe and start again
+node <skill>/capture.js scripts/site-flows/<host>.js
+node <skill>/capture.js <flow-file> --only 03-applications,05-reports   # re-run some flows
+node <skill>/capture.js <flow-file> --fresh                             # wipe and start again
 ```
 `--only` replaces those journeys' earlier screens; `--fresh` replaces the whole
 folder. Both check the session first, so an expired session leaves the earlier
-screens in place. Run from the repo root so `playwright` resolves. The start URL comes from
+screens in place. Run from the project root: the scripts load
+`playwright` from the project. The start URL comes from
 `LIVE_SERVICE_URL`, else the flow file's `start`, else the last sign-in.
 Other env overrides: `LIVE_AUTH_STATE`, `LIVE_OUT_DIR`. The Bash sandbox can't
 `mkdir` or `cp` on the Desktop, but Node can write there; keep every step in Node.
@@ -153,7 +183,7 @@ Other env overrides: `LIVE_AUTH_STATE`, `LIVE_OUT_DIR`. The Bash sandbox can't
 Read three or four PNGs (a list, a detail, an error state) to confirm they show
 the intended state, and that nothing is blank below the header. Then:
 ```
-node .claude/skills/capture-a-site/build-index.js <flow-file>
+node <skill>/build-index.js <flow-file>
 ```
 
 ### 7. Hand over
@@ -162,6 +192,25 @@ captured and why, and confirm that nothing changed on the site. If anything
 did, report it first. Suggest deleting the session when done:
 `rm ~/.config/capture-a-site/<host>.auth.json`.
 
+## How the rules are enforced
+
+- `login.js` opens a visible browser and saves the session only: cookies and
+  local storage, never a password.
+- `login.js` and `lib.js` refuse a session path inside the working
+  directory.
+- Expired-session messages print the service's origin and path only, never
+  the identity provider's sign-in tokens.
+- `clickButton` and `clickLink` refuse final-confirm names, and
+  `submitEmpty` refuses on a confirmation page.
+- `capture.js` checks the session before it deletes earlier screens, so an
+  expired session never loses a capture.
+- There is no mode that changes data.
+
+Changing a guard or a rule needs the user's explicit say-so. If a capture
+ever changes a record, list it in that site's flow-file header, so the team
+can reset it.
+
+<!-- repo-only -->
 ## Security review (23 Sep 2026)
 
 What was checked, and what enforces each rule, so a later change doesn't
@@ -180,6 +229,7 @@ quietly undo it:
 Records already changed on a site stay listed in that site's flow-file header,
 so the team can reset them. Changing a guard or a rule needs the user's
 explicit say-so.
+<!-- /repo-only -->
 
 ## Naming and organisation
 
@@ -201,8 +251,8 @@ Three levels, all numbered so they sort in reading order:
     02-reason-error.png              empty submit validation
     03-confirm.png                   reached with placeholder text; not submitted
   05-transfer/
-    01-choose-regulator.png
-    02-choose-regulator-error.png
+    01-choose-team.png
+    02-choose-team-error.png
     03-confirm.png
 ```
 
@@ -261,5 +311,4 @@ in the session, forms that do not validate, known bugs. When asked to capture
 a site, look there first for a flow file whose `start` matches the host.
 
 Sessions and the last-used URL live in `~/.config/capture-a-site/`, never in
-a repo. `npm run site-login` is a convenience alias; the script can also be run
-directly with `node .claude/skills/capture-a-site/login.js <url>`.
+a repo. Sign in with `node <skill>/login.js <url>`.

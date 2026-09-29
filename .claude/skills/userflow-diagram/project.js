@@ -29,7 +29,11 @@ const DEFAULTS = {
   homeLabel: 'Prototype',
   // Stamped on Mural pastes. Empty strings paste fine (tested 28 Sep 2026);
   // null breaks the paste. null here keeps the IDs built into doc-export-client.js.
-  mural: { owner: '', muralId: '', canvasLink: '' }
+  mural: { owner: '', muralId: '', canvasLink: '' },
+  // sitemap-diagram pages: the phase tag, the back link (defaults to
+  // homeHref/homeLabel), a bodyClass, and chrome — HTML to use in place of
+  // the header, for a project whose own router adds one
+  sitemap: { tag: 'Sitemap' }
 }
 
 const root = findRoot()
@@ -52,6 +56,26 @@ module.exports = {
   flowsDir: function () { return path.join(root, config.out.split('{')[0]) },
   // Load a package (playwright) from the project, not from wherever this
   // skill is installed — a plugin lives outside the project's node_modules.
+  // The header both diagram pages start with: an empty GOV.UK header bar and
+  // the service navigation carrying the service name. Service navigation
+  // works in GOV.UK Frontend 5.4+ and 6, which dropped the header service name.
+  pageHeader: function (esc) {
+    return [
+      '  <header class="govuk-header" data-module="govuk-header">',
+      '    <div class="govuk-header__container govuk-width-container"></div>',
+      '  </header>',
+      '  <section class="govuk-service-navigation" aria-label="Service information" data-module="govuk-service-navigation">',
+      '    <div class="govuk-width-container">',
+      '      <div class="govuk-service-navigation__container">',
+      '        <span class="govuk-service-navigation__service-name">',
+      '          <a href="' + esc(config.homeHref) + '" class="govuk-service-navigation__link">' + esc(config.serviceName) + '</a>',
+      '        </span>',
+      '      </div>',
+      '    </div>',
+      '  </section>',
+      ''
+    ].join('\n')
+  },
   requireFromProject: function (name) {
     return require('module').createRequire(path.join(root, 'package.json'))(name)
   }

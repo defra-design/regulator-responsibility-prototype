@@ -11,8 +11,8 @@
  * a file outside the repo and closes. Claude Code never sees the credentials.
  *
  * Usage (run it yourself — in the Claude Code prompt, prefix with "!"):
- *   npm run site-login -- https://service.example/some/page
- *   npm run site-login                      # prompts for the URL when run in a terminal
+ *   node login.js https://service.example/some/page
+ *   node login.js                           # prompts for the URL when run in a terminal
  *
  * Env:
  *   LIVE_SERVICE_URL   URL to open if none is given
@@ -25,7 +25,7 @@ const fs = require('fs')
 const path = require('path')
 const os = require('os')
 const readline = require('readline')
-const { chromium } = require('playwright')
+const { chromium } = require('./lib').requireFromProject('playwright')
 
 const CONFIG_DIR = path.join(os.homedir(), '.config', 'capture-a-site')
 
@@ -46,7 +46,7 @@ function waitForEnter (hint) {
 ;(async () => {
   let url = process.argv[2] || process.env.LIVE_SERVICE_URL
   if (!url && process.stdin.isTTY) url = await ask('Which URL do you want to open and sign in to? ')
-  if (!url) { console.error('Usage: npm run site-login -- <url>'); process.exit(1) }
+  if (!url) { console.error('Usage: node ' + path.join(__dirname, 'login.js') + ' <url>'); process.exit(1) }
   if (!/^https?:\/\//.test(url)) url = 'https://' + url
   const host = new URL(url).hostname
   const out = process.env.LIVE_AUTH_STATE || path.join(CONFIG_DIR, host.split('.')[0] + '.auth.json')

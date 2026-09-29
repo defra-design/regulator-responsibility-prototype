@@ -1,7 +1,7 @@
 /*
  * capture-a-site flow file TEMPLATE. Copy it into your project (for example
  * scripts/site-flows/<host>.js), fill in `start`, and describe each journey.
- * Run with:  node .claude/skills/capture-a-site/capture.js <path-to-this-file>
+ * Run with:  node <skill>/capture.js <path-to-this-file>  (<skill> is the capture-a-site folder)
  *
  * Layout of the output: NN-journey / NN-sub-journey / NN-step.png
  *   journey      one per top-level thing the site offers

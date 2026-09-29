@@ -1,0 +1,13 @@
+{% extends "layouts/main.html" %}
+{% block content %}
+<div class="govuk-grid-row"><div class="govuk-grid-column-two-thirds">
+  <form action="/confirmation" method="post" novalidate>
+    {{ govukRadios({
+      name: "are-you-sure",
+      fieldset: { legend: { text: "Are you sure you want to send your application?", isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+      items: [ { value: "yes", text: "Yes" }, { value: "no", text: "No" } ]
+    }) }}
+    {{ govukButton({ text: "Continue" }) }}
+  </form>
+</div></div>
+{% endblock %}

@@ -3,7 +3,7 @@
  * build-index.js — turn <outDir>/manifest.json into README.md (table per flow)
  * and index.html (screens inline). Labels for flows come from the flow file.
  *
- *   node .claude/skills/capture-a-site/build-index.js <flow-file>
+ *   node build-index.js <flow-file>
  */
 const fs = require('fs')
 const path = require('path')

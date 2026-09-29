@@ -2,9 +2,9 @@
 /*
  * capture.js — run a flow file against a live service using the saved session.
  *
- *   node .claude/skills/capture-a-site/capture.js <flow-file>
- *   node .claude/skills/capture-a-site/capture.js <flow-file> --only 03-applications,05-packaging-data-submissions
- *   node .claude/skills/capture-a-site/capture.js <flow-file> --fresh   # wipe the output folder first
+ *   node capture.js <flow-file>
+ *   node capture.js <flow-file> --only 03-applications,05-reports
+ *   node capture.js <flow-file> --fresh   # wipe the output folder first
  *
  * A flow file exports { title, intro, start, before?, flows } where
  *   start  is the service URL the session was created for (LIVE_SERVICE_URL overrides it),

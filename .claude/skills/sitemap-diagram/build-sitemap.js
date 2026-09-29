@@ -10,29 +10,36 @@
  *     service (e.g. the current live service) in place of each box, so the two
  *     can be compared page for page; pages with no equivalent show a note
  *
- * The model (app/docs/<topic>/flows/<slug>.sitemap.json) holds the bands,
+ * The model (<slug>.sitemap.json, saved where the page is built) holds the bands,
  * nodes and edges, plus the doc's own copy (intro, links, legend, view labels,
  * footnote). Each node's `shot` names the captured screen it shows, as
  * "<group>|<scenario name>|<step id>" — a step in one of the userflow captures
- * produced by .claude/skills/userflow-diagram/capture-flow.js. Each node's
- * `live` is the repo path of an equivalent screenshot; `liveNote` replaces it
+ * produced by the userflow-diagram skill's capture-flow.js. Each node's
+ * `live` is the project path of an equivalent screenshot; `liveNote` replaces it
  * where there is no equivalent screen. A view is only drawn when the model
  * lists it in `views`.
  *
  * Usage (dev server running):
- *   node .claude/skills/userflow-diagram/capture-flow.js <journeys.flow.json> <scratch>/shots
- *   node .claude/skills/sitemap-diagram/build-sitemap.js <model.sitemap.json> <scratch>/shots [<more captureDirs>...]
+ *   node <skills>/userflow-diagram/capture-flow.js <journeys.flow.json> <scratch>/shots
+ *   node <skills>/sitemap-diagram/build-sitemap.js <model.sitemap.json> <scratch>/shots [<more captureDirs>...]
  *
  * Writes <slug>.html next to the model. Capture at CAPTURE_SCALE=1 — the
  * tiles are downscaled anyway.
  */
 const fs = require('fs')
 const path = require('path')
-const { chromium } = require('playwright')
+// Settings, the project root and the page header are shared with the
+// userflow-diagram skill, which sits beside this one.
+const project = require('../userflow-diagram/project')
+const { chromium } = project.requireFromProject('playwright')
+const SM = project.config.sitemap || {}
 
-const ROOT = path.join(__dirname, '../../..')
-// Browser side of Download as PNG and Copy to Mural, shared with userflow-diagram
-const DOC_EXPORT_JS = fs.readFileSync(path.join(__dirname, '..', '_shared', 'doc-export-client.js'), 'utf8')
+const ROOT = project.root
+// Browser side of Download as PNG and Copy to Mural
+const DOC_EXPORT_JS = fs.readFileSync([
+  path.join(__dirname, '..', 'userflow-diagram', 'doc-export-client.js'),
+  path.join(__dirname, '..', '_shared', 'doc-export-client.js')
+].find(function (f) { return fs.existsSync(f) }), 'utf8')
 
 const MODEL = process.argv[2] ? path.resolve(process.argv[2]) : null
 // --reuse-images <doc.html>: take the already-cropped tiles from a previous
@@ -43,12 +50,12 @@ const reuseAt = extraArgs.indexOf('--reuse-images')
 const REUSE_HTML = reuseAt >= 0 ? path.resolve(extraArgs[reuseAt + 1]) : null
 const captureDirs = reuseAt >= 0 ? extraArgs.slice(0, reuseAt).concat(extraArgs.slice(reuseAt + 2)) : extraArgs
 if (!MODEL || !/\.sitemap\.json$/.test(MODEL)) {
-  console.error('Usage: node .claude/skills/sitemap-diagram/build-sitemap.js <model.sitemap.json> [<captureDir>...] [--reuse-images <doc.html>]')
+  console.error('Usage: node build-sitemap.js <model.sitemap.json> [<captureDir>...] [--reuse-images <doc.html>]')
   process.exit(1)
 }
 const model = JSON.parse(fs.readFileSync(MODEL, 'utf8'))
 const OUT = path.join(path.dirname(MODEL), model.slug + '.html')
-const DOC_URL = '/docs/' + path.relative(path.join(ROOT, 'app/docs'), OUT).replace(/\.html$/, '')
+const DOC_URL = project.urlFor(model)
 
 // Views in the order their maps sit in the page; the model's `views` array
 // sets which are drawn, their radio labels and order, and `defaultView` the
@@ -534,28 +541,27 @@ ${SVG_CSS.map(function (r) { return '    ' + r + '\n' }).join('')}    .sm-link:h
     .doc-scroll { overflow-x: auto; }
 
     @media print {
-      .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer, .sm-controls .govuk-form-group, .sm-download, .sm-mural { display: none; }
+      body > header, body > footer, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .sm-controls .govuk-form-group, .sm-download, .sm-mural { display: none; }
     }
   </style>
 </head>
-<body class="govuk-template__body app-doc">
+<body class="govuk-template__body${SM.bodyClass ? ' ' + esc(SM.bodyClass) : ''}">
   <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
 
   <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
 
-  <!-- docs-chrome -->
-
+${SM.chrome ? '  ' + SM.chrome + '\n' : project.pageHeader(esc)}
   <div class="govuk-width-container">
     <div class="govuk-phase-banner">
       <p class="govuk-phase-banner__content">
         <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
-          Notes and thinking
+          ${esc(SM.tag || 'Sitemap')}
         </strong>
         <span class="govuk-phase-banner__text"></span>
       </p>
     </div>
 
-    <a href="/docs" class="govuk-back-link">&larr; All notes and thinking</a>
+    <a href="${esc(SM.backHref || project.config.homeHref)}" class="govuk-back-link">${esc(SM.backLabel || project.config.homeLabel)}</a>
 
     <main class="govuk-main-wrapper" id="main-content">
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">${esc(model.title)}</h1>
@@ -594,7 +600,7 @@ ${activeViews.map(function (v) {
 
   <script>
 ${DOC_EXPORT_JS}
-  </script>
+${project.config.mural ? '    DocExport.mural.setIds(' + JSON.stringify(project.config.mural).replace(/</g, '\\u003c') + ')\n' : ''}  </script>
   <script>
     (function () {
       var views = ${JSON.stringify(activeViews).replace(/"/g, "'").replace(/,/g, ', ')}
@@ -626,7 +632,7 @@ ${DOC_EXPORT_JS}
       })
 
       // Copy to Mural: the view that is showing. The clipboard format and each
-      // widget's proven properties live in .claude/skills/_shared/doc-export-client.js;
+      // widget's proven properties live in doc-export-client.js;
       // this lays out the map.
       var M = DocExport.mural
       var MURAL_SCALE = 2 // SVG CSS px -> Mural board px; tiles are embedded at 2x

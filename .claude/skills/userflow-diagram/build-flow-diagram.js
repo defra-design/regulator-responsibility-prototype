@@ -443,19 +443,7 @@ const html = `<!DOCTYPE html>
 
   <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
 
-  <header class="govuk-header" data-module="govuk-header">
-    <div class="govuk-header__container govuk-width-container"></div>
-  </header>
-  <section class="govuk-service-navigation" aria-label="Service information" data-module="govuk-service-navigation">
-    <div class="govuk-width-container">
-      <div class="govuk-service-navigation__container">
-        <span class="govuk-service-navigation__service-name">
-          <a href="${esc(project.config.homeHref)}" class="govuk-service-navigation__link">${esc(project.config.serviceName)}</a>
-        </span>
-      </div>
-    </div>
-  </section>
-
+${project.pageHeader(esc)}
   <div class="flow-container">
     <div class="govuk-phase-banner">
       <p class="govuk-phase-banner__content">

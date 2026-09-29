@@ -2,7 +2,7 @@
  * lib.js — shared helpers for capturing screens from a live (authenticated)
  * service using a session saved by login.js. Never handles credentials.
  * Service-agnostic: the start URL comes from (in order) LIVE_SERVICE_URL,
- * the flow file's `start`, or the last `npm run site-login`.
+ * the flow file's `start`, or the last sign-in with login.js.
  *
  *   const { open } = require('./lib')
  *   const s = await open({ start: 'https://service.example/home' })   // throws with instructions if no valid session
@@ -23,7 +23,21 @@
 const fs = require('fs')
 const path = require('path')
 const os = require('os')
-const { chromium } = require('playwright')
+
+// Load a package (playwright) from the project being worked in, not from
+// wherever this skill is installed: a plugin lives outside the project.
+function requireFromProject (name) {
+  let dir = process.cwd()
+  for (;;) {
+    if (fs.existsSync(path.join(dir, 'package.json'))) break
+    const up = path.dirname(dir)
+    if (up === dir) { dir = process.cwd(); break }
+    dir = up
+  }
+  return require('module').createRequire(path.join(dir, 'package.json'))(name)
+}
+const { chromium } = requireFromProject('playwright')
+const LOGIN = 'node ' + path.join(__dirname, 'login.js')
 
 const CONFIG_DIR = path.join(os.homedir(), '.config', 'capture-a-site')
 const LAST = path.join(CONFIG_DIR, 'last.json')
@@ -34,7 +48,7 @@ function readLast () { try { return JSON.parse(fs.readFileSync(LAST, 'utf8')) } 
 function settings (start) {
   const last = readLast()
   const url = process.env.LIVE_SERVICE_URL || start || (last && last.url)
-  if (!url) throw new Error('No service URL. Pass one in the flow file (`start`), set LIVE_SERVICE_URL, or run `npm run site-login -- <url>` first.')
+  if (!url) throw new Error('No service URL. Pass one in the flow file (`start`), set LIVE_SERVICE_URL, or sign in first: ' + LOGIN + ' <url>')
   const HOST = new URL(url).hostname
   const short = HOST.split('.')[0]
   return {
@@ -58,7 +72,7 @@ const FINAL_CONFIRM = /^\s*(yes\b|confirm|delete|send\b|send invitation|submit|s
 function loadManifest (OUT) { try { return JSON.parse(fs.readFileSync(path.join(OUT, 'manifest.json'), 'utf8')) } catch (e) { return [] } }
 
 function noSession (why, url) {
-  return new Error(why + '\n\nSign in yourself and save a session (no password is stored):\n  npm run site-login -- ' + url + '\nThen re-run this capture.')
+  return new Error(why + '\n\nSign in yourself and save a session (no password is stored):\n  ' + LOGIN + ' ' + url + '\nThen re-run this capture.')
 }
 
 async function open (opts) {
@@ -128,4 +142,4 @@ async function open (opts) {
   return Object.assign({ browser: browser, context: context, page: page, go: go, shot: shot, nav: nav, dismissCookies: dismissCookies, clearFilters: clearFilters, applyFilter: applyFilter, clickRow: clickRow, clickLink: clickLink, clickButton: clickButton, submitEmpty: submitEmpty, close: close }, S)
 }
 
-module.exports = { open: open, settings: settings, loadManifest: loadManifest, assertOutsideRepo: assertOutsideRepo, CONFIG_DIR: CONFIG_DIR }
+module.exports = { requireFromProject: requireFromProject, open: open, settings: settings, loadManifest: loadManifest, assertOutsideRepo: assertOutsideRepo, CONFIG_DIR: CONFIG_DIR }

@@ -5,7 +5,7 @@
  * which creates the kit, starts it and installs this plugin, then sets:
  *
  *   KIT_DIR         the new kit (Playwright installed, prototype running)
- *   PLUGIN_DIR      this plugin as installed, not the repo copy
+ *   SKILL_DIR       this skill as installed, not the repo copy
  *   PROTOTYPE_URL   where the kit is running
  *
  * Adds a four-page journey (test/pages) to the kit, captures and builds a
@@ -20,9 +20,9 @@ const { execFileSync } = require('child_process')
 const { createRequire } = require('module')
 
 const KIT = process.env.KIT_DIR
-const PLUGIN = process.env.PLUGIN_DIR
+const SKILL = process.env.SKILL_DIR
 const URL = process.env.PROTOTYPE_URL
-if (!KIT || !PLUGIN || !URL) { console.error('Set KIT_DIR, PLUGIN_DIR and PROTOTYPE_URL'); process.exit(1) }
+if (!KIT || !SKILL || !URL) { console.error('Set KIT_DIR, SKILL_DIR and PROTOTYPE_URL'); process.exit(1) }
 
 function check (ok, what) {
   console.log((ok ? '  ✓ ' : '  ✗ ') + what)
@@ -55,7 +55,7 @@ function check (ok, what) {
 
   const shots = fs.mkdtempSync(path.join(os.tmpdir(), 'userflow-smoke-'))
   const run = function (script, args) {
-    return execFileSync('node', [path.join(PLUGIN, script)].concat(args), { cwd: KIT, encoding: 'utf8', env: process.env })
+    return execFileSync('node', [path.join(SKILL, script)].concat(args), { cwd: KIT, encoding: 'utf8', env: process.env })
   }
   run('capture-flow.js', [path.join(flowsDir, 'smoke-test.flow.json'), shots])
   check(fs.existsSync(path.join(shots, 'flow-capture.json')), 'captured 4 screens by clicking through the kit')
