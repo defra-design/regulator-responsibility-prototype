@@ -1397,9 +1397,9 @@ function registerMainCocRoutes (router) {
         columns.push(
           // When the cancelled submission arrived. Read with the date beside
           // it, this is how long it sat before the regulator closed it.
-          { label: label + ' submitted', value: function (r) { return cancellation(r).submittedDate || '' } },
-          { label: label + ' cancelled', value: function (r) { return cancellation(r).date || '' } },
-          { label: label + ' by', value: function (r) { return cancellation(r).by || '' } },
+          { label: label + ' date submitted', value: function (r) { return cancellation(r).submittedDate || '' } },
+          { label: label + ' date cancelled', value: function (r) { return cancellation(r).date || '' } },
+          { label: label + ' cancelled by', value: function (r) { return cancellation(r).by || '' } },
           { label: label + ' reason', value: function (r) { return cancellation(r).reason || '' } },
           { label: label + ' status when cancelled', value: function (r) { return r.statusesWhenCancelled[at] || '' } }
         )
