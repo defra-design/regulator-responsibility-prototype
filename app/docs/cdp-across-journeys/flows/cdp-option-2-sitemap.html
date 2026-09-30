@@ -607,7 +607,7 @@
  *
  * Exposes window.DocExport:
  *   downloadSvgAsPng(svgEl, { filename, maxScale, css })
- *   mural.text / photo / arrow   — one Mural widget each
+ *   mural.text / shape / photo / arrow — one Mural widget each
  *   mural.inArea(widgets, now)   — wrap them all in one Mural area
  *   mural.setIds({ owner, muralId, canvasLink }) — the provenance IDs a paste carries
  *   mural.decodeImage / cropAndScale
@@ -717,6 +717,19 @@
     return widget('murally.widget.TextWidget', o, props)
   }
 
+  // An empty rectangle outline, as copied from a board (30 Sep 2026). Unlike
+  // an empty text box, Mural keeps the height it is given.
+  function shape (o) {
+    var props = baseProps(o.now)
+    props.fontFamily = 'proxima-nova'; props.textAlign = 'center'; props.fontSize = 24; props.color = ''
+    props.bold = false; props.italic = false; props.strike = false; props.underline = false
+    props.text = ''; props.htmlText = '<html v="1"><div><br></div></html>'
+    props.background = o.bg || 'rgba(255,255,255,0)'
+    props.shapeType = 'rectangle'; props.strokeSize = o.thick; props.strokeColor = o.border
+    props.strokeStyle = 'solid'; props.verticalAlign = 'middle'
+    return widget('murally.widget.ShapeWidget', o, props)
+  }
+
   // A screenshot. image: { uri, w, h } — already cut to the frame's shape.
   function photo (o) {
     var props = baseProps(o.now)
@@ -731,9 +744,11 @@
   }
 
   // An arrow bound to two widgets. points: board px, TARGET end first, as
-  // Mural draws it. Mural renders the points verbatim (it does not re-route
-  // on paste), so the caller lays out the orthogonal elbows. Solid arrowhead
-  // on the target, solid circle on the source; tip counts the tips.
+  // Mural draws it. The caller lays out the orthogonal elbows. Solid
+  // arrowhead on the target, solid circle on the source; tip counts the tips.
+  // An unfixed bound arrow is re-routed by Mural around the widgets it joins;
+  // fixed keeps the elbows given, so it draws over them and stays bound
+  // (live paste test, 30 Sep 2026).
   function arrow (o) {
     var xs = o.points.map(function (p) { return p.x })
     var ys = o.points.map(function (p) { return p.y })
@@ -747,7 +762,7 @@
     props.tip = 2
     props.points = o.points.map(function (p) { return { x: p.x - bx, y: p.y - by } })
     props.stackable = true
-    props.strategy = { fixed: false, type: 'orthogonal' }
+    props.strategy = { fixed: !!o.fixed, type: 'orthogonal' }
     props.strokeColor = o.color
     props.strokeStyle = o.dashed ? 'dashed' : 'solid'
     props.strokeWidth = 3
@@ -854,7 +869,7 @@
   window.DocExport = {
     downloadSvgAsPng: downloadSvgAsPng,
     mural: {
-      setIds: setIds, text: text, photo: photo, arrow: arrow, inArea: inArea, clipboardHtml: clipboardHtml,
+      setIds: setIds, text: text, shape: shape, photo: photo, arrow: arrow, inArea: inArea, clipboardHtml: clipboardHtml,
       decodeImage: decodeImage, cropAndScale: cropAndScale, wireButton: wireButton
     }
   }

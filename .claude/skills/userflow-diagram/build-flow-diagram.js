@@ -211,6 +211,7 @@ function buildScenarioSvg (scenario, sIndex) {
         const hh = r.h * st._scale
         // highlight the source button on the screenshot
         parts.push('<rect x="' + (hx - 3) + '" y="' + (hy - 3) + '" width="' + (hw + 6) + '" height="' + (hh + 6) + '" rx="4" fill="none" stroke="' + HIGHLIGHT_COLOUR + '" stroke-width="2.5"/>')
+        ma.hl = { x: hx - 3, y: hy - 3, w: hw + 6, h: hh + 6 }
         sx = hx + hw + 4
         sy = hy + hh / 2
       } else {
@@ -563,17 +564,25 @@ ${project.config.mural ? '    DocExport.mural.setIds(' + JSON.stringify(project.
         }))
 
         model.arrows.forEach(function (a, i) {
+          // The orange box around the button that was clicked, above the screenshot
+          if (a.hl) {
+            widgets.push(M.shape({
+              id: 'hl' + i + '-' + now, now: now, order: 500 + i, x: a.hl.x * S, y: a.hl.y * S, w: a.hl.w * S, h: a.hl.h * S,
+              border: '${HIGHLIGHT_COLOUR}', thick: 5
+            }))
+          }
           // Endpoints mirror the diagram exactly: the tail sits on the
           // highlighted button that was clicked (a.sx/a.sy), the head on the
           // target screen's entry edge (a.ex/a.ey). Routed as the same H-V-H
-          // midpoint elbows Mural itself writes for an orthogonal arrow.
+          // midpoint elbows Mural itself writes for an orthogonal arrow, fixed
+          // so it runs over the screenshots as the diagram's own arrows do.
           var x1 = a.sx * S; var y1 = a.sy * S
           var x2 = a.ex * S; var y2 = a.ey * S
           var midX = (x1 + x2) / 2
           widgets.push(M.arrow({
             id: 'a' + i + '-' + now, now: now, order: 600 + i,
             points: [{ x: x2, y: y2 }, { x: midX, y: y2 }, { x: midX, y: y1 }, { x: x1, y: y1 }],
-            fromId: photoIds[a.from], toId: photoIds[a.to], label: a.label, dashed: a.dashed, color: '#8B008B'
+            fromId: photoIds[a.from], toId: photoIds[a.to], label: a.label, dashed: a.dashed, color: '#be1a64', fixed: true
           }))
         })
 
