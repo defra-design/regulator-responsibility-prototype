@@ -31,9 +31,10 @@
   producer's whose replacement is the submission they are actually on. An
   earlier cancellation was replaced by one that was itself cancelled, and
   tagging that put a second status against the same producer with nothing in it
-  for the reader — the row above already says where they got to. Those rows take
-  the not-applicable empty state, so a producer's re-submission status is on the
-  page once however many times it was cancelled.
+  for the reader — the row above already says where they got to. Those rows read
+  Cancelled, because their replacement was itself cancelled, so a producer's
+  live re-submission status is on the page once however many times it was
+  cancelled.
 
   The tags are the shared vocabulary, so the grey Not submitted here is the same
   tag the Not submitted tab puts against the very same submission.
@@ -113,10 +114,9 @@
                meets it. It is what tells the reader whether this cancellation
                still needs chasing.
 
-               Not applicable rather than "No data" on a superseded row: this is
-               not a status that has yet to arrive, it is one the row can never
-               have, because the producer's re-submission belongs to the
-               cancellation above it.
+               A superseded row reads Cancelled, in the yellow Cancelled tag:
+               the submission that replaced it was itself cancelled, which is
+               the row above it.
 
                Sorted in the order the regulator works: nothing arrived first,
                then waiting for a decision, then done, then the superseded rows,
@@ -125,7 +125,8 @@
               {% if row.isLatestCancellation %}
                 {{ govukTag({ text: row.replacedByStatus, classes: row.replacedByClass + " govuk-!-font-size-16" }) }}
               {% else %}
-                <span class="app-empty-state">Not applicable</span>
+                {# The submission that replaced this one was itself cancelled. #}
+                {{ govukTag({ text: "Cancelled", classes: "govuk-tag--yellow govuk-!-font-size-16" }) }}
               {% endif %}
             </td>
           </tr>
