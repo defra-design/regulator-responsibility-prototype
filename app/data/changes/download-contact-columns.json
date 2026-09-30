@@ -1,0 +1,26 @@
+{
+  "slug": "download-contact-columns",
+  "title": "Add secondary contact, approved person and delegated persons to the download",
+  "type": "change",
+  "categories": ["data", "content"],
+  "date": "2026-09-30",
+  "why": "The certificates page's Download report gave one contact per producer, and regulators need to reach more of the people behind a submission.\n\n**What changed**\n\n- The contact columns at the end of the file are now in the order the regulator asked for: Primary contact, Secondary contact, Approved person, then Delegated person 1, Delegated person 2 and so on.\n- Each person has a name, an email and a phone column, for example Primary contact name, Primary contact email and Primary contact phone.\n- There are as many delegated person columns as the producer with the most delegated persons needs. Today that is 2.\n- Where a producer has nobody in a role, those cells are empty.\n- Contact name, Contact email and Contact phone are now Primary contact name, email and phone. The values in them have not changed.\n\n**Mock data**\n\n- About 80% of producers have a secondary contact.\n- About 30% have an approved person and 1 or 2 delegated persons.\n- The person who signed the certificate always appears in the right role. Where they are also the primary contact, their details match.\n\n**Also**\n\n- This came from stakeholder feedback. Main, the allocation admin user and CDP migration option 2 all use this download.",
+  "milestones": ["coc-iteration-1", "coc-iteration-2", "cdp-migration-option-2"],
+  "pages": [
+    { "label": "Certificates and statements of compliance", "url": "/v3/certificates-of-compliance/main/certificates" }
+  ],
+  "samples": [
+    {
+      "label": "Download report — compliance schemes, before",
+      "image": "changes/download-contact-columns/csv--before.png",
+      "caption": "Before: one contact per producer, at the end of the row.",
+      "alt": "A spreadsheet ending in the columns Contact name, Contact email and Contact phone, after the cancellation block."
+    },
+    {
+      "label": "Download report — compliance schemes, after",
+      "image": "changes/download-contact-columns/csv--after.png",
+      "caption": "After: primary contact, secondary contact, approved person and each delegated person, with name, email and phone for each.",
+      "alt": "The same spreadsheet ending in the columns Primary contact name, email and phone, Secondary contact name, email and phone, Approved person name, email and phone, Delegated person 1 name, email and phone, and Delegated person 2 name, email and phone. Most rows fill the primary and secondary contact columns. Ecosurety (EA) and ERP UK Ltd also fill the approved person and delegated person 1 columns."
+    }
+  ]
+}

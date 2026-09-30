@@ -1406,12 +1406,34 @@ function registerMainCocRoutes (router) {
       })(step)
     }
 
-    // The contact goes at the very end, after the cancellation blocks.
-    columns.push(
-      { label: 'Contact name', value: function (r) { return (r.cert.contact || {}).name || '' } },
-      { label: 'Contact email', value: function (r) { return (r.cert.contact || {}).email || '' } },
-      { label: 'Contact phone', value: function (r) { return (r.cert.contact || {}).phone || '' } }
-    )
+    // The people go at the very end, after the cancellation blocks, in the
+    // order the regulator asked for: primary contact, secondary contact,
+    // approved person, then each delegated person. Name, email and phone for
+    // each, blank where the producer has nobody in that role.
+    var people = [
+      { label: 'Primary contact', get: function (r) { return r.cert.contact } },
+      { label: 'Secondary contact', get: function (r) { return r.cert.secondaryContact } },
+      { label: 'Approved person', get: function (r) { return r.cert.approvedPerson } }
+    ]
+    // As many delegated person columns as the producer with the most DPs.
+    var mostDps = rows.reduce(function (most, r) {
+      return Math.max(most, (r.cert.delegatedPersons || []).length)
+    }, 0)
+    for (var dp = 0; dp < mostDps; dp++) {
+      ;(function (at) {
+        people.push({
+          label: 'Delegated person ' + (at + 1),
+          get: function (r) { return (r.cert.delegatedPersons || [])[at] }
+        })
+      })(dp)
+    }
+    people.forEach(function (p) {
+      columns.push(
+        { label: p.label + ' name', value: function (r) { return (p.get(r) || {}).name || '' } },
+        { label: p.label + ' email', value: function (r) { return (p.get(r) || {}).email || '' } },
+        { label: p.label + ' phone', value: function (r) { return (p.get(r) || {}).phone || '' } }
+      )
+    })
 
     // A NUMBER IS WRITTEN AS A NUMBER, unquoted.
     //
