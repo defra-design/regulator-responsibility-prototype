@@ -34,7 +34,9 @@ const DEFAULTS = {
   // sitemap-diagram pages: the phase tag, the back link (defaults to
   // homeHref/homeLabel), a bodyClass, and chrome — HTML to use in place of
   // the header, for a project whose own router adds one
-  sitemap: { tag: 'Sitemap' }
+  sitemap: { tag: 'Sitemap' },
+  // userflow-diagram pages: a bodyClass, and chrome as for sitemap pages
+  userflow: {}
 }
 
 const root = findRoot()

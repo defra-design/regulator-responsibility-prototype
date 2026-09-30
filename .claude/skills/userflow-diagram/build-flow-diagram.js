@@ -33,6 +33,7 @@ const shotsDir = path.dirname(path.resolve(capturePath))
 const flow = JSON.parse(fs.readFileSync(capturePath, 'utf8'))
 
 const project = require('./project')
+const UF = project.config.userflow || {}
 const repoRoot = project.root
 // Browser side of Download as PNG and Copy to Mural
 // (beside this script in a shared copy of the skill, in ../_shared in the repo)
@@ -436,16 +437,16 @@ const html = `<!DOCTYPE html>
     .flow-scroll svg { display: block; }
     .flow-views .govuk-radios__label { white-space: nowrap; }
     @media print {
-      .govuk-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .govuk-footer, .govuk-button, .flow-views { display: none; }
+      body > header, body > footer, .govuk-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .govuk-footer, .govuk-button, .flow-views { display: none; }
     }
   </style>
 </head>
-<body class="govuk-template__body">
+<body class="govuk-template__body${UF.bodyClass ? ' ' + esc(UF.bodyClass) : ''}">
   <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
 
   <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
 
-${project.pageHeader(esc)}
+${UF.chrome ? '  ' + UF.chrome + '\n' : project.pageHeader(esc)}
   <div class="flow-container">
     <div class="govuk-phase-banner">
       <p class="govuk-phase-banner__content">

@@ -40,27 +40,16 @@
     .flow-scroll svg { display: block; }
     .flow-views .govuk-radios__label { white-space: nowrap; }
     @media print {
-      .govuk-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .govuk-footer, .govuk-button, .flow-views { display: none; }
+      body > header, body > footer, .govuk-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .govuk-footer, .govuk-button, .flow-views { display: none; }
     }
   </style>
 </head>
-<body class="govuk-template__body">
+<body class="govuk-template__body app-doc">
   <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
 
   <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
 
-  <header class="govuk-header" data-module="govuk-header">
-    <div class="govuk-header__container govuk-width-container"></div>
-  </header>
-  <section class="govuk-service-navigation" aria-label="Service information" data-module="govuk-service-navigation">
-    <div class="govuk-width-container">
-      <div class="govuk-service-navigation__container">
-        <span class="govuk-service-navigation__service-name">
-          <a href="/docs" class="govuk-service-navigation__link">pEPR: Regulator capability</a>
-        </span>
-      </div>
-    </div>
-  </section>
+  <!-- docs-chrome -->
 
   <div class="flow-container">
     <div class="govuk-phase-banner">
