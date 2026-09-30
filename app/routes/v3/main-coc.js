@@ -1396,10 +1396,22 @@ function registerMainCocRoutes (router) {
     var longest = rows.reduce(function (most, row) {
       return Math.max(most, row.cancellationEvents.length)
     }, 0)
+    // MOST RECENT FIRST, counting back from the current submission, as the
+    // regulator asked: current submission, then the most recent cancellation,
+    // then the 2nd most recent. The heading says which way it counts, because
+    // "Cancellation 1" read as the oldest.
+    var ordinal = function (n) {
+      var tens = n % 100
+      if (tens >= 11 && tens <= 13) return n + 'th'
+      return n + ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th')
+    }
     for (var step = 0; step < longest; step++) {
       ;(function (at) {
-        var label = 'Cancellation ' + (at + 1)
-        var cancellation = function (r) { return r.cancellationEvents[at] || {} }
+        var label = at === 0 ? 'Most recent cancellation' : ordinal(at + 1) + ' most recent cancellation'
+        // cancellationEvents and statusesWhenCancelled run oldest first, so
+        // count in from the end.
+        var fromEnd = function (list) { return list[list.length - 1 - at] }
+        var cancellation = function (r) { return fromEnd(r.cancellationEvents) || {} }
         columns.push(
           // When the cancelled submission arrived. Read with the date beside
           // it, this is how long it sat before the regulator closed it.
@@ -1407,7 +1419,7 @@ function registerMainCocRoutes (router) {
           { label: label + ' date cancelled', value: function (r) { return cancellation(r).date || '' } },
           { label: label + ' cancelled by', value: function (r) { return cancellation(r).by || '' } },
           { label: label + ' reason', value: function (r) { return cancellation(r).reason || '' } },
-          { label: label + ' status when cancelled', value: function (r) { return r.statusesWhenCancelled[at] || '' } }
+          { label: label + ' status when cancelled', value: function (r) { return fromEnd(r.statusesWhenCancelled) || '' } }
         )
       })(step)
     }
