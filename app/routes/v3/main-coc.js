@@ -1276,6 +1276,11 @@ function registerMainCocRoutes (router) {
         // the blocks at the end of the row are both read off this, so they can
         // never disagree.
         cancellationEvents: decisions.filter(function (d) { return d.action === 'Cancelled' }),
+        // Pending or Accepted for each cancellation, in the same order —
+        // submissions 0..n-1 are the cancelled ones.
+        statusesWhenCancelled: submissions
+          .filter(function (s) { return s.status === 'Cancelled' })
+          .map(function (s) { return s.statusWhenCancelled }),
         decisions: decisions
       }
     })
@@ -1365,7 +1370,7 @@ function registerMainCocRoutes (router) {
       { label: 'Cancellations', value: function (r) { return r.cancellationEvents.length } }
     )
 
-    // ONE BLOCK PER CANCELLATION, four columns each, as far as the most
+    // ONE BLOCK PER CANCELLATION, five columns each, as far as the most
     // cancelled producer in the population goes. Variable-width, so it goes
     // last and never sits between two columns anyone filters on.
     //
@@ -1395,7 +1400,8 @@ function registerMainCocRoutes (router) {
           { label: label + ' submitted', value: function (r) { return cancellation(r).submittedDate || '' } },
           { label: label + ' cancelled', value: function (r) { return cancellation(r).date || '' } },
           { label: label + ' by', value: function (r) { return cancellation(r).by || '' } },
-          { label: label + ' reason', value: function (r) { return cancellation(r).reason || '' } }
+          { label: label + ' reason', value: function (r) { return cancellation(r).reason || '' } },
+          { label: label + ' status when cancelled', value: function (r) { return r.statusesWhenCancelled[at] || '' } }
         )
       })(step)
     }
@@ -1921,6 +1927,9 @@ function registerMainCocRoutes (router) {
     // the re-submission's, which was sent AFTER this one was cancelled.
     var isCurrent = cert.reviewStatus === 'Cancelled' &&
       entry === cancellations[cancellations.length - 1]
+    // The closed submissions line up with the Cancelled entries one for one.
+    var closed = buildCurrentYearSubmissions(cert).filter(function (s) { return s.status === 'Cancelled' })
+    var closedHere = closed[cancellations.indexOf(entry)] || {}
 
     var snapshot = Object.assign({}, cert, {
       reviewStatus: 'Cancelled',
@@ -1931,7 +1940,8 @@ function registerMainCocRoutes (router) {
       // A closed submission's own submission date is not in the data model —
       // see buildCurrentYearSubmissions. Blank rather than borrowed.
       submissionDate: isCurrent ? cert.submissionDate : null,
-      submissionTime: isCurrent ? cert.submissionTime : null
+      submissionTime: isCurrent ? cert.submissionTime : null,
+      statusWhenCancelled: closedHere.statusWhenCancelled || null
     })
 
     return {

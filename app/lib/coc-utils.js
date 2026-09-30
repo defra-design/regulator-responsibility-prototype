@@ -401,6 +401,10 @@ function buildCurrentYearSubmissions (cert, urls) {
         // Only the cancellation date is recorded — a closed submission's own
         // submission date isn't in the data model.
         date: entry.date || null,
+        // Where the submission stood when it was cancelled. It was accepted
+        // first if an acceptance sits before the cancellation in its own
+        // events (see orgId 100167); otherwise it was still waiting on one.
+        statusWhenCancelled: events.some(function (e) { return e.action === 'Accepted' }) ? 'Accepted' : 'Pending',
         viewUrl: snapshotUrl,
         events: events
       })
