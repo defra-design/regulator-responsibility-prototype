@@ -1,9 +1,26 @@
 {
-  "generatedAt": "2026-09-30T14:38:11.713Z",
+  "generatedAt": "2026-09-30T14:39:29.374Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": "download-includes-pending",
+        "title": "fix(coc): include pending submissions in the certificates download",
+        "body": "Why the download always closed the period (closeV2Period), which only\nthe certificates--v2 variant is meant to do, so the file said 304\naccepted and 0 pending while the page listed 266 pending. The export now\nreads the period as its page does; certificates--v2 asks for the closed\nperiod with ?period=closed.",
+        "date": "2026-09-30",
+        "isoDate": "2026-09-30T15:39:28+01:00",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "c8d81b1eee792c9c347846f0b9ceb6dc19ffff2f",
+            "shortSha": "c8d81b1",
+            "subject": "fix(coc): include pending submissions in the certificates download",
+            "isoDate": "2026-09-30T15:39:28+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c8d81b1eee792c9c347846f0b9ceb6dc19ffff2f"
+          }
+        ]
+      },
       {
         "slug": "download-contact-columns",
         "title": "feat(coc): add secondary contact, AP and DPs to the certificates download",
@@ -1677,23 +1694,6 @@
             "subject": "content(coc-report): match the single sheet's words to the certificates list",
             "isoDate": "2026-08-25T09:04:58+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a64eb61c1191dccd9761b799b34c347b9b6501c6"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "change(coc-report): put the sheet tabs directly above the sheet",
-        "body": "They sat under the table. Above it they share an edge with the sheet, so the\ntabs read as belonging to what is under them — and the reader sees which sheet\nthey are on without scrolling 297 rows to find out.\n\nOne line where the strip meets the table, not two.",
-        "date": "2026-08-25",
-        "isoDate": "2026-08-25T08:35:16+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "0b060574ec9ebd98909e948e31be88cb2ffdd92f",
-            "shortSha": "0b06057",
-            "subject": "change(coc-report): put the sheet tabs directly above the sheet",
-            "isoDate": "2026-08-25T08:35:16+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0b060574ec9ebd98909e948e31be88cb2ffdd92f"
           }
         ]
       }
