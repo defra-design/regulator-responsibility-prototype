@@ -1,9 +1,26 @@
 {
-  "generatedAt": "2026-09-30T14:31:01.653Z",
+  "generatedAt": "2026-09-30T14:38:11.713Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": "download-contact-columns",
+        "title": "feat(coc): add secondary contact, AP and DPs to the certificates download",
+        "body": "Why stakeholders need to reach more than one person per producer, and\nasked for the order primary contact, secondary contact, AP, DP(s).\nAdds secondaryContact (~80%), approvedPerson and delegatedPersons (~30%,\n1-2 DPs) to certificates.json, seeded on orgId. The signer always\nappears in their role, with the contact's details where they are the\nsame person. The download's contact columns become name, email and\nphone for each person, in that order.",
+        "date": "2026-09-30",
+        "isoDate": "2026-09-30T15:38:11+01:00",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "f4aca718297f427d8113da33d9b77cca7d0b8bfe",
+            "shortSha": "f4aca71",
+            "subject": "feat(coc): add secondary contact, AP and DPs to the certificates download",
+            "isoDate": "2026-09-30T15:38:11+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f4aca718297f427d8113da33d9b77cca7d0b8bfe"
+          }
+        ]
+      },
       {
         "slug": "cancellation-column-names",
         "title": "fix(coc): add date to the cancellation column names in the download",
@@ -1677,23 +1694,6 @@
             "subject": "change(coc-report): put the sheet tabs directly above the sheet",
             "isoDate": "2026-08-25T08:35:16+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0b060574ec9ebd98909e948e31be88cb2ffdd92f"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "change(coc-report): the file page is the sheet, full width",
-        "body": "Strips the population caption, the filename heading and the Download button\noff the file pages, and runs the sheet the full width of the window instead of\nthe 1100px text column — a 22-column file in a text column is mostly\nscrolling. Six columns show where four did.\n\nThe heading stays as a visually hidden h1 so the page still has one. The\ncontainer is widened rather than the table bled out of it: negative margins\noverhang by the width of the scrollbar, and clipping that clips the sheet.\n\nThe file is no longer downloadable from this page — flagged, the report page's\nlinks are the way in and the export routes still serve both files.",
-        "date": "2026-08-25",
-        "isoDate": "2026-08-25T08:33:56+01:00",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "15eabe37e0cd5162f2bbf79a403a5cc48b72694d",
-            "shortSha": "15eabe3",
-            "subject": "change(coc-report): the file page is the sheet, full width",
-            "isoDate": "2026-08-25T08:33:56+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/15eabe37e0cd5162f2bbf79a403a5cc48b72694d"
           }
         ]
       }
