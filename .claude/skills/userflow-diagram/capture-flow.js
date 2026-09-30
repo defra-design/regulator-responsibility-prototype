@@ -148,6 +148,18 @@ async function runSetup (page, actions) {
 ;(async () => {
   const browser = await chromium.launch({ headless: true })
   let fixedPage = await browser.newPage() // resamples fixed screenshots
+  // Decoding a very tall PNG can fail under memory pressure; retry on a fresh page
+  const onFixedPage = async function (fn, arg) {
+    for (let attempt = 0; ; attempt++) {
+      try {
+        return await fixedPage.evaluate(fn, arg)
+      } catch (e) {
+        if (attempt >= 2) throw e
+        await fixedPage.close()
+        fixedPage = await browser.newPage()
+      }
+    }
+  }
 
   for (let si = 0; si < scenarios.length; si++) {
     const scenario = scenarios[si]
@@ -178,6 +190,27 @@ async function runSetup (page, actions) {
           step.pageW = size.w / scale
           step.pageH = size.h / scale
           step.contentSig = crypto.createHash('sha1').update(size.buf).digest('hex').slice(0, 16)
+          // A screen shorter than the window it was captured in is blank below
+          // its footer. End the tile at the last row that isn't blank white.
+          const uri = 'data:image/png;base64,' + size.buf.toString('base64')
+          const endRow = await onFixedPage(async function (a) {
+            const img = new Image()
+            img.src = a.uri
+            await img.decode()
+            const c = document.createElement('canvas')
+            c.width = img.width
+            c.height = img.height
+            const ctx = c.getContext('2d', { willReadFrequently: true })
+            ctx.drawImage(img, 0, 0)
+            for (let y = img.height - 1; y >= 0; y--) {
+              const row = ctx.getImageData(0, y, img.width, 1).data
+              for (let x = 0; x < row.length; x += 4) {
+                if (row[x] < 250 || row[x + 1] < 250 || row[x + 2] < 250) return y + 1
+              }
+            }
+            return img.height
+          }, { uri: uri })
+          if (endRow < size.h) step.pageH = endRow / scale
           step.image = (si + 1) + '-' + (i + 1) + '-' + safeId(step.id) + '.png'
           // Keep only what the diagram shows (maxHeight, stretched to reach the
           // lowest arrow source) at the capture scale, so tall full-page
@@ -190,8 +223,7 @@ async function runSetup (page, actions) {
             }
           }
           step.shotH = keepH
-          // Decoding a very tall PNG can fail under memory pressure; retry on a fresh page
-          const resample = function () { return fixedPage.evaluate(async function (a) {
+          const png = await onFixedPage(async function (a) {
             const img = new Image()
             img.src = a.uri
             await img.decode()
@@ -202,17 +234,7 @@ async function runSetup (page, actions) {
             ctx.imageSmoothingQuality = 'high'
             ctx.drawImage(img, 0, 0, img.width, a.h * a.srcScale, 0, 0, c.width, c.height)
             return c.toDataURL('image/png')
-          }, { uri: 'data:image/png;base64,' + size.buf.toString('base64'), w: step.pageW, h: keepH, scale: SCALE, srcScale: scale }) }
-          let png
-          for (let attempt = 0; !png; attempt++) {
-            try {
-              png = await resample()
-            } catch (e) {
-              if (attempt >= 2) throw e
-              await fixedPage.close()
-              fixedPage = await browser.newPage()
-            }
-          }
+          }, { uri: uri, w: step.pageW, h: keepH, scale: SCALE, srcScale: scale })
           fs.writeFileSync(path.join(outDir, step.image), Buffer.from(png.split(',')[1], 'base64'))
           console.log('  = ' + step.image + ' (fixed, ' + step.pageW + 'x' + step.pageH + ', kept ' + keepH + ')')
         } catch (e) {
