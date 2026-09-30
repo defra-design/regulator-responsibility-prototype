@@ -1,0 +1,26 @@
+{
+  "slug": "download-includes-pending",
+  "title": "Include pending submissions in the certificates download",
+  "type": "bug",
+  "categories": ["logic", "data"],
+  "date": "2026-09-30",
+  "why": "The certificates page's Download report had no pending submissions in it, although the page itself listed 266.\n\n**The problem**\n\n- The download treated the compliance year as over, with every submission actioned. Only one variant of the list page, certificates--v2, is meant to show the year that way.\n- The main list page shows the year part-way through: 266 pending, 38 accepted and 32 not submitted direct producers.\n- The download said 304 accepted and 0 pending for the same producers.\n\n**What changed**\n\n- The download now reads the year the same way as the page it came from.\n- From the main list page, the allocation admin user and CDP migration option 2, it has 266 pending, 38 accepted and 32 not submitted direct producers, which matches the tabs. Compliance schemes have 5 pending, 5 accepted and 4 not submitted.\n- A pending row leaves Date actioned and Actioned by empty, because nobody has actioned it yet.\n- The certificates--v2 variant still downloads the year as over, to match its own page.\n\n**Also**\n\n- This was raised in stakeholder feedback, which asked whether pending submissions were meant to be in the download. They are.",
+  "milestones": ["coc-iteration-1", "coc-iteration-2", "cdp-migration-option-2"],
+  "pages": [
+    { "label": "Certificates and statements of compliance", "url": "/v3/certificates-of-compliance/main/certificates" }
+  ],
+  "samples": [
+    {
+      "label": "Download report — direct producers, before",
+      "image": "changes/download-includes-pending/csv--before.png",
+      "caption": "Before: every submitted producer read Accepted, so the file had no pending rows.",
+      "alt": "A spreadsheet of direct producers whose Status column reads Accepted or Not submitted on every row, with Date actioned and Actioned by filled in on every accepted row."
+    },
+    {
+      "label": "Download report — direct producers, after",
+      "image": "changes/download-includes-pending/csv--after.png",
+      "caption": "After: the first rows are pending, as on the page's Pending tab.",
+      "alt": "The same spreadsheet where most of the first rows read Pending in the Status column, with Date actioned and Actioned by empty. Acorn Packaging Partnership LLP reads Not submitted, with Not applicable in the date columns. Airflow Developments Limited reads Accepted, actioned on 20 January 2027."
+    }
+  ]
+}

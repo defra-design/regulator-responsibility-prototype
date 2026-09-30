@@ -1253,10 +1253,14 @@ function registerMainCocRoutes (router) {
     }
     var isCs = producerType === 'compliance-scheme'
 
-    // The download of a page whose window has shut reads the period the same
-    // way the page does, or the file and the screen state different numbers of
-    // pending submissions. This export is reached from that page only.
-    var certs = closeV2Period(enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}))
+    // The file reads the period the same way the page it came from does, or
+    // the file and the screen state different numbers of pending submissions.
+    // main/certificates, allocation and CDP migration show the year part-way
+    // through; only certificates--v2 shows it closed, and says so with
+    // ?period=closed.
+    var closed = (req.query.period || req.body.period) === 'closed'
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var certs = (closed ? closeV2Period(allCerts) : allCerts)
       .filter(function (cert) { return cert.type === producerType })
       .sort(function (a, b) { return a.orgName.localeCompare(b.orgName) })
 
