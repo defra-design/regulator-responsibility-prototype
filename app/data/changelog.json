@@ -1,9 +1,26 @@
 {
-  "generatedAt": "2026-09-30T14:46:18.328Z",
+  "generatedAt": "2026-09-30T14:58:58.545Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": "date-submitted-cancelled-and-search",
+        "title": "feat(coc): add Date submitted to the Cancelled tab and search results",
+        "body": "Why stakeholders could not see when a cancelled submission arrived, or\nwhen each submission in a search result was sent. Adds a sortable Date\nsubmitted column to the Cancelled tab and a Date submitted column to the\nmain and allocation search results, from one shared submittedDatesFor\nhelper. Also fixes the scheme search results, whose cells sat under the\nwrong headings (no Recycling obligations header).",
+        "date": "2026-09-30",
+        "isoDate": "2026-09-30T15:58:57+01:00",
+        "fileCount": 13,
+        "commits": [
+          {
+            "sha": "ac1d36b42cdd869aa61be419a4163360bc8e7847",
+            "shortSha": "ac1d36b",
+            "subject": "feat(coc): add Date submitted to the Cancelled tab and search results",
+            "isoDate": "2026-09-30T15:58:57+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/ac1d36b42cdd869aa61be419a4163360bc8e7847"
+          }
+        ]
+      },
       {
         "slug": "download-includes-pending",
         "title": "fix(coc): include pending submissions in the certificates download",
@@ -1679,26 +1696,26 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/77f829ed0ee7a1d44c74cf3b8b0e7a80c35b0532"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "content(coc-report): match the single sheet's words to the certificates list",
-        "body": "Three changes to the single sheet, both populations, both journeys:\n\nRecycling obligations now reads Met / Not met, as the certificates list states\nit, rather than Accepted: Met. Regulation 43 reads Compliant / Not compliant\nrather than repeating its own column name. Not submitted is unchanged.\n\nPercentage met is added beside the outcome, the same figure and the same\nfunction the list shows. Producers only — a scheme has no recycling obligation\nof its own and the column was blank on every row of that file.\n\nA met outcome states 100%. The report's population is spun for the demo and\nthe spin moves an outcome without touching the materials the percentage is\ncalculated from, which had 132 of 297 met producers stating figures as low as\n49%. The long labels are untouched everywhere else.\n\nDate submitted stays out: the decision date carries it.",
-        "date": "2026-08-25",
-        "isoDate": "2026-08-25T09:04:58+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "a64eb61c1191dccd9761b799b34c347b9b6501c6",
-            "shortSha": "a64eb61",
-            "subject": "content(coc-report): match the single sheet's words to the certificates list",
-            "isoDate": "2026-08-25T09:04:58+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a64eb61c1191dccd9761b799b34c347b9b6501c6"
-          }
-        ]
       }
     ],
     "coc-iteration-2": [
+      {
+        "slug": "date-submitted-cancelled-and-search",
+        "title": "feat(coc): add Date submitted to the Cancelled tab and search results",
+        "body": "Why stakeholders could not see when a cancelled submission arrived, or\nwhen each submission in a search result was sent. Adds a sortable Date\nsubmitted column to the Cancelled tab and a Date submitted column to the\nmain and allocation search results, from one shared submittedDatesFor\nhelper. Also fixes the scheme search results, whose cells sat under the\nwrong headings (no Recycling obligations header).",
+        "date": "2026-09-30",
+        "isoDate": "2026-09-30T15:58:57+01:00",
+        "fileCount": 13,
+        "commits": [
+          {
+            "sha": "ac1d36b42cdd869aa61be419a4163360bc8e7847",
+            "shortSha": "ac1d36b",
+            "subject": "feat(coc): add Date submitted to the Cancelled tab and search results",
+            "isoDate": "2026-09-30T15:58:57+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/ac1d36b42cdd869aa61be419a4163360bc8e7847"
+          }
+        ]
+      },
       {
         "slug": "scheme-reg43-no-data-until-submitted",
         "title": "fix(coc-schemes): show Regulation 43 only once a statement is submitted",
@@ -3372,23 +3389,6 @@
             "subject": "refactor(allocation): extract the personal active/completed split into a helper",
             "isoDate": "2026-07-20T15:20:50+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/212f16b506ffc85eea45aeb83565048a0892bb66"
-          }
-        ]
-      },
-      {
-        "slug": "cancelled-case-in-my-work",
-        "title": "feat(allocation): show the owed submission in the admin user's own work",
-        "body": "Why a cancelled case showed in \"Assigned to me\" as a single Cancelled row,\nso the submission the cancellation leaves the producer owing — the live work\nthe user still has to do — was missing from their own list.\n\nThe tab now lists submissions rather than cases, as the search results do: a\ncancelled case shows its Not submitted submission with the cancelled record\ndirectly beneath it. Only the live submission carries a checkbox, so a case\ncannot be selected twice, and the count stays a count of cases.",
-        "date": "2026-07-20",
-        "isoDate": "2026-07-20T11:49:10+01:00",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "8ba3d06dd82e6eb756303d348924a41dcd506249",
-            "shortSha": "8ba3d06",
-            "subject": "feat(allocation): show the owed submission in the admin user's own work",
-            "isoDate": "2026-07-20T11:49:10+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/8ba3d06dd82e6eb756303d348924a41dcd506249"
           }
         ]
       }
