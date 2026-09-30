@@ -573,6 +573,7 @@ function buildEventLog (cert, urls) {
       // When the submission this decision was taken on arrived. See the block
       // above: real for the last one, worked out for the rest.
       submittedDate: submitted ? formatDisplayDate(submitted.toISOString()) : null,
+      submittedDateIso: submitted ? submitted.toISOString().split('T')[0] : null,
       by: entry.by || null,
       reason: entry.reason || null,
       // The producer's contact, carried through so a report row can say who to
@@ -596,6 +597,27 @@ function buildEventLog (cert, urls) {
 // tab that drifts. Each journey passes its own URL builder; nothing else about
 // the rows differs between them.
 //
+/**
+ * When each of a certificate's submissions arrived, in the same order as
+ * buildCurrentYearSubmissions. A cancelled submission's date is worked out by
+ * buildEventLog; the live one carries the certificate's own date; one that is
+ * Not submitted never arrived, so it has none.
+ *
+ * @param {Object} cert - Certificate
+ * @param {Object} urls - { detailsUrl, snapshotUrl }, as buildCurrentYearSubmissions
+ * @returns {Array} display dates or null, one per submission
+ */
+function submittedDatesFor (cert, urls) {
+  var cancellations = buildEventLog(cert, urls).filter(function (entry) {
+    return entry.action === 'Cancelled'
+  })
+  return buildCurrentYearSubmissions(cert, urls).map(function (submission, index) {
+    if (submission.status === 'Cancelled') return (cancellations[index] || {}).submittedDate || null
+    if (submission.status === 'Not submitted' || !cert.submissionDate) return null
+    return formatDisplayDate(cert.submissionDate)
+  })
+}
+
 // ONE ROW PER CANCELLATION, not per producer. The two are not the same list:
 // several producers have been cancelled more than once, and a row each could
 // name only the most recent reason and the most recent caseworker — which is
@@ -609,9 +631,9 @@ function buildEventLog (cert, urls) {
 //
 // ONLY THE MOST RECENT CANCELLATION CARRIES IT. That is the only row whose
 // replacement is the submission the producer is actually on; an earlier one was
-// replaced by a submission that was itself cancelled. Those rows take the
-// not-applicable empty state, so a producer's re-submission status appears once
-// however many times they were cancelled.
+// replaced by a submission that was itself cancelled. Those rows read
+// Cancelled, so a producer's live re-submission status appears once however
+// many times they were cancelled.
 //
 // Both halves come off buildCurrentYearSubmissions, which is what the tabs
 // themselves are built from, so a row here and the tab a producer appears in
@@ -645,6 +667,9 @@ function buildCancellationRows (certs, urlsFor, limit) {
       rows.push({
         orgName: event.orgName,
         orgId: event.orgId,
+        // When this cancelled submission arrived.
+        submittedDate: event.submittedDate,
+        submittedDateIso: event.submittedDateIso,
         date: event.date,
         dateIso: event.dateIso,
         by: event.by,
@@ -730,6 +755,7 @@ module.exports = {
   withAcceptanceHistory,
   applyOwedSubmissionView,
   buildCurrentYearSubmissions,
+  submittedDatesFor,
   buildHistoryWithLinks,
   buildEventLog
 }

@@ -82,10 +82,12 @@
               <th class="govuk-table__header" scope="col">Submission status</th>
               {% if producerType == 'compliance-scheme' %}
                 <th class="govuk-table__header" scope="col">Regulation 43</th>
+                <th class="govuk-table__header" scope="col">Recycling obligations</th>
               {% else %}
                 <th class="govuk-table__header" scope="col">Recycling obligations</th>
                 <th class="govuk-table__header" scope="col">Percentage met</th>
               {% endif %}
+              <th class="govuk-table__header" scope="col">Date submitted</th>
             </tr>
           </thead>
           <tbody class="govuk-table__body">
@@ -98,13 +100,16 @@
                 <td class="govuk-table__cell">
                   {{ govukTag({ text: cert.displayStatus, classes: cert.displayStatusClass + " govuk-!-font-size-16" }) }}
                 </td>
-                <td class="govuk-table__cell">
+                {% set obligationCellHtml %}
                   {% if cert.obligationStatus == 'met' %}
                     {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
                   {% else %}
                     {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
                   {% endif %}
-                </td>
+                {% endset %}
+                {# Schemes: Regulation 43 then Recycling obligations, the order
+                   the scheme tabs use. Producers: Recycling obligations then
+                   Percentage met. #}
                 {% if producerType == 'compliance-scheme' %}
                   <td class="govuk-table__cell">
                     {% if cert.displayStatus == 'Not submitted' %}
@@ -115,9 +120,22 @@
                       {{ govukTag({ text: "Not compliant", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
                     {% endif %}
                   </td>
+                  <td class="govuk-table__cell">{{ obligationCellHtml | safe }}</td>
                 {% else %}
+                  <td class="govuk-table__cell">{{ obligationCellHtml | safe }}</td>
                   <td class="govuk-table__cell">{{ cert.obligationPercent }}%</td>
                 {% endif %}
+                {# The date THIS submission arrived. A Not submitted one never
+                   arrived, so it can never have one. #}
+                <td class="govuk-table__cell">
+                  {% if cert.displaySubmittedDate %}
+                    {{ cert.displaySubmittedDate }}
+                  {% elif cert.displayStatus == 'Not submitted' %}
+                    <span class="app-empty-state">Not applicable</span>
+                  {% else %}
+                    <span class="app-empty-state">No data</span>
+                  {% endif %}
+                </td>
               </tr>
             {% endfor %}
           </tbody>

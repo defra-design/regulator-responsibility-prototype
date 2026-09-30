@@ -1320,6 +1320,7 @@ function buildSearchVars (req, scopedCerts, journeyBase, hideUnassigned) {
       // Only the live one carries the allocation actions: a caseworker is
       // assigned a producer's current case, not a submission that closed
       // months ago.
+      var submittedDates = cocUtils.submittedDatesFor(cert, submissionUrlsFor(cert, journeyBase))
       submissions.slice().reverse().forEach(function (submission, i) {
         var assignedToName = assignedNames[submissions.length - 1 - i]
         // A basic user only searches their own work. When a cancellation
@@ -1332,6 +1333,7 @@ function buildSearchVars (req, scopedCerts, journeyBase, hideUnassigned) {
           displayStatusClass: submission.statusClass,
           viewUrl: submission.viewUrl,
           assignedToName: assignedToName,
+          displaySubmittedDate: submittedDates[submissions.length - 1 - i],
           isLiveSubmission: i === 0
         }))
       })

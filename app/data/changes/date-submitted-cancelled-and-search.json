@@ -1,0 +1,31 @@
+{
+  "slug": "date-submitted-cancelled-and-search",
+  "title": "Add Date submitted to the Cancelled tab and search results",
+  "type": "change",
+  "categories": ["visual", "data"],
+  "date": "2026-09-30",
+  "why": "The Cancelled tab and the search results did not say when each submission arrived, so regulators could not see how long a submission waited before it was cancelled.\n\n**What changed**\n\n- The Cancelled tab has a Date submitted column before Date cancelled. It is the date this cancelled submission arrived, and it can be sorted.\n- Search results have a Date submitted column at the end. Each row is one submission, so a producer cancelled twice shows three dates.\n- A Not submitted row reads Not applicable, because nothing has arrived.\n- The allocation admin user's search has the same column.\n\n**Also**\n\n- Search results for compliance schemes had misaligned columns. The table had no Recycling obligations heading, so every cell after Submission status sat under the wrong heading. Schemes now show Regulation 43 then Recycling obligations, in the same order as the scheme tabs.\n- With 7 columns, the Cancelled tab is slightly too wide for a desktop screen and scrolls sideways within its own box. This is the space cost of the extra column, which the stakeholders asked about.\n- This came from stakeholder feedback. Main, the allocation admin user and CDP migration option 2 all show both changes.",
+  "milestones": ["coc-iteration-1", "coc-iteration-2", "cdp-migration-option-2"],
+  "pages": [
+    { "label": "Cancelled tab", "url": "/v3/certificates-of-compliance/main/certificates?mvp-coc-tab=cancelled#cancelled" },
+    { "label": "Search results — direct producers", "url": "/v3/certificates-of-compliance/main/certificates?mvp-coc-search=Aston" },
+    { "label": "Search results — compliance schemes", "url": "/v3/certificates-of-compliance/main/certificates?producer-type=compliance-scheme&mvp-coc-search=E" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Cancelled tab",
+      "before": "changes/date-submitted-cancelled-and-search/before--cancelled-tab.png",
+      "after": "changes/date-submitted-cancelled-and-search/after--cancelled-tab.png"
+    },
+    {
+      "label": "Search results — direct producers",
+      "before": "changes/date-submitted-cancelled-and-search/before--search-results-direct-producers.png",
+      "after": "changes/date-submitted-cancelled-and-search/after--search-results-direct-producers.png"
+    },
+    {
+      "label": "Search results — compliance schemes",
+      "before": "changes/date-submitted-cancelled-and-search/before--search-results-compliance-schemes.png",
+      "after": "changes/date-submitted-cancelled-and-search/after--search-results-compliance-schemes.png"
+    }
+  ]
+}

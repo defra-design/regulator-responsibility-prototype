@@ -627,13 +627,15 @@ function registerMainCocRoutes (router) {
     // reverse a copy — the history table and the Not submitted tab both rely
     // on its chronological order.
     searchResults = searchResults.reduce(function (rows, cert) {
-      buildCurrentYearSubmissions(cert).slice().reverse().forEach(function (submission) {
-        rows.push(Object.assign({}, cert, {
+      var submittedDates = cocUtils.submittedDatesFor(cert, submissionUrlsFor(cert))
+      buildCurrentYearSubmissions(cert).map(function (submission, index) {
+        return Object.assign({}, cert, {
           displayStatus: submission.status,
           displayStatusClass: submission.statusClass,
-          viewUrl: submission.viewUrl
-        }))
-      })
+          viewUrl: submission.viewUrl,
+          displaySubmittedDate: submittedDates[index]
+        })
+      }).reverse().forEach(function (row) { rows.push(row) })
       return rows
     }, [])
 

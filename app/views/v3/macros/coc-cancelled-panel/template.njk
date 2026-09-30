@@ -72,6 +72,7 @@
              the table does not have. #}
           <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="ascending">Organisation name</th>
           <th class="govuk-table__header" scope="col" aria-sort="none">Organisation ID</th>
+          <th class="govuk-table__header" scope="col" aria-sort="none" data-type="date">Date submitted</th>
           <th class="govuk-table__header" scope="col" aria-sort="none" data-type="date">Date cancelled</th>
           <th class="govuk-table__header" scope="col" aria-sort="none">Cancelled by</th>
           <th class="govuk-table__header" scope="col" aria-sort="none">Reason</th>
@@ -97,6 +98,10 @@
               <a href="{{ row.viewUrl }}" class="govuk-link govuk-link--no-visited-state">{{ row.orgName }}</a>
             </td>
             <td class="govuk-table__cell">{{ row.orgId }}</td>
+            {# When this cancelled submission arrived. #}
+            <td class="govuk-table__cell" data-sort-value="{{ row.submittedDateIso }}">
+              {% if row.submittedDate %}{{ row.submittedDate }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
+            </td>
             {# Sorts on dateIso, not on the words. "14 January 2027" sorted as
                text puts April before January and 2027 among 2026. #}
             <td class="govuk-table__cell" data-sort-value="{{ row.dateIso }}">

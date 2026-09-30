@@ -332,7 +332,10 @@ var certificates = {
       { key: 'name', kind: 'link', label: 'Organisation name', field: 'orgName', hrefField: 'viewUrl' },
       { key: 'orgId', kind: 'text', label: 'Organisation ID', field: 'orgId' },
       { key: 'status', kind: 'tag', label: 'Submission status', field: 'displayStatus', classField: 'displayStatusClass' }
-    ].concat(middle)
+    ].concat(middle).concat([
+      // When THIS submission arrived. A Not submitted one never did.
+      { key: 'submitted', kind: 'date', label: 'Date submitted', field: 'displaySubmittedDate', emptyWhen: { field: 'displayStatus', in: ['Not submitted'] }, emptyText: 'Not applicable', noDataText: 'No data' }
+    ])
   },
 
   // Cancelled certificates are historical records that sit outside the status
