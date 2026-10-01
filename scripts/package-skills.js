@@ -60,12 +60,14 @@ const PACKAGES = [
   }
 ]
 
-// Anything that identifies this prototype, its organisation or its people.
+// Anything that identifies this prototype, its organisation, the supplier
+// building it, or its people.
 // None may reach the copy — every copied file is checked.
 const REPO_ONLY = [
   /repo-only/, /pEPR/, /\/v3\//, /app\/docs/, /\.claude\/skills\/_shared/, /content-designer/, /cdp-/i,
   /defra/i, /environment agency/i, /regulator/i, /dev9/i, /uc5ab/, /mural\.co\/t\//, /orgId/, /certificat/i,
   /complian/i, /colbeck/i, /site-login/, /notes and thinking/i, /v3-/, /discover-routes/,
+  /equal ?experts/i, /docs library/i,
   // This repo's own agents and skills, which a shared copy doesn't have
   /persona-journey-tracer|route-checker|qa-reviewer|design-reviewer|front-end-engineer|record-a-change/
 ]

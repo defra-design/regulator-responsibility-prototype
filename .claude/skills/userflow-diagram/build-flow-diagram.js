@@ -2,7 +2,7 @@
 /*
  * build-flow-diagram.js — turn a captured userflow (flow-capture.json +
  * screenshots from capture-flow.js) into ONE self-contained HTML doc for the
- * docs library: each scenario rendered as an inline SVG lane of screens with
+ * prototype to serve: each scenario rendered as an inline SVG lane of screens with
  * arrows drawn from the actual button on each screenshot to the next screen,
  * a label above every screen, and client-side "Download PNG" buttons (no
  * external libraries — the SVG is serialised and rasterised onto a canvas;
