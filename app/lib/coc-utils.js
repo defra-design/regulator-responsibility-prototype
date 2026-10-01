@@ -689,16 +689,23 @@ function buildCancellationRows (certs, urlsFor, limit) {
     })
   })
 
-  // Organisation ascending, and newest first within a producer — the order the
-  // cancelled table on the period report opens in, so a reader moving between
-  // the two pages finds the same names in the same places. The header claims
-  // this sort, so the rows have to arrive in it.
+  // Organisation ascending, newest first within a producer, so the cap below
+  // can keep each producer's rows together.
   rows.sort(function (a, b) {
     if (a.orgName !== b.orgName) return a.orgName.localeCompare(b.orgName)
     return String(b.dateIso || '').localeCompare(String(a.dateIso || ''))
   })
 
   var shown = limit ? capToWholeProducers(rows, limit) : rows
+
+  // Then most recent cancellation first, organisation name breaking a tie. The
+  // header claims this sort, so the rows have to arrive in it.
+  shown.sort(function (a, b) {
+    var byDate = String(b.dateIso || '').localeCompare(String(a.dateIso || ''))
+    if (byDate !== 0) return byDate
+    return a.orgName.localeCompare(b.orgName)
+  })
+
   return { data: shown, count: shown.length }
 }
 
