@@ -148,10 +148,12 @@ if (args[0] === '--pages') {
 // ---- Find mode ----
 const text = args[0]
 if (!text || text.startsWith('--')) usage()
+if (text.length > 1000) { console.error('The wording to find is over 1,000 characters. Use a shorter part of it.'); process.exit(1) }
 const fromArg = flagValues('from')[0] || 'app/views'
 const from = path.resolve(ROOT, fromArg)
 if (!from.startsWith(ROOT + path.sep) || !fs.existsSync(from)) { console.error('--from must be a file or folder in the project: ' + fromArg); process.exit(1) }
 const newText = flagValues('new')[0]
+if (newText && newText.length > 1000) { console.error('The new wording is over 1,000 characters. Use a shorter part of it.'); process.exit(1) }
 const excludes = flagValues('exclude').map(function (e) { return path.resolve(ROOT, e) }).filter(function (e) {
   const inside = e.startsWith(ROOT + path.sep)
   if (!inside) console.error('Ignoring --exclude outside the project: ' + rel(e))
@@ -181,16 +183,102 @@ function kindOf (file) {
 // `other` is the other wording: when one contains the other ("Your details"
 // and "Your details and address"), the longer one is blanked out of each line
 // first, so neither is counted as the other
+// Comment openers and closers, by file type
+const COMMENTS = {
+  view: [['{#', '#}'], ['<!--', '-->']],
+  code: [['/*', '*/']]
+}
+// For each line, the stretches of it that are inside a comment, as
+// [start, end] pairs. A comment can run over several lines. In code, strings
+// and regular expressions are followed, so '/*' inside one starts nothing; a
+// template string (backticks) can run over several lines too.
+// Known gap: a regular expression straight after a brace-less if (…),
+// while (…) or for (…) is read as division, which is rare.
+const REGEX_BEFORE = /[(=,:[!&|?{};+\-*%<>~^]$|(^|[^\w$])(return|typeof|case|in|of|delete|void|throw|new)$/
+function commentSpans (lines, file) {
+  const isCode = /\.js$/.test(file)
+  const pairs = VIEW_EXT.test(file) ? COMMENTS.view : isCode ? COMMENTS.code : []
+  let open = null // the closer we are waiting for
+  let template = false // inside a template string that carries on to the next line
+  return lines.map(function (line) {
+    const spans = []
+    let start = 0
+    let quote = template ? '`' : null
+    let i = 0
+    while (i < line.length) {
+      if (open) {
+        if (line.startsWith(open, i)) { spans.push([start, i + open.length]); i += open.length; open = null } else i++
+        continue
+      }
+      const c = line[i]
+      if (quote) {
+        if (c === '\\') { i += 2; continue }
+        if (c === quote) quote = null
+        i++
+        continue
+      }
+      if (isCode && (c === '"' || c === "'" || c === '`')) { quote = c; i++; continue }
+      if (isCode && line.startsWith('//', i)) { spans.push([i, line.length]); break }
+      // A regular expression, such as /^\/*/: skip to its closing slash
+      if (isCode && c === '/' && !line.startsWith('/*', i) && REGEX_BEFORE.test(line.slice(0, i).trimEnd() || '(')) {
+        let j = i + 1
+        let inClass = false
+        while (j < line.length) {
+          if (line[j] === '\\') { j += 2; continue }
+          if (line[j] === '[') inClass = true
+          else if (line[j] === ']') inClass = false
+          else if (line[j] === '/' && !inClass) break
+          j++
+        }
+        i = j + 1
+        continue
+      }
+      const opener = pairs.find(function (p) { return line.startsWith(p[0], i) })
+      if (opener) { open = opener[1]; start = i; i += opener[0].length; continue }
+      i++
+    }
+    if (open) spans.push([start, line.length])
+    // Only a template string carries on to the next line; other quotes end here
+    template = quote === '`'
+    return spans
+  })
+}
+// A match is a comment only when every place it appears on the line is
+// inside a comment
+function escapeRe (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') }
+function inComment (line, needle, ignoreCase, spans) {
+  if (!spans.length) return false
+  // Positions from the line itself, so capitals that change length when
+  // lowered can't shift them
+  const re = new RegExp(escapeRe(needle), ignoreCase ? 'giu' : 'gu')
+  let m
+  let any = false
+  while ((m = re.exec(line))) {
+    any = true
+    const at = m.index
+    const end = at + m[0].length
+    if (!spans.some(function (s) { return at >= s[0] && end <= s[1] })) return false
+    if (m[0].length === 0) re.lastIndex++
+  }
+  return any
+}
+
 function find (needle, ignoreCase, other) {
   const hits = []
   const lowered = needle.toLowerCase()
-  const hide = other && other.length > needle.length && other.includes(needle) ? other : null
+  // Blank out the other wording first when it contains this one, ignoring
+  // capitals when the search does
+  const hide = other && other.length > needle.length && other.toLowerCase().includes(lowered) ? other : null
+  const hideRe = hide ? new RegExp(hide.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), ignoreCase ? 'giu' : 'gu') : null
   walk(APP, []).forEach(function (f) {
     if (excludes.some(function (e) { return f === e || f.startsWith(e + path.sep) })) return
-    fs.readFileSync(f, 'utf8').split('\n').forEach(function (raw, i) {
-      const line = hide ? raw.split(hide).join(' ') : raw
+    const lines = fs.readFileSync(f, 'utf8').split('\n')
+    const spans = commentSpans(lines, f)
+    lines.forEach(function (raw, i) {
+      // Blanked with the same number of spaces, so positions still line up
+      const line = hideRe ? raw.replace(hideRe, function (m) { return ' '.repeat(m.length) }) : raw
       const found = ignoreCase ? line.toLowerCase().includes(lowered) : line.includes(needle)
-      if (found) hits.push({ file: f, line: i + 1, text: raw.trim().slice(0, 160) })
+      if (found) hits.push({ file: f, line: i + 1, text: raw.trim().slice(0, 160), comment: inComment(line, needle, ignoreCase, spans[i]) })
     })
   })
   return hits
@@ -204,7 +292,7 @@ const nearby = find(text, true, newText).filter(function (h) { return !exactKeys
 function describe (h) {
   const out = { file: rel(h.file), line: h.line, text: h.text, ring: ringOf(h.file) }
   // A template comment ({# … #}) or code comment is usually not copy
-  if (/^(\{#|\/\/|\/\*|\*|<!--)/.test(h.text)) out.comment = true
+  if (h.comment) out.comment = true
   if (out.ring === rings.length) out.kind = kindOf(h.file)
   if (h.file.startsWith(VIEWS + path.sep) && VIEW_EXT.test(h.file)) out.pages = pagesFor(viewKey(h.file))
   return out
@@ -257,8 +345,17 @@ if (outside.length) {
   })
 }
 if (result.otherCapitals.length) {
-  console.log('\nSame words, different capitals — check each by hand:')
-  result.otherCapitals.forEach(function (m) { console.log('  ' + m.file + ':' + m.line + '  ' + m.text) })
+  // Copy first: views and code that are not comments. Comments and documents
+  // are listed briefly, as they are rarely the same copy.
+  const copy = result.otherCapitals.filter(function (m) { return !m.comment && m.kind !== 'Documents' })
+  const rest = result.otherCapitals.filter(function (m) { return m.comment || m.kind === 'Documents' })
+  console.log('\nSame words, different capitals — check each by hand (' + copy.length + '):')
+  copy.forEach(function (m) { console.log('  ' + m.file + ':' + m.line + '  ' + m.text) })
+  if (rest.length) {
+    console.log('In comments and documents (' + rest.length + '), usually not text people see:')
+    rest.slice(0, 10).forEach(function (m) { console.log('  ' + m.file + ':' + m.line + (m.comment ? '  (comment)' : '') + '  ' + m.text) })
+    if (rest.length > 10) console.log('  … and ' + (rest.length - 10) + ' more (use --json to see them all).')
+  }
 }
 console.log('\nLast added or removed ("' + text + '"):\n  ' + result.history.join('\n  '))
 if (newText) {

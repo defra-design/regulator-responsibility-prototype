@@ -44,7 +44,12 @@ const files = {
   'app/views/cce-renew/start.html': page('{% set journey = "cce-apply" %}\n{% include journey + "/includes/summary.html" %}'),
   'app/views/cce-renew/lower-case.html': page('<p class="govuk-body">Check ' + OLD.toLowerCase() + ' are right.</p>'),
   'app/views/cce-old/page.html': page('<h1 class="govuk-heading-l">' + OLD + '</h1>'),
-  'app/data/cce-labels.json': JSON.stringify({ heading: OLD }) + '\n'
+  'app/data/cce-labels.json': JSON.stringify({ heading: OLD }) + '\n',
+  'app/views/cce-apply/notes.html': page('{# A design note that runs\n   over several lines, and mentions ' + OLD + '\n   on its second line #}\n<p class="govuk-body">[Body]</p>'),
+  'app/views/cce-renew/after-comment.html': page('{# A note\n#} <p class="govuk-body">' + OLD + '</p>\n<!-- note --> <p class="govuk-body">' + OLD + '</p>'),
+  'app/cce-labels.js': "const pattern = 'src/*.js'\nconst label = '" + OLD + "'\n// " + OLD + "\n",
+  'app/cce-tricky.js': "const trimmed = s.replace(/^\\/*/, '')\nconst after = '" + OLD + "'\nconst body = `First line\n  see https://example.com " + OLD + " in a template\nlast line`\n",
+  'app/views/cce-renew/new-lower.html': page('<p class="govuk-body">Check ' + NEW.toLowerCase() + ' are right.</p>')
 }
 Object.keys(files).forEach(function (f) {
   fs.mkdirSync(path.dirname(path.join(KIT, f)), { recursive: true })
@@ -78,13 +83,22 @@ const r = JSON.parse(fs.readFileSync(json, 'utf8'))
 const inRing = function (i) { return r.matches.filter(function (m) { return m.ring === i }).map(function (m) { return m.file }).sort() }
 
 check(r.rings[0] === 'app/views/cce-apply' && r.rings[1] === 'app/views', 'rings run from the starting folder out to app/views')
-check(JSON.stringify(inRing(0)) === JSON.stringify(['app/views/cce-apply/check-answers.html', 'app/views/cce-apply/includes/summary.html', 'app/views/cce-apply/your-details.html']),
-  'ring 1 holds the 3 copies in the starting journey: ' + inRing(0).join(', '))
+check(JSON.stringify(inRing(0)) === JSON.stringify(['app/views/cce-apply/check-answers.html', 'app/views/cce-apply/includes/summary.html', 'app/views/cce-apply/notes.html', 'app/views/cce-apply/your-details.html']),
+  'ring 1 holds the 4 copies in the starting journey, one in a comment: ' + inRing(0).join(', '))
 check(!r.matches.some(function (m) { return /already-new/.test(m.file) }), 'a line with only the new wording is not counted as the old')
 check(r.newMatches.length === 1 && /already-new/.test(r.newMatches[0].file), 'finds where the new wording is already used')
 check(!r.matches.some(function (m) { return /cce-old/.test(m.file) }), 'leaves out the excluded folder')
 check(r.otherCapitals.some(function (m) { return /lower-case/.test(m.file) }), 'lists a copy that differs only in capitals')
 check(r.matches.some(function (m) { return m.file === 'app/data/cce-labels.json' && m.kind === 'Data' }), 'lists the data file outside the views, as Data')
+check(r.matches.some(function (m) { return m.file === 'app/views/cce-apply/notes.html' && m.comment }), 'marks a match inside a comment block as a comment, past its first line')
+check(!r.matches.some(function (m) { return m.file === 'app/views/cce-apply/your-details.html' && m.comment }), 'does not mark ordinary copy as a comment')
+const after = r.matches.filter(function (m) { return m.file === 'app/views/cce-renew/after-comment.html' })
+check(after.length === 2 && after.every(function (m) { return !m.comment }), 'copy after a comment on the same line is not a comment')
+const code = r.matches.filter(function (m) { return m.file === 'app/cce-labels.js' })
+check(code.length === 2 && !code[0].comment && code[1].comment, 'in code, /* inside a string starts no comment, and // does')
+const tricky = r.matches.filter(function (m) { return m.file === 'app/cce-tricky.js' })
+check(tricky.length === 2 && tricky.every(function (m) { return !m.comment }), 'in code, /* inside a regular expression starts no comment, and a template string runs over lines')
+check(!r.otherCapitals.some(function (m) { return /new-lower/.test(m.file) }), 'the new wording in other capitals is not counted as the old')
 
 const summary = r.matches.find(function (m) { return /includes\/summary/.test(m.file) })
 check(summary.pages.includes(URL + '/cce-apply/check-answers'), 'an include lists the page that includes it by a plain path')
@@ -95,6 +109,7 @@ const pages = run(['--pages', 'app/views/cce-apply/includes/summary.html'])
 check(pages.code === 0 && pages.out.includes(URL + '/cce-renew/start'), '--pages lists the pages that show a file')
 
 check(run(['--from', 'app/views']).code === 1, 'refuses to run without the wording to find')
+check(run(['x'.repeat(1001)]).code === 1, 'refuses wording over 1,000 characters')
 const inProject = run([OLD, '--json', 'package.json'])
 check(inProject.code === 1 && /outside the project/.test(inProject.out), 'refuses to write --json inside the project')
 const again = run([OLD, '--json', json])
