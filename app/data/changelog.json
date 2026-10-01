@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-01T08:39:50.790Z",
+  "generatedAt": "2026-10-01T09:51:28.437Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -3874,6 +3874,23 @@
     ],
     "coc-notifications": [
       {
+        "slug": "obligation-status-renamed-across-v3",
+        "title": "fix(v3): use \"Recycling obligations\" for the obligation label everywhere",
+        "body": "The rename from \"Obligation status\" reached main/ but missed 6 labels on\n5 pages: the exploration and notifications certificate details rows, the\nhistorical certificate details row, the compliance history table column,\nand the filter panel's Met / Not met heading. Found and changed with the\nchange-copy-everywhere skill, radius all of v3/. Comments, a guidance note\nnaming the concept, and the finished v1 and v2 are left as they were.",
+        "date": "2026-10-01",
+        "isoDate": "2026-10-01T10:51:27+01:00",
+        "fileCount": 16,
+        "commits": [
+          {
+            "sha": "4c8ab92bbe5c6a6f092e3f49cd1c95169d551c5c",
+            "shortSha": "4c8ab92",
+            "subject": "fix(v3): use \"Recycling obligations\" for the obligation label everywhere",
+            "isoDate": "2026-10-01T10:51:27+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4c8ab92bbe5c6a6f092e3f49cd1c95169d551c5c"
+          }
+        ]
+      },
+      {
         "slug": null,
         "title": "refactor(views): lift the five detail fragments to v3 alongside their body",
         "body": "detail-body.njk moved up to v3/includes in the previous commit but kept\nreaching down into main/includes for the five fragments it renders —\ndetail-status-block, detail-materials, detail-submission-history,\ndetail-previous-certificates and detail-action-buttons. A file at v3 level\ndepending on files at feature level means those five have v3 reach too, so they\nmove to sit beside it. 5 files move, 25 include lines across 10 caller files are\nrewritten, and nothing at v3 level now depends on main/.\n\nVerifying this one needed more care than the other moves, because four of the\nfive render conditionally. detail-submission-history wraps its table in\n{% if cert.submissionHistory %} with a \"No data\" fallback, so the records first\ntried exercised the empty branch and the fragment looked unreached. Certificates\ncarrying history (orgId 100167, 100245) render the table. The baseline set is\n14 URLs chosen so every one of the five is provably exercised: status-block on\n14, materials on 12, submission-history on 2, previous-certificates on 9,\naction-buttons on 10.\n\nCorrects an overstatement in the plan doc on the way. detail-materials is\nincluded from v3/caseworking/historical-certificates, which was given as proof\nits reach was already v3. The include line is real, so the path has to be\nmaintained — but that page renders none of it today: its list comes back with\nno rows and the detail page shows no materials table for any organisation or\nyear tried. The doc now says the reach is structural rather than demonstrated,\nand flags the empty caseworking list as a separate thing to look at.\n\nAlso records two hand-copies the move could not touch, because neither points\nat the shared file: exploration/auto-accept/includes/ keeps its own copies of\nfour of the five, and allocation/includes/detail-action-buttons.njk duplicates\nthe markup with no include at all. A hand-copy is invisible to a path rewrite,\nso it cannot fail loudly — it just stops matching. Both belong to the\nconsolidation step, not to a move.\n\nNo visual change: all 14 URLs render byte-identical HTML whitespace-normalised\nacross main, four allocation personas, two exploration folders, caseworking and\ncdp-migration option 2.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
@@ -6437,6 +6454,23 @@
       }
     ],
     "caseworking-historical-certificates": [
+      {
+        "slug": "obligation-status-renamed-across-v3",
+        "title": "fix(v3): use \"Recycling obligations\" for the obligation label everywhere",
+        "body": "The rename from \"Obligation status\" reached main/ but missed 6 labels on\n5 pages: the exploration and notifications certificate details rows, the\nhistorical certificate details row, the compliance history table column,\nand the filter panel's Met / Not met heading. Found and changed with the\nchange-copy-everywhere skill, radius all of v3/. Comments, a guidance note\nnaming the concept, and the finished v1 and v2 are left as they were.",
+        "date": "2026-10-01",
+        "isoDate": "2026-10-01T10:51:27+01:00",
+        "fileCount": 16,
+        "commits": [
+          {
+            "sha": "4c8ab92bbe5c6a6f092e3f49cd1c95169d551c5c",
+            "shortSha": "4c8ab92",
+            "subject": "fix(v3): use \"Recycling obligations\" for the obligation label everywhere",
+            "isoDate": "2026-10-01T10:51:27+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4c8ab92bbe5c6a6f092e3f49cd1c95169d551c5c"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "refactor(views): lift the five detail fragments to v3 alongside their body",
