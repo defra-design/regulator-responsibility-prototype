@@ -65,6 +65,12 @@ const PACKAGES = [
     ]
   },
   {
+    plugin: 'model-data-states',
+    skills: [
+      { name: 'model-data-states', files: ['data-states.js', 'sources.md'], dirs: ['examples', 'test'] }
+    ]
+  },
+  {
     plugin: 'prototype-checks',
     skills: [
       { name: 'accessibility-review', files: ['a11y-check.js'], dirs: ['references', 'test'] },

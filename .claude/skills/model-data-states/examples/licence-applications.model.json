@@ -1,0 +1,84 @@
+{
+  "title": "Licence application states",
+  "summary": "Every state a licence application can be in, how it moves between them, the rules that must always hold, and a working example of each scenario.",
+  "entity": "One application for a licence, from an individual or a business",
+  "dataFile": "app/data/licence-applications.json",
+  "adapter": "app/data/states/licence-applications.adapter.js",
+  "output": "app/views/states/licence-applications.html",
+  "exampleUrl": "/applications/view?id={id}",
+
+  "sources": [
+    { "id": "act", "label": "[Licensing act]", "href": null, "kind": "legislation" },
+    { "id": "guidance", "label": "[Apply for a licence: GOV.UK guidance]", "href": null, "kind": "guidance" },
+    { "id": "rules", "label": "[Business rules]", "href": null, "kind": "team doc" },
+    { "id": "team", "label": "[Team decisions]", "href": null, "kind": "team-decision" }
+  ],
+
+  "views": [
+    { "id": "raw", "label": "Raw data", "detail": "The data file as committed." },
+    { "id": "shown", "label": "Pages as shown", "detail": "What the pages show: a submitted application with a caseworker shows as In review." }
+  ],
+
+  "dimensions": [
+    {
+      "id": "status", "label": "Application status", "field": "status",
+      "states": [
+        { "value": "Submitted", "meaning": "Sent and waiting for a caseworker.", "prov": [{ "kind": "grounded", "src": "guidance", "section": "[What happens next]" }] },
+        { "value": "In review", "meaning": "A caseworker has picked it up. Shown on the page, not stored.", "prov": [{ "kind": "inferred", "note": "[A design choice to check with the team]" }] },
+        { "value": "Approved", "meaning": "A licence is granted.", "prov": [{ "kind": "grounded", "src": "act", "section": "[Section 4]" }] },
+        { "value": "Refused", "meaning": "No licence is granted, with a reason.", "prov": [{ "kind": "grounded", "src": "act", "section": "[Section 5]" }] },
+        { "value": "Withdrawn", "meaning": "The applicant stopped the application before a decision.", "prov": [{ "kind": "grounded", "src": "rules", "section": "[Rule 6]" }] }
+      ]
+    },
+    {
+      "id": "fee", "label": "Fee", "field": "feePaid",
+      "states": [
+        { "value": "true", "meaning": "The fee is paid.", "prov": [{ "kind": "grounded", "src": "act", "section": "[Section 3]" }] },
+        { "value": "false", "meaning": "The fee is not paid yet.", "prov": [{ "kind": "grounded", "src": "act", "section": "[Section 3]" }] }
+      ]
+    },
+    {
+      "id": "type", "label": "Applicant type", "field": "applicantType",
+      "states": [
+        { "value": "individual", "meaning": "A person applying for themselves.", "prov": [{ "kind": "grounded", "src": "guidance", "section": "[Who can apply]" }] },
+        { "value": "business", "meaning": "A registered company.", "prov": [{ "kind": "grounded", "src": "guidance", "section": "[Who can apply]" }] }
+      ]
+    }
+  ],
+
+  "transitions": [
+    { "id": "T1", "from": "Submitted", "to": "In review", "trigger": "A caseworker picks it up", "actor": "Caseworker", "where": "[POST /applications/assign]", "prov": [{ "kind": "grounded", "src": "rules", "section": "[Rule 2]" }] },
+    { "id": "T2", "from": "In review", "to": "Approved", "trigger": "The caseworker approves it", "actor": "Caseworker", "where": "[POST /applications/decide]", "prov": [{ "kind": "grounded", "src": "act", "section": "[Section 4]" }] },
+    { "id": "T3", "from": "In review", "to": "Refused", "trigger": "The caseworker refuses it, with a reason", "actor": "Caseworker", "where": "[POST /applications/decide]", "prov": [{ "kind": "grounded", "src": "act", "section": "[Section 5]" }] },
+    { "id": "T4", "from": "In review", "to": "Submitted", "trigger": "The caseworker returns it for more information", "actor": "Caseworker", "where": "[POST /applications/return]", "prov": [{ "kind": "grounded", "src": "rules", "section": "[Rule 3]" }] },
+    { "id": "T5", "from": "Submitted or In review", "to": "Withdrawn", "trigger": "The applicant withdraws", "actor": "Applicant", "where": "Not in the prototype", "prov": [{ "kind": "grounded", "src": "rules", "section": "[Rule 6]" }] }
+  ],
+
+  "rules": [
+    { "id": "R1", "severity": "error", "views": ["raw"], "statement": "Status is one of Submitted, Approved, Refused or Withdrawn.", "prov": [{ "kind": "grounded", "src": "rules", "section": "[Rule 1]" }] },
+    { "id": "R2", "severity": "error", "views": ["raw"], "statement": "An approved application has its fee paid.", "prov": [{ "kind": "grounded", "src": "act", "section": "[Section 3]" }] },
+    { "id": "R3", "severity": "error", "views": ["raw"], "statement": "An approved or refused application records who decided and when.", "prov": [{ "kind": "grounded", "src": "rules", "section": "[Rule 4]" }] },
+    { "id": "R4", "severity": "error", "views": ["raw"], "statement": "A refused application has a reason.", "prov": [{ "kind": "grounded", "src": "act", "section": "[Section 5]" }] },
+    { "id": "R5", "severity": "warn", "views": ["raw"], "statement": "A business applicant has a company number.", "prov": [{ "kind": "team-decision", "src": "team", "section": "[Decision of 1 March]" }] }
+  ],
+
+  "cases": [
+    { "id": "C1", "label": "Submitted, waiting for a caseworker", "view": "shown", "why": "The start of every application.", "prov": [{ "kind": "grounded", "src": "guidance", "section": "[What happens next]" }] },
+    { "id": "C2", "label": "In review", "view": "shown", "why": "A caseworker is working on it.", "prov": [{ "kind": "grounded", "src": "rules", "section": "[Rule 2]" }] },
+    { "id": "C3", "label": "In review, fee not paid", "view": "shown", "why": "The caseworker cannot approve it yet.", "prov": [{ "kind": "grounded", "src": "act", "section": "[Section 3]" }] },
+    { "id": "C4", "label": "Approved, business", "view": "raw", "why": "A finished application with a company number.", "prov": [{ "kind": "grounded", "src": "act", "section": "[Section 4]" }] },
+    { "id": "C5", "label": "Approved after being returned", "view": "raw", "why": "The history shows the return.", "prov": [{ "kind": "grounded", "src": "rules", "section": "[Rule 3]" }] },
+    { "id": "C6", "label": "Refused", "view": "raw", "why": "The reason shows on the page.", "prov": [{ "kind": "grounded", "src": "act", "section": "[Section 5]" }] },
+    { "id": "C7", "label": "Withdrawn", "view": "raw", "why": "Stopped before a decision.", "prov": [{ "kind": "grounded", "src": "rules", "section": "[Rule 6]" }] },
+    { "id": "C8", "label": "Refused, then applied again", "view": "raw", "why": "Whether a new application links to the old one is undecided.", "blockedBy": "Q1", "prov": [{ "kind": "grounded", "src": "rules", "section": "[Rule 7]" }] }
+  ],
+
+  "openQuestions": [
+    { "id": "Q1", "question": "When a refused applicant applies again, is it a new application or does it continue the old one?", "prov": [{ "kind": "grounded", "src": "rules", "section": "[Rule 7, marked to be decided]" }] },
+    { "id": "Q2", "question": "Can a business applicant apply without a company number?", "answer": "No. Every business applicant needs one.", "decided": "1 March 2026", "prov": [{ "kind": "team-decision", "src": "team", "section": "[Decision of 1 March]" }] }
+  ],
+
+  "outOfScope": [
+    "[Anything this model leaves out, and why]"
+  ]
+}

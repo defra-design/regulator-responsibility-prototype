@@ -1,4 +1,4 @@
-// CSoC adapter for scripts/data-states.js.
+// CSoC adapter for the model-data-states skill (.claude/skills/model-data-states/data-states.js).
 //
 // The model (app/docs/certificates-of-compliance/reference/csoc-states.model.json)
 // says what the rules and cases ARE, with their sources. This file says how to
@@ -36,7 +36,7 @@ function afterPost (routePath) {
   return req.session.data
 }
 
-function views () {
+function views () { // ctx.root is passed too; this adapter finds its files from __dirname
   const live = mainCoc.enrichCertificates({})
   const deadline = afterPost('/certificates-of-compliance/main/advance-deadline')
   return {
@@ -119,4 +119,4 @@ const cases = {
   C20: c => c.reviewStatus === 'Cancelled'
 }
 
-module.exports = { views, rules, cases, label: c => c.orgName + ' (' + c.orgId + ')' }
+module.exports = { views, rules, cases, id: c => c.orgId, label: c => c.orgName + ' (' + c.orgId + ')' }
