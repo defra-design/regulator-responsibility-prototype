@@ -2,7 +2,8 @@
 /*
  * find-copy.js — find every copy of a piece of wording in a GOV.UK Prototype
  * Kit prototype, grouped by how far it sits from the file being changed, with
- * the pages that show each copy. Read-only: it never changes a file.
+ * the pages that show each copy. Read-only: it changes no file, and --json
+ * only writes a new file outside the project.
  *
  * Usage (from the prototype's folder):
  *   node <skill>/find-copy.js "<text>" --from <file-or-folder> [flags]
@@ -21,7 +22,8 @@
  *                     and when each wording was last added or removed
  *   --exclude <path>  leave a folder out of "everywhere" (repeatable), for
  *                     example a finished version that must not change
- *   --json <file>     write the full result to a file
+ *   --json <file>     write the full result to a new file outside the
+ *                     project, for example in the system's temp folder
  *   --pages <files>   only list the pages that show these files
  *
  * It searches app/ (views, routes, data and other code), but not
@@ -70,7 +72,8 @@ const rel = function (p) { return path.relative(ROOT, p).split(path.sep).join('/
 function walk (dir, out) {
   if (!fs.existsSync(dir)) return out
   fs.readdirSync(dir, { withFileTypes: true }).forEach(function (e) {
-    if (e.name === 'node_modules' || e.name.startsWith('.')) return
+    // Symbolic links are skipped: they can point outside the project
+    if (e.name === 'node_modules' || e.name.startsWith('.') || e.isSymbolicLink()) return
     const p = path.join(dir, e.name)
     if (e.isDirectory()) { if (p !== path.join(APP, 'assets')) walk(p, out) } else if (SEARCH_EXT.test(e.name)) out.push(p)
   })
@@ -149,7 +152,11 @@ const fromArg = flagValues('from')[0] || 'app/views'
 const from = path.resolve(ROOT, fromArg)
 if (!from.startsWith(ROOT + path.sep) || !fs.existsSync(from)) { console.error('--from must be a file or folder in the project: ' + fromArg); process.exit(1) }
 const newText = flagValues('new')[0]
-const excludes = flagValues('exclude').map(function (e) { return path.resolve(ROOT, e) })
+const excludes = flagValues('exclude').map(function (e) { return path.resolve(ROOT, e) }).filter(function (e) {
+  const inside = e.startsWith(ROOT + path.sep)
+  if (!inside) console.error('Ignoring --exclude outside the project: ' + rel(e))
+  return inside
+})
 const jsonOut = flagValues('json')[0]
 
 // The rings: the starting folder, then each folder above it up to app/views
@@ -171,8 +178,8 @@ function kindOf (file) {
   return 'Other files'
 }
 
-// `other` is the other wording: when one contains the other ("Regulation 43"
-// and "Regulation 43 requirements"), the longer one is blanked out of each line
+// `other` is the other wording: when one contains the other ("Your details"
+// and "Your details and address"), the longer one is blanked out of each line
 // first, so neither is counted as the other
 function find (needle, ignoreCase, other) {
   const hits = []
@@ -207,7 +214,7 @@ function describe (h) {
 function history (needle) {
   try {
     const pathspec = ['app'].concat(excludes.map(function (e) { return ':(exclude)' + rel(e) }))
-    return execFileSync('git', ['log', '-S' + needle, '--format=%h %as %s', '-n', '5', '--'].concat(pathspec), { cwd: ROOT, encoding: 'utf8' })
+    return execFileSync('git', ['log', '-S' + needle, '--format=%h %as %s', '-n', '5', '--'].concat(pathspec), { cwd: ROOT, encoding: 'utf8', timeout: 30000, stdio: ['ignore', 'pipe', 'ignore'] })
       .trim().split('\n').filter(Boolean)
   } catch (e) { return ['(no git history)'] }
 }
@@ -260,6 +267,18 @@ if (newText) {
   console.log('Last added or removed ("' + newText + '"):\n  ' + result.newHistory.join('\n  '))
 }
 if (jsonOut) {
-  fs.writeFileSync(path.resolve(ROOT, jsonOut), JSON.stringify(result, null, 2))
+  // Never inside the project, and never over an existing file
+  const out = path.resolve(ROOT, jsonOut)
+  // Compare real paths, so a link or a differently cased path can't get in.
+  // macOS and Windows usually ignore case in paths.
+  const real = function (p) { try { return fs.realpathSync(p) } catch (e) { return p } }
+  const fold = function (p) { return /^(darwin|win32)$/.test(process.platform) ? p.toLowerCase() : p }
+  const outReal = fold(path.join(real(path.dirname(out)), path.basename(out)))
+  const rootReal = fold(real(ROOT))
+  if (outReal === rootReal || outReal.startsWith(rootReal + path.sep)) { console.error('\n--json must be outside the project, so no project file is overwritten: ' + jsonOut); process.exit(1) }
+  try { fs.writeFileSync(out, JSON.stringify(result, null, 2), { flag: 'wx' }) } catch (e) {
+    console.error('\n--json could not write ' + jsonOut + (e.code === 'EEXIST' ? ': the file already exists' : ': ' + e.code))
+    process.exit(1)
+  }
   console.log('\nWrote ' + jsonOut)
 }

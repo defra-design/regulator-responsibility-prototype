@@ -53,6 +53,12 @@ const PACKAGES = [
     ]
   },
   {
+    plugin: 'change-copy-everywhere',
+    skills: [
+      { name: 'change-copy-everywhere', files: ['find-copy.js'], dirs: ['test'] }
+    ]
+  },
+  {
     plugin: 'prototype-checks',
     skills: [
       { name: 'accessibility-review', files: ['a11y-check.js'], dirs: ['references', 'test'] },
@@ -70,7 +76,7 @@ const REPO_ONLY = [
   /repo-only/, /pEPR/, /\/v3\//, /app\/docs/, /\.claude\/skills\/_shared/, /cdp-/i,
   /defra/i, /environment agency/i, /regulator/i, /dev9/i, /uc5ab/, /mural\.co\/t\//, /orgId/, /certificat/i,
   /complian/i, /colbeck/i, /site-login/, /notes and thinking/i, /v3-/, /discover-routes/,
-  /equal ?experts/i, /docs library/i,
+  /equal ?experts/i, /docs library/i, /recycling obligation/i, /regulation 43/i,
   // This repo's own agents and skills, which a shared copy doesn't have
   /persona-journey-tracer|cross-folder-consistency-checker|mock-data-builder|data-auditor|confluence-requirements-writer|record-a-change/
 ]

@@ -61,11 +61,13 @@ folder with `package.json`).
    addresses the way the kit serves them.
 2. **Git is set up.** `git log` works in the project. Without it, step 3
    cannot tell which wording is newest; say so and carry on.
-3. **The prototype is running** for step 8 only. Load `http://localhost:3000`
+3. **The prototype is running** for step 8 only. Only open pages on the
+   user's own prototype on this computer, never a live service, and never
+   submit a form to set up a page's state. Load `http://localhost:3000`
    (or the local address the user gives, passed as `PROTOTYPE_URL`). If
    nothing answers, ask the user to run `npm run dev`.
 
-`find-copy.js` only reads files. The only files this skill changes are the
+`find-copy.js` only reads project files. The only files this skill changes are the
 ones the user agrees to in step 5.
 
 ## 1. Pin down the change
@@ -76,14 +78,16 @@ when the request seems clear. Restate them back in one line, for example:
 `[starting file]`?", and wait for a yes.
 
 - **The old wording**, exactly as it appears. Use the shortest string that
-  identifies it ("Recycling obligations", not the whole heading tag).
+  identifies it ("Your details", not the whole heading tag).
 - **The new wording**, exactly. If the user hasn't given it, ask. Never
   invent copy.
 - **Where the change starts**: the file or page the user is looking at.
 
 If the user asked to mirror a feature from one folder to another, the source
 folder is where the change starts. Carry every piece of copy in it across
-verbatim, character for character. Never retype it from memory.
+verbatim, character for character. Never retype it from memory. Mirroring
+still goes through questions 2 and 3: every line that would change is in the
+table, and needs the user's yes.
 <!-- repo-only -->
 Here `main/` is the canonical source for CoC work: mirror from it.
 <!-- /repo-only -->
@@ -122,14 +126,18 @@ say so: the user may be about to undo a decision.
 
 ## 4. Agree the radius — the ring-fence
 
-This is question 2. Ask with `AskUserQuestion`, using the real counts from step 2. One option per
-ring, smallest first, each naming the folder and how many matches it holds,
-for example:
+This is question 2. Ask with `AskUserQuestion`, using the real counts from
+step 2. One option per ring, smallest first, each naming the folder and how
+many matches it holds, for example:
 
-- **Just `allocation/admin-user/`** — 1 match
-- **All of `allocation/`** — 5 matches
-- **All of `certificates-of-compliance/`** — 22 matches
-- **All of `v3/`** — 37 matches
+- **Just `apply-for-a-licence/your-details/`** — 1 match
+- **All of `apply-for-a-licence/`** — 5 matches
+- **All of `version-2/`** — 22 matches
+- **All of `app/views/`** — 37 matches
+<!-- repo-only -->
+Here, for example: just `allocation/admin-user/`, all of `allocation/`, all
+of `certificates-of-compliance/`, all of `v3/`.
+<!-- /repo-only -->
 
 Leave out rings that add no matches. Then ask, as a separate multi-select
 question, whether anything **outside the views** is in scope: code (download
@@ -153,7 +161,7 @@ Put every match inside the radius into one of these, with `file:line`:
 |---|---|---|
 | **Stale** | the same copy, missed by an earlier change | change it |
 | **Deliberate** | a real design difference, or a different meaning that happens to share the words | leave it, and record why |
-| **Shared include** | the same block of copy duplicated in several files | change it now, and suggest extracting a shared include so it cannot drift again |
+| **Shared include** | the same block of copy duplicated in several files | change it now, and suggest extracting a shared include so it cannot drift again. Never extract it without a separate yes |
 | **Not copy** | an ID, a data key, a code value or a comment | leave it |
 
 Measure before claiming: name the files and lines, don't say "these look
@@ -164,7 +172,9 @@ This is question 3. Show the user where every copy is, in a table:
 | File and line | Page it shows on | Current text | Sort | Will it change? |
 |---|---|---|---|---|
 
-Mark any copy you cannot sort as **Not sure**. Under the table, list the
+Mark any copy you cannot sort as **Not sure**. For each **Deliberate** copy,
+the table says a comment will be added beside it (step 6), so that edit is
+agreed too. Under the table, list the
 copies outside the radius in one line each, headed **Outside the radius,
 not changing**.
 
@@ -196,7 +206,8 @@ Re-run step 2 with the same `--from`, `--new` and `--exclude` flags. Keep
 `--new`: when one wording contains the other, it stops the new wording being
 counted as the old. Inside the
 radius, the only matches for the old wording must be the Deliberate and Not
-copy ones from step 5. Any other match is a miss: fix it and run again.
+copy ones from step 5. Any other match is a miss. Show it to the user with its file, line and page,
+and ask before fixing it. Then run again.
 Report the counts: old wording before and after, new wording before and
 after.
 
@@ -209,8 +220,10 @@ node <skill>/find-copy.js --pages <changed file> [<changed file>...]
 ```
 
 Then open every page in the browser. Land on the state that shows the
-change: the right tab (`#tab-id`), record (`?id=…`) or answers in the
-session. Read the routes to find the query string a page needs. Print a
+change: the right tab (`#tab-id`) or record (`?id=…`). Read the routes to
+find the query string a page needs. If a page only shows the change after
+answers are in the session, say so in the table rather than submitting
+forms. Print a
 table in the reply:
 
 | Folder | Page | What changed | Address |
