@@ -7,7 +7,8 @@ description: >
   reaches: just this folder, this version, or everywhere. It sorts each copy
   into stale or deliberately different, and changes only the agreed copies.
   Then it proves nothing in that area was missed, and opens every page that
-  shows the change. Use when the user asks to "rename",
+  shows the change. It always asks what to change, how wide, and which
+  copies before it edits anything. Use when the user asks to "rename",
   "reword", "change the wording", "change this heading / label / column /
   button", "mirror this to", "port this copy", "apply across folders", "make
   these match", or reports wording that differs between pages.
@@ -29,6 +30,23 @@ Real examples it exists for: "Regulation 43 requirements" → "Regulation 43"
 missed three files for two months; "Obligation status" → "Recycling
 obligations" reached `main/` but not the allocation pages.
 <!-- /repo-only -->
+
+## Three questions before any edit
+
+Always ask all three, in order, and get an answer to each, before changing
+any file. This holds for a one-word change, and when the user named a single
+file.
+
+1. **What changes** — the old wording, the new wording, and where the change
+   starts (step 1).
+2. **How wide** — the radius: which folders the change reaches (step 4).
+3. **Which copies** — every copy inside the radius, where it is and which
+   pages show it, and for each one whether it will change or stay (step 5).
+
+Use `AskUserQuestion` for questions 2 and 3. An answer to one question is
+not an answer to the next: agreeing the radius is not agreeing the list of
+copies. If the user says "just do it", still show the list of copies in
+question 3 and get a yes to it.
 
 `<skill>` below means this skill's folder<!-- repo-only --> — `.claude/skills/change-copy-everywhere` in this repo<!-- /repo-only -->.
 
@@ -52,7 +70,10 @@ ones the user agrees to in step 5.
 
 ## 1. Pin down the change
 
-Establish, and ask if any are unclear:
+This is question 1. Confirm all three with the user before searching, even
+when the request seems clear. Restate them back in one line, for example:
+"Change "[old wording]" to "[new wording]", starting from
+`[starting file]`?", and wait for a yes.
 
 - **The old wording**, exactly as it appears. Use the shortest string that
   identifies it ("Recycling obligations", not the whole heading tag).
@@ -101,7 +122,7 @@ say so: the user may be about to undo a decision.
 
 ## 4. Agree the radius — the ring-fence
 
-Ask with `AskUserQuestion`, using the real counts from step 2. One option per
+This is question 2. Ask with `AskUserQuestion`, using the real counts from step 2. One option per
 ring, smallest first, each naming the folder and how many matches it holds,
 for example:
 
@@ -136,11 +157,23 @@ Put every match inside the radius into one of these, with `file:line`:
 | **Not copy** | an ID, a data key, a code value or a comment | leave it |
 
 Measure before claiming: name the files and lines, don't say "these look
-similar". Where you cannot tell stale from deliberate, ask once, with
-`AskUserQuestion`, listing the files. Never decide that alone.
+similar".
 
-Show the sorted list and wait for the user to agree it. Their agreement is
-permission to change **exactly those lines**, and nothing else.
+This is question 3. Show the user where every copy is, in a table:
+
+| File and line | Page it shows on | Current text | Sort | Will it change? |
+|---|---|---|---|---|
+
+Mark any copy you cannot sort as **Not sure**. Under the table, list the
+copies outside the radius in one line each, headed **Outside the radius,
+not changing**.
+
+Then ask with `AskUserQuestion`: change the copies marked "Yes", or adjust
+the list. For each **Not sure** copy, ask whether it is stale or deliberate.
+Never decide that alone.
+
+Only a clear yes to this list is permission to edit, and only for **exactly
+those lines**. If the user changes the list, show it again and ask again.
 <!-- repo-only -->
 Before editing a user-facing design, invoke `record-a-change` for the before
 screenshot.
@@ -192,6 +225,8 @@ agent.
 
 ## Guardrails
 
+- **Three answers before any edit**: what changes, how wide, and which
+  copies. No file changes until all three are answered.
 - **The radius is a ring-fence.** Nothing outside it changes, however stale
   it looks.
 - **Only the agreed lines change.** A request to change wording is not
