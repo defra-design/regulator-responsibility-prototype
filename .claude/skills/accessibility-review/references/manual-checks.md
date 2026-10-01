@@ -4,9 +4,9 @@ The two thirds axe cannot find. This is GDS's own
 [basic accessibility check](https://www.gov.uk/government/publications/doing-a-basic-accessibility-check-if-you-cant-do-a-detailed-one)
 and the manual half of the
 [GDS monitoring method](https://www.gov.uk/guidance/accessibility-monitoring-how-we-test),
-written against this prototype.
+written for prototypes.
 
-Do these against the running app (`npm run dev`), on the **real states** — a
+Do these against the running prototype (`npm run dev`), on the **real states** — a
 populated list, an empty list, and a submitted form showing its errors. Most
 accessibility failures live in the error state, which axe will never reach by
 itself.
@@ -40,19 +40,19 @@ Put the mouse down. Tab from the very top of the page.
 - [ ] **400% zoom** — content reflows to a single column. No information and no
       controls are lost.
 - [ ] **320px wide** — no horizontal scrolling of the *page*. Run
-      `node scripts/a11y-check.js <url> --width=320` and also look at it.
+      `node <skill>/a11y-check.js <url> --width=320` and also look at it.
       A wide table may scroll inside its own container; the page may not.
 - [ ] **Text size only** to 200% (browser font setting, not page zoom) — nothing
       clipped by a fixed height.
 
 ## 3. Focus management
 
-The check that matters most on an internal caseworking tool, and the one axe
+The check that matters most on a service with many actions, and the one axe
 cannot do at all.
 
 - [ ] Submitting a form with errors **moves focus to the error summary**, and
       the summary's links jump to the field they name.
-- [ ] After an action that reloads the page (accept, cancel, assign), focus
+- [ ] After an action that reloads the page (approve, cancel, assign), focus
       lands somewhere meaningful — the success banner or the heading — not
       silently at the top of the document.
 - [ ] A change that does **not** move focus is announced instead: a live region
@@ -94,8 +94,8 @@ Read the rendered HTML, not the template.
       for anything it cannot reach, use the browser's colour picker or the
       Colour Contrast Analyser. 4.5:1 normal text, 3:1 large text, 3:1 for
       focus indicators, borders, icons and chart lines.
-- [ ] Custom colours in `_v{n}.scss` and any chart palette get checked
-      explicitly — stock GOV.UK colours already pass.
+- [ ] Custom colours in the prototype's Sass and any chart palette get
+      checked explicitly — stock GOV.UK colours already pass.
 
 ## 7. Where it stops
 

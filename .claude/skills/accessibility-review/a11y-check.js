@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /*
- * Run axe-core against pages of the local prototype and report WCAG 2.2 AA
- * violations.
+ * Run axe-core against pages of a GOV.UK Prototype Kit prototype running on
+ * this computer, and report WCAG 2.2 AA violations.
  *
  * Why: public sector services must meet WCAG 2.2 AA (Public Sector Bodies
  * (Websites and Mobile Applications) (No. 2) Accessibility Regulations 2018),
@@ -10,25 +10,26 @@
  * this script is the floor, not the ceiling — the manual keyboard, zoom and
  * semantics checks in the accessibility-review skill are the other half.
  *
- * Sibling to scripts/screenshot-page.js — same Playwright setup, same
- * expectation that `npm run dev` is already running.
+ * Playwright and @axe-core/playwright are loaded from the project, so run it
+ * from the prototype's folder. It only reads pages: it never clicks or submits.
  *
  * Usage:
- *   npm run dev                                   # dev server must be running
- *   node scripts/a11y-check.js <page-url> [<page-url>...] [flags]
+ *   npm run dev                                   # the prototype must be running
+ *   node <skill>/a11y-check.js <page-url> [<page-url>...] [flags]
  *
  * Examples:
- *   node scripts/a11y-check.js /v3/certificates-of-compliance/main/certificates
+ *   node <skill>/a11y-check.js /apply-for-a-licence/your-details
  *
  *   # A whole journey in one browser context, so session state carries over
  *   # from page to page exactly as it does for a real user.
- *   node scripts/a11y-check.js /v3/.../certificates /v3/.../certificate-details?orgId=100061
+ *   node <skill>/a11y-check.js /apply-for-a-licence/your-details /apply-for-a-licence/check-answers
  *
- *   # Ignore the shared Defra chrome and test only the page's own content.
- *   node scripts/a11y-check.js /v3/.../certificates --include=#main-content
+ *   # Ignore the shared header and footer and test only the page's own content.
+ *   node <skill>/a11y-check.js /apply-for-a-licence/your-details --include=#main-content
  *
- *   # Machine-readable output for an audit artefact.
- *   node scripts/a11y-check.js /v3/.../certificates --json=/tmp/a11y.json
+ *   # Machine-readable output for an audit report.
+ *   # The results include snippets of each page: keep the file out of git.
+ *   node <skill>/a11y-check.js /apply-for-a-licence/your-details --json=accessibility-reviews/a11y.json
  *
  * Flags:
  *   --include=<css>     only analyse inside this selector (repeatable)
@@ -37,14 +38,65 @@
  *   --width=<px>        viewport width, default 1280. Use 320 to check reflow.
  *   --json=<path>       write the full axe results to a file
  *   --no-fail           always exit 0, even when there are violations
+ *
+ * PROTOTYPE_URL sets where the prototype runs (default http://localhost:3000).
+ * It must be on this computer, unless HOSTED_PROTOTYPE names the same address:
+ * a prototype hosted online. It refuses anything else, and skips any page that
+ * redirects away from the prototype.
  */
 
 const fs = require('fs')
 const path = require('path')
-const { chromium } = require('playwright')
-const { AxeBuilder } = require('@axe-core/playwright')
+
+// The project being worked in: the nearest folder up with a package.json.
+function projectRoot () {
+  let dir = process.cwd()
+  for (;;) {
+    if (fs.existsSync(path.join(dir, 'package.json'))) return dir
+    const up = path.dirname(dir)
+    if (up === dir) return process.cwd()
+    dir = up
+  }
+}
+// Load a package from the project, not from wherever this skill is installed:
+// a plugin lives outside the project.
+function requireFromProject (name) {
+  try {
+    return require('module').createRequire(path.join(projectRoot(), 'package.json'))(name)
+  } catch (e) {
+    console.error('Could not load ' + name + ' from ' + projectRoot() + '. Install it in the prototype:')
+    console.error('  npm install --save-dev playwright@1 @axe-core/playwright@4 && npx playwright install chromium')
+    process.exit(1)
+  }
+}
+const { chromium } = requireFromProject('playwright')
+const { AxeBuilder } = requireFromProject('@axe-core/playwright')
 
 const SERVER_URL = process.env.PROTOTYPE_URL || 'http://localhost:3000'
+
+// Even a GET can change things (a reset or sign-out link), and the results
+// hold page content. So it only runs against a prototype: an address on this
+// computer, or one HOSTED_PROTOTYPE says is a prototype hosted online.
+// Never print the raw value: it could carry a token
+function parseAddress (value, name) {
+  try { return new URL(value) } catch (e) {
+    console.error(name + ' is not a valid address')
+    process.exit(1)
+  }
+}
+const SERVER = parseAddress(SERVER_URL, 'PROTOTYPE_URL')
+const ORIGIN = SERVER.origin
+const HOSTED = process.env.HOSTED_PROTOTYPE ? parseAddress(process.env.HOSTED_PROTOTYPE, 'HOSTED_PROTOTYPE').origin : null
+if (!['localhost', '127.0.0.1', '[::1]'].includes(SERVER.hostname) && ORIGIN !== HOSTED) {
+  console.error('Refusing to check ' + ORIGIN + ': it is not on this computer.\n' +
+    'This check is for prototypes, not live services.\n' +
+    'If this is a prototype hosted online, also set HOSTED_PROTOTYPE=' + ORIGIN)
+  process.exit(1)
+}
+
+// A page address without its query or fragment, where codes and personal
+// details can ride. Used for everything printed or saved.
+function withoutQuery (u) { return u.split(/[?#]/)[0] }
 
 // The tag set that adds up to WCAG 2.2 level AA. axe groups rules by the
 // version that introduced the criterion, so all five are needed — dropping
@@ -54,7 +106,7 @@ const WCAG_AA_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
 const IMPACT_ORDER = ['critical', 'serious', 'moderate', 'minor']
 
 function usage () {
-  console.error('Usage: node scripts/a11y-check.js <page-url> [<page-url>...] [flags]')
+  console.error('Usage: node ' + path.relative(process.cwd(), __filename) + ' <page-url> [<page-url>...] [flags]')
   console.error('')
   console.error('  --include=<css>    only analyse inside this selector (repeatable)')
   console.error('  --exclude=<css>    skip this selector (repeatable)')
@@ -63,7 +115,7 @@ function usage () {
   console.error('  --json=<path>      write full results to a file')
   console.error('  --no-fail          always exit 0')
   console.error('')
-  console.error('Page URLs start with a slash. The dev server must be running.')
+  console.error('Page URLs start with a slash. The prototype must be running.')
   process.exit(1)
 }
 
@@ -110,7 +162,13 @@ function criteriaFor (violation) {
 }
 
 ;(async () => {
-  const browser = await chromium.launch({ headless: true })
+  // The browser can only reach the prototype's own host: every other name
+  // fails to resolve, without a lookup being made. So a redirect, link or
+  // resource that points elsewhere never leaves this computer.
+  const browser = await chromium.launch({
+    headless: true,
+    args: ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE ' + SERVER.hostname.replace(/^\[|\]$/g, '')]
+  })
   // One context for every URL: a journey's later pages often depend on session
   // state set by its earlier ones, and a fresh context would land on an empty
   // or redirected page and report a clean bill of health for the wrong screen.
@@ -124,11 +182,26 @@ function criteriaFor (violation) {
   try {
     for (const inputUrl of urls) {
       const url = SERVER_URL + inputUrl
-      console.log('\n─'.repeat(1) + ' ' + inputUrl)
+      const shown = withoutQuery(inputUrl)
+      console.log('\n─'.repeat(1) + ' ' + shown)
 
-      const response = await page.goto(url, { waitUntil: 'load', timeout: 15000 })
+      let response
+      try {
+        response = await page.goto(url, { waitUntil: 'load', timeout: 15000 })
+      } catch (err) {
+        // A redirect to another host, which the browser cannot reach
+        if (!/ERR_NAME_NOT_RESOLVED/.test(err.message)) throw err
+        console.error('  Redirected away from the prototype — skipped')
+        failedToLoad++
+        continue
+      }
       if (!response || response.status() !== 200) {
         console.error('  Could not load (status ' + (response ? response.status() : 'none') + ') — skipped')
+        failedToLoad++
+        continue
+      }
+      if (new URL(page.url()).origin !== ORIGIN) {
+        console.error('  Redirected away from the prototype, to ' + new URL(page.url()).origin + ' — skipped')
         failedToLoad++
         continue
       }
@@ -141,7 +214,8 @@ function criteriaFor (violation) {
       excludes.forEach(function (sel) { builder = builder.exclude(sel) })
 
       const results = await builder.analyze()
-      all.push({ url: inputUrl, results: results })
+      // Only what a report needs: passes would add a copy of every element
+      all.push({ url: shown, results: { violations: results.violations, incomplete: results.incomplete } })
 
       const violations = results.violations.slice().sort(byImpact)
       totalViolations += violations.length
@@ -179,8 +253,9 @@ function criteriaFor (violation) {
       }
     }
   } catch (err) {
-    console.error('\nCheck failed:', err.message)
-    console.error('Is the dev server running at ' + SERVER_URL + '?')
+    // Playwright's messages include the full address: drop its query
+    console.error('\nCheck failed:', String(err.message).replace(/(https?:\/\/[^\s?#]*)[?#]\S*/g, '$1'))
+    console.error('Is the prototype running at ' + ORIGIN + '?')
     await browser.close()
     process.exit(1)
   }
@@ -189,7 +264,9 @@ function criteriaFor (violation) {
 
   if (jsonPath) {
     fs.mkdirSync(path.dirname(path.resolve(jsonPath)), { recursive: true })
-    fs.writeFileSync(jsonPath, JSON.stringify(all, null, 2))
+    // Readable only by the user: the results include snippets of each page
+    fs.writeFileSync(jsonPath, JSON.stringify(all, null, 2), { mode: 0o600 })
+    fs.chmodSync(jsonPath, 0o600)
     console.log('\nWrote ' + jsonPath)
   }
 

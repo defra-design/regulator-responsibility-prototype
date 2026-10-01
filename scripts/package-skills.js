@@ -9,7 +9,7 @@
  * replacing what was there. The plugin's own files (.claude-plugin/,
  * README.md) belong to the skills repo and are left alone.
  *
- * On the way it removes every <!-- repo-only --> block from SKILL.md, blanks
+ * On the way it removes every <!-- repo-only --> block from Markdown files, blanks
  * the Mural IDs this repo pastes with, and stops if anything that identifies
  * this prototype, its organisation or its people is left in any copied file.
  * Then, in the skills repo: raise the plugin's version, run the checks in its
@@ -50,6 +50,13 @@ const PACKAGES = [
     skills: [
       { name: 'capture-a-site', files: ['lib.js', 'login.js', 'capture.js', 'build-index.js'], dirs: ['flows', 'test'] }
     ]
+  },
+  {
+    plugin: 'prototype-checks',
+    skills: [
+      { name: 'accessibility-review', files: ['a11y-check.js'], dirs: ['references', 'test'] },
+      { name: 'ready-for-build', files: [], dirs: ['test'] }
+    ]
   }
 ]
 
@@ -58,7 +65,9 @@ const PACKAGES = [
 const REPO_ONLY = [
   /repo-only/, /pEPR/, /\/v3\//, /app\/docs/, /\.claude\/skills\/_shared/, /content-designer/, /cdp-/i,
   /defra/i, /environment agency/i, /regulator/i, /dev9/i, /uc5ab/, /mural\.co\/t\//, /orgId/, /certificat/i,
-  /complian/i, /colbeck/i, /site-login/, /notes and thinking/i
+  /complian/i, /colbeck/i, /site-login/, /notes and thinking/i, /v3-/, /discover-routes/,
+  // This repo's own agents and skills, which a shared copy doesn't have
+  /persona-journey-tracer|route-checker|qa-reviewer|design-reviewer|front-end-engineer|record-a-change/
 ]
 
 // The Mural provenance IDs this repo pastes with (a user id and a board in
@@ -105,7 +114,7 @@ PACKAGES.forEach(function (pkg) {
 
     copies.forEach(function (c) {
       let text = blankMuralIds(fs.readFileSync(c[1], 'utf8'))
-      if (c[0] === 'SKILL.md') text = stripRepoOnly(text)
+      if (/\.md$/.test(c[0])) text = stripRepoOnly(text)
       const to = path.join(dest, c[0])
       fs.mkdirSync(path.dirname(to), { recursive: true })
       fs.writeFileSync(to, text)
