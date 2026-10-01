@@ -222,6 +222,7 @@ Full detail in `CLAUDE-AGENTS.md` — read it before spawning an agent, starting
 - **Before working in a version**, read `app/views/{version}/VERSION.md`.
 - **Building a reusable fragment → invoke the `include-or-macro` skill.** It decides include vs macro on the evidence, confirms with you, then builds it to the govuk-frontend shape and proves the rendered HTML did not change. Anything rendered twice on one page must be a macro: with includes the second caller's `{% set %}` block overwrites the first's and the second render shows the first's data, silently.
 - **Before replacing a user-facing design**, record it — invoke the **`record-a-change`** skill *before* editing. See "Recording changes".
+- **Changing wording, or mirroring copy between folders → invoke the `change-copy-everywhere` skill.** It finds every copy, asks how far the change reaches (one folder, a version, everywhere) and never changes anything outside that radius.
 - **Commit directly to main**, one commit per completed task — do **not** create feature branches (parallel sessions share one working tree). To share a change, `npm run screenshot-page <url>` and attach the screenshot.
 - **Analysing screenshots to build flows**: identify → sequence → routes → flow plan; confirm with the user before coding. Detail in `CLAUDE-REFERENCE.md`.
 
