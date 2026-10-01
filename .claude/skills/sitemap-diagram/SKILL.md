@@ -46,7 +46,8 @@ A `sitemap` block in the settings changes only the sitemap page:
 `{ "tag": "…", "backHref": "…", "backLabel": "…", "bodyClass": "…", "chrome": "…" }`.
 `tag` is the phase banner tag (default `Sitemap`). The back link defaults to
 `homeHref` and `homeLabel`. `chrome` is HTML to use in place of the page
-header, for a project whose own router adds one.
+header, for a project whose own router adds one. The HTML is used as it is,
+so only use HTML you trust.
 
 Mural needs no setup, as for userflow diagrams. The same `mural` setting
 applies.

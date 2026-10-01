@@ -29,7 +29,7 @@ const DEFAULTS = {
   homeHref: '/',
   homeLabel: 'Prototype',
   // Stamped on Mural pastes. Empty strings paste fine (tested 28 Sep 2026);
-  // null breaks the paste. null here keeps the IDs built into doc-export-client.js.
+  // null breaks the paste. null here keeps the values set in doc-export-client.js.
   mural: { owner: '', muralId: '', canvasLink: '' },
   // sitemap-diagram pages: the phase tag, the back link (defaults to
   // homeHref/homeLabel), a bodyClass, and chrome — HTML to use in place of

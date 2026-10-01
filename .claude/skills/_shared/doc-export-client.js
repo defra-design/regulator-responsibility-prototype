@@ -69,9 +69,10 @@
   // Mural does not crop a PhotoWidget: send the image already cut to the
   // frame's shape, or it is squashed to fit.
   //
-  // Provenance constants a real Mural copy carries; the values below were
-  // proven to paste successfully (they are not secrets — muralId/canvasLink
-  // appear in every board URL). A page can swap them with setIds().
+  // Provenance a real Mural copy carries. Empty strings paste fine; a
+  // project sets its own with the `mural` setting, and a page can swap them
+  // with setIds(). (They are not secrets: muralId and canvasLink appear in
+  // every board URL.)
   var MURAL_OWNER = 'uc5ab6691c4958a0886fb5970'
   var MURAL_SOURCE_ID = 'coredefra2548.1782737732912'
   var MURAL_SOURCE_LINK = 'https://app.mural.co/t/coredefra2548/m/coredefra2548/1782737732912/23b26e2d7b17617f5d6b3601d2e054cd1263e0a1'

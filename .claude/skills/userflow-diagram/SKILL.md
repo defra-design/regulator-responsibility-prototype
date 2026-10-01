@@ -35,7 +35,7 @@ from its root. Without one, the defaults suit any GOV.UK Prototype Kit:
 | `url` | `/public/flows/{slug}.html` | Where the prototype serves it |
 | `serviceName` | `Userflow diagrams` | Header of the diagram page |
 | `homeHref`, `homeLabel` | `/`, `Prototype` | Header, back and footer links |
-| `userflow` | none | `{ "bodyClass", "chrome" }`: a class for the page's `<body>`, and HTML to use in place of the page header, for a project whose own router adds one |
+| `userflow` | none | `{ "bodyClass", "chrome" }`: a class for the page's `<body>`, and HTML to use in place of the page header, for a project whose own router adds one. The HTML is used as it is, so only use HTML you trust |
 | `mural` | built-in | `{ "owner", "muralId", "canvasLink" }` stamped on Mural pastes |
 
 Below, **`<out>`** and **`<url>`** mean those settings filled in for the flow,
