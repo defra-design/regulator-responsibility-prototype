@@ -696,15 +696,9 @@ function buildCancellationRows (certs, urlsFor, limit) {
     return String(b.dateIso || '').localeCompare(String(a.dateIso || ''))
   })
 
+  // That is also the order the tab opens in — the header claims organisation
+  // name ascending, so the rows have to arrive in it.
   var shown = limit ? capToWholeProducers(rows, limit) : rows
-
-  // Then most recent cancellation first, organisation name breaking a tie. The
-  // header claims this sort, so the rows have to arrive in it.
-  shown.sort(function (a, b) {
-    var byDate = String(b.dateIso || '').localeCompare(String(a.dateIso || ''))
-    if (byDate !== 0) return byDate
-    return a.orgName.localeCompare(b.orgName)
-  })
 
   return { data: shown, count: shown.length }
 }
