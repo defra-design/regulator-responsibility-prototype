@@ -156,8 +156,8 @@ Only after the user has agreed the findings. These rules are not optional:
   accessibility problem. Flag it, propose the wording, wait.
 - **New copy is still copy.** `visuallyHiddenText`, an `aria-label`, an
   `alt` string and a table caption are all read aloud to somebody. Propose the
-  wording rather than inventing it<!-- repo-only -->, and run `content-designer` on anything
-  agreed<!-- /repo-only -->.
+  wording rather than inventing it, and run the `content-designer` agent on
+  anything agreed.
 - **Semantic HTML before ARIA.** If a GOV.UK macro does the job, use the macro.
   An `aria-label` bolted onto a native element that already has a visible label
   usually makes things worse — it overrides what the user can see.
@@ -169,10 +169,8 @@ Only after the user has agreed the findings. These rules are not optional:
 <!-- /repo-only -->
 - **Re-run stage 2 and the relevant stage 3 checks** after fixing. State what
   was re-tested and what the result was.
-<!-- repo-only -->
-- Spawn **`design-reviewer`** and **`front-end-engineer`** on the changed
-  templates.
-<!-- /repo-only -->
+- Spawn the **`design-reviewer`** and **`front-end-engineer`** agents to
+  review (not change) the changed templates.
 
 ## 6. Report
 

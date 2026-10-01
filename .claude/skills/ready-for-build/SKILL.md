@@ -72,8 +72,9 @@ Every interactive element does what it should.
 - Walk **every flow end to end**: entry point → each step → completion state. No step strands the user; the back link and cancel path work.
 - Exercise it against the running prototype: load each page (expect 200), follow the primary flow, and check checkbox POST handlers ignore the `_unchecked` value the kit adds to every checkbox group.
 - **Branching:** every fork is wired or annotated, including what each type of user sees and can do.
+- Spawn the **`route-checker`** agent (session, POST/redirect, separation of concerns).
 <!-- repo-only -->
-- Spawn **`route-checker`** (session, POST/redirect, separation of concerns) and **`persona-journey-tracer`** (what each role sees and can do).
+- Spawn **`persona-journey-tracer`** (what each role sees and can do).
 <!-- /repo-only -->
 
 ### Gate 2 — All error and empty states captured
@@ -91,9 +92,7 @@ Trace the feature back to what it is supposed to satisfy.
 <!-- /repo-only -->
 - List **every** linked requirement / user-need ID in scope for this feature.
 - For each: is it **met** by the prototype? Point to where (`file:line` / route). Mark **Met / Partial / Not met / Out of scope (with reason)**.
-<!-- repo-only -->
-- Spawn **`qa-reviewer`** to verify requirements against the implementation and catch integration gaps.
-<!-- /repo-only -->
+- Spawn the **`qa-reviewer`** agent to verify requirements against the implementation and catch integration gaps. Ask it to report only: this review changes nothing.
 - Flag any requirement with **no** corresponding UI, and any UI with no backing requirement.
 
 ### Gate 4 — Accessibility done (WCAG 2.2 AA)
@@ -105,9 +104,7 @@ Public-sector services must meet WCAG 2.2 AA by law. Verify it is **implemented*
   - Keyboard-only operation of sortable tables and multi-select; visible focus.
   - **Colour is never the only signal** — status tags carry text.
   - Every input has a visible label/legend; change links have `visuallyHiddenText`.
-<!-- repo-only -->
-- Spawn **`design-reviewer`** for GDS-pattern and accessibility conformance.
-<!-- /repo-only -->
+- Spawn the **`design-reviewer`** agent for GDS-pattern and accessibility conformance.
 
 ## Supporting coverage
 
@@ -115,7 +112,7 @@ Check these as they apply; gaps here are usually Gate 1–4 gaps in disguise.
 
 - **A · Scope & decisions** — out-of-scope items each with a reason; non-obvious design decisions (what/why/who agreed) and open questions with an owner + date.
 - **C · Who uses it** — each type of user's view spelled out: hidden buttons, read-only fields, reachable records; what a user sees if they open a record they should not (a hidden link is not a blocked page).
-- **E · Content** — a copy inventory per page (headings, labels, hints, buttons, errors, banners, empty-state messages, status tags, email subject+body), each marked final or placeholder; a terminology glossary (one canonical word per term); canonical date/number formats; table/column definitions.<!-- repo-only --> Spawn **`content-designer`** for copy you have permission to change.<!-- /repo-only -->
+- **E · Content** — a copy inventory per page (headings, labels, hints, buttons, errors, banners, empty-state messages, status tags, email subject+body), each marked final or placeholder; a terminology glossary (one canonical word per term); canonical date/number formats; table/column definitions. Spawn the **`content-designer`** agent to review the copy; it suggests changes and never makes them.
 - **F · Feedback & messages** — on-screen confirmation after each action (banner / updated tag / redirect) and which other screens reflect the change; for actions that send a message, who receives it, what it says, preview, and the no-recipient case.
 - **G · Cross-cutting** — outputs/exports/print; browser/device/responsive behaviour of wide tables; in-service help and first-use state; change control (which version of the prototype the review is against).
 
@@ -123,7 +120,7 @@ Check these as they apply; gaps here are usually Gate 1–4 gaps in disguise.
 
 1. **Scope** the target and read its context (routes, views, README, data, the places it branches by user).
 2. **List the linked requirements / user needs** (Gate 3 sources) as concrete IDs.
-3. **Run the checks** — do the functional checks against the running prototype, and run the accessibility-review skill for Gate 4.<!-- repo-only --> Spawn the relevant quality agents **in parallel** (`route-checker`, `persona-journey-tracer`, `design-reviewer`, `content-designer`, `qa-reviewer`).<!-- /repo-only -->
+3. **Run the checks** — do the functional checks against the running prototype, and run the accessibility-review skill for Gate 4. Spawn the relevant quality agents **in parallel** (`route-checker`, `design-reviewer`, `content-designer`, `qa-reviewer`), and ask each to report only.<!-- repo-only --> Here also `persona-journey-tracer`.<!-- /repo-only -->
 4. **Score** each gate and supporting dimension: **PASS** / **GAP** (with `file:line` + the fix) / **N/A**.
 5. **Report** with an overall verdict.
 

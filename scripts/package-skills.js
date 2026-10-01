@@ -6,6 +6,7 @@
  *   node scripts/package-skills.js [<skills-repo>]   (default ../claude-skills)
  *
  * Each skill is written to <skills-repo>/plugins/<plugin>/skills/<skill>/,
+ * and each agent to <skills-repo>/plugins/<plugin>/agents/<agent>.md,
  * replacing what was there. The plugin's own files (.claude-plugin/,
  * README.md) belong to the skills repo and are left alone.
  *
@@ -56,7 +57,9 @@ const PACKAGES = [
     skills: [
       { name: 'accessibility-review', files: ['a11y-check.js'], dirs: ['references', 'test'] },
       { name: 'ready-for-build', files: [], dirs: ['test'] }
-    ]
+    ],
+    // From .claude/agents/, to plugins/<plugin>/agents/
+    agents: ['route-checker', 'design-reviewer', 'front-end-engineer', 'qa-reviewer', 'content-designer']
   }
 ]
 
@@ -64,12 +67,12 @@ const PACKAGES = [
 // building it, or its people.
 // None may reach the copy — every copied file is checked.
 const REPO_ONLY = [
-  /repo-only/, /pEPR/, /\/v3\//, /app\/docs/, /\.claude\/skills\/_shared/, /content-designer/, /cdp-/i,
+  /repo-only/, /pEPR/, /\/v3\//, /app\/docs/, /\.claude\/skills\/_shared/, /cdp-/i,
   /defra/i, /environment agency/i, /regulator/i, /dev9/i, /uc5ab/, /mural\.co\/t\//, /orgId/, /certificat/i,
   /complian/i, /colbeck/i, /site-login/, /notes and thinking/i, /v3-/, /discover-routes/,
   /equal ?experts/i, /docs library/i,
   // This repo's own agents and skills, which a shared copy doesn't have
-  /persona-journey-tracer|route-checker|qa-reviewer|design-reviewer|front-end-engineer|record-a-change/
+  /persona-journey-tracer|cross-folder-consistency-checker|mock-data-builder|data-auditor|confluence-requirements-writer|record-a-change/
 ]
 
 // The Mural provenance IDs this repo pastes with (a user id and a board in
@@ -126,6 +129,23 @@ PACKAGES.forEach(function (pkg) {
     })
     console.log('Wrote ' + path.relative(repo, dest) + ' (' + copies.length + ' files)')
   })
+})
+
+// Agents: one Markdown file each, stripped and checked like a SKILL.md
+PACKAGES.forEach(function (pkg) {
+  if (!pkg.agents) return
+  const dest = path.join(repo, 'plugins', pkg.plugin, 'agents')
+  fs.rmSync(dest, { recursive: true, force: true })
+  fs.mkdirSync(dest, { recursive: true })
+  pkg.agents.forEach(function (name) {
+    const text = stripRepoOnly(fs.readFileSync(path.join(ROOT, '.claude', 'agents', name + '.md'), 'utf8'))
+    const to = path.join(dest, name + '.md')
+    fs.writeFileSync(to, text)
+    text.split('\n').forEach(function (line, i) {
+      REPO_ONLY.forEach(function (re) { if (re.test(line)) problems.push(path.relative(repo, to) + ':' + (i + 1) + '  ' + line.trim()) })
+    })
+  })
+  console.log('Wrote ' + path.relative(repo, dest) + ' (' + pkg.agents.length + ' agents)')
 })
 
 if (problems.length) {
