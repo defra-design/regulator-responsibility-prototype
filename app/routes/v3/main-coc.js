@@ -2912,4 +2912,6 @@ function registerMainCocRoutes (router) {
   router.post('/certificates-of-compliance/main/export-scheme-report-flat', buildFlatSchemeReportExport)
 }
 
-module.exports = { registerMainCocRoutes, helpers }
+// enrichCertificates and closeV2Period are exported for scripts/data-states,
+// which checks the data the pages show rather than the raw JSON.
+module.exports = { registerMainCocRoutes, helpers, enrichCertificates, closeV2Period }
