@@ -135,7 +135,7 @@
       {# Summary list rows differ for monitoring vs submitted certs #}
       {% if isMonitoring %}
         {% set certRows = [
-          { key: { text: "Obligation status" }, value: { html: obligationTagHtml } },
+          { key: { text: "Recycling obligations" }, value: { html: obligationTagHtml } },
           { key: { text: "Submission status" }, value: { html: submissionStatusHtml } },
           { key: { text: "Type" }, value: { text: cert.typeLabel } },
           { key: { text: "Organisation ID" }, value: { text: cert.orgId } },
@@ -155,7 +155,7 @@
           {% set cancelledTagHtml %}{{ govukTag({ text: "Cancelled", classes: "govuk-tag--yellow" }) }}{% endset %}
           {% set certRows = (certRows.push({ key: { text: "Task status" }, value: { html: cancelledTagHtml } }), certRows) %}
         {% endif %}
-        {% set certRows = (certRows.push({ key: { text: "Obligation status" }, value: { html: obligationTagHtml } }), certRows) %}
+        {% set certRows = (certRows.push({ key: { text: "Recycling obligations" }, value: { html: obligationTagHtml } }), certRows) %}
         {% set certRows = (certRows.push({ key: { text: "Submission status" }, value: { html: submissionStatusHtml } }), certRows) %}
         {% set certRows = (certRows.push({ key: { text: "Type" }, value: { text: cert.typeLabel } }), certRows) %}
         {% set certRows = (certRows.push({ key: { text: "Organisation ID" }, value: { text: cert.orgId } }), certRows) %}
