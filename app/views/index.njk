@@ -162,6 +162,21 @@
               </ul>'
             }) }}
 
+            {{ govukDetails({
+              summaryText: "Download report (CSV) design exploration",
+              html: '
+              <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+                <li>
+                  <a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates">Version 1 &mdash; one row per producer</a><br>
+                  <span class="govuk-body-s">Cancellations as columns at the end of the row. Download the CSV: <a class="govuk-link" href="/v3/certificates-of-compliance/main/export-all?producer-type=direct-producer">direct producers</a>, <a class="govuk-link" href="/v3/certificates-of-compliance/main/export-all?producer-type=compliance-scheme">compliance schemes</a></span>
+                </li>
+                <li>
+                  <a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates--submission-rows">Version 2 &mdash; one row per submission</a><br>
+                  <span class="govuk-body-s">Each cancelled submission is its own row. Download the CSV: <a class="govuk-link" href="/v3/certificates-of-compliance/main/export-all--submission-rows?producer-type=direct-producer">direct producers</a>, <a class="govuk-link" href="/v3/certificates-of-compliance/main/export-all--submission-rows?producer-type=compliance-scheme">compliance schemes</a></span>
+                </li>
+              </ul>'
+            }) }}
+
             {{ milestoneChanges(changesByMilestone, "coc-iteration-1") }}
 
           </div>
