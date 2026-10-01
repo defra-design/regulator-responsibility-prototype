@@ -1,0 +1,50 @@
+{
+  "slug": "csv-one-row-per-submission",
+  "title": "Try a download with one row per submission",
+  "type": "change",
+  "categories": [
+    "data",
+    "content"
+  ],
+  "date": "2026-10-01",
+  "why": "The certificates download put every cancellation in columns at the end of a producer's row, which made the sheet confusing to read and hard to filter.\n\n**What changed**\n\n- A design variant of the download gives one row per submission. A producer's current submission comes first, then each cancelled submission, most recent first.\n- A cancelled submission is its own row with Status Cancelled. Its Date submitted, Date actioned and Actioned by say when it arrived, when it was cancelled and who cancelled it.\n- Two columns follow Actioned by: Status when cancelled (Pending or Accepted) and Cancellation reason. Both are empty on every other row.\n- The variant has no Cancellations count and no Most recent cancellation or 2nd most recent cancellation columns.\n- Not submitted rows leave Date actioned and Actioned by empty, as Pending rows do. The current download still says Not applicable there.\n\n**Both downloads**\n\n- The primary contact, secondary contact, approved person and delegated person columns are removed. They are not feasible yet and are a future improvement.\n\n**Also**\n\n- In the variant, a cancelled row repeats the producer's current obligation figures, because only the current submission's figures are held.\n- How many times a producer was cancelled, and whether a Not submitted producer was cancelled, are now read by counting that producer's Cancelled rows.\n- Both versions are linked from the Iteration 1 card under Download report (CSV) design exploration.",
+  "milestones": [
+    "coc-iteration-1"
+  ],
+  "pages": [
+    {
+      "label": "Certificates and statements of compliance — one row per submission",
+      "url": "/v3/certificates-of-compliance/main/certificates--submission-rows"
+    },
+    {
+      "label": "Certificates and statements of compliance",
+      "url": "/v3/certificates-of-compliance/main/certificates"
+    },
+    {
+      "label": "Prototype home — Certificates of compliance",
+      "url": "/?tab=coc"
+    }
+  ],
+  "samples": [
+    {
+      "label": "Version 1 — one row per producer (compliance schemes)",
+      "image": "changes/csv-one-row-per-submission/csv--one-row-per-producer.png",
+      "url": "/v3/certificates-of-compliance/main/certificates",
+      "caption": "The current download, without the contact columns: cancellations as a count and a block of columns at the end of the row.",
+      "alt": "A spreadsheet with the columns Organisation name, Organisation ID, Status, Regulation 43, Recycling obligations, Percentage met, Total obligation (tonnes), Date submitted, Date actioned, Actioned by, Cancellations, then Most recent cancellation date submitted, date cancelled, cancelled by, reason and status when cancelled. Ecosurety (EA) and ERP UK Ltd are Not submitted with 1 cancellation each."
+    },
+    {
+      "label": "Version 2 — one row per submission (compliance schemes)",
+      "image": "changes/csv-one-row-per-submission/csv--one-row-per-submission.png",
+      "url": "/v3/certificates-of-compliance/main/certificates--submission-rows",
+      "caption": "The variant: each cancelled submission is a row of its own with Status Cancelled.",
+      "alt": "A spreadsheet with the columns Organisation name, Organisation ID, Status, Regulation 43, Recycling obligations, Percentage met, Total obligation (tonnes), Date submitted, Date actioned, Actioned by, Status when cancelled and Cancellation reason. Ecosurety (EA) has a Not submitted row and, below it, a Cancelled row cancelled on 4 January 2027 by Mark Anderson, status when cancelled Pending, reason Not signed by correct person. ERP UK Ltd has the same pair."
+    },
+    {
+      "label": "Contact columns, before they were removed",
+      "image": "changes/csv-one-row-per-submission/csv--with-contact-columns.png",
+      "caption": "Before: name, email and phone for the primary contact, secondary contact, approved person and each delegated person. These are now removed from both downloads.",
+      "alt": "The end of the earlier download, with the columns Primary contact name, email and phone, Secondary contact name, email and phone, Approved person name, email and phone, and Delegated person 1 and 2 name, email and phone."
+    }
+  ]
+}
