@@ -1,0 +1,265 @@
+#!/usr/bin/env node
+/*
+ * find-copy.js — find every copy of a piece of wording in a GOV.UK Prototype
+ * Kit prototype, grouped by how far it sits from the file being changed, with
+ * the pages that show each copy. Read-only: it never changes a file.
+ *
+ * Usage (from the prototype's folder):
+ *   node <skill>/find-copy.js "<text>" --from <file-or-folder> [flags]
+ *   node <skill>/find-copy.js --pages <file> [<file>...]
+ *
+ * Examples:
+ *   node <skill>/find-copy.js "Your details" --from app/views/apply/your-details.html
+ *   node <skill>/find-copy.js "Your details" --from app/views/apply --new "About you"
+ *   node <skill>/find-copy.js --pages app/views/includes/contact.html
+ *
+ * Flags:
+ *   --from <path>     the file or folder the change starts from. Matches are
+ *                     grouped into rings: that folder, then each folder above
+ *                     it, then everywhere else. Default: app/views.
+ *   --new "<text>"    the new wording: also find where it is already used,
+ *                     and when each wording was last added or removed
+ *   --exclude <path>  leave a folder out of "everywhere" (repeatable), for
+ *                     example a finished version that must not change
+ *   --json <file>     write the full result to a file
+ *   --pages <files>   only list the pages that show these files
+ *
+ * It searches app/ (views, routes, data and other code), but not
+ * app/assets. A view's page address is its path under app/views without the
+ * extension, which is how the kit serves it. Files in includes, macros,
+ * layouts, partials or components folders, and files starting with "_", are
+ * not pages: their pages are the ones that include, import or extend them.
+ * PROTOTYPE_URL sets the address (default http://localhost:3000).
+ */
+const fs = require('fs')
+const path = require('path')
+const { execFileSync } = require('child_process')
+
+const BASE = (process.env.PROTOTYPE_URL || 'http://localhost:3000').replace(/\/$/, '')
+const SEARCH_EXT = /\.(njk|html|js|json|md|csv)$/
+const VIEW_EXT = /\.(njk|html)$/
+const NOT_PAGE_DIR = /(^|\/)(includes|macros|layouts|partials|components)(\/|$)/
+
+const args = process.argv.slice(2)
+function flagValues (name) {
+  const out = []
+  args.forEach(function (a, i) { if (a === '--' + name && args[i + 1] !== undefined) out.push(args[i + 1]) })
+  return out
+}
+function usage () {
+  console.error('Usage: node find-copy.js "<text>" --from <file-or-folder> [--new "<text>"] [--exclude <path>] [--json <file>]')
+  console.error('       node find-copy.js --pages <file> [<file>...]')
+  process.exit(1)
+}
+
+// The project: the nearest folder up with a package.json and an app/ folder
+function projectRoot () {
+  let dir = process.cwd()
+  for (;;) {
+    if (fs.existsSync(path.join(dir, 'package.json')) && fs.existsSync(path.join(dir, 'app'))) return dir
+    const up = path.dirname(dir)
+    if (up === dir) { console.error('Run this from a GOV.UK Prototype Kit prototype (no app/ folder found).'); process.exit(1) }
+    dir = up
+  }
+}
+const ROOT = projectRoot()
+const APP = path.join(ROOT, 'app')
+const VIEWS = path.join(APP, 'views')
+const rel = function (p) { return path.relative(ROOT, p).split(path.sep).join('/') }
+
+function walk (dir, out) {
+  if (!fs.existsSync(dir)) return out
+  fs.readdirSync(dir, { withFileTypes: true }).forEach(function (e) {
+    if (e.name === 'node_modules' || e.name.startsWith('.')) return
+    const p = path.join(dir, e.name)
+    if (e.isDirectory()) { if (p !== path.join(APP, 'assets')) walk(p, out) } else if (SEARCH_EXT.test(e.name)) out.push(p)
+  })
+  return out
+}
+
+// ---- Which pages show a view file ----
+// Every view's references to other views, keyed by path under app/views
+const viewFiles = walk(VIEWS, []).filter(function (f) { return VIEW_EXT.test(f) })
+const viewKey = function (f) { return path.relative(VIEWS, f).split(path.sep).join('/') }
+const usedBy = {} // view key → view keys that include/import/extend it
+const allKeys = viewFiles.map(viewKey)
+function addUse (target, by) { (usedBy[target] = usedBy[target] || new Set()).add(by) }
+viewFiles.forEach(function (f) {
+  const text = fs.readFileSync(f, 'utf8')
+  const by = viewKey(f)
+  // A plain path: {% include "folder/file.html" %}
+  const plain = /\{%-?\s*(?:include|import|from|extends)\s+["']([^"']+)["']/g
+  let m
+  while ((m = plain.exec(text))) {
+    let target = m[1]
+    if (target.startsWith('.')) target = path.posix.normalize(path.posix.join(path.posix.dirname(by), target))
+    addUse(target, by)
+  }
+  // A path built from a variable: {% include version + "/includes/file.njk" %}
+  // (or with ~, Nunjucks' join).
+  // The fixed end is matched against every view; where several match, the
+  // one in the referring file's own top folder wins.
+  const built = /\{%-?\s*(?:include|import|from|extends)\s+[A-Za-z_][\w.]*\s*[+~]\s*["']([^"']+)["']/g
+  while ((m = built.exec(text))) {
+    const tail = m[1].replace(/^\//, '')
+    const candidates = allKeys.filter(function (k) { return k === tail || k.endsWith('/' + tail) })
+    const top = by.split('/')[0]
+    const own = candidates.filter(function (k) { return k.split('/')[0] === top })
+    ;(own.length ? own : candidates).forEach(function (k) { addUse(k, by) })
+  }
+})
+function isPage (key) {
+  const base = path.posix.basename(key)
+  return !NOT_PAGE_DIR.test(path.posix.dirname(key)) && !base.startsWith('_') && !/^layout/.test(base)
+}
+function pageUrl (key) {
+  const noExt = key.replace(VIEW_EXT, '')
+  return BASE + '/' + (path.posix.basename(noExt) === 'index' ? path.posix.dirname(noExt).replace(/^\.$/, '') : noExt)
+}
+// Pages that show a view, following includes up to 6 levels
+function pagesFor (key) {
+  const pages = new Set()
+  const seen = new Set()
+  ;(function up (k, depth) {
+    if (seen.has(k) || depth > 6) return
+    seen.add(k)
+    if (isPage(k) && fs.existsSync(path.join(VIEWS, k))) pages.add(pageUrl(k))
+    ;(usedBy[k] || []).forEach(function (p) { up(p, depth + 1) })
+  })(key, 0)
+  return Array.from(pages).sort()
+}
+
+// ---- --pages mode ----
+if (args[0] === '--pages') {
+  const files = args.slice(1)
+  if (!files.length) usage()
+  files.forEach(function (f) {
+    const abs = path.resolve(ROOT, f)
+    if (!abs.startsWith(VIEWS + path.sep)) { console.log(rel(abs) + '\n  not a view, so no page address'); return }
+    const pages = pagesFor(viewKey(abs))
+    console.log(rel(abs) + '\n' + (pages.length ? pages.map(function (u) { return '  ' + u }).join('\n') : '  no page shows it'))
+  })
+  process.exit(0)
+}
+
+// ---- Find mode ----
+const text = args[0]
+if (!text || text.startsWith('--')) usage()
+const fromArg = flagValues('from')[0] || 'app/views'
+const from = path.resolve(ROOT, fromArg)
+if (!from.startsWith(ROOT + path.sep) || !fs.existsSync(from)) { console.error('--from must be a file or folder in the project: ' + fromArg); process.exit(1) }
+const newText = flagValues('new')[0]
+const excludes = flagValues('exclude').map(function (e) { return path.resolve(ROOT, e) })
+const jsonOut = flagValues('json')[0]
+
+// The rings: the starting folder, then each folder above it up to app/views
+// (or app/, when the change starts outside the views)
+const start = fs.statSync(from).isDirectory() ? from : path.dirname(from)
+const top = start.startsWith(VIEWS) ? VIEWS : APP
+const rings = []
+for (let d = start; d.startsWith(top); d = path.dirname(d)) rings.push(d)
+const ringOf = function (file) {
+  for (let i = 0; i < rings.length; i++) if (file.startsWith(rings[i] + path.sep)) return i
+  return rings.length
+}
+// Matches outside the rings, by what kind of file holds them
+function kindOf (file) {
+  const r = rel(file)
+  if (/\.js$/.test(r)) return 'Code (routes, filters and helpers: may hold download and CSV copy people see)'
+  if (/\.(json|csv)$/.test(r)) return 'Data'
+  if (/\.md$/.test(r) || /^app\/docs\//.test(r)) return 'Documents'
+  return 'Other files'
+}
+
+// `other` is the other wording: when one contains the other ("Regulation 43"
+// and "Regulation 43 requirements"), the longer one is blanked out of each line
+// first, so neither is counted as the other
+function find (needle, ignoreCase, other) {
+  const hits = []
+  const lowered = needle.toLowerCase()
+  const hide = other && other.length > needle.length && other.includes(needle) ? other : null
+  walk(APP, []).forEach(function (f) {
+    if (excludes.some(function (e) { return f === e || f.startsWith(e + path.sep) })) return
+    fs.readFileSync(f, 'utf8').split('\n').forEach(function (raw, i) {
+      const line = hide ? raw.split(hide).join(' ') : raw
+      const found = ignoreCase ? line.toLowerCase().includes(lowered) : line.includes(needle)
+      if (found) hits.push({ file: f, line: i + 1, text: raw.trim().slice(0, 160) })
+    })
+  })
+  return hits
+}
+
+const exact = find(text, false, newText)
+const exactKeys = new Set(exact.map(function (h) { return h.file + ':' + h.line }))
+// Same words, different capitals: often the same copy, written as a heading in one place and mid-sentence in another
+const nearby = find(text, true, newText).filter(function (h) { return !exactKeys.has(h.file + ':' + h.line) })
+
+function describe (h) {
+  const out = { file: rel(h.file), line: h.line, text: h.text, ring: ringOf(h.file) }
+  // A template comment ({# … #}) or code comment is usually not copy
+  if (/^(\{#|\/\/|\/\*|\*|<!--)/.test(h.text)) out.comment = true
+  if (out.ring === rings.length) out.kind = kindOf(h.file)
+  if (h.file.startsWith(VIEWS + path.sep) && VIEW_EXT.test(h.file)) out.pages = pagesFor(viewKey(h.file))
+  return out
+}
+
+// When a wording was last added or removed: the newest deliberate change wins
+function history (needle) {
+  try {
+    const pathspec = ['app'].concat(excludes.map(function (e) { return ':(exclude)' + rel(e) }))
+    return execFileSync('git', ['log', '-S' + needle, '--format=%h %as %s', '-n', '5', '--'].concat(pathspec), { cwd: ROOT, encoding: 'utf8' })
+      .trim().split('\n').filter(Boolean)
+  } catch (e) { return ['(no git history)'] }
+}
+
+const result = {
+  text: text,
+  from: rel(from),
+  rings: rings.map(rel),
+  excluded: excludes.map(rel),
+  matches: exact.map(describe),
+  otherCapitals: nearby.map(describe),
+  history: history(text)
+}
+if (newText) {
+  result.newText = newText
+  result.newMatches = find(newText, false, text).map(describe)
+  result.newHistory = history(newText)
+}
+
+// ---- Report ----
+function printMatch (m) {
+  console.log('  ' + m.file + ':' + m.line + (m.comment ? '  (comment)' : '') + '  ' + m.text)
+  if (!m.pages || m.comment) return
+  if (!m.pages.length) { console.log('    no page found: unused, or included by a path built in a way this script cannot follow'); return }
+  console.log('    ' + m.pages.slice(0, 5).join('\n    ') + (m.pages.length > 5 ? '\n    … and ' + (m.pages.length - 5) + ' more page(s)' : ''))
+}
+console.log('"' + text + '" — ' + result.matches.length + ' match(es) from ' + result.from + (excludes.length ? ', leaving out ' + result.excluded.join(', ') : '') + '\n')
+result.rings.forEach(function (name, i) {
+  const inRing = result.matches.filter(function (m) { return m.ring === i })
+  console.log('Ring ' + (i + 1) + ': ' + name + ' — ' + inRing.length + ' match(es)' + (i > 0 ? ' (' + result.matches.filter(function (m) { return m.ring <= i }).length + ' in total up to here)' : ''))
+  inRing.forEach(printMatch)
+})
+const outside = result.matches.filter(function (m) { return m.ring === rings.length })
+if (outside.length) {
+  console.log('\nOutside ' + rel(top) + ' — ' + outside.length + ' match(es):')
+  Array.from(new Set(outside.map(function (m) { return m.kind }))).forEach(function (kind) {
+    const these = outside.filter(function (m) { return m.kind === kind })
+    console.log(kind + ' — ' + these.length)
+    these.forEach(printMatch)
+  })
+}
+if (result.otherCapitals.length) {
+  console.log('\nSame words, different capitals — check each by hand:')
+  result.otherCapitals.forEach(function (m) { console.log('  ' + m.file + ':' + m.line + '  ' + m.text) })
+}
+console.log('\nLast added or removed ("' + text + '"):\n  ' + result.history.join('\n  '))
+if (newText) {
+  console.log('\n"' + newText + '" is already used ' + result.newMatches.length + (result.newMatches.length === 1 ? ' time:' : ' times:'))
+  result.newMatches.forEach(function (m) { console.log('  ' + m.file + ':' + m.line + '  ' + m.text) })
+  console.log('Last added or removed ("' + newText + '"):\n  ' + result.newHistory.join('\n  '))
+}
+if (jsonOut) {
+  fs.writeFileSync(path.resolve(ROOT, jsonOut), JSON.stringify(result, null, 2))
+  console.log('\nWrote ' + jsonOut)
+}
