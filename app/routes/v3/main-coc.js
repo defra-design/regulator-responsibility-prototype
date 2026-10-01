@@ -1140,6 +1140,18 @@ function registerMainCocRoutes (router) {
   })
 
   // ------------------------------------------
+  // GET /main/certificates--submission-rows — design variant of the list
+  // ------------------------------------------
+  //
+  // The list page exactly as /main/certificates, with its Download report
+  // pointed at the one-row-per-submission export.
+  router.get('/certificates-of-compliance/main/certificates--submission-rows', function (req, res) {
+    var data = getSimplifiedTabsData(req)
+    data.cancellationsTab = buildCancellationsTab(req, data.producerType)
+    res.render(version + '/certificates-of-compliance/main/certificates--submission-rows', data)
+  })
+
+  // ------------------------------------------
   // GET /main/certificates--v2 — list page, second iteration
   // ------------------------------------------
   //
@@ -1248,7 +1260,11 @@ function registerMainCocRoutes (router) {
   //   GET   the plain link — the page's default order (also the no-JS path)
   //   POST  carries `_row-order` from a sorted table. Nothing on this page
   //         sorts the whole population, so it is the same file either way.
-  function buildAllExport (req, res) {
+  function buildAllExport (req, res, opts) {
+    // The certificates--submission-rows variant: one row per SUBMISSION, so a
+    // cancelled submission is a row of its own with Status Cancelled, rather
+    // than a block of columns on the end of its producer's row.
+    var perSubmission = !!(opts && opts.perSubmission)
     var producerType = req.query['producer-type']
     if (producerType !== 'direct-producer' && producerType !== 'compliance-scheme') {
       producerType = 'direct-producer'
@@ -1291,6 +1307,26 @@ function registerMainCocRoutes (router) {
       }
     })
 
+    // PER SUBMISSION: each producer's current submission, then its cancelled
+    // ones most recent first, so the producer's rows read down from where they
+    // are now. A cancelled row carries its own dates, who cancelled it and why.
+    if (perSubmission) {
+      rows = rows.reduce(function (all, r) {
+        all.push(r)
+        // cancellationEvents and statusesWhenCancelled run oldest first, in
+        // step, so the same index is the same cancelled submission.
+        for (var i = r.cancellationEvents.length - 1; i >= 0; i--) {
+          all.push({
+            cert: r.cert,
+            status: 'Cancelled',
+            cancellation: r.cancellationEvents[i],
+            statusWhenCancelled: r.statusesWhenCancelled[i] || ''
+          })
+        }
+        return all
+      }, [])
+    }
+
     // What was done to the submission the producer is on NOW. Accepted is the
     // only status that has been actioned: a cancellation does not leave the
     // producer sitting in a cancelled state, it puts them back to owing a
@@ -1301,7 +1337,9 @@ function registerMainCocRoutes (router) {
     // one of those treats "No data" as a value of its own. An empty cell is the
     // one thing every spreadsheet already reads as nothing.
     var currentAction = function (r, field) {
-      if (r.status === 'Not submitted') return 'Not applicable'
+      if (r.cancellation) return r.cancellation[field] || ''
+      // Blank in the variant, as it is for Pending: neither has been actioned.
+      if (r.status === 'Not submitted') return perSubmission ? '' : 'Not applicable'
       if (r.status !== 'Accepted') return ''
       var last = r.decisions[r.decisions.length - 1] || {}
       return last[field] || ''
@@ -1350,6 +1388,7 @@ function registerMainCocRoutes (router) {
       {
         label: 'Date submitted',
         value: function (r) {
+          if (r.cancellation) return r.cancellation.submittedDate || ''
           if (r.submissionDate) return formatDisplayDate(r.submissionDate)
           return r.status === 'Not submitted' ? 'Not applicable' : ''
         }
@@ -1373,7 +1412,12 @@ function registerMainCocRoutes (router) {
       // How many times this producer has been cancelled, and nothing else about
       // it. Above zero is the Cancelled tab's membership; what happened next,
       // when and why are in the decision columns at the end of the row.
-      { label: 'Cancellations', value: function (r) { return r.cancellationEvents.length } }
+      perSubmission
+        ? { label: 'Status when cancelled', value: function (r) { return r.statusWhenCancelled || '' } }
+        : null,
+      perSubmission
+        ? { label: 'Cancellation reason', value: function (r) { return r.cancellation ? (r.cancellation.reason || '') : '' } }
+        : { label: 'Cancellations', value: function (r) { return r.cancellationEvents.length } }
     )
 
     // ONE BLOCK PER CANCELLATION, five columns each, as far as the most
@@ -1393,7 +1437,8 @@ function registerMainCocRoutes (router) {
     // depended on a value in a different column.
     //
     // Same block, same words, as the period report's own download.
-    var longest = rows.reduce(function (most, row) {
+    // None in the per-submission variant: each cancellation is a row instead.
+    var longest = perSubmission ? 0 : rows.reduce(function (most, row) {
       return Math.max(most, row.cancellationEvents.length)
     }, 0)
     // MOST RECENT FIRST, counting back from the current submission, as the
@@ -1453,6 +1498,8 @@ function registerMainCocRoutes (router) {
       )
     })
 
+    // Drop the variant-only columns this file is not carrying.
+    columns = columns.filter(Boolean)
     // A NUMBER IS WRITTEN AS A NUMBER, unquoted.
     //
     // Everything else here is quoted, as every export on these pages quotes.
@@ -1489,15 +1536,29 @@ function registerMainCocRoutes (router) {
     var fileDate = pad(downloadedOn.getDate()) + '-' + pad(downloadedOn.getMonth() + 1) +
       '-' + downloadedOn.getFullYear()
     var filename = COMPLIANCE_YEAR + '-csoc-' +
-      (isCs ? 'compliance-schemes' : 'direct-producers') + '-all-' + fileDate + '.csv'
+      (isCs ? 'compliance-schemes' : 'direct-producers') +
+      (perSubmission ? '-all-submissions-' : '-all-') + fileDate + '.csv'
 
     res.setHeader('Content-Type', 'text/csv')
     res.setHeader('Content-Disposition', 'attachment; filename="' + filename + '"')
     res.send(lines.join('\n'))
   }
 
-  router.get('/certificates-of-compliance/main/export-all', buildAllExport)
-  router.post('/certificates-of-compliance/main/export-all', buildAllExport)
+  // Wrapped, so Express's `next` never arrives as buildAllExport's opts.
+  router.get('/certificates-of-compliance/main/export-all', function (req, res) { buildAllExport(req, res) })
+  router.post('/certificates-of-compliance/main/export-all', function (req, res) { buildAllExport(req, res) })
+
+  // ------------------------------------------
+  // GET /main/export-all--submission-rows — design variant of export-all
+  // ------------------------------------------
+  //
+  // One row per submission. A cancelled submission is its own row, Status
+  // Cancelled, with Date actioned and Actioned by saying when and by whom, and
+  // a Cancellation reason column — in place of the Cancellations count and the
+  // "most recent cancellation" column blocks.
+  router.get('/certificates-of-compliance/main/export-all--submission-rows', function (req, res) {
+    buildAllExport(req, res, { perSubmission: true })
+  })
 
   // ------------------------------------------
   // Thin-iteration list pages — serve a scaffolded iteration's certificates

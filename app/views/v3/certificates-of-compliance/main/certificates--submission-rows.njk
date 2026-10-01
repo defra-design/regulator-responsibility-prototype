@@ -1,0 +1,46 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Certificates and statements of compliance – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/certificates-of-compliance/main/regulator-index"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      {# Caption, heading, deadline banner, search and the producer-type
+         sub-navigation, as a component. certificates--v2 and CDP migration
+         option 2 render this same include, so the three cannot drift. #}
+      {% set searchAction = "/" + version + "/certificates-of-compliance/main/certificates" %}
+      {% include version + "/includes/certificates-page-header.njk" %}
+
+      {# Design variant of certificates.njk: the Download report gives one row per
+         submission, cancelled submissions included as rows of their own. #}
+
+      {# The signed-off certificates list, as a component. CDP migration option 2
+         renders this same macro, so the two cannot drift. #}
+      {% from "v3/macros/coc-submissions-tabs/macro.njk" import cocSubmissionsTabs %}
+      {{ cocSubmissionsTabs({
+        activeTab: activeTab,
+        pendingTab: pendingTab,
+        acceptedTab: acceptedTab,
+        notSubmittedTab: notSubmittedTab,
+        cancellationsTab: cancellationsTab,
+        pendingCount: pendingCount,
+        acceptedCount: acceptedCount,
+        notSubmittedCount: notSubmittedCount,
+        producerType: producerType,
+        detailBasePath: "/" + version + "/certificates-of-compliance/main/certificate-details",
+        exportHref: "/" + version + "/certificates-of-compliance/main/export-all--submission-rows?producer-type=" + producerType
+      }) }}
+
+    </div>
+  </div>
+{% endblock %}
