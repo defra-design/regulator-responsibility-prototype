@@ -96,18 +96,16 @@ point of the image is the field list, and a screenshot of a table is otherwise a
 dead end for anyone not looking at it. One capture per variant where the columns
 differ (per tab, per user type), not one per file the route can emit.
 
-Forgot to crop, or captured the before uncropped? The old design is gone from
-the working tree, so recapture it from git — check the old versions of just the
-changed files over the top, capture, then restore:
+The before shot comes from git once the work is done: `--from=<commit>` puts the
+files under `app/` that changed since that commit back as they were, captures,
+and puts every file back. It refuses if any of those files has uncommitted
+changes, so nothing is lost:
 
 ```
-git checkout <pre-change-sha> -- <the files you changed>
-npm run capture-change -- <slug> before <page-url> "<label>" --section="..."
-git checkout HEAD -- <the files you changed>
+npm run capture-change -- <slug> before <page-url> "<label>" --section="..." --from=<pre-change-sha>
 ```
 
-Only do this on a clean tree, and restore immediately — the dev server is
-serving the old design to anyone looking at it meanwhile.
+The dev server serves the old design to anyone looking for those few seconds.
 
 ## Writing the why
 

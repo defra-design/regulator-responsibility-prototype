@@ -162,10 +162,10 @@ Only after the user has agreed the findings. These rules are not optional:
   An `aria-label` bolted onto a native element that already has a visible label
   usually makes things worse — it overrides what the user can see.
 <!-- repo-only -->
-- **Capture the before screenshot first** where the fix changes anything
-  visible (focus styles, contrast, spacing, added text): invoke
-  **`record-a-change`** *before* editing. A fix that only adds ARIA or `scope`
-  attributes changes no pixels and needs no record.
+- **Offer a change record at the end** where the fixes changed anything
+  visible (focus styles, contrast, spacing, added text), with
+  `record-a-change`. Fixes that only add ARIA or `scope` attributes change no
+  pixels and need no record.
 <!-- /repo-only -->
 - **Re-run stage 2 and the relevant stage 3 checks** after fixing. State what
   was re-tested and what the result was.

@@ -53,6 +53,12 @@ const PACKAGES = [
     ]
   },
   {
+    plugin: 'record-a-change',
+    skills: [
+      { name: 'record-a-change', files: ['capture.js', 'build-pages.js'], dirs: ['test'] }
+    ]
+  },
+  {
     plugin: 'change-copy-everywhere',
     skills: [
       { name: 'change-copy-everywhere', files: ['find-copy.js'], dirs: ['test'] }
@@ -78,7 +84,7 @@ const REPO_ONLY = [
   /complian/i, /colbeck/i, /site-login/, /notes and thinking/i, /v3-/, /discover-routes/,
   /equal ?experts/i, /docs library/i, /recycling obligation/i, /regulation 43/i,
   // This repo's own agents and skills, which a shared copy doesn't have
-  /persona-journey-tracer|cross-folder-consistency-checker|mock-data-builder|data-auditor|confluence-requirements-writer|record-a-change/
+  /persona-journey-tracer|cross-folder-consistency-checker|mock-data-builder|data-auditor|confluence-requirements-writer|capture-csv-preview|milestones\.json|changelog/
 ]
 
 // The Mural provenance IDs this repo pastes with (a user id and a board in

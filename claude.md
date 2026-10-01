@@ -26,7 +26,7 @@ If you believe content needs to change to complete a task, STOP and ask first. O
 
 **Commits:** One commit per completed task, made at the end. While a task is still being iterated on — rounds of feedback on the same deliverable — leave the work uncommitted rather than committing each round, and do not `--amend` to collapse them. Still never batch unrelated changes: split by area, never by round of feedback.
 
-**Every user-facing design change needs a change record.** Capture the "before" screenshot *before* you edit anything — see "Recording changes" below. Once the template has changed, the old design is gone.
+**Offer a change record when a bigger piece of work is finished.** Once work that changed what someone sees or does is complete, ask the user whether to record it — a choice, never for every small edit. The before screenshot comes from git afterwards, so nothing needs capturing up front. See "Recording changes" below.
 
 ---
 
@@ -221,7 +221,7 @@ Full detail in `CLAUDE-AGENTS.md` — read it before spawning an agent, starting
 - **Always run `content-designer`** on any copy you write or have explicit permission to change, and when building design concepts. This does **not** override "never change existing prototype copy without permission".
 - **Before working in a version**, read `app/views/{version}/VERSION.md`.
 - **Building a reusable fragment → invoke the `include-or-macro` skill.** It decides include vs macro on the evidence, confirms with you, then builds it to the govuk-frontend shape and proves the rendered HTML did not change. Anything rendered twice on one page must be a macro: with includes the second caller's `{% set %}` block overwrites the first's and the second render shows the first's data, silently.
-- **Before replacing a user-facing design**, record it — invoke the **`record-a-change`** skill *before* editing. See "Recording changes".
+- **Finished a bigger user-facing change → offer a record** with the **`record-a-change`** skill: ask once, at the end. See "Recording changes".
 - **Changing wording, or mirroring copy between folders → invoke the `change-copy-everywhere` skill.** It finds every copy, asks how far the change reaches (one folder, a version, everywhere) and never changes anything outside that radius.
 - **Commit directly to main**, one commit per completed task — do **not** create feature branches (parallel sessions share one working tree). To share a change, `npm run screenshot-page <url>` and attach the screenshot.
 - **Analysing screenshots to build flows**: identify → sequence → routes → flow plan; confirm with the user before coding. Detail in `CLAUDE-REFERENCE.md`.
@@ -234,11 +234,9 @@ A Business Analyst has to keep requirements in step with the prototype. They sho
 
 Milestone cards show their last 3 changes; `/changes` holds the full list; `/changes/<slug>` is one record. Which commits belong to which milestone is inferred from the files each commit touches, matched against the folder paths in `app/data/milestones.json`.
 
-**When a record is required:** user-facing design changes. **Not** for docs edits, refactors with no visual change, or data fixes — those still surface on the cards via their commit description, which is enough. Don't let the overhead swamp a repo doing ~400 commits a month.
+**When to offer a record:** once a piece of work is finished and it changed what someone sees or does — a page added or removed, a journey rerouted, fields or columns changed, wording changed across pages, a rule changed. Ask the user with a choice; if they say no, don't ask again for that work. **Not** for small tweaks, rounds of feedback still in progress, docs edits, refactors with no visual change, or data fixes — those still surface on the cards via their commit description, which is enough. Don't let the overhead swamp a repo doing ~400 commits a month.
 
-**→ Invoke the `record-a-change` skill. Do it BEFORE you edit anything** — step 1 is capturing the before screenshot, and once the template changes the old design is gone from the working tree.
-
-The skill runs the whole process: capture before (cropped) → build with a `Change:` trailer on every commit → capture after → write the record → check whether it supersedes an earlier record (ask before updating/merging/removing it) → `npm run changelog`. It carries the crop flags, the `why` house style, the recovery route for a missed before, and the gotchas.
+**→ Use the `record-a-change` skill.** It runs the whole process: confirm the commit the work started from → capture the before from git (`--from`) and the after, cropped the same → write the record → check whether it supersedes an earlier record (ask before updating/merging/removing it) → `npm run changelog`. It carries the crop flags, the `why` house style and the gotchas.
 
 Commit message shape — `Change:` is the only mandatory addition, and it is what groups the commits into one change:
 

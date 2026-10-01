@@ -185,8 +185,7 @@ Never decide that alone.
 Only a clear yes to this list is permission to edit, and only for **exactly
 those lines**. If the user changes the list, show it again and ask again.
 <!-- repo-only -->
-Before editing a user-facing design, invoke `record-a-change` for the before
-screenshot.
+When the change is finished, offer a change record with `record-a-change`.
 <!-- /repo-only -->
 
 ## 6. Make the change

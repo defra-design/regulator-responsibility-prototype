@@ -1,348 +1,251 @@
 ---
 name: record-a-change
 description: >
-  Record a user-facing design change so a Business Analyst can keep
-  requirements in step with the prototype without clicking through it. Runs the
-  whole process in order: capture the before screenshot (cropped) BEFORE
-  editing, build with a Change: trailer on every commit, capture the after,
-  write the record at app/data/changes/<slug>.json, check whether it supersedes
-  an earlier record, regenerate the changelog.
-  Use when starting any user-facing design change, or when the user says
-  "record this change", "write a change record", "capture before and after",
-  "add this to /changes", or asks what changed on a milestone card. Invoke this
-  BEFORE editing the template — step 1 cannot be done later.
+  For GOV.UK Prototype Kit prototypes only. Record a finished design change
+  so a business analyst can keep requirements in step with the prototype
+  without clicking through it: a short "why", the pages it touched, and
+  cropped before and after screenshots, served by the prototype at /changes.
+  Offer it once a piece of work is complete and it changed what someone sees
+  or does, as a choice, never for every small edit. The before shot is taken
+  from git after the work is done, so nothing has to be captured up front.
+  Use when the user says "record this change", "write a change record",
+  "capture before and after", "add this to /changes", or when you finish a
+  piece of work that changed a journey, a page or its content.
 ---
 
-# record-a-change
+# Record a change
 
-A Business Analyst has to keep requirements in step with a prototype doing ~400
-commits a month. They should be able to open the most recent change, see what
-changed and why, and update the requirement — **without clicking through the
-prototype and without GitHub access to the private repo**.
+A business analyst has to keep requirements in step with a prototype that
+changes every day. They should be able to open the latest change, see what
+changed and why, and update the requirement, without clicking through the
+prototype or needing access to the code. A change record does that job, and
+the prototype itself serves it at `/changes/<slug>`.
+<!-- repo-only -->
+Here there are no pull requests and no feature branches
+(`feedback-commit-to-main-no-branches`): the record is the PR body. Milestone
+cards show their last 3 changes; `/changes` holds the full list.
+<!-- /repo-only -->
 
-That is what a change record is. It does the job a PR body would, but it is
-served by the prototype itself at `/changes/<slug>`.
+`<skill>` below means this skill's folder<!-- repo-only --> — `.claude/skills/record-a-change` in this repo; `npm run capture-change --` runs `capture.js`<!-- /repo-only -->.
 
-There are no PRs and no feature branches here — see
-`feedback-commit-to-main-no-branches`. **The record IS the PR body.**
+## When to offer a record
 
-## When you need one
+Offer **once, when a piece of work is finished**, as a choice. Don't offer
+during the work, and never for each small edit.
 
-**User-facing design changes.** Not docs edits, refactors with no visual
-change, or data fixes — those still surface on the milestone cards via their
-commit description, which is enough. Don't let the overhead swamp the repo.
+Offer when the finished work changed what someone sees or does, such as:
 
-If unsure: would a BA have to change a requirement because of this? If yes,
-record it.
+- a page added or removed
+- a journey that now goes a different way
+- fields, columns, tabs or actions added, removed or renamed
+- wording changed across several pages
+- a rule or behaviour changed: what shows, who sees it, what happens next
 
-## The process, in order
+Don't offer for: spacing or styling tweaks, a round of feedback on work
+that's still in progress, documents, data fixes, or changes with no visible
+effect. If you are unsure, offer: the user decides.
 
-**Step 1 is not optional and cannot be done later.**
+Ask with `AskUserQuestion`, naming the change and the pages it touched:
+"Record this change? [one line on what changed], on [pages]". Options:
+**Record it**, **Not this time**. If the user says no, don't ask again for
+the same work.
 
-### 1. Capture the before — FIRST, and CROPPED
+The user can also ask for a record at any time.
 
-```
-npm run capture-change -- <slug> before <page-url> "<label>" --section="<heading>"
-```
+## First-time setup: connect the skill to the project
 
-`<page-url>` is a **path starting with `/`** (e.g. `/v3/.../certificates?tab=mine`),
-not a full `http://localhost:3000/...` URL — the script rejects the latter with
-its usage message.
+Run these checks when the user chooses to record, from the project root
+(the folder with `package.json`).
 
-Once you edit the template the old design is **gone from the working tree**.
-Skipping this means reconstructing it from an earlier commit (recovery route
-below) — far more work than the 20 seconds it takes now.
+1. **It is a GOV.UK Prototype Kit.** `package.json` lists
+   `govuk-prototype-kit` in `dependencies`. If not, stop: the record is
+   served as kit pages.
+2. **Git is set up**, with the work committed. The before shot comes from an
+   earlier commit.
+3. **Playwright is installed.** Check with
+   `node -e "require.resolve('playwright')"`. If it fails, ask before
+   installing, then run
+   `npm install --save-dev playwright@1 && npx playwright install chromium`.
+   Say that the last step downloads a browser.
+4. **The prototype is running** on this computer. Load
+   `http://localhost:3000` (or the local address the user gives, passed as
+   `PROTOTYPE_URL`). If nothing answers, ask the user to run `npm run dev`.
+5. **The first record only:** say the skill will add `app/data/changes/`
+   (records), `app/assets/images/changes/` (screenshots) and
+   `app/views/changes/` (the pages at `/changes`), and ask before creating
+   them.
+<!-- repo-only -->
+   Here these already exist, and `/changes` is served by routes in
+   `app/routes.js`, not by `app/views/changes/`.
+<!-- /repo-only -->
 
-Requires the dev server (`npm run dev`, localhost:3000). This machine often
-runs several prototype-kit servers at once, including other repos and other
-sessions' worktrees — map port→pid→cwd with `lsof` before starting or killing
-anything.
+Only capture from the user's own prototype. Never submit a form to set up a
+page: if a page only shows the change after answers are in the session, say
+so in the record instead.
 
-**Always crop.** Pass `--section` or `--selector`, and pass the **same flag to
-both before and after** so the pair lines up:
+## 1. Pin down the change
 
-- `--section="Team workload"` — a heading and everything under it, down to the
-  next rule or heading. Right for GOV.UK pages, whose sections are an `<h2>`
-  and an `<hr>` with no wrapper element to aim at.
-- `--selector=.v3-allocation-panel` — the first element matching a CSS
-  selector, when there is a wrapper.
+- **Where it starts:** the last commit before the work began. Show the
+  recent commits (`git log --oneline -15`) and confirm the starting commit
+  with the user. Every file under `app/` that changed since then is part of
+  the before.
+- **Uncommitted work:** ask the user to commit or stash it, or ask before
+  doing it for them. The before shot puts old files back for a moment, and
+  refuses if any of them have uncommitted changes.
+- **The pages, and what to crop to.** Pick each page that shows the change,
+  and the part of it that changed. Decide the crop before capturing:
+  - `--section="Your details"`: a heading and everything under it, down to
+    the next rule or heading. Right for most GOV.UK pages.
+  - `--selector=<css>`: the first matching element. Playwright selectors can
+    match text, for example
+    `--selector='.govuk-summary-list:has(.govuk-summary-list__key:text-is("Email"))'`.
+    Aim at text that is the same before and after, so one selector fits both.
+  - A page that needs a record or tab: put it in the address, for example
+    `/apply/check?id=1#contact`.
+- **A slug:** short, lowercase words joined by hyphens, saying what changed,
+  for example `contact-step-before-declaration`.
 
-An uncropped pair is two near-identical full pages with the change buried
-somewhere in the middle, and a record several screens tall before it gets to
-the point. One record's shots went from 5,602px to ~660px by cropping.
+## 2. Capture before and after
 
-The flag is optional and the script **succeeds silently without it** — which is
-exactly why this gets missed. Decide the crop target before you capture.
-
-### 2. Build it
-
-Small, feature-scoped commits as usual — one logical change each. **Every
-commit in the piece of work carries a `Change:` trailer.** That trailer is what
-groups them into one change; it is the only mandatory addition.
-
-```
-feat(allocation): add unassign action to admin search results
-
-Why admin users had no way to reverse a mis-assignment without opening
-the case detail page.
-
-Change: unassign-from-admin-search
-Needs: CM-2.8
-```
-
-Keep writing bodies well — where no record exists, the commit body **is** what
-the milestone card shows.
-
-### 3. Capture the after
-
-```
-npm run capture-change -- <slug> after <page-url> "<label>" --section="<heading>"
-```
-
-Same flags as step 1. Then **look at both images** (Read them) before writing
-the record — a crop that missed, or a shot taken against a stale session, is
-obvious in the picture and invisible in the tool output.
-
-### 3b. If the change touches a file download, capture what's in the file
-
-A before/after shows the link, not the columns — and "what's in the file?" is
-the first thing anyone asks. Fetch the CSV the prototype actually serves and
-render it:
-
-```
-npm run capture-csv-preview -- <slug> "<csv-url>" "<label>" [--rows=6]
-```
-
-Writes `csv--<label>.png` beside the before/after shots. Add each to `samples`
-in the record. One capture per variant where the columns actually differ (per
-tab, per user type) — not one per file the route can emit.
-
-**Write the `alt` out in full, naming every column.** The image exists to show
-the field list; without that, a screenshot of a table tells a screen-reader user
-nothing.
-
-### 4. Write `app/data/changes/<slug>.json`
-
-Fields and the full table: `app/data/changes/README.md`. Canonical example:
-`admin-user-in-workload-and-assign.json`. Records are read from disk per
-request, so it is live as soon as it is saved — no build, no restart.
-
-- **`title`** — a short, verb-led action, e.g. "Move cancelled submissions to
-  their own table". This is what shows on the card and at `/changes`.
-- **`type`** — one of `bug` (a data or logic defect), `fix` (a smaller
-  correction or consistency tidy-up), `change` (an adjustment to existing
-  design) or `new` (new functionality). Renders as a coloured tag
-  (red / blue / yellow / green) above the title.
-- **`categories`** — optional array describing the *nature* of the change, a
-  separate axis from `type`: any of `visual` (how it looks), `logic` (how it
-  behaves), `content` (the words) or `data` (the underlying values). A change
-  can carry several, e.g. `["logic", "data"]`. Renders as grey tags next to the
-  type tag. Omit if none apply — don't force one.
-
-**The `why` is the bit that matters.** A BA can read the diff; they cannot read
-your reasoning. House style is **short, simple language and bullet points**:
-
-- **Open with one plain sentence** saying what was wrong. It must stand alone —
-  `/changes` renders the first paragraph as the row summary through the
-  `firstParagraph` filter, which strips markdown. Lead with a bullet or a bold
-  heading and it shows as literal markup in the list.
-- **Then bullets**, grouped under bold labels: `**The problem**`,
-  `**What changed**`, `**Also**` for supporting fixes that came along.
-- **One point per bullet.** Short sentences. Break a long one in two.
-- **Give the numbers** — "The Pending total said 60. The Assigned figure said
-  65." beats "the totals did not reconcile".
-- **No jargon, no function names, no file paths.** The reader does not read the
-  code. Say "the assign list", not `getAssignableMembers`.
-- **Flag placeholders** so nobody writes a requirement around `[My name]`.
-
-Prose paragraphs are the old style. Bullets replaced them because a BA scans a
-record, spots what moves a requirement, and gets out.
-
-**Keep it to a scan — roughly 250–300 words, at most four bold-labelled
-sections.** Records grow without anyone deciding to grow them: a change gets
-built over several turns, each turn adds its bit, and the record ends up an
-essay nobody reads. One reached eight sections and 700 words before it was cut
-back to 275 with no loss a reader would notice. If you are over, you are almost
-certainly carrying one of these:
-
-- **Verification evidence.** That you checked row counts against the screen, or
-  re-sorted and re-downloaded to prove the order held, is how *you* got
-  confident. It is not something the reader acts on. Say the behaviour, not the
-  proof.
-- **Superseded designs.** An option that was built and replaced within the same
-  piece of work never reached anyone. The record describes the current state.
-  Mention an earlier design only where someone might still run into it.
-- **Exhaustive field and column lists.** State the rule that generates them plus
-  the exceptions — "the tab's on-screen columns, then contact name, email and
-  phone; Accepted carries no contacts" — not three near-identical lists. Anyone
-  needing the exact set can open the thing.
-- **The problem said twice.** The opening sentence already carries it. A
-  `**The problem**` section that restates it earns nothing.
-
-What always earns its place: what changed, what the user now gets, anything that
-departs from a written requirement and why, and open questions that belong to
-someone else. Sort each point into the section a reader would look for it in —
-a fact about the output goes under what it produces, not under a list of
-deviations.
-
-Cite `needs` IDs from `/docs/caseworking/research/regulator-user-needs` where
-the change meets one. Omit if it meets none — **don't invent one**.
-
-**`requirements` is always optional — an addition, never a gate.** Where a
-written requirement drove the change, link it:
-`[{ "label": "AMCR-215 — Download the current tab's list as a CSV", "url":
-"https://eaflood.atlassian.net/browse/AMCR-215" }]`. A Jira ticket or a
-Confluence page. The rest of the record says what was built; this says who asked
-for it, so a BA lands on the ticket instead of reconstructing the ask from the
-design. Label it with the ticket ID and its title, so the list reads without
-opening anything.
-
-Most changes here start from a design decision, not a ticket, and those records
-are complete without one. **Never hold up or chase a record for a missing
-ticket, and never ask the user to find one** — add it if a ticket is already in
-hand, otherwise leave the field out.
-
-### 5. Check whether this supersedes an earlier record
-
-A change often revises something already recorded — the same page, the same
-panel, a pattern an earlier record described. Two records then describe the
-same area and the older one describes a state that no longer exists. That is
-exactly what confuses a BA reading the history.
-
-Before regenerating the changelog, scan `app/data/changes/` for a record
-covering the same ground: start with records that share a `pages` url, then
-read any whose `why` describes the behaviour you just changed.
-
-If one is now out of date, **do not silently edit or delete it — ask the
-user** (an `AskUserQuestion` with these options) what to do with the older
-record:
-
-- **Update** — reword it so it describes the current state; its slug and URL
-  stay.
-- **Merge** — fold its point into the new record, then remove the old one.
-- **Remove** — delete it outright when the new record fully covers it.
-- **Leave** — the two are genuinely separate changes.
-
-Acting on the choice:
-
-- **Remove / merge** — `git rm` the old `app/data/changes/<slug>.json` and its
-  `app/assets/images/changes/<slug>/` folder, and reword the surviving record
-  so it stands alone (drop any "this revises …" cross-reference). A
-  `/changes/<slug>` URL for a removed record 404s on its own — the route only
-  serves a slug that still has a record.
-- **Update** — edit the older record's `title` / `why` in place.
-
-**When the new change reverses an earlier one** (not just refines it), two
-things bite that are easy to miss:
-
-- **Screenshots go stale, not just text.** An `Update` means re-capturing the
-  old record's `after` shots to the current state so the picture and the words
-  agree — editing the `why` alone leaves a record whose screenshot contradicts
-  it. Re-capture by passing the **same label** as the original shot (see the
-  filename gotcha below), or re-point the record's path to the new file.
-- **Some shots can't be saved.** If a record's whole point *is* the behaviour
-  you reversed, its `after` cannot be both current and still illustrate that
-  point (e.g. a "show all submissions to basic users" shot, once the
-  re-submission is hidden again, drops to one row and undercuts its own claim).
-  Remove those `beforeAfter` entries and `git rm` their images — the current
-  behaviour lives in the new record, not a re-captured contradiction.
-
-**If the change belongs to a change theme** (`app/data/change-themes/*.json`),
-update the theme too — its stages narrate the *current* process, so a reversed
-step leaves a stage describing behaviour that no longer happens. Rename the
-stage, rewrite its description, and swap its shot refs (record slug +
-`beforeAfter` label) to the new record's shots. Each stage links to the records
-it draws on, so a stale ref shows up as a wrong "Full change" link.
-
-### 6. Regenerate the changelog
-
-```
-npm run changelog
+```bash
+node <skill>/capture.js <slug> before <page> "<label>" --section="<heading>" --from=<starting commit>
+node <skill>/capture.js <slug> after  <page> "<label>" --section="<heading>"
 ```
 
-Then commit `app/data/changelog.json`. `.git` is absent from the Heroku slug,
-so the changelog cannot be read from git at runtime — it must be committed.
+Use the same `<label>` and crop for both: the label names the files, so the
+pair lines up. `--from` writes the old contents of the files changed since that
+commit, waits for the prototype to serve the old page, captures it, and
+writes the current contents back. It never stages anything in git, and it
+only puts back a file that is still exactly as it left it, so an edit made
+meanwhile is kept. Anyone looking at the prototype sees the old version for
+those few seconds. If the prototype doesn't serve the old page within 90
+seconds, it puts the files back and stops. If the run is stopped part way,
+it prints where a recovery note is: run the command in it, unless the files
+have been edited since.
 
-## Verify before you call it done
+Use an equals sign in flags (`--from=<commit>`): the script refuses anything
+else, so a typo can't quietly take the wrong shot.
 
-- `curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/changes/<slug>` → 200
-- The record appears at `/changes` with your opening sentence as its summary —
-  not raw markdown.
-- `git status --short` is clean.
+If the user asked for a record before starting work, you can capture the
+before then, without `--from`.
 
-## Gotchas that have bitten before
+A new page has no before: capture only the after.
 
-**`CLAUDE.md` is tracked lower-case as `claude.md`.** On this case-insensitive
-Mac, `git add CLAUDE.md` silently stages **nothing**. Always stage `claude.md`.
-This once left a whole "Recording changes" section uncommitted for several
-commits.
+**Look at every image** (Read it) before writing the record. A crop that
+missed, or a page that loaded empty, is plain in the picture and invisible
+in the tool's output.
+<!-- repo-only -->
+**A file download changed?** Capture what's in it as well:
+`npm run capture-csv-preview -- <slug> "<csv-url>" "<label>" [--rows=6]`.
+It writes `csv--<label>.png`; add each to `samples` in the record, with `alt`
+text naming every column.
+<!-- /repo-only -->
 
-**`capture-change` names the file from the label.** It writes
-`<before|after>--<slug-of-label>.png`. To **overwrite** an existing shot, pass
-the *exact* label that produces its filename. A record whose `beforeAfter` uses
-a custom filename that differs from its label-slug will NOT be overwritten by a
-re-capture — the new PNG lands at a different name and the record keeps pointing
-at the stale one. Either match the filename, or re-point the record's `after`
-path to the new file and `git rm` the old one.
+## 3. Write the record
 
-**Recapturing a before after the fact.** The old design is gone from the
-working tree. If the change is **still uncommitted** (HEAD *is* the before),
-stash just the changed file, capture, and pop — this preserves your work
-(checkout would discard it) and needs no sha:
+Write `app/data/changes/<slug>.json`:
 
+```json
+{
+  "slug": "contact-step-before-declaration",
+  "title": "Ask for contact details before the declaration",
+  "type": "change",
+  "categories": ["content", "logic"],
+  "date": "2026-01-31",
+  "why": "One plain sentence saying what was wrong.\n\n**What changed**\n\n- One point per bullet",
+  "pages": [{ "label": "Contact details", "url": "/apply/contact" }],
+  "beforeAfter": [{
+    "label": "Contact page",
+    "before": "changes/contact-step-before-declaration/before--contact-page.png",
+    "after": "changes/contact-step-before-declaration/after--contact-page.png"
+  }]
+}
 ```
-git stash push <the files you changed>
-npm run capture-change -- <slug> before <page-url> "<label>" --selector="..."
-git stash pop
+
+- **`title`**: a short action starting with a verb, for example "Move
+  cancelled applications to their own table".
+- **`type`**: `bug` (a defect in data or logic), `fix` (a smaller correction
+  or tidy-up), `change` (an adjustment to an existing design) or `new` (new
+  functionality).
+- **`categories`** (optional): any of `visual`, `logic`, `content`, `data`.
+- **`date`**: today, as `YYYY-MM-DD`.
+<!-- repo-only -->
+- Here also: `milestones` (ids from `app/data/milestones.json` whose paths
+  hold the changed files), `needs` (user need IDs from
+  `/docs/caseworking/research/regulator-user-needs`, only where the change
+  meets one, never invented) and optional `requirements`
+  (`[{ "label": "<ticket ID> — <title>", "url": "…" }]`, only when a ticket is
+  already in hand; never chase one). Canonical example:
+  `admin-user-in-workload-and-assign.json`. Full field list:
+  `app/data/changes/README.md`.
+<!-- /repo-only -->
+
+**The `why` is what matters.** A business analyst can see the screenshots;
+they can't see your reasoning.
+
+- **Open with one plain sentence** saying what was wrong. It stands alone as
+  the summary on `/changes`, so don't start with a bullet or bold text.
+- **Then bullets** under bold labels, such as `**What changed**` and
+  `**Also**`. One point per bullet, short sentences.
+- **Give the numbers:** "The total said 60 and the list showed 65" beats
+  "the totals didn't match".
+- **No code words:** no function names or file paths. Say "the assign list",
+  not the name of the code behind it.
+- **Flag placeholder copy** such as `[Heading]`, so nobody writes a
+  requirement around it.
+- **Keep it to a scan:** about 250 to 300 words and no more than 4 bold
+  sections. Leave out how you checked your work, designs that were replaced
+  before anyone saw them, and long field lists (give the rule and the
+  exceptions).
+
+## 4. Check for an older record of the same thing
+
+Look through `app/data/changes/` for a record about the same pages or the
+same behaviour. If the new change makes an older record wrong, don't edit or
+delete it silently. Ask with `AskUserQuestion`:
+
+- **Update:** reword the old record to describe how things are now. If its
+  after screenshot no longer matches, capture it again with the same label.
+- **Merge:** fold its point into the new record, then delete the old record
+  and its screenshot folder.
+- **Remove:** delete it, when the new record covers everything.
+- **Leave:** the two are separate changes.
+<!-- repo-only -->
+If the change belongs to a change theme (`app/data/change-themes/*.json`),
+update the theme's stage too, so it narrates how things are now.
+<!-- /repo-only -->
+
+## 5. Publish it
+
+```bash
+node <skill>/build-pages.js
 ```
 
-If it's already committed, check the old versions over the top of a **clean**
-tree instead, and restore immediately:
+This writes a page for each record at `app/views/changes/<slug>.html` and the
+list at `app/views/changes/index.html`, which the kit serves at
+`/changes/<slug>` and `/changes`. It only replaces pages it made, so a page
+written by hand is never overwritten. Then open `/changes/<slug>` and check
+it reads well, with both screenshots showing.
+<!-- repo-only -->
+**Here, skip `build-pages.js`:** routes serve `/changes` from the records.
+Instead:
 
-```
-git checkout <pre-change-sha> -- <the files you changed>
-npm run capture-change -- <slug> before <page-url> "<label>" --section="..."
-git checkout HEAD -- <the files you changed>
-```
+- Every commit in the piece of work carries a `Change: <slug>` trailer: that
+  is what groups them on the milestone cards. If the work is already
+  committed without one, the record still shows on `/changes`.
+- Run `npm run changelog` and commit `app/data/changelog.json`. `.git` is not
+  on the hosted site, so the changelog must be committed.
+- `CLAUDE.md` is tracked as `claude.md`: stage `claude.md`, or nothing is
+  staged on this Mac.
+- If you renamed or moved a folder, add its old path to that milestone's
+  `historicalPaths` in `app/data/milestones.json`.
+<!-- /repo-only -->
 
-Nodemon takes ~5 seconds to reload, so wait and **confirm** the page actually
-serves the old design before capturing (poll for a marker string — foreground
-`sleep` is blocked, so loop with `curl` or run the whole stash→capture→pop
-sequence as one background command). The dev server serves the old design to
-anyone looking meanwhile, so keep the window short. Never do this with other
-uncommitted work in the tree.
+Offer to commit the record, its screenshots and its pages together.
 
-**Session state skews screenshots.** Many pages seed data once per session and
-short-circuit if the session already has it, so an old browser session shows
-stale figures. `capture-change` uses a fresh context each run, so it is
-unaffected — but if *you* are eyeballing a page and the data looks wrong, clear
-session data at `/manage-prototype/clear-data` before concluding it's a bug.
+## Check it's done
 
-**Renamed or moved a folder?** Add its old path to that milestone's
-`historicalPaths` in `app/data/milestones.json` and never delete one. Git
-reports paths as they were at the time, so without this the history before the
-rename silently vanishes from the card.
-
-## How it fits together
-
-- `app/data/milestones.json` — maps each index card to its folder `paths`
-  (+ `historicalPaths`). Commits are matched to milestones by **path prefix,
-  not commit scope** — about half the history predates the scope convention.
-- `scripts/generate-changelog.js` (`npm run changelog`) — git log → committed
-  `app/data/changelog.json`. Groups commits by `Change:` trailer.
-- `app/utils/find-changes.js` — reads `app/data/changes/*.json` per request and
-  merges over the changelog by slug; **the record wins**. No record → falls back
-  to the commit subject and body.
-- `app/data/change-themes/*.json` — a theme bundles related records into a
-  process narrative at `/changes/theme/<slug>`; each stage's shots reference a
-  record slug + `beforeAfter` label (the image is defined once in its record and
-  composed here). Keep a theme in step when a change it covers is reversed.
-- `scripts/capture-change.js` → wraps `scripts/screenshot-page.js` (honours
-  `SCREENSHOT_SCALE` and `PROTOTYPE_URL`). PNGs at scale 1 into
-  `app/assets/images/changes/<slug>/`.
-- `scripts/capture-csv-preview.js` (`npm run capture-csv-preview`) — fetches a
-  CSV the prototype serves and screenshots it as a table, into the same folder.
-  Sizes the viewport to the content first, because these tables run past a
-  default viewport and anything past the edge is silently cropped out.
-- Views: `/changes` (list, `?milestone=` filter), `/changes/<slug>` (record),
-  `includes/milestone-changes.njk` (last 3 per card).
+- `/changes/<slug>` opens, with the opening sentence, the bullets and every
+  screenshot.
+- `/changes` lists it at the top, with its opening sentence as the summary.
+- `git status` shows nothing left over.
