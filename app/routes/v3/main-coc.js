@@ -1469,37 +1469,9 @@ function registerMainCocRoutes (router) {
       })(step)
     }
 
-    // The people go at the very end, after the cancellation blocks, in the
-    // order the regulator asked for: primary contact, secondary contact,
-    // approved person, then each delegated person. Name, email and phone for
-    // each, blank where the producer has nobody in that role.
-    var people = [
-      { label: 'Primary contact', get: function (r) { return r.cert.contact } },
-      { label: 'Secondary contact', get: function (r) { return r.cert.secondaryContact } },
-      { label: 'Approved person', get: function (r) { return r.cert.approvedPerson } }
-    ]
-    // As many delegated person columns as the producer with the most DPs.
-    var mostDps = rows.reduce(function (most, r) {
-      return Math.max(most, (r.cert.delegatedPersons || []).length)
-    }, 0)
-    for (var dp = 0; dp < mostDps; dp++) {
-      ;(function (at) {
-        people.push({
-          label: 'Delegated person ' + (at + 1),
-          get: function (r) { return (r.cert.delegatedPersons || [])[at] }
-        })
-      })(dp)
-    }
-    people.forEach(function (p) {
-      columns.push(
-        { label: p.label + ' name', value: function (r) { return (p.get(r) || {}).name || '' } },
-        { label: p.label + ' email', value: function (r) { return (p.get(r) || {}).email || '' } },
-        { label: p.label + ' phone', value: function (r) { return (p.get(r) || {}).phone || '' } }
-      )
-    })
+    // No contact or approved/delegated person columns: not feasible yet, so
+    // left as a future improvement.
 
-    // Drop the variant-only columns this file is not carrying.
-    columns = columns.filter(Boolean)
     // A NUMBER IS WRITTEN AS A NUMBER, unquoted.
     //
     // Everything else here is quoted, as every export on these pages quotes.
@@ -1526,6 +1498,8 @@ function registerMainCocRoutes (router) {
     // which this one does not need — it holds all of them — and a stray row
     // above the header is the one thing that stops a spreadsheet reading the
     // header as a header. Filtering is what this file is for.
+    // Drop the variant-only columns this file is not carrying.
+    columns = columns.filter(Boolean)
     var lines = [columns.map(function (col) { return csvEscape(col.label) }).join(',')]
     rows.forEach(function (row) {
       lines.push(columns.map(function (col) { return csvCell(col.value(row)) }).join(','))
