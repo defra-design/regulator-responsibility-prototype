@@ -35,7 +35,7 @@ const PACKAGES = [
     skills: [
       {
         name: 'userflow-diagram',
-        files: ['capture-flow.js', 'build-flow-diagram.js', 'refresh-flow.js', 'project.js', 'README.md', 'userflow-diagram.config.example.json'],
+        files: ['capture-flow.js', 'build-flow-diagram.js', 'refresh-flow.js', 'record-flow.js', 'project.js', 'README.md', 'userflow-diagram.config.example.json'],
         dirs: ['test'],
         extra: [
           ['.claude/skills/_shared/doc-export-client.js', 'doc-export-client.js'],

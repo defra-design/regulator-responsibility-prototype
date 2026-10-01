@@ -53,6 +53,22 @@ Diagrams are saved to `app/assets/flows/<name>.html` and served at
 `http://localhost:3000/public/flows/<name>.html`. Commit the `.flow.json` and
 `.html` files together.
 
+### Record a flow by clicking through it
+
+Ask Claude to "record a userflow starting at /start". A browser window opens
+on your prototype with a "Record flow" bar at the bottom of every page:
+
+1. Select **Record flow**.
+2. Click through the journey, filling in forms with made-up answers.
+3. Select **Stop and save** and give the flow a title.
+
+Claude then captures the screens and builds the diagram. The bar is only in
+that window, so nothing is added to your prototype.
+
+Everything you type is saved in the flow file, which you commit, so use
+only made-up answers. Passwords, files, card details and one-time codes are
+never recorded.
+
 To update a diagram after the prototype changes, ask Claude to "refresh the
 <name> userflow". It captures the screens again and rebuilds the diagram only
 if a page changed.

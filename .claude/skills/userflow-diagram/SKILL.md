@@ -156,8 +156,49 @@ selectors of the buttons that link the screens. If a page needs data (e.g.
 `?id=`), pull a valid id from the relevant list/data file first. Confirm
 scope with the user only if genuinely ambiguous.
 
-### 2. Write the flow manifest
-Save it beside the built page, as `<out>` with `.flow.json` in place of
+### 2. Record the flow, or write the manifest
+
+For a single journey, the quickest way is often to record it: the user
+clicks through the prototype and the recorder writes the manifest.
+
+```bash
+node <skill>/record-flow.js <start page path>
+```
+
+It opens a browser window on the running prototype with a "Record flow" bar
+at the bottom of every page. Tell the user to:
+
+1. select **Record flow**
+2. click through the journey as a user would, filling in forms with made-up
+   answers
+3. select **Stop and save** and give the flow a title
+
+Each page visited becomes a step, the link or button selected becomes its
+`next`, and the answers in the form sent become its `setup`. Passwords,
+files, card details and one-time codes are never recorded. Everything else
+typed is saved in the `.flow.json`, which gets committed, so tell the user to
+use only made-up answers. Step addresses are saved without their query: add
+back a query a page needs to load (like `?id=`), never a code or token.
+A page left by a link records no answers, so if a page saves answers by
+script and moves on by a link, add its `setup` by hand. The window closes once the flow is saved,
+and the script prints where the manifest is. It records one scenario: for
+more paths, record each one and copy its steps into one manifest as extra
+scenarios.
+
+Nothing is added to the prototype: the bar exists only in that browser
+window. Like capture, it only opens a prototype on this computer or the
+`hostedPrototype`. Read the saved manifest and tidy the screen labels before
+capturing; they default to each page's `h1`. If the window leaves the
+prototype, nothing is recorded there.
+
+<!-- repo-only -->
+This repo also has an in-app recorder (`app/lib/flow-recorder.js` and the
+`/flow-recorder` routes in `app/routes.js`): a "Record flow" bar on every
+local page in your own browser, saving to `app/docs/<topic>/flows/`. Both
+write the same manifest. `record-flow.js` is the one other teams get.
+<!-- /repo-only -->
+
+To write the manifest by hand instead, save it beside the built page, as `<out>` with `.flow.json` in place of
 `.html` (committed, so the flow can be re-captured after design changes):
 
 ```json

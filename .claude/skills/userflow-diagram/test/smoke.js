@@ -11,7 +11,9 @@
  * Adds a four-page journey (test/pages) to the kit, captures and builds a
  * diagram with the installed scripts, then checks the served page in a
  * browser: page styles, Copy to Mural (blank IDs, area, attached arrows)
- * and Download as PNG. Exits non-zero on the first failure.
+ * and Download as PNG. Then records the same journey with record-flow.js
+ * by clicking through it, and captures the recorded flow. Exits non-zero on
+ * the first failure.
  */
 const fs = require('fs')
 const path = require('path')
@@ -126,4 +128,43 @@ function check (ok, what) {
   check(errors.length === 0, 'no errors in the browser' + (errors.length ? ': ' + errors.join(', ') : ''))
   await browser.close()
   fs.rmSync(shots, { recursive: true, force: true })
+
+  // Record a flow by clicking through the journey, as a person would
+  let refusedRecord = false
+  try {
+    execFileSync('node', [path.join(SKILL, 'record-flow.js'), '/start'], {
+      cwd: KIT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: Object.assign({}, process.env, { PROTOTYPE_URL: 'https://www.example.com' })
+    })
+  } catch (e) { refusedRecord = /Refusing to record/.test(String(e.stderr)) }
+  check(refusedRecord, 'refuses to record on an address that is not on this computer')
+
+  process.chdir(KIT)
+  const recorder = require(path.join(SKILL, 'record-flow.js'))
+  const rec = await recorder.open({ headless: true, start: '/start' })
+  const rp = rec.page
+  await rp.getByRole('button', { name: 'Record flow' }).click()
+  await rp.click('text=Start now')
+  await rp.waitForURL('**/name')
+  await rp.fill('#full-name', 'Test name')
+  await rp.click('main button:text-is("Continue")')
+  await rp.waitForURL('**/check-answers')
+  await rp.click('text=Accept and send')
+  await rp.waitForURL('**/confirmation')
+  await rp.getByRole('button', { name: 'Stop and save' }).click()
+  await rp.fill('#fr-title', 'Recorded smoke test')
+  await rp.getByRole('button', { name: 'Save flow' }).click()
+  let timer
+  const savedPath = await Promise.race([rec.done, new Promise(function (resolve) { timer = setTimeout(function () { resolve(null) }, 30000) })])
+  clearTimeout(timer)
+  check(!!savedPath, 'saves the recorded flow')
+  const recorded = path.join(KIT, savedPath)
+  check(savedPath === path.join('app', 'assets', 'flows', 'recorded-smoke-test.flow.json') && fs.existsSync(recorded), 'records a flow and saves it beside the diagrams')
+  const steps = JSON.parse(fs.readFileSync(recorded, 'utf8')).scenarios[0].steps
+  check(steps.map(function (st) { return st.url }).join(' ') === '/start /name /check-answers /confirmation', 'records each page in order')
+  check(JSON.stringify(steps[1].setup) === JSON.stringify([{ fill: ['#full-name', 'Test name'] }]) && steps[1].next[0].label === 'Continue', 'records the answers given and the button selected')
+  const recShots = fs.mkdtempSync(path.join(os.tmpdir(), 'userflow-recorded-'))
+  run('capture-flow.js', [recorded, recShots])
+  check(JSON.parse(fs.readFileSync(path.join(recShots, 'flow-capture.json'), 'utf8')).scenarios[0].steps.length === 4, 'capture-flow.js captures the recorded flow')
+  fs.rmSync(recShots, { recursive: true, force: true })
+  fs.rmSync(recorded)
 })().catch(function (err) { console.error(err); process.exit(1) })
