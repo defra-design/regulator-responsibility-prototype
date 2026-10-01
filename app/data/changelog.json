@@ -1,9 +1,26 @@
 {
-  "generatedAt": "2026-10-01T08:38:26.930Z",
+  "generatedAt": "2026-10-01T08:39:50.790Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": "cancelled-sorted-by-most-recent",
+        "title": "feat(coc): sort the cancelled tab by most recent cancellation",
+        "body": "Why the cancelled table opened in organisation name order, so the latest\ncancellations could sit anywhere in the list. Rows now arrive newest\nfirst (the cap still keeps a producer's rows together), the Date cancelled\nheader claims that sort, and the Reason column takes the width that\nOrganisation name had.",
+        "date": "2026-10-01",
+        "isoDate": "2026-10-01T09:39:50+01:00",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "dad68c8762619890c1a6b8d92d430a149f3e3f14",
+            "shortSha": "dad68c8",
+            "subject": "feat(coc): sort the cancelled tab by most recent cancellation",
+            "isoDate": "2026-10-01T09:39:50+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/dad68c8762619890c1a6b8d92d430a149f3e3f14"
+          }
+        ]
+      },
       {
         "slug": "cancellations-most-recent-first",
         "title": "feat(coc): list cancellations most recent first in the download",
@@ -1677,23 +1694,6 @@
             "subject": "feat(coc-utils): backfill an Accepted event for accepted certificates",
             "isoDate": "2026-08-04T12:28:40+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4049bc3415bfc0053355e2a452293c29e5147a75"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(reporting): build the Accepted sub-total as two design options",
-        "body": "Why Accepted groups two of the period ring's three states — 297 + 78 = 375 of\n390 — so it can be neither an arc nor a row in the count and percentage\ncolumns. The ring is of producers and each one is in exactly one state, so a\nfourth arc would count those 375 twice; and those two columns are otherwise\nmade of segments and add up to the whole, so a fourth figure in each stops\nthem adding up and reads as being counted on top of the 297 and the 78 rather\nthan out of them.\n\nBoth designs keep the figure beside the rows it groups and out of those\ncolumns, and both indent the two states under it so the grouping is drawn\nrather than left to be spotted:\n\n  dp-report--subtotal-band     a header spanning the table, above the two\n  dp-report--subtotal-caption  a line under the heading, above the table\n\nOne param on the shared figures-table macro, highlightStyle, so the schemes\nring and the allocation journey's report pick either up without a second\nedit. It defaults to the visually hidden row the macro has always rendered,\nso dp-report, report, report--donut and the allocation report are unchanged.\nWhere the figure is shown it replaces that hidden row rather than joining it\n— one copy on the page, so a screen reader never hears it twice.\n\nThe indent is decoration and carries nothing: the grouping a sighted reader\ntakes from it, a screen reader takes from the band or caption above and from\nthe row's own label, which already says \"Accepted: met\".\n\n375 of 390 — 96% is placeholder wording for a content designer. \"Accepted\"\nis the word already in the hidden row, carried over as it is.\n\nClaude-Session: https://claude.ai/code/session_01YUqpgvWoiDd7jMaPDU15xw",
-        "date": "2026-08-25",
-        "isoDate": "2026-08-25T18:34:36+01:00",
-        "fileCount": 10,
-        "commits": [
-          {
-            "sha": "385ab3ec9334a07500540b9566ed3c1cbf48fe7b",
-            "shortSha": "385ab3e",
-            "subject": "feat(reporting): build the Accepted sub-total as two design options",
-            "isoDate": "2026-08-25T18:34:36+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/385ab3ec9334a07500540b9566ed3c1cbf48fe7b"
           }
         ]
       }
