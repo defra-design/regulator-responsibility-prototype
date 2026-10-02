@@ -8,10 +8,6 @@
   An include, not a macro: it is rendered once per page, and a macro would lose
   the caller's context — every value below would have to be passed by hand.
 
-  The email-cancelled link points at main's route on purpose — see
-  "Accept/cancel actions" in CLAUDE.md: feature pages link to the shared main
-  action routes rather than copying them.
-
   Reads from the caller's context, all set by the route:
     cert (the cancellation snapshot, its submissionHistory the current year's
     rows), obligationStatus, breakdown, isMonitoring
@@ -136,11 +132,6 @@
     {# Material obligations — snapshot view (isMonitoring=false from route) #}
     <h2 class="govuk-heading-m">Recycling obligations</h2>
     {% include version + "/includes/detail-materials.njk" %}
-
-    {# Persistent link to the cancellation email #}
-    <p class="govuk-body-s govuk-!-margin-top-3 govuk-!-margin-bottom-0">
-      <a href="/{{ version }}/certificates-of-compliance/main/email-cancelled?orgId={{ cert.orgId }}" class="govuk-link">View the email sent to {{ cert.orgName }}</a>
-    </p>
 
     <hr class="govuk-section-break govuk-section-break--l">
 
