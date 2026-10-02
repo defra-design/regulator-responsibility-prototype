@@ -5,17 +5,10 @@
 {% endblock %}
 
 {% block beforeContent %}
-  {% if fromDetails %}
-    {{ govukBackLink({
-      text: "Back to previous submission",
-      href: "/" + version + "/certificates-of-compliance/main/certificate-details?orgId=" + cert.orgId
-    }) }}
-  {% else %}
-    {{ govukBackLink({
-      text: "Back to all submissions",
-      href: "/" + version + "/certificates-of-compliance/main/certificates?mvp-coc-tab=not-submitted"
-    }) }}
-  {% endif %}
+  {{ govukBackLink({
+    text: "Back to all submissions",
+    href: "/" + version + "/certificates-of-compliance/main/certificates?mvp-coc-tab=not-submitted"
+  }) }}
 {% endblock %}
 
 {% block content %}

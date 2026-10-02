@@ -15,7 +15,9 @@
     {# Each entry links to the submission it was taken on — a cancelled one
        opens its frozen snapshot, the live one opens this page's certificate. #}
     {% set viewLinkHtml %}
-      {% if entry.viewUrl %}
+      {% if entry.viewUrl and entry.opensInNewTab %}
+        <a href="{{ entry.viewUrl }}" class="govuk-link govuk-link--no-visited-state" target="_blank" rel="noreferrer noopener">View submission<span class="govuk-visually-hidden"> from {{ dateText }}</span> (opens in new tab)</a>
+      {% elif entry.viewUrl %}
         <a href="{{ entry.viewUrl }}" class="govuk-link govuk-link--no-visited-state">View submission<span class="govuk-visually-hidden"> from {{ dateText }}</span></a>
       {% endif %}
     {% endset %}
