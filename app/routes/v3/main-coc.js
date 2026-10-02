@@ -1915,8 +1915,12 @@ function registerMainCocRoutes (router) {
     var showEmpty = req.query.showEmpty
     var breakdown = cert.breakdown
     var previousCertificates = buildPreviousCertificates(cert)
+    // Snapshot links opened from here say so, so the snapshot's back link
+    // returns to this certificate rather than the list.
+    var detailUrls = submissionUrlsFor(cert)
+    detailUrls.snapshotUrl += '&from=details'
     var renderedCert = Object.assign({}, cert, {
-      submissionHistory: buildHistoryWithLinks(cert)
+      submissionHistory: cocUtils.buildHistoryWithLinks(cert, detailUrls)
     })
     if (showEmpty === 'materials') {
       breakdown = []
@@ -2024,6 +2028,8 @@ function registerMainCocRoutes (router) {
       obligationStatus: snapshot.obligationStatus,
       breakdown: snapshot.breakdown,
       isMonitoring: false,
+      // Opened from the certificate's own submission history: back goes there.
+      fromDetails: req.query.from === 'details',
       version: version
     }
   }
