@@ -123,8 +123,58 @@ function buildCurrentYearSubmissions (cert) {
   return cocUtils.buildCurrentYearSubmissions(cert, submissionUrlsFor(cert))
 }
 
-function buildHistoryWithLinks (cert) {
-  return cocUtils.buildHistoryWithLinks(cert, submissionUrlsFor(cert))
+// The Current year table on the details page and the cancelled submission page.
+// Every review event, each linked to the submission it was taken on, plus a row
+// for the current submission while nothing has been decided on it yet — it has
+// no event of its own, so without one it would be missing from the list.
+//
+// viewing says which submission the page is showing: a cancellation's index,
+// oldest first, or null for the current submission. Its rows carry no link,
+// because that submission is the page already open. From the details page the
+// cancelled submissions open in a new tab, so the regulator can read one side
+// by side with the certificate without losing their place.
+//
+// Each cancelled submission links to its own snapshot by ?cancellation=, so a
+// producer cancelled twice opens the right one.
+// Returns the rows oldest first, like submissionHistory.
+function buildCurrentYearHistory (cert, viewing) {
+  var urls = submissionUrlsFor(cert)
+  var submissions = buildCurrentYearSubmissions(cert)
+  var onDetails = viewing === null || viewing === undefined
+  var rows = []
+
+  submissions.forEach(function (submission, index) {
+    // buildCurrentYearSubmissions always ends on the live (or owed) submission;
+    // everything before it was cancelled.
+    var isCurrent = index === submissions.length - 1
+    var isViewing = isCurrent ? onDetails : viewing === index
+    var viewUrl = null
+    if (!isViewing) {
+      viewUrl = isCurrent ? submission.viewUrl : urls.snapshotUrl + '&cancellation=' + index
+    }
+    var opensInNewTab = onDetails && !isCurrent
+
+    submission.events.forEach(function (entry) {
+      rows.push(Object.assign({}, entry, { viewUrl: viewUrl, opensInNewTab: opensInNewTab }))
+    })
+
+    // A producer that has never submitted has no current year to list yet —
+    // the table's empty state says so.
+    var submitted = submission.status !== 'Not submitted'
+    if (isCurrent && !submission.events.length && (submitted || submissions.length > 1)) {
+      rows.push({
+        status: submission.status,
+        statusClass: submission.statusClass,
+        date: submitted ? submission.date : null,
+        time: submitted ? cert.submissionTime : null,
+        by: submitted && cert.signer ? cert.signer.name : null,
+        viewUrl: viewUrl,
+        opensInNewTab: false
+      })
+    }
+  })
+
+  return rows
 }
 
 // The producer's accept and cancel decisions in order, each linked to the
@@ -1915,13 +1965,8 @@ function registerMainCocRoutes (router) {
     var showEmpty = req.query.showEmpty
     var breakdown = cert.breakdown
     var previousCertificates = buildPreviousCertificates(cert)
-    // This year's cancelled submissions open in a new tab, so the regulator
-    // can read one side by side with the certificate without losing their place.
-    var snapshotUrl = submissionUrlsFor(cert).snapshotUrl
     var renderedCert = Object.assign({}, cert, {
-      submissionHistory: buildHistoryWithLinks(cert).map(function (entry) {
-        return Object.assign({}, entry, { opensInNewTab: entry.viewUrl === snapshotUrl })
-      })
+      submissionHistory: buildCurrentYearHistory(cert, null)
     })
     if (showEmpty === 'materials') {
       breakdown = []
@@ -2017,7 +2062,9 @@ function registerMainCocRoutes (router) {
       // A closed submission's own submission date is not in the data model —
       // see buildCurrentYearSubmissions. Blank rather than borrowed.
       submissionDate: isCurrent ? cert.submissionDate : null,
-      submissionTime: isCurrent ? cert.submissionTime : null
+      submissionTime: isCurrent ? cert.submissionTime : null,
+      // The whole current year, with this submission's own rows unlinked.
+      submissionHistory: buildCurrentYearHistory(cert, cancellations.indexOf(entry))
     })
 
     return {

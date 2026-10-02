@@ -13,7 +13,8 @@
   action routes rather than copying them.
 
   Reads from the caller's context, all set by the route:
-    cert (the cancellation snapshot), obligationStatus, breakdown, isMonitoring
+    cert (the cancellation snapshot, its submissionHistory the current year's
+    rows), obligationStatus, breakdown, isMonitoring
 #}
 {% set docType = "Certificate" if cert.type != "compliance-scheme" else "Statement" %}
 {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
@@ -140,6 +141,13 @@
     <p class="govuk-body-s govuk-!-margin-top-3 govuk-!-margin-bottom-0">
       <a href="/{{ version }}/certificates-of-compliance/main/email-cancelled?orgId={{ cert.orgId }}" class="govuk-link">View the email sent to {{ cert.orgName }}</a>
     </p>
+
+    <hr class="govuk-section-break govuk-section-break--l">
+
+    {# The whole current year, as on certificate-details — this submission's
+       own rows are unlinked by the route. #}
+    <h2 class="govuk-heading-m">Current year</h2>
+    {% include version + "/includes/detail-submission-history.njk" %}
 
   </div>
 </div>
