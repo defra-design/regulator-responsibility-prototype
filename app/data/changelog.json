@@ -1,17 +1,41 @@
 {
-  "generatedAt": "2026-10-02T11:46:37.196Z",
+  "generatedAt": "2026-10-02T15:59:35.737Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
-        "slug": "cancelled-submission-opens-in-new-tab",
-        "title": "feat(coc): open this year's cancelled submissions in a new tab",
-        "body": "Why a regulator reading a cancelled submission from the certificate's\nsubmission history lost their place in the certificate. The link now opens\nthe cancelled submission in a new tab, says \"(opens in new tab)\", so the two\ncan sit side by side. This replaces the \"Back to previous submission\" link,\nwhich is reverted. CDP migration option 2 shares the details page and gets\nthe same link.",
+        "slug": "current-submission-in-current-year-history",
+        "title": "feat(coc): list the current submission in the current year history",
+        "body": "Why the Current year table on a certificate only listed review events, so a\nsubmission nothing had been decided on yet was missing from it, and every\ncancelled submission linked to the most recent cancellation.\n\nThe current submission now heads the table with its status tag and no link.\nEach cancelled submission links to its own snapshot. The cancelled\nsubmission page shows the same table, with the submission being viewed\nunlinked. CDP migration option 2 shares both pages and gets the same.",
         "date": "2026-10-02",
-        "isoDate": "2026-10-02T12:46:16+01:00",
+        "isoDate": "2026-10-02T16:54:42+01:00",
         "fileCount": 3,
         "commits": [
+          {
+            "sha": "497ec972437bcf8b6bd67e808939501bbdc0b3cb",
+            "shortSha": "497ec97",
+            "subject": "feat(coc): list the current submission in the current year history",
+            "isoDate": "2026-10-02T16:54:42+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/497ec972437bcf8b6bd67e808939501bbdc0b3cb"
+          }
+        ]
+      },
+      {
+        "slug": "cancelled-submission-opens-in-new-tab",
+        "title": "feat(allocation): open cancelled submissions from the activity timeline in a new tab",
+        "body": "Why to match main and CDP migration option 2. A cancelled submission's\nView submission link in the allocation activity timeline now opens in a\nnew tab and says so. The allocation certificate pages do not switch the\nlink column on yet, so nothing changes on screen until they do.",
+        "date": "2026-10-02",
+        "isoDate": "2026-10-02T12:49:27+01:00",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "30ee48503f9480bc9c015e36d222d9b4e49236fe",
+            "shortSha": "30ee485",
+            "subject": "feat(allocation): open cancelled submissions from the activity timeline in a new tab",
+            "isoDate": "2026-10-02T12:49:27+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/30ee48503f9480bc9c015e36d222d9b4e49236fe"
+          },
           {
             "sha": "c861ec44762fe457bab45f0e06838ef27756748c",
             "shortSha": "c861ec4",
@@ -552,33 +576,33 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3fb1530152524badf259e800be639d3d0b900a13"
           }
         ]
-      },
-      {
-        "slug": "report-download-as-csv-for-analysis",
-        "title": "change(coc-report): serve the period file as a CSV, and say so on the link",
-        "body": "Why it was an .xlsx of a single sheet, which bought nothing and cost the\nreader: a spreadsheet opening a workbook takes every cell as the file gives\nit, where a CSV lets the numbers arrive as numbers. Both links now read\nDownload report (CSV), on both populations and in the allocation journey.\n\nThe title row above the header is gone with it. A stray row above a header is\nthe one thing that stops a spreadsheet reading the header as a header, and\nfiltering is what this file is for.",
-        "date": "2026-09-10",
-        "isoDate": "2026-09-10T14:44:18+01:00",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "a77f11d19e85ab2a88a41180e6a2fd8a01377329",
-            "shortSha": "a77f11d",
-            "subject": "change(coc-report): serve the period file as a CSV, and say so on the link",
-            "isoDate": "2026-09-10T14:44:18+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a77f11d19e85ab2a88a41180e6a2fd8a01377329"
-          },
-          {
-            "sha": "3ff3de95ceba05a58fe1f8b01dd020fe0af6b5f2",
-            "shortSha": "3ff3de9",
-            "subject": "change(coc-report): make the period file one a spreadsheet can analyse",
-            "isoDate": "2026-09-10T14:44:18+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3ff3de95ceba05a58fe1f8b01dd020fe0af6b5f2"
-          }
-        ]
       }
     ],
     "coc-iteration-2": [
+      {
+        "slug": "cancelled-submission-opens-in-new-tab",
+        "title": "feat(allocation): open cancelled submissions from the activity timeline in a new tab",
+        "body": "Why to match main and CDP migration option 2. A cancelled submission's\nView submission link in the allocation activity timeline now opens in a\nnew tab and says so. The allocation certificate pages do not switch the\nlink column on yet, so nothing changes on screen until they do.",
+        "date": "2026-10-02",
+        "isoDate": "2026-10-02T12:49:27+01:00",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "30ee48503f9480bc9c015e36d222d9b4e49236fe",
+            "shortSha": "30ee485",
+            "subject": "feat(allocation): open cancelled submissions from the activity timeline in a new tab",
+            "isoDate": "2026-10-02T12:49:27+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/30ee48503f9480bc9c015e36d222d9b4e49236fe"
+          },
+          {
+            "sha": "c861ec44762fe457bab45f0e06838ef27756748c",
+            "shortSha": "c861ec4",
+            "subject": "feat(coc): open this year's cancelled submissions in a new tab",
+            "isoDate": "2026-10-02T12:46:16+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c861ec44762fe457bab45f0e06838ef27756748c"
+          }
+        ]
+      },
       {
         "slug": "date-submitted-cancelled-and-search",
         "title": "feat(coc): add Date submitted to the Cancelled tab and search results",
@@ -2252,23 +2276,6 @@
             "subject": "feat(allocation): two design options for cancelled work in the admin's own list",
             "isoDate": "2026-07-20T15:21:13+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/ad4ef5fd114dc3cb77ceb84934081406f8f95e3c"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(allocation): extract the personal active/completed split into a helper",
-        "body": "Why the basic user's own pile is split into active work and completed\nreviews (Accepted + Cancelled) by ~50 lines inline in its route. The admin\nuser's list needs the same split for a design option, so the logic moves to\nbuildMineActiveAndCompleted() verbatim and both callers share it. No\nbehaviour change.",
-        "date": "2026-07-20",
-        "isoDate": "2026-07-20T15:20:50+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "212f16b506ffc85eea45aeb83565048a0892bb66",
-            "shortSha": "212f16b",
-            "subject": "refactor(allocation): extract the personal active/completed split into a helper",
-            "isoDate": "2026-07-20T15:20:50+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/212f16b506ffc85eea45aeb83565048a0892bb66"
           }
         ]
       }

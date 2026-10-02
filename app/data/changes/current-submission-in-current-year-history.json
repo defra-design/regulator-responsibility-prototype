@@ -1,0 +1,42 @@
+{
+  "slug": "current-submission-in-current-year-history",
+  "title": "List the current submission in the current year history",
+  "type": "change",
+  "categories": ["logic", "content"],
+  "date": "2026-10-02",
+  "why": "A certificate's Current year history only listed review decisions, so a submission nobody had decided on yet was missing from it, and every View submission link opened the most recent cancellation, whichever row it was on.\n\n**What changed**\n\n- The current submission now heads the Current year history. Its status tag sits in the Action column, the person who signed it under By, and it has no link because it is the page already open.\n- A submission that has already been accepted or cancelled gets no extra row: its own decision row stands for it. A producer that has never submitted still sees No data.\n- After a cancellation, the submission the producer now has to send shows as Not submitted, with No data for its date and By.\n- Each cancelled submission now links to its own record. For HERO UK Foods, cancelled twice, the 10 November link used to open the 8 January cancellation.\n- The cancelled submission page now shows the same Current year history under Recycling obligations. The rows for the submission being viewed have no link. The others open in the same tab, and the current submission links back to the certificate.\n\n**Where it shows**\n\n- Main and CDP migration option 2, which share both pages.\n\n**Also**\n\n- The cancelled submission page no longer links to the email sent to the organisation. The certificate details page of a currently cancelled certificate keeps that link.",
+  "milestones": [
+    "coc-iteration-1",
+    "cdp-migration-option-2"
+  ],
+  "pages": [
+    {
+      "label": "Certificate details — current year history",
+      "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100167"
+    },
+    {
+      "label": "Cancelled submission — latest",
+      "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100167"
+    },
+    {
+      "label": "Cancelled submission — first",
+      "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100167&cancellation=0"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Certificate details — Current year",
+      "before": "changes/current-submission-in-current-year-history/before--certificate-current-year.png",
+      "after": "changes/current-submission-in-current-year-history/after--certificate-current-year.png"
+    },
+    {
+      "label": "Cancelled submission — foot of Recycling obligations",
+      "before": "changes/current-submission-in-current-year-history/before--cancelled-submission-foot.png",
+      "after": "changes/current-submission-in-current-year-history/after--cancelled-submission-foot.png"
+    },
+    {
+      "label": "Cancelled submission — Current year (new)",
+      "after": "changes/current-submission-in-current-year-history/after--cancelled-submission-current-year.png"
+    }
+  ]
+}
