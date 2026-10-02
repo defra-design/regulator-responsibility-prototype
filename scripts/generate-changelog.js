@@ -110,6 +110,9 @@ function parseCommits (stdout) {
 // route is taken. Never delete a line: the commits it names are permanent.
 const MERGED_SLUGS = {
   'regulator-context-right-aligned-on-mobile': 'regulator-in-header-account-in-navigation',
+  // The current year history, reworked in one day: opening cancelled submissions
+  // in a new tab was folded into the one-row-per-submission record.
+  'cancelled-submission-opens-in-new-tab': 'current-submission-in-current-year-history',
   // THE PERIOD REPORT. Built and reworked over nine days across ten records —
   // the charts, the cancellations, both populations, the two downloads. None of
   // it has been built, so a reader keeping requirements in step has no use for

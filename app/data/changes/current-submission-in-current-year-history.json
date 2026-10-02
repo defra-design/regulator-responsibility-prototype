@@ -1,10 +1,13 @@
 {
   "slug": "current-submission-in-current-year-history",
-  "title": "List the current submission in the current year history",
+  "title": "Show this year's submissions in the current year history",
   "type": "change",
-  "categories": ["logic", "content"],
+  "categories": [
+    "logic",
+    "content"
+  ],
   "date": "2026-10-02",
-  "why": "A certificate's Current year history only listed review decisions, so a submission nobody had decided on yet was missing from it, and every View submission link opened the most recent cancellation, whichever row it was on.\n\n**What changed**\n\n- The current submission now heads the Current year history. Its status tag sits in the Action column, the person who signed it under By, and it has no link because it is the page already open.\n- A submission that has already been accepted or cancelled gets no extra row: its own decision row stands for it. A producer that has never submitted still sees No data.\n- After a cancellation, the submission the producer now has to send shows as Not submitted, with No data for its date and By.\n- Each cancelled submission now links to its own record. For HERO UK Foods, cancelled twice, the 10 November link used to open the 8 January cancellation.\n- The cancelled submission page now shows the same Current year history under Recycling obligations. The rows for the submission being viewed have no link. The others open in the same tab, and the current submission links back to the certificate.\n\n**Where it shows**\n\n- Main and CDP migration option 2, which share both pages.\n\n**Also**\n\n- The cancelled submission page no longer links to the email sent to the organisation. The certificate details page of a currently cancelled certificate keeps that link.",
+  "why": "A certificate's Current year history listed the regulator's decisions, not the producer's submissions. An acceptance went out of date as soon as that submission was cancelled, the submission waiting on a decision was missing, and every View submission link opened the most recent cancellation in the same tab, so the regulator lost their place in the certificate.\n\n**What changed**\n\n- The history has one row per submission this year. The Action column is now called Status.\n- Earlier submissions always show as Cancelled, with the date, the regulator who cancelled them and the reason.\n- The current submission heads the list with its own status (Pending, Accepted or Not submitted), its submission date and the person who signed it. Acceptances no longer get a row of their own.\n- After a cancellation, the submission the producer now has to send shows as Not submitted, with No data for its date and By.\n- Each cancelled submission links to its own record, and from the certificate it opens in a new tab, marked (opens in new tab), so the two can be read side by side.\n\n**On the cancelled submission page**\n\n- It now shows the same history under Recycling obligations. The row for the submission being viewed has no link, the others open in the same tab, and the current submission links back to the certificate.\n- The Status when cancelled row has been taken off while that design is not finalised. The Download report still has its status when cancelled columns.\n\n**Where it shows**\n\n- Main and CDP migration option 2, which share both pages. The allocation activity timeline opens cancelled submissions in a new tab too, but its certificate pages don't show that link yet.",
   "milestones": [
     "coc-iteration-1",
     "cdp-migration-option-2"
@@ -30,9 +33,9 @@
       "after": "changes/current-submission-in-current-year-history/after--certificate-current-year.png"
     },
     {
-      "label": "Cancelled submission — foot of Recycling obligations",
-      "before": "changes/current-submission-in-current-year-history/before--cancelled-submission-foot.png",
-      "after": "changes/current-submission-in-current-year-history/after--cancelled-submission-foot.png"
+      "label": "Cancelled submission — status",
+      "before": "changes/current-submission-in-current-year-history/before--cancelled-submission-status.png",
+      "after": "changes/current-submission-in-current-year-history/after--cancelled-submission-status.png"
     },
     {
       "label": "Cancelled submission — Current year (new)",

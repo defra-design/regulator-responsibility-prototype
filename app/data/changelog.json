@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-02T15:59:35.737Z",
+  "generatedAt": "2026-10-02T16:23:43.193Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -10,7 +10,7 @@
         "body": "Why the Current year table on a certificate only listed review events, so a\nsubmission nothing had been decided on yet was missing from it, and every\ncancelled submission linked to the most recent cancellation.\n\nThe current submission now heads the table with its status tag and no link.\nEach cancelled submission links to its own snapshot. The cancelled\nsubmission page shows the same table, with the submission being viewed\nunlinked. CDP migration option 2 shares both pages and gets the same.",
         "date": "2026-10-02",
         "isoDate": "2026-10-02T16:54:42+01:00",
-        "fileCount": 3,
+        "fileCount": 6,
         "commits": [
           {
             "sha": "497ec972437bcf8b6bd67e808939501bbdc0b3cb",
@@ -18,17 +18,7 @@
             "subject": "feat(coc): list the current submission in the current year history",
             "isoDate": "2026-10-02T16:54:42+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/497ec972437bcf8b6bd67e808939501bbdc0b3cb"
-          }
-        ]
-      },
-      {
-        "slug": "cancelled-submission-opens-in-new-tab",
-        "title": "feat(allocation): open cancelled submissions from the activity timeline in a new tab",
-        "body": "Why to match main and CDP migration option 2. A cancelled submission's\nView submission link in the allocation activity timeline now opens in a\nnew tab and says so. The allocation certificate pages do not switch the\nlink column on yet, so nothing changes on screen until they do.",
-        "date": "2026-10-02",
-        "isoDate": "2026-10-02T12:49:27+01:00",
-        "fileCount": 5,
-        "commits": [
+          },
           {
             "sha": "30ee48503f9480bc9c015e36d222d9b4e49236fe",
             "shortSha": "30ee485",
@@ -576,17 +566,48 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3fb1530152524badf259e800be639d3d0b900a13"
           }
         ]
+      },
+      {
+        "slug": "report-download-as-csv-for-analysis",
+        "title": "change(coc-report): serve the period file as a CSV, and say so on the link",
+        "body": "Why it was an .xlsx of a single sheet, which bought nothing and cost the\nreader: a spreadsheet opening a workbook takes every cell as the file gives\nit, where a CSV lets the numbers arrive as numbers. Both links now read\nDownload report (CSV), on both populations and in the allocation journey.\n\nThe title row above the header is gone with it. A stray row above a header is\nthe one thing that stops a spreadsheet reading the header as a header, and\nfiltering is what this file is for.",
+        "date": "2026-09-10",
+        "isoDate": "2026-09-10T14:44:18+01:00",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "a77f11d19e85ab2a88a41180e6a2fd8a01377329",
+            "shortSha": "a77f11d",
+            "subject": "change(coc-report): serve the period file as a CSV, and say so on the link",
+            "isoDate": "2026-09-10T14:44:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a77f11d19e85ab2a88a41180e6a2fd8a01377329"
+          },
+          {
+            "sha": "3ff3de95ceba05a58fe1f8b01dd020fe0af6b5f2",
+            "shortSha": "3ff3de9",
+            "subject": "change(coc-report): make the period file one a spreadsheet can analyse",
+            "isoDate": "2026-09-10T14:44:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3ff3de95ceba05a58fe1f8b01dd020fe0af6b5f2"
+          }
+        ]
       }
     ],
     "coc-iteration-2": [
       {
-        "slug": "cancelled-submission-opens-in-new-tab",
-        "title": "feat(allocation): open cancelled submissions from the activity timeline in a new tab",
-        "body": "Why to match main and CDP migration option 2. A cancelled submission's\nView submission link in the allocation activity timeline now opens in a\nnew tab and says so. The allocation certificate pages do not switch the\nlink column on yet, so nothing changes on screen until they do.",
+        "slug": "current-submission-in-current-year-history",
+        "title": "feat(coc): list the current submission in the current year history",
+        "body": "Why the Current year table on a certificate only listed review events, so a\nsubmission nothing had been decided on yet was missing from it, and every\ncancelled submission linked to the most recent cancellation.\n\nThe current submission now heads the table with its status tag and no link.\nEach cancelled submission links to its own snapshot. The cancelled\nsubmission page shows the same table, with the submission being viewed\nunlinked. CDP migration option 2 shares both pages and gets the same.",
         "date": "2026-10-02",
-        "isoDate": "2026-10-02T12:49:27+01:00",
-        "fileCount": 5,
+        "isoDate": "2026-10-02T16:54:42+01:00",
+        "fileCount": 6,
         "commits": [
+          {
+            "sha": "497ec972437bcf8b6bd67e808939501bbdc0b3cb",
+            "shortSha": "497ec97",
+            "subject": "feat(coc): list the current submission in the current year history",
+            "isoDate": "2026-10-02T16:54:42+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/497ec972437bcf8b6bd67e808939501bbdc0b3cb"
+          },
           {
             "sha": "30ee48503f9480bc9c015e36d222d9b4e49236fe",
             "shortSha": "30ee485",
