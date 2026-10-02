@@ -2006,9 +2006,6 @@ function registerMainCocRoutes (router) {
     // the re-submission's, which was sent AFTER this one was cancelled.
     var isCurrent = cert.reviewStatus === 'Cancelled' &&
       entry === cancellations[cancellations.length - 1]
-    // The closed submissions line up with the Cancelled entries one for one.
-    var closed = buildCurrentYearSubmissions(cert).filter(function (s) { return s.status === 'Cancelled' })
-    var closedHere = closed[cancellations.indexOf(entry)] || {}
 
     var snapshot = Object.assign({}, cert, {
       reviewStatus: 'Cancelled',
@@ -2019,8 +2016,7 @@ function registerMainCocRoutes (router) {
       // A closed submission's own submission date is not in the data model —
       // see buildCurrentYearSubmissions. Blank rather than borrowed.
       submissionDate: isCurrent ? cert.submissionDate : null,
-      submissionTime: isCurrent ? cert.submissionTime : null,
-      statusWhenCancelled: closedHere.statusWhenCancelled || null
+      submissionTime: isCurrent ? cert.submissionTime : null
     })
 
     return {

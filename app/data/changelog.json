@@ -1,9 +1,43 @@
 {
-  "generatedAt": "2026-10-01T13:49:55.571Z",
+  "generatedAt": "2026-10-02T11:43:27.088Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": null,
+        "title": "feat(coc): return to the certificate from its cancelled submission",
+        "body": "A cancelled submission opened from a certificate's submission history now\nlinks \"Back to previous submission\" to that certificate, instead of sending\nthe regulator to the Not submitted tab. Opened from anywhere else, the back\nlink is unchanged.",
+        "date": "2026-10-02",
+        "isoDate": "2026-10-02T12:38:52+01:00",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "e23f360ee7d4946aa302f4c5baedae3d28f5257c",
+            "shortSha": "e23f360",
+            "subject": "feat(coc): return to the certificate from its cancelled submission",
+            "isoDate": "2026-10-02T12:38:52+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e23f360ee7d4946aa302f4c5baedae3d28f5257c"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(skills): add model-data-states and the CSoC state model",
+        "body": "Why the prototype's data covered whatever someone happened to ask for,\nso nobody could say which status combinations it showed or whether they\nwere right. The new skill models every state a record can be in, the\ntransitions, the rules that must hold and the scenarios worth seeing,\neach tagged to a regulation, repo doc or team decision. A script checks\nthe data the pages actually show (raw JSON, enriched, period closed,\ndeadline passed) against it and generates a page linking each scenario\nto a working example.\n\nFirst model is CSoC: 12 rules pass, 20 scenarios have examples, and the\nfour open questions are answered with the team's decisions of 1 Oct\n2026. Fixes REPIC (900015), which had not submitted but carried a Reg 43\n\"compliant\" value that the scheme report counted.",
+        "date": "2026-10-01",
+        "isoDate": "2026-10-01T20:58:20+01:00",
+        "fileCount": 9,
+        "commits": [
+          {
+            "sha": "1cd312e4be91c9b1fd1fa77da715fdef5cdf2f96",
+            "shortSha": "1cd312e",
+            "subject": "feat(skills): add model-data-states and the CSoC state model",
+            "isoDate": "2026-10-01T20:58:20+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1cd312e4be91c9b1fd1fa77da715fdef5cdf2f96"
+          }
+        ]
+      },
       {
         "slug": "csoc-csv-submission-rows",
         "title": "feat(coc): add one-row-per-submission design variant of the CSoC CSV",
@@ -554,96 +588,6 @@
             "subject": "change(coc-report): one download, and the sub-total names what it counts",
             "isoDate": "2026-09-10T13:56:26+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/bb7990e80a648d74ca1e001ca8191e46b66ef3d3"
-          }
-        ]
-      },
-      {
-        "slug": "cancelled-tab-and-one-download-all",
-        "title": "change(main): write the download's numbers as numbers, not quoted text",
-        "body": "Why every field in the file was quoted, and a quoted field is a spreadsheet's\ncue to treat the value as text. An organisation ID arriving as text has to be\nconverted before a formula will touch it, which was a step being done by hand\non every download.\n\nOrganisation ID, percentage met, total obligation and the cancellation count\nare now written bare. Digits only and never a leading zero, so an identifier\nwhose zeros are part of it keeps its quotes and its zeros. Everything else is\nquoted as before, and the per-tab downloads are untouched — they are a\ndifferent file for a different job.\n\nDate submitted, total obligation and the contact columns were already in the\nfile and stay: it replaces four per-tab downloads that carried contacts, so it\nhas to serve chasing as well as analysis.",
-        "date": "2026-09-10",
-        "isoDate": "2026-09-10T13:15:04+01:00",
-        "fileCount": 12,
-        "commits": [
-          {
-            "sha": "709455d36c275cc2e90e7ea6ef9bc4cafcd8d03c",
-            "shortSha": "709455d",
-            "subject": "change(main): write the download's numbers as numbers, not quoted text",
-            "isoDate": "2026-09-10T13:15:04+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/709455d36c275cc2e90e7ea6ef9bc4cafcd8d03c"
-          },
-          {
-            "sha": "af7b2913d2d3889e194c06f83026373e8452d974",
-            "shortSha": "af7b291",
-            "subject": "change(main): Download all serves a CSV, and schemes show one cancellation",
-            "isoDate": "2026-09-10T13:08:12+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/af7b2913d2d3889e194c06f83026373e8452d974"
-          },
-          {
-            "sha": "118ca35991a2485101cb92db8e5ec59062cc76f1",
-            "shortSha": "118ca35",
-            "subject": "change(main): a producer's re-submission status shows once, on its latest cancellation",
-            "isoDate": "2026-09-10T12:52:53+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/118ca35991a2485101cb92db8e5ec59062cc76f1"
-          },
-          {
-            "sha": "89c5456abb43bb9626d09f7bc74030bab23100d2",
-            "shortSha": "89c5456",
-            "subject": "change(main): cancelled rows open their own submission, and the tab shows eight",
-            "isoDate": "2026-09-10T12:28:18+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/89c5456abb43bb9626d09f7bc74030bab23100d2"
-          },
-          {
-            "sha": "7e4d064caa28378415465f7f110b039b2ee3be36",
-            "shortSha": "7e4d064",
-            "subject": "change(main): name the cancelled tab's last column Re-submitted and tag it",
-            "isoDate": "2026-09-10T12:19:06+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7e4d064caa28378415465f7f110b039b2ee3be36"
-          },
-          {
-            "sha": "928dfaed37f946c8324a0cb5fa606a506725dd4d",
-            "shortSha": "928dfae",
-            "subject": "change(main): cancelled rows say what happened next, not a status",
-            "isoDate": "2026-09-10T12:16:40+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/928dfaed37f946c8324a0cb5fa606a506725dd4d"
-          },
-          {
-            "sha": "fb190952254ce64ae1347d2704854a7bdfed45e5",
-            "shortSha": "fb19095",
-            "subject": "fix(main): a cancelled row shows the state of the submission that replaced it",
-            "isoDate": "2026-09-10T12:06:54+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fb190952254ce64ae1347d2704854a7bdfed45e5"
-          },
-          {
-            "sha": "15d205b31b2d3c8e8e45e6bd9fd1233ef1259a68",
-            "shortSha": "15d205b",
-            "subject": "feat(main): add a cancelled tab and one download to a v2 of the certificates list",
-            "isoDate": "2026-09-10T11:24:14+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/15d205b31b2d3c8e8e45e6bd9fd1233ef1259a68"
-          },
-          {
-            "sha": "77c7b25784b81ff51ffe7d2984bb566776f09f3d",
-            "shortSha": "77c7b25",
-            "subject": "refactor(report-workbook): extract the single-sheet workbook builder",
-            "isoDate": "2026-09-10T11:24:14+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/77c7b25784b81ff51ffe7d2984bb566776f09f3d"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "chore(v3): remove folders left behind by earlier renames",
-        "body": "Why three sets of files in v3 were leftovers with nothing reaching them:\n\n- certificates-of-compliance/mvp/ held only a scenarios.json stub the\n  scaffolder had regenerated in the empty folder after mvp/ became main/.\n- index-page/ was a workspace whose own README said \"Status: Empty\", and\n  whose link off the project home page was removed in August.\n- exploration/includes/filter-*.njk were described by VERSION.md while no\n  template included them.\n\nThe mvp/ path stays in milestones.json historicalPaths so the card keeps\nits history from before the rename.\n\nClaude-Session: https://claude.ai/code/session_01GcDzzd7VeAeULhR48JWaDr",
-        "date": "2026-08-27",
-        "isoDate": "2026-08-27T15:33:06+01:00",
-        "fileCount": 7,
-        "commits": [
-          {
-            "sha": "3dbbda9e380dd7716ac2513e12c5e0e182908fab",
-            "shortSha": "3dbbda9",
-            "subject": "chore(v3): remove folders left behind by earlier renames",
-            "isoDate": "2026-08-27T15:33:06+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3dbbda9e380dd7716ac2513e12c5e0e182908fab"
           }
         ]
       }
@@ -3297,57 +3241,6 @@
             "subject": "feat(v3): add pagination to certificate tables across mvp, m2, and m3",
             "isoDate": "2026-04-02T20:16:18+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/8cd604244e1461c71c0fa15774621f3f49db2c6f"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(m2): restructure notifications into milestone 2 folder structure",
-        "body": "Move notification features out of mvp into self-contained m2 milestone.\nCreate m2/coc dashboard pages (overview, submissions, detail) with\nNotifications sub-nav and Contacted tags. Add Milestone 2 card to index\npage. Revert all mvp file modifications so milestones stay independent.\nDocument milestone structure conventions in CLAUDE.md.",
-        "date": "2026-04-01",
-        "isoDate": "2026-04-01T16:43:10+01:00",
-        "fileCount": 14,
-        "commits": [
-          {
-            "sha": "5c3794f2354b7ff0acd82f49fdde13fcfc9e7463",
-            "shortSha": "5c3794f",
-            "subject": "feat(m2): restructure notifications into milestone 2 folder structure",
-            "isoDate": "2026-04-01T16:43:10+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5c3794f2354b7ff0acd82f49fdde13fcfc9e7463"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(27-01): create notification page templates and shared sub-nav include",
-        "body": "- Select scenario page with 4 radios, live counts, error handling\n- Review/send page with summary list, preview link, zero-recipient warning\n- Sent history page with sortable table, success banner, empty state\n- Shared sub-nav include with Overview, Submissions, Notifications links",
-        "date": "2026-04-01",
-        "isoDate": "2026-04-01T16:17:11+01:00",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "376bb078286de8b0d016f53df658bf1060d6bd68",
-            "shortSha": "376bb07",
-            "subject": "feat(27-01): create notification page templates and shared sub-nav include",
-            "isoDate": "2026-04-01T16:17:11+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/376bb078286de8b0d016f53df658bf1060d6bd68"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(27-01): create bulk notification route file with SCENARIOS config and handlers",
-        "body": "- 4 mutually exclusive scenario filters for not-submitted population\n- enrichCertificates with contacted flag support\n- GET/POST select-scenario, GET review-send, POST send, GET sent-history\n- Registered in v3 index.js router",
-        "date": "2026-04-01",
-        "isoDate": "2026-04-01T16:16:17+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "df4ba40912a59464ae6e36498ac2888bb51e5b1f",
-            "shortSha": "df4ba40",
-            "subject": "feat(27-01): create bulk notification route file with SCENARIOS config and handlers",
-            "isoDate": "2026-04-01T16:16:17+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/df4ba40912a59464ae6e36498ac2888bb51e5b1f"
           }
         ]
       }

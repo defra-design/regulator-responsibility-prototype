@@ -85,18 +85,6 @@
       {% set statusRows = (statusRows.push({ key: { text: "Recycling obligations" }, value: { html: obligationTagHtml } }), statusRows) %}
     {% endif %}
     {% set statusRows = (statusRows.push({ key: { text: docType + " status" }, value: { html: cancelledTagHtml } }), statusRows) %}
-    {# Where the submission stood when it was cancelled — the same tags the
-       Pending and Accepted tabs use. #}
-    {% if cert.statusWhenCancelled %}
-      {% set statusWhenCancelledHtml %}
-        {%- if cert.statusWhenCancelled == 'Accepted' -%}
-          {{ govukTag({ text: "Accepted", classes: "govuk-tag--teal" }) }}
-        {%- else -%}
-          {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
-        {%- endif -%}
-      {% endset %}
-      {% set statusRows = (statusRows.push({ key: { text: "Status when cancelled" }, value: { html: statusWhenCancelledHtml } }), statusRows) %}
-    {% endif %}
     {% set statusRows = (statusRows.push({ key: { text: "Submitted" }, value: { html: submittedHtml } }), statusRows) %}
     {% if cert.reviewedBy %}
       {% set statusRows = (statusRows.push({ key: { text: "Cancelled by" }, value: { text: cert.reviewedBy } }), statusRows) %}
