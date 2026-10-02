@@ -124,12 +124,14 @@ function buildCurrentYearSubmissions (cert) {
 }
 
 // The Current year table on the details page and the cancelled submission page.
-// Every review event, each linked to the submission it was taken on, plus a row
-// for the current submission while nothing has been decided on it yet — it has
-// no event of its own, so without one it would be missing from the list.
+// One row per submission, not per review decision: a decision such as an
+// acceptance goes stale as soon as the submission is cancelled, so the table
+// only says where each submission ended up. Earlier submissions are always
+// Cancelled, and carry that cancellation's date, regulator and reason. The
+// current one carries its own status, its submission date and its signer.
 //
 // viewing says which submission the page is showing: a cancellation's index,
-// oldest first, or null for the current submission. Its rows carry no link,
+// oldest first, or null for the current submission. Its row carries no link,
 // because that submission is the page already open. From the details page the
 // cancelled submissions open in a new tab, so the regulator can read one side
 // by side with the certificate without losing their place.
@@ -152,16 +154,27 @@ function buildCurrentYearHistory (cert, viewing) {
     if (!isViewing) {
       viewUrl = isCurrent ? submission.viewUrl : urls.snapshotUrl + '&cancellation=' + index
     }
-    var opensInNewTab = onDetails && !isCurrent
 
-    submission.events.forEach(function (entry) {
-      rows.push(Object.assign({}, entry, { viewUrl: viewUrl, opensInNewTab: opensInNewTab }))
-    })
+    if (!isCurrent) {
+      // A cancelled submission's events end on its cancellation.
+      var cancelled = submission.events[submission.events.length - 1]
+      rows.push({
+        status: submission.status,
+        statusClass: submission.statusClass,
+        date: cancelled.date || null,
+        time: cancelled.time || null,
+        by: cancelled.by || null,
+        reason: cancelled.reason || null,
+        viewUrl: viewUrl,
+        opensInNewTab: onDetails
+      })
+      return
+    }
 
     // A producer that has never submitted has no current year to list yet —
     // the table's empty state says so.
     var submitted = submission.status !== 'Not submitted'
-    if (isCurrent && !submission.events.length && (submitted || submissions.length > 1)) {
+    if (submitted || submissions.length > 1) {
       rows.push({
         status: submission.status,
         statusClass: submission.statusClass,

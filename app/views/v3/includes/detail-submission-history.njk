@@ -2,23 +2,14 @@
 
   {% set historyRows = [] %}
   {% for entry in cert.submissionHistory | reverse %}
-    {% set actionTagHtml %}
-      {% if entry.status %}
-        {{ govukTag({ text: entry.status, classes: entry.statusClass }) }}
-      {% elif entry.action == 'Cancelled' %}
-        {{ govukTag({ text: "Cancelled", classes: "govuk-tag--yellow" }) }}
-      {% elif entry.action == 'Accepted' %}
-        {{ govukTag({ text: "Accepted", classes: "govuk-tag--teal" }) }}
-      {% endif %}
-    {% endset %}
+    {% set statusTagHtml %}{{ govukTag({ text: entry.status, classes: entry.statusClass }) }}{% endset %}
 
     {% set dateText = entry.date + (" at " + entry.time if entry.time else "") if entry.date else "" %}
 
     {# Each entry links to the submission it was taken on — a cancelled one
        opens its frozen snapshot, the live one opens the certificate. The
        submission the page is showing has no link (the route leaves viewUrl
-       off). The current submission's own row, while nothing has been decided
-       on it, carries its status tag in place of an action. #}
+       off). One row per submission: the route says where each ended up. #}
     {% set viewLinkHtml %}
       {% if entry.viewUrl and entry.opensInNewTab %}
         <a href="{{ entry.viewUrl }}" class="govuk-link govuk-link--no-visited-state" target="_blank" rel="noreferrer noopener">View submission<span class="govuk-visually-hidden"> from {{ dateText }}</span> (opens in new tab)</a>
@@ -29,7 +20,7 @@
 
     {% set historyRows = (historyRows.push([
       { html: dateText if dateText else '<span class="app-empty-state">No data</span>' },
-      { html: actionTagHtml },
+      { html: statusTagHtml },
       { html: (entry.by | escape) if entry.by else '<span class="app-empty-state">No data</span>' },
       { html: entry.reason or '<span class="govuk-hint">Not applicable</span>' },
       { html: viewLinkHtml }
@@ -39,7 +30,7 @@
   {{ govukTable({
     head: [
       { text: "Date" },
-      { text: "Action" },
+      { text: "Status" },
       { text: "By" },
       { text: "Reason" },
       { html: '<span class="govuk-visually-hidden">Actions</span>' }
