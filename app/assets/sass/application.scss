@@ -294,6 +294,17 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
   @include govuk-font-size($size: 16);
 }
 
+// Process diagrams on a change record: a bordered container, like the
+// screenshots, so each diagram reads as one picture.
+.change__mermaid {
+  margin-top: 0;
+  padding: govuk-spacing(4);
+  border: 1px solid $govuk-border-colour;
+  background-color: #fff;
+  font-family: inherit;
+  white-space: pre-wrap;
+}
+
 .change__screenshot {
     max-width: 100%;
     height: auto;
