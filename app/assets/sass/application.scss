@@ -288,6 +288,22 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
 
 // Before/after screenshots on a change record. Bordered so the page edge is
 // readable against the white background; click through for full size.
+// Contents rail on a change record, as on docs pages: the row flexes so the
+// rail's column runs the page's full height and the rail can stick.
+@include govuk-media-query($from: tablet) {
+  .change__layout {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .change__contents {
+    position: sticky;
+    top: govuk-spacing(4);
+    max-height: calc(100vh - #{govuk-spacing(8)});
+    overflow-y: auto;
+  }
+}
+
 // Tables written in a change record's markdown: 16px, so a wide table of
 // changes reads easily.
 .change__prose .govuk-table {

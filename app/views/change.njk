@@ -42,14 +42,39 @@
     </div>
   </div>
 
-  <div class="govuk-grid-row">
-    <div class="govuk-grid-column-full">
+  {# Contents rail, as on docs pages: the MoJ side navigation, sticky on
+     desktop, one item per section this record has. #}
+  {% set _contents = [] %}
+  {% if change.why %}{% set _contents = (_contents.push({ id: "why", text: change.whyHeading or "Why" }), _contents) %}{% endif %}
+  {% if change.userStories and change.userStories.length %}{% set _contents = (_contents.push({ id: "user-stories", text: "User stories" }), _contents) %}{% endif %}
+  {% if change.businessRules %}{% set _contents = (_contents.push({ id: "business-rules", text: "Business rules" }), _contents) %}{% endif %}
+  {% if change.processDiagrams and change.processDiagrams.length %}{% set _contents = (_contents.push({ id: "how-it-works", text: "How it works" }), _contents) %}{% endif %}
+  {% if change.pages and change.pages.length %}{% set _contents = (_contents.push({ id: "where-it-changed", text: "Where it changed" }), _contents) %}{% endif %}
+  {% if change.requirements and change.requirements.length %}{% set _contents = (_contents.push({ id: "requirements", text: "Requirements" }), _contents) %}{% endif %}
+  {% if change.flows and change.flows.length %}{% set _contents = (_contents.push({ id: "userflow", text: "Userflow" }), _contents) %}{% endif %}
+  {% if change.beforeAfter and change.beforeAfter.length %}{% set _contents = (_contents.push({ id: "before-and-after", text: "Before and after" }), _contents) %}{% endif %}
+  {% if change.samples and change.samples.length %}{% set _contents = (_contents.push({ id: "what-you-get", text: "What you get" }), _contents) %}{% endif %}
+  {% if change.needs and change.needs.length %}{% set _contents = (_contents.push({ id: "user-needs", text: "User needs met" }), _contents) %}{% endif %}
+  {% if change.milestoneIds and change.milestoneIds.length %}{% set _contents = (_contents.push({ id: "milestones", text: "Milestones affected" }), _contents) %}{% endif %}
+
+  <div class="govuk-grid-row change__layout">
+    <div class="govuk-grid-column-one-quarter">
+      <nav class="moj-side-navigation change__contents" aria-label="Contents">
+        <p class="moj-side-navigation__title">Contents</p>
+        <ol class="moj-side-navigation__list">
+          {% for item in _contents %}
+            <li class="moj-side-navigation__item"><a href="#{{ item.id }}">{{ item.text }}</a></li>
+          {% endfor %}
+        </ol>
+      </nav>
+    </div>
+    <div class="govuk-grid-column-three-quarters">
 
       {% if change.why or change.businessRules or (change.processDiagrams and change.processDiagrams.length) or (change.userStories and change.userStories.length) or (change.pages and change.pages.length) or (change.requirements and change.requirements.length) %}
         <div class="govuk-grid-row">
-          <div class="govuk-grid-column-two-thirds">
+          <div class="govuk-grid-column-full">
             {% if change.why %}
-              <h2 class="govuk-heading-m">{{ change.whyHeading or "Why" }}</h2>
+              <h2 id="why" class="govuk-heading-m">{{ change.whyHeading or "Why" }}</h2>
               <div class="change__prose">{{ change.why | markdown | safe }}</div>
             {% endif %}
 
@@ -57,7 +82,7 @@
                against requirements without opening the prototype: user stories
                as plain sentences, business rules as markdown (tables allowed). #}
             {% if change.userStories and change.userStories.length %}
-              <h2 class="govuk-heading-m govuk-!-margin-top-6">User stories</h2>
+              <h2 id="user-stories" class="govuk-heading-m govuk-!-margin-top-6">User stories</h2>
               <ul class="govuk-list govuk-list--bullet govuk-list--spaced">
                 {% for story in change.userStories %}
                   <li>{{ story }}</li>
@@ -66,14 +91,14 @@
             {% endif %}
 
             {% if change.businessRules %}
-              <h2 class="govuk-heading-m govuk-!-margin-top-6">Business rules</h2>
+              <h2 id="business-rules" class="govuk-heading-m govuk-!-margin-top-6">Business rules</h2>
               <div class="change__prose">{{ change.businessRules | markdown | safe }}</div>
             {% endif %}
 
             {# Optional. Business process diagrams, each written in Mermaid and
                drawn in the browser by the script at the foot of the page. #}
             {% if change.processDiagrams and change.processDiagrams.length %}
-              <h2 class="govuk-heading-m govuk-!-margin-top-6">How it works</h2>
+              <h2 id="how-it-works" class="govuk-heading-m govuk-!-margin-top-6">How it works</h2>
               {% for diagram in change.processDiagrams %}
                 <h3 class="govuk-heading-s govuk-!-margin-bottom-2">{{ diagram.title }}</h3>
                 {% if diagram.description %}
@@ -97,7 +122,7 @@
             {# Directly under the rationale — having read what changed and why,
                the next thing wanted is the page it changed on. #}
             {% if change.pages and change.pages.length %}
-              <h2 class="govuk-heading-m govuk-!-margin-top-6">Where it changed</h2>
+              <h2 id="where-it-changed" class="govuk-heading-m govuk-!-margin-top-6">Where it changed</h2>
               <ul class="govuk-list govuk-list--spaced">
                 {% for page in change.pages %}
                   <li>
@@ -111,7 +136,7 @@
                was built; this says who asked for it, so a BA can go back to the
                ticket rather than reconstructing the ask from the design. #}
             {% if change.requirements and change.requirements.length %}
-              <h2 class="govuk-heading-m govuk-!-margin-top-6">Requirements</h2>
+              <h2 id="requirements" class="govuk-heading-m govuk-!-margin-top-6">Requirements</h2>
               <ul class="govuk-list govuk-list--spaced">
                 {% for requirement in change.requirements %}
                   <li>
@@ -128,8 +153,8 @@
          mapped from the flow manifest's `changes` list (see find-changes.js). #}
       {% if change.flows and change.flows.length %}
         <div class="govuk-grid-row">
-          <div class="govuk-grid-column-two-thirds">
-            <h2 class="govuk-heading-m govuk-!-margin-top-6">Userflow</h2>
+          <div class="govuk-grid-column-full">
+            <h2 id="userflow" class="govuk-heading-m govuk-!-margin-top-6">Userflow</h2>
             <ul class="govuk-list govuk-list--spaced">
               {% for flow in change.flows %}
                 <li>
@@ -144,7 +169,7 @@
       {# Before and after, one row per page. The whole point of the record —
          a BA should be able to see the change without opening the prototype. #}
       {% if change.beforeAfter and change.beforeAfter.length %}
-        <h2 class="govuk-heading-m govuk-!-margin-top-6">Before and after</h2>
+        <h2 id="before-and-after" class="govuk-heading-m govuk-!-margin-top-6">Before and after</h2>
 
         {% for pair in change.beforeAfter %}
           <h3 class="govuk-heading-s govuk-!-margin-bottom-2">{{ pair.label }}</h3>
@@ -171,7 +196,7 @@
          very columns it is here to show. A sample that pictures a page rather
          than an export sets `fit` and scales to the width instead. #}
       {% if change.samples and change.samples.length %}
-        <h2 class="govuk-heading-m govuk-!-margin-top-6">What you get</h2>
+        <h2 id="what-you-get" class="govuk-heading-m govuk-!-margin-top-6">What you get</h2>
 
         {% for sample in change.samples %}
           {# A sample with a url links straight to the thing it pictures, so a
@@ -196,10 +221,10 @@
       {% endif %}
 
       <div class="govuk-grid-row">
-        <div class="govuk-grid-column-two-thirds">
+        <div class="govuk-grid-column-full">
 
           {% if change.needs and change.needs.length %}
-            <h2 class="govuk-heading-m">User needs met</h2>
+            <h2 id="user-needs" class="govuk-heading-m">User needs met</h2>
             <ul class="govuk-list govuk-list--bullet">
               {% for need in change.needs %}
                 <li>
@@ -210,7 +235,7 @@
           {% endif %}
 
           {% if change.milestoneIds and change.milestoneIds.length %}
-            <h2 class="govuk-heading-m">Milestones affected</h2>
+            <h2 id="milestones" class="govuk-heading-m">Milestones affected</h2>
             <ul class="govuk-list govuk-list--bullet">
               {% for id in change.milestoneIds %}
                 <li>
@@ -261,4 +286,5 @@
       await mermaid.run({ querySelector: '.change__mermaid' });
     </script>
   {% endif %}
+  <script src="/public/javascripts/docs-contents-spy.js"></script>
 {% endblock %}
