@@ -36,7 +36,9 @@
         <thead class="govuk-table__head">
           <tr class="govuk-table__row">
             <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="none">Organisation name</th>
-            <th class="govuk-table__header" scope="col" aria-sort="none">Organisation ID</th>
+            {# Not sortable on Cancelled, matching the CoC Cancelled tab: the
+               ID is a lookup key, not an order to work in. #}
+            <th class="govuk-table__header" scope="col"{% if id != 'cancelled' %} aria-sort="none"{% endif %}>Organisation ID</th>
             <th class="govuk-table__header" scope="col" aria-sort="none">Reference number</th>
             {# descending must match the route's newest-first sort — MoJ's
                sortable table honours aria-sort on init, it does not re-sort. #}
