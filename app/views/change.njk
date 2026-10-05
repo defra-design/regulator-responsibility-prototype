@@ -51,6 +51,7 @@
           {% endfor %}
         </ul>
       {% endif %}
+      <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
   {% endset %}
   {% if not change.docLayout %}
   <div class="govuk-grid-row">
@@ -106,7 +107,8 @@
                against requirements without opening the prototype: user stories
                as plain sentences, business rules as markdown (tables allowed). #}
             {% if change.userStories and change.userStories.length %}
-              <h2 id="user-stories" class="govuk-heading-m govuk-!-margin-top-9">User stories</h2>
+              <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+              <h2 id="user-stories" class="govuk-heading-m">User stories</h2>
               <ul class="govuk-list govuk-list--bullet govuk-list--spaced">
                 {% for story in change.userStories %}
                   <li>{{ story }}</li>
@@ -115,14 +117,16 @@
             {% endif %}
 
             {% if change.businessRules %}
-              <h2 id="business-rules" class="govuk-heading-m govuk-!-margin-top-9">Business rules</h2>
+              <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+              <h2 id="business-rules" class="govuk-heading-m">Business rules</h2>
               <div class="change__prose">{{ change.businessRules | markdown | safe }}</div>
             {% endif %}
 
             {# Optional. Business process diagrams, each written in Mermaid and
                drawn in the browser by the script at the foot of the page. #}
             {% if change.processDiagrams and change.processDiagrams.length %}
-              <h2 id="how-it-works" class="govuk-heading-m govuk-!-margin-top-9">How it works</h2>
+              <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+              <h2 id="how-it-works" class="govuk-heading-m">How it works</h2>
               {% for diagram in change.processDiagrams %}
                 <h3 class="govuk-heading-s govuk-!-margin-bottom-2">{{ diagram.title }}</h3>
                 {% if diagram.description %}
@@ -146,7 +150,8 @@
             {# Directly under the rationale — having read what changed and why,
                the next thing wanted is the page it changed on. #}
             {% if change.pages and change.pages.length and "where-it-changed" not in _hidden %}
-              <h2 id="where-it-changed" class="govuk-heading-m govuk-!-margin-top-9">{{ change.pagesHeading or "Where it changed" }}</h2>
+              <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+              <h2 id="where-it-changed" class="govuk-heading-m">{{ change.pagesHeading or "Where it changed" }}</h2>
               <ul class="govuk-list govuk-list--spaced">
                 {% for page in change.pages %}
                   <li{% if page.image %} class="govuk-!-margin-bottom-8"{% endif %}>
@@ -166,7 +171,8 @@
                was built; this says who asked for it, so a BA can go back to the
                ticket rather than reconstructing the ask from the design. #}
             {% if change.requirements and change.requirements.length %}
-              <h2 id="requirements" class="govuk-heading-m govuk-!-margin-top-9">Requirements</h2>
+              <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+              <h2 id="requirements" class="govuk-heading-m">Requirements</h2>
               <ul class="govuk-list govuk-list--spaced">
                 {% for requirement in change.requirements %}
                   <li>
@@ -184,7 +190,8 @@
       {% if change.flows and change.flows.length and "userflow" not in _hidden %}
         <div class="govuk-grid-row">
           <div class="govuk-grid-column-full">
-            <h2 id="userflow" class="govuk-heading-m govuk-!-margin-top-9">Userflow</h2>
+            <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+            <h2 id="userflow" class="govuk-heading-m">Userflow</h2>
             <ul class="govuk-list govuk-list--spaced">
               {% for flow in change.flows %}
                 <li>
@@ -199,7 +206,8 @@
       {# Before and after, one row per page. The whole point of the record —
          a BA should be able to see the change without opening the prototype. #}
       {% if change.beforeAfter and change.beforeAfter.length and "before-and-after" not in _hidden %}
-        <h2 id="before-and-after" class="govuk-heading-m govuk-!-margin-top-9">Before and after</h2>
+        <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+        <h2 id="before-and-after" class="govuk-heading-m">Before and after</h2>
 
         {% for pair in change.beforeAfter %}
           <h3 class="govuk-heading-s govuk-!-margin-bottom-2">{{ pair.label }}</h3>
@@ -226,7 +234,8 @@
          very columns it is here to show. A sample that pictures a page rather
          than an export sets `fit` and scales to the width instead. #}
       {% if change.samples and change.samples.length %}
-        <h2 id="what-you-get" class="govuk-heading-m govuk-!-margin-top-9">What you get</h2>
+        <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+        <h2 id="what-you-get" class="govuk-heading-m">What you get</h2>
 
         {% for sample in change.samples %}
           {# A sample with a url links straight to the thing it pictures, so a
@@ -254,7 +263,8 @@
         <div class="govuk-grid-column-full">
 
           {% if change.needs and change.needs.length %}
-            <h2 id="user-needs" class="govuk-heading-m govuk-!-margin-top-9">User needs met</h2>
+            <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+            <h2 id="user-needs" class="govuk-heading-m">User needs met</h2>
             <ul class="govuk-list govuk-list--bullet">
               {% for need in change.needs %}
                 <li>
@@ -265,7 +275,8 @@
           {% endif %}
 
           {% if change.milestoneIds and change.milestoneIds.length and "milestones" not in _hidden %}
-            <h2 id="milestones" class="govuk-heading-m govuk-!-margin-top-9">Milestones affected</h2>
+            <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+            <h2 id="milestones" class="govuk-heading-m">Milestones affected</h2>
             <ul class="govuk-list govuk-list--bullet">
               {% for id in change.milestoneIds %}
                 <li>
