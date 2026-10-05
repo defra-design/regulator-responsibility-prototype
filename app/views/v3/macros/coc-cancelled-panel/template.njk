@@ -71,7 +71,8 @@
              rows arrive in, so the header states the sort rather than claiming
              one the table does not have. #}
           <th class="govuk-table__header" scope="col" aria-sort="ascending">Organisation name</th>
-          <th class="govuk-table__header" scope="col" aria-sort="none">Organisation ID</th>
+          {# Not sortable: the ID is a lookup key, not an order to work in. #}
+          <th class="govuk-table__header" scope="col">Organisation ID</th>
           <th class="govuk-table__header" scope="col" aria-sort="none" data-type="date">Date submitted</th>
           <th class="govuk-table__header" scope="col" aria-sort="none" data-type="date">Date cancelled</th>
           <th class="govuk-table__header" scope="col" aria-sort="none">Cancelled by</th>
