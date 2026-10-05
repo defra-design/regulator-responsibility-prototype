@@ -42,6 +42,15 @@
       {% if change.summary %}
         <p class="govuk-body-l">{{ change.summary }}</p>
       {% endif %}
+      {# The userflow, straight under the summary, so a reader can walk the
+         change through the app before reading the detail. #}
+      {% if change.flows and change.flows.length %}
+        <ul class="govuk-list">
+          {% for flow in change.flows %}
+            <li><a class="govuk-link" href="{{ flow.url }}">Userflow: {{ flow.title }}</a></li>
+          {% endfor %}
+        </ul>
+      {% endif %}
   {% endset %}
   {% if not change.docLayout %}
   <div class="govuk-grid-row">
@@ -63,7 +72,7 @@
   {% if change.processDiagrams and change.processDiagrams.length %}{% set _contents = (_contents.push({ id: "how-it-works", text: "How it works" }), _contents) %}{% endif %}
   {% if change.pages and change.pages.length and "where-it-changed" not in _hidden %}{% set _contents = (_contents.push({ id: "where-it-changed", text: "Where it changed" }), _contents) %}{% endif %}
   {% if change.requirements and change.requirements.length %}{% set _contents = (_contents.push({ id: "requirements", text: "Requirements" }), _contents) %}{% endif %}
-  {% if change.flows and change.flows.length %}{% set _contents = (_contents.push({ id: "userflow", text: "Userflow" }), _contents) %}{% endif %}
+  {% if change.flows and change.flows.length and "userflow" not in _hidden %}{% set _contents = (_contents.push({ id: "userflow", text: "Userflow" }), _contents) %}{% endif %}
   {% if change.beforeAfter and change.beforeAfter.length and "before-and-after" not in _hidden %}{% set _contents = (_contents.push({ id: "before-and-after", text: "Before and after" }), _contents) %}{% endif %}
   {% if change.samples and change.samples.length %}{% set _contents = (_contents.push({ id: "what-you-get", text: "What you get" }), _contents) %}{% endif %}
   {% if change.needs and change.needs.length %}{% set _contents = (_contents.push({ id: "user-needs", text: "User needs met" }), _contents) %}{% endif %}
@@ -166,7 +175,7 @@
 
       {# A userflow diagram that walks this change through the app end to end,
          mapped from the flow manifest's `changes` list (see find-changes.js). #}
-      {% if change.flows and change.flows.length %}
+      {% if change.flows and change.flows.length and "userflow" not in _hidden %}
         <div class="govuk-grid-row">
           <div class="govuk-grid-column-full">
             <h2 id="userflow" class="govuk-heading-m govuk-!-margin-top-6">Userflow</h2>
