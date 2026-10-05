@@ -308,6 +308,17 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
 // changes reads easily.
 .change__prose .govuk-table {
   @include govuk-font-size($size: 16);
+
+  // Light grey header row. Every cell gets a small left inset so the header
+  // text and the cells under it stay lined up against the grey.
+  .govuk-table__header {
+    background-color: govuk-colour("light-grey");
+  }
+
+  .govuk-table__header,
+  .govuk-table__cell {
+    padding-left: govuk-spacing(2);
+  }
 }
 
 // Process diagrams on a change record: a bordered container, like the
