@@ -1,9 +1,60 @@
 {
-  "generatedAt": "2026-10-02T16:29:50.053Z",
+  "generatedAt": "2026-10-05T13:49:36.357Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": "view-submission-opens-in-new-tab",
+        "title": "feat(coc): open every View submission link in a new tab",
+        "body": "Why the current year history opened links in a new tab from the\ncertificate details page but in the same tab from a cancelled\nsubmission, so the same link behaved differently depending on where it\nwas clicked. Every View submission link now says \"(opens in new tab)\"\nand opens one, for direct producers and compliance schemes, in main,\nCDP migration and allocation.\n\nAllocation's submission history had also lost its View submission\ncolumn since it moved to the shared v3 include on 9 Sep: the shared\ninclude only renders the column when showViewColumn is set, and no\ncertificate page set it. The four persona certificate pages now do.",
+        "date": "2026-10-05",
+        "isoDate": "2026-10-05T14:42:30+01:00",
+        "fileCount": 8,
+        "commits": [
+          {
+            "sha": "0ce6cf1d9be9fcb910243d3033d03594435f738a",
+            "shortSha": "0ce6cf1",
+            "subject": "feat(coc): open every View submission link in a new tab",
+            "isoDate": "2026-10-05T14:42:30+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0ce6cf1d9be9fcb910243d3033d03594435f738a"
+          }
+        ]
+      },
+      {
+        "slug": "cancelled-submission-submitted-on",
+        "title": "feat(coc): show \"Submitted on\" with a date on every cancelled submission",
+        "body": "The cancelled submission page said \"Submitted\" where the certificate\ndetails page says \"Submitted on\", and left the date blank (\"No data\") on\nany cancellation the producer had since moved on from. It now uses the\nsame submitted date the history table and the Download all CSV give that\nsubmission, so all three agree.",
+        "date": "2026-10-05",
+        "isoDate": "2026-10-05T14:33:35+01:00",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "d87d2efc0787ecbc0bf6b36a4a620dcf688bb35a",
+            "shortSha": "d87d2ef",
+            "subject": "feat(coc): show \"Submitted on\" with a date on every cancelled submission",
+            "isoDate": "2026-10-05T14:33:35+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d87d2efc0787ecbc0bf6b36a4a620dcf688bb35a"
+          }
+        ]
+      },
+      {
+        "slug": "cancellations-oldest-first",
+        "title": "feat(coc): number the download-all cancellation columns oldest first",
+        "body": "The client now wants the cancellation blocks in the Download all CSV\nheaded Cancellation 1, Cancellation 2 and so on, with Cancellation 1 the\nfirst cancelled. Reverses the 30 Sep most-recent-first ordering.",
+        "date": "2026-10-05",
+        "isoDate": "2026-10-05T14:30:33+01:00",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "330eb39a76160da4814f8fb257c763141aaac512",
+            "shortSha": "330eb39",
+            "subject": "feat(coc): number the download-all cancellation columns oldest first",
+            "isoDate": "2026-10-05T14:30:33+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/330eb39a76160da4814f8fb257c763141aaac512"
+          }
+        ]
+      },
       {
         "slug": "current-submission-in-current-year-history",
         "title": "feat(coc): show one row per submission in the current year history",
@@ -504,102 +555,26 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/125bd26f8257397d787d6889576f802a0ef4a86b"
           }
         ]
-      },
-      {
-        "slug": "obligations-always-stated",
-        "title": "change(coc-report): Pending, not Submitted (pending), everywhere the state is named",
-        "body": "One word for one state. The certificates list has always called it Pending, in\nits tab and in its own download, while the report called it Submitted (pending)\nin six places — so the same producer was in two differently named states\ndepending on which page you were on.\n\nChanged in every spreadsheet and on the chart:\n\n- The Status column of both single-sheet downloads, and of the combined file.\n- The sheet tab in both report workbooks, which now reads \"Pending (20)\" and\n  \"Pending (2)\".\n- The list name used for a sheet tab and for a CSV title row.\n- The ring segment and its figures table, on both populations and on every\n  report design that draws them.\n\nNothing else moves. The certificates list, its per-tab download and the v2\nlist's own download never used the longer form.\n\nThe after snapshots are re-captured and back in sync with the routes, so the\ndownloads page's claim that the two agree still holds. The column-comparison\npage is unchanged — it reports headings, and no heading moved.\n\n\nClaude-Session: https://claude.ai/code/session_01REztckojBV5uFSJmEWogJn",
-        "date": "2026-09-11",
-        "isoDate": "2026-09-11T10:18:40+01:00",
-        "fileCount": 12,
-        "commits": [
-          {
-            "sha": "5aa3dff0ca1a3bf0fd329313dfc7c4c31776682f",
-            "shortSha": "5aa3dff",
-            "subject": "change(coc-report): Pending, not Submitted (pending), everywhere the state is named",
-            "isoDate": "2026-09-11T10:18:40+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5aa3dff0ca1a3bf0fd329313dfc7c4c31776682f"
-          },
-          {
-            "sha": "a517f4f21d886b1e6ec960312e1469656f50a9e2",
-            "shortSha": "a517f4f",
-            "subject": "change(coc-report): drop the User type column from the report workbooks too",
-            "isoDate": "2026-09-11T09:43:58+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a517f4f21d886b1e6ec960312e1469656f50a9e2"
-          },
-          {
-            "sha": "440c42485667906a6072bffb4d40e24fe4726d5e",
-            "shortSha": "440c424",
-            "subject": "change(coc-report): drop the User type column from the v1 downloads",
-            "isoDate": "2026-09-11T09:38:32+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/440c42485667906a6072bffb4d40e24fe4726d5e"
-          },
-          {
-            "sha": "48d998ed4cac1cb98166015005f6dc39d3733642",
-            "shortSha": "48d998e",
-            "subject": "change(csoc-v2-list): most accepted certificates met their obligations",
-            "isoDate": "2026-09-10T19:09:26+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/48d998ed4cac1cb98166015005f6dc39d3733642"
-          },
-          {
-            "sha": "f60c73716ae94bedd488a0d73c674c4b4adb5345",
-            "shortSha": "f60c737",
-            "subject": "change(csoc-exports): actioned not decided, empty cells empty, and a closed window on the v2 list",
-            "isoDate": "2026-09-10T18:27:42+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f60c73716ae94bedd488a0d73c674c4b4adb5345"
-          },
-          {
-            "sha": "93c4d75e3d99f3d6af82e64f468249223f658173",
-            "shortSha": "93c4d75",
-            "subject": "fix(coc-report): state recycling obligations and percentage met on every report row",
-            "isoDate": "2026-09-10T17:41:34+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/93c4d75e3d99f3d6af82e64f468249223f658173"
-          }
-        ]
-      },
-      {
-        "slug": "cancellations-not-submissions-in-the-csvs",
-        "title": "change(coc-report): end the report downloads with cancellations, not submissions",
-        "body": "Why both downloads ended in a block of columns per submission, and on most\nrows it repeated the columns to its left. Of the 336 producers in the\ncertificates download, 280 had all fifteen of those columns empty, and on\nthe 38 accepted ones the last block was the submission they are on now —\nthe same date as Date submitted, and a decision Status had already given.\nWhether that last block held the current submission or the one before it\ndepended on whether the latest submission had been decided, with nothing\non the row to say which.\n\nThe block is now one per cancellation, oldest first: when the cancelled\nsubmission arrived, when it was cancelled, who by, and why. Date decided\nand Decided by join Date submitted as fixed columns, so the current\nsubmission is stated once, on the left, where Status is.\n\nCertificates download 26 columns to 21; the period report 23 to 18, and\n19 to 15 for schemes. A blank block now means never cancelled, which is\nwhat the Cancellations count beside it says.\n\nAn acceptance later replaced by another submission no longer appears\nanywhere in the file.\n\n\nClaude-Session: https://claude.ai/code/session_01REztckojBV5uFSJmEWogJn",
-        "date": "2026-09-10",
-        "isoDate": "2026-09-10T17:11:29+01:00",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "3fb1530152524badf259e800be639d3d0b900a13",
-            "shortSha": "3fb1530",
-            "subject": "change(coc-report): end the report downloads with cancellations, not submissions",
-            "isoDate": "2026-09-10T17:11:29+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3fb1530152524badf259e800be639d3d0b900a13"
-          }
-        ]
-      },
-      {
-        "slug": "report-download-as-csv-for-analysis",
-        "title": "change(coc-report): serve the period file as a CSV, and say so on the link",
-        "body": "Why it was an .xlsx of a single sheet, which bought nothing and cost the\nreader: a spreadsheet opening a workbook takes every cell as the file gives\nit, where a CSV lets the numbers arrive as numbers. Both links now read\nDownload report (CSV), on both populations and in the allocation journey.\n\nThe title row above the header is gone with it. A stray row above a header is\nthe one thing that stops a spreadsheet reading the header as a header, and\nfiltering is what this file is for.",
-        "date": "2026-09-10",
-        "isoDate": "2026-09-10T14:44:18+01:00",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "a77f11d19e85ab2a88a41180e6a2fd8a01377329",
-            "shortSha": "a77f11d",
-            "subject": "change(coc-report): serve the period file as a CSV, and say so on the link",
-            "isoDate": "2026-09-10T14:44:18+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a77f11d19e85ab2a88a41180e6a2fd8a01377329"
-          },
-          {
-            "sha": "3ff3de95ceba05a58fe1f8b01dd020fe0af6b5f2",
-            "shortSha": "3ff3de9",
-            "subject": "change(coc-report): make the period file one a spreadsheet can analyse",
-            "isoDate": "2026-09-10T14:44:18+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3ff3de95ceba05a58fe1f8b01dd020fe0af6b5f2"
-          }
-        ]
       }
     ],
     "coc-iteration-2": [
+      {
+        "slug": "view-submission-opens-in-new-tab",
+        "title": "feat(coc): open every View submission link in a new tab",
+        "body": "Why the current year history opened links in a new tab from the\ncertificate details page but in the same tab from a cancelled\nsubmission, so the same link behaved differently depending on where it\nwas clicked. Every View submission link now says \"(opens in new tab)\"\nand opens one, for direct producers and compliance schemes, in main,\nCDP migration and allocation.\n\nAllocation's submission history had also lost its View submission\ncolumn since it moved to the shared v3 include on 9 Sep: the shared\ninclude only renders the column when showViewColumn is set, and no\ncertificate page set it. The four persona certificate pages now do.",
+        "date": "2026-10-05",
+        "isoDate": "2026-10-05T14:42:30+01:00",
+        "fileCount": 8,
+        "commits": [
+          {
+            "sha": "0ce6cf1d9be9fcb910243d3033d03594435f738a",
+            "shortSha": "0ce6cf1",
+            "subject": "feat(coc): open every View submission link in a new tab",
+            "isoDate": "2026-10-05T14:42:30+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0ce6cf1d9be9fcb910243d3033d03594435f738a"
+          }
+        ]
+      },
       {
         "slug": "current-submission-in-current-year-history",
         "title": "feat(coc): show one row per submission in the current year history",
@@ -2296,26 +2271,26 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/284dca70afc7efc56783f48c206d69675767a363"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "feat(allocation): two design options for cancelled work in the admin's own list",
-        "body": "Why cancelled submissions sit in the admin user's \"Assigned to me\" list\nbetween cases they still have to clear. A cancelled submission is a record,\nnot work to action, so it reads as a task that cannot be done. Two options,\nboth left alongside the live page so they can be compared:\n\n- Option 1 (/admin-user/certificates-option-1) — cancelled records lift into\n  a \"Cancelled submissions\" table beneath the list, rendered only when there\n  is something in it. The submission a cancellation leaves the producer owing\n  stays in the list: that is live work.\n- Option 2 (/admin-user/certificates-option-2) — the admin's personal work\n  moves into its own \"Assigned to me\" tab group (To action / Completed),\n  split exactly as the basic user's is, above the all-submissions tab group.\n\nThe live page is unchanged.",
-        "date": "2026-07-20",
-        "isoDate": "2026-07-20T15:21:13+01:00",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "ad4ef5fd114dc3cb77ceb84934081406f8f95e3c",
-            "shortSha": "ad4ef5f",
-            "subject": "feat(allocation): two design options for cancelled work in the admin's own list",
-            "isoDate": "2026-07-20T15:21:13+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/ad4ef5fd114dc3cb77ceb84934081406f8f95e3c"
-          }
-        ]
       }
     ],
     "coc-auto-accept": [
+      {
+        "slug": "cancelled-submission-submitted-on",
+        "title": "feat(coc): show \"Submitted on\" with a date on every cancelled submission",
+        "body": "The cancelled submission page said \"Submitted\" where the certificate\ndetails page says \"Submitted on\", and left the date blank (\"No data\") on\nany cancellation the producer had since moved on from. It now uses the\nsame submitted date the history table and the Download all CSV give that\nsubmission, so all three agree.",
+        "date": "2026-10-05",
+        "isoDate": "2026-10-05T14:33:35+01:00",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "d87d2efc0787ecbc0bf6b36a4a620dcf688bb35a",
+            "shortSha": "d87d2ef",
+            "subject": "feat(coc): show \"Submitted on\" with a date on every cancelled submission",
+            "isoDate": "2026-10-05T14:33:35+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d87d2efc0787ecbc0bf6b36a4a620dcf688bb35a"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "refactor(views): lift the five detail fragments to v3 alongside their body",
@@ -3201,74 +3176,6 @@
             "subject": "Aligning content across versions",
             "isoDate": "2026-04-07T11:37:25+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5184778e6650bae9240c5ba3771cbb6e397a376f"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v3): sort not-submitted tab by highest obligation first",
-        "body": "Producers with high obligation percentages (e.g. 100%) who haven't submitted\ntheir CoC are now surfaced at the top, making it easier to identify and nudge\nthose closest to compliance.",
-        "date": "2026-04-02",
-        "isoDate": "2026-04-02T21:31:31+01:00",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "0e8f664bb9948dba18adc49813331e1940cd928f",
-            "shortSha": "0e8f664",
-            "subject": "fix(v3): sort not-submitted tab by highest obligation first",
-            "isoDate": "2026-04-02T21:31:31+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0e8f664bb9948dba18adc49813331e1940cd928f"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(v3): increase pagination to 50 per page, update tab labels and VERSION.md",
-        "body": "Bump perPage from 25 to 50 across mvp, m2, and m3 routes. Rename compliant/non-compliant\ntab descriptions to clearer wording. Update VERSION.md with full milestone history and\nexpanded description.",
-        "date": "2026-04-02",
-        "isoDate": "2026-04-02T21:21:08+01:00",
-        "fileCount": 6,
-        "commits": [
-          {
-            "sha": "7d3d13402d936b2ebbf57e1e9809ed12fed645f4",
-            "shortSha": "7d3d134",
-            "subject": "refactor(v3): increase pagination to 50 per page, update tab labels and VERSION.md",
-            "isoDate": "2026-04-02T21:21:08+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7d3d13402d936b2ebbf57e1e9809ed12fed645f4"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v3): add tab counts, refactor submission tabs, and add regulator index pages",
-        "body": "- Add tab count badges with action styling to submission tabs across mvp, m2, m3\n- Refactor certificate filtering to use compliant/non-compliant categories\n- Add regulator index pages for mvp, m2, and m3 milestones\n- Update progress dashboard cards and SR table includes\n- Add m3 allocation page updates and assign bar styling\n- Add planning phase stubs for bulk notifications and case allocation",
-        "date": "2026-04-02",
-        "isoDate": "2026-04-02T21:01:44+01:00",
-        "fileCount": 31,
-        "commits": [
-          {
-            "sha": "1e871ffd6823423b8b2a597a8cf94057d863d7fb",
-            "shortSha": "1e871ff",
-            "subject": "feat(v3): add tab counts, refactor submission tabs, and add regulator index pages",
-            "isoDate": "2026-04-02T21:01:44+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1e871ffd6823423b8b2a597a8cf94057d863d7fb"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v3): add pagination to certificate tables across mvp, m2, and m3",
-        "body": "25 items per page with govukPagination component. Preserves tab and\nsearch params across page navigation. Also removes redundant Status\ncolumn from mvp submissions tabs and limits sorting to Obligation\nand Submitted columns only.",
-        "date": "2026-04-02",
-        "isoDate": "2026-04-02T20:16:18+01:00",
-        "fileCount": 6,
-        "commits": [
-          {
-            "sha": "8cd604244e1461c71c0fa15774621f3f49db2c6f",
-            "shortSha": "8cd6042",
-            "subject": "feat(v3): add pagination to certificate tables across mvp, m2, and m3",
-            "isoDate": "2026-04-02T20:16:18+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/8cd604244e1461c71c0fa15774621f3f49db2c6f"
           }
         ]
       }
@@ -5704,6 +5611,23 @@
     "direct-registrants-registration": [
       {
         "slug": null,
+        "title": "feat(cdp-migration): stop the registration Cancelled tab sorting on organisation ID",
+        "body": "Matches the CoC Cancelled tab. The other registration tabs still sort on\norganisation ID.",
+        "date": "2026-10-05",
+        "isoDate": "2026-10-05T10:32:57+01:00",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "405eb2f75bed7f7989881e80489d8940c66ee9e4",
+            "shortSha": "405eb2f",
+            "subject": "feat(cdp-migration): stop the registration Cancelled tab sorting on organisation ID",
+            "isoDate": "2026-10-05T10:32:57+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/405eb2f75bed7f7989881e80489d8940c66ee9e4"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "refactor(cdp-migration): keep only the agreed option 2 design",
         "body": "Option 2 (move and improve) is the agreed approach for the move to CDP.\nIts pages move up from cdp-migration/option-2/ into cdp-migration/\nitself, and options 1, 3 and 4 are deleted with their route files\n(cdp-migration-option-1, cdp-approved-persons, cdp-packaging-data,\ncdp-certificates), the option 3 journey engine (lib/allocation-journey)\nand the cdpCertificates workflow config — all had no other consumer.\n\nThe one page other work still used, option 3's registration\nfile-download, moves into cdp-migration/registration/ and the\ncompliance-checks links follow it. cdp-migration-option-2.js becomes\ncdp-migration.js. Old option-2 URLs 301 to the same page; options 1, 3\nand 4 land on the regulator index. Docs links are repointed.\n\nThe home page keeps its viable / not viable cards; only the option 2\nlink changes. No visual change to any prototype page.",
         "date": "2026-09-25",
@@ -6309,6 +6233,23 @@
     ],
     "cdp-migration-option-2": [
       {
+        "slug": null,
+        "title": "feat(cdp-migration): stop the registration Cancelled tab sorting on organisation ID",
+        "body": "Matches the CoC Cancelled tab. The other registration tabs still sort on\norganisation ID.",
+        "date": "2026-10-05",
+        "isoDate": "2026-10-05T10:32:57+01:00",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "405eb2f75bed7f7989881e80489d8940c66ee9e4",
+            "shortSha": "405eb2f",
+            "subject": "feat(cdp-migration): stop the registration Cancelled tab sorting on organisation ID",
+            "isoDate": "2026-10-05T10:32:57+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/405eb2f75bed7f7989881e80489d8940c66ee9e4"
+          }
+        ]
+      },
+      {
         "slug": "cdp-transfer-to-another-regulator",
         "title": "feat(cdp-migration): transfer an organisation to another regulator",
         "body": "Why the \"Transfer to another environmental regulator\" link on the\napproved and delegated people details page went nowhere. It now opens a\ntransfer page built from the live service's screens: choose NIEA, SEPA\nor NRW, give a reason, and land on the list with a success banner. The\norganisation then leaves the Environment Agency's list for the session.\n\nA regulator and a reason are both required. The error messages follow\nthe GOV.UK pattern, as the live service's are not known.\n\nThe earlier details page record drops its placeholder notes about the\ntransfer link and the \"Not provided\" rows, both now resolved.",
@@ -6842,33 +6783,26 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1a37970a588cf679bbba6593fcb34611f9e6646b"
           }
         ]
-      },
-      {
-        "slug": "registration-search-all-lanes",
-        "title": "fix(cdp-migration): match an organisation ID exactly, a reference by its start",
-        "body": "Why every search field was matched as a substring, so an organisation ID\nmatched any reference number carrying the same run of digits. A search for\n565758 returned four organisations; three matched only because\nR26EP5455565758 and R26EP5556575859 contain those digits.\n\nAn ID is an exact value and now matches exactly. A reference matches on its\nstart, so a reference still brings back its own cancellations —\nR25EP4567823456 returns R25EP4567823456-C2 beside it. An organisation name\nstill matches anywhere inside the name.\n\nRegistration has its own matcher rather than changing filterBy, which\napproved persons and packaging data share; neither carries a reference\nnumber for this to bite on, and both still search as before.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-17",
-        "isoDate": "2026-09-17T09:12:10+01:00",
-        "fileCount": 7,
-        "commits": [
-          {
-            "sha": "4f3207a747237ef6435a6471bc976e68ac778960",
-            "shortSha": "4f3207a",
-            "subject": "fix(cdp-migration): match an organisation ID exactly, a reference by its start",
-            "isoDate": "2026-09-17T09:12:10+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4f3207a747237ef6435a6471bc976e68ac778960"
-          },
-          {
-            "sha": "ce685283c2d92b88cb624eb58e90d10b95781c6c",
-            "shortSha": "ce68528",
-            "subject": "fix(cdp-migration): search registration across every producer type",
-            "isoDate": "2026-09-17T08:27:39+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/ce685283c2d92b88cb624eb58e90d10b95781c6c"
-          }
-        ]
       }
     ],
     "cdp-migration-option-3": [
+      {
+        "slug": null,
+        "title": "feat(cdp-migration): stop the registration Cancelled tab sorting on organisation ID",
+        "body": "Matches the CoC Cancelled tab. The other registration tabs still sort on\norganisation ID.",
+        "date": "2026-10-05",
+        "isoDate": "2026-10-05T10:32:57+01:00",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "405eb2f75bed7f7989881e80489d8940c66ee9e4",
+            "shortSha": "405eb2f",
+            "subject": "feat(cdp-migration): stop the registration Cancelled tab sorting on organisation ID",
+            "isoDate": "2026-10-05T10:32:57+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/405eb2f75bed7f7989881e80489d8940c66ee9e4"
+          }
+        ]
+      },
       {
         "slug": "cdp-transfer-to-another-regulator",
         "title": "feat(cdp-migration): transfer an organisation to another regulator",

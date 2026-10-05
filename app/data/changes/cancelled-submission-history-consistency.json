@@ -1,0 +1,69 @@
+{
+  "slug": "cancelled-submission-history-consistency",
+  "title": "Make cancelled submissions read the same everywhere",
+  "type": "change",
+  "categories": [
+    "content",
+    "logic"
+  ],
+  "date": "2026-10-05",
+  "why": "Cancelled submissions read differently depending on where you met them: the download counted cancellations backwards, the cancelled submission page showed \"No data\" for when most were submitted, and the same View submission link opened in a new tab on one page and the same tab on another.\n\n**Download all**\n\n- Cancellation blocks are headed Cancellation 1, Cancellation 2 and so on. Cancellation 1 is the first one cancelled. This reverses the 30 September change to Most recent cancellation, 2nd most recent cancellation, at the client's request.\n- Each block still has 5 columns: date submitted, date cancelled, cancelled by, reason and status when cancelled.\n- Today 27 direct producers have one cancellation and 9 have two. Each compliance scheme has at most one.\n\n**Cancelled submission page**\n\n- Submitted is now Submitted on, matching the certificate details page.\n- It shows the date that submission was sent. Before, 33 of 37 cancelled submissions showed No data. The date matches the current year history and the download.\n- Dates for earlier submissions are not held, so they are mock dates a few days before each cancellation.\n\n**View submission links**\n\n- Every View submission link in the current year history and the submission history now opens in a new tab and says (opens in new tab). That covers direct producers and compliance schemes in main, allocation and CDP migration option 2.\n- Allocation's submission history had lost its View submission links on 9 September. They are back, on all four user types.",
+  "milestones": [
+    "coc-iteration-1",
+    "coc-iteration-2",
+    "cdp-migration-option-2"
+  ],
+  "pages": [
+    {
+      "label": "Certificates and statements of compliance — Download all",
+      "url": "/v3/certificates-of-compliance/main/certificates"
+    },
+    {
+      "label": "Cancelled submission — first",
+      "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100105&cancellation=0"
+    },
+    {
+      "label": "Certificate details — current year history",
+      "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100105"
+    },
+    {
+      "label": "Allocation admin user — certificate details",
+      "url": "/v3/certificates-of-compliance/allocation/admin-user/certificate-details?orgId=100105"
+    },
+    {
+      "label": "CDP migration option 2 — cancelled submission",
+      "url": "/v3/cdp-migration/certificates-of-compliance/cancelled-submission?orgId=100105&cancellation=0"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Cancelled submission — status",
+      "before": "changes/cancelled-submission-history-consistency/before--cancelled-submission-status.png",
+      "after": "changes/cancelled-submission-history-consistency/after--cancelled-submission-status.png"
+    },
+    {
+      "label": "Cancelled submission — Current year",
+      "before": "changes/cancelled-submission-history-consistency/before--cancelled-submission-current-year.png",
+      "after": "changes/cancelled-submission-history-consistency/after--cancelled-submission-current-year.png"
+    },
+    {
+      "label": "Allocation — Submission history",
+      "before": "changes/cancelled-submission-history-consistency/before--allocation-submission-history.png",
+      "after": "changes/cancelled-submission-history-consistency/after--allocation-submission-history.png"
+    }
+  ],
+  "samples": [
+    {
+      "label": "Download all — compliance schemes, before",
+      "image": "changes/cancelled-submission-history-consistency/csv--before.png",
+      "caption": "Before: the block was headed Most recent cancellation.",
+      "alt": "A spreadsheet of compliance schemes with the columns Most recent cancellation date submitted, Most recent cancellation date cancelled, Most recent cancellation cancelled by, Most recent cancellation reason and Most recent cancellation status when cancelled, after the Cancellations count."
+    },
+    {
+      "label": "Download all — compliance schemes, after",
+      "image": "changes/cancelled-submission-history-consistency/csv--after.png",
+      "caption": "After: the block is headed Cancellation 1. Schemes have at most one cancellation, so Cancellation 2 only appears in the direct producers file.",
+      "alt": "A spreadsheet of compliance schemes with the columns Organisation name, Organisation ID, Status, Regulation 43, Recycling obligations, Percentage met, Total obligation (tonnes), Date submitted, Date actioned, Actioned by, Cancellations, Cancellation 1 date submitted, Cancellation 1 date cancelled, Cancellation 1 cancelled by, Cancellation 1 reason and Cancellation 1 status when cancelled. Ecosurety (EA) and ERP UK Ltd each have one cancellation, submitted 19 December 2026 and cancelled on 4 and 6 January 2027, status when cancelled Pending."
+    }
+  ]
+}
