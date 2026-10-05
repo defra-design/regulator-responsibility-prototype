@@ -68,6 +68,13 @@ anywhere else:
 `certificates-of-compliance/certificate-details` and `cancelled-submission` are
 placeholders, so the list's links open somewhere inside this folder.
 
+## Design variants
+
+| Variant | URL | What it explores |
+|---------|-----|------------------|
+| Compact MoJ filter | `/v3/cdp-migration/registration/index--moj-filter` | The registration list with no status tabs and MoJ's filter component, closed behind a Show filter button and opening above the list, each group one row of small inline checkboxes. Filters: submission status, relevant year, submission type. Rationale and trade-offs are in the template's top comment |
+| Side-by-side MoJ filter | `/v3/cdp-migration/registration/index--moj-filter-side` | The same filters in MoJ's own filter-a-list layout: the panel open beside the list on desktop with a Hide filter button, an overlay below desktop. Both variants share `includes/filter-panel.njk` and `includes/submissions-list.njk` |
+
 ## The regulator index
 
 Copied from `certificates-of-compliance/main/regulator-index.njk`, so it lists

@@ -283,6 +283,146 @@ function searchRegistrations (rows, searchTerm) {
   })
 }
 
+// ============================================
+// REGISTRATION FILTERS — index--moj-filter and index--moj-filter-side design variants
+// ============================================
+//
+// Producer type and size are the sub-navigation in both. Neither has status
+// tabs: submission status is a filter, and with submission type it finds
+// re-submissions by their status (a pending re-submission is Submission
+// status Pending + Submission type Re-submission).
+
+var REG_FILTER_KEYS = {
+  submissionStatus: 'o2r-filter-submission-status',
+  year: 'o2r-filter-year',
+  submissionType: 'o2r-filter-submission-type'
+}
+
+var REG_SUBMISSION_TYPES = ['original', 'resubmission']
+
+// The filter variants list only registrations that have been submitted.
+// "Not submitted" is left out, as in the tabbed list: every organisation that
+// has not registered yet would otherwise sit in the list all year. A lane
+// with no submissions — small direct producers and small scheme submissions
+// in this data — shows 0.
+var REG_FILTER_STATUSES = REGISTRATION_TAB_STATUSES
+
+// A checkbox group arrives as a string, an array, or not at all, and the kit's
+// auto-store adds an '_unchecked' sentinel to it.
+function queryList (value, allowed) {
+  var list = (Array.isArray(value) ? value : [value]).filter(function (v) {
+    return v && v !== '_unchecked'
+  })
+  return allowed ? list.filter(function (v) { return allowed.indexOf(v) !== -1 }) : list
+}
+
+function registrationFilterOptions () {
+  var years = {}
+  allRegistrations().forEach(function (r) { if (r.year) years[r.year] = true })
+  return {
+    years: Object.keys(years).sort(),
+    submissionStatuses: REG_FILTER_STATUSES,
+    submissionTypes: REG_SUBMISSION_TYPES
+  }
+}
+
+function readRegistrationFilters (query) {
+  var options = registrationFilterOptions()
+  return {
+    submissionStatus: queryList(query[REG_FILTER_KEYS.submissionStatus], REG_FILTER_STATUSES),
+    year: queryList(query[REG_FILTER_KEYS.year], options.years),
+    submissionType: queryList(query[REG_FILTER_KEYS.submissionType], REG_SUBMISSION_TYPES)
+  }
+}
+
+// Within a group the values are OR'd; across groups, AND'd.
+function applyRegistrationFilters (rows, filters) {
+  return rows.filter(function (r) {
+    // A re-submission's own status is a submission status too, so a row
+    // matches on either column: Pending finds a pending re-submission sitting
+    // under its Granted original.
+    if (filters.submissionStatus.length &&
+      filters.submissionStatus.indexOf(r.shownStatus || r.registrationStatus) === -1 &&
+      filters.submissionStatus.indexOf(r.shownResubmissionStatus) === -1) return false
+    if (filters.year.length && filters.year.indexOf(String(r.year)) === -1) return false
+    if (filters.submissionType.length &&
+      filters.submissionType.indexOf(r.shownResubmissionStatus ? 'resubmission' : 'original') === -1) return false
+    return true
+  })
+}
+
+// The two statuses a filter variant's list shows for a row.
+//
+// A re-submission's row shows its original's status as the Submission status
+// and its own as the Re-submission status. The original is always Granted: a
+// re-submission is how a producer reports a change to a granted registration
+// ("report any changes within 28 days… by submitting new files", GOV.UK
+// guidance, app/docs/shared/guidance/gov-guidance.md, "After you've submitted
+// your registration application"; reg 31(c)). A refused registration needs a
+// further application instead (reg 28(3)(b), epr-regs.md). Team decision,
+// 5 Oct 2026. The data doesn't link a re-submission to its original record,
+// so the original's status is mocked on the re-submission as originalStatus.
+//
+// originalStatus, not isResubmission, is what marks a re-submission here.
+// isResubmission is read by v2 and app/lib/case-management.js, so the three
+// accepted examples — Granted re-submissions R25EP1122334455, R26EP5354555657
+// and R26EP7172737475 — carry originalStatus only, and nothing outside this
+// folder changes.
+//
+// A record marked as a re-submission whose own status is "Not submitted" has
+// nothing re-submitted yet: it shows its Granted original with a blank
+// re-submission status, and counts as a submission, not a re-submission.
+//
+// Any other row shows its own status and no re-submission status — under
+// this rule nothing follows a Refused or Cancelled registration as a
+// re-submission.
+function withShownStatuses (row) {
+  var shown = { shownStatus: row.registrationStatus, shownStatusClass: row.displayStatusClass }
+  if (row.originalStatus) {
+    shown.shownStatus = row.originalStatus
+    shown.shownStatusClass = REGISTRATION_TAG_CLASSES[row.originalStatus] || 'govuk-tag--blue'
+    if (row.registrationStatus !== 'Not submitted') {
+      shown.shownResubmissionStatus = row.registrationStatus
+      shown.shownResubmissionStatusClass = row.displayStatusClass
+    }
+  }
+  return Object.assign({}, row, shown)
+}
+
+// The filters as a query-string suffix, so the sub-navigation and the search
+// form carry them across.
+function registrationFilterQuery (filters) {
+  var parts = []
+  Object.keys(REG_FILTER_KEYS).forEach(function (key) {
+    filters[key].forEach(function (v) {
+      parts.push(encodeURIComponent(REG_FILTER_KEYS[key]) + '=' + encodeURIComponent(v))
+    })
+  })
+  return parts.length ? '&' + parts.join('&') : ''
+}
+
+// The data mojFilter's selectedFilters wants: one category per filter in use,
+// each tag linking to the page without that one value. Labels are text; the
+// template renders them.
+function selectedRegistrationFilters (filters, query, path, activeTab, producerType) {
+  // No tab on the side variant, which has none.
+  var base = path + '?' + (activeTab ? 'tab=' + activeTab + '&' : '') + 'producer-type=' + producerType +
+    (query['reg-search'] ? '&reg-search=' + encodeURIComponent(query['reg-search']) : '')
+  var categories = []
+  Object.keys(REG_FILTER_KEYS).forEach(function (key) {
+    if (!filters[key].length) return
+    categories.push({
+      key: key,
+      items: filters[key].map(function (value) {
+        var without = Object.assign({}, filters)
+        without[key] = filters[key].filter(function (v) { return v !== value })
+        return { value: value, href: base + registrationFilterQuery(without) }
+      })
+    })
+  })
+  return categories.length ? { categories: categories, clearHref: base } : null
+}
+
 // Direct producers scope by typeLabel, schemes by submission size.
 function scopedRegistrations (producerType) {
   var SCHEME_PREFIX = 'compliance-scheme-'
@@ -1398,12 +1538,24 @@ function registerCdpMigrationRoutes (router) {
   // an auto-served render gets none of the data built here: empty tab counts
   // and no table. Registering both paths means either URL hits this handler.
   // The same applies to the two sections below.
-  router.get([BASE + '/registration', BASE + '/registration/index'], function (req, res) {
+  //
+  // index--moj-filter and index--moj-filter-side are design variants: the
+  // same list with MoJ's filter component for the filters the tabs and
+  // sub-navigation don't already cover — one panel above the list, one
+  // beside it. See the comment at the top of each template.
+  router.get([BASE + '/registration', BASE + '/registration/index', BASE + '/registration/index--moj-filter', BASE + '/registration/index--moj-filter-side'], function (req, res) {
+    var filterVariant = req.path.indexOf('index--moj-filter-side') !== -1 ? 'index--moj-filter-side'
+      : req.path.indexOf('index--moj-filter') !== -1 ? 'index--moj-filter' : null
+    var isFilterVariant = !!filterVariant
     var requested = req.query['producer-type']
     var producerType = LEGACY_SUB_NAV[requested] ||
       (REGISTRATION_SUB_NAV[requested] ? requested : 'large-producer')
     // Decisions taken on the details page move the row between tabs.
     var scoped = withStatusOverrides(scopedRegistrations(producerType), req)
+    // The variants' list shows a re-submission under its original's status.
+    if (isFilterVariant) scoped = scoped.map(withShownStatuses)
+    var regFilters = isFilterVariant ? readRegistrationFilters(req.query) : null
+    if (regFilters) scoped = applyRegistrationFilters(scoped, regFilters)
     var sort = newestFirst('submissionDateIso', 'orgName')
 
     function tabFor (status) {
@@ -1414,8 +1566,19 @@ function registerCdpMigrationRoutes (router) {
 
     var searchTerm = String(req.query['reg-search'] || '').trim()
 
-    res.render(VIEW + '/registration/index', {
-      activeTab: normaliseTab(req.query.tab, ['pending', 'queried', 'granted', 'refused', 'cancelled'], 'pending'),
+    var activeTab = normaliseTab(req.query.tab, ['pending', 'queried', 'granted', 'refused', 'cancelled'], 'pending')
+
+    res.render(VIEW + '/registration/' + (filterVariant || 'index'), {
+      activeTab: activeTab,
+      // Variant only. The year options come from the data so a new
+      // registration year appears without a code change.
+      regFilters: regFilters,
+      regFilterOptions: isFilterVariant ? registrationFilterOptions() : null,
+      selectedRegFilters: regFilters
+        ? selectedRegistrationFilters(regFilters, req.query, '/' + version + BASE + '/registration/' + filterVariant,
+          null, producerType)
+        : null,
+      regFilterQuery: regFilters ? registrationFilterQuery(regFilters) : '',
       producerType: producerType,
       pendingTab: tabFor('Pending'),
       queriedTab: tabFor('Queried'),
@@ -1425,6 +1588,13 @@ function registerCdpMigrationRoutes (router) {
       // re-submission in the pot — the same model CSoC uses. The panel carries
       // a Re-submission status column so a regulator can see who still owes one.
       cancelledTab: tabFor('Cancelled'),
+      // Filter variants only: no tabs, so every status in one list, newest
+      // first, under the filters.
+      submissionsList: isFilterVariant
+        ? buildTab(scoped.filter(function (r) {
+          return REG_FILTER_STATUSES.indexOf(r.registrationStatus) !== -1
+        }).sort(sort))
+        : null,
       searchTerm: searchTerm,
       // Searched across every lane, not only this one — see allRegistrations.
       // Per-field matching rules — see searchRegistrations.

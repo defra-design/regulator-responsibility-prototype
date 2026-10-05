@@ -1,0 +1,144 @@
+{# ============================================================
+   Registration filter — MoJ filter-a-list
+
+   Shared by the two filter design variants of the registration list:
+     filterLayout 'stacked'  index--moj-filter       — panel above the
+                             list, closed behind Show filter at every width
+     filterLayout 'side'     index--moj-filter-side  — MoJ's own layout:
+                             panel beside the list, open on desktop
+   Neither has status tabs: submission status is a filter and the list is
+   one table.
+
+   Expects: filterLayout, pagePath, producerType, searchTerm, regFilters,
+   regFilterOptions, selectedRegFilters, submissionsList
+   Optional: actionBarExtraHtml
+   ============================================================ #}
+{% set isStacked = filterLayout == "stacked" %}
+{% set filterLabels = {
+  submissionStatus: "Submission status",
+  year: "Relevant year",
+  submissionType: "Submission type"
+} %}
+{% set submissionTypeLabels = { original: "Submission", resubmission: "Re-submission" } %}
+
+{% set submissionStatusItems = [] %}
+{% for st in regFilterOptions.submissionStatuses %}
+  {% set submissionStatusItems = (submissionStatusItems.push({ value: st, text: st, checked: st in regFilters.submissionStatus }), submissionStatusItems) %}
+{% endfor %}
+{% set yearItems = [] %}
+{% for y in regFilterOptions.years %}
+  {% set yearItems = (yearItems.push({ value: y, text: y, checked: y in regFilters.year }), yearItems) %}
+{% endfor %}
+{% set submissionTypeItems = [] %}
+{% for t in regFilterOptions.submissionTypes %}
+  {% set submissionTypeItems = (submissionTypeItems.push({ value: t, text: submissionTypeLabels[t], checked: t in regFilters.submissionType }), submissionTypeItems) %}
+{% endfor %}
+
+{# Medium legends, as in MoJ's filter-a-list example. No count on each
+   option: they stop adding up once more than one filter is ticked, and the
+   "N submissions" line above the list is the count that stays accurate. Stacked, the panel is the page's width, so each group is one row
+   of small inline checkboxes. Beside the list it is a narrow column, so the
+   options stack at standard size. #}
+{# GOV.UK has no inline checkboxes; .v3-filter-layout--stacked lays them in a row. #}
+{% set checkboxClasses = "govuk-checkboxes--small" if isStacked else "" %}
+{% set filterGroups = [
+  { key: "submissionStatus", name: "o2r-filter-submission-status", items: submissionStatusItems },
+  { key: "year", name: "o2r-filter-year", items: yearItems },
+  { key: "submissionType", name: "o2r-filter-submission-type", items: submissionTypeItems }
+] %}
+{% set filterOptionsHtml %}
+  {% for group in filterGroups %}
+    {{ govukCheckboxes({
+      idPrefix: group.name,
+      name: group.name,
+      classes: checkboxClasses,
+      fieldset: { legend: { text: filterLabels[group.key], classes: "govuk-fieldset__legend--m" } },
+      hint: { text: "Select all that apply" },
+      items: group.items
+    }) }}
+  {% endfor %}
+{% endset %}
+
+{# Tags come from the route as values and hrefs; the label is chosen here. #}
+{% set selectedFilters = null %}
+{% if selectedRegFilters %}
+  {% set selectedCategories = [] %}
+  {% for category in selectedRegFilters.categories %}
+    {% set tagItems = [] %}
+    {% for item in category.items %}
+      {% set tagItems = (tagItems.push({
+        text: submissionTypeLabels[item.value] if category.key == "submissionType" else item.value,
+        href: item.href
+      }), tagItems) %}
+    {% endfor %}
+    {% set selectedCategories = (selectedCategories.push({
+      heading: { text: filterLabels[category.key] },
+      items: tagItems
+    }), selectedCategories) %}
+  {% endfor %}
+  {% set selectedFilters = {
+    heading: { text: "Selected filters" },
+    clearLink: { text: "Clear filters", href: selectedRegFilters.clearHref },
+    categories: selectedCategories
+  } %}
+{% endif %}
+
+{# MoJ's FilterToggleButton puts its Show / Hide button here. Stacked, it sits
+   above the panel, because the panel opens above the list. Side by side, it
+   heads the list column, as in MoJ's pattern. #}
+{# actionBarExtraHtml, when the page sets it, follows the toggle in the same
+   row — the compact variant puts its download button there. #}
+{% set actionBarHtml %}
+  <div class="moj-action-bar{% if isStacked %} v3-filter-action-bar--stacked govuk-!-margin-top-6{% endif %}">
+    <div class="moj-action-bar__filter"></div>
+    {{ actionBarExtraHtml | safe if actionBarExtraHtml }}
+  </div>
+{% endset %}
+{% if isStacked %}{{ actionBarHtml | safe }}{% endif %}
+
+<div class="moj-filter-layout v3-filter-layout {{ 'v3-filter-layout--stacked' if isStacked else 'v3-filter-layout--side' }}">
+  <div class="moj-filter-layout__filter" id="o2r-filter-panel">
+    <form method="get" action="{{ pagePath }}" novalidate>
+      <input type="hidden" name="producer-type" value="{{ producerType }}">
+      {% if searchTerm %}<input type="hidden" name="reg-search" value="{{ searchTerm }}">{% endif %}
+      {{ mojFilter({
+        heading: { text: "Filter options" },
+        selectedFilters: selectedFilters,
+        optionsHtml: filterOptionsHtml
+      }) }}
+    </form>
+  </div>
+
+  <div class="moj-filter-layout__content">
+    {% if not isStacked %}{{ actionBarHtml | safe }}{% endif %}
+    {% include "v3/cdp-migration/registration/includes/submissions-list.njk" %}
+  </div>
+</div>
+
+{# FilterToggleButton is exported by MoJ Frontend but initAll does not
+   start it, so it is created here. The wrapper, not .moj-filter, is the
+   root so the empty column collapses with it.
+
+   Stacked: bigModeMediaQuery never matches, so the panel collapses at every
+   width, and opens on desktop only when filters are in use, so the selected
+   tags are in view.
+   Side: MoJ's breakpoint — open on desktop with a Hide filter button, an
+   overlay behind Show filter below desktop. #}
+<script type="module">
+  import { FilterToggleButton } from '/plugin-assets/%40ministryofjustice%2Ffrontend/moj/moj-frontend.min.js'
+  var $panel = document.getElementById('o2r-filter-panel')
+  if ($panel) {
+    {% if isStacked %}
+    var toggle = new FilterToggleButton($panel, {
+      bigModeMediaQuery: 'not all',
+      startHidden: true
+    })
+    {% if selectedRegFilters %}
+    if (window.matchMedia('(min-width: 48.0625em)').matches) toggle.showMenu()
+    {% endif %}
+    {% else %}
+    // startHidden defaults to true, which would close it even on desktop.
+    new FilterToggleButton($panel, { startHidden: false })
+    {% endif %}
+  }
+</script>

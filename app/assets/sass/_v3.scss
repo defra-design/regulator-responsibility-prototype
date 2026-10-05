@@ -186,6 +186,127 @@
     }
   }
 
+  // MoJ filter layout, used by the two registration filter variants in
+  // cdp-migration/registration/ (index--moj-filter, index--moj-filter-side).
+  .v3-filter-layout {
+    // MoJ's Sass points its icons at /assets/images/, which this kit does not
+    // serve; the plugin serves them under /plugin-assets/.
+    $moj-plugin-images: "/plugin-assets/%40ministryofjustice%2Ffrontend/moj/assets/images/";
+
+    .moj-filter__close::before {
+      background-image: url("#{$moj-plugin-images}icon-close-cross-black.svg");
+    }
+
+    .moj-filter__tag::after {
+      background-image: url("#{$moj-plugin-images}icon-tag-remove-cross.svg");
+    }
+
+    .moj-filter__tag:hover::after {
+      background-image: url("#{$moj-plugin-images}icon-tag-remove-cross-white.svg");
+    }
+
+    // Every piece of text in the filter panel at 16px. Weights are untouched.
+    .moj-filter {
+      .govuk-heading-m,
+      .govuk-heading-s,
+      .govuk-fieldset__legend,
+      .govuk-label,
+      .govuk-hint,
+      .govuk-button,
+      .moj-filter__close,
+      p {
+        @include govuk-font-size($size: 16);
+      }
+    }
+  }
+
+  // Panel beside the list at MoJ's own minimum width (MoJ lets it grow to
+  // 385px), so the table keeps more of the page.
+  .v3-filter-layout--side {
+    .moj-filter-layout__filter {
+      @include govuk-media-query(desktop) {
+        max-width: 260px;
+        margin-right: govuk-spacing(6);
+      }
+    }
+  }
+
+  // The compact variant's action bar, which sits above the stacked layout:
+  // Show filter first in the row, the download button after it, no divider.
+  // MoJ floats the toggle right below desktop and draws a keyline after it
+  // on desktop.
+  .v3-filter-action-bar--stacked .moj-action-bar__filter {
+    float: none;
+    margin-right: govuk-spacing(2);
+    padding-right: 0;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  // Panel above the list rather than beside it, so an open filter never
+  // narrows the table. Below desktop MoJ's own overlay still applies.
+  .v3-filter-layout--stacked {
+    .moj-filter-layout__filter {
+      @include govuk-media-query(desktop) {
+        float: none;
+        max-width: none;
+        margin-right: 0;
+        margin-bottom: govuk-spacing(6);
+      }
+    }
+
+    // Selected filters in a row — each category's heading beside its tags —
+    // rather than stacked. The heading row still spans the panel.
+    .moj-filter__selected {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: govuk-spacing(2);
+    }
+
+    .moj-filter__selected-heading {
+      flex: 0 0 100%;
+    }
+
+    .moj-filter__selected .moj-filter-tags {
+      margin-right: govuk-spacing(4);
+      margin-bottom: 0;
+    }
+
+    .moj-filter__selected .moj-filter-tags li:last-child {
+      margin-right: 0;
+    }
+
+    // Each group's options in one row. GOV.UK has an inline modifier for
+    // radios but not checkboxes, so this does the same for checkboxes.
+    .govuk-checkboxes {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: govuk-spacing(6);
+    }
+
+    // Each option keeps its label on one line. GOV.UK caps the label at the
+    // item's width less the box, which wraps it when the item sizes to its
+    // content.
+    .govuk-checkboxes__item {
+      flex: 0 0 auto;
+    }
+
+    .govuk-checkboxes__label {
+      max-width: none;
+    }
+
+    // On desktop the Hide filter button sits just above the panel, so MoJ's
+    // Close would be a second control for the same thing.
+    @include govuk-media-query(desktop) {
+      .moj-filter__header-action {
+        display: none;
+      }
+    }
+  }
+
   .v3-search-flush--full-width {
     .govuk-form-group {
       flex: 1 1 100%;
@@ -702,87 +823,92 @@
   // Design variant: MoJ filter tags (certificates--moj-filters)
   // ============================================================
 
-  // MoJ filter panel structural styles
-  // (complements any moj-frontend CSS already loaded)
-  .moj-filter {
-    border: 1px solid $govuk-border-colour;
-    margin-bottom: govuk-spacing(6);
-  }
-
-  .moj-filter__header {
-    background-color: govuk-colour("light-grey");
-    border-bottom: 1px solid $govuk-border-colour;
-    padding: govuk-spacing(3);
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-
-    .govuk-heading-m {
-      margin-bottom: 0;
+  // Scoped to that page's filter column. Unscoped, these restyled every MoJ
+  // filter in v3 and broke MoJ's own layout on the registration filter
+  // variants in cdp-migration/registration/.
+  .v3-coc-moj-filters {
+    // MoJ filter panel structural styles
+    // (complements any moj-frontend CSS already loaded)
+    .moj-filter {
+      border: 1px solid $govuk-border-colour;
+      margin-bottom: govuk-spacing(6);
     }
-  }
 
-  .moj-filter__header-title,
-  .moj-filter__header-action {
-    display: inline-block;
-  }
+    .moj-filter__header {
+      background-color: govuk-colour("light-grey");
+      border-bottom: 1px solid $govuk-border-colour;
+      padding: govuk-spacing(3);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
 
-  .moj-filter__content {
-    padding: govuk-spacing(3);
-  }
-
-  .moj-filter__selected {
-    margin-bottom: govuk-spacing(4);
-    padding-bottom: govuk-spacing(4);
-    border-bottom: 1px solid $govuk-border-colour;
-  }
-
-  .moj-filter__selected-heading {
-    .govuk-heading-s {
-      margin-bottom: govuk-spacing(2);
+      .govuk-heading-m {
+        margin-bottom: 0;
+      }
     }
-  }
 
-  .moj-filter__options {
-    // Standard spacing between filter sections
-    .govuk-form-group {
+    .moj-filter__header-title,
+    .moj-filter__header-action {
+      display: inline-block;
+    }
+
+    .moj-filter__content {
+      padding: govuk-spacing(3);
+    }
+
+    .moj-filter__selected {
       margin-bottom: govuk-spacing(4);
-    }
-  }
-
-  // Active filter chips (tags that can be removed)
-  .moj-filter-tags {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: govuk-spacing(1);
-  }
-
-  .moj-filter__tag {
-    display: inline-block;
-    padding: govuk-spacing(1) govuk-spacing(2);
-    background-color: govuk-colour("blue");
-    color: govuk-colour("white");
-    @include govuk-font(16);
-    text-decoration: none;
-
-    &::after {
-      content: " \00d7"; // multiplication sign as close indicator
-      font-weight: bold;
+      padding-bottom: govuk-spacing(4);
+      border-bottom: 1px solid $govuk-border-colour;
     }
 
-    &:hover {
-      background-color: darken(govuk-colour("blue"), 10%);
+    .moj-filter__selected-heading {
+      .govuk-heading-s {
+        margin-bottom: govuk-spacing(2);
+      }
+    }
+
+    .moj-filter__options {
+      // Standard spacing between filter sections
+      .govuk-form-group {
+        margin-bottom: govuk-spacing(4);
+      }
+    }
+
+    // Active filter chips (tags that can be removed)
+    .moj-filter-tags {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: govuk-spacing(1);
+    }
+
+    .moj-filter__tag {
+      display: inline-block;
+      padding: govuk-spacing(1) govuk-spacing(2);
+      background-color: govuk-colour("blue");
       color: govuk-colour("white");
-    }
+      @include govuk-font(16);
+      text-decoration: none;
 
-    &:focus {
-      outline: 3px solid $govuk-focus-colour;
-      outline-offset: 0;
-      color: govuk-colour("black");
-      background-color: $govuk-focus-colour;
+      &::after {
+        content: " \00d7"; // multiplication sign as close indicator
+        font-weight: bold;
+      }
+
+      &:hover {
+        background-color: darken(govuk-colour("blue"), 10%);
+        color: govuk-colour("white");
+      }
+
+      &:focus {
+        outline: 3px solid $govuk-focus-colour;
+        outline-offset: 0;
+        color: govuk-colour("black");
+        background-color: $govuk-focus-colour;
+      }
     }
   }
 

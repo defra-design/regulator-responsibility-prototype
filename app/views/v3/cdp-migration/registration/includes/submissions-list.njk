@@ -1,0 +1,83 @@
+{# ============================================================
+   Registration submissions — one list, no tabs
+
+   Used by index--moj-filter-side, where submission status is a
+   filter rather than a set of tabs. Every status is in one table,
+   newest first, so the status is a column. Columns and cells are
+   carried from submissions-tabs.njk.
+
+   Expects:
+     submissionsList     { data, count } — already filtered by the route
+     selectedRegFilters  for the empty state's Clear filters link
+     version
+   ============================================================ #}
+
+<p class="govuk-body-l govuk-!-margin-bottom-4">
+  <strong>{{ submissionsList.count }}</strong> submission{{ "s" if submissionsList.count != 1 }}
+</p>
+
+{% if submissionsList.data and submissionsList.data.length > 0 %}
+  {# Horizontal scroll on narrow viewports so the table never overflows the page. #}
+  <div class="v3-table-scroll">
+  <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
+    <caption class="govuk-table__caption govuk-visually-hidden">Submissions</caption>
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="none">Organisation name</th>
+        <th class="govuk-table__header" scope="col" aria-sort="none">Organisation ID</th>
+        <th class="govuk-table__header" scope="col" aria-sort="none">Reference number</th>
+        {# descending must match the route's newest-first sort — MoJ's
+           sortable table honours aria-sort on init, it does not re-sort. #}
+        <th class="govuk-table__header" scope="col" aria-sort="descending" data-type="date">Date submitted</th>
+        <th class="govuk-table__header" scope="col" aria-sort="none">Relevant year</th>
+        <th class="govuk-table__header" scope="col" aria-sort="none">Submission status</th>
+        {# A re-submission's own status; other rows show a dash. #}
+        <th class="govuk-table__header" scope="col" aria-sort="none">Re-submission status</th>
+      </tr>
+    </thead>
+    <tbody class="govuk-table__body">
+      {% for reg in submissionsList.data %}
+        <tr class="govuk-table__row">
+          {# Link cells need data-sort-value or MoJ's sortable table sorts on the markup. #}
+          <td class="govuk-table__cell" data-sort-value="{{ reg.orgName | lower }}"><a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/cdp-migration/registration/registration-details?ref={{ reg.refNumber | urlencode }}{% if reg.size %}&size={{ reg.size }}{% endif %}">{{ reg.orgName }}</a></td>
+          <td class="govuk-table__cell">{{ reg.orgId }}</td>
+          <td class="govuk-table__cell">{{ reg.refNumber }}</td>
+          <td class="govuk-table__cell" data-sort-value="{{ reg.submissionDateIso }}">{{ reg.date or '—' }}</td>
+          <td class="govuk-table__cell">{{ reg.year or '—' }}</td>
+          {# shownStatus / shownResubmissionStatus come from the route
+             (withShownStatuses): a re-submission shows its original's status
+             here and its own in the next column. #}
+          <td class="govuk-table__cell" data-sort-value="{{ reg.shownStatus }}">
+            {{ govukTag({ text: reg.shownStatus, classes: reg.shownStatusClass + " govuk-!-font-size-16" }) }}
+          </td>
+          {# Tags are indicators, never controls — no link wrapped around them. #}
+          <td class="govuk-table__cell" data-sort-value="{{ reg.shownResubmissionStatus or 'zzz' }}">
+            {% if reg.shownResubmissionStatus %}
+              {{ govukTag({ text: reg.shownResubmissionStatus, classes: reg.shownResubmissionStatusClass + " govuk-!-font-size-16" }) }}
+            {% else %}
+              —
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+
+  {# Visual pagination is layered on by application.js
+     (PaginatedSortableTable) — driven by the data-paginate-rows
+     attribute on the table above. #}
+
+{% else %}
+  {% if selectedRegFilters %}
+    {# Wording carried from the v1 list's empty state. #}
+    <p class="govuk-body">No submissions match your filters.</p>
+    <p class="govuk-body">
+      <a href="{{ selectedRegFilters.clearHref }}" class="govuk-link">Clear filters</a> to see all submissions.
+    </p>
+  {% else %}
+    {# Nothing filtered and nothing submitted in this lane. The tabbed list's
+       empty state ("No pending submissions.") without the status. #}
+    <p class="govuk-body">No submissions.</p>
+  {% endif %}
+{% endif %}
