@@ -18,7 +18,7 @@
 
   params:
     organisationName  {string}  logo lock-up text; use <br> to control wrapping
-    homepageUrl       {string}  where the lock-up links to (default "/")
+    homepageUrl       {string}  no longer used: the lock-up is not a link
     organisation      {string}  the organisation the signed-in person works
                                 for, shown top right. Plain text, not a link —
                                 it says where you are, it is not somewhere to
@@ -34,9 +34,11 @@
   <div class="govuk-width-container">
     <div class="defra-internal-header__main">
       <div class="defra-internal-header__logo">
-        <a class="defra-internal-header__logo-link" href="{{ params.homepageUrl | default('/') }}">
+        {# Not a link: the lock-up is the department's mark, not a way home.
+           The service name in the navigation below links to the start. #}
+        <span class="defra-internal-header__logo-link">
           {{ params.organisationName | default("Department for Environment,<br>Food &amp; Rural Affairs") | safe }}
-        </a>
+        </span>
       </div>
       {% if params.organisation %}
         <p class="defra-internal-header__organisation">{{ params.organisation }}</p>
