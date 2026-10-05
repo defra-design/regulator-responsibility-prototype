@@ -9,12 +9,12 @@
     {# Each entry links to the submission it was taken on — a cancelled one
        opens its frozen snapshot, the live one opens the certificate. The
        submission the page is showing has no link (the route leaves viewUrl
-       off). One row per submission: the route says where each ended up. #}
+       off). One row per submission: the route says where each ended up.
+       Every link opens in a new tab, on every page this table is on, so the
+       regulator never loses the page they came from. #}
     {% set viewLinkHtml %}
-      {% if entry.viewUrl and entry.opensInNewTab %}
+      {% if entry.viewUrl %}
         <a href="{{ entry.viewUrl }}" class="govuk-link govuk-link--no-visited-state" target="_blank" rel="noreferrer noopener">View submission<span class="govuk-visually-hidden"> from {{ dateText }}</span> (opens in new tab)</a>
-      {% elif entry.viewUrl %}
-        <a href="{{ entry.viewUrl }}" class="govuk-link govuk-link--no-visited-state">View submission<span class="govuk-visually-hidden"> from {{ dateText }}</span></a>
       {% endif %}
     {% endset %}
 

@@ -387,8 +387,6 @@ function addSubmissionLinks (items, events, cert, urls) {
     if (item.kind !== 'system') return
     if (LINKED_ACTIVITY_EVENTS.indexOf(item.event) === -1) return
     item.viewUrl = i <= lastCancel ? urls.snapshotUrl : liveUrl
-    // A cancelled submission opens in a new tab, beside the certificate.
-    item.opensInNewTab = i <= lastCancel
   })
 }
 

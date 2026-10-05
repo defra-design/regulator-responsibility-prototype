@@ -129,7 +129,9 @@
 
       <hr class="govuk-section-break govuk-section-break--l">
 
-      {# Activity — system events + case notes (allocation extra) #}
+      {# Activity — system events + case notes (allocation extra). Each
+         submission event links to the submission it was taken on. #}
+      {% set showViewColumn = true %}
       {% include "v3/includes/allocation/activity.njk" %}
 
       {# Action buttons (Accept / Cancel) — allocation flow.

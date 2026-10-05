@@ -132,9 +132,9 @@ function buildCurrentYearSubmissions (cert) {
 //
 // viewing says which submission the page is showing: a cancellation's index,
 // oldest first, or null for the current submission. Its row carries no link,
-// because that submission is the page already open. From the details page the
-// cancelled submissions open in a new tab, so the regulator can read one side
-// by side with the certificate without losing their place.
+// because that submission is the page already open. Every other row's link
+// opens in a new tab (the template does that), so the regulator can read one
+// side by side with the page they came from without losing their place.
 //
 // Each cancelled submission links to its own snapshot by ?cancellation=, so a
 // producer cancelled twice opens the right one.
@@ -165,8 +165,7 @@ function buildCurrentYearHistory (cert, viewing) {
         time: cancelled.time || null,
         by: cancelled.by || null,
         reason: cancelled.reason || null,
-        viewUrl: viewUrl,
-        opensInNewTab: onDetails
+        viewUrl: viewUrl
       })
       return
     }
@@ -181,8 +180,7 @@ function buildCurrentYearHistory (cert, viewing) {
         date: submitted ? submission.date : null,
         time: submitted ? cert.submissionTime : null,
         by: submitted && cert.signer ? cert.signer.name : null,
-        viewUrl: viewUrl,
-        opensInNewTab: false
+        viewUrl: viewUrl
       })
     }
   })
