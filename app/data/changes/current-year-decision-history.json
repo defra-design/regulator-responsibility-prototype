@@ -10,36 +10,36 @@
   "milestones": [
     "coc-iteration-1"
   ],
-  "why": "The Current year table listed one row per submission, so an acceptance that was later cancelled disappeared, and submissions nobody had decided yet were mixed in with the decisions.\n\n**What changed**\n\n- One row per decision (Accepted or Cancelled), not one per submission.\n- Pending and not submitted submissions no longer appear.\n- Date is now Date actioned, the date and time of the decision. Status is now Action.\n- Only cancellations link to a submission.\n- A cancelled submission's page shows the history only up to that cancellation.\n\nThe full logic is under Business rules, for a BA to review.",
+  "why": "The Current year table showed one row per submission. That hid acceptances that were later cancelled, and mixed undecided submissions in with decisions.\n\n**What changed**\n\n- One row per decision, newest first.\n- Date is now Date actioned. Status is now Action.\n- Only cancellations link.\n- A cancelled submission's page stops at its own cancellation.",
   "userStories": [
-    "As a regulator reviewing a certificate, I want to see every decision made on this organisation's submissions this year, so that I understand its history before I decide.",
-    "As a regulator, I want to see when each decision was made and who made it, so that I can follow up with the right colleague.",
+    "As a regulator reviewing a certificate, I want to see every decision on this organisation's submissions this year, so that I understand its history.",
+    "As a regulator, I want to see when each decision was made and by whom, so that I can follow up.",
     "As a regulator, I want to open a cancelled submission from the history, so that I can see what was sent and why it was cancelled.",
-    "As a regulator looking at a cancelled submission, I want its history to stop at that cancellation, so that I see it as it stood at the time."
+    "As a regulator looking at a cancelled submission, I want its history to stop at that cancellation, so that I see it as it stood then."
   ],
   "processDiagrams": [
     {
       "title": "How a submission adds rows to the Current year",
-      "description": "Only a regulator's decision adds a row. An Accepted row stays in the history if the submission is cancelled later.",
+      "description": "Only a decision adds a row. An Accepted row stays if the submission is cancelled later.",
       "mermaid": "flowchart TD\n  A([Organisation submits]) --> B[Pending or queried: no row]\n  B --> C{Regulator decides}\n  C -->|Accept| D[Accepted row added]\n  C -->|Cancel| E[Cancelled row added, with the reason]\n  D -->|Cancelled later| E\n  D -->|Not cancelled| G([Stays the current submission])\n  E --> F([Organisation re-submits])\n  F --> B\n  classDef pending fill:#bbd4ea,stroke:#0c2d4a,color:#0c2d4a\n  classDef cancelled fill:#fff7bf,stroke:#594d00,color:#594d00\n  classDef accepted fill:#cce2d8,stroke:#005a30,color:#005a30\n  class B pending\n  class D accepted\n  class E cancelled"
     },
     {
       "title": "Does a row show the View submission link?",
-      "description": "Checked for every row in the table.",
+      "description": "Checked for every row.",
       "mermaid": "flowchart TD\n  A([Row in the Current year table]) --> B{Action}\n  B -->|Accepted| C[No link]\n  C -.- C1[Either void because it was cancelled later, or the current submission being looked at]\n  B -->|Cancelled| D{Is it the submission already open?}\n  D -->|Yes| E[No link]\n  D -->|No| F[View submission link, opens in a new tab]"
     },
     {
       "title": "What a cancelled submission's page lists",
-      "description": "The page is a snapshot of the history as it stood when that submission was cancelled.",
+      "description": "The page is a snapshot of the history when that submission was cancelled.",
       "mermaid": "flowchart TD\n  A([Open a cancelled submission]) --> B[Take this year's decisions]\n  B --> C{Made after this submission's cancellation?}\n  C -->|Yes| D[Not listed]\n  C -->|No| E[Listed, newest at the top]\n  E --> F{This submission's own cancellation?}\n  F -->|Yes| G[Listed with no link]\n  F -->|No| H[Link rules as normal]"
     },
     {
       "title": "Example: organisation 100167",
-      "description": "Newest first, as the page shows them. The first cancelled submission's page lists only the 10 November cancellation. The second cancelled submission's page and the certificate page list all three decisions.",
+      "description": "Newest first, as on the page. The first cancelled submission's page lists only 10 November. The second's, and the certificate page, list all three decisions.",
       "mermaid": "flowchart TD\n  S3([Submission 3 pending: no row]) ~~~ X2[8 January 2027: submission 2 cancelled]\n  X2 ~~~ A2[20 December 2026: submission 2 accepted]\n  A2 ~~~ X1[10 November 2026: submission 1 cancelled]\n  classDef pending fill:#bbd4ea,stroke:#0c2d4a,color:#0c2d4a\n  classDef cancelled fill:#fff7bf,stroke:#594d00,color:#594d00\n  classDef accepted fill:#cce2d8,stroke:#005a30,color:#005a30\n  class S3 pending\n  class A2 accepted\n  class X1,X2 cancelled"
     }
   ],
-  "businessRules": "### Which rows appear\n\n- One row each time a regulator accepted or cancelled one of the organisation's submissions in the obligation year.\n- A submission accepted and later cancelled gets two rows, one per decision.\n- Pending, queried and not submitted submissions add no row.\n- Newest decision at the top.\n- With no decisions, the section says \"No previous submissions\" instead of a table.\n\n### Columns\n\n| Column | What it shows | If missing |\n|---|---|---|\n| Date actioned | Date and time of the decision, for example \"20 December 2026 at 09:00\". Not the date the organisation submitted. | No data |\n| Action | Accepted (teal tag) or Cancelled (yellow tag) | — |\n| By | The regulator who made the decision | No data |\n| Reason | The reason given for a cancellation | Not applicable on an acceptance |\n| View submission | Link to that submission, opening in a new tab | No link (see below) |\n\n### When the View submission link shows\n\n| Row | Link |\n|---|---|\n| Cancelled, another submission | Yes, to that cancelled submission |\n| Cancelled, the submission being viewed | No, it is already open |\n| Accepted | Never. Either the acceptance has since been made void by a cancellation, or it is the current status, so it is the submission already being looked at |\n\n### Cancelled submission page\n\n- Shows the same Current year section, as a snapshot.\n- It lists decisions up to and including that submission's own cancellation.\n- Anything after it, such as a later acceptance, cancellation or re-submission, is not listed.\n\n### Example: organisation 100167\n\n| Page | Rows shown |\n|---|---|\n| Certificate details | Cancelled 8 January 2027 (link), Accepted 20 December 2026, Cancelled 10 November 2026 (link) |\n| First cancelled submission | Cancelled 10 November 2026 only |\n| Second cancelled submission | All three, with only the 10 November cancellation linked |",
+  "businessRules": "### Which rows appear\n\n- One row for each accept or cancel decision in the obligation year.\n- Accepted then cancelled gives two rows.\n- Pending, queried and not submitted add no row.\n- Newest first.\n- No decisions: \"No previous submissions\".\n\n### Columns\n\n| Column | Shows | If missing |\n|---|---|---|\n| Date actioned | Date and time of the decision, not of the submission | No data |\n| Action | Accepted (teal) or Cancelled (yellow) tag | — |\n| By | Regulator who decided | No data |\n| Reason | Cancellation reason | Not applicable on an acceptance |\n| View submission | Link, opens in a new tab | See below |\n\n### When the View submission link shows\n\n| Row | Link |\n|---|---|\n| Cancelled, another submission | Yes |\n| Cancelled, the submission open | No |\n| Accepted | Never: either void because it was cancelled later, or the current submission being looked at |\n\n### Cancelled submission page\n\n- Lists decisions up to and including its own cancellation, nothing after.\n- Its own cancellation has no link.",
   "pages": [
     {
       "label": "Certificate details — organisation 100167",
