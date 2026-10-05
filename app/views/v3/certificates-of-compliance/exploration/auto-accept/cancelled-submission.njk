@@ -55,7 +55,7 @@
       {% set statusRows = [] %}
       {% set statusRows = (statusRows.push({ key: { text: "Recycling obligations" }, value: { html: obligationTagHtml } }), statusRows) %}
       {% set statusRows = (statusRows.push({ key: { text: docType + " status" }, value: { html: cancelledTagHtml } }), statusRows) %}
-      {% set statusRows = (statusRows.push({ key: { text: "Submitted" }, value: { text: submittedText } }), statusRows) %}
+      {% set statusRows = (statusRows.push({ key: { text: "Submitted on" }, value: { text: submittedText } }), statusRows) %}
       {% if cert.reviewedBy %}
         {% set statusRows = (statusRows.push({ key: { text: "Cancelled by" }, value: { text: cert.reviewedBy } }), statusRows) %}
       {% endif %}

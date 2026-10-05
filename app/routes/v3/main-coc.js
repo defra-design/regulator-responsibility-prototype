@@ -2059,16 +2059,24 @@ function registerMainCocRoutes (router) {
     var isCurrent = cert.reviewStatus === 'Cancelled' &&
       entry === cancellations[cancellations.length - 1]
 
+    // When this submission arrived — the same worked-out date the history
+    // table and the Download all CSV give it (buildEventLog), so all three
+    // agree. Its time is known only when the date is the certificate's own.
+    var cancelledEvents = cocUtils.buildEventLog(cert, submissionUrlsFor(cert)).filter(function (event) {
+      return event.action === 'Cancelled'
+    })
+    var submittedOn = (cancelledEvents[cancellations.indexOf(entry)] || {}).submittedDateIso || null
+    var ownDate = cert.submissionDate ? String(cert.submissionDate).split('T')[0] : null
+    var keepsTime = isCurrent && submittedOn && submittedOn === ownDate
+
     var snapshot = Object.assign({}, cert, {
       reviewStatus: 'Cancelled',
       reviewedBy: entry.by || null,
       reviewDate: entry.date || null,
       actionTime: entry.time || null,
       cancelReason: entry.reason || cert.cancelReason || null,
-      // A closed submission's own submission date is not in the data model —
-      // see buildCurrentYearSubmissions. Blank rather than borrowed.
-      submissionDate: isCurrent ? cert.submissionDate : null,
-      submissionTime: isCurrent ? cert.submissionTime : null,
+      submissionDate: submittedOn,
+      submissionTime: keepsTime ? cert.submissionTime : null,
       // The whole current year, with this submission's own rows unlinked.
       submissionHistory: buildCurrentYearHistory(cert, cancellations.indexOf(entry))
     })
