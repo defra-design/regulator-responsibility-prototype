@@ -1,0 +1,97 @@
+{
+  "title": "Current year history",
+  "description": "What the Current year section shows on a certificate and on each cancelled submission, scenario by scenario.",
+  "topic": "certificates-of-compliance",
+  "slug": "current-year-history",
+  "date": "2026-10-05",
+  "changes": ["current-year-decision-history"],
+  "scenarios": [
+    {
+      "name": "No decisions yet",
+      "description": "Organisation 100032 has submitted once and is waiting for a decision.",
+      "steps": [
+        {
+          "id": "details",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100032",
+          "label": "Certificate details",
+          "note": "Pending, so no rows: No previous submissions"
+        }
+      ]
+    },
+    {
+      "name": "Accepted, never cancelled",
+      "description": "Organisation 105226's only submission was accepted.",
+      "steps": [
+        {
+          "id": "details",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=105226",
+          "label": "Certificate details",
+          "note": "One Accepted row, no link: it is the submission being looked at"
+        }
+      ]
+    },
+    {
+      "name": "Cancelled, then re-submitted and accepted",
+      "description": "Organisation 100455's first submission was cancelled. Its re-submission was accepted.",
+      "steps": [
+        {
+          "id": "details",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100455",
+          "label": "Certificate details",
+          "note": "Accepted (no link) above Cancelled (link)",
+          "next": [ { "click": "main a[href*=\"cancellation=0\"]", "label": "View submission" } ]
+        },
+        {
+          "id": "snapshot",
+          "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100455&cancellation=0",
+          "label": "Cancelled submission",
+          "note": "Snapshot: only its own cancellation, the later acceptance is not listed"
+        }
+      ]
+    },
+    {
+      "name": "Accepted, then cancelled: first cancelled submission",
+      "description": "Organisation 100167 was cancelled, re-submitted and accepted, then cancelled again. It has re-submitted and is pending.",
+      "steps": [
+        {
+          "id": "details",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100167",
+          "label": "Certificate details",
+          "note": "Three decisions: both cancellations link, the acceptance does not",
+          "next": [ { "click": "main a[href*=\"cancellation=0\"]", "label": "View submission, 10 November" } ]
+        },
+        {
+          "id": "snapshot-1",
+          "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100167&cancellation=0",
+          "label": "First cancelled submission",
+          "note": "Snapshot: only the 10 November cancellation"
+        }
+      ]
+    },
+    {
+      "name": "Accepted, then cancelled: second cancelled submission",
+      "description": "The same organisation, opening the submission that was accepted and later cancelled.",
+      "steps": [
+        {
+          "id": "details",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100167",
+          "label": "Certificate details",
+          "next": [ { "click": "main a[href*=\"cancellation=1\"]", "label": "View submission, 8 January" } ]
+        },
+        {
+          "id": "snapshot-2",
+          "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100167&cancellation=1",
+          "label": "Second cancelled submission",
+          "note": "Snapshot: all three decisions up to its own cancellation, which has no link",
+          "next": [ { "click": "main a[href*=\"cancellation=0\"]", "label": "View submission, 10 November" } ]
+        },
+        {
+          "id": "snapshot-1",
+          "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100167&cancellation=0",
+          "label": "First cancelled submission",
+          "note": "Snapshot: only the 10 November cancellation"
+        }
+      ]
+    }
+  ]
+}
