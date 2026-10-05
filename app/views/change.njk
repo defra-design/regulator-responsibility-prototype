@@ -149,7 +149,7 @@
               <h2 id="where-it-changed" class="govuk-heading-m govuk-!-margin-top-6">{{ change.pagesHeading or "Where it changed" }}</h2>
               <ul class="govuk-list govuk-list--spaced">
                 {% for page in change.pages %}
-                  <li>
+                  <li{% if page.image %} class="govuk-!-margin-bottom-8"{% endif %}>
                     <a class="govuk-link" href="{{ page.url }}">{{ page.label }}</a>
                     {# Optional shot of what the page shows, e.g. one per scenario. #}
                     {% if page.image %}
