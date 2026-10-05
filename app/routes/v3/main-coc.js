@@ -124,63 +124,74 @@ function buildCurrentYearSubmissions (cert) {
 }
 
 // The Current year table on the details page and the cancelled submission page.
-// One row per submission, not per review decision: a decision such as an
-// acceptance goes stale as soon as the submission is cancelled, so the table
-// only says where each submission ended up. Earlier submissions are always
-// Cancelled, and carry that cancellation's date, regulator and reason. The
-// current one carries its own status, its submission date and its signer.
+// A record of what has happened this year, as the live service shows it: one
+// row for every acceptance and every cancellation, oldest first — including an
+// acceptance on a submission that was later cancelled (see orgId 100167). A
+// Pending or Not submitted submission has not been actioned, so it adds no row;
+// with nothing actioned, the table's empty state shows.
 //
-// viewing says which submission the page is showing: a cancellation's index,
-// oldest first, or null for the current submission. Its row carries no link,
-// because that submission is the page already open. Every other row's link
-// opens in a new tab (the template does that), so the regulator can read one
-// side by side with the page they came from without losing their place.
+// Date actioned is the date and time the regulator took the decision, not when
+// the producer sent the submission in. By is that regulator, and Reason the
+// cancellation's.
 //
-// Each cancelled submission links to its own snapshot by ?cancellation=, so a
-// producer cancelled twice opens the right one.
-// Returns the rows oldest first, like submissionHistory.
+// Only cancellations link, each to the snapshot of the submission it closed
+// (by ?cancellation=, so a producer cancelled twice opens the right one). The
+// cancellation of the submission the page is showing has no link, because that
+// is the page already open. Acceptances never link. Every link opens in a new
+// tab (the template does that), so the regulator keeps their place.
+//
+// An acceptance made in this session is an Accepted event in the history. One
+// in the data has no event — it is the cert's reviewDate, actionTime and
+// reviewedBy, added when the current submission is Accepted with no event.
+//
+// A cancelled submission's page is a snapshot: its Current year stops at that
+// submission's own cancellation, so nothing that happened after it — a later
+// acceptance, cancellation or re-submission — is listed there.
 function buildCurrentYearHistory (cert, viewing) {
   var urls = submissionUrlsFor(cert)
   var submissions = buildCurrentYearSubmissions(cert)
-  var onDetails = viewing === null || viewing === undefined
   var rows = []
+  var isSnapshot = viewing !== null && viewing !== undefined
 
   submissions.forEach(function (submission, index) {
+    if (isSnapshot && index > viewing) return
+
     // buildCurrentYearSubmissions always ends on the live (or owed) submission;
     // everything before it was cancelled.
     var isCurrent = index === submissions.length - 1
-    var isViewing = isCurrent ? onDetails : viewing === index
-    var viewUrl = null
-    if (!isViewing) {
-      viewUrl = isCurrent ? submission.viewUrl : urls.snapshotUrl + '&cancellation=' + index
-    }
 
-    if (!isCurrent) {
-      // A cancelled submission's events end on its cancellation.
-      var cancelled = submission.events[submission.events.length - 1]
-      rows.push({
-        status: submission.status,
-        statusClass: submission.statusClass,
-        date: cancelled.date || null,
-        time: cancelled.time || null,
-        by: cancelled.by || null,
-        reason: cancelled.reason || null,
-        viewUrl: viewUrl
-      })
-      return
-    }
+    submission.events.forEach(function (entry) {
+      if (entry.action === 'Accepted') {
+        rows.push({
+          status: 'Accepted',
+          statusClass: 'govuk-tag--teal',
+          date: entry.date || null,
+          time: entry.time || null,
+          by: entry.by || null,
+          viewUrl: null
+        })
+      } else if (entry.action === 'Cancelled') {
+        rows.push({
+          status: 'Cancelled',
+          statusClass: 'govuk-tag--yellow',
+          date: entry.date || null,
+          time: entry.time || null,
+          by: entry.by || null,
+          reason: entry.reason || null,
+          viewUrl: viewing === index ? null : urls.snapshotUrl + '&cancellation=' + index
+        })
+      }
+    })
 
-    // A producer that has never submitted has no current year to list yet —
-    // the table's empty state says so.
-    var submitted = submission.status !== 'Not submitted'
-    if (submitted || submissions.length > 1) {
+    var hasAcceptance = submission.events.some(function (e) { return e.action === 'Accepted' })
+    if (isCurrent && submission.status === 'Accepted' && !hasAcceptance) {
       rows.push({
-        status: submission.status,
-        statusClass: submission.statusClass,
-        date: submitted ? submission.date : null,
-        time: submitted ? cert.submissionTime : null,
-        by: submitted && cert.signer ? cert.signer.name : null,
-        viewUrl: viewUrl
+        status: 'Accepted',
+        statusClass: 'govuk-tag--teal',
+        date: cert.reviewDate || null,
+        time: cert.actionTime || null,
+        by: cert.reviewedBy || null,
+        viewUrl: null
       })
     }
   })
@@ -2064,7 +2075,10 @@ function registerMainCocRoutes (router) {
       return event.action === 'Cancelled'
     })
     var submittedOn = (cancelledEvents[cancellations.indexOf(entry)] || {}).submittedDateIso || null
-    var ownDate = cert.submissionDate ? String(cert.submissionDate).split('T')[0] : null
+    // Parsed the way buildEventLog parses it, so the two compare: the data
+    // holds display dates ('19 December 2026'), not ISO ones.
+    var ownParsed = cert.submissionDate ? new Date(cert.submissionDate) : null
+    var ownDate = ownParsed && !isNaN(ownParsed.getTime()) ? ownParsed.toISOString().split('T')[0] : null
     var keepsTime = isCurrent && submittedOn && submittedOn === ownDate
 
     var snapshot = Object.assign({}, cert, {

@@ -6,18 +6,19 @@
 
     {% set dateText = entry.date + (" at " + entry.time if entry.time else "") if entry.date else "" %}
 
-    {# Each entry links to the submission it was taken on — a cancelled one
-       opens its frozen snapshot, the live one opens the certificate. The
-       submission the page is showing has no link (the route leaves viewUrl
-       off). One row per submission: the route says where each ended up.
-       Every link opens in a new tab, on every page this table is on, so the
-       regulator never loses the page they came from. #}
+    {# One row per acceptance and cancellation. A cancellation links to the
+       frozen snapshot of the submission it closed; an acceptance, and the
+       cancellation of the submission the page is showing, have no link (the
+       route leaves viewUrl off). Every link opens in a new tab, on every page
+       this table is on, so the regulator never loses the page they came from. #}
     {% set viewLinkHtml %}
       {% if entry.viewUrl %}
         <a href="{{ entry.viewUrl }}" class="govuk-link govuk-link--no-visited-state" target="_blank" rel="noreferrer noopener">View submission<span class="govuk-visually-hidden"> from {{ dateText }}</span> (opens in new tab)</a>
       {% endif %}
     {% endset %}
 
+    {# An acceptance has no reason, so Reason shows Not applicable. A missing
+       date or name shows No data. #}
     {% set historyRows = (historyRows.push([
       { html: dateText if dateText else '<span class="app-empty-state">No data</span>' },
       { html: statusTagHtml },
@@ -29,8 +30,8 @@
 
   {{ govukTable({
     head: [
-      { text: "Date" },
-      { text: "Status" },
+      { text: "Date actioned" },
+      { text: "Action" },
       { text: "By" },
       { text: "Reason" },
       { html: '<span class="govuk-visually-hidden">Actions</span>' }
@@ -39,5 +40,5 @@
   }) }}
 
 {% else %}
-  <p class="govuk-hint">No data</p>
+  <p class="govuk-hint">No previous submissions</p>
 {% endif %}
