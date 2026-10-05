@@ -45,7 +45,7 @@
           <div class="govuk-grid-column-two-thirds">
             {% if change.why %}
               <h2 class="govuk-heading-m">{{ change.whyHeading or "Why" }}</h2>
-              {{ change.why | markdown | safe }}
+              <div class="change__prose">{{ change.why | markdown | safe }}</div>
             {% endif %}
 
             {# Optional. The logic behind the change, written for a BA to check
@@ -86,7 +86,7 @@
 
             {% if change.businessRules %}
               <h2 class="govuk-heading-m govuk-!-margin-top-6">Business rules</h2>
-              {{ change.businessRules | markdown | safe }}
+              <div class="change__prose">{{ change.businessRules | markdown | safe }}</div>
             {% endif %}
 
             {# Directly under the rationale — having read what changed and why,
