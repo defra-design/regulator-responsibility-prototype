@@ -34,6 +34,11 @@
         </p>
       {% endif %}
       <h1 class="govuk-heading-l">{{ change.title }}</h1>
+      {# Optional. One or two sentences on what the feature is, for a reader
+         who has not seen it. #}
+      {% if change.summary %}
+        <p class="govuk-body-l">{{ change.summary }}</p>
+      {% endif %}
     </div>
   </div>
 

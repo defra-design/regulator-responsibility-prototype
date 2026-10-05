@@ -1,6 +1,7 @@
 {
   "slug": "current-year-decision-history",
-  "title": "List every regulator decision in the Current year history",
+  "title": "Current year - implementation",
+  "summary": "The Current year section on a certificate lists every accept and cancel decision on the organisation's submissions this year: when, by whom and why.",
   "type": "change",
   "categories": [
     "logic",
@@ -10,6 +11,7 @@
   "milestones": [
     "coc-iteration-1"
   ],
+  "whyHeading": "What needs to change in production",
   "why": "Production's Current year table differs from the prototype in 8 ways. Each needs a ticket.\n\n| # | Change | Production now | Needs to be |\n|---|---|---|---|\n| 1 | Action tag colours | Accepted blue, Cancelled grey | Accepted teal, Cancelled yellow |\n| 2 | Date column heading | Date | Date actioned |\n| 3 | Link on Accepted rows | Every row links | No link |\n| 4 | Link to the page already open | Links to itself | No link |\n| 5 | Cancelled submission's history | Every decision in the year | Stops at its own cancellation |\n| 6 | Reason on an acceptance | Blank | Not applicable |\n| 7 | Missing decision date | Last updated date | No data |\n| 8 | Missing regulator name | Blank | No data |\n\nAlready the same in both: one row per decision, newest first, no row for pending or not submitted, and \"No previous submissions\" when empty.",
   "userStories": [
     "As a regulator reviewing a certificate, I want to see every decision on this organisation's submissions this year, so that I understand its history.",
@@ -77,6 +79,5 @@
       "before": "changes/current-year-decision-history/before--cancelled-submission-current-year.png",
       "after": "changes/current-year-decision-history/after--cancelled-submission-current-year.png"
     }
-  ],
-  "whyHeading": "What needs to change in production"
+  ]
 }
