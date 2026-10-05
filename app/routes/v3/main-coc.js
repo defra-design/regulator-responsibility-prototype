@@ -1504,22 +1504,15 @@ function registerMainCocRoutes (router) {
     var longest = perSubmission ? 0 : rows.reduce(function (most, row) {
       return Math.max(most, row.cancellationEvents.length)
     }, 0)
-    // MOST RECENT FIRST, counting back from the current submission, as the
-    // regulator asked: current submission, then the most recent cancellation,
-    // then the 2nd most recent. The heading says which way it counts, because
-    // "Cancellation 1" read as the oldest.
-    var ordinal = function (n) {
-      var tens = n % 100
-      if (tens >= 11 && tens <= 13) return n + 'th'
-      return n + ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th')
-    }
+    // OLDEST FIRST, as the client asked on 5 Oct 2026: Cancellation 1 is the
+    // first cancelled, Cancellation 2 the next, and so on. (This reverses the
+    // 30 Sep "most recent first" ordering.)
     for (var step = 0; step < longest; step++) {
       ;(function (at) {
-        var label = at === 0 ? 'Most recent cancellation' : ordinal(at + 1) + ' most recent cancellation'
-        // cancellationEvents and statusesWhenCancelled run oldest first, so
-        // count in from the end.
-        var fromEnd = function (list) { return list[list.length - 1 - at] }
-        var cancellation = function (r) { return fromEnd(r.cancellationEvents) || {} }
+        var label = 'Cancellation ' + (at + 1)
+        // cancellationEvents and statusesWhenCancelled already run oldest first.
+        var nth = function (list) { return list[at] }
+        var cancellation = function (r) { return nth(r.cancellationEvents) || {} }
         columns.push(
           // When the cancelled submission arrived. Read with the date beside
           // it, this is how long it sat before the regulator closed it.
@@ -1527,7 +1520,7 @@ function registerMainCocRoutes (router) {
           { label: label + ' date cancelled', value: function (r) { return cancellation(r).date || '' } },
           { label: label + ' cancelled by', value: function (r) { return cancellation(r).by || '' } },
           { label: label + ' reason', value: function (r) { return cancellation(r).reason || '' } },
-          { label: label + ' status when cancelled', value: function (r) { return fromEnd(r.statusesWhenCancelled) || '' } }
+          { label: label + ' status when cancelled', value: function (r) { return nth(r.statusesWhenCancelled) || '' } }
         )
       })(step)
     }
@@ -1592,7 +1585,7 @@ function registerMainCocRoutes (router) {
   // One row per submission. A cancelled submission is its own row, Status
   // Cancelled, with Date actioned and Actioned by saying when and by whom, and
   // a Cancellation reason column — in place of the Cancellations count and the
-  // "most recent cancellation" column blocks.
+  // "Cancellation N" column blocks.
   router.get('/certificates-of-compliance/main/export-all--submission-rows', function (req, res) {
     buildAllExport(req, res, { perSubmission: true })
   })
