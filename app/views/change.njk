@@ -40,7 +40,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
 
-      {% if change.why or change.businessRules or (change.userStories and change.userStories.length) or (change.pages and change.pages.length) or (change.requirements and change.requirements.length) %}
+      {% if change.why or change.businessRules or (change.processDiagrams and change.processDiagrams.length) or (change.userStories and change.userStories.length) or (change.pages and change.pages.length) or (change.requirements and change.requirements.length) %}
         <div class="govuk-grid-row">
           <div class="govuk-grid-column-two-thirds">
             {% if change.why %}
@@ -58,6 +58,19 @@
                   <li>{{ story }}</li>
                 {% endfor %}
               </ul>
+            {% endif %}
+
+            {# Optional. Business process diagrams, each written in Mermaid and
+               drawn in the browser by the script at the foot of the page. #}
+            {% if change.processDiagrams and change.processDiagrams.length %}
+              <h2 class="govuk-heading-m govuk-!-margin-top-6">How it works</h2>
+              {% for diagram in change.processDiagrams %}
+                <h3 class="govuk-heading-s govuk-!-margin-bottom-2">{{ diagram.title }}</h3>
+                {% if diagram.description %}
+                  <p class="govuk-body">{{ diagram.description }}</p>
+                {% endif %}
+                <pre class="change__mermaid govuk-!-margin-bottom-6">{{ diagram.mermaid }}</pre>
+              {% endfor %}
             {% endif %}
 
             {% if change.businessRules %}
@@ -225,4 +238,11 @@
 
     </div>
   </div>
+  {% if change.processDiagrams and change.processDiagrams.length %}
+    <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({ startOnLoad: false, theme: 'neutral', fontFamily: 'inherit' });
+      await mermaid.run({ querySelector: '.change__mermaid' });
+    </script>
+  {% endif %}
 {% endblock %}

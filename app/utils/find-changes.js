@@ -28,6 +28,7 @@
 //     needs: [],     // user-need IDs, record only
 //     userStories: [], // plain-sentence user stories, record only
 //     businessRules,   // markdown: the logic behind the change, record only
+//     processDiagrams: [], // { title, description, mermaid }, record only
 //     pages: [],     // { label, url } deep links, record only
 //     beforeAfter: [],
 //     commits: [{ sha, shortSha, subject, isoDate, url }],
@@ -134,6 +135,7 @@ function toChange (entry, milestoneIds, record) {
     // The logic behind the change, for a BA to check against requirements.
     userStories: [],
     businessRules: '',
+    processDiagrams: [],
     pages: [],
     beforeAfter: [],
     // Pictures of what the change produces that a before/after cannot show —
@@ -173,6 +175,7 @@ function toChange (entry, milestoneIds, record) {
     requirements: record.requirements || [],
     userStories: record.userStories || [],
     businessRules: record.businessRules || '',
+    processDiagrams: record.processDiagrams || [],
     pages: record.pages || [],
     beforeAfter: record.beforeAfter || [],
     samples: record.samples || [],
