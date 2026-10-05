@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-05T16:31:52.629Z",
+  "generatedAt": "2026-10-05T17:44:23.773Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -5611,6 +5611,23 @@
     "direct-registrants-registration": [
       {
         "slug": null,
+        "title": "feat(cdp-migration): add MoJ filter design variants to the registration list",
+        "body": "Two variants of the registration list with no status tabs: a compact\nfilter above the list (index--moj-filter) and MoJ's side-by-side filter\n(index--moj-filter-side). Filters: submission status, relevant year and\nsubmission type (Submission / Re-submission).\n\n- Re-submissions show their original's status (Granted) and their own\n- Submission status matches either status; Not submitted is left out\n- Re-submissions only follow a Granted original, matching the\n  regulations; three accepted re-submission examples added\n- v3 MoJ filter overrides scoped to the CoC exploration page that\n  uses them, so they no longer break the standard MoJ filter",
+        "date": "2026-10-05",
+        "isoDate": "2026-10-05T17:33:59+01:00",
+        "fileCount": 9,
+        "commits": [
+          {
+            "sha": "c50ec8da3b4befd73c8b396bd2d5111984c3cc2c",
+            "shortSha": "c50ec8d",
+            "subject": "feat(cdp-migration): add MoJ filter design variants to the registration list",
+            "isoDate": "2026-10-05T17:33:59+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c50ec8da3b4befd73c8b396bd2d5111984c3cc2c"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "feat(cdp-migration): stop the registration Cancelled tab sorting on organisation ID",
         "body": "Matches the CoC Cancelled tab. The other registration tabs still sort on\norganisation ID.",
         "date": "2026-10-05",
@@ -6234,6 +6251,23 @@
     "cdp-migration-option-2": [
       {
         "slug": null,
+        "title": "feat(cdp-migration): add MoJ filter design variants to the registration list",
+        "body": "Two variants of the registration list with no status tabs: a compact\nfilter above the list (index--moj-filter) and MoJ's side-by-side filter\n(index--moj-filter-side). Filters: submission status, relevant year and\nsubmission type (Submission / Re-submission).\n\n- Re-submissions show their original's status (Granted) and their own\n- Submission status matches either status; Not submitted is left out\n- Re-submissions only follow a Granted original, matching the\n  regulations; three accepted re-submission examples added\n- v3 MoJ filter overrides scoped to the CoC exploration page that\n  uses them, so they no longer break the standard MoJ filter",
+        "date": "2026-10-05",
+        "isoDate": "2026-10-05T17:33:59+01:00",
+        "fileCount": 9,
+        "commits": [
+          {
+            "sha": "c50ec8da3b4befd73c8b396bd2d5111984c3cc2c",
+            "shortSha": "c50ec8d",
+            "subject": "feat(cdp-migration): add MoJ filter design variants to the registration list",
+            "isoDate": "2026-10-05T17:33:59+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c50ec8da3b4befd73c8b396bd2d5111984c3cc2c"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "feat(cdp-migration): stop the registration Cancelled tab sorting on organisation ID",
         "body": "Matches the CoC Cancelled tab. The other registration tabs still sort on\norganisation ID.",
         "date": "2026-10-05",
@@ -6766,26 +6800,26 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/458913c318d8a0ea2130e133b3d042a0cfc0db5c"
           }
         ]
-      },
-      {
-        "slug": "resubmission-shows-in-current-tab",
-        "title": "change(cdp-migration): show a re-submission in the tab it is actually in",
-        "body": "Why a producer with a re-submission only appeared under the tab of the\nsubmission it had replaced. The list said a submission had been cancelled or\nrefused, but never where the producer had got to since.\n\nThe producer's current record now carries the re-submission's own status, so\nit appears under that tab as well. Packaging Solutions Ireland is in\nCancelled as R25EP9876543210-C1 and in Pending as the submission that\nreplaced it, which is what ties the history to the current state.\n\nRefused and cancelled are different things and both leave a re-submission in\nthe pot: refused means the first submission was never accepted, cancelled\nmeans it was accepted and then had to be withdrawn. Originals are now a\nmixture rather than all cancelled — two of each, across a large producer, a\nsmall producer and a scheme — so the Refused tab carries the Re-submission\nstatus column too, and the details page reads the original's status from the\ndata instead of assuming it was cancelled.\n\nAlso: one re-submission was dated 19 February, five weeks before the 4 March\ncancellation it answered. It now follows its original.\n\nCLAUDE.md is corrected — it carried the earlier rule that a re-submission\nonly ever sat under a cancelled original.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-17",
-        "isoDate": "2026-09-17T10:36:26+01:00",
-        "fileCount": 11,
-        "commits": [
-          {
-            "sha": "1a37970a588cf679bbba6593fcb34611f9e6646b",
-            "shortSha": "1a37970",
-            "subject": "change(cdp-migration): show a re-submission in the tab it is actually in",
-            "isoDate": "2026-09-17T10:36:26+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1a37970a588cf679bbba6593fcb34611f9e6646b"
-          }
-        ]
       }
     ],
     "cdp-migration-option-3": [
+      {
+        "slug": null,
+        "title": "feat(cdp-migration): add MoJ filter design variants to the registration list",
+        "body": "Two variants of the registration list with no status tabs: a compact\nfilter above the list (index--moj-filter) and MoJ's side-by-side filter\n(index--moj-filter-side). Filters: submission status, relevant year and\nsubmission type (Submission / Re-submission).\n\n- Re-submissions show their original's status (Granted) and their own\n- Submission status matches either status; Not submitted is left out\n- Re-submissions only follow a Granted original, matching the\n  regulations; three accepted re-submission examples added\n- v3 MoJ filter overrides scoped to the CoC exploration page that\n  uses them, so they no longer break the standard MoJ filter",
+        "date": "2026-10-05",
+        "isoDate": "2026-10-05T17:33:59+01:00",
+        "fileCount": 9,
+        "commits": [
+          {
+            "sha": "c50ec8da3b4befd73c8b396bd2d5111984c3cc2c",
+            "shortSha": "c50ec8d",
+            "subject": "feat(cdp-migration): add MoJ filter design variants to the registration list",
+            "isoDate": "2026-10-05T17:33:59+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c50ec8da3b4befd73c8b396bd2d5111984c3cc2c"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "feat(cdp-migration): stop the registration Cancelled tab sorting on organisation ID",
