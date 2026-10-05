@@ -35,8 +35,24 @@
     },
     {
       "title": "Example: organisation 100167",
-      "description": "Newest first, as on the page. The first cancelled submission's page lists only 10 November. The second's, and the certificate page, list all three decisions.",
-      "mermaid": "flowchart TD\n  S3([Submission 3 pending: no row]) ~~~ X2[8 January 2027: submission 2 cancelled]\n  X2 ~~~ A2[20 December 2026: submission 2 accepted]\n  A2 ~~~ X1[10 November 2026: submission 1 cancelled]\n  classDef pending fill:#bbd4ea,stroke:#0c2d4a,color:#0c2d4a\n  classDef cancelled fill:#fff7bf,stroke:#594d00,color:#594d00\n  classDef accepted fill:#cce2d8,stroke:#005a30,color:#005a30\n  class S3 pending\n  class A2 accepted\n  class X1,X2 cancelled"
+      "description": "The same history on 3 pages.",
+      "screens": [
+        {
+          "label": "Certificate details: all 3 decisions, both cancellations link",
+          "image": "changes/current-year-decision-history/after--certificate-details-current-year.png",
+          "alt": "Current year table: Cancelled 8 January 2027 with link, Accepted 20 December 2026 with no link, Cancelled 10 November 2026 with link"
+        },
+        {
+          "label": "Second cancelled submission: all 3 decisions, its own cancellation has no link",
+          "image": "changes/current-year-decision-history/after--second-cancelled-submission-current-year.png",
+          "alt": "Current year table: Cancelled 8 January 2027 with no link, Accepted 20 December 2026 with no link, Cancelled 10 November 2026 with link"
+        },
+        {
+          "label": "First cancelled submission: only its own cancellation",
+          "image": "changes/current-year-decision-history/after--cancelled-submission-current-year.png",
+          "alt": "Current year table: Cancelled 10 November 2026 with no link"
+        }
+      ]
     }
   ],
   "businessRules": "### Which rows appear\n\n- One row for each accept or cancel decision in the obligation year.\n- Accepted then cancelled gives two rows.\n- Pending, queried and not submitted add no row.\n- Newest first.\n- No decisions: \"No previous submissions\".\n\n### Columns\n\n| Column | Shows | If missing |\n|---|---|---|\n| Date actioned | Date and time of the decision, not of the submission | No data |\n| Action | Accepted (teal) or Cancelled (yellow) tag | — |\n| By | Regulator who decided | No data |\n| Reason | Cancellation reason | Not applicable on an acceptance |\n| View submission | Link, opens in a new tab | See below |\n\n### When the View submission link shows\n\n| Row | Link |\n|---|---|\n| Cancelled, another submission | Yes |\n| Cancelled, the submission open | No |\n| Accepted | Never: either void because it was cancelled later, or the current submission being looked at |\n\n### Cancelled submission page\n\n- Lists decisions up to and including its own cancellation, nothing after.\n- Its own cancellation has no link.",

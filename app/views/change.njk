@@ -69,7 +69,18 @@
                 {% if diagram.description %}
                   <p class="govuk-body">{{ diagram.description }}</p>
                 {% endif %}
-                <pre class="change__mermaid govuk-!-margin-bottom-6">{{ diagram.mermaid }}</pre>
+                {# A diagram can be screens instead: cropped shots of the page
+                   in each scenario, which explain an example better than boxes. #}
+                {% if diagram.screens %}
+                  {% for screen in diagram.screens %}
+                    <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">{{ screen.label }}</p>
+                    <a href="/public/images/{{ screen.image }}" target="_blank" rel="noreferrer noopener">
+                      <img src="/public/images/{{ screen.image }}" alt="{{ screen.alt or screen.label }}" class="change__screenshot govuk-!-margin-bottom-4">
+                    </a>
+                  {% endfor %}
+                {% else %}
+                  <pre class="change__mermaid govuk-!-margin-bottom-6">{{ diagram.mermaid }}</pre>
+                {% endif %}
               {% endfor %}
             {% endif %}
 
