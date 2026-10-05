@@ -169,7 +169,11 @@ async function runSetup (page, actions) {
     // stopped, so setup steps never run on another site.
     await context.route('**/*', function (route) {
       const req = route.request()
-      if (req.isNavigationRequest() && req.frame() === req.frame().page().mainFrame() && new URL(req.url()).origin !== ORIGIN) {
+      // A link that opens a new tab navigates before its frame exists, and
+      // req.frame() throws: treat that as a main-frame navigation.
+      let isMainFrame = true
+      try { isMainFrame = req.frame() === req.frame().page().mainFrame() } catch (e) {}
+      if (req.isNavigationRequest() && isMainFrame && new URL(req.url()).origin !== ORIGIN) {
         warn('blocked a page leaving the prototype for ' + new URL(req.url()).origin)
         return route.abort('blockedbyclient')
       }
