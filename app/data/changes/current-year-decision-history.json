@@ -13,12 +13,6 @@
   ],
   "whyHeading": "What needs to change in production",
   "why": "Production's Current year table differs from the prototype in 8 ways. Each needs a ticket.\n\n| # | Change | Production now | Needs to be |\n|---|---|---|---|\n| 1 | Action tag colours | Accepted blue, Cancelled grey | Accepted teal, Cancelled yellow |\n| 2 | Date column heading | Date | Date actioned |\n| 3 | Link on Accepted rows | Every row links | No link |\n| 4 | Link to the page already open | Links to itself | No link |\n| 5 | Cancelled submission's history | Every decision in the year | Stops at its own cancellation |\n| 6 | Reason on an acceptance | Blank | Not applicable |\n| 7 | Missing decision date | Last updated date | No data |\n| 8 | Missing regulator name | Blank | No data |\n\nAlready the same in both: one row per decision, newest first, no row for pending or not submitted, and \"No previous submissions\" when empty.",
-  "userStories": [
-    "As a regulator reviewing a certificate, I want to see every decision on this organisation's submissions this year, so that I understand its history.",
-    "As a regulator, I want to see when each decision was made and by whom, so that I can follow up.",
-    "As a regulator, I want to open a cancelled submission from the history, so that I can see what was sent and why it was cancelled.",
-    "As a regulator looking at a cancelled submission, I want its history to stop at that cancellation, so that I see it as it stood then."
-  ],
   "processDiagrams": [
     {
       "title": "How a submission adds rows to the Current year",
@@ -86,5 +80,6 @@
     "milestones",
     "commits",
     "technical-detail"
-  ]
+  ],
+  "docLayout": true
 }

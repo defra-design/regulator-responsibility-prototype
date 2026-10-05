@@ -1,5 +1,9 @@
 {% extends "layouts/main.html" %}
 
+{# docLayout: lay the record out like a docs page — wider page, contents
+   rail outside a narrower reading column that holds the title too. #}
+{% if change.docLayout %}{% set brandClasses = "defra-internal app-doc" %}{% endif %}
+
 {% block pageTitle %}
   {{ change.title }} – {{ serviceName }} prototype
 {% endblock %}
@@ -19,8 +23,7 @@
 {% endblock %}
 
 {% block content %}
-  <div class="govuk-grid-row">
-    <div class="govuk-grid-column-two-thirds">
+  {% set _headerHtml %}
       <span class="govuk-caption-l">{{ change.date | displayDate }}</span>
       {# The coloured type tag above the title. The design-type categories a
          record can carry (visual, logic, content, data) are recorded but not
@@ -39,8 +42,14 @@
       {% if change.summary %}
         <p class="govuk-body-l">{{ change.summary }}</p>
       {% endif %}
+  {% endset %}
+  {% if not change.docLayout %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {{ _headerHtml | safe }}
     </div>
   </div>
+  {% endif %}
 
   {# Contents rail, as on docs pages: the MoJ side navigation, sticky on
      desktop, one item per section this record has. #}
@@ -72,6 +81,9 @@
       </nav>
     </div>
     <div class="govuk-grid-column-three-quarters">
+      <div class="govuk-grid-row">
+      <div class="{{ 'govuk-grid-column-two-thirds' if change.docLayout else 'govuk-grid-column-full' }}">
+      {% if change.docLayout %}{{ _headerHtml | safe }}{% endif %}
 
       {% if change.why or change.businessRules or (change.processDiagrams and change.processDiagrams.length) or (change.userStories and change.userStories.length) or (change.pages and change.pages.length) or (change.requirements and change.requirements.length) %}
         <div class="govuk-grid-row">
@@ -280,6 +292,8 @@
         </div>
       </div>
 
+      </div>
+      </div>
     </div>
   </div>
   {% if change.processDiagrams and change.processDiagrams.length %}
