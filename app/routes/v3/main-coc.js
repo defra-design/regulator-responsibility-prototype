@@ -2089,7 +2089,8 @@ function registerMainCocRoutes (router) {
       cancelReason: entry.reason || cert.cancelReason || null,
       submissionDate: submittedOn,
       submissionTime: keepsTime ? cert.submissionTime : null,
-      // The whole current year, with this submission's own rows unlinked.
+      // The current year up to and including this submission's cancellation;
+      // its own cancellation is unlinked.
       submissionHistory: buildCurrentYearHistory(cert, cancellations.indexOf(entry))
     })
 

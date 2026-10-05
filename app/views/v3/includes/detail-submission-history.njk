@@ -23,7 +23,7 @@
       { html: dateText if dateText else '<span class="app-empty-state">No data</span>' },
       { html: statusTagHtml },
       { html: (entry.by | escape) if entry.by else '<span class="app-empty-state">No data</span>' },
-      { html: entry.reason or '<span class="govuk-hint">Not applicable</span>' },
+      { html: (entry.reason | escape) if entry.reason else '<span class="govuk-hint">Not applicable</span>' },
       { html: viewLinkHtml }
     ]), historyRows) %}
   {% endfor %}
