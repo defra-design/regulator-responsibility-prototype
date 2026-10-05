@@ -1,0 +1,25 @@
+{
+  "slug": "current-year-decision-history",
+  "title": "List every regulator decision in the Current year history",
+  "type": "change",
+  "categories": ["logic", "content"],
+  "date": "2026-10-05",
+  "milestones": ["coc-iteration-1"],
+  "why": "The Current year table listed one row per submission, so an acceptance that was later cancelled disappeared, and submissions nobody had decided yet were mixed in with the decisions. These business rules are for a BA to review.\n\n**Which rows appear**\n\n- One row each time a regulator accepted or cancelled one of the organisation's submissions in the obligation year.\n- A submission accepted and later cancelled gets two rows, one per decision.\n- Pending, queried and not submitted submissions add no row.\n- Newest decision at the top. With no decisions, the section says \"No previous submissions\".\n\n**Columns**\n\n- Date actioned: the date and time of the decision, for example \"20 December 2026 at 09:00\". Not the date the organisation submitted. Was \"Date\".\n- Action: an Accepted (teal) or Cancelled (yellow) tag. Was \"Status\".\n- By: the regulator who made the decision.\n- Reason: the cancellation reason. \"Not applicable\" on an acceptance.\n- A missing date or name shows \"No data\".\n\n**View submission link**\n\n- Only on Cancelled rows, and never on the submission already open.\n- Accepted rows never link: the submission is no longer the accepted one.\n- Opens in a new tab.\n\n**Cancelled submission page**\n\n- Its Current year is a snapshot: it stops at that submission's own cancellation. Anything after it, such as a later acceptance or cancellation, is not listed.\n- Example: organisation 100167's first cancelled submission (10 November 2026) shows only that cancellation. The certificate page shows all three decisions.",
+  "pages": [
+    { "label": "Certificate details — organisation 100167", "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100167" },
+    { "label": "Cancelled submission — 100167, first cancellation", "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100167&cancellation=0" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Certificate details — Current year",
+      "before": "changes/current-year-decision-history/before--certificate-details-current-year.png",
+      "after": "changes/current-year-decision-history/after--certificate-details-current-year.png"
+    },
+    {
+      "label": "Cancelled submission — Current year",
+      "before": "changes/current-year-decision-history/before--cancelled-submission-current-year.png",
+      "after": "changes/current-year-decision-history/after--cancelled-submission-current-year.png"
+    }
+  ]
+}
