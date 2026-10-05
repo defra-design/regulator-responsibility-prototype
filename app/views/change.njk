@@ -70,7 +70,7 @@
   {% if change.userStories and change.userStories.length %}{% set _contents = (_contents.push({ id: "user-stories", text: "User stories" }), _contents) %}{% endif %}
   {% if change.businessRules %}{% set _contents = (_contents.push({ id: "business-rules", text: "Business rules" }), _contents) %}{% endif %}
   {% if change.processDiagrams and change.processDiagrams.length %}{% set _contents = (_contents.push({ id: "how-it-works", text: "How it works" }), _contents) %}{% endif %}
-  {% if change.pages and change.pages.length and "where-it-changed" not in _hidden %}{% set _contents = (_contents.push({ id: "where-it-changed", text: "Where it changed" }), _contents) %}{% endif %}
+  {% if change.pages and change.pages.length and "where-it-changed" not in _hidden %}{% set _contents = (_contents.push({ id: "where-it-changed", text: change.pagesHeading or "Where it changed" }), _contents) %}{% endif %}
   {% if change.requirements and change.requirements.length %}{% set _contents = (_contents.push({ id: "requirements", text: "Requirements" }), _contents) %}{% endif %}
   {% if change.flows and change.flows.length and "userflow" not in _hidden %}{% set _contents = (_contents.push({ id: "userflow", text: "Userflow" }), _contents) %}{% endif %}
   {% if change.beforeAfter and change.beforeAfter.length and "before-and-after" not in _hidden %}{% set _contents = (_contents.push({ id: "before-and-after", text: "Before and after" }), _contents) %}{% endif %}
@@ -146,7 +146,7 @@
             {# Directly under the rationale — having read what changed and why,
                the next thing wanted is the page it changed on. #}
             {% if change.pages and change.pages.length and "where-it-changed" not in _hidden %}
-              <h2 id="where-it-changed" class="govuk-heading-m govuk-!-margin-top-6">Where it changed</h2>
+              <h2 id="where-it-changed" class="govuk-heading-m govuk-!-margin-top-6">{{ change.pagesHeading or "Where it changed" }}</h2>
               <ul class="govuk-list govuk-list--spaced">
                 {% for page in change.pages %}
                   <li>

@@ -54,11 +54,27 @@
   "businessRules": "### Which rows appear\n\n- One row for each accept or cancel decision in the obligation year.\n- Accepted then cancelled gives two rows.\n- Pending, queried and not submitted add no row.\n- Newest first.\n- No decisions: \"No previous submissions\".\n\n### Columns\n\n| Column | Shows | If missing |\n|---|---|---|\n| Date actioned | Date and time of the decision, not of the submission | No data |\n| Action | Accepted (teal) or Cancelled (yellow) tag | — |\n| By | Regulator who decided | No data |\n| Reason | Cancellation reason | Not applicable on an acceptance |\n| View submission | Link, opens in a new tab | See below |\n\n### When the View submission link shows\n\n| Row | Link |\n|---|---|\n| Cancelled, another submission | Yes |\n| Cancelled, the submission open | No |\n| Accepted | Never: either void because it was cancelled later, or the current submission being looked at |\n\n### Cancelled submission page\n\n- Lists decisions up to and including its own cancellation, nothing after.\n- Its own cancellation has no link.",
   "pages": [
     {
-      "label": "Certificate details — organisation 100167",
+      "label": "No decisions yet: COVESTRO UK LIMITED",
+      "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100032"
+    },
+    {
+      "label": "Accepted, never cancelled: The Lakes Distillery Company Limited",
+      "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=105226"
+    },
+    {
+      "label": "Cancelled, then re-submitted and accepted: Ornua Foods UK Limited",
+      "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100455"
+    },
+    {
+      "label": "Accepted, then cancelled: HERO UK FOODS LIMITED",
       "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100167"
     },
     {
-      "label": "Cancelled submission — 100167, first cancellation",
+      "label": "Second cancelled submission (snapshot): HERO UK FOODS LIMITED",
+      "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100167&cancellation=1"
+    },
+    {
+      "label": "First cancelled submission (snapshot): HERO UK FOODS LIMITED",
       "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100167&cancellation=0"
     }
   ],
@@ -75,12 +91,12 @@
     }
   ],
   "hideSections": [
-    "where-it-changed",
     "before-and-after",
     "milestones",
     "commits",
     "technical-detail",
     "userflow"
   ],
-  "docLayout": true
+  "docLayout": true,
+  "pagesHeading": "Scenarios"
 }
