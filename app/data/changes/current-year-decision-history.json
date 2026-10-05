@@ -28,54 +28,45 @@
       "title": "What a cancelled submission's page lists",
       "description": "The page is a snapshot of the history when that submission was cancelled.",
       "mermaid": "flowchart TD\n  A([Open a cancelled submission]) --> B[Take this year's decisions]\n  B --> C{Made after this submission's cancellation?}\n  C -->|Yes| D[Not listed]\n  C -->|No| E[Listed, newest at the top]\n  E --> F{This submission's own cancellation?}\n  F -->|Yes| G[Listed with no link]\n  F -->|No| H[Link rules as normal]"
-    },
-    {
-      "title": "Example: organisation 100167",
-      "description": "The same history on 3 pages.",
-      "screens": [
-        {
-          "label": "Certificate details: all 3 decisions, both cancellations link",
-          "image": "changes/current-year-decision-history/after--certificate-details-current-year.png",
-          "alt": "Current year table: Cancelled 8 January 2027 with link, Accepted 20 December 2026 with no link, Cancelled 10 November 2026 with link"
-        },
-        {
-          "label": "Second cancelled submission: all 3 decisions, its own cancellation has no link",
-          "image": "changes/current-year-decision-history/after--second-cancelled-submission-current-year.png",
-          "alt": "Current year table: Cancelled 8 January 2027 with no link, Accepted 20 December 2026 with no link, Cancelled 10 November 2026 with link"
-        },
-        {
-          "label": "First cancelled submission: only its own cancellation",
-          "image": "changes/current-year-decision-history/after--cancelled-submission-current-year.png",
-          "alt": "Current year table: Cancelled 10 November 2026 with no link"
-        }
-      ]
     }
   ],
   "businessRules": "### Which rows appear\n\n- One row for each accept or cancel decision in the obligation year.\n- Accepted then cancelled gives two rows.\n- Pending, queried and not submitted add no row.\n- Newest first.\n- No decisions: \"No previous submissions\".\n\n### Columns\n\n| Column | Shows | If missing |\n|---|---|---|\n| Date actioned | Date and time of the decision, not of the submission | No data |\n| Action | Accepted (teal) or Cancelled (yellow) tag | — |\n| By | Regulator who decided | No data |\n| Reason | Cancellation reason | Not applicable on an acceptance |\n| View submission | Link, opens in a new tab | See below |\n\n### When the View submission link shows\n\n| Row | Link |\n|---|---|\n| Cancelled, another submission | Yes |\n| Cancelled, the submission open | No |\n| Accepted | Never: either void because it was cancelled later, or the current submission being looked at |\n\n### Cancelled submission page\n\n- Lists decisions up to and including its own cancellation, nothing after.\n- Its own cancellation has no link.",
   "pages": [
     {
       "label": "No decisions yet: COVESTRO UK LIMITED",
-      "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100032"
+      "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100032",
+      "image": "changes/current-year-decision-history/after--scenario-no-decisions-yet.png",
+      "alt": "Current year: No previous submissions"
     },
     {
       "label": "Accepted, never cancelled: The Lakes Distillery Company Limited",
-      "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=105226"
+      "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=105226",
+      "image": "changes/current-year-decision-history/after--scenario-accepted-never-cancelled.png",
+      "alt": "Current year table: Accepted, no link"
     },
     {
       "label": "Cancelled, then re-submitted and accepted: Ornua Foods UK Limited",
-      "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100455"
+      "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100455",
+      "image": "changes/current-year-decision-history/after--scenario-cancelled-then-accepted.png",
+      "alt": "Current year table: Accepted 24 December 2026 with no link, Cancelled 23 November 2026 with link"
     },
     {
       "label": "Accepted, then cancelled: HERO UK FOODS LIMITED",
-      "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100167"
+      "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100167",
+      "image": "changes/current-year-decision-history/after--certificate-details-current-year.png",
+      "alt": "Current year table: Cancelled 8 January 2027 with link, Accepted 20 December 2026 with no link, Cancelled 10 November 2026 with link"
     },
     {
       "label": "Second cancelled submission (snapshot): HERO UK FOODS LIMITED",
-      "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100167&cancellation=1"
+      "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100167&cancellation=1",
+      "image": "changes/current-year-decision-history/after--second-cancelled-submission-current-year.png",
+      "alt": "Current year table: Cancelled 8 January 2027 with no link, Accepted 20 December 2026 with no link, Cancelled 10 November 2026 with link"
     },
     {
       "label": "First cancelled submission (snapshot): HERO UK FOODS LIMITED",
-      "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100167&cancellation=0"
+      "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100167&cancellation=0",
+      "image": "changes/current-year-decision-history/after--cancelled-submission-current-year.png",
+      "alt": "Current year table: Cancelled 10 November 2026 with no link"
     }
   ],
   "beforeAfter": [

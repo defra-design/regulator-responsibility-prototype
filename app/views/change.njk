@@ -151,6 +151,12 @@
                 {% for page in change.pages %}
                   <li>
                     <a class="govuk-link" href="{{ page.url }}">{{ page.label }}</a>
+                    {# Optional shot of what the page shows, e.g. one per scenario. #}
+                    {% if page.image %}
+                      <a href="/public/images/{{ page.image }}" target="_blank" rel="noreferrer noopener">
+                        <img src="/public/images/{{ page.image }}" alt="{{ page.alt or page.label }}" class="change__screenshot govuk-!-margin-top-2">
+                      </a>
+                    {% endif %}
                   </li>
                 {% endfor %}
               </ul>
