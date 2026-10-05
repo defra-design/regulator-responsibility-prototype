@@ -44,18 +44,21 @@
 
   {# Contents rail, as on docs pages: the MoJ side navigation, sticky on
      desktop, one item per section this record has. #}
+  {# A record can leave sections off its page with hideSections, e.g. one
+     handing a change over to build that needs no screenshots or commits. #}
+  {% set _hidden = change.hideSections or [] %}
   {% set _contents = [] %}
   {% if change.why %}{% set _contents = (_contents.push({ id: "why", text: change.whyHeading or "Why" }), _contents) %}{% endif %}
   {% if change.userStories and change.userStories.length %}{% set _contents = (_contents.push({ id: "user-stories", text: "User stories" }), _contents) %}{% endif %}
   {% if change.businessRules %}{% set _contents = (_contents.push({ id: "business-rules", text: "Business rules" }), _contents) %}{% endif %}
   {% if change.processDiagrams and change.processDiagrams.length %}{% set _contents = (_contents.push({ id: "how-it-works", text: "How it works" }), _contents) %}{% endif %}
-  {% if change.pages and change.pages.length %}{% set _contents = (_contents.push({ id: "where-it-changed", text: "Where it changed" }), _contents) %}{% endif %}
+  {% if change.pages and change.pages.length and "where-it-changed" not in _hidden %}{% set _contents = (_contents.push({ id: "where-it-changed", text: "Where it changed" }), _contents) %}{% endif %}
   {% if change.requirements and change.requirements.length %}{% set _contents = (_contents.push({ id: "requirements", text: "Requirements" }), _contents) %}{% endif %}
   {% if change.flows and change.flows.length %}{% set _contents = (_contents.push({ id: "userflow", text: "Userflow" }), _contents) %}{% endif %}
-  {% if change.beforeAfter and change.beforeAfter.length %}{% set _contents = (_contents.push({ id: "before-and-after", text: "Before and after" }), _contents) %}{% endif %}
+  {% if change.beforeAfter and change.beforeAfter.length and "before-and-after" not in _hidden %}{% set _contents = (_contents.push({ id: "before-and-after", text: "Before and after" }), _contents) %}{% endif %}
   {% if change.samples and change.samples.length %}{% set _contents = (_contents.push({ id: "what-you-get", text: "What you get" }), _contents) %}{% endif %}
   {% if change.needs and change.needs.length %}{% set _contents = (_contents.push({ id: "user-needs", text: "User needs met" }), _contents) %}{% endif %}
-  {% if change.milestoneIds and change.milestoneIds.length %}{% set _contents = (_contents.push({ id: "milestones", text: "Milestones affected" }), _contents) %}{% endif %}
+  {% if change.milestoneIds and change.milestoneIds.length and "milestones" not in _hidden %}{% set _contents = (_contents.push({ id: "milestones", text: "Milestones affected" }), _contents) %}{% endif %}
 
   <div class="govuk-grid-row change__layout">
     <div class="govuk-grid-column-one-quarter">
@@ -121,7 +124,7 @@
 
             {# Directly under the rationale — having read what changed and why,
                the next thing wanted is the page it changed on. #}
-            {% if change.pages and change.pages.length %}
+            {% if change.pages and change.pages.length and "where-it-changed" not in _hidden %}
               <h2 id="where-it-changed" class="govuk-heading-m govuk-!-margin-top-6">Where it changed</h2>
               <ul class="govuk-list govuk-list--spaced">
                 {% for page in change.pages %}
@@ -168,7 +171,7 @@
 
       {# Before and after, one row per page. The whole point of the record —
          a BA should be able to see the change without opening the prototype. #}
-      {% if change.beforeAfter and change.beforeAfter.length %}
+      {% if change.beforeAfter and change.beforeAfter.length and "before-and-after" not in _hidden %}
         <h2 id="before-and-after" class="govuk-heading-m govuk-!-margin-top-6">Before and after</h2>
 
         {% for pair in change.beforeAfter %}
@@ -234,7 +237,7 @@
             </ul>
           {% endif %}
 
-          {% if change.milestoneIds and change.milestoneIds.length %}
+          {% if change.milestoneIds and change.milestoneIds.length and "milestones" not in _hidden %}
             <h2 id="milestones" class="govuk-heading-m">Milestones affected</h2>
             <ul class="govuk-list govuk-list--bullet">
               {% for id in change.milestoneIds %}
@@ -247,7 +250,7 @@
 
           {# Commit detail is for the developer, not the BA — kept collapsed.
              The links need GitHub access to the private repo. #}
-          {% if change.commits and change.commits.length %}
+          {% if change.commits and change.commits.length and "commits" not in _hidden %}
             {% set commitsHtml %}
               <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
                 {% for commit in change.commits %}
@@ -264,7 +267,7 @@
             }) }}
           {% endif %}
 
-          {% if change.body %}
+          {% if change.body and "technical-detail" not in _hidden %}
             {% set bodyHtml %}
               {{ change.body | markdown | safe }}
             {% endset %}

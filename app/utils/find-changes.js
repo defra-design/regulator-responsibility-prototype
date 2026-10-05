@@ -127,6 +127,7 @@ function toChange (entry, milestoneIds, record) {
     why: '',
     whyHeading: '',
     summary: '',
+    hideSections: [],
     date: entry ? entry.date : '',
     isoDate: entry ? entry.isoDate : '',
     hasRecord: false,
@@ -160,6 +161,7 @@ function toChange (entry, milestoneIds, record) {
     why: record.why || '',
     whyHeading: record.whyHeading || '',
     summary: record.summary || '',
+    hideSections: record.hideSections || [],
     // Both dates come from the commits, which is when the work actually landed.
     // The record curates the title and the rationale, not the timeline — and a
     // change is worked on for weeks, so a date written into the record on day
