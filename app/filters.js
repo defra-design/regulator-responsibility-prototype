@@ -48,6 +48,13 @@ addFilter('markdown', function (value) {
     .replace(/<ul>/g, '<ul class="govuk-list govuk-list--bullet">')
     .replace(/<ol>/g, '<ol class="govuk-list govuk-list--number">')
     .replace(/<a /g, '<a class="govuk-link" ')
+    .replace(/<h3>/g, '<h3 class="govuk-heading-s">')
+    .replace(/<table>/g, '<table class="govuk-table">')
+    .replace(/<thead>/g, '<thead class="govuk-table__head">')
+    .replace(/<tbody>/g, '<tbody class="govuk-table__body">')
+    .replace(/<tr>/g, '<tr class="govuk-table__row">')
+    .replace(/<th>/g, '<th scope="col" class="govuk-table__header">')
+    .replace(/<td>/g, '<td class="govuk-table__cell">')
 })
 
 // First paragraph of a markdown block as plain text — the summary line for a

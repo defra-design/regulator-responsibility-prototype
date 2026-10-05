@@ -2,13 +2,31 @@
   "slug": "current-year-decision-history",
   "title": "List every regulator decision in the Current year history",
   "type": "change",
-  "categories": ["logic", "content"],
+  "categories": [
+    "logic",
+    "content"
+  ],
   "date": "2026-10-05",
-  "milestones": ["coc-iteration-1"],
-  "why": "The Current year table listed one row per submission, so an acceptance that was later cancelled disappeared, and submissions nobody had decided yet were mixed in with the decisions. These business rules are for a BA to review.\n\n**Which rows appear**\n\n- One row each time a regulator accepted or cancelled one of the organisation's submissions in the obligation year.\n- A submission accepted and later cancelled gets two rows, one per decision.\n- Pending, queried and not submitted submissions add no row.\n- Newest decision at the top. With no decisions, the section says \"No previous submissions\".\n\n**Columns**\n\n- Date actioned: the date and time of the decision, for example \"20 December 2026 at 09:00\". Not the date the organisation submitted. Was \"Date\".\n- Action: an Accepted (teal) or Cancelled (yellow) tag. Was \"Status\".\n- By: the regulator who made the decision.\n- Reason: the cancellation reason. \"Not applicable\" on an acceptance.\n- A missing date or name shows \"No data\".\n\n**View submission link**\n\n- Only on Cancelled rows, and never on the submission already open.\n- Accepted rows never link: the submission is no longer the accepted one.\n- Opens in a new tab.\n\n**Cancelled submission page**\n\n- Its Current year is a snapshot: it stops at that submission's own cancellation. Anything after it, such as a later acceptance or cancellation, is not listed.\n- Example: organisation 100167's first cancelled submission (10 November 2026) shows only that cancellation. The certificate page shows all three decisions.",
+  "milestones": [
+    "coc-iteration-1"
+  ],
+  "why": "The Current year table listed one row per submission, so an acceptance that was later cancelled disappeared, and submissions nobody had decided yet were mixed in with the decisions.\n\n**What changed**\n\n- One row per decision (Accepted or Cancelled), not one per submission.\n- Pending and not submitted submissions no longer appear.\n- Date is now Date actioned, the date and time of the decision. Status is now Action.\n- Only cancellations link to a submission.\n- A cancelled submission's page shows the history only up to that cancellation.\n\nThe full logic is under Business rules, for a BA to review.",
+  "userStories": [
+    "As a regulator reviewing a certificate, I want to see every decision made on this organisation's submissions this year, so that I understand its history before I decide.",
+    "As a regulator, I want to see when each decision was made and who made it, so that I can follow up with the right colleague.",
+    "As a regulator, I want to open a cancelled submission from the history, so that I can see what was sent and why it was cancelled.",
+    "As a regulator looking at a cancelled submission, I want its history to stop at that cancellation, so that I see it as it stood at the time."
+  ],
+  "businessRules": "### Which rows appear\n\n- One row each time a regulator accepted or cancelled one of the organisation's submissions in the obligation year.\n- A submission accepted and later cancelled gets two rows, one per decision.\n- Pending, queried and not submitted submissions add no row.\n- Newest decision at the top.\n- With no decisions, the section says \"No previous submissions\" instead of a table.\n\n### Columns\n\n| Column | What it shows | If missing |\n|---|---|---|\n| Date actioned | Date and time of the decision, for example \"20 December 2026 at 09:00\". Not the date the organisation submitted. | No data |\n| Action | Accepted (teal tag) or Cancelled (yellow tag) | — |\n| By | The regulator who made the decision | No data |\n| Reason | The reason given for a cancellation | Not applicable on an acceptance |\n| View submission | Link to that submission, opening in a new tab | No link (see below) |\n\n### When the View submission link shows\n\n| Row | Link |\n|---|---|\n| Cancelled, another submission | Yes, to that cancelled submission |\n| Cancelled, the submission being viewed | No, it is already open |\n| Accepted | Never, that submission is no longer the accepted one |\n\n### Cancelled submission page\n\n- Shows the same Current year section, as a snapshot.\n- It lists decisions up to and including that submission's own cancellation.\n- Anything after it, such as a later acceptance, cancellation or re-submission, is not listed.\n\n### Example: organisation 100167\n\n| Page | Rows shown |\n|---|---|\n| Certificate details | Cancelled 8 January 2027 (link), Accepted 20 December 2026, Cancelled 10 November 2026 (link) |\n| First cancelled submission | Cancelled 10 November 2026 only |\n| Second cancelled submission | All three, with only the 10 November cancellation linked |",
   "pages": [
-    { "label": "Certificate details — organisation 100167", "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100167" },
-    { "label": "Cancelled submission — 100167, first cancellation", "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100167&cancellation=0" }
+    {
+      "label": "Certificate details — organisation 100167",
+      "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100167"
+    },
+    {
+      "label": "Cancelled submission — 100167, first cancellation",
+      "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100167&cancellation=0"
+    }
   ],
   "beforeAfter": [
     {

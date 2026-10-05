@@ -40,12 +40,29 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
 
-      {% if change.why or (change.pages and change.pages.length) or (change.requirements and change.requirements.length) %}
+      {% if change.why or change.businessRules or (change.userStories and change.userStories.length) or (change.pages and change.pages.length) or (change.requirements and change.requirements.length) %}
         <div class="govuk-grid-row">
           <div class="govuk-grid-column-two-thirds">
             {% if change.why %}
               <h2 class="govuk-heading-m">Why</h2>
               {{ change.why | markdown | safe }}
+            {% endif %}
+
+            {# Optional. The logic behind the change, written for a BA to check
+               against requirements without opening the prototype: user stories
+               as plain sentences, business rules as markdown (tables allowed). #}
+            {% if change.userStories and change.userStories.length %}
+              <h2 class="govuk-heading-m govuk-!-margin-top-6">User stories</h2>
+              <ul class="govuk-list govuk-list--spaced">
+                {% for story in change.userStories %}
+                  <li>{{ story }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+
+            {% if change.businessRules %}
+              <h2 class="govuk-heading-m govuk-!-margin-top-6">Business rules</h2>
+              {{ change.businessRules | markdown | safe }}
             {% endif %}
 
             {# Directly under the rationale — having read what changed and why,

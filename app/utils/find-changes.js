@@ -26,6 +26,8 @@
 //     isoDate,
 //     hasRecord,     // true if a curated record backs this entry
 //     needs: [],     // user-need IDs, record only
+//     userStories: [], // plain-sentence user stories, record only
+//     businessRules,   // markdown: the logic behind the change, record only
 //     pages: [],     // { label, url } deep links, record only
 //     beforeAfter: [],
 //     commits: [{ sha, shortSha, subject, isoDate, url }],
@@ -129,6 +131,9 @@ function toChange (entry, milestoneIds, record) {
     // Where the requirement came from — a Jira ticket, a Confluence page. The
     // record says what was built; this says who asked for it. { label, url }.
     requirements: [],
+    // The logic behind the change, for a BA to check against requirements.
+    userStories: [],
+    businessRules: '',
     pages: [],
     beforeAfter: [],
     // Pictures of what the change produces that a before/after cannot show —
@@ -166,6 +171,8 @@ function toChange (entry, milestoneIds, record) {
     hasRecord: true,
     needs: record.needs || [],
     requirements: record.requirements || [],
+    userStories: record.userStories || [],
+    businessRules: record.businessRules || '',
     pages: record.pages || [],
     beforeAfter: record.beforeAfter || [],
     samples: record.samples || [],
