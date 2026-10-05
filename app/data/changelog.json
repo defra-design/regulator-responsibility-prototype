@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-05T20:06:43.051Z",
+  "generatedAt": "2026-10-05T20:23:24.437Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -7729,6 +7729,23 @@
     "design-system-branding": [
       {
         "slug": null,
+        "title": "feat(defra-internal): stop the Defra lock-up in the header being a link",
+        "body": "The lock-up is the department's mark, not a way home; the service name\nin the navigation links to the start.",
+        "date": "2026-10-05",
+        "isoDate": "2026-10-05T21:17:38+01:00",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "971ffb6b4e68bb9c1988f4863edbe46700a2bb4f",
+            "shortSha": "971ffb6",
+            "subject": "feat(defra-internal): stop the Defra lock-up in the header being a link",
+            "isoDate": "2026-10-05T21:17:38+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/971ffb6b4e68bb9c1988f4863edbe46700a2bb4f"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "refactor(views): place shared fragments by the scope that uses them",
         "body": "Why shared Nunjucks sat in four homes, two named after a technique and two\nafter scope, so \"is it a macro?\" and \"who can use it?\" competed for the same\nlevel of the tree. Each fragment now lives at the lowest folder that can see\neverything using it.\n\n  coc-submissions-tabs, coc-cancelled-panel, coc-report-download\n    macros/ -> v3/macros/        used by CSoC and cdp-migration\n  data-table.njk\n    includes/ -> v3/caseworking/includes/          3 callers, all caseworking\n  caseworking-patterns/\n    includes/ -> v3/caseworking/producer-view/version-2/includes/\n                                 2 callers, both in that one feature\n  scenario-panel.njk\n    includes/ -> v3/includes/    caseworking and CSoC, so v3 is the level\n\napp/views/includes/ now holds only what is genuinely prototype-wide:\ndefra-chrome/, milestone-changes.njk and page-context-card.njk.\n\nThe three coc macros moved together because coc-submissions-tabs/template.njk\nimports the other two by absolute path; internal cross-references were\nrewritten alongside the callers.\n\nNo visual change. All 26 affected pages render identical HTML against\nbaselines captured before the first move, whitespace and blank-line\nnormalised. report-chart was moved and reverted — its stylesheet records a\ndeliberate decision to keep it version-agnostic, and it stays at the root.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
         "date": "2026-09-17",
@@ -8343,23 +8360,6 @@
             "subject": "style(defra-internal): header spacing, smaller account menu, tighter docs prose",
             "isoDate": "2026-08-14T09:57:08+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/51587f5e21ce04ea5c64917f62cb5eec1f61e139"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(defra-internal): split the header from the service navigation",
-        "body": "The header macro rendered govuk-frontend's service navigation inside itself, so\nwhat looked like one Defra component was really a small Defra top bar wrapping a\nGOV.UK one. The GOV.UK Design System ships these as two components you combine\non the page; this now does the same.\n\ndefraHeader keeps organisationName, homepageUrl and user — the lock-up and the\naccount menu. serviceName, serviceUrl and navigation go to govukServiceNavigation,\nwhich layouts/main.njk renders as its sibling. The navigation also moves outside\n<header>, matching where the GOV.UK header puts it.\n\nWhy bother: the team rebuilding this in production already has the service\nnavigation. The ask changes from \"rebuild our combined header\" to \"build one\nsmall Defra top bar and use the navigation you already have\". The two styling\nrules the navigation needs — grey band off, keyline on — move from being scoped\nto the header to being scoped to `.defra-internal` on <body>, so they hold\nwherever it sits and nothing has to be reimplemented.\n\nThe green keyline follows whichever element closes the block:\n`.defra-internal-header:has(+ .govuk-service-navigation)` drops it from the\nheader so the navigation carries it. Render either alone or both together and\nit lands correctly. Verified in all four combinations — the rendered result is\nunchanged from before the split.\n\nDocs gain a Service navigation section, which says plainly that it is not ours,\nand a Using them together section showing the pairing the service actually\nrenders, with its own live example. Two new component previews back those.\n\nRe-ran the responsive and accessibility checks: 137 pass, no new failures, and\nwarnings down from 34 to 28. Contrast and focus on the navigation still pass now\nthat its rules live outside the header.",
-        "date": "2026-08-14",
-        "isoDate": "2026-08-14T09:49:44+01:00",
-        "fileCount": 8,
-        "commits": [
-          {
-            "sha": "30807f77204c5c13138b0f4972c10c7fa72bfee6",
-            "shortSha": "30807f7",
-            "subject": "refactor(defra-internal): split the header from the service navigation",
-            "isoDate": "2026-08-14T09:49:44+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/30807f77204c5c13138b0f4972c10c7fa72bfee6"
           }
         ]
       }
