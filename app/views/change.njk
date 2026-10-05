@@ -65,6 +65,11 @@
               </ul>
             {% endif %}
 
+            {% if change.businessRules %}
+              <h2 class="govuk-heading-m govuk-!-margin-top-6">Business rules</h2>
+              <div class="change__prose">{{ change.businessRules | markdown | safe }}</div>
+            {% endif %}
+
             {# Optional. Business process diagrams, each written in Mermaid and
                drawn in the browser by the script at the foot of the page. #}
             {% if change.processDiagrams and change.processDiagrams.length %}
@@ -87,11 +92,6 @@
                   <pre class="change__mermaid govuk-!-margin-bottom-6">{{ diagram.mermaid }}</pre>
                 {% endif %}
               {% endfor %}
-            {% endif %}
-
-            {% if change.businessRules %}
-              <h2 class="govuk-heading-m govuk-!-margin-top-6">Business rules</h2>
-              <div class="change__prose">{{ change.businessRules | markdown | safe }}</div>
             {% endif %}
 
             {# Directly under the rationale — having read what changed and why,
