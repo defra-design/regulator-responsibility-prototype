@@ -83,33 +83,33 @@
             }) }}
 
             {{ govukDetails({
-              summaryText: "Submission history examples",
+              summaryText: "Current year",
               html: '
-              <p class="govuk-body">Timeline showing submission, cancellation, and resubmission events on the certificate details page.</p>
+              <p class="govuk-body">The Current year section on the certificate details page, in each scenario the business rules describe.</p>
               <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
                 <li>
-                  <a href="/v3/certificates-of-compliance/main/certificate-details?orgId=100196" class="govuk-link">Delamere Dairy Ltd</a><br>
-                  <span class="govuk-body-s">Single submission, no previous history</span>
+                  <a href="/v3/certificates-of-compliance/main/certificate-details?orgId=100032" class="govuk-link">COVESTRO UK LIMITED</a><br>
+                  <span class="govuk-body-s">No decisions yet: No previous submissions</span>
                 </li>
                 <li>
-                  <a href="/v3/certificates-of-compliance/main/certificate-details?orgId=100172" class="govuk-link">Custompac Limited</a><br>
-                  <span class="govuk-body-s">Cancelled once, resubmitted</span>
+                  <a href="/v3/certificates-of-compliance/main/certificate-details?orgId=105226" class="govuk-link">The Lakes Distillery Company Limited</a><br>
+                  <span class="govuk-body-s">Accepted, never cancelled: one Accepted row, no link</span>
                 </li>
                 <li>
-                  <a href="/v3/certificates-of-compliance/main/certificate-details?orgId=100221" class="govuk-link">DN Automotive VMS Ltd</a><br>
-                  <span class="govuk-body-s">Cancelled once, resubmitted</span>
-                </li>
-                <li>
-                  <a href="/v3/certificates-of-compliance/main/certificate-details?orgId=100105" class="govuk-link">Aston &amp; Fincher Limited</a><br>
-                  <span class="govuk-body-s">Cancelled twice, resubmitted twice</span>
+                  <a href="/v3/certificates-of-compliance/main/certificate-details?orgId=100455" class="govuk-link">Ornua Foods UK Limited</a><br>
+                  <span class="govuk-body-s">Cancelled, then re-submitted and accepted: only the cancellation links</span>
                 </li>
                 <li>
                   <a href="/v3/certificates-of-compliance/main/certificate-details?orgId=100167" class="govuk-link">HERO UK FOODS LIMITED</a><br>
-                  <span class="govuk-body-s">Full lifecycle — cancelled, resubmitted, accepted, then cancelled again (not submitted)</span>
+                  <span class="govuk-body-s">Accepted, then cancelled: 3 decisions, both cancellations link</span>
                 </li>
                 <li>
-                  <a href="/v3/certificates-of-compliance/main/certificate-details?orgId=116454" class="govuk-link">Brokk UK Limited</a><br>
-                  <span class="govuk-body-s">No submission history recorded</span>
+                  <a href="/v3/certificates-of-compliance/main/cancelled-submission?orgId=100167&amp;cancellation=1" class="govuk-link">HERO UK FOODS LIMITED, second cancelled submission</a><br>
+                  <span class="govuk-body-s">Snapshot: all 3 decisions, its own cancellation has no link</span>
+                </li>
+                <li>
+                  <a href="/v3/certificates-of-compliance/main/cancelled-submission?orgId=100167&amp;cancellation=0" class="govuk-link">HERO UK FOODS LIMITED, first cancelled submission</a><br>
+                  <span class="govuk-body-s">Snapshot: only its own cancellation</span>
                 </li>
               </ul>'
             }) }}
