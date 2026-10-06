@@ -9,8 +9,7 @@
   the caller's context — every value below would have to be passed by hand.
 
   Reads from the caller's context, all set by the route:
-    cert (the cancellation snapshot, its submissionHistory the current year's
-    rows), obligationStatus, breakdown, isMonitoring
+    cert (the cancellation snapshot), obligationStatus, breakdown, isMonitoring
 #}
 {% set docType = "Certificate" if cert.type != "compliance-scheme" else "Statement" %}
 {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
@@ -131,12 +130,8 @@
     <h2 class="govuk-heading-m">Recycling obligations</h2>
     {% include version + "/includes/detail-materials.njk" %}
 
-    <hr class="govuk-section-break govuk-section-break--l">
-
-    {# The whole current year, as on certificate-details — this submission's
-       own rows are unlinked by the route. #}
-    <h2 class="govuk-heading-m">Current year</h2>
-    {% include version + "/includes/detail-submission-history.njk" %}
+    {# No Current year section. A cancelled submission opens in a new tab from
+       the current submission, and the year's history lives there only. #}
 
   </div>
 </div>
