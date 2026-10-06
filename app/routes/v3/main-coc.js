@@ -178,6 +178,9 @@ function buildCurrentYearHistory (cert, viewing) {
           time: entry.time || null,
           by: entry.by || null,
           reason: entry.reason || null,
+          // What the submission was before it was cancelled: Accepted if the
+          // regulator had accepted it first, otherwise still Pending.
+          statusWhenCancelled: submission.statusWhenCancelled || null,
           viewUrl: viewing === index ? null : urls.snapshotUrl + '&cancellation=' + index
         })
       }
