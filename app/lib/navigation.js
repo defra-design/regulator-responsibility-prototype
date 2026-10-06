@@ -124,7 +124,8 @@ function buildDocsNavigation (req) {
   // from the Latest changes on each milestone card.
   return [
     { text: 'Prototype', href: '/', current: path === '/' },
-    { text: 'Notes and thinking', href: '/docs', current: within('/docs') }
+    { text: 'Notes and thinking', href: '/docs', current: within('/docs') },
+    { text: 'Bugs', href: '/bugs', current: within('/bugs') }
   ]
 }
 

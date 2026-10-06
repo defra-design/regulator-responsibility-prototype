@@ -332,6 +332,18 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
   white-space: pre-wrap;
 }
 
+// Quoted wording on a bug page (markdown `>`), styled as GOV.UK inset text
+// so it reads as the words on screen.
+.bug__prose blockquote {
+  margin: govuk-spacing(4) 0;
+  padding: govuk-spacing(3);
+  border-left: 10px solid $govuk-border-colour;
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
 // Production-against-prototype comparison: one card per change, the two
 // labelled screenshots stacked inside it.
 .change__compare-card {

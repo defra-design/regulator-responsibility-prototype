@@ -1,0 +1,72 @@
+{% extends "layouts/main.html" %}
+
+{# One bug raised from reviewing production against the prototype: what is
+   wrong, the two side by side, and the fix. The prototype is the reference
+   for the fix. Data: app/data/bugs/<slug>.json. Wide like a docs page, so the
+   two screenshots stay readable side by side. #}
+{% set brandClasses = "defra-internal app-doc" %}
+
+{% block pageTitle %}
+  {{ bug.title }} – Bugs – {{ serviceName }} prototype
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "All bugs",
+    href: "/bugs"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <span class="govuk-caption-l">{{ bug.area }}</span>
+      <h1 class="govuk-heading-l">{{ bug.title }}</h1>
+      <p class="govuk-body-l">{{ bug.summary }}</p>
+
+      {{ govukSummaryList({
+        classes: "govuk-summary-list--no-border govuk-!-margin-bottom-0",
+        rows: [
+          { key: { text: "Page" }, value: { text: bug.page } },
+          { key: { text: "Raised" }, value: { text: bug.raised | displayDate } }
+        ]
+      }) }}
+
+      <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+
+      <h2 class="govuk-heading-m">What's wrong</h2>
+      <div class="change__prose bug__prose">{{ bug.issue | markdown | safe }}</div>
+    </div>
+  </div>
+
+  {# Side by side across the full width, so each screenshot stays readable. #}
+  <div class="govuk-grid-row govuk-!-margin-top-6">
+    <div class="govuk-grid-column-one-half">
+      <h3 class="govuk-heading-s govuk-!-margin-bottom-2">
+        <strong class="govuk-tag govuk-tag--red govuk-!-margin-right-1">Wrong</strong> Production
+      </h3>
+      <a href="/public/images/{{ bug.production.image }}" target="_blank" rel="noreferrer noopener">
+        <img src="/public/images/{{ bug.production.image }}" alt="{{ bug.production.alt }}" class="change__screenshot">
+      </a>
+    </div>
+    <div class="govuk-grid-column-one-half">
+      <h3 class="govuk-heading-s govuk-!-margin-bottom-2">
+        <strong class="govuk-tag govuk-tag--green govuk-!-margin-right-1">Correct</strong>
+        <a class="govuk-link" href="{{ bug.prototype.url }}">Prototype</a>
+      </h3>
+      <a href="/public/images/{{ bug.prototype.image }}" target="_blank" rel="noreferrer noopener">
+        <img src="/public/images/{{ bug.prototype.image }}" alt="{{ bug.prototype.alt }}" class="change__screenshot">
+      </a>
+    </div>
+  </div>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+
+      <h2 class="govuk-heading-m">The fix</h2>
+      <p class="govuk-body">The prototype is the reference for the fix.</p>
+      <div class="change__prose bug__prose">{{ bug.fix | markdown | safe }}</div>
+    </div>
+  </div>
+{% endblock %}

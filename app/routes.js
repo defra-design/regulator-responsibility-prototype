@@ -62,6 +62,7 @@ const {
   getThemes,
   findThemeBySlug
 } = require('./utils/find-changes');
+const { findBugs, findBugBySlug } = require('./utils/find-bugs');
 const config = require('./config.json');
 const journeys = require('./data/journeys.json');
 
@@ -1269,6 +1270,23 @@ router.get('/docs/:filename', function (req, res) {
 // ============================================
 // CHANGE LOG
 // ============================================
+
+/**
+ * Bugs raised from reviewing production against the prototype. One page per
+ * bug: what is wrong, production and the prototype side by side, the fix.
+ *
+ * Routes: GET /bugs, GET /bugs/:slug
+ * Templates: views/bugs.njk, views/bug.njk
+ */
+router.get('/bugs', function (req, res) {
+  res.render('bugs', { bugs: findBugs() });
+});
+
+router.get('/bugs/:slug', function (req, res, next) {
+  var bug = findBugBySlug(req.params.slug);
+  if (!bug) return next();
+  res.render('bug', { bug: bug });
+});
 
 /**
  * What has changed, newest first.

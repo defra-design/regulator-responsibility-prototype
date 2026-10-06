@@ -1,0 +1,36 @@
+{% extends "layouts/main.html" %}
+
+{# Bugs raised from reviewing production against the prototype, newest first.
+   Data: app/data/bugs/*.json. #}
+
+{% block pageTitle %}
+  Bugs – {{ serviceName }} prototype
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">Bugs</h1>
+      <p class="govuk-body">Differences found when reviewing production against the prototype. Each one shows what is wrong and how to fix it, using the prototype as the reference.</p>
+
+      {% if bugs.length %}
+        {% set bugRows = [] %}
+        {% for bug in bugs %}
+          {% set bugRows = (bugRows.push([
+            { html: '<a class="govuk-link" href="/bugs/' + bug.slug + '">' + (bug.title | escape) + '</a>' },
+            { text: bug.area },
+            { text: bug.raised | displayDate }
+          ]), bugRows) %}
+        {% endfor %}
+        {{ govukTable({
+          caption: "Bugs",
+          captionClasses: "govuk-visually-hidden",
+          head: [{ text: "Bug" }, { text: "Area" }, { text: "Raised" }],
+          rows: bugRows
+        }) }}
+      {% else %}
+        <p class="govuk-body">No bugs raised.</p>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}
