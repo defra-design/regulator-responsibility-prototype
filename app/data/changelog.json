@@ -1,9 +1,77 @@
 {
-  "generatedAt": "2026-10-06T07:23:39.522Z",
+  "generatedAt": "2026-10-06T13:23:48.624Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": null,
+        "title": "Revert \"feat(coc): show the status when cancelled in the Current year history\"",
+        "body": "This reverts commit a087773f8b34462e717f68f77173f4526fd86543.",
+        "date": "2026-10-06",
+        "isoDate": "2026-10-06T12:49:14+01:00",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "3078219250a2bdd5c69a9ad82d696ea42e50a6ed",
+            "shortSha": "3078219",
+            "subject": "Revert \"feat(coc): show the status when cancelled in the Current year history\"",
+            "isoDate": "2026-10-06T12:49:14+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3078219250a2bdd5c69a9ad82d696ea42e50a6ed"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(coc): show the status when cancelled in the Current year history",
+        "body": "Why a cancellation row did not say whether the regulator had accepted\nthe submission before cancelling it. A Status when cancelled column now\nsits after Action: Pending or Accepted on a cancellation, Not applicable\non an acceptance. Main and CDP migration option 2.",
+        "date": "2026-10-06",
+        "isoDate": "2026-10-06T12:43:15+01:00",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "a087773f8b34462e717f68f77173f4526fd86543",
+            "shortSha": "a087773",
+            "subject": "feat(coc): show the status when cancelled in the Current year history",
+            "isoDate": "2026-10-06T12:43:15+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a087773f8b34462e717f68f77173f4526fd86543"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(coc): head each download cancellation block with its own column",
+        "body": "Each cancellation block in the Download all CSV now opens with a blank\ncolumn headed Cancellation 1, Cancellation 2 and so on, and the five\ncolumns after it have short headings: Date submitted, Date cancelled,\nCancelled by, Reason and Status when cancelled. The client asked for the\nheading column to be light grey; a CSV cannot carry colour, so it is\nplain.",
+        "date": "2026-10-06",
+        "isoDate": "2026-10-06T12:38:29+01:00",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "eb039b5ef91168c577bc4b61f5e906add68dc5e6",
+            "shortSha": "eb039b5",
+            "subject": "feat(coc): head each download cancellation block with its own column",
+            "isoDate": "2026-10-06T12:38:29+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/eb039b5ef91168c577bc4b61f5e906add68dc5e6"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(coc): list previous years most recent first",
+        "body": "The Previous years table on certificate details listed the oldest year\nfirst. It now reads 2025, 2024, 2023. Each year keeps the same data;\nonly the order changes. Main, CDP migration option 2 and the four\nallocation user types.",
+        "date": "2026-10-06",
+        "isoDate": "2026-10-06T12:28:57+01:00",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "fb6ae6783e330c63d54428b7557b77c45c3a328a",
+            "shortSha": "fb6ae67",
+            "subject": "feat(coc): list previous years most recent first",
+            "isoDate": "2026-10-06T12:28:57+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fb6ae6783e330c63d54428b7557b77c45c3a328a"
+          }
+        ]
+      },
       {
         "slug": "current-year-decision-history",
         "title": "fix(coc): escape the cancellation reason in the Current year table",
@@ -480,91 +548,26 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/97930ed6b138dea38a50720441cffbbd80e7dafb"
           }
         ]
-      },
-      {
-        "slug": "csoc-reporting-in-the-workflow",
-        "title": "change(coc): drop the archived reporting link from the regulator indexes",
-        "body": "Why the separate reporting page is archived — reporting now sits inside the\ncertificates workflow, on the list itself. The index still offered it as a\nbullet under \"View certificates and statements of compliance\", so the journey\nled to a design that has been superseded.\n\nThe bullet comes off all four indexes: main, the allocation admin user, CDP\nmigration option 2, and option 3 — where it came from the shared service list,\nso both roles lose it together. Each certificates item now reads exactly like\nthe six services above it.\n\nThe report page itself is untouched and still served; it stays reachable from\nthe \"Reporting design exploration\" list on the prototype index, which is where\nthe archived options already live.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-17",
-        "isoDate": "2026-09-17T12:53:36+01:00",
-        "fileCount": 25,
-        "commits": [
-          {
-            "sha": "fa478114bdc00747f2c1e339d0df7637697c229c",
-            "shortSha": "fa47811",
-            "subject": "change(coc): drop the archived reporting link from the regulator indexes",
-            "isoDate": "2026-09-17T12:53:36+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fa478114bdc00747f2c1e339d0df7637697c229c"
-          },
-          {
-            "sha": "a4bbc1f8b81f791118572a6da99ca5adc9a13af9",
-            "shortSha": "a4bbc1f",
-            "subject": "feat(coc): one cancelled tab and one report download on every certificates list",
-            "isoDate": "2026-09-17T12:53:36+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a4bbc1f8b81f791118572a6da99ca5adc9a13af9"
-          }
-        ]
-      },
-      {
-        "slug": "download-report-button",
-        "title": "change(main): make the report download a button on the certificates list",
-        "body": "Download report (CSV) on the v2 certificates list sat immediately under\nthe producer-type sub-navigation, in the same blue, and read as a third\nitem in it. It is now a grey secondary button in the same place, above\nthe tabs, with more space above and below it.\n\nSecondary rather than the default green: Search is the page's primary\naction and a green button here would compete with it.\n\nScoped to this page. The same link above the tabs in the cdp-migration\noption 2 registration and certificates lists is untouched, so those can\nstill be compared against this one.\n\nThe 10 September cancelled-tab record showed this control as a link in\nits after shot, and its sample caption still read \"final submission\nstatus\" from yesterday's reverted rename. The shot is re-captured and\nthe caption corrected, so neither describes a design the page no longer\nhas.\n\n\nClaude-Session: https://claude.ai/code/session_01AHFqxUk3gSVF9hjgamPMXz",
-        "date": "2026-09-17",
-        "isoDate": "2026-09-17T10:52:06+01:00",
-        "fileCount": 6,
-        "commits": [
-          {
-            "sha": "af540264cb7a231c99bd6fcd104edd0b59b673d5",
-            "shortSha": "af54026",
-            "subject": "change(main): make the report download a button on the certificates list",
-            "isoDate": "2026-09-17T10:52:06+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/af540264cb7a231c99bd6fcd104edd0b59b673d5"
-          }
-        ]
-      },
-      {
-        "slug": "re-submission-status-heading",
-        "title": "change(main): put the cancelled tab column back to Re-submission status",
-        "body": "The Cancelled tab on the v2 certificates list headed its last column\nFinal submission status. It reads Re-submission status again, for direct\nproducers and compliance schemes — one shared panel renders both. The\ntags, and which row carries one, are unchanged.\n\nThe heading now matches the \"View re-submission\" links inside the column\nand the Cancelled tabs elsewhere in the prototype, which kept this\nwording throughout.\n\nThe 15 September record for the rename is removed along with its four\nscreenshots. It described a state the prototype no longer has, and the\nnew record covers the whole of it. The commits stay in git history.\n\n\nClaude-Session: https://claude.ai/code/session_01AHFqxUk3gSVF9hjgamPMXz",
-        "date": "2026-09-17",
-        "isoDate": "2026-09-17T09:53:23+01:00",
-        "fileCount": 6,
-        "commits": [
-          {
-            "sha": "3e6cdaa801715dc9aa7a4d2288de280090122f25",
-            "shortSha": "3e6cdaa",
-            "subject": "change(main): put the cancelled tab column back to Re-submission status",
-            "isoDate": "2026-09-17T09:53:23+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3e6cdaa801715dc9aa7a4d2288de280090122f25"
-          }
-        ]
-      },
-      {
-        "slug": "cdp-migration-design-options",
-        "title": "change(cdp-migration): put option 1 on the v3 layout",
-        "body": "Why option 1 is a lift and shift of the page designs, not of the old\nchrome. It shipped on a copy of the v0 layout with the GOV.UK header,\nso it read as a different service from options 2 to 4.\n\nEvery option-1 page now extends the v3 layout and gets the Defra header\nand typeface. The copied v0 layout, before-content, footer and language\nselector are gone, along with the branding exception that kept option 1\non GDS chrome. The filter still renders: its classes are styled in\n_v3.scss too. submission-details drops its own private beta banner, as\nthe v3 layout already shows one.\n\nThe design options change record is corrected and gains before/after\nshots of the option 1 regulator index and registration list.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-15",
-        "isoDate": "2026-09-15T16:44:33+01:00",
-        "fileCount": 113,
-        "commits": [
-          {
-            "sha": "9ff8fd9f8e1cd7ff578037aad0986328075bf7ba",
-            "shortSha": "9ff8fd9",
-            "subject": "change(cdp-migration): put option 1 on the v3 layout",
-            "isoDate": "2026-09-15T16:44:33+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9ff8fd9f8e1cd7ff578037aad0986328075bf7ba"
-          },
-          {
-            "sha": "c2adde27f077d36350b90625f4ee6912bec49ad5",
-            "shortSha": "c2adde2",
-            "subject": "change(cdp-migration): split the section into four design options",
-            "isoDate": "2026-09-15T15:54:27+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c2adde27f077d36350b90625f4ee6912bec49ad5"
-          }
-        ]
       }
     ],
     "coc-iteration-2": [
+      {
+        "slug": null,
+        "title": "feat(coc): list previous years most recent first",
+        "body": "The Previous years table on certificate details listed the oldest year\nfirst. It now reads 2025, 2024, 2023. Each year keeps the same data;\nonly the order changes. Main, CDP migration option 2 and the four\nallocation user types.",
+        "date": "2026-10-06",
+        "isoDate": "2026-10-06T12:28:57+01:00",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "fb6ae6783e330c63d54428b7557b77c45c3a328a",
+            "shortSha": "fb6ae67",
+            "subject": "feat(coc): list previous years most recent first",
+            "isoDate": "2026-10-06T12:28:57+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fb6ae6783e330c63d54428b7557b77c45c3a328a"
+          }
+        ]
+      },
       {
         "slug": "view-submission-opens-in-new-tab",
         "title": "feat(coc): open every View submission link in a new tab",
@@ -2261,26 +2264,26 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7645858d5ad042aa70675c6a0b1c91995e8f63ad"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "feat(allocation): quieten the cancelled submissions section in design option 1",
-        "body": "Why the section is a record, not a workload, so it should not compete with\nthe list above it. The count line goes and the heading drops to\ngovuk-heading-s. Both are opt-in flags on the tab object, so the \"Completed\nsubmissions\" table this macro also serves is unchanged.",
-        "date": "2026-07-20",
-        "isoDate": "2026-07-20T15:24:40+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "284dca70afc7efc56783f48c206d69675767a363",
-            "shortSha": "284dca7",
-            "subject": "feat(allocation): quieten the cancelled submissions section in design option 1",
-            "isoDate": "2026-07-20T15:24:40+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/284dca70afc7efc56783f48c206d69675767a363"
-          }
-        ]
       }
     ],
     "coc-auto-accept": [
+      {
+        "slug": null,
+        "title": "feat(auto-accept): list previous years most recent first",
+        "body": "Matches main and allocation: the Previous years table now reads 2025,\n2024, 2023.",
+        "date": "2026-10-06",
+        "isoDate": "2026-10-06T12:29:36+01:00",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "47f7f29f3898964e7b1dd29515485246eddc21c2",
+            "shortSha": "47f7f29",
+            "subject": "feat(auto-accept): list previous years most recent first",
+            "isoDate": "2026-10-06T12:29:36+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/47f7f29f3898964e7b1dd29515485246eddc21c2"
+          }
+        ]
+      },
       {
         "slug": "cancelled-submission-submitted-on",
         "title": "feat(coc): show \"Submitted on\" with a date on every cancelled submission",
@@ -7736,6 +7739,23 @@
     "design-system-branding": [
       {
         "slug": null,
+        "title": "feat(bugs): add a Bugs section for production fixes, with the first bug",
+        "body": "A place to raise bugs found by reviewing production against the\nprototype, next to Notes and thinking in the navigation. Each bug is a\none-pager: what is wrong, production and the prototype side by side, and\nthe fix, with the prototype as the reference. Records live in\napp/data/bugs/, one JSON file each.\n\nFirst bug: a cancelled submission's page shows the submitted\ncertificate's message instead of saying it was cancelled and will not\nupdate.",
+        "date": "2026-10-06",
+        "isoDate": "2026-10-06T09:32:57+01:00",
+        "fileCount": 10,
+        "commits": [
+          {
+            "sha": "41bf2c472d779407548cff3cbf811e5815a0a489",
+            "shortSha": "41bf2c4",
+            "subject": "feat(bugs): add a Bugs section for production fixes, with the first bug",
+            "isoDate": "2026-10-06T09:32:57+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/41bf2c472d779407548cff3cbf811e5815a0a489"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "feat(defra-internal): stop the Defra lock-up in the header being a link",
         "body": "The lock-up is the department's mark, not a way home; the service name\nin the navigation links to the start.",
         "date": "2026-10-05",
@@ -8350,23 +8370,6 @@
             "subject": "docs(branding): bring the component docs back in step with the code",
             "isoDate": "2026-08-14T10:01:09+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d1a6517fc3f795b3d531a0e2fde794f32dc8a082"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "style(defra-internal): header spacing, smaller account menu, tighter docs prose",
-        "body": "Header\n- Standalone, the content sat directly on the green keyline. It now has bottom\n  padding matching its own top padding. Paired with the service navigation the\n  padding stays off, since the navigation is already that space.\n- The gap between the keyline and the crest goes from 4px to 8px. The text\n  padding is now written as the sum of that gap, the crest and the gap after it,\n  so changing one cannot leave the text overlapping the crest.\n- The account menu drops from 19px to 16px type, matching govuk-body-s. Set\n  through govuk-font() rather than the class, which also carries margins that\n  would break the flex row.\n\nDocs\nContent pass for length. The provenance, styles, service navigation, pairing and\nfooter paragraphs all lost a sentence or a clause without losing meaning — the\n\"only two things change\" line said \"change\" three times, and several paragraphs\nended on a sentence the reader had already worked out.\n\nChecked: account menu type matches govuk-body-s exactly (16px/20px) and still\npasses contrast at 21:1. Audit unchanged at 137 pass, 2 pre-existing failures.",
-        "date": "2026-08-14",
-        "isoDate": "2026-08-14T09:57:08+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "51587f5e21ce04ea5c64917f62cb5eec1f61e139",
-            "shortSha": "51587f5",
-            "subject": "style(defra-internal): header spacing, smaller account menu, tighter docs prose",
-            "isoDate": "2026-08-14T09:57:08+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/51587f5e21ce04ea5c64917f62cb5eec1f61e139"
           }
         ]
       }

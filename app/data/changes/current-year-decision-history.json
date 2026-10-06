@@ -1,7 +1,7 @@
 {
   "slug": "current-year-decision-history",
   "title": "Current year - implementation",
-  "summary": "The current year section on a certificate lists every accepted and cancelled decision for an organisation. It links to previously cancelled submissions to provide context on what was submitted and why it was cancelled.",
+  "summary": "The current year section on the current submission lists every accepted and cancelled decision for an organisation. It shows only there, not on cancelled submissions. It links to previously cancelled submissions to provide context on what was submitted and why it was cancelled.",
   "type": "change",
   "categories": [
     "logic",
@@ -12,7 +12,7 @@
     "coc-iteration-1"
   ],
   "whyHeading": "What needs to change in production",
-  "why": "Production's Current year table differs from the prototype in 8 ways. Each needs a ticket.\n\n| Priority | Change | Production now | Needs to be |\n|---|---|---|---|\n| 1 | Link on Accepted rows | Every row links | No link |\n| 2 | Cancelled submission's history | Every decision in the year | Stops at its own cancellation |\n| 3 | Date column heading | Date | Date actioned |\n| 4 | Action tag colours | Accepted blue, Cancelled grey | Accepted teal, Cancelled yellow |\n| Not set | Link to the page already open | Links to itself | No link |\n| Not set | Reason on an acceptance | Blank | Not applicable |\n| Not set | Missing decision date | Last updated date | No data |\n| Not set | Missing regulator name | Blank | No data |\n\nAlready the same in both: one row per decision, newest first, no row for pending or not submitted, and \"No previous submissions\" when empty.",
+  "why": "Production's Current year table differs from the prototype in 7 ways. Each needs a ticket.\n\n| Priority | Change | Production now | Needs to be |\n|---|---|---|---|\n| 1 | Link on Accepted rows | Every row links | No link |\n| 2 | Current year on a cancelled submission | Every decision in the year | Not shown |\n| 3 | Date column heading | Date | Date actioned |\n| 4 | Action tag colours | Accepted blue, Cancelled grey | Accepted teal, Cancelled yellow |\n| Not set | Reason on an acceptance | Blank | Not applicable |\n| Not set | Missing decision date | Last updated date | No data |\n| Not set | Missing regulator name | Blank | No data |\n\nAlready the same in both: one row per decision, newest first, no row for pending or not submitted, and \"No previous submissions\" when empty.",
   "processDiagrams": [
     {
       "title": "How a submission adds rows to the Current year",
@@ -20,12 +20,12 @@
       "mermaid": "flowchart TD\n  A([Organisation submits]) --> B[Pending: no row]\n  B --> C{Regulator decides}\n  C -->|Accept| D[Accepted row added]\n  C -->|Cancel| E[Cancelled row added, with the reason]\n  D -->|Cancelled later| E\n  D -->|Not cancelled| G([Stays the current submission])\n  E --> F([Organisation re-submits])\n  F --> B\n  classDef pending fill:#bbd4ea,stroke:#0c2d4a,color:#0c2d4a\n  classDef cancelled fill:#fff7bf,stroke:#594d00,color:#594d00\n  classDef accepted fill:#cce2d8,stroke:#005a30,color:#005a30\n  class B pending\n  class D accepted\n  class E cancelled"
     },
     {
-      "title": "What a cancelled submission's page lists",
-      "description": "It shows the history as it stood when that submission was cancelled.",
-      "mermaid": "flowchart TD\n  A([Open a cancelled submission]) --> B[Take this year's decisions]\n  B --> C{Actioned after this submission's cancellation?}\n  C -->|Yes| D[Not listed]\n  C -->|No| E[Listed, newest at the top]\n  E --> F{This submission's own cancellation?}\n  F -->|Yes| G[Listed with no link]\n  F -->|No| H[Link rules as normal]"
+      "title": "Where the Current year shows",
+      "description": "Only on the current submission. Cancelled submissions open from it in a new tab, so the year's history is read from there.",
+      "mermaid": "flowchart TD\n  A([Open the certificate]) --> B[Current submission]\n  B --> C[Current year: every decision this year]\n  C -->|View submission, new tab| D[Cancelled submission]\n  D --> E[No Current year]"
     }
   ],
-  "businessRules": "### Which rows appear\n\n- Current year means the certificate's compliance year. Earlier years are under Previous years.\n- A decision is a regulator accepting or cancelling a submission. Each decision is one row, so a submission accepted then cancelled has two.\n- Pending and not submitted add no row. With no decisions this year, display \"No previous submissions\".\n- Newest first, in the order the decisions were made.\n\n### Columns\n\n| Column | Shows | If missing |\n|---|---|---|\n| Date actioned | Date and time of the decision, not of the submission | No data |\n| Action | Accepted (teal) or Cancelled (yellow) tag | — |\n| By | Regulator who decided | No data |\n| Reason | Cancellation reason. Accepted decisions don't need one | Not applicable |\n| View submission | Link, opens in a new tab | See below |\n\n### When the View submission link shows\n\n| Row | Link |\n|---|---|\n| Cancelled | Yes, to that cancelled submission |\n| Cancelled, on that cancelled submission's own page | No |\n| Accepted | Never: either void because it was cancelled later, or the current submission |\n\n### Cancelled submission page\n\n- Lists decisions up to and including its own cancellation, nothing after.",
+  "businessRules": "### Which rows appear\n\n- Current year means the certificate's compliance year. Earlier years are under Previous years.\n- A decision is a regulator accepting or cancelling a submission. Each decision is one row, so a submission accepted then cancelled has two.\n- Pending and not submitted add no row. With no decisions this year, display \"No previous submissions\".\n- Newest first, in the order the decisions were made.\n\n### Columns\n\n| Column | Shows | If missing |\n|---|---|---|\n| Date actioned | Date and time of the decision, not of the submission | No data |\n| Action | Accepted (teal) or Cancelled (yellow) tag | — |\n| By | Regulator who decided | No data |\n| Reason | Cancellation reason. Accepted decisions don't need one | Not applicable |\n| View submission | Link, opens in a new tab | See below |\n\n### When the View submission link shows\n\n| Row | Link |\n|---|---|\n| Cancelled | Yes, to that cancelled submission |\n| Accepted | Never: either void because it was cancelled later, or the current submission |\n\n### Cancelled submission page\n\n- Doesn't show the Current year. It opens in a new tab from the current submission, so the year's history is read from there.",
   "pages": [
     {
       "label": "No decisions yet: COVESTRO UK LIMITED",
@@ -50,18 +50,6 @@
       "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100167",
       "image": "changes/current-year-decision-history/after--certificate-details-current-year.png",
       "alt": "Current year table: Cancelled 8 January 2027 with link, Accepted 20 December 2026 with no link, Cancelled 10 November 2026 with link"
-    },
-    {
-      "label": "Second cancelled submission (snapshot): HERO UK FOODS LIMITED",
-      "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100167&cancellation=1",
-      "image": "changes/current-year-decision-history/after--second-cancelled-submission-current-year.png",
-      "alt": "Current year table: Cancelled 8 January 2027 with no link, Accepted 20 December 2026 with no link, Cancelled 10 November 2026 with link"
-    },
-    {
-      "label": "First cancelled submission (snapshot): HERO UK FOODS LIMITED",
-      "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100167&cancellation=0",
-      "image": "changes/current-year-decision-history/after--cancelled-submission-current-year.png",
-      "alt": "Current year table: Cancelled 10 November 2026 with no link"
     }
   ],
   "beforeAfter": [
@@ -69,11 +57,6 @@
       "label": "Certificate details — Current year",
       "before": "changes/current-year-decision-history/before--certificate-details-current-year.png",
       "after": "changes/current-year-decision-history/after--certificate-details-current-year.png"
-    },
-    {
-      "label": "Cancelled submission — Current year",
-      "before": "changes/current-year-decision-history/before--cancelled-submission-current-year.png",
-      "after": "changes/current-year-decision-history/after--cancelled-submission-current-year.png"
     }
   ],
   "hideSections": [
