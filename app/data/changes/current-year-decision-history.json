@@ -13,6 +13,23 @@
   ],
   "whyHeading": "What needs to change in production",
   "why": "Production's Current year table differs from the prototype in 8 ways. Each needs a ticket.\n\n| Priority | Change | Production now | Needs to be |\n|---|---|---|---|\n| 1 | Link on Accepted rows | Every row links | No link |\n| 2 | Cancelled submission's history | Every decision in the year | Stops at its own cancellation |\n| 3 | Date column heading | Date | Date actioned |\n| 4 | Action tag colours | Accepted blue, Cancelled grey | Accepted teal, Cancelled yellow |\n| Not set | Link to the page already open | Links to itself | No link |\n| Not set | Reason on an acceptance | Blank | Not applicable |\n| Not set | Missing decision date | Last updated date | No data |\n| Not set | Missing regulator name | Blank | No data |\n\nAlready the same in both: one row per decision, newest first, no row for pending or not submitted, and \"No previous submissions\" when empty.",
+  "comparison": {
+    "title": "Production now compared with the prototype",
+    "description": "Both are pending after an acceptance that was later cancelled. The prototype example also has an earlier cancellation.",
+    "items": [
+      {
+        "label": "Production now",
+        "image": "changes/current-year-decision-history/before--production-howco-group-plc.png",
+        "alt": "Production Current year table: heading Date; Cancelled grey tag with link; Accepted blue tag with link and blank reason"
+      },
+      {
+        "label": "Prototype",
+        "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100167",
+        "image": "changes/current-year-decision-history/after--certificate-details-current-year.png",
+        "alt": "Prototype Current year table: heading Date actioned; Cancelled yellow tags with links; Accepted teal tag with no link and reason Not applicable"
+      }
+    ]
+  },
   "processDiagrams": [
     {
       "title": "How a submission adds rows to the Current year",

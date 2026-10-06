@@ -103,6 +103,34 @@
               <div class="change__prose">{{ change.why | markdown | safe }}</div>
             {% endif %}
 
+            {# Optional. The same thing in two places, one above the other, so a
+               reader sees what is wrong next to what is right, e.g. production
+               against the prototype. Stacked rather than side by side: halved,
+               a screenshot's text is too small to read. #}
+            {% if change.comparison %}
+              <h3 class="govuk-heading-s govuk-!-margin-top-6">{{ change.comparison.title }}</h3>
+              {% if change.comparison.description %}
+                <p class="govuk-body">{{ change.comparison.description }}</p>
+              {% endif %}
+              <table class="govuk-table change__comparison">
+                <caption class="govuk-table__caption govuk-visually-hidden">{{ change.comparison.title }}</caption>
+                <tbody class="govuk-table__body">
+                  {% for item in change.comparison.items %}
+                    <tr class="govuk-table__row">
+                      <th scope="row" class="govuk-table__header">
+                        {% if item.url %}<a class="govuk-link" href="{{ item.url }}">{{ item.label }}</a>{% else %}{{ item.label }}{% endif %}
+                      </th>
+                      <td class="govuk-table__cell">
+                        <a href="/public/images/{{ item.image }}" target="_blank" rel="noreferrer noopener">
+                          <img src="/public/images/{{ item.image }}" alt="{{ item.alt or item.label }}" class="change__screenshot">
+                        </a>
+                      </td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            {% endif %}
+
             {# Optional. The logic behind the change, written for a BA to check
                against requirements without opening the prototype: user stories
                as plain sentences, business rules as markdown (tables allowed). #}
