@@ -847,7 +847,8 @@ function registerMainCocRoutes (router) {
     ]
     var pattern = patterns[Math.abs(orgHash) % patterns.length]
 
-    for (var offset = 3; offset >= 1; offset--) {
+    // Most recent year first.
+    for (var offset = 1; offset <= 3; offset++) {
       var year = complianceYear - offset
       var state = pattern[3 - offset]
       var entry = { year: year }
