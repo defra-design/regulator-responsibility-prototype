@@ -1524,13 +1524,17 @@ function registerMainCocRoutes (router) {
         var nth = function (list) { return list[at] }
         var cancellation = function (r) { return nth(r.cancellationEvents) || {} }
         columns.push(
+          // A blank column headed Cancellation N starts each block, so the
+          // five after it can carry short headings. Always empty: it is a
+          // heading, not data.
+          { label: label, value: function () { return '' } },
           // When the cancelled submission arrived. Read with the date beside
           // it, this is how long it sat before the regulator closed it.
-          { label: label + ' date submitted', value: function (r) { return cancellation(r).submittedDate || '' } },
-          { label: label + ' date cancelled', value: function (r) { return cancellation(r).date || '' } },
-          { label: label + ' cancelled by', value: function (r) { return cancellation(r).by || '' } },
-          { label: label + ' reason', value: function (r) { return cancellation(r).reason || '' } },
-          { label: label + ' status when cancelled', value: function (r) { return nth(r.statusesWhenCancelled) || '' } }
+          { label: 'Date submitted', value: function (r) { return cancellation(r).submittedDate || '' } },
+          { label: 'Date cancelled', value: function (r) { return cancellation(r).date || '' } },
+          { label: 'Cancelled by', value: function (r) { return cancellation(r).by || '' } },
+          { label: 'Reason', value: function (r) { return cancellation(r).reason || '' } },
+          { label: 'Status when cancelled', value: function (r) { return nth(r.statusesWhenCancelled) || '' } }
         )
       })(step)
     }
