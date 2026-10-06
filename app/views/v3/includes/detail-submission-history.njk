@@ -17,22 +17,11 @@
       {% endif %}
     {% endset %}
 
-    {# Status when cancelled — only a cancellation has one, so an acceptance
-       shows Not applicable. #}
-    {% set statusWhenCancelledHtml %}
-      {%- if entry.statusWhenCancelled -%}
-        {{ govukTag({ text: entry.statusWhenCancelled, classes: "govuk-tag--teal" if entry.statusWhenCancelled == "Accepted" else "govuk-tag--blue" }) }}
-      {%- else -%}
-        <span class="govuk-hint">Not applicable</span>
-      {%- endif -%}
-    {% endset %}
-
     {# An acceptance has no reason, so Reason shows Not applicable. A missing
        date or name shows No data. #}
     {% set historyRows = (historyRows.push([
       { html: dateText if dateText else '<span class="app-empty-state">No data</span>' },
       { html: statusTagHtml },
-      { html: statusWhenCancelledHtml },
       { html: (entry.by | escape) if entry.by else '<span class="app-empty-state">No data</span>' },
       { html: (entry.reason | escape) if entry.reason else '<span class="govuk-hint">Not applicable</span>' },
       { html: viewLinkHtml }
@@ -43,7 +32,6 @@
     head: [
       { text: "Date actioned" },
       { text: "Action" },
-      { text: "Status when cancelled" },
       { text: "By" },
       { text: "Reason" },
       { html: '<span class="govuk-visually-hidden">Actions</span>' }
