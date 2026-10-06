@@ -296,6 +296,104 @@ async function buildFlatReportWorkbook (report, outcomeRows, opts) {
 }
 
 /**
+ * The certificates page's report download: one sheet, one row per producer,
+ * with any column that carries a `group` sitting under a merged heading.
+ *
+ * It was a CSV. A CSV cannot merge cells, so the cancellation blocks — five
+ * columns each, under Cancellation 1, Cancellation 2 and so on — could only be
+ * tied together by a label over the first column and blanks over the rest.
+ * Here the label spans its block, so which columns belong to which
+ * cancellation is read straight off the sheet (asked for on 6 Oct 2026).
+ *
+ * The group row only exists when a column has a group. Without one the sheet
+ * is a header and rows, as the CSV was.
+ *
+ * Digit-only strings are written as numbers, as the CSV wrote them bare, so a
+ * formula takes an organisation ID without converting it. Never a leading
+ * zero: 007 is an identifier and stays text.
+ *
+ * @param {Object} opts - { columns: [{ label, group }], rows: [[cell]] }
+ * @returns {Promise<Buffer>}
+ */
+// GOV.UK light grey, and a step darker for grouped headings.
+const HEADER_FILL = 'FFF3F2F1'
+const GROUP_HEADER_FILL = 'FFDEDDDC'
+
+// A fill hides the gridlines, and each app draws gridlines in its own grey
+// (Excel paler than Numbers), so no border colour on the headings alone
+// matches the body everywhere. Every cell in the table draws the same line
+// instead, so headings and body match whichever app opens the file.
+const GRIDLINE = { style: 'thin', color: { argb: 'FFBFBFBF' } }
+const HEADER_BORDER = { top: GRIDLINE, left: GRIDLINE, bottom: GRIDLINE, right: GRIDLINE }
+
+function headerFill (argb) {
+  return { type: 'pattern', pattern: 'solid', fgColor: { argb: argb } }
+}
+
+async function buildGroupedSheetWorkbook (opts) {
+  const columns = opts.columns
+  const workbook = new ExcelJS.Workbook()
+  workbook.created = new Date()
+  const worksheet = workbook.addWorksheet(FLAT_SHEET_NAME)
+
+  const grouped = columns.some(function (col) { return col.group })
+  const headerRow = grouped ? 2 : 1
+
+  worksheet.columns = columns.map(function (col) {
+    return { width: widthFor(col.label) }
+  })
+
+  if (grouped) {
+    worksheet.addRow(columns.map(function () { return null }))
+    // Each run of neighbouring columns with the same group is one block.
+    let start = 0
+    while (start < columns.length) {
+      const group = columns[start].group
+      let end = start
+      while (group && end + 1 < columns.length && columns[end + 1].group === group) end++
+      if (group) {
+        if (end > start) worksheet.mergeCells(1, start + 1, 1, end + 1)
+        const cell = worksheet.getCell(1, start + 1)
+        cell.value = group
+        cell.font = { bold: true }
+        cell.alignment = { horizontal: 'center' }
+        cell.fill = headerFill(GROUP_HEADER_FILL)
+        cell.border = HEADER_BORDER
+      }
+      start = end + 1
+    }
+  }
+
+  worksheet.addRow(columns.map(function (col) { return col.label }))
+  opts.rows.forEach(function (cells) {
+    worksheet.addRow(cells.map(function (value) {
+      if (value === undefined || value === null) return ''
+      const str = String(value)
+      return /^(0|[1-9][0-9]*)$/.test(str) ? Number(str) : value
+    }))
+  })
+
+  worksheet.getRow(headerRow).font = { bold: true }
+  // Light grey behind the headings, a shade darker under a group so its
+  // columns read as one block.
+  columns.forEach(function (col, at) {
+    const cell = worksheet.getCell(headerRow, at + 1)
+    cell.fill = headerFill(col.group ? GROUP_HEADER_FILL : HEADER_FILL)
+    cell.border = HEADER_BORDER
+  })
+  for (let r = headerRow + 1; r <= worksheet.rowCount; r++) {
+    for (let c = 1; c <= columns.length; c++) worksheet.getCell(r, c).border = HEADER_BORDER
+  }
+  worksheet.views = [{ state: 'frozen', ySplit: headerRow }]
+  worksheet.autoFilter = {
+    from: { row: headerRow, column: 1 },
+    to: { row: headerRow, column: columns.length }
+  }
+
+  return workbook.xlsx.writeBuffer()
+}
+
+/**
  * The compliance schemes file, on the same four sheets.
  *
  * @param {Object} schemeReport - the view model from buildSchemeReportViewModel
@@ -310,6 +408,7 @@ function buildSchemeReportWorkbook (schemeReport, opts) {
 
 module.exports = {
   buildReportWorkbook,
+  buildGroupedSheetWorkbook,
   buildFlatReportWorkbook,
   buildSchemeReportWorkbook
 }

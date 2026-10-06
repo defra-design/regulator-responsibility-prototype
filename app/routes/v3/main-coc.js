@@ -1333,7 +1333,7 @@ function registerMainCocRoutes (router) {
   //   GET   the plain link — the page's default order (also the no-JS path)
   //   POST  carries `_row-order` from a sorted table. Nothing on this page
   //         sorts the whole population, so it is the same file either way.
-  function buildAllExport (req, res, opts) {
+  function buildAllExport (req, res, opts, next) {
     // The certificates--submission-rows variant: one row per SUBMISSION, so a
     // cancelled submission is a row of its own with Status Cancelled, rather
     // than a block of columns on the end of its producer's row.
@@ -1524,17 +1524,16 @@ function registerMainCocRoutes (router) {
         var nth = function (list) { return list[at] }
         var cancellation = function (r) { return nth(r.cancellationEvents) || {} }
         columns.push(
-          // A blank column headed Cancellation N starts each block, so the
-          // five after it can carry short headings. Always empty: it is a
-          // heading, not data.
-          { label: label, value: function () { return '' } },
+          // Cancellation N heads the block as a merged cell in the row above,
+          // so the five columns under it can carry short headings and read as
+          // one set.
           // When the cancelled submission arrived. Read with the date beside
           // it, this is how long it sat before the regulator closed it.
-          { label: 'Date submitted', value: function (r) { return cancellation(r).submittedDate || '' } },
-          { label: 'Date cancelled', value: function (r) { return cancellation(r).date || '' } },
-          { label: 'Cancelled by', value: function (r) { return cancellation(r).by || '' } },
-          { label: 'Reason', value: function (r) { return cancellation(r).reason || '' } },
-          { label: 'Status when cancelled', value: function (r) { return nth(r.statusesWhenCancelled) || '' } }
+          { label: 'Date submitted', group: label, value: function (r) { return cancellation(r).submittedDate || '' } },
+          { label: 'Date cancelled', group: label, value: function (r) { return cancellation(r).date || '' } },
+          { label: 'Cancelled by', group: label, value: function (r) { return cancellation(r).by || '' } },
+          { label: 'Reason', group: label, value: function (r) { return cancellation(r).reason || '' } },
+          { label: 'Status when cancelled', group: label, value: function (r) { return nth(r.statusesWhenCancelled) || '' } }
         )
       })(step)
     }
@@ -1542,38 +1541,13 @@ function registerMainCocRoutes (router) {
     // No contact or approved/delegated person columns: not feasible yet, so
     // left as a future improvement.
 
-    // A NUMBER IS WRITTEN AS A NUMBER, unquoted.
-    //
-    // Everything else here is quoted, as every export on these pages quotes.
-    // But a quoted field is a spreadsheet's cue to treat the value as text, and
-    // an organisation ID arriving as text has to be converted before a formula
-    // will touch it — which is a step being done by hand on every download.
-    // Writing it bare removes the step and the doubt.
-    //
-    // Digits only, and never a leading zero: a value like 007 is an identifier
-    // whose zeros are part of it, and unquoting that would silently lose them.
-    // So Organisation ID, Percentage met, Total obligation and Cancellations go
-    // bare, and nothing else can.
-    //
-    // Local to this export. The per-tab downloads keep quoting everything —
-    // they are a different file for a different job, and this is not a change
-    // anyone asked for there.
-    var csvCell = function (value) {
-      var str = (value === undefined || value === null) ? '' : String(value)
-      if (/^(0|[1-9][0-9]*)$/.test(str)) return str
-      return csvEscape(str)
-    }
-
     // NO TITLE ROW, unlike the per-tab exports. Those name the list they hold,
-    // which this one does not need — it holds all of them — and a stray row
-    // above the header is the one thing that stops a spreadsheet reading the
-    // header as a header. Filtering is what this file is for.
+    // which this one does not need — it holds all of them. Filtering is what
+    // this file is for, so the header is the frozen, filtered row. The one row
+    // above it is the cancellation blocks' merged headings, and only when the
+    // file has blocks.
     // Drop the variant-only columns this file is not carrying.
     columns = columns.filter(Boolean)
-    var lines = [columns.map(function (col) { return csvEscape(col.label) }).join(',')]
-    rows.forEach(function (row) {
-      lines.push(columns.map(function (col) { return csvCell(col.value(row)) }).join(','))
-    })
 
     var downloadedOn = new Date()
     var pad = function (n) { return String(n).padStart(2, '0') }
@@ -1581,16 +1555,25 @@ function registerMainCocRoutes (router) {
       '-' + downloadedOn.getFullYear()
     var filename = COMPLIANCE_YEAR + '-csoc-' +
       (isCs ? 'compliance-schemes' : 'direct-producers') +
-      (perSubmission ? '-all-submissions-' : '-all-') + fileDate + '.csv'
+      (perSubmission ? '-all-submissions-' : '-all-') + fileDate + '.xlsx'
 
-    res.setHeader('Content-Type', 'text/csv')
-    res.setHeader('Content-Disposition', 'attachment; filename="' + filename + '"')
-    res.send(lines.join('\n'))
+    // A workbook rather than a CSV so each cancellation's heading can be a
+    // merged cell over its five columns (6 Oct 2026).
+    reportWorkbook.buildGroupedSheetWorkbook({
+      columns: columns,
+      rows: rows.map(function (row) {
+        return columns.map(function (col) { return col.value(row) })
+      })
+    }).then(function (body) {
+      res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+      res.setHeader('Content-Disposition', 'attachment; filename="' + filename + '"')
+      res.send(body)
+    }).catch(function (err) { next(err) })
   }
 
   // Wrapped, so Express's `next` never arrives as buildAllExport's opts.
-  router.get('/certificates-of-compliance/main/export-all', function (req, res) { buildAllExport(req, res) })
-  router.post('/certificates-of-compliance/main/export-all', function (req, res) { buildAllExport(req, res) })
+  router.get('/certificates-of-compliance/main/export-all', function (req, res, next) { buildAllExport(req, res, {}, next) })
+  router.post('/certificates-of-compliance/main/export-all', function (req, res, next) { buildAllExport(req, res, {}, next) })
 
   // ------------------------------------------
   // GET /main/export-all--submission-rows — design variant of export-all
@@ -1600,8 +1583,8 @@ function registerMainCocRoutes (router) {
   // Cancelled, with Date actioned and Actioned by saying when and by whom, and
   // a Cancellation reason column — in place of the Cancellations count and the
   // "Cancellation N" column blocks.
-  router.get('/certificates-of-compliance/main/export-all--submission-rows', function (req, res) {
-    buildAllExport(req, res, { perSubmission: true })
+  router.get('/certificates-of-compliance/main/export-all--submission-rows', function (req, res, next) {
+    buildAllExport(req, res, { perSubmission: true }, next)
   })
 
   // ------------------------------------------
