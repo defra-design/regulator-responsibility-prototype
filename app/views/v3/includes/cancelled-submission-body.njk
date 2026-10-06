@@ -18,13 +18,13 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
 
-    <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ docType }} of compliance {{ cert.complianceYear }}</span>
+    <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ cert.complianceYear }} {{ docTypeLower }} of compliance</span>
     <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ cert.orgName }}</h1>
 
-    {# Page-level snapshot disclaimer — mirrors the submitted inset on
-       certificate-details.njk so both snapshot views read the same way. #}
+    {# Caption and inset carried verbatim from detail-body.njk's submitted
+       state, so a cancelled submission reads like the certificate it was. #}
     {% set snapshotInsetHtml %}
-      <p class="govuk-body">This {{ docTypeLower }} is based on the producer's details and recycling obligations at the time of submission. It was cancelled and will not update if the organisation's name, approved person, or obligations change.</p>
+      <p class="govuk-body">The information on this {{ docTypeLower }} was correct at the time of submission.</p>
     {% endset %}
     {{ govukInsetText({
       html: snapshotInsetHtml,
