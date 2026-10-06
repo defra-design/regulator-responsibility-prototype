@@ -332,12 +332,21 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
   white-space: pre-wrap;
 }
 
-// Production-against-prototype comparison: a narrow label column, the
-// screenshot taking the rest.
-.change__comparison {
-  .govuk-table__header {
-    width: 25%;
-    vertical-align: top;
+// Production-against-prototype comparison: one card per change, the two
+// labelled screenshots stacked inside it.
+.change__compare-card {
+  margin-bottom: govuk-spacing(6);
+  padding: govuk-spacing(4);
+  border: 1px solid $govuk-border-colour;
+  border-left: 5px solid govuk-colour("blue");
+  background-color: govuk-colour("light-grey");
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  .change__screenshot {
+    background-color: #fff;
   }
 }
 

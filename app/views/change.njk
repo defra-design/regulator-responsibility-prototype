@@ -113,29 +113,20 @@
                 <p class="govuk-body">{{ change.comparison.description }}</p>
               {% endif %}
               {% for group in change.comparison.groups %}
-                <h4 class="govuk-heading-s govuk-!-margin-top-6 govuk-!-margin-bottom-2">{{ group.title }}</h4>
-                {% if group.note %}
-                  <p class="govuk-body">{{ group.note }}</p>
-                {% endif %}
-                {% if group.items and group.items.length %}
-                  <table class="govuk-table change__comparison">
-                    <caption class="govuk-table__caption govuk-visually-hidden">{{ group.title }}</caption>
-                    <tbody class="govuk-table__body">
-                      {% for item in group.items %}
-                        <tr class="govuk-table__row">
-                          <th scope="row" class="govuk-table__header">
-                            {% if item.url %}<a class="govuk-link" href="{{ item.url }}">{{ item.label }}</a>{% else %}{{ item.label }}{% endif %}
-                          </th>
-                          <td class="govuk-table__cell">
-                            <a href="/public/images/{{ item.image }}" target="_blank" rel="noreferrer noopener">
-                              <img src="/public/images/{{ item.image }}" alt="{{ item.alt or item.label }}" class="change__screenshot">
-                            </a>
-                          </td>
-                        </tr>
-                      {% endfor %}
-                    </tbody>
-                  </table>
-                {% endif %}
+                <div class="change__compare-card">
+                  <h4 class="govuk-heading-s govuk-!-margin-bottom-2">{{ group.title }}</h4>
+                  {% if group.note %}
+                    <p class="govuk-body govuk-!-margin-bottom-4">{{ group.note }}</p>
+                  {% endif %}
+                  {% for item in group.items %}
+                    <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1{% if not loop.first %} govuk-!-margin-top-4{% endif %}">
+                      {% if item.url %}<a class="govuk-link" href="{{ item.url }}">{{ item.label }}</a>{% else %}{{ item.label }}{% endif %}
+                    </p>
+                    <a href="/public/images/{{ item.image }}" target="_blank" rel="noreferrer noopener">
+                      <img src="/public/images/{{ item.image }}" alt="{{ item.alt or item.label }}" class="change__screenshot">
+                    </a>
+                  {% endfor %}
+                </div>
               {% endfor %}
             {% endif %}
 
