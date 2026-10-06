@@ -374,6 +374,10 @@
             links: [
               { text: "View prototype", href: "/v3/cdp-migration/regulator-index" }
             ],
+            variants: [
+              { text: "Registration list: compact MoJ filter", href: "/v3/cdp-migration/registration/index--moj-filter", hint: "Status tabs replaced by a filter that opens above the list" },
+              { text: "Registration list: side-by-side MoJ filter", href: "/v3/cdp-migration/registration/index--moj-filter-side", hint: "Status tabs replaced by MoJ's filter panel, open beside the list" }
+            ],
             hideChanges: true
           },
           {
@@ -422,6 +426,26 @@
                       classes: "govuk-!-margin-bottom-2"
                     }) }}
                   {% endfor %}
+
+                  {# Design variants of the option's pages, as on the other
+                     milestone cards. #}
+                  {% if option.variants and option.variants.length %}
+                    {% set variantsHtml %}
+                      <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+                        {% for variant in option.variants %}
+                          <li>
+                            <a href="{{ variant.href }}" class="govuk-link">{{ variant.text }}</a><br>
+                            <span class="govuk-body-s">{{ variant.hint }}</span>
+                          </li>
+                        {% endfor %}
+                      </ul>
+                    {% endset %}
+                    {{ govukDetails({
+                      summaryText: "Design variants (" + option.variants.length + ")",
+                      html: variantsHtml,
+                      classes: "govuk-!-margin-top-2 govuk-!-margin-bottom-0"
+                    }) }}
+                  {% endif %}
 
                 </div>
 
