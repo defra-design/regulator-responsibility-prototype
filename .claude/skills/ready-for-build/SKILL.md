@@ -178,7 +178,8 @@ Any file with that name is listed automatically on **Build guides**
    **What changes** table with two columns headed **In Prod** and **To build**.
 2. **One section per feature**, numbered ("1. [Feature]"):
    - A before-and-after table of screenshots, headed **In Prod** (the live
-     service) and **To build** (the prototype).
+     service) and **To build** (the prototype). Hide its caption
+     visually: the column headings already say it is a before and after.
    - **What it needs to do**: short bullets, one behaviour each.
    - **Scenarios**: a table of each situation and what the feature shows.
      Only where behaviour changes with the situation.
