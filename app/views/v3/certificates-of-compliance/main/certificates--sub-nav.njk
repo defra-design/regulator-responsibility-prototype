@@ -32,13 +32,21 @@
       {# Search                                                        #}
       {# ============================================================ #}
       <div class="v3-search-panel govuk-!-margin-bottom-6">
-        <div class="moj-search v3-search-flush">
+        <search class="moj-search v3-search-flush">
           <form method="get">
             <input type="hidden" name="section" value="{{ activeSection }}">
             {% if activeSection == 'accepted' %}
               <input type="hidden" name="accepted-tab" value="{{ activeAcceptedTab }}">
             {% endif %}
+            {% set mojSearchButton %}
+              {{ govukButton({
+                text: "Search",
+                classes: "moj-search__button"
+              }) }}
+            {% endset %}
             {{ govukInput({
+              inputWrapper: { classes: "moj-search__input-wrapper" },
+              formGroup: { afterInput: { html: mojSearchButton } },
               id: "mvp-coc-search",
               name: "mvp-coc-search",
               type: "search",
@@ -52,12 +60,8 @@
                 spellcheck: "false"
               }
             }) }}
-            {{ govukButton({
-              text: "Search",
-              classes: "moj-search__button"
-            }) }}
           </form>
-        </div>
+        </search>
         {% if searchTerm %}
           <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
             {{ searchResults | length }} result{{ "s" if searchResults | length != 1 }} for "<strong>{{ searchTerm }}</strong>".

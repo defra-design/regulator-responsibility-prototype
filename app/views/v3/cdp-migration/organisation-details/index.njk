@@ -75,14 +75,22 @@
       {# Search — the live panel's two free-text filters               #}
       {# ============================================================ #}
       <div class="v3-search-panel govuk-!-margin-bottom-4">
-        <div class="moj-search v3-search-flush">
+        <search class="moj-search v3-search-flush">
           {# Explicit action drops any hash from the current URL (tabs set
              location.hash on click) so submitting Search lands at the top
              instead of jumping to the tab panel anchor. #}
           <form method="get" action="{{ pagePath }}">
             <input type="hidden" name="tab" value="{{ activeTab }}">
             <input type="hidden" name="producer-type" value="{{ producerType }}">
+            {% set mojSearchButton %}
+              {{ govukButton({
+                text: "Search",
+                classes: "moj-search__button"
+              }) }}
+            {% endset %}
             {{ govukInput({
+              inputWrapper: { classes: "moj-search__input-wrapper" },
+              formGroup: { afterInput: { html: mojSearchButton } },
               id: "option-2-od-search",
               name: "reg-search",
               type: "search",
@@ -97,12 +105,8 @@
                 autocomplete: "off"
               }
             }) }}
-            {{ govukButton({
-              text: "Search",
-              classes: "moj-search__button"
-            }) }}
           </form>
-        </div>
+        </search>
 
         <div data-results>
           {% if searchTerm %}

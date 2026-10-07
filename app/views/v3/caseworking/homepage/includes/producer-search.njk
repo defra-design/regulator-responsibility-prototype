@@ -15,9 +15,17 @@
   <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Search for a producer</h2>
   <p class="govuk-body-s govuk-!-margin-bottom-4">[Hint]</p>
 
-  <div class="moj-search v3-search-flush v3-search-flush--full-width">
+  <search class="moj-search v3-search-flush v3-search-flush--full-width">
     <form method="get" action="{{ pagePath }}">
+      {% set mojSearchButton %}
+        {{ govukButton({
+          text: "Search",
+          classes: "moj-search__button"
+        }) }}
+      {% endset %}
       {{ govukInput({
+        inputWrapper: { classes: "moj-search__input-wrapper" },
+        formGroup: { afterInput: { html: mojSearchButton } },
         label: {
           text: "Name or ID of the producer",
           classes: "govuk-label--s"
@@ -28,13 +36,8 @@
         spellcheck: false,
         classes: "moj-search__input"
       }) }}
-
-      {{ govukButton({
-        text: "Search",
-        classes: "moj-search__button"
-      }) }}
     </form>
-  </div>
+  </search>
 
   {% if searchTerm %}
     <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">

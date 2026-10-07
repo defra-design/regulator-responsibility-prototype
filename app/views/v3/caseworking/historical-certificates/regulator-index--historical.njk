@@ -51,9 +51,17 @@
       <p class="govuk-body govuk-!-margin-bottom-4">
         <a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/caseworking/historical-certificates/scenario">View and manage current compliance year</a>
       </p>
-      <div class="moj-search v3-search-flush v3-search-flush--full-width">
+      <search class="moj-search v3-search-flush v3-search-flush--full-width">
         <form method="get" action="/{{ version }}/caseworking/historical-certificates/search-results">
+          {% set mojSearchButton %}
+            {{ govukButton({
+              text: "Search",
+              classes: "moj-search__button"
+            }) }}
+          {% endset %}
           {{ govukInput({
+            inputWrapper: { classes: "moj-search__input-wrapper" },
+            formGroup: { afterInput: { html: mojSearchButton } },
             id: "historical-cert-search-index",
             name: "search",
             type: "search",
@@ -66,12 +74,8 @@
               spellcheck: "false"
             }
           }) }}
-          {{ govukButton({
-            text: "Search",
-            classes: "moj-search__button"
-          }) }}
         </form>
-      </div>
+      </search>
     </div>
   </div>
 </div>
