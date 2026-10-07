@@ -229,7 +229,9 @@ Put an extra-large section break between sections
   prototype too.
 - Crop to the part that matters. Frame each one: a light grey container
   with a 1px keyline, and the image on white with about 20px of padding
-  inside its own keyline, so no text touches the border.
+  inside its own keyline, so no text touches the border. Inside a
+  comparison table, leave out the grey container: the grey header row
+  already frames the pair, so keep only the image's keyline and caption.
 - Retake them after any change to the pages or their styles.
 <!-- repo-only -->
 - Live screenshots here: the capture-a-site output, for example
