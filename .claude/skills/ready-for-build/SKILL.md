@@ -177,9 +177,7 @@ Any file with that name is listed automatically on **Build guides**
 1. **Summary**: a numbered list, one item per feature: its name
    (linking to its section), then one sentence on the next line. Open
    with one line naming the workflow the changes belong to ("Two changes
-   to the CSoC workflow. Both apply to …"), not a page name. If
-   user flows exist for the feature, list a link to each one under a
-   **User flows** heading. Then a
+   to the CSoC workflow. Both apply to …"), not a page name. Then a
    **Changes required** table with two columns headed **Existing** and **Proposed**.
 2. **One section per feature**, numbered ("1. [Feature]"). Name each
    feature with a verb that says what the change does ("Add a cancelled
@@ -197,7 +195,9 @@ Any file with that name is listed automatically on **Build guides**
    - For a download or export that holds all the data, list its **Fields**
      (field and what it holds) instead of scenarios. Check every field and
      value against a real download from the prototype.
-3. **Try it in the prototype**: a table of each situation and an example
+3. **User flows**, its own section, if user flows exist for the feature:
+   a link to each scenario.
+4. **Try it in the prototype**: a table of each situation and an example
    record that shows it, linked by its name. Then one line saying where the
    screenshots came from and any demo-only limits.
 
