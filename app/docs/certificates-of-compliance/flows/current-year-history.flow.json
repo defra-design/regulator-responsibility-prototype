@@ -102,6 +102,30 @@
           "note": "Opens in a new tab. No Current year: the history is on the current submission"
         }
       ]
+    },
+    {
+      "name": "Cancelled, nothing sent since",
+      "description": "Organisation 105300 was cancelled and has not sent a new submission, so its certificate is not submitted.",
+      "steps": [
+        {
+          "id": "details",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=105300&resubmissionView=not-submitted",
+          "label": "Certificate details",
+          "note": "Not submitted. One Cancelled row, with a link",
+          "next": [
+            {
+              "click": "main a[href*=\"cancellation=0\"]",
+              "label": "View submission"
+            }
+          ]
+        },
+        {
+          "id": "snapshot",
+          "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=105300&cancellation=0",
+          "label": "Cancelled submission",
+          "note": "Opens in a new tab. No Current year: the history is on the current submission"
+        }
+      ]
     }
   ]
 }
