@@ -65,6 +65,15 @@
             <h2 class="govuk-heading-l">Summary</h2>
             <p class="govuk-body">Changes to the <strong>Current year</strong> table on a certificate or statement of compliance. It lists every accepted and cancelled decision in the compliance year. Applies to direct producers and compliance schemes.</p>
 
+            <h3 class="govuk-heading-m">User flows</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><a class="govuk-link" href="/docs/certificates-of-compliance/flows/current-year-history#scenario-h-1">No decisions yet</a></li>
+              <li><a class="govuk-link" href="/docs/certificates-of-compliance/flows/current-year-history#scenario-h-2">Accepted, never cancelled</a></li>
+              <li><a class="govuk-link" href="/docs/certificates-of-compliance/flows/current-year-history#scenario-h-3">Cancelled, then re-submitted and accepted</a></li>
+              <li><a class="govuk-link" href="/docs/certificates-of-compliance/flows/current-year-history#scenario-h-4">Accepted, then cancelled: first cancelled submission</a></li>
+              <li><a class="govuk-link" href="/docs/certificates-of-compliance/flows/current-year-history#scenario-h-5">Accepted, then cancelled: second cancelled submission</a></li>
+            </ul>
+
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-table__caption--m">What changes from production</caption>
               <thead class="govuk-table__head">
@@ -215,14 +224,45 @@
           <!-- ============ TRY IT ============ -->
           <section id="try-it">
             <h2 class="govuk-heading-l">Try it in the prototype</h2>
-            <ul class="govuk-list govuk-list--bullet">
-              <li><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100032">No decisions yet</a></li>
-              <li><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=105226">Accepted, never cancelled</a></li>
-              <li><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100455">Cancelled, then accepted</a></li>
-              <li><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100167">Cancelled, accepted, cancelled again</a></li>
-              <li><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=900000">Compliance scheme statement</a></li>
-              <li><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancelled-submission?orgId=900000&amp;cancellation=0">A cancelled submission, with no Current year</a></li>
-            </ul>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Examples</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Situation</th>
+                  <th scope="col" class="govuk-table__header">Example</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">No decisions yet</td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100032">COVESTRO UK LIMITED</a></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Accepted, never cancelled</td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=105226">The Lakes Distillery Company Limited</a></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Cancelled, then re-submitted and accepted</td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100455">Ornua Foods UK Limited</a></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Cancelled, accepted, then cancelled again</td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100167">HERO UK FOODS LIMITED</a></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Compliance scheme, cancelled then accepted</td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=900000">Wastepack GB (SEPA)</a></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">A cancelled submission, with no Current year</td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancelled-submission?orgId=100167&amp;cancellation=0">HERO UK FOODS LIMITED, first cancellation</a></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">A cancelled submission that had been accepted</td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancelled-submission?orgId=100167&amp;cancellation=1">HERO UK FOODS LIMITED, second cancellation</a></td>
+                </tr>
+              </tbody>
+            </table>
             <p class="govuk-body-s">Production screenshots taken from the Regulators' Service dev environment on 23 September 2026.</p>
           </section>
 

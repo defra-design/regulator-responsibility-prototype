@@ -174,7 +174,9 @@ Any file with that name is listed automatically on **Build guides**
 
 ### Structure
 
-1. **Summary**: one card per feature, each a heading and one sentence. Then a
+1. **Summary**: one card per feature, each a heading and one sentence. If
+   user flows exist for the feature, list a link to each one under a
+   **User flows** heading. Then a
    **What changes** table with two columns headed **In Prod** and **To build**.
 2. **One section per feature**, numbered ("1. [Feature]"):
    - A before-and-after table of screenshots, headed **In Prod** (the live
@@ -186,8 +188,9 @@ Any file with that name is listed automatically on **Build guides**
    - For a download or export that holds all the data, list its **Fields**
      (field and what it holds) instead of scenarios. Check every field and
      value against a real download from the prototype.
-3. **Try it in the prototype**: links to each state worth seeing, then one
-   line saying where the screenshots came from and any demo-only limits.
+3. **Try it in the prototype**: a table of each situation and an example
+   record that shows it, linked by its name. Then one line saying where the
+   screenshots came from and any demo-only limits.
 
 Put an extra-large section break between sections
 (`govuk-section-break--xl`, not visible).
