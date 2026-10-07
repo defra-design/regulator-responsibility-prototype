@@ -28,6 +28,13 @@
     .compare td { vertical-align: top; width: 50%; }
     .compare th { width: 50%; }
 
+    /* Table header rows: light grey band */
+    .govuk-table__head .govuk-table__row { background: #f3f2f1; }
+    .govuk-table__header, .govuk-table__cell { padding-left: 10px; }
+
+    /* Bullet lists that carry tags: room between the tags */
+    .govuk-list li:has(.govuk-tag) { margin-bottom: 15px; }
+
     /* Two-feature summary */
     .feature-card { padding: 20px; border: 1px solid #b1b4b6; border-top: 5px solid #1d70b8; margin-bottom: 20px; }
     .feature-card p:last-child, .feature-card ul:last-child { margin-bottom: 0; }
@@ -232,7 +239,7 @@
             </ul>
             <h3 class="govuk-heading-m">Fields</h3>
             <table class="govuk-table">
-              <caption class="govuk-table__caption govuk-table__caption--s">Where the organisation is now</caption>
+              <caption class="govuk-table__caption govuk-visually-hidden">Fields</caption>
               <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
                   <th scope="col" class="govuk-table__header">Field</th>
@@ -284,36 +291,24 @@
                   <th scope="row" class="govuk-table__header">Cancellations</th>
                   <td class="govuk-table__cell">How many times it was cancelled this year. 0 if never.</td>
                 </tr>
-              </tbody>
-            </table>
-
-            <table class="govuk-table">
-              <caption class="govuk-table__caption govuk-table__caption--s">Each cancellation (Cancellation 1, 2 and so on)</caption>
-              <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">Field</th>
-                  <th scope="col" class="govuk-table__header">What it holds</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">Date submitted</th>
+                  <th scope="row" class="govuk-table__header">Cancellation N date submitted</th>
                   <td class="govuk-table__cell">When the cancelled submission was made</td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">Date cancelled</th>
+                  <th scope="row" class="govuk-table__header">Cancellation N date cancelled</th>
                   <td class="govuk-table__cell"></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">Cancelled by</th>
+                  <th scope="row" class="govuk-table__header">Cancellation N cancelled by</th>
                   <td class="govuk-table__cell"></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">Reason</th>
+                  <th scope="row" class="govuk-table__header">Cancellation N reason</th>
                   <td class="govuk-table__cell"></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">Status when cancelled</th>
+                  <th scope="row" class="govuk-table__header">Cancellation N status when cancelled</th>
                   <td class="govuk-table__cell">Pending or Accepted</td>
                 </tr>
               </tbody>
