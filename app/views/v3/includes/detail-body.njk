@@ -127,11 +127,15 @@
     <h2 class="govuk-heading-m">Recycling obligations</h2>
     {% include version + "/includes/detail-materials.njk" %}
 
-    <hr class="govuk-section-break govuk-section-break--l">
+    {# Submission history section. Not on a cancelled submission, as on
+       cancelled-submission-body.njk: the year's history lives on the current
+       submission only. #}
+    {% if cert.reviewStatus != 'Cancelled' %}
+      <hr class="govuk-section-break govuk-section-break--l">
 
-    {# Submission history section #}
-    <h2 class="govuk-heading-m">Current year</h2>
-    {% include version + "/includes/detail-submission-history.njk" %}
+      <h2 class="govuk-heading-m">Current year</h2>
+      {% include version + "/includes/detail-submission-history.njk" %}
+    {% endif %}
 
     <hr class="govuk-section-break govuk-section-break--l">
 
