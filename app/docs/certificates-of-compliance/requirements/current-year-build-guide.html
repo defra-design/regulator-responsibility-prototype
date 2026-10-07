@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>Current year: what to build</title>
+  <meta name="description" content="The Current year history on a certificate or statement of compliance: what changes from production, what it must do, and the scenarios to cover.">
+  <meta name="artifact-type" content="guide">
+  <meta name="artifact-date" content="2026-10-07">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    .app-doc, .app-doc * { font-family: arial, sans-serif; }
+
+    /* Screenshot frame: light grey container with a keyline */
+    .shot { margin: 0 0 30px; padding: 15px; background: #f3f2f1; border: 1px solid #b1b4b6; }
+    .shot img { display: block; box-sizing: border-box; width: 100%; height: auto; padding: 20px; background: #fff; border: 1px solid #b1b4b6; }
+    .shot figcaption { margin-top: 10px; font-size: 16px; color: #505a5f; }
+    .compare .shot { margin-bottom: 0; }
+    .compare td { vertical-align: top; width: 50%; }
+    .compare th { width: 50%; }
+
+
+    @media print {
+      .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; All notes</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-full">
+
+          <span class="govuk-caption-l">Certificates and statements of compliance</span>
+          <h1 class="govuk-heading-xl">Current year: what to build</h1>
+
+          <!-- ============ SUMMARY ============ -->
+          <section id="summary">
+            <h2 class="govuk-heading-l">Summary</h2>
+            <p class="govuk-body">Changes to the <strong>Current year</strong> table on a certificate or statement of compliance. It lists every accepted and cancelled decision in the compliance year. Applies to direct producers and compliance schemes.</p>
+
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">What changes from production</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Production today</th>
+                  <th scope="col" class="govuk-table__header">To build</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Shown on every submission, including cancelled ones</td>
+                  <td class="govuk-table__cell">Shown only on the current submission</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Column heading "Date"</td>
+                  <td class="govuk-table__cell">"Date actioned"</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Accepted blue, Cancelled grey</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--teal">Accepted</strong> <strong class="govuk-tag govuk-tag--yellow">Cancelled</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Every row links to View submission</td>
+                  <td class="govuk-table__cell">Only Cancelled rows link</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">"View submission"</td>
+                  <td class="govuk-table__cell">"View submission (opens in new tab)", and it opens in a new tab</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Reason blank on an acceptance</td>
+                  <td class="govuk-table__cell">Not applicable</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">By blank when the name is missing</td>
+                  <td class="govuk-table__cell">No data</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+          <!-- ============ CURRENT YEAR ============ -->
+          <section id="current-year">
+            <h2 class="govuk-heading-l">Current year</h2>
+
+            <table class="govuk-table compare">
+              <caption class="govuk-table__caption govuk-table__caption--s">Before and after</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Production today</th>
+                  <th scope="col" class="govuk-table__header">To build</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><figure class="shot">
+                      <img src="/public/images/docs/current-year-build/prod-current.png" alt="Production Current year on an accepted statement: Date, Action, By, Reason, with View submission on both rows">
+                      <figcaption>On the current submission.</figcaption>
+                    </figure></td>
+                  <td class="govuk-table__cell"><figure class="shot">
+                      <img src="/public/images/docs/current-year-build/proto-current.png" alt="Prototype Current year on an accepted statement: Date actioned, Accepted in teal with no link, Cancelled in yellow with View submission (opens in new tab)">
+                      <figcaption>On the current submission.</figcaption>
+                    </figure></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><figure class="shot">
+                      <img src="/public/images/docs/current-year-build/prod-cancelled.png" alt="Production Current year repeated at the foot of a cancelled statement">
+                      <figcaption>Repeated on the cancelled submission.</figcaption>
+                    </figure></td>
+                  <td class="govuk-table__cell"><p class="govuk-body">Not shown on a cancelled submission.</p></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3 class="govuk-heading-m">What it needs to do</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Show only on the current submission: Pending, Accepted or Not submitted.</li>
+              <li>Add one row for each decision: a regulator accepting or cancelling a submission. Pending and not submitted add no row.</li>
+              <li>Show the newest decision first.</li>
+              <li>Only show the current compliance year. Earlier years stay under Previous years.</li>
+            </ul>
+
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Columns</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Column</th>
+                  <th scope="col" class="govuk-table__header">Shows</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Date actioned</td>
+                  <td class="govuk-table__cell">Date and time of the decision, not of the submission</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Action</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--teal">Accepted</strong> or <strong class="govuk-tag govuk-tag--yellow">Cancelled</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">By</td>
+                  <td class="govuk-table__cell">The regulator who decided</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Reason</td>
+                  <td class="govuk-table__cell">Why it was cancelled</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">(no heading)</td>
+                  <td class="govuk-table__cell">View submission (opens in new tab), on Cancelled rows only</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Scenarios</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Organisation's situation</th>
+                  <th scope="col" class="govuk-table__header">What Current year shows</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">No decisions yet</td>
+                  <td class="govuk-table__cell">"No previous submissions"</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Accepted, never cancelled</td>
+                  <td class="govuk-table__cell">1 row: <strong class="govuk-tag govuk-tag--teal">Accepted</strong>, no link</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Cancelled, then re-submitted and accepted</td>
+                  <td class="govuk-table__cell">2 rows: <strong class="govuk-tag govuk-tag--teal">Accepted</strong> with no link, then <strong class="govuk-tag govuk-tag--yellow">Cancelled</strong> with a link</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Cancelled, accepted, then cancelled again</td>
+                  <td class="govuk-table__cell">3 rows, newest first</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+          <!-- ============ TRY IT ============ -->
+          <section id="try-it">
+            <h2 class="govuk-heading-l">Try it in the prototype</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100032">No decisions yet</a></li>
+              <li><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=105226">Accepted, never cancelled</a></li>
+              <li><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100455">Cancelled, then accepted</a></li>
+              <li><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100167">Cancelled, accepted, cancelled again</a></li>
+              <li><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=900000">Compliance scheme statement</a></li>
+              <li><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancelled-submission?orgId=900000&amp;cancellation=0">A cancelled submission, with no Current year</a></li>
+            </ul>
+            <p class="govuk-body-s">Production screenshots taken from the Regulators' Service dev environment on 23 September 2026.</p>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>
