@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b0c0c">
 
   <title>CSoC reporting: what to build</title>
-  <meta name="description" content="The Cancelled tab and the Download report for certificates and statements of compliance: what changes from production, what each must do, and the scenarios each must cover.">
+  <meta name="description" content="The Cancelled tab and the Download report for certificates and statements of compliance: what changes from production, what each must do, and the scenarios and fields to cover.">
   <meta name="artifact-type" content="guide">
   <meta name="artifact-date" content="2026-10-07">
 
@@ -296,54 +296,91 @@
               </div>
               <figcaption>One row per organisation, read left to right. Cancellation 1 is the oldest. Compliance schemes also have a Regulation 43 column after Status.</figcaption>
             </figure>
-                      <table class="govuk-table">
-              <caption class="govuk-table__caption govuk-table__caption--m">Scenarios</caption>
+            <h3 class="govuk-heading-m">Fields</h3>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--s">Where the organisation is now</caption>
               <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">Organisation's situation</th>
-                  <th scope="col" class="govuk-table__header">What the file shows</th>
+                  <th scope="col" class="govuk-table__header">Field</th>
+                  <th scope="col" class="govuk-table__header">What it holds</th>
                 </tr>
               </thead>
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Submitted, waiting for a decision</td>
-                  <td class="govuk-table__cell">Status Pending. No cancellations.</td>
+                  <th scope="row" class="govuk-table__header">Organisation name</th>
+                  <td class="govuk-table__cell"></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Accepted, never cancelled</td>
-                  <td class="govuk-table__cell">Status Accepted, with who accepted it and when</td>
+                  <th scope="row" class="govuk-table__header">Organisation ID</th>
+                  <td class="govuk-table__cell">A number</td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Never submitted</td>
-                  <td class="govuk-table__cell">Status Not submitted. Dates show Not applicable.</td>
+                  <th scope="row" class="govuk-table__header">Status</th>
+                  <td class="govuk-table__cell">Pending, Accepted or Not submitted, matching the tabs</td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Cancelled, nothing sent since</td>
-                  <td class="govuk-table__cell">Status Not submitted. Cancellation 1 filled in.</td>
+                  <th scope="row" class="govuk-table__header">Regulation 43</th>
+                  <td class="govuk-table__cell">Compliance schemes only. Compliant or Not compliant. Blank if not submitted.</td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Cancelled, re-submission waiting for a decision</td>
-                  <td class="govuk-table__cell">Status Pending. Cancellation 1 filled in.</td>
+                  <th scope="row" class="govuk-table__header">Recycling obligations</th>
+                  <td class="govuk-table__cell">Met or Not met</td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Cancelled, re-submission accepted</td>
-                  <td class="govuk-table__cell">Status Accepted. Cancellation 1 filled in.</td>
+                  <th scope="row" class="govuk-table__header">Percentage met</th>
+                  <td class="govuk-table__cell">A number</td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Cancelled more than once</td>
-                  <td class="govuk-table__cell">Still 1 row. Cancellation 1 is the oldest, then Cancellation 2 and so on.</td>
+                  <th scope="row" class="govuk-table__header">Total obligation (tonnes)</th>
+                  <td class="govuk-table__cell">A number, across all materials</td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Accepted, then cancelled by the regulator</td>
-                  <td class="govuk-table__cell">Status when cancelled shows Accepted</td>
+                  <th scope="row" class="govuk-table__header">Date submitted</th>
+                  <td class="govuk-table__cell">Not applicable if not submitted</td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Compliance scheme</td>
-                  <td class="govuk-table__cell">Separate file, with a Regulation 43 column</td>
+                  <th scope="row" class="govuk-table__header">Date actioned</th>
+                  <td class="govuk-table__cell">When it was accepted. Blank if pending, Not applicable if not submitted.</td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">No cancellations this year</td>
-                  <td class="govuk-table__cell">Cancellations shows 0 on every row</td>
+                  <th scope="row" class="govuk-table__header">Actioned by</th>
+                  <td class="govuk-table__cell">Who accepted it. Blank if pending, Not applicable if not submitted.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Cancellations</th>
+                  <td class="govuk-table__cell">How many times it was cancelled this year. 0 if never.</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--s">Each cancellation (Cancellation 1, 2 and so on)</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Field</th>
+                  <th scope="col" class="govuk-table__header">What it holds</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Date submitted</th>
+                  <td class="govuk-table__cell">When the cancelled submission was made</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Date cancelled</th>
+                  <td class="govuk-table__cell"></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Cancelled by</th>
+                  <td class="govuk-table__cell"></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Reason</th>
+                  <td class="govuk-table__cell"></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Status when cancelled</th>
+                  <td class="govuk-table__cell">Pending or Accepted</td>
                 </tr>
               </tbody>
             </table>
