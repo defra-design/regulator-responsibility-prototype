@@ -33,13 +33,6 @@
     .feature-card p:last-child, .feature-card ul:last-child { margin-bottom: 0; }
 
     /* Spreadsheet layout diagram: column groups as blocks */
-    .sheet-blocks { display: flex; gap: 10px; }
-    .sheet-block { flex: 1 1 0; background: #fff; border: 1px solid #b1b4b6; border-top: 5px solid #1d70b8; padding: 12px; }
-    .sheet-block--now { flex-grow: 2; border-top-color: #0b0c0c; }
-    .sheet-block--more { border-style: dashed; border-top-style: solid; }
-    .sheet-block__title { margin: 0 0 6px; font-weight: 700; font-size: 16px; }
-    .sheet-block__cols { margin: 0; font-size: 14px; color: #505a5f; line-height: 1.5; }
-    @media (max-width: 640px) { .sheet-blocks { flex-direction: column; } }
 
     @media print {
       .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
@@ -277,25 +270,6 @@
               <li>Store numbers as numbers, so they can be sorted and added up.</li>
               <li>Use Excel, not CSV.</li>
             </ul>
-
-            <h3 class="govuk-heading-m">How the file is laid out</h3>
-            <figure class="shot">
-              <div class="sheet-blocks">
-                <div class="sheet-block sheet-block--now">
-                  <p class="sheet-block__title">Where the organisation is now</p>
-                  <p class="sheet-block__cols">Organisation name &middot; Organisation ID &middot; Status &middot; Recycling obligations &middot; Percentage met &middot; Total obligation (tonnes) &middot; Date submitted &middot; Date actioned &middot; Actioned by &middot; Cancellations</p>
-                </div>
-                <div class="sheet-block">
-                  <p class="sheet-block__title">Cancellation 1</p>
-                  <p class="sheet-block__cols">Date submitted &middot; Date cancelled &middot; Cancelled by &middot; Reason &middot; Status when cancelled</p>
-                </div>
-                <div class="sheet-block sheet-block--more">
-                  <p class="sheet-block__title">Cancellation 2 &hellip;</p>
-                  <p class="sheet-block__cols">Same 5 columns, one block per cancellation</p>
-                </div>
-              </div>
-              <figcaption>One row per organisation, read left to right. Cancellation 1 is the oldest. Compliance schemes also have a Regulation 43 column after Status.</figcaption>
-            </figure>
             <h3 class="govuk-heading-m">Fields</h3>
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-table__caption--s">Where the organisation is now</caption>
