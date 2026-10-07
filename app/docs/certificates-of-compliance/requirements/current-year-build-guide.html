@@ -29,6 +29,8 @@
     .compare .shot { margin-bottom: 0; padding: 0; background: none; border: 0; }
     .compare td { vertical-align: top; width: 50%; }
     .compare th { width: 50%; }
+    /* Stands in for a screenshot where the Proposed side has nothing to show */
+    .shot-empty { min-height: 135px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 20px; border: 1px solid #b1b4b6; text-align: center; }
 
     /* Table header rows: light grey band */
     .govuk-table__head .govuk-table__row { background: #f3f2f1; }
@@ -158,7 +160,7 @@
                       <img src="/public/images/docs/current-year-build/prod-cancelled.png" alt="Production Current year repeated at the foot of a cancelled statement">
                       <figcaption>Repeated on the cancelled submission.</figcaption>
                     </figure></td>
-                  <td class="govuk-table__cell"><p class="govuk-body">Not shown on a cancelled submission.</p></td>
+                  <td class="govuk-table__cell"><div class="shot-empty"><p class="govuk-body govuk-!-margin-bottom-0">Not shown on a cancelled submission.</p></div></td>
                 </tr>
               </tbody>
             </table>
