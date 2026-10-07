@@ -62,7 +62,7 @@
       {% else %}
         {% set statusRows = (statusRows.push({ key: { text: "Recycling obligations" }, value: { html: obligationTagHtml } }), statusRows) %}
       {% endif %}
-      {% set statusRows = (statusRows.push({ key: { text: docType + " status" }, value: { html: reviewStatusTagHtml } }), statusRows) %}
+      {% set statusRows = (statusRows.push({ key: { text: "Submission status" }, value: { html: reviewStatusTagHtml } }), statusRows) %}
       {% set statusRows = (statusRows.push({ key: { text: "Submitted" }, value: { text: submittedText } }), statusRows) %}
       {% set statusRows = (statusRows.push({ key: { text: "Accepted by" }, value: { text: mock.reviewer } }), statusRows) %}
       {% set statusRows = (statusRows.push({ key: { text: "Accepted date" }, value: { text: mock.reviewDate } }), statusRows) %}
