@@ -13,18 +13,18 @@
     'Rejected': 'govuk-tag--red',
     'Cancelled': 'govuk-tag--yellow',
     'Queried': 'govuk-tag--yellow',
-    'Submitted': 'govuk-tag--blue',
-    'Pending': 'govuk-tag--blue',
+    'Submitted': '',
+    'Pending': '',
     'Not submitted': 'govuk-tag--grey'
   } %}
 
   {% set cocRows = [] %}
   {% for cert in certificateHistory %}
     {% set submissionTagHtml %}
-      {{ govukTag({ text: cert.submissionStatus or 'Not submitted', classes: cocStatusClasses[cert.submissionStatus] or 'govuk-tag--grey' }) }}
+      {{ govukTag({ text: cert.submissionStatus or 'Not submitted', classes: (cocStatusClasses[cert.submissionStatus] if cert.submissionStatus in cocStatusClasses else 'govuk-tag--grey') }) }}
     {% endset %}
     {% set reviewTagHtml %}
-      {{ govukTag({ text: cert.reviewStatus or 'Not submitted', classes: cocStatusClasses[cert.reviewStatus] or 'govuk-tag--grey' }) }}
+      {{ govukTag({ text: cert.reviewStatus or 'Not submitted', classes: (cocStatusClasses[cert.reviewStatus] if cert.reviewStatus in cocStatusClasses else 'govuk-tag--grey') }) }}
     {% endset %}
     {% set linkHtml %}
       <a href="/{{ version }}/certificates-of-compliance/main/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">View certificate</a>

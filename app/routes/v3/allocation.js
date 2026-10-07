@@ -517,7 +517,7 @@ function buildPreviousCertificates (cert) {
     } else {
       var isMet = state === 'submitted-met'
       entry.submissionStatus = 'Submitted'
-      entry.submissionStatusClass = 'govuk-tag--blue'
+      entry.submissionStatusClass = ''
       entry.obligationStatus = isMet ? 'Met' : 'Not met'
       entry.obligationStatusClass = isMet ? 'govuk-tag--green' : 'govuk-tag--red'
       entry.submissionDate = _historicalDate(cert.orgId, year)
@@ -1251,7 +1251,7 @@ function deriveDisplayStatus (cert) {
   }
   // Pending uses the same blue tag as the v1 manage-registration list so the
   // "awaiting action" signal is consistent across versions.
-  return { displayStatus: 'Pending', displayStatusClass: 'govuk-tag--blue' }
+  return { displayStatus: 'Pending', displayStatusClass: '' }
 }
 
 // ============================================
@@ -3987,7 +3987,7 @@ function getCaseworkerActiveItems (req, currentUserId, ver) {
         obligationStatus: c.obligationStatus,
         obligationPercent: c.obligationPercent,
         status: c.displayStatus,
-        statusClass: c.displayStatusClass || 'govuk-tag--blue',
+        statusClass: c.displayStatusClass || '',
         dateLabel: c.submissionDate || '',
         dateIso: toIso(c.submissionDate),
         dateHeader: 'Date submitted',

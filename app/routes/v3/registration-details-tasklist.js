@@ -67,7 +67,7 @@ var ADMIN_PERSONA = {
 }
 
 var STATUS_TAG_CLASSES = {
-  'Pending': 'govuk-tag--blue',
+  'Pending': '',
   'Queried': 'govuk-tag--purple',
   'Granted': 'govuk-tag--green',
   'Refused': 'govuk-tag--red'
@@ -187,7 +187,7 @@ function enrichSubmission (sub, sessionOverrides) {
   return Object.assign({}, sub, {
     registrationStatus: status,
     displayStatus: status,
-    displayStatusClass: STATUS_TAG_CLASSES[status] || 'govuk-tag--blue'
+    displayStatusClass: STATUS_TAG_CLASSES[status] || ''
   })
 }
 
@@ -511,7 +511,7 @@ function taskListStatus (rollUp) {
   if (rollUp.state === 'reviewed') return { text: 'Reviewed' }
   if (rollUp.state === 'verified') return { tag: { text: '✓ Verified', classes: 'govuk-tag--green' } }
   if (rollUp.state === 'na') return { tag: { text: 'Not applicable', classes: 'govuk-tag--grey' } }
-  return { tag: { text: 'Review', classes: 'govuk-tag--blue' } }
+  return { tag: { text: 'Review', classes: '' } }
 }
 
 // Build the full sections + tasks view model for the task-list page.

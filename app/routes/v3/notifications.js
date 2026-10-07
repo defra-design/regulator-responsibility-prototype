@@ -244,7 +244,7 @@ function registerM2NotificationRoutes (router) {
         statusClass = 'govuk-tag--orange'
       } else {
         statusLabel = 'Submitted'
-        statusClass = 'govuk-tag--blue'
+        statusClass = ''
       }
       return Object.assign({}, cert, {
         displayStatus: statusLabel,

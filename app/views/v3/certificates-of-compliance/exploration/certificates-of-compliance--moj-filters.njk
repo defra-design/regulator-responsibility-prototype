@@ -428,7 +428,7 @@
                     {% if cert.submissionStatus == 'Not submitted' %}
                       <span data-sort-value="0" class="govuk-hint govuk-!-margin-bottom-0">—</span>
                     {% elif cert.reviewStatus == 'Pending' %}
-                      <span data-sort-value="1">{{ govukTag({ text: "Pending", classes: "govuk-tag--blue govuk-!-font-size-16"}) }}</span>
+                      <span data-sort-value="1">{{ govukTag({ text: "Pending", classes: "govuk-!-font-size-16"}) }}</span>
                     {% elif cert.reviewStatus == 'Accepted' %}
                       <span data-sort-value="4">{{ govukTag({ text: "Accepted", classes: "govuk-tag--teal govuk-!-font-size-16"}) }}</span>
                     {% elif cert.reviewStatus == 'Cancelled' %}

@@ -57,7 +57,7 @@
 
 {% set resubmissionStatusHtml %}{{ govukTag({
   text: submission.resubmissionStatus,
-  classes: "govuk-tag--" + submission.resubmissionStatusColour
+  classes: (submission.resubmissionStatusColour | tagColourClass)
 }) }}{% endset %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">

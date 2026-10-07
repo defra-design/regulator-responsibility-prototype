@@ -7,7 +7,7 @@
 
 {% if currentRegistration %}
   {% set crStatusHtml %}
-    {{ govukTag({ text: currentRegistration.status, classes: "govuk-tag--" + currentRegistration.statusColour }) }}
+    {{ govukTag({ text: currentRegistration.status, classes: (currentRegistration.statusColour | tagColourClass) }) }}
   {% endset %}
   {{ govukSummaryList({
     card: {
@@ -43,13 +43,13 @@
     'Rejected': 'govuk-tag--red',
     'Cancelled': 'govuk-tag--yellow',
     'Queried': 'govuk-tag--yellow',
-    'Pending': 'govuk-tag--blue'
+    'Pending': ''
   } %}
 
   {% set regRows = [] %}
   {% for sub in registrationHistory %}
     {% set statusHtml %}
-      {{ govukTag({ text: sub.status, classes: regStatusClasses[sub.status] or 'govuk-tag--grey' }) }}
+      {{ govukTag({ text: sub.status, classes: (regStatusClasses[sub.status] if sub.status in regStatusClasses else 'govuk-tag--grey') }) }}
     {% endset %}
     {% set regRows = (regRows.push([
       { text: sub.submissionPeriod or sub.year or '—' },

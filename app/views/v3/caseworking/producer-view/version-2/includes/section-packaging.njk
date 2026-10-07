@@ -35,13 +35,13 @@
   'Accepted': 'govuk-tag--green',
   'Rejected': 'govuk-tag--red',
   'Superseded': 'govuk-tag--grey',
-  'Resubmitted — awaiting review': 'govuk-tag--blue'
+  'Resubmitted — awaiting review': ''
 } %}
 
 {% set historyRows = [] %}
 {% for s in packagingHistory %}
   {% set statusHtml %}
-    {{ govukTag({ text: s.status, classes: statusClasses[s.status] or 'govuk-tag--grey' }) }}
+    {{ govukTag({ text: s.status, classes: (statusClasses[s.status] if s.status in statusClasses else 'govuk-tag--grey') }) }}
     {% if s.supersedes %}<br><span class="govuk-hint govuk-!-font-size-16">Supersedes {{ s.supersedes }}</span>{% endif %}
     {% if s.supersededBy %}<br><span class="govuk-hint govuk-!-font-size-16">Replaced by {{ s.supersededBy }}</span>{% endif %}
   {% endset %}

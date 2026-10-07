@@ -12,7 +12,7 @@
     {% set cpCardTitle = cpCardTitle + " - " + currentPackaging.period %}
   {% endif %}
   {% set cpStatusHtml %}
-    {{ govukTag({ text: currentPackaging.status, classes: "govuk-tag--" + currentPackaging.statusColour }) }}
+    {{ govukTag({ text: currentPackaging.status, classes: (currentPackaging.statusColour | tagColourClass) }) }}
   {% endset %}
   {{ govukSummaryList({
     card: {
@@ -51,13 +51,13 @@
     'Rejected': 'govuk-tag--red',
     'Cancelled': 'govuk-tag--yellow',
     'Queried': 'govuk-tag--yellow',
-    'Pending': 'govuk-tag--blue'
+    'Pending': ''
   } %}
 
   {% set pomRows = [] %}
   {% for sub in packagingDataHistory %}
     {% set statusHtml %}
-      {{ govukTag({ text: sub.status, classes: pomStatusClasses[sub.status] or 'govuk-tag--grey' }) }}
+      {{ govukTag({ text: sub.status, classes: (pomStatusClasses[sub.status] if sub.status in pomStatusClasses else 'govuk-tag--grey') }) }}
     {% endset %}
     {% set pomRows = (pomRows.push([
       { text: sub.submissionPeriod or '—' },

@@ -24,12 +24,12 @@
             {% elif entry.emailTemplate == 'Warning' %}
               {{ govukTag({ text: "Warning", classes: "govuk-tag--red" }) }}
             {% elif entry.emailTemplate == 'Guidance' %}
-              {{ govukTag({ text: "Guidance", classes: "govuk-tag--turquoise" }) }}
+              {{ govukTag({ text: "Guidance", classes: "govuk-tag--teal" }) }}
             {% else %}
-              {{ govukTag({ text: "Email sent", classes: "govuk-tag--blue" }) }}
+              {{ govukTag({ text: "Email sent", classes: "" }) }}
             {% endif %}
           {% elif entry.type == 'Contact' %}
-            {{ govukTag({ text: "Contact", classes: "govuk-tag--turquoise" }) }}
+            {{ govukTag({ text: "Contact", classes: "govuk-tag--teal" }) }}
           {% elif entry.type == 'Cancelled' %}
             {{ govukTag({ text: "Cancel", classes: "govuk-tag--red" }) }}
           {% elif entry.type == 'Accepted' %}

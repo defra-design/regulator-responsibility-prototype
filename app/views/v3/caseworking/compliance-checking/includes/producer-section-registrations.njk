@@ -10,7 +10,7 @@
 
 {% if currentRegistration %}
 
-  {% set crStatusHtml %}{{ govukTag({ text: currentRegistration.status, classes: "govuk-tag--" + currentRegistration.statusColour }) }}{% endset %}
+  {% set crStatusHtml %}{{ govukTag({ text: currentRegistration.status, classes: (currentRegistration.statusColour | tagColourClass) }) }}{% endset %}
   {# Checks done = the ones the system completed automatically (passes +
      not-applicables) plus any a person has actioned/reviewed/done since. #}
   {% set ccDone = checkProgress.counts.system.pass + checkProgress.counts.system.na + checkProgress.done %}

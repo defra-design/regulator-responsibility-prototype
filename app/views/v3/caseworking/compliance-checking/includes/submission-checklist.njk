@@ -31,7 +31,7 @@
     <p class="govuk-hint govuk-!-margin-bottom-4">The system completed {{ counts.system.pass + counts.system.na }} of {{ submission.progress.checksTotal }} checks automatically.</p>
 
     {# ── Submission details ─────────────────────────────────────────── #}
-    {% set statusHtml %}{{ govukTag({ text: submission.status, classes: "govuk-tag--blue" }) }}{% endset %}
+    {% set statusHtml %}{{ govukTag({ text: submission.status, classes: "" }) }}{% endset %}
     {{ govukSummaryList({
       rows: [
         { key: { text: "Submitted" }, value: { text: submission.submitted } },
@@ -126,7 +126,7 @@
 
       {% set items = [] %}
       {% for check in part.groups.manual %}
-        {% set statusObj = { text: "Done" } if check.done else { tag: { text: "To do", classes: "govuk-tag--blue" } } %}
+        {% set statusObj = { text: "Done" } if check.done else { tag: { text: "To do", classes: "" } } %}
         {% set items = (items.push({
           title: { text: check.title },
           href: checkHrefBase ~ check.id,

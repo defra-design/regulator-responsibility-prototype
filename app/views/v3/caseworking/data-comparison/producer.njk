@@ -30,7 +30,7 @@
 
       {% set rows = [] %}
       {% for s in p.submissions %}
-        {% set statusClass = "govuk-tag--blue" if s.pending else "govuk-tag--green" %}
+        {% set statusClass = "" if s.pending else "govuk-tag--green" %}
         {% set actionCell %}
           <a class="govuk-link govuk-!-font-weight-bold" href="{{ base }}/compare?orgId={{ p.orgId }}&type={{ s.type }}&ref={{ s.ref }}">Compare data<span class="govuk-visually-hidden"> for {{ s.label }}</span></a>
         {% endset %}

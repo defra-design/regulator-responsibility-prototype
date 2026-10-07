@@ -95,7 +95,7 @@ function _toIsoDate (value) {
 // values already used on the main manage-registration pages, except where
 // a session override applies (Granted → green, Refused → red).
 var STATUS_TAG_CLASSES = {
-  'Pending': 'govuk-tag--blue',
+  'Pending': '',
   'Queried': 'govuk-tag--purple',
   'Granted': 'govuk-tag--green',
   'Refused': 'govuk-tag--red',
@@ -125,7 +125,7 @@ function enrichRegistrations (sessionOverrides) {
         // registration record carries it alongside its own status field.
         status: status,
         displayStatus: status,
-        displayStatusClass: STATUS_TAG_CLASSES[status] || 'govuk-tag--blue',
+        displayStatusClass: STATUS_TAG_CLASSES[status] || '',
         actionedBy: (override && override.actionedBy) || null,
         actionDate: (override && override.actionDate) || null,
         actionTime: (override && override.actionTime) || null,
@@ -1454,7 +1454,7 @@ function getCaseworkerActiveItems (req, currentUserId, ver) {
         reference: r.refNumber || '',
         subType: r.typeLabel || '',
         status: r.displayStatus,
-        statusClass: r.displayStatusClass || 'govuk-tag--blue',
+        statusClass: r.displayStatusClass || '',
         dateLabel: r.date || '',
         dateIso: r.submissionDateIso || '',
         dateHeader: 'Date submitted',

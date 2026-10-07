@@ -57,10 +57,18 @@
       {# Search                                                        #}
       {# ============================================================ #}
       <div class="v3-search-panel govuk-!-margin-bottom-6">
-        <div class="moj-search v3-search-flush">
+        <search class="moj-search v3-search-flush">
           <form method="get" action="/{{ version }}/certificates-of-compliance/certificates-of-compliance">
             <input type="hidden" name="coc-tab" value="{{ activeTab }}">
+            {% set mojSearchButton %}
+              {{ govukButton({
+                text: "Search",
+                classes: "moj-search__button"
+              }) }}
+            {% endset %}
             {{ govukInput({
+              inputWrapper: { classes: "moj-search__input-wrapper" },
+              formGroup: { afterInput: { html: mojSearchButton } },
               id: "coc-search",
               name: "coc-search",
               type: "search",
@@ -74,12 +82,8 @@
                 spellcheck: "false"
               }
             }) }}
-            {{ govukButton({
-              text: "Search",
-              classes: "moj-search__button"
-            }) }}
           </form>
-        </div>
+        </search>
         {% if searchTerm %}
           <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
             Showing results for "<strong>{{ searchTerm }}</strong>".
@@ -241,7 +245,7 @@
 
                     {% elif activeTab == 'in-progress' %}
                       <td class="govuk-table__cell">
-                        {{ govukTag({ text: "Not submitted", classes: "govuk-tag--blue govuk-!-font-size-16" }) }}
+                        {{ govukTag({ text: "Not submitted", classes: "govuk-!-font-size-16" }) }}
                       </td>
                       <td class="govuk-table__cell" data-sort-value="{{ cert.obligationPercent }}">
                         {% if cert.obligationPercent == 100 %}

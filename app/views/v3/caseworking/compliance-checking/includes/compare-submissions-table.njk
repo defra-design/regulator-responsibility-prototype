@@ -29,7 +29,7 @@
   'Rejected': 'govuk-tag--red',
   'Cancelled': 'govuk-tag--yellow',
   'Queried': 'govuk-tag--yellow',
-  'Pending': 'govuk-tag--blue'
+  'Pending': ''
 } %}
 
 <form method="get" action="{{ compareActionUrl }}" data-compare-form novalidate>
@@ -91,7 +91,7 @@
           {% if compareShowReference %}<td class="govuk-table__cell">{{ s.refNumber or '—' }}</td>{% endif %}
           {% if compareShowOrigin %}<td class="govuk-table__cell">{{ s.origin or '—' }}</td>{% endif %}
           <td class="govuk-table__cell">{{ s.dateSubmitted or '—' }}</td>
-          <td class="govuk-table__cell">{{ govukTag({ text: s.status, classes: ccStatusClasses[s.status] or 'govuk-tag--grey' }) }}</td>
+          <td class="govuk-table__cell">{{ govukTag({ text: s.status, classes: (ccStatusClasses[s.status] if s.status in ccStatusClasses else 'govuk-tag--grey') }) }}</td>
         </tr>
       {% endfor %}
     </tbody>

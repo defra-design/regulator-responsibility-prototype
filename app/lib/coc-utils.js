@@ -439,7 +439,7 @@ function buildCurrentYearSubmissions (cert, urls) {
     statusClass = 'govuk-tag--grey'
   } else {
     status = 'Pending'
-    statusClass = 'govuk-tag--blue'
+    statusClass = ''
   }
   submissions.push({
     status: status,

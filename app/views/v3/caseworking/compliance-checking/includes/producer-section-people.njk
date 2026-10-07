@@ -48,7 +48,7 @@
     {% set peopleStatusClasses = {
       'Accepted': 'govuk-tag--green',
       'Rejected': 'govuk-tag--red',
-      'Pending': 'govuk-tag--blue'
+      'Pending': ''
     } %}
 
     {% set peopleHead = [
@@ -64,7 +64,7 @@
       {% if approvedPersons | length > 0 %}
         {% set apRows = [] %}
         {% for person in approvedPersons %}
-          {% set apStatusHtml %}{% if person.applicationStatus %}{{ govukTag({ text: person.applicationStatus, classes: peopleStatusClasses[person.applicationStatus] or "govuk-tag--grey" }) }}{% else %}—{% endif %}{% endset %}
+          {% set apStatusHtml %}{% if person.applicationStatus %}{{ govukTag({ text: person.applicationStatus, classes: (peopleStatusClasses[person.applicationStatus] if person.applicationStatus in peopleStatusClasses else "govuk-tag--grey") }) }}{% else %}—{% endif %}{% endset %}
           {% set apRows = (apRows.push([
             { text: person.name },
             { text: person.role or 'Not provided' },
@@ -92,7 +92,7 @@
       {% if delegatedPersons | length > 0 %}
         {% set dpRows = [] %}
         {% for person in delegatedPersons %}
-          {% set dpStatusHtml %}{% if person.applicationStatus %}{{ govukTag({ text: person.applicationStatus, classes: peopleStatusClasses[person.applicationStatus] or "govuk-tag--grey" }) }}{% else %}—{% endif %}{% endset %}
+          {% set dpStatusHtml %}{% if person.applicationStatus %}{{ govukTag({ text: person.applicationStatus, classes: (peopleStatusClasses[person.applicationStatus] if person.applicationStatus in peopleStatusClasses else "govuk-tag--grey") }) }}{% else %}—{% endif %}{% endset %}
           {% set dpRows = (dpRows.push([
             { text: person.name },
             { text: person.role or 'Not provided' },
@@ -120,7 +120,7 @@
       {% if adminUsers | length > 0 %}
         {% set auRows = [] %}
         {% for person in adminUsers %}
-          {% set auStatusHtml %}{% if person.applicationStatus %}{{ govukTag({ text: person.applicationStatus, classes: peopleStatusClasses[person.applicationStatus] or "govuk-tag--grey" }) }}{% else %}—{% endif %}{% endset %}
+          {% set auStatusHtml %}{% if person.applicationStatus %}{{ govukTag({ text: person.applicationStatus, classes: (peopleStatusClasses[person.applicationStatus] if person.applicationStatus in peopleStatusClasses else "govuk-tag--grey") }) }}{% else %}—{% endif %}{% endset %}
           {% set auRows = (auRows.push([
             { text: person.name },
             { text: person.role or 'Not provided' },
@@ -148,7 +148,7 @@
       {% if basicUsers | length > 0 %}
         {% set buRows = [] %}
         {% for person in basicUsers %}
-          {% set buStatusHtml %}{% if person.applicationStatus %}{{ govukTag({ text: person.applicationStatus, classes: peopleStatusClasses[person.applicationStatus] or "govuk-tag--grey" }) }}{% else %}—{% endif %}{% endset %}
+          {% set buStatusHtml %}{% if person.applicationStatus %}{{ govukTag({ text: person.applicationStatus, classes: (peopleStatusClasses[person.applicationStatus] if person.applicationStatus in peopleStatusClasses else "govuk-tag--grey") }) }}{% else %}—{% endif %}{% endset %}
           {% set buRows = (buRows.push([
             { text: person.name },
             { text: person.type or 'Not provided' },

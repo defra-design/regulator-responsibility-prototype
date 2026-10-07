@@ -99,7 +99,7 @@ var APPLICATION_TYPE_LABELS = ['Approved person', 'Delegated person']
 // Registration statuses are Pending, Queried, Granted, Refused — distinct from
 // the Pending / Accepted / Rejected the other two sections use.
 var REGISTRATION_TAG_CLASSES = {
-  'Pending': 'govuk-tag--blue',
+  'Pending': '',
   'Queried': 'govuk-tag--purple',
   'Granted': 'govuk-tag--green',
   'Refused': 'govuk-tag--red',
@@ -116,7 +116,7 @@ var REGISTRATION_TAG_CLASSES = {
 var REGISTRATION_TAB_STATUSES = ['Pending', 'Queried', 'Granted', 'Refused', 'Cancelled']
 
 var REVIEW_TAG_CLASSES = {
-  'Pending': 'govuk-tag--blue',
+  'Pending': '',
   'Accepted': 'govuk-tag--teal',
   'Rejected': 'govuk-tag--red'
 }
@@ -183,7 +183,7 @@ function loadRegistrations () {
         producerType: producerTypeFor(s),
         registrationStatus: status,
         displayStatus: status,
-        displayStatusClass: REGISTRATION_TAG_CLASSES[status] || 'govuk-tag--blue',
+        displayStatusClass: REGISTRATION_TAG_CLASSES[status] || '',
         submissionDateIso: toIsoDate(s.date)
       })
     })
@@ -229,7 +229,7 @@ function schemeRow (scheme, submission) {
     producerType: 'compliance-scheme',
     registrationStatus: status,
     displayStatus: status,
-    displayStatusClass: REGISTRATION_TAG_CLASSES[status] || 'govuk-tag--blue',
+    displayStatusClass: REGISTRATION_TAG_CLASSES[status] || '',
     submissionDateIso: toIsoDate(submission.date)
   })
 }
@@ -380,7 +380,7 @@ function withShownStatuses (row) {
   var shown = { shownStatus: row.registrationStatus, shownStatusClass: row.displayStatusClass }
   if (row.originalStatus) {
     shown.shownStatus = row.originalStatus
-    shown.shownStatusClass = REGISTRATION_TAG_CLASSES[row.originalStatus] || 'govuk-tag--blue'
+    shown.shownStatusClass = REGISTRATION_TAG_CLASSES[row.originalStatus] || ''
     if (row.registrationStatus !== 'Not submitted') {
       shown.shownResubmissionStatus = row.registrationStatus
       shown.shownResubmissionStatusClass = row.displayStatusClass
@@ -526,7 +526,7 @@ function withStatusOverrides (rows, req) {
     return Object.assign({}, row, {
       registrationStatus: override.status,
       displayStatus: override.status,
-      displayStatusClass: REGISTRATION_TAG_CLASSES[override.status] || 'govuk-tag--blue',
+      displayStatusClass: REGISTRATION_TAG_CLASSES[override.status] || '',
       actionedBy: override.actionedBy,
       actionVerb: override.status,
       actionStamp: override.stamp,
@@ -596,7 +596,7 @@ function loadPackagingData () {
         producerType: producerTypeFor(s),
         packagingStatus: status,
         displayStatus: status,
-        displayStatusClass: REVIEW_TAG_CLASSES[status] || 'govuk-tag--blue',
+        displayStatusClass: REVIEW_TAG_CLASSES[status] || '',
         submissionDateIso: toIsoDate(s.date)
       })
     })
@@ -658,7 +658,7 @@ function withPackagingOverrides (rows, req) {
     return Object.assign({}, row, {
       packagingStatus: override.status,
       displayStatus: override.status,
-      displayStatusClass: REVIEW_TAG_CLASSES[override.status] || 'govuk-tag--blue',
+      displayStatusClass: REVIEW_TAG_CLASSES[override.status] || '',
       actionedBy: override.actionedBy,
       actionVerb: override.status,
       actionStamp: override.stamp,
@@ -786,7 +786,7 @@ function withApplicationOverride (person, bag) {
   var status = (override && override.status) || person.applicationStatus || 'Pending'
   return Object.assign({}, person, {
     status: status,
-    displayStatusClass: REVIEW_TAG_CLASSES[status] || 'govuk-tag--blue',
+    displayStatusClass: REVIEW_TAG_CLASSES[status] || '',
     actionedBy: override ? override.actionedBy : null,
     actionStamp: override ? override.stamp : null,
     actionReason: override ? override.reason : null
@@ -876,7 +876,7 @@ function loadRequests (req) {
         applicationDateIso: latest.iso || toIsoDate(record.date),
         applicationStatus: status,
         displayStatus: status,
-        displayStatusClass: REVIEW_TAG_CLASSES[status] || 'govuk-tag--blue'
+        displayStatusClass: REVIEW_TAG_CLASSES[status] || ''
       })
     })
   })
@@ -1084,7 +1084,7 @@ function withOrganisationDetailsOverrides (rows, req) {
     return Object.assign({}, row, {
       organisationDetailsStatus: override.status,
       displayStatus: override.status,
-      displayStatusClass: REVIEW_TAG_CLASSES[override.status] || 'govuk-tag--blue',
+      displayStatusClass: REVIEW_TAG_CLASSES[override.status] || '',
       actionedBy: override.actionedBy,
       actionVerb: override.status,
       actionStamp: override.stamp,
@@ -1692,7 +1692,7 @@ function registerCdpMigrationRoutes (router) {
       typeLabel: match.typeLabel,
       registrationStatus: status,
       displayStatus: status,
-      displayStatusClass: REGISTRATION_TAG_CLASSES[status] || 'govuk-tag--blue',
+      displayStatusClass: REGISTRATION_TAG_CLASSES[status] || '',
       organisationDetailsFile: fileName
     })
 

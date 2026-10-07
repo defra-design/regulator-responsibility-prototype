@@ -47,7 +47,7 @@
   </td>
   {%- elif col.kind == 'tag-optional' %}
   <td class="govuk-table__cell"{% if col.sortValue %} data-sort-value="{{ row.sortValues[col.key] }}"{% endif %}>
-    {%- if row[col.field] %}<strong class="govuk-tag govuk-tag--{{ row[col.colourField] }} govuk-!-font-size-16">{{ row[col.field] }}</strong>{% endif %}
+    {%- if row[col.field] %}<strong class="govuk-tag {{ row[col.colourField] | tagColourClass }} govuk-!-font-size-16">{{ row[col.field] }}</strong>{% endif %}
   </td>
   {%- elif col.kind == 'binary-tag' %}
     {%- if _empty %}

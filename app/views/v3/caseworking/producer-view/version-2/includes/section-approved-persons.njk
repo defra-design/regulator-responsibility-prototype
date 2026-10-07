@@ -26,7 +26,7 @@
 
 {% set personStatusClasses = {
   'Accepted': 'govuk-tag--green',
-  'Awaiting verification': 'govuk-tag--blue',
+  'Awaiting verification': '',
   'Removed': 'govuk-tag--grey',
   'Rejected': 'govuk-tag--red'
 } %}
@@ -34,7 +34,7 @@
 {% set peopleRows = [] %}
 {% for p in approvedPersons.people %}
   {% set statusHtml %}
-    {{ govukTag({ text: p.status, classes: personStatusClasses[p.status] or 'govuk-tag--grey' }) }}
+    {{ govukTag({ text: p.status, classes: (personStatusClasses[p.status] if p.status in personStatusClasses else 'govuk-tag--grey') }) }}
   {% endset %}
   {% set actionHtml %}
     {% if p.status == 'Accepted' %}<a class="govuk-link" href="?section=approved-persons&remove={{ loop.index0 }}">Remove<span class="govuk-visually-hidden"> {{ p.name }}</span></a>{% endif %}

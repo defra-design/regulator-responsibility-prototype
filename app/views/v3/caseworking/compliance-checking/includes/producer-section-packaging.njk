@@ -10,7 +10,7 @@
 
 {% if currentPackaging %}
 
-  {% set cpStatusHtml %}{{ govukTag({ text: currentPackaging.status, classes: "govuk-tag--" + currentPackaging.statusColour }) }}{% endset %}
+  {% set cpStatusHtml %}{{ govukTag({ text: currentPackaging.status, classes: (currentPackaging.statusColour | tagColourClass) }) }}{% endset %}
   {# Checks done = the ones the system completed automatically (passes +
      not-applicables) plus any a person has actioned/reviewed/done since. #}
   {% set ccDone = checkProgress.counts.system.pass + checkProgress.counts.system.na + checkProgress.done %}

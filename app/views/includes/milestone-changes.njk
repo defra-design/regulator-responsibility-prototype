@@ -31,7 +31,7 @@
      Defined inside the macro because an imported macro cannot reach the
      importing template's variables. #}
   {% set _typeLabels = { bug: "Bug", fix: "Fix", change: "Change", new: "New" } %}
-  {% set _typeColours = { bug: "govuk-tag--red", fix: "govuk-tag--blue", change: "govuk-tag--yellow", new: "govuk-tag--green" } %}
+  {% set _typeColours = { bug: "govuk-tag--red", fix: "", change: "govuk-tag--yellow", new: "govuk-tag--green" } %}
   {% set changes = changesByMilestone[milestoneId] %}
   {% if changes and changes.length %}
     <div class="index__changes">
@@ -40,7 +40,7 @@
           {% for change in changes %}
             <li class="govuk-!-margin-bottom-2">
               <span class="govuk-body-s govuk-!-font-weight-bold">{{ change.date | displayDate }}</span><br>
-              {% if change.type and _typeLabels[change.type] %}<span class="govuk-!-display-inline-block govuk-!-margin-bottom-1"><strong class="govuk-tag {{ _typeColours[change.type] }} govuk-!-font-size-14">{{ _typeLabels[change.type] }}</strong></span><br>{% endif %}{% if change.hasRecord %}<a class="govuk-link" href="/changes/{{ change.slug }}">{{ change.title }}</a>{% else %}<span class="govuk-body-s">{{ change.title }}</span>{% endif %}
+              {% if change.type and _typeLabels[change.type] %}<span class="govuk-!-display-inline-block govuk-!-margin-bottom-1"><strong class="govuk-tag {{ _typeColours[change.type] }} govuk-!-font-size-16">{{ _typeLabels[change.type] }}</strong></span><br>{% endif %}{% if change.hasRecord %}<a class="govuk-link" href="/changes/{{ change.slug }}">{{ change.title }}</a>{% else %}<span class="govuk-body-s">{{ change.title }}</span>{% endif %}
             </li>
           {% endfor %}
         </ul>

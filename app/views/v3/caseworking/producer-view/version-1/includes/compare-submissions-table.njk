@@ -101,7 +101,7 @@
           {% else %}
             <td class="govuk-table__cell">{{ s.periodLabel }}</td>
           {% endif %}
-          <td class="govuk-table__cell">{{ govukTag({ text: s.status, classes: "govuk-tag--" + s.statusColour }) }}</td>
+          <td class="govuk-table__cell">{{ govukTag({ text: s.status, classes: (s.statusColour | tagColourClass) }) }}</td>
         </tr>
       {% endfor %}
     </tbody>

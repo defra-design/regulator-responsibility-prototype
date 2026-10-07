@@ -24,7 +24,7 @@
 
 {# ── Change details ──────────────────────────────────────────────────── #}
 {% set apStatusHtml %}
-  {{ govukTag({ text: apReview.status, classes: "govuk-tag--green" if apReview.status == "Accepted" else ("govuk-tag--red" if apReview.status == "Rejected" else "govuk-tag--blue") }) }}
+  {{ govukTag({ text: apReview.status, classes: "govuk-tag--green" if apReview.status == "Accepted" else ("govuk-tag--red" if apReview.status == "Rejected" else "") }) }}
 {% endset %}
 {% set apEmailHtml %}<a class="govuk-link govuk-link--no-visited-state" href="mailto:{{ apReview.email }}">{{ apReview.email }}</a>{% endset %}
 

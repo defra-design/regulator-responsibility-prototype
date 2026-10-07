@@ -52,7 +52,7 @@
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">{{ cert.orgName }}</h1>
 
       {% if cert.contacted %}
-        {{ govukTag({ text: "Contacted", classes: "govuk-tag--blue govuk-!-margin-bottom-4" }) }}
+        {{ govukTag({ text: "Contacted", classes: "govuk-!-margin-bottom-4" }) }}
       {% endif %}
 
       {# Cancellation reason — prominent position under heading, wrapped in summary card #}
@@ -124,10 +124,10 @@
         {% if isMonitoring %}
           {{ govukTag({ text: "Not submitted", classes: "govuk-tag--grey" }) }}
         {% elif cert.reviewStatus == 'Cancelled' %}
-          {{ govukTag({ text: "Submitted", classes: "govuk-tag--blue" }) }}
+          {{ govukTag({ text: "Submitted", classes: "" }) }}
             <span class="govuk-!-display-block govuk-!-margin-top-1">{{ cert.submissionDate | displayDate }}</span>
         {% else %}
-          {{ govukTag({ text: "Submitted", classes: "govuk-tag--blue" }) }}
+          {{ govukTag({ text: "Submitted", classes: "" }) }}
             <span class="govuk-!-display-block govuk-!-margin-top-1">{{ cert.submissionDate | displayDate }}</span>
         {% endif %}
       {% endset %}

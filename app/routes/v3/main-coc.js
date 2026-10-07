@@ -564,7 +564,7 @@ function registerMainCocRoutes (router) {
         statusClass = 'govuk-tag--grey'
       } else {
         statusLabel = 'Submitted'
-        statusClass = 'govuk-tag--blue'
+        statusClass = ''
       }
       return Object.assign({}, cert, {
         displayStatus: statusLabel,
@@ -735,7 +735,7 @@ function registerMainCocRoutes (router) {
       } else if (cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late') {
         statusLabel = 'Not submitted'; statusClass = 'govuk-tag--grey'
       } else {
-        statusLabel = 'Pending'; statusClass = 'govuk-tag--blue'
+        statusLabel = 'Pending'; statusClass = ''
       }
       return {
         orgId: cert.orgId,
@@ -864,7 +864,7 @@ function registerMainCocRoutes (router) {
       } else {
         var isMet = state === 'submitted-met'
         entry.submissionStatus = 'Submitted'
-        entry.submissionStatusClass = 'govuk-tag--blue'
+        entry.submissionStatusClass = ''
         entry.obligationStatus = isMet ? 'Met' : 'Not met'
         entry.obligationStatusClass = isMet ? 'govuk-tag--green' : 'govuk-tag--red'
         entry.submissionDate = getHistoricalDate(cert.orgId, year)
@@ -1668,7 +1668,7 @@ function registerMainCocRoutes (router) {
         statusClass = 'govuk-tag--grey'
       } else {
         statusLabel = 'Pending'
-        statusClass = 'govuk-tag--blue'
+        statusClass = ''
       }
       return Object.assign({}, cert, {
         displayStatus: statusLabel,

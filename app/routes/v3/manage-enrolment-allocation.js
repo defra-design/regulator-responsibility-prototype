@@ -120,7 +120,7 @@ function _toIsoDate (value) {
 // Tag class per application status — Accepted/Rejected match the tag
 // colours the v1 approved-person-details page uses.
 var STATUS_TAG_CLASSES = {
-  'Pending': 'govuk-tag--blue',
+  'Pending': '',
   'Accepted': 'govuk-tag--teal',
   'Rejected': 'govuk-tag--red'
 }
@@ -143,7 +143,7 @@ function enrichApplications (sessionOverrides) {
       status: status,
       orgName: a.organisation,
       displayStatus: status,
-      displayStatusClass: STATUS_TAG_CLASSES[status] || 'govuk-tag--blue',
+      displayStatusClass: STATUS_TAG_CLASSES[status] || '',
       actionedBy: (override && override.actionedBy) || null,
       actionDate: (override && override.actionDate) || null,
       actionTime: (override && override.actionTime) || null,
@@ -1366,7 +1366,7 @@ function getCaseworkerActiveItems (req, currentUserId, ver) {
         subType: a.type || '',
         personName: a.name || '',
         status: a.displayStatus,
-        statusClass: a.displayStatusClass || 'govuk-tag--blue',
+        statusClass: a.displayStatusClass || '',
         dateLabel: a.applicationDate || '',
         dateIso: a.applicationDateIso || '',
         dateHeader: 'Application date',

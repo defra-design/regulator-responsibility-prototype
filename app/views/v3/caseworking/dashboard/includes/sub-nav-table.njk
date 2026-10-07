@@ -81,7 +81,7 @@
               {% elif cert.submissionStatus == 'Not submitted' or cert.submissionStatus == 'Late' or cert.reviewStatus == 'Cancelled' %}
                 {{ govukTag({ text: "Not submitted", classes: "govuk-tag--grey govuk-!-font-size-16" }) }}
               {% else %}
-                {{ govukTag({ text: "Pending", classes: "govuk-tag--light-blue govuk-!-font-size-16" }) }}
+                {{ govukTag({ text: "Pending", classes: "govuk-!-font-size-16" }) }}
               {% endif %}
             </td>
           {% endif %}
@@ -99,7 +99,7 @@
                 {% endfor %}
               {% endif %}
               {% if (cert.resubmission or hasCancelHistory) and cert.reviewStatus == 'Pending' %}
-                <br>{{ govukTag({ text: "Resubmission", classes: "govuk-tag--purple govuk-!-font-size-14 govuk-!-margin-top-1" }) }}
+                <br>{{ govukTag({ text: "Resubmission", classes: "govuk-tag--purple govuk-!-font-size-16 govuk-!-margin-top-1" }) }}
               {% endif %}
             </td>
           {% endif %}

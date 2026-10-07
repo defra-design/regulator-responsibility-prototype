@@ -64,7 +64,7 @@ var ADMIN_PERSONA = {
 }
 
 var STATUS_TAG_CLASSES = {
-  'Pending': 'govuk-tag--blue',
+  'Pending': '',
   'Queried': 'govuk-tag--purple',
   'Granted': 'govuk-tag--green',
   'Refused': 'govuk-tag--red'
@@ -117,7 +117,7 @@ function enrichSubmission (sub, sessionOverrides) {
   return Object.assign({}, sub, {
     registrationStatus: status,
     displayStatus: status,
-    displayStatusClass: STATUS_TAG_CLASSES[status] || 'govuk-tag--blue',
+    displayStatusClass: STATUS_TAG_CLASSES[status] || '',
     actionedBy: (override && override.actionedBy) || null,
     actionDate: (override && override.actionDate) || null,
     actionTime: (override && override.actionTime) || null,

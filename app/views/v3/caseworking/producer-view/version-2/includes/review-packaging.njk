@@ -28,9 +28,9 @@
   'Accepted': 'govuk-tag--green',
   'Rejected': 'govuk-tag--red',
   'Superseded': 'govuk-tag--grey',
-  'Resubmitted — awaiting review': 'govuk-tag--blue'
+  'Resubmitted — awaiting review': ''
 } %}
-{% set pkgStatusHtml %}{{ govukTag({ text: pkgReview.status, classes: pkgStatusClasses[pkgReview.status] or 'govuk-tag--grey' }) }}{% endset %}
+{% set pkgStatusHtml %}{{ govukTag({ text: pkgReview.status, classes: (pkgStatusClasses[pkgReview.status] if pkgReview.status in pkgStatusClasses else 'govuk-tag--grey') }) }}{% endset %}
 
 {% set submissionRows = [
   { key: { text: "Period" }, value: { text: pkgReview.period } },

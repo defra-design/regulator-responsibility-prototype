@@ -25,7 +25,7 @@ const TAG_CLASS = {
   green: 'govuk-tag--green',
   amber: 'govuk-tag--yellow',
   red: 'govuk-tag--red',
-  blue: 'govuk-tag--blue',
+  blue: '',
   grey: 'govuk-tag--grey'
 };
 
@@ -478,16 +478,16 @@ function buildSignals (data, compareRows, base) {
 
 // Map a registration / file / payment status to a GOV.UK tag colour.
 const REG_STATUS_TAG = {
-  'Pending review': 'govuk-tag--blue',
+  'Pending review': '',
   'Granted': 'govuk-tag--green',
   'Rejected': 'govuk-tag--red',
-  'Submitted': 'govuk-tag--blue',
+  'Submitted': '',
   'Accepted': 'govuk-tag--teal',
   'Paid': 'govuk-tag--green'
 };
 
 function regTag (status) {
-  return REG_STATUS_TAG[status] || 'govuk-tag--grey';
+  return REG_STATUS_TAG[status] ?? 'govuk-tag--grey';
 }
 
 function feeToNumber (fee) {

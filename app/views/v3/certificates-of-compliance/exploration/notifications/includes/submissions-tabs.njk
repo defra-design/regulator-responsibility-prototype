@@ -106,7 +106,7 @@
               <td class="govuk-table__cell">
                 <a href="/{{ version }}/certificates-of-compliance/exploration/notifications/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
                 {% if cert.contacted %}
-                  {{ govukTag({ text: "Contacted", classes: "govuk-tag--blue govuk-!-margin-left-1" }) }}
+                  {{ govukTag({ text: "Contacted", classes: "govuk-!-margin-left-1" }) }}
                 {% endif %}
               </td>
 
@@ -142,7 +142,7 @@
                 <td class="govuk-table__cell">
                   {{ cert.submissionDate | displayDate or '—' }}
                   {% if cert.resubmission and cert.reviewStatus == 'Pending' %}
-                    <br>{{ govukTag({ text: "Resubmission", classes: "govuk-tag--purple govuk-!-font-size-14 govuk-!-margin-top-1" }) }}
+                    <br>{{ govukTag({ text: "Resubmission", classes: "govuk-tag--purple govuk-!-font-size-16 govuk-!-margin-top-1" }) }}
                   {% endif %}
                 </td>
               {% endif %}

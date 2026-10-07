@@ -12,13 +12,13 @@
     'Rejected': 'govuk-tag--red',
     'Cancelled': 'govuk-tag--yellow',
     'Queried': 'govuk-tag--yellow',
-    'Pending': 'govuk-tag--blue'
+    'Pending': ''
   } %}
 
   {% set openRows = [] %}
   {% for sub in openSubmissions %}
     {% set statusHtml %}
-      {{ govukTag({ text: sub.status or 'Pending', classes: openStatusClasses[sub.status] or 'govuk-tag--blue' }) }}
+      {{ govukTag({ text: sub.status or 'Pending', classes: openStatusClasses[sub.status] or '' }) }}
     {% endset %}
     {% set openRows = (openRows.push([
       { text: sub.typeLabel or '—' },

@@ -25,7 +25,7 @@
    recorded but not rendered — three grey tags per row buried the one tag that
    tells a reader what kind of change it is. #}
 {% set _changeTypeLabels = { bug: "Bug", fix: "Fix", change: "Change", new: "New" } %}
-{% set _changeTypeColours = { bug: "govuk-tag--red", fix: "govuk-tag--blue", change: "govuk-tag--yellow", new: "govuk-tag--green" } %}
+{% set _changeTypeColours = { bug: "govuk-tag--red", fix: "", change: "govuk-tag--yellow", new: "govuk-tag--green" } %}
 
 {% block content %}
   <div class="govuk-grid-row">
@@ -105,7 +105,7 @@
           {# The coloured type tag above the title. #}
           {% set tagsHtml = '' %}
           {% if change.type and _changeTypeLabels[change.type] %}
-            {% set tagsHtml = '<div class="govuk-!-margin-bottom-1"><strong class="govuk-tag ' + _changeTypeColours[change.type] + ' govuk-!-font-size-14">' + _changeTypeLabels[change.type] + '</strong></div>' %}
+            {% set tagsHtml = '<div class="govuk-!-margin-bottom-1"><strong class="govuk-tag ' + _changeTypeColours[change.type] + ' govuk-!-font-size-16">' + _changeTypeLabels[change.type] + '</strong></div>' %}
           {% endif %}
 
           {# Only a curated record has somewhere to link to. A bare commit

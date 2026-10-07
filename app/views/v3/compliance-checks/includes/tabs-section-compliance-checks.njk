@@ -74,7 +74,7 @@
 {% for check in complianceGroups.manual %}
   {% set manualItems = (manualItems.push({
     title: { text: check.title },
-    status: { tag: { text: "To do", classes: "govuk-tag--blue" } }
+    status: { tag: { text: "To do", classes: "" } }
   }), manualItems) %}
 {% endfor %}
 {{ govukTaskList({ items: manualItems, idPrefix: "tabs-manual-checks" }) }}

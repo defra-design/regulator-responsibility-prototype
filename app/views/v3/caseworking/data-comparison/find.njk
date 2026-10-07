@@ -13,9 +13,14 @@
         Search for a producer to see their submissions, then compare them with previous periods to spot changes that need checking.
       </p>
 
-      <div class="moj-search v3-search-flush govuk-!-margin-bottom-6">
+      <search class="moj-search v3-search-flush govuk-!-margin-bottom-6">
         <form method="get" action="{{ findUrl }}">
+          {% set mojSearchButton %}
+            {{ govukButton({ text: "Search", classes: "moj-search__button" }) }}
+          {% endset %}
           {{ govukInput({
+            inputWrapper: { classes: "moj-search__input-wrapper" },
+            formGroup: { afterInput: { html: mojSearchButton } },
             label: { text: "Search by organisation name, ID or company number", classes: "moj-search__label govuk-label--s" },
             id: "q",
             name: "q",
@@ -24,9 +29,8 @@
             classes: "moj-search__input",
             attributes: { spellcheck: "false", autocomplete: "off" }
           }) }}
-          {{ govukButton({ text: "Search", classes: "moj-search__button" }) }}
         </form>
-      </div>
+      </search>
     </div>
   </div>
 
@@ -42,7 +46,7 @@
         {% set rows = [] %}
         {% for p in producers %}
           {% if loop.index <= 25 %}
-            {% set statusClass = "govuk-tag--blue" if p.pending else "govuk-tag--green" %}
+            {% set statusClass = "" if p.pending else "govuk-tag--green" %}
             {% set statusText = "Pending" if p.pending else "Accepted" %}
             {% set nameCell %}
               <a class="govuk-link govuk-!-font-weight-bold" href="{{ base }}/producer?orgId={{ p.orgId }}">{{ p.orgName }}</a>

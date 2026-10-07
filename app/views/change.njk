@@ -30,10 +30,10 @@
          rendered anywhere in the changelog — they crowded out the one tag that
          tells a reader what kind of change it is. #}
       {% set _changeTypeLabels = { bug: "Bug", fix: "Fix", change: "Change", new: "New" } %}
-      {% set _changeTypeColours = { bug: "govuk-tag--red", fix: "govuk-tag--blue", change: "govuk-tag--yellow", new: "govuk-tag--green" } %}
+      {% set _changeTypeColours = { bug: "govuk-tag--red", fix: "", change: "govuk-tag--yellow", new: "govuk-tag--green" } %}
       {% if change.type and _changeTypeLabels[change.type] %}
         <p class="govuk-!-margin-bottom-2">
-          <strong class="govuk-tag {{ _changeTypeColours[change.type] }} govuk-!-font-size-14">{{ _changeTypeLabels[change.type] }}</strong>
+          <strong class="govuk-tag {{ _changeTypeColours[change.type] }} govuk-!-font-size-16">{{ _changeTypeLabels[change.type] }}</strong>
         </p>
       {% endif %}
       <h1 class="govuk-heading-l">{{ change.title }}</h1>

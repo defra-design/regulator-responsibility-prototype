@@ -99,3 +99,12 @@ addFilter('spreadsheetColumn', function (index) {
   }
   return letters
 })
+
+// GOV.UK tag class for a colour name held in data ("blue", "green", "red" …).
+// GOV.UK Frontend 6 has no `govuk-tag--blue` or `govuk-tag--light-blue`: a tag
+// with no colour class is blue. So those colours (and an empty value) return
+// no class, and every other colour returns its `govuk-tag--<colour>` modifier.
+addFilter('tagColourClass', function (colour) {
+  if (!colour || colour === 'blue' || colour === 'light-blue') return ''
+  return 'govuk-tag--' + colour
+})

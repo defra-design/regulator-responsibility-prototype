@@ -94,7 +94,7 @@ function _toIsoDate (value) {
 // values in submissions.json, except where a session override applies
 // (Accepted → green, Rejected → red).
 var STATUS_TAG_CLASSES = {
-  'Pending': 'govuk-tag--blue',
+  'Pending': '',
   'Accepted': 'govuk-tag--teal',
   'Rejected': 'govuk-tag--red'
 }
@@ -120,7 +120,7 @@ function enrichSubmissions (sessionOverrides) {
         // packaging record carries it alongside its own status field.
         status: status,
         displayStatus: status,
-        displayStatusClass: STATUS_TAG_CLASSES[status] || 'govuk-tag--blue',
+        displayStatusClass: STATUS_TAG_CLASSES[status] || '',
         actionedBy: (override && override.actionedBy) || null,
         actionDate: (override && override.actionDate) || null,
         actionTime: (override && override.actionTime) || null,
@@ -1390,7 +1390,7 @@ function getCaseworkerActiveItems (req, currentUserId, ver) {
         // packaging data carries no reference number of its own.
         submissionPeriod: s.SubmissionPeriod || '',
         status: s.displayStatus,
-        statusClass: s.displayStatusClass || 'govuk-tag--blue',
+        statusClass: s.displayStatusClass || '',
         dateLabel: s.date || '',
         dateIso: s.submissionDateIso || '',
         dateHeader: 'Date submitted',

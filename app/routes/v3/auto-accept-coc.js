@@ -225,7 +225,7 @@ function registerAutoAcceptCocRoutes (router) {
         statusClass = 'govuk-tag--yellow'
       } else if (cert.reviewStatus === 'Accepted') {
         statusLabel = 'Accepted'
-        statusClass = 'govuk-tag--blue'
+        statusClass = ''
       } else {
         statusLabel = 'Not submitted'
         statusClass = 'govuk-tag--grey'
@@ -251,7 +251,7 @@ function registerAutoAcceptCocRoutes (router) {
       } else if (cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late') {
         statusLabel = 'Not submitted'; statusClass = 'govuk-tag--grey'
       } else {
-        statusLabel = 'Pending'; statusClass = 'govuk-tag--dark-grey'
+        statusLabel = 'Pending'; statusClass = ''
       }
       return {
         orgId: cert.orgId,
@@ -348,7 +348,7 @@ function registerAutoAcceptCocRoutes (router) {
       } else {
         var isMet = state === 'submitted-met'
         entry.submissionStatus = 'Submitted'
-        entry.submissionStatusClass = 'govuk-tag--blue'
+        entry.submissionStatusClass = ''
         entry.obligationStatus = isMet ? 'Met' : 'Not met'
         entry.obligationStatusClass = isMet ? 'govuk-tag--green' : 'govuk-tag--red'
         entry.submissionDate = getHistoricalDate(cert.orgId, year)

@@ -28,7 +28,7 @@
   {% endif %}
 {% endset %}
 {% set resubmissionStatusHtml %}
-<strong class="govuk-tag govuk-tag--{{ submission.resubmissionStatusColour }} govuk-!-margin-bottom-1">
+<strong class="govuk-tag {{ submission.resubmissionStatusColour | tagColourClass }} govuk-!-margin-bottom-1">
   {{ submission.resubmissionStatus }}</strong><br>21 December 2025 11:25:15{% endset %}
 
 <div class="govuk-grid-row">

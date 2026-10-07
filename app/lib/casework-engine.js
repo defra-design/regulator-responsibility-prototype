@@ -64,7 +64,7 @@ const TAG_CLASS = {
   green: 'govuk-tag--green',
   amber: 'govuk-tag--yellow',
   red: 'govuk-tag--red',
-  blue: 'govuk-tag--blue',
+  blue: '',
   grey: 'govuk-tag--grey'
 };
 
