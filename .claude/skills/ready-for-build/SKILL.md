@@ -186,7 +186,8 @@ Any file with that name is listed automatically on **Build guides**
    tab", "Create a downloadable report"), never a bare noun ("Cancelled
    tab"). Use the same name in the side navigation, the summary and the
    section heading; keep the product's own button and tab labels as they
-   are in the body.
+   are in the body. This is for the guide's own headings only: it never changes
+   the prototype's pages or copy.
    - A before-and-after table of screenshots, headed **Existing** (the live
      service) and **Proposed** (the prototype). Hide its caption
      visually: the column headings already say it is a before and after.
