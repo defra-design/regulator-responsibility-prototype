@@ -192,6 +192,9 @@ Any file with that name is listed automatically on **Build guides**
    record that shows it, linked by its name. Then one line saying where the
    screenshots came from and any demo-only limits.
 
+Put a contents side navigation (one link per section) in a quarter-width
+column on the left, with the guide in the three-quarter column beside it.
+
 Put an extra-large section break between sections
 (`govuk-section-break--xl`, not visible).
 
