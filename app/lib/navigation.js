@@ -120,13 +120,18 @@ function buildDocsNavigation (req) {
     return path === section || path.indexOf(section + '/') === 0
   }
 
+  // A build guide lives in the docs tree (/docs/<topic>/requirements/
+  // <feature>-build-guide) but is listed under Build guides, so it marks that
+  // section rather than Notes and thinking.
+  const isBuildGuide = /^\/docs\/[^/]+\/requirements\/[^/]+-build-guide$/.test(path)
+
   // No What's changed here — the change log is reached from the footer, and
   // from the Latest changes on each milestone card.
   return [
     { text: 'Prototype', href: '/', current: path === '/' },
-    { text: 'Notes and thinking', href: '/docs', current: within('/docs') },
+    { text: 'Notes and thinking', href: '/docs', current: within('/docs') && !isBuildGuide },
     { text: 'Bugs', href: '/bugs', current: within('/bugs') },
-    { text: 'Build guides', href: '/build-guides', current: within('/build-guides') }
+    { text: 'Build guides', href: '/build-guides', current: within('/build-guides') || isBuildGuide }
   ]
 }
 
