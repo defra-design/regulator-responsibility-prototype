@@ -35,10 +35,6 @@
     /* Bullet lists that carry tags: room between the tags */
     .govuk-list li:has(.govuk-tag) { margin-bottom: 15px; }
 
-    /* Two-feature summary */
-    .feature-card { padding: 20px; border: 1px solid #b1b4b6; border-top: 5px solid #1d70b8; margin-bottom: 20px; }
-    .feature-card p:last-child, .feature-card ul:last-child { margin-bottom: 0; }
-
     @media print {
       .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
     }
@@ -88,15 +84,10 @@
             <h2 class="govuk-heading-l">Summary</h2>
             <p class="govuk-body">Two changes to the production list page, <strong>View certificates and statements of compliance</strong>. Both apply to direct producers and to compliance schemes.</p>
 
-            <div class="feature-card">
-              <h3 class="govuk-heading-m">1. Cancelled tab</h3>
-              <p class="govuk-body">A fourth tab that lists every cancelled submission in the relevant year and shows the status of each re-submission.</p>
-            </div>
-
-            <div class="feature-card">
-              <h3 class="govuk-heading-m">2. Download report</h3>
-              <p class="govuk-body">One Excel download above the tabs, holding every organisation once with its cancellations alongside. Each tab keeps its own CSV link.</p>
-            </div>
+            <ol class="govuk-list govuk-list--number govuk-!-margin-bottom-8">
+              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#cancelled-tab"><strong>Cancelled tab</strong></a><br>A fourth tab that lists every cancelled submission in the relevant year and shows the status of each re-submission.</li>
+              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#download-report"><strong>Download report</strong></a><br>One Excel download above the tabs, holding every organisation once with its cancellations alongside. Each tab keeps its own CSV link.</li>
+            </ol>
 
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-table__caption--m">Changes required</caption>

@@ -169,12 +169,13 @@ Any file with that name is listed automatically on **Build guides**
 (`/build-guides`, next to Bugs in the docs navigation;
 `app/utils/find-build-guides.js`). Copy the styles from the reference guide,
 `app/docs/certificates-of-compliance/requirements/csoc-reporting-build-guide.html`
-(`.shot`, `.compare`, `.feature-card`).
+(`.shot`, `.compare`).
 <!-- /repo-only -->
 
 ### Structure
 
-1. **Summary**: one card per feature, each a heading and one sentence. If
+1. **Summary**: a numbered list, one item per feature: its name
+   (linking to its section), then one sentence on the next line. If
    user flows exist for the feature, list a link to each one under a
    **User flows** heading. Then a
    **Changes required** table with two columns headed **Existing** and **Proposed**.
