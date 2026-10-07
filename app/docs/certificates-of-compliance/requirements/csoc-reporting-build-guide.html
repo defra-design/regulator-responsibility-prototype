@@ -320,13 +320,53 @@
           <!-- ============ TRY IT ============ -->
           <section id="try-it">
             <h2 class="govuk-heading-l">Try it in the prototype</h2>
-            <ul class="govuk-list govuk-list--bullet">
-              <li><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates#cancelled">Cancelled tab, direct producers</a></li>
-              <li><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates?producer-type=compliance-scheme#cancelled">Cancelled tab, compliance schemes</a></li>
-              <li><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancelled-submission?orgId=100105&amp;cancellation=0">A cancelled submission</a></li>
-              <li><a class="govuk-link" href="/v3/certificates-of-compliance/main/export-all?producer-type=direct-producer">Download report, direct producers</a></li>
-              <li><a class="govuk-link" href="/v3/certificates-of-compliance/main/export-all?producer-type=compliance-scheme">Download report, compliance schemes</a></li>
-            </ul>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Examples</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Situation</th>
+                  <th scope="col" class="govuk-table__header">Example</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Cancelled tab, direct producers</td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates#cancelled">Cancelled tab</a></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Cancelled tab, compliance schemes</td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates?producer-type=compliance-scheme#cancelled">Cancelled tab</a></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Cancelled, nothing sent since</td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancelled-submission?orgId=105300&amp;cancellation=0">Canon Europa NV</a></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Cancelled, re-submission waiting for a decision</td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancelled-submission?orgId=100105&amp;cancellation=1">Aston &amp; Fincher Limited, second cancellation</a></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Cancelled, re-submission accepted</td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancelled-submission?orgId=102702&amp;cancellation=0">Beurer UK Limited</a></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Cancelled more than once</td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancelled-submission?orgId=102438&amp;cancellation=0">Caterite Food And Wineservice Limited, first cancellation</a></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Compliance scheme, cancelled, nothing sent since</td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancelled-submission?orgId=900005&amp;cancellation=0">Ecosurety (EA)</a></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Download report, direct producers</td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/export-all?producer-type=direct-producer">Download report (Excel)</a></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Download report, compliance schemes</td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/export-all?producer-type=compliance-scheme">Download report (Excel)</a></td>
+                </tr>
+              </tbody>
+            </table>
             <p class="govuk-body-s">Production screenshots taken from the Regulators' Service dev environment on 23 September 2026. The prototype caps the Cancelled tab at 8 rows. Production lists them all.</p>
           </section>
 
