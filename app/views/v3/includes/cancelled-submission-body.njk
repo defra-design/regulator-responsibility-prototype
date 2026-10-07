@@ -84,7 +84,7 @@
       {% set statusRows = (statusRows.push({ key: { text: "Cancelled by" }, value: { text: cert.reviewedBy } }), statusRows) %}
     {% endif %}
     {% if cert.reviewDate %}
-      {% set statusRows = (statusRows.push({ key: { text: "Date cancelled" }, value: { text: (cert.reviewDate | displayDate) + (" at " + cert.actionTime if cert.actionTime else "") } }), statusRows) %}
+      {% set statusRows = (statusRows.push({ key: { text: "Cancelled date" }, value: { text: (cert.reviewDate | displayDate) + (" at " + cert.actionTime if cert.actionTime else "") } }), statusRows) %}
     {% endif %}
     {% if cert.cancelReason %}
       {% set statusRows = (statusRows.push({ key: { text: "Reason for cancellation" }, value: { text: cert.cancelReason } }), statusRows) %}
