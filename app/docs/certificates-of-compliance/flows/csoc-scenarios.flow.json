@@ -1,0 +1,533 @@
+{
+  "title": "CSoC scenarios",
+  "description": "One lane per journey, walking the passing scenarios in the scenarios and gaps document.",
+  "topic": "certificates-of-compliance",
+  "slug": "csoc-scenarios",
+  "date": "2026-10-07",
+  "scenarios": [
+    {
+      "name": "List and tabs",
+      "description": "Walks CSOC-S-001, 002, 003, 013, 016, 018, 026.",
+      "steps": [
+        {
+          "id": "list-dp",
+          "url": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer",
+          "label": "Direct producer list",
+          "note": "Four tabs with counts: Pending, Accepted, Cancelled, Not submitted",
+          "maxHeight": 900,
+          "next": [
+            {
+              "label": "Search 10003",
+              "style": "dashed"
+            }
+          ]
+        },
+        {
+          "id": "list-search",
+          "url": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer&mvp-coc-search=10003",
+          "label": "Search by partial ID",
+          "note": "Finds COVESTRO and Tamar; tab counts do not change",
+          "maxHeight": 900,
+          "next": [
+            {
+              "label": "Cancelled tab",
+              "style": "dashed"
+            }
+          ]
+        },
+        {
+          "id": "list-cancelled",
+          "url": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer#cancelled",
+          "label": "Cancelled tab",
+          "note": "One row per cancellation, newest first, with Re-submission status",
+          "maxHeight": 900,
+          "next": [
+            {
+              "label": "Schemes, Not submitted tab",
+              "style": "dashed"
+            }
+          ]
+        },
+        {
+          "id": "list-scheme-ns",
+          "url": "/v3/certificates-of-compliance/main/certificates?producer-type=compliance-scheme#not-submitted",
+          "label": "Scheme Not submitted tab",
+          "note": "Regulation 43 column, no Date submitted column",
+          "maxHeight": 900,
+          "next": [
+            {
+              "label": "Empty Pending tab",
+              "style": "dashed"
+            }
+          ]
+        },
+        {
+          "id": "list-empty",
+          "url": "/v3/certificates-of-compliance/main/certificates?showEmpty=pending",
+          "label": "Empty Pending tab",
+          "note": "Pending (0) with an empty message and no table",
+          "maxHeight": 900
+        }
+      ]
+    },
+    {
+      "name": "Certificate details",
+      "description": "Walks CSOC-S-033, 034, 036, 040, 046.",
+      "steps": [
+        {
+          "id": "cd-search",
+          "url": "/v3/certificates-of-compliance/main/certificates?mvp-coc-search=100032",
+          "label": "Search for 100032",
+          "note": "One result: COVESTRO UK LIMITED",
+          "maxHeight": 900,
+          "next": [
+            {
+              "click": "main a[href*=\"certificate-details?orgId=100032\"]",
+              "label": "Open certificate"
+            }
+          ]
+        },
+        {
+          "id": "cd-pending-met",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100032",
+          "label": "Pending, met",
+          "note": "Every material Met, no decisions yet, Accept and Cancel buttons",
+          "next": [
+            {
+              "label": "Not met on one material",
+              "style": "dashed"
+            }
+          ]
+        },
+        {
+          "id": "cd-one-not-met",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=101095",
+          "label": "Not met on one material",
+          "note": "One material Not met; percentage stays under 100%",
+          "next": [
+            {
+              "label": "Accepted, met",
+              "style": "dashed"
+            }
+          ]
+        },
+        {
+          "id": "cd-accepted",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=105226",
+          "label": "Accepted, met",
+          "note": "Accepted by and date; Current year has 1 Accepted row",
+          "next": [
+            {
+              "label": "Scheme, not met",
+              "style": "dashed"
+            }
+          ]
+        },
+        {
+          "id": "cd-scheme-not-met",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=900013",
+          "label": "Scheme, recycling not met",
+          "note": "Regulation 43 Not compliant",
+          "next": [
+            {
+              "label": "Nothing acquired",
+              "style": "dashed"
+            }
+          ]
+        },
+        {
+          "id": "cd-zero",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=101452",
+          "label": "0% met",
+          "note": "Outstanding equals obligation on every material"
+        }
+      ]
+    },
+    {
+      "name": "Accept",
+      "description": "Walks CSOC-S-057, 052, 051.",
+      "steps": [
+        {
+          "id": "acc-details",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100036",
+          "label": "Pending, not met",
+          "note": "Tamar Packaging, obligations not met",
+          "next": [
+            {
+              "click": "main a[href*=\"accept-certificate?orgId=100036\"]",
+              "label": "Accept certificate"
+            }
+          ]
+        },
+        {
+          "id": "acc-question",
+          "url": "/v3/certificates-of-compliance/main/accept-certificate?orgId=100036",
+          "label": "Accept certificate",
+          "note": "Nothing selected",
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "acc-error",
+          "url": "/v3/certificates-of-compliance/main/accept-certificate",
+          "label": "Error: select yes or no",
+          "note": "Error summary and inline error; Yes then selected",
+          "setup": [
+            {
+              "check": "input[name=\"confirm-accept\"][value=\"yes\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "acc-done",
+          "url": "/v3/certificates-of-compliance/main/certificate-details",
+          "label": "Certificate accepted",
+          "note": "Success banner; obligations still Not met",
+          "setup": [
+            {
+              "goto": "/v3/certificates-of-compliance/main/certificate-details?orgId=100036"
+            }
+          ],
+          "next": [
+            {
+              "label": "Accepted tab",
+              "style": "dashed"
+            }
+          ]
+        },
+        {
+          "id": "acc-tab",
+          "url": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer&mvp-coc-search=100036",
+          "label": "On the Accepted tab",
+          "note": "Red Not met tag, 96%",
+          "maxHeight": 900
+        }
+      ]
+    },
+    {
+      "name": "Cancel",
+      "description": "Walks CSOC-S-066, 061, 075.",
+      "steps": [
+        {
+          "id": "can-details",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100036",
+          "label": "Pending certificate",
+          "note": "Tamar Packaging",
+          "next": [
+            {
+              "click": "main a[href*=\"cancel-certificate?orgId=100036\"]",
+              "label": "Cancel certificate"
+            }
+          ]
+        },
+        {
+          "id": "can-reason",
+          "url": "/v3/certificates-of-compliance/main/cancel-certificate?orgId=100036",
+          "label": "Reason for cancelling",
+          "note": "No reason chosen",
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "can-error",
+          "url": "/v3/certificates-of-compliance/main/cancel-certificate",
+          "label": "Error: select a reason",
+          "note": "Not signed by correct person then chosen",
+          "setup": [
+            {
+              "check": "input[name=\"cancel-reason\"][value=\"incorrect-signer\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "can-check",
+          "url": "/v3/certificates-of-compliance/main/cancel-certificate-check",
+          "label": "Check and confirm",
+          "note": "Reason and email recipient",
+          "next": [
+            {
+              "click": "main button:has-text(\"Confirm and send\")",
+              "label": "Confirm and send"
+            }
+          ]
+        },
+        {
+          "id": "can-done",
+          "url": "/v3/certificates-of-compliance/main/certificate-details",
+          "label": "Certificate cancelled",
+          "note": "Banner; cancelled by, date and reason; no buttons",
+          "setup": [
+            {
+              "goto": "/v3/certificates-of-compliance/main/certificate-details?orgId=100036"
+            }
+          ],
+          "next": [
+            {
+              "click": "main a[href*=\"email-cancelled?orgId=100036\"]",
+              "label": "View the email sent"
+            }
+          ]
+        },
+        {
+          "id": "can-email",
+          "url": "/v3/certificates-of-compliance/main/email-cancelled",
+          "label": "Email sent",
+          "note": "Names the reason and the resubmission deadline"
+        }
+      ]
+    },
+    {
+      "name": "Cancelled submission",
+      "description": "Walks CSOC-S-020, 078, 080, 081.",
+      "steps": [
+        {
+          "id": "cs-tab",
+          "url": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer#cancelled",
+          "label": "Cancelled tab",
+          "note": "Aston & Fincher has 2 rows",
+          "maxHeight": 900,
+          "next": [
+            {
+              "click": "main a[href*=\"cancelled-submission?orgId=100105&cancellation=1\"]",
+              "label": "Open newer row"
+            }
+          ]
+        },
+        {
+          "id": "cs-snapshot",
+          "url": "/v3/certificates-of-compliance/main/cancelled-submission",
+          "label": "Cancelled submission",
+          "note": "That cancellation’s by, date and reason; no Current year",
+          "next": [
+            {
+              "label": "Never cancelled",
+              "style": "dashed"
+            }
+          ]
+        },
+        {
+          "id": "cs-never",
+          "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100032",
+          "label": "Never cancelled",
+          "note": "Redirects to certificate details",
+          "next": [
+            {
+              "label": "Index out of range",
+              "style": "dashed"
+            }
+          ]
+        },
+        {
+          "id": "cs-range",
+          "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100167&cancellation=5",
+          "label": "Index out of range",
+          "note": "Shows the latest cancellation, no error"
+        }
+      ]
+    },
+    {
+      "name": "Re-submission",
+      "description": "Walks CSOC-S-083, 085.",
+      "steps": [
+        {
+          "id": "rs-tab",
+          "url": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer&mvp-coc-search=105300",
+          "label": "Search 105300",
+          "note": "Canon is on Not submitted and Cancelled only",
+          "maxHeight": 900,
+          "next": [
+            {
+              "label": "Open Not submitted row",
+              "style": "dashed"
+            }
+          ]
+        },
+        {
+          "id": "rs-owed",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=105300&resubmissionView=not-submitted",
+          "label": "Re-submission not sent",
+          "note": "Monitoring view, Declaration No data, no buttons",
+          "next": [
+            {
+              "label": "View submission",
+              "style": "dashed"
+            }
+          ]
+        },
+        {
+          "id": "rs-snapshot",
+          "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=105300&cancellation=0",
+          "label": "The cancelled submission",
+          "note": "Linked from the Current year row",
+          "next": [
+            {
+              "label": "Scheme",
+              "style": "dashed"
+            }
+          ]
+        },
+        {
+          "id": "rs-scheme",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=900005&resubmissionView=not-submitted",
+          "label": "Scheme re-submission not sent",
+          "note": "Regulation 43 and Declaration No data"
+        }
+      ]
+    },
+    {
+      "name": "Current year",
+      "description": "Walks CSOC-S-092, 093, 094, 095.",
+      "steps": [
+        {
+          "id": "cy-none",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100032&showEmpty=submission-history",
+          "label": "No decisions yet",
+          "note": "Current year: No previous submissions",
+          "next": [
+            {
+              "label": "Re-submitted and accepted",
+              "style": "dashed"
+            }
+          ]
+        },
+        {
+          "id": "cy-c10",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100455",
+          "label": "Cancelled, then accepted",
+          "note": "Accepted row above a Cancelled row with a link",
+          "next": [
+            {
+              "label": "Cancelled again",
+              "style": "dashed"
+            }
+          ]
+        },
+        {
+          "id": "cy-c11",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100167",
+          "label": "Cancelled, accepted, cancelled again",
+          "note": "3 rows, newest first",
+          "next": [
+            {
+              "label": "Scheme",
+              "style": "dashed"
+            }
+          ]
+        },
+        {
+          "id": "cy-scheme",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=900000",
+          "label": "Scheme cancelled, then accepted",
+          "note": "Accepted above Cancelled; Regulation 43 Compliant"
+        }
+      ]
+    },
+    {
+      "name": "Deadline",
+      "description": "Walks CSOC-S-109, 115, 113.",
+      "steps": [
+        {
+          "id": "dl-before",
+          "url": "/v3/certificates-of-compliance/main/certificates",
+          "label": "Before the deadline",
+          "note": "Before Advance past deadline is used",
+          "maxHeight": 900,
+          "next": [
+            {
+              "label": "Advance past deadline",
+              "style": "dashed"
+            }
+          ]
+        },
+        {
+          "id": "dl-after",
+          "url": "/v3/certificates-of-compliance/main/certificates",
+          "label": "After the deadline",
+          "note": "No Late status or tab; Not submitted counts unchanged",
+          "maxHeight": 900,
+          "setup": [
+            {
+              "goto": "/v3/branding/regulator-index-gds"
+            },
+            {
+              "click": "summary:has-text(\"Prototype tools\")"
+            },
+            {
+              "click": "button:has-text(\"Advance past deadline\")"
+            }
+          ],
+          "next": [
+            {
+              "label": "Not submitted scheme",
+              "style": "dashed"
+            }
+          ]
+        },
+        {
+          "id": "dl-scheme",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=900015",
+          "label": "Not submitted at the deadline",
+          "note": "Monitoring view, Regulation 43 No data, no actions"
+        }
+      ]
+    },
+    {
+      "name": "Errors and edge cases",
+      "description": "Walks CSOC-S-116, 117, 120.",
+      "steps": [
+        {
+          "id": "err-unknown",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=999999",
+          "label": "Unknown organisation ID",
+          "note": "Redirects to the certificates list",
+          "maxHeight": 900,
+          "next": [
+            {
+              "label": "ID with a space",
+              "style": "dashed"
+            }
+          ]
+        },
+        {
+          "id": "err-space",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=%20100032",
+          "label": "ID with a leading space",
+          "note": "Not trimmed: redirects to the list",
+          "maxHeight": 900,
+          "next": [
+            {
+              "label": "Invalid year",
+              "style": "dashed"
+            }
+          ]
+        },
+        {
+          "id": "err-year",
+          "url": "/v3/certificates-of-compliance/main/historical-certificate-details?orgId=100032&year=abc",
+          "label": "Historical, invalid year",
+          "note": "Falls back to 2026"
+        }
+      ]
+    }
+  ]
+}
