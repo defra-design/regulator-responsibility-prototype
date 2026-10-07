@@ -1,0 +1,36 @@
+{% extends "layouts/main.html" %}
+
+{# Build guides: what to build for each feature, for developers, newest first.
+   Found by name (<feature>-build-guide.html) by app/utils/find-build-guides.js. #}
+
+{% block pageTitle %}
+  Build guides – {{ serviceName }} prototype
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">Build guides</h1>
+      <p class="govuk-body">What to build for each feature, for developers.</p>
+
+      {% if guides.length %}
+        {% set guideRows = [] %}
+        {% for guide in guides %}
+          {% set guideRows = (guideRows.push([
+            { html: '<a class="govuk-link" href="' + guide.href + '">' + (guide.title | escape) + '</a>' },
+            { text: guide.topic },
+            { text: guide.created | displayDate }
+          ]), guideRows) %}
+        {% endfor %}
+        {{ govukTable({
+          caption: "Build guides",
+          captionClasses: "govuk-visually-hidden",
+          head: [{ text: "Guide" }, { text: "Area" }, { text: "Written" }],
+          rows: guideRows
+        }) }}
+      {% else %}
+        <p class="govuk-body">No build guides yet.</p>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

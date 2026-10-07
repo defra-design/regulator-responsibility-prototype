@@ -125,7 +125,8 @@ function buildDocsNavigation (req) {
   return [
     { text: 'Prototype', href: '/', current: path === '/' },
     { text: 'Notes and thinking', href: '/docs', current: within('/docs') },
-    { text: 'Bugs', href: '/bugs', current: within('/bugs') }
+    { text: 'Bugs', href: '/bugs', current: within('/bugs') },
+    { text: 'Build guides', href: '/build-guides', current: within('/build-guides') }
   ]
 }
 

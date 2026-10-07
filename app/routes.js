@@ -63,6 +63,7 @@ const {
   findThemeBySlug
 } = require('./utils/find-changes');
 const { findBugs, findBugBySlug } = require('./utils/find-bugs');
+const { findBuildGuides } = require('./utils/find-build-guides');
 const config = require('./config.json');
 const journeys = require('./data/journeys.json');
 
@@ -1286,6 +1287,17 @@ router.get('/bugs/:slug', function (req, res, next) {
   var bug = findBugBySlug(req.params.slug);
   if (!bug) return next();
   res.render('bug', { bug: bug });
+});
+
+/**
+ * Build guides: what to build for each feature, for developers. Each is a
+ * docs-library HTML file named <feature>-build-guide.html.
+ *
+ * Route: GET /build-guides
+ * Template: views/build-guides.njk
+ */
+router.get('/build-guides', function (req, res) {
+  res.render('build-guides', { guides: findBuildGuides() });
 });
 
 /**
