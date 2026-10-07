@@ -1,9 +1,145 @@
 {
-  "generatedAt": "2026-10-06T13:23:48.624Z",
+  "generatedAt": "2026-10-07T11:02:04.338Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": null,
+        "title": "fix(coc): keep \"Date cancelled\" on the list and downloads; \"Cancelled date\" on details only",
+        "body": "Why the production wording \"Cancelled date\" belongs on the cancelled\nsubmission details page only. The Cancelled tab column, the Cancelled tab\nCSV, the Excel report's cancellation blocks and the archived report history\ngo back to \"Date cancelled\". The build guide's diagram and list screenshots\nmatch.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T09:44:02+01:00",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "e5ac374a665e7e484b256d48c671ef177a929c33",
+            "shortSha": "e5ac374",
+            "subject": "fix(coc): keep \"Date cancelled\" on the list and downloads; \"Cancelled date\" on details only",
+            "isoDate": "2026-10-07T09:44:02+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e5ac374a665e7e484b256d48c671ef177a929c33"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
+        "body": "- Tags: v6 has no govuk-tag--blue or govuk-tag--light-blue, a tag with no\n  colour class is blue. Removed them from v3 views, routes and lib\n  (statusClass strings that were exactly 'govuk-tag--blue' are now ''), and\n  from compliance-checking.json. The one govuk-tag--dark-grey (a Pending tag\n  in routes/v3/auto-accept-coc.js) is now the default blue.\n- Lookups like `map[status] or 'govuk-tag--grey'` now test membership, so a\n  blue status (now '') no longer falls through to grey.\n- New `tagColourClass` filter (app/filters.js) for templates that built\n  \"govuk-tag--\" + a colour name from data, so data \"blue\" renders no class.\n- govuk-tag--turquoise/pink -> teal/magenta; govuk-!-font-size-14 (removed)\n  -> 16; skipLink block -> govukSkipLink; govukButton element option dropped.\n\nv0, v1, v2, app/docs and the change history are untouched.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T09:43:35+01:00",
+        "fileCount": 79,
+        "commits": [
+          {
+            "sha": "7d14190c9a6336d935639825c7ec4459258ad79a",
+            "shortSha": "7d14190",
+            "subject": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
+            "isoDate": "2026-10-07T09:43:35+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7d14190c9a6336d935639825c7ec4459258ad79a"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "fix(v3): move search boxes to the MoJ Frontend 11 search markup",
+        "body": "MoJ Frontend 11 restyled the search component: the root is a <search>\nelement and the button sits inside .moj-search__input-wrapper next to the\ninput. The old markup left the button stacked under the input. Each v3\nsearch now passes the button to govukInput through formGroup.afterInput,\nwith the wrapper class, and the root div is a <search>. No wording changed.\n\nTwo more pages with the same change (data-comparison/find and\nexploration/certificates-of-compliance) are in the tag migration commit, as\nthey also carry tag class changes.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T09:43:27+01:00",
+        "fileCount": 30,
+        "commits": [
+          {
+            "sha": "d4e06b1586d4e9a6ef0acd4ac1c41b42e3737a0b",
+            "shortSha": "d4e06b1",
+            "subject": "fix(v3): move search boxes to the MoJ Frontend 11 search markup",
+            "isoDate": "2026-10-07T09:43:27+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d4e06b1586d4e9a6ef0acd4ac1c41b42e3737a0b"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "chore(deps): upgrade to GOV.UK Frontend 6.5.1, MoJ Frontend 11, DWP Frontend 4",
+        "body": "Upgrades govuk-frontend 5.13.0 -> 6.5.1, @ministryofjustice/frontend\n^8.0.1 -> ^11.1.0, @dwp/dwp-frontend ^3.4.0 -> ^4.1.0 and\ngovuk-prototype-kit ^13.19.1 -> ^13.20.5, and fixes what v6 broke:\n\n- Sass: removed palette names (light-grey, mid-grey, dark-grey, dark-blue,\n  turquoise, pink) moved to govuk-colour() variants; govuk-tint() and\n  govuk-shade() (removed, and silently passed through as invalid CSS)\n  replaced with palette tints/shades; legacy $govuk-*-colour variables moved\n  to govuk-functional-colour(); size 14 (removed) moved to 16; deprecated\n  govuk-text-colour mixin replaced.\n- Custom .govuk-tag--teal, --dark-grey and --black removed: teal is a real\n  v6 class.\n- Header: v6 removed serviceName/navigation from govukHeader, so the GDS\n  fallback header in layouts/main.njk and the regulator-index-gds comparison\n  page now use govukServiceNavigation; dead header rules removed.\n- v3 layouts override `container` as v6 renders beforeContent outside\n  `main`, which doubled the back link.\n- MoJ 11 search: .v3-search-flush rewritten for the input-wrapper layout.\n- config.json: rebrand flag removed (v6 has one brand).",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T09:43:18+01:00",
+        "fileCount": 19,
+        "commits": [
+          {
+            "sha": "dad945906918d4387a30e09d95ecdcf574871029",
+            "shortSha": "dad9459",
+            "subject": "chore(deps): upgrade to GOV.UK Frontend 6.5.1, MoJ Frontend 11, DWP Frontend 4",
+            "isoDate": "2026-10-07T09:43:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/dad945906918d4387a30e09d95ecdcf574871029"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(coc): say \"Cancelled date\" everywhere, as production does",
+        "body": "Why production labels the cancellation date \"Cancelled date\". The prototype\nsaid \"Date cancelled\" on the cancelled submission page, the Cancelled tab\ncolumn, the archived report's history table, the Excel report's cancellation\nblocks and the Cancelled tab CSV. All now read \"Cancelled date\", matching the\nreport tables and auto-accept page that already did. The build guide's\nwording and screenshots are updated to match.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T09:39:55+01:00",
+        "fileCount": 8,
+        "commits": [
+          {
+            "sha": "1fc9813a532dedfc064de49425ceca7d849074ce",
+            "shortSha": "1fc9813",
+            "subject": "feat(coc): say \"Cancelled date\" everywhere, as production does",
+            "isoDate": "2026-10-07T09:39:55+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1fc9813a532dedfc064de49425ceca7d849074ce"
+          }
+        ]
+      },
+      {
+        "slug": "one-submission-status-row",
+        "title": "feat(coc): label the status row \"Submission status\" on cancelled and historical pages",
+        "body": "Why production labels it \"Submission status\", and the live certificate page\nalready did since July. The cancelled submission page and the historical\ncertificate details still said \"Certificate status\" or \"Statement status\".\nBoth are now \"Submission status\" across main, CDP migration and the\nauto-accept exploration. The build guide's screenshot and open question are\nupdated to match.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T09:09:34+01:00",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "16fc5f8aee82d0694b850beb9180d120e4e8c79b",
+            "shortSha": "16fc5f8",
+            "subject": "feat(coc): label the status row \"Submission status\" on cancelled and historical pages",
+            "isoDate": "2026-10-07T09:09:34+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/16fc5f8aee82d0694b850beb9180d120e4e8c79b"
+          }
+        ]
+      },
+      {
+        "slug": "per-tab-csv-downloads-restored",
+        "title": "feat(coc): bring back per-tab CSV downloads, matched to the live service",
+        "body": "Why regulators use each tab's \"Download list (CSV)\" to take new submissions\ninto their own systems. The single Excel report doesn't do that job, so the\nlinks come back beside it on every tab of the main and CDP migration lists,\nfor direct producers and compliance schemes. Allocation stays without them.\n\nThe files match the live service's own: a quoted title row with the date\nand time, the tab's columns only, quotes only where needed, rows A to Z by\norganisation name, and a timestamped filename. The Cancelled tab gets a\nfile of its own, one row per cancellation, matching the tab.\n\nAlso retires the certificates--v2 list variant, its route and its index\nlink.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T08:25:51+01:00",
+        "fileCount": 11,
+        "commits": [
+          {
+            "sha": "6228f6938bf716279decd71d15c4f736e0c8cb65",
+            "shortSha": "6228f69",
+            "subject": "feat(coc): bring back per-tab CSV downloads, matched to the live service",
+            "isoDate": "2026-10-07T08:25:51+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6228f6938bf716279decd71d15c4f736e0c8cb65"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(certificates): download the report as Excel with grouped cancellation headings",
+        "body": "Why the cancellation columns were introduced by a blank \"Cancellation N\"\ncolumn, so it was hard to see which five columns belonged to which\ncancellation. A CSV cannot merge cells, so the report is now an Excel\nworkbook: each Cancellation N heading is a merged cell over its five\ncolumns, in a row above the column headings.\n\nHeadings are light grey (#F3F2F1), a shade darker (#DEDDDC) under a\ncancellation. Every cell carries the same thin grey border, because a\nfill hides the gridlines and Excel and Numbers draw them in different\ngreys. Filters and freeze sit on the column headings row.\n\nThe shared download button now reads \"Download report (Excel)\" on main,\ncertificates--v2, CDP migration and the allocation admin user's list.\nThe one-row-per-submission variant is Excel too, with no group row.",
+        "date": "2026-10-06",
+        "isoDate": "2026-10-06T16:42:07+01:00",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "facdc730f30fcc53cc84515a2161cfcdf864b3b9",
+            "shortSha": "facdc73",
+            "subject": "feat(certificates): download the report as Excel with grouped cancellation headings",
+            "isoDate": "2026-10-06T16:42:07+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/facdc730f30fcc53cc84515a2161cfcdf864b3b9"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "Revert \"feat(coc): show the status when cancelled in the Current year history\"",
@@ -405,152 +541,43 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/012baec13659f39fdfffee64ae8e38167e591d4d"
           }
         ]
-      },
-      {
-        "slug": "scheme-reg43-no-data-until-submitted",
-        "title": "fix(coc-schemes): show Regulation 43 only once a statement is submitted",
-        "body": "Why cancelled schemes waiting to re-submit showed the Regulation 43\nresult from their cancelled statement on the Not submitted tab. A scheme\ndeclares Regulation 43 in its statement, so until one arrives there is\nno data. Applies in main, allocation and CDP option 2, and to the Not\nsubmitted tab CSV.\n\nNot compliant is rare, so there are two examples: Biffpack (obligations\nmet, not compliant) and Smart Comply (EA), now short on plastic so its\nobligations are not met and it is not compliant. Closing the review\nperiod no longer lifts a scheme's obligations to met, so the two stay\nconsistent in the period downloads.",
-        "date": "2026-09-24",
-        "isoDate": "2026-09-24T11:42:11+01:00",
-        "fileCount": 11,
-        "commits": [
-          {
-            "sha": "5d96fb17ed35c85527b4e589e5539080ba59d295",
-            "shortSha": "5d96fb1",
-            "subject": "fix(coc-schemes): show Regulation 43 only once a statement is submitted",
-            "isoDate": "2026-09-24T11:42:11+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5d96fb17ed35c85527b4e589e5539080ba59d295"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(coc-csv): move contact columns to the end of the sheet",
-        "body": "Contact name, email and phone sat in front of the cancellation and\ndecision blocks. They now come last in the Download all CSV and in the\nperiod report's Cancelled (by producer/scheme) sheet, for direct\nproducers and compliance schemes alike.",
-        "date": "2026-09-24",
-        "isoDate": "2026-09-24T10:53:14+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "6b780cded9e194fd2095dc341c89185f3f1eb8b5",
-            "shortSha": "6b780cd",
-            "subject": "feat(coc-csv): move contact columns to the end of the sheet",
-            "isoDate": "2026-09-24T10:53:14+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6b780cded9e194fd2095dc341c89185f3f1eb8b5"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(coc): convert the two report tables to macros",
-        "body": "Both render twice on a single page — report-summary-table on each of\nmain/report--tables and main/report--tables-stacked, report-table on\nmain/report. As includes that only worked because each caller's {% set %} block\nran immediately before its include: reorder either page and the second table\nwould have silently shown the first's figures, with no error. They take a\nparams object now, so the data cannot leak between renders.\n\nThey sit at v3/certificates-of-compliance/main/macros/, each as macro.njk, a\ntemplate.njk reading only params.*, and a README.md holding its params\ncontract. The plan had named v3/certificates-of-compliance/macros/ on the\ngrounds that every call site is in certificates of compliance, but measured\nreach is narrower: report-table renders only on main/report, and\nreport-summary-table only on the two main tables pages. Main is the lowest\nfolder that sees every caller, so no CSoC macros tier was created.\n\nNeither template uses a govuk component macro — both are raw table markup — so\nnothing needed re-importing to survive the loss of the caller's context.\nnumComma is registered on the environment rather than passed through the render\ncontext, so it still resolves.\n\nFour files go. report-table.njk and report-summary-table.njk are replaced by the\nmacros. report-cancellations--stats.njk was dead: no reference anywhere, and the\nreport-cancellations--charts.njk its own comment named does not exist.\nreport-summary--stats.njk was six {% set %} lines and one include, which is an\nargument list written the long way round, so its values became params at its\nsingle call site in report-body.njk. Their design rationale moved into the\nmacros' READMEs. main/includes drops from 14 files to 10.\n\nVerified against 13 URLs, not the 7 first chosen. The first set missed\n?producer-type=compliance-scheme, which is the only thing that makes\nreport-schemes.njk render — and that file holds two of report-table's four call\nsites, so half the conversion was covered by a diff that could not see it. The\ncount column is the discriminator: \"Schemes\" where the schemes half drew the\ntable, \"Producers\" where the producers half did. Baselines for the scheme URLs\nwere taken from HEAD by stashing the work, and HEAD's output for the original 7\nwas cross-checked against the earlier baselines to prove the server was serving\nthe pre-change design.\n\nNo visual change: all 13 URLs render byte-identical HTML whitespace-normalised.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-17",
-        "isoDate": "2026-09-17T20:20:40+01:00",
-        "fileCount": 14,
-        "commits": [
-          {
-            "sha": "85b8da27e62f31e9676b9294f660bc8fa9736a2f",
-            "shortSha": "85b8da2",
-            "subject": "refactor(coc): convert the two report tables to macros",
-            "isoDate": "2026-09-17T20:20:40+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/85b8da27e62f31e9676b9294f660bc8fa9736a2f"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(views): lift the five detail fragments to v3 alongside their body",
-        "body": "detail-body.njk moved up to v3/includes in the previous commit but kept\nreaching down into main/includes for the five fragments it renders —\ndetail-status-block, detail-materials, detail-submission-history,\ndetail-previous-certificates and detail-action-buttons. A file at v3 level\ndepending on files at feature level means those five have v3 reach too, so they\nmove to sit beside it. 5 files move, 25 include lines across 10 caller files are\nrewritten, and nothing at v3 level now depends on main/.\n\nVerifying this one needed more care than the other moves, because four of the\nfive render conditionally. detail-submission-history wraps its table in\n{% if cert.submissionHistory %} with a \"No data\" fallback, so the records first\ntried exercised the empty branch and the fragment looked unreached. Certificates\ncarrying history (orgId 100167, 100245) render the table. The baseline set is\n14 URLs chosen so every one of the five is provably exercised: status-block on\n14, materials on 12, submission-history on 2, previous-certificates on 9,\naction-buttons on 10.\n\nCorrects an overstatement in the plan doc on the way. detail-materials is\nincluded from v3/caseworking/historical-certificates, which was given as proof\nits reach was already v3. The include line is real, so the path has to be\nmaintained — but that page renders none of it today: its list comes back with\nno rows and the detail page shows no materials table for any organisation or\nyear tried. The doc now says the reach is structural rather than demonstrated,\nand flags the empty caseworking list as a separate thing to look at.\n\nAlso records two hand-copies the move could not touch, because neither points\nat the shared file: exploration/auto-accept/includes/ keeps its own copies of\nfour of the five, and allocation/includes/detail-action-buttons.njk duplicates\nthe markup with no include at all. A hand-copy is invisible to a path rewrite,\nso it cannot fail loudly — it just stops matching. Both belong to the\nconsolidation step, not to a move.\n\nNo visual change: all 14 URLs render byte-identical HTML whitespace-normalised\nacross main, four allocation personas, two exploration folders, caseworking and\ncdp-migration option 2.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-17",
-        "isoDate": "2026-09-17T19:42:40+01:00",
-        "fileCount": 16,
-        "commits": [
-          {
-            "sha": "898c9062633542f7e679605eebb3b6f94973fb6b",
-            "shortSha": "898c906",
-            "subject": "refactor(views): lift the five detail fragments to v3 alongside their body",
-            "isoDate": "2026-09-17T19:42:40+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/898c9062633542f7e679605eebb3b6f94973fb6b"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(views): lift the shared certificate page bodies to v3",
-        "body": "detail-body.njk, cancelled-submission-body.njk and certificates-page-header.njk\nwere under main/ because main is where the design is signed off, but\ncdp-migration option 2 renders all three. The lowest folder that sees both\ncallers is v3, so that is where they belong. 3 files move, 7 callers rewritten.\n\nThis empties the audit's \"still to do\" table: every move the audit identified\nhas now been made and verified.\n\nMoving detail-body up exposed one more misplacement, recorded in the plan but\nnot acted on here. It still reaches down into main/includes/ for five detail-*\nsiblings, so those five have v3 reach while sitting at feature level. One of\nthem, detail-materials.njk, was already included from\nv3/caseworking/historical-certificates/ — outside certificates of compliance\naltogether — so its reach was v3 before any of this work.\n\nNo visual change: all 10 affected URLs render byte-identical HTML\nwhitespace-normalised — both certificates lists plus a producer-type variant of\neach, two certificate detail pages and a cancelled submission, under both main\nand option 2.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-17",
-        "isoDate": "2026-09-17T19:35:36+01:00",
-        "fileCount": 11,
-        "commits": [
-          {
-            "sha": "3ca0abc85802e1d47ab68ce57cc425c94e16d3b0",
-            "shortSha": "3ca0abc",
-            "subject": "refactor(views): lift the shared certificate page bodies to v3",
-            "isoDate": "2026-09-17T19:35:36+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3ca0abc85802e1d47ab68ce57cc425c94e16d3b0"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(views): move report-chart into the v3 macros folder",
-        "body": "The charts may want to differ per version, and a component whose design can\ndiverge by version belongs inside the version folder. Moves\napp/views/macros/report-chart/ to app/views/v3/macros/report-chart/ and\nrewrites its five importing files.\n\nAn earlier pass left it at the prototype root on the argument that any version\ncould then import it. That reach was anticipated rather than real: all five\nimporters are in certificates of compliance and no other version draws a chart.\napp/views/macros/ now holds only the Defra chrome, which is genuinely\ncross-version.\n\n_report-chart.scss stays unscoped, so a version wanting this chart gets the\nstyles along with the macros, and one wanting a different chart takes its own\npartial. The stylesheet's header comment claimed the opposite and is corrected.\n\nAlso updates the view-structure plan, where report-chart is no longer a\ndocumented exception, the donut-chart implementation doc, the include-or-macro\nskill's placement rule, and coc-iteration-1's historicalPaths so the milestone\ncard keeps its history across the move.\n\nNo visual change: all six pages that render these macros are byte-identical\nwhitespace-normalised, and the compiled stylesheet still carries the chart\nrules.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-17",
-        "isoDate": "2026-09-17T16:55:37+01:00",
-        "fileCount": 16,
-        "commits": [
-          {
-            "sha": "666e62e4b080e7ece2a80e34c4042ad80404445a",
-            "shortSha": "666e62e",
-            "subject": "refactor(views): move report-chart into the v3 macros folder",
-            "isoDate": "2026-09-17T16:55:37+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/666e62e4b080e7ece2a80e34c4042ad80404445a"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(views): place shared fragments by the scope that uses them",
-        "body": "Why shared Nunjucks sat in four homes, two named after a technique and two\nafter scope, so \"is it a macro?\" and \"who can use it?\" competed for the same\nlevel of the tree. Each fragment now lives at the lowest folder that can see\neverything using it.\n\n  coc-submissions-tabs, coc-cancelled-panel, coc-report-download\n    macros/ -> v3/macros/        used by CSoC and cdp-migration\n  data-table.njk\n    includes/ -> v3/caseworking/includes/          3 callers, all caseworking\n  caseworking-patterns/\n    includes/ -> v3/caseworking/producer-view/version-2/includes/\n                                 2 callers, both in that one feature\n  scenario-panel.njk\n    includes/ -> v3/includes/    caseworking and CSoC, so v3 is the level\n\napp/views/includes/ now holds only what is genuinely prototype-wide:\ndefra-chrome/, milestone-changes.njk and page-context-card.njk.\n\nThe three coc macros moved together because coc-submissions-tabs/template.njk\nimports the other two by absolute path; internal cross-references were\nrewritten alongside the callers.\n\nNo visual change. All 26 affected pages render identical HTML against\nbaselines captured before the first move, whitespace and blank-line\nnormalised. report-chart was moved and reverted — its stylesheet records a\ndeliberate decision to keep it version-agnostic, and it stays at the root.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-17",
-        "isoDate": "2026-09-17T16:29:44+01:00",
-        "fileCount": 27,
-        "commits": [
-          {
-            "sha": "1c5e610e2c26579530c456835fc73856d5f00da6",
-            "shortSha": "1c5e610",
-            "subject": "refactor(views): place shared fragments by the scope that uses them",
-            "isoDate": "2026-09-17T16:29:44+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1c5e610e2c26579530c456835fc73856d5f00da6"
-          }
-        ]
-      },
-      {
-        "slug": "option-2-certificate-detail-pages",
-        "title": "feat(cdp-migration): build option 2's certificate detail pages on main's design",
-        "body": "Why option 2's certificate details and cancelled submission pages were\nplaceholder stubs reading \"[Heading]\" and \"[Content to go here]\". Every row\nin its certificates list opened onto one, so the option could not be walked\nthrough.\n\nBoth now render main's signed-off body under option 2's own chrome, and read\ntheir data through main's own helpers, so neither page can drift from main.\nOnly the links change: the Current year history points at option 2's own\npages, the same swap repointRows already makes on the list.\n\nAccept, cancel and the previous years still open main's pages — option 2 has\nno copy of either, and that is the convention in CLAUDE.md.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-17",
-        "isoDate": "2026-09-17T14:52:18+01:00",
-        "fileCount": 12,
-        "commits": [
-          {
-            "sha": "bb10de02e22624d554020c3417b33b9dc7a399ae",
-            "shortSha": "bb10de0",
-            "subject": "feat(cdp-migration): build option 2's certificate detail pages on main's design",
-            "isoDate": "2026-09-17T14:52:18+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/bb10de02e22624d554020c3417b33b9dc7a399ae"
-          },
-          {
-            "sha": "97930ed6b138dea38a50720441cffbbd80e7dafb",
-            "shortSha": "97930ed",
-            "subject": "refactor(coc): extract the certificates list header into one shared include",
-            "isoDate": "2026-09-17T14:52:18+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/97930ed6b138dea38a50720441cffbbd80e7dafb"
-          }
-        ]
       }
     ],
     "coc-iteration-2": [
+      {
+        "slug": null,
+        "title": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
+        "body": "- Tags: v6 has no govuk-tag--blue or govuk-tag--light-blue, a tag with no\n  colour class is blue. Removed them from v3 views, routes and lib\n  (statusClass strings that were exactly 'govuk-tag--blue' are now ''), and\n  from compliance-checking.json. The one govuk-tag--dark-grey (a Pending tag\n  in routes/v3/auto-accept-coc.js) is now the default blue.\n- Lookups like `map[status] or 'govuk-tag--grey'` now test membership, so a\n  blue status (now '') no longer falls through to grey.\n- New `tagColourClass` filter (app/filters.js) for templates that built\n  \"govuk-tag--\" + a colour name from data, so data \"blue\" renders no class.\n- govuk-tag--turquoise/pink -> teal/magenta; govuk-!-font-size-14 (removed)\n  -> 16; skipLink block -> govukSkipLink; govukButton element option dropped.\n\nv0, v1, v2, app/docs and the change history are untouched.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T09:43:35+01:00",
+        "fileCount": 79,
+        "commits": [
+          {
+            "sha": "7d14190c9a6336d935639825c7ec4459258ad79a",
+            "shortSha": "7d14190",
+            "subject": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
+            "isoDate": "2026-10-07T09:43:35+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7d14190c9a6336d935639825c7ec4459258ad79a"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "fix(v3): move search boxes to the MoJ Frontend 11 search markup",
+        "body": "MoJ Frontend 11 restyled the search component: the root is a <search>\nelement and the button sits inside .moj-search__input-wrapper next to the\ninput. The old markup left the button stacked under the input. Each v3\nsearch now passes the button to govukInput through formGroup.afterInput,\nwith the wrapper class, and the root div is a <search>. No wording changed.\n\nTwo more pages with the same change (data-comparison/find and\nexploration/certificates-of-compliance) are in the tag migration commit, as\nthey also carry tag class changes.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T09:43:27+01:00",
+        "fileCount": 30,
+        "commits": [
+          {
+            "sha": "d4e06b1586d4e9a6ef0acd4ac1c41b42e3737a0b",
+            "shortSha": "d4e06b1",
+            "subject": "fix(v3): move search boxes to the MoJ Frontend 11 search markup",
+            "isoDate": "2026-10-07T09:43:27+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d4e06b1586d4e9a6ef0acd4ac1c41b42e3737a0b"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "feat(coc): list previous years most recent first",
@@ -2230,43 +2257,60 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3b63d567f850450876d8da7a1bda86670adf2bdc"
           }
         ]
-      },
-      {
-        "slug": "workload-table-counts-every-holder",
-        "title": "fix(allocation): count every case holder in the team workload table",
-        "body": "Why on the compliance schemes view the Assigned figure said 9 pending and\nthe workload table totalled 4. The table listed only the four-person scheme\nteam, but five pending schemes are held by a direct-producer caseworker who\nalso carries schemes, so their cases were counted nowhere.\n\nThe table now also lists anyone outside the producer type's roster who is\nactually holding one of its cases. Pending now totals 9 against the\nAssigned figure of 9, and To assign 3 + Assigned 9 matches the Pending tab\ncount of 12. Direct producers are unaffected — 65 either way.\n\nThe assign picker is unchanged and still scoped to the producer type's own\nteam; this is about counting what is already held.",
-        "date": "2026-07-20",
-        "isoDate": "2026-07-20T16:01:22+01:00",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "85424537f10943979e5237f9123abfdba7f443ad",
-            "shortSha": "8542453",
-            "subject": "fix(allocation): count every case holder in the team workload table",
-            "isoDate": "2026-07-20T16:01:22+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/85424537f10943979e5237f9123abfdba7f443ad"
-          }
-        ]
-      },
-      {
-        "slug": "cancelled-submissions-own-table",
-        "title": "feat(allocation): move cancelled submissions out of the admin's assigned list",
-        "body": "Why a cancelled submission sat in \"Assigned to me\" between cases the admin\nstill had to clear, reading as a task that cannot be actioned. It is a\nrecord, not work. It now drops into a \"Cancelled submissions\" table beneath\nthe list, rendered only when there is something in it. The submission a\ncancellation leaves the producer owing stays in the list: that is live work.\n\nThe count above the list is unchanged — it has always counted cases, not\nrows — but it now matches the number of rows under it.",
-        "date": "2026-07-20",
-        "isoDate": "2026-07-20T15:50:30+01:00",
-        "fileCount": 7,
-        "commits": [
-          {
-            "sha": "7645858d5ad042aa70675c6a0b1c91995e8f63ad",
-            "shortSha": "7645858",
-            "subject": "feat(allocation): move cancelled submissions out of the admin's assigned list",
-            "isoDate": "2026-07-20T15:50:30+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7645858d5ad042aa70675c6a0b1c91995e8f63ad"
-          }
-        ]
       }
     ],
     "coc-auto-accept": [
+      {
+        "slug": null,
+        "title": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
+        "body": "- Tags: v6 has no govuk-tag--blue or govuk-tag--light-blue, a tag with no\n  colour class is blue. Removed them from v3 views, routes and lib\n  (statusClass strings that were exactly 'govuk-tag--blue' are now ''), and\n  from compliance-checking.json. The one govuk-tag--dark-grey (a Pending tag\n  in routes/v3/auto-accept-coc.js) is now the default blue.\n- Lookups like `map[status] or 'govuk-tag--grey'` now test membership, so a\n  blue status (now '') no longer falls through to grey.\n- New `tagColourClass` filter (app/filters.js) for templates that built\n  \"govuk-tag--\" + a colour name from data, so data \"blue\" renders no class.\n- govuk-tag--turquoise/pink -> teal/magenta; govuk-!-font-size-14 (removed)\n  -> 16; skipLink block -> govukSkipLink; govukButton element option dropped.\n\nv0, v1, v2, app/docs and the change history are untouched.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T09:43:35+01:00",
+        "fileCount": 79,
+        "commits": [
+          {
+            "sha": "7d14190c9a6336d935639825c7ec4459258ad79a",
+            "shortSha": "7d14190",
+            "subject": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
+            "isoDate": "2026-10-07T09:43:35+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7d14190c9a6336d935639825c7ec4459258ad79a"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "fix(v3): move search boxes to the MoJ Frontend 11 search markup",
+        "body": "MoJ Frontend 11 restyled the search component: the root is a <search>\nelement and the button sits inside .moj-search__input-wrapper next to the\ninput. The old markup left the button stacked under the input. Each v3\nsearch now passes the button to govukInput through formGroup.afterInput,\nwith the wrapper class, and the root div is a <search>. No wording changed.\n\nTwo more pages with the same change (data-comparison/find and\nexploration/certificates-of-compliance) are in the tag migration commit, as\nthey also carry tag class changes.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T09:43:27+01:00",
+        "fileCount": 30,
+        "commits": [
+          {
+            "sha": "d4e06b1586d4e9a6ef0acd4ac1c41b42e3737a0b",
+            "shortSha": "d4e06b1",
+            "subject": "fix(v3): move search boxes to the MoJ Frontend 11 search markup",
+            "isoDate": "2026-10-07T09:43:27+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d4e06b1586d4e9a6ef0acd4ac1c41b42e3737a0b"
+          }
+        ]
+      },
+      {
+        "slug": "one-submission-status-row",
+        "title": "feat(coc): label the status row \"Submission status\" on cancelled and historical pages",
+        "body": "Why production labels it \"Submission status\", and the live certificate page\nalready did since July. The cancelled submission page and the historical\ncertificate details still said \"Certificate status\" or \"Statement status\".\nBoth are now \"Submission status\" across main, CDP migration and the\nauto-accept exploration. The build guide's screenshot and open question are\nupdated to match.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T09:09:34+01:00",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "16fc5f8aee82d0694b850beb9180d120e4e8c79b",
+            "shortSha": "16fc5f8",
+            "subject": "feat(coc): label the status row \"Submission status\" on cancelled and historical pages",
+            "isoDate": "2026-10-07T09:09:34+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/16fc5f8aee82d0694b850beb9180d120e4e8c79b"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "feat(auto-accept): list previous years most recent first",
@@ -2760,26 +2804,43 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5696e195d825d3a557980867ced3e0b992195c0e"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v3 auto-accept): add auto-accept certificates proof of concept",
-        "body": "New isolated copy of v3/mvp explores auto-accept behaviour:\ncertificates are auto-accepted on submission, regulators only\nintervene to cancel. Tabs reduced to Accepted and Not submitted\n(Cancelled tab kept in code, hidden from view). Detail page\nshows Cancel-only — no Accept button. Uses separate session\nkeys so it never reads or writes mvp prototype state.",
-        "date": "2026-05-06",
-        "isoDate": "2026-05-06T08:39:30+01:00",
-        "fileCount": 18,
-        "commits": [
-          {
-            "sha": "36f36d34ac45fa0d91ba63e4fe419679edfbce4d",
-            "shortSha": "36f36d3",
-            "subject": "feat(v3 auto-accept): add auto-accept certificates proof of concept",
-            "isoDate": "2026-05-06T08:39:30+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/36f36d34ac45fa0d91ba63e4fe419679edfbce4d"
-          }
-        ]
       }
     ],
     "coc-notifications": [
+      {
+        "slug": null,
+        "title": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
+        "body": "- Tags: v6 has no govuk-tag--blue or govuk-tag--light-blue, a tag with no\n  colour class is blue. Removed them from v3 views, routes and lib\n  (statusClass strings that were exactly 'govuk-tag--blue' are now ''), and\n  from compliance-checking.json. The one govuk-tag--dark-grey (a Pending tag\n  in routes/v3/auto-accept-coc.js) is now the default blue.\n- Lookups like `map[status] or 'govuk-tag--grey'` now test membership, so a\n  blue status (now '') no longer falls through to grey.\n- New `tagColourClass` filter (app/filters.js) for templates that built\n  \"govuk-tag--\" + a colour name from data, so data \"blue\" renders no class.\n- govuk-tag--turquoise/pink -> teal/magenta; govuk-!-font-size-14 (removed)\n  -> 16; skipLink block -> govukSkipLink; govukButton element option dropped.\n\nv0, v1, v2, app/docs and the change history are untouched.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T09:43:35+01:00",
+        "fileCount": 79,
+        "commits": [
+          {
+            "sha": "7d14190c9a6336d935639825c7ec4459258ad79a",
+            "shortSha": "7d14190",
+            "subject": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
+            "isoDate": "2026-10-07T09:43:35+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7d14190c9a6336d935639825c7ec4459258ad79a"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "fix(v3): move search boxes to the MoJ Frontend 11 search markup",
+        "body": "MoJ Frontend 11 restyled the search component: the root is a <search>\nelement and the button sits inside .moj-search__input-wrapper next to the\ninput. The old markup left the button stacked under the input. Each v3\nsearch now passes the button to govukInput through formGroup.afterInput,\nwith the wrapper class, and the root div is a <search>. No wording changed.\n\nTwo more pages with the same change (data-comparison/find and\nexploration/certificates-of-compliance) are in the tag migration commit, as\nthey also carry tag class changes.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T09:43:27+01:00",
+        "fileCount": 30,
+        "commits": [
+          {
+            "sha": "d4e06b1586d4e9a6ef0acd4ac1c41b42e3737a0b",
+            "shortSha": "d4e06b1",
+            "subject": "fix(v3): move search boxes to the MoJ Frontend 11 search markup",
+            "isoDate": "2026-10-07T09:43:27+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d4e06b1586d4e9a6ef0acd4ac1c41b42e3737a0b"
+          }
+        ]
+      },
       {
         "slug": "obligation-status-renamed-across-v3",
         "title": "fix(v3): use \"Recycling obligations\" for the obligation label everywhere",
@@ -3171,26 +3232,43 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3b6edbb269c83fe29625c8e45fdc33daf3dca002"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "Aligning content across versions",
-        "body": "",
-        "date": "2026-04-07",
-        "isoDate": "2026-04-07T11:37:25+01:00",
-        "fileCount": 27,
-        "commits": [
-          {
-            "sha": "5184778e6650bae9240c5ba3771cbb6e397a376f",
-            "shortSha": "5184778",
-            "subject": "Aligning content across versions",
-            "isoDate": "2026-04-07T11:37:25+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5184778e6650bae9240c5ba3771cbb6e397a376f"
-          }
-        ]
       }
     ],
     "caseworking-compliance-workflows": [
+      {
+        "slug": null,
+        "title": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
+        "body": "- Tags: v6 has no govuk-tag--blue or govuk-tag--light-blue, a tag with no\n  colour class is blue. Removed them from v3 views, routes and lib\n  (statusClass strings that were exactly 'govuk-tag--blue' are now ''), and\n  from compliance-checking.json. The one govuk-tag--dark-grey (a Pending tag\n  in routes/v3/auto-accept-coc.js) is now the default blue.\n- Lookups like `map[status] or 'govuk-tag--grey'` now test membership, so a\n  blue status (now '') no longer falls through to grey.\n- New `tagColourClass` filter (app/filters.js) for templates that built\n  \"govuk-tag--\" + a colour name from data, so data \"blue\" renders no class.\n- govuk-tag--turquoise/pink -> teal/magenta; govuk-!-font-size-14 (removed)\n  -> 16; skipLink block -> govukSkipLink; govukButton element option dropped.\n\nv0, v1, v2, app/docs and the change history are untouched.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T09:43:35+01:00",
+        "fileCount": 79,
+        "commits": [
+          {
+            "sha": "7d14190c9a6336d935639825c7ec4459258ad79a",
+            "shortSha": "7d14190",
+            "subject": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
+            "isoDate": "2026-10-07T09:43:35+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7d14190c9a6336d935639825c7ec4459258ad79a"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "fix(v3): move search boxes to the MoJ Frontend 11 search markup",
+        "body": "MoJ Frontend 11 restyled the search component: the root is a <search>\nelement and the button sits inside .moj-search__input-wrapper next to the\ninput. The old markup left the button stacked under the input. Each v3\nsearch now passes the button to govukInput through formGroup.afterInput,\nwith the wrapper class, and the root div is a <search>. No wording changed.\n\nTwo more pages with the same change (data-comparison/find and\nexploration/certificates-of-compliance) are in the tag migration commit, as\nthey also carry tag class changes.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T09:43:27+01:00",
+        "fileCount": 30,
+        "commits": [
+          {
+            "sha": "d4e06b1586d4e9a6ef0acd4ac1c41b42e3737a0b",
+            "shortSha": "d4e06b1",
+            "subject": "fix(v3): move search boxes to the MoJ Frontend 11 search markup",
+            "isoDate": "2026-10-07T09:43:27+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d4e06b1586d4e9a6ef0acd4ac1c41b42e3737a0b"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "refactor(views): place shared fragments by the scope that uses them",
@@ -3701,43 +3779,43 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7e2aff0657ec3f5b091aded372480534cbde51f8"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "Render compliance-checking data viewers with the shared data-table component",
-        "body": "The packaging-h1 viewer now shows the real GOV.UK example large-producer\nsubmission file (app/docs/caseworking/submission-files) instead of mocked\nmaterial rows, full width like the checklist's file viewer. Brand and\npartner detail viewers render through the same responsive data-table\ninclude instead of a hand-built govukTable.",
-        "date": "2026-07-07",
-        "isoDate": "2026-07-07T16:07:12+01:00",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "34bb5cb9278209937da119aa76b4e5bffc16eaeb",
-            "shortSha": "34bb5cb",
-            "subject": "Render compliance-checking data viewers with the shared data-table component",
-            "isoDate": "2026-07-07T16:07:12+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/34bb5cb9278209937da119aa76b4e5bffc16eaeb"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Open the packaging data file in a full-width new tab",
-        "body": "The checklist's H1 part now links to the file instead of embedding it:\n'View the packaging data file (opens in new tab)' opens a new 'file'\nmode that renders the whole example spreadsheet through the shared\ndata-table component in a width-uncapped container, so all 15 columns\nare visible.",
-        "date": "2026-07-07",
-        "isoDate": "2026-07-07T12:55:27+01:00",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "c854f306755b54dec293b482684ee55d6e818be3",
-            "shortSha": "c854f30",
-            "subject": "Open the packaging data file in a full-width new tab",
-            "isoDate": "2026-07-07T12:55:27+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c854f306755b54dec293b482684ee55d6e818be3"
-          }
-        ]
       }
     ],
     "caseworking-submission-allocation": [
+      {
+        "slug": null,
+        "title": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
+        "body": "- Tags: v6 has no govuk-tag--blue or govuk-tag--light-blue, a tag with no\n  colour class is blue. Removed them from v3 views, routes and lib\n  (statusClass strings that were exactly 'govuk-tag--blue' are now ''), and\n  from compliance-checking.json. The one govuk-tag--dark-grey (a Pending tag\n  in routes/v3/auto-accept-coc.js) is now the default blue.\n- Lookups like `map[status] or 'govuk-tag--grey'` now test membership, so a\n  blue status (now '') no longer falls through to grey.\n- New `tagColourClass` filter (app/filters.js) for templates that built\n  \"govuk-tag--\" + a colour name from data, so data \"blue\" renders no class.\n- govuk-tag--turquoise/pink -> teal/magenta; govuk-!-font-size-14 (removed)\n  -> 16; skipLink block -> govukSkipLink; govukButton element option dropped.\n\nv0, v1, v2, app/docs and the change history are untouched.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T09:43:35+01:00",
+        "fileCount": 79,
+        "commits": [
+          {
+            "sha": "7d14190c9a6336d935639825c7ec4459258ad79a",
+            "shortSha": "7d14190",
+            "subject": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
+            "isoDate": "2026-10-07T09:43:35+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7d14190c9a6336d935639825c7ec4459258ad79a"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "fix(v3): move search boxes to the MoJ Frontend 11 search markup",
+        "body": "MoJ Frontend 11 restyled the search component: the root is a <search>\nelement and the button sits inside .moj-search__input-wrapper next to the\ninput. The old markup left the button stacked under the input. Each v3\nsearch now passes the button to govukInput through formGroup.afterInput,\nwith the wrapper class, and the root div is a <search>. No wording changed.\n\nTwo more pages with the same change (data-comparison/find and\nexploration/certificates-of-compliance) are in the tag migration commit, as\nthey also carry tag class changes.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T09:43:27+01:00",
+        "fileCount": 30,
+        "commits": [
+          {
+            "sha": "d4e06b1586d4e9a6ef0acd4ac1c41b42e3737a0b",
+            "shortSha": "d4e06b1",
+            "subject": "fix(v3): move search boxes to the MoJ Frontend 11 search markup",
+            "isoDate": "2026-10-07T09:43:27+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d4e06b1586d4e9a6ef0acd4ac1c41b42e3737a0b"
+          }
+        ]
+      },
       {
         "slug": "shared-allocation-for-caseworking-journeys",
         "title": "refactor(allocation): count every workload table through one function",
@@ -4367,43 +4445,26 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5d37313d033be62c48c4546fbd8b47c98d260b5a"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "Add basic-user homepage aggregating assigned work (two design options)",
-        "body": "New /v3/caseworking/homepage page for a basic-role user: a producer search\nthat jumps to the single producer view, plus every outstanding submission\nassigned to them across all four processes. Two design options to compare:\n- combined: one consistent table (Organisation / Process / Date / Status)\n- by-process: a tab per process with its own columns, opening the first tab\n  that holds assigned work; all panels rendered for snapshot-safety.",
-        "date": "2026-07-06",
-        "isoDate": "2026-07-06T21:05:36+01:00",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "363e6e4bdbdecba07986de2923cec66d7cee454a",
-            "shortSha": "363e6e4",
-            "subject": "Add basic-user homepage aggregating assigned work (two design options)",
-            "isoDate": "2026-07-06T21:05:36+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/363e6e4bdbdecba07986de2923cec66d7cee454a"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Export getCaseworkerActiveItems from the four allocation modules",
-        "body": "Each allocation module (registration, packaging data, enrolment, CoC) now\nexports a helper returning the current caseworker's outstanding items,\nnormalised to a shared shape, so the basic-user homepage can aggregate work\nacross all four processes using the same seeded session allocation state.",
-        "date": "2026-07-06",
-        "isoDate": "2026-07-06T21:05:30+01:00",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "6aa19e3b69d7dd42e9854342f1dbf72e9bbb2296",
-            "shortSha": "6aa19e3",
-            "subject": "Export getCaseworkerActiveItems from the four allocation modules",
-            "isoDate": "2026-07-06T21:05:30+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6aa19e3b69d7dd42e9854342f1dbf72e9bbb2296"
-          }
-        ]
       }
     ],
     "caseworking-end-to-end": [
+      {
+        "slug": null,
+        "title": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
+        "body": "- Tags: v6 has no govuk-tag--blue or govuk-tag--light-blue, a tag with no\n  colour class is blue. Removed them from v3 views, routes and lib\n  (statusClass strings that were exactly 'govuk-tag--blue' are now ''), and\n  from compliance-checking.json. The one govuk-tag--dark-grey (a Pending tag\n  in routes/v3/auto-accept-coc.js) is now the default blue.\n- Lookups like `map[status] or 'govuk-tag--grey'` now test membership, so a\n  blue status (now '') no longer falls through to grey.\n- New `tagColourClass` filter (app/filters.js) for templates that built\n  \"govuk-tag--\" + a colour name from data, so data \"blue\" renders no class.\n- govuk-tag--turquoise/pink -> teal/magenta; govuk-!-font-size-14 (removed)\n  -> 16; skipLink block -> govukSkipLink; govukButton element option dropped.\n\nv0, v1, v2, app/docs and the change history are untouched.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T09:43:35+01:00",
+        "fileCount": 79,
+        "commits": [
+          {
+            "sha": "7d14190c9a6336d935639825c7ec4459258ad79a",
+            "shortSha": "7d14190",
+            "subject": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
+            "isoDate": "2026-10-07T09:43:35+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7d14190c9a6336d935639825c7ec4459258ad79a"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "docs: rename the single producer view area and align the term in comments",
@@ -4896,26 +4957,43 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0266d5cbf91cd87e0bcde9cef71064ab264c7aeb"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "feat(29-01): scaffold isolated casework route module and persona stubs",
-        "body": "- Add app/routes/v3/casework.js: cw- SESSION_KEYS, two-key PERSONAS map, applyPersonaForJourney, GET /casework with ?view= persona switch\n- Add bare team-lead.njk and caseworker.njk stubs extending the v3 layout with placeholder copy\n- No imports from CoC main, CoC allocation, or per-process allocation tools; deep-links out only",
-        "date": "2026-06-15",
-        "isoDate": "2026-06-15T16:19:52+01:00",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "b7def6a3ca583ad6a7eb7481ba7ba805854eec2f",
-            "shortSha": "b7def6a",
-            "subject": "feat(29-01): scaffold isolated casework route module and persona stubs",
-            "isoDate": "2026-06-15T16:19:52+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b7def6a3ca583ad6a7eb7481ba7ba805854eec2f"
-          }
-        ]
       }
     ],
     "caseworking-dashboards": [
+      {
+        "slug": null,
+        "title": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
+        "body": "- Tags: v6 has no govuk-tag--blue or govuk-tag--light-blue, a tag with no\n  colour class is blue. Removed them from v3 views, routes and lib\n  (statusClass strings that were exactly 'govuk-tag--blue' are now ''), and\n  from compliance-checking.json. The one govuk-tag--dark-grey (a Pending tag\n  in routes/v3/auto-accept-coc.js) is now the default blue.\n- Lookups like `map[status] or 'govuk-tag--grey'` now test membership, so a\n  blue status (now '') no longer falls through to grey.\n- New `tagColourClass` filter (app/filters.js) for templates that built\n  \"govuk-tag--\" + a colour name from data, so data \"blue\" renders no class.\n- govuk-tag--turquoise/pink -> teal/magenta; govuk-!-font-size-14 (removed)\n  -> 16; skipLink block -> govukSkipLink; govukButton element option dropped.\n\nv0, v1, v2, app/docs and the change history are untouched.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T09:43:35+01:00",
+        "fileCount": 79,
+        "commits": [
+          {
+            "sha": "7d14190c9a6336d935639825c7ec4459258ad79a",
+            "shortSha": "7d14190",
+            "subject": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
+            "isoDate": "2026-10-07T09:43:35+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7d14190c9a6336d935639825c7ec4459258ad79a"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "fix(v3): move search boxes to the MoJ Frontend 11 search markup",
+        "body": "MoJ Frontend 11 restyled the search component: the root is a <search>\nelement and the button sits inside .moj-search__input-wrapper next to the\ninput. The old markup left the button stacked under the input. Each v3\nsearch now passes the button to govukInput through formGroup.afterInput,\nwith the wrapper class, and the root div is a <search>. No wording changed.\n\nTwo more pages with the same change (data-comparison/find and\nexploration/certificates-of-compliance) are in the tag migration commit, as\nthey also carry tag class changes.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T09:43:27+01:00",
+        "fileCount": 30,
+        "commits": [
+          {
+            "sha": "d4e06b1586d4e9a6ef0acd4ac1c41b42e3737a0b",
+            "shortSha": "d4e06b1",
+            "subject": "fix(v3): move search boxes to the MoJ Frontend 11 search markup",
+            "isoDate": "2026-10-07T09:43:27+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d4e06b1586d4e9a6ef0acd4ac1c41b42e3737a0b"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "refactor(views): place shared fragments by the scope that uses them",
@@ -5242,6 +5320,23 @@
       }
     ],
     "caseworking-historical-certificates": [
+      {
+        "slug": null,
+        "title": "fix(v3): move search boxes to the MoJ Frontend 11 search markup",
+        "body": "MoJ Frontend 11 restyled the search component: the root is a <search>\nelement and the button sits inside .moj-search__input-wrapper next to the\ninput. The old markup left the button stacked under the input. Each v3\nsearch now passes the button to govukInput through formGroup.afterInput,\nwith the wrapper class, and the root div is a <search>. No wording changed.\n\nTwo more pages with the same change (data-comparison/find and\nexploration/certificates-of-compliance) are in the tag migration commit, as\nthey also carry tag class changes.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T09:43:27+01:00",
+        "fileCount": 30,
+        "commits": [
+          {
+            "sha": "d4e06b1586d4e9a6ef0acd4ac1c41b42e3737a0b",
+            "shortSha": "d4e06b1",
+            "subject": "fix(v3): move search boxes to the MoJ Frontend 11 search markup",
+            "isoDate": "2026-10-07T09:43:27+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d4e06b1586d4e9a6ef0acd4ac1c41b42e3737a0b"
+          }
+        ]
+      },
       {
         "slug": "obligation-status-renamed-across-v3",
         "title": "fix(v3): use \"Recycling obligations\" for the obligation label everywhere",
@@ -5619,6 +5714,40 @@
       }
     ],
     "direct-registrants-registration": [
+      {
+        "slug": null,
+        "title": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
+        "body": "- Tags: v6 has no govuk-tag--blue or govuk-tag--light-blue, a tag with no\n  colour class is blue. Removed them from v3 views, routes and lib\n  (statusClass strings that were exactly 'govuk-tag--blue' are now ''), and\n  from compliance-checking.json. The one govuk-tag--dark-grey (a Pending tag\n  in routes/v3/auto-accept-coc.js) is now the default blue.\n- Lookups like `map[status] or 'govuk-tag--grey'` now test membership, so a\n  blue status (now '') no longer falls through to grey.\n- New `tagColourClass` filter (app/filters.js) for templates that built\n  \"govuk-tag--\" + a colour name from data, so data \"blue\" renders no class.\n- govuk-tag--turquoise/pink -> teal/magenta; govuk-!-font-size-14 (removed)\n  -> 16; skipLink block -> govukSkipLink; govukButton element option dropped.\n\nv0, v1, v2, app/docs and the change history are untouched.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T09:43:35+01:00",
+        "fileCount": 79,
+        "commits": [
+          {
+            "sha": "7d14190c9a6336d935639825c7ec4459258ad79a",
+            "shortSha": "7d14190",
+            "subject": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
+            "isoDate": "2026-10-07T09:43:35+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7d14190c9a6336d935639825c7ec4459258ad79a"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "fix(v3): move search boxes to the MoJ Frontend 11 search markup",
+        "body": "MoJ Frontend 11 restyled the search component: the root is a <search>\nelement and the button sits inside .moj-search__input-wrapper next to the\ninput. The old markup left the button stacked under the input. Each v3\nsearch now passes the button to govukInput through formGroup.afterInput,\nwith the wrapper class, and the root div is a <search>. No wording changed.\n\nTwo more pages with the same change (data-comparison/find and\nexploration/certificates-of-compliance) are in the tag migration commit, as\nthey also carry tag class changes.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T09:43:27+01:00",
+        "fileCount": 30,
+        "commits": [
+          {
+            "sha": "d4e06b1586d4e9a6ef0acd4ac1c41b42e3737a0b",
+            "shortSha": "d4e06b1",
+            "subject": "fix(v3): move search boxes to the MoJ Frontend 11 search markup",
+            "isoDate": "2026-10-07T09:43:27+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d4e06b1586d4e9a6ef0acd4ac1c41b42e3737a0b"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "feat(cdp-migration): add MoJ filter design variants to the registration list",
@@ -6261,6 +6390,57 @@
     "cdp-migration-option-2": [
       {
         "slug": null,
+        "title": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
+        "body": "- Tags: v6 has no govuk-tag--blue or govuk-tag--light-blue, a tag with no\n  colour class is blue. Removed them from v3 views, routes and lib\n  (statusClass strings that were exactly 'govuk-tag--blue' are now ''), and\n  from compliance-checking.json. The one govuk-tag--dark-grey (a Pending tag\n  in routes/v3/auto-accept-coc.js) is now the default blue.\n- Lookups like `map[status] or 'govuk-tag--grey'` now test membership, so a\n  blue status (now '') no longer falls through to grey.\n- New `tagColourClass` filter (app/filters.js) for templates that built\n  \"govuk-tag--\" + a colour name from data, so data \"blue\" renders no class.\n- govuk-tag--turquoise/pink -> teal/magenta; govuk-!-font-size-14 (removed)\n  -> 16; skipLink block -> govukSkipLink; govukButton element option dropped.\n\nv0, v1, v2, app/docs and the change history are untouched.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T09:43:35+01:00",
+        "fileCount": 79,
+        "commits": [
+          {
+            "sha": "7d14190c9a6336d935639825c7ec4459258ad79a",
+            "shortSha": "7d14190",
+            "subject": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
+            "isoDate": "2026-10-07T09:43:35+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7d14190c9a6336d935639825c7ec4459258ad79a"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "fix(v3): move search boxes to the MoJ Frontend 11 search markup",
+        "body": "MoJ Frontend 11 restyled the search component: the root is a <search>\nelement and the button sits inside .moj-search__input-wrapper next to the\ninput. The old markup left the button stacked under the input. Each v3\nsearch now passes the button to govukInput through formGroup.afterInput,\nwith the wrapper class, and the root div is a <search>. No wording changed.\n\nTwo more pages with the same change (data-comparison/find and\nexploration/certificates-of-compliance) are in the tag migration commit, as\nthey also carry tag class changes.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T09:43:27+01:00",
+        "fileCount": 30,
+        "commits": [
+          {
+            "sha": "d4e06b1586d4e9a6ef0acd4ac1c41b42e3737a0b",
+            "shortSha": "d4e06b1",
+            "subject": "fix(v3): move search boxes to the MoJ Frontend 11 search markup",
+            "isoDate": "2026-10-07T09:43:27+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d4e06b1586d4e9a6ef0acd4ac1c41b42e3737a0b"
+          }
+        ]
+      },
+      {
+        "slug": "per-tab-csv-downloads-restored",
+        "title": "feat(coc): bring back per-tab CSV downloads, matched to the live service",
+        "body": "Why regulators use each tab's \"Download list (CSV)\" to take new submissions\ninto their own systems. The single Excel report doesn't do that job, so the\nlinks come back beside it on every tab of the main and CDP migration lists,\nfor direct producers and compliance schemes. Allocation stays without them.\n\nThe files match the live service's own: a quoted title row with the date\nand time, the tab's columns only, quotes only where needed, rows A to Z by\norganisation name, and a timestamped filename. The Cancelled tab gets a\nfile of its own, one row per cancellation, matching the tab.\n\nAlso retires the certificates--v2 list variant, its route and its index\nlink.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T08:25:51+01:00",
+        "fileCount": 11,
+        "commits": [
+          {
+            "sha": "6228f6938bf716279decd71d15c4f736e0c8cb65",
+            "shortSha": "6228f69",
+            "subject": "feat(coc): bring back per-tab CSV downloads, matched to the live service",
+            "isoDate": "2026-10-07T08:25:51+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6228f6938bf716279decd71d15c4f736e0c8cb65"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "feat(cdp-migration): add MoJ filter design variants to the registration list",
         "body": "Two variants of the registration list with no status tabs: a compact\nfilter above the list (index--moj-filter) and MoJ's side-by-side filter\n(index--moj-filter-side). Filters: submission status, relevant year and\nsubmission type (Submission / Re-submission).\n\n- Re-submissions show their original's status (Granted) and their own\n- Submission status matches either status; Not submitted is left out\n- Re-submissions only follow a Granted original, matching the\n  regulations; three accepted re-submission examples added\n- v3 MoJ filter overrides scoped to the CoC exploration page that\n  uses them, so they no longer break the standard MoJ filter",
         "date": "2026-10-05",
@@ -6752,67 +6932,60 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3a80e1cde2fdc76d1a823cf0c032a3dda4fd4e78"
           }
         ]
-      },
+      }
+    ],
+    "cdp-migration-option-3": [
       {
-        "slug": "csoc-reporting-in-the-workflow",
-        "title": "change(coc): drop the archived reporting link from the regulator indexes",
-        "body": "Why the separate reporting page is archived — reporting now sits inside the\ncertificates workflow, on the list itself. The index still offered it as a\nbullet under \"View certificates and statements of compliance\", so the journey\nled to a design that has been superseded.\n\nThe bullet comes off all four indexes: main, the allocation admin user, CDP\nmigration option 2, and option 3 — where it came from the shared service list,\nso both roles lose it together. Each certificates item now reads exactly like\nthe six services above it.\n\nThe report page itself is untouched and still served; it stays reachable from\nthe \"Reporting design exploration\" list on the prototype index, which is where\nthe archived options already live.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-17",
-        "isoDate": "2026-09-17T12:53:36+01:00",
-        "fileCount": 25,
+        "slug": null,
+        "title": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
+        "body": "- Tags: v6 has no govuk-tag--blue or govuk-tag--light-blue, a tag with no\n  colour class is blue. Removed them from v3 views, routes and lib\n  (statusClass strings that were exactly 'govuk-tag--blue' are now ''), and\n  from compliance-checking.json. The one govuk-tag--dark-grey (a Pending tag\n  in routes/v3/auto-accept-coc.js) is now the default blue.\n- Lookups like `map[status] or 'govuk-tag--grey'` now test membership, so a\n  blue status (now '') no longer falls through to grey.\n- New `tagColourClass` filter (app/filters.js) for templates that built\n  \"govuk-tag--\" + a colour name from data, so data \"blue\" renders no class.\n- govuk-tag--turquoise/pink -> teal/magenta; govuk-!-font-size-14 (removed)\n  -> 16; skipLink block -> govukSkipLink; govukButton element option dropped.\n\nv0, v1, v2, app/docs and the change history are untouched.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T09:43:35+01:00",
+        "fileCount": 79,
         "commits": [
           {
-            "sha": "fa478114bdc00747f2c1e339d0df7637697c229c",
-            "shortSha": "fa47811",
-            "subject": "change(coc): drop the archived reporting link from the regulator indexes",
-            "isoDate": "2026-09-17T12:53:36+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fa478114bdc00747f2c1e339d0df7637697c229c"
-          },
-          {
-            "sha": "a4bbc1f8b81f791118572a6da99ca5adc9a13af9",
-            "shortSha": "a4bbc1f",
-            "subject": "feat(coc): one cancelled tab and one report download on every certificates list",
-            "isoDate": "2026-09-17T12:53:36+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a4bbc1f8b81f791118572a6da99ca5adc9a13af9"
+            "sha": "7d14190c9a6336d935639825c7ec4459258ad79a",
+            "shortSha": "7d14190",
+            "subject": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
+            "isoDate": "2026-10-07T09:43:35+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7d14190c9a6336d935639825c7ec4459258ad79a"
           }
         ]
       },
       {
         "slug": null,
-        "title": "change(cdp-migration): make the report download a button in option 2",
-        "body": "Carries the certificates--v2 change across to the two option 2 lists, so\nall three treat the download the same way. Registration and certificates\neach had Download report (CSV) as a link immediately under the\nproducer-type sub-navigation, in the same blue, reading as a third item\nin it.\n\nBoth are now a grey secondary button in the same place, above the tabs,\nwith the same spacing above and below as main. Each keeps its own export\nURL and its own wording, unchanged.\n\nNo change record: this applies a design already recorded at\n/changes/download-report-button rather than introducing a new one.\n\nClaude-Session: https://claude.ai/code/session_01AHFqxUk3gSVF9hjgamPMXz",
-        "date": "2026-09-17",
-        "isoDate": "2026-09-17T10:53:32+01:00",
-        "fileCount": 2,
+        "title": "fix(v3): move search boxes to the MoJ Frontend 11 search markup",
+        "body": "MoJ Frontend 11 restyled the search component: the root is a <search>\nelement and the button sits inside .moj-search__input-wrapper next to the\ninput. The old markup left the button stacked under the input. Each v3\nsearch now passes the button to govukInput through formGroup.afterInput,\nwith the wrapper class, and the root div is a <search>. No wording changed.\n\nTwo more pages with the same change (data-comparison/find and\nexploration/certificates-of-compliance) are in the tag migration commit, as\nthey also carry tag class changes.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T09:43:27+01:00",
+        "fileCount": 30,
         "commits": [
           {
-            "sha": "70472216a7c0133d0c2bded943f668fe4286471e",
-            "shortSha": "7047221",
-            "subject": "change(cdp-migration): make the report download a button in option 2",
-            "isoDate": "2026-09-17T10:53:32+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/70472216a7c0133d0c2bded943f668fe4286471e"
+            "sha": "d4e06b1586d4e9a6ef0acd4ac1c41b42e3737a0b",
+            "shortSha": "d4e06b1",
+            "subject": "fix(v3): move search boxes to the MoJ Frontend 11 search markup",
+            "isoDate": "2026-10-07T09:43:27+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d4e06b1586d4e9a6ef0acd4ac1c41b42e3737a0b"
           }
         ]
       },
       {
-        "slug": "not-submitted-grey-tag",
-        "title": "fix(cdp-migration): show Not submitted as a grey tag, not a label",
-        "body": "Why the Re-submission status column showed Not submitted as plain grey text\nwhile every other value in the same column was a tag, so the rows with\nnothing back yet did not read as a status at all.\n\nIt now uses the same grey tag the certificates lists already use, so a status\nis the same word in the same colour wherever a regulator meets it. The\nwording is unchanged and sorting is unchanged: rows with no re-submission\nstill order last.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-17",
-        "isoDate": "2026-09-17T10:43:28+01:00",
-        "fileCount": 4,
+        "slug": "per-tab-csv-downloads-restored",
+        "title": "feat(coc): bring back per-tab CSV downloads, matched to the live service",
+        "body": "Why regulators use each tab's \"Download list (CSV)\" to take new submissions\ninto their own systems. The single Excel report doesn't do that job, so the\nlinks come back beside it on every tab of the main and CDP migration lists,\nfor direct producers and compliance schemes. Allocation stays without them.\n\nThe files match the live service's own: a quoted title row with the date\nand time, the tab's columns only, quotes only where needed, rows A to Z by\norganisation name, and a timestamped filename. The Cancelled tab gets a\nfile of its own, one row per cancellation, matching the tab.\n\nAlso retires the certificates--v2 list variant, its route and its index\nlink.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T08:25:51+01:00",
+        "fileCount": 11,
         "commits": [
           {
-            "sha": "458913c318d8a0ea2130e133b3d042a0cfc0db5c",
-            "shortSha": "458913c",
-            "subject": "fix(cdp-migration): show Not submitted as a grey tag, not a label",
-            "isoDate": "2026-09-17T10:43:28+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/458913c318d8a0ea2130e133b3d042a0cfc0db5c"
+            "sha": "6228f6938bf716279decd71d15c4f736e0c8cb65",
+            "shortSha": "6228f69",
+            "subject": "feat(coc): bring back per-tab CSV downloads, matched to the live service",
+            "isoDate": "2026-10-07T08:25:51+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6228f6938bf716279decd71d15c4f736e0c8cb65"
           }
         ]
-      }
-    ],
-    "cdp-migration-option-3": [
+      },
       {
         "slug": null,
         "title": "feat(cdp-migration): add MoJ filter design variants to the registration list",
@@ -7300,6 +7473,23 @@
     "direct-registrants-compliance-checks": [
       {
         "slug": null,
+        "title": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
+        "body": "- Tags: v6 has no govuk-tag--blue or govuk-tag--light-blue, a tag with no\n  colour class is blue. Removed them from v3 views, routes and lib\n  (statusClass strings that were exactly 'govuk-tag--blue' are now ''), and\n  from compliance-checking.json. The one govuk-tag--dark-grey (a Pending tag\n  in routes/v3/auto-accept-coc.js) is now the default blue.\n- Lookups like `map[status] or 'govuk-tag--grey'` now test membership, so a\n  blue status (now '') no longer falls through to grey.\n- New `tagColourClass` filter (app/filters.js) for templates that built\n  \"govuk-tag--\" + a colour name from data, so data \"blue\" renders no class.\n- govuk-tag--turquoise/pink -> teal/magenta; govuk-!-font-size-14 (removed)\n  -> 16; skipLink block -> govukSkipLink; govukButton element option dropped.\n\nv0, v1, v2, app/docs and the change history are untouched.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T09:43:35+01:00",
+        "fileCount": 79,
+        "commits": [
+          {
+            "sha": "7d14190c9a6336d935639825c7ec4459258ad79a",
+            "shortSha": "7d14190",
+            "subject": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
+            "isoDate": "2026-10-07T09:43:35+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7d14190c9a6336d935639825c7ec4459258ad79a"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "refactor(cdp-migration): keep only the agreed option 2 design",
         "body": "Option 2 (move and improve) is the agreed approach for the move to CDP.\nIts pages move up from cdp-migration/option-2/ into cdp-migration/\nitself, and options 1, 3 and 4 are deleted with their route files\n(cdp-migration-option-1, cdp-approved-persons, cdp-packaging-data,\ncdp-certificates), the option 3 journey engine (lib/allocation-journey)\nand the cdpCertificates workflow config — all had no other consumer.\n\nThe one page other work still used, option 3's registration\nfile-download, moves into cdp-migration/registration/ and the\ncompliance-checks links follow it. cdp-migration-option-2.js becomes\ncdp-migration.js. Old option-2 URLs 301 to the same page; options 1, 3\nand 4 land on the regulator index. Docs links are repointed.\n\nThe home page keeps its viable / not viable cards; only the option 2\nlink changes. No visual change to any prototype page.",
         "date": "2026-09-25",
@@ -7516,6 +7706,23 @@
       }
     ],
     "caseworking-data-comparison": [
+      {
+        "slug": null,
+        "title": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
+        "body": "- Tags: v6 has no govuk-tag--blue or govuk-tag--light-blue, a tag with no\n  colour class is blue. Removed them from v3 views, routes and lib\n  (statusClass strings that were exactly 'govuk-tag--blue' are now ''), and\n  from compliance-checking.json. The one govuk-tag--dark-grey (a Pending tag\n  in routes/v3/auto-accept-coc.js) is now the default blue.\n- Lookups like `map[status] or 'govuk-tag--grey'` now test membership, so a\n  blue status (now '') no longer falls through to grey.\n- New `tagColourClass` filter (app/filters.js) for templates that built\n  \"govuk-tag--\" + a colour name from data, so data \"blue\" renders no class.\n- govuk-tag--turquoise/pink -> teal/magenta; govuk-!-font-size-14 (removed)\n  -> 16; skipLink block -> govukSkipLink; govukButton element option dropped.\n\nv0, v1, v2, app/docs and the change history are untouched.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T09:43:35+01:00",
+        "fileCount": 79,
+        "commits": [
+          {
+            "sha": "7d14190c9a6336d935639825c7ec4459258ad79a",
+            "shortSha": "7d14190",
+            "subject": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
+            "isoDate": "2026-10-07T09:43:35+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7d14190c9a6336d935639825c7ec4459258ad79a"
+          }
+        ]
+      },
       {
         "slug": "shared-allocation-for-caseworking-journeys",
         "title": "refactor(allocation): count every workload table through one function",
@@ -7737,6 +7944,57 @@
       }
     ],
     "design-system-branding": [
+      {
+        "slug": null,
+        "title": "feat(docs): Build guides page, next to Bugs in the docs navigation",
+        "body": "Why implementation docs for developers had no single place to find them.\n/build-guides lists every <feature>-build-guide.html under\napp/docs/<topic>/requirements/, newest first, by its artifact-date.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T11:51:31+01:00",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "d04a3efd53e8e22c0a4fd9125ebca4b16fc6558d",
+            "shortSha": "d04a3ef",
+            "subject": "feat(docs): Build guides page, next to Bugs in the docs navigation",
+            "isoDate": "2026-10-07T11:51:31+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d04a3efd53e8e22c0a4fd9125ebca4b16fc6558d"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
+        "body": "- Tags: v6 has no govuk-tag--blue or govuk-tag--light-blue, a tag with no\n  colour class is blue. Removed them from v3 views, routes and lib\n  (statusClass strings that were exactly 'govuk-tag--blue' are now ''), and\n  from compliance-checking.json. The one govuk-tag--dark-grey (a Pending tag\n  in routes/v3/auto-accept-coc.js) is now the default blue.\n- Lookups like `map[status] or 'govuk-tag--grey'` now test membership, so a\n  blue status (now '') no longer falls through to grey.\n- New `tagColourClass` filter (app/filters.js) for templates that built\n  \"govuk-tag--\" + a colour name from data, so data \"blue\" renders no class.\n- govuk-tag--turquoise/pink -> teal/magenta; govuk-!-font-size-14 (removed)\n  -> 16; skipLink block -> govukSkipLink; govukButton element option dropped.\n\nv0, v1, v2, app/docs and the change history are untouched.",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T09:43:35+01:00",
+        "fileCount": 79,
+        "commits": [
+          {
+            "sha": "7d14190c9a6336d935639825c7ec4459258ad79a",
+            "shortSha": "7d14190",
+            "subject": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
+            "isoDate": "2026-10-07T09:43:35+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7d14190c9a6336d935639825c7ec4459258ad79a"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "chore(deps): upgrade to GOV.UK Frontend 6.5.1, MoJ Frontend 11, DWP Frontend 4",
+        "body": "Upgrades govuk-frontend 5.13.0 -> 6.5.1, @ministryofjustice/frontend\n^8.0.1 -> ^11.1.0, @dwp/dwp-frontend ^3.4.0 -> ^4.1.0 and\ngovuk-prototype-kit ^13.19.1 -> ^13.20.5, and fixes what v6 broke:\n\n- Sass: removed palette names (light-grey, mid-grey, dark-grey, dark-blue,\n  turquoise, pink) moved to govuk-colour() variants; govuk-tint() and\n  govuk-shade() (removed, and silently passed through as invalid CSS)\n  replaced with palette tints/shades; legacy $govuk-*-colour variables moved\n  to govuk-functional-colour(); size 14 (removed) moved to 16; deprecated\n  govuk-text-colour mixin replaced.\n- Custom .govuk-tag--teal, --dark-grey and --black removed: teal is a real\n  v6 class.\n- Header: v6 removed serviceName/navigation from govukHeader, so the GDS\n  fallback header in layouts/main.njk and the regulator-index-gds comparison\n  page now use govukServiceNavigation; dead header rules removed.\n- v3 layouts override `container` as v6 renders beforeContent outside\n  `main`, which doubled the back link.\n- MoJ 11 search: .v3-search-flush rewritten for the input-wrapper layout.\n- config.json: rebrand flag removed (v6 has one brand).",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T09:43:18+01:00",
+        "fileCount": 19,
+        "commits": [
+          {
+            "sha": "dad945906918d4387a30e09d95ecdcf574871029",
+            "shortSha": "dad9459",
+            "subject": "chore(deps): upgrade to GOV.UK Frontend 6.5.1, MoJ Frontend 11, DWP Frontend 4",
+            "isoDate": "2026-10-07T09:43:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/dad945906918d4387a30e09d95ecdcf574871029"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "feat(bugs): add a Bugs section for production fixes, with the first bug",
@@ -8291,85 +8549,6 @@
             "subject": "revert(branding): drop the option 2 header arrangement",
             "isoDate": "2026-08-17T11:43:54+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7c3e2458fc8e26125e1d8a000b7af27e3fe78dcd"
-          }
-        ]
-      },
-      {
-        "slug": "defra-header-option-2",
-        "title": "fix(branding): the service navigation preview carries the regulator",
-        "body": "Why the isolated preview showed the service name and links but not the\nregulator, so it did not match either option as they actually render.\n\nIt now shows the full row: service name, Search, Manage account and the\nregulator in the end slot. The implementation doc's usage snippet\nmatches.",
-        "date": "2026-08-17",
-        "isoDate": "2026-08-17T11:34:45+01:00",
-        "fileCount": 18,
-        "commits": [
-          {
-            "sha": "6bfc870104baff936359b253212bfe739fafe235",
-            "shortSha": "6bfc870",
-            "subject": "fix(branding): the service navigation preview carries the regulator",
-            "isoDate": "2026-08-17T11:34:45+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6bfc870104baff936359b253212bfe739fafe235"
-          },
-          {
-            "sha": "06cc45761402ed44c7ce2efc19e4812a70336514",
-            "shortSha": "06cc457",
-            "subject": "docs(branding): document the two header options as one shared implementation",
-            "isoDate": "2026-08-17T11:33:51+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/06cc45761402ed44c7ce2efc19e4812a70336514"
-          },
-          {
-            "sha": "35385a83c7b2aaa6274bd5c0396486bc8e046d31",
-            "shortSha": "35385a8",
-            "subject": "refactor(branding): the regulator only ever sits in the service navigation",
-            "isoDate": "2026-08-17T11:33:42+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/35385a83c7b2aaa6274bd5c0396486bc8e046d31"
-          },
-          {
-            "sha": "0ac19f91af92c94f3b595def03059a986c3fd3e8",
-            "shortSha": "0ac19f9",
-            "subject": "feat(branding): tint the service navigation green and share one set of rules",
-            "isoDate": "2026-08-17T11:30:20+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0ac19f91af92c94f3b595def03059a986c3fd3e8"
-          },
-          {
-            "sha": "b3d8af7d26dcbbf791fd0f329db267ba8579bf25",
-            "shortSha": "b3d8af7",
-            "subject": "feat(branding): add the defra header option 2 arrangement",
-            "isoDate": "2026-08-17T11:30:09+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b3d8af7d26dcbbf791fd0f329db267ba8579bf25"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(docs): move implementation and pattern docs under design-patterns",
-        "body": "Why the docs tree grouped these by topic, so the component implementation\nnotes and the pattern library sat under shared/ alongside unrelated\nreference material. They are one library and now have their own topic.\nroutes.js gains the design-patterns slug and a 301 so the old URLs keep\nworking; the component previews point at the new path.",
-        "date": "2026-08-17",
-        "isoDate": "2026-08-17T11:29:59+01:00",
-        "fileCount": 9,
-        "commits": [
-          {
-            "sha": "7d54736af9d115500f4c72b9d3286817084118e2",
-            "shortSha": "7d54736",
-            "subject": "refactor(docs): move implementation and pattern docs under design-patterns",
-            "isoDate": "2026-08-17T11:29:59+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7d54736af9d115500f4c72b9d3286817084118e2"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "docs(branding): bring the component docs back in step with the code",
-        "body": "The split left several docs describing the old shape, and the embedded SCSS\nlisting had drifted from the partial it quotes.\n\nCorrected\n- The page opened \"Three components... a header, a footer and a typeface\n  switch\", but the table below it lists four rows. It now says four, and says\n  which are ours: only the header and footer. The navigation is GOV.UK's.\n- The embedded header SCSS was three changes behind — no standalone bottom\n  padding rule, no 8px crest gap, account menu still at 19px. Regenerated from\n  the partial, along with the other four listings, so all five now match byte\n  for byte.\n- The branding README still described the header as containing the service\n  name and links, and did not mention the component previews.\n- branding.js said the layout calls \"that brand's header and footer macros\".\n  It also renders the service navigation, and the body class restyles it.\n- The page description and date metadata, both read by the /docs index.\n\nContent\nShorter where a sentence was doing no work: the provenance, styles, service\nnavigation, pairing and footer paragraphs each lost a clause. \"All that changes\nis the styling, and only two things change\" said change three times; it now\nreads \"Only the styling differs.\"\n\nChecked: all five embedded listings re-verified against source, 6 contents links\nresolve, no duplicate ids, no heading skips, no overflow 320-1280, no JS errors.\nAudit steady at 137 pass, 2 pre-existing failures.",
-        "date": "2026-08-14",
-        "isoDate": "2026-08-14T10:01:09+01:00",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "d1a6517fc3f795b3d531a0e2fde794f32dc8a082",
-            "shortSha": "d1a6517",
-            "subject": "docs(branding): bring the component docs back in step with the code",
-            "isoDate": "2026-08-14T10:01:09+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d1a6517fc3f795b3d531a0e2fde794f32dc8a082"
           }
         ]
       }

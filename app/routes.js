@@ -1413,7 +1413,14 @@ router.get('/changes/theme/:slug', function (req, res, next) {
  * Route: GET /changes/:slug
  * Template: views/change.njk
  */
+// Change records that became build guides. The record is deleted; its address
+// still works.
+var CHANGES_MOVED_TO_BUILD_GUIDES = {
+  'current-year-decision-history': '/docs/certificates-of-compliance/requirements/current-year-build-guide'
+};
+
 router.get('/changes/:slug', function (req, res, next) {
+  if (CHANGES_MOVED_TO_BUILD_GUIDES[req.params.slug]) return res.redirect(301, CHANGES_MOVED_TO_BUILD_GUIDES[req.params.slug]);
   var change = findChangeBySlug(req.params.slug);
   // Only a curated record has a page. A bare commit — including one whose
   // record has since been removed or merged into another — 404s rather than
