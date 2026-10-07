@@ -177,8 +177,19 @@ Any file with that name is listed automatically on **Build guides**
 1. **Summary**: a numbered list, one item per feature: its name
    (linking to its section), then one sentence on the next line. Open
    with one line naming the workflow the changes belong to ("Two changes
-   to the CSoC workflow. Both apply to …"), not a page name. Then a
-   **Changes required** table with two columns headed **Existing** and **Proposed**.
+   to the CSoC workflow. Both apply to …"), not a page name. When the
+   guide changes one existing component rather than adding features, put
+   a cropped screenshot of just the new component under that opening
+   line instead of the list. Then a **Changes required** table with two
+   columns headed **Existing** and **Proposed**:
+   - Existing says what is wrong today in a plain sentence ("Reason for an
+     accepted action is left blank"). Proposed says the fix (Change to
+     "Not applicable").
+   - Where the difference is visual (tag colours, sizes), show the live
+     version as a small cropped image in Existing and the real component
+     in Proposed, each with its sentence on the line below.
+   - Put exact on-screen text in quotation marks ("Not applicable",
+     "No data").
 2. **One section per feature**, numbered ("1. [Feature]"). Name each
    feature with a verb that says what the change does ("Add a cancelled
    tab", "Create a downloadable report"), never a bare noun ("Cancelled
@@ -189,6 +200,8 @@ Any file with that name is listed automatically on **Build guides**
    - A before-and-after table of screenshots, headed **Existing** (the live
      service) and **Proposed** (the prototype). Hide its caption
      visually: the column headings already say it is a before and after.
+     Leave it out when the summary already shows the component and the
+     Changes required table covers what changes.
    - **What it needs to do**: short bullets, one behaviour each.
    - **Scenarios**: a table of each situation and what the feature shows.
      Only where behaviour changes with the situation.
@@ -229,7 +242,9 @@ Put an extra-large section break between sections
   prototype too.
 - Crop to the part that matters. Frame each one: the image on white with
   about 20px of padding inside a 1px light grey keyline, so no text touches
-  the border, and its caption below. No grey container round it.
+  the border, and its caption below. No grey container round it. Give a
+  screenshot on its own 30px of space above and 40px below; inside a
+  comparison table, none.
 - Retake them after any change to the pages or their styles.
 <!-- repo-only -->
 - Live screenshots here: the capture-a-site output, for example
