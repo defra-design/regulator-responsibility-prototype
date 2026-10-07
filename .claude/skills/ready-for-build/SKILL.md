@@ -8,9 +8,11 @@ description: >
   and empty states captured, all linked requirements and user needs met, and
   accessibility (WCAG 2.2 AA) implemented — plus supporting design-coverage
   dimensions (scope, users, content, feedback). Produces a gap report with an
-  overall Ready / Not ready verdict. Use when the user asks to "get a feature
-  ready for build", "is this ready to build", "check this design / folder /
-  flow is ready for build", "build-readiness check", "ready for handover", or
+  overall Ready / Not ready verdict, then writes a short, visual build guide
+  for developers: what changes, what each feature must do, and its scenarios.
+  Use when the user asks to "get a feature ready for build", "is this ready
+  to build", "check this design / folder / flow is ready for build",
+  "build-readiness check", "ready for handover", "write a build guide", or
   hands a feature over for engineering.
 ---
 
@@ -19,6 +21,9 @@ description: >
 Decide whether a feature is **ready to hand to engineers**. Run the target
 through four gates, back each finding with `file:line`, and give an honest
 **Ready / Not ready** verdict with a prioritised gap list.
+
+Then, once the prototype is prepared, write a **build guide**: the short,
+visual document developers build from (see "The build guide" below).
 
 Build-readiness is stronger than "has it been considered and documented". The
 functionality must actually **work**, the linked requirements must be
@@ -123,6 +128,8 @@ Check these as they apply; gaps here are usually Gate 1–4 gaps in disguise.
 3. **Run the checks** — do the functional checks against the running prototype, and run the accessibility-review skill for Gate 4. Spawn the relevant quality agents **in parallel** (`route-checker`, `design-reviewer`, `content-designer`, `qa-reviewer`), and ask each to report only.<!-- repo-only --> Here also `persona-journey-tracer`.<!-- /repo-only -->
 4. **Score** each gate and supporting dimension: **PASS** / **GAP** (with `file:line` + the fix) / **N/A**.
 5. **Report** with an overall verdict.
+6. **Prepare the prototype** for build: fix the gaps the user wants fixed. Show each code change and get a yes before making it.
+7. **Write the build guide** (below), once the prototype is in the state developers will build from.
 
 ## Output
 
@@ -142,3 +149,83 @@ Structure the report as:
 A gap is not a failure — it is a decision to make and record before build. Be
 specific and honest: if a flow is broken or a requirement is unmet, say so with
 the evidence; do not pass a gate you have not actually checked.
+
+## The build guide
+
+The review says whether a feature is ready. The build guide is what
+developers build from. It is a **high-level, visual** document: what changes,
+what each feature must do, and the situations it must handle. Screenshots and
+tables carry the meaning; words only fill the gaps.
+
+### Where it goes
+
+Write one self-contained HTML page per piece of work, named
+`<feature>-build-guide.html`, and give the user its address. Ask where to save
+it if the project has no docs area.
+<!-- repo-only -->
+Here: `app/docs/<topic>/requirements/<feature>-build-guide.html`, built from
+`app/docs/_template.html`, with `<meta name="artifact-date" content="YYYY-MM-DD">`.
+Any file with that name is listed automatically on **Build guides**
+(`/build-guides`, next to Bugs in the docs navigation;
+`app/utils/find-build-guides.js`). Copy the styles from the reference guide,
+`app/docs/certificates-of-compliance/requirements/csoc-reporting-build-guide.html`
+(`.shot`, `.compare`, `.feature-card`).
+<!-- /repo-only -->
+
+### Structure
+
+1. **Summary**: one card per feature, each a heading and one sentence. Then a
+   **What changes** table with two columns: today, and to build.
+2. **One section per feature**, numbered ("1. [Feature]"):
+   - A before-and-after table of screenshots: today on the left, the
+     prototype on the right.
+   - **What it needs to do**: short bullets, one behaviour each.
+   - **Scenarios**: a table of each situation and what the feature shows.
+     Only where behaviour changes with the situation.
+   - For a download or export that holds all the data, list its **Fields**
+     (field and what it holds) instead of scenarios. Check every field and
+     value against a real download from the prototype.
+3. **Try it in the prototype**: links to each state worth seeing, then one
+   line saying where the screenshots came from and any demo-only limits.
+
+Put an extra-large section break between sections
+(`govuk-section-break--xl`, not visible).
+
+### Leave out
+
+- Code, routes and implementation detail.
+- Data specifications built from mock data.
+- User needs and requirement IDs. They belong in the review, not the guide.
+- A list of open decisions. Raise them with the user instead.
+- Pages the live service already has. Say in one bullet that the feature
+  links to the existing page; don't screenshot or re-specify it.
+- Diagrams that repeat a table, intros that explain the document, and
+  callout boxes.
+
+### Screenshots
+
+- Compare against the **live service** where the feature changes an existing
+  page, not against an earlier version of the prototype. Take live
+  screenshots with the user's own signed-in session, and keep them outside
+  the project.
+- **Like for like**: the same kind of record, in the same state, on both
+  sides. If the live examples are all of one kind, use that kind in the
+  prototype too.
+- Crop to the part that matters. Frame each one: a light grey container
+  with a 1px keyline, and the image on white with about 20px of padding
+  inside its own keyline, so no text touches the border.
+- Retake them after any change to the pages or their styles.
+<!-- repo-only -->
+- Live screenshots here: the capture-a-site output, for example
+  `~/Desktop/rwd-dev9-screens/`.
+<!-- /repo-only -->
+
+### Style
+
+- Plain English, sentence case, as few words as possible. Say each thing once.
+- One font throughout (Arial), set on every element, so headings and body text
+  don't mix fonts.
+- Show status tags with the same colours as the prototype.
+- Run the **`content-designer`** agent with a brief to cut words, apply what
+  is right, then run it again as a final check.
+
