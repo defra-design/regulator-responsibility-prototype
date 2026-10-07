@@ -2,7 +2,7 @@
   The certificates list: four tabs over one population.
 
   Pending, Accepted, Cancelled and Not submitted, with one Download report above
-  them. Rendered by main/certificates, main/certificates--v2 and CDP migration
+  them. Rendered by main/certificates, its design variants and CDP migration
   option 2 — the journeys whose list is a plain list. The allocation journeys
   render their own allocation-aware table and take only the Cancelled panel and
   the download button from here, as their own macros.
@@ -11,8 +11,11 @@
   renders this macro; there is no second copy to keep in step.
 
   The Cancelled tab is one row per CANCELLATION rather than one row per
-  producer, and there are no per-tab download links — see the two component
-  macros it calls for why.
+  producer — see the two component macros it calls for why.
+
+  Each tab also keeps its own "Download list (CSV)" link. Regulators use it to
+  take new submissions into their own systems, which the report above the tabs
+  does not replace.
 
   SNAPSHOT-SAFE: every panel is rendered into the DOM. Inactive panels carry
   govuk-tabs__panel--hidden so the GOV.UK Tabs JS can toggle them. See "Tabbed
@@ -32,6 +35,8 @@
     producerType     — 'direct-producer' | 'compliance-scheme'
     detailBasePath   — this journey's certificate-details page, no query string
     exportHref       — this journey's export route, with its query string
+    tabExportHref    — the per-tab CSV route with its producer-type query
+                       string; each tab adds &tab=<id>
 #}
 {% from "govuk/components/tag/macro.njk" import govukTag %}
 {% from "v3/macros/coc-cancelled-panel/macro.njk" import cocCancelledPanel %}
@@ -40,12 +45,23 @@
 {# ----- One producer-list tab panel -----
    Everything it varies by is an argument. An imported macro cannot see the
    calling template's scope, so nothing here reads an ambient variable. ----- #}
-{% macro renderTabPanel (id, tab, summaryText, captionText, includeDateColumn, activeTab, detailBasePath, producerType) %}
+{% macro renderTabPanel (id, tab, summaryText, captionText, includeDateColumn, activeTab, detailBasePath, producerType, tabExportHref) %}
   {% set isCs = (producerType == 'compliance-scheme') %}
   <div class="govuk-tabs__panel{% if id != activeTab %} govuk-tabs__panel--hidden{% endif %}" id="{{ id }}">
     <p class="govuk-body-l govuk-!-margin-bottom-4">
       <strong>{{ tab.count }}</strong> {{ summaryText | replace("{n}", tab.count) | safe }}
     </p>
+
+    {# A link rather than a button: it submits nothing, it leaves the page with
+       the whole tab. Rendered outside the has-rows guard so an empty tab still
+       offers the download — that file is the title and header rows on their
+       own. app-table-download upgrades the click to carry the table's current
+       sort order; without JS it is a plain GET of the tab's default order. #}
+    {% if tabExportHref %}
+      <p class="govuk-body govuk-!-margin-bottom-4">
+        <a class="govuk-link" data-module="app-table-download" href="{{ tabExportHref }}&amp;tab={{ id }}">Download list (CSV)</a>
+      </p>
+    {% endif %}
 
     {% if tab.data and tab.data.length > 0 %}
       {# Horizontal scroll on narrow viewports so the table never overflows the page. #}
@@ -164,18 +180,18 @@
   {{ renderTabPanel('pending', params.pendingTab,
        'pending submission{n_s}' | replace("{n_s}", "s" if params.pendingTab.count != 1 else ""),
        'Pending submissions',
-       true, params.activeTab, params.detailBasePath, params.producerType) }}
+       true, params.activeTab, params.detailBasePath, params.producerType, params.tabExportHref) }}
 
   {{ renderTabPanel('accepted', params.acceptedTab,
        'accepted submission{n_s}' | replace("{n_s}", "s" if params.acceptedTab.count != 1 else ""),
        'Accepted submissions',
-       true, params.activeTab, params.detailBasePath, params.producerType) }}
+       true, params.activeTab, params.detailBasePath, params.producerType, params.tabExportHref) }}
 
-  {{ cocCancelledPanel({ tab: params.cancellationsTab, activeTab: params.activeTab }) }}
+  {{ cocCancelledPanel({ tab: params.cancellationsTab, activeTab: params.activeTab, downloadHref: (params.tabExportHref + '&tab=cancelled') if params.tabExportHref }) }}
 
   {{ renderTabPanel('not-submitted', params.notSubmittedTab,
        'not submitted' | replace("{n_s}", "s" if params.notSubmittedTab.count != 1 else ""),
        'Not submitted',
-       false, params.activeTab, params.detailBasePath, params.producerType) }}
+       false, params.activeTab, params.detailBasePath, params.producerType, params.tabExportHref) }}
 
 </div>

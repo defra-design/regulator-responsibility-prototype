@@ -16,8 +16,8 @@
     <div class="govuk-grid-column-full">
 
       {# Caption, heading, deadline banner, search and the producer-type
-         sub-navigation, as a component. certificates--v2 and CDP migration
-         option 2 render this same include, so the three cannot drift. #}
+         sub-navigation, as a component. CDP migration option 2 renders this
+         same include, so the two cannot drift. #}
       {% set searchAction = "/" + version + "/certificates-of-compliance/main/certificates" %}
       {% include version + "/includes/certificates-page-header.njk" %}
 
@@ -35,7 +35,8 @@
         notSubmittedCount: notSubmittedCount,
         producerType: producerType,
         detailBasePath: "/" + version + "/certificates-of-compliance/main/certificate-details",
-        exportHref: "/" + version + "/certificates-of-compliance/main/export-all?producer-type=" + producerType
+        exportHref: "/" + version + "/certificates-of-compliance/main/export-all?producer-type=" + producerType,
+        tabExportHref: "/" + version + "/certificates-of-compliance/main/export-list?producer-type=" + producerType
       }) }}
 
     </div>

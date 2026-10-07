@@ -1204,9 +1204,8 @@ function registerMainCocRoutes (router) {
       data.activeTab = emptyTab
     }
 
-    // The Cancelled tab, built exactly as certificates--v2 builds it. No
-    // transform: this page reads the period as it stands, mid-year, and only
-    // the tab and the download button are being carried across.
+    // The Cancelled tab. No transform: this page reads the period as it
+    // stands, mid-year.
     data.cancellationsTab = buildCancellationsTab(req, data.producerType)
 
     res.render(version + '/certificates-of-compliance/main/certificates', data)
@@ -1222,40 +1221,6 @@ function registerMainCocRoutes (router) {
     var data = getSimplifiedTabsData(req)
     data.cancellationsTab = buildCancellationsTab(req, data.producerType)
     res.render(version + '/certificates-of-compliance/main/certificates--submission-rows', data)
-  })
-
-  // ------------------------------------------
-  // GET /main/certificates--v2 — list page, second iteration
-  // ------------------------------------------
-  //
-  // The same four lists as the page beside it, with the two things the client
-  // asked for after seeing the period report:
-  //
-  //   A CANCELLED TAB, one row per cancellation. The report's cancelled-
-  //   submissions table has the same grain and the same first five columns, so
-  //   a producer cancelled twice is two rows here as it is there. What the
-  //   report cannot say is where that producer is NOW — it is a year-end
-  //   artefact and every certificate in it has reached a terminal state — so
-  //   the tab adds the final state, which is the live status of whatever the
-  //   producer owes or has sent since.
-  //
-  //   ONE DOWNLOAD, above the tabs. Four per-tab CSVs meant four files to
-  //   stitch together before anyone could count anything across the year; one
-  //   spreadsheet of every producer in every state, filterable by column, is
-  //   what the reporting need actually was. The per-tab links come off, so
-  //   there is one file rather than five that partly overlap.
-  //
-  // certificates.njk is untouched — this is a variant beside it, on the naming
-  // main/ already uses for one (certificates--five-tabs, certificates--sub-nav).
-  router.get('/certificates-of-compliance/main/certificates--v2', function (req, res) {
-    // The window has shut on this iteration: the year is over, every
-    // submission has been actioned, so the Pending tab is empty and the review
-    // decisions are all in — and most of what was accepted met its
-    // obligations. See closeV2Period; the page beside it still shows the
-    // period mid-year with its real obligation split.
-    var data = getSimplifiedTabsData(req, { transform: closeV2Period })
-    data.cancellationsTab = buildCancellationsTab(req, data.producerType, { transform: closeV2Period })
-    res.render(version + '/certificates-of-compliance/main/certificates--v2', data)
   })
 
   // ------------------------------------------
@@ -1347,8 +1312,8 @@ function registerMainCocRoutes (router) {
     // The file reads the period the same way the page it came from does, or
     // the file and the screen state different numbers of pending submissions.
     // main/certificates, allocation and CDP migration show the year part-way
-    // through; only certificates--v2 shows it closed, and says so with
-    // ?period=closed.
+    // through. ?period=closed reads it closed, as the retired certificates--v2
+    // page did.
     var closed = (req.query.period || req.body.period) === 'closed'
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var certs = (closed ? closeV2Period(allCerts) : allCerts)
@@ -2523,6 +2488,11 @@ function registerMainCocRoutes (router) {
     var producerType = req.query['producer-type']
     if (producerType !== 'direct-producer' && producerType !== 'compliance-scheme') producerType = null
     var isCs = producerType === 'compliance-scheme'
+
+    // The Cancelled tab on a producer-scoped list is one row per cancellation,
+    // so its file is too. Unscoped pages keep the per-producer file below.
+    if (tabId === 'cancelled' && producerType) return buildCancelledTabExport(req, res, producerType)
+
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
 
     allCerts = filterBySearch(allCerts, searchTerm)
@@ -2564,6 +2534,10 @@ function registerMainCocRoutes (router) {
     if (!TABS[tabId]) tabId = 'pending'
     var tab = TABS[tabId]
     var certs = allCerts.filter(tab.filter).sort(tab.sort)
+
+    // The producer-scoped lists (main, CDP migration) serve the live service's
+    // file. The unscoped variant and dashboard pages keep the file below.
+    if (producerType && !searchTerm) return sendScopedTabCsv(res, tabId, tab.label, certs, producerType)
 
     // The table is sortable client-side, so the order on screen is not always
     // the order it loaded in. `_row-order` carries what the user is actually
@@ -2671,6 +2645,118 @@ function registerMainCocRoutes (router) {
     res.setHeader('Content-Type', 'text/csv')
     res.setHeader('Content-Disposition', 'attachment; filename="' + filename + '"')
     res.send(rows.join('\n'))
+  }
+
+  // ------------------------------------------
+  // Per-tab CSVs on the producer-scoped lists (main and CDP migration)
+  // ------------------------------------------
+  //
+  // Matched to the live service's "Download list (CSV)" files, which
+  // regulators use to take new submissions into their own systems:
+  //   - a quoted title row naming the tab, with the date, year and time
+  //   - the tab's on-screen columns, nothing more
+  //   - fields quoted only where they have to be
+  //   - rows A to Z by organisation name, whatever order the table is in
+  //   - filename <year>-<certificates|statements>-of-compliance-<tab>-<YYYY-MM-DD-HH-MM-SS>.csv
+  // The Cancelled file follows the same shape; the live service has no
+  // Cancelled tab, so its columns are this prototype's tab.
+  function csvField (val) {
+    var str = (val === undefined || val === null) ? '' : String(val)
+    if (/^[=+\-@\t\r]/.test(str)) str = "'" + str
+    return /[",\r\n]/.test(str) ? '"' + str.replace(/"/g, '""') + '"' : str
+  }
+
+  function sendListCsv (res, opts) {
+    var isCs = opts.producerType === 'compliance-scheme'
+    var now = new Date()
+    var parts = {}
+    new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/London', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+      hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+    }).formatToParts(now).forEach(function (part) { parts[part.type] = part.value })
+    var monthNum = String(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', month: '2-digit' }).format(now))
+    var dayNum = String(parts.day).padStart(2, '0')
+    var time = parts.hour + ':' + parts.minute + ':' + parts.second
+
+    var docLabel = isCs ? 'statement of compliance' : 'certificate of compliance'
+    var title = opts.tabLabel + ' ' + docLabel + ' submissions, ' +
+      parts.weekday + ' ' + parts.day + ' ' + parts.month + ' ' + parts.year + ', ' + time
+
+    var lines = ['"' + title.replace(/"/g, '""') + '"']
+    lines.push(opts.columns.map(function (col) { return csvField(col.label) }).join(','))
+    opts.rows.forEach(function (row) {
+      lines.push(opts.columns.map(function (col) { return csvField(col.value(row)) }).join(','))
+    })
+
+    var filename = COMPLIANCE_YEAR + '-' + (isCs ? 'statements' : 'certificates') + '-of-compliance-' +
+      opts.tabSlug + '-' + parts.year + '-' + monthNum + '-' + dayNum + '-' +
+      parts.hour + '-' + parts.minute + '-' + parts.second + '.csv'
+
+    res.setHeader('Content-Type', 'text/csv')
+    res.setHeader('Content-Disposition', 'attachment; filename="' + filename + '"')
+    res.send(lines.join('\n') + '\n')
+  }
+
+  var byOrgName = function (a, b) { return String(a.orgName).localeCompare(String(b.orgName)) }
+
+  // Pending, Accepted and Not submitted: the tab's own population, as the live
+  // service lays it out. Compliance schemes swap Percentage met for
+  // Regulation 43, in the live list's column order.
+  function sendScopedTabCsv (res, tabId, tabLabel, certs, producerType) {
+    var isCs = producerType === 'compliance-scheme'
+    var columns = [
+      { label: 'Organisation name', value: function (c) { return c.orgName } },
+      { label: 'Organisation ID', value: function (c) { return c.orgId } },
+      { label: 'Recycling obligations', value: function (c) { return c.obligationStatus === 'met' ? 'Met' : 'Not met' } }
+    ]
+    if (isCs) {
+      columns.push({
+        label: 'Regulation 43',
+        value: function (c) {
+          if (tabId === 'not-submitted' || c.submissionStatus === 'Not submitted' || c.submissionStatus === 'Late' || !c.reg43Status) return 'No data'
+          return c.reg43Status === 'compliant' ? 'Compliant' : 'Not compliant'
+        }
+      })
+    } else {
+      columns.push({
+        label: 'Percentage met',
+        value: function (c) { return (c.obligationPercent === undefined || c.obligationPercent === null) ? '' : c.obligationPercent + '%' }
+      })
+    }
+    if (tabId !== 'not-submitted') {
+      columns.push({ label: 'Date submitted', value: function (c) { return c.submissionDate ? formatDisplayDate(c.submissionDate) : '' } })
+    }
+
+    sendListCsv(res, {
+      producerType: producerType,
+      tabLabel: tabLabel,
+      tabSlug: tabId,
+      columns: columns,
+      rows: certs.slice().sort(byOrgName)
+    })
+  }
+
+  // The Cancelled tab: one row per cancellation, built by the same helper as
+  // the tab. It already arrives A to Z by organisation, newest cancellation
+  // first within one.
+  function buildCancelledTabExport (req, res, producerType) {
+    sendListCsv(res, {
+      producerType: producerType,
+      tabLabel: 'Cancelled',
+      tabSlug: 'cancelled',
+      columns: [
+        { label: 'Organisation name', value: function (r) { return r.orgName } },
+        { label: 'Organisation ID', value: function (r) { return r.orgId } },
+        { label: 'Date submitted', value: function (r) { return r.submittedDate || '' } },
+        { label: 'Date cancelled', value: function (r) { return r.date || '' } },
+        { label: 'Cancelled by', value: function (r) { return r.by || '' } },
+        { label: 'Reason', value: function (r) { return r.reason || '' } },
+        // As the tab: only a producer's latest cancellation carries its
+        // re-submission's status; earlier ones were replaced by a cancelled one.
+        { label: 'Re-submission status', value: function (r) { return r.isLatestCancellation ? r.replacedByStatus : 'Cancelled' } }
+      ],
+      rows: buildCancellationsTab(req, producerType).data
+    })
   }
 
   router.get('/certificates-of-compliance/main/export-list', buildTabExport)

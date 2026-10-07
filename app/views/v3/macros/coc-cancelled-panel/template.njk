@@ -1,7 +1,7 @@
 {#
   The Cancelled tab panel on a certificates list.
 
-  Rendered by every journey that shows cancellations — main, certificates--v2,
+  Rendered by every journey that shows cancellations — main,
   CDP migration option 2, and the shared allocation list used by the allocation
   admin user and CDP migration option 3. The rows all come from one builder
   (buildCancellationRows in app/lib/coc-utils.js), so the table and its data
@@ -53,6 +53,8 @@
   Params:
     tab       — { data, count } from buildCancellationRows
     activeTab — the id of the open tab; this panel hides unless it is 'cancelled'
+    downloadHref — optional; the tab's "Download list (CSV)" route. The
+                   allocation journeys pass none, so they show no link.
 #}
 {% from "govuk/components/tag/macro.njk" import govukTag %}
 
@@ -60,6 +62,12 @@
   <p class="govuk-body-l govuk-!-margin-bottom-4">
     <strong>{{ params.tab.count }}</strong> cancelled submission{{ "s" if params.tab.count != 1 }}
   </p>
+
+  {% if params.downloadHref %}
+    <p class="govuk-body govuk-!-margin-bottom-4">
+      <a class="govuk-link" data-module="app-table-download" href="{{ params.downloadHref }}">Download list (CSV)</a>
+    </p>
+  {% endif %}
 
   {% if params.tab.data and params.tab.data.length > 0 %}
     <div class="v3-table-scroll">
