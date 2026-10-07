@@ -175,11 +175,18 @@ Any file with that name is listed automatically on **Build guides**
 ### Structure
 
 1. **Summary**: a numbered list, one item per feature: its name
-   (linking to its section), then one sentence on the next line. If
+   (linking to its section), then one sentence on the next line. Open
+   with one line naming the workflow the changes belong to ("Two changes
+   to the CSoC workflow. Both apply to …"), not a page name. If
    user flows exist for the feature, list a link to each one under a
    **User flows** heading. Then a
    **Changes required** table with two columns headed **Existing** and **Proposed**.
-2. **One section per feature**, numbered ("1. [Feature]"):
+2. **One section per feature**, numbered ("1. [Feature]"). Name each
+   feature with a verb that says what the change does ("Add a cancelled
+   tab", "Create a downloadable report"), never a bare noun ("Cancelled
+   tab"). Use the same name in the side navigation, the summary and the
+   section heading; keep the product's own button and tab labels as they
+   are in the body.
    - A before-and-after table of screenshots, headed **Existing** (the live
      service) and **Proposed** (the prototype). Hide its caption
      visually: the column headings already say it is a before and after.
