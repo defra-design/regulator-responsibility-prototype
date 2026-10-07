@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>CSoC reporting: what to build</title>
+  <meta name="description" content="The Cancelled tab and the Download report for certificates and statements of compliance: what changes from production, what each must do, and the scenarios to cover.">
+  <meta name="artifact-type" content="guide">
+  <meta name="artifact-date" content="2026-10-07">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    body, .govuk-body, .govuk-table { font-family: "GDS Transport", arial, sans-serif; }
+
+    /* Screenshot frame: light grey container with a keyline */
+    .shot { margin: 0 0 30px; padding: 15px; background: #f3f2f1; border: 1px solid #b1b4b6; }
+    .shot img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid #b1b4b6; }
+    .shot figcaption { margin-top: 10px; font-size: 16px; color: #505a5f; }
+    .compare .shot { margin-bottom: 0; }
+    .compare td { vertical-align: top; width: 50%; }
+    .compare th { width: 50%; }
+
+    /* Two-feature summary */
+    .feature-card { padding: 20px; border: 1px solid #b1b4b6; border-top: 5px solid #1d70b8; margin-bottom: 20px; }
+    .feature-card p:last-child, .feature-card ul:last-child { margin-bottom: 0; }
+
+    /* Spreadsheet layout diagram: column groups as blocks */
+    .sheet-blocks { display: flex; gap: 10px; }
+    .sheet-block { flex: 1 1 0; background: #fff; border: 1px solid #b1b4b6; border-top: 5px solid #1d70b8; padding: 12px; }
+    .sheet-block--now { flex-grow: 2; border-top-color: #0b0c0c; }
+    .sheet-block--more { border-style: dashed; border-top-style: solid; }
+    .sheet-block__title { margin: 0 0 6px; font-weight: 700; font-size: 16px; }
+    .sheet-block__cols { margin: 0; font-size: 14px; color: #505a5f; line-height: 1.5; }
+    @media (max-width: 640px) { .sheet-blocks { flex-direction: column; } }
+
+    @media print {
+      .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; All notes</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#summary">Summary</a></li>
+              <li class="moj-side-navigation__item"><a href="#cancelled-tab">Cancelled tab</a></li>
+              <li class="moj-side-navigation__item"><a href="#download-report">Download report</a></li>
+              <li class="moj-side-navigation__item"><a href="#scenarios">Scenarios</a></li>
+              <li class="moj-side-navigation__item"><a href="#decisions">Decisions needed</a></li>
+              <li class="moj-side-navigation__item"><a href="#try-it">Try it in the prototype</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+
+          <span class="govuk-caption-l">Certificates and statements of compliance</span>
+          <h1 class="govuk-heading-xl">Reporting: what to build</h1>
+
+          <!-- ============ SUMMARY ============ -->
+          <section id="summary">
+            <h2 class="govuk-heading-l">Summary</h2>
+            <p class="govuk-body">Two changes to the production list page, <strong>View certificates and statements of compliance</strong>. Both apply to direct producers and to compliance schemes.</p>
+
+            <div class="feature-card">
+              <h3 class="govuk-heading-m">1. Cancelled tab</h3>
+              <p class="govuk-body">A fourth tab that lists every cancelled submission in the relevant year and shows the status of each re-submission.</p>
+              <p class="govuk-body-s">Meets <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CM-4</a> (see and sort my work in one place) and <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">AI-3</a> (see how a producer is progressing with submissions).</p>
+            </div>
+
+            <div class="feature-card">
+              <h3 class="govuk-heading-m">2. Download report</h3>
+              <p class="govuk-body">One Excel download above the tabs, holding every organisation once with its cancellations alongside. Each tab keeps its own CSV link.</p>
+              <p class="govuk-body-s">Meets <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">XC-1</a> (see live data so decisions are accurate).</p>
+            </div>
+
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">What changes from production</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Production today</th>
+                  <th scope="col" class="govuk-table__header">To build</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">3 tabs: Pending, Accepted, Not submitted</td>
+                  <td class="govuk-table__cell">4 tabs: Cancelled added before Not submitted</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Cancelled submissions can only be found through each organisation's Current year history</td>
+                  <td class="govuk-table__cell">All cancellations listed in one place, each linking to the cancelled submission</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">A "Download list (CSV)" link inside each tab</td>
+                  <td class="govuk-table__cell">Kept on every tab, including Cancelled</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">No download of the whole year</td>
+                  <td class="govuk-table__cell">One "Download report (Excel)" button above the tabs, holding every organisation and its cancellation history</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- ============ CANCELLED TAB ============ -->
+          <section id="cancelled-tab">
+            <h2 class="govuk-heading-l">1. Cancelled tab</h2>
+
+            <table class="govuk-table compare">
+              <caption class="govuk-table__caption govuk-table__caption--m">List page: before and after</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Production today</th>
+                  <th scope="col" class="govuk-table__header">To build</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">
+                    <figure class="shot">
+                      <img src="/public/images/docs/csoc-reporting-build/prod-list.png" alt="Production list page with three tabs, Pending, Accepted and Not submitted, and a Download list (CSV) link inside the Pending tab">
+                      <figcaption>No Cancelled tab. A CSV link in each tab.</figcaption>
+                    </figure>
+                  </td>
+                  <td class="govuk-table__cell">
+                    <figure class="shot">
+                      <img src="/public/images/docs/csoc-reporting-build/proto-list.png" alt="Prototype list page with a Download report (Excel) button above four tabs, with the Cancelled tab open showing one row per cancellation">
+                      <figcaption>Cancelled tab open, with its own CSV link. The Excel report sits above the tabs.</figcaption>
+                    </figure>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3 class="govuk-heading-m">What it needs to do</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Show a <strong>Cancelled</strong> tab with a count, for direct producers and for compliance schemes.</li>
+              <li>List <strong>one row per cancellation</strong>, not per organisation. An organisation cancelled twice has two rows, and also appears on the tab for its current submission.</li>
+              <li>Show when the submission was made, when it was cancelled, who cancelled it and why.</li>
+              <li>Show the <strong>Re-submission status</strong>: what has happened to the submission sent to replace it.
+                <ul class="govuk-list govuk-list--bullet">
+                  <li><strong class="govuk-tag govuk-tag--grey">Not submitted</strong> nothing sent yet, so follow up with the organisation</li>
+                  <li><strong class="govuk-tag govuk-tag--blue">Pending</strong> sent and waiting for a decision</li>
+                  <li><strong class="govuk-tag govuk-tag--green">Accepted</strong> sent and accepted, so nothing left to do</li>
+                  <li><strong class="govuk-tag govuk-tag--yellow">Cancelled</strong> sent and itself cancelled, so it has its own row</li>
+                </ul>
+              </li>
+              <li>Sort by organisation name, A to Z, by default. Keep each organisation's cancellations together, the most recent first. Every column except Organisation ID can be sorted.</li>
+              <li>Open the cancelled submission, as it was when cancelled, from the organisation name.</li>
+              <li>Offer <strong>Download list (CSV)</strong>, like the other tabs: the same rows and columns as the tab, one row per cancellation, A to Z by organisation name.</li>
+              <li>Paginate like the other tabs.</li>
+            </ul>
+
+            <figure class="shot">
+              <img src="/public/images/docs/csoc-reporting-build/proto-list-schemes.png" alt="Cancelled tab for compliance schemes, with one cancelled statement">
+              <figcaption>The same tab on Compliance schemes.</figcaption>
+            </figure>
+
+            <h3 class="govuk-heading-m">The cancelled submission it opens</h3>
+            <p class="govuk-body">Production already has this page. It opens from <strong>View submission</strong> in the Current year history. The Cancelled tab adds a second way in. Two differences:</p>
+
+            <table class="govuk-table compare">
+              <caption class="govuk-table__caption govuk-table__caption--s">Cancelled submission: before and after</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Production today</th>
+                  <th scope="col" class="govuk-table__header">To build</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">
+                    <figure class="shot">
+                      <img src="/public/images/docs/csoc-reporting-build/prod-cancelled-top.png" alt="Production cancelled statement: Regulation 43, Recycling obligations, Submission status Cancelled, Submitted on, Cancelled by, Cancelled date and Reason for cancellation">
+                      <figcaption>Summary of the cancelled submission.</figcaption>
+                    </figure>
+                  </td>
+                  <td class="govuk-table__cell">
+                    <figure class="shot">
+                      <img src="/public/images/docs/csoc-reporting-build/proto-cancelled-top.png" alt="Prototype cancelled certificate: Recycling obligations, Certificate status Cancelled, Submitted on, Cancelled by, Date cancelled and Reason for cancellation">
+                      <figcaption>Same content. Use "Date cancelled" for the date row.</figcaption>
+                    </figure>
+                  </td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">
+                    <figure class="shot">
+                      <img src="/public/images/docs/csoc-reporting-build/prod-cancelled-history.png" alt="Production Current year history table at the foot of a cancelled statement, with View submission links">
+                      <figcaption>The cancelled page repeats the organisation's Current year history.</figcaption>
+                    </figure>
+                  </td>
+                  <td class="govuk-table__cell">
+                    <figure class="shot">
+                      <img src="/public/images/docs/csoc-reporting-build/proto-current-year.png" alt="Prototype Current year history on the live certificate, with View submission (opens in new tab) links">
+                      <figcaption>History shows on the live certificate only. Its links open in a new tab.</figcaption>
+                    </figure>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- ============ DOWNLOAD REPORT ============ -->
+          <section id="download-report">
+            <h2 class="govuk-heading-l">2. Download report</h2>
+
+            <h3 class="govuk-heading-m">What it needs to do</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Add one <strong>Download report (Excel)</strong> button above the tabs.</li>
+              <li>Keep the <strong>Download list (CSV)</strong> link in each tab. Regulators use it to take new submissions into their own systems, and the report doesn't replace that.</li>
+              <li>Keep the per-tab files exactly as production makes them today: the same columns as the tab, rows A to Z by organisation name, and a title row with the date and time of the download.</li>
+              <li>Download the producer type being viewed: direct producers or compliance schemes.</li>
+              <li>Include <strong>every organisation once</strong>: pending, accepted and not submitted. Filtering on Status gives the same lists as the tabs.</li>
+              <li>Describe each organisation's current position first, then <strong>every cancellation, oldest first</strong>, each in its own block.</li>
+              <li>Store numbers as numbers, so they can be sorted and added up.</li>
+              <li>Use Excel, because the grouped headings need formatting that CSV can't hold.</li>
+            </ul>
+
+            <figure class="shot">
+              <img src="/public/images/docs/csoc-reporting-build/proto-pending-csv.png" alt="Pending tab with the Download list (CSV) link under the count, above the table">
+              <figcaption>The per-tab CSV stays where production has it, under each tab's count.</figcaption>
+            </figure>
+
+            <h3 class="govuk-heading-m">How the file is laid out</h3>
+            <figure class="shot">
+              <div class="sheet-blocks">
+                <div class="sheet-block sheet-block--now">
+                  <p class="sheet-block__title">Where the organisation is now</p>
+                  <p class="sheet-block__cols">Organisation name &middot; Organisation ID &middot; Status &middot; Recycling obligations &middot; Percentage met &middot; Total obligation (tonnes) &middot; Date submitted &middot; Date actioned &middot; Actioned by &middot; Cancellations</p>
+                </div>
+                <div class="sheet-block">
+                  <p class="sheet-block__title">Cancellation 1</p>
+                  <p class="sheet-block__cols">Date submitted &middot; Date cancelled &middot; Cancelled by &middot; Reason &middot; Status when cancelled</p>
+                </div>
+                <div class="sheet-block sheet-block--more">
+                  <p class="sheet-block__title">Cancellation 2 &hellip;</p>
+                  <p class="sheet-block__cols">Same 5 columns, one block per cancellation</p>
+                </div>
+              </div>
+              <figcaption>One row per organisation, read left to right. Cancellation 1 is the oldest. Compliance schemes also have a Regulation 43 column after Status.</figcaption>
+            </figure>
+          </section>
+
+          <!-- ============ SCENARIOS ============ -->
+          <section id="scenarios">
+            <h2 class="govuk-heading-l">Scenarios</h2>
+            <p class="govuk-body">What each feature shows, scenario by scenario. The two must agree.</p>
+
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Scenarios to cover</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Organisation's situation</th>
+                  <th scope="col" class="govuk-table__header">Cancelled tab</th>
+                  <th scope="col" class="govuk-table__header">Download report</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Submitted, waiting for a decision</td>
+                  <td class="govuk-table__cell">Not listed</td>
+                  <td class="govuk-table__cell">Status Pending. No cancellations.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Accepted, never cancelled</td>
+                  <td class="govuk-table__cell">Not listed</td>
+                  <td class="govuk-table__cell">Status Accepted, with who accepted it and when</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Never submitted</td>
+                  <td class="govuk-table__cell">Not listed</td>
+                  <td class="govuk-table__cell">Status Not submitted. Dates show Not applicable.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Cancelled, nothing sent since</td>
+                  <td class="govuk-table__cell">1 row. Re-submission status <strong class="govuk-tag govuk-tag--grey">Not submitted</strong></td>
+                  <td class="govuk-table__cell">Status Not submitted. Cancellation 1 filled in.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Cancelled, re-submission waiting for a decision</td>
+                  <td class="govuk-table__cell">1 row. Re-submission status <strong class="govuk-tag govuk-tag--blue">Pending</strong>. Also on the Pending tab.</td>
+                  <td class="govuk-table__cell">Status Pending. Cancellation 1 filled in.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Cancelled, re-submission accepted</td>
+                  <td class="govuk-table__cell">1 row. Re-submission status <strong class="govuk-tag govuk-tag--green">Accepted</strong>. Also on the Accepted tab.</td>
+                  <td class="govuk-table__cell">Status Accepted. Cancellation 1 filled in.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Cancelled more than once</td>
+                  <td class="govuk-table__cell">1 row per cancellation, most recent first. Earlier rows show <strong class="govuk-tag govuk-tag--yellow">Cancelled</strong>.</td>
+                  <td class="govuk-table__cell">Still 1 row. Cancellation 1 is the oldest, then Cancellation 2 and so on.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Accepted, then cancelled by the regulator</td>
+                  <td class="govuk-table__cell">Listed like any other cancellation</td>
+                  <td class="govuk-table__cell">Status when cancelled shows Accepted</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Compliance scheme</td>
+                  <td class="govuk-table__cell">Same tab under Compliance schemes</td>
+                  <td class="govuk-table__cell">Separate file, with a Regulation 43 column</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">No cancellations this year</td>
+                  <td class="govuk-table__cell">"0 cancelled submissions"</td>
+                  <td class="govuk-table__cell">Cancellations shows 0 on every row</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- ============ DECISIONS ============ -->
+          <section id="decisions">
+            <h2 class="govuk-heading-l">Decisions needed</h2>
+            <p class="govuk-body">To settle before or during the build.</p>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Open decisions</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Feature</th>
+                  <th scope="col" class="govuk-table__header">Question</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Download</td>
+                  <td class="govuk-table__cell">One row per organisation (shown here) or one row per submission? A per-submission version is also in the prototype.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Download</td>
+                  <td class="govuk-table__cell">If an accepted submission is later cancelled, the file shows it only as a cancellation. Does that still meet requirement 29?</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Download</td>
+                  <td class="govuk-table__cell">Should date columns be real Excel dates, so they sort by date?</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Download</td>
+                  <td class="govuk-table__cell">Which users can download, is the file limited to their nation, and are downloads logged?</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Both</td>
+                  <td class="govuk-table__cell">After the 31 January deadline, should either feature show that a cancelled organisation with no re-submission is now non-compliant?</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Both</td>
+                  <td class="govuk-table__cell">"Status when cancelled" is only in the file. Should it also show on screen?</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Cancelled tab</td>
+                  <td class="govuk-table__cell">The cancelled page says "Certificate status"; production says "Submission status". Which is right? (Decided: "Date cancelled", not production's "Cancelled date".)</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- ============ TRY IT ============ -->
+          <section id="try-it">
+            <h2 class="govuk-heading-l">Try it in the prototype</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates#cancelled">Cancelled tab, direct producers</a></li>
+              <li><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates?producer-type=compliance-scheme#cancelled">Cancelled tab, compliance schemes</a></li>
+              <li><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancelled-submission?orgId=100105&amp;cancellation=0">A cancelled submission</a></li>
+              <li><a class="govuk-link" href="/v3/certificates-of-compliance/main/export-all?producer-type=direct-producer">Download report, direct producers</a></li>
+              <li><a class="govuk-link" href="/v3/certificates-of-compliance/main/export-all?producer-type=compliance-scheme">Download report, compliance schemes</a></li>
+            </ul>
+            <p class="govuk-body-s">Production screenshots taken from the Regulators' Service dev environment on 23 September 2026. The prototype's Cancelled tab shows at most 8 rows for demos. Production should list them all.</p>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>
