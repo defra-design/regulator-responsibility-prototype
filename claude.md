@@ -43,8 +43,8 @@ This is a **GOV.UK Prototype Kit** application for exploring solutions that supp
 **Domain references:** See `CLAUDE-REFERENCE.md` for the full index. Key locations:
 - Guidance and regulations: `app/docs/shared/guidance/`
 - Certificates of compliance: `app/docs/certificates-of-compliance/`
-- MoJ Frontend v8 components: `app/docs/shared/reference/MOJ_FRONTEND.md`
-- DWP Frontend v3 components and patterns: `app/docs/shared/reference/DWP_FRONTEND.md`
+- MoJ Frontend v11 components: `app/docs/shared/reference/MOJ_FRONTEND.md`
+- DWP Frontend v4 components and patterns: `app/docs/shared/reference/DWP_FRONTEND.md`
 
 **Key domain timing (pEPR annual cycle):** Spans three years. Recycling obligations for a compliance year are based on packaging data from the **preceding** year, and certified in the **following** year:
 - **Year Y−1 (data year):** Producer collects and reports packaging data. H1 due 1 Oct (Y−1), H2 due ~1 Apr (Y).
@@ -66,10 +66,10 @@ Example: 2025 obligations are based on 2024 packaging data, certified by 31 Janu
 
 ## Tech stack / constraints
 
-- **Framework:** GOV.UK Prototype Kit v13.18.1
+- **Framework:** GOV.UK Prototype Kit v13.20.5
 - **Templating:** Nunjucks (`.njk`)
 - **Backend:** Node.js / Express.js
-- **Frontend:** GOV.UK Frontend v5.13.0, MoJ Frontend v8, DWP Frontend v3
+- **Frontend:** GOV.UK Frontend v6.5.1, MoJ Frontend v11, DWP Frontend v4
 - **Styling:** Sass/SCSS
 - **Data:** JSON with session management
 - **Markdown:** Marked
