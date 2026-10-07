@@ -18,6 +18,11 @@
 #}
 {% set bodyClasses = ("v3 v3-main " ~ brandClasses) | trim %}
 
+{# GOV.UK Frontend 6 wraps `main` in a `container` block that also renders
+   `beforeContent` (via `containerStart`) outside `main`. This layout renders
+   `beforeContent` itself, inside `main`, so `container` is overridden to stop
+   it rendering twice. Pages can still override `main`. #}
+{% block container %}
 {% block main %}
   <div class="govuk-width-container{%- if containerClasses %} {{ containerClasses }}{% endif %}">
     {{ govukPhaseBanner({
@@ -29,4 +34,5 @@
       {% block content %}{% endblock %}
     </main>
   </div>
+{% endblock %}
 {% endblock %}

@@ -1,9 +1,5 @@
 {% extends "layouts/" + version + ".njk" %}
 
-{# Enable the new GOV.UK brand (blue) for this page only. Propagates up the
-   extends chain to template.njk, which adds the govuk-template--rebranded class. #}
-{% set govukRebrand = true %}
-
 {% block pageTitle %}
   pEPR: Regulators' Service – pEPR – GOV.UK
 {% endblock %}
@@ -11,21 +7,24 @@
 {# Page-specific header: GOV.UK header + service navigation. Overrides the shared
    header in layouts/main.njk for this page only — every other page is unaffected.
    Reflects an organisation > person > scheme > account taxonomy: Environment Agency
-   sits as the header service name beside the GOV.UK logo; the signed-in user and
-   Sign out (regular weight, underlined) sit in the primary header; the service name
-   (the current scheme) and a Manage account link sit in the sub navigation.
-   navigationId avoids a duplicate id="navigation" clash with the header's nav. #}
+   sits beside the GOV.UK logo; the service name (the current scheme) and a Manage
+   account link sit in the service navigation, with the signed-in user and Sign out
+   (regular weight, underlined) at its end.
+   GOV.UK Frontend 6 removed the header's serviceName and navigation, so the
+   organisation is the header's productName and the user links moved into the
+   service navigation's end slot. The refreshed brand is now the only brand. #}
 {% block header %}
   {{ govukHeader({
-    rebrand: true,
     homepageUrl: "/",
-    serviceName: "Environment Agency",
-    serviceUrl: "/",
-    navigation: [
-      { text: "Syed Raza" },
-      { href: "#", html: '<span class="v3-header-signout">Sign out</span>' }
-    ]
+    productName: "Environment Agency"
   }) }}
+
+  {% set accountLinks %}
+    <ul class="govuk-service-navigation__list">
+      <li class="govuk-service-navigation__item">Syed Raza</li>
+      <li class="govuk-service-navigation__item"><a class="govuk-service-navigation__link" href="#"><span class="v3-header-signout">Sign out</span></a></li>
+    </ul>
+  {% endset %}
 
   {{ govukServiceNavigation({
     serviceName: "pEPR: Regulators' Service",
@@ -33,7 +32,8 @@
     navigationId: "service-navigation",
     navigation: [
       { href: "#", text: "Manage account" }
-    ]
+    ],
+    slots: { end: { html: accountLinks, align: "inline" } }
   }) }}
 {% endblock %}
 

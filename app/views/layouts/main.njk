@@ -101,10 +101,18 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
     active: false
   }), headerNav) %}
 
+  {# GOV.UK Frontend 6 removed the header's serviceName and navigation: the
+     service name and its links go in the service navigation component. #}
+  {% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+
   {{ govukHeader({
-    homepageUrl: "/",
+    homepageUrl: "/"
+  }) }}
+
+  {{ govukServiceNavigation({
     serviceName: serviceName,
     serviceUrl: "/",
+    navigationId: "service-navigation",
     navigation: headerNav
   }) }}
 {% endif %}

@@ -17,6 +17,11 @@
   {% set _pageContextTrigger = ' <button type="button" class="govuk-phase-banner__text-link" id="page-context-modal-trigger" aria-controls="page-context-modal">View requirements</button>' %}
 {% endif %}
 
+{# GOV.UK Frontend 6 wraps `main` in a `container` block that also renders
+   `beforeContent` (via `containerStart`) outside `main`. This layout renders
+   `beforeContent` itself, inside `main`, so `container` is overridden to stop
+   it rendering twice. Pages can still override `main`. #}
+{% block container %}
 {% block main %}
   <div class="govuk-width-container{%- if containerClasses %} {{ containerClasses }}{% endif %}">
     {{ govukPhaseBanner({
@@ -34,6 +39,7 @@
       {% block content %}{% endblock %}
     </main>
   </div>
+{% endblock %}
 {% endblock %}
 
 {% block footer%}

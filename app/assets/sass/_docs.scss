@@ -33,17 +33,17 @@
     flex-grow: 1;
 
     h2 {
-      color: $govuk-link-colour;
+      color: govuk-functional-colour(link);
     }
   }
 
   &:hover &__content h2 {
-    color: $govuk-link-hover-colour;
+    color: govuk-functional-colour(link-hover);
     text-decoration: underline;
   }
 
   &__meta {
-    color: $govuk-secondary-text-colour;
+    color: govuk-functional-colour(secondary-text);
     margin-bottom: 0;
   }
 }
@@ -51,9 +51,9 @@
 // Documentation index page styles
 .docs-list {
     &__item {
-      border: 1px solid $govuk-border-colour;
+      border: 1px solid govuk-functional-colour(border);
       padding: govuk-spacing(4);
-      background-color: govuk-colour("light-grey");
+      background-color: govuk-colour("black", $variant: "tint-95");
       margin-bottom: govuk-spacing(4);
 
       &:last-child {
@@ -128,7 +128,7 @@
     }
     
     code {
-      background-color: govuk-colour("light-grey");
+      background-color: govuk-colour("black", $variant: "tint-95");
       padding: 2px 4px;
       border-radius: 3px;
       font-family: monospace;
@@ -136,7 +136,7 @@
     }
     
     pre {
-      background-color: govuk-colour("light-grey");
+      background-color: govuk-colour("black", $variant: "tint-95");
       padding: govuk-spacing(3);
       border-radius: 4px;
       overflow-x: auto;
@@ -159,7 +159,7 @@
       width: 100%;
       margin-bottom: govuk-spacing(4);
       border-collapse: collapse;
-      background-color: govuk-colour("light-grey");
+      background-color: govuk-colour("black", $variant: "tint-95");
 
       th {
         @include govuk-font($size: 16, $weight: bold);
@@ -171,7 +171,7 @@
       td {
         @include govuk-font($size: 16);
         padding: govuk-spacing(2) govuk-spacing(3);
-        border-bottom: 1px solid govuk-colour("mid-grey");
+        border-bottom: 1px solid govuk-colour("black", $variant: "tint-80");
       }
     }
     
@@ -304,7 +304,7 @@
   // `.x-code` is meant to butt right up under an example as one unit, which is
   // why there is no bottom margin here.
   .x-example {
-    border: 1px solid govuk-colour("mid-grey");
+    border: 1px solid govuk-colour("black", $variant: "tint-80");
     margin: govuk-spacing(3) 0 0;
 
     &__bar {
@@ -314,8 +314,8 @@
       flex-wrap: wrap;
       gap: govuk-spacing(2);
       padding: govuk-spacing(3) govuk-spacing(3) govuk-spacing(3) 15px;
-      border-bottom: 1px solid govuk-colour("mid-grey");
-      background: govuk-colour("light-grey");
+      border-bottom: 1px solid govuk-colour("black", $variant: "tint-80");
+      background: govuk-colour("black", $variant: "tint-95");
       @include govuk-font($size: 16);
     }
 
@@ -336,7 +336,7 @@
   // ---------------------------------------------------------------------------
   .x-code {
     margin: 0 0 govuk-spacing(6);
-    border: 1px solid govuk-colour("mid-grey");
+    border: 1px solid govuk-colour("black", $variant: "tint-80");
     // No top border: it sits directly under an example and shares its rule.
     border-top: 0;
 
@@ -349,13 +349,13 @@
       // Room for the button. It is only ever the one word, so a fixed clearance
       // is enough and the label wraps above it rather than running underneath.
       padding: govuk-spacing(2) 7.5em govuk-spacing(2) 15px;
-      border-bottom: 1px solid govuk-colour("mid-grey");
-      background: govuk-colour("light-grey");
-      color: govuk-colour("dark-grey");
+      border-bottom: 1px solid govuk-colour("black", $variant: "tint-80");
+      background: govuk-colour("black", $variant: "tint-95");
+      color: govuk-colour("black", $variant: "tint-25");
       font-weight: bold;
       letter-spacing: .03em;
       text-transform: uppercase;
-      @include govuk-font($size: 14);
+      @include govuk-font($size: 16);
     }
 
     pre {
@@ -367,7 +367,7 @@
     // the top border back.
     &--standalone {
       margin-top: govuk-spacing(3);
-      border-top: 1px solid govuk-colour("mid-grey");
+      border-top: 1px solid govuk-colour("black", $variant: "tint-80");
     }
   }
 
@@ -401,7 +401,7 @@
     padding: 16px 18px;
     overflow: auto;
     background: govuk-colour("black");
-    color: govuk-colour("light-grey");
+    color: govuk-colour("black", $variant: "tint-95");
     font-size: 14px;
     line-height: 1.5;
 
@@ -430,7 +430,7 @@
 
     .x-code {
       margin: 0;
-      border-top: 1px solid govuk-colour("mid-grey");
+      border-top: 1px solid govuk-colour("black", $variant: "tint-80");
     }
   }
 
@@ -574,7 +574,7 @@
   @include govuk-font($size: 16, $weight: bold);
 
   background-color: govuk-colour("white");
-  border: 1px solid govuk-colour("mid-grey");
+  border: 1px solid govuk-colour("black", $variant: "tint-80");
 
   // The Design System's 2px drop shadow is what a button presses against. At
   // this size it reads as a misaligned second border, so the button sits flat
@@ -585,7 +585,7 @@
   box-shadow: none;
 
   &:hover {
-    background-color: govuk-colour("light-grey");
+    background-color: govuk-colour("black", $variant: "tint-95");
   }
 
   &:active {

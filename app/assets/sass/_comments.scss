@@ -21,7 +21,7 @@
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 
   &:hover {
-    background: govuk-colour("light-grey");
+    background: govuk-colour("black", $variant: "tint-95");
   }
 
   &--active {
@@ -50,7 +50,7 @@
     border-radius: 10px;
     background: govuk-colour("yellow");
     color: govuk-colour("black");
-    @include govuk-font($size: 14, $weight: bold);
+    @include govuk-font($size: 16, $weight: bold);
   }
 }
 
@@ -100,7 +100,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  @include govuk-font($size: 14, $weight: bold);
+  @include govuk-font($size: 16, $weight: bold);
   pointer-events: auto;
   cursor: pointer;
   transform: translate(-50%, -50%);
@@ -130,7 +130,7 @@
   width: 360px;
   height: 100%;
   background: govuk-colour("white");
-  border-left: 1px solid $govuk-border-colour;
+  border-left: 1px solid govuk-functional-colour(border);
   box-shadow: -4px 0 12px rgba(0, 0, 0, 0.1);
   z-index: 9998;
   overflow-y: auto;
@@ -146,7 +146,7 @@
     align-items: center;
     margin-bottom: govuk-spacing(4);
     padding-bottom: govuk-spacing(2);
-    border-bottom: 1px solid $govuk-border-colour;
+    border-bottom: 1px solid govuk-functional-colour(border);
   }
 
   &__close {
@@ -159,7 +159,7 @@
   }
 
   &__meta {
-    color: $govuk-secondary-text-colour;
+    color: govuk-functional-colour(secondary-text);
     @include govuk-font($size: 16);
     margin-bottom: govuk-spacing(2);
   }

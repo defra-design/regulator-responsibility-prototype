@@ -10,12 +10,12 @@
 .app-data-table-wrapper {
   overflow: auto;
   max-height: 70vh;
-  border: 1px solid $govuk-border-colour;
+  border: 1px solid govuk-functional-colour(border);
   margin-bottom: govuk-spacing(6);
 
   // Give the focusable scroll region a clear focus state.
   &:focus {
-    outline: $govuk-focus-width solid $govuk-focus-colour;
+    outline: $govuk-focus-width solid govuk-functional-colour(focus);
     outline-offset: 0;
   }
 }
@@ -41,12 +41,12 @@
     top: 0;
     z-index: 2;
     font-weight: $govuk-font-weight-bold;
-    background-color: govuk-colour("light-grey");
+    background-color: govuk-colour("black", $variant: "tint-95");
   }
 
   // Empty cells render as a muted "Not set", matching the gov.uk CSV preview.
   .govuk-table__cell--empty {
-    color: $govuk-secondary-text-colour;
+    color: govuk-functional-colour(secondary-text);
   }
 }
 
@@ -69,7 +69,7 @@
 // header rows, then the corner cells where the two meet.
 $app-sheet-gutter-width: 3rem;
 $app-sheet-letters-height: 22px;
-$app-sheet-line: govuk-colour("mid-grey");
+$app-sheet-line: govuk-colour("black", $variant: "tint-80");
 
 .app-data-table-wrapper--spreadsheet {
   // Taller than the default, because a sheet is read by scrolling it rather
@@ -86,7 +86,7 @@ $app-sheet-line: govuk-colour("mid-grey");
 
   .govuk-table__header,
   .govuk-table__cell {
-    @include govuk-font(14);
+    @include govuk-font(16);
     padding: govuk-spacing(1) govuk-spacing(2);
     border: 0;
     border-right: 1px solid $app-sheet-line;
@@ -100,7 +100,7 @@ $app-sheet-line: govuk-colour("mid-grey");
 
   .govuk-table__head .govuk-table__header {
     top: $app-sheet-letters-height;
-    background-color: govuk-colour("light-grey");
+    background-color: govuk-colour("black", $variant: "tint-95");
     border-bottom: 2px solid $app-sheet-line;
   }
 
@@ -112,10 +112,10 @@ $app-sheet-line: govuk-colour("mid-grey");
     z-index: 3;
     height: $app-sheet-letters-height;
     padding: 0 govuk-spacing(2);
-    @include govuk-font(14);
-    color: $govuk-secondary-text-colour;
+    @include govuk-font(16);
+    color: govuk-functional-colour(secondary-text);
     text-align: center;
-    background-color: govuk-colour("light-grey");
+    background-color: govuk-colour("black", $variant: "tint-95");
     border-right: 1px solid $app-sheet-line;
     border-bottom: 1px solid $app-sheet-line;
   }
@@ -128,10 +128,10 @@ $app-sheet-line: govuk-colour("mid-grey");
     width: $app-sheet-gutter-width;
     min-width: $app-sheet-gutter-width;
     padding: govuk-spacing(1) govuk-spacing(2);
-    @include govuk-font(14);
-    color: $govuk-secondary-text-colour;
+    @include govuk-font(16);
+    color: govuk-functional-colour(secondary-text);
     text-align: right;
-    background-color: govuk-colour("light-grey");
+    background-color: govuk-colour("black", $variant: "tint-95");
     border-right: 1px solid $app-sheet-line;
     border-bottom: 1px solid $app-sheet-line;
   }
@@ -152,7 +152,7 @@ $app-sheet-line: govuk-colour("mid-grey");
   // A blank cell is blank here — see the emptyText note above — so the muted
   // placeholder colour has nothing to colour.
   .govuk-table__cell--empty {
-    color: $govuk-secondary-text-colour;
+    color: govuk-functional-colour(secondary-text);
   }
 }
 
@@ -181,7 +181,7 @@ $app-sheet-line: govuk-colour("mid-grey");
     flex-wrap: wrap;
     gap: 2px;
     padding: govuk-spacing(1) govuk-spacing(1) 0;
-    background-color: govuk-colour("light-grey");
+    background-color: govuk-colour("black", $variant: "tint-95");
     border-bottom: 1px solid $app-sheet-line;
   }
 
@@ -200,14 +200,14 @@ $app-sheet-line: govuk-colour("mid-grey");
     text-decoration: none;
 
     &:hover {
-      background-color: govuk-tint(govuk-colour("blue"), 90%);
+      background-color: govuk-colour("blue", $variant: "tint-95");
     }
 
     // The sheet you are on, as a spreadsheet marks it: the tab sits proud of
     // the strip in white with its name in bold.
     &[aria-current="page"] {
       font-weight: bold;
-      color: $govuk-text-colour;
+      color: govuk-functional-colour(text);
       border-bottom: 0;
       box-shadow: inset 0 3px 0 govuk-colour("blue");
     }

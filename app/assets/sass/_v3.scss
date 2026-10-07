@@ -8,7 +8,7 @@
 
   // Link card — light grey container for grouped navigation links
   .v3-link-card {
-    background-color: govuk-colour("light-grey");
+    background-color: govuk-colour("black", $variant: "tint-95");
     padding: govuk-spacing(3) govuk-spacing(4);
   }
 
@@ -21,7 +21,7 @@
   // can never have one. The class was already on six templates and had no rule
   // anywhere, so every one of them rendered the absence as ordinary data.
   .app-empty-state {
-    color: $govuk-secondary-text-colour;
+    color: govuk-functional-colour(secondary-text);
   }
 
   // Horizontal scroll wrapper for list tables — on narrow viewports the table
@@ -80,7 +80,7 @@
     // hidden text. A browser that does not support the alt syntax drops this
     // line as invalid and keeps the arrow from the one above.
     content: "\2192" / "";
-    color: $govuk-secondary-text-colour;
+    color: govuk-functional-colour(secondary-text);
   }
 
   // Compact table rows: only on list pages with .v3-compact-table
@@ -147,8 +147,8 @@
 
   .regulator-filter {
     padding: govuk-spacing(3);
-    background-color: govuk-colour("light-grey");
-    border: 1px solid $govuk-border-colour;
+    background-color: govuk-colour("black", $variant: "tint-95");
+    border: 1px solid govuk-functional-colour(border);
   }
 
   .v3-search-panel {
@@ -158,21 +158,16 @@
   }
 
   .v3-allocation-panel {
-    background-color: govuk-colour("light-grey");
+    background-color: govuk-colour("black", $variant: "tint-95");
     padding: govuk-spacing(4) govuk-spacing(4) govuk-spacing(2);
   }
 
+  // MoJ Frontend 11 search: the button sits inside .moj-search__input-wrapper
+  // (a flex row) next to the input. The input takes half the row, the button
+  // sits flush against it.
   .v3-search-flush {
-    form {
-      justify-content: flex-start;
-    }
-
-    .govuk-form-group {
+    .moj-search__input-wrapper > .moj-search__input {
       flex: 0 1 50%;
-    }
-
-    .moj-search__input {
-      width: 100%;
     }
 
     .moj-search__button {
@@ -180,8 +175,8 @@
     }
 
     @include govuk-media-query($until: tablet) {
-      .govuk-form-group {
-        flex: 1 1 100%;
+      .moj-search__input-wrapper > .moj-search__input {
+        flex: 1 1 auto;
       }
     }
   }
@@ -308,15 +303,15 @@
   }
 
   .v3-search-flush--full-width {
-    .govuk-form-group {
-      flex: 1 1 100%;
+    .moj-search__input-wrapper > .moj-search__input {
+      flex: 1 1 auto;
     }
   }
 
   // Homepage producer-search container — a light-grey card holding the inline
   // search results beneath the input.
   .app-homepage-search {
-    background-color: govuk-colour("light-grey");
+    background-color: govuk-colour("black", $variant: "tint-95");
     padding: govuk-spacing(4);
   }
 
@@ -329,14 +324,14 @@
   }
 
   .v3-tile {
-    border: 1px solid $govuk-border-colour;
+    border: 1px solid govuk-functional-colour(border);
     margin-bottom: govuk-spacing(4);
     height: 100%;
   }
 
   // Full-width light-grey title strip at the top of a tile.
   .v3-tile__title {
-    background-color: govuk-colour("light-grey");
+    background-color: govuk-colour("black", $variant: "tint-95");
     padding: govuk-spacing(3) govuk-spacing(4);
     margin-bottom: 0;
   }
@@ -350,7 +345,7 @@
   // stat tiles inside carry no bottom margin on desktop so bottom padding stays
   // even.
   .v3-progress-panel {
-    border: 1px solid $govuk-border-colour;
+    border: 1px solid govuk-functional-colour(border);
 
     @include govuk-media-query($until: tablet) {
       .govuk-grid-column-one-third {
@@ -364,10 +359,10 @@
   // Status stat tile — big count + label with a coloured top strip, used for
   // the registration progress breakdown.
   .v3-stat-tile {
-    border-top: 4px solid $govuk-border-colour;
+    border-top: 4px solid govuk-functional-colour(border);
     padding: govuk-spacing(3) 0 0;
 
-    &--grey { border-top-color: govuk-colour("mid-grey"); }
+    &--grey { border-top-color: govuk-colour("black", $variant: "tint-80"); }
     &--blue { border-top-color: govuk-colour("blue"); }
     &--green { border-top-color: govuk-colour("green"); }
   }
@@ -389,7 +384,7 @@
     background: none;
     padding: 0;
     cursor: pointer;
-    color: $govuk-link-colour;
+    color: govuk-functional-colour(link);
     @include govuk-link-common;
     @include govuk-link-style-no-visited-state;
     font-family: inherit;
@@ -397,7 +392,7 @@
   }
 
   .v3-action-bar {
-    background-color: govuk-colour("light-grey");
+    background-color: govuk-colour("black", $variant: "tint-95");
     padding: govuk-spacing(3);
     display: flex;
     flex-wrap: wrap;
@@ -440,16 +435,6 @@
   color: black;
   text-decoration: none;
   }
-}
-
-.govuk-tag--black {
-  background-color: black;
-  color: white;
-}
-
-.govuk-tag--dark-grey {
-  background-color: govuk-colour("dark-grey");
-  color: white;
 }
 
 
@@ -516,7 +501,7 @@
 
   .govuk-modal {
     background-color: #ffffff;
-    border: 1px solid $govuk-border-colour;
+    border: 1px solid govuk-functional-colour(border);
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     max-width: 600px;
     width: 100%;
@@ -535,7 +520,7 @@
 
   .govuk-modal__header {
     padding: govuk-spacing(4);
-    border-bottom: 1px solid $govuk-border-colour;
+    border-bottom: 1px solid govuk-functional-colour(border);
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
@@ -573,7 +558,7 @@
   .govuk-modal__close-icon {
     width: 24px;
     height: 24px;
-    fill: $govuk-text-colour;
+    fill: govuk-functional-colour(text);
   }
 
   .govuk-modal__body {
@@ -584,7 +569,7 @@
 
   .govuk-modal__footer {
     padding: govuk-spacing(4);
-    border-top: 1px solid $govuk-border-colour;
+    border-top: 1px solid govuk-functional-colour(border);
     flex-shrink: 0;
   }
 
@@ -617,14 +602,14 @@
 
     @include govuk-media-query($from: tablet) {
       width: 100%;
-      box-shadow: inset 0 -1px 0 $govuk-border-colour;
+      box-shadow: inset 0 -1px 0 govuk-functional-colour(border);
     }
   }
 
   .moj-sub-navigation__item {
     display: block;
     margin-top: -1px;
-    box-shadow: inset 0 -1px 0 $govuk-border-colour;
+    box-shadow: inset 0 -1px 0 govuk-functional-colour(border);
     @include govuk-font(19);
 
     &:last-child {
@@ -661,11 +646,11 @@
 
     &:link,
     &:visited {
-      color: $govuk-link-colour;
+      color: govuk-functional-colour(link);
     }
 
     &:hover {
-      color: $govuk-link-hover-colour;
+      color: govuk-functional-colour(link-hover);
     }
 
     &:focus {
@@ -718,14 +703,14 @@
     border: none;
     padding: 0;
     margin-left: govuk-spacing(2);
-    color: $govuk-link-colour;
+    color: govuk-functional-colour(link);
     text-decoration: underline;
     cursor: pointer;
     font-family: inherit;
     font-size: inherit;
 
     &:hover {
-      color: $govuk-link-hover-colour;
+      color: govuk-functional-colour(link-hover);
     }
 
     &:focus {
@@ -738,8 +723,8 @@
   // Design variant: Top filter bar (certificates--top-filters)
   // ============================================================
   .v3-top-filter-bar {
-    background-color: govuk-colour("light-grey");
-    border: 1px solid $govuk-border-colour;
+    background-color: govuk-colour("black", $variant: "tint-95");
+    border: 1px solid govuk-functional-colour(border);
     padding: govuk-spacing(3);
     display: flex;
     flex-wrap: wrap;
@@ -768,15 +753,15 @@
   // Design variant: Task-first quick filters (certificates--task-filters)
   // ============================================================
   .v3-combined-filter-panel {
-    background-color: govuk-colour("light-grey");
-    border: 1px solid $govuk-border-colour;
+    background-color: govuk-colour("black", $variant: "tint-95");
+    border: 1px solid govuk-functional-colour(border);
     padding: govuk-spacing(3);
   }
 
   .v3-segment-row {
     margin-bottom: govuk-spacing(3);
     padding-bottom: govuk-spacing(3);
-    border-bottom: 1px solid $govuk-border-colour;
+    border-bottom: 1px solid govuk-functional-colour(border);
 
     .govuk-fieldset__legend {
       float: left;
@@ -830,13 +815,13 @@
     // MoJ filter panel structural styles
     // (complements any moj-frontend CSS already loaded)
     .moj-filter {
-      border: 1px solid $govuk-border-colour;
+      border: 1px solid govuk-functional-colour(border);
       margin-bottom: govuk-spacing(6);
     }
 
     .moj-filter__header {
-      background-color: govuk-colour("light-grey");
-      border-bottom: 1px solid $govuk-border-colour;
+      background-color: govuk-colour("black", $variant: "tint-95");
+      border-bottom: 1px solid govuk-functional-colour(border);
       padding: govuk-spacing(3);
       display: flex;
       justify-content: space-between;
@@ -859,7 +844,7 @@
     .moj-filter__selected {
       margin-bottom: govuk-spacing(4);
       padding-bottom: govuk-spacing(4);
-      border-bottom: 1px solid $govuk-border-colour;
+      border-bottom: 1px solid govuk-functional-colour(border);
     }
 
     .moj-filter__selected-heading {
@@ -904,10 +889,10 @@
       }
 
       &:focus {
-        outline: 3px solid $govuk-focus-colour;
+        outline: 3px solid govuk-functional-colour(focus);
         outline-offset: 0;
         color: govuk-colour("black");
-        background-color: $govuk-focus-colour;
+        background-color: govuk-functional-colour(focus);
       }
     }
   }
@@ -917,14 +902,14 @@
   // ============================================
 
   .v3-activity-entry {
-    border: 1px solid $govuk-border-colour;
-    border-left: 5px solid govuk-colour("dark-grey");
+    border: 1px solid govuk-functional-colour(border);
+    border-left: 5px solid govuk-colour("black", $variant: "tint-25");
     padding: govuk-spacing(3);
     margin-bottom: govuk-spacing(4);
 
     &--email { border-left-color: govuk-colour("blue"); }
-    &--guidance { border-left-color: govuk-colour("turquoise"); }
-    &--contact { border-left-color: govuk-colour("turquoise"); }
+    &--guidance { border-left-color: govuk-colour("teal"); }
+    &--contact { border-left-color: govuk-colour("teal"); }
     &--queried { border-left-color: govuk-colour("purple"); }
     &--reminder { border-left-color: govuk-colour("yellow"); }
     &--cancelled { border-left-color: govuk-colour("red"); }
@@ -941,7 +926,7 @@
 
   .v3-activity-meta {
     @include govuk-font($size: 16);
-    color: $govuk-secondary-text-colour;
+    color: govuk-functional-colour(secondary-text);
   }
 
   .v3-activity-content {
@@ -961,10 +946,10 @@
 
   // Dark grey notification banner variant
   .v3-notification-banner--grey {
-    border-color: govuk-colour("dark-grey");
+    border-color: govuk-colour("black", $variant: "tint-25");
 
     .govuk-notification-banner__header {
-      background-color: govuk-colour("dark-grey");
+      background-color: govuk-colour("black", $variant: "tint-25");
     }
   }
 
@@ -996,8 +981,8 @@
   // Department identity, GOV.UK org-logo pattern: green keyline + crest + name.
   .v3-email-preview__org {
     background-color: govuk-colour("white");
-    border-left: 1px solid $govuk-border-colour;
-    border-right: 1px solid $govuk-border-colour;
+    border-left: 1px solid govuk-functional-colour(border);
+    border-right: 1px solid govuk-functional-colour(border);
     padding: govuk-spacing(4) 48px 0;
   }
 
@@ -1023,14 +1008,14 @@
 
   .v3-email-preview__meta {
     background-color: #f8f8f8;
-    border-left: 1px solid $govuk-border-colour;
-    border-right: 1px solid $govuk-border-colour;
+    border-left: 1px solid govuk-functional-colour(border);
+    border-right: 1px solid govuk-functional-colour(border);
     padding: govuk-spacing(3) 48px;
 
     p {
-      @include govuk-font($size: 14);
+      @include govuk-font($size: 16);
       margin-bottom: govuk-spacing(1);
-      color: govuk-colour("dark-grey");
+      color: govuk-colour("black", $variant: "tint-25");
     }
 
     strong {
@@ -1041,9 +1026,9 @@
 
   .v3-email-preview__body {
     background-color: govuk-colour("white");
-    border-left: 1px solid $govuk-border-colour;
-    border-right: 1px solid $govuk-border-colour;
-    border-bottom: 1px solid $govuk-border-colour;
+    border-left: 1px solid govuk-functional-colour(border);
+    border-right: 1px solid govuk-functional-colour(border);
+    border-bottom: 1px solid govuk-functional-colour(border);
     padding: 48px;
 
     // Override GOV.UK font to look more like a real email
@@ -1053,7 +1038,7 @@
 
     hr {
       border: 0;
-      border-top: 1px solid $govuk-border-colour;
+      border-top: 1px solid govuk-functional-colour(border);
       margin: govuk-spacing(5) 0;
     }
   }
@@ -1080,12 +1065,12 @@
   // them, and because a chart colour is a role — the palette is where the
   // value lives.
   // https://design-system.service.gov.uk/styles/colour/
-  $v3-chart-grey:      govuk-colour("mid-grey");
+  $v3-chart-grey:      govuk-colour("black", $variant: "tint-80");
   $v3-chart-blue:      govuk-colour("blue");
   $v3-chart-green:     govuk-colour("green");
   $v3-chart-red:       govuk-colour("red");
   $v3-chart-orange:    govuk-colour("orange");
-  $v3-chart-dark-grey: govuk-colour("dark-grey");
+  $v3-chart-dark-grey: govuk-colour("black", $variant: "tint-25");
 
   .v3-progress-dashboard {
     padding: 0;
@@ -1093,7 +1078,7 @@
 
   // Individual data viz card — light grey border, no background
   .v3-progress-card {
-    border: 1px solid $govuk-border-colour;
+    border: 1px solid govuk-functional-colour(border);
     padding: govuk-spacing(4);
     overflow: hidden;
   }
@@ -1129,8 +1114,8 @@
   }
 
   .v3-progress-card__header--grey {
-    background-color: govuk-colour("light-grey");
-    color: govuk-colour("dark-grey");
+    background-color: govuk-colour("black", $variant: "tint-95");
+    color: govuk-colour("black", $variant: "tint-25");
   }
 
   .v3-progress-card__header--blue {
@@ -1178,42 +1163,42 @@
   }
 
   .v3-half-doughnut__arc--grey {
-    background: conic-gradient(from 0.75turn, $v3-chart-grey var(--gradient-stop), govuk-colour("light-grey") var(--gradient-stop));
+    background: conic-gradient(from 0.75turn, $v3-chart-grey var(--gradient-stop), govuk-colour("black", $variant: "tint-95") var(--gradient-stop));
   }
 
   .v3-half-doughnut__arc--blue {
-    background: conic-gradient(from 0.75turn, $v3-chart-blue var(--gradient-stop), govuk-colour("light-grey") var(--gradient-stop));
+    background: conic-gradient(from 0.75turn, $v3-chart-blue var(--gradient-stop), govuk-colour("black", $variant: "tint-95") var(--gradient-stop));
   }
 
   .v3-half-doughnut__arc--green {
-    background: conic-gradient(from 0.75turn, $v3-chart-green var(--gradient-stop), govuk-colour("light-grey") var(--gradient-stop));
+    background: conic-gradient(from 0.75turn, $v3-chart-green var(--gradient-stop), govuk-colour("black", $variant: "tint-95") var(--gradient-stop));
   }
 
   .v3-half-doughnut__arc--red {
-    background: conic-gradient(from 0.75turn, $v3-chart-red var(--gradient-stop), govuk-colour("light-grey") var(--gradient-stop));
+    background: conic-gradient(from 0.75turn, $v3-chart-red var(--gradient-stop), govuk-colour("black", $variant: "tint-95") var(--gradient-stop));
   }
 
   .v3-half-doughnut__arc--dark-grey {
-    background: conic-gradient(from 0.75turn, $v3-chart-dark-grey var(--gradient-stop), govuk-colour("light-grey") var(--gradient-stop));
+    background: conic-gradient(from 0.75turn, $v3-chart-dark-grey var(--gradient-stop), govuk-colour("black", $variant: "tint-95") var(--gradient-stop));
   }
 
   // Inverted half-doughnut — accent colour fills from the right side inward,
   // so the coloured area represents the problem/outstanding amount.
   .v3-half-doughnut__arc--inverted {
     &.v3-half-doughnut__arc--blue {
-      background: conic-gradient(from 0.75turn, govuk-colour("light-grey") calc(50% - var(--gradient-stop)), $v3-chart-blue calc(50% - var(--gradient-stop)));
+      background: conic-gradient(from 0.75turn, govuk-colour("black", $variant: "tint-95") calc(50% - var(--gradient-stop)), $v3-chart-blue calc(50% - var(--gradient-stop)));
     }
 
     &.v3-half-doughnut__arc--grey {
-      background: conic-gradient(from 0.75turn, govuk-colour("light-grey") calc(50% - var(--gradient-stop)), $v3-chart-grey calc(50% - var(--gradient-stop)));
+      background: conic-gradient(from 0.75turn, govuk-colour("black", $variant: "tint-95") calc(50% - var(--gradient-stop)), $v3-chart-grey calc(50% - var(--gradient-stop)));
     }
 
     &.v3-half-doughnut__arc--green {
-      background: conic-gradient(from 0.75turn, govuk-colour("light-grey") calc(50% - var(--gradient-stop)), $v3-chart-green calc(50% - var(--gradient-stop)));
+      background: conic-gradient(from 0.75turn, govuk-colour("black", $variant: "tint-95") calc(50% - var(--gradient-stop)), $v3-chart-green calc(50% - var(--gradient-stop)));
     }
 
     &.v3-half-doughnut__arc--red {
-      background: conic-gradient(from 0.75turn, govuk-colour("light-grey") calc(50% - var(--gradient-stop)), $v3-chart-red calc(50% - var(--gradient-stop)));
+      background: conic-gradient(from 0.75turn, govuk-colour("black", $variant: "tint-95") calc(50% - var(--gradient-stop)), $v3-chart-red calc(50% - var(--gradient-stop)));
     }
   }
 
@@ -1243,7 +1228,7 @@
     text-align: center;
     @include govuk-font($size: 16);
     line-height: 1.3;
-    color: $govuk-secondary-text-colour;
+    color: govuk-functional-colour(secondary-text);
     margin-top: govuk-spacing(1);
     margin-bottom: 0;
   }
@@ -1258,7 +1243,7 @@
   .v3-big-stat__number {
     @include govuk-font($size: 80, $weight: bold);
     line-height: 1;
-    color: $govuk-text-colour;
+    color: govuk-functional-colour(text);
   }
 
   // The report's cards, where the figure that leads is the total above them
@@ -1277,13 +1262,13 @@
 
   .v3-big-stat__percent {
     @include govuk-font($size: 24);
-    color: $govuk-secondary-text-colour;
+    color: govuk-functional-colour(secondary-text);
     margin-top: govuk-spacing(1);
   }
 
   .v3-big-stat__denominator {
     @include govuk-font($size: 19);
-    color: $govuk-secondary-text-colour;
+    color: govuk-functional-colour(secondary-text);
     margin-top: govuk-spacing(3);
     margin-bottom: govuk-spacing(1);
   }
@@ -1355,7 +1340,7 @@
 
   .v3-full-doughnut__centre-label {
     @include govuk-font($size: 16);
-    color: $govuk-secondary-text-colour;
+    color: govuk-functional-colour(secondary-text);
     display: block;
     margin-top: govuk-spacing(1);
   }
@@ -1370,7 +1355,7 @@
       display: flex;
     }
     @include govuk-font($size: 16, $weight: bold);
-    background-color: $govuk-text-colour;
+    background-color: govuk-functional-colour(text);
     color: govuk-colour("white");
     padding: govuk-spacing(1) govuk-spacing(2);
     border-radius: 4px;
@@ -1409,23 +1394,23 @@
   }
 
   .v3-card-doughnut__ring--grey {
-    background: conic-gradient($v3-chart-grey 0% var(--fill), govuk-colour("light-grey") var(--fill) 100%);
+    background: conic-gradient($v3-chart-grey 0% var(--fill), govuk-colour("black", $variant: "tint-95") var(--fill) 100%);
   }
 
   .v3-card-doughnut__ring--blue {
-    background: conic-gradient($v3-chart-blue 0% var(--fill), govuk-colour("light-grey") var(--fill) 100%);
+    background: conic-gradient($v3-chart-blue 0% var(--fill), govuk-colour("black", $variant: "tint-95") var(--fill) 100%);
   }
 
   .v3-card-doughnut__ring--green {
-    background: conic-gradient($v3-chart-green 0% var(--fill), govuk-colour("light-grey") var(--fill) 100%);
+    background: conic-gradient($v3-chart-green 0% var(--fill), govuk-colour("black", $variant: "tint-95") var(--fill) 100%);
   }
 
   .v3-card-doughnut__ring--red {
-    background: conic-gradient($v3-chart-red 0% var(--fill), govuk-colour("light-grey") var(--fill) 100%);
+    background: conic-gradient($v3-chart-red 0% var(--fill), govuk-colour("black", $variant: "tint-95") var(--fill) 100%);
   }
 
   .v3-card-doughnut__ring--dark-grey {
-    background: conic-gradient($v3-chart-dark-grey 0% var(--fill), govuk-colour("light-grey") var(--fill) 100%);
+    background: conic-gradient($v3-chart-dark-grey 0% var(--fill), govuk-colour("black", $variant: "tint-95") var(--fill) 100%);
   }
 
   // Inverted ring — accent colour fills the REMAINING portion (100% - fill),
@@ -1433,19 +1418,19 @@
   // Grey fills clockwise from 0 showing resolved progress.
   .v3-card-doughnut__ring--inverted {
     &.v3-card-doughnut__ring--blue {
-      background: conic-gradient(govuk-colour("light-grey") 0% calc(100% - var(--fill)), $v3-chart-blue calc(100% - var(--fill)) 100%);
+      background: conic-gradient(govuk-colour("black", $variant: "tint-95") 0% calc(100% - var(--fill)), $v3-chart-blue calc(100% - var(--fill)) 100%);
     }
 
     &.v3-card-doughnut__ring--grey {
-      background: conic-gradient(govuk-colour("light-grey") 0% calc(100% - var(--fill)), $v3-chart-grey calc(100% - var(--fill)) 100%);
+      background: conic-gradient(govuk-colour("black", $variant: "tint-95") 0% calc(100% - var(--fill)), $v3-chart-grey calc(100% - var(--fill)) 100%);
     }
 
     &.v3-card-doughnut__ring--green {
-      background: conic-gradient(govuk-colour("light-grey") 0% calc(100% - var(--fill)), $v3-chart-green calc(100% - var(--fill)) 100%);
+      background: conic-gradient(govuk-colour("black", $variant: "tint-95") 0% calc(100% - var(--fill)), $v3-chart-green calc(100% - var(--fill)) 100%);
     }
 
     &.v3-card-doughnut__ring--red {
-      background: conic-gradient(govuk-colour("light-grey") 0% calc(100% - var(--fill)), $v3-chart-red calc(100% - var(--fill)) 100%);
+      background: conic-gradient(govuk-colour("black", $variant: "tint-95") 0% calc(100% - var(--fill)), $v3-chart-red calc(100% - var(--fill)) 100%);
     }
   }
 
@@ -1484,8 +1469,8 @@
   }
 
   .v3-card-doughnut__count {
-    @include govuk-font($size: 14);
-    color: $govuk-secondary-text-colour;
+    @include govuk-font($size: 16);
+    color: govuk-functional-colour(secondary-text);
     display: block;
     margin-top: govuk-spacing(1);
   }
@@ -1523,13 +1508,13 @@
     cursor: pointer;
     border-radius: 4px;
     &:focus {
-      outline: $govuk-focus-width solid $govuk-focus-colour;
+      outline: $govuk-focus-width solid govuk-functional-colour(focus);
       outline-offset: 0;
       box-shadow: inset 0 0 0 0;
     }
 
     &[aria-pressed="true"] {
-      background-color: govuk-colour("light-grey");
+      background-color: govuk-colour("black", $variant: "tint-95");
     }
   }
 
@@ -1594,7 +1579,7 @@
     display: block;
     width: 100%;
     height: 20px;
-    background-color: govuk-colour("light-grey");
+    background-color: govuk-colour("black", $variant: "tint-95");
   }
 
   .v3-report-bars__fill {
@@ -1670,7 +1655,7 @@
   }
 
   .v3-report-figure {
-    border-left: 4px solid $govuk-border-colour;
+    border-left: 4px solid govuk-functional-colour(border);
     padding-left: govuk-spacing(3);
 
     // 32px, not a spacing step: govuk-spacing(4) at 20px let the figures run
@@ -1696,9 +1681,9 @@
     position: sticky;
     bottom: 0;
     z-index: 100;
-    background-color: govuk-colour("light-grey");
-    border-top: 1px solid $govuk-border-colour;
-    border-bottom: 1px solid $govuk-border-colour;
+    background-color: govuk-colour("black", $variant: "tint-95");
+    border-top: 1px solid govuk-functional-colour(border);
+    border-bottom: 1px solid govuk-functional-colour(border);
     padding: govuk-spacing(6) 0;
     margin-top: govuk-spacing(6);
     margin-left: calc(-50vw + 50%);
@@ -1724,7 +1709,7 @@
     &__stat {
       flex: 1;
       padding: govuk-spacing(4);
-      border: 1px solid govuk-colour("mid-grey");
+      border: 1px solid govuk-colour("black", $variant: "tint-80");
       text-align: center;
     }
 
@@ -1738,7 +1723,7 @@
     &__label {
       display: block;
       @include govuk-font($size: 19);
-      color: $govuk-secondary-text-colour;
+      color: govuk-functional-colour(secondary-text);
     }
 
     &__number--orange {
@@ -1756,8 +1741,8 @@
     margin-left: govuk-spacing(1);
     padding: 1px 6px;
     border-radius: 2px;
-    background-color: govuk-colour("light-grey");
-    color: $govuk-text-colour;
+    background-color: govuk-colour("black", $variant: "tint-95");
+    color: govuk-functional-colour(text);
   }
 
   .v3-tab-count--action {
@@ -1787,8 +1772,8 @@
     left: 0;
     right: 0;
     z-index: 100;
-    background-color: govuk-colour("light-grey");
-    border-top: 1px solid $govuk-border-colour;
+    background-color: govuk-colour("black", $variant: "tint-95");
+    border-top: 1px solid govuk-functional-colour(border);
     padding: govuk-spacing(5) 0;
     box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.05);
 
@@ -1820,10 +1805,10 @@
   }
 
   .v3-view-switch__option {
-    color: $govuk-secondary-text-colour;
+    color: govuk-functional-colour(secondary-text);
 
     &--active {
-      color: $govuk-text-colour;
+      color: govuk-functional-colour(text);
       font-weight: 700;
     }
   }
@@ -1848,7 +1833,7 @@
     display: inline-block;
     width: 44px;
     height: 24px;
-    background-color: govuk-colour("mid-grey");
+    background-color: govuk-colour("black", $variant: "tint-80");
     border-radius: 12px;
     transition: background-color 0.15s ease-in-out;
 
@@ -1867,7 +1852,7 @@
   }
 
   .v3-view-switch__input:checked + .v3-view-switch__track {
-    background-color: $govuk-link-colour;
+    background-color: govuk-functional-colour(link);
 
     &::before {
       transform: translateX(20px);
@@ -1875,15 +1860,15 @@
   }
 
   .v3-view-switch__input:focus + .v3-view-switch__track {
-    outline: 3px solid $govuk-focus-colour;
+    outline: 3px solid govuk-functional-colour(focus);
     outline-offset: 0;
   }
 
   // Grey variant of MoJ notification badge — used on neutral counts
   // (e.g. Pending tab) where the default red would over-signal urgency.
   .moj-notification-badge--grey {
-    outline-color: govuk-colour("dark-grey");
-    background-color: govuk-colour("dark-grey");
+    outline-color: govuk-colour("black", $variant: "tint-25");
+    background-color: govuk-colour("black", $variant: "tint-25");
   }
 }
 
@@ -1898,21 +1883,6 @@ body:has(.v3-sticky-actions) {
   }
 }
 
-// Vertically align the header navigation (Sign out) with the service name.
-// In the rebrand, GOV.UK zeroes the nav's top padding when a service name is
-// present, so the link sits at the top of the bar. Restore the standalone nav
-// rhythm (+/-7px offset) so it aligns to the GOV.UK logo baseline like the
-// service name. Targets the --rebranded class on <html> (an ancestor of .v3),
-// so it must sit outside the .v3 wrapper. The regulator-index page is the only
-// rebranded page, so this is effectively page-scoped.
-.govuk-template--rebranded .govuk-header__service-name + .govuk-header__navigation {
-  @include govuk-media-query($from: desktop) {
-    padding-top: govuk-spacing(3) + 7px;
-    padding-bottom: govuk-spacing(3) - 7px;
-  }
-}
-
-
 // ============================================
 // Data comparison POC (caseworking milestone)
 // Summary panel + GitHub-PR-style side-by-side diff.
@@ -1924,8 +1894,8 @@ body:has(.v3-sticky-actions) {
   .v3-summary {
     padding: govuk-spacing(3) govuk-spacing(4);
     margin-bottom: govuk-spacing(6);
-    border-left: 5px solid $govuk-border-colour;
-    background: govuk-colour("light-grey");
+    border-left: 5px solid govuk-functional-colour(border);
+    background: govuk-colour("black", $variant: "tint-95");
   }
   .v3-summary--bad  { border-left-color: govuk-colour("red");   background: #fbeceb; }
   .v3-summary--warn { border-left-color: #b35900;               background: #fdf3e8; }
@@ -1983,12 +1953,12 @@ body:has(.v3-sticky-actions) {
     padding: 0;
     border: 0;
     background: none;
-    color: $govuk-link-colour;
+    color: govuk-functional-colour(link);
     text-decoration: underline;
     cursor: pointer;
 
     &:hover {
-      color: $govuk-link-hover-colour;
+      color: govuk-functional-colour(link-hover);
     }
 
     &:focus {
@@ -2002,7 +1972,7 @@ body:has(.v3-sticky-actions) {
   // below. The inner .govuk-width-container keeps its content aligned with the
   // rest of the page.
   .cc-producer-header {
-    background-color: govuk-tint(#00a33b, 90%);
+    background-color: govuk-colour("green", $variant: "tint-95");
     padding-top: govuk-spacing(2);
     padding-bottom: govuk-spacing(4);
   }
@@ -2025,7 +1995,7 @@ body:has(.v3-sticky-actions) {
   // Wraps the three summary lists (overview, files, payment) in one bordered
   // container under a single heading.
   .cc-submission-panel {
-    border: 1px solid $govuk-border-colour;
+    border: 1px solid govuk-functional-colour(border);
     padding: govuk-spacing(4);
 
     // The last summary list/heading inside the panel keeps the bottom padding
@@ -2042,8 +2012,8 @@ body:has(.v3-sticky-actions) {
   // link, caption, name, overview list) from the sectioned content under the
   // sub-navigation.
   .v3-detail-header {
-    background-color: govuk-colour("light-grey");
-    border-bottom: 1px solid $govuk-border-colour;
+    background-color: govuk-colour("black", $variant: "tint-95");
+    border-bottom: 1px solid govuk-functional-colour(border);
     padding-top: govuk-spacing(2);
     padding-bottom: govuk-spacing(2);
 

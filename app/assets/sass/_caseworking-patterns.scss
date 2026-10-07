@@ -56,11 +56,11 @@ $cw-context-strip: #e7f4eb;
   // Nav items (Manage account, Sign out) take the GOV.UK link colour; the
   // service name stays bold black (no serviceUrl, so it renders as text).
   .govuk-service-navigation__item .govuk-service-navigation__link {
-    color: $govuk-link-colour;
+    color: govuk-functional-colour(link);
 
     &:link,
     &:visited {
-      color: $govuk-link-colour;
+      color: govuk-functional-colour(link);
     }
   }
 }
@@ -98,13 +98,13 @@ $cw-context-strip: #e7f4eb;
     li {
       margin: 0;
       font-size: 19px;
-      color: $govuk-text-colour;
+      color: govuk-functional-colour(text);
 
       // Vertical pipe separating identity items.
       & + li::before {
         content: "|";
         margin: 0 govuk-spacing(3);
-        color: govuk-colour("mid-grey");
+        color: govuk-colour("black", $variant: "tint-80");
       }
     }
   }
@@ -154,7 +154,7 @@ $cw-context-strip: #e7f4eb;
       flex: 0 0 auto;
       font-size: 16px;
       font-weight: 700;
-      color: $govuk-secondary-text-colour;
+      color: govuk-functional-colour(secondary-text);
 
       &::after {
         content: ":";
@@ -179,7 +179,7 @@ $cw-context-strip: #e7f4eb;
 // -----------------------------------------------------------------------------
 .cw-priority-tasks {
   background-color: govuk-colour("white");
-  border: 1px solid $govuk-border-colour;
+  border: 1px solid govuk-functional-colour(border);
   padding: 0 govuk-spacing(4);
   margin-top: govuk-spacing(4);
 
@@ -200,7 +200,7 @@ $cw-context-strip: #e7f4eb;
     justify-content: space-between;
     gap: govuk-spacing(4);
     padding: govuk-spacing(3) 0;
-    border-top: 1px solid $govuk-border-colour;
+    border-top: 1px solid govuk-functional-colour(border);
 
     &:first-child {
       border-top: 0;
@@ -219,7 +219,7 @@ $cw-context-strip: #e7f4eb;
 
   &__reason {
     @include govuk-font($size: 16);
-    color: $govuk-secondary-text-colour;
+    color: govuk-functional-colour(secondary-text);
     margin-top: 2px;
   }
 
@@ -245,7 +245,7 @@ $cw-context-strip: #e7f4eb;
 
   .govuk-service-navigation {
     background-color: govuk-colour("white");
-    border-bottom: 1px solid $govuk-border-colour;
+    border-bottom: 1px solid govuk-functional-colour(border);
   }
 
   // Recolour the active item's keyline to Defra green (instead of GOV.UK blue).
@@ -254,7 +254,7 @@ $cw-context-strip: #e7f4eb;
   }
 
   .govuk-service-navigation__active-fallback {
-    color: $govuk-text-colour;
+    color: govuk-functional-colour(text);
   }
 }
 
@@ -271,7 +271,7 @@ $cw-context-strip: #e7f4eb;
 // actioning (e.g. a pending registration year) so it draws the eye.
 // -----------------------------------------------------------------------------
 .cw-col--pending {
-  background-color: govuk-colour("light-grey");
+  background-color: govuk-colour("black", $variant: "tint-95");
   border-left: 4px solid govuk-colour("blue");
 }
 

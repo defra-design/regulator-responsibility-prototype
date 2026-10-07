@@ -52,7 +52,7 @@ $defra-internal-nav-background: defra-internal-tint($defra-internal-brand, 92%);
 $defra-internal-link: govuk-colour("green");
 
 // Hover, the way the Design System does it: the link colour shaded down, so the
-// link darkens rather than changing hue. govuk-frontend pairs `$govuk-link-colour`
+// link darkens rather than changing hue. govuk-frontend pairs `govuk-functional-colour(link)`
 // with dark-blue; there is no "dark green" in the palette, so it is shaded here
 // by the same order of magnitude.
 $defra-internal-link-hover: defra-internal-shade($defra-internal-link, 40%);
@@ -319,7 +319,7 @@ $defra-internal-crest: govuk-image-url("govuk-crest.svg");
   // nothing. Stated rather than inherited — the DWP frontend plugin styles bare
   // `p` and `li`, and a declaration that matches the element beats an inherited
   // value whatever its specificity.
-  @include govuk-text-colour;
+  color: govuk-functional-colour(text);
   margin: 0 0 0 govuk-spacing(4);
   padding: 0;
   list-style: none;
@@ -409,7 +409,7 @@ body:has(> .defra-internal-footer) {
   @include govuk-font($size: 16);
   @include govuk-responsive-padding(6, "top");
   @include govuk-responsive-padding(6, "bottom");
-  border-top: 1px solid govuk-colour("mid-grey");
+  border-top: 1px solid govuk-colour("black", $variant: "tint-80");
   background-color: govuk-colour("white");
 
   // Footer links reuse the GDS link behaviour wholesale — underline thickness
@@ -431,7 +431,7 @@ body:has(> .defra-internal-footer) {
     // govuk-link-common's :focus rule and match it on specificity, so they
     // would otherwise win while the link is focused.
     &:focus {
-      color: $govuk-focus-text-colour;
+      color: govuk-functional-colour(focus-text);
     }
   }
 

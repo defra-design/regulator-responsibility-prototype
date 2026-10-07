@@ -31,23 +31,6 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
 @import "scenarios.scss";
 @import "print.scss";
 
-// Teal tag colour for "Accepted" status across the prototype.
-// GOV.UK Frontend ships this teal as "turquoise"; alias it as --teal and
-// follow the same shade/tint method the built-in tag colours use.
-.govuk-tag--teal {
-  color: govuk-shade(govuk-colour("turquoise"), 60%);
-  background-color: govuk-tint(govuk-colour("turquoise"), 80%);
-}
-
-// Ensure sign out link floats to the right in header
-.govuk-header__navigation {
-  float: right !important;
-}
-
-.govuk-header__navigation-list {
-  margin-bottom: 0 !important;
-}
-
 
 // Phase banner: stretch content so "Clear session data" can sit on the right
 .index__phase-banner .govuk-phase-banner__content {
@@ -67,8 +50,8 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
 }
 
 .index__container {
-    background-color:  govuk-colour("light-grey");
-    border: 1px solid $govuk-border-colour;
+    background-color:  govuk-colour("black", $variant: "tint-95");
+    border: 1px solid govuk-functional-colour(border);
     padding: govuk-spacing(6);
     margin-bottom:  govuk-spacing(6);
 }
@@ -88,8 +71,8 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
     }
 
     &--turquoise {
-        background-color: govuk-colour("turquoise");
-        border: 1px solid govuk-colour("turquoise");
+        background-color: govuk-colour("teal");
+        border: 1px solid govuk-colour("teal");
     }
 
     &--purple {
@@ -109,7 +92,7 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
 }
 
 .index__container--experiments {
-    background-color: govuk-colour("light-grey");
+    background-color: govuk-colour("black", $variant: "tint-95");
     border: none;
     padding: govuk-spacing(6);
     margin-bottom: govuk-spacing(6);
@@ -134,7 +117,7 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
 // bottom edge.
 .index__card--milestone {
     background-color: #F2F6F5;
-    border: 1px solid govuk-shade(govuk-colour("light-grey"), 12);
+    border: 1px solid govuk-colour("black", $variant: "tint-80");
     border-bottom-width: 4px;
     padding: govuk-spacing(4);
     box-sizing: border-box;
@@ -168,7 +151,7 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
 }
 
 .index__ladder-scale {
-    color: $govuk-secondary-text-colour;
+    color: govuk-functional-colour(secondary-text);
     margin-bottom: govuk-spacing(2);
 }
 
@@ -188,7 +171,7 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
         top: 0;
         bottom: 0;
         width: 2px;
-        background-color: $govuk-border-colour;
+        background-color: govuk-functional-colour(border);
     }
 
     &:last-child {
@@ -208,8 +191,8 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
     height: 40px;
     box-sizing: border-box;
     background-color: govuk-colour("white");
-    border: 2px solid $govuk-border-colour;
-    color: $govuk-secondary-text-colour;
+    border: 2px solid govuk-functional-colour(border);
+    color: govuk-functional-colour(secondary-text);
     text-align: center;
     line-height: 36px;
     font-weight: bold;
@@ -265,7 +248,7 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
     display: block;
     width: 80px;
     height: 80px;
-    color: $govuk-secondary-text-colour;
+    color: govuk-functional-colour(secondary-text);
 }
 
 // The option being settled: larger, and in the green its marker carries.
@@ -276,8 +259,8 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
 }
 
 .index__container--variants {
-    background-color: govuk-colour("light-grey");
-    border: 1px solid $govuk-border-colour;
+    background-color: govuk-colour("black", $variant: "tint-95");
+    border: 1px solid govuk-functional-colour(border);
     padding: govuk-spacing(4);
 }
 
@@ -312,7 +295,7 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
   // Light grey header row. Every cell gets a small left inset so the header
   // text and the cells under it stay lined up against the grey.
   .govuk-table__header {
-    background-color: govuk-colour("light-grey");
+    background-color: govuk-colour("black", $variant: "tint-95");
   }
 
   .govuk-table__header,
@@ -328,9 +311,9 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
 .app-doc .change__mermaid {
   margin-top: 0;
   padding: govuk-spacing(4);
-  border: 1px solid $govuk-border-colour;
+  border: 1px solid govuk-functional-colour(border);
   background-color: #fff;
-  color: $govuk-text-colour;
+  color: govuk-functional-colour(text);
   font-family: inherit;
   white-space: pre-wrap;
 }
@@ -340,7 +323,7 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
 .bug__prose blockquote {
   margin: govuk-spacing(4) 0;
   padding: govuk-spacing(3);
-  border-left: 10px solid $govuk-border-colour;
+  border-left: 10px solid govuk-functional-colour(border);
 
   > :last-child {
     margin-bottom: 0;
@@ -352,8 +335,8 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
 .change__compare-card {
   margin-bottom: govuk-spacing(6);
   padding: govuk-spacing(4);
-  border: 1px solid $govuk-border-colour;
-  background-color: govuk-colour("light-grey");
+  border: 1px solid govuk-functional-colour(border);
+  background-color: govuk-colour("black", $variant: "tint-95");
 
   > :last-child {
     margin-bottom: 0;
@@ -367,7 +350,7 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
 .change__screenshot {
     max-width: 100%;
     height: auto;
-    border: 1px solid $govuk-border-colour;
+    border: 1px solid govuk-functional-colour(border);
 }
 
 // A "What you get" sample on a change record — a picture of a CSV export's
@@ -396,7 +379,7 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
 // The "Latest changes" block on an index milestone card. Sits below the card's
 // own content, separated by a rule rather than a heavier container.
 .index__changes {
-    border-top: 1px solid $govuk-border-colour;
+    border-top: 1px solid govuk-functional-colour(border);
     margin-top: govuk-spacing(4);
     padding-top: govuk-spacing(3);
 }

@@ -17,8 +17,8 @@
 
   .regulator-filter {
     padding: govuk-spacing(3);
-    background-color: govuk-colour("light-grey");
-    border: 1px solid $govuk-border-colour;
+    background-color: govuk-colour("black", $variant: "tint-95");
+    border: 1px solid govuk-functional-colour(border);
   }
 
   .display-flex {
@@ -127,7 +127,7 @@
 
   .govuk-modal {
     background-color: #ffffff;
-    border: 1px solid $govuk-border-colour;
+    border: 1px solid govuk-functional-colour(border);
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     max-width: 600px;
     width: 100%;
@@ -146,7 +146,7 @@
 
   .govuk-modal__header {
     padding: govuk-spacing(4);
-    border-bottom: 1px solid $govuk-border-colour;
+    border-bottom: 1px solid govuk-functional-colour(border);
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
@@ -184,7 +184,7 @@
   .govuk-modal__close-icon {
     width: 24px;
     height: 24px;
-    fill: $govuk-text-colour;
+    fill: govuk-functional-colour(text);
   }
 
   .govuk-modal__body {
@@ -195,7 +195,7 @@
 
   .govuk-modal__footer {
     padding: govuk-spacing(4);
-    border-top: 1px solid $govuk-border-colour;
+    border-top: 1px solid govuk-functional-colour(border);
     flex-shrink: 0;
   }
 
@@ -220,14 +220,14 @@
     border: none;
     padding: 0;
     margin-left: govuk-spacing(2);
-    color: $govuk-link-colour;
+    color: govuk-functional-colour(link);
     text-decoration: underline;
     cursor: pointer;
     font-family: inherit;
     font-size: inherit;
     
     &:hover {
-      color: $govuk-link-hover-colour;
+      color: govuk-functional-colour(link-hover);
     }
     
     &:focus {

@@ -89,7 +89,7 @@
 .app-report-donut__segment--accepted-not-met { stroke: govuk-colour("red"); }
 .app-report-donut__segment--cancelled        { stroke: govuk-colour("orange"); }
 .app-report-donut__segment--pending          { stroke: govuk-colour("blue"); }
-.app-report-donut__segment--not-submitted    { stroke: govuk-colour("dark-grey"); }
+.app-report-donut__segment--not-submitted    { stroke: govuk-colour("black", $variant: "tint-25"); }
 
 // The chart colours were picked to contrast with white, not with each other
 // — green on dark grey is about 1.1:1 — so two arcs can meet with no visible
@@ -97,7 +97,7 @@
 // either arc, which a dasharray gap would do, and would cost the small
 // segment a third of its length.
 .app-report-donut__divider {
-  stroke: $govuk-body-background-colour;
+  stroke: govuk-functional-colour(body-background);
   stroke-width: 1.5;
 }
 
@@ -105,13 +105,13 @@
   font-family: $govuk-font-family;
   font-size: 36px;
   font-weight: 700;
-  fill: $govuk-text-colour;
+  fill: govuk-functional-colour(text);
 }
 
 .app-report-donut__centre-label {
   font-family: $govuk-font-family;
   font-size: 16px;
-  fill: $govuk-secondary-text-colour;
+  fill: govuk-functional-colour(secondary-text);
 }
 
 // The chart's figures, as a GOV.UK table — see report-chart-table.njk. It
@@ -140,7 +140,7 @@
 // Blue is the Pending tag's colour everywhere else in the journey, so a state
 // is the same colour on the report as it is on the submissions list.
 .app-report-chart-table__swatch--pending          { background-color: govuk-colour("blue"); }
-.app-report-chart-table__swatch--not-submitted    { background-color: govuk-colour("dark-grey"); }
+.app-report-chart-table__swatch--not-submitted    { background-color: govuk-colour("black", $variant: "tint-25"); }
 
 
 // THE GROUPING FIGURE — a sub-total that is not a segment.
@@ -160,7 +160,7 @@
 // palette, and it stands for nothing — a heading, not a segment. Every figure
 // in the band is text at full contrast.
 .app-report-chart-table__band {
-  background-color: govuk-colour("light-grey");
+  background-color: govuk-colour("black", $variant: "tint-95");
 }
 
 // Regular weight against the bold name beside it: the band is a heading and
@@ -185,7 +185,7 @@
 // line of supporting text rather than a title over the table.
 .app-report-chart-table__caption {
   @include govuk-font($size: 16);
-  color: $govuk-secondary-text-colour;
+  color: govuk-functional-colour(secondary-text);
   margin-bottom: govuk-spacing(3);
 }
 
@@ -220,7 +220,7 @@
 // on the page at full contrast, and the block of colour behind the whole row
 // is a change of area rather than a change of text colour.
 .app-report-chart-table__row--active > * {
-  background-color: govuk-colour("light-grey");
+  background-color: govuk-colour("black", $variant: "tint-95");
 }
 
 // Keyboard users get the same highlight, in the Design System's focus state.
@@ -335,7 +335,7 @@
 // frame by frame in the script, because there is no interpolating a path's
 // `d` in CSS.
 .app-report-pie__slice {
-  stroke: $govuk-body-background-colour;
+  stroke: govuk-functional-colour(body-background);
   stroke-width: 1.5;
   stroke-linejoin: round;
 }
@@ -352,7 +352,7 @@
 .app-report-pie__slice--accepted-not-met { fill: govuk-colour("red"); }
 .app-report-pie__slice--cancelled        { fill: govuk-colour("orange"); }
 .app-report-pie__slice--pending          { fill: govuk-colour("blue"); }
-.app-report-pie__slice--not-submitted    { fill: govuk-colour("dark-grey"); }
+.app-report-pie__slice--not-submitted    { fill: govuk-colour("black", $variant: "tint-25"); }
 
 // The arc under the pointer keeps its fill and takes a thin keyline in a
 // darker shade of that same fill. One unit of the 200-unit box, so it draws a
@@ -360,8 +360,8 @@
 // white seam it replaces on that arc, so it cannot be mistaken for the gap
 // between two segments.
 //
-// Darkened with govuk-shade, the Design System's own function, applied to the
-// palette colour the arc already uses. Change a colour above and its keyline
+// Darkened with the palette's own shade-50 variant of the colour the arc
+// already uses (black for dark grey, which has no shades). Change a colour above and its keyline
 // follows; there is no fourth hex to keep in step. At 50% the line reads
 // clearly against the arc it edges and against the white either side of it,
 // while still belonging to that segment's colour rather than being a black
@@ -374,11 +374,11 @@
 .app-report-pie__slice--active {
   stroke-width: 1;
 
-  &.app-report-pie__slice--accepted-met     { stroke: govuk-shade(govuk-colour("green"), 50); }
-  &.app-report-pie__slice--accepted-not-met { stroke: govuk-shade(govuk-colour("red"), 50); }
-  &.app-report-pie__slice--cancelled        { stroke: govuk-shade(govuk-colour("orange"), 50); }
-  &.app-report-pie__slice--pending          { stroke: govuk-shade(govuk-colour("blue"), 50); }
-  &.app-report-pie__slice--not-submitted    { stroke: govuk-shade(govuk-colour("dark-grey"), 50); }
+  &.app-report-pie__slice--accepted-met     { stroke: govuk-colour("green", $variant: "shade-50"); }
+  &.app-report-pie__slice--accepted-not-met { stroke: govuk-colour("red", $variant: "shade-50"); }
+  &.app-report-pie__slice--cancelled        { stroke: govuk-colour("orange", $variant: "shade-50"); }
+  &.app-report-pie__slice--pending          { stroke: govuk-colour("blue", $variant: "shade-50"); }
+  &.app-report-pie__slice--not-submitted    { stroke: govuk-colour("black"); }
 }
 
 
@@ -393,26 +393,40 @@
 // one. Eight is well past the four reasons the data has; a ninth group would
 // draw with no fill, which is why the figures table names every group and the
 // ring is never the only place a reason appears.
-$app-report-reason-colours: "blue", "turquoise", "purple", "orange", "pink",
-  "brown", "light-purple", "dark-blue";
+//
+// Each entry is the fill (palette colour + variant) and the keyline drawn on
+// the active arc: the same colour's shade-50 where the v6 palette has one,
+// otherwise black.
+$app-report-reason-colours: (
+  ("blue", "primary", "blue", "shade-50"),
+  ("teal", "primary", "teal", "shade-50"),
+  ("purple", "primary", "purple", "shade-50"),
+  ("orange", "primary", "orange", "shade-50"),
+  ("magenta", "primary", "magenta", "shade-50"),
+  ("brown", "primary", "black", "primary"),
+  ("purple", "tint-25", "purple", "shade-50"),
+  ("blue", "shade-50", "black", "primary")
+);
 
-@each $colour in $app-report-reason-colours {
-  $i: index($app-report-reason-colours, $colour);
+@each $entry in $app-report-reason-colours {
+  $i: index($app-report-reason-colours, $entry);
+  $fill: govuk-colour(nth($entry, 1), $variant: nth($entry, 2));
+  $keyline: govuk-colour(nth($entry, 3), $variant: nth($entry, 4));
 
   .app-report-chart-table__swatch--reason-#{$i} {
-    background-color: govuk-colour($colour);
+    background-color: $fill;
   }
 
   .app-report-pie__slice--reason-#{$i} {
-    fill: govuk-colour($colour);
+    fill: $fill;
   }
 
   .app-report-donut__segment--reason-#{$i} {
-    stroke: govuk-colour($colour);
+    stroke: $fill;
   }
 
   .app-report-pie__slice--active.app-report-pie__slice--reason-#{$i} {
-    stroke: govuk-shade(govuk-colour($colour), 50);
+    stroke: $keyline;
   }
 }
 

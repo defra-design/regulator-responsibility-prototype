@@ -5,14 +5,14 @@
 
     &__caption {
       @include govuk-font($size: 19);
-      color: $govuk-secondary-text-colour;
+      color: govuk-functional-colour(secondary-text);
     }
   }
 
   .v2-search-box {
     border: none;
     padding: govuk-spacing(4);
-    background-color: govuk-colour("light-grey");
+    background-color: govuk-colour("black", $variant: "tint-95");
 
     .govuk-form-group {
       margin-bottom: 0;
@@ -44,7 +44,7 @@
       flex-shrink: 0;
 
       &:hover {
-        background-color: govuk-colour("dark-blue");
+        background-color: govuk-colour("blue", $variant: "shade-50");
       }
     }
 
@@ -127,18 +127,18 @@
     background: none;
     padding: 0;
     cursor: pointer;
-    color: $govuk-link-colour;
+    color: govuk-functional-colour(link);
     @include govuk-link-common;
     @include govuk-link-style-default;
     font-family: inherit;
     font-size: inherit;
 
     &:hover {
-      color: $govuk-link-hover-colour;
+      color: govuk-functional-colour(link-hover);
     }
 
     &:visited {
-      color: $govuk-link-colour;
+      color: govuk-functional-colour(link);
     }
   }
 
@@ -148,7 +148,7 @@
   }
 
   .v2-secondary-text {
-    color: $govuk-secondary-text-colour;
+    color: govuk-functional-colour(secondary-text);
   }
   .govuk-table.govuk-body-s {
     .govuk-table__header {
@@ -180,7 +180,7 @@
     &__stat {
       flex: 1;
       padding: govuk-spacing(4);
-      border: 1px solid govuk-colour("mid-grey");
+      border: 1px solid govuk-colour("black", $variant: "tint-80");
       text-align: center;
     }
 
@@ -194,7 +194,7 @@
     &__label {
       display: block;
       @include govuk-font($size: 19);
-      color: $govuk-secondary-text-colour;
+      color: govuk-functional-colour(secondary-text);
     }
 
     &__number--orange {
@@ -215,7 +215,7 @@
       }
 
       &:focus {
-        outline: 3px solid $govuk-focus-colour;
+        outline: 3px solid govuk-functional-colour(focus);
         outline-offset: 0;
       }
     }
@@ -243,7 +243,7 @@
       }
 
       &:focus {
-        outline: 3px solid $govuk-focus-colour;
+        outline: 3px solid govuk-functional-colour(focus);
         outline-offset: 0;
       }
     }
@@ -263,7 +263,7 @@
   }
 
   .v2-management-section {
-    border: 1px solid govuk-colour("mid-grey");
+    border: 1px solid govuk-colour("black", $variant: "tint-80");
     padding: govuk-spacing(4);
 
     .govuk-table:last-child {
@@ -272,7 +272,7 @@
   }
 
   .v2-member-card {
-    border: 1px solid govuk-colour("mid-grey");
+    border: 1px solid govuk-colour("black", $variant: "tint-80");
     padding: govuk-spacing(4);
 
     .govuk-table {
@@ -294,14 +294,14 @@
 
     @include govuk-media-query($from: tablet) {
       width: 100%;
-      box-shadow: inset 0 -1px 0 $govuk-border-colour;
+      box-shadow: inset 0 -1px 0 govuk-functional-colour(border);
     }
   }
 
   .moj-sub-navigation__item {
     display: block;
     margin-top: -1px;
-    box-shadow: inset 0 -1px 0 $govuk-border-colour;
+    box-shadow: inset 0 -1px 0 govuk-functional-colour(border);
     @include govuk-font(19);
 
     &:last-child {
@@ -338,11 +338,11 @@
 
     &:link,
     &:visited {
-      color: $govuk-link-colour;
+      color: govuk-functional-colour(link);
     }
 
     &:hover {
-      color: $govuk-link-hover-colour;
+      color: govuk-functional-colour(link-hover);
     }
 
     &:focus {
@@ -371,7 +371,7 @@
   // Identity bar (tabbed variant)
   .v2-identity-bar {
     padding: govuk-spacing(4) 0;
-    border-bottom: 1px solid $govuk-border-colour;
+    border-bottom: 1px solid govuk-functional-colour(border);
     margin-bottom: govuk-spacing(4);
 
     &__container {
@@ -402,8 +402,8 @@
     }
 
     &__item--active {
-      border-left-color: $govuk-link-colour;
-      background-color: govuk-colour("light-grey");
+      border-left-color: govuk-functional-colour(link);
+      background-color: govuk-colour("black", $variant: "tint-95");
     }
 
     &__link {
@@ -415,7 +415,7 @@
       text-decoration: none;
 
       &:hover {
-        background-color: govuk-colour("light-grey");
+        background-color: govuk-colour("black", $variant: "tint-95");
       }
     }
 
@@ -426,12 +426,12 @@
       @include govuk-font(16, $weight: bold);
       text-align: center;
       color: govuk-colour("white");
-      background-color: $govuk-link-colour;
+      background-color: govuk-functional-colour(link);
       border-radius: 2px;
     }
 
     &__badge--grey {
-      background-color: govuk-colour("dark-grey");
+      background-color: govuk-colour("black", $variant: "tint-25");
     }
   }
 
@@ -449,7 +449,7 @@
       left: 0;
       width: 5px;
       height: 100%;
-      background-color: $govuk-brand-colour;
+      background-color: govuk-functional-colour(brand);
     }
 
     &__item {
@@ -464,7 +464,7 @@
         left: 0;
         width: 15px;
         height: 5px;
-        background-color: $govuk-brand-colour;
+        background-color: govuk-functional-colour(brand);
       }
     }
 
@@ -494,14 +494,14 @@
       }
 
       &--neutral {
-        color: govuk-colour("dark-grey");
+        color: govuk-colour("black", $variant: "tint-25");
       }
     }
 
     &__byline {
       display: inline;
       margin: 0;
-      color: $govuk-secondary-text-colour;
+      color: govuk-functional-colour(secondary-text);
       @include govuk-font(19);
     }
 
@@ -509,7 +509,7 @@
       margin-top: govuk-spacing(1);
       margin-bottom: 0;
       @include govuk-font(16);
-      color: $govuk-secondary-text-colour;
+      color: govuk-functional-colour(secondary-text);
     }
 
     &__description {
@@ -524,7 +524,7 @@
 
   .moj-sub-navigation__link[aria-current="page"] {
     position: relative;
-    color: $govuk-link-active-colour;
+    color: govuk-functional-colour(link-active);
     text-decoration: none;
 
     &::before {
@@ -535,7 +535,7 @@
       left: 0;
       width: 5px;
       height: 100%;
-      background-color: $govuk-link-colour;
+      background-color: govuk-functional-colour(link);
 
       @include govuk-media-query($from: tablet) {
         width: 100%;
@@ -544,7 +544,7 @@
     }
 
     &:hover {
-      color: $govuk-link-hover-colour;
+      color: govuk-functional-colour(link-hover);
     }
 
     &:focus::before {
@@ -556,7 +556,7 @@
   .v2-progress-bar {
     width: 100%;
     height: 10px;
-    background-color: govuk-colour("light-grey");
+    background-color: govuk-colour("black", $variant: "tint-95");
     margin-top: govuk-spacing(1);
 
     &__fill {
