@@ -1495,7 +1495,7 @@ function registerMainCocRoutes (router) {
           // When the cancelled submission arrived. Read with the date beside
           // it, this is how long it sat before the regulator closed it.
           { label: 'Date submitted', group: label, value: function (r) { return cancellation(r).submittedDate || '' } },
-          { label: 'Cancelled date', group: label, value: function (r) { return cancellation(r).date || '' } },
+          { label: 'Date cancelled', group: label, value: function (r) { return cancellation(r).date || '' } },
           { label: 'Cancelled by', group: label, value: function (r) { return cancellation(r).by || '' } },
           { label: 'Reason', group: label, value: function (r) { return cancellation(r).reason || '' } },
           { label: 'Status when cancelled', group: label, value: function (r) { return nth(r.statusesWhenCancelled) || '' } }
@@ -2748,7 +2748,7 @@ function registerMainCocRoutes (router) {
         { label: 'Organisation name', value: function (r) { return r.orgName } },
         { label: 'Organisation ID', value: function (r) { return r.orgId } },
         { label: 'Date submitted', value: function (r) { return r.submittedDate || '' } },
-        { label: 'Cancelled date', value: function (r) { return r.date || '' } },
+        { label: 'Date cancelled', value: function (r) { return r.date || '' } },
         { label: 'Cancelled by', value: function (r) { return r.by || '' } },
         { label: 'Reason', value: function (r) { return r.reason || '' } },
         // As the tab: only a producer's latest cancellation carries its
