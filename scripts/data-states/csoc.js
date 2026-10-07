@@ -11,11 +11,14 @@
 
 const path = require('path')
 const root = path.join(__dirname, '..', '..')
+const fs = require('fs')
 const mainCoc = require(path.join(root, 'app/routes/v3/main-coc.js'))
+const cocUtils = require(path.join(root, 'app/lib/coc-utils.js'))
 const raw = require(path.join(root, 'app/data/certificates.json')).certificates
 
 const SUBMISSION = ['Submitted', 'Not submitted']
 const REVIEW = ['Pending', 'Accepted', 'Cancelled', 'Not submitted']
+const RESUBMISSION = ['Not submitted', 'Pending', 'Accepted', 'Cancelled']
 
 function materials (c) { return Object.values(c.materials || {}) }
 function shortMaterials (c) { return materials(c).filter(m => (m.acquiredTonnes || 0) < (m.obligationTonnes || 0)) }
@@ -25,16 +28,89 @@ function isDP (c) { return c.type === 'direct-producer' }
 function isCS (c) { return c.type === 'compliance-scheme' }
 function lastYear (c) { return (c.history || [])[0] }
 
-// Runs a POST handler the way Express would, against a fresh session, and
-// returns the session it leaves behind. This is how a transition is checked:
-// drive the real handler, then look at what the pages would show.
-function afterPost (routePath) {
+// Registers main's routes against a stub router, so a test can call the real
+// handlers and page helpers. Registering also fills in mainCoc.helpers.
+function routes () {
   const handlers = {}
   mainCoc.registerMainCocRoutes({ get () {}, use () {}, all () {}, post (p, fn) { handlers[p] = fn } })
-  const req = { session: { data: {} }, body: {}, query: {}, get: () => '' }
-  handlers[routePath](req, { redirect () {}, locals: {} })
+  return handlers
+}
+const MAIN = '/certificates-of-compliance/main/'
+const stubRes = () => ({ redirect () {}, render () {}, locals: {} })
+
+// Runs a POST handler the way Express would, against a session, and returns
+// the session it leaves behind. This is how a transition is checked: drive the
+// real handler, then look at what the pages would show.
+function post (handlers, session, routePath, body) {
+  const req = { session: { data: session }, body: body || {}, query: {}, get: () => '' }
+  handlers[routePath](req, stubRes())
   return req.session.data
 }
+
+function afterPost (routePath) {
+  return post(routes(), {}, routePath)
+}
+
+// Loads the details page's data twice, the way a regulator would land on it and
+// then refresh, and says whether each load showed the success banner.
+function bannerLoads (session, orgId, key) {
+  const load = () => mainCoc.helpers.getCertificateDetailsData({ session: { data: session }, query: { orgId }, body: {} }, stubRes())[key]
+  return [load(), load()]
+}
+
+// The regulator's own actions, run one after another in one session through the
+// real handlers: accept a pending certificate, cancel a pending one, and accept
+// then cancel another. Nothing is written to certificates.json. Each record the
+// session touched comes back as the pages show it, with what was done to it and
+// whether its success banner showed on the first and second load.
+function sessionActions (live) {
+  const handlers = routes()
+  const pending = live.filter(c => isDP(c) && c.reviewStatus === 'Pending' && !cancellations(c).length)
+  const accepted = live.filter(c => isDP(c) && c.reviewStatus === 'Accepted' && !cancellations(c).length)
+  const plan = [
+    { orgId: pending[0].orgId, action: 'accepted', steps: [['accept-certificate', { 'confirm-accept': 'yes' }]], banner: 'acceptSuccess' },
+    { orgId: pending[1].orgId, action: 'cancelled', steps: [['cancel-certificate', { 'cancel-reason': 'obligations-changed' }], ['cancel-certificate-confirm', {}]], banner: 'cancelSuccess' },
+    { orgId: accepted[0].orgId, action: 'accepted-then-cancelled', steps: [['cancel-certificate', { 'cancel-reason': 'producer-request' }], ['cancel-certificate-confirm', {}]], banner: 'cancelSuccess' }
+  ]
+  const session = {}
+  const done = plan.map(p => {
+    p.steps.forEach(([route, body]) => post(handlers, session, MAIN + route, Object.assign({ orgId: p.orgId }, body)))
+    return { orgId: p.orgId, action: p.action, banner: bannerLoads(session, p.orgId, p.banner) }
+  })
+  const shown = mainCoc.enrichCertificates(session['mvp-coc-status-overrides'])
+  return done.map(d => Object.assign({}, shown.find(c => c.orgId === d.orgId), {
+    sessionAction: d.action,
+    bannerOnFirstLoad: d.banner[0],
+    bannerOnSecondLoad: d.banner[1]
+  }))
+}
+
+// The Cancelled tab, grouped back into organisations so a rule can compare an
+// organisation's rows with its cancellations. Built by the tab's own function
+// (coc-utils buildCancellationRows) with no display cap: the cap takes whole
+// organisations, so it cannot change how many rows one organisation has.
+function cancelledTab (live) {
+  const urls = () => ({ detailsUrl: 'details?', snapshotUrl: 'snapshot?' })
+  const rows = cocUtils.buildCancellationRows(live, urls).data
+  return live.filter(c => cancellations(c).length).map(c => ({
+    orgId: c.orgId,
+    orgName: c.orgName,
+    cancellations: cancellations(c).length,
+    rows: rows.filter(r => r.orgId === c.orgId)
+  }))
+}
+
+// The two page templates the Current year component could appear on. Not data:
+// the component's visibility is decided in the template, so this reads the
+// templates the pages render.
+function pageTemplates () {
+  const read = f => fs.readFileSync(path.join(root, 'app/views/v3/includes', f), 'utf8')
+  return [
+    { template: 'detail-body.njk', page: 'current submission', text: read('detail-body.njk') },
+    { template: 'cancelled-submission-body.njk', page: 'cancelled submission', text: read('cancelled-submission-body.njk') }
+  ]
+}
+const CURRENT_YEAR = /<h2[^>]*>\s*Current year\s*<\/h2>/
 
 function views () { // ctx.root is passed too; this adapter finds its files from __dirname
   const live = mainCoc.enrichCertificates({})
@@ -43,7 +119,11 @@ function views () { // ctx.root is passed too; this adapter finds its files from
     raw: Object.values(raw),
     live: live,
     closed: mainCoc.closeV2Period(live),
-    deadline: mainCoc.enrichCertificates(deadline['mvp-coc-status-overrides'])
+    deadline: mainCoc.enrichCertificates(deadline['mvp-coc-status-overrides']),
+    owed: live.filter(c => c.reviewStatus === 'Cancelled').map(cocUtils.applyOwedSubmissionView),
+    session: sessionActions(live),
+    'cancelled-tab': cancelledTab(live),
+    templates: pageTemplates()
   }
 }
 
@@ -87,6 +167,21 @@ const rules = {
   R11: c => isDP(c) && c.reg43Status ? 'direct producer with Reg 43 "' + c.reg43Status + '"' : null,
   R12: c => isCS(c) && c.submissionStatus === 'Not submitted' && c.reg43Status
     ? 'not submitted but Reg 43 "' + c.reg43Status + '"'
+    : null,
+  R13: t => {
+    const at = t.text.search(CURRENT_YEAR)
+    if (t.page === 'cancelled submission') return at === -1 ? null : 'the cancelled submission page has a Current year heading'
+    if (at === -1) return 'the current submission page has no Current year heading'
+    const guard = t.text.lastIndexOf("{% if cert.reviewStatus != 'Cancelled' %}", at)
+    const close = t.text.lastIndexOf('{% endif %}', at)
+    return guard === -1 || close > guard ? 'Current year is not hidden when the submission shown is cancelled' : null
+  },
+  R14: o => {
+    const bad = o.rows.filter(r => !RESUBMISSION.includes(r.replacedByStatus))
+    return bad.length ? 're-submission status "' + bad.map(r => r.replacedByStatus).join('", "') + '"' : null
+  },
+  R15: o => o.rows.length !== o.cancellations
+    ? o.rows.length + ' row(s) for ' + o.cancellations + ' cancellation(s)'
     : null
 }
 
@@ -116,7 +211,27 @@ const cases = {
   C19: c => !!lastYear(c) && lastYear(c).outcome === 'Not met',
   // Run on the deadline-passed view: a cancellation still standing there has no
   // accepted submission behind it, which makes the organisation not compliant.
-  C20: c => c.reviewStatus === 'Cancelled'
+  C20: c => c.reviewStatus === 'Cancelled',
+  C21: c => isCS(c) && c.reviewStatus === 'Accepted' && !isMet(c),
+  C22: c => isCS(c) && cancellations(c).length >= 1 && c.reviewStatus === 'Pending',
+  C23: c => c.submissionStatus === 'Not submitted' && !!lastYear(c),
+  // Run on the owed view: the cancelled certificate as the not submitted
+  // re-submission it leaves the organisation owing.
+  C24: c => c.submissionStatus === 'Not submitted' && cancellations(c).length >= 1,
+  C25: c => isCS(c) && c.submissionStatus === 'Submitted' && c.signer && c.signer.personType === 'Delegated person',
+  C26: c => c.sessionAction === 'accepted' && c.reviewStatus === 'Accepted',
+  C27: c => c.sessionAction === 'cancelled' && c.reviewStatus === 'Cancelled' && !!c.cancelReason,
+  C28: c => c.sessionAction === 'accepted-then-cancelled' && c.reviewStatus === 'Cancelled',
+  C29: c => !!c.sessionAction && c.bannerOnFirstLoad === true && c.bannerOnSecondLoad === false,
+  // Run on the deadline-passed view: the organisations the time machine leaves
+  // without a submission.
+  C30: c => c.submissionStatus === 'Not submitted'
 }
 
-module.exports = { views, rules, cases, id: c => c.orgId, label: c => c.orgName + ' (' + c.orgId + ')' }
+module.exports = {
+  views,
+  rules,
+  cases,
+  id: c => c.orgId || c.template,
+  label: c => c.orgName ? c.orgName + ' (' + c.orgId + ')' : c.template
+}

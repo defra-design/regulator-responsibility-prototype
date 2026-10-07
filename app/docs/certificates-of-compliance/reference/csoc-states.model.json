@@ -55,6 +55,30 @@
       "label": "Team decisions, 1 October 2026",
       "href": null,
       "kind": "team-decision"
+    },
+    {
+      "id": "current-year-guide",
+      "label": "Current year component: build guide",
+      "href": "/docs/certificates-of-compliance/requirements/current-year-build-guide",
+      "kind": "repo-doc"
+    },
+    {
+      "id": "reporting-guide",
+      "label": "CSoC reporting: build guide",
+      "href": "/docs/certificates-of-compliance/requirements/csoc-reporting-build-guide",
+      "kind": "repo-doc"
+    },
+    {
+      "id": "team-2026-10-07",
+      "label": "Team decisions, 7 October 2026",
+      "href": null,
+      "kind": "team-decision"
+    },
+    {
+      "id": "team-2026-07-10",
+      "label": "Team decision, 10 July 2026",
+      "href": null,
+      "kind": "team-decision"
     }
   ],
   "views": [
@@ -77,6 +101,26 @@
       "id": "deadline",
       "label": "Deadline passed",
       "detail": "After POST /main/advance-deadline (the time machine): most not-submitted organisations submit, some marked met, and original not-met submissions are cancelled and re-submitted. The script drives the real handler against a fresh session."
+    },
+    {
+      "id": "owed",
+      "label": "Owed re-submission",
+      "detail": "Each cancelled certificate as the not submitted re-submission it leaves the organisation owing: applyOwedSubmissionView(), what certificate-details shows with ?resubmissionView=not-submitted. Open an example with &resubmissionView=not-submitted added to its link."
+    },
+    {
+      "id": "session",
+      "label": "Regulator actions in a session",
+      "detail": "The real accept and cancel handlers run in one fresh session: accept a pending certificate, cancel a pending one (reason, check answers, confirm), and cancel an accepted one. Session only: certificates.json is not changed. Each record is what the pages show afterwards, with whether its success banner showed on the first and second load of the details page."
+    },
+    {
+      "id": "cancelled-tab",
+      "label": "Cancelled tab",
+      "detail": "The Cancelled tab rows from buildCancellationRows() in app/lib/coc-utils.js, grouped by organisation, with no display cap. The cap takes whole organisations, so it cannot change how many rows one has."
+    },
+    {
+      "id": "templates",
+      "label": "Page templates",
+      "detail": "Not data. The Current year component is shown or hidden by the template, so this reads detail-body.njk (the current submission) and cancelled-submission-body.njk (a cancelled submission) in app/views/v3/includes."
     }
   ],
   "dimensions": [
@@ -285,7 +329,7 @@
       "to": "Accepted",
       "trigger": "Regulator accepts",
       "actor": "Regulator",
-      "where": "POST /main/accept-certificate, session key mvp-coc-status-overrides",
+      "where": "POST /main/accept-certificate. Session only: writes mvp-coc-status-overrides and sets mvp-coc-accept-success, which shows a success banner on the next details page load and is then cleared. certificates.json is not changed.",
       "prov": [
         {
           "kind": "grounded",
@@ -300,7 +344,7 @@
       "to": "Cancelled",
       "trigger": "Regulator cancels with a reason",
       "actor": "Regulator",
-      "where": "POST /main/cancel-certificate-confirm, session key mvp-coc-status-overrides",
+      "where": "POST /main/cancel-certificate (reason, stored in mvp-cancel-reason), then GET /main/cancel-certificate-check, then POST /main/cancel-certificate-confirm. Reasons come from CANCEL_REASON_TEMPLATES in main-coc.js. Session only: writes mvp-coc-status-overrides and sets mvp-coc-cancel-success, a one-shot success banner. certificates.json is not changed.",
       "prov": [
         {
           "kind": "grounded",
@@ -315,7 +359,7 @@
       "to": "Cancelled",
       "trigger": "Regulator cancels a certificate it had already accepted",
       "actor": "Regulator",
-      "where": "POST /main/cancel-certificate-confirm",
+      "where": "The same cancel journey as from Pending: POST /main/cancel-certificate, check answers, POST /main/cancel-certificate-confirm. Session only.",
       "prov": [
         {
           "kind": "grounded",
@@ -397,6 +441,25 @@
           "section": "Cancelled after the deadline means not compliant"
         }
       ]
+    },
+    {
+      "id": "T9",
+      "from": "Before the deadline",
+      "to": "Deadline passed",
+      "trigger": "31 January passes. In the prototype a time machine moves the clock on",
+      "actor": "System (demo)",
+      "where": "POST /main/advance-deadline. Session only: sets mvp-coc-deadline-passed and writes overrides that submit most not submitted organisations. certificates.json is not changed.",
+      "prov": [
+        {
+          "kind": "grounded",
+          "src": "reg-41",
+          "section": "41(2)"
+        },
+        {
+          "kind": "inferred",
+          "note": "The time machine and what it does to each organisation are a demo simulation, not from any source."
+        }
+      ]
     }
   ],
   "rules": [
@@ -443,7 +506,8 @@
       "views": [
         "raw",
         "live",
-        "deadline"
+        "deadline",
+        "session"
       ],
       "statement": "Submission status Not submitted if and only if review status Not submitted.",
       "prov": [
@@ -460,7 +524,8 @@
       "views": [
         "raw",
         "live",
-        "deadline"
+        "deadline",
+        "session"
       ],
       "statement": "An accepted or cancelled certificate records who decided and when.",
       "prov": [
@@ -476,7 +541,8 @@
       "severity": "error",
       "views": [
         "live",
-        "deadline"
+        "deadline",
+        "session"
       ],
       "statement": "A cancelled certificate carries a reason.",
       "prov": [
@@ -611,6 +677,66 @@
           "kind": "team-decision",
           "src": "team-2026-10-01",
           "section": "Reg 43 can only be compliant once the statement is submitted"
+        }
+      ]
+    },
+    {
+      "id": "R13",
+      "severity": "error",
+      "views": [
+        "templates"
+      ],
+      "statement": "The Current year component shows only on the current submission (Not submitted, Pending or Accepted), never on a cancelled submission.",
+      "prov": [
+        {
+          "kind": "grounded",
+          "src": "current-year-guide",
+          "section": "How the current year component should work"
+        },
+        {
+          "kind": "team-decision",
+          "src": "team-2026-10-07",
+          "section": "Current year is shown on the current submission only"
+        }
+      ]
+    },
+    {
+      "id": "R14",
+      "severity": "error",
+      "views": [
+        "cancelled-tab"
+      ],
+      "statement": "The Cancelled tab gives each cancellation a re-submission status of Not submitted, Pending, Accepted or Cancelled.",
+      "prov": [
+        {
+          "kind": "grounded",
+          "src": "reporting-guide",
+          "section": "1. Add a cancelled tab: What it needs to do"
+        },
+        {
+          "kind": "team-decision",
+          "src": "team-2026-10-07",
+          "section": "Re-submission statuses on the Cancelled tab"
+        }
+      ]
+    },
+    {
+      "id": "R15",
+      "severity": "error",
+      "views": [
+        "cancelled-tab"
+      ],
+      "statement": "The Cancelled tab lists one row per cancellation, not one per organisation.",
+      "prov": [
+        {
+          "kind": "grounded",
+          "src": "reporting-guide",
+          "section": "1. Add a cancelled tab: What it needs to do"
+        },
+        {
+          "kind": "team-decision",
+          "src": "team-2026-10-07",
+          "section": "One row per cancellation"
         }
       ]
     }
@@ -879,6 +1005,164 @@
           "section": "Cancelled after the deadline means not compliant"
         }
       ]
+    },
+    {
+      "id": "C21",
+      "label": "Compliance scheme, accepted, obligations not met",
+      "view": "live",
+      "why": "A statement accepted with recycling not met, so Reg 43 not compliant.",
+      "prov": [
+        {
+          "kind": "grounded",
+          "src": "coc-overview",
+          "section": "Regulator review process, step 4"
+        },
+        {
+          "kind": "grounded",
+          "src": "reg-43",
+          "section": "44(3) applying 43(3)(c)"
+        }
+      ]
+    },
+    {
+      "id": "C22",
+      "label": "Compliance scheme, cancelled then re-submitted",
+      "view": "live",
+      "why": "A scheme whose re-submission is waiting for a decision after a cancellation.",
+      "prov": [
+        {
+          "kind": "grounded",
+          "src": "iter1",
+          "section": "Requirement 22, business rule 7"
+        },
+        {
+          "kind": "grounded",
+          "src": "reg-56",
+          "section": "56(1)"
+        }
+      ]
+    },
+    {
+      "id": "C23",
+      "label": "Not submitted, with last year's history",
+      "view": "live",
+      "why": "Chasing an organisation whose record last year is known.",
+      "prov": [
+        {
+          "kind": "grounded",
+          "src": "iter1",
+          "section": "Requirement 3"
+        },
+        {
+          "kind": "inferred",
+          "note": "Previous-year history is a design choice, not from a source."
+        }
+      ]
+    },
+    {
+      "id": "C24",
+      "label": "Not submitted after a cancellation",
+      "view": "owed",
+      "why": "The re-submission a cancellation leaves owing. Only simulated: open with &resubmissionView=not-submitted.",
+      "prov": [
+        {
+          "kind": "grounded",
+          "src": "cancel-audit",
+          "section": "The rule being tested"
+        },
+        {
+          "kind": "grounded",
+          "src": "iter1",
+          "section": "Business rule 7"
+        }
+      ]
+    },
+    {
+      "id": "C25",
+      "label": "Compliance scheme, signed by a delegated person",
+      "view": "raw",
+      "why": "A delegated person signs a statement as well as a certificate.",
+      "prov": [
+        {
+          "kind": "team-decision",
+          "src": "team-2026-10-01",
+          "section": "A delegated person can sign"
+        },
+        {
+          "kind": "grounded",
+          "src": "reg-56",
+          "section": "56(1)"
+        }
+      ]
+    },
+    {
+      "id": "C26",
+      "label": "Accepted in this session",
+      "view": "session",
+      "why": "The accept action. Session only.",
+      "prov": [
+        {
+          "kind": "grounded",
+          "src": "iter1",
+          "section": "Requirement 16"
+        }
+      ]
+    },
+    {
+      "id": "C27",
+      "label": "Pending, cancelled in this session with a reason",
+      "view": "session",
+      "why": "The cancel journey: reason, check answers, confirm. Session only.",
+      "prov": [
+        {
+          "kind": "grounded",
+          "src": "iter1",
+          "section": "Requirement 21, business rule 6"
+        }
+      ]
+    },
+    {
+      "id": "C28",
+      "label": "Accepted, then cancelled in this session",
+      "view": "session",
+      "why": "Cancelling after acceptance. Session only.",
+      "prov": [
+        {
+          "kind": "grounded",
+          "src": "iter1",
+          "section": "Requirement 24"
+        }
+      ]
+    },
+    {
+      "id": "C29",
+      "label": "Success banner shows once after an action",
+      "view": "session",
+      "why": "The banner shows on the next load of the details page and not again.",
+      "prov": [
+        {
+          "kind": "inferred",
+          "note": "A prototype feedback pattern. No source says the banner shows once."
+        }
+      ]
+    },
+    {
+      "id": "C30",
+      "label": "Not submitted when the deadline passes",
+      "view": "deadline",
+      "why": "No submission by 31 January. Reached with the time machine.",
+      "prov": [
+        {
+          "kind": "grounded",
+          "src": "reg-41",
+          "section": "41(2)"
+        },
+        {
+          "kind": "grounded",
+          "src": "iter1",
+          "section": "Business rule 8"
+        }
+      ]
     }
   ],
   "openQuestions": [
@@ -952,11 +1236,31 @@
       ],
       "answer": "Yes. A delegated person can sign.",
       "decided": "1 October 2026"
+    },
+    {
+      "id": "Q5",
+      "question": "What should a compliance scheme that has not submitted show for Reg 43? R12 says No data, because nothing has been declared yet. A team decision on 10 July 2026 said Not applicable. The reporting build guide leaves the Regulation 43 cell blank in the download.",
+      "prov": [
+        {
+          "kind": "team-decision",
+          "src": "team-2026-10-01",
+          "section": "Reg 43 can only be compliant once the statement is submitted (R12: No data)"
+        },
+        {
+          "kind": "team-decision",
+          "src": "team-2026-07-10",
+          "section": "Show Not applicable for an undeclared Regulation 43"
+        },
+        {
+          "kind": "grounded",
+          "src": "reporting-guide",
+          "section": "2. Create a downloadable report: Fields, Regulation 43"
+        }
+      ]
     }
   ],
   "outOfScope": [
     "Allocation (assignedTo) — a separate model; see the allocation docs.",
-    "Accept and cancel as single actions: the script runs the advance-deadline action for all organisations, but not an accept or cancel for one organisation.",
     "Code that still checks for a Late submission status (main-coc.js, the submissions tabs macro, allocation-workflows.js). It is unreachable now that late submission is ruled out, and is left in place."
   ]
 }
