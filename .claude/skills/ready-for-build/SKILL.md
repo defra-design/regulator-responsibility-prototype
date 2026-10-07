@@ -175,10 +175,10 @@ Any file with that name is listed automatically on **Build guides**
 ### Structure
 
 1. **Summary**: one card per feature, each a heading and one sentence. Then a
-   **What changes** table with two columns: today, and to build.
+   **What changes** table with two columns headed **In Prod** and **To build**.
 2. **One section per feature**, numbered ("1. [Feature]"):
-   - A before-and-after table of screenshots: today on the left, the
-     prototype on the right.
+   - A before-and-after table of screenshots, headed **In Prod** (the live
+     service) and **To build** (the prototype).
    - **What it needs to do**: short bullets, one behaviour each.
    - **Scenarios**: a table of each situation and what the feature shows.
      Only where behaviour changes with the situation.
