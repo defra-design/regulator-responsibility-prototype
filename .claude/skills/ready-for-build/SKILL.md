@@ -227,11 +227,9 @@ Put an extra-large section break between sections
 - **Like for like**: the same kind of record, in the same state, on both
   sides. If the live examples are all of one kind, use that kind in the
   prototype too.
-- Crop to the part that matters. Frame each one: a light grey container
-  with a 1px keyline, and the image on white with about 20px of padding
-  inside its own keyline, so no text touches the border. Inside a
-  comparison table, leave out the grey container: the grey header row
-  already frames the pair, so keep only the image's keyline and caption.
+- Crop to the part that matters. Frame each one: the image on white with
+  about 20px of padding inside a 1px light grey keyline, so no text touches
+  the border, and its caption below. No grey container round it.
 - Retake them after any change to the pages or their styles.
 <!-- repo-only -->
 - Live screenshots here: the capture-a-site output, for example
