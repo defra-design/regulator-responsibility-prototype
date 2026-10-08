@@ -15,6 +15,12 @@
       "kind": "regulation"
     },
     {
+      "id": "reg-40",
+      "label": "Packaging regulations 2024, regulation 40 and Schedule 5",
+      "href": "/docs/shared/guidance/epr-regs",
+      "kind": "regulation"
+    },
+    {
       "id": "reg-43",
       "label": "Packaging regulations 2024, regulations 43 and 44",
       "href": "/docs/shared/guidance/epr-regs",
@@ -23,6 +29,12 @@
     {
       "id": "reg-56",
       "label": "Packaging regulations 2024, regulation 56",
+      "href": "/docs/shared/guidance/epr-regs",
+      "kind": "regulation"
+    },
+    {
+      "id": "reg-sch14",
+      "label": "Packaging regulations 2024, Schedule 14",
       "href": "/docs/shared/guidance/epr-regs",
       "kind": "regulation"
     },
@@ -191,6 +203,16 @@
           "prov": [
             {
               "kind": "grounded",
+              "src": "reg-41",
+              "section": "41(3), 41(4)"
+            },
+            {
+              "kind": "grounded",
+              "src": "reg-sch14",
+              "section": "paragraph 3(d)"
+            },
+            {
+              "kind": "grounded",
               "src": "coc-overview",
               "section": "Regulator review process, step 4"
             },
@@ -224,9 +246,14 @@
           "meaning": "Every material has acquired tonnes at or above its obligation.",
           "prov": [
             {
-              "kind": "team-decision",
-              "src": "claude-md",
-              "section": "Obligation-status data rules"
+              "kind": "grounded",
+              "src": "reg-40",
+              "section": "40(1), 40(2); Schedule 5, paragraph 1(1)(a)"
+            },
+            {
+              "kind": "grounded",
+              "src": "reg-41",
+              "section": "41(3)(a)"
             }
           ]
         },
@@ -235,9 +262,14 @@
           "meaning": "At least one material is short.",
           "prov": [
             {
-              "kind": "team-decision",
-              "src": "claude-md",
-              "section": "Obligation-status data rules"
+              "kind": "grounded",
+              "src": "reg-40",
+              "section": "40(1), 40(2); Schedule 5, paragraph 1(1)(a)"
+            },
+            {
+              "kind": "grounded",
+              "src": "reg-41",
+              "section": "41(3)(a)"
             },
             {
               "kind": "grounded",
@@ -385,20 +417,6 @@
           "kind": "grounded",
           "src": "cancel-audit",
           "section": "The rule being tested"
-        }
-      ]
-    },
-    {
-      "id": "T6",
-      "from": "Pending",
-      "to": "Accepted",
-      "trigger": "Review window closes",
-      "actor": "System (demo)",
-      "where": "closeV2Period() on the second-iteration list page",
-      "prov": [
-        {
-          "kind": "inferred",
-          "note": "A demo simulation, not a rule from any source."
         }
       ]
     },
