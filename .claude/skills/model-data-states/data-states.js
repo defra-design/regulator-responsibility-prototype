@@ -298,6 +298,7 @@ function render () {
     .ds-prov, .ds-sub { display: block; margin-bottom: 4px; }
     .ds-prov .govuk-tag { font-size: 14px; margin-right: 4px; }
     .govuk-table__head .govuk-table__row { background: #f3f2f1; }
+    .govuk-table__caption { margin-bottom: 15px; }
     .govuk-table__header, .govuk-table__cell { padding-left: 10px; }
     .ds-ev .govuk-tag { font-size: 14px; white-space: nowrap; }
     .ds-prov-cell { border-bottom: 0; padding-bottom: 0; }
