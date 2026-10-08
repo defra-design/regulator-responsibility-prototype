@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <!-- Index metadata — read by the /docs listing. Keep these accurate. -->
+  <title>How regulator work is triggered across the pEPR year</title>
+  <meta name="description" content="A one-page process map: at each point in the pEPR year, what a producer or compliance scheme does, and the regulator workflow it starts.">
+  <meta name="artifact-type" content="flow-map">
+  <meta name="artifact-date" content="2026-10-08">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    /* One font for everything, govuk classes included. */
+    body, body * { font-family: arial, sans-serif; }
+
+    .prose { max-width: 38em; }
+
+    /* Wider than the GDS default so five stages sit side by side. */
+    .govuk-width-container { max-width: 1400px; }
+
+    /* ---- Map shell ---- */
+    .pm-scroll { overflow-x: auto; margin: 24px 0 8px; }
+    .pm { min-width: 1120px; }
+
+    /* Lane = a label column plus a row of stages */
+    .pm-lane { display: grid; grid-template-columns: 150px 1fr; border-top: 2px solid #b1b4b6; }
+    .pm-lane:last-child { border-bottom: 2px solid #b1b4b6; }
+    .pm-lane__label { padding: 16px 14px 16px 0; }
+    .pm-lane__name { font-size: 19px; font-weight: 700; line-height: 1.25; margin: 0; }
+    .pm-lane__sub { font-size: 14px; color: #505a5f; line-height: 1.35; margin: 4px 0 0; }
+
+    .pm-stages { display: grid; gap: 14px; padding: 16px 0; }
+    .pm-stages--5 { grid-template-columns: repeat(5, 1fr); }
+    .pm-stages--3 { grid-template-columns: repeat(3, 1fr); }
+
+    /* Calendar ruler along the top of the deadline lane */
+    .pm-ruler { display: grid; grid-template-columns: 150px 1fr; }
+    .pm-ruler__months { display: grid; grid-template-columns: repeat(12, 1fr); border-bottom: 1px solid #b1b4b6; }
+    .pm-ruler__months span { font-size: 13px; font-weight: 700; color: #505a5f; padding: 6px 0; text-align: center; border-left: 1px solid #eceeef; }
+    .pm-ruler__months span:first-child { border-left: 0; }
+
+    /* One stage: date, who, producer box, arrow, regulator box, then */
+    .pm-stage { display: flex; flex-direction: column; }
+    .pm-stage__when { font-size: 19px; font-weight: 700; line-height: 1.2; margin: 0; min-height: 2.4em; }
+    .pm-stage__who { font-size: 14px; color: #505a5f; line-height: 1.35; margin: 3px 0 10px; min-height: 4.1em; }
+
+    .pm-box { border-radius: 4px; padding: 12px 14px; font-size: 15px; line-height: 1.4; flex: 1 1 auto; }
+    .pm-box__kicker { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
+    .pm-box p, .pm-box--producer p { margin: 0; font-size: 15px; line-height: 1.4; color: #0b0c0c; }
+    .pm-box--producer { background: #fff; border: 2px solid #1d70b8; flex: 0 0 auto; min-height: 7.6em; }
+    .pm-box--producer .pm-box__kicker { color: #1d70b8; }
+    .pm-box--regulator { background: #0b0c0c; color: #fff; border: 2px solid #0b0c0c; }
+    .pm-box--regulator p { color: #fff; }
+    .pm-box--regulator .pm-box__kicker { color: #b1b4b6; }
+    .pm-box--regulator .pm-box__team { display: block; margin-top: 8px; font-size: 13px; color: #b1b4b6; }
+
+    .pm-arrow { height: 26px; position: relative; flex: 0 0 auto; }
+    .pm-arrow::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 8px; width: 2px; background: #0b0c0c; transform: translateX(-50%); }
+    .pm-arrow::after { content: ""; position: absolute; left: 50%; bottom: 0; border: 7px solid transparent; border-top: 9px solid #0b0c0c; border-bottom: 0; transform: translateX(-50%); }
+
+    .pm-then { font-size: 14px !important; color: #505a5f !important; line-height: 1.4; margin: 10px 0 0; padding-left: 10px; border-left: 3px solid #b1b4b6; }
+    .pm-then strong { color: #0b0c0c; }
+
+    .pm-tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 7px; border-radius: 3px; background: #fff7bf; color: #594d00; vertical-align: middle; }
+
+    /* Internal chain after the producer-triggered work */
+    .pm-chain { display: grid; grid-template-columns: repeat(9, auto); align-items: stretch; gap: 0; margin: 20px 0 8px; }
+    .pm-chain__step { background: #f3f2f1; border: 2px solid #b1b4b6; border-radius: 4px; padding: 12px 14px; font-size: 15px; line-height: 1.4; min-width: 150px; }
+    .pm-chain__step strong { display: block; font-size: 16px; margin-bottom: 4px; }
+    .pm-chain__step p { margin: 0; color: #505a5f; font-size: 14px; line-height: 1.4; }
+    .pm-chain__link { width: 36px; position: relative; }
+    .pm-chain__link::before { content: ""; position: absolute; top: 50%; left: 0; right: 9px; height: 2px; background: #0b0c0c; transform: translateY(-50%); }
+    .pm-chain__link::after { content: ""; position: absolute; top: 50%; right: 0; border: 7px solid transparent; border-left: 9px solid #0b0c0c; border-right: 0; transform: translateY(-50%); }
+
+    /* Key */
+    .pm-key { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 6px 0 0; font-size: 15px; align-items: center; }
+    .pm-key__item { display: flex; align-items: center; gap: 8px; }
+    .pm-key__sw { width: 22px; height: 16px; border-radius: 3px; display: inline-block; }
+    .pm-key__sw--producer { background: #fff; border: 2px solid #1d70b8; }
+    .pm-key__sw--regulator { background: #0b0c0c; }
+    .pm-key__sw--internal { background: #f3f2f1; border: 2px solid #b1b4b6; }
+
+    .govuk-table__head .govuk-table__row { background: #f3f2f1; }
+    .govuk-table__header, .govuk-table__cell { padding-left: 10px; padding-right: 10px; }
+    .govuk-table__cell { font-size: 16px; }
+    .govuk-table__cell .src { font-size: 14px; }
+
+    @media print {
+      .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
+      .pm-scroll { overflow: visible; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; All notes and thinking</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-full">
+
+          <h1 class="govuk-heading-xl">How regulator work is triggered across the pEPR year</h1>
+
+          <div class="prose">
+            <p class="govuk-body-l">Every regulator workflow starts with something a producer or compliance scheme does. This map shows those trigger points across one calendar year, and the regulator work each one starts.</p>
+            <p class="govuk-body">In any one year the regulator is running three cycles at once: certifying <strong>last year's</strong> compliance, reviewing <strong>last year's</strong> packaging data to set <strong>this year's</strong> recycling obligation, met by buying packaging recycling notes (PRNs) and packaging export recycling notes (PERNs), and registering producers for <strong>next year</strong>. The two busiest moments are the submission deadlines on 1 April and 1 October, when registrations and packaging data land together.</p>
+          </div>
+
+          <div class="pm-key" aria-label="Key">
+            <span class="pm-key__item"><span class="pm-key__sw pm-key__sw--producer"></span> Producer or scheme does</span>
+            <span class="pm-key__item"><span class="pm-key__sw pm-key__sw--regulator"></span> Regulator workflow it starts</span>
+            <span class="pm-key__item"><span class="pm-key__sw pm-key__sw--internal"></span> Internal, not producer-triggered</span>
+            <span class="pm-key__item"><span class="pm-tag">Inferred</span> No document states it</span>
+          </div>
+
+          <div class="pm-scroll">
+            <div class="pm">
+
+              <div class="pm-ruler" aria-hidden="true">
+                <div></div>
+                <div class="pm-ruler__months">
+                  <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+                  <span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+                </div>
+              </div>
+
+              <!-- Deadline-driven stages, left to right through the year -->
+              <div class="pm-lane">
+                <div class="pm-lane__label">
+                  <p class="pm-lane__name">Fixed deadlines</p>
+                  <p class="pm-lane__sub">The same dates every year</p>
+                </div>
+                <div class="pm-stages pm-stages--5">
+
+                  <div class="pm-stage">
+                    <p class="pm-stage__when">By 31 January</p>
+                    <p class="pm-stage__who">Large producers and compliance schemes · certificate for last year</p>
+                    <div class="pm-box pm-box--producer">
+                      <span class="pm-box__kicker">Producer or scheme</span>
+                      <p>Submits a certificate (producer) or statement (scheme) of compliance for last year</p>
+                    </div>
+                    <div class="pm-arrow" aria-hidden="true"></div>
+                    <div class="pm-box pm-box--regulator">
+                      <span class="pm-box__kicker">Regulator</span>
+                      <p>Checks the obligation, the PRN and PERN evidence per material and the signatory, then accepts or cancels. Chases anyone who has not submitted</p>
+                      <span class="pm-box__team">Direct registrants · Schemes</span>
+                    </div>
+                    <p class="pm-then"><strong>Then</strong> a "not met" result, or no certificate after chasing, is investigated and may be referred to Civil sanctions</p>
+                  </div>
+
+                  <div class="pm-stage">
+                    <p class="pm-stage__when">By 1 April</p>
+                    <p class="pm-stage__who">Large producers and schemes for their large members · last year's data</p>
+                    <div class="pm-box pm-box--producer">
+                      <span class="pm-box__kicker">Producer or scheme</span>
+                      <p>Submits second-half packaging data for July to December of last year, with nation and bag data</p>
+                    </div>
+                    <div class="pm-arrow" aria-hidden="true"></div>
+                    <div class="pm-box pm-box--regulator">
+                      <span class="pm-box__kicker">Regulator</span>
+                      <p>Validates the data against last year and the first half, then accepts or rejects. Queries go by email</p>
+                      <span class="pm-box__team">Direct registrants · Schemes</span>
+                    </div>
+                    <p class="pm-then"><strong>Then</strong> once both halves are accepted, around May, this year's recycling obligation is calculated and shown</p>
+                  </div>
+
+                  <div class="pm-stage">
+                    <p class="pm-stage__when">By 1 April</p>
+                    <p class="pm-stage__who">Small producers and schemes for their small members · registration for this year</p>
+                    <div class="pm-box pm-box--producer">
+                      <span class="pm-box__kicker">Producer or scheme</span>
+                      <p>Registers for this year: organisation details, last year's packaging data and the fee, in one submission</p>
+                    </div>
+                    <div class="pm-arrow" aria-hidden="true"></div>
+                    <div class="pm-box pm-box--regulator">
+                      <span class="pm-box__kicker">Regulator</span>
+                      <p>Checks the three parts together once all are in, then grants, queries or refuses</p>
+                      <span class="pm-box__team">Direct registrants · Schemes</span>
+                    </div>
+                    <p class="pm-then"><strong>Then</strong> after the deadline, Compliance compares the register year on year for drop-offs and free riders</p>
+                  </div>
+
+                  <div class="pm-stage">
+                    <p class="pm-stage__when">All year, settled by 31 January</p>
+                    <p class="pm-stage__who">Large producers and compliance schemes · this year's obligation</p>
+                    <div class="pm-box pm-box--producer">
+                      <span class="pm-box__kicker">Producer or scheme</span>
+                      <p>Buys PRNs and PERNs through the year to meet this year's recycling obligation</p>
+                    </div>
+                    <div class="pm-arrow" aria-hidden="true"></div>
+                    <div class="pm-box pm-box--regulator">
+                      <span class="pm-box__kicker">Regulator</span>
+                      <p>Monitors purchases against the obligation, assesses risk, and contacts producers at risk before 31 January</p>
+                      <span class="pm-box__team">Direct registrants · Schemes · Data and risk profiling</span>
+                    </div>
+                    <p class="pm-then"><strong>Then</strong> chasing peaks in December and January, ahead of the certificate deadline</p>
+                  </div>
+
+                  <div class="pm-stage">
+                    <p class="pm-stage__when">By 1 October</p>
+                    <p class="pm-stage__who">Large producers and compliance schemes · registration for next year</p>
+                    <div class="pm-box pm-box--producer">
+                      <span class="pm-box__kicker">Producer or scheme</span>
+                      <p>Registers for next year: organisation details, first-half packaging data for January to June and the fee, in one submission</p>
+                    </div>
+                    <div class="pm-arrow" aria-hidden="true"></div>
+                    <div class="pm-box pm-box--regulator">
+                      <span class="pm-box__kicker">Regulator</span>
+                      <p>Checks the three parts together once all are in, then grants, queries or refuses</p>
+                      <span class="pm-box__team">Direct registrants · Schemes</span>
+                    </div>
+                    <p class="pm-then"><strong>Then</strong> on grant, details of producers liable for disposal fees go to the scheme administrator. After the deadline, Compliance looks for drop-offs and free riders</p>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Ongoing, no fixed date -->
+              <div class="pm-lane">
+                <div class="pm-lane__label">
+                  <p class="pm-lane__name">No fixed date</p>
+                  <p class="pm-lane__sub">Arrives all year, busiest around each deadline</p>
+                </div>
+                <div class="pm-stages pm-stages--3">
+
+                  <div class="pm-stage">
+                    <p class="pm-stage__when">First time, and again after a change</p>
+                    <p class="pm-stage__who">All producers and schemes</p>
+                    <div class="pm-box pm-box--producer">
+                      <span class="pm-box__kicker">Producer or scheme</span>
+                      <p>Enrols on the service and names an approved person. Re-enrols after a rejection or an organisational change</p>
+                    </div>
+                    <div class="pm-arrow" aria-hidden="true"></div>
+                    <div class="pm-box pm-box--regulator">
+                      <span class="pm-box__kicker">Regulator</span>
+                      <p>Checks the approved person against Companies House and accepts or rejects, within 28 days. Decides delegated-person applications within 28 days</p>
+                      <span class="pm-box__team">Enrolments</span>
+                    </div>
+                    <p class="pm-then"><strong>Then</strong> the organisation can register and submit data</p>
+                  </div>
+
+                  <div class="pm-stage">
+                    <p class="pm-stage__when">Any time</p>
+                    <p class="pm-stage__who">All producers and schemes</p>
+                    <div class="pm-box pm-box--producer">
+                      <span class="pm-box__kicker">Producer or scheme</span>
+                      <p>Asks for help with the service, reports a change, resubmits corrected data, joins a scheme or ceases to be a producer</p>
+                    </div>
+                    <div class="pm-arrow" aria-hidden="true"></div>
+                    <div class="pm-box pm-box--regulator">
+                      <span class="pm-box__kicker">Regulator</span>
+                      <p>Supports the producer by email and phone. Reviews the re-submission, then updates, re-grants or cancels the registration</p>
+                      <span class="pm-box__team">Direct registrants · Schemes · Enrolments for approved-person changes</span>
+                    </div>
+                    <p class="pm-then"><strong>Then</strong> a producer joining a scheme has its direct registration cancelled</p>
+                  </div>
+
+                  <div class="pm-stage">
+                    <p class="pm-stage__when">Once, before first registration</p>
+                    <p class="pm-stage__who">Compliance schemes only</p>
+                    <div class="pm-box pm-box--producer">
+                      <span class="pm-box__kicker">Scheme</span>
+                      <p>Applies for approval as a compliance scheme, with an operational plan and fee</p>
+                    </div>
+                    <div class="pm-arrow" aria-hidden="true"></div>
+                    <div class="pm-box pm-box--regulator">
+                      <span class="pm-box__kicker">Regulator</span>
+                      <p>Runs the fit-and-proper test, approves the operational plan and decides within 12 weeks</p>
+                      <span class="pm-box__team">Schemes <span class="pm-tag">Inferred</span></span>
+                    </div>
+                    <p class="pm-then"><strong>Then</strong> the scheme registers itself and its members each year</p>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <h2 class="govuk-heading-m govuk-!-margin-top-8">What happens inside the regulator afterwards</h2>
+          <p class="govuk-body prose">Once submissions are accepted, the work passes between regulator teams without a further producer action. This chain comes from the team research and the team journey maps, which cover the end-to-end process only partially.</p>
+
+          <div class="pm-scroll">
+            <div class="pm-chain">
+              <div class="pm-chain__step"><strong>Accepted submissions</strong><p>Registration and packaging data in the Regulator Producer Data (RPD) service</p></div>
+              <div class="pm-chain__link" aria-hidden="true"></div>
+              <div class="pm-chain__step"><strong>Data and risk profiling</strong><p>Builds reports and risk profiles, gives each producer a red, amber or green (RAG) risk score</p></div>
+              <div class="pm-chain__link" aria-hidden="true"></div>
+              <div class="pm-chain__step"><strong>Audit</strong><p>Selects producers from the RAG scores, books and conducts inspections</p></div>
+              <div class="pm-chain__link" aria-hidden="true"></div>
+              <div class="pm-chain__step"><strong>Compliance</strong><p>Investigates drop-offs (producers that stop registering), free riders (liable producers that never registered) and anomalies in the data</p></div>
+              <div class="pm-chain__link" aria-hidden="true"></div>
+              <div class="pm-chain__step"><strong>Civil sanctions</strong><p>Takes confirmed non-compliance to fines or prosecution</p></div>
+            </div>
+          </div>
+
+          <h2 class="govuk-heading-m govuk-!-margin-top-8">Key dates and sources</h2>
+
+          <div class="moj-scrollable-pane" role="region" tabindex="0">
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Each trigger point on the map, with where it comes from</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">When</th>
+                  <th scope="col" class="govuk-table__header">Who</th>
+                  <th scope="col" class="govuk-table__header">Producer or scheme does</th>
+                  <th scope="col" class="govuk-table__header">Regulator does</th>
+                  <th scope="col" class="govuk-table__header">Source</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">31 January</td>
+                  <td class="govuk-table__cell">Large producers, compliance schemes</td>
+                  <td class="govuk-table__cell">Certificate or statement of compliance for the previous year</td>
+                  <td class="govuk-table__cell">Check the obligation and PRN and PERN evidence per material, check the signatory, accept or cancel. Chase non-submissions</td>
+                  <td class="govuk-table__cell"><span class="src"><a class="govuk-link" href="/docs/shared/guidance/epr-regs">Regs 41(2), 55 and 56</a>; <a class="govuk-link" href="/docs/certificates-of-compliance/overview/COC_OVERVIEW">Certificates of compliance overview</a>; <a class="govuk-link" href="/docs/shared/reference/pepr-submission-timeline">submission timeline</a></span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">1 April</td>
+                  <td class="govuk-table__cell">Large producers, schemes for large members</td>
+                  <td class="govuk-table__cell">Second-half packaging data for July to December of the previous year, nation and bag data</td>
+                  <td class="govuk-table__cell">Validate, run year-on-year and first-half checks, accept or reject. Obligation calculated once both halves are accepted</td>
+                  <td class="govuk-table__cell"><span class="src"><a class="govuk-link" href="/docs/shared/guidance/epr-regs">Regs 35(2)(b), 38 and 43</a>; <a class="govuk-link" href="https://www.gov.uk/guidance/packaging-data-check-reporting-periods-and-submission-deadlines">GOV.UK deadlines</a>; <a class="govuk-link" href="/docs/caseworking/flows/direct-registration-journey-map">direct registration journey map</a></span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">1 April</td>
+                  <td class="govuk-table__cell">Small producers, schemes for small members</td>
+                  <td class="govuk-table__cell">Registration for the current year: organisation details, previous-year packaging data and fee</td>
+                  <td class="govuk-table__cell">Check the three parts together once all are in. Grant, query or refuse</td>
+                  <td class="govuk-table__cell"><span class="src"><a class="govuk-link" href="/docs/shared/guidance/epr-regs">Regs 28(1)(b)(ii), 30 and 36(2)</a>; <a class="govuk-link" href="https://www.gov.uk/guidance/register-with-the-environmental-regulator-extended-producer-responsibility-for-packaging">GOV.UK register</a></span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">All year</td>
+                  <td class="govuk-table__cell">Large producers, compliance schemes</td>
+                  <td class="govuk-table__cell">Buy PRNs and PERNs to meet the year's recycling obligation</td>
+                  <td class="govuk-table__cell">Monitor purchases, assess risk, contact producers at risk before 31 January</td>
+                  <td class="govuk-table__cell"><span class="src"><a class="govuk-link" href="/docs/shared/guidance/epr-regs">Regs 40 and 43</a>; <a class="govuk-link" href="/docs/shared/guidance/PRN_OBLIGATIONS">PRN obligations</a>; <a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">regulator teams</a></span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">1 October</td>
+                  <td class="govuk-table__cell">Large producers, compliance schemes</td>
+                  <td class="govuk-table__cell">Registration for the next year: organisation details, first-half packaging data (January to June) and fee</td>
+                  <td class="govuk-table__cell">Check the three parts together once all are in. Grant, query or refuse. Pass liable-producer details to the scheme administrator</td>
+                  <td class="govuk-table__cell"><span class="src"><a class="govuk-link" href="/docs/shared/guidance/epr-regs">Regs 28(1)(b)(i), 30(2)(b) and 35(2)(a)</a>; <a class="govuk-link" href="https://www.gov.uk/guidance/register-with-the-environmental-regulator-extended-producer-responsibility-for-packaging">GOV.UK register</a></span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Ongoing</td>
+                  <td class="govuk-table__cell">All</td>
+                  <td class="govuk-table__cell">Enrolment and approved person, including re-enrolment</td>
+                  <td class="govuk-table__cell">Check the approved person against Companies House, accept or reject within 28 days (GOV.UK). Decide delegated-person applications within 28 days</td>
+                  <td class="govuk-table__cell"><span class="src"><a class="govuk-link" href="/docs/shared/guidance/epr-regs">Regs 132 to 134</a>; <a class="govuk-link" href="https://www.gov.uk/guidance/register-with-the-environmental-regulator-extended-producer-responsibility-for-packaging">GOV.UK register</a>; <a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">regulator teams</a></span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Ongoing</td>
+                  <td class="govuk-table__cell">All</td>
+                  <td class="govuk-table__cell">Help requests, changes, re-submissions, joining a scheme, ceasing to be a producer</td>
+                  <td class="govuk-table__cell">Support by email and phone. Review the re-submission. Update, re-grant or cancel the registration</td>
+                  <td class="govuk-table__cell"><span class="src"><a class="govuk-link" href="/docs/shared/guidance/epr-regs">Regs 31 and 32</a>; <a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">regulator teams</a>; <a class="govuk-link" href="/docs/caseworking/flows/direct-registration-journey-map">direct registration journey map</a></span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Once</td>
+                  <td class="govuk-table__cell">Compliance schemes</td>
+                  <td class="govuk-table__cell">Application for approval as a scheme, with operational plan and fee</td>
+                  <td class="govuk-table__cell">Fit-and-proper test, approve the operational plan, decide within 12 weeks. Team <span class="pm-tag">Inferred</span></td>
+                  <td class="govuk-table__cell"><span class="src"><a class="govuk-link" href="/docs/shared/guidance/epr-regs">Regs 47 to 50</a>; <a class="govuk-link" href="/docs/shared/guidance/PEPR_REGULATIONS">pEPR regulations summary</a></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 class="govuk-heading-m govuk-!-margin-top-8">Not on the map</h2>
+          <ul class="govuk-list govuk-list--bullet prose">
+            <li><strong>Disposal fees.</strong> The scheme administrator (PackUK), not the regulator, invoices and collects them. The regulator's only part is passing on liable-producer details when a registration is granted (<a class="govuk-link" href="/docs/shared/guidance/epr-regs">Regs 30(2)(b), 60, 67 and 68</a>).</li>
+            <li><strong>In-year registrations.</strong> A producer that becomes obligated, is refused, or leaves a scheme must apply within 28 days of the event, outside the two deadlines (<a class="govuk-link" href="/docs/shared/guidance/epr-regs">Reg 28(2) to (4)</a>).</li>
+            <li><strong>Scheme-only duties.</strong> The annual report submitted with the statement of compliance (Reg 55), and voluntary withdrawal of approval by 9 July (Reg 50).</li>
+            <li><strong>The regulator's own fixed dates.</strong> Monitoring plan to the appropriate authority by 1 December, annual monitoring and enforcement report by 31 May (<a class="govuk-link" href="/docs/shared/guidance/epr-regs">Reg 111</a>).</li>
+          </ul>
+
+          <h2 class="govuk-heading-m govuk-!-margin-top-8">What is grounded and what is inferred</h2>
+          <div class="prose">
+            <p class="govuk-body">Deadlines and producer duties come from the <a class="govuk-link" href="/docs/shared/guidance/epr-regs">regulations</a> and <a class="govuk-link" href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-who-is-affected-and-what-to-do">GOV.UK guidance</a>, with GOV.UK taken as correct where the in-app guidance differs (nation data is due 1 April, not 1 October). Which team does what comes from the <a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">regulator teams research</a> and the <a class="govuk-link" href="/docs/caseworking/flows/direct-registration-journey-map">direct registration journey map</a>. The team journey maps for the other seven teams are archived and rated partial evidence, so every team attribution that rests on them alone, and the chain of internal handoffs, should be read as indicative.</p>
+            <p class="govuk-body">No document names a team for certificate review or PRN monitoring. The map follows the journey maps in giving them to Direct registrants and Schemes. How heavy the certificate review is remains unmeasured: the <a class="govuk-link" href="/docs/shared/reference/pepr-submission-timeline">submission timeline</a> rates it light, the <a class="govuk-link" href="/docs/certificates-of-compliance/overview/COC_OVERVIEW">Certificates of compliance overview</a> calls it a concentrated spike.</p>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>
