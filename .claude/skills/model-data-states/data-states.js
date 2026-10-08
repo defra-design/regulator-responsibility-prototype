@@ -244,7 +244,7 @@ function render () {
   )).join('')
 
   const transitions = table('Transitions', ['From', 'To', 'Trigger', 'Where in the prototype', 'Source', 'Evidence'],
-    model.transitions.map(t => [esc(t.from), esc(t.to), esc(t.trigger) + '<br><span class="govuk-hint govuk-!-font-size-16">' + esc(t.actor) + '</span>', esc(t.where), prov(t.prov)]))
+    model.transitions.map(t => [esc(t.from) + (t.when ? '<span class="ds-sub govuk-hint">' + esc(t.when) + '</span>' : ''), esc(t.to), '<strong class="govuk-tag govuk-tag--grey ds-actor">' + esc(t.actor) + '</strong><span class="ds-sub">' + esc(t.trigger) + '</span>', esc(t.where), prov(t.prov)]))
 
   const rules = table('Rules', ['Rule', 'Result', 'Source', 'Evidence'], ruleResults.map(({ rule, byView, failed }) => {
     const tag = !failed ? '<strong class="govuk-tag govuk-tag--green">Pass</strong>'
@@ -301,6 +301,7 @@ function render () {
     .govuk-table__caption { margin-bottom: 15px; }
     .govuk-table__header, .govuk-table__cell { padding-left: 10px; }
     .ds-ev .govuk-tag { font-size: 14px; white-space: nowrap; }
+    .ds-actor { font-size: 14px; margin-bottom: 4px; background: #f3f2f1; color: #383f43; }
     .ds-prov-cell { border-bottom: 0; padding-bottom: 0; }
     .ds-sub { font-size: 16px; }
   </style>
