@@ -920,6 +920,10 @@ const DOCS_STREAMS = {
   'certificates-of-compliance': [
     {
       title: 'MVP',
+      // Listed first in the stream, ahead of the type tables
+      sections: [
+        { title: 'Scenarios and states', docs: ['csoc-states', 'csoc-scenarios-and-gaps', 'csoc-scenarios'] }
+      ],
       docs: [
         'ITERATION_1_REQUIREMENTS',
         'current-year-build-guide',
@@ -967,19 +971,45 @@ function groupTopicByStream (topicSlug, types) {
   });
   const fallback = 'Not yet placed in a stream';
   const titles = map.map(function (s) { return s.title; }).concat(fallback);
+  const live = [];
+  types.forEach(function (t) {
+    if (t.slug !== 'archive') t.docs.forEach(function (d) { live.push(d); });
+  });
   return titles.map(function (title) {
+    const stream = map.find(function (s) { return s.title === title; });
+    // A stream's own sections claim their docs before the type tables do
+    const sections = ((stream && stream.sections) || []).map(function (section) {
+      return {
+        slug: null,
+        title: section.title,
+        docs: section.docs
+          .map(function (name) { return live.find(function (d) { return d.filename === name; }); })
+          .filter(Boolean)
+      };
+    });
+    const inSection = {};
+    sections.forEach(function (s) { s.docs.forEach(function (d) { inSection[d.filename] = true; }); });
     const streamTypes = types
       .filter(function (t) { return t.slug !== 'archive'; })
       .map(function (t) {
         return {
           slug: t.slug,
           title: t.title,
-          docs: t.docs.filter(function (d) { return (streamOf[d.filename] || fallback) === title; })
+          docs: t.docs.filter(function (d) {
+            return !inSection[d.filename] && (streamOf[d.filename] || fallback) === title;
+          })
         };
-      })
-      .filter(function (t) { return t.docs.length; });
-    return { title: title, types: streamTypes };
+      });
+    return { title: title, types: sections.concat(streamTypes).filter(function (t) { return t.docs.length; }) };
   }).filter(function (s) { return s.types.length; });
+}
+
+/**
+ * The section of a stream a doc sits in, if the stream lists it in one.
+ */
+function docStreamSection (stream, file) {
+  const section = ((stream && stream.sections) || []).find(function (s) { return s.docs.indexOf(file) !== -1; });
+  return section ? section.title : null;
 }
 
 function humaniseSlug (slug) {
@@ -1114,7 +1144,8 @@ function docBreadcrumbs (topicSlug, typeSlug, file) {
     const stream = DOCS_STREAMS[topicSlug].find(function (s) { return s.docs.indexOf(file) !== -1; });
     const streamTitle = stream ? stream.title : 'Not yet placed in a stream';
     crumbs.push({ text: streamTitle, href: tabHref + '#' + docsAnchor(streamTitle) });
-    crumbs.push({ text: section, href: tabHref + '#' + docsAnchor(streamTitle + ' ' + section) });
+    const within = docStreamSection(stream, file) || section;
+    crumbs.push({ text: within, href: tabHref + '#' + docsAnchor(streamTitle + ' ' + within) });
     return crumbs;
   }
   if (section) crumbs.push({ text: section, href: tabHref + '#' + docsAnchor(section) });
