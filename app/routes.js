@@ -912,6 +912,83 @@ const DOCS_AREAS = {
   ]
 };
 
+// Streams of work, in display order. Where a topic appears here the index puts
+// each stream under its own heading, with the usual type tables beneath it, so
+// the split between streams is the first thing you see. Docs are listed by base
+// filename; anything not claimed falls into a trailing stream.
+const DOCS_STREAMS = {
+  'certificates-of-compliance': [
+    {
+      title: 'MVP',
+      docs: [
+        'ITERATION_1_REQUIREMENTS',
+        'current-year-build-guide',
+        'csoc-reporting-build-guide',
+        'mvp-csoc',
+        'csoc-scenarios',
+        'current-year-history',
+        'cancelled-submissions',
+        'csoc-states',
+        'csoc-scenarios-and-gaps',
+        'cancelled-submission-logic',
+        'mvp-screen-sitemap',
+        'reporting-design-options'
+      ]
+    },
+    {
+      title: 'Allocation',
+      docs: [
+        'allocation-roles-and-requirements',
+        'allocation',
+        'admin-user-allocation-sitemap',
+        'basic-user-allocation-sitemap',
+        'allocation-panel-design-options',
+        'COC_TRACKER_TEMPLATE'
+      ]
+    },
+    {
+      title: 'Across MVP and allocation',
+      docs: [
+        'COC_OVERVIEW',
+        'COC_PROCESS_MAP',
+        'atos_ur_doc',
+        'header-design-options',
+        'case-notes-timeline-design-options'
+      ]
+    }
+  ]
+};
+
+/**
+ * Split a topic's type groups by stream, using DOCS_STREAMS. Each stream keeps
+ * the type tables, in type order, holding only its own docs. Archived docs are
+ * left out — they are listed separately. Returns null for a topic with no
+ * stream map.
+ */
+function groupTopicByStream (topicSlug, types) {
+  const map = DOCS_STREAMS[topicSlug];
+  if (!map) return null;
+  const streamOf = {};
+  map.forEach(function (stream) {
+    stream.docs.forEach(function (name) { streamOf[name] = stream.title; });
+  });
+  const fallback = 'Not yet placed in a stream';
+  const titles = map.map(function (s) { return s.title; }).concat(fallback);
+  return titles.map(function (title) {
+    const streamTypes = types
+      .filter(function (t) { return t.slug !== 'archive'; })
+      .map(function (t) {
+        return {
+          slug: t.slug,
+          title: t.title,
+          docs: t.docs.filter(function (d) { return (streamOf[d.filename] || fallback) === title; })
+        };
+      })
+      .filter(function (t) { return t.docs.length; });
+    return { title: title, types: streamTypes };
+  }).filter(function (s) { return s.types.length; });
+}
+
 function humaniseSlug (slug) {
   return slug.replace(/[-_]/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
 }
@@ -1040,6 +1117,13 @@ function docBreadcrumbs (topicSlug, typeSlug, file) {
     { text: 'Notes and thinking', href: '/docs' },
     { text: tab.title, href: tabHref }
   ];
+  if (section && DOCS_STREAMS[topicSlug]) {
+    const stream = DOCS_STREAMS[topicSlug].find(function (s) { return s.docs.indexOf(file) !== -1; });
+    const streamTitle = stream ? stream.title : 'Not yet placed in a stream';
+    crumbs.push({ text: streamTitle, href: tabHref + '#' + docsAnchor(streamTitle) });
+    crumbs.push({ text: section, href: tabHref + '#' + docsAnchor(streamTitle + ' ' + section) });
+    return crumbs;
+  }
   if (section) crumbs.push({ text: section, href: tabHref + '#' + docsAnchor(section) });
   else crumbs.push({ text: 'Archive', href: tabHref });
   return crumbs;
@@ -1080,6 +1164,7 @@ function buildDocsTree () {
       description: topic.description,
       types: types,
       areas: groupTopicByArea(topic.slug, types),
+      streams: groupTopicByStream(topic.slug, types),
       archive: archived ? archived.docs : [],
       docCount: docCount
     };

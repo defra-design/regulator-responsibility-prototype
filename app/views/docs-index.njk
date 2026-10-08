@@ -55,7 +55,16 @@
 
           {# Topics with a work-area map group by what the work is about; the
              rest fall back to grouping by type sub-folder. #}
-          {% if topic.areas %}
+          {% if topic.streams %}
+            {# Topics with a stream map put each stream under its own heading,
+               with the type tables beneath it. #}
+            {% for stream in topic.streams %}
+              <h2 class="govuk-heading-l" id="{{ docsAnchor(stream.title) }}">{{ stream.title }}</h2>
+              {% for type in stream.types %}
+                {{ docTable(type.title, type.docs, docsAnchor(stream.title + ' ' + type.title)) }}
+              {% endfor %}
+            {% endfor %}
+          {% elif topic.areas %}
             {% for area in topic.areas %}
               {{ docTable(area.title, area.docs, docsAnchor(area.title)) }}
             {% endfor %}
