@@ -62,16 +62,18 @@
           ]), fileRows) %}
         {% endfor %}
 
-        {{ govukTable({
-          caption: "Available example files",
-          captionClasses: "govuk-visually-hidden",
-          head: [
-            { text: "File" },
-            { text: "Columns", format: "numeric" },
-            { text: "Rows", format: "numeric" }
-          ],
-          rows: fileRows
-        }) }}
+        <div class="moj-scrollable-pane" role="region" tabindex="0">
+          {{ govukTable({
+            caption: "Available example files",
+            captionClasses: "govuk-visually-hidden",
+            head: [
+              { text: "File" },
+              { text: "Columns", format: "numeric" },
+              { text: "Rows", format: "numeric" }
+            ],
+            rows: fileRows
+          }) }}
+        </div>
 
       {% endif %}
 

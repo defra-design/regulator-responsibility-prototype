@@ -73,38 +73,40 @@
           ]), rows) %}
         {% endfor %}
 
-        {{ govukTable({
-          caption: "Notification history",
-          captionClasses: "govuk-table__caption--m",
-          attributes: {
-            "data-module": "moj-sortable-table"
-          },
-          head: [
-            {
-              text: "Notification",
-              attributes: {
-                "aria-sort": "none"
-              }
+        <div class="moj-scrollable-pane" role="region" tabindex="0">
+          {{ govukTable({
+            caption: "Notification history",
+            captionClasses: "govuk-table__caption--m",
+            attributes: {
+              "data-module": "moj-sortable-table"
             },
-            {
-              text: "Recipients",
-              format: "numeric",
-              attributes: {
-                "aria-sort": "none"
+            head: [
+              {
+                text: "Notification",
+                attributes: {
+                  "aria-sort": "none"
+                }
+              },
+              {
+                text: "Recipients",
+                format: "numeric",
+                attributes: {
+                  "aria-sort": "none"
+                }
+              },
+              {
+                text: "Date sent",
+                attributes: {
+                  "aria-sort": "none"
+                }
+              },
+              {
+                text: "Sent by"
               }
-            },
-            {
-              text: "Date sent",
-              attributes: {
-                "aria-sort": "none"
-              }
-            },
-            {
-              text: "Sent by"
-            }
-          ],
-          rows: rows
-        }) }}
+            ],
+            rows: rows
+          }) }}
+        </div>
 
       {% else %}
         <p class="govuk-body">No notifications have been sent.</p>

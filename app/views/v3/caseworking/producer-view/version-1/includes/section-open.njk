@@ -29,18 +29,20 @@
     ]), openRows) %}
   {% endfor %}
 
-  {{ govukTable({
-    caption: "Open submissions awaiting action",
-    captionClasses: "govuk-table__caption--s govuk-visually-hidden",
-    head: [
-      { text: "Submission type" },
-      { text: "Reference" },
-      { text: "Received" },
-      { text: "Submitted by" },
-      { text: "Status" }
-    ],
-    rows: openRows
-  }) }}
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
+    {{ govukTable({
+      caption: "Open submissions awaiting action",
+      captionClasses: "govuk-table__caption--s govuk-visually-hidden",
+      head: [
+        { text: "Submission type" },
+        { text: "Reference" },
+        { text: "Received" },
+        { text: "Submitted by" },
+        { text: "Status" }
+      ],
+      rows: openRows
+    }) }}
+  </div>
 
 {% else %}
   {{ govukInsetText({

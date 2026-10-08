@@ -69,31 +69,33 @@
             </span>
           </summary>
           <div class="govuk-details__text">
-            <table class="govuk-table v3-compact-table govuk-!-margin-bottom-0">
-              <caption class="govuk-table__caption govuk-visually-hidden">Selected submissions</caption>
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th class="govuk-table__header" scope="col">{{ wf.nameLabel or "Organisation name" }}</th>
-                  <th class="govuk-table__header" scope="col">{{ wf.idLabel or "Organisation ID" }}</th>
-                  <th class="govuk-table__header" scope="col">Currently assigned to</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
-                {% for record in selectedRecords %}
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table v3-compact-table govuk-!-margin-bottom-0">
+                <caption class="govuk-table__caption govuk-visually-hidden">Selected submissions</caption>
+                <thead class="govuk-table__head">
                   <tr class="govuk-table__row">
-                    <td class="govuk-table__cell">{{ record[wf.rowLabelField or 'orgName'] }}</td>
-                    <td class="govuk-table__cell">{{ record[wf.idField] }}</td>
-                    <td class="govuk-table__cell">
-                      {% if record.allocatedToName %}
-                        {{ record.allocatedToName }}
-                      {% else %}
-                        <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Unassigned</span>
-                      {% endif %}
-                    </td>
+                    <th class="govuk-table__header" scope="col">{{ wf.nameLabel or "Organisation name" }}</th>
+                    <th class="govuk-table__header" scope="col">{{ wf.idLabel or "Organisation ID" }}</th>
+                    <th class="govuk-table__header" scope="col">Currently assigned to</th>
                   </tr>
-                {% endfor %}
-              </tbody>
-            </table>
+                </thead>
+                <tbody class="govuk-table__body">
+                  {% for record in selectedRecords %}
+                    <tr class="govuk-table__row">
+                      <td class="govuk-table__cell">{{ record[wf.rowLabelField or 'orgName'] }}</td>
+                      <td class="govuk-table__cell">{{ record[wf.idField] }}</td>
+                      <td class="govuk-table__cell">
+                        {% if record.allocatedToName %}
+                          {{ record.allocatedToName }}
+                        {% else %}
+                          <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Unassigned</span>
+                        {% endif %}
+                      </td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
           </div>
         </details>
 

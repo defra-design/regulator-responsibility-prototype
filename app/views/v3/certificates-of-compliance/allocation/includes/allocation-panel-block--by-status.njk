@@ -53,57 +53,59 @@
 <div class="v3-allocation-panel govuk-!-margin-bottom-6">
   <h2 class="govuk-heading-m govuk-!-margin-bottom-3">Allocation</h2>
 
-  <table class="govuk-table govuk-!-margin-bottom-4">
-    <caption class="govuk-table__caption govuk-visually-hidden">Allocation by submission status</caption>
-    <thead class="govuk-table__head">
-      <tr class="govuk-table__row">
-        <th scope="col" class="govuk-table__header">Submission status</th>
-        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Assigned to a basic user</th>
-        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Unassigned</th>
-        {% if hasActionColumn %}
-          <th scope="col" class="govuk-table__header">Actions</th>
-        {% endif %}
-      </tr>
-    </thead>
-    <tbody class="govuk-table__body">
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
+    <table class="govuk-table govuk-!-margin-bottom-4">
+      <caption class="govuk-table__caption govuk-visually-hidden">Allocation by submission status</caption>
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Submission status</th>
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Assigned to a basic user</th>
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Unassigned</th>
+          {% if hasActionColumn %}
+            <th scope="col" class="govuk-table__header">Actions</th>
+          {% endif %}
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
 
-      {# Pending — happy path, emphasised, bulk assignable #}
+        {# Pending — happy path, emphasised, bulk assignable #}
 
-      {# Not submitted — edge case, normal weight, bulk assignable #}
-      <tr class="govuk-table__row">
-        <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Not submitted</th>
-        <td class="govuk-table__cell govuk-table__cell--numeric">{{ allocationStats.notSubmittedAssigned | numComma }}</td>
-        <td class="govuk-table__cell govuk-table__cell--numeric">{{ allocationStats.notSubmittedUnassigned | numComma }}</td>
-        {% if hasActionColumn %}
-          <td class="govuk-table__cell">
-            <a class="govuk-link" href="/{{ version }}/certificates-of-compliance/allocation/distribute-settings?status=not-submitted">Bulk assign</a>
-          </td>
-        {% endif %}
-      </tr>
+        {# Not submitted — edge case, normal weight, bulk assignable #}
+        <tr class="govuk-table__row">
+          <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Not submitted</th>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ allocationStats.notSubmittedAssigned | numComma }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ allocationStats.notSubmittedUnassigned | numComma }}</td>
+          {% if hasActionColumn %}
+            <td class="govuk-table__cell">
+              <a class="govuk-link" href="/{{ version }}/certificates-of-compliance/allocation/distribute-settings?status=not-submitted">Bulk assign</a>
+            </td>
+          {% endif %}
+        </tr>
 
-            <tr class="govuk-table__row">
-        <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Pending</th>
-        <td class="govuk-table__cell govuk-table__cell--numeric">{{ allocationStats.pendingAssigned | numComma }}</td>
-        <td class="govuk-table__cell govuk-table__cell--numeric">{{ allocationStats.pendingUnassigned | numComma }}</td>
-        {% if hasActionColumn %}
-          <td class="govuk-table__cell">
-            <a class="govuk-link" href="/{{ version }}/certificates-of-compliance/allocation/distribute-settings?status=pending">Bulk assign</a>
-          </td>
-        {% endif %}
-      </tr>
+              <tr class="govuk-table__row">
+          <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Pending</th>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ allocationStats.pendingAssigned | numComma }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ allocationStats.pendingUnassigned | numComma }}</td>
+          {% if hasActionColumn %}
+            <td class="govuk-table__cell">
+              <a class="govuk-link" href="/{{ version }}/certificates-of-compliance/allocation/distribute-settings?status=pending">Bulk assign</a>
+            </td>
+          {% endif %}
+        </tr>
 
-      {# Accepted — edge case, normal weight, individual assignment only (no bulk link) #}
-      <tr class="govuk-table__row">
-        <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Accepted</th>
-        <td class="govuk-table__cell govuk-table__cell--numeric">{{ allocationStats.acceptedAssigned | numComma }}</td>
-        <td class="govuk-table__cell govuk-table__cell--numeric">{{ allocationStats.acceptedUnassigned | numComma }}</td>
-        {% if hasActionColumn %}
-          <td class="govuk-table__cell"><span class="govuk-visually-hidden">Accepted certificates are assigned individually only</span></td>
-        {% endif %}
-      </tr>
+        {# Accepted — edge case, normal weight, individual assignment only (no bulk link) #}
+        <tr class="govuk-table__row">
+          <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Accepted</th>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ allocationStats.acceptedAssigned | numComma }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ allocationStats.acceptedUnassigned | numComma }}</td>
+          {% if hasActionColumn %}
+            <td class="govuk-table__cell"><span class="govuk-visually-hidden">Accepted certificates are assigned individually only</span></td>
+          {% endif %}
+        </tr>
 
-    </tbody>
-  </table>
+      </tbody>
+    </table>
+  </div>
 
   {% include "v3/includes/allocation/caseworker-allocation-details.njk" %}
 

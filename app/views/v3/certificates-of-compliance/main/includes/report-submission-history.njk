@@ -167,7 +167,7 @@
 
      A Nunjucks comment cannot sit inside the arrays and object literals below,
      so the notes are here. #}
-  <div class="v3-table-scroll">
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
     {{ govukTable({
       caption: "Cancellations, decisions in order, and where each " + historyUnit + " ended",
       captionClasses: "govuk-visually-hidden",
@@ -242,7 +242,7 @@
   {% endfor %}
 
   {% set submissionsPanel %}
-  <div class="v3-table-scroll">
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
     {{ govukTable({
       caption: "Every cancelled submission, with who cancelled it and why",
       captionClasses: "govuk-visually-hidden",

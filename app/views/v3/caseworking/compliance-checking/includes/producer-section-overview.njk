@@ -50,17 +50,19 @@
         ]), flagRows) %}
       {% endfor %}
 
-      {{ govukTable({
-        caption: "Flags raised on the " + (group.typeLabel | lower),
-        captionClasses: "govuk-table__caption--s govuk-visually-hidden",
-        head: [
-          { text: "Flag", classes: "govuk-!-width-one-quarter" },
-          { text: "Detail" },
-          { text: "Severity" },
-          { text: "Action" }
-        ],
-        rows: flagRows
-      }) }}
+      <div class="moj-scrollable-pane" role="region" tabindex="0">
+        {{ govukTable({
+          caption: "Flags raised on the " + (group.typeLabel | lower),
+          captionClasses: "govuk-table__caption--s govuk-visually-hidden",
+          head: [
+            { text: "Flag", classes: "govuk-!-width-one-quarter" },
+            { text: "Detail" },
+            { text: "Severity" },
+            { text: "Action" }
+          ],
+          rows: flagRows
+        }) }}
+      </div>
 
     {% else %}
       <p class="govuk-hint">No flags raised on this submission.</p>

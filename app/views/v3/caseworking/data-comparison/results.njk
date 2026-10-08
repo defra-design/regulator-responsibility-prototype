@@ -75,13 +75,15 @@
           {% set trendHead = (trendHead.push({ text: (p.year + " " + p.period) if p.period else p.year, format: "numeric" }), trendHead) %}
           {% set trendRow = (trendRow.push({ text: p.total, format: "numeric" }), trendRow) %}
         {% endfor %}
-        {{ govukTable({
-          caption: c.trend.label,
-          captionClasses: "govuk-visually-hidden",
-          classes: "v3-compact-table govuk-!-width-two-thirds",
-          head: trendHead,
-          rows: [ trendRow ]
-        }) }}
+        <div class="moj-scrollable-pane" role="region" tabindex="0">
+          {{ govukTable({
+            caption: c.trend.label,
+            captionClasses: "govuk-visually-hidden",
+            classes: "v3-compact-table govuk-!-width-two-thirds",
+            head: trendHead,
+            rows: [ trendRow ]
+          }) }}
+        </div>
       {% endif %}
 
       {# ============================================================

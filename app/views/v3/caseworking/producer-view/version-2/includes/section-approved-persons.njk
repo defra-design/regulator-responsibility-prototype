@@ -49,19 +49,21 @@
   ]), peopleRows) %}
 {% endfor %}
 
-{{ govukTable({
-  caption: "People on the account",
-  captionClasses: "govuk-visually-hidden",
-  head: [
-    { text: "Name" },
-    { text: "Type" },
-    { text: "Company role" },
-    { text: "Since" },
-    { text: "Status" },
-    { text: "Action" }
-  ],
-  rows: peopleRows
-}) }}
+<div class="moj-scrollable-pane" role="region" tabindex="0">
+  {{ govukTable({
+    caption: "People on the account",
+    captionClasses: "govuk-visually-hidden",
+    head: [
+      { text: "Name" },
+      { text: "Type" },
+      { text: "Company role" },
+      { text: "Since" },
+      { text: "Status" },
+      { text: "Action" }
+    ],
+    rows: peopleRows
+  }) }}
+</div>
 
 {{ govukButton({
   text: "Nominate approved person",
@@ -84,16 +86,18 @@
     ]), changeRows) %}
   {% endfor %}
 
-  {{ govukTable({
-    caption: "Changes to approved persons",
-    captionClasses: "govuk-visually-hidden",
-    head: [
-      { text: "Date", classes: "govuk-!-width-one-quarter" },
-      { text: "Type" },
-      { text: "Change" }
-    ],
-    rows: changeRows
-  }) }}
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
+    {{ govukTable({
+      caption: "Changes to approved persons",
+      captionClasses: "govuk-visually-hidden",
+      head: [
+        { text: "Date", classes: "govuk-!-width-one-quarter" },
+        { text: "Type" },
+        { text: "Change" }
+      ],
+      rows: changeRows
+    }) }}
+  </div>
 {% endif %}
 
 {% endif %}

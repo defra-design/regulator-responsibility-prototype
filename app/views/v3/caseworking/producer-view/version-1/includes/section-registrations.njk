@@ -60,18 +60,20 @@
     ]), regRows) %}
   {% endfor %}
 
-  {{ govukTable({
-    caption: "Registration submission history",
-    captionClasses: "govuk-table__caption--s govuk-visually-hidden",
-    head: [
-      { text: "Period" },
-      { text: "Reference" },
-      { text: "Submitted" },
-      { text: "Submitted by" },
-      { text: "Status" }
-    ],
-    rows: regRows
-  }) }}
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
+    {{ govukTable({
+      caption: "Registration submission history",
+      captionClasses: "govuk-table__caption--s govuk-visually-hidden",
+      head: [
+        { text: "Period" },
+        { text: "Reference" },
+        { text: "Submitted" },
+        { text: "Submitted by" },
+        { text: "Status" }
+      ],
+      rows: regRows
+    }) }}
+  </div>
 
 {% else %}
   {{ govukInsetText({

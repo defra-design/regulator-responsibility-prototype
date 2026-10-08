@@ -61,51 +61,53 @@
 <div class="v3-allocation-panel govuk-!-margin-bottom-6">
   <h2 class="govuk-heading-m govuk-!-margin-bottom-3">Team workload</h2>
 
-  <table class="govuk-table v3-compact-table govuk-!-margin-bottom-0">
-    <caption class="govuk-table__caption govuk-visually-hidden">{{ wf.workloadCaption }}</caption>
-    <thead class="govuk-table__head">
-      <tr class="govuk-table__row">
-        <th scope="col" class="govuk-table__header">Caseworker</th>
-        {% for col in wf.workloadColumns %}
-          <th scope="col" class="govuk-table__header govuk-table__header--numeric">{{ col.label }}</th>
-        {% endfor %}
-        {% if wf.workloadRowAction %}
-          <th scope="col" class="govuk-table__header">Action</th>
-        {% endif %}
-      </tr>
-    </thead>
-    <tbody class="govuk-table__body">
-      {% for cw in caseworkerAllocations %}
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
+    <table class="govuk-table v3-compact-table govuk-!-margin-bottom-0">
+      <caption class="govuk-table__caption govuk-visually-hidden">{{ wf.workloadCaption }}</caption>
+      <thead class="govuk-table__head">
         <tr class="govuk-table__row">
-          <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">{{ cw.name }}</th>
+          <th scope="col" class="govuk-table__header">Caseworker</th>
           {% for col in wf.workloadColumns %}
-            <td class="govuk-table__cell govuk-table__cell--numeric">{{ cw[col.key] | numComma }}</td>
+            <th scope="col" class="govuk-table__header govuk-table__header--numeric">{{ col.label }}</th>
           {% endfor %}
           {% if wf.workloadRowAction %}
-            <td class="govuk-table__cell">
-              <a class="govuk-link govuk-link--no-visited-state" href="{{ assignCountBase }}?member={{ cw.id }}&{{ wf.subNav.param }}={{ subNavValue }}">Assign<span class="govuk-visually-hidden"> to {{ cw.name }}</span></a>
-            </td>
+            <th scope="col" class="govuk-table__header">Action</th>
           {% endif %}
         </tr>
-      {% endfor %}
-      <tr class="govuk-table__row">
-        <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Assigned to me</th>
-        {% for col in wf.workloadColumns %}
-          <td class="govuk-table__cell govuk-table__cell--numeric">{{ myAllocation[col.key] | numComma }}</td>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for cw in caseworkerAllocations %}
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">{{ cw.name }}</th>
+            {% for col in wf.workloadColumns %}
+              <td class="govuk-table__cell govuk-table__cell--numeric">{{ cw[col.key] | numComma }}</td>
+            {% endfor %}
+            {% if wf.workloadRowAction %}
+              <td class="govuk-table__cell">
+                <a class="govuk-link govuk-link--no-visited-state" href="{{ assignCountBase }}?member={{ cw.id }}&{{ wf.subNav.param }}={{ subNavValue }}">Assign<span class="govuk-visually-hidden"> to {{ cw.name }}</span></a>
+              </td>
+            {% endif %}
+          </tr>
         {% endfor %}
-        {% if wf.workloadRowAction %}
-          <td class="govuk-table__cell"></td>
-        {% endif %}
-      </tr>
-      <tr class="govuk-table__row">
-        <th scope="row" class="govuk-table__header">Total</th>
-        {% for col in wf.workloadColumns %}
-          <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold">{{ workloadTotals[col.key] | numComma }}</td>
-        {% endfor %}
-        {% if wf.workloadRowAction %}
-          <td class="govuk-table__cell"></td>
-        {% endif %}
-      </tr>
-    </tbody>
-  </table>
+        <tr class="govuk-table__row">
+          <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Assigned to me</th>
+          {% for col in wf.workloadColumns %}
+            <td class="govuk-table__cell govuk-table__cell--numeric">{{ myAllocation[col.key] | numComma }}</td>
+          {% endfor %}
+          {% if wf.workloadRowAction %}
+            <td class="govuk-table__cell"></td>
+          {% endif %}
+        </tr>
+        <tr class="govuk-table__row">
+          <th scope="row" class="govuk-table__header">Total</th>
+          {% for col in wf.workloadColumns %}
+            <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold">{{ workloadTotals[col.key] | numComma }}</td>
+          {% endfor %}
+          {% if wf.workloadRowAction %}
+            <td class="govuk-table__cell"></td>
+          {% endif %}
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </div>

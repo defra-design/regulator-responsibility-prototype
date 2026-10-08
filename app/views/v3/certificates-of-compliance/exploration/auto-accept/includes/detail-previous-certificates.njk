@@ -16,17 +16,19 @@
     ]), previousRows) %}
   {% endfor %}
 
-  {{ govukTable({
-    caption: "Last 3 compliance years",
-    captionClasses: "govuk-visually-hidden",
-    head: [
-      { text: "Compliance year" },
-      { text: "Date submitted" },
-      { text: "Submission status" },
-      { text: "Recycling obligations" }
-    ],
-    rows: previousRows
-  }) }}
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
+    {{ govukTable({
+      caption: "Last 3 compliance years",
+      captionClasses: "govuk-visually-hidden",
+      head: [
+        { text: "Compliance year" },
+        { text: "Date submitted" },
+        { text: "Submission status" },
+        { text: "Recycling obligations" }
+      ],
+      rows: previousRows
+    }) }}
+  </div>
 
 {% else %}
   <p class="govuk-body">No previous certificates of compliance.</p>

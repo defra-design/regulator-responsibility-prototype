@@ -21,7 +21,7 @@
   govuk-tabs__panel--hidden so the GOV.UK Tabs JS can toggle them. See "Tabbed
   list pages — snapshot rule" in CLAUDE.md.
 
-  STYLING. v3-table-scroll and v3-compact-table are defined inside `.v3` in
+  STYLING. v3-compact-table is defined inside `.v3` in
   _v3.scss. Every page that renders this is a v3 page, so they resolve. A caller
   outside v3 would need those rules lifted out of that scope.
 
@@ -65,7 +65,7 @@
 
     {% if tab.data and tab.data.length > 0 %}
       {# Horizontal scroll on narrow viewports so the table never overflows the page. #}
-      <div class="v3-table-scroll">
+      <div class="moj-scrollable-pane" role="region" tabindex="0">
       <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
         <caption class="govuk-table__caption govuk-visually-hidden">{{ captionText }}</caption>
         <thead class="govuk-table__head">

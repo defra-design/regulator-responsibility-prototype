@@ -36,33 +36,35 @@
     </p>
 
     {% if items and items.length > 0 %}
-      <table class="govuk-table v3-compact-table" data-module="moj-sortable-table">
-        <caption class="govuk-table__caption govuk-visually-hidden">Submissions assigned to you</caption>
-        <thead class="govuk-table__head">
-          <tr class="govuk-table__row">
-            <th class="govuk-table__header govuk-!-width-one-third" scope="col" aria-sort="none">Organisation</th>
-            <th class="govuk-table__header" scope="col" aria-sort="none">Process</th>
-            <th class="govuk-table__header" scope="col" aria-sort="ascending" data-type="date">Date</th>
-            <th class="govuk-table__header" scope="col" aria-sort="none">Status</th>
-          </tr>
-        </thead>
-        <tbody class="govuk-table__body">
-          {% for item in items %}
+      <div class="moj-scrollable-pane" role="region" tabindex="0">
+        <table class="govuk-table v3-compact-table" data-module="moj-sortable-table">
+          <caption class="govuk-table__caption govuk-visually-hidden">Submissions assigned to you</caption>
+          <thead class="govuk-table__head">
             <tr class="govuk-table__row">
-              <td class="govuk-table__cell" data-sort-value="{{ item.orgName | lower }}">
-                <a href="{{ item.detailHref }}" class="govuk-link govuk-link--no-visited-state">{{ item.orgName }}</a>
-              </td>
-              <td class="govuk-table__cell" data-sort-value="{{ item.process }}">{{ item.process }}</td>
-              <td class="govuk-table__cell" data-sort-value="{{ item.dateIso or '9999-99-99' }}">
-                {{ item.dateLabel or '—' }}
-              </td>
-              <td class="govuk-table__cell" data-sort-value="{{ item.status }}">
-                {{ govukTag({ text: item.status, classes: item.statusClass + ' govuk-!-font-size-16' }) }}
-              </td>
+              <th class="govuk-table__header govuk-!-width-one-third" scope="col" aria-sort="none">Organisation</th>
+              <th class="govuk-table__header" scope="col" aria-sort="none">Process</th>
+              <th class="govuk-table__header" scope="col" aria-sort="ascending" data-type="date">Date</th>
+              <th class="govuk-table__header" scope="col" aria-sort="none">Status</th>
             </tr>
-          {% endfor %}
-        </tbody>
-      </table>
+          </thead>
+          <tbody class="govuk-table__body">
+            {% for item in items %}
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell" data-sort-value="{{ item.orgName | lower }}">
+                  <a href="{{ item.detailHref }}" class="govuk-link govuk-link--no-visited-state">{{ item.orgName }}</a>
+                </td>
+                <td class="govuk-table__cell" data-sort-value="{{ item.process }}">{{ item.process }}</td>
+                <td class="govuk-table__cell" data-sort-value="{{ item.dateIso or '9999-99-99' }}">
+                  {{ item.dateLabel or '—' }}
+                </td>
+                <td class="govuk-table__cell" data-sort-value="{{ item.status }}">
+                  {{ govukTag({ text: item.status, classes: item.statusClass + ' govuk-!-font-size-16' }) }}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
     {% else %}
       <p class="govuk-body">You have no submissions assigned to you.</p>
     {% endif %}

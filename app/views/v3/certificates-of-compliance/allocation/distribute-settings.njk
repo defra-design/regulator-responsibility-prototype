@@ -39,27 +39,29 @@
             <strong>{{ unallocatedCount }}</strong> of {{ unallocatedCount }} left to assign
           </p>
 
-          <table class="govuk-table">
-            <caption class="govuk-table__caption govuk-table__caption--m govuk-visually-hidden">Set submissions per team member</caption>
-            <thead class="govuk-table__head">
-              <tr class="govuk-table__row">
-                <th class="govuk-table__header" scope="col">Team member</th>
-                <th class="govuk-table__header govuk-table__header--numeric" scope="col">Workload</th>
-                <th class="govuk-table__header govuk-table__header--numeric" scope="col">To assign</th>
-              </tr>
-            </thead>
-            <tbody class="govuk-table__body">
-              {% for member in teamMembers %}
+          <div class="moj-scrollable-pane" role="region" tabindex="0">
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m govuk-visually-hidden">Set submissions per team member</caption>
+              <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">{{ member.name }}</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">{{ member.currentWorkload }}</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">
-                    <input class="govuk-input govuk-input--width-3" id="count-{{ member.id }}" name="count-{{ member.id }}" type="number" value="0" min="0" inputmode="numeric" spellcheck="false" aria-label="Submissions to assign to {{ member.name }}" data-m3-count-input>
-                  </td>
+                  <th class="govuk-table__header" scope="col">Team member</th>
+                  <th class="govuk-table__header govuk-table__header--numeric" scope="col">Workload</th>
+                  <th class="govuk-table__header govuk-table__header--numeric" scope="col">To assign</th>
                 </tr>
-              {% endfor %}
-            </tbody>
-          </table>
+              </thead>
+              <tbody class="govuk-table__body">
+                {% for member in teamMembers %}
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">{{ member.name }}</td>
+                    <td class="govuk-table__cell govuk-table__cell--numeric">{{ member.currentWorkload }}</td>
+                    <td class="govuk-table__cell govuk-table__cell--numeric">
+                      <input class="govuk-input govuk-input--width-3" id="count-{{ member.id }}" name="count-{{ member.id }}" type="number" value="0" min="0" inputmode="numeric" spellcheck="false" aria-label="Submissions to assign to {{ member.name }}" data-m3-count-input>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
 
           {{ govukButton({ text: "Continue" }) }}
 

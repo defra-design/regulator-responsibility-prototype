@@ -58,18 +58,20 @@
   ]), historyRows) %}
 {% endfor %}
 
-{{ govukTable({
-  caption: "Packaging data submission history",
-  captionClasses: "govuk-visually-hidden",
-  head: [
-    { text: "Period" },
-    { text: "Reference" },
-    { text: "Submitted" },
-    { text: "Submitted by" },
-    { text: "Actioned by" },
-    { text: "Status" }
-  ],
-  rows: historyRows
-}) }}
+<div class="moj-scrollable-pane" role="region" tabindex="0">
+  {{ govukTable({
+    caption: "Packaging data submission history",
+    captionClasses: "govuk-visually-hidden",
+    head: [
+      { text: "Period" },
+      { text: "Reference" },
+      { text: "Submitted" },
+      { text: "Submitted by" },
+      { text: "Actioned by" },
+      { text: "Status" }
+    ],
+    rows: historyRows
+  }) }}
+</div>
 
 {% endif %}

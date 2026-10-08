@@ -123,21 +123,23 @@
           {# id="cases-table" provides the error-summary anchor target (#cases-table).
              Standalone data-module div — T-32-05: no moj-sortable-table on this element. #}
           <div id="cases-table" data-module="moj-multi-select" data-moj-multi-select-id-prefix="select-case-">
-            {{ govukTable({
-              caption: "[Cases]",
-              captionClasses: "govuk-visually-hidden",
-              head: [
-                { html: '<span class="govuk-visually-hidden">[Select all]</span>', attributes: { id: "select-case-select-all" } },
-                { text: "[Producer]" },
-                { text: "[Process]" },
-                { text: "[Reason]" },
-                { text: "[Severity]" },
-                { text: "[Assigned to]" },
-                { text: "[Action]" },
-                { text: "[Assign]" }
-              ],
-              rows: tableRows
-            }) }}
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              {{ govukTable({
+                caption: "[Cases]",
+                captionClasses: "govuk-visually-hidden",
+                head: [
+                  { html: '<span class="govuk-visually-hidden">[Select all]</span>', attributes: { id: "select-case-select-all" } },
+                  { text: "[Producer]" },
+                  { text: "[Process]" },
+                  { text: "[Reason]" },
+                  { text: "[Severity]" },
+                  { text: "[Assigned to]" },
+                  { text: "[Action]" },
+                  { text: "[Assign]" }
+                ],
+                rows: tableRows
+              }) }}
+            </div>
           </div>
 
         </form>

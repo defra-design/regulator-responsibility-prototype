@@ -229,11 +229,9 @@
   {% set _ = tableRows.push(segmentRow) %}
 {% endfor %}
 
-{# Scrolls inside its own container on a narrow viewport rather than pushing
-   the page sideways, as every table here does.
-
-   The component's own wrapper class, not the shared .v3-table-scroll: that one
-   is defined inside `.v3`, and this macro is meant to work on any page. #}
+{# The MoJ Frontend scrollable pane, as every table here uses: scrolls inside
+   its own container on a narrow viewport rather than pushing the page
+   sideways. application.js names the pane from the caption. #}
 {# What the first column holds. "Status" for a ring of states, which is every
    ring but one; the cancellation-reason ring groups by reason, and calling a
    reason a status named it wrongly in the only column that names it at all. #}
@@ -276,7 +274,7 @@
 {% endif %}
 {% set _ = tableHead.push({ text: "Percentage", format: "numeric" }) %}
 
-<div class="app-report-chart-table__scroll">
+<div class="moj-scrollable-pane" role="region" tabindex="0">
 {{ govukTable({
   classes: "app-report-chart-table",
   caption: captionText,

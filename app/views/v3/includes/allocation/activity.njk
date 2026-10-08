@@ -103,12 +103,14 @@
     {% set _ = activityHead.push({ html: '<span class="govuk-visually-hidden">Actions</span>' }) %}
   {% endif %}
 
-  {{ govukTable({
-    caption: "Activity",
-    captionClasses: "govuk-visually-hidden",
-    head: activityHead,
-    rows: activityRows
-  }) }}
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
+    {{ govukTable({
+      caption: "Activity",
+      captionClasses: "govuk-visually-hidden",
+      head: activityHead,
+      rows: activityRows
+    }) }}
+  </div>
 {% else %}
   <p class="govuk-body govuk-hint">No data</p>
 {% endif %}

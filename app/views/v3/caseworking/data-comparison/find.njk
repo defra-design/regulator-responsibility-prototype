@@ -60,17 +60,19 @@
           {% endif %}
         {% endfor %}
 
-        {{ govukTable({
-          caption: "Producers",
-          captionClasses: "govuk-visually-hidden",
-          classes: "v3-compact-table",
-          head: [
-            { text: "Organisation" },
-            { text: "Type" },
-            { text: "Latest packaging submission" }
-          ],
-          rows: rows
-        }) }}
+        <div class="moj-scrollable-pane" role="region" tabindex="0">
+          {{ govukTable({
+            caption: "Producers",
+            captionClasses: "govuk-visually-hidden",
+            classes: "v3-compact-table",
+            head: [
+              { text: "Organisation" },
+              { text: "Type" },
+              { text: "Latest packaging submission" }
+            ],
+            rows: rows
+          }) }}
+        </div>
       {% endif %}
     </div>
   </div>

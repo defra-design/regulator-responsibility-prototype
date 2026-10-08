@@ -45,17 +45,19 @@
     { html: "<strong>£" + (fees.formattedTotalOutstanding or fees.totalOutstanding) + "</strong>", format: "numeric" }
   ]) %}
 
-  {{ govukTable({
-    caption: "Payment details",
-    captionClasses: "govuk-visually-hidden",
-    head: [
-      { text: "Items" },
-      { text: "Description" },
-      { text: "Units" },
-      { text: "Amount", format: "numeric" }
-    ],
-    rows: feeRows
-  }) }}
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
+    {{ govukTable({
+      caption: "Payment details",
+      captionClasses: "govuk-visually-hidden",
+      head: [
+        { text: "Items" },
+        { text: "Description" },
+        { text: "Units" },
+        { text: "Amount", format: "numeric" }
+      ],
+      rows: feeRows
+    }) }}
+  </div>
 
 {% elif submission.registrationFees %}
   {# Older shape — one flat breakdown, no units and no groups. #}

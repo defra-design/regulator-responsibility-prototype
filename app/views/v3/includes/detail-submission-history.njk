@@ -28,16 +28,18 @@
     ]), historyRows) %}
   {% endfor %}
 
-  {{ govukTable({
-    head: [
-      { text: "Date actioned" },
-      { text: "Action" },
-      { text: "By" },
-      { text: "Reason" },
-      { html: '<span class="govuk-visually-hidden">Actions</span>' }
-    ],
-    rows: historyRows
-  }) }}
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
+    {{ govukTable({
+      head: [
+        { text: "Date actioned" },
+        { text: "Action" },
+        { text: "By" },
+        { text: "Reason" },
+        { html: '<span class="govuk-visually-hidden">Actions</span>' }
+      ],
+      rows: historyRows
+    }) }}
+  </div>
 
 {% else %}
   <p class="govuk-hint">No previous submissions</p>

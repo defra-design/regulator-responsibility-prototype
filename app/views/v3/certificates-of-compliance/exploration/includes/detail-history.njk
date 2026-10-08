@@ -21,15 +21,17 @@
       ]), historyRows) %}
     {% endfor %}
 
-    {{ govukTable({
-      head: [
-        { text: "Year" },
-        { text: "Outcome" },
-        { text: "Date reviewed" },
-        { text: "Reviewer" }
-      ],
-      rows: historyRows
-    }) }}
+    <div class="moj-scrollable-pane" role="region" tabindex="0">
+      {{ govukTable({
+        head: [
+          { text: "Year" },
+          { text: "Outcome" },
+          { text: "Date reviewed" },
+          { text: "Reviewer" }
+        ],
+        rows: historyRows
+      }) }}
+    </div>
 
   {% else %}
     <p class="govuk-body">No previous certificates. 2024 is the first compliance year under EPR.</p>

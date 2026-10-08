@@ -23,38 +23,40 @@
 {% set headingLevel = params.headingLevel | default(2) %}
 <h{{ headingLevel }} class="govuk-heading-m govuk-!-margin-bottom-2">{{ params.heading }}</h{{ headingLevel }}>
 
-<table class="govuk-table v3-report-bars govuk-!-margin-bottom-6">
-  <caption class="govuk-table__caption govuk-visually-hidden">{{ params.caption }}</caption>
-  <thead class="govuk-table__head">
-    <tr class="govuk-table__row">
-      <th class="govuk-table__header" scope="col">Status</th>
-      <th class="govuk-table__header" scope="col"><span class="govuk-visually-hidden">Proportion</span></th>
-      <th class="govuk-table__header govuk-table__header--numeric" scope="col">{{ params.countLabel }}</th>
-      <th class="govuk-table__header govuk-table__header--numeric" scope="col">Percentage</th>
-    </tr>
-  </thead>
-  <tbody class="govuk-table__body">
-    {% for segment in params.segments %}
+<div class="moj-scrollable-pane" role="region" tabindex="0">
+  <table class="govuk-table v3-report-bars govuk-!-margin-bottom-6">
+    <caption class="govuk-table__caption govuk-visually-hidden">{{ params.caption }}</caption>
+    <thead class="govuk-table__head">
       <tr class="govuk-table__row">
-        {# Not a link. The row names a state, and the list of producers in it is
-           a tab away — three links up here sent the reader off the summary
-           before they had finished reading it, and back to a page they were
-           already on. #}
-        <th class="govuk-table__header" scope="row">{{ segment.label }}</th>
-        <td class="govuk-table__cell v3-report-bars__cell">
-          <span class="v3-report-bars__track" aria-hidden="true">
-            <span class="v3-report-bars__fill v3-report-bars__fill--{{ segment.key }}" style="--bar-width: {{ segment.percent }}%"></span>
-          </span>
-        </td>
-        <td class="govuk-table__cell govuk-table__cell--numeric">{{ segment.count | numComma }}</td>
-        <td class="govuk-table__cell govuk-table__cell--numeric">{{ segment.percent }}%</td>
+        <th class="govuk-table__header" scope="col">Status</th>
+        <th class="govuk-table__header" scope="col"><span class="govuk-visually-hidden">Proportion</span></th>
+        <th class="govuk-table__header govuk-table__header--numeric" scope="col">{{ params.countLabel }}</th>
+        <th class="govuk-table__header govuk-table__header--numeric" scope="col">Percentage</th>
       </tr>
-    {% endfor %}
-    <tr class="govuk-table__row v3-report-bars__total">
-      <th class="govuk-table__header" scope="row">{{ params.totalLabel }}</th>
-      <td class="govuk-table__cell"></td>
-      <td class="govuk-table__cell govuk-table__cell--numeric">{{ params.total | numComma }}</td>
-      <td class="govuk-table__cell govuk-table__cell--numeric">100%</td>
-    </tr>
-  </tbody>
-</table>
+    </thead>
+    <tbody class="govuk-table__body">
+      {% for segment in params.segments %}
+        <tr class="govuk-table__row">
+          {# Not a link. The row names a state, and the list of producers in it is
+             a tab away — three links up here sent the reader off the summary
+             before they had finished reading it, and back to a page they were
+             already on. #}
+          <th class="govuk-table__header" scope="row">{{ segment.label }}</th>
+          <td class="govuk-table__cell v3-report-bars__cell">
+            <span class="v3-report-bars__track" aria-hidden="true">
+              <span class="v3-report-bars__fill v3-report-bars__fill--{{ segment.key }}" style="--bar-width: {{ segment.percent }}%"></span>
+            </span>
+          </td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ segment.count | numComma }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ segment.percent }}%</td>
+        </tr>
+      {% endfor %}
+      <tr class="govuk-table__row v3-report-bars__total">
+        <th class="govuk-table__header" scope="row">{{ params.totalLabel }}</th>
+        <td class="govuk-table__cell"></td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">{{ params.total | numComma }}</td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">100%</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

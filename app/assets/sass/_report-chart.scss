@@ -430,21 +430,3 @@ $app-report-reason-colours: (
   }
 }
 
-// The figures table scrolls inside its own container on a narrow viewport
-// rather than pushing the page sideways, as every table in this prototype does.
-//
-// The component carries its own wrapper rather than borrowing `.v3-table-scroll`
-// from _v3.scss: that class is defined inside `.v3`, so a chart on a page
-// outside that scope would have had a wrapper with no overflow rule on it and
-// the table would have pushed the page sideways instead.
-.app-report-chart-table__scroll {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-// application.js makes this container focusable while it actually overflows,
-// so a keyboard can reach the columns past its edge. Focusable means it takes
-// the Design System's focus state rather than the browser's default outline.
-.app-report-chart-table__scroll:focus {
-  @include govuk-focused-box;
-}

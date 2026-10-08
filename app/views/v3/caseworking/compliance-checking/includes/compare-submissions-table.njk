@@ -56,44 +56,46 @@
     Select two or more submissions to compare them. Select one resubmission to see what changed.
   </p>
 
-  <table class="govuk-table v3-compact-table">
-    <caption class="govuk-table__caption govuk-visually-hidden">{{ compareCaption }}</caption>
-    <thead class="govuk-table__head">
-      <tr class="govuk-table__row">
-        <th class="govuk-table__header" scope="col" style="width: 40px;">
-          <div class="govuk-checkboxes__item govuk-checkboxes--small moj-multi-select__checkbox">
-            <input type="checkbox" class="govuk-checkboxes__input v3-table-select-all" id="select-all-{{ compareType }}">
-            <label class="govuk-label govuk-checkboxes__label" for="select-all-{{ compareType }}">
-              <span class="govuk-visually-hidden">Select all submissions</span>
-            </label>
-          </div>
-        </th>
-        <th class="govuk-table__header" scope="col">Submission</th>
-        {% if compareShowReference %}<th class="govuk-table__header" scope="col">Reference</th>{% endif %}
-        {% if compareShowOrigin %}<th class="govuk-table__header" scope="col">Origin</th>{% endif %}
-        <th class="govuk-table__header" scope="col">Submitted</th>
-        <th class="govuk-table__header" scope="col">Status</th>
-      </tr>
-    </thead>
-    <tbody class="govuk-table__body">
-      {% for s in compareRows %}
-        {% set rowRef = s.refNumber or loop.index %}
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
+    <table class="govuk-table v3-compact-table">
+      <caption class="govuk-table__caption govuk-visually-hidden">{{ compareCaption }}</caption>
+      <thead class="govuk-table__head">
         <tr class="govuk-table__row">
-          <td class="govuk-table__cell">
-            <div class="govuk-checkboxes__item govuk-checkboxes--small">
-              <input class="govuk-checkboxes__input" type="checkbox" name="refs" id="select-{{ compareType }}-{{ rowRef }}" value="{{ rowRef }}">
-              <label class="govuk-label govuk-checkboxes__label" for="select-{{ compareType }}-{{ rowRef }}">
-                <span class="govuk-visually-hidden">Select {{ s.submissionPeriod or s.year or rowRef }}</span>
+          <th class="govuk-table__header" scope="col" style="width: 40px;">
+            <div class="govuk-checkboxes__item govuk-checkboxes--small moj-multi-select__checkbox">
+              <input type="checkbox" class="govuk-checkboxes__input v3-table-select-all" id="select-all-{{ compareType }}">
+              <label class="govuk-label govuk-checkboxes__label" for="select-all-{{ compareType }}">
+                <span class="govuk-visually-hidden">Select all submissions</span>
               </label>
             </div>
-          </td>
-          <td class="govuk-table__cell"><a class="govuk-link" href="{{ s.linkHref or '#' }}">{{ s.submissionPeriod or s.year or '—' }}</a></td>
-          {% if compareShowReference %}<td class="govuk-table__cell">{{ s.refNumber or '—' }}</td>{% endif %}
-          {% if compareShowOrigin %}<td class="govuk-table__cell">{{ s.origin or '—' }}</td>{% endif %}
-          <td class="govuk-table__cell">{{ s.dateSubmitted or '—' }}</td>
-          <td class="govuk-table__cell">{{ govukTag({ text: s.status, classes: (ccStatusClasses[s.status] if s.status in ccStatusClasses else 'govuk-tag--grey') }) }}</td>
+          </th>
+          <th class="govuk-table__header" scope="col">Submission</th>
+          {% if compareShowReference %}<th class="govuk-table__header" scope="col">Reference</th>{% endif %}
+          {% if compareShowOrigin %}<th class="govuk-table__header" scope="col">Origin</th>{% endif %}
+          <th class="govuk-table__header" scope="col">Submitted</th>
+          <th class="govuk-table__header" scope="col">Status</th>
         </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for s in compareRows %}
+          {% set rowRef = s.refNumber or loop.index %}
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">
+              <div class="govuk-checkboxes__item govuk-checkboxes--small">
+                <input class="govuk-checkboxes__input" type="checkbox" name="refs" id="select-{{ compareType }}-{{ rowRef }}" value="{{ rowRef }}">
+                <label class="govuk-label govuk-checkboxes__label" for="select-{{ compareType }}-{{ rowRef }}">
+                  <span class="govuk-visually-hidden">Select {{ s.submissionPeriod or s.year or rowRef }}</span>
+                </label>
+              </div>
+            </td>
+            <td class="govuk-table__cell"><a class="govuk-link" href="{{ s.linkHref or '#' }}">{{ s.submissionPeriod or s.year or '—' }}</a></td>
+            {% if compareShowReference %}<td class="govuk-table__cell">{{ s.refNumber or '—' }}</td>{% endif %}
+            {% if compareShowOrigin %}<td class="govuk-table__cell">{{ s.origin or '—' }}</td>{% endif %}
+            <td class="govuk-table__cell">{{ s.dateSubmitted or '—' }}</td>
+            <td class="govuk-table__cell">{{ govukTag({ text: s.status, classes: (ccStatusClasses[s.status] if s.status in ccStatusClasses else 'govuk-tag--grey') }) }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
 </form>

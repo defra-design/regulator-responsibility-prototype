@@ -50,26 +50,28 @@
                 {% set tableRows = (tableRows.push(row), tableRows) %}
             {% endfor %}
 
-            {{ govukTable({
-                caption: "Your team",
-                captionClasses: "govuk-table__caption--m",
-                firstCellIsHeader: true,
-                head: [
-                {
-                    text: "Team members",
-                    classes: "govuk-!-width-one-third"
-                },
-                {
-                    text: "User type",
-                    classes: "govuk-!-width-one-third"
-                },
-                {
-                    text: "Action",
-                    classes: "govuk-!-width-one-quarter"
-                }
-                ],
-                rows: tableRows
-            }) }}
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              {{ govukTable({
+                  caption: "Your team",
+                  captionClasses: "govuk-table__caption--m",
+                  firstCellIsHeader: true,
+                  head: [
+                  {
+                      text: "Team members",
+                      classes: "govuk-!-width-one-third"
+                  },
+                  {
+                      text: "User type",
+                      classes: "govuk-!-width-one-third"
+                  },
+                  {
+                      text: "Action",
+                      classes: "govuk-!-width-one-quarter"
+                  }
+                  ],
+                  rows: tableRows
+              }) }}
+            </div>
         {% else %}
             <p class="govuk-body">No team members have been invited yet.</p>
         {% endif %}

@@ -64,13 +64,15 @@
   ]), processRows) %}
 {% endfor %}
 
-{{ govukTable({
-  caption: "[Flagged cases by process]",
-  captionClasses: "govuk-visually-hidden",
-  head: [
-    { text: "[Process]" },
-    { text: "[Flagged cases]" },
-    { text: "[Action]" }
-  ],
-  rows: processRows
-}) }}
+<div class="moj-scrollable-pane" role="region" tabindex="0">
+  {{ govukTable({
+    caption: "[Flagged cases by process]",
+    captionClasses: "govuk-visually-hidden",
+    head: [
+      { text: "[Process]" },
+      { text: "[Flagged cases]" },
+      { text: "[Action]" }
+    ],
+    rows: processRows
+  }) }}
+</div>

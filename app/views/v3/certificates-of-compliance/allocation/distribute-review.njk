@@ -32,15 +32,17 @@
       {% endfor %}
 
       {% if reviewRows.length > 0 %}
-        {{ govukTable({
-          captionClasses: "govuk-table__caption--m",
-          head: [
-            { text: "Team member" },
-            { text: "Being assigned", format: "numeric" },
-            { html: '<span class="govuk-visually-hidden">Actions</span>', classes: "govuk-!-text-align-right" }
-          ],
-          rows: reviewRows
-        }) }}
+        <div class="moj-scrollable-pane" role="region" tabindex="0">
+          {{ govukTable({
+            captionClasses: "govuk-table__caption--m",
+            head: [
+              { text: "Team member" },
+              { text: "Being assigned", format: "numeric" },
+              { html: '<span class="govuk-visually-hidden">Actions</span>', classes: "govuk-!-text-align-right" }
+            ],
+            rows: reviewRows
+          }) }}
+        </div>
 
         <form action="/{{ version }}/certificates-of-compliance/allocation/distribute-review" method="post">
           {{ govukButton({ text: "Confirm" }) }}

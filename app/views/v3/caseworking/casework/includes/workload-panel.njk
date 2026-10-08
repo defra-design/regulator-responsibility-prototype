@@ -23,14 +23,16 @@
     ]), workloadRows) %}
   {% endfor %}
 
-  {{ govukTable({
-    caption: "[Caseworker workload]",
-    captionClasses: "govuk-visually-hidden",
-    head: [
-      { text: "[Caseworker]" },
-      { text: "[Open cases]" },
-      { text: "[Flagged]" }
-    ],
-    rows: workloadRows
-  }) }}
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
+    {{ govukTable({
+      caption: "[Caseworker workload]",
+      captionClasses: "govuk-visually-hidden",
+      head: [
+        { text: "[Caseworker]" },
+        { text: "[Open cases]" },
+        { text: "[Flagged]" }
+      ],
+      rows: workloadRows
+    }) }}
+  </div>
 </section>

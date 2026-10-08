@@ -49,19 +49,21 @@
           <p class="govuk-body">This producer has a pending submission. Compare it with previous periods to check what has changed.</p>
         {% endif %}
 
-        {{ govukTable({
-          caption: "Submissions for " + p.currentYear,
-          captionClasses: "govuk-visually-hidden",
-          classes: "v3-compact-table govuk-!-width-three-quarters",
-          head: [
-            { text: "Process" },
-            { text: "Submission" },
-            { text: "Reported figure", format: "numeric" },
-            { text: "Status" },
-            { text: "Action" }
-          ],
-          rows: rows
-        }) }}
+        <div class="moj-scrollable-pane" role="region" tabindex="0">
+          {{ govukTable({
+            caption: "Submissions for " + p.currentYear,
+            captionClasses: "govuk-visually-hidden",
+            classes: "v3-compact-table govuk-!-width-three-quarters",
+            head: [
+              { text: "Process" },
+              { text: "Submission" },
+              { text: "Reported figure", format: "numeric" },
+              { text: "Status" },
+              { text: "Action" }
+            ],
+            rows: rows
+          }) }}
+        </div>
       {% endset %}
 
       {# ---- Compare historical data tab (reuses the /compare selection) ---- #}

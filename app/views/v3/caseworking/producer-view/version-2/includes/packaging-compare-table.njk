@@ -17,15 +17,17 @@
   ]), compareTableRows) %}
 {% endfor %}
 
-{{ govukTable({
-  caption: "Year-on-year change",
-  captionClasses: "govuk-visually-hidden",
-  head: [
-    { text: "Figure" },
-    { text: compareMeta.previousYear },
-    { text: compareMeta.currentYear },
-    { text: "Change" },
-    { text: "Flag" }
-  ],
-  rows: compareTableRows
-}) }}
+<div class="moj-scrollable-pane" role="region" tabindex="0">
+  {{ govukTable({
+    caption: "Year-on-year change",
+    captionClasses: "govuk-visually-hidden",
+    head: [
+      { text: "Figure" },
+      { text: compareMeta.previousYear },
+      { text: compareMeta.currentYear },
+      { text: "Change" },
+      { text: "Flag" }
+    ],
+    rows: compareTableRows
+  }) }}
+</div>

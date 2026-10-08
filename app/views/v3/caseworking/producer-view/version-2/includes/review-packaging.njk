@@ -68,16 +68,18 @@
     ]), changeRows) %}
   {% endfor %}
 
-  {{ govukTable({
-    caption: "Figures changed against the superseded upload",
-    captionClasses: "govuk-visually-hidden",
-    head: [
-      { text: "Figure" },
-      { text: "Original upload" },
-      { text: "Resubmitted" }
-    ],
-    rows: changeRows
-  }) }}
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
+    {{ govukTable({
+      caption: "Figures changed against the superseded upload",
+      captionClasses: "govuk-visually-hidden",
+      head: [
+        { text: "Figure" },
+        { text: "Original upload" },
+        { text: "Resubmitted" }
+      ],
+      rows: changeRows
+    }) }}
+  </div>
 {% endif %}
 
 {# ── Automated checks ────────────────────────────────────────────────── #}
@@ -96,15 +98,17 @@
     ]), checkRows) %}
   {% endfor %}
 
-  {{ govukTable({
-    caption: "Automated checks on the submitted file",
-    captionClasses: "govuk-visually-hidden",
-    head: [
-      { text: "Check", classes: "govuk-!-width-one-half" },
-      { text: "Outcome" }
-    ],
-    rows: checkRows
-  }) }}
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
+    {{ govukTable({
+      caption: "Automated checks on the submitted file",
+      captionClasses: "govuk-visually-hidden",
+      head: [
+        { text: "Check", classes: "govuk-!-width-one-half" },
+        { text: "Outcome" }
+      ],
+      rows: checkRows
+    }) }}
+  </div>
 {% endif %}
 
 {# ── Year-on-year context ────────────────────────────────────────────── #}

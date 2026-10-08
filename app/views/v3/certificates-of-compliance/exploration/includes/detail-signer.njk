@@ -46,16 +46,18 @@
           ]), officerRows) %}
         {% endfor %}
 
-        {{ govukTable({
-          caption: "Current Companies House officers",
-          captionClasses: "govuk-table__caption--s",
-          head: [
-            { text: "Name" },
-            { text: "Role" },
-            { text: "Appointed" }
-          ],
-          rows: officerRows
-        }) }}
+        <div class="moj-scrollable-pane" role="region" tabindex="0">
+          {{ govukTable({
+            caption: "Current Companies House officers",
+            captionClasses: "govuk-table__caption--s",
+            head: [
+              { text: "Name" },
+              { text: "Role" },
+              { text: "Appointed" }
+            ],
+            rows: officerRows
+          }) }}
+        </div>
       {% endif %}
     {% elif personResult and personResult.status == 'red' %}
       {{ govukWarningText({
@@ -73,16 +75,18 @@
           ]), officerRows) %}
         {% endfor %}
 
-        {{ govukTable({
-          caption: "Current Companies House officers",
-          captionClasses: "govuk-table__caption--s",
-          head: [
-            { text: "Name" },
-            { text: "Role" },
-            { text: "Appointed" }
-          ],
-          rows: officerRows
-        }) }}
+        <div class="moj-scrollable-pane" role="region" tabindex="0">
+          {{ govukTable({
+            caption: "Current Companies House officers",
+            captionClasses: "govuk-table__caption--s",
+            head: [
+              { text: "Name" },
+              { text: "Role" },
+              { text: "Appointed" }
+            ],
+            rows: officerRows
+          }) }}
+        </div>
       {% endif %}
     {% elif personResult %}
       {% include "v2/includes/person-validation.njk" %}

@@ -57,39 +57,41 @@
            aria-sort="descending" to reflect the server's severity-first order.
            Process / Severity / Assigned-to stay THREE separate columns (Phase
            31 D-02). Every string is a bracketed placeholder. #}
-        <table class="govuk-table" data-module="moj-sortable-table">
-          <caption class="govuk-table__caption govuk-visually-hidden">[Your work queue]</caption>
-          <thead class="govuk-table__head">
-            <tr class="govuk-table__row">
-              <th class="govuk-table__header" scope="col" aria-sort="none">[Producer]</th>
-              <th class="govuk-table__header" scope="col" aria-sort="none">[Process]</th>
-              <th class="govuk-table__header" scope="col" aria-sort="none">[Task type]</th>
-              <th class="govuk-table__header" scope="col" aria-sort="descending">[Severity]</th>
-              <th class="govuk-table__header" scope="col" aria-sort="none">[Assigned to]</th>
-              <th class="govuk-table__header" scope="col">[Open]</th>
-              <th class="govuk-table__header" scope="col">[Review]</th>
-            </tr>
-          </thead>
-          <tbody class="govuk-table__body">
-            {% for case in displayCases %}
+        <div class="moj-scrollable-pane" role="region" tabindex="0">
+          <table class="govuk-table" data-module="moj-sortable-table">
+            <caption class="govuk-table__caption govuk-visually-hidden">[Your work queue]</caption>
+            <thead class="govuk-table__head">
               <tr class="govuk-table__row">
-                <td class="govuk-table__cell" data-sort-value="{{ case.orgName | lower }}">{{ case.orgName }}</td>
-                <td class="govuk-table__cell" data-sort-value="{{ case.processLabel }}">{{ case.processLabel }}</td>
-                <td class="govuk-table__cell" data-sort-value="{{ case.taskLabel }}">{{ case.taskLabel }}</td>
-                <td class="govuk-table__cell" data-sort-value="{{ '1' if case.severity == 'red' else ('0' if case.severity == 'amber' else '-1') }}">
-                  {% if case.tag %}
-                    {{ govukTag({ text: case.tag.label, classes: case.tag.tagClass + ' govuk-!-font-size-16' }) }}
-                  {% else %}
-                    {{ govukTag({ text: "[Auto-approved]", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
-                  {% endif %}
-                </td>
-                <td class="govuk-table__cell" data-sort-value="{{ case.assigneeName }}">{{ case.assigneeName }}</td>
-                <td class="govuk-table__cell"><a class="govuk-link" href="{{ case.openHref }}">[Open]<span class="govuk-visually-hidden"> {{ case.orgName }}</span></a></td>
-                <td class="govuk-table__cell"><a class="govuk-link" href="{{ case.reviewHref }}">[Review]<span class="govuk-visually-hidden"> {{ case.orgName }}</span></a></td>
+                <th class="govuk-table__header" scope="col" aria-sort="none">[Producer]</th>
+                <th class="govuk-table__header" scope="col" aria-sort="none">[Process]</th>
+                <th class="govuk-table__header" scope="col" aria-sort="none">[Task type]</th>
+                <th class="govuk-table__header" scope="col" aria-sort="descending">[Severity]</th>
+                <th class="govuk-table__header" scope="col" aria-sort="none">[Assigned to]</th>
+                <th class="govuk-table__header" scope="col">[Open]</th>
+                <th class="govuk-table__header" scope="col">[Review]</th>
               </tr>
-            {% endfor %}
-          </tbody>
-        </table>
+            </thead>
+            <tbody class="govuk-table__body">
+              {% for case in displayCases %}
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell" data-sort-value="{{ case.orgName | lower }}">{{ case.orgName }}</td>
+                  <td class="govuk-table__cell" data-sort-value="{{ case.processLabel }}">{{ case.processLabel }}</td>
+                  <td class="govuk-table__cell" data-sort-value="{{ case.taskLabel }}">{{ case.taskLabel }}</td>
+                  <td class="govuk-table__cell" data-sort-value="{{ '1' if case.severity == 'red' else ('0' if case.severity == 'amber' else '-1') }}">
+                    {% if case.tag %}
+                      {{ govukTag({ text: case.tag.label, classes: case.tag.tagClass + ' govuk-!-font-size-16' }) }}
+                    {% else %}
+                      {{ govukTag({ text: "[Auto-approved]", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                    {% endif %}
+                  </td>
+                  <td class="govuk-table__cell" data-sort-value="{{ case.assigneeName }}">{{ case.assigneeName }}</td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="{{ case.openHref }}">[Open]<span class="govuk-visually-hidden"> {{ case.orgName }}</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="{{ case.reviewHref }}">[Review]<span class="govuk-visually-hidden"> {{ case.orgName }}</span></a></td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
 
       {% else %}
         {# Empty state — grey (.govuk-hint), NOT govukInsetText (QUEUE-06 / D-12). #}

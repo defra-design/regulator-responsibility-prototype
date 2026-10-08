@@ -29,16 +29,18 @@
     ]), signalRows) %}
   {% endfor %}
 
-  {{ govukTable({
-    caption: "Risk and compliance signals",
-    captionClasses: "govuk-visually-hidden",
-    head: [
-      { text: "Level" },
-      { text: "Signal" },
-      { text: "Evidence" }
-    ],
-    rows: signalRows
-  }) }}
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
+    {{ govukTable({
+      caption: "Risk and compliance signals",
+      captionClasses: "govuk-visually-hidden",
+      head: [
+        { text: "Level" },
+        { text: "Signal" },
+        { text: "Evidence" }
+      ],
+      rows: signalRows
+    }) }}
+  </div>
 {% else %}
   <p class="govuk-body govuk-hint">No signals flagged.</p>
 {% endif %}
@@ -86,14 +88,16 @@
   ]), activityRows) %}
 {% endfor %}
 
-{{ govukTable({
-  caption: "Activity",
-  captionClasses: "govuk-visually-hidden",
-  head: [
-    { text: "Date", classes: "govuk-!-width-one-quarter" },
-    { text: "Event" },
-    { text: "Reference" }
-  ],
-  rows: activityRows
-}) }}
+<div class="moj-scrollable-pane" role="region" tabindex="0">
+  {{ govukTable({
+    caption: "Activity",
+    captionClasses: "govuk-visually-hidden",
+    head: [
+      { text: "Date", classes: "govuk-!-width-one-quarter" },
+      { text: "Event" },
+      { text: "Reference" }
+    ],
+    rows: activityRows
+  }) }}
+</div>
 </section>

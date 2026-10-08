@@ -49,16 +49,18 @@
       {# Caption is required on every table. The live screenshot shows no
          caption, so there is no wording to carry — placeholder until a
          content designer fills it in. #}
-      {{ govukTable({
-        caption: "[Table caption]",
-        captionClasses: "govuk-visually-hidden",
-        head: [
-          { text: "Organisation" },
-          { text: "Organisation ID" },
-          { text: "Companies House number" }
-        ],
-        rows: tableRows
-      }) }}
+      <div class="moj-scrollable-pane" role="region" tabindex="0">
+        {{ govukTable({
+          caption: "[Table caption]",
+          captionClasses: "govuk-visually-hidden",
+          head: [
+            { text: "Organisation" },
+            { text: "Organisation ID" },
+            { text: "Companies House number" }
+          ],
+          rows: tableRows
+        }) }}
+      </div>
 
     {% else %}
       <p class="govuk-body">No results found.</p>

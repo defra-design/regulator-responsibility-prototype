@@ -22,17 +22,19 @@
     ]), certRows) %}
   {% endfor %}
 
-  {{ govukTable({
-    caption: "Compliance years",
-    captionClasses: "govuk-visually-hidden",
-    head: [
-      { text: "Relevant year" },
-      { text: "Date submitted" },
-      { text: "Submission status" },
-      { text: "Recycling obligations" }
-    ],
-    rows: certRows
-  }) }}
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
+    {{ govukTable({
+      caption: "Compliance years",
+      captionClasses: "govuk-visually-hidden",
+      head: [
+        { text: "Relevant year" },
+        { text: "Date submitted" },
+        { text: "Submission status" },
+        { text: "Recycling obligations" }
+      ],
+      rows: certRows
+    }) }}
+  </div>
 
 {% else %}
   <p class="govuk-hint">No data</p>

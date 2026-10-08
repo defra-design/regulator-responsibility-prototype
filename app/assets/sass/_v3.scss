@@ -24,20 +24,6 @@
     color: govuk-functional-colour(secondary-text);
   }
 
-  // Horizontal scroll wrapper for list tables — on narrow viewports the table
-  // scrolls inside its own container instead of overflowing the page.
-  .v3-table-scroll {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  // application.js makes this container focusable while it actually overflows,
-  // so a keyboard can reach the columns past its edge. Focusable means it takes
-  // the Design System's focus state rather than the browser's default outline.
-  .v3-table-scroll:focus {
-    @include govuk-focused-box;
-  }
-
   // Report — a producer's decisions in the order they happened, as a row of
   // tags with an arrow between each. A list rather than a sentence, so a screen
   // reader reads it as the sequence it is.
@@ -49,7 +35,7 @@
     // Never wrapped. A sequence broken across two lines puts an arrow at the
     // start of the second one, pointing at nothing the eye has just left. The
     // column is sized to hold the longest journey, and below that width the
-    // table scrolls inside .v3-table-scroll rather than the sequence folding.
+    // table scrolls inside its .moj-scrollable-pane rather than the sequence folding.
     flex-wrap: nowrap;
     align-items: center;
     gap: govuk-spacing(1);

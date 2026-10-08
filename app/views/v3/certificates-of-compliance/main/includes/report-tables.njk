@@ -85,7 +85,7 @@
   ] %}
     <div class="govuk-tabs__panel{% if activeTab != panel.id %} govuk-tabs__panel--hidden{% endif %}" id="{{ panel.id }}">
       {% if panel.rows.length > 0 %}
-        <div class="v3-table-scroll">
+        <div class="moj-scrollable-pane" role="region" tabindex="0">
           <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
             <caption class="govuk-table__caption govuk-visually-hidden">{{ panel.caption }}</caption>
             <thead class="govuk-table__head">
@@ -126,7 +126,7 @@
   {# ---------- Not submitted ---------- #}
   <div class="govuk-tabs__panel{% if activeTab != 'not-submitted' %} govuk-tabs__panel--hidden{% endif %}" id="not-submitted">
     {% if report.notSubmittedRows.length > 0 %}
-      <div class="v3-table-scroll">
+      <div class="moj-scrollable-pane" role="region" tabindex="0">
         <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
           <caption class="govuk-table__caption govuk-visually-hidden">[Not submitted table caption]</caption>
           <thead class="govuk-table__head">
@@ -155,7 +155,7 @@
   {# ---------- Cancelled ---------- #}
   <div class="govuk-tabs__panel{% if activeTab != 'cancelled' %} govuk-tabs__panel--hidden{% endif %}" id="cancelled">
     {% if report.cancelledRows.length > 0 %}
-      <div class="v3-table-scroll">
+      <div class="moj-scrollable-pane" role="region" tabindex="0">
         <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
           <caption class="govuk-table__caption govuk-visually-hidden">[Cancelled table caption]</caption>
           <thead class="govuk-table__head">

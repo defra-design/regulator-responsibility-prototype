@@ -41,12 +41,14 @@
     {% set headCols = (headCols.push({ text: "Regulation 43" }), headCols) %}
   {% endif %}
 
-  {{ govukTable({
-    caption: "Last 3 compliance years",
-    captionClasses: "govuk-visually-hidden",
-    head: headCols,
-    rows: previousRows
-  }) }}
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
+    {{ govukTable({
+      caption: "Last 3 compliance years",
+      captionClasses: "govuk-visually-hidden",
+      head: headCols,
+      rows: previousRows
+    }) }}
+  </div>
 
 {% else %}
   <p class="govuk-hint">No data</p>

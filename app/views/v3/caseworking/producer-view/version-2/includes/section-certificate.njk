@@ -29,17 +29,19 @@
   ]), prnTableRows) %}
 {% endfor %}
 
-{{ govukTable({
-  caption: "PRN purchase against obligation",
-  captionClasses: "govuk-visually-hidden",
-  head: [
-    { text: "Material" },
-    { text: "Obligation" },
-    { text: "Acquired so far" },
-    { text: "On track?" }
-  ],
-  rows: prnTableRows
-}) }}
+<div class="moj-scrollable-pane" role="region" tabindex="0">
+  {{ govukTable({
+    caption: "PRN purchase against obligation",
+    captionClasses: "govuk-visually-hidden",
+    head: [
+      { text: "Material" },
+      { text: "Obligation" },
+      { text: "Acquired so far" },
+      { text: "On track?" }
+    ],
+    rows: prnTableRows
+  }) }}
+</div>
 
 {% if prn.marketNote %}
   {{ govukInsetText({ text: prn.marketNote }) }}
@@ -63,18 +65,20 @@
     ]), certRows) %}
   {% endfor %}
 
-  {{ govukTable({
-    caption: "Certificate of compliance history",
-    captionClasses: "govuk-visually-hidden",
-    head: [
-      { text: "Compliance year" },
-      { text: "Outcome" },
-      { text: "Status" },
-      { text: "Reviewed" },
-      { text: "Reviewed by" }
-    ],
-    rows: certRows
-  }) }}
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
+    {{ govukTable({
+      caption: "Certificate of compliance history",
+      captionClasses: "govuk-visually-hidden",
+      head: [
+        { text: "Compliance year" },
+        { text: "Outcome" },
+        { text: "Status" },
+        { text: "Reviewed" },
+        { text: "Reviewed by" }
+      ],
+      rows: certRows
+    }) }}
+  </div>
 {% endif %}
 
 {# ── Notes ───────────────────────────────────────────────────────────── #}

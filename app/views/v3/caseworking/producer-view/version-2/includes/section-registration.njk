@@ -50,13 +50,15 @@
   {% set matrixRows = (matrixRows.push(rowCells), matrixRows) %}
 {% endfor %}
 
-{{ govukTable({
-  caption: "Files submitted for each registration year",
-  captionClasses: "govuk-visually-hidden",
-  firstCellIsHeader: true,
-  head: headCells,
-  rows: matrixRows
-}) }}
+<div class="moj-scrollable-pane" role="region" tabindex="0">
+  {{ govukTable({
+    caption: "Files submitted for each registration year",
+    captionClasses: "govuk-visually-hidden",
+    firstCellIsHeader: true,
+    head: headCells,
+    rows: matrixRows
+  }) }}
+</div>
 
 {# ── Compare across years ────────────────────────────────────────────── #}
 <h3 class="govuk-heading-m govuk-!-margin-top-6">Compare across years</h3>
@@ -73,7 +75,9 @@
     {% endfor %}
     {% set orgRows = (orgRows.push(cells), orgRows) %}
   {% endfor %}
-  {{ govukTable({ caption: "Organisation details by year", captionClasses: "govuk-visually-hidden", firstCellIsHeader: true, head: orgHead, rows: orgRows }) }}
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
+    {{ govukTable({ caption: "Organisation details by year", captionClasses: "govuk-visually-hidden", firstCellIsHeader: true, head: orgHead, rows: orgRows }) }}
+  </div>
 {% endset %}
 
 {{ govukDetails({ summaryText: "Compare organisation details", html: orgCompareHtml }) }}
@@ -83,13 +87,15 @@
   {% for r in feeCompareRows %}
     {% set feeRows = (feeRows.push([{ text: r.year }, { text: r.fee }, { text: r.change }]), feeRows) %}
   {% endfor %}
-  {{ govukTable({
-    caption: "Registration fee by year",
-    captionClasses: "govuk-visually-hidden",
-    firstCellIsHeader: true,
-    head: [{ text: "Compliance year" }, { text: "Fee" }, { text: "Change" }],
-    rows: feeRows
-  }) }}
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
+    {{ govukTable({
+      caption: "Registration fee by year",
+      captionClasses: "govuk-visually-hidden",
+      firstCellIsHeader: true,
+      head: [{ text: "Compliance year" }, { text: "Fee" }, { text: "Change" }],
+      rows: feeRows
+    }) }}
+  </div>
 {% endset %}
 
 {{ govukDetails({ summaryText: "Compare registration fee", html: feeCompareHtml }) }}

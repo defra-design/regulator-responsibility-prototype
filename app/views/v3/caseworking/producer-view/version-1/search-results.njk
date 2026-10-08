@@ -43,17 +43,19 @@
           ]), resultRows) %}
         {% endfor %}
 
-        {{ govukTable({
-          caption: "Matching organisations",
-          captionClasses: "govuk-visually-hidden",
-          head: [
-            { text: "Organisation" },
-            { text: "Organisation ID" },
-            { text: "Type" },
-            { text: "Registered address" }
-          ],
-          rows: resultRows
-        }) }}
+        <div class="moj-scrollable-pane" role="region" tabindex="0">
+          {{ govukTable({
+            caption: "Matching organisations",
+            captionClasses: "govuk-visually-hidden",
+            head: [
+              { text: "Organisation" },
+              { text: "Organisation ID" },
+              { text: "Type" },
+              { text: "Registered address" }
+            ],
+            rows: resultRows
+          }) }}
+        </div>
       {% else %}
         {{ govukInsetText({
           text: "No organisations match that search. Try a different name or ID."

@@ -110,18 +110,20 @@
                 ]), searchRows) %}
               {% endfor %}
 
-              {{ govukTable({
-                caption: "Search results",
-                captionClasses: "govuk-visually-hidden",
-                classes: "v3-compact-table govuk-!-margin-top-3 govuk-!-margin-bottom-0",
-                head: [
-                  { text: "Organisation name" },
-                  { text: "Organisation ID" },
-                  { text: "Reference number" },
-                  { text: "Submission status" }
-                ],
-                rows: searchRows
-              }) }}
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                {{ govukTable({
+                  caption: "Search results",
+                  captionClasses: "govuk-visually-hidden",
+                  classes: "v3-compact-table govuk-!-margin-top-3 govuk-!-margin-bottom-0",
+                  head: [
+                    { text: "Organisation name" },
+                    { text: "Organisation ID" },
+                    { text: "Reference number" },
+                    { text: "Submission status" }
+                  ],
+                  rows: searchRows
+                }) }}
+              </div>
             {% else %}
               <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Check the spelling, or search for part of the organisation name or ID.</p>
             {% endif %}

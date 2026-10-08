@@ -39,19 +39,21 @@
     ]), cocRows) %}
   {% endfor %}
 
-  {{ govukTable({
-    caption: "Certificates on file",
-    captionClasses: "govuk-table__caption--s govuk-visually-hidden",
-    head: [
-      { text: "Compliance year" },
-      { text: "Submitted" },
-      { text: "Submission status" },
-      { text: "Review status" },
-      { text: "Reviewer" },
-      { text: "Action" }
-    ],
-    rows: cocRows
-  }) }}
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
+    {{ govukTable({
+      caption: "Certificates on file",
+      captionClasses: "govuk-table__caption--s govuk-visually-hidden",
+      head: [
+        { text: "Compliance year" },
+        { text: "Submitted" },
+        { text: "Submission status" },
+        { text: "Review status" },
+        { text: "Reviewer" },
+        { text: "Action" }
+      ],
+      rows: cocRows
+    }) }}
+  </div>
 
   {% if certificate and certificate.materials %}
     <h3 class="govuk-heading-s govuk-!-margin-top-6">Materials for {{ certificate.complianceYear }}</h3>
@@ -63,16 +65,18 @@
         { text: m.acquiredTonnes + ' tonnes', format: "numeric" }
       ]), materialRows) %}
     {% endfor %}
-    {{ govukTable({
-      caption: "Obligation by material",
-      captionClasses: "govuk-table__caption--s govuk-visually-hidden",
-      head: [
-        { text: "Material" },
-        { text: "Obligation", format: "numeric" },
-        { text: "Acquired", format: "numeric" }
-      ],
-      rows: materialRows
-    }) }}
+    <div class="moj-scrollable-pane" role="region" tabindex="0">
+      {{ govukTable({
+        caption: "Obligation by material",
+        captionClasses: "govuk-table__caption--s govuk-visually-hidden",
+        head: [
+          { text: "Material" },
+          { text: "Obligation", format: "numeric" },
+          { text: "Acquired", format: "numeric" }
+        ],
+        rows: materialRows
+      }) }}
+    </div>
   {% endif %}
 
 {% else %}

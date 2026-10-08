@@ -127,24 +127,26 @@
          a screen reader user hearing "Action, Pending" expects a control and
          finds a label. #}
       {% if invitationRows.length %}
-        {{ govukTable({
-          caption: "Pending invitations",
-          captionClasses: "govuk-table__caption--m",
-          classes: "v3-compact-table govuk-!-margin-bottom-9",
-          firstCellIsHeader: true,
-          head: [
-            {
-              text: "Email address"
-            },
-            {
-              text: "User type"
-            },
-            {
-              text: "Status"
-            }
-          ],
-          rows: invitationRows
-        }) }}
+        <div class="moj-scrollable-pane" role="region" tabindex="0">
+          {{ govukTable({
+            caption: "Pending invitations",
+            captionClasses: "govuk-table__caption--m",
+            classes: "v3-compact-table govuk-!-margin-bottom-9",
+            firstCellIsHeader: true,
+            head: [
+              {
+                text: "Email address"
+              },
+              {
+                text: "User type"
+              },
+              {
+                text: "Status"
+              }
+            ],
+            rows: invitationRows
+          }) }}
+        </div>
       {% endif %}
 
       {# ============================================================ #}
@@ -174,27 +176,29 @@
 
          This table's last column really is an action, so it keeps "Action". #}
       {% if memberRows.length %}
-        {{ govukTable({
-          caption: "Your team",
-          captionClasses: "govuk-table__caption--m",
-          classes: "v3-compact-table",
-          firstCellIsHeader: true,
-          head: [
-            {
-              text: "Team members"
-            },
-            {
-              text: "Email address"
-            },
-            {
-              text: "User type"
-            },
-            {
-              text: "Action"
-            }
-          ],
-          rows: memberRows
-        }) }}
+        <div class="moj-scrollable-pane" role="region" tabindex="0">
+          {{ govukTable({
+            caption: "Your team",
+            captionClasses: "govuk-table__caption--m",
+            classes: "v3-compact-table",
+            firstCellIsHeader: true,
+            head: [
+              {
+                text: "Team members"
+              },
+              {
+                text: "Email address"
+              },
+              {
+                text: "User type"
+              },
+              {
+                text: "Action"
+              }
+            ],
+            rows: memberRows
+          }) }}
+        </div>
       {% endif %}
 
       {# v1's empty state, carried verbatim. Only reachable once every

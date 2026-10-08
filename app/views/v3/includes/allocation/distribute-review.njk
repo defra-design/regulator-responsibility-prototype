@@ -36,16 +36,18 @@
       {% endfor %}
 
       {% if reviewRows.length > 0 %}
-        {{ govukTable({
-          caption: "Proposed bulk assignment",
-          captionClasses: "govuk-table__caption--m",
-          head: [
-            { text: "Team member" },
-            { text: "Cases to be assigned", format: "numeric" },
-            { html: '<span class="govuk-visually-hidden">Actions</span>', classes: "govuk-!-text-align-right" }
-          ],
-          rows: reviewRows
-        }) }}
+        <div class="moj-scrollable-pane" role="region" tabindex="0">
+          {{ govukTable({
+            caption: "Proposed bulk assignment",
+            captionClasses: "govuk-table__caption--m",
+            head: [
+              { text: "Team member" },
+              { text: "Cases to be assigned", format: "numeric" },
+              { html: '<span class="govuk-visually-hidden">Actions</span>', classes: "govuk-!-text-align-right" }
+            ],
+            rows: reviewRows
+          }) }}
+        </div>
 
         {{ govukWarningText({
           text: "This will assign " + totalToAssign + " cases to team members.",

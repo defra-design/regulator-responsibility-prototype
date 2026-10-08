@@ -147,8 +147,8 @@ The `govuk-caption-l` above an H1 describes the **subject** of the page (e.g. "C
 ### Tabbed list pages — render every panel
 Any tabbed page should render every tab panel into the DOM (use `govuk-tabs__panel--hidden` for inactive panels), so a static capture (e.g. a before/after screenshot) shows the full page and JS-off users can still reach every panel. Reference: `app/views/v3/certificates-of-compliance/main/includes/submissions-tabs.njk`.
 
-### Tables inside tabs — always wrap in a scroll container
-Every table inside a tab panel must sit in `<div class="v3-table-scroll">` so it scrolls horizontally within its own container on narrow viewports instead of pushing the page sideways. Applies to raw `<table>` markup and `govukTable` alike. In allocation tables the wrapper goes *inside* the multi-select root, so neither MoJ module is affected. Class defined in `_v3.scss` (scoped to `.v3`).
+### Tables — always wrap in the MoJ scrollable pane
+Every table sits in `<div class="moj-scrollable-pane" role="region" tabindex="0">` so it scrolls horizontally within its own container on narrow viewports instead of pushing the page sideways (MoJ Frontend component, CSS only). Applies to raw `<table>` markup and `govukTable` alike, inside tab panels or not. `application.js` names each pane from its caption with `aria-labelledby`, so do not add an `aria-label`. In allocation tables the pane goes *inside* the multi-select root, so neither MoJ module is affected. Do not use it on a table with multi-line cells that must grow vertically.
 
 ### `govukTabs` macro does not support HTML in labels
 Build tabs manually using `govuk-tabs` CSS classes if you need HTML (e.g. `govukTag`) inside tab labels.

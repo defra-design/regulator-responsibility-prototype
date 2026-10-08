@@ -37,19 +37,21 @@
       ]), doNextRows) %}
     {% endfor %}
 
-    {{ govukTable({
-      caption: "[Highest priority cases]",
-      captionClasses: "govuk-visually-hidden",
-      head: [
-        { text: "[Producer]" },
-        { text: "[Process]" },
-        { text: "[Reason]" },
-        { text: "[Severity]" },
-        { text: "[Assigned to]" },
-        { text: "[Action]" }
-      ],
-      rows: doNextRows
-    }) }}
+    <div class="moj-scrollable-pane" role="region" tabindex="0">
+      {{ govukTable({
+        caption: "[Highest priority cases]",
+        captionClasses: "govuk-visually-hidden",
+        head: [
+          { text: "[Producer]" },
+          { text: "[Process]" },
+          { text: "[Reason]" },
+          { text: "[Severity]" },
+          { text: "[Assigned to]" },
+          { text: "[Action]" }
+        ],
+        rows: doNextRows
+      }) }}
+    </div>
 
   {% else %}
     {{ govukInsetText({ text: "[No flagged cases at this time]" }) }}

@@ -55,17 +55,19 @@
 
   <p class="govuk-!-margin-bottom-3">All values are in tonnes.</p>
 
-  {{ govukTable({
-    head: [
-      { text: "Material" },
-      { text: "Recycling obligations to meet", format: "numeric" },
-      { text: "Tonnage awaiting acceptance", format: "numeric" },
-      { text: "Tonnage accepted", format: "numeric" },
-      { text: "Tonnage outstanding", format: "numeric" },
-      { text: "Status" }
-    ],
-    rows: materialRows
-  }) }}
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
+    {{ govukTable({
+      head: [
+        { text: "Material" },
+        { text: "Recycling obligations to meet", format: "numeric" },
+        { text: "Tonnage awaiting acceptance", format: "numeric" },
+        { text: "Tonnage accepted", format: "numeric" },
+        { text: "Tonnage outstanding", format: "numeric" },
+        { text: "Status" }
+      ],
+      rows: materialRows
+    }) }}
+  </div>
 
   {# Glass recycling obligation breakdown — splits the glass row into
      remelt (75%) and remaining glass (25%) sub-obligations. Always rendered,
@@ -143,17 +145,19 @@
 
     <h3 class="govuk-heading-s govuk-!-margin-top-8">Glass recycling obligation breakdown</h3>
 
-    {{ govukTable({
-      head: [
-        { text: "Material" },
-        { text: "Recycling obligations to meet", format: "numeric" },
-        { text: "Tonnage awaiting acceptance", format: "numeric" },
-        { text: "Tonnage accepted", format: "numeric" },
-        { text: "Tonnage outstanding", format: "numeric" },
-        { text: "Status" }
-      ],
-      rows: glassRows
-    }) }}
+    <div class="moj-scrollable-pane" role="region" tabindex="0">
+      {{ govukTable({
+        head: [
+          { text: "Material" },
+          { text: "Recycling obligations to meet", format: "numeric" },
+          { text: "Tonnage awaiting acceptance", format: "numeric" },
+          { text: "Tonnage accepted", format: "numeric" },
+          { text: "Tonnage outstanding", format: "numeric" },
+          { text: "Status" }
+        ],
+        rows: glassRows
+      }) }}
+    </div>
   {% endif %}
 
 {% else %}
