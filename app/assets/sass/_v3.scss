@@ -24,6 +24,16 @@
     color: govuk-functional-colour(secondary-text);
   }
 
+  // MoJ Frontend's scrollable pane stops every cell wrapping below a 1020px
+  // window, so the columns jump to their single-line widths and the table
+  // overflows at once. Let cells wrap as a GOV.UK table normally does: the
+  // columns shrink by wrapping until each is at its narrowest, and only then
+  // does the pane scroll.
+  .moj-scrollable-pane .govuk-table__header,
+  .moj-scrollable-pane .govuk-table__cell {
+    white-space: normal;
+  }
+
   // Report — a producer's decisions in the order they happened, as a row of
   // tags with an arrow between each. A list rather than a sentence, so a screen
   // reader reads it as the sequence it is.
