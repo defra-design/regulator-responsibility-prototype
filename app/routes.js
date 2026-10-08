@@ -933,7 +933,8 @@ const DOCS_STREAMS = {
         'cancelled-submission-logic',
         'mvp-screen-sitemap',
         'reporting-design-options',
-        'atos_ur_doc'
+        'atos_ur_doc',
+        'COC_OVERVIEW'
       ]
     },
     {
@@ -946,12 +947,6 @@ const DOCS_STREAMS = {
         'allocation-panel-design-options',
         'case-notes-timeline-design-options',
         'COC_TRACKER_TEMPLATE'
-      ]
-    },
-    {
-      title: 'Across MVP and allocation',
-      docs: [
-        'COC_OVERVIEW'
       ]
     }
   ]
