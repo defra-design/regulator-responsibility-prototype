@@ -1,11 +1,12 @@
 {
-  "title": "CSoC scenarios",
+  "title": "CSoC scenarios: user flows",
   "description": "One lane per journey, walking the passing scenarios in the scenarios and gaps document.",
   "topic": "certificates-of-compliance",
   "slug": "csoc-scenarios",
   "date": "2026-10-07",
   "scenarios": [
     {
+      "group": "Finding a submission",
       "name": "List and tabs",
       "description": "Walks CSOC-S-001, 002, 003, 013, 016, 018, 026.",
       "steps": [
@@ -71,6 +72,7 @@
       ]
     },
     {
+      "group": "Finding a submission",
       "name": "Certificate details",
       "description": "Walks CSOC-S-033, 034, 036, 040, 046.",
       "steps": [
@@ -144,6 +146,7 @@
       ]
     },
     {
+      "group": "Reviewing a submission",
       "name": "Accept",
       "description": "Walks CSOC-S-057, 052, 051.",
       "steps": [
@@ -215,6 +218,7 @@
       ]
     },
     {
+      "group": "Reviewing a submission",
       "name": "Cancel",
       "description": "Walks CSOC-S-066, 061, 075.",
       "steps": [
@@ -297,6 +301,7 @@
       ]
     },
     {
+      "group": "After a cancellation",
       "name": "Cancelled submission",
       "description": "Walks CSOC-S-020, 078, 080, 081.",
       "steps": [
@@ -346,6 +351,7 @@
       ]
     },
     {
+      "group": "After a cancellation",
       "name": "Re-submission",
       "description": "Walks CSOC-S-083, 085.",
       "steps": [
@@ -395,8 +401,9 @@
       ]
     },
     {
+      "group": "After a cancellation",
       "name": "Current year",
-      "description": "Walks CSOC-S-092, 093, 094, 095.",
+      "description": "Walks CSOC-S-092, 093, 094, 095. Each View submission link opens a cancelled submission.",
       "steps": [
         {
           "id": "cy-none",
@@ -417,6 +424,19 @@
           "note": "Accepted row above a Cancelled row with a link",
           "next": [
             {
+              "click": "main a[href*=\"cancellation=0\"]",
+              "label": "View submission"
+            }
+          ]
+        },
+        {
+          "id": "cy-c10-snap",
+          "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100455&cancellation=0",
+          "label": "Cancelled submission",
+          "note": "Current year does not show on a cancelled submission",
+          "maxHeight": 1050,
+          "next": [
+            {
               "label": "Cancelled again",
               "style": "dashed"
             }
@@ -427,6 +447,31 @@
           "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100167",
           "label": "Cancelled, accepted, cancelled again",
           "note": "3 rows, newest first",
+          "next": [
+            {
+              "click": "main a[href*=\"cancellation=0\"]",
+              "label": "View submission, first cancellation"
+            }
+          ]
+        },
+        {
+          "id": "cy-c11-snap0",
+          "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100167&cancellation=0",
+          "label": "First cancelled submission",
+          "maxHeight": 1050,
+          "next": [
+            {
+              "label": "View submission, second cancellation",
+              "style": "dashed"
+            }
+          ]
+        },
+        {
+          "id": "cy-c11-snap1",
+          "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100167&cancellation=1",
+          "label": "Second cancelled submission",
+          "note": "The submission that was accepted, then cancelled",
+          "maxHeight": 1050,
           "next": [
             {
               "label": "Scheme",
@@ -443,6 +488,7 @@
       ]
     },
     {
+      "group": "Deadline and reporting",
       "name": "Deadline",
       "description": "Walks CSOC-S-109, 115, 113.",
       "steps": [
@@ -492,7 +538,32 @@
       ]
     },
     {
-      "name": "Errors and edge cases",
+      "group": "Deadline and reporting",
+      "name": "Download report",
+      "description": "A spreadsheet of every direct producer for the year, downloaded from the list page.",
+      "steps": [
+        {
+          "id": "rep-list",
+          "url": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer",
+          "label": "Direct producer list",
+          "note": "Download report (Excel) button above the tabs",
+          "next": [
+            {
+              "click": "main a[href*=\"export-all\"]",
+              "label": "Download report (Excel)"
+            }
+          ]
+        },
+        {
+          "id": "rep-file",
+          "label": "Spreadsheet downloaded",
+          "missing": "Excel file of every direct producer for the year: current state, then each cancellation"
+        }
+      ]
+    },
+    {
+      "group": "Errors and edge cases",
+      "name": "Invalid identifiers",
       "description": "Walks CSOC-S-116, 117, 120.",
       "steps": [
         {
