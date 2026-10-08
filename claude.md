@@ -150,9 +150,6 @@ Any tabbed page should render every tab panel into the DOM (use `govuk-tabs__pan
 ### Tables inside tabs — always wrap in a scroll container
 Every table inside a tab panel must sit in `<div class="v3-table-scroll">` so it scrolls horizontally within its own container on narrow viewports instead of pushing the page sideways. Applies to raw `<table>` markup and `govukTable` alike. In allocation tables the wrapper goes *inside* the multi-select root, so neither MoJ module is affected. Class defined in `_v3.scss` (scoped to `.v3`).
 
-### Tables — always add `govuk-table--small-text-until-tablet`
-Every table takes the GOV.UK modifier `govuk-table--small-text-until-tablet` (raw `<table>` class or `govukTable` `classes`). GOV.UK Frontend v6 has no 14 step, so the official modifier only gives 16px below tablet; `_v3.scss` tightens it to 14px within `.v3` for split-screen and narrow windows. `.v3-compact-table` only sets its 16px from tablet up, so it never blocks this.
-
 ### `govukTabs` macro does not support HTML in labels
 Build tabs manually using `govuk-tabs` CSS classes if you need HTML (e.g. `govukTag`) inside tab labels.
 

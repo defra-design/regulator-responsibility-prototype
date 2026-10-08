@@ -83,36 +83,16 @@
     color: govuk-functional-colour(secondary-text);
   }
 
-  // Every v3 table carries govuk-table--small-text-until-tablet. GOV.UK Frontend
-  // v6 dropped the 14 step from its type scale, so the official modifier only
-  // takes a table from 19px to 16px below tablet. Split-screen laptop windows
-  // fall below that breakpoint and the dense list tables need 14px there, so
-  // this tightens the official modifier within v3 only. Delete this one rule to
-  // return to the Design System's 16px.
-  .govuk-table--small-text-until-tablet {
-    @include govuk-media-query($until: tablet) {
-      font-size: 0.875rem; // 14px
-      line-height: 1.4286; // 20px
-    }
-  }
-
-  // Compact table rows: only on list pages with .v3-compact-table. The 16px
-  // size applies from tablet up only; below that the cells inherit the table's
-  // own size, so govuk-table--small-text-until-tablet can take them to 14px
-  // for split-screen and narrow windows.
+  // Compact table rows: only on list pages with .v3-compact-table
   .v3-compact-table .govuk-table__body .govuk-table__cell {
+    font-size: 1rem;
     vertical-align: middle;
-    @include govuk-media-query($from: tablet) {
-      font-size: 1rem;
-    }
   }
 
   // Column headings and row headings match the 16px cells.
   .v3-compact-table .govuk-table__header {
+    font-size: 1rem;
     vertical-align: middle;
-    @include govuk-media-query($from: tablet) {
-      font-size: 1rem;
-    }
   }
 
   // Strip checkbox touch-target sizing inside compact tables so rows stay tight.

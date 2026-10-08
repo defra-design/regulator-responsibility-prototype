@@ -71,7 +71,7 @@
     <div class="govuk-tabs__panel{% if activeSchemeTab != panel.id %} govuk-tabs__panel--hidden{% endif %}" id="{{ panel.id }}">
       {% if panel.rows.length > 0 %}
         <div class="v3-table-scroll">
-          <table class="govuk-table govuk-table--small-text-until-tablet v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
+          <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
             <caption class="govuk-table__caption govuk-visually-hidden">{{ panel.caption }}</caption>
             <thead class="govuk-table__head">
               <tr class="govuk-table__row">
@@ -112,7 +112,7 @@
   <div class="govuk-tabs__panel{% if activeSchemeTab != 'schemes-not-submitted' %} govuk-tabs__panel--hidden{% endif %}" id="schemes-not-submitted">
     {% if schemeReport.notSubmittedRows.length > 0 %}
       <div class="v3-table-scroll">
-        <table class="govuk-table govuk-table--small-text-until-tablet v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
+        <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
           <caption class="govuk-table__caption govuk-visually-hidden">[Schemes not submitted table caption]</caption>
           <thead class="govuk-table__head">
             <tr class="govuk-table__row">
@@ -141,7 +141,7 @@
   <div class="govuk-tabs__panel{% if activeSchemeTab != 'schemes-cancelled' %} govuk-tabs__panel--hidden{% endif %}" id="schemes-cancelled">
     {% if schemeReport.cancelledRows.length > 0 %}
       <div class="v3-table-scroll">
-        <table class="govuk-table govuk-table--small-text-until-tablet v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
+        <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
           <caption class="govuk-table__caption govuk-visually-hidden">[Schemes cancelled table caption]</caption>
           <thead class="govuk-table__head">
             <tr class="govuk-table__row">

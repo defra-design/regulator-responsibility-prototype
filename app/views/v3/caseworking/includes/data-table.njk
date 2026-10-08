@@ -45,7 +45,7 @@
   {% set tableId = params.id or ("data-table-" + (headers | length) + "x" + (rows | length)) %}
   {% set sheet = params.spreadsheet %}
   <div class="app-data-table-wrapper{% if sheet %} app-data-table-wrapper--spreadsheet{% endif %}" tabindex="0" role="region" aria-label="{{ params.caption or 'Data table' }}">
-    <table class="gem-c-table govuk-table govuk-table--small-text-until-tablet app-data-table{% if sheet %} app-data-table--spreadsheet{% endif %}" id="{{ tableId }}">
+    <table class="gem-c-table govuk-table app-data-table{% if sheet %} app-data-table--spreadsheet{% endif %}" id="{{ tableId }}">
       <caption class="govuk-table__caption{% if not params.captionVisible %} govuk-visually-hidden{% endif %}">{{ params.caption }}</caption>
       <thead class="govuk-table__head">
         {# The lettered gutter. It names no data, so it is hidden from assistive

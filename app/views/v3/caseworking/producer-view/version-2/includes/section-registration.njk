@@ -51,7 +51,6 @@
 {% endfor %}
 
 {{ govukTable({
-  classes: "govuk-table--small-text-until-tablet",
   caption: "Files submitted for each registration year",
   captionClasses: "govuk-visually-hidden",
   firstCellIsHeader: true,
@@ -74,7 +73,7 @@
     {% endfor %}
     {% set orgRows = (orgRows.push(cells), orgRows) %}
   {% endfor %}
-  {{ govukTable({ classes: "govuk-table--small-text-until-tablet", caption: "Organisation details by year", captionClasses: "govuk-visually-hidden", firstCellIsHeader: true, head: orgHead, rows: orgRows }) }}
+  {{ govukTable({ caption: "Organisation details by year", captionClasses: "govuk-visually-hidden", firstCellIsHeader: true, head: orgHead, rows: orgRows }) }}
 {% endset %}
 
 {{ govukDetails({ summaryText: "Compare organisation details", html: orgCompareHtml }) }}
@@ -85,7 +84,6 @@
     {% set feeRows = (feeRows.push([{ text: r.year }, { text: r.fee }, { text: r.change }]), feeRows) %}
   {% endfor %}
   {{ govukTable({
-    classes: "govuk-table--small-text-until-tablet",
     caption: "Registration fee by year",
     captionClasses: "govuk-visually-hidden",
     firstCellIsHeader: true,
