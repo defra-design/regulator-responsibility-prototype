@@ -27,6 +27,7 @@
 
 const HEADER_VIEW = 'includes/defra-chrome/docs-header.njk'
 const FOOTER_VIEW = 'includes/defra-chrome/docs-footer.njk'
+const BREADCRUMBS_VIEW = 'includes/defra-chrome/docs-breadcrumbs.njk'
 
 // Where the header goes. An explicit marker rather than "after the skip link"
 // or "before the first <div>", so an author can see in the file that the chrome
@@ -113,9 +114,35 @@ function inject (res, html, callback) {
       // Before the closing </body>, which is where a footer goes and where the
       // artefacts' own footers used to sit.
       out = out.replace(/<\/body>/, footer + '\n</body>')
-      callback(null, out)
+
+      if (!res.locals.docBreadcrumbs) return callback(null, out)
+      res.render(BREADCRUMBS_VIEW, {}, function (crumbErr, crumbs) {
+        if (crumbErr) return callback(null, out)
+        callback(null, placeBreadcrumbs(out, crumbs))
+      })
     })
   })
 }
 
-module.exports = { inject, wantsChrome, addBodyClass, MARKER }
+/**
+ * Put the breadcrumbs where the artefact's back link was.
+ *
+ * Every artefact's back link goes to the docs index ("All notes and thinking",
+ * "All docs", and other wordings of it), which the breadcrumbs now say better,
+ * and GOV.UK pages never carry both. The file keeps its link; only the served
+ * page swaps it. An artefact with no back link gets the breadcrumbs just
+ * before <main>.
+ *
+ * @param {string} html artefact with chrome already injected
+ * @param {string} crumbs rendered breadcrumbs
+ * @returns {string}
+ */
+function placeBreadcrumbs (html, crumbs) {
+  const backLink = /<a\b[^>]*\bgovuk-back-link\b[^>]*>[\s\S]*?<\/a>/
+  if (backLink.test(html)) return html.replace(backLink, crumbs)
+  const main = html.search(/<main\b/)
+  if (main === -1) return html
+  return html.slice(0, main) + crumbs + '\n' + html.slice(main)
+}
+
+module.exports = { inject, wantsChrome, addBodyClass, placeBreadcrumbs, MARKER }

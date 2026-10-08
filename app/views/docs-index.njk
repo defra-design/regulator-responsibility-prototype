@@ -32,7 +32,7 @@
         </ul>
       </nav>
 
-      {% macro docTable(caption, docs) %}
+      {% macro docTable(caption, docs, anchor) %}
         {% set rows = [] %}
         {% for doc in docs %}
           {% set docCell %}<a href="{{ doc.href }}" class="govuk-link govuk-link--no-visited-state">{{ doc.title }}</a>{% endset %}
@@ -45,6 +45,7 @@
           caption: caption,
           captionClasses: "govuk-table__caption--m",
           classes: "govuk-!-margin-bottom-9 govuk-body-s",
+          attributes: { id: anchor } if anchor else {},
           rows: rows
         }) }}
       {% endmacro %}
@@ -56,12 +57,12 @@
              rest fall back to grouping by type sub-folder. #}
           {% if topic.areas %}
             {% for area in topic.areas %}
-              {{ docTable(area.title, area.docs) }}
+              {{ docTable(area.title, area.docs, docsAnchor(area.title)) }}
             {% endfor %}
           {% else %}
             {% for type in topic.types %}
               {% if type.slug != 'archive' %}
-                {{ docTable(type.title, type.docs) }}
+                {{ docTable(type.title, type.docs, docsAnchor(type.title)) }}
               {% endif %}
             {% endfor %}
           {% endif %}

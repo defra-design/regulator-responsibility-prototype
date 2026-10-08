@@ -1001,6 +1001,51 @@ function groupTopicByArea (topicSlug, types) {
 }
 
 /**
+ * The id a section of the docs index carries, so a breadcrumb can link to it.
+ */
+function docsAnchor (title) {
+  return 'section-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+/**
+ * Breadcrumbs for one doc: where the docs index lists it. Mirrors the index's
+ * grouping (topic group, work area or type sub-folder) without scanning the
+ * tree, so it costs nothing per request. A build guide is listed under Build
+ * guides, so that is where its trail starts.
+ */
+function docBreadcrumbs (topicSlug, typeSlug, file) {
+  if (typeSlug === 'requirements' && /-build-guide$/.test(file)) {
+    return [{ text: 'Build guides', href: '/build-guides' }];
+  }
+  const topic = DOCS_TOPICS.find(function (t) { return t.slug === topicSlug; });
+  if (!topic) return [{ text: 'Notes and thinking', href: '/docs' }];
+
+  const group = DOCS_TOPIC_GROUPS.find(function (g) { return g.slug === DOCS_TOPIC_GROUP_OF[topicSlug]; });
+  const tab = group || topic;
+  const tabHref = '/docs?topic=' + tab.slug;
+
+  let section;
+  if (typeSlug === 'archive') {
+    section = null;
+  } else if (group) {
+    section = topic.title;
+  } else if (DOCS_AREAS[topicSlug]) {
+    const area = DOCS_AREAS[topicSlug].find(function (a) { return a.docs.indexOf(file) !== -1; });
+    section = area ? area.title : 'Not yet placed in a work area';
+  } else {
+    section = DOCS_TYPE_LABELS[typeSlug] || humaniseSlug(typeSlug);
+  }
+
+  const crumbs = [
+    { text: 'Notes and thinking', href: '/docs' },
+    { text: tab.title, href: tabHref }
+  ];
+  if (section) crumbs.push({ text: section, href: tabHref + '#' + docsAnchor(section) });
+  else crumbs.push({ text: 'Archive', href: tabHref });
+  return crumbs;
+}
+
+/**
  * Scan app/docs/<topic>/<type>/ and build the topic -> type -> docs tree.
  * Runs on each request so new files appear without a restart.
  */
@@ -1126,7 +1171,7 @@ router.get('/docs', function (req, res) {
   try {
     const topics = buildDocsTree();
     const active = topics.find(function (t) { return t.slug === req.query.topic; }) || topics[0];
-    res.render('docs-index', { topics: topics, activeTopic: active ? active.slug : null });
+    res.render('docs-index', { topics: topics, activeTopic: active ? active.slug : null, docsAnchor: docsAnchor });
   } catch (err) {
     console.error('Error loading documentation index:', err);
     res.status(500).render('error', { error: 'Error loading documentation', message: err.message });
@@ -1159,6 +1204,8 @@ router.get('/docs/:topic/:type/:file', function (req, res) {
         html = docsEditor.injectEditable(html, { topic: topic, type: type, file: file });
       }
     }
+    // Shown in place of the doc's own back link — see lib/docs-chrome.js
+    res.locals.docBreadcrumbs = docBreadcrumbs(topic, type, file);
     // The shared Defra chrome. AFTER the editor, so the editor only ever scans
     // and numbers the artefact's own elements — chrome injected first would
     // shift every index and break a save. See lib/docs-chrome.js.
@@ -1175,6 +1222,7 @@ router.get('/docs/:topic/:type/:file', function (req, res) {
     return res.render('docs', {
       title: title,
       content: html,
+      breadcrumbs: docBreadcrumbs(topic, type, file),
       backLink: '/docs',
       backLinkText: 'notes and thinking'
     });
