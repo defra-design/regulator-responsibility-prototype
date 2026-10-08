@@ -932,7 +932,8 @@ const DOCS_STREAMS = {
         'csoc-scenarios-and-gaps',
         'cancelled-submission-logic',
         'mvp-screen-sitemap',
-        'reporting-design-options'
+        'reporting-design-options',
+        'atos_ur_doc'
       ]
     },
     {
@@ -943,17 +944,14 @@ const DOCS_STREAMS = {
         'admin-user-allocation-sitemap',
         'basic-user-allocation-sitemap',
         'allocation-panel-design-options',
+        'case-notes-timeline-design-options',
         'COC_TRACKER_TEMPLATE'
       ]
     },
     {
       title: 'Across MVP and allocation',
       docs: [
-        'COC_OVERVIEW',
-        'COC_PROCESS_MAP',
-        'atos_ur_doc',
-        'header-design-options',
-        'case-notes-timeline-design-options'
+        'COC_OVERVIEW'
       ]
     }
   ]
