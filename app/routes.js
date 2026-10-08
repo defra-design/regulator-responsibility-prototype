@@ -928,7 +928,6 @@ const DOCS_STREAMS = {
         'ITERATION_1_REQUIREMENTS',
         'current-year-build-guide',
         'csoc-reporting-build-guide',
-        'mvp-csoc',
         'csoc-scenarios',
         'current-year-history',
         'cancelled-submissions',
