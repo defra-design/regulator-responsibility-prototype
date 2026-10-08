@@ -10,7 +10,7 @@
 {% if c.yearColumns %}
 {# Multi-year side-by-side: one column per year, one row per material. The
    gutter marker, Change and Flag reflect the latest year vs the year before. #}
-<table class="govuk-table v3-diff v3-compact-table">
+<table class="govuk-table govuk-table--small-text-until-tablet v3-diff v3-compact-table">
   <caption class="govuk-table__caption govuk-visually-hidden">Side-by-side comparison across {{ c.yearColumns.length }} years</caption>
   <thead class="govuk-table__head">
     <tr class="govuk-table__row">
@@ -55,7 +55,7 @@
 </p>
 
 {% else %}
-<table class="govuk-table v3-diff v3-compact-table">
+<table class="govuk-table govuk-table--small-text-until-tablet v3-diff v3-compact-table">
   <caption class="govuk-table__caption govuk-visually-hidden">Side-by-side comparison of {{ c.baseLabel }} and {{ c.currentLabel }}</caption>
   <thead class="govuk-table__head">
     <tr class="govuk-table__row">
