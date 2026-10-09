@@ -177,13 +177,13 @@ Any file with that name is listed automatically on **Build guides**
 1. **Summary**: a numbered list, one item per feature: its name
    (linking to its section), then one sentence on the next line. Open
    with one line naming the workflow the changes belong to ("Two changes
-   to the CSoC workflow. Both apply to …"), not a page name. When the
+   to the licence application workflow. Both apply to …"), not a page name. When the
    guide changes one existing component rather than adding features, put
    a cropped screenshot of just the new component under that opening
    line instead of the list. Then a **Changes required** table with two
    columns headed **Existing** and **Proposed**:
-   - Existing says what is wrong today in a plain sentence ("Reason for an
-     accepted action is left blank"). Proposed says the fix (Change to
+   - Existing says what is wrong today in a plain sentence ("Start date is
+     left blank"). Proposed says the fix (Change to
      "Not applicable").
    - Where the difference is visual (tag colours, sizes), show the live
      version as a small cropped image in Existing and the real component
@@ -191,15 +191,15 @@ Any file with that name is listed automatically on **Build guides**
    - Put exact on-screen text in quotation marks ("Not applicable",
      "No data").
 2. **One section per feature**, numbered ("1. [Feature]"). Name each
-   feature with a verb that says what the change does ("Add a cancelled
-   tab", "Create a downloadable report"), never a bare noun ("Cancelled
-   tab"). Use the same name in the side navigation, the summary and the
-   section heading; keep the product's own button and tab labels as they
-   are in the body. This is for the guide's own headings only: it never changes
-   the prototype's pages or copy.
-   - A before-and-after table of screenshots, headed **Existing** (the live
-     service) and **Proposed** (the prototype). Hide its caption
-     visually: the column headings already say it is a before and after.
+   feature with a verb that says what the change does ("Add a search
+   results tab", "Create a downloadable report"), never a bare noun ("Search
+   results tab"). Use the same name in the side navigation, the summary and the
+   section heading; keep the service's own button and tab labels as they
+   are in the body. This rule covers the guide's headings only. It never
+   changes the prototype's pages or copy.
+   - A before-and-after table of screenshots, headed **Existing** (the
+     current service) and **Proposed** (the prototype). Hide its caption
+     visually, because the column headings already show which side is which.
      Leave it out when the summary already shows the component and the
      Changes required table covers what changes.
    - **What it needs to do**: short bullets, one behaviour each.
@@ -226,25 +226,25 @@ Put an extra-large section break between sections
 - Data specifications built from mock data.
 - User needs and requirement IDs. They belong in the review, not the guide.
 - A list of open decisions. Raise them with the user instead.
-- Pages the live service already has. Say in one bullet that the feature
+- Pages the service already has. Say in one bullet that the feature
   links to the existing page; don't screenshot or re-specify it.
 - Diagrams that repeat a table, intros that explain the document, and
   callout boxes.
 
 ### Screenshots
 
-- Compare against the **live service** where the feature changes an existing
-  page, not against an earlier version of the prototype. Take live
-  screenshots with the user's own signed-in session, and keep them outside
-  the project.
+- Compare against the current service where the feature changes an existing
+  page, not against an earlier version of the prototype. Take
+  those screenshots with the user's own signed-in session, and keep them
+  outside the project.
 - **Like for like**: the same kind of record, in the same state, on both
   sides. If the live examples are all of one kind, use that kind in the
   prototype too.
-- Crop to the part that matters. Frame each one: the image on white with
-  about 20px of padding inside a 1px light grey keyline, so no text touches
-  the border, and its caption below. No grey container round it. Give a
-  screenshot on its own 30px of space above and 40px below; inside a
-  comparison table, none.
+- Crop to the part that matters. Put each screenshot inside a 1px light grey
+  border, with about 20px of white space between the border and the image, so
+  no text touches the border. Put its caption below. Do not put a grey
+  container around it. Leave 30px above and 40px below a screenshot that
+  stands alone. Inside a comparison table, leave no space.
 - Retake them after any change to the pages or their styles.
 <!-- repo-only -->
 - Live screenshots here: the capture-a-site output, for example
@@ -254,8 +254,7 @@ Put an extra-large section break between sections
 ### Style
 
 - Plain English, sentence case, as few words as possible. Say each thing once.
-- One font throughout (Arial), set on every element, so headings and body text
-  don't mix fonts.
+- Use one font<!-- repo-only --> (Arial)<!-- /repo-only --> for the whole guide, for headings and body text alike.
 - Show status tags with the same colours as the prototype.
 - Run the **`content-designer`** agent with a brief to cut words, apply what
   is right, then run it again as a final check.

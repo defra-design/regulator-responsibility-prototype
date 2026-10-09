@@ -17,7 +17,7 @@
  *
  * Manifest shape:
  *   {
- *     "title":     "Team-lead allocation — screen states",
+ *     "title":     "Apply for a licence: screen states",
  *     "intro":     "Optional one-line intro paragraph.",
  *     "imagesDir": "/abs/path/to/pngs",        // optional; defaults to manifest's dir
  *     "rows": [
@@ -40,15 +40,16 @@ let manifest
 try { manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) } catch (e) { fail('could not read/parse manifest: ' + e.message) }
 
 const manifestDir = path.dirname(path.resolve(manifestPath))
-const imagesDir = manifest.imagesDir ? path.resolve(manifest.imagesDir) : manifestDir
-const outPath = process.argv[3] || path.join(imagesDir, 'confluence.html')
+const imagesDir = manifest.imagesDir ? path.resolve(manifestDir, manifest.imagesDir) : manifestDir
+const outPath = path.resolve(process.argv[3] || path.join(imagesDir, 'confluence.html'))
+require('./lib-local.js').outsideProject(outPath, 'the preview')
 const rows = Array.isArray(manifest.rows) ? manifest.rows : []
 
 const MIME = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp' }
 
 function esc (s) {
-  return String(s == null ? '' : s)
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+  return String(s == null ? '' : s).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')
 }
 
 // Status → background colour (kept simple so it survives the paste; the text
@@ -62,8 +63,11 @@ function statusStyle (status) {
   return 'background:' + bg + ';color:' + fg + ';padding:2px 8px;border-radius:3px;font-weight:bold;font-size:13px;'
 }
 
+// An image is a file inside imagesDir, named in the manifest by its file name
 function dataUri (file) {
-  const abs = path.isAbsolute(file) ? file : path.join(imagesDir, file)
+  if (typeof file !== 'string' || path.isAbsolute(file) || file.split(/[\\/]/).includes('..')) fail('"image" must be a file name inside the images folder: ' + file)
+  const abs = path.resolve(imagesDir, file)
+  if (abs !== imagesDir && !abs.startsWith(imagesDir + path.sep)) fail('"image" must be inside the images folder: ' + file)
   if (!fs.existsSync(abs)) return null
   const ext = path.extname(abs).toLowerCase()
   const mime = MIME[ext] || 'image/png'
@@ -123,8 +127,10 @@ const html = '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8"
   '  <h2 style="border-top:none;">Screens</h2>' +
   sections + '\n</body>\n</html>\n'
 
-fs.mkdirSync(path.dirname(outPath), { recursive: true })
-fs.writeFileSync(outPath, html)
+try {
+  fs.mkdirSync(path.dirname(outPath), { recursive: true })
+  fs.writeFileSync(outPath, html)
+} catch (e) { fail('could not write ' + outPath + ': ' + e.message) }
 
 console.log('Wrote ' + outPath)
 console.log('Rows: ' + rows.length + ' | images embedded: ' + (rows.filter(function (r) { return r.image }).length - missing.length))

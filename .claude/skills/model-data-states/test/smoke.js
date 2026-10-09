@@ -37,20 +37,29 @@ function run (model, extra) {
 function sleep (ms) { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms) }
 // Pages are loaded in a browser from the kit, as a person would see them.
 let browser = null
-async function load (p) {
+async function load (p, expect) {
   if (!browser) {
     const { chromium } = require('module').createRequire(path.join(KIT, 'package.json'))('playwright')
     browser = await chromium.launch({ headless: true })
   }
-  // Changing a file under app/ restarts the kit, and its live reload can
-  // refresh the page mid-read, so try again until a read completes
+  // Changing a file under app/ restarts the kit, so try again until a read
+  // completes. The kit's live reload would keep interrupting the load for a
+  // while after a restart, so the page never loads its client
   const page = await browser.newPage()
+  await page.route('**/browser-sync/**', function (route) { route.abort() })
   let out = null
   for (let i = 0; i < 60 && !out; i++) {
     try {
       const res = await page.goto(URL + p, { waitUntil: 'load' })
       await page.waitForTimeout(500)
-      out = { status: res ? res.status() : 0, body: await page.content(), text: await page.innerText('body') }
+      // The kit answers with an error page while it restarts, so a page that
+      // is not 200 yet is tried again
+      if (res && res.status() !== 200 && i < 30) { sleep(1000); continue }
+      const body = await page.content()
+      // Until the kit has restarted it still serves the old page, so wait for
+      // the words this step expects
+      if (expect && !expect.test(body) && i < 30) { sleep(1000); continue }
+      out = { status: res ? res.status() : 0, body: body, text: await page.innerText('body') }
     } catch (e) { sleep(1000) }
   }
   await page.close()
@@ -86,7 +95,7 @@ function cleanUp () {
   check(fs.existsSync(path.join(pagesDir, 'licence-applications.html')), 'builds the page')
 
   sleep(2000) // let the kit pick up the new page
-  let page = await load('/states/licence-applications')
+  let page = await load('/states/licence-applications', /Licence application states/)
   check(page.status === 200 && /Licence application states/.test(page.body), 'the kit serves the page at /states/licence-applications')
   check(/Answered/.test(page.body) && /Blocked/.test(page.body) && /Team decision/.test(page.body), 'the page shows answered questions, blocked scenarios and sources')
 
@@ -97,7 +106,7 @@ function cleanUp () {
   const broken = run(model, ['--build'])
   check(broken.code === 1 && /FAIL R2/.test(broken.out) && /LA-9999/.test(broken.out), 'fails, naming the record, when an error rule breaks')
   sleep(2000)
-  page = await load('/states/licence-applications')
+  page = await load('/states/licence-applications', /\{\{ 7 \* 7 \}\} Test/)
   check(page.status === 200 && page.text.includes('{{ 7 * 7 }} Test') && !page.text.includes('49 Test'), 'shows template tags in the data as text, never runs them')
 
   // Refuses a path outside the project

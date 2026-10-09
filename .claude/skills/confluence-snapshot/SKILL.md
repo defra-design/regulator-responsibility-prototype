@@ -1,94 +1,176 @@
 ---
 name: confluence-snapshot
 description: >
-  Capture prototype pages/journeys/states as screenshots and assemble a
-  paste-ready Confluence HTML doc — a summary table plus every screenshot
-  embedded inline — so work transfers into Confluence in a single copy-paste,
-  with no API, token, or connector. Use when the user wants to "put this in
+  For GOV.UK Prototype Kit prototypes only. Capture prototype pages, journeys
+  or states as screenshots and assemble them into one Word document (and a
+  local HTML preview): a summary table plus every screenshot embedded inline,
+  so the work goes into Confluence with one "Import Word document", with no
+  API, token or connector. Use when the user wants to "put this in
   Confluence", "document this journey for the team", "export screenshots to
   Confluence/Mural", or hand a set of screen states to colleagues. Output goes
-  to ~/Downloads so it is easy to find and upload.
+  to a dated folder in ~/Downloads so it is easy to find and upload.
 ---
 
-# confluence-snapshot
+# Confluence snapshot
 
-Turn a set of prototype screens (a page, a journey folder, or scripted
-interactive states) into one **self-contained `confluence.html`** the user can
-paste straight into Confluence — table and images together, no credentials.
+Turn a set of prototype screens (a page, a journey, or scripted interactive
+states) into one **`confluence.docx`** the user imports into Confluence, with a
+matching `confluence.html` to preview locally. Table and images together, no
+credentials.
 
-## Why this works (the paste trick)
+## Why a Word document
 
-There is no Confluence connector in this environment. The lowest-friction
-transfer is: **open the HTML in a browser → ⌘A → ⌘C → ⌘V into Confluence.**
-When you copy *rendered* HTML from a browser, the clipboard carries the real
-image bitmaps, so Confluence Cloud re-uploads each as an attachment and rebuilds
-the table around it. The builder embeds images as base64 data URIs so the file
-is self-contained and copies cleanly. The loose PNGs stay in the same folder as
-a drag-in fallback (important for older Confluence Server/Data Center, where
-image paste is less reliable).
+Confluence Cloud's editor strips embedded (`data:`) images out of pasted HTML,
+so pasting HTML brings the table and text and silently drops every screenshot.
+Its **Import Word document** action embeds the images inline. So the `.docx`
+is the deliverable; the HTML is only for checking it before import. The loose
+PNGs stay in the same folder as a drag-in fallback, which also suits Mural and
+older Confluence Server/Data Center sites where Word import is turned off.
+
+`<skill>` below means this skill's folder<!-- repo-only --> — `.claude/skills/confluence-snapshot` in this repo<!-- /repo-only -->.
+
+## First-time setup: connect the skill to the project
+
+Run these checks at the start of every use, from the project root (the
+folder with `package.json`).
+
+1. **It is a GOV.UK Prototype Kit.** `package.json` lists
+   `govuk-prototype-kit` in `dependencies`, and there is an `app/views/`
+   folder. If not, stop: the capture script works out page addresses the way
+   the kit serves them.
+2. **Playwright is installed in the project.** `node -e "require('playwright')"`
+   from the project root succeeds. If not, offer to run
+   `npm install --save-dev playwright@1 && npx playwright install chromium`,
+   and wait for a yes. The scripts load Playwright from the project, never
+   from the skill's folder.
+3. **The prototype is running.** Only capture the user's own prototype on
+   this computer, never a live service. Load `http://localhost:3000` (or the
+   local address the user gives, passed as `PROTOTYPE_URL`). If nothing
+   answers, ask the user to run `npm run dev`.
+
+The scripts read the prototype. They write only to the output folder,
+outside the project, and the builders refuse to write inside it. Both
+capture scripts accept only an address on this computer. They stop any page,
+link or form submission that would leave it before it is sent. A redirect
+from a prototype route to another site is caught as the browser follows it:
+the capture fails and nothing is screenshotted. Only the page itself is
+checked: an embedded frame or image from another site would still load, which
+a kit page rarely has.
 
 ## Workflow
 
-Run these steps. Keep everything in one dated Downloads folder:
-`~/Downloads/<name>-<YYYY-MM-DD>/`.
+Keep everything in one dated folder: `~/Downloads/<name>-<YYYY-MM-DD>/`.
 
 ### 1. Agree the capture set
-Ask the user what to capture if unclear: a single page, a journey folder, or a
-set of states including errors/success banners. Confirm scope in one short
+
+Ask the user what to capture if unclear: a single page, a journey, or a set of
+states including errors and success banners. Confirm scope in one short
 question only if genuinely ambiguous.
 
-### 2. Capture screenshots → the Downloads folder
-- **Dev server must be running** (`npm run dev`). Check with a quick `curl -s -o /dev/null -w "%{http_code}"` on one URL.
-- **Single page:** `node scripts/screenshot-page.js <path> "<outDir>/<NN-name>.png"`
-- **Several GET pages:** write a `pages.json` (`[{ "name": "01-x", "url": "/v3/..." }]`) and run
-  `node .claude/skills/confluence-snapshot/capture-pages.js <pages.json> <outDir>`.
-  Journey/persona routes apply their context on GET, so a plain navigation is enough.
-  Pages needing data (e.g. `certificate-details`) take a real `?orgId=` — pull a valid id from the relevant list first.
-- **Interactive states** (errors, success banners reached only via POST→redirect with a session flag): a plain GET cannot reach these. Write a short Playwright scenario that, **in one fresh browser context per state**, drives the real form and screenshots the result. Key patterns that matter:
-  - One fresh `browser.newContext()` per scenario → clean session/seed; chain steps only when a state depends on a prior one (e.g. "already assigned to self").
-  - Tick checkboxes and submit via `page.evaluate` (set `checked = true`, set the form `action`, `form.submit()`) — robust even past row pagination where hidden checkboxes have no bounding box.
-  - Wait for the submit/click navigation with `Promise.all([ page.waitForNavigation({waitUntil:'domcontentloaded'}), trigger() ])` — a bare `waitForLoadState('load')` resolves instantly against the *old* page and the next nav aborts.
-  - Number filenames in journey order (`01-…`, `02-…`).
-  - Run with `NODE_PATH="$(pwd)/node_modules" node <script>` if the script lives outside the repo.
-- Prefer writing scenario scripts to `/tmp` (don't commit throwaway capture scripts). Offer to save a reusable one into `scripts/` if the journey will be re-captured.
-- After capture, **verify** key images actually show the intended state (read a few PNGs), and confirm every referenced file exists on disk before building.
+### 2. Capture screenshots into the folder
+
+- **Pages reached by a plain visit:** write a `pages.json`
+  (`[{ "name": "01-start", "url": "/apply/start" }]`, paths only) and run
+  `node <skill>/capture-pages.js <pages.json> <outDir>`. Routes that set up a
+  persona or journey on GET need nothing more. A page that shows one record
+  takes its id in the query string: take a real one from the list page first.
+<!-- repo-only -->
+  For a single page, `node scripts/screenshot-page.js <path> "<outDir>/<NN-name>.png"` also works.
+<!-- /repo-only -->
+- **Interactive states** (errors, success banners reached only through a
+  POST and redirect with a session flag): a plain visit cannot reach these.
+  Write short scenarios and run them with
+  `node <skill>/capture-scenario.js <scenarios.js> <outDir>`. The file
+  exports a list of `{ name, run }`; each `run` gets `{ page, base, shot }`,
+  runs **in a fresh browser context** (a clean session) that can only reach
+  the prototype on this computer, and saves a full-page PNG with
+  `await shot('02-name')`. The header comment in `capture-scenario.js` shows
+  the shape. Patterns that matter:
+  - One scenario per state; chain steps inside one `run` only when a state
+    depends on an earlier one.
+  - Submit forms the way a user would (`page.fill`, `page.check`,
+    `page.click`). Where a checkbox has no bounding box, such as in a
+    paginated row, set `checked = true` with `page.evaluate` and click the
+    submit button. Never change a form's `action`, and never call `route`,
+    `unroute`, `newContext` or `newPage` in a scenario: the capture script
+    stops a submission or redirect that would leave the prototype, and the
+    scenario fails.
+  - Wait for the navigation with
+    `Promise.all([ page.waitForNavigation({ waitUntil: 'domcontentloaded' }), trigger() ])`.
+    A bare `waitForLoadState('load')` resolves at once against the *old*
+    page and the next navigation aborts.
+  - Number screenshot names in journey order (`01-…`, `02-…`).
+  - Write the scenarios file in a temporary folder outside the project.
+    Offer to save it into the project only if the journey will be captured
+    again.
+<!-- repo-only -->
+  `<skill>/examples/team-lead-allocation.capture.js` is a worked example of this kind of scenario.
+<!-- /repo-only -->
+- After capturing, **look at the key images** to confirm each shows the
+  intended state, and check every file the manifest will name exists.
 
 ### 3. Write the manifest
+
 Create `<outDir>/manifest.json`:
+
 ```json
 {
-  "title": "…",
-  "intro": "One-line context (what, which persona, capture date).",
+  "title": "Apply for a licence: screen states",
+  "intro": "One line of context: what, which user, capture date.",
   "rows": [
-    { "image": "01-name.png", "state": "Short label", "description": "What this screen shows / how it was reached.", "status": "Baseline | Success | Error | Gap | Info" }
+    { "image": "01-start.png", "state": "Short label", "description": "What this screen shows and how it was reached.", "status": "Baseline | Success | Error | Gap | Info" }
   ]
 }
 ```
-- Order rows for reading (group by action; success before its errors, or whatever tells the story).
-- Status colours: Success → green, Error/Gap/Broken → red, Info/Note → blue, anything else → grey. The text always carries the meaning.
-- A row may omit `image` to render a section heading only.
-- Run the `content-designer` agent over the `intro`/`description`/`state` text — it is new copy you are writing. Do **not** touch prototype copy.
 
-### 4. Build the deliverables — `.docx` is primary
+- Order rows for reading: group by action, success before its errors, or
+  whatever tells the story.
+- Status colours: Success, Done, Pass and Baseline are green; Error, Fail,
+  Warn, Gap and Broken are red; Info and Note are blue; anything else grey.
+  The text always carries the meaning.
+- A row may leave out `image` to make a heading-only row.
+- Have the `intro`, `description` and `state` text reviewed: it is new copy.
+  Use the `content-designer` agent if the project has one (the
+  prototype-checks plugin ships it). Do **not** change the prototype's own copy.
+
+### 4. Build the documents
+
 ```
-node .claude/skills/confluence-snapshot/build-confluence-docx.js <outDir>/manifest.json   # PRIMARY — images embed
-node .claude/skills/confluence-snapshot/build-confluence-doc.js  <outDir>/manifest.json   # local HTML preview
+node <skill>/build-confluence-docx.js <outDir>/manifest.json   # the deliverable: images embed
+node <skill>/build-confluence-doc.js  <outDir>/manifest.json   # local HTML preview
 ```
-The `.docx` is what carries the images into Confluence. Both read the same manifest and print how many images embedded + any missing — **resolve every "MISSING images" before handing over** (re-run capture; see the Downloads caveat below). Confirm the docx is sound: `unzip -t <outDir>/confluence.docx` should report all CRCs valid.
 
-### 5. Hand over — tell the user exactly this
-1. In Confluence, create or open the target page → **••• (More actions) → Import Word document** → choose `<outDir>/confluence.docx`. The table and every screenshot import embedded inline. No token, no manual upload.
-2. `confluence.html` in the same folder is a local preview (double-click to open) — handy for checking before import.
-3. Fallback / Mural: drag the numbered PNGs from the folder straight onto the page/board — each is labelled with its filename in both docs.
+Both read the same manifest and print how many images embedded and any that
+are missing. **Resolve every "MISSING images" before handing over**: capture
+again, then rebuild.
 
-**Do NOT tell the user to paste the HTML for images** — Confluence strips base64 images on paste, so HTML paste brings the table and text only. That is the whole reason the `.docx` exists.
+### 5. Hand over
 
-## Notes & caveats
+Tell the user:
 
-- **Why `.docx` not HTML paste:** Confluence Cloud's editor sanitises `data:` (base64) images out of pasted HTML, so HTML paste silently drops every screenshot. The `.docx` import path embeds them properly. This was confirmed the hard way — don't regress to "just paste the HTML".
-- **Both builders are Node, zero-dependency.** The docx builder includes its own tiny ZIP writer (no jszip/docx/pandoc needed). It is Node, not Python, deliberately — see the sandbox caveat.
-- **macOS Downloads + sandbox caveat (important):** the Bash sandbox grants **Node** durable write access to `~/Downloads` but **not** `python3` or `cp` (TCC denies them → "Operation not permitted"). Sandboxed writes to `~/Downloads` have also been seen to silently disappear between steps. So: (a) keep all capture/build steps in **Node**; (b) run the capture and the build with the sandbox disabled when writing to `~/Downloads`; (c) **always re-list the folder and re-check the embedded-image count right before handing over** — if PNGs vanished, re-capture and rebuild.
-- Full-page retina PNGs are large (a long journey docx can be ~20MB). Fine for import, just not instant.
-- **Server/Data Center:** Word import is the "Office Connector" import; if a site has it disabled, fall back to dragging the PNGs.
-- Mural takes the loose PNGs directly (drag the folder in).
-- `capture-pages.js` and scenario scripts need `playwright` (already a devDependency) and the dev server running.
+1. In Confluence, open or create the page, then **More actions (•••) →
+   Import Word document** and choose `<outDir>/confluence.docx`. The table
+   and every screenshot import inline. No token, no manual upload.
+2. `confluence.html` in the same folder is a local preview: open it to check
+   the document before importing.
+3. Fallback, and for Mural: drag the numbered PNGs from the folder onto the
+   page or board. Each is named in both documents by its filename.
+
+Do **not** suggest pasting the HTML to carry the images: Confluence strips
+them on paste. That is the whole reason the `.docx` exists.
+
+## Notes
+
+- **Both builders are plain Node with no dependencies.** The `.docx` builder
+  has its own small ZIP writer, so nothing else needs installing.
+- **Writing to `~/Downloads` from a sandbox.** Claude Code's sandbox can
+  block some writes to `~/Downloads`. Node writes are often allowed when
+  `cp` or `python3` writes are not, so keep every capture and build step in
+  Node. If a write is still blocked, say so and ask the user before running
+  that one step outside the sandbox. Never do that routinely. **List the
+  folder and re-check the embedded-image count right before handing over.**
+  If PNGs have gone, capture and build again.
+- Full-page retina PNGs are large: a long journey's `.docx` can reach about
+  20MB. Fine to import, just not instant.
+- On Confluence Server/Data Center, Word import is the Office Connector
+  import; if a site has it turned off, fall back to dragging in the PNGs.

@@ -162,8 +162,9 @@ Copy the example's shape. For each part:
 - **Dimensions**: one per field that holds state (for example application
   status, payment status, applicant type). Name every value and say what it
   means.
-- **Transitions**: from, to, trigger, who does it, and where it happens in the
-  prototype (route and session key).
+- **Transitions**: from, to, trigger, who does it, where it happens in the
+  prototype (route and session key), and an optional `when`: a condition on
+  the starting state, such as "after the deadline".
 - **Rules**: one testable statement each, with `severity` (`error` for a
   contradiction the page would show, `warn` for a detail to confirm) and the
   views it runs on.

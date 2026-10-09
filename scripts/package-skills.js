@@ -71,6 +71,19 @@ const PACKAGES = [
     ]
   },
   {
+    plugin: 'include-or-macro',
+    skills: [
+      { name: 'include-or-macro', files: [], dirs: ['test'] }
+    ]
+  },
+  {
+    plugin: 'confluence-snapshot',
+    // examples/ stays here: it drives this prototype's own journeys
+    skills: [
+      { name: 'confluence-snapshot', files: ['lib-local.js', 'capture-pages.js', 'capture-scenario.js', 'build-confluence-doc.js', 'build-confluence-docx.js'], dirs: ['test'] }
+    ]
+  },
+  {
     plugin: 'prototype-checks',
     skills: [
       { name: 'accessibility-review', files: ['a11y-check.js'], dirs: ['references', 'test'] },
@@ -87,8 +100,8 @@ const PACKAGES = [
 const REPO_ONLY = [
   /repo-only/, /pEPR/, /\/v3\//, /app\/docs/, /\.claude\/skills\/_shared/, /cdp-/i,
   /defra/i, /environment agency/i, /regulator/i, /dev9/i, /uc5ab/, /mural\.co\/t\//, /orgId/, /certificat/i,
-  /complian/i, /colbeck/i, /site-login/, /notes and thinking/i, /v3-/, /discover-routes/,
-  /equal ?experts/i, /docs library/i, /recycling obligation/i, /regulation 43/i,
+  /complian/i, /csoc/i, /\bCoC\b/, /colbeck/i, /site-login/, /notes and thinking/i, /v3-/, /discover-routes/,
+  /equal ?experts/i, /docs library/i, /waste-packaging/i, /team-lead/i, /journeyBase/, /recycling obligation/i, /regulation 43/i,
   // This repo's own agents and skills, which a shared copy doesn't have
   /persona-journey-tracer|cross-folder-consistency-checker|mock-data-builder|data-auditor|confluence-requirements-writer|capture-csv-preview|milestones\.json|changelog/
 ]

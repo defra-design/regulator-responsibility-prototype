@@ -7,9 +7,9 @@
  * loses the pictures. A .docx imported via Confluence's "Import Word document"
  * embeds the images inline — and needs no API token. This builds that .docx.
  *
- * Node (not Python) because the macOS sandbox grants Node write access to
- * ~/Downloads but not python3/cp. Zero dependencies: a tiny ZIP writer (below)
- * assembles the OOXML package; PNG size is read from the IHDR chunk.
+ * Zero dependencies: a tiny ZIP writer (below) assembles the OOXML package;
+ * PNG size is read from the IHDR chunk. Images must be PNGs inside imagesDir.
+ * The output is never written inside the project (the current folder).
  *
  * Usage:
  *   node build-confluence-docx.js <manifest.json> [output.docx]
@@ -108,8 +108,11 @@ const STATUS_FILL = {
   error: 'FBDFDF', fail: 'FBDFDF', warn: 'FBDFDF', gap: 'FBDFDF', broken: 'FBDFDF',
   info: 'D2E2F1', note: 'D2E2F1'
 }
+// Safe in text and in single- or double-quoted attributes; control characters
+// are not allowed in XML 1.0, so they go
 function esc (s) {
-  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+  return String(s == null ? '' : s).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;')
 }
 function statusFill (s) { return STATUS_FILL[String(s || '').trim().toLowerCase()] || 'F3F2F1' }
 function pngSize (file) {
@@ -124,12 +127,25 @@ function pngSize (file) {
 }
 
 // ---- main -------------------------------------------------------------------
+function fail (msg) { console.error('Error: ' + msg); process.exit(1) }
 const manifestPath = process.argv[2]
-if (!manifestPath) { console.error('Usage: node build-confluence-docx.js <manifest.json> [output.docx]'); process.exit(1) }
-const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
+if (!manifestPath) fail('pass a manifest JSON path. Usage: node build-confluence-docx.js <manifest.json> [output.docx]')
+let manifest
+try { manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) } catch (e) { fail('could not read/parse manifest: ' + e.message) }
 const manifestDir = path.dirname(path.resolve(manifestPath))
-const imagesDir = manifest.imagesDir ? path.resolve(manifest.imagesDir) : manifestDir
-const outPath = process.argv[3] || path.join(imagesDir, 'confluence.docx')
+const imagesDir = manifest.imagesDir ? path.resolve(manifestDir, manifest.imagesDir) : manifestDir
+const outPath = path.resolve(process.argv[3] || path.join(imagesDir, 'confluence.docx'))
+require('./lib-local.js').outsideProject(outPath, 'the document')
+// An image is a PNG inside imagesDir, named in the manifest by its file name
+function imageFile (name) {
+  if (typeof name !== 'string' || path.isAbsolute(name) || name.split(/[\\/]/).includes('..')) return { bad: 'must be a file name inside the images folder' }
+  const abs = path.resolve(imagesDir, name)
+  if (abs !== imagesDir && !abs.startsWith(imagesDir + path.sep)) return { bad: 'must be inside the images folder' }
+  if (path.extname(abs).toLowerCase() !== '.png') return { bad: 'must be a PNG' }
+  if (!fs.existsSync(abs)) return { bad: null }
+  if (!pngSize(abs)) return { bad: 'must be a PNG (the file is not one)' }
+  return { abs: abs }
+}
 const rows = Array.isArray(manifest.rows) ? manifest.rows : []
 const title = manifest.title || 'Snapshot'
 const intro = manifest.intro || ''
@@ -141,17 +157,19 @@ const imgForRow = {}      // index -> { rid, cx, cy, name }
 let imgN = 0
 rows.forEach(function (r, i) {
   if (!r.image) return
-  const abs = path.isAbsolute(r.image) ? r.image : path.join(imagesDir, r.image)
-  if (!fs.existsSync(abs)) { missing.push(r.image); return }
+  const img = imageFile(r.image)
+  if (img.bad) fail('row ' + (i + 1) + ': "image" ' + img.bad + ': ' + r.image)
+  if (!img.abs) { missing.push(r.image); return }
+  const abs = img.abs
   imgN++
   const arc = 'media/image' + imgN + '.png'
   const rid = 'rIdImg' + imgN
   media.push({ arc: arc, data: fs.readFileSync(abs) })
   rels.push({ rid: rid, target: arc })
-  const sz = pngSize(abs) || { w: 1280, h: 900 }
+  const sz = pngSize(abs)
   const cx = MAX_IMG_WIDTH_EMU
   const cy = Math.round(MAX_IMG_WIDTH_EMU * sz.h / sz.w)
-  imgForRow[i] = { rid: rid, cx: cx, cy: cy, name: r.image }
+  imgForRow[i] = { rid: rid, cx: cx, cy: cy, n: imgN, name: path.basename(r.image) }
 })
 
 function para (text, opts) {
@@ -170,12 +188,12 @@ function imagePara (im) {
     "<wp:inline distT='0' distB='0' distL='0' distR='0'>" +
     "<wp:extent cx='" + im.cx + "' cy='" + im.cy + "'/>" +
     "<wp:effectExtent l='0' t='0' r='0' b='0'/>" +
-    "<wp:docPr id='" + imgN + "' name='" + esc(im.name) + "'/>" +
+    "<wp:docPr id='" + im.n + "' name='" + esc(im.name) + "'/>" +
     "<wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a='http://schemas.openxmlformats.org/drawingml/2006/main' noChangeAspect='1'/></wp:cNvGraphicFramePr>" +
     "<a:graphic xmlns:a='http://schemas.openxmlformats.org/drawingml/2006/main'>" +
     "<a:graphicData uri='http://schemas.openxmlformats.org/drawingml/2006/picture'>" +
     "<pic:pic xmlns:pic='http://schemas.openxmlformats.org/drawingml/2006/picture'>" +
-    "<pic:nvPicPr><pic:cNvPr id='" + imgN + "' name='" + esc(im.name) + "'/><pic:cNvPicPr/></pic:nvPicPr>" +
+    "<pic:nvPicPr><pic:cNvPr id='" + im.n + "' name='" + esc(im.name) + "'/><pic:cNvPicPr/></pic:nvPicPr>" +
     "<pic:blipFill><a:blip r:embed='" + im.rid + "'/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>" +
     "<pic:spPr><a:xfrm><a:off x='0' y='0'/><a:ext cx='" + im.cx + "' cy='" + im.cy + "'/></a:xfrm>" +
     "<a:prstGeom prst='rect'><a:avLst/></a:prstGeom></pic:spPr>" +
@@ -197,7 +215,8 @@ body.push(para('Imported from a prototype snapshot. Screenshots are embedded bel
 const W = { num: 500, state: 2200, desc: 5160, status: 1500 }
 const borders = '<w:tblBorders>' + ['top', 'left', 'bottom', 'right', 'insideH', 'insideV']
   .map(function (b) { return '<w:' + b + " w:val='single' w:sz='4' w:space='0' w:color='B1B4B6'/>" }).join('') + '</w:tblBorders>'
-const tbl = ["<w:tbl><w:tblPr><w:tblW w:w='" + CONTENT_WIDTH_TWIPS + "' w:type='dxa'/>" + borders + '</w:tblPr>']
+const grid = '<w:tblGrid>' + [W.num, W.state, W.desc, W.status].map(function (w) { return "<w:gridCol w:w='" + w + "'/>" }).join('') + '</w:tblGrid>'
+const tbl = ["<w:tbl><w:tblPr><w:tblW w:w='" + CONTENT_WIDTH_TWIPS + "' w:type='dxa'/>" + borders + '</w:tblPr>' + grid]
 tbl.push('<w:tr>' + cell('#', W.num, 'F3F2F1', true) + cell('State', W.state, 'F3F2F1', true) +
   cell('Description', W.desc, 'F3F2F1', true) + cell('Status', W.status, 'F3F2F1', true) + '</w:tr>')
 rows.forEach(function (r, i) {
@@ -262,8 +281,10 @@ const entries = [
 ]
 media.forEach(function (m) { entries.push({ name: 'word/' + m.arc, data: m.data, store: true }) })
 
-fs.mkdirSync(path.dirname(outPath), { recursive: true })
-fs.writeFileSync(outPath, zip(entries))
+try {
+  fs.mkdirSync(path.dirname(outPath), { recursive: true })
+  fs.writeFileSync(outPath, zip(entries))
+} catch (e) { fail('could not write ' + outPath + ': ' + e.message) }
 console.log('Wrote ' + outPath)
 console.log('Rows: ' + rows.length + ' | images embedded: ' + media.length)
 if (missing.length) console.log('MISSING images (' + missing.length + '): ' + missing.join(', '))
