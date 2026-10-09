@@ -28,6 +28,12 @@ THEMES = {
 # Where the producer's side of an activity is named differently from the regulator's
 PRODUCER_LABEL = {'enrolment': 'Adding an approved/delegated person'}
 def producer_chip(key): return chip(key, PRODUCER_LABEL.get(key))
+# the RPD workflow a dialog step is done in, by theme key, as the live service names them
+WORKFLOWS = {
+    'registration': 'RPD: Registration submissions',
+    'packaging': 'RPD: Packaging data submissions',
+    'certificate': 'RPD: Certificates and statements of compliance',
+}
 
 def chip(key, label=None):
     name, bg, fg = THEMES[key]
@@ -231,7 +237,7 @@ LARGE = dict(
     ],
     regs=[
         ('enrolment', 'Checks the approved person against Companies House, then accepts or rejects, within 28 days', 'Enrolments team', False),
-        ('registration', 'Checks details, fee and data together once all are in, then grants, queries or refuses', 'Direct registrants team', False),
+        ('registration', 'Checks org, reg fee and packaging data together once all are in, then grants, queries or refuses', 'Direct registrants team', False),
         ('packaging', 'Validates against last year and the first half, then accepts or rejects. Once both halves are accepted, the obligation is calculated', 'Direct registrants team', False),
         ('obligation', 'Monitors purchases against the obligation and contacts producers at risk before 31 January', 'Direct registrants team · Data and risk profiling team', False),
         ('certificate', 'Checks the obligation, PRN and PERN evidence and the signatory, then accepts or cancels. Chases non-submissions', 'Direct registrants team', False),
@@ -241,7 +247,7 @@ LARGE = dict(
     strands={
         0: ('Add/remove people', 'Change approved people on the account.', 'Happens anytime'),
         1: ('Re-submit packaging or registration data', 'Within 28 days of change or due to audits'),
-        2: ('Re-submits corrected packaging data after a query or rejection', 'Until accepted'),
+        2: ('Re-submits corrected packaging data after a rejection', 'Until accepted'),
         4: ('Re-submits the certificate after it is cancelled', 'Until accepted'),
     },
 )
@@ -255,7 +261,7 @@ SMALL = dict(
     ],
     regs=[
         ('enrolment', 'Checks the approved person against Companies House, then accepts or rejects, within 28 days', 'Enrolments team', False),
-        ('registration', 'Checks details, fee and data together once all are in, then grants, queries or refuses', 'Direct registrants team', False),
+        ('registration', 'Checks org, reg fee and packaging data together once all are in, then grants, queries or refuses', 'Direct registrants team', False),
     ],
     r=330, start=-90, reg_min=480, centre_dx=90,
     once=1,
@@ -279,7 +285,7 @@ SCHEME = dict(
     regs=[
         ('approval', 'Runs the fit-and-proper test, approves the operational plan and decides within 12 weeks', 'Schemes team', True),
         ('enrolment', 'Checks the approved person against Companies House, then accepts or rejects, within 28 days', 'Enrolments team', False),
-        ('registration', 'Checks details, fees and data together once all are in, then grants, queries or refuses', 'Schemes team', False),
+        ('registration', 'Checks org, reg fee and packaging data together once all are in, then grants, queries or refuses', 'Schemes team', False),
         ('packaging', 'Validates against last year and the first half, then accepts or rejects. Once both halves are accepted, members’ obligations are calculated', 'Schemes team', False),
         ('obligation', 'Monitors purchases against members’ obligations and contacts the scheme if at risk before 31 January', 'Schemes team · Data and risk profiling team', False),
         ('statement', 'Checks the obligation, PRN and PERN evidence and the signatory, then accepts or cancels. Approval lapses if the statement declares non-compliance', 'Schemes team', False),
@@ -289,7 +295,7 @@ SCHEME = dict(
     strands={
         1: ('Add/remove people', 'Change approved people on the account.', 'Happens anytime'),
         2: ('Re-submit packaging or registration data', 'Within 28 days of change or due to audits'),
-        3: ('Re-submits corrected packaging data after a query or rejection', 'Until accepted'),
+        3: ('Re-submits corrected packaging data after a rejection', 'Until accepted'),
         5: ('Re-submits the statement after it is cancelled', 'Until accepted'),
     },
 )
@@ -312,7 +318,7 @@ FLOWS = {
     ),
     'registration': dict(
         title='Registration review',
-        trigger='A producer or scheme registers for the year: organisation details, the registration fee and packaging data, in one submission',
+        trigger='A producer or scheme registers for the year. Organisation details and the registration fee come in one submission and packaging data in another; the regulator reviews them together as one registration',
         note='Two RPD workflows are worked together for one registration: registration submissions and packaging data submissions. Each step says which one it is in.',
         # third item: which RPD workflow the step is done in (a theme key), or none for work outside the service
         steps=[
@@ -330,13 +336,11 @@ FLOWS = {
         title='Packaging data review',
         trigger='A large producer or scheme submits second-half packaging data for July to December of last year',
         steps=[
-            ('Submission arrives and is allocated', 'Same allocation model as registration'),
-            ('Add it to the workload tracker', 'New submissions are copied into the team’s tracker spreadsheet by hand. Grey IT, so there is no screen for this'),
-            ('Gather the data', 'From RPD, Power BI reports and the submitted files'),
-            ('Check the data', 'The same rules as the first half, plus continuity: year-on-year and first-half to second-half comparisons'),
-            ('Reject with reasons and ask for a re-submission', 'There is no query function for packaging data, so a query means rejecting it with reasons. The producer re-submits. This is a gap in the service'),
-            ('Accept or reject', 'Recorded in RPD and in the team spreadsheet'),
-            ('The service calculates the obligation', 'Once both halves are accepted, around May, the recycling obligation per material is calculated and shown'),
+            ('Submissions arrive for packaging data', 'Team leaders check RPD for new work. Large teams pull from a shared queue; devolved caseworkers manage their own producers', 'packaging'),
+            ('Added to the workload tracker', 'Copied into the team’s tracker spreadsheet by hand. Grey IT, so there is no screen for this'),
+            ('Work through the compliance checks', 'Compliance checklists created that caseworkers complete per producer, using RPD, Power BI reports and the submitted files. The same rules as the first half, plus continuity: year-on-year and first-half to second-half comparisons'),
+            ('Reject with reasons and ask for a re-submission', 'There is no query function for packaging data, so a query means rejecting it with reasons. The producer re-submits. This is a gap in the service', 'packaging'),
+            ('Accept or reject the packaging data', 'Recorded in RPD and in the team spreadsheet', 'packaging'),
         ],
         source=('/docs/caseworking/flows/direct-registration-journey-map', 'Direct registration journey map'),
     ),
@@ -344,8 +348,8 @@ FLOWS = {
         title='Recycling obligation monitoring',
         trigger='A large producer or scheme buys PRNs and PERNs through the year to meet its recycling obligation',
         steps=[
-            ('Obligation becomes visible', 'Shown once registration and both packaging data submissions are accepted; "no data" until then'),
-            ('Check who has not submitted or has not met the obligation', 'The Not submitted tab, and the percentage met for those who have'),
+            ('Obligation becomes visible', 'Shown once registration and both packaging data submissions are accepted; "no data" until then', 'certificate'),
+            ('Check who has not submitted or has not met the obligation', 'The Not submitted tab, and the percentage met for those who have', 'certificate'),
             ('Contact producers when needed', 'Before the 31 January deadline. Chasing peaks in December and January'),
         ],
         source=('/docs/certificates-of-compliance/overview/COC_OVERVIEW', 'Certificates of compliance overview, review approach'),
@@ -354,13 +358,11 @@ FLOWS = {
         title='Certificate of compliance review',
         trigger='A large producer submits a certificate of compliance for last year',
         steps=[
-            ('Certificate arrives and is allocated', 'All certificates arrive around 31 January and are shared out through the allocation model'),
-            ('Add it to the workload tracker', 'New submissions are copied into the team’s tracker spreadsheet by hand. Grey IT, so there is no screen for this'),
-            ('Verify the obligation calculation', 'Both halves of packaging data accepted; Schedule 5 targets applied per material; obligation in tonnes per material'),
-            ('Check the PRN and PERN evidence', 'Totals per material against the obligation; PRNs from accredited reprocessors, PERNs from accredited exporters'),
-            ('Check the signatory', 'The certificate must be signed by the approved person or a delegated person'),
-            ('Accept or cancel', 'Accept whether the obligation is met or not met. Cancel returns it with a reason so the producer can re-submit'),
-            ('Record and chase', 'The outcome goes on the producer record with an audit trail. Non-submissions are chased after the deadline'),
+            ('Certificates arrive for review', 'All certificates arrive around 31 January', 'certificate'),
+            ('Added to the workload tracker', 'Copied into the team’s tracker spreadsheet by hand, where the work is allocated. Grey IT, so there is no screen for this'),
+            ('Work through the compliance checks', 'Check the certificate submitted: the signatory must be a valid approved or delegated person, and where the obligation is not met, whether the producer still has time to meet it', 'certificate'),
+            ('Accept or cancel the certificate', 'Accept whether the obligation is met or not met. Cancel returns it with a reason so the producer can re-submit', 'certificate'),
+            ('Record and chase', 'The outcome goes onto the public register. Producers that have not complied or not submitted are passed to the Enforcement team', 'certificate'),
         ],
         source=('/docs/certificates-of-compliance/overview/COC_OVERVIEW', 'Certificates of compliance overview, regulator review process'),
     ),
@@ -368,13 +370,11 @@ FLOWS = {
         title='Statement of compliance review',
         trigger='A compliance scheme submits a statement of compliance and annual report for last year',
         steps=[
-            ('Statement arrives and is allocated', 'Arrives around 31 January with the producer certificates'),
-            ('Add it to the workload tracker', 'New submissions are copied into the team’s tracker spreadsheet by hand. Grey IT, so there is no screen for this'),
-            ('Verify the aggregate obligation', 'Calculated from all members’ accepted packaging data combined, per material'),
-            ('Check the PRN and PERN evidence', 'The annual report lists tonnes per category and the PRNs and PERNs acquired; totals checked per material'),
-            ('Check the signatory', 'Signed by the scheme’s approved person'),
-            ('Accept or cancel', 'Accept whether the obligation is met or not met. A statement declaring non-compliance means the scheme’s approval lapses, unless the scheme applies again within 14 days'),
-            ('Record and chase', 'Outcome and audit trail on the scheme record. Non-submissions chased after the deadline'),
+            ('Statements arrive for review', 'Around 31 January, with the producer certificates', 'certificate'),
+            ('Added to the workload tracker', 'Copied into the team’s tracker spreadsheet by hand, where the work is allocated. Grey IT, so there is no screen for this'),
+            ('Work through the compliance checks', 'Check the statement submitted: the signatory must be the scheme’s approved person, and where the obligation is not met, whether the scheme still has time to meet it', 'certificate'),
+            ('Accept or cancel the statement', 'Accept whether the obligation is met or not met. A statement declaring non-compliance means the scheme’s approval lapses, unless the scheme applies again within 14 days', 'certificate'),
+            ('Record and chase', 'The outcome goes onto the public register. Schemes that have not complied or not submitted are passed to the Enforcement team', 'certificate'),
         ],
         source=('/docs/certificates-of-compliance/overview/COC_OVERVIEW', 'Certificates of compliance overview, scheme statement'),
     ),
@@ -439,9 +439,8 @@ LIVE = {
     },
     'packaging': {
         0: ('05-packaging-data-submissions/01-browse/01-list.png', f'{DEV9}/manage-packaging-data-submissions'),
-        2: ('05-packaging-data-submissions/02-view/01-detail-pending.png', f'{DEV9}/packaging-data-submission?submissionHash=1014715657'),
-        4: ('05-packaging-data-submissions/04-reject/01-reason.png', f'{DEV9}/packaging-data-submission-reject?submissionHash=1014715657'),
-        5: ('05-packaging-data-submissions/03-accept/01-confirm.png', f'{DEV9}/packaging-data-submission-confirm?submissionHash=1014715657'),
+        3: ('05-packaging-data-submissions/04-reject/01-reason.png', f'{DEV9}/packaging-data-submission-reject?submissionHash=1014715657'),
+        4: ('05-packaging-data-submissions/03-accept/01-confirm.png', f'{DEV9}/packaging-data-submission-confirm?submissionHash=1014715657'),
     },
     'obligation': {
         0: ('08-certificates-of-compliance/02-view/01-detail-certificate-pending.png', f'{PROXY}/5896652a-6339-4a8e-86a6-27165349c439/certificate/6aa94f27db078c117ec9e37b?type=direct-producers&tab=pending'),
@@ -450,13 +449,14 @@ LIVE = {
     'certificate': {
         0: ('08-certificates-of-compliance/01-browse/01-list-direct-producers-pending.png', f'{PROXY}?type=direct-producers&tab=pending&clearSort=true'),
         2: ('08-certificates-of-compliance/02-view/01-detail-certificate-pending.png', f'{PROXY}/5896652a-6339-4a8e-86a6-27165349c439/certificate/6aa94f27db078c117ec9e37b?type=direct-producers&tab=pending'),
-        3: ('08-certificates-of-compliance/02-view/01-detail-certificate-pending.png', f'{PROXY}/5896652a-6339-4a8e-86a6-27165349c439/certificate/6aa94f27db078c117ec9e37b?type=direct-producers&tab=pending'),
-        5: ('08-certificates-of-compliance/03-accept/01-confirm-certificate.png', f'{PROXY}/5896652a-6339-4a8e-86a6-27165349c439/certificate/6aa94f27db078c117ec9e37b/accept?type=direct-producers&tab=pending'),
+        3: ('08-certificates-of-compliance/03-accept/01-confirm-certificate.png', f'{PROXY}/5896652a-6339-4a8e-86a6-27165349c439/certificate/6aa94f27db078c117ec9e37b/accept?type=direct-producers&tab=pending'),
+        4: ('08-certificates-of-compliance/01-browse/02-list-direct-producers-accepted.png', f'{PROXY}?type=direct-producers&tab=accepted&clearSort=true'),
     },
     'statement': {
         0: ('08-certificates-of-compliance/01-browse/07-list-compliance-schemes-pending.png', f'{PROXY}?type=compliance-schemes&tab=pending&clearSort=true'),
         2: ('08-certificates-of-compliance/02-view/03-detail-statement-accepted.png', f'{PROXY}/d3d56c3e-b372-4f0b-960a-01c8ae7cf929/statement/6aba39b05530131495f54af4?type=compliance-schemes&tab=accepted'),
-        5: ('08-certificates-of-compliance/04-cancel/02-reason-statement.png', f'{PROXY}/d3d56c3e-b372-4f0b-960a-01c8ae7cf929/statement/6aba39b05530131495f54af4/cancel/reason?type=compliance-schemes&tab=accepted'),
+        3: ('08-certificates-of-compliance/04-cancel/02-reason-statement.png', f'{PROXY}/d3d56c3e-b372-4f0b-960a-01c8ae7cf929/statement/6aba39b05530131495f54af4/cancel/reason?type=compliance-schemes&tab=accepted'),
+        4: ('08-certificates-of-compliance/02-view/03-detail-statement-accepted.png', f'{PROXY}/d3d56c3e-b372-4f0b-960a-01c8ae7cf929/statement/6aba39b05530131495f54af4?type=compliance-schemes&tab=accepted'),
     },
     'changes': {
         0: ('06-organisation-details-submissions/01-browse/01-list.png', f'{DEV9}/manage-registrations?clearFilters=True'),
@@ -625,8 +625,8 @@ CSS = r'''
     /* Panels: tonal surface, extra-large corners, full viewport width, scroll sideways */
     .panel { position: relative; left: 50%; width: calc(100vw - 48px); margin-left: calc(24px - 50vw); box-sizing: border-box; background: var(--surface-low); border-radius: var(--r-xl); }
     .panel__scroll { overflow-x: auto; padding: 32px 32px 28px; }
-    .teams { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--outline-variant); }
-    .teams__title { width: 100%; }
+    .teams { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--outline-variant); }
+    .teams__title { width: 100%; text-align: center; }
     .teams__title { font-size: 11px; line-height: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--on-surface-variant); margin: 0 0 4px; }
     .panel__scroll > * { margin-left: auto; margin-right: auto; }
 
@@ -777,7 +777,7 @@ JS = r'''
           (s[2] ? s[2].split('+') : []).forEach(function (k) {
             if (!THEMES[k]) return;
             var wf = document.createElement('span'); wf.className = 'screen__wf'; wf.style.background = THEMES[k][1]; wf.style.color = THEMES[k][2];
-            wf.textContent = 'RPD: ' + THEMES[k][0] + ' submissions'; txt.appendChild(wf);
+            wf.textContent = WORKFLOWS[k] || ('RPD: ' + THEMES[k][0]); txt.appendChild(wf);
           });
           var ttl = document.createElement('p'); ttl.className = 'screen__title'; ttl.textContent = s[0];
           var nt = document.createElement('p'); nt.className = 'screen__note'; nt.textContent = s[1];
@@ -958,6 +958,7 @@ PAGE = f'''<!DOCTYPE html>
   <script>
     var FLOWS = {{flows_json}};
     var THEMES = {{themes_json}};
+    var WORKFLOWS = {{workflows_json}};
   </script>
   <script>{JS}  </script>
 </body>
@@ -970,6 +971,6 @@ for f in FLOWS:
 os.makedirs(os.path.join(IMG_DIR, 'live'), exist_ok=True)
 with open(os.path.join(IMG_DIR, 'screens.json'), 'w') as mf:
     json.dump(MANIFEST, mf, indent=1)
-PAGE = PAGE.replace('{flows_json}', json.dumps(FLOWS, ensure_ascii=False)).replace('{themes_json}', json.dumps(THEMES, ensure_ascii=False))
+PAGE = PAGE.replace('{flows_json}', json.dumps(FLOWS, ensure_ascii=False)).replace('{themes_json}', json.dumps(THEMES, ensure_ascii=False)).replace('{workflows_json}', json.dumps(WORKFLOWS, ensure_ascii=False))
 open(OUT, 'w').write(PAGE)
 print('wrote', OUT, len(PAGE))
