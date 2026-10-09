@@ -48,7 +48,8 @@ fs.writeFileSync(path.join(KIT, pageFile), '{% extends "layouts/main.html" %}\n{
   '{% if data["full-name"] %}<p class="govuk-body" id="entered">Entered: {{ data["full-name"] }}</p>{% endif %}\n' +
   '<form method="post"><div class="govuk-form-group"><label class="govuk-label" for="full-name">Full name</label>' +
   '<input class="govuk-input" id="full-name" name="full-name" type="text"></div>' +
-  '<button class="govuk-button" type="submit">Continue</button></form>\n{% endblock %}\n')
+  '<button class="govuk-button" type="submit">Continue</button></form>\n' +
+  '<p class="govuk-body"><a class="govuk-link" id="away-tab" href="/cs-smoke/away" target="_blank" rel="noopener">Open in a new tab</a></p>\n{% endblock %}\n')
 
 // A route that leaves the prototype, to prove a redirect is stopped
 fs.appendFileSync(path.join(KIT, 'app', 'routes.js'), "\nrouter.get('/cs-smoke/away', function (req, res) { res.redirect('https://example.com/') })\n")
@@ -107,7 +108,7 @@ fs.writeFileSync(awayPages, JSON.stringify([{ name: '04-away', url: '/cs-smoke/a
 let awayRun = null
 for (let i = 0; i < 12; i++) {
   awayRun = run('capture-pages.js', [awayPages, out])
-  if (!/ERR_CONNECTION_REFUSED|ERR_FAILED|ERR_CONNECTION/.test(awayRun.out)) break
+  if (!/ERR_CONNECTION_REFUSED|ERR_FAILED|ERR_CONNECTION|HTTP 404/.test(awayRun.out)) break
   spawnSync('sleep', ['5'])
 }
 check(awayRun.code === 1 && /04-away \(\/cs-smoke\/away: Stopped a page leaving the prototype\. It tried to reach: https:\/\/example\.com\)/.test(awayRun.out) && !fs.existsSync(path.join(out, '04-away.png')), 'stops a prototype route that redirects to another site, and takes no screenshot')
@@ -129,6 +130,13 @@ fs.writeFileSync(scenarios, "module.exports = [\n" +
   "  { name: 'redirected-away', run: async function ({ page, base, shot }) {\n" +
   "    await page.goto(base + '/cs-smoke/away').catch(function () {})\n" +
   "    await shot('05-away')\n" +
+  "  } },\n" +
+  "  { name: 'new-tab-away', run: async function ({ page, base, shot }) {\n" +
+  "    await page.goto(base + '/cs-smoke/start', { waitUntil: 'load' })\n" +
+  "    const popup = await Promise.all([page.context().waitForEvent('page'), page.click('#away-tab')]).then(function (r) { return r[0] })\n" +
+  "    await popup.waitForTimeout(3000)\n" +
+  "    if (popup.url() !== 'about:blank') throw new Error('the new tab is on ' + popup.url())\n" +
+  "    await shot('06-new-tab')\n" +
   "  } }\n" +
   ']\n')
 // The kit may still be restarting, so a run that could not connect is retried
@@ -141,6 +149,7 @@ for (let i = 0; i < 12; i++) {
 check(/✓ fills-the-form → 02-o'neill-entered/.test(scen.out), 'capture-scenario.js runs a scenario that fills in a form and screenshots the result' + (scen.out.includes('fills-the-form →') ? '' : ':\n' + scen.out))
 check(scen.code === 1 && /✗ leaves-the-prototype \(Stopped a page leaving the prototype\. It tried to reach: https:\/\/example\.com\)/.test(scen.out), 'it stops a scenario leaving the prototype and reports it')
 check(/✗ redirected-away \(Stopped a page leaving the prototype\. It tried to reach: https:\/\/example\.com\)/.test(scen.out) && !fs.existsSync(path.join(out, '05-away.png')), 'it stops a redirect to another site and takes no screenshot')
+check(/✗ new-tab-away \(Stopped a page leaving the prototype\. It tried to reach: https:\/\/example\.com\)/.test(scen.out) && !fs.existsSync(path.join(out, '06-new-tab.png')), 'it empties a new tab that a redirect took to another site, and takes no screenshot')
 check(run('capture-scenario.js', [scenarios, path.join(KIT, 'shots')]).code === 1 && !fs.existsSync(path.join(KIT, 'shots')), 'it refuses to save screenshots inside the project')
 check(fs.existsSync(path.join(out, "02-o'neill-entered.png")), 'the scenario screenshot was saved')
 check(run('capture-scenario.js', [scenarios, out], { PROTOTYPE_URL: 'https://example.com' }).code === 1, 'it refuses an address that is not this computer')

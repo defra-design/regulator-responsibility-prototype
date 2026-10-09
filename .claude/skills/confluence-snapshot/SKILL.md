@@ -53,9 +53,10 @@ outside the project, and the builders refuse to write inside it. Both
 capture scripts accept only an address on this computer. They stop any page,
 link or form submission that would leave it before it is sent. A redirect
 from a prototype route to another site is caught as the browser follows it:
-the capture fails and nothing is screenshotted. Only the page itself is
-checked: an embedded frame or image from another site would still load, which
-a kit page rarely has.
+the other site receives that one request, with whatever the redirect address
+carries, then the capture fails and nothing is screenshotted. Only the page
+itself is checked: an embedded frame, image or script request to another site
+would still load, which a kit page rarely has.
 
 ## Workflow
 
@@ -92,9 +93,10 @@ question only if genuinely ambiguous.
     `page.click`). Where a checkbox has no bounding box, such as in a
     paginated row, set `checked = true` with `page.evaluate` and click the
     submit button. Never change a form's `action`, and never call `route`,
-    `unroute`, `newContext` or `newPage` in a scenario: the capture script
-    stops a submission or redirect that would leave the prototype, and the
-    scenario fails.
+    `unroute`, `newContext`, `newPage`, `page.screenshot` or `page.pdf` in a
+    scenario: always save through `shot()`, which checks the page is still
+    on the prototype. The capture script stops a submission or redirect that
+    would leave the prototype, and the scenario fails.
   - Wait for the navigation with
     `Promise.all([ page.waitForNavigation({ waitUntil: 'domcontentloaded' }), trigger() ])`.
     A bare `waitForLoadState('load')` resolves at once against the *old*

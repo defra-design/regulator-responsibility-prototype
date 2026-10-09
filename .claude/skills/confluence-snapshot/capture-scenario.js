@@ -2,8 +2,9 @@
 /*
  * capture-scenario.js — run hand-written screenshot scenarios against the
  * user's own prototype. It has the same guards as capture-pages.js: the
- * address must be localhost or 127.0.0.1. No page, redirect or form
- * submission can leave it.
+ * address must be localhost or 127.0.0.1. A page or form submission that
+ * would leave it is stopped before it is sent; a redirect away is caught and
+ * fails the scenario.
  *
  * Usage:
  *   node capture-scenario.js <scenarios.js> <outDir>

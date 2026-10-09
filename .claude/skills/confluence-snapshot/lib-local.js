@@ -35,9 +35,9 @@ function originOf (u, base) {
 // A main-frame navigation to another origin is stopped before it is sent: a
 // page address, a link, a form posting elsewhere, or a script changing the
 // address. The browser follows a redirect from the prototype on its own
-// without asking, so that one request has gone by the time it is seen; the
-// page is then sent to about:blank, the caller is told, and nothing is
-// screenshotted. A link that opens a new tab navigates before its frame
+// without asking, so that one request has gone by the time it is seen, with
+// whatever the redirect address carries; the page (or new tab) is then sent
+// to about:blank, the caller is told, and nothing is screenshotted. A link that opens a new tab navigates before its frame
 // exists and req.frame() throws: that counts as a main-frame navigation too.
 // The kit's live-reload client is dropped as well: a screenshot does not want
 // it, and it would reload the page mid-capture whenever a file changes.
@@ -64,6 +64,14 @@ async function stayLocal (context, ORIGIN, onBlocked) {
     if (!req.redirectedFrom() || !mainFrame(req) || originOf(req.url()) === ORIGIN) return
     blocked(originOf(req.url()))
     try { req.frame().page().goto('about:blank').catch(function () {}) } catch (e) {}
+  })
+  // A new tab is not a page yet when its first request is seen, so it is
+  // checked once it has committed its address
+  context.on('page', function (p) {
+    p.waitForLoadState('commit').then(function () {
+      const o = originOf(p.url())
+      if (p.url() !== 'about:blank' && o !== ORIGIN) { blocked(o); return p.goto('about:blank') }
+    }).catch(function () {})
   })
 }
 
