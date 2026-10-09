@@ -208,7 +208,7 @@ def ring(key, nodes, regs, centre_title, centre_sub, r=270, start=-90, reg_min=5
     for i, p in enumerate(pts):
         t, title, when = nodes[i]
         x, y = T(p['P'])
-        out.append(f'<div class="node" style="left:{x}px;top:{y}px"><div class="node__head"><span class="node__num" aria-hidden="true">{i+1}</span>{producer_chip(t)}</div><p class="node__title">{esc(title)}</p><p class="node__when">{esc(when)}</p></div>')
+        out.append(f'<div class="node" style="left:{x}px;top:{y}px"><div class="node__head"><span class="node__num" aria-hidden="true">{i+1}</span>{producer_chip(t)}</div>{node_title(title)}<p class="node__when">{esc(when)}</p></div>')
     for i, p in enumerate(pts):
         if 'S' not in p: continue
         # (label, when) with the default "Re-submission" chip, or (chip, label, when)
@@ -230,7 +230,7 @@ LARGE = dict(
     centre=('pEPR', 'Report packaging data yearly cycle'),
     nodes=[
         ('enrolment', 'Creates an account, adds approved/delegated person', 'Once, before registering. Again after a change'),
-        ('registration', 'Registers: organisation details, fee and January to June packaging data', 'By 1 October, for next year'),
+        ('registration', ('Register for the year:', ['Org details', 'Reg fee', 'Packaging data']), 'By 1 October, for next year'),
         ('packaging', 'Submits second-half packaging data', 'By 1 April, for July to December of last year'),
         ('obligation', 'Buys recycling evidence: PRNs and PERNs', 'All year, to meet this year’s recycling obligation'),
         ('certificate', 'Submits a certificate of compliance', 'By 31 January, for last year'),
@@ -257,7 +257,7 @@ SMALL = dict(
     centre=('pEPR', 'Report packaging data yearly cycle'),
     nodes=[
         ('enrolment', 'Creates an account, adds approved/delegated person', 'Once, before registering. Again after a change'),
-        ('registration', 'Registers: organisation details, fee and last year’s packaging data', 'By 1 April, for this year'),
+        ('registration', ('Register for the year:', ['Org details', 'Reg fee', 'Packaging data']), 'By 1 April, for this year'),
     ],
     regs=[
         ('enrolment', 'Checks the approved person against Companies House, then accepts or rejects, within 28 days', 'Enrolments team', False),
@@ -277,7 +277,7 @@ SCHEME = dict(
     nodes=[
         ('approval', 'Applies for approval as a compliance scheme', 'Once, before it first registers'),
         ('enrolment', 'Creates an account, adds approved/delegated person', 'Once, before registering. Again after a change'),
-        ('registration', 'Registers itself and its members: details, fees and packaging data', 'Scheme and large members by 1 October, for next year. Small members by 1 April, for this year'),
+        ('registration', ('Register itself and its members for the year:', ['Org details', 'Reg fees', 'Packaging data']), 'Scheme and large members by 1 October, for next year. Small members by 1 April, for this year'),
         ('packaging', 'Submits second-half packaging data for large members', 'By 1 April, for July to December of last year'),
         ('obligation', 'Buys recycling evidence, PRNs and PERNs, for its members’ obligations', 'All year, to meet this year’s recycling obligations'),
         ('statement', 'Submits a statement of compliance and annual report', 'By 31 January, for last year'),
@@ -505,6 +505,13 @@ CHAIN = [
     ('Enforcement', 'Regulator', 'Takes confirmed non-compliance to civil sanctions or prosecution', 'Civil sanctions team'),
 ]
 
+def node_title(title):
+    # a plain string, or (heading, [items]) rendered as a heading plus a bullet list
+    if isinstance(title, tuple):
+        head, items = title
+        return f'<p class="node__title">{esc(head)}</p><ul class="node__list">' + ''.join(f'<li>{esc(i)}</li>' for i in items) + '</ul>'
+    return f'<p class="node__title">{esc(title)}</p>'
+
 def chain_html():
     parts = []
     for tag, kick, text, team in CHAIN:
@@ -643,6 +650,8 @@ CSS = r'''
     .node__num { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: var(--on-primary); font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
     .node__title { font-size: 16px; line-height: 22px; font-weight: 700; margin: 0 0 4px; color: var(--on-surface); }
     .node__when { font-size: 13px; line-height: 18px; color: var(--on-surface-variant); margin: 0; }
+    .node__list { margin: 0 0 6px; padding-left: 18px; font-size: 15px; line-height: 20px; color: var(--on-surface); }
+    .node__list li { margin: 0; }
 
     /* Re-submission strand: small dashed card looping back into its step */
     .strand { position: absolute; transform: translate(-50%, -50%); box-sizing: border-box; width: 200px; min-height: 88px; background: #E8EAED; border: 2px dashed var(--outline); border-radius: var(--r-m); padding: 10px 12px; }
@@ -711,7 +720,7 @@ CSS = r'''
     .then strong { color: var(--on-surface); }
 
     /* Internal chain */
-    .internal { width: 280px; background: var(--surface-highest); border-radius: var(--r-l); padding: 16px 18px 16px; box-sizing: border-box; }
+    .internal { width: 280px; background: var(--surface-lowest); box-shadow: var(--shadow-1); border-radius: var(--r-l); padding: 16px 18px 16px; box-sizing: border-box; }
     .internal__kicker { font-size: 11px; line-height: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--on-surface-variant); margin: 12px 0 4px; }
     .internal p { margin: 12px 0 0; font-size: 14px; line-height: 20px; color: var(--on-surface); }
     .internal__team { display: block; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--outline-variant); font-size: 12px; line-height: 16px; color: var(--on-surface-variant); }
