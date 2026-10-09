@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <!-- Index metadata — read by the /docs listing. Keep these accurate. -->
+  <title>How grey IT fits around RPD</title>
+  <meta name="description" content="A two-lane process flow: a submission arrives in RPD, is worked in spreadsheets, Power BI and email, and the decision is entered back in RPD.">
+  <meta name="artifact-type" content="flow-map">
+  <meta name="artifact-date" content="2026-10-09">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    :root {
+      --primary: #0B57D0; --on-primary: #FFFFFF; --primary-container: #D3E3FD; --on-primary-container: #041E49;
+      --surface: #F8FAFD; --surface-lowest: #FFFFFF; --surface-low: #F0F4F9; --surface-container: #E9EEF6; --surface-high: #DDE3EA; --surface-highest: #D3DBE5;
+      --on-surface: #1F1F1F; --on-surface-variant: #444746; --outline: #747775; --outline-variant: #C4C7C5;
+      --shadow-1: 0 1px 2px rgba(0,0,0,.30), 0 1px 3px 1px rgba(0,0,0,.15);
+      --shadow-2: 0 1px 2px rgba(0,0,0,.30), 0 2px 6px 2px rgba(0,0,0,.15);
+      --r-m: 12px; --r-l: 16px;
+    }
+    body, body * { font-family: arial, sans-serif; }
+    body { background: var(--surface); }
+    .govuk-main-wrapper { color: var(--on-surface); }
+    .govuk-heading-xl { font-size: 45px; line-height: 52px; font-weight: 400; letter-spacing: 0; color: var(--on-surface); margin-bottom: 20px; }
+    .headline-s { font-size: 24px; line-height: 32px; font-weight: 400; color: var(--on-surface); margin: 48px 0 12px; }
+    .lede { font-size: 18px; line-height: 28px; color: var(--on-surface-variant); max-width: 44em; margin: 0 0 20px; }
+    .govuk-body, .govuk-list { font-size: 16px; line-height: 24px; color: var(--on-surface); }
+    .prose { max-width: 40em; }
+    .govuk-link { color: var(--primary); }
+
+    .key { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; margin: 8px 0 20px; font-size: 14px; line-height: 20px; color: var(--on-surface-variant); }
+    .key__item { display: flex; align-items: center; gap: 8px; }
+    .key__sw { width: 22px; height: 16px; border-radius: 5px; display: inline-block; }
+    .key__sw--rpd { background: #EAF1FD; border: 1px solid #C4D6F4; }
+    .key__sw--grey { background: #F0F1F3; border: 1px solid #D5D8DD; }
+    .key__sw--arrow { width: 26px; height: 0; border-top: 2.5px solid var(--primary); border-radius: 0; }
+    .key__sw--dash { width: 26px; height: 0; border-top: 2.5px dashed var(--primary); border-radius: 0; }
+
+    /* the flow is a fixed-size drawing; it scrolls sideways rather than scaling */
+    .flow-wrap { position: relative; left: 50%; width: calc(100vw - 48px); margin-left: calc(24px - 50vw); box-sizing: border-box; background: var(--surface-low); border-radius: 28px; overflow-x: auto; padding: 28px 24px 28px; }
+    .flow { position: relative; margin: 0 auto; }
+    .flow__svg { display: block; }
+    .card { position: absolute; transform: translate(-50%, -50%); box-sizing: border-box; width: 176px; background: var(--surface-lowest); border-radius: var(--r-l); box-shadow: var(--shadow-2); padding: 12px 14px 14px; }
+    .card--rpd { border-top: 4px solid var(--primary); height: 184px; }
+    .card--grey { border-top: 4px solid var(--outline); height: 196px; }
+    .card__head { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 6px; }
+    .card__num { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%; background: var(--primary); color: var(--on-primary); font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+    .card--grey .card__num { background: var(--on-surface-variant); }
+    .card__tools { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+    .tool { display: inline-block; font-size: 10px; line-height: 14px; font-weight: 700; padding: 2px 7px; border-radius: 6px; max-width: 100%; box-sizing: border-box; }
+    .card__title { font-size: 15px; line-height: 20px; font-weight: 700; margin: 2px 0 0; color: var(--on-surface); }
+    .card__detail { font-size: 12px; line-height: 16px; color: var(--on-surface-variant); margin: 0; }
+    .lane { position: absolute; left: 12px; width: 112px; transform: translateY(-50%); }
+    .lane__title { font-size: 20px; line-height: 24px; font-weight: 700; margin: 0 0 4px; color: var(--on-surface); }
+    .lane--rpd .lane__title { color: var(--primary); }
+    .lane__sub { font-size: 12px; line-height: 16px; color: var(--on-surface-variant); margin: 0; }
+
+    .table-wrap { border: 1px solid var(--outline-variant); border-radius: var(--r-l); overflow: hidden; background: var(--surface-lowest); }
+    .govuk-table { margin: 0; }
+    .govuk-table__head .govuk-table__row { background: #f3f2f1; }
+    .govuk-table__header, .govuk-table__cell { padding: 10px; font-size: 14px; line-height: 20px; vertical-align: top; }
+    .govuk-table__cell .tool { margin: 0 4px 4px 0; }
+    @media print { .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; } }
+
+  </style>
+</head>
+<body class="govuk-template__body">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; All notes and thinking</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <span class="govuk-caption-l">Regulator casework</span>
+      <h1 class="govuk-heading-xl">How grey IT fits around RPD</h1>
+      <p class="lede">Top lane: RPD, the pEPR Regulators’ Service. Bottom lane: grey IT, the spreadsheets and email teams built where RPD falls short.</p>
+
+      <div class="key">
+        <span class="key__item"><span class="key__sw key__sw--rpd"></span>Done in RPD</span>
+        <span class="key__item"><span class="key__sw key__sw--grey"></span>Done in grey IT</span>
+        <span class="key__item"><span class="key__sw key__sw--arrow"></span>Next step</span>
+        <span class="key__item"><span class="key__sw key__sw--dash"></span>Round again</span>
+        <span class="key__item">Tags show the tools used</span>
+      </div>
+
+      <div class="flow-wrap">
+        <div class="flow" style="width:1820px;height:620px">
+<svg class="flow__svg" width="1820" height="620" viewBox="0 0 1820 620" aria-hidden="true">
+<defs><marker id="arr" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 0 0.5 L 12 6 L 0 11.5 z" fill="#0B57D0" stroke="#0B57D0" stroke-linejoin="round"/></marker></defs>
+<rect x="0" y="108" width="1820" height="248" rx="16" fill="#EAF1FD" stroke="#C4D6F4"/>
+<rect x="0" y="356" width="1820" height="260" rx="16" fill="#F0F1F3" stroke="#D5D8DD"/>
+<rect x="136.0" y="0" width="600.0" height="32" rx="8" fill="#DDE3EA"/>
+<text x="436.0" y="18.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#444746" letter-spacing=".06em" style="text-transform:uppercase">Get the work</text>
+<line x1="136.0" y1="120" x2="136.0" y2="604" stroke="#C4C7C5" stroke-dasharray="2 6"/>
+<rect x="772.0" y="0" width="176.0" height="32" rx="8" fill="#DDE3EA"/>
+<text x="860.0" y="18.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#444746" letter-spacing=".06em" style="text-transform:uppercase">Check it</text>
+<line x1="772.0" y1="120" x2="772.0" y2="604" stroke="#C4C7C5" stroke-dasharray="2 6"/>
+<rect x="984.0" y="0" width="600.0" height="32" rx="8" fill="#DDE3EA"/>
+<text x="1284.0" y="18.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#444746" letter-spacing=".06em" style="text-transform:uppercase">Decide</text>
+<line x1="984.0" y1="120" x2="984.0" y2="604" stroke="#C4C7C5" stroke-dasharray="2 6"/>
+<rect x="1620.0" y="0" width="176.0" height="32" rx="8" fill="#DDE3EA"/>
+<text x="1708.0" y="18.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#444746" letter-spacing=".06em" style="text-transform:uppercase">Round again</text>
+<line x1="1620.0" y1="120" x2="1620.0" y2="604" stroke="#C4C7C5" stroke-dasharray="2 6"/>
+<path d="M 312.0 232.0 L 330.0 232.0 L 330.0 486.0 L 345.0 486.0" fill="none" stroke="#0B57D0" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr)"/><circle cx="312.0" cy="232.0" r="3.5" fill="#0B57D0"/>
+<path d="M 524.0 486.0 L 557.0 486.0" fill="none" stroke="#0B57D0" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr)"/><circle cx="524.0" cy="486.0" r="3.5" fill="#0B57D0"/>
+<path d="M 736.0 486.0 L 769.0 486.0" fill="none" stroke="#0B57D0" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr)"/><circle cx="736.0" cy="486.0" r="3.5" fill="#0B57D0"/>
+<path d="M 948.0 486.0 L 981.0 486.0" fill="none" stroke="#0B57D0" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr)"/><circle cx="948.0" cy="486.0" r="3.5" fill="#0B57D0"/>
+<path d="M 1044.0 388.0 L 1044.0 327.0" fill="none" stroke="#0B57D0" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr)"/><circle cx="1044.0" cy="388.0" r="3.5" fill="#0B57D0"/><text x="1034.0" y="361.5" text-anchor="end" font-size="12" font-weight="700" fill="#0B57D0">Query</text>
+<path d="M 1100.0 324.0 L 1100.0 385.0" fill="none" stroke="#0B57D0" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr)"/><circle cx="1100.0" cy="324.0" r="3.5" fill="#0B57D0"/><text x="1110.0" y="358.5" text-anchor="start" font-size="12" font-weight="700" fill="#0B57D0">Reply</text>
+<path d="M 1160.0 486.0 L 1178.0 486.0 L 1178.0 232.0 L 1193.0 232.0" fill="none" stroke="#0B57D0" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr)"/><circle cx="1160.0" cy="486.0" r="3.5" fill="#0B57D0"/>
+<path d="M 1372.0 232.0 L 1390.0 232.0 L 1390.0 486.0 L 1405.0 486.0" fill="none" stroke="#0B57D0" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr)"/><circle cx="1372.0" cy="232.0" r="3.5" fill="#0B57D0"/>
+<path d="M 1584.0 486.0 L 1602.0 486.0 L 1602.0 232.0 L 1617.0 232.0" fill="none" stroke="#0B57D0" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr)"/><circle cx="1584.0" cy="486.0" r="3.5" fill="#0B57D0"/><rect x="1509.2" y="343" width="185.6" height="26" rx="13" fill="#FFFFFF" stroke="#0B57D0" stroke-width="2"/><text x="1602.0" y="357" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" fill="#0B57D0">Is this packaging data?</text>
+<path d="M 1708.0 140.0 L 1708.0 66.0 L 224.0 66.0 L 224.0 137.0" fill="none" stroke="#0B57D0" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="6 6" marker-end="url(#arr)"/><circle cx="1708.0" cy="140.0" r="3.5" fill="#0B57D0"/>
+<text x="966.0" y="57.0" text-anchor="middle" font-size="12" font-weight="700" fill="#0B57D0">Packaging data is re-submitted. Nothing tells the team.</text>
+</svg>
+<div class="card card--rpd" style="left:224.0px;top:232.0px"><div class="card__tools"><span class="tool" style="background:#D3E3FD;color:#041E49">RPD</span></div><div class="card__head"><span class="card__num">1</span><p class="card__title">Check RPD for new submissions</p></div><p class="card__detail">RPD does not notify, so check the lists by hand.</p></div>
+<div class="card card--grey" style="left:436.0px;top:486.0px"><div class="card__tools"><span class="tool" style="background:#FFE08A;color:#3D2E00">Power BI</span><span class="tool" style="background:#FFE08A;color:#3D2E00">R scripts</span><span class="tool" style="background:#C4EED0;color:#0A3D1E">Spreadsheet</span></div><div class="card__head"><span class="card__num">2</span><p class="card__title">Pull data out of RPD</p></div><p class="card__detail">Copies are 2 to 3 days old.</p></div>
+<div class="card card--grey" style="left:648.0px;top:486.0px"><div class="card__tools"><span class="tool" style="background:#C4EED0;color:#0A3D1E">Spreadsheet</span></div><div class="card__head"><span class="card__num">3</span><p class="card__title">Add to the workload tracker</p></div><p class="card__detail">A spreadsheet that team leaders update by hand.</p></div>
+<div class="card card--grey" style="left:860.0px;top:486.0px"><div class="card__tools"><span class="tool" style="background:#C4EED0;color:#0A3D1E">Spreadsheet</span><span class="tool" style="background:#EADDFF;color:#21005D">Companies House / FAME</span></div><div class="card__head"><span class="card__num">4</span><p class="card__title">Work through the compliance checklist</p></div><p class="card__detail">Companies House and FAME are checked by hand.</p></div>
+<div class="card card--grey" style="left:1072.0px;top:486.0px"><div class="card__tools"><span class="tool" style="background:#C4EED0;color:#0A3D1E">Spreadsheet</span></div><div class="card__head"><span class="card__num">5</span><p class="card__title">Accept or reject</p></div><p class="card__detail">Grant or refuse for a registration.</p></div>
+<div class="card card--rpd" style="left:1072.0px;top:232.0px"><div class="card__tools"><span class="tool" style="background:#D3E3FD;color:#041E49">RPD</span><span class="tool" style="background:#C2E7FF;color:#001D35">Email</span></div><div class="card__head"><span class="card__num">6</span><p class="card__title">Query the producer</p></div><p class="card__detail">Registrations in RPD. Packaging data is rejected, then the producer is emailed.</p></div>
+<div class="card card--rpd" style="left:1284.0px;top:232.0px"><div class="card__tools"><span class="tool" style="background:#D3E3FD;color:#041E49">RPD</span></div><div class="card__head"><span class="card__num">7</span><p class="card__title">Enter the decision in RPD</p></div><p class="card__detail">Grant, refuse, accept, reject or cancel.</p></div>
+<div class="card card--grey" style="left:1496.0px;top:486.0px"><div class="card__tools"><span class="tool" style="background:#C4EED0;color:#0A3D1E">Spreadsheet</span><span class="tool" style="background:#C2E7FF;color:#001D35">Email</span></div><div class="card__head"><span class="card__num">8</span><p class="card__title">Retype the outcome</p></div><p class="card__detail">Into the workload tracker, by hand.</p></div>
+<div class="card card--rpd" style="left:1708.0px;top:232.0px"><div class="card__tools"><span class="tool" style="background:#D3E3FD;color:#041E49">RPD</span></div><div class="card__head"><span class="card__num">9</span><p class="card__title">Spot the packaging data re-submission</p></div><p class="card__detail">Packaging data only. RPD does not flag it.</p></div>
+<div class="lane lane--rpd" style="top:232.0px"><p class="lane__title">RPD</p><p class="lane__sub">pEPR Regulators’ Service</p></div>
+<div class="lane lane--grey" style="top:486.0px"><p class="lane__title">Grey IT</p><p class="lane__sub">Spreadsheets, Power BI, SharePoint, email</p></div>
+        </div>
+      </div>
+
+      <h2 class="headline-s">Where each step comes from</h2>
+      <p class="govuk-body prose">Each step links to its source.</p>
+      <div class="table-wrap">
+        <table class="govuk-table">
+          <caption class="govuk-visually-hidden">Steps, where they happen, the tools used and their sources</caption>
+          <thead class="govuk-table__head"><tr class="govuk-table__row"><th class="govuk-table__header" scope="col">#</th><th class="govuk-table__header" scope="col">Step</th><th class="govuk-table__header" scope="col">Where</th><th class="govuk-table__header" scope="col">Tools</th><th class="govuk-table__header" scope="col">Source</th></tr></thead>
+          <tbody class="govuk-table__body">
+<tr class="govuk-table__row"><td class="govuk-table__cell">1</td><td class="govuk-table__cell">Check RPD for new submissions</td><td class="govuk-table__cell">RPD</td><td class="govuk-table__cell"><span class="tool" style="background:#D3E3FD;color:#041E49">RPD</span></td><td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CM-1: notified about new work</a>, <a class="govuk-link" href="/docs/shared/overview/regulator-process-map">pEPR yearly cycle process map</a></td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">2</td><td class="govuk-table__cell">Pull data out of RPD</td><td class="govuk-table__cell">Grey IT</td><td class="govuk-table__cell"><span class="tool" style="background:#FFE08A;color:#3D2E00">Power BI</span><span class="tool" style="background:#FFE08A;color:#3D2E00">R scripts</span><span class="tool" style="background:#C4EED0;color:#0A3D1E">Spreadsheet</span></td><td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS#differences-between-ea-and-niea">Grey IT gaps: differences between England and Northern Ireland</a>, <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS#8-live-data-and-single-source-of-truth">Grey IT gaps 8: live data</a>, <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Cross-cutting (XC): see live data</a></td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">3</td><td class="govuk-table__cell">Add to the workload tracker</td><td class="govuk-table__cell">Grey IT</td><td class="govuk-table__cell"><span class="tool" style="background:#C4EED0;color:#0A3D1E">Spreadsheet</span></td><td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CM-2: assign submissions</a>, <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CM-3: workload across the team</a>, <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CM-4: my work in one place</a>, <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS#1-workflow-and-case-management">Grey IT gaps 1: workflow and case management</a></td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">4</td><td class="govuk-table__cell">Work through the compliance checklist</td><td class="govuk-table__cell">Grey IT</td><td class="govuk-table__cell"><span class="tool" style="background:#C4EED0;color:#0A3D1E">Spreadsheet</span><span class="tool" style="background:#EADDFF;color:#21005D">Companies House / FAME</span></td><td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS#4-historical-data-retention-and-comparison">Grey IT gaps 4: historical data</a>, <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS#7-companies-house-and-fame-data-integration">Grey IT gaps 7: Companies House and FAME</a>, <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Active investigation (AI): all information on a producer in one place</a></td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">5</td><td class="govuk-table__cell">Accept or reject</td><td class="govuk-table__cell">Grey IT</td><td class="govuk-table__cell"><span class="tool" style="background:#C4EED0;color:#0A3D1E">Spreadsheet</span></td><td class="govuk-table__cell"><a class="govuk-link" href="/docs/shared/overview/regulator-process-map">pEPR yearly cycle process map</a></td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">6</td><td class="govuk-table__cell">Query the producer</td><td class="govuk-table__cell">RPD</td><td class="govuk-table__cell"><span class="tool" style="background:#D3E3FD;color:#041E49">RPD</span><span class="tool" style="background:#C2E7FF;color:#001D35">Email</span></td><td class="govuk-table__cell"><a class="govuk-link" href="/docs/shared/overview/regulator-process-map">pEPR yearly cycle process map</a>, <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Active investigation (AI): history of activity and notes</a></td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">7</td><td class="govuk-table__cell">Enter the decision in RPD</td><td class="govuk-table__cell">RPD</td><td class="govuk-table__cell"><span class="tool" style="background:#D3E3FD;color:#041E49">RPD</span></td><td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/product/direct-registrants-workflow">Capability map: direct registrants</a></td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">8</td><td class="govuk-table__cell">Retype the outcome</td><td class="govuk-table__cell">Grey IT</td><td class="govuk-table__cell"><span class="tool" style="background:#C4EED0;color:#0A3D1E">Spreadsheet</span><span class="tool" style="background:#C2E7FF;color:#001D35">Email</span></td><td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS#1-workflow-and-case-management">Grey IT gaps 1: workflow and case management</a>, <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS#11-public-register-and-enforcement-reporting">Grey IT gaps 11: public register and enforcement</a></td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">9</td><td class="govuk-table__cell">Spot the packaging data re-submission</td><td class="govuk-table__cell">RPD</td><td class="govuk-table__cell"><span class="tool" style="background:#D3E3FD;color:#041E49">RPD</span></td><td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CM-1: notified about new work</a>, <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS#5-re-submission-audit-trail">Grey IT gaps 5: re-submission audit trail</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="govuk-body prose govuk-!-margin-top-6">This is a working picture of the hand-offs, not an agreed deliverable. The <a class="govuk-link" href="/docs/caseworking/product/direct-registrants-workflow">capability map</a> shows which steps the service already covers.</p>
+    </main>
+  </div>
+</body>
+</html>
