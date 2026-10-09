@@ -57,14 +57,14 @@ TOOLS = {
 # ---- the flow ------------------------------------------------------------------
 # (col, lane, title, detail, [tools], [sources])  lane: 'rpd' | 'grey'
 STEPS = [
-    (0, 'rpd', 'Check RPD for new submissions', 'RPD does not notify, so check the lists by hand.', ['rpd'], ['cm1', 'pmap']),
+    (0, 'rpd', 'Check RPD for new submissions', 'RPD does not notify, so check by hand.', ['rpd'], ['cm1', 'pmap']),
     (1, 'grey', 'Pull data out of RPD', 'Copies are 2 to 3 days old.', ['powerbi', 'r', 'sheet'], ['gap-ea', 'gap8', 'xc-live']),
     (2, 'grey', 'Add to the workload tracker', 'A spreadsheet that team leaders update by hand.', ['sheet'], ['cm2', 'cm3', 'cm4', 'gap1']),
-    (3, 'grey', 'Work through the compliance checklist', 'Companies House and FAME are checked by hand.', ['sheet', 'ch'], ['gap4', 'gap7', 'ai-scattered']),
-    (4, 'grey', 'Accept or reject', 'Grant or refuse for a registration.', ['sheet'], ['pmap']),
-    (4, 'rpd', 'Query the producer', 'Registrations in RPD. Packaging data is rejected, then the producer is emailed.', ['rpd', 'email'], ['pmap', 'ai-notes']),
-    (5, 'rpd', 'Enter the decision in RPD', 'Grant, refuse, accept, reject or cancel.', ['rpd'], ['cap']),
-    (6, 'grey', 'Retype the outcome', 'Into the workload tracker, by hand.', ['sheet', 'email'], ['gap1', 'gap11']),
+    (3, 'grey', 'Work through the compliance checklist', 'Compliance checklists are worked through by hand, one per producer.', ['sheet'], ['gap4', 'gap7', 'ai-scattered']),
+    (4, 'grey', 'Decide the outcome', 'Accept or reject. Registration: grant or refuse. CSoC: accept or cancel.', ['sheet'], ['pmap']),
+    (4, 'rpd', 'Contact the producer', 'Registration: query in RPD. Others: reject with reasons, then email.', ['rpd', 'email'], ['pmap', 'ai-notes']),
+    (5, 'rpd', 'Enter the decision in RPD', 'Grant, refuse, accept, reject or cancel, by type.', ['rpd'], ['cap']),
+    (6, 'grey', 'Retype the outcome', 'Type it into the workload tracker by hand.', ['sheet', 'email'], ['gap1', 'gap11']),
     (7, 'rpd', 'Spot the packaging data re-submission', 'Packaging data only. RPD does not flag it.', ['rpd'], ['cm1', 'gap5']),
 ]
 
@@ -72,7 +72,7 @@ STEPS = [
 EDGES = [(1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 5), (5, 7), (7, 8), (8, 9)]
 
 # question asked on the arrow between two steps, keyed by (from, to) step numbers
-GATES = {(8, 9): 'Is this packaging data?', (5, 6): 'Query', (6, 5): 'Reply'}
+GATES = {(8, 9): 'Is this packaging data?', (5, 6): 'Contact', (6, 5): 'Reply'}
 
 PHASES = [('Get the work', 0, 2), ('Check it', 3, 3), ('Decide', 4, 6), ('Round again', 7, 7)]
 
@@ -278,7 +278,8 @@ PAGE = '''<!DOCTYPE html>
     <main class="govuk-main-wrapper" id="main-content">
       <span class="govuk-caption-l">Regulator casework</span>
       <h1 class="govuk-heading-xl">How grey IT fits around RPD</h1>
-      <p class="lede">Top lane: RPD, the pEPR Regulators’ Service. Bottom lane: grey IT, the spreadsheets and email teams built where RPD falls short.</p>
+      <p class="lede">Top lane: RPD, the pEPR Regulators’ Service. Bottom lane: grey IT, the spreadsheets, Power BI, SharePoint and email that teams built where RPD falls short.</p>
+      <p class="govuk-body prose">The flow covers all four submission types: packaging data, registration, approved people and certificates of compliance (CSoC). Where a step differs by type, its card says which.</p>
 
       <div class="key">
         <span class="key__item"><span class="key__sw key__sw--rpd"></span>Done in RPD</span>
