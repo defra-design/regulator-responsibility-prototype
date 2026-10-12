@@ -1,9 +1,60 @@
 {
-  "generatedAt": "2026-10-07T11:02:04.338Z",
+  "generatedAt": "2026-10-12T08:39:41.169Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": "moj-scrollable-pane-tables",
+        "title": "refactor(v3): MoJ scrollable pane around every table",
+        "body": "Why the prototype had its own overflow wrapper, v3-table-scroll, plus\na second copy for the report chart and a script that made each one\nfocusable only while it overflowed. MoJ Frontend v11 ships a scrollable\npane that does the same job with scroll shadows and the Design System\nfocus state, so the custom styles are gone and every v3 table, in a tab\npanel or not, now sits in the MoJ pane with role=\"region\" and\ntabindex=\"0\" as its guidance requires. The one script left names each\npane from its caption with aria-labelledby, which MoJ also requires and\nwhich cannot be done in markup without inventing labels. The visually\nhidden dashboard table is the only one not wrapped.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:41:53+01:00",
+        "fileCount": 127,
+        "commits": [
+          {
+            "sha": "de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c",
+            "shortSha": "de4664c",
+            "subject": "refactor(v3): MoJ scrollable pane around every table",
+            "isoDate": "2026-10-08T10:41:53+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
+        "body": "This reverts commit 7aed78a13f1c5d5b537259889969baeb1b0d7d08.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:36:10+01:00",
+        "fileCount": 126,
+        "commits": [
+          {
+            "sha": "4663e57ac86a42fa18c50146c2431c96f443f4e4",
+            "shortSha": "4663e57",
+            "subject": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
+            "isoDate": "2026-10-08T10:36:10+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4663e57ac86a42fa18c50146c2431c96f443f4e4"
+          }
+        ]
+      },
+      {
+        "slug": "tables-small-text-until-tablet",
+        "title": "style(v3): 14px table text below the tablet breakpoint",
+        "body": "Why caseworkers split-screen the service on a laptop, which drops the\nwindow below the tablet breakpoint, and the dense list tables need to\nstay readable there. Every v3 table now carries the GOV.UK modifier\ngovuk-table--small-text-until-tablet. GOV.UK Frontend v6 has no 14 step\non its type scale, so the official modifier only reaches 16px; one\nv3-scoped rule tightens it to 14px. The compact-table 16px rule now\napplies from tablet up only, so it no longer blocks the modifier.\nDesktop sizes are unchanged.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:30:06+01:00",
+        "fileCount": 126,
+        "commits": [
+          {
+            "sha": "7aed78a13f1c5d5b537259889969baeb1b0d7d08",
+            "shortSha": "7aed78a",
+            "subject": "style(v3): 14px table text below the tablet breakpoint",
+            "isoDate": "2026-10-08T10:30:06+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7aed78a13f1c5d5b537259889969baeb1b0d7d08"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "fix(coc): keep \"Date cancelled\" on the list and downloads; \"Cancelled date\" on details only",
@@ -490,60 +541,60 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c8d81b1eee792c9c347846f0b9ceb6dc19ffff2f"
           }
         ]
-      },
-      {
-        "slug": "download-contact-columns",
-        "title": "feat(coc): add secondary contact, AP and DPs to the certificates download",
-        "body": "Why stakeholders need to reach more than one person per producer, and\nasked for the order primary contact, secondary contact, AP, DP(s).\nAdds secondaryContact (~80%), approvedPerson and delegatedPersons (~30%,\n1-2 DPs) to certificates.json, seeded on orgId. The signer always\nappears in their role, with the contact's details where they are the\nsame person. The download's contact columns become name, email and\nphone for each person, in that order.",
-        "date": "2026-09-30",
-        "isoDate": "2026-09-30T15:38:11+01:00",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "f4aca718297f427d8113da33d9b77cca7d0b8bfe",
-            "shortSha": "f4aca71",
-            "subject": "feat(coc): add secondary contact, AP and DPs to the certificates download",
-            "isoDate": "2026-09-30T15:38:11+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f4aca718297f427d8113da33d9b77cca7d0b8bfe"
-          }
-        ]
-      },
-      {
-        "slug": "cancellation-column-names",
-        "title": "fix(coc): add date to the cancellation column names in the download",
-        "body": "Why stakeholders asked for the cancellation block to match the Date\nsubmitted column. Renames submitted, cancelled and by to date submitted,\ndate cancelled and cancelled by in every cancellation block.",
-        "date": "2026-09-30",
-        "isoDate": "2026-09-30T15:31:01+01:00",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "f760d10d5a9d0e1dc365002848ae162862fcf083",
-            "shortSha": "f760d10",
-            "subject": "fix(coc): add date to the cancellation column names in the download",
-            "isoDate": "2026-09-30T15:31:01+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f760d10d5a9d0e1dc365002848ae162862fcf083"
-          }
-        ]
-      },
-      {
-        "slug": "status-when-cancelled",
-        "title": "feat(coc): show the status a submission had when it was cancelled",
-        "body": "Why stakeholders could not tell whether a cancelled certificate had been\nPending or Accepted at the time. Adds a \"Status when cancelled\" column to\neach cancellation block in the certificates Download report, and a row on\nthe cancelled submission page. Allocation and CDP migration option 2 use\nthe same download and page, so they pick it up too.",
-        "date": "2026-09-30",
-        "isoDate": "2026-09-30T15:23:19+01:00",
-        "fileCount": 8,
-        "commits": [
-          {
-            "sha": "012baec13659f39fdfffee64ae8e38167e591d4d",
-            "shortSha": "012baec",
-            "subject": "feat(coc): show the status a submission had when it was cancelled",
-            "isoDate": "2026-09-30T15:23:19+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/012baec13659f39fdfffee64ae8e38167e591d4d"
-          }
-        ]
       }
     ],
     "coc-iteration-2": [
+      {
+        "slug": "moj-scrollable-pane-tables",
+        "title": "refactor(v3): MoJ scrollable pane around every table",
+        "body": "Why the prototype had its own overflow wrapper, v3-table-scroll, plus\na second copy for the report chart and a script that made each one\nfocusable only while it overflowed. MoJ Frontend v11 ships a scrollable\npane that does the same job with scroll shadows and the Design System\nfocus state, so the custom styles are gone and every v3 table, in a tab\npanel or not, now sits in the MoJ pane with role=\"region\" and\ntabindex=\"0\" as its guidance requires. The one script left names each\npane from its caption with aria-labelledby, which MoJ also requires and\nwhich cannot be done in markup without inventing labels. The visually\nhidden dashboard table is the only one not wrapped.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:41:53+01:00",
+        "fileCount": 127,
+        "commits": [
+          {
+            "sha": "de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c",
+            "shortSha": "de4664c",
+            "subject": "refactor(v3): MoJ scrollable pane around every table",
+            "isoDate": "2026-10-08T10:41:53+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
+        "body": "This reverts commit 7aed78a13f1c5d5b537259889969baeb1b0d7d08.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:36:10+01:00",
+        "fileCount": 126,
+        "commits": [
+          {
+            "sha": "4663e57ac86a42fa18c50146c2431c96f443f4e4",
+            "shortSha": "4663e57",
+            "subject": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
+            "isoDate": "2026-10-08T10:36:10+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4663e57ac86a42fa18c50146c2431c96f443f4e4"
+          }
+        ]
+      },
+      {
+        "slug": "tables-small-text-until-tablet",
+        "title": "style(v3): 14px table text below the tablet breakpoint",
+        "body": "Why caseworkers split-screen the service on a laptop, which drops the\nwindow below the tablet breakpoint, and the dense list tables need to\nstay readable there. Every v3 table now carries the GOV.UK modifier\ngovuk-table--small-text-until-tablet. GOV.UK Frontend v6 has no 14 step\non its type scale, so the official modifier only reaches 16px; one\nv3-scoped rule tightens it to 14px. The compact-table 16px rule now\napplies from tablet up only, so it no longer blocks the modifier.\nDesktop sizes are unchanged.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:30:06+01:00",
+        "fileCount": 126,
+        "commits": [
+          {
+            "sha": "7aed78a13f1c5d5b537259889969baeb1b0d7d08",
+            "shortSha": "7aed78a",
+            "subject": "style(v3): 14px table text below the tablet breakpoint",
+            "isoDate": "2026-10-08T10:30:06+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7aed78a13f1c5d5b537259889969baeb1b0d7d08"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
@@ -2171,95 +2222,60 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2f739b693dd5aa505ebcef5f1680e6d35d60f813"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "fix(defra-internal): show the real signed-in user, and restore the footer notice",
-        "body": "Audit of the Defra-branded chrome against the GDS pages it replaces, and the\nfive decisions that came out of it.\n\nHeader\n\nThe account menu never showed the signed-in user. It read `currentUser.name`\nand `currentUser.organisation`, neither of which existed, so it always fell\nback to the hardcoded demo values. Two causes underneath that: rbac.js exposes\n`userName`, not `name`, and its `attachCurrentUser` is mounted only on the v2\nrouter — so `currentUser` was undefined on every v3 page, including both\nbranded paths.\n\nv3 already carries its own signed-in user in `session.data.currentUser`, which\ntemplates can only reach as `data.currentUser`. Mirror it into res.locals in\nthe shape templates expect, deriving the organisation from the member's region:\npersonas set by the allocation journeys already carry one, otherwise the id is\nlooked up in team-config. Every member now has a region, so nothing is derived\nfrom a gap, and the empty devolved-nations team-lead role has a member rather\nthan resolving to \"Unknown User\" in the header.\n\n  England          -> Environment Agency\n  Wales            -> Natural Resources Wales\n  Scotland         -> Scottish Environment Protection Agency\n  Northern Ireland -> Northern Ireland Environment Agency\n\nAlso link the service name, which the GDS variant links and this one did not,\nand note that this branch deliberately ignores showChangeRole /\nshowManageAccount.\n\nFooter\n\nRestore the Crown copyright line and the Open Government Licence logo, behind a\nnew `copyright` param. The licence wording was already there, so the footer\ncarried the licensing half of the notice without the ownership half. The crest\nis not repeated above the copyright line the way the GDS footer does it — the\nDefra lockup in the header already carries one.\n\nLeft alone deliberately: Sign out stays where each design system puts it, and\nthe branded footer still omits \"What's changed\" and the prototype tools panel.\nThe latter blocks branding /v3/certificates-of-compliance, which is the only\nroute to the deadline simulation.",
-        "date": "2026-08-13",
-        "isoDate": "2026-08-13T20:01:30+01:00",
-        "fileCount": 8,
-        "commits": [
-          {
-            "sha": "9e0273b6c3d9584f5e910c19b6ac6797d66a1ae8",
-            "shortSha": "9e0273b",
-            "subject": "fix(defra-internal): show the real signed-in user, and restore the footer notice",
-            "isoDate": "2026-08-13T20:01:30+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9e0273b6c3d9584f5e910c19b6ac6797d66a1ae8"
-          }
-        ]
-      },
-      {
-        "slug": "download-all-submissions",
-        "title": "fix(allocation): keep the download link on an empty tab",
-        "body": "Why the link sat inside the has-rows guard, so the one tab where a regulator\nmost wants to confirm there is nothing to chase offered no download at all.\nIt now renders outside the guard, in the same place.\n\nAlso escapes the ampersand in the href and tags each row with its\norganisation ID, so the sort order can be read off the table.",
-        "date": "2026-08-03",
-        "isoDate": "2026-08-03T14:07:41+01:00",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "8674f694987446ecad839a90005d90bfe0507cdd",
-            "shortSha": "8674f69",
-            "subject": "fix(allocation): keep the download link on an empty tab",
-            "isoDate": "2026-08-03T14:07:41+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/8674f694987446ecad839a90005d90bfe0507cdd"
-          },
-          {
-            "sha": "1d998863d20f59774e97cd8b580568278a27467d",
-            "shortSha": "1d99886",
-            "subject": "feat(allocation): match the tab CSV to the written requirements",
-            "isoDate": "2026-08-03T14:07:41+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1d998863d20f59774e97cd8b580568278a27467d"
-          },
-          {
-            "sha": "b9471bc50620b8a1a7b847de7f6d1f81d9c73b83",
-            "shortSha": "b9471bc",
-            "subject": "fix(allocation): download each tab in the order shown on screen",
-            "isoDate": "2026-08-03T12:24:29+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b9471bc50620b8a1a7b847de7f6d1f81d9c73b83"
-          },
-          {
-            "sha": "0117c6c71a3b71b089918e2c2efa2250c93c6533",
-            "shortSha": "0117c6c",
-            "subject": "feat(allocation): move the tab download link below the assign buttons",
-            "isoDate": "2026-08-03T12:21:14+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0117c6c71a3b71b089918e2c2efa2250c93c6533"
-          },
-          {
-            "sha": "b3eecd4a1d61e9ea9e6a45ae2072fd22ec8aada6",
-            "shortSha": "b3eecd4",
-            "subject": "feat(allocation): download each tab's list from inside the tab",
-            "isoDate": "2026-08-03T12:18:27+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b3eecd4a1d61e9ea9e6a45ae2072fd22ec8aada6"
-          },
-          {
-            "sha": "c04c95574c0092bd4bff56bad6c8d435c4c6ef7e",
-            "shortSha": "c04c955",
-            "subject": "feat(allocation): download the whole submissions list as a CSV",
-            "isoDate": "2026-08-03T12:08:33+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c04c95574c0092bd4bff56bad6c8d435c4c6ef7e"
-          }
-        ]
-      },
-      {
-        "slug": "cancelled-case-returns-to-pot",
-        "title": "feat(allocation): return a cancelled case's re-submission to the pot",
-        "body": "A cancellation leaves the producer owing a re-submission — fresh,\nunstarted work. It was staying with the caseworker who cancelled the old\nsubmission; it now returns to the pot as unassigned work for the team\nlead to re-allocate. The cancelled submission itself still stays with the\ncaseworker who cancelled it, derived from its own record (reviewedBy)\nrather than the live allocation, so it keeps showing on their Cancelled /\nCompleted table. A basic user's search no longer surfaces the unassigned\nre-submission. Applies across all four allocation journeys and the seeded\nstarting state.",
-        "date": "2026-07-21",
-        "isoDate": "2026-07-21T17:19:05+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "3b63d567f850450876d8da7a1bda86670adf2bdc",
-            "shortSha": "3b63d56",
-            "subject": "feat(allocation): return a cancelled case's re-submission to the pot",
-            "isoDate": "2026-07-21T17:19:05+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3b63d567f850450876d8da7a1bda86670adf2bdc"
-          }
-        ]
       }
     ],
     "coc-auto-accept": [
+      {
+        "slug": "moj-scrollable-pane-tables",
+        "title": "refactor(v3): MoJ scrollable pane around every table",
+        "body": "Why the prototype had its own overflow wrapper, v3-table-scroll, plus\na second copy for the report chart and a script that made each one\nfocusable only while it overflowed. MoJ Frontend v11 ships a scrollable\npane that does the same job with scroll shadows and the Design System\nfocus state, so the custom styles are gone and every v3 table, in a tab\npanel or not, now sits in the MoJ pane with role=\"region\" and\ntabindex=\"0\" as its guidance requires. The one script left names each\npane from its caption with aria-labelledby, which MoJ also requires and\nwhich cannot be done in markup without inventing labels. The visually\nhidden dashboard table is the only one not wrapped.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:41:53+01:00",
+        "fileCount": 127,
+        "commits": [
+          {
+            "sha": "de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c",
+            "shortSha": "de4664c",
+            "subject": "refactor(v3): MoJ scrollable pane around every table",
+            "isoDate": "2026-10-08T10:41:53+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
+        "body": "This reverts commit 7aed78a13f1c5d5b537259889969baeb1b0d7d08.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:36:10+01:00",
+        "fileCount": 126,
+        "commits": [
+          {
+            "sha": "4663e57ac86a42fa18c50146c2431c96f443f4e4",
+            "shortSha": "4663e57",
+            "subject": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
+            "isoDate": "2026-10-08T10:36:10+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4663e57ac86a42fa18c50146c2431c96f443f4e4"
+          }
+        ]
+      },
+      {
+        "slug": "tables-small-text-until-tablet",
+        "title": "style(v3): 14px table text below the tablet breakpoint",
+        "body": "Why caseworkers split-screen the service on a laptop, which drops the\nwindow below the tablet breakpoint, and the dense list tables need to\nstay readable there. Every v3 table now carries the GOV.UK modifier\ngovuk-table--small-text-until-tablet. GOV.UK Frontend v6 has no 14 step\non its type scale, so the official modifier only reaches 16px; one\nv3-scoped rule tightens it to 14px. The compact-table 16px rule now\napplies from tablet up only, so it no longer blocks the modifier.\nDesktop sizes are unchanged.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:30:06+01:00",
+        "fileCount": 126,
+        "commits": [
+          {
+            "sha": "7aed78a13f1c5d5b537259889969baeb1b0d7d08",
+            "shortSha": "7aed78a",
+            "subject": "style(v3): 14px table text below the tablet breakpoint",
+            "isoDate": "2026-10-08T10:30:06+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7aed78a13f1c5d5b537259889969baeb1b0d7d08"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
@@ -2753,60 +2769,60 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9801e7a8f40db6ace723341a64d17aaaa043bb21"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "content(v3 search): tighten search results table columns",
-        "body": "Replaces \"Obligation status / Percentage met / Submission status\" with\n\"Organisation ID / Submission status / Obligation status\" so the search\nresults table mirrors the columns most useful when looking up a producer\nby name. Org ID moves out of the org name cell into its own column.\nTab tables are unchanged.",
-        "date": "2026-05-06",
-        "isoDate": "2026-05-06T11:56:33+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "30491d51a5a3dfd764e50c8a5c8aeadabd70888f",
-            "shortSha": "30491d5",
-            "subject": "content(v3 search): tighten search results table columns",
-            "isoDate": "2026-05-06T11:56:33+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/30491d51a5a3dfd764e50c8a5c8aeadabd70888f"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v3 mvp): clear search button and avoid page jump on submit",
-        "body": "Clear search now actually clears: the route's || fallback was\ntreating empty string as falsy and re-reading the previous\nsession value. Pass the search term through only when\nmvp-coc-search is explicitly present in the URL. The Clear\nlink now passes mvp-coc-search= (empty).\n\nAdds an explicit form action so submitting Search drops any\nhash the GOV.UK Tabs JS pushed onto the URL — without it the\nbrowser preserves the hash and jumps to the tab panel below\nthe search box. Same fix mirrored in the auto-accept POC.",
-        "date": "2026-05-06",
-        "isoDate": "2026-05-06T11:41:47+01:00",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "1a6f6c17307b6ef7ed9e2f7d9a8d55b9a682e015",
-            "shortSha": "1a6f6c1",
-            "subject": "fix(v3 mvp): clear search button and avoid page jump on submit",
-            "isoDate": "2026-05-06T11:41:47+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1a6f6c17307b6ef7ed9e2f7d9a8d55b9a682e015"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v3 auto-accept): split Accepted tab by obligation status",
-        "body": "Replaces the single Accepted tab with two: Accepted - Met and\nAccepted - Not met, surfacing the producers most likely to need\nintervention. Tab labels carry green/red tags for quick scanning.\nDrops the obligation status column from the table because the\nactive tab already conveys it.",
-        "date": "2026-05-06",
-        "isoDate": "2026-05-06T11:34:11+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "5696e195d825d3a557980867ced3e0b992195c0e",
-            "shortSha": "5696e19",
-            "subject": "feat(v3 auto-accept): split Accepted tab by obligation status",
-            "isoDate": "2026-05-06T11:34:11+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5696e195d825d3a557980867ced3e0b992195c0e"
-          }
-        ]
       }
     ],
     "coc-notifications": [
+      {
+        "slug": "moj-scrollable-pane-tables",
+        "title": "refactor(v3): MoJ scrollable pane around every table",
+        "body": "Why the prototype had its own overflow wrapper, v3-table-scroll, plus\na second copy for the report chart and a script that made each one\nfocusable only while it overflowed. MoJ Frontend v11 ships a scrollable\npane that does the same job with scroll shadows and the Design System\nfocus state, so the custom styles are gone and every v3 table, in a tab\npanel or not, now sits in the MoJ pane with role=\"region\" and\ntabindex=\"0\" as its guidance requires. The one script left names each\npane from its caption with aria-labelledby, which MoJ also requires and\nwhich cannot be done in markup without inventing labels. The visually\nhidden dashboard table is the only one not wrapped.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:41:53+01:00",
+        "fileCount": 127,
+        "commits": [
+          {
+            "sha": "de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c",
+            "shortSha": "de4664c",
+            "subject": "refactor(v3): MoJ scrollable pane around every table",
+            "isoDate": "2026-10-08T10:41:53+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
+        "body": "This reverts commit 7aed78a13f1c5d5b537259889969baeb1b0d7d08.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:36:10+01:00",
+        "fileCount": 126,
+        "commits": [
+          {
+            "sha": "4663e57ac86a42fa18c50146c2431c96f443f4e4",
+            "shortSha": "4663e57",
+            "subject": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
+            "isoDate": "2026-10-08T10:36:10+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4663e57ac86a42fa18c50146c2431c96f443f4e4"
+          }
+        ]
+      },
+      {
+        "slug": "tables-small-text-until-tablet",
+        "title": "style(v3): 14px table text below the tablet breakpoint",
+        "body": "Why caseworkers split-screen the service on a laptop, which drops the\nwindow below the tablet breakpoint, and the dense list tables need to\nstay readable there. Every v3 table now carries the GOV.UK modifier\ngovuk-table--small-text-until-tablet. GOV.UK Frontend v6 has no 14 step\non its type scale, so the official modifier only reaches 16px; one\nv3-scoped rule tightens it to 14px. The compact-table 16px rule now\napplies from tablet up only, so it no longer blocks the modifier.\nDesktop sizes are unchanged.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:30:06+01:00",
+        "fileCount": 126,
+        "commits": [
+          {
+            "sha": "7aed78a13f1c5d5b537259889969baeb1b0d7d08",
+            "shortSha": "7aed78a",
+            "subject": "style(v3): 14px table text below the tablet breakpoint",
+            "isoDate": "2026-10-08T10:30:06+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7aed78a13f1c5d5b537259889969baeb1b0d7d08"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
@@ -3164,77 +3180,60 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d772078632bb1277761844994f90b18e9f9fb082"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(v3): reorganise CoC folder structure — separate dashboard and historical from mvp",
-        "body": "Move dashboard variants, includes, and historical certificate pages out of mvp/ into\ntheir own folders (dashboard/, historical-certificates/) to better reflect scope boundaries.\nUpdate all routes, render paths, include paths, and template hrefs to match new structure.\nDelete orphaned files (doc-type-vars, organisation-view--scheme, wireframes, iteration docs).",
-        "date": "2026-04-09",
-        "isoDate": "2026-04-09T21:19:31+01:00",
-        "fileCount": 58,
-        "commits": [
-          {
-            "sha": "996b180a63650b513307aeb41947e7dc5c2d5316",
-            "shortSha": "996b180",
-            "subject": "refactor(v3): reorganise CoC folder structure — separate dashboard and historical from mvp",
-            "isoDate": "2026-04-09T21:19:31+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/996b180a63650b513307aeb41947e7dc5c2d5316"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(v3): rename m2/m3 folders to notifications/allocation for clarity",
-        "body": "Milestone folders had opaque names. Renamed to describe their contents:\n- m2 → notifications (bulk email notifications and contacted tags)\n- m3 → allocation (case allocation, distribution, and assignment)\n\nUpdated all route files, template links, index page, and VERSION.md.",
-        "date": "2026-04-08",
-        "isoDate": "2026-04-08T16:38:55+01:00",
-        "fileCount": 27,
-        "commits": [
-          {
-            "sha": "831a0e6be3585290d291f9b500fc1dc0c977cd9f",
-            "shortSha": "831a0e6",
-            "subject": "refactor(v3): rename m2/m3 folders to notifications/allocation for clarity",
-            "isoDate": "2026-04-08T16:38:55+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/831a0e6be3585290d291f9b500fc1dc0c977cd9f"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Remove redundant coc/ and allocation/ subfolders from milestones",
-        "body": "Flatten mvp/coc/, m2/coc/, and m3/allocation/ since the parent certificates-of-compliance/ folder already provides that context. Update all route and template paths.",
-        "date": "2026-04-07",
-        "isoDate": "2026-04-07T16:56:57+01:00",
-        "fileCount": 71,
-        "commits": [
-          {
-            "sha": "5300f3e9b75f1790e783d9bcaddf200c9e70a5f1",
-            "shortSha": "5300f3e",
-            "subject": "Remove redundant coc/ and allocation/ subfolders from milestones",
-            "isoDate": "2026-04-07T16:56:57+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5300f3e9b75f1790e783d9bcaddf200c9e70a5f1"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Reorganise v3 folder — nest milestones under certificates-of-compliance",
-        "body": "Move mvp/, m2/, m3/ into certificates-of-compliance/ to make clear they are CoC iterations. Move early filter variant files into certificates-of-compliance/exploration/. Update all route files, template includes, href links, and form actions to match new paths.",
-        "date": "2026-04-07",
-        "isoDate": "2026-04-07T16:51:45+01:00",
-        "fileCount": 98,
-        "commits": [
-          {
-            "sha": "3b6edbb269c83fe29625c8e45fdc33daf3dca002",
-            "shortSha": "3b6edbb",
-            "subject": "Reorganise v3 folder — nest milestones under certificates-of-compliance",
-            "isoDate": "2026-04-07T16:51:45+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3b6edbb269c83fe29625c8e45fdc33daf3dca002"
-          }
-        ]
       }
     ],
     "caseworking-compliance-workflows": [
+      {
+        "slug": "moj-scrollable-pane-tables",
+        "title": "refactor(v3): MoJ scrollable pane around every table",
+        "body": "Why the prototype had its own overflow wrapper, v3-table-scroll, plus\na second copy for the report chart and a script that made each one\nfocusable only while it overflowed. MoJ Frontend v11 ships a scrollable\npane that does the same job with scroll shadows and the Design System\nfocus state, so the custom styles are gone and every v3 table, in a tab\npanel or not, now sits in the MoJ pane with role=\"region\" and\ntabindex=\"0\" as its guidance requires. The one script left names each\npane from its caption with aria-labelledby, which MoJ also requires and\nwhich cannot be done in markup without inventing labels. The visually\nhidden dashboard table is the only one not wrapped.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:41:53+01:00",
+        "fileCount": 127,
+        "commits": [
+          {
+            "sha": "de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c",
+            "shortSha": "de4664c",
+            "subject": "refactor(v3): MoJ scrollable pane around every table",
+            "isoDate": "2026-10-08T10:41:53+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
+        "body": "This reverts commit 7aed78a13f1c5d5b537259889969baeb1b0d7d08.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:36:10+01:00",
+        "fileCount": 126,
+        "commits": [
+          {
+            "sha": "4663e57ac86a42fa18c50146c2431c96f443f4e4",
+            "shortSha": "4663e57",
+            "subject": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
+            "isoDate": "2026-10-08T10:36:10+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4663e57ac86a42fa18c50146c2431c96f443f4e4"
+          }
+        ]
+      },
+      {
+        "slug": "tables-small-text-until-tablet",
+        "title": "style(v3): 14px table text below the tablet breakpoint",
+        "body": "Why caseworkers split-screen the service on a laptop, which drops the\nwindow below the tablet breakpoint, and the dense list tables need to\nstay readable there. Every v3 table now carries the GOV.UK modifier\ngovuk-table--small-text-until-tablet. GOV.UK Frontend v6 has no 14 step\non its type scale, so the official modifier only reaches 16px; one\nv3-scoped rule tightens it to 14px. The compact-table 16px rule now\napplies from tablet up only, so it no longer blocks the modifier.\nDesktop sizes are unchanged.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:30:06+01:00",
+        "fileCount": 126,
+        "commits": [
+          {
+            "sha": "7aed78a13f1c5d5b537259889969baeb1b0d7d08",
+            "shortSha": "7aed78a",
+            "subject": "style(v3): 14px table text below the tablet breakpoint",
+            "isoDate": "2026-10-08T10:30:06+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7aed78a13f1c5d5b537259889969baeb1b0d7d08"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
@@ -3728,60 +3727,60 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/83af70c15bc529478f9382fe482fbd27594db5a9"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "Compliance checking: render real registration file in data viewer",
-        "body": "Add an internal 'registration' entry to the submission-files loader (reads\nsample-registration-file.csv from the relocated sample-uploads folder) and\nlet any viewer with a fileId render its parsed example file via the shared\ndata-table. The registration-details viewer now shows the real file instead\nof a hand-keyed record; widen the file-viewer container gutter.",
-        "date": "2026-07-10",
-        "isoDate": "2026-07-10T08:00:34+01:00",
-        "fileCount": 6,
-        "commits": [
-          {
-            "sha": "9f0b5b8200ee6e749f66666c0f44fec8a500a48e",
-            "shortSha": "9f0b5b8",
-            "subject": "Compliance checking: render real registration file in data viewer",
-            "isoDate": "2026-07-10T08:00:34+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9f0b5b8200ee6e749f66666c0f44fec8a500a48e"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Compliance checking: make View data the only file action, drop Download",
-        "body": "View data is the primary action — caseworkers open the file in the system and\ndownload from there. Remove the Download link from the registration and\npackaging data file rows, keeping View data.",
-        "date": "2026-07-09",
-        "isoDate": "2026-07-09T20:01:03+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "6966c78a461ccb6160fa12e4a25cd3d004a31a4c",
-            "shortSha": "6966c78",
-            "subject": "Compliance checking: make View data the only file action, drop Download",
-            "isoDate": "2026-07-09T20:01:03+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6966c78a461ccb6160fa12e4a25cd3d004a31a4c"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Compliance checking: replace submission file names with Download and View data links",
-        "body": "On the registrations and packaging data sections, the file rows showed the\nraw filename with the actions on the right. Drop the filename and put the\nDownload / View data links in the value column instead.",
-        "date": "2026-07-09",
-        "isoDate": "2026-07-09T17:08:17+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "7e2aff0657ec3f5b091aded372480534cbde51f8",
-            "shortSha": "7e2aff0",
-            "subject": "Compliance checking: replace submission file names with Download and View data links",
-            "isoDate": "2026-07-09T17:08:17+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7e2aff0657ec3f5b091aded372480534cbde51f8"
-          }
-        ]
       }
     ],
     "caseworking-submission-allocation": [
+      {
+        "slug": "moj-scrollable-pane-tables",
+        "title": "refactor(v3): MoJ scrollable pane around every table",
+        "body": "Why the prototype had its own overflow wrapper, v3-table-scroll, plus\na second copy for the report chart and a script that made each one\nfocusable only while it overflowed. MoJ Frontend v11 ships a scrollable\npane that does the same job with scroll shadows and the Design System\nfocus state, so the custom styles are gone and every v3 table, in a tab\npanel or not, now sits in the MoJ pane with role=\"region\" and\ntabindex=\"0\" as its guidance requires. The one script left names each\npane from its caption with aria-labelledby, which MoJ also requires and\nwhich cannot be done in markup without inventing labels. The visually\nhidden dashboard table is the only one not wrapped.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:41:53+01:00",
+        "fileCount": 127,
+        "commits": [
+          {
+            "sha": "de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c",
+            "shortSha": "de4664c",
+            "subject": "refactor(v3): MoJ scrollable pane around every table",
+            "isoDate": "2026-10-08T10:41:53+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
+        "body": "This reverts commit 7aed78a13f1c5d5b537259889969baeb1b0d7d08.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:36:10+01:00",
+        "fileCount": 126,
+        "commits": [
+          {
+            "sha": "4663e57ac86a42fa18c50146c2431c96f443f4e4",
+            "shortSha": "4663e57",
+            "subject": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
+            "isoDate": "2026-10-08T10:36:10+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4663e57ac86a42fa18c50146c2431c96f443f4e4"
+          }
+        ]
+      },
+      {
+        "slug": "tables-small-text-until-tablet",
+        "title": "style(v3): 14px table text below the tablet breakpoint",
+        "body": "Why caseworkers split-screen the service on a laptop, which drops the\nwindow below the tablet breakpoint, and the dense list tables need to\nstay readable there. Every v3 table now carries the GOV.UK modifier\ngovuk-table--small-text-until-tablet. GOV.UK Frontend v6 has no 14 step\non its type scale, so the official modifier only reaches 16px; one\nv3-scoped rule tightens it to 14px. The compact-table 16px rule now\napplies from tablet up only, so it no longer blocks the modifier.\nDesktop sizes are unchanged.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:30:06+01:00",
+        "fileCount": 126,
+        "commits": [
+          {
+            "sha": "7aed78a13f1c5d5b537259889969baeb1b0d7d08",
+            "shortSha": "7aed78a",
+            "subject": "style(v3): 14px table text below the tablet breakpoint",
+            "isoDate": "2026-10-08T10:30:06+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7aed78a13f1c5d5b537259889969baeb1b0d7d08"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
@@ -4394,60 +4393,60 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/35076cf7cac58f3698e1fd2478554fb02dd31b03"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "Rename homepage enrolment label to 'Approved people'",
-        "body": "",
-        "date": "2026-07-07",
-        "isoDate": "2026-07-07T07:52:46+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "e3f566336c62dccab9f638d539bd47bcf9f7a836",
-            "shortSha": "e3f5663",
-            "subject": "Rename homepage enrolment label to 'Approved people'",
-            "isoDate": "2026-07-07T07:52:46+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e3f566336c62dccab9f638d539bd47bcf9f7a836"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Add data-sort-value to org ID and reference cells in by-process homepage",
-        "body": "Sortable columns need data-sort-value so the MoJ sortable-table sorts on the\ncell value, not raw markup.",
-        "date": "2026-07-06",
-        "isoDate": "2026-07-06T22:15:26+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "53bc289df5cde91510b6d9c1741ea096c2254823",
-            "shortSha": "53bc289",
-            "subject": "Add data-sort-value to org ID and reference cells in by-process homepage",
-            "isoDate": "2026-07-06T22:15:26+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/53bc289df5cde91510b6d9c1741ea096c2254823"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Fix pluralisation in by-process homepage caption and empty state",
-        "body": "Generic 'submissions assigned to you' phrasing avoids the awkward singular\nfor the Registration tab.",
-        "date": "2026-07-06",
-        "isoDate": "2026-07-06T21:08:00+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "5d37313d033be62c48c4546fbd8b47c98d260b5a",
-            "shortSha": "5d37313",
-            "subject": "Fix pluralisation in by-process homepage caption and empty state",
-            "isoDate": "2026-07-06T21:08:00+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5d37313d033be62c48c4546fbd8b47c98d260b5a"
-          }
-        ]
       }
     ],
     "caseworking-end-to-end": [
+      {
+        "slug": "moj-scrollable-pane-tables",
+        "title": "refactor(v3): MoJ scrollable pane around every table",
+        "body": "Why the prototype had its own overflow wrapper, v3-table-scroll, plus\na second copy for the report chart and a script that made each one\nfocusable only while it overflowed. MoJ Frontend v11 ships a scrollable\npane that does the same job with scroll shadows and the Design System\nfocus state, so the custom styles are gone and every v3 table, in a tab\npanel or not, now sits in the MoJ pane with role=\"region\" and\ntabindex=\"0\" as its guidance requires. The one script left names each\npane from its caption with aria-labelledby, which MoJ also requires and\nwhich cannot be done in markup without inventing labels. The visually\nhidden dashboard table is the only one not wrapped.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:41:53+01:00",
+        "fileCount": 127,
+        "commits": [
+          {
+            "sha": "de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c",
+            "shortSha": "de4664c",
+            "subject": "refactor(v3): MoJ scrollable pane around every table",
+            "isoDate": "2026-10-08T10:41:53+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
+        "body": "This reverts commit 7aed78a13f1c5d5b537259889969baeb1b0d7d08.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:36:10+01:00",
+        "fileCount": 126,
+        "commits": [
+          {
+            "sha": "4663e57ac86a42fa18c50146c2431c96f443f4e4",
+            "shortSha": "4663e57",
+            "subject": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
+            "isoDate": "2026-10-08T10:36:10+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4663e57ac86a42fa18c50146c2431c96f443f4e4"
+          }
+        ]
+      },
+      {
+        "slug": "tables-small-text-until-tablet",
+        "title": "style(v3): 14px table text below the tablet breakpoint",
+        "body": "Why caseworkers split-screen the service on a laptop, which drops the\nwindow below the tablet breakpoint, and the dense list tables need to\nstay readable there. Every v3 table now carries the GOV.UK modifier\ngovuk-table--small-text-until-tablet. GOV.UK Frontend v6 has no 14 step\non its type scale, so the official modifier only reaches 16px; one\nv3-scoped rule tightens it to 14px. The compact-table 16px rule now\napplies from tablet up only, so it no longer blocks the modifier.\nDesktop sizes are unchanged.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:30:06+01:00",
+        "fileCount": 126,
+        "commits": [
+          {
+            "sha": "7aed78a13f1c5d5b537259889969baeb1b0d7d08",
+            "shortSha": "7aed78a",
+            "subject": "style(v3): 14px table text below the tablet breakpoint",
+            "isoDate": "2026-10-08T10:30:06+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7aed78a13f1c5d5b537259889969baeb1b0d7d08"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
@@ -4906,60 +4905,60 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5943bbc04dd62e79152217fad3cbb9117d4bbd66"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "feat(30-02): add case model, auto-vs-flagged split, team-lead routing + provisional thresholds",
-        "body": "- Add THRESHOLDS config — all values labelled provisional/awaiting sign-off; engine reads YoY (±20% / 10t floor / 50% red), PRN pace and registration-months cutoffs from it (FLAG-04)\n- buildAllCases: 4 case units per producer keyed <process>-<orgId>-<period>, signals stamped with process and collapsed to one case item per unit (D-06)\n- getSplit: deterministic auto-approvable (zero signals) vs flagged (>=1) partition over the case units\n- Flagged cases marked teamLeadBound (D-08)\n- Document the per-process <period> token convention; export buildAllCases, getSplit, THRESHOLDS + building blocks",
-        "date": "2026-06-15",
-        "isoDate": "2026-06-15T20:05:14+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "9b2118e3ff73fcbefb8d0d1c1846fa70682a9127",
-            "shortSha": "9b2118e",
-            "subject": "feat(30-02): add case model, auto-vs-flagged split, team-lead routing + provisional thresholds",
-            "isoDate": "2026-06-15T20:05:14+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9b2118e3ff73fcbefb8d0d1c1846fa70682a9127"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(30-02): copy signal engine into casework-engine.js, generalise across all producers + add CH-mismatch signal",
-        "body": "- Copy TAG_CLASS, parseUkDate, monthsBetween, buildCompareRows, buildSignals verbatim from org-single-view-poc.js (engine copied, not imported — E2E-03 isolation)\n- Generalise the single-producer engine across all 40 producers via buildProducerSignals, injecting dataset demoDate onto each slice\n- Add the new red Companies House mismatch signal reading chMatch===false synchronously from the data (D-05)\n- Preserve the FLAG-02 signal contract { severity, title, detail, href, linkText, tag } with no opaque score\n- Reads only casework-poc.json; no session access, no foreign imports",
-        "date": "2026-06-15",
-        "isoDate": "2026-06-15T20:02:43+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "ba2dde5d67904183d46fc5d3b7ce66ded2cf9456",
-            "shortSha": "ba2dde5",
-            "subject": "feat(30-02): copy signal engine into casework-engine.js, generalise across all producers + add CH-mismatch signal",
-            "isoDate": "2026-06-15T20:02:43+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/ba2dde5d67904183d46fc5d3b7ce66ded2cf9456"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(30-01): add self-contained ~40-producer casework-poc.json",
-        "body": "- 40 producers (30 clean / 10 flagged ≈ 75/25 split, D-02), each carrying\n  org + the five process sections (registration, packagingData incl. compare,\n  prnPurchase, approvedPersons, certificate) the copied engine reads\n- anchored to fixed demo date 2026-06-10; pEPR annual cycle coherent\n  (2024→2025 packaging compare, 2026 compliance year, 2025 certification)\n- flagged minority exercises every signal type: failed file check, PRN behind\n  pace, sharp YoY (red+amber), resubmitted, late, prior cert not met,\n  registration awaiting decision ≥3 months, and the new chMatch=false AP\n  Companies House mismatch (D-05, synchronous flag — no live async CH call)\n- no signals/severities/case keys/verdicts pre-baked (D-03); raw figures only\n- scripts/gen-casework-poc.js documents how the fixture was built (reproducible)",
-        "date": "2026-06-15",
-        "isoDate": "2026-06-15T19:54:09+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "0266d5cbf91cd87e0bcde9cef71064ab264c7aeb",
-            "shortSha": "0266d5c",
-            "subject": "feat(30-01): add self-contained ~40-producer casework-poc.json",
-            "isoDate": "2026-06-15T19:54:09+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0266d5cbf91cd87e0bcde9cef71064ab264c7aeb"
-          }
-        ]
       }
     ],
     "caseworking-dashboards": [
+      {
+        "slug": "moj-scrollable-pane-tables",
+        "title": "refactor(v3): MoJ scrollable pane around every table",
+        "body": "Why the prototype had its own overflow wrapper, v3-table-scroll, plus\na second copy for the report chart and a script that made each one\nfocusable only while it overflowed. MoJ Frontend v11 ships a scrollable\npane that does the same job with scroll shadows and the Design System\nfocus state, so the custom styles are gone and every v3 table, in a tab\npanel or not, now sits in the MoJ pane with role=\"region\" and\ntabindex=\"0\" as its guidance requires. The one script left names each\npane from its caption with aria-labelledby, which MoJ also requires and\nwhich cannot be done in markup without inventing labels. The visually\nhidden dashboard table is the only one not wrapped.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:41:53+01:00",
+        "fileCount": 127,
+        "commits": [
+          {
+            "sha": "de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c",
+            "shortSha": "de4664c",
+            "subject": "refactor(v3): MoJ scrollable pane around every table",
+            "isoDate": "2026-10-08T10:41:53+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
+        "body": "This reverts commit 7aed78a13f1c5d5b537259889969baeb1b0d7d08.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:36:10+01:00",
+        "fileCount": 126,
+        "commits": [
+          {
+            "sha": "4663e57ac86a42fa18c50146c2431c96f443f4e4",
+            "shortSha": "4663e57",
+            "subject": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
+            "isoDate": "2026-10-08T10:36:10+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4663e57ac86a42fa18c50146c2431c96f443f4e4"
+          }
+        ]
+      },
+      {
+        "slug": "tables-small-text-until-tablet",
+        "title": "style(v3): 14px table text below the tablet breakpoint",
+        "body": "Why caseworkers split-screen the service on a laptop, which drops the\nwindow below the tablet breakpoint, and the dense list tables need to\nstay readable there. Every v3 table now carries the GOV.UK modifier\ngovuk-table--small-text-until-tablet. GOV.UK Frontend v6 has no 14 step\non its type scale, so the official modifier only reaches 16px; one\nv3-scoped rule tightens it to 14px. The compact-table 16px rule now\napplies from tablet up only, so it no longer blocks the modifier.\nDesktop sizes are unchanged.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:30:06+01:00",
+        "fileCount": 126,
+        "commits": [
+          {
+            "sha": "7aed78a13f1c5d5b537259889969baeb1b0d7d08",
+            "shortSha": "7aed78a",
+            "subject": "style(v3): 14px table text below the tablet breakpoint",
+            "isoDate": "2026-10-08T10:30:06+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7aed78a13f1c5d5b537259889969baeb1b0d7d08"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
@@ -5283,43 +5282,60 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d772078632bb1277761844994f90b18e9f9fb082"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v3): add dark-grey chart variant and rename Submitted to Pending",
-        "body": "Add dark-grey chart colour and card header modifier for neutral-status\nprogress. Rename \"Submitted\" label to \"Pending\" in progress dashboard\nSR table and chart variants.",
-        "date": "2026-04-10",
-        "isoDate": "2026-04-10T10:06:50+01:00",
-        "fileCount": 6,
-        "commits": [
-          {
-            "sha": "c71f78619b0c27cb3bb6b5e4db4eb48a4b72cdd5",
-            "shortSha": "c71f786",
-            "subject": "feat(v3): add dark-grey chart variant and rename Submitted to Pending",
-            "isoDate": "2026-04-10T10:06:50+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c71f78619b0c27cb3bb6b5e4db4eb48a4b72cdd5"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(v3): reorganise CoC folder structure — separate dashboard and historical from mvp",
-        "body": "Move dashboard variants, includes, and historical certificate pages out of mvp/ into\ntheir own folders (dashboard/, historical-certificates/) to better reflect scope boundaries.\nUpdate all routes, render paths, include paths, and template hrefs to match new structure.\nDelete orphaned files (doc-type-vars, organisation-view--scheme, wireframes, iteration docs).",
-        "date": "2026-04-09",
-        "isoDate": "2026-04-09T21:19:31+01:00",
-        "fileCount": 58,
-        "commits": [
-          {
-            "sha": "996b180a63650b513307aeb41947e7dc5c2d5316",
-            "shortSha": "996b180",
-            "subject": "refactor(v3): reorganise CoC folder structure — separate dashboard and historical from mvp",
-            "isoDate": "2026-04-09T21:19:31+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/996b180a63650b513307aeb41947e7dc5c2d5316"
-          }
-        ]
       }
     ],
     "caseworking-historical-certificates": [
+      {
+        "slug": "moj-scrollable-pane-tables",
+        "title": "refactor(v3): MoJ scrollable pane around every table",
+        "body": "Why the prototype had its own overflow wrapper, v3-table-scroll, plus\na second copy for the report chart and a script that made each one\nfocusable only while it overflowed. MoJ Frontend v11 ships a scrollable\npane that does the same job with scroll shadows and the Design System\nfocus state, so the custom styles are gone and every v3 table, in a tab\npanel or not, now sits in the MoJ pane with role=\"region\" and\ntabindex=\"0\" as its guidance requires. The one script left names each\npane from its caption with aria-labelledby, which MoJ also requires and\nwhich cannot be done in markup without inventing labels. The visually\nhidden dashboard table is the only one not wrapped.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:41:53+01:00",
+        "fileCount": 127,
+        "commits": [
+          {
+            "sha": "de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c",
+            "shortSha": "de4664c",
+            "subject": "refactor(v3): MoJ scrollable pane around every table",
+            "isoDate": "2026-10-08T10:41:53+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
+        "body": "This reverts commit 7aed78a13f1c5d5b537259889969baeb1b0d7d08.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:36:10+01:00",
+        "fileCount": 126,
+        "commits": [
+          {
+            "sha": "4663e57ac86a42fa18c50146c2431c96f443f4e4",
+            "shortSha": "4663e57",
+            "subject": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
+            "isoDate": "2026-10-08T10:36:10+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4663e57ac86a42fa18c50146c2431c96f443f4e4"
+          }
+        ]
+      },
+      {
+        "slug": "tables-small-text-until-tablet",
+        "title": "style(v3): 14px table text below the tablet breakpoint",
+        "body": "Why caseworkers split-screen the service on a laptop, which drops the\nwindow below the tablet breakpoint, and the dense list tables need to\nstay readable there. Every v3 table now carries the GOV.UK modifier\ngovuk-table--small-text-until-tablet. GOV.UK Frontend v6 has no 14 step\non its type scale, so the official modifier only reaches 16px; one\nv3-scoped rule tightens it to 14px. The compact-table 16px rule now\napplies from tablet up only, so it no longer blocks the modifier.\nDesktop sizes are unchanged.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:30:06+01:00",
+        "fileCount": 126,
+        "commits": [
+          {
+            "sha": "7aed78a13f1c5d5b537259889969baeb1b0d7d08",
+            "shortSha": "7aed78a",
+            "subject": "style(v3): 14px table text below the tablet breakpoint",
+            "isoDate": "2026-10-08T10:30:06+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7aed78a13f1c5d5b537259889969baeb1b0d7d08"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "fix(v3): move search boxes to the MoJ Frontend 11 search markup",
@@ -5677,43 +5693,60 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d772078632bb1277761844994f90b18e9f9fb082"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(v3): reorganise CoC folder structure — separate dashboard and historical from mvp",
-        "body": "Move dashboard variants, includes, and historical certificate pages out of mvp/ into\ntheir own folders (dashboard/, historical-certificates/) to better reflect scope boundaries.\nUpdate all routes, render paths, include paths, and template hrefs to match new structure.\nDelete orphaned files (doc-type-vars, organisation-view--scheme, wireframes, iteration docs).",
-        "date": "2026-04-09",
-        "isoDate": "2026-04-09T21:19:31+01:00",
-        "fileCount": 58,
-        "commits": [
-          {
-            "sha": "996b180a63650b513307aeb41947e7dc5c2d5316",
-            "shortSha": "996b180",
-            "subject": "refactor(v3): reorganise CoC folder structure — separate dashboard and historical from mvp",
-            "isoDate": "2026-04-09T21:19:31+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/996b180a63650b513307aeb41947e7dc5c2d5316"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v1): add closed loop recycling page and update application fees",
-        "body": "- Create v1/manage-registration/coc/ with registration details page\n  matching production layout — includes closed loop packaging waste\n  line item in payment details (£2,458.00)\n- Add closed loop recycling tab to index sub-navigation\n- Update application fee from £6,740 to £2,842 across all versions\n  (templates, JSON data)\n- Restore Release 17 in previous versions accordion",
-        "date": "2026-04-07",
-        "isoDate": "2026-04-07T13:23:27+01:00",
-        "fileCount": 9,
-        "commits": [
-          {
-            "sha": "424f3510bd202bd41487eb190869d739cde17dc0",
-            "shortSha": "424f351",
-            "subject": "feat(v1): add closed loop recycling page and update application fees",
-            "isoDate": "2026-04-07T13:23:27+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/424f3510bd202bd41487eb190869d739cde17dc0"
-          }
-        ]
       }
     ],
     "direct-registrants-registration": [
+      {
+        "slug": "moj-scrollable-pane-tables",
+        "title": "refactor(v3): MoJ scrollable pane around every table",
+        "body": "Why the prototype had its own overflow wrapper, v3-table-scroll, plus\na second copy for the report chart and a script that made each one\nfocusable only while it overflowed. MoJ Frontend v11 ships a scrollable\npane that does the same job with scroll shadows and the Design System\nfocus state, so the custom styles are gone and every v3 table, in a tab\npanel or not, now sits in the MoJ pane with role=\"region\" and\ntabindex=\"0\" as its guidance requires. The one script left names each\npane from its caption with aria-labelledby, which MoJ also requires and\nwhich cannot be done in markup without inventing labels. The visually\nhidden dashboard table is the only one not wrapped.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:41:53+01:00",
+        "fileCount": 127,
+        "commits": [
+          {
+            "sha": "de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c",
+            "shortSha": "de4664c",
+            "subject": "refactor(v3): MoJ scrollable pane around every table",
+            "isoDate": "2026-10-08T10:41:53+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
+        "body": "This reverts commit 7aed78a13f1c5d5b537259889969baeb1b0d7d08.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:36:10+01:00",
+        "fileCount": 126,
+        "commits": [
+          {
+            "sha": "4663e57ac86a42fa18c50146c2431c96f443f4e4",
+            "shortSha": "4663e57",
+            "subject": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
+            "isoDate": "2026-10-08T10:36:10+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4663e57ac86a42fa18c50146c2431c96f443f4e4"
+          }
+        ]
+      },
+      {
+        "slug": "tables-small-text-until-tablet",
+        "title": "style(v3): 14px table text below the tablet breakpoint",
+        "body": "Why caseworkers split-screen the service on a laptop, which drops the\nwindow below the tablet breakpoint, and the dense list tables need to\nstay readable there. Every v3 table now carries the GOV.UK modifier\ngovuk-table--small-text-until-tablet. GOV.UK Frontend v6 has no 14 step\non its type scale, so the official modifier only reaches 16px; one\nv3-scoped rule tightens it to 14px. The compact-table 16px rule now\napplies from tablet up only, so it no longer blocks the modifier.\nDesktop sizes are unchanged.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:30:06+01:00",
+        "fileCount": 126,
+        "commits": [
+          {
+            "sha": "7aed78a13f1c5d5b537259889969baeb1b0d7d08",
+            "shortSha": "7aed78a",
+            "subject": "style(v3): 14px table text below the tablet breakpoint",
+            "isoDate": "2026-10-08T10:30:06+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7aed78a13f1c5d5b537259889969baeb1b0d7d08"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
@@ -6389,6 +6422,57 @@
     ],
     "cdp-migration-option-2": [
       {
+        "slug": "moj-scrollable-pane-tables",
+        "title": "refactor(v3): MoJ scrollable pane around every table",
+        "body": "Why the prototype had its own overflow wrapper, v3-table-scroll, plus\na second copy for the report chart and a script that made each one\nfocusable only while it overflowed. MoJ Frontend v11 ships a scrollable\npane that does the same job with scroll shadows and the Design System\nfocus state, so the custom styles are gone and every v3 table, in a tab\npanel or not, now sits in the MoJ pane with role=\"region\" and\ntabindex=\"0\" as its guidance requires. The one script left names each\npane from its caption with aria-labelledby, which MoJ also requires and\nwhich cannot be done in markup without inventing labels. The visually\nhidden dashboard table is the only one not wrapped.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:41:53+01:00",
+        "fileCount": 127,
+        "commits": [
+          {
+            "sha": "de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c",
+            "shortSha": "de4664c",
+            "subject": "refactor(v3): MoJ scrollable pane around every table",
+            "isoDate": "2026-10-08T10:41:53+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
+        "body": "This reverts commit 7aed78a13f1c5d5b537259889969baeb1b0d7d08.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:36:10+01:00",
+        "fileCount": 126,
+        "commits": [
+          {
+            "sha": "4663e57ac86a42fa18c50146c2431c96f443f4e4",
+            "shortSha": "4663e57",
+            "subject": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
+            "isoDate": "2026-10-08T10:36:10+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4663e57ac86a42fa18c50146c2431c96f443f4e4"
+          }
+        ]
+      },
+      {
+        "slug": "tables-small-text-until-tablet",
+        "title": "style(v3): 14px table text below the tablet breakpoint",
+        "body": "Why caseworkers split-screen the service on a laptop, which drops the\nwindow below the tablet breakpoint, and the dense list tables need to\nstay readable there. Every v3 table now carries the GOV.UK modifier\ngovuk-table--small-text-until-tablet. GOV.UK Frontend v6 has no 14 step\non its type scale, so the official modifier only reaches 16px; one\nv3-scoped rule tightens it to 14px. The compact-table 16px rule now\napplies from tablet up only, so it no longer blocks the modifier.\nDesktop sizes are unchanged.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:30:06+01:00",
+        "fileCount": 126,
+        "commits": [
+          {
+            "sha": "7aed78a13f1c5d5b537259889969baeb1b0d7d08",
+            "shortSha": "7aed78a",
+            "subject": "style(v3): 14px table text below the tablet breakpoint",
+            "isoDate": "2026-10-08T10:30:06+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7aed78a13f1c5d5b537259889969baeb1b0d7d08"
+          }
+        ]
+      },
+      {
         "slug": null,
         "title": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
         "body": "- Tags: v6 has no govuk-tag--blue or govuk-tag--light-blue, a tag with no\n  colour class is blue. Removed them from v3 views, routes and lib\n  (statusClass strings that were exactly 'govuk-tag--blue' are now ''), and\n  from compliance-checking.json. The one govuk-tag--dark-grey (a Pending tag\n  in routes/v3/auto-accept-coc.js) is now the default blue.\n- Lookups like `map[status] or 'govuk-tag--grey'` now test membership, so a\n  blue status (now '') no longer falls through to grey.\n- New `tagColourClass` filter (app/filters.js) for templates that built\n  \"govuk-tag--\" + a colour name from data, so data \"blue\" renders no class.\n- govuk-tag--turquoise/pink -> teal/magenta; govuk-!-font-size-14 (removed)\n  -> 16; skipLink block -> govukSkipLink; govukButton element option dropped.\n\nv0, v1, v2, app/docs and the change history are untouched.",
@@ -6874,67 +6958,60 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0363796b699ab9db4da915e1d407f1cccb8dbbf5"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(views): place shared fragments by the scope that uses them",
-        "body": "Why shared Nunjucks sat in four homes, two named after a technique and two\nafter scope, so \"is it a macro?\" and \"who can use it?\" competed for the same\nlevel of the tree. Each fragment now lives at the lowest folder that can see\neverything using it.\n\n  coc-submissions-tabs, coc-cancelled-panel, coc-report-download\n    macros/ -> v3/macros/        used by CSoC and cdp-migration\n  data-table.njk\n    includes/ -> v3/caseworking/includes/          3 callers, all caseworking\n  caseworking-patterns/\n    includes/ -> v3/caseworking/producer-view/version-2/includes/\n                                 2 callers, both in that one feature\n  scenario-panel.njk\n    includes/ -> v3/includes/    caseworking and CSoC, so v3 is the level\n\napp/views/includes/ now holds only what is genuinely prototype-wide:\ndefra-chrome/, milestone-changes.njk and page-context-card.njk.\n\nThe three coc macros moved together because coc-submissions-tabs/template.njk\nimports the other two by absolute path; internal cross-references were\nrewritten alongside the callers.\n\nNo visual change. All 26 affected pages render identical HTML against\nbaselines captured before the first move, whitespace and blank-line\nnormalised. report-chart was moved and reverted — its stylesheet records a\ndeliberate decision to keep it version-agnostic, and it stays at the root.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-17",
-        "isoDate": "2026-09-17T16:29:44+01:00",
-        "fileCount": 27,
-        "commits": [
-          {
-            "sha": "1c5e610e2c26579530c456835fc73856d5f00da6",
-            "shortSha": "1c5e610",
-            "subject": "refactor(views): place shared fragments by the scope that uses them",
-            "isoDate": "2026-09-17T16:29:44+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1c5e610e2c26579530c456835fc73856d5f00da6"
-          }
-        ]
-      },
-      {
-        "slug": "option-2-certificate-detail-pages",
-        "title": "feat(cdp-migration): build option 2's certificate detail pages on main's design",
-        "body": "Why option 2's certificate details and cancelled submission pages were\nplaceholder stubs reading \"[Heading]\" and \"[Content to go here]\". Every row\nin its certificates list opened onto one, so the option could not be walked\nthrough.\n\nBoth now render main's signed-off body under option 2's own chrome, and read\ntheir data through main's own helpers, so neither page can drift from main.\nOnly the links change: the Current year history points at option 2's own\npages, the same swap repointRows already makes on the list.\n\nAccept, cancel and the previous years still open main's pages — option 2 has\nno copy of either, and that is the convention in CLAUDE.md.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-17",
-        "isoDate": "2026-09-17T14:52:18+01:00",
-        "fileCount": 12,
-        "commits": [
-          {
-            "sha": "bb10de02e22624d554020c3417b33b9dc7a399ae",
-            "shortSha": "bb10de0",
-            "subject": "feat(cdp-migration): build option 2's certificate detail pages on main's design",
-            "isoDate": "2026-09-17T14:52:18+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/bb10de02e22624d554020c3417b33b9dc7a399ae"
-          },
-          {
-            "sha": "97930ed6b138dea38a50720441cffbbd80e7dafb",
-            "shortSha": "97930ed",
-            "subject": "refactor(coc): extract the certificates list header into one shared include",
-            "isoDate": "2026-09-17T14:52:18+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/97930ed6b138dea38a50720441cffbbd80e7dafb"
-          }
-        ]
-      },
-      {
-        "slug": "organisation-details-on-the-cdp-indexes",
-        "title": "fix(cdp-migration): list organisation details submissions on every option index",
-        "body": "Why main and the allocation index list seven services; all four CDP migration\noption indexes listed six. The one missing was \"Manage organisation details\nsubmissions\", which sits between packaging data and \"Manage organisation and\ntheir approved person\".\n\nIt was dropped on purpose when the section was split into four options, so the\noptions matched one another — and they did, but none of them matched main,\nwhich is the design they are options on. Reported from option 2 and option 3;\noptions 1 and 4 had the same gap.\n\nThe item goes back on all four, in main's position, wording carried across\nunchanged, linking to \"#\" exactly as main's does — no option has an\norganisation details page, and neither has main. Options 3 and 4 build their\nindex from one service list per option, so both roles get it together.\n\nThe four comments and READMEs that said the item was removed are corrected, so\nthe stated reasoning no longer contradicts the pages. Option 2's README also\nclaimed its reporting link opens main's report; that link came off earlier\ntoday, so the line goes with it.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-17",
-        "isoDate": "2026-09-17T13:02:46+01:00",
-        "fileCount": 6,
-        "commits": [
-          {
-            "sha": "3a80e1cde2fdc76d1a823cf0c032a3dda4fd4e78",
-            "shortSha": "3a80e1c",
-            "subject": "fix(cdp-migration): list organisation details submissions on every option index",
-            "isoDate": "2026-09-17T13:02:46+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3a80e1cde2fdc76d1a823cf0c032a3dda4fd4e78"
-          }
-        ]
       }
     ],
     "cdp-migration-option-3": [
+      {
+        "slug": "moj-scrollable-pane-tables",
+        "title": "refactor(v3): MoJ scrollable pane around every table",
+        "body": "Why the prototype had its own overflow wrapper, v3-table-scroll, plus\na second copy for the report chart and a script that made each one\nfocusable only while it overflowed. MoJ Frontend v11 ships a scrollable\npane that does the same job with scroll shadows and the Design System\nfocus state, so the custom styles are gone and every v3 table, in a tab\npanel or not, now sits in the MoJ pane with role=\"region\" and\ntabindex=\"0\" as its guidance requires. The one script left names each\npane from its caption with aria-labelledby, which MoJ also requires and\nwhich cannot be done in markup without inventing labels. The visually\nhidden dashboard table is the only one not wrapped.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:41:53+01:00",
+        "fileCount": 127,
+        "commits": [
+          {
+            "sha": "de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c",
+            "shortSha": "de4664c",
+            "subject": "refactor(v3): MoJ scrollable pane around every table",
+            "isoDate": "2026-10-08T10:41:53+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
+        "body": "This reverts commit 7aed78a13f1c5d5b537259889969baeb1b0d7d08.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:36:10+01:00",
+        "fileCount": 126,
+        "commits": [
+          {
+            "sha": "4663e57ac86a42fa18c50146c2431c96f443f4e4",
+            "shortSha": "4663e57",
+            "subject": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
+            "isoDate": "2026-10-08T10:36:10+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4663e57ac86a42fa18c50146c2431c96f443f4e4"
+          }
+        ]
+      },
+      {
+        "slug": "tables-small-text-until-tablet",
+        "title": "style(v3): 14px table text below the tablet breakpoint",
+        "body": "Why caseworkers split-screen the service on a laptop, which drops the\nwindow below the tablet breakpoint, and the dense list tables need to\nstay readable there. Every v3 table now carries the GOV.UK modifier\ngovuk-table--small-text-until-tablet. GOV.UK Frontend v6 has no 14 step\non its type scale, so the official modifier only reaches 16px; one\nv3-scoped rule tightens it to 14px. The compact-table 16px rule now\napplies from tablet up only, so it no longer blocks the modifier.\nDesktop sizes are unchanged.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:30:06+01:00",
+        "fileCount": 126,
+        "commits": [
+          {
+            "sha": "7aed78a13f1c5d5b537259889969baeb1b0d7d08",
+            "shortSha": "7aed78a",
+            "subject": "style(v3): 14px table text below the tablet breakpoint",
+            "isoDate": "2026-10-08T10:30:06+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7aed78a13f1c5d5b537259889969baeb1b0d7d08"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
@@ -7472,6 +7549,57 @@
     ],
     "direct-registrants-compliance-checks": [
       {
+        "slug": "moj-scrollable-pane-tables",
+        "title": "refactor(v3): MoJ scrollable pane around every table",
+        "body": "Why the prototype had its own overflow wrapper, v3-table-scroll, plus\na second copy for the report chart and a script that made each one\nfocusable only while it overflowed. MoJ Frontend v11 ships a scrollable\npane that does the same job with scroll shadows and the Design System\nfocus state, so the custom styles are gone and every v3 table, in a tab\npanel or not, now sits in the MoJ pane with role=\"region\" and\ntabindex=\"0\" as its guidance requires. The one script left names each\npane from its caption with aria-labelledby, which MoJ also requires and\nwhich cannot be done in markup without inventing labels. The visually\nhidden dashboard table is the only one not wrapped.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:41:53+01:00",
+        "fileCount": 127,
+        "commits": [
+          {
+            "sha": "de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c",
+            "shortSha": "de4664c",
+            "subject": "refactor(v3): MoJ scrollable pane around every table",
+            "isoDate": "2026-10-08T10:41:53+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
+        "body": "This reverts commit 7aed78a13f1c5d5b537259889969baeb1b0d7d08.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:36:10+01:00",
+        "fileCount": 126,
+        "commits": [
+          {
+            "sha": "4663e57ac86a42fa18c50146c2431c96f443f4e4",
+            "shortSha": "4663e57",
+            "subject": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
+            "isoDate": "2026-10-08T10:36:10+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4663e57ac86a42fa18c50146c2431c96f443f4e4"
+          }
+        ]
+      },
+      {
+        "slug": "tables-small-text-until-tablet",
+        "title": "style(v3): 14px table text below the tablet breakpoint",
+        "body": "Why caseworkers split-screen the service on a laptop, which drops the\nwindow below the tablet breakpoint, and the dense list tables need to\nstay readable there. Every v3 table now carries the GOV.UK modifier\ngovuk-table--small-text-until-tablet. GOV.UK Frontend v6 has no 14 step\non its type scale, so the official modifier only reaches 16px; one\nv3-scoped rule tightens it to 14px. The compact-table 16px rule now\napplies from tablet up only, so it no longer blocks the modifier.\nDesktop sizes are unchanged.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:30:06+01:00",
+        "fileCount": 126,
+        "commits": [
+          {
+            "sha": "7aed78a13f1c5d5b537259889969baeb1b0d7d08",
+            "shortSha": "7aed78a",
+            "subject": "style(v3): 14px table text below the tablet breakpoint",
+            "isoDate": "2026-10-08T10:30:06+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7aed78a13f1c5d5b537259889969baeb1b0d7d08"
+          }
+        ]
+      },
+      {
         "slug": null,
         "title": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
         "body": "- Tags: v6 has no govuk-tag--blue or govuk-tag--light-blue, a tag with no\n  colour class is blue. Removed them from v3 views, routes and lib\n  (statusClass strings that were exactly 'govuk-tag--blue' are now ''), and\n  from compliance-checking.json. The one govuk-tag--dark-grey (a Pending tag\n  in routes/v3/auto-accept-coc.js) is now the default blue.\n- Lookups like `map[status] or 'govuk-tag--grey'` now test membership, so a\n  blue status (now '') no longer falls through to grey.\n- New `tagColourClass` filter (app/filters.js) for templates that built\n  \"govuk-tag--\" + a colour name from data, so data \"blue\" renders no class.\n- govuk-tag--turquoise/pink -> teal/magenta; govuk-!-font-size-14 (removed)\n  -> 16; skipLink block -> govukSkipLink; govukButton element option dropped.\n\nv0, v1, v2, app/docs and the change history are untouched.",
@@ -7706,6 +7834,57 @@
       }
     ],
     "caseworking-data-comparison": [
+      {
+        "slug": "moj-scrollable-pane-tables",
+        "title": "refactor(v3): MoJ scrollable pane around every table",
+        "body": "Why the prototype had its own overflow wrapper, v3-table-scroll, plus\na second copy for the report chart and a script that made each one\nfocusable only while it overflowed. MoJ Frontend v11 ships a scrollable\npane that does the same job with scroll shadows and the Design System\nfocus state, so the custom styles are gone and every v3 table, in a tab\npanel or not, now sits in the MoJ pane with role=\"region\" and\ntabindex=\"0\" as its guidance requires. The one script left names each\npane from its caption with aria-labelledby, which MoJ also requires and\nwhich cannot be done in markup without inventing labels. The visually\nhidden dashboard table is the only one not wrapped.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:41:53+01:00",
+        "fileCount": 127,
+        "commits": [
+          {
+            "sha": "de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c",
+            "shortSha": "de4664c",
+            "subject": "refactor(v3): MoJ scrollable pane around every table",
+            "isoDate": "2026-10-08T10:41:53+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
+        "body": "This reverts commit 7aed78a13f1c5d5b537259889969baeb1b0d7d08.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:36:10+01:00",
+        "fileCount": 126,
+        "commits": [
+          {
+            "sha": "4663e57ac86a42fa18c50146c2431c96f443f4e4",
+            "shortSha": "4663e57",
+            "subject": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
+            "isoDate": "2026-10-08T10:36:10+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4663e57ac86a42fa18c50146c2431c96f443f4e4"
+          }
+        ]
+      },
+      {
+        "slug": "tables-small-text-until-tablet",
+        "title": "style(v3): 14px table text below the tablet breakpoint",
+        "body": "Why caseworkers split-screen the service on a laptop, which drops the\nwindow below the tablet breakpoint, and the dense list tables need to\nstay readable there. Every v3 table now carries the GOV.UK modifier\ngovuk-table--small-text-until-tablet. GOV.UK Frontend v6 has no 14 step\non its type scale, so the official modifier only reaches 16px; one\nv3-scoped rule tightens it to 14px. The compact-table 16px rule now\napplies from tablet up only, so it no longer blocks the modifier.\nDesktop sizes are unchanged.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T10:30:06+01:00",
+        "fileCount": 126,
+        "commits": [
+          {
+            "sha": "7aed78a13f1c5d5b537259889969baeb1b0d7d08",
+            "shortSha": "7aed78a",
+            "subject": "style(v3): 14px table text below the tablet breakpoint",
+            "isoDate": "2026-10-08T10:30:06+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7aed78a13f1c5d5b537259889969baeb1b0d7d08"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
@@ -7944,6 +8123,40 @@
       }
     ],
     "design-system-branding": [
+      {
+        "slug": null,
+        "title": "feat(docs): breadcrumbs show where each doc is listed",
+        "body": "Every doc in notes and thinking gets breadcrumbs: Notes and thinking, its\ntopic tab, then the section the index lists it under (work area, topic\ngroup member or type). Build guides start from Build guides. In HTML\nartefacts the breadcrumbs replace the back link when the page is served;\nthe files are unchanged. Index sections get ids so the last crumb lands on\nthe right table.",
+        "date": "2026-10-08",
+        "isoDate": "2026-10-08T09:48:06+01:00",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "3baea9412fcaad19dc89d641928eb6ee3d77f303",
+            "shortSha": "3baea94",
+            "subject": "feat(docs): breadcrumbs show where each doc is listed",
+            "isoDate": "2026-10-08T09:48:06+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3baea9412fcaad19dc89d641928eb6ee3d77f303"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "fix(docs): mark Build guides as the current section on a build guide",
+        "body": "",
+        "date": "2026-10-07",
+        "isoDate": "2026-10-07T14:18:33+01:00",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "af428875e6d8de2915dc9b296e5ce82feaa698e5",
+            "shortSha": "af42887",
+            "subject": "fix(docs): mark Build guides as the current section on a build guide",
+            "isoDate": "2026-10-07T14:18:33+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/af428875e6d8de2915dc9b296e5ce82feaa698e5"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "feat(docs): Build guides page, next to Bugs in the docs navigation",
@@ -8515,40 +8728,6 @@
             "subject": "docs(branding): the header's sign-out note is a design argument, not a spec",
             "isoDate": "2026-08-17T13:11:11+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4d96e71c77ace4a32d06d8fd901d4133b385c6b1"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(branding): the header takes sign out with the user, not beside it",
-        "body": "Why behind Entra ID an unauthenticated request never reaches a rendered\npage — the middleware redirects to the identity provider first — so every\npage carrying this header carries it for someone signed in, and a person\nwho is signed in always has a way out. Asking for `user` and `signOut`\nseparately made two params out of one state, and allowed two states that\ncannot happen: a signed-in person with no way out, and a sign-out link\nwith nobody signed in. It also left every call site deciding a link's\nwording and href that have one right answer.\n\n`user` is now `{ name, signOutUrl }` and renders the name and Sign out\ntogether. The guard is `{% if params.user %}`. Omit the object and no\naccount menu renders, which is what the pages that do render signed out —\npost sign-out, session expired — need.\n\nNo `signIn` param. There is no page in the service where a Sign in link\nin the header could be reached, so signing back in belongs in the body of\nthose two pages rather than in the chrome.\n\nGDS details that come with it: `signOutUrl` defaults to `/auth/signout`\nrather than a dead `#`; the link text is fixed at \"Sign out\", the style\nguide's verb; and the account menu stays a plain div, because a landmark\naround one action is a landmark a screen reader user reads past.\n\nThe rendered markup is unchanged for a signed-in page apart from the href.",
-        "date": "2026-08-17",
-        "isoDate": "2026-08-17T13:06:55+01:00",
-        "fileCount": 6,
-        "commits": [
-          {
-            "sha": "c27d88fe2063f78b3aafcfeae96a148b44177319",
-            "shortSha": "c27d88f",
-            "subject": "refactor(branding): the header takes sign out with the user, not beside it",
-            "isoDate": "2026-08-17T13:06:55+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c27d88fe2063f78b3aafcfeae96a148b44177319"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "revert(branding): drop the option 2 header arrangement",
-        "body": "Why we settled on one arrangement, so a second one on the site is a\nchoice nobody needs to make.\n\nRemoves the page, the component preview, the defra-internal-option-2\nbrand, the home page button and the .defra-internal--option-2 styles.\ndefraHeader loses serviceName and serviceUrl: the bar is the lock-up,\nthe person and Sign out, and the service name belongs to the service\nnavigation. layouts/main.njk goes back to a single branch.\n\nThe work that came with option 2 stays: the green navigation band, the\nGDS link mixins, and the regulator living only in the navigation's end\nslot. Docs, previews and pattern pages follow.",
-        "date": "2026-08-17",
-        "isoDate": "2026-08-17T11:43:54+01:00",
-        "fileCount": 14,
-        "commits": [
-          {
-            "sha": "7c3e2458fc8e26125e1d8a000b7af27e3fe78dcd",
-            "shortSha": "7c3e245",
-            "subject": "revert(branding): drop the option 2 header arrangement",
-            "isoDate": "2026-08-17T11:43:54+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7c3e2458fc8e26125e1d8a000b7af27e3fe78dcd"
           }
         ]
       }

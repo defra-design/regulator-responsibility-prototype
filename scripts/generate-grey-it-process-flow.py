@@ -24,10 +24,10 @@ CAP = '/docs/caseworking/product/direct-registrants-workflow'
 PMAP = '/docs/shared/overview/regulator-process-map'
 
 SRC = {
-    'cm1': (NEEDS, 'CM-1: notified about new work'),
-    'cm2': (NEEDS, 'CM-2: assign submissions'),
-    'cm3': (NEEDS, 'CM-3: workload across the team'),
-    'cm4': (NEEDS, 'CM-4: my work in one place'),
+    'cm1': (NEEDS, 'CWM-01: notified about new work'),
+    'cm2': (NEEDS, 'CWM-04: assign submissions'),
+    'cm3': (NEEDS, 'CWM-15: workload across the team'),
+    'cm4': (NEEDS, 'CWM-20: my work in one place'),
     'ai-scattered': (NEEDS, 'Active investigation (AI): all information on a producer in one place'),
     'ai-notes': (NEEDS, 'Active investigation (AI): history of activity and notes'),
     'xc-live': (NEEDS, 'Cross-cutting (XC): see live data'),

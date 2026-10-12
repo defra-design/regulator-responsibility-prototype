@@ -252,7 +252,7 @@
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell id-col">12</td>
                   <td class="govuk-table__cell">Visibility of resubmitted registration data</td>
-                  <td class="govuk-table__cell">AI-3, AI-4
+                  <td class="govuk-table__cell">INV-05, INV-06
                     <span class="ref">See how a producer is progressing with submissions within a relevant year; see the history of a producer's activity and notes</span></td>
                   <td class="govuk-table__cell"><span class="status status--good">Designed</span></td>
                   <td class="govuk-table__cell">Re-submissions are modelled in <code>submissions.json</code> and <code>certificates.json</code> and surfaced across caseworking, certificates of compliance and the CDP migration options. The rule that an original is either Refused or Cancelled, and that the producer's current record carries the re-submission's status, is already worked through. This ask has a design answer waiting.</td>
@@ -261,7 +261,7 @@
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell id-col">17</td>
                   <td class="govuk-table__cell">Regulator views aligned to producer experience</td>
-                  <td class="govuk-table__cell">AI-2, EC-1
+                  <td class="govuk-table__cell">INV-02, INV-08
                     <span class="ref">See all information on a producer in one place; see current contact details for a producer</span></td>
                   <td class="govuk-table__cell"><span class="status status--good">Designed</span></td>
                   <td class="govuk-table__cell">Exists in two versions under <code>v3/caseworking/producer-view/</code> and within compliance checking. The log calls this "needs investigation" — the investigation has largely been done and can be shown rather than started.</td>
@@ -270,25 +270,25 @@
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell id-col">19</td>
                   <td class="govuk-table__cell">Risk profiling capability</td>
-                  <td class="govuk-table__cell">MA-1, MA-2, MA-4
+                  <td class="govuk-table__cell">MON-01, MON-02, MON-03
                     <span class="ref">Flags for differences in data comparisons; differences across the programme; data checks to be configurable</span></td>
                   <td class="govuk-table__cell"><span class="status status--warn">Partly designed</span></td>
-                  <td class="govuk-table__cell">Flagging and comparison are built — the compliance-checking checklist and the data comparison work cover MA-1 and MA-2. Risk profiling as a capability is not: nothing in the prototype models a risk score or profile, and the data and risk profiling journey map was archived in July 2026. Configurable checks (MA-4) remain unmet.</td>
+                  <td class="govuk-table__cell">Flagging and comparison are built — the compliance-checking checklist and the data comparison work cover MON-01 and MON-02. Risk profiling as a capability is not: nothing in the prototype models a risk score or profile, and the data and risk profiling journey map was archived in July 2026. Configurable checks (MON-03) remain unmet.</td>
                 </tr>
 
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell id-col">5</td>
                   <td class="govuk-table__cell">Fee handling, including resubmissions</td>
-                  <td class="govuk-table__cell">AI-5, MA-5, MA-6
+                  <td class="govuk-table__cell">INV-07, MON-04, MON-05
                     <span class="ref">See the details of a producer's payment; see an overview of all payments; know when a payment is overdue</span></td>
                   <td class="govuk-table__cell"><span class="status status--warn">Partly designed</span></td>
-                  <td class="govuk-table__cell">Payment detail and summary views exist in two places — <code>v3/compliance-checks/</code> and <code>v3/caseworking/compliance-checking/</code>. What the ask is about — whether the fee charged is correct, and how a resubmission is charged — is calculation, not presentation, and we have not designed it. The payments overview (MA-5) and overdue alerting (MA-6) are still open.</td>
+                  <td class="govuk-table__cell">Payment detail and summary views exist in two places — <code>v3/compliance-checks/</code> and <code>v3/caseworking/compliance-checking/</code>. What the ask is about — whether the fee charged is correct, and how a resubmission is charged — is calculation, not presentation, and we have not designed it. The payments overview (MON-04) and overdue alerting (MON-05) are still open.</td>
                 </tr>
 
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell id-col">J5</td>
                   <td class="govuk-table__cell">Digital handling for personal data changes</td>
-                  <td class="govuk-table__cell">EC-1, EC-5
+                  <td class="govuk-table__cell">INV-08, ENG-04
                     <span class="ref">See current contact details for a producer; notify producers and schemes of actions taken by the regulator</span></td>
                   <td class="govuk-table__cell"><span class="status status--warn">Partly designed</span></td>
                   <td class="govuk-table__cell">Account and enrolment surfaces exist — <code>v3/manage-account/</code> and the enrolment allocation mirror. Neither models a personal data change arriving, being actioned on the regulator UI, or notifying anyone. The surfaces to hang it on are there.</td>
@@ -306,7 +306,7 @@
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell id-col">J7</td>
                   <td class="govuk-table__cell">Transfer functionality in regulator workflows</td>
-                  <td class="govuk-table__cell">CM-2, CM-2.5, CM-2.8, CM-2.9
+                  <td class="govuk-table__cell">CWM-04, CWM-06, CWM-08, CWM-09
                     <span class="ref">Assign submissions to myself or others; assign to an area team; unassign; allocate producers based on location</span></td>
                   <td class="govuk-table__cell"><span class="status status--bad">Not explored</span></td>
                   <td class="govuk-table__cell">Depends what "transfer" means. If it is moving a case between caseworkers, allocation covers it across five mirrors, including unassign and reassign. If it is transfer between nations or regulators, it is not designed and cuts against the current rule that allocation stays within a caseworker's own nation. Worth settling before anyone estimates it.</td>
@@ -315,7 +315,7 @@
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell id-col">11</td>
                   <td class="govuk-table__cell">Performance and reliability of regulator service</td>
-                  <td class="govuk-table__cell">XC-1, XC-2
+                  <td class="govuk-table__cell">NFR-01, NFR-02
                     <span class="ref">See 'live' data; trust the data</span></td>
                   <td class="govuk-table__cell"><span class="status status--grey">Not ours</span></td>
                   <td class="govuk-table__cell">Non-functional. A prototype cannot answer it, but it sits underneath the cross-cutting needs: caseworkers cannot trust data they cannot load. Relevant as context for why the needs are unmet, not as something to design.</td>

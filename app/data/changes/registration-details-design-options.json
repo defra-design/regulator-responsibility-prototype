@@ -9,9 +9,9 @@
   "date": "2026-08-24",
   "why": "The registration details page is one long scroll, and it holds no compliance-checking support — the real work of a registration review. Two design options explore how to fix that; the current page is unchanged and both options are built alongside it.\n\n**Option 1 — sectioned details**\n\n- The page splits into five sections behind a sub-navigation: submission details, compliance checks, payment details, submission history and decision.\n- The organisation overview sits in a full-bleed light grey header band above the navigation, with the back link inside it; the grant, query and refuse actions have their own Decision section, admin user only.\n- The compliance checks section is a read-only view of the registration checklist's three bands — checked by the system, flags to review and checks to do — with the Compare data tool at the top.\n\n**Option 2 — task list**\n\n- The compliance checklist becomes the page: the real EA registration checklist's 28 checks, organised into the source checklist's own groupings. A sub-navigation splits it from the compact submission-details overview.\n- Each task opens a check page carrying the verbatim check text and the submission data that check reads.\n- Automated checks run for real against Companies House — company name, number, type, registered address, and whether each approved and delegated person is a current officer. Passing tasks show a green tick Verified tag; judgement checks carry a Review tag with a mark-as-reviewed action; group and subsidiary checks resolve Not applicable for non-group producers.\n- The final Decision task (grant or refuse) cannot start until every task is verified, reviewed or not applicable.\n\n**Open questions**\n\n- Which rollup rule for a task's Verified tag: all checks on the page must verify (built), or a looser rule so more rows read as automated?\n- Turnover, tonnage, SIC code and several address fields do not exist in the prototype data yet, so those checks always show Review.",
   "needs": [
-    "MA-3",
-    "CM-2.1",
-    "CM-2.3"
+    "INV-03",
+    "CWM-05",
+    "CWM-19"
   ],
   "pages": [
     {

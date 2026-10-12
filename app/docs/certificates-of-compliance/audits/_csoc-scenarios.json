@@ -46,7 +46,7 @@
       "preconditions": "Default data",
       "steps": "Search 'Covestro', then '100032', then '10003'.",
       "expected": "Each search finds COVESTRO UK LIMITED. Name search ignores case. Counts reflect the results.",
-      "source": "ITERATION_1_REQUIREMENTS.html Req 7; regulator-user-needs CM-2.4",
+      "source": "ITERATION_1_REQUIREMENTS.html Req 7; regulator-user-needs CWM-02",
       "sourceKind": "grounded",
       "exampleUrl": "/v3/certificates-of-compliance/main/certificates?mvp-coc-search=100032",
       "lenses": [
@@ -228,7 +228,7 @@
       "preconditions": "Direct producers Pending tab, many rows",
       "steps": "Sort each column header in both directions. Try Organisation name and Organisation ID.",
       "expected": "Recycling obligations sorts Met/Not met. Percentage met sorts by number. Date submitted sorts by real date, newest first by default. ITERATION_1 asks for the organisation column to sort, but name and ID are not sortable in the prototype. The sort orders for obligation and status are 'XXX' in the requirement, so still to agree.",
-      "source": "ITERATION_1_REQUIREMENTS.html Req 8, 10, 11, 12; coc-submissions-tabs/template.njk aria-sort; regulator-user-needs CM-3.2",
+      "source": "ITERATION_1_REQUIREMENTS.html Req 8, 10, 11, 12; coc-submissions-tabs/template.njk aria-sort; regulator-user-needs CWM-12",
       "sourceKind": "grounded",
       "exampleUrl": "/v3/certificates-of-compliance/main/certificates?mvp-coc-tab=pending",
       "lenses": [
@@ -289,7 +289,7 @@
       "preconditions": "Raynor Foods Ltd (100049): Not submitted, live materials met (100%), no history, signer on record.",
       "steps": "Open the Not submitted tab, then certificate-details?orgId=100049.",
       "expected": "Tab row: no Date submitted, Met, 100%. Details in the monitoring state: grey Not submitted tag, inset says the information will update. No Submitted on row and no Name on account row. Declaration 'No data'. Recycling obligations shows live figures. Current year 'No previous submissions'. Previous years 3 rows. No Accept or Cancel buttons.",
-      "source": "csoc-states.model.json C12, R3, R13; ITERATION_1_REQUIREMENTS.html Req 2, Req 3; detail-body.njk isMonitoring; regulator-user-needs AI-3, XC-1",
+      "source": "csoc-states.model.json C12, R3, R13; ITERATION_1_REQUIREMENTS.html Req 2, Req 3; detail-body.njk isMonitoring; regulator-user-needs INV-05, NFR-01",
       "sourceKind": "grounded",
       "exampleUrl": "/v3/certificates-of-compliance/main/certificate-details?orgId=100049",
       "lenses": [
@@ -1509,7 +1509,7 @@
       "preconditions": "Canon Europa NV (105300), or one cancelled in the session",
       "steps": "Details > 'View the email sent to <org>' > Back.",
       "expected": "Email gives the reason, its note, and says to resubmit before 31 January of the year after the compliance year. Back returns to details.",
-      "source": "ITERATION_1_REQUIREMENTS.html Req 20, Req 23; regulator-user-needs EC-5; email-cancelled.njk",
+      "source": "ITERATION_1_REQUIREMENTS.html Req 20, Req 23; regulator-user-needs ENG-04; email-cancelled.njk",
       "sourceKind": "grounded",
       "exampleUrl": "/v3/certificates-of-compliance/main/email-cancelled?orgId=105300",
       "lenses": [
