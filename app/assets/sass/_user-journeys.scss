@@ -24,6 +24,14 @@ $app-uj-image-height: 250px;
   }
 }
 
+// Both panes must be a positioned ancestor: the visually hidden text inside
+// each screenshot and download link is absolutely positioned, and without
+// this it sits outside the pane's overflow and stretches the whole page
+// sideways
+.app-uj-pane {
+  position: relative;
+}
+
 .app-uj-table {
   border-collapse: separate;
   border-spacing: 0;
@@ -213,6 +221,12 @@ $app-uj-image-height: 250px;
   .govuk-heading-m {
     margin-bottom: 0;
   }
+}
+
+// Tags in the grid and the journey head sit among 16px text, so they match it
+.app-uj-table .govuk-tag,
+.app-uj-head .govuk-tag {
+  @include govuk-font-size($size: 16);
 }
 
 .app-uj-head__initiative {
