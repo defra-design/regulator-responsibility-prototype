@@ -1,0 +1,700 @@
+{
+  "flow": "app/docs/cdp-across-journeys/flows/regulator-journeys.flow.json",
+  "defaults": {
+    "team": "pEPR",
+    "initiative": null,
+    "maxHeight": 1400,
+    "imageFormat": "jpeg",
+    "imageQuality": 0.8
+  },
+  "journeys": [
+    {
+      "slug": "rpd-invite-a-team-member",
+      "name": "RPD - Invite a team member",
+      "view": "current",
+      "scenario": "Invite a team member",
+      "steps": [
+        {
+          "touchpointId": "WCE-60",
+          "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
+        },
+        {
+          "touchpointId": "WCE-547",
+          "description": "She enters her username and password, and signs in."
+        },
+        {
+          "screen": "team",
+          "touchpointId": "WCE-563",
+          "description": "She opens Manage your account and sees the list of people on her team. She selects to add a team member."
+        },
+        {
+          "screen": "email",
+          "touchpointId": "WCE-563",
+          "description": "She enters her new colleague's email address."
+        },
+        {
+          "screen": "type",
+          "touchpointId": "WCE-563",
+          "description": "She chooses the type of user account the colleague needs."
+        },
+        {
+          "screen": "check",
+          "touchpointId": "WCE-563",
+          "description": "She checks the invitation details, then sends the invitation."
+        },
+        {
+          "screen": "sent",
+          "touchpointId": "WCE-563",
+          "description": "The team list shows that the invitation has been sent."
+        },
+        {
+          "touchpointId": "WCE-128",
+          "description": "Her colleague receives an email inviting them to the service."
+        }
+      ]
+    },
+    {
+      "slug": "rpd-remove-a-team-member",
+      "name": "RPD - Remove a team member",
+      "view": "current",
+      "scenario": "Remove a team member",
+      "steps": [
+        {
+          "touchpointId": "WCE-60",
+          "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
+        },
+        {
+          "touchpointId": "WCE-547",
+          "description": "She enters her username and password, and signs in."
+        },
+        {
+          "screen": "team",
+          "touchpointId": "WCE-554",
+          "description": "She opens Manage your account and finds the colleague who has left the team. She selects Remove."
+        },
+        {
+          "screen": "remove",
+          "touchpointId": "WCE-554",
+          "description": "She confirms that she wants to remove them."
+        },
+        {
+          "screen": "removed",
+          "touchpointId": "WCE-554",
+          "description": "The colleague no longer appears in the team list."
+        }
+      ]
+    },
+    {
+      "slug": "rpd-accept-an-application",
+      "name": "RPD - Accept an application for an approved or delegated person",
+      "view": "current",
+      "scenario": "Accept an application",
+      "steps": [
+        {
+          "touchpointId": "WCE-60",
+          "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
+        },
+        {
+          "touchpointId": "WCE-547",
+          "description": "She enters her username and password, and signs in."
+        },
+        {
+          "screen": "list",
+          "touchpointId": "WCE-612",
+          "description": "She opens Applications for approved and delegated people. The pending applications are listed. She selects one to view."
+        },
+        {
+          "screen": "details",
+          "touchpointId": "WCE-559",
+          "description": "The details of the organisation and the person appear on her screen. She checks them against Companies House, and is satisfied they match."
+        },
+        {
+          "screen": "accepted",
+          "touchpointId": "WCE-559",
+          "description": "She selects Accept. A banner confirms that the application has been accepted."
+        },
+        {
+          "touchpointId": "WCE-127",
+          "description": "The system sends an email to the producer."
+        },
+        {
+          "touchpointId": "WCE-128",
+          "description": "Dean opens an email telling him his application has been accepted."
+        }
+      ]
+    },
+    {
+      "slug": "rpd-reject-an-application",
+      "name": "RPD - Reject an application for an approved or delegated person",
+      "view": "current",
+      "scenario": "Reject an application",
+      "steps": [
+        {
+          "touchpointId": "WCE-60",
+          "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
+        },
+        {
+          "touchpointId": "WCE-547",
+          "description": "She enters her username and password, and signs in."
+        },
+        {
+          "screen": "list",
+          "touchpointId": "WCE-612",
+          "description": "She opens Applications for approved and delegated people and selects a pending application to view."
+        },
+        {
+          "screen": "details",
+          "touchpointId": "WCE-559",
+          "description": "The details of the organisation and the person appear on her screen. She checks the person at Companies House, finds no match, and selects Reject."
+        },
+        {
+          "screen": "reason",
+          "touchpointId": "WCE-559",
+          "description": "She gives the reason for rejecting the application and continues."
+        },
+        {
+          "screen": "rejected",
+          "touchpointId": "WCE-559",
+          "description": "The application is now rejected."
+        },
+        {
+          "touchpointId": "WCE-127",
+          "description": "The system sends an email to the producer."
+        },
+        {
+          "touchpointId": "WCE-128",
+          "description": "Dean opens an email telling him his application has been rejected, and why."
+        }
+      ]
+    },
+    {
+      "slug": "rpd-grant-a-registration",
+      "name": "RPD - Grant a registration",
+      "view": "current",
+      "scenario": "Grant a registration",
+      "steps": [
+        {
+          "touchpointId": "WCE-60",
+          "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
+        },
+        {
+          "touchpointId": "WCE-547",
+          "description": "She enters her username and password, and signs in."
+        },
+        {
+          "screen": "list",
+          "touchpointId": "WCE-612",
+          "description": "She opens Manage registration submissions. The pending registrations are listed. She selects one to check."
+        },
+        {
+          "screen": "details",
+          "touchpointId": "WCE-100",
+          "description": "The registration details appear on her screen. She checks the organisation and the submission."
+        },
+        {
+          "screen": "grant",
+          "touchpointId": "WCE-101",
+          "description": "When she is satisfied, she selects to grant the registration and confirms."
+        },
+        {
+          "screen": "granted",
+          "touchpointId": "WCE-101",
+          "description": "The registration is now granted."
+        },
+        {
+          "touchpointId": "WCE-127",
+          "description": "The system sends an email to the producer."
+        },
+        {
+          "touchpointId": "WCE-102",
+          "description": "Dean opens an email telling him the registration has been granted."
+        }
+      ]
+    },
+    {
+      "slug": "rpd-query-a-registration",
+      "name": "RPD - Query a registration",
+      "view": "current",
+      "scenario": "Query a registration",
+      "steps": [
+        {
+          "touchpointId": "WCE-60",
+          "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
+        },
+        {
+          "touchpointId": "WCE-547",
+          "description": "She enters her username and password, and signs in."
+        },
+        {
+          "screen": "details",
+          "touchpointId": "WCE-100",
+          "description": "She opens a pending registration. Something in the submission does not match what she expects, so she selects to query it."
+        },
+        {
+          "screen": "query",
+          "touchpointId": "WCE-108",
+          "description": "She explains what she needs the producer to clarify and continues."
+        },
+        {
+          "screen": "queried",
+          "touchpointId": "WCE-108",
+          "description": "The registration is now queried, and waits for the producer to respond."
+        },
+        {
+          "touchpointId": "WCE-127",
+          "description": "The system sends an email to the producer."
+        },
+        {
+          "touchpointId": "WCE-109",
+          "description": "Dean opens an email telling him the regulator has a query about his registration."
+        }
+      ]
+    },
+    {
+      "slug": "rpd-refuse-a-registration",
+      "name": "RPD - Refuse a registration",
+      "view": "current",
+      "scenario": "Refuse a registration",
+      "steps": [
+        {
+          "touchpointId": "WCE-60",
+          "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
+        },
+        {
+          "touchpointId": "WCE-547",
+          "description": "She enters her username and password, and signs in."
+        },
+        {
+          "screen": "details",
+          "touchpointId": "WCE-100",
+          "description": "She opens a pending registration. The organisation does not meet the requirements, so she selects to refuse it."
+        },
+        {
+          "screen": "refuse",
+          "touchpointId": "WCE-101",
+          "description": "She gives the reason for refusing the registration and continues."
+        },
+        {
+          "screen": "refused",
+          "touchpointId": "WCE-101",
+          "description": "The registration is now refused."
+        },
+        {
+          "touchpointId": "WCE-127",
+          "description": "The system sends an email to the producer."
+        },
+        {
+          "touchpointId": "WCE-102",
+          "description": "Dean opens an email telling him the registration has been refused, and why."
+        }
+      ]
+    },
+    {
+      "slug": "rpd-accept-packaging-data",
+      "name": "RPD - Accept a packaging data submission",
+      "view": "current",
+      "scenario": "Accept a submission",
+      "steps": [
+        {
+          "touchpointId": "WCE-60",
+          "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
+        },
+        {
+          "touchpointId": "WCE-547",
+          "description": "She enters her username and password, and signs in."
+        },
+        {
+          "screen": "list",
+          "touchpointId": "WCE-612",
+          "description": "She opens Manage packaging data submissions. The pending submissions are listed. She selects one to check."
+        },
+        {
+          "screen": "details",
+          "touchpointId": "WCE-107",
+          "description": "The submission details appear on her screen. She checks the data the producer has reported."
+        },
+        {
+          "screen": "accept",
+          "touchpointId": "WCE-108",
+          "description": "When she is satisfied, she selects Accept and confirms."
+        },
+        {
+          "screen": "accepted",
+          "touchpointId": "WCE-108",
+          "description": "She returns to the list. A banner confirms the submission has been accepted."
+        },
+        {
+          "touchpointId": "WCE-127",
+          "description": "The system sends an email to the producer."
+        },
+        {
+          "touchpointId": "WCE-109",
+          "description": "Dean opens an email telling him his packaging data has been accepted."
+        }
+      ],
+      "group": "Manage packaging data submissions"
+    },
+    {
+      "slug": "rpd-reject-packaging-data",
+      "name": "RPD - Reject a packaging data submission",
+      "view": "current",
+      "scenario": "Reject a submission",
+      "steps": [
+        {
+          "touchpointId": "WCE-60",
+          "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
+        },
+        {
+          "touchpointId": "WCE-547",
+          "description": "She enters her username and password, and signs in."
+        },
+        {
+          "screen": "details",
+          "touchpointId": "WCE-107",
+          "description": "She opens a pending packaging data submission. The data does not look right, so she selects Reject."
+        },
+        {
+          "screen": "reject",
+          "touchpointId": "WCE-108",
+          "description": "She gives the reason for rejecting the submission and continues."
+        },
+        {
+          "screen": "rejected",
+          "touchpointId": "WCE-108",
+          "description": "She returns to the list. A banner confirms the submission has been rejected."
+        },
+        {
+          "touchpointId": "WCE-127",
+          "description": "The system sends an email to the producer."
+        },
+        {
+          "touchpointId": "WCE-109",
+          "description": "Dean opens an email telling him his packaging data has been rejected, and what he needs to change."
+        }
+      ],
+      "group": "Manage packaging data submissions"
+    },
+    {
+      "slug": "rpd-accept-organisation-details",
+      "name": "RPD - Accept an organisation details submission",
+      "view": "current",
+      "scenario": "Accept a submission",
+      "steps": [
+        {
+          "touchpointId": "WCE-60",
+          "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
+        },
+        {
+          "touchpointId": "WCE-547",
+          "description": "She enters her username and password, and signs in."
+        },
+        {
+          "screen": "list",
+          "touchpointId": "WCE-612",
+          "description": "She opens Manage organisation details submissions. The pending submissions are listed. She selects one to check."
+        },
+        {
+          "screen": "details",
+          "touchpointId": "WCE-107",
+          "description": "The submission details appear on her screen. She checks the organisation details the producer has reported."
+        },
+        {
+          "screen": "decide",
+          "touchpointId": "WCE-108",
+          "description": "When she is satisfied, she selects Accept and confirms."
+        },
+        {
+          "screen": "back",
+          "touchpointId": "WCE-108",
+          "description": "She returns to the list. A banner confirms the submission has been accepted."
+        },
+        {
+          "touchpointId": "WCE-127",
+          "description": "The system sends an email to the producer."
+        },
+        {
+          "touchpointId": "WCE-109",
+          "description": "Dean opens an email telling him his organisation details have been accepted."
+        }
+      ],
+      "group": "Manage organisation details submissions"
+    },
+    {
+      "slug": "rpd-reject-organisation-details",
+      "name": "RPD - Reject an organisation details submission",
+      "view": "current",
+      "scenario": "Reject a submission",
+      "steps": [
+        {
+          "touchpointId": "WCE-60",
+          "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
+        },
+        {
+          "touchpointId": "WCE-547",
+          "description": "She enters her username and password, and signs in."
+        },
+        {
+          "screen": "list",
+          "touchpointId": "WCE-612",
+          "description": "She opens Manage organisation details submissions and selects a pending submission to check."
+        },
+        {
+          "screen": "details",
+          "touchpointId": "WCE-107",
+          "description": "The submission details appear on her screen. The details do not match what she expects, so she selects Reject."
+        },
+        {
+          "screen": "decide",
+          "touchpointId": "WCE-108",
+          "description": "She gives the reason for rejecting the submission and continues."
+        },
+        {
+          "screen": "back",
+          "touchpointId": "WCE-108",
+          "description": "She returns to the list. A banner confirms the submission has been rejected."
+        },
+        {
+          "touchpointId": "WCE-127",
+          "description": "The system sends an email to the producer."
+        },
+        {
+          "touchpointId": "WCE-109",
+          "description": "Dean opens an email telling him his organisation details have been rejected, and what he needs to change."
+        }
+      ],
+      "group": "Manage organisation details submissions"
+    },
+    {
+      "slug": "rpd-remove-approved-person-none-nominated",
+      "name": "RPD - Remove the approved person, no one nominated",
+      "view": "current",
+      "scenario": "Remove the approved person, none nominated",
+      "steps": [
+        {
+          "touchpointId": "WCE-60",
+          "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
+        },
+        {
+          "touchpointId": "WCE-547",
+          "description": "She enters her username and password, and signs in."
+        },
+        {
+          "screen": "search",
+          "touchpointId": "WCE-561",
+          "description": "A producer has told the regulator that their approved person has left. She goes to the Manage organisation and their approved person section, and searches for the organisation."
+        },
+        {
+          "screen": "results",
+          "touchpointId": "WCE-561",
+          "description": "She finds the organisation in the results and opens it."
+        },
+        {
+          "screen": "org",
+          "touchpointId": "WCE-561",
+          "description": "On the approved person tab she selects Remove."
+        },
+        {
+          "screen": "confirm",
+          "touchpointId": "WCE-561",
+          "description": "She confirms that she wants to remove the approved person."
+        },
+        {
+          "screen": "nominated",
+          "touchpointId": "WCE-561",
+          "description": "The producer has not nominated anyone new yet, so she selects No."
+        },
+        {
+          "screen": "check",
+          "touchpointId": "WCE-561",
+          "description": "She checks her answers and confirms."
+        },
+        {
+          "screen": "done",
+          "touchpointId": "WCE-561",
+          "description": "The approved person has been removed. The organisation has no approved person until someone new is nominated."
+        },
+        {
+          "touchpointId": "WCE-127",
+          "description": "The system sends an email to the producer."
+        }
+      ]
+    },
+    {
+      "slug": "rpd-remove-approved-person-new-nominated",
+      "name": "RPD - Remove the approved person, someone new nominated",
+      "view": "current",
+      "scenario": "Remove the approved person, someone new nominated",
+      "steps": [
+        {
+          "touchpointId": "WCE-60",
+          "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
+        },
+        {
+          "touchpointId": "WCE-547",
+          "description": "She enters her username and password, and signs in."
+        },
+        {
+          "screen": "search",
+          "touchpointId": "WCE-561",
+          "description": "A producer has told the regulator that their approved person is changing. She goes to the Manage organisation and their approved person section, and searches for the organisation."
+        },
+        {
+          "screen": "results",
+          "touchpointId": "WCE-561",
+          "description": "She finds the organisation in the results and opens it."
+        },
+        {
+          "screen": "org",
+          "touchpointId": "WCE-561",
+          "description": "On the approved person tab she selects Remove."
+        },
+        {
+          "screen": "confirm",
+          "touchpointId": "WCE-561",
+          "description": "She confirms that she wants to remove the approved person."
+        },
+        {
+          "screen": "nominated",
+          "touchpointId": "WCE-561",
+          "description": "The producer has nominated someone new, so she selects Yes."
+        },
+        {
+          "screen": "select",
+          "touchpointId": "WCE-561",
+          "description": "The nominated person is not already linked to the organisation, so she selects Someone new."
+        },
+        {
+          "screen": "name",
+          "touchpointId": "WCE-561",
+          "description": "She enters the new person's name."
+        },
+        {
+          "screen": "email",
+          "touchpointId": "WCE-561",
+          "description": "She enters the new person's email address."
+        },
+        {
+          "screen": "check",
+          "touchpointId": "WCE-561",
+          "description": "She checks her answers and confirms."
+        },
+        {
+          "screen": "done",
+          "touchpointId": "WCE-561",
+          "description": "The approved person has been removed and the new person has been invited."
+        },
+        {
+          "touchpointId": "WCE-127",
+          "description": "The system sends an email inviting the new approved person to the service."
+        }
+      ]
+    },
+    {
+      "slug": "rpd-accept-a-certificate",
+      "name": "RPD - Accept a certificate or statement of compliance",
+      "view": "current",
+      "scenario": "Accept a certificate",
+      "steps": [
+        {
+          "touchpointId": "WCE-60",
+          "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
+        },
+        {
+          "touchpointId": "WCE-547",
+          "description": "She enters her username and password, and signs in."
+        },
+        {
+          "screen": "list",
+          "touchpointId": "WCE-612",
+          "description": "She opens View certificates and statements of compliance. The pending certificates are listed. She selects an organisation to check."
+        },
+        {
+          "screen": "details",
+          "touchpointId": "WCE-108",
+          "description": "The certificate details appear on her screen. She checks the declaration and the obligations the producer has reported."
+        },
+        {
+          "screen": "accept",
+          "touchpointId": "WCE-108",
+          "description": "When she is satisfied, she selects to accept the certificate and confirms."
+        },
+        {
+          "touchpointId": "WCE-108",
+          "description": "The certificate is now accepted."
+        },
+        {
+          "touchpointId": "WCE-127",
+          "description": "The system sends an email to the producer."
+        },
+        {
+          "touchpointId": "WCE-109",
+          "description": "Dean opens an email telling him his certificate has been accepted."
+        }
+      ]
+    },
+    {
+      "slug": "rpd-cancel-a-certificate",
+      "name": "RPD - Cancel a certificate or statement of compliance",
+      "view": "current",
+      "scenario": "Cancel a certificate",
+      "steps": [
+        {
+          "touchpointId": "WCE-60",
+          "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
+        },
+        {
+          "touchpointId": "WCE-547",
+          "description": "She enters her username and password, and signs in."
+        },
+        {
+          "screen": "details",
+          "touchpointId": "WCE-108",
+          "description": "She opens a pending certificate. Something in the declaration is wrong, so she selects to cancel it."
+        },
+        {
+          "screen": "cancel",
+          "touchpointId": "WCE-108",
+          "description": "She gives the reason for cancelling the certificate and continues."
+        },
+        {
+          "touchpointId": "WCE-108",
+          "description": "The certificate is now cancelled."
+        },
+        {
+          "touchpointId": "WCE-127",
+          "description": "The system sends an email to the producer."
+        },
+        {
+          "touchpointId": "WCE-109",
+          "description": "Dean opens an email telling him his certificate has been cancelled and why, and that he must submit a new one."
+        }
+      ]
+    },
+    {
+      "slug": "rpd-view-submission-history",
+      "name": "RPD - View a certificate's submission history",
+      "view": "current",
+      "scenario": "Submission history",
+      "steps": [
+        {
+          "touchpointId": "WCE-60",
+          "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
+        },
+        {
+          "touchpointId": "WCE-547",
+          "description": "She enters her username and password, and signs in."
+        },
+        {
+          "screen": "details",
+          "touchpointId": "WCE-172",
+          "description": "She opens a certificate that was cancelled earlier in the year and re-submitted. She selects Submission history."
+        },
+        {
+          "screen": "cancelled",
+          "touchpointId": "WCE-172",
+          "description": "She opens the cancelled submission to see what was declared before and why it was cancelled."
+        }
+      ]
+    }
+  ]
+}

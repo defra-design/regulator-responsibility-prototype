@@ -1,0 +1,37 @@
+# WCE user journeys
+
+Builds the user-journey file that the Waste and Circular Economy service mapping
+tool (`wce-service-map-<date>.html`, kept by Jackie Brownlee) imports, from the
+prototype's own flow models. Nothing is hand-captured: each journey names a
+scenario in a `.flow.json` and the exporter drives the prototype, or copies the
+committed live-service screenshots, with the userflow-diagram skill's capture
+script.
+
+```
+node scripts/wce-journeys/export.js                  # every journey in journeys.json
+node scripts/wce-journeys/export.js --only rpd-grant-a-registration
+node scripts/wce-journeys/export.js --out ~/Downloads/wce-journeys --format png
+```
+
+Output: `exports/wce-journeys/<slug>.json` (one journey each) and
+`exports/wce-journeys/wce-user-journeys-<date>.json` (all of them). Send the
+bundle to Jackie; the tool merges journeys by id, and ids are derived from the
+slug, so a re-export replaces a journey rather than adding a second copy.
+
+## Files
+
+- `journeys.json` — the manifest. Per journey: `slug`, `name`, `view` and
+  `scenario` (and `group` when the scenario name repeats) in the flow model, and
+  the `steps`. A step with `screen` takes that flow step's screenshot; a step
+  without one is narrative only.
+- `touchpoints.json` — the tool's touchpoint catalogue (id, name, step, stage)
+  and its service team and initiative lists, extracted from the HTML. Every
+  step's `touchpointId` must be in it, or the tool drops the step silently.
+  Re-extract when Jackie shares a new version of the tool.
+- `export.js` — the exporter.
+
+## Limits
+
+The tool refuses a file over 50MB and the main journey file is already about
+40MB, so images are 1x, cropped to `maxHeight` CSS px and JPEG by default.
+The 16 regulator journeys come to about 6MB.
