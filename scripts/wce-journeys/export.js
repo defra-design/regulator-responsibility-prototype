@@ -173,7 +173,11 @@ async function main () {
           if (keepImages) fs.writeFileSync(path.join(outDir, j.slug + '--' + (i + 1) + '-' + s.screen + '.' + (format === 'jpeg' ? 'jpg' : 'png')), Buffer.from(img.url.split(',')[1], 'base64'))
         }
       }
-      steps.push({ id: uuidv5(j.slug + '/' + i), touchpointId: s.touchpointId, description: s.description == null ? null : s.description, image: image })
+      const step = { id: uuidv5(j.slug + '/' + i), touchpointId: s.touchpointId, description: s.description == null ? null : s.description, image: image }
+      // Not part of the tool's format: its importer drops unknown fields. The
+      // prototype's own page uses it to mark steps done outside the service.
+      if (s.offSystem) step.offSystem = true
+      steps.push(step)
     }
     const journey = { id: uuidv5(j.slug), name: j.name, team: j.team || defaults.team, initiative: j.initiative === undefined ? defaults.initiative : j.initiative, steps: steps }
     if (catalogue.serviceTeams.indexOf(journey.team) === -1) problems.push(j.slug + ': team "' + journey.team + '" is not one of the tool\'s service teams')

@@ -125,6 +125,7 @@ function listJourneys () {
         stepId: tp ? tp.stepId : null,
         step: tp ? tp.step : null,
         description: s.description,
+        offSystem: Boolean(s.offSystem),
         hasImage: Boolean(s.image),
         imageHref: s.image ? base + '/steps/' + encodeURIComponent(s.id) + '/image' : null,
         imageAlt: s.image ? s.image.alt : null

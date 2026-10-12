@@ -23,7 +23,10 @@ slug, so a re-export replaces a journey rather than adding a second copy.
 - `journeys.json` — the manifest. Per journey: `slug`, `name`, `view` and
   `scenario` (and `group` when the scenario name repeats) in the flow model, and
   the `steps`. A step with `screen` takes that flow step's screenshot; a step
-  without one is narrative only.
+  without one is narrative only. `offSystem: true` marks work done outside the
+  service (the workload tracker, checklists, Companies House, email); the
+  prototype's page tags those steps, the tool ignores the flag. `source` names
+  the research the step comes from and is not exported.
 - `app/data/wce-touchpoints.json` — the tool's touchpoint catalogue (id, name, step, stage)
   and its service team and initiative lists, extracted from the HTML. Every
   step's `touchpointId` must be in it, or the tool drops the step silently.

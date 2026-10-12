@@ -11,6 +11,19 @@ $app-uj-label-width: 140px;
 $app-uj-column-width: 320px;
 $app-uj-image-height: 250px;
 
+// The page's width container runs to the viewport, keeping the GOV.UK gutters,
+// so the journey grids get the whole screen
+.app-width-container--full {
+  max-width: none;
+
+  // Above 1020px GOV.UK centres the container with auto margins, which with
+  // no max-width would leave no gutter at all
+  @include govuk-media-query($from: 1020px) {
+    margin-right: govuk-spacing(6);
+    margin-left: govuk-spacing(6);
+  }
+}
+
 .app-uj-table {
   border-collapse: separate;
   border-spacing: 0;

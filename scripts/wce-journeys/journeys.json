@@ -91,12 +91,35 @@
       "scenario": "Accept an application",
       "steps": [
         {
+          "touchpointId": "WCE-612",
+          "description": "Rachel, the team leader, signs in to the service and checks each area for new submissions. The service does not tell the team when something new arrives.",
+          "source": "grey-it-process-flow step 1; CWM-01"
+        },
+        {
+          "touchpointId": "WCE-612",
+          "description": "She pulls the new submissions out of the service into a spreadsheet. Power BI copies of the data are 2 to 3 days old, so she works from the live data in the service.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 2"
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "She adds each submission to the workload tracker spreadsheet on SharePoint and assigns it to a caseworker.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 3; CWM-04, CWM-15"
+        },
+        {
           "touchpointId": "WCE-60",
           "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
         },
         {
           "touchpointId": "WCE-547",
           "description": "She enters her username and password, and signs in."
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "Sarah opens the workload tracker spreadsheet on SharePoint and finds the cases assigned to her.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 3; CWM-20"
         },
         {
           "screen": "list",
@@ -109,9 +132,21 @@
           "description": "The details of the organisation and the person appear on her screen. She checks them against Companies House, and is satisfied they match."
         },
         {
+          "touchpointId": "WCE-559",
+          "description": "She opens the compliance checklist spreadsheet for this producer and works through the checks by hand, recording each outcome. She checks that the person is a current director or company secretary of the producer, on the Companies House website or in Financial Analysis Made Easy (FAME).",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 4; regulator-checklist"
+        },
+        {
           "screen": "accepted",
           "touchpointId": "WCE-559",
           "description": "She selects Accept. A banner confirms that the application has been accepted."
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "She retypes the outcome into the workload tracker and marks the case as done.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 8"
         },
         {
           "touchpointId": "WCE-127",
@@ -130,12 +165,35 @@
       "scenario": "Reject an application",
       "steps": [
         {
+          "touchpointId": "WCE-612",
+          "description": "Rachel, the team leader, signs in to the service and checks each area for new submissions. The service does not tell the team when something new arrives.",
+          "source": "grey-it-process-flow step 1; CWM-01"
+        },
+        {
+          "touchpointId": "WCE-612",
+          "description": "She pulls the new submissions out of the service into a spreadsheet. Power BI copies of the data are 2 to 3 days old, so she works from the live data in the service.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 2"
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "She adds each submission to the workload tracker spreadsheet on SharePoint and assigns it to a caseworker.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 3; CWM-04, CWM-15"
+        },
+        {
           "touchpointId": "WCE-60",
           "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
         },
         {
           "touchpointId": "WCE-547",
           "description": "She enters her username and password, and signs in."
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "Sarah opens the workload tracker spreadsheet on SharePoint and finds the cases assigned to her.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 3; CWM-20"
         },
         {
           "screen": "list",
@@ -148,6 +206,12 @@
           "description": "The details of the organisation and the person appear on her screen. She checks the person at Companies House, finds no match, and selects Reject."
         },
         {
+          "touchpointId": "WCE-559",
+          "description": "She opens the compliance checklist spreadsheet for this producer and works through the checks by hand, recording each outcome. She checks that the person is a current director or company secretary of the producer, on the Companies House website or in Financial Analysis Made Easy (FAME).",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 4; regulator-checklist"
+        },
+        {
           "screen": "reason",
           "touchpointId": "WCE-559",
           "description": "She gives the reason for rejecting the application and continues."
@@ -156,6 +220,18 @@
           "screen": "rejected",
           "touchpointId": "WCE-559",
           "description": "The application is now rejected."
+        },
+        {
+          "touchpointId": "WCE-559",
+          "description": "She copies the reason for rejecting the application into the team's spreadsheet, because the team keeps its failure reasons outside the service.",
+          "offSystem": true,
+          "source": "enrolments journey map, Enrolment approved or rejected"
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "She retypes the outcome into the workload tracker and marks the case as done.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 8"
         },
         {
           "touchpointId": "WCE-127",
@@ -174,12 +250,35 @@
       "scenario": "Grant a registration",
       "steps": [
         {
+          "touchpointId": "WCE-612",
+          "description": "Rachel, the team leader, signs in to the service and checks each area for new submissions. The service does not tell the team when something new arrives.",
+          "source": "grey-it-process-flow step 1; CWM-01"
+        },
+        {
+          "touchpointId": "WCE-612",
+          "description": "She pulls the new submissions out of the service into a spreadsheet. Power BI copies of the data are 2 to 3 days old, so she works from the live data in the service.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 2"
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "She adds each submission to the workload tracker spreadsheet on SharePoint and assigns it to a caseworker.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 3; CWM-04, CWM-15"
+        },
+        {
           "touchpointId": "WCE-60",
           "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
         },
         {
           "touchpointId": "WCE-547",
           "description": "She enters her username and password, and signs in."
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "Sarah opens the workload tracker spreadsheet on SharePoint and finds the cases assigned to her.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 3; CWM-20"
         },
         {
           "screen": "list",
@@ -192,6 +291,18 @@
           "description": "The registration details appear on her screen. She checks the organisation and the submission."
         },
         {
+          "touchpointId": "WCE-100",
+          "description": "She opens the compliance checklist spreadsheet for this producer and works through the checks by hand, recording each outcome. For a large producer the checklist covers the organisation, the people, the fee and the packaging data.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 4; regulator-checklist"
+        },
+        {
+          "touchpointId": "WCE-95",
+          "description": "She looks the organisation up on the Companies House website, or in Financial Analysis Made Easy (FAME), and compares the company name, company number, company status and registered address with the submission.",
+          "offSystem": true,
+          "source": "direct-registration journey map, Compliance checks; CW_GREY_IT_FEATURE_GAPS"
+        },
+        {
           "screen": "grant",
           "touchpointId": "WCE-101",
           "description": "When she is satisfied, she selects to grant the registration and confirms."
@@ -200,6 +311,12 @@
           "screen": "granted",
           "touchpointId": "WCE-101",
           "description": "The registration is now granted."
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "She retypes the outcome into the workload tracker and marks the case as done.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 8"
         },
         {
           "touchpointId": "WCE-127",
@@ -218,6 +335,23 @@
       "scenario": "Query a registration",
       "steps": [
         {
+          "touchpointId": "WCE-612",
+          "description": "Rachel, the team leader, signs in to the service and checks each area for new submissions. The service does not tell the team when something new arrives.",
+          "source": "grey-it-process-flow step 1; CWM-01"
+        },
+        {
+          "touchpointId": "WCE-612",
+          "description": "She pulls the new submissions out of the service into a spreadsheet. Power BI copies of the data are 2 to 3 days old, so she works from the live data in the service.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 2"
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "She adds each submission to the workload tracker spreadsheet on SharePoint and assigns it to a caseworker.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 3; CWM-04, CWM-15"
+        },
+        {
           "touchpointId": "WCE-60",
           "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
         },
@@ -226,9 +360,27 @@
           "description": "She enters her username and password, and signs in."
         },
         {
+          "touchpointId": "WCE-171",
+          "description": "Sarah opens the workload tracker spreadsheet on SharePoint and finds the cases assigned to her.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 3; CWM-20"
+        },
+        {
           "screen": "details",
           "touchpointId": "WCE-100",
           "description": "She opens a pending registration. Something in the submission does not match what she expects, so she selects to query it."
+        },
+        {
+          "touchpointId": "WCE-100",
+          "description": "She opens the compliance checklist spreadsheet for this producer and works through the checks by hand, recording each outcome. For a large producer the checklist covers the organisation, the people, the fee and the packaging data.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 4; regulator-checklist"
+        },
+        {
+          "touchpointId": "WCE-95",
+          "description": "She looks the organisation up on the Companies House website, or in Financial Analysis Made Easy (FAME), and compares the company name, company number, company status and registered address with the submission.",
+          "offSystem": true,
+          "source": "direct-registration journey map, Compliance checks; CW_GREY_IT_FEATURE_GAPS"
         },
         {
           "screen": "query",
@@ -239,6 +391,18 @@
           "screen": "queried",
           "touchpointId": "WCE-108",
           "description": "The registration is now queried, and waits for the producer to respond."
+        },
+        {
+          "touchpointId": "WCE-109",
+          "description": "The producer replies by email. She reads the reply in her mailbox and saves the email to SharePoint.",
+          "offSystem": true,
+          "source": "direct-registration journey map, Queries, decision and payment"
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "She records the producer's reply in the workload tracker. The registration stays queried until she decides.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 8"
         },
         {
           "touchpointId": "WCE-127",
@@ -257,6 +421,23 @@
       "scenario": "Refuse a registration",
       "steps": [
         {
+          "touchpointId": "WCE-612",
+          "description": "Rachel, the team leader, signs in to the service and checks each area for new submissions. The service does not tell the team when something new arrives.",
+          "source": "grey-it-process-flow step 1; CWM-01"
+        },
+        {
+          "touchpointId": "WCE-612",
+          "description": "She pulls the new submissions out of the service into a spreadsheet. Power BI copies of the data are 2 to 3 days old, so she works from the live data in the service.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 2"
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "She adds each submission to the workload tracker spreadsheet on SharePoint and assigns it to a caseworker.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 3; CWM-04, CWM-15"
+        },
+        {
           "touchpointId": "WCE-60",
           "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
         },
@@ -265,9 +446,27 @@
           "description": "She enters her username and password, and signs in."
         },
         {
+          "touchpointId": "WCE-171",
+          "description": "Sarah opens the workload tracker spreadsheet on SharePoint and finds the cases assigned to her.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 3; CWM-20"
+        },
+        {
           "screen": "details",
           "touchpointId": "WCE-100",
           "description": "She opens a pending registration. The organisation does not meet the requirements, so she selects to refuse it."
+        },
+        {
+          "touchpointId": "WCE-100",
+          "description": "She opens the compliance checklist spreadsheet for this producer and works through the checks by hand, recording each outcome. For a large producer the checklist covers the organisation, the people, the fee and the packaging data.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 4; regulator-checklist"
+        },
+        {
+          "touchpointId": "WCE-95",
+          "description": "She looks the organisation up on the Companies House website, or in Financial Analysis Made Easy (FAME), and compares the company name, company number, company status and registered address with the submission.",
+          "offSystem": true,
+          "source": "direct-registration journey map, Compliance checks; CW_GREY_IT_FEATURE_GAPS"
         },
         {
           "screen": "refuse",
@@ -278,6 +477,18 @@
           "screen": "refused",
           "touchpointId": "WCE-101",
           "description": "The registration is now refused."
+        },
+        {
+          "touchpointId": "WCE-127",
+          "description": "She emails the producer from her own mailbox with the reasons for refusing and what the producer can do next.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 6"
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "She retypes the outcome into the workload tracker and marks the case as done.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 8"
         },
         {
           "touchpointId": "WCE-127",
@@ -296,12 +507,35 @@
       "scenario": "Accept a submission",
       "steps": [
         {
+          "touchpointId": "WCE-612",
+          "description": "Rachel, the team leader, signs in to the service and checks each area for new submissions. The service does not tell the team when something new arrives.",
+          "source": "grey-it-process-flow step 1; CWM-01"
+        },
+        {
+          "touchpointId": "WCE-612",
+          "description": "She pulls the new submissions out of the service into a spreadsheet. Power BI copies of the data are 2 to 3 days old, so she works from the live data in the service.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 2"
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "She adds each submission to the workload tracker spreadsheet on SharePoint and assigns it to a caseworker.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 3; CWM-04, CWM-15"
+        },
+        {
           "touchpointId": "WCE-60",
           "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
         },
         {
           "touchpointId": "WCE-547",
           "description": "She enters her username and password, and signs in."
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "Sarah opens the workload tracker spreadsheet on SharePoint and finds the cases assigned to her.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 3; CWM-20"
         },
         {
           "screen": "list",
@@ -314,6 +548,18 @@
           "description": "The submission details appear on her screen. She checks the data the producer has reported."
         },
         {
+          "touchpointId": "WCE-107",
+          "description": "She opens the compliance checklist spreadsheet for this producer and works through the checks by hand, recording each outcome. She compares the tonnes with last year's figures. She keeps those figures in her own spreadsheet, because the service deletes submissions after 6 months.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 4; regulator-checklist"
+        },
+        {
+          "touchpointId": "WCE-95",
+          "description": "She looks the organisation up on the Companies House website, or in Financial Analysis Made Easy (FAME), and compares the company name, company number, company status and registered address with the submission.",
+          "offSystem": true,
+          "source": "direct-registration journey map, Compliance checks; CW_GREY_IT_FEATURE_GAPS"
+        },
+        {
           "screen": "accept",
           "touchpointId": "WCE-108",
           "description": "When she is satisfied, she selects Accept and confirms."
@@ -322,6 +568,12 @@
           "screen": "accepted",
           "touchpointId": "WCE-108",
           "description": "She returns to the list. A banner confirms the submission has been accepted."
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "She retypes the outcome into the workload tracker and marks the case as done.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 8"
         },
         {
           "touchpointId": "WCE-127",
@@ -341,6 +593,23 @@
       "scenario": "Reject a submission",
       "steps": [
         {
+          "touchpointId": "WCE-612",
+          "description": "Rachel, the team leader, signs in to the service and checks each area for new submissions. The service does not tell the team when something new arrives.",
+          "source": "grey-it-process-flow step 1; CWM-01"
+        },
+        {
+          "touchpointId": "WCE-612",
+          "description": "She pulls the new submissions out of the service into a spreadsheet. Power BI copies of the data are 2 to 3 days old, so she works from the live data in the service.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 2"
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "She adds each submission to the workload tracker spreadsheet on SharePoint and assigns it to a caseworker.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 3; CWM-04, CWM-15"
+        },
+        {
           "touchpointId": "WCE-60",
           "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
         },
@@ -349,9 +618,27 @@
           "description": "She enters her username and password, and signs in."
         },
         {
+          "touchpointId": "WCE-171",
+          "description": "Sarah opens the workload tracker spreadsheet on SharePoint and finds the cases assigned to her.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 3; CWM-20"
+        },
+        {
           "screen": "details",
           "touchpointId": "WCE-107",
           "description": "She opens a pending packaging data submission. The data does not look right, so she selects Reject."
+        },
+        {
+          "touchpointId": "WCE-107",
+          "description": "She opens the compliance checklist spreadsheet for this producer and works through the checks by hand, recording each outcome. She compares the tonnes with last year's figures. She keeps those figures in her own spreadsheet, because the service deletes submissions after 6 months.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 4; regulator-checklist"
+        },
+        {
+          "touchpointId": "WCE-95",
+          "description": "She looks the organisation up on the Companies House website, or in Financial Analysis Made Easy (FAME), and compares the company name, company number, company status and registered address with the submission.",
+          "offSystem": true,
+          "source": "direct-registration journey map, Compliance checks; CW_GREY_IT_FEATURE_GAPS"
         },
         {
           "screen": "reject",
@@ -365,11 +652,28 @@
         },
         {
           "touchpointId": "WCE-127",
+          "description": "She emails the producer from her own mailbox with the reasons for rejecting and what needs to change.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 6"
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "She retypes the outcome into the workload tracker and marks the case as done.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 8"
+        },
+        {
+          "touchpointId": "WCE-127",
           "description": "The system sends an email to the producer."
         },
         {
           "touchpointId": "WCE-109",
           "description": "Dean opens an email telling him his packaging data has been rejected, and what he needs to change."
+        },
+        {
+          "touchpointId": "WCE-612",
+          "description": "The service does not tell the team when the producer sends a new submission, so she checks the service again later to find it.",
+          "source": "grey-it-process-flow step 9"
         }
       ],
       "group": "Manage packaging data submissions"
@@ -381,12 +685,35 @@
       "scenario": "Accept a submission",
       "steps": [
         {
+          "touchpointId": "WCE-612",
+          "description": "Rachel, the team leader, signs in to the service and checks each area for new submissions. The service does not tell the team when something new arrives.",
+          "source": "grey-it-process-flow step 1; CWM-01"
+        },
+        {
+          "touchpointId": "WCE-612",
+          "description": "She pulls the new submissions out of the service into a spreadsheet. Power BI copies of the data are 2 to 3 days old, so she works from the live data in the service.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 2"
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "She adds each submission to the workload tracker spreadsheet on SharePoint and assigns it to a caseworker.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 3; CWM-04, CWM-15"
+        },
+        {
           "touchpointId": "WCE-60",
           "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
         },
         {
           "touchpointId": "WCE-547",
           "description": "She enters her username and password, and signs in."
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "Sarah opens the workload tracker spreadsheet on SharePoint and finds the cases assigned to her.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 3; CWM-20"
         },
         {
           "screen": "list",
@@ -399,6 +726,18 @@
           "description": "The submission details appear on her screen. She checks the organisation details the producer has reported."
         },
         {
+          "touchpointId": "WCE-107",
+          "description": "She opens the compliance checklist spreadsheet for this producer and works through the checks by hand, recording each outcome. She checks the new organisation details against the last submission.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 4; regulator-checklist"
+        },
+        {
+          "touchpointId": "WCE-95",
+          "description": "She looks the organisation up on the Companies House website, or in Financial Analysis Made Easy (FAME), and compares the company name, company number, company status and registered address with the submission.",
+          "offSystem": true,
+          "source": "direct-registration journey map, Compliance checks; CW_GREY_IT_FEATURE_GAPS"
+        },
+        {
           "screen": "decide",
           "touchpointId": "WCE-108",
           "description": "When she is satisfied, she selects Accept and confirms."
@@ -407,6 +746,12 @@
           "screen": "back",
           "touchpointId": "WCE-108",
           "description": "She returns to the list. A banner confirms the submission has been accepted."
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "She retypes the outcome into the workload tracker and marks the case as done.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 8"
         },
         {
           "touchpointId": "WCE-127",
@@ -426,12 +771,35 @@
       "scenario": "Reject a submission",
       "steps": [
         {
+          "touchpointId": "WCE-612",
+          "description": "Rachel, the team leader, signs in to the service and checks each area for new submissions. The service does not tell the team when something new arrives.",
+          "source": "grey-it-process-flow step 1; CWM-01"
+        },
+        {
+          "touchpointId": "WCE-612",
+          "description": "She pulls the new submissions out of the service into a spreadsheet. Power BI copies of the data are 2 to 3 days old, so she works from the live data in the service.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 2"
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "She adds each submission to the workload tracker spreadsheet on SharePoint and assigns it to a caseworker.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 3; CWM-04, CWM-15"
+        },
+        {
           "touchpointId": "WCE-60",
           "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
         },
         {
           "touchpointId": "WCE-547",
           "description": "She enters her username and password, and signs in."
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "Sarah opens the workload tracker spreadsheet on SharePoint and finds the cases assigned to her.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 3; CWM-20"
         },
         {
           "screen": "list",
@@ -444,6 +812,18 @@
           "description": "The submission details appear on her screen. The details do not match what she expects, so she selects Reject."
         },
         {
+          "touchpointId": "WCE-107",
+          "description": "She opens the compliance checklist spreadsheet for this producer and works through the checks by hand, recording each outcome. She checks the new organisation details against the last submission.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 4; regulator-checklist"
+        },
+        {
+          "touchpointId": "WCE-95",
+          "description": "She looks the organisation up on the Companies House website, or in Financial Analysis Made Easy (FAME), and compares the company name, company number, company status and registered address with the submission.",
+          "offSystem": true,
+          "source": "direct-registration journey map, Compliance checks; CW_GREY_IT_FEATURE_GAPS"
+        },
+        {
           "screen": "decide",
           "touchpointId": "WCE-108",
           "description": "She gives the reason for rejecting the submission and continues."
@@ -452,6 +832,18 @@
           "screen": "back",
           "touchpointId": "WCE-108",
           "description": "She returns to the list. A banner confirms the submission has been rejected."
+        },
+        {
+          "touchpointId": "WCE-127",
+          "description": "She emails the producer from her own mailbox with the reasons for rejecting and what needs to change.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 6"
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "She retypes the outcome into the workload tracker and marks the case as done.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 8"
         },
         {
           "touchpointId": "WCE-127",
@@ -470,6 +862,12 @@
       "view": "current",
       "scenario": "Remove the approved person, none nominated",
       "steps": [
+        {
+          "touchpointId": "WCE-82",
+          "description": "A producer emails the regulator to say their approved person has left. Sarah picks the email up from the team mailbox.",
+          "offSystem": true,
+          "source": "direct-registration journey map, Queries, decision and payment"
+        },
         {
           "touchpointId": "WCE-60",
           "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
@@ -516,6 +914,12 @@
         {
           "touchpointId": "WCE-127",
           "description": "The system sends an email to the producer."
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "She retypes the outcome into the workload tracker and marks the case as done.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 8"
         }
       ]
     },
@@ -525,6 +929,12 @@
       "view": "current",
       "scenario": "Remove the approved person, someone new nominated",
       "steps": [
+        {
+          "touchpointId": "WCE-82",
+          "description": "A producer emails the regulator to say their approved person is changing. Sarah picks the email up from the team mailbox.",
+          "offSystem": true,
+          "source": "direct-registration journey map, Queries, decision and payment"
+        },
         {
           "touchpointId": "WCE-60",
           "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
@@ -586,6 +996,12 @@
         {
           "touchpointId": "WCE-127",
           "description": "The system sends an email inviting the new approved person to the service."
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "She retypes the outcome into the workload tracker and marks the case as done.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 8"
         }
       ]
     },
@@ -596,12 +1012,35 @@
       "scenario": "Accept a certificate",
       "steps": [
         {
+          "touchpointId": "WCE-612",
+          "description": "Rachel, the team leader, signs in to the service and checks each area for new submissions. The service does not tell the team when something new arrives.",
+          "source": "grey-it-process-flow step 1; CWM-01"
+        },
+        {
+          "touchpointId": "WCE-612",
+          "description": "She pulls the new submissions out of the service into a spreadsheet. Power BI copies of the data are 2 to 3 days old, so she works from the live data in the service.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 2"
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "She adds each submission to the workload tracker spreadsheet on SharePoint and assigns it to a caseworker.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 3; CWM-04, CWM-15"
+        },
+        {
           "touchpointId": "WCE-60",
           "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
         },
         {
           "touchpointId": "WCE-547",
           "description": "She enters her username and password, and signs in."
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "Sarah opens the workload tracker spreadsheet on SharePoint and finds the cases assigned to her.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 3; CWM-20"
         },
         {
           "screen": "list",
@@ -614,6 +1053,12 @@
           "description": "The certificate details appear on her screen. She checks the declaration and the obligations the producer has reported."
         },
         {
+          "touchpointId": "WCE-108",
+          "description": "She opens the compliance checklist spreadsheet for this producer and works through the checks by hand, recording each outcome. She checks the obligation totals for each material. She checks the packaging waste recycling notes (PRNs) and packaging waste export recycling notes (PERNs) accepted against the figures in the National Packaging Waste Database (NPWD).",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 4; regulator-checklist"
+        },
+        {
           "screen": "accept",
           "touchpointId": "WCE-108",
           "description": "When she is satisfied, she selects to accept the certificate and confirms."
@@ -621,6 +1066,12 @@
         {
           "touchpointId": "WCE-108",
           "description": "The certificate is now accepted."
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "She retypes the outcome into the workload tracker and marks the case as done.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 8"
         },
         {
           "touchpointId": "WCE-127",
@@ -639,6 +1090,23 @@
       "scenario": "Cancel a certificate",
       "steps": [
         {
+          "touchpointId": "WCE-612",
+          "description": "Rachel, the team leader, signs in to the service and checks each area for new submissions. The service does not tell the team when something new arrives.",
+          "source": "grey-it-process-flow step 1; CWM-01"
+        },
+        {
+          "touchpointId": "WCE-612",
+          "description": "She pulls the new submissions out of the service into a spreadsheet. Power BI copies of the data are 2 to 3 days old, so she works from the live data in the service.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 2"
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "She adds each submission to the workload tracker spreadsheet on SharePoint and assigns it to a caseworker.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 3; CWM-04, CWM-15"
+        },
+        {
           "touchpointId": "WCE-60",
           "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
         },
@@ -647,9 +1115,27 @@
           "description": "She enters her username and password, and signs in."
         },
         {
+          "touchpointId": "WCE-171",
+          "description": "Sarah opens the workload tracker spreadsheet on SharePoint and finds the cases assigned to her.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 3; CWM-20"
+        },
+        {
+          "touchpointId": "WCE-160",
+          "description": "Earlier in the year, the team looked this producer up in the National Packaging Waste Database (NPWD) to check they were buying enough packaging waste recycling notes (PRNs) and packaging waste export recycling notes (PERNs). The team emails and phones producers at risk of missing their obligation.",
+          "offSystem": true,
+          "source": "atos_ur_doc; direct-registration journey map, Obligations, certification and enforcement"
+        },
+        {
           "screen": "details",
           "touchpointId": "WCE-108",
           "description": "She opens a pending certificate. Something in the declaration is wrong, so she selects to cancel it."
+        },
+        {
+          "touchpointId": "WCE-108",
+          "description": "She opens the compliance checklist spreadsheet for this producer and works through the checks by hand, recording each outcome. She checks the obligation totals for each material. She checks the PRNs and PERNs accepted against the figures in NPWD.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 4; regulator-checklist"
         },
         {
           "screen": "cancel",
@@ -659,6 +1145,18 @@
         {
           "touchpointId": "WCE-108",
           "description": "The certificate is now cancelled."
+        },
+        {
+          "touchpointId": "WCE-127",
+          "description": "She emails the producer from her own mailbox with the reasons for cancelling and what the producer must submit instead.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 6"
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "She retypes the outcome into the workload tracker and marks the case as done.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 8"
         },
         {
           "touchpointId": "WCE-127",
