@@ -865,6 +865,12 @@ const DOCS_TYPE_LABELS = {
 const DOCS_AREAS = {
   caseworking: [
     {
+      title: 'What caseworking is made of',
+      docs: [
+        'caseworking-breakdown'
+      ]
+    },
+    {
       title: 'Compliance checks',
       docs: [
         'regulator-checklist-direct-registrants',
