@@ -116,26 +116,26 @@ $app-uj-image-height: 250px;
   margin-top: govuk-spacing(1);
 }
 
-// The screenshot shows its top 250px, as the tool does; the link opens it whole
+// The screenshot shows its top 250px, as the tool does; the link opens it
+// whole. On hover and focus the frame darkens, so it reads as clickable.
 .app-uj-table__image {
   display: block;
   max-height: $app-uj-image-height;
   overflow: hidden;
   border: 1px solid $govuk-border-colour;
+  cursor: pointer;
 
   img {
     display: block;
     width: 100%;
     height: auto;
   }
-}
 
-.app-uj-table__image-hint {
-  @include govuk-font(16);
-  display: block;
-  margin: govuk-spacing(1) 0 0;
-  color: $govuk-secondary-text-colour;
-  text-align: center;
+  &:hover,
+  &:focus {
+    border-color: $govuk-link-hover-colour;
+    box-shadow: 0 0 0 2px $govuk-link-hover-colour;
+  }
 }
 
 // Linked user needs, pain points and features: a count that opens the list
