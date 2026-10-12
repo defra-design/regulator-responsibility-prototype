@@ -1,76 +1,101 @@
 {
   "meta": {
     "title": "Regulator user needs",
-    "source": "User needs log_RPD Regulators.ods, sheet \"User needs by activity\", gathered by Fia",
-    "sourceSheet": "User needs by activity",
-    "imported": "2026-08-06",
-    "updated": "2026-08-07",
-    "supersedes": "regulator-user-needs-epics (retired epic and case work allocation register)",
-    "idScheme": "Activity prefix plus number, continuing the numbering in the log. Sub-needs use a decimal (CM-2.1)."
+    "source": "User needs log_RPD Regulators, sheet \"(NEW) User needs by activity\", gathered by Fia",
+    "sourceSheet": "(NEW) User needs by activity",
+    "sourceFile": "user-needs-log-rpd-regulators-new-user-needs-by-activity.csv",
+    "imported": "2026-10-12",
+    "updated": "2026-10-12",
+    "previousVersion": "The August 2026 version of this log (MA, CM, AI, EC, AP and XC IDs), imported 6 August 2026 and itself superseding the retired epic and case work allocation register",
+    "idScheme": "Activity prefix plus a two-digit number, as written in the log: MON, CWM, INV, ENG, AUD, NFR."
   },
   "columns": [
     "ID",
-    "Level",
     "Activity",
+    "Sub-activty (if relevant)",
     "I need...",
     "So that...",
     "Pain point",
     "Notes",
-    "RO (EA - Audits and FreeRiders)",
+    "Business requirement",
+    "So that",
+    "Notes",
     "Team Leader (EA)",
-    "Case Worker (EA - Schemes)",
     "Case Worker (EA - Direct Producers)",
-    "RO (Devolved)"
+    "Case Worker (EA - Schemes)",
+    "RO (Devolved Nations - do everything)",
+    "STO (EA Audit + FreeRiders)",
+    "RO (EA Audit + FreeRiders)"
+  ],
+  "columnGroups": [
+    {
+      "title": "",
+      "span": 3
+    },
+    {
+      "title": "USER NEEDS",
+      "span": 4
+    },
+    {
+      "title": "BUSINESS REQUIREMENTS",
+      "span": 3
+    },
+    {
+      "title": "",
+      "span": 6
+    }
   ],
   "activities": [
     {
-      "key": "MA",
-      "title": "1.Monitoring + Auto-flagging"
+      "key": "MON",
+      "title": "Monitoring + Auto-flagging"
     },
     {
-      "key": "CM",
-      "title": "2.Casework Management"
+      "key": "CWM",
+      "title": "Casework Management"
     },
     {
-      "key": "AI",
-      "title": "3.Active Investigation + Comparison"
+      "key": "INV",
+      "title": "Active Investigation + Comparison"
     },
     {
-      "key": "EC",
-      "title": "4.Engagement / Contact"
+      "key": "ENG",
+      "title": "Engagement / Contact"
     },
     {
-      "key": "AP",
-      "title": "5.Audit preparation and inspection"
+      "key": "AUD",
+      "title": "Audit inspection"
     },
     {
-      "key": "XC",
-      "title": "6.Cross-cutting need / Non-functional requirement"
+      "key": "NFR",
+      "title": "Cross-cutting need / Non-functional requirement"
     }
   ],
   "needs": [
     {
-      "id": "MA-1",
-      "sourceId": "MA-1",
-      "idAssigned": false,
-      "activityKey": "MA",
-      "sourceRow": 2,
-      "placeholder": false,
-      "cells": {
-        "ID": "MA-1",
-        "Level": "High",
-        "Activity": "1.Monitoring + Auto-flagging",
-        "I need...": "to see flags for differences in data comparisons for a producer",
-        "So that...": "I can find out if there is something wrong",
-        "Pain point": "All compliance checks are manual, with no functionality for comparing or flagging anomalies in the data within the RPD service. This is very time consuming, and reduces time to focus on the actual checks.",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "Yes",
-        "Team Leader (EA)": "?",
-        "Case Worker (EA - Schemes)": "Yes",
-        "Case Worker (EA - Direct Producers)": "Yes",
-        "RO (Devolved)": "Yes"
-      },
+      "id": "MON-01",
+      "activityKey": "MON",
+      "sourceRow": 3,
+      "cells": [
+        "MON-01",
+        "Monitoring + Auto-flagging",
+        "",
+        "to be shown when there are irregularities in the data a producer has submitted",
+        "I can find out if there is something wrong",
+        "All compliance checks are manual, with no functionality for comparing or flagging anomalies in the data within the RPD service. This is very time consuming, and reduces time to focus on the actual checks.\n",
+        "Certain rules and thresholds are defined in the checklists, e.g. >20% difference, or identical, etc ",
+        "The service must flag irregularities in a single producer's submitted data (e.g. variances against defined thresholds, or identical/duplicate values) ",
+        "A regulator can spot issues without manual comparison.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "No",
+        "No"
+      ],
       "supersedes": [
+        "MA-1",
         "CC2"
       ],
       "status": "In prototype",
@@ -78,53 +103,29 @@
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
-      "id": "MA-1.1",
-      "sourceId": "MA-1.1",
-      "idAssigned": false,
-      "activityKey": "MA",
-      "sourceRow": 3,
-      "placeholder": true,
-      "cells": {
-        "ID": "MA-1.1",
-        "Level": "Low",
-        "Activity": "1.Monitoring + Auto-flagging",
-        "I need...": "",
-        "So that...": "",
-        "Pain point": "",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
-      "supersedes": [],
-      "status": "",
-      "statusNote": "",
-      "statusBasis": ""
-    },
-    {
-      "id": "MA-2",
-      "sourceId": "",
-      "idAssigned": true,
-      "activityKey": "MA",
+      "id": "MON-02",
+      "activityKey": "MON",
       "sourceRow": 4,
-      "placeholder": false,
-      "cells": {
-        "ID": "",
-        "Level": "",
-        "Activity": "1.Monitoring + Auto-flagging",
-        "I need...": "to see differences in data comparisons across the programme",
-        "So that...": "I can identify trends and risk",
-        "Pain point": "There is no efficient tool supporting the Compliance team with managing risks, identifying risk patterns and fraud across the service.",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
+      "cells": [
+        "MON-02",
+        "Monitoring + Auto-flagging",
+        "",
+        "to be shown when there are irregularities in submitted data across the programme",
+        "I can identify trends and risk",
+        "There is no efficient tool supporting the Compliance team with managing risks, identifying risk patterns and fraud across the service.",
+        "",
+        "The service must flag irregularities in submitted data across the whole programme",
+        "The service supports trend and risk identification.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "No",
+        "No"
+      ],
       "supersedes": [
+        "MA-2",
         "CC3"
       ],
       "status": "In prototype",
@@ -132,55 +133,29 @@
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
-      "id": "MA-3",
-      "sourceId": "",
-      "idAssigned": true,
-      "activityKey": "MA",
+      "id": "MON-03",
+      "activityKey": "MON",
       "sourceRow": 5,
-      "placeholder": false,
-      "cells": {
-        "ID": "",
-        "Level": "",
-        "Activity": "1.Monitoring + Auto-flagging",
-        "I need...": "to check company data",
-        "So that...": "I know the organisation is who they say they are",
-        "Pain point": "Checks agains Companies house are frequent and ongoing to ensure compliance. These checks are currently done manually - either directly on the Companies house website, or via 3rd party sofware (FAME)",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
-      "supersedes": [
-        "CC4"
+      "cells": [
+        "MON-03",
+        "Monitoring + Auto-flagging",
+        "",
+        "data checks to be configurable ",
+        "I can adjust them to support changes in our priorities or the legislation",
+        "How we run checks change and evolve over time. RPD and the PowerBI reports we use are mostly 'frozen in time' and its hard to get any changes done. This is one reason why we use Grey IT, so we can control how checks are run and make changes ourselves.",
+        "",
+        "Data checks and thresholds must be configurable",
+        "Rules can be adjusted as priorities or legislation change without a full development change.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "No",
+        "No"
       ],
-      "status": "In prototype",
-      "statusNote": "",
-      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
-    },
-    {
-      "id": "MA-4",
-      "sourceId": "",
-      "idAssigned": true,
-      "activityKey": "MA",
-      "sourceRow": 6,
-      "placeholder": false,
-      "cells": {
-        "ID": "",
-        "Level": "",
-        "Activity": "1.Monitoring + Auto-flagging",
-        "I need...": "data checks to be configurable",
-        "So that...": "I can adjust them to support changes in our priorities or the legislation",
-        "Pain point": "How we run checks change and evolve over time. RPD and the PowerBI reports we use are mostly 'frozen in time' and its hard to get any changes done. This is one reason why we use Grey IT, so we can control how checks are run and make changes ourselves.",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
       "supersedes": [
+        "MA-4",
         "CC5"
       ],
       "status": "Not in prototype",
@@ -188,27 +163,29 @@
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
-      "id": "MA-5",
-      "sourceId": "",
-      "idAssigned": true,
-      "activityKey": "MA",
-      "sourceRow": 7,
-      "placeholder": false,
-      "cells": {
-        "ID": "",
-        "Level": "",
-        "Activity": "1.Monitoring + Auto-flagging",
-        "I need...": "to see an overview of all payments",
-        "So that...": "I can track fees across the programme",
-        "Pain point": "There is no cross-service overview or tracking of producer payments. This casuses delalys in chasing outstanding payments.",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
+      "id": "MON-04",
+      "activityKey": "MON",
+      "sourceRow": 6,
+      "cells": [
+        "MON-04",
+        "Monitoring + Auto-flagging",
+        "",
+        "to see an overview of all payments",
+        "I can track fees across the programme",
+        "There is no cross-service overview or tracking of producer payments. This causes delalys in chasing outstanding payments.",
+        "",
+        "The service must provide an overview of all payments across the programme",
+        "Fees can be tracked and outstanding payments identified.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "No",
+        "No"
+      ],
       "supersedes": [
+        "MA-5",
         "PAY2"
       ],
       "status": "Not in prototype",
@@ -216,27 +193,29 @@
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
-      "id": "MA-6",
-      "sourceId": "",
-      "idAssigned": true,
-      "activityKey": "MA",
-      "sourceRow": 8,
-      "placeholder": false,
-      "cells": {
-        "ID": "",
-        "Level": "",
-        "Activity": "1.Monitoring + Auto-flagging",
-        "I need...": "to be know when a payment is overdue",
-        "So that...": "I know when to chase for payment",
-        "Pain point": "There is no list or flags telling me what payments are overdue. This casuses delalys in chasing outstanding payments.",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
+      "id": "MON-05",
+      "activityKey": "MON",
+      "sourceRow": 7,
+      "cells": [
+        "MON-05",
+        "Monitoring + Auto-flagging",
+        "",
+        "to know when a payment is overdue",
+        "I know when to chase for payment",
+        "There is no list or flags telling me what payments are overdue. This casuses delalys in chasing outstanding payments.",
+        "",
+        "The service must flag when a payment is overdue",
+        "A regulator knows when to chase outstanding payements.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "No",
+        "No"
+      ],
       "supersedes": [
+        "MA-6",
         "PAY3"
       ],
       "status": "Not in prototype",
@@ -244,27 +223,29 @@
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
-      "id": "CM-1",
-      "sourceId": "CM-1",
-      "idAssigned": false,
-      "activityKey": "CM",
-      "sourceRow": 9,
-      "placeholder": false,
-      "cells": {
-        "ID": "CM-1",
-        "Level": "High",
-        "Activity": "2.Casework Management",
-        "I need...": "to be notified about new work coming in",
-        "So that...": "I can do the work or delegate it to others",
-        "Pain point": "The RPD service doesn't notify regulators on new events and updates. They have to manually go in to look at diferent reports on both RPD and PowerBI to identify new events, e.g. if a re-submission have been made. This adds to their workload and there's a risk important tasks may be missed out.",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
+      "id": "CWM-01",
+      "activityKey": "CWM",
+      "sourceRow": 8,
+      "cells": [
+        "CWM-01",
+        "Casework Management",
+        "Intake + Notification",
+        "to be notified about new work coming in",
+        "I can do the work or delegate it to others",
+        "The RPD service doesn't notify regulators on new events and updates. They have to manually go in to look at diferent reports on both RPD and PowerBI to identify new events, e.g. if a re-submission have been made. This adds to their workload and there's a risk important tasks may be missed out.",
+        "",
+        "The service must notify regulators of new work as it arrives (e.g. new submissions, re-submissions)",
+        "A regulator doesn't need to manually check, e.g. for new submissions.",
+        "",
+        "",
+        "No ",
+        "No",
+        "",
+        "",
+        ""
+      ],
       "supersedes": [
+        "CM-1",
         "ALLOC-01",
         "CWA2",
         "SAN2",
@@ -275,138 +256,29 @@
       "statusBasis": "Assessed against the prototype, 6 August 2026"
     },
     {
-      "id": "CM-2",
-      "sourceId": "CM-2",
-      "idAssigned": false,
-      "activityKey": "CM",
-      "sourceRow": 10,
-      "placeholder": false,
-      "cells": {
-        "ID": "CM-2",
-        "Level": "High",
-        "Activity": "2.Casework Management",
-        "I need...": "to asign submissions to myself or others",
-        "So that...": "work is prioritised and tracked",
-        "Pain point": "No support in RPD - managed in Grey IT.",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
-      "supersedes": [
-        "ALLOC-14",
-        "CWA3"
+      "id": "CWM-02",
+      "activityKey": "CWM",
+      "sourceRow": 9,
+      "cells": [
+        "CWM-02",
+        "Casework Management",
+        "Search + Lookup",
+        "to search for a producer or compliance scheme",
+        "that I can quickly find and assign their submission",
+        "",
+        "",
+        "The service must allow searching for a producer or compliance scheme",
+        "A regulator can find submissions quickly.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
       ],
-      "status": "Partly",
-      "statusNote": "",
-      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
-    },
-    {
-      "id": "CM-2.1",
-      "sourceId": "CM-2.1",
-      "idAssigned": false,
-      "activityKey": "CM",
-      "sourceRow": 11,
-      "placeholder": false,
-      "cells": {
-        "ID": "CM-2.1",
-        "Level": "Low",
-        "Activity": "2.Casework Management",
-        "I need...": "to easily view the details of a submission",
-        "So that...": "that I can assess how to allocate it",
-        "Pain point": "",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
       "supersedes": [
-        "ALLOC-04"
-      ],
-      "status": "In prototype",
-      "statusNote": "",
-      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
-    },
-    {
-      "id": "CM-2.2",
-      "sourceId": "CM-2.2",
-      "idAssigned": false,
-      "activityKey": "CM",
-      "sourceRow": 12,
-      "placeholder": false,
-      "cells": {
-        "ID": "CM-2.2",
-        "Level": "Low",
-        "Activity": "2.Casework Management",
-        "I need...": "to prioritise submissions",
-        "So that...": "that caseworkers work on them first",
-        "Pain point": "",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
-      "supersedes": [
-        "ALLOC-05"
-      ],
-      "status": "Not in prototype",
-      "statusNote": "",
-      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
-    },
-    {
-      "id": "CM-2.3",
-      "sourceId": "CM-2.3",
-      "idAssigned": false,
-      "activityKey": "CM",
-      "sourceRow": 13,
-      "placeholder": false,
-      "cells": {
-        "ID": "CM-2.3",
-        "Level": "Low",
-        "Activity": "2.Casework Management",
-        "I need...": "to comment on a submission",
-        "So that...": "that extra information is captured for the caseworker and any future audit",
-        "Pain point": "",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
-      "supersedes": [],
-      "status": "Partly",
-      "statusNote": "Case notes can be added on the certificate details page, but no note or instruction can be attached at the point of assigning.",
-      "statusBasis": "Assessed against the prototype, 6 August 2026"
-    },
-    {
-      "id": "CM-2.4",
-      "sourceId": "CM-2.4",
-      "idAssigned": false,
-      "activityKey": "CM",
-      "sourceRow": 14,
-      "placeholder": false,
-      "cells": {
-        "ID": "CM-2.4",
-        "Level": "Low",
-        "Activity": "2.Casework Management",
-        "I need...": "to search for a producer or compliance scheme",
-        "So that...": "that I can quickly find and assign their submission",
-        "Pain point": "",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
-      "supersedes": [
+        "CM-2.4",
         "ALLOC-07"
       ],
       "status": "In prototype",
@@ -414,83 +286,29 @@
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
-      "id": "CM-2.5",
-      "sourceId": "CM-2.5",
-      "idAssigned": false,
-      "activityKey": "CM",
-      "sourceRow": 15,
-      "placeholder": false,
-      "cells": {
-        "ID": "CM-2.5",
-        "Level": "Low",
-        "Activity": "2.Casework Management",
-        "I need...": "to assign submissions to an area team",
-        "So that...": "that team leaders can allocate tasks for those submissions to their team",
-        "Pain point": "",
-        "Notes": "Added 'area' back in @jason (and kept the red, not sure why it was red but...)",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
-      "supersedes": [
-        "ALLOC-08"
+      "id": "CWM-03",
+      "activityKey": "CWM",
+      "sourceRow": 10,
+      "cells": [
+        "CWM-03",
+        "Casework Management",
+        "Search + Lookup",
+        "to see who worked on a producer last",
+        "I can assign work to the caseworker with relevant experience",
+        "",
+        "",
+        "The service must show who last worked on a producer",
+        "Work can be assigned to a caseworker with relevant prior experience.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
       ],
-      "status": "Not in prototype",
-      "statusNote": "",
-      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
-    },
-    {
-      "id": "CM-2.6",
-      "sourceId": "CM-2.6",
-      "idAssigned": false,
-      "activityKey": "CM",
-      "sourceRow": 16,
-      "placeholder": false,
-      "cells": {
-        "ID": "CM-2.6",
-        "Level": "Low",
-        "Activity": "2.Casework Management",
-        "I need...": "to assign a number of submissions at once across my team",
-        "So that...": "I can assign large numbers of submissions easily",
-        "Pain point": "",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
       "supersedes": [
-        "ALLOC-11"
-      ],
-      "status": "In prototype",
-      "statusNote": "",
-      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
-    },
-    {
-      "id": "CM-2.7",
-      "sourceId": "CM-2.7",
-      "idAssigned": false,
-      "activityKey": "CM",
-      "sourceRow": 17,
-      "placeholder": false,
-      "cells": {
-        "ID": "CM-2.7",
-        "Level": "Low",
-        "Activity": "2.Casework Management",
-        "I need...": "to see who worked on a producer last",
-        "So that...": "I can assign work to the casework with relevant experience",
-        "Pain point": "",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
-      "supersedes": [
+        "CM-2.7",
         "ALLOC-13"
       ],
       "status": "Not in prototype",
@@ -498,27 +316,153 @@
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
-      "id": "CM-2.8",
-      "sourceId": "CM-2.8",
-      "idAssigned": false,
-      "activityKey": "CM",
-      "sourceRow": 18,
-      "placeholder": false,
-      "cells": {
-        "ID": "CM-2.8",
-        "Level": "Low",
-        "Activity": "2.Casework Management",
-        "I need...": "to unassign submissions from caseworkers and myself",
-        "So that...": "that I can re-assign them if needed",
-        "Pain point": "",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
+      "id": "CWM-04",
+      "activityKey": "CWM",
+      "sourceRow": 11,
+      "cells": [
+        "CWM-04",
+        "Casework Management",
+        "Assignment + Allocation",
+        "to asign submissions to myself or others",
+        "work is prioritised and tracked and done by the right caseworkers with the relevant experience",
+        "No support in RPD - managed in Grey IT.",
+        "",
+        "The service must allow submissions to be assigned to a Team Leader themselves or to others",
+        "Work can be allocated and prioritised correctly.",
+        "",
+        "",
+        "No ",
+        "No",
+        "",
+        "No",
+        "No"
+      ],
       "supersedes": [
+        "CM-2",
+        "CM-3.4",
+        "ALLOC-14",
+        "CWA3",
+        "ALLOC-09",
+        "ALLOC-12"
+      ],
+      "status": "Partly",
+      "statusNote": "Assigning specific submissions to a caseworker (was CM-3.4) has no row of its own in this version. It sits under this need.",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "CWM-05",
+      "activityKey": "CWM",
+      "sourceRow": 12,
+      "cells": [
+        "CWM-05",
+        "Casework Management",
+        "Assignment + Allocation",
+        "to easily view the details of a submission",
+        "that I can assess how to allocate it",
+        "",
+        "",
+        "The service must display the details of a submission",
+        " A decision can be made regarding how to allocate it.",
+        "",
+        "",
+        "No ",
+        "No",
+        "",
+        "No",
+        "No"
+      ],
+      "supersedes": [
+        "CM-2.1",
+        "ALLOC-04"
+      ],
+      "status": "In prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "CWM-06",
+      "activityKey": "CWM",
+      "sourceRow": 13,
+      "cells": [
+        "CWM-06",
+        "Casework Management",
+        "Assignment + Allocation",
+        "to assign submissions to an area team",
+        "that team leaders can allocate tasks for those submissions to their area team",
+        "",
+        "",
+        "The service must allow submissions to be assigned to an area team",
+        "Regulator team leaders can allocate individual tasks to the team that specialises in that area .",
+        "",
+        "",
+        "No ",
+        "No",
+        "",
+        "No",
+        "No"
+      ],
+      "supersedes": [
+        "CM-2.5",
+        "ALLOC-08"
+      ],
+      "status": "Not in prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "CWM-07",
+      "activityKey": "CWM",
+      "sourceRow": 14,
+      "cells": [
+        "CWM-07",
+        "Casework Management",
+        "Assignment + Allocation",
+        "to assign a number of submissions at once across my team",
+        "I can assign large numbers of submissions easily",
+        "",
+        "",
+        "The service must support assigning a number of submissions at once across a team",
+        "Submissions can be assigned quickly in bulk.",
+        "",
+        "",
+        "No ",
+        "No",
+        "",
+        "No",
+        "No"
+      ],
+      "supersedes": [
+        "CM-2.6",
+        "ALLOC-11"
+      ],
+      "status": "In prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "CWM-08",
+      "activityKey": "CWM",
+      "sourceRow": 15,
+      "cells": [
+        "CWM-08",
+        "Casework Management",
+        "Assignment + Allocation",
+        "to unassign submissions from caseworkers and myself",
+        "that I can re-assign them if needed",
+        "",
+        "",
+        "The service must allow submissions to be unassigned from caseworkers (including from themselves)",
+        "They can be re-assigned to another person.",
+        "",
+        "",
+        "No ",
+        "No",
+        "",
+        "No",
+        "No"
+      ],
+      "supersedes": [
+        "CM-2.8",
         "ALLOC-15"
       ],
       "status": "In prototype",
@@ -526,135 +470,115 @@
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
-      "id": "CM-2.9",
-      "sourceId": "CM-2.9",
-      "idAssigned": false,
-      "activityKey": "CM",
-      "sourceRow": 19,
-      "placeholder": false,
-      "cells": {
-        "ID": "CM-2.9",
-        "Level": "Low",
-        "Activity": "2.Casework Management",
-        "I need...": "producers to be allocated based on their location",
-        "So that...": "I don't have to manually allocate submissions",
-        "Pain point": "",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
-      "supersedes": [],
+      "id": "CWM-09",
+      "activityKey": "CWM",
+      "sourceRow": 16,
+      "cells": [
+        "CWM-09",
+        "Casework Management",
+        "Assignment + Allocation",
+        "producers to be allocated based on their location",
+        "I don't have to manually allocate submissions",
+        "",
+        "Devolved regulator",
+        "The service should support producers being allocated automatically based on their location",
+        " A regulator team leader does not need to take time allocating producers manually.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "supersedes": [
+        "CM-2.9"
+      ],
       "status": "Partly",
       "statusNote": "The pre-assigned journey scopes producers to caseworkers in their own nation, but the caseworker claims from that list rather than the service allocating on location.",
       "statusBasis": "Assessed against the prototype, 6 August 2026"
     },
     {
-      "id": "CM-2.10",
-      "sourceId": "CM-2.10",
-      "idAssigned": false,
-      "activityKey": "CM",
-      "sourceRow": 20,
-      "placeholder": true,
-      "cells": {
-        "ID": "CM-2.10",
-        "Level": "Low",
-        "Activity": "2.Casework Management",
-        "I need...": "",
-        "So that...": "",
-        "Pain point": "",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
+      "id": "CWM-10",
+      "activityKey": "CWM",
+      "sourceRow": 17,
+      "cells": [
+        "CWM-10",
+        "Casework Management",
+        "Assignment + Allocation",
+        "to be able to assign and unassign work ",
+        "that I can do the work",
+        "",
+        "Devolved regulator",
+        "The service must allow the user to assign and unassign their own work.",
+        "The regulator can work on tasks without waiting for it to be allocated by someone else.",
+        "",
+        "",
+        "No ",
+        "No",
+        "",
+        "No",
+        "No"
+      ],
       "supersedes": [],
-      "status": "",
+      "status": "Not assessed",
       "statusNote": "",
-      "statusBasis": ""
+      "statusBasis": "New in the October 2026 log; not yet assessed against the prototype"
     },
     {
-      "id": "CM-3",
-      "sourceId": "CM-3",
-      "idAssigned": false,
-      "activityKey": "CM",
-      "sourceRow": 21,
-      "placeholder": false,
-      "cells": {
-        "ID": "CM-3",
-        "Level": "High",
-        "Activity": "2.Casework Management",
-        "I need...": "to see the workload across the team",
-        "So that...": "work is distributed evenly and nothing is missed",
-        "Pain point": "No support on RPD - managed in Grey IT. Caseworkers must manually change statuses, which they don't always remember to do. Team leaders must chase caseworkers to manually change statuses so they have a correct view of the workload.",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
-      "supersedes": [
-        "ALLOC-06"
+      "id": "CWM-11",
+      "activityKey": "CWM",
+      "sourceRow": 18,
+      "cells": [
+        "CWM-11",
+        "Casework Management",
+        "Prioritisation + Ordering",
+        "to prioritise submissions",
+        "that caseworkers work on them first",
+        "",
+        "",
+        "The service must allow submissions to be prioritised",
+        "Regulator caseworkers can work on the prioritised ones first.",
+        "",
+        "",
+        "No ",
+        "No",
+        "",
+        "No",
+        "No"
       ],
-      "status": "Partly",
+      "supersedes": [
+        "CM-2.2",
+        "ALLOC-05"
+      ],
+      "status": "Not in prototype",
       "statusNote": "",
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
-      "id": "CM-3.1",
-      "sourceId": "CM-3.1",
-      "idAssigned": false,
-      "activityKey": "CM",
-      "sourceRow": 22,
-      "placeholder": false,
-      "cells": {
-        "ID": "CM-3.1",
-        "Level": "Low",
-        "Activity": "2.Casework Management",
-        "I need...": "to see which submissions are assigned or unassigned",
-        "So that...": "that I can track ongoing work and allocate new work",
-        "Pain point": "",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
-      "supersedes": [
-        "ALLOC-02"
+      "id": "CWM-12",
+      "activityKey": "CWM",
+      "sourceRow": 19,
+      "cells": [
+        "CWM-12",
+        "Casework Management",
+        "Prioritisation + Ordering",
+        "to order work by different variables",
+        "that I can effectively oversee the work",
+        "",
+        "(Org name / Org ID / Date submitted / Assigned status)",
+        "The service must allow work to be ordered by different variables (organisation name, organisation ID, date submitted, assigned status)",
+        "Work can be prioritised and tracked according to certain criteria.",
+        "",
+        "",
+        "No ",
+        "No",
+        "",
+        "No",
+        "No"
       ],
-      "status": "In prototype",
-      "statusNote": "",
-      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
-    },
-    {
-      "id": "CM-3.2",
-      "sourceId": "CM-3.2",
-      "idAssigned": false,
-      "activityKey": "CM",
-      "sourceRow": 23,
-      "placeholder": false,
-      "cells": {
-        "ID": "CM-3.2",
-        "Level": "Low",
-        "Activity": "2.Casework Management",
-        "I need...": "to order work by different variables",
-        "So that...": "that I can effectively oversee the work",
-        "Pain point": "",
-        "Notes": "(Org name / Org ID / Date submitted / Assigned status)",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
       "supersedes": [
+        "CM-3.2",
         "ALLOC-03"
       ],
       "status": "In prototype",
@@ -662,27 +586,147 @@
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
-      "id": "CM-3.3",
-      "sourceId": "CM-3.3",
-      "idAssigned": false,
-      "activityKey": "CM",
-      "sourceRow": 24,
-      "placeholder": false,
-      "cells": {
-        "ID": "CM-3.3",
-        "Level": "Low",
-        "Activity": "2.Casework Management",
-        "I need...": "to see the workload of my team",
-        "So that...": "that I can manage their workload",
-        "Pain point": "",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
+      "id": "CWM-13",
+      "activityKey": "CWM",
+      "sourceRow": 20,
+      "cells": [
+        "CWM-13",
+        "Casework Management",
+        "Prioritisation + Ordering",
+        "to see the oldest submissions first",
+        "that I work on them in the right order",
+        "",
+        "",
+        "The service must let a user see the oldest submissions first",
+        "Work is completed in the right order.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "No",
+        "No"
+      ],
       "supersedes": [
+        "ALLOC-17"
+      ],
+      "status": "In prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "CWM-14",
+      "activityKey": "CWM",
+      "sourceRow": 21,
+      "cells": [
+        "CWM-14",
+        "Casework Management",
+        "Prioritisation + Ordering",
+        "to see what submissions are a priority",
+        "that I can work on them first",
+        "",
+        "",
+        "The service must show which submissions are a priority",
+        "Submissions can be worked on in priority order.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "No",
+        "No"
+      ],
+      "supersedes": [
+        "ALLOC-18"
+      ],
+      "status": "Not in prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "CWM-15",
+      "activityKey": "CWM",
+      "sourceRow": 22,
+      "cells": [
+        "CWM-15",
+        "Casework Management",
+        "Team oversight + Workload visibility",
+        "to see the workload across the team",
+        "work is distributed evenly and nothing is missed",
+        "No support on RPD - managed in Grey IT. Caseworkers must manually change statuses, which they don't always remember to do. Team leaders must chase caseworkers to manually change statuses so they have a correct view of the workload.",
+        "",
+        "The service must show workload across the team",
+        "Work is distributed evenly across the team.",
+        "",
+        "",
+        "No ",
+        "No",
+        "",
+        "",
+        ""
+      ],
+      "supersedes": [
+        "CM-3",
+        "ALLOC-06"
+      ],
+      "status": "Partly",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "CWM-16",
+      "activityKey": "CWM",
+      "sourceRow": 23,
+      "cells": [
+        "CWM-16",
+        "Casework Management",
+        "Team oversight + Workload visibility",
+        "to see which submissions are assigned or unassigned",
+        "that I can track ongoing work and allocate new work",
+        "",
+        "",
+        "The service must show which submissions are assigned or unassigned",
+        "Ongoing work can be tracked and new work allocated.",
+        "",
+        "",
+        "No ",
+        "No",
+        "",
+        "No",
+        "No"
+      ],
+      "supersedes": [
+        "CM-3.1",
+        "ALLOC-02"
+      ],
+      "status": "In prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "CWM-17",
+      "activityKey": "CWM",
+      "sourceRow": 24,
+      "cells": [
+        "CWM-17",
+        "Casework Management",
+        "Team oversight + Workload visibility",
+        "to see the workload by individual team member",
+        "that I can manage their workload",
+        "",
+        "Was in Fia's original but not Jason's rewrite and have added back in for now",
+        "The service must show workload broken down by individual team member.",
+        "It is easy to see to whom work has been assigned.",
+        "",
+        "",
+        "No ",
+        "No",
+        "",
+        "",
+        ""
+      ],
+      "supersedes": [
+        "CM-3.3",
         "ALLOC-10"
       ],
       "status": "In prototype",
@@ -690,56 +734,85 @@
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
-      "id": "CM-3.4",
-      "sourceId": "CM-3.4",
-      "idAssigned": false,
-      "activityKey": "CM",
+      "id": "CWM-18",
+      "activityKey": "CWM",
       "sourceRow": 25,
-      "placeholder": false,
-      "cells": {
-        "ID": "CM-3.4",
-        "Level": "Low",
-        "Activity": "2.Casework Management",
-        "I need...": "to asign specific submissions to a caseworker",
-        "So that...": "caseworkers with the relevant experience get the right submissions",
-        "Pain point": "",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
-      "supersedes": [
-        "ALLOC-09",
-        "ALLOC-12"
+      "cells": [
+        "CWM-18",
+        "Casework Management",
+        "Team oversight + Workload visibility",
+        "to see the workload by geographical area",
+        "that I can manage their workload",
+        "",
+        "",
+        "The service must show workload broken down by geographical area.",
+        "Submissions for each area can be tracked.",
+        "",
+        "",
+        "No ",
+        "No",
+        "",
+        "",
+        ""
       ],
-      "status": "In prototype",
+      "supersedes": [],
+      "status": "Not assessed",
       "statusNote": "",
-      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+      "statusBasis": "New in the October 2026 log; not yet assessed against the prototype"
     },
     {
-      "id": "CM-4",
-      "sourceId": "CM-4",
-      "idAssigned": false,
-      "activityKey": "CM",
+      "id": "CWM-19",
+      "activityKey": "CWM",
       "sourceRow": 26,
-      "placeholder": false,
-      "cells": {
-        "ID": "CM-4",
-        "Level": "",
-        "Activity": "2.Casework Management",
-        "I need...": "to see and sort my work in one place",
-        "So that...": "I can work efficiently",
-        "Pain point": "No support on RPD - managed in Grey IT. Caseworkers must refer to multiple spreadsheets to manage their workload.",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
+      "cells": [
+        "CWM-19",
+        "Casework Management",
+        "Case detail + Audit",
+        "to comment on a submission ",
+        "that extra information is captured for the caseworker and any future audit",
+        "",
+        "",
+        "The service must let aRegulator team leader comment on a submissions",
+        "Relevant information can be captured for the caseworker.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
       "supersedes": [
+        "CM-2.3"
+      ],
+      "status": "Partly",
+      "statusNote": "Case notes can be added on the certificate details page, but no note or instruction can be attached at the point of assigning.",
+      "statusBasis": "Assessed against the prototype, 6 August 2026"
+    },
+    {
+      "id": "CWM-20",
+      "activityKey": "CWM",
+      "sourceRow": 27,
+      "cells": [
+        "CWM-20",
+        "Casework Management",
+        "Personal workspace",
+        "to see and sort my work in one place",
+        "I can work efficiently",
+        "No support on RPD - managed in Grey IT. Caseworkers must refer to multiple spreadsheets to manage their workload. ",
+        "",
+        "The service must show a caseworker's work in one place",
+        "They can see what they need to work on.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "supersedes": [
+        "CM-4",
         "ALLOC-16",
         "ALLOC-17",
         "ALLOC-18",
@@ -755,27 +828,200 @@
       "statusBasis": "Assessed against the prototype, 6 August 2026"
     },
     {
-      "id": "AI-1",
-      "sourceId": "",
-      "idAssigned": true,
-      "activityKey": "AI",
+      "id": "CWM-21",
+      "activityKey": "CWM",
       "sourceRow": 28,
-      "placeholder": false,
-      "cells": {
-        "ID": "",
-        "Level": "",
-        "Activity": "3.Active Investigation + Comparison",
-        "I need...": "to select and compare specific data sets",
-        "So that...": "I know if there are anomalies that need investigation",
-        "Pain point": "All compliance checks are manual, with no functionality for comparing or flagging anomalies in the data within the RPD service. This is very time consuming, and reduces time to focus on the actual checks.",
-        "Notes": "Must include previous years and abiity to split out data by subsidiaries (to see those with the highest tonnage and turnover)",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
+      "cells": [
+        "CWM-21",
+        "Casework Management",
+        "Personal workspace",
+        "to see what's assigned to me",
+        "that I can work on it",
+        "",
+        "",
+        "The service must show the caseworker what has been assigned to them",
+        "They can see what they need to work on.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
       "supersedes": [
+        "ALLOC-16"
+      ],
+      "status": "In prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "CWM-22",
+      "activityKey": "CWM",
+      "sourceRow": 29,
+      "cells": [
+        "CWM-22",
+        "Casework Management",
+        "Personal workspace",
+        "to be able to change the status of cases allocated to me",
+        "that it's clear which cases are in my backlog, which I've picked up and which I've done",
+        "",
+        "",
+        "The service must let a user change the status of cases allocated to them",
+        "They can resolve cases themselves.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "supersedes": [],
+      "status": "Not assessed",
+      "statusNote": "",
+      "statusBasis": "New in the October 2026 log; not yet assessed against the prototype"
+    },
+    {
+      "id": "CWM-23",
+      "activityKey": "CWM",
+      "sourceRow": 30,
+      "cells": [
+        "CWM-23",
+        "Casework Management",
+        "Personal workspace",
+        "to see submissions I've completed",
+        "I can return to them if needed",
+        "",
+        "",
+        "The service must let a user see submissions they've completed",
+        "They can return to them if required.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "No",
+        "No"
+      ],
+      "supersedes": [
+        "ALLOC-19"
+      ],
+      "status": "In prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "CWM-24",
+      "activityKey": "CWM",
+      "sourceRow": 31,
+      "cells": [
+        "CWM-24",
+        "Casework Management",
+        "Case detail + Audit",
+        "to see an audit trail of actions and comments",
+        "I take the case history in to consideration in future decisions",
+        "",
+        "",
+        "The service must allow comments and actions to be recorded against the submission",
+        "Extra context is captured for the caseworker and for future audits.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "supersedes": [
+        "ALLOC-20",
+        "ALLOC-22"
+      ],
+      "status": "In prototype",
+      "statusNote": "The retired register held the audit trail (ALLOC-20) and automatic activity logging (ALLOC-22); the August log mapped both to CM-4.",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "CWM-25",
+      "activityKey": "CWM",
+      "sourceRow": 32,
+      "cells": [
+        "CWM-25",
+        "Casework Management",
+        "Case detail + Audit",
+        "to easily view the details of a submission",
+        "that I have the information I need to accept or cancel it",
+        "",
+        "",
+        "The service must show the details of a submission",
+        "All of the information required to make a decision is available.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "supersedes": [],
+      "status": "In prototype",
+      "statusNote": "Same need as CWM-05 written for the caseworker; the prototype shows the same submission detail to both.",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "CWM-26",
+      "activityKey": "CWM",
+      "sourceRow": 33,
+      "cells": [
+        "CWM-26",
+        "Casework Management",
+        "Case detail + Audit",
+        "to see comments added to the submission",
+        "that I can consider them in my decision making",
+        "",
+        "i.e. comment made by 'team manager'\nNB Needs validation with users. ",
+        "The service must show comments added to a submission (e.g. by a team manager)",
+        "The the history of a case is recorded correctly.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "supersedes": [
+        "ALLOC-21"
+      ],
+      "status": "In prototype",
+      "statusNote": "The retired register held case notes (ALLOC-21); the August log mapped it to CM-4.",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "INV-01",
+      "activityKey": "INV",
+      "sourceRow": 34,
+      "cells": [
+        "INV-01",
+        "Active Investigation + Comparison",
+        "",
+        "to select and compare specific data sets",
+        "I know if there are anomalies that need investigation",
+        "There is no functionality for comparing or flagging anomalies in the data within the RPD service. This is very time consuming, and reduces time to focus on the actual checks.\n",
+        "Must include previous years and abiity to split out data by subsidiaries (to see those with the highest tonnage and turnover)",
+        "The service must allow the selection and comparison of specific data sets",
+        "Anomalies can be identified within the service (with Power Bi)",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "supersedes": [
+        "AI-1",
         "CC1",
         "SPV3"
       ],
@@ -784,27 +1030,29 @@
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
-      "id": "AI-2",
-      "sourceId": "",
-      "idAssigned": true,
-      "activityKey": "AI",
-      "sourceRow": 29,
-      "placeholder": false,
-      "cells": {
-        "ID": "",
-        "Level": "",
-        "Activity": "3.Active Investigation + Comparison",
-        "I need...": "to see all information on a producer in one place",
-        "So that...": "I can reduce the time needed to find it",
-        "Pain point": "Producer data needed for compliance checks are scattered across the RPD servcie, Power BI reports and the submitted data files. Grey IT had to be evolved to bring it together in a way that makes producer data accessible",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
+      "id": "INV-02",
+      "activityKey": "INV",
+      "sourceRow": 35,
+      "cells": [
+        "INV-02",
+        "Active Investigation + Comparison",
+        "",
+        "to see all information on a producer in one place",
+        "I can reduce the time needed to find it",
+        "Producer data needed for compliance checks are scattered across the RPD servcie,  Power BI reports and the submitted data files. Grey IT had to be evolved to bring it together in a way that makes producer data accessible ",
+        "",
+        "The service must show all information on a producer in one place",
+        "Regulators can find information quickly and easily.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
       "supersedes": [
+        "AI-2",
         "SPV1"
       ],
       "status": "In prototype",
@@ -812,27 +1060,86 @@
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
-      "id": "AI-3",
-      "sourceId": "",
-      "idAssigned": true,
-      "activityKey": "AI",
-      "sourceRow": 30,
-      "placeholder": false,
-      "cells": {
-        "ID": "",
-        "Level": "",
-        "Activity": "3.Active Investigation + Comparison",
-        "I need...": "to see how a producer is progressing with submissions within a relevant year",
-        "So that...": "I can nudge them towards compliance if needed",
-        "Pain point": "Unable to easily see if a producer have complied and where they are in the process.\nRPD and Power BI reports provide a scattered landscape of data, making it impossible to track where producers are in the process and where they are/aren't compliant",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
+      "id": "INV-03",
+      "activityKey": "INV",
+      "sourceRow": 36,
+      "cells": [
+        "INV-03",
+        "Active Investigation + Comparison",
+        "",
+        "to check company profile information has been provided and is accurate",
+        "I know the organisation is who they say they are",
+        "Checks agains Companies house are frequent and ongoing to ensure compliance. These checks are currently done manually - either directly on the Companies house website, or via 3rd party sofware (FAME)",
+        "",
+        "The service must ensure that company profile information provided is accurate",
+        "Regulators trust the data they are working on.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
       "supersedes": [
+        "MA-3",
+        "CC4"
+      ],
+      "status": "In prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "INV-04",
+      "activityKey": "INV",
+      "sourceRow": 37,
+      "cells": [
+        "INV-04",
+        "Active Investigation + Comparison",
+        "",
+        "to see what data a producer has submitted for previous years ",
+        "so that I can compare their data over time",
+        "he RPD service only shows data that's more recent than 6 months. Furthermore, re-submissions over-writes the previous submission so the audit trail is lost. Grey IT is the only way for Regulators to be able to conduct their compliancework.",
+        "",
+        "The service must show what data a producer submitted in previous years",
+        "Data can be compared for different time periods.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "supersedes": [],
+      "status": "Not assessed",
+      "statusNote": "",
+      "statusBasis": "New in the October 2026 log; not yet assessed against the prototype"
+    },
+    {
+      "id": "INV-05",
+      "activityKey": "INV",
+      "sourceRow": 38,
+      "cells": [
+        "INV-05",
+        "Active Investigation + Comparison",
+        "",
+        "to see how a producer is progressing with submissions within a relevant year",
+        "I can nudge them towards compliance if needed",
+        "Unable to easily see if a producer have complied and where they are in the process.\nRPD and Power BI reports provide a scattered landscape of data, making it impossible to track where producers are in the process and where they are/aren't compliant",
+        "",
+        "NOT SURE ABOUT THIS ONE",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "supersedes": [
+        "AI-3",
         "SPV2"
       ],
       "status": "In prototype",
@@ -840,27 +1147,29 @@
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
-      "id": "AI-4",
-      "sourceId": "",
-      "idAssigned": true,
-      "activityKey": "AI",
-      "sourceRow": 31,
-      "placeholder": false,
-      "cells": {
-        "ID": "",
-        "Level": "",
-        "Activity": "3.Active Investigation + Comparison",
-        "I need...": "to be able to see the history of a producer's system activity and notes",
-        "So that...": "I can make informed decisions",
-        "Pain point": "All case notes and email communication with producers must be stored for audit purposes. Currently, producer case information is stored in multiple repositories - folders on Sharepoint and in various Grey IT spreadsheets. This makes it hard to build a picture of a single producer and to conduct investigations and audits",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
+      "id": "INV-06",
+      "activityKey": "INV",
+      "sourceRow": 39,
+      "cells": [
+        "INV-06",
+        "Active Investigation + Comparison",
+        "",
+        "to be able to see the history of a producer's system activity and notes",
+        "I can make informed decisions ",
+        "All case notes and email communication with producers must be stored for audit purposes. Currently, producer case information is stored in multiple repositories - folders on Sharepoint and in various Grey IT spreadsheets. This makes it hard to build a picture of a single producer and to conduct investigations and audits",
+        "",
+        "The service must show a producer's history of system activity and notes",
+        "I can see the full picture before making an informed decision.",
+        "There is a lot is this user need/requirement.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
       "supersedes": [
+        "AI-4",
         "SPV5"
       ],
       "status": "Partly",
@@ -868,27 +1177,29 @@
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
-      "id": "AI-5",
-      "sourceId": "",
-      "idAssigned": true,
-      "activityKey": "AI",
-      "sourceRow": 32,
-      "placeholder": false,
-      "cells": {
-        "ID": "",
-        "Level": "",
-        "Activity": "3.Active Investigation + Comparison",
-        "I need...": "to see the details of a producer's payment",
-        "So that...": "I know when to chase for payment",
-        "Pain point": "Due to manual work and no integration with the FSS service, BACS payment are difficult to trace and machw ith a producer. Regulators must trawl through spreadsheets to try to match payment details to producers. This causes delays in chasing outstanding payments.",
-        "Notes": "Jason, FYI there was a note about re-wording...?",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
+      "id": "INV-07",
+      "activityKey": "INV",
+      "sourceRow": 40,
+      "cells": [
+        "INV-07",
+        "Active Investigation + Comparison",
+        "",
+        "to see the details of a producer's payment",
+        "I know they've paid the correct amount and whether I need to follow up",
+        "Due to manual work and no integration with the FSS service, BACS payment are difficult to trace and match with a producer. Regulators must trawl through spreadsheets to try to match payment details to producers. This causes delays in chasing outstanding payments.",
+        "",
+        "The service must show the details of a producer's payment ",
+        "A regulator know what has been paid/is outstanding.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
       "supersedes": [
+        "AI-5",
         "PAY1"
       ],
       "status": "Partly",
@@ -896,27 +1207,29 @@
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
-      "id": "EC-1",
-      "sourceId": "",
-      "idAssigned": true,
-      "activityKey": "EC",
-      "sourceRow": 33,
-      "placeholder": false,
-      "cells": {
-        "ID": "",
-        "Level": "",
-        "Activity": "4.Engagement / Contact",
-        "I need...": "to see current contact details for a producer",
-        "So that...": "so that I can support them when needed",
-        "Pain point": "Regulators can't rely on the RPD service to show up-to-date contact details, which means they must go in to the most recent CSV submission to confirm no changes have been made to email addresses. RPD doesn't pick email changes, but retain the original one regardless",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
+      "id": "INV-08",
+      "activityKey": "INV",
+      "sourceRow": 41,
+      "cells": [
+        "INV-08",
+        "Active Investigation + Comparison",
+        "",
+        "to see current contact details for a producer",
+        "so that I can support them when needed",
+        "Regulators can't rely on the RPD service to show up-to-date contact details, which means they must go in to the most recent CSV submission to confirm no changes have been made to email addresses. RPD doesn't pick email changes, but retain the original one regardless",
+        "",
+        "The service must show current contact details for a producer",
+        "A regulator can contact and support the producer/CS when needed.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
       "supersedes": [
+        "EC-1",
         "SPV6"
       ],
       "status": "In prototype",
@@ -924,27 +1237,29 @@
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
-      "id": "EC-2",
-      "sourceId": "",
-      "idAssigned": true,
-      "activityKey": "EC",
-      "sourceRow": 34,
-      "placeholder": false,
-      "cells": {
-        "ID": "",
-        "Level": "",
-        "Activity": "4.Engagement / Contact",
-        "I need...": "to be notified when a producer or scheme gets in touch",
-        "So that...": "we can reply promptly",
-        "Pain point": "",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
+      "id": "ENG-01",
+      "activityKey": "ENG",
+      "sourceRow": 42,
+      "cells": [
+        "ENG-01",
+        "Engagement / Contact",
+        "",
+        "to be notified when a producer or scheme gets in touch ",
+        "we can reply promptly",
+        "",
+        "",
+        "The service must notify regulators when a producer or scheme gets in touch",
+        "A regulator knows that they are required to take an action.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
       "supersedes": [
+        "EC-2",
         "SPV4"
       ],
       "status": "In prototype",
@@ -952,27 +1267,29 @@
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
-      "id": "EC-3",
-      "sourceId": "",
-      "idAssigned": true,
-      "activityKey": "EC",
-      "sourceRow": 35,
-      "placeholder": false,
-      "cells": {
-        "ID": "",
-        "Level": "",
-        "Activity": "4.Engagement / Contact",
-        "I need...": "to send reminders and missed deadline alerts to producers and schemes",
-        "So that...": "they know what to do and when",
-        "Pain point": "Regulators have a large overhead of work with manuallty chasing, notifying and 'nudging' producers to complete tasks. For each stage of the service, several rounds of bulk emails are sent to producer who have not yet completed tasks. The RPD service only has a few automatic emails issued.",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
+      "id": "ENG-02",
+      "activityKey": "ENG",
+      "sourceRow": 43,
+      "cells": [
+        "ENG-02",
+        "Engagement / Contact",
+        "",
+        "to send reminders and missed deadline alerts to producers and schemes",
+        "they know what to do and when",
+        "Regulators have a large overhead of work with manuallty chasing, notifying and 'nudging' producers to complete tasks. For each stage of the service, several rounds of bulk emails are sent to producer who have not yet completed tasks. The RPD service only has a few automatic emails issued.",
+        "",
+        "The service must send reminders and missed-deadline alerts to producers and scheme",
+        "Producers/CS are informed what to do and by when.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "No",
+        "No"
+      ],
       "supersedes": [
+        "EC-3",
         "SAN1"
       ],
       "status": "Partly",
@@ -980,53 +1297,58 @@
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
-      "id": "EC-4",
-      "sourceId": "",
-      "idAssigned": true,
-      "activityKey": "EC",
-      "sourceRow": 36,
-      "placeholder": false,
-      "cells": {
-        "ID": "",
-        "Level": "",
-        "Activity": "4.Engagement / Contact",
-        "I need...": "any reminders to be logged in the service",
-        "So that...": "so I can see who has received what",
-        "Pain point": "emergent need / logical flipside of service comms automation",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
-      "supersedes": [],
+      "id": "ENG-03",
+      "activityKey": "ENG",
+      "sourceRow": 44,
+      "cells": [
+        "ENG-03",
+        "Engagement / Contact",
+        "",
+        "any reminders to be logged in the service",
+        "so I can see who has received what",
+        "emergent need / logical flipside of service comms automation ",
+        "",
+        "Any reminders sent must be logged in the service",
+        "Regulators can see which producer/CS received what.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "supersedes": [
+        "EC-4"
+      ],
       "status": "In prototype",
       "statusNote": "Sent notifications appear in the notification sent history and reminders are tagged in the producer activity log.",
       "statusBasis": "Assessed against the prototype, 6 August 2026"
     },
     {
-      "id": "EC-5",
-      "sourceId": "",
-      "idAssigned": true,
-      "activityKey": "EC",
-      "sourceRow": 37,
-      "placeholder": false,
-      "cells": {
-        "ID": "",
-        "Level": "",
-        "Activity": "4.Engagement / Contact",
-        "I need...": "to notify producers and schemes of actions taken by the regulator",
-        "So that...": "they know how to proceed",
-        "Pain point": "Regulators have a large overhead of work with manuallty chasing, notifying and 'nudging' producers to complete tasks. For each stage of the service, several rounds of bulk emails are sent to producer who have not yet completed tasks. The RPD service only has a few automatic emails issued.",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
+      "id": "ENG-04",
+      "activityKey": "ENG",
+      "sourceRow": 45,
+      "cells": [
+        "ENG-04",
+        "Engagement / Contact",
+        "",
+        "to notify producers and schemes of actions taken by the regulator",
+        "they know how to proceed",
+        "Regulators have a large overhead of work with manuallty chasing, notifying and 'nudging' producers to complete tasks. For each stage of the service, several rounds of bulk emails are sent to producer who have not yet completed tasks. The RPD service only has a few automatic emails issued.",
+        "",
+        "The service must notify producers and schemes of actions taken by the regulator",
+        "Producers/CS are updated on the latest status ",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
       "supersedes": [
+        "EC-5",
         "SAN1"
       ],
       "status": "Partly",
@@ -1034,105 +1356,116 @@
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
-      "id": "AP-1",
-      "sourceId": "",
-      "idAssigned": true,
-      "activityKey": "AP",
-      "sourceRow": 38,
-      "placeholder": false,
-      "cells": {
-        "ID": "",
-        "Level": "",
-        "Activity": "5.Audit preparation and inspection",
-        "I need...": "I need an offline friendly and easy-to-fill-in form to fill in during the audit",
-        "So that...": "I can make the most of my time on site",
-        "Pain point": "",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
-      "supersedes": [],
-      "status": "Not in prototype",
-      "statusNote": "There is no audit visit or inspection journey in the prototype.",
-      "statusBasis": "Assessed against the prototype, 6 August 2026"
-    },
-    {
-      "id": "AP-2",
-      "sourceId": "",
-      "idAssigned": true,
-      "activityKey": "AP",
-      "sourceRow": 39,
-      "placeholder": false,
-      "cells": {
-        "ID": "",
-        "Level": "",
-        "Activity": "5.Audit preparation and inspection",
-        "I need...": "the producer to explain their data submission in detail ahead of a visit",
-        "So that...": "I can dig deeper make the most of my time on site",
-        "Pain point": "",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
-      "supersedes": [],
-      "status": "Not in prototype",
-      "statusNote": "There is no audit visit or inspection journey in the prototype.",
-      "statusBasis": "Assessed against the prototype, 6 August 2026"
-    },
-    {
-      "id": "AP-3",
-      "sourceId": "",
-      "idAssigned": true,
-      "activityKey": "AP",
-      "sourceRow": 40,
-      "placeholder": false,
-      "cells": {
-        "ID": "",
-        "Level": "",
-        "Activity": "5.Audit preparation and inspection",
-        "I need...": "the producer to express clearly what they did wrong and how they'll fix it following an inspection",
-        "So that...": "I am sure they understand what they need to do and there is a record for tracking and future reference",
-        "Pain point": "",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
-      "supersedes": [],
-      "status": "Not in prototype",
-      "statusNote": "There is no audit visit or inspection journey in the prototype.",
-      "statusBasis": "Assessed against the prototype, 6 August 2026"
-    },
-    {
-      "id": "XC-1",
-      "sourceId": "",
-      "idAssigned": true,
-      "activityKey": "XC",
-      "sourceRow": 41,
-      "placeholder": false,
-      "cells": {
-        "ID": "",
-        "Level": "",
-        "Activity": "6.Cross-cutting need / Non-functional requirement",
-        "I need...": "to see 'live' data",
-        "So that...": "I am confident my decisions are accurate",
-        "Pain point": "Regulators work on copies of data in Grey iT which is usually 2-3 days old. PowerBI reports have 24h delay in showing data. This means the regulators don't have a real view of what is happening on the service - for instance, what producers to chase for fees",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
+      "id": "AUD-01",
+      "activityKey": "AUD",
+      "sourceRow": 46,
+      "cells": [
+        "AUD-01",
+        "Audit inspection",
+        "",
+        "I need an offline friendly and easy-to-fill-in form to fill in during the audit",
+        "I can make the most of my time on site",
+        "",
+        "",
+        "NEED MORE INFO",
+        "",
+        "",
+        "No",
+        "No",
+        "No",
+        "No",
+        "",
+        ""
+      ],
       "supersedes": [
+        "AP-1"
+      ],
+      "status": "Not in prototype",
+      "statusNote": "There is no audit visit or inspection journey in the prototype.",
+      "statusBasis": "Assessed against the prototype, 6 August 2026"
+    },
+    {
+      "id": "AUD-02",
+      "activityKey": "AUD",
+      "sourceRow": 47,
+      "cells": [
+        "AUD-02",
+        "Audit inspection",
+        "",
+        "the producer to explain their data submission in detail ahead of a visit",
+        "I can dig deeper make the most of my time on site",
+        "",
+        "",
+        "NEED MORE INFO",
+        "",
+        "",
+        "No",
+        "No",
+        "No",
+        "No",
+        "",
+        ""
+      ],
+      "supersedes": [
+        "AP-2"
+      ],
+      "status": "Not in prototype",
+      "statusNote": "There is no audit visit or inspection journey in the prototype.",
+      "statusBasis": "Assessed against the prototype, 6 August 2026"
+    },
+    {
+      "id": "AUD-03",
+      "activityKey": "AUD",
+      "sourceRow": 48,
+      "cells": [
+        "AUD-03",
+        "Audit inspection",
+        "",
+        "the producer to express clearly what they did wrong and how they'll fix it following an inspection",
+        "I am sure they understand what they need to do and there is a record for tracking and future reference ",
+        "",
+        "",
+        "NEED MORE INFO",
+        "",
+        "",
+        "No",
+        "No",
+        "No",
+        "No",
+        "",
+        ""
+      ],
+      "supersedes": [
+        "AP-3"
+      ],
+      "status": "Not in prototype",
+      "statusNote": "There is no audit visit or inspection journey in the prototype.",
+      "statusBasis": "Assessed against the prototype, 6 August 2026"
+    },
+    {
+      "id": "NFR-01",
+      "activityKey": "NFR",
+      "sourceRow": 49,
+      "cells": [
+        "NFR-01",
+        "Cross-cutting need / Non-functional requirement",
+        "",
+        "to see 'live' data",
+        "I am confident my decisions are accurate",
+        "Regulators work on copies of data in Grey iT which is usually 2-3 days old. PowerBI reports have 24h delay in showing data. This means the regulators don't have a real view of what is happening on the service - for instance, what producers to chase for fees",
+        "",
+        "The service must show live data",
+        "A regulator is confident that their decisions are based on accurate information.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "supersedes": [
+        "XC-1",
         "TD1"
       ],
       "status": "Not in prototype",
@@ -1140,27 +1473,29 @@
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
-      "id": "XC-2",
-      "sourceId": "",
-      "idAssigned": true,
-      "activityKey": "XC",
-      "sourceRow": 42,
-      "placeholder": false,
-      "cells": {
-        "ID": "",
-        "Level": "",
-        "Activity": "6.Cross-cutting need / Non-functional requirement",
-        "I need...": "to trust the data",
-        "So that...": "I am confident my decisions are accurate",
-        "Pain point": "Regulators work on different snapshots of data - within the EA and across the nations. There's no shared view of the service and you will give different answers depending on who you ask. Regulators don't trust the data they see.",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
+      "id": "NFR-02",
+      "activityKey": "NFR",
+      "sourceRow": 50,
+      "cells": [
+        "NFR-02",
+        "Cross-cutting need / Non-functional requirement",
+        "",
+        "to trust the data",
+        "I am confident my decisions are accurate",
+        "Regulators work on different snapshots of data - within the EA and across the nations. There's no shared view of the service and you will give different answers depending on who you ask. Regulators don't trust the data they see.",
+        "",
+        "NEED MORE INFO",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
       "supersedes": [
+        "XC-2",
         "TD2"
       ],
       "status": "Partly",
@@ -1168,27 +1503,29 @@
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
-      "id": "XC-3",
-      "sourceId": "",
-      "idAssigned": true,
-      "activityKey": "XC",
-      "sourceRow": 43,
-      "placeholder": false,
-      "cells": {
-        "ID": "",
-        "Level": "",
-        "Activity": "6.Cross-cutting need / Non-functional requirement",
-        "I need...": "to see the details of the query I've made",
-        "So that...": "I know the data I get is what I need",
-        "Pain point": "When using PowerBI reports, complex filtering and various options for slicing the data, makes it hard to confidently trust the data. Incidents have happened when important data dropped off, which delayed important actions.",
-        "Notes": "",
-        "RO (EA - Audits and FreeRiders)": "",
-        "Team Leader (EA)": "",
-        "Case Worker (EA - Schemes)": "",
-        "Case Worker (EA - Direct Producers)": "",
-        "RO (Devolved)": ""
-      },
+      "id": "NFR-03",
+      "activityKey": "NFR",
+      "sourceRow": 51,
+      "cells": [
+        "NFR-03",
+        "Cross-cutting need / Non-functional requirement",
+        "",
+        "to see the details of the query I've made ",
+        "I know the data I get is what I need",
+        "When using PowerBI reports, complex filtering and various options for slicing the data, makes it hard to confidently trust the data. Incidents have happened when important data dropped off, which delayed important actions. ",
+        "",
+        "OUT OF SCOPE FOR THIS TEAM? AI REPORTING",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
       "supersedes": [
+        "XC-3",
         "TD3"
       ],
       "status": "Partly",
@@ -1196,368 +1533,696 @@
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     }
   ],
-  "crosswalk": [
-    {
-      "old": "ALLOC-01",
-      "new": [
-        "CM-1"
-      ],
-      "oldStatus": "Not in prototype",
-      "note": ""
-    },
-    {
-      "old": "ALLOC-02",
-      "new": [
-        "CM-3.1"
-      ],
-      "oldStatus": "In prototype",
-      "note": ""
-    },
-    {
-      "old": "ALLOC-03",
-      "new": [
-        "CM-3.2"
-      ],
-      "oldStatus": "In prototype",
-      "note": ""
-    },
-    {
-      "old": "ALLOC-04",
-      "new": [
-        "CM-2.1"
-      ],
-      "oldStatus": "In prototype",
-      "note": ""
-    },
-    {
-      "old": "ALLOC-05",
-      "new": [
-        "CM-2.2"
-      ],
-      "oldStatus": "Not in prototype",
-      "note": ""
-    },
-    {
-      "old": "ALLOC-06",
-      "new": [
-        "CM-3"
-      ],
-      "oldStatus": "Partly",
-      "note": ""
-    },
-    {
-      "old": "ALLOC-07",
-      "new": [
-        "CM-2.4"
-      ],
-      "oldStatus": "In prototype",
-      "note": ""
-    },
-    {
-      "old": "ALLOC-08",
-      "new": [
-        "CM-2.5"
-      ],
-      "oldStatus": "Not in prototype",
-      "note": ""
-    },
-    {
-      "old": "ALLOC-09",
-      "new": [
-        "CM-3.4"
-      ],
-      "oldStatus": "In prototype",
-      "note": ""
-    },
-    {
-      "old": "ALLOC-10",
-      "new": [
-        "CM-3.3"
-      ],
-      "oldStatus": "In prototype",
-      "note": "Duplicate of ALLOC-06 — the retired register flagged it \"duplicate of row 8 ?\"."
-    },
-    {
-      "old": "ALLOC-11",
-      "new": [
-        "CM-2.6"
-      ],
-      "oldStatus": "In prototype",
-      "note": ""
-    },
-    {
-      "old": "ALLOC-12",
-      "new": [
-        "CM-3.4"
-      ],
-      "oldStatus": "In prototype",
-      "note": "Duplicate of ALLOC-09 — the retired register flagged it \"duplicate of row 11 ?\"."
-    },
-    {
-      "old": "ALLOC-13",
-      "new": [
-        "CM-2.7"
-      ],
-      "oldStatus": "Not in prototype",
-      "note": ""
-    },
-    {
-      "old": "ALLOC-14",
-      "new": [
-        "CM-2"
-      ],
-      "oldStatus": "Partly",
-      "note": ""
-    },
-    {
-      "old": "ALLOC-15",
-      "new": [
-        "CM-2.8"
-      ],
-      "oldStatus": "In prototype",
-      "note": ""
-    },
-    {
-      "old": "ALLOC-16",
-      "new": [
-        "CM-4"
-      ],
-      "oldStatus": "In prototype",
-      "note": "No counterpart in the log, which has no sub-needs for the caseworker seeing their own caseload. Points at CM-4, the need covering a caseworker’s own view of their work."
-    },
-    {
-      "old": "ALLOC-17",
-      "new": [
-        "CM-4"
-      ],
-      "oldStatus": "In prototype",
-      "note": "No counterpart in the log, which has no sub-needs for ordering a caseload oldest first. Points at CM-4, the need covering a caseworker’s own view of their work."
-    },
-    {
-      "old": "ALLOC-18",
-      "new": [
-        "CM-4"
-      ],
-      "oldStatus": "Not in prototype",
-      "note": "No counterpart in the log, which has no sub-needs for seeing which cases the admin flagged as a priority. Points at CM-4, the need covering a caseworker’s own view of their work."
-    },
-    {
-      "old": "ALLOC-19",
-      "new": [
-        "CM-4"
-      ],
-      "oldStatus": "In prototype",
-      "note": "No counterpart in the log, which has no sub-needs for seeing completed cases separately. Points at CM-4, the need covering a caseworker’s own view of their work."
-    },
-    {
-      "old": "ALLOC-20",
-      "new": [
-        "CM-4"
-      ],
-      "oldStatus": "In prototype",
-      "note": "No counterpart in the log, which has no sub-needs for the case history audit trail. Points at CM-4, the need covering a caseworker’s own view of their work."
-    },
-    {
-      "old": "ALLOC-21",
-      "new": [
-        "CM-4"
-      ],
-      "oldStatus": "In prototype",
-      "note": "No counterpart in the log, which has no sub-needs for adding case notes. Points at CM-4, the need covering a caseworker’s own view of their work."
-    },
-    {
-      "old": "ALLOC-22",
-      "new": [
-        "CM-4"
-      ],
-      "oldStatus": "In prototype",
-      "note": "No counterpart in the log, which has no sub-needs for case activity logged automatically. Points at CM-4, the need covering a caseworker’s own view of their work."
-    },
-    {
-      "old": "CC1",
-      "new": [
-        "AI-1"
-      ],
-      "oldStatus": "In prototype",
-      "note": "Merged with SPV3 — the log records \"Must include previous years etc as per line 9\"."
-    },
-    {
-      "old": "CC2",
-      "new": [
-        "MA-1"
-      ],
-      "oldStatus": "In prototype",
-      "note": ""
-    },
-    {
-      "old": "CC3",
-      "new": [
-        "MA-2"
-      ],
-      "oldStatus": "In prototype",
-      "note": ""
-    },
-    {
-      "old": "CC4",
-      "new": [
-        "MA-3"
-      ],
-      "oldStatus": "In prototype",
-      "note": ""
-    },
-    {
-      "old": "CC5",
-      "new": [
-        "MA-4"
-      ],
-      "oldStatus": "Not in prototype",
-      "note": ""
-    },
-    {
-      "old": "CWA1",
-      "new": [
-        "CM-4"
-      ],
-      "oldStatus": "In prototype",
-      "note": "Mapped by meaning — this need has no row in the log."
-    },
-    {
-      "old": "CWA2",
-      "new": [
-        "CM-1"
-      ],
-      "oldStatus": "Not in prototype",
-      "note": ""
-    },
-    {
-      "old": "CWA3",
-      "new": [
-        "CM-2"
-      ],
-      "oldStatus": "Partly",
-      "note": ""
-    },
-    {
-      "old": "CWA4",
-      "new": [
-        "CM-4"
-      ],
-      "oldStatus": "Partly",
-      "note": ""
-    },
-    {
-      "old": "PAY1",
-      "new": [
-        "AI-5"
-      ],
-      "oldStatus": "Partly",
-      "note": ""
-    },
-    {
-      "old": "PAY2",
-      "new": [
-        "MA-5"
-      ],
-      "oldStatus": "Not in prototype",
-      "note": ""
-    },
-    {
-      "old": "PAY3",
-      "new": [
-        "MA-6"
-      ],
-      "oldStatus": "Not in prototype",
-      "note": ""
-    },
-    {
-      "old": "SAN1",
-      "new": [
-        "EC-3",
-        "EC-5"
-      ],
-      "oldStatus": "Partly",
-      "note": "Split across EC-3 and EC-5."
-    },
-    {
-      "old": "SAN2",
-      "new": [
-        "CM-1"
-      ],
-      "oldStatus": "Partly",
-      "note": "Removed as a separate need — the log records \"Remove\", \"Covered by line 14 and line 10\"."
-    },
-    {
-      "old": "SPV1",
-      "new": [
-        "AI-2"
-      ],
-      "oldStatus": "In prototype",
-      "note": ""
-    },
-    {
-      "old": "SPV2",
-      "new": [
-        "AI-3"
-      ],
-      "oldStatus": "In prototype",
-      "note": ""
-    },
-    {
-      "old": "SPV3",
-      "new": [
-        "AI-1"
-      ],
-      "oldStatus": "In prototype",
-      "note": "Merged into AI-1 — the log records \"As per line 2\"."
-    },
-    {
-      "old": "SPV4",
-      "new": [
-        "CM-1",
-        "EC-2"
-      ],
-      "oldStatus": "In prototype",
-      "note": "Split into two needs — the log records \"Split into two needs - submission notification and communciations notifications\"."
-    },
-    {
-      "old": "SPV5",
-      "new": [
-        "AI-4"
-      ],
-      "oldStatus": "Partly",
-      "note": ""
-    },
-    {
-      "old": "SPV6",
-      "new": [
-        "EC-1"
-      ],
-      "oldStatus": "In prototype",
-      "note": ""
-    },
-    {
-      "old": "TD1",
-      "new": [
-        "XC-1"
-      ],
-      "oldStatus": "Not in prototype",
-      "note": "Re-cut as a cross-cutting need — the log records \"Remove as need - include as ‘Cross-cutting’ user needs / Principles / Hygiene / NFRs\"."
-    },
-    {
-      "old": "TD2",
-      "new": [
-        "XC-2"
-      ],
-      "oldStatus": "Partly",
-      "note": "Re-cut as a cross-cutting need — the log records \"Remove as need - include as ‘Cross-cutting’ user needs / Principles / Hygiene / NFRs\"."
-    },
-    {
-      "old": "TD3",
-      "new": [
-        "XC-3"
-      ],
-      "oldStatus": "Partly",
-      "note": "Re-cut as a cross-cutting need — the log records \"Remove as need - include as ‘Cross-cutting’ user needs / Principles / Hygiene / NFRs\"."
-    }
-  ]
+  "crosswalk": {
+    "august2026": [
+      {
+        "old": "MA-1",
+        "new": [
+          "MON-01"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "MA-1.1",
+        "new": [],
+        "oldStatus": "",
+        "note": "Reserved ID with no need written against it; not carried into this version."
+      },
+      {
+        "old": "MA-2",
+        "new": [
+          "MON-02"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "MA-3",
+        "new": [
+          "INV-03"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "MA-4",
+        "new": [
+          "MON-03"
+        ],
+        "oldStatus": "Not in prototype",
+        "note": ""
+      },
+      {
+        "old": "MA-5",
+        "new": [
+          "MON-04"
+        ],
+        "oldStatus": "Not in prototype",
+        "note": ""
+      },
+      {
+        "old": "MA-6",
+        "new": [
+          "MON-05"
+        ],
+        "oldStatus": "Not in prototype",
+        "note": ""
+      },
+      {
+        "old": "CM-1",
+        "new": [
+          "CWM-01"
+        ],
+        "oldStatus": "Partly",
+        "note": ""
+      },
+      {
+        "old": "CM-2",
+        "new": [
+          "CWM-04"
+        ],
+        "oldStatus": "Partly",
+        "note": ""
+      },
+      {
+        "old": "CM-2.1",
+        "new": [
+          "CWM-05"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "CM-2.2",
+        "new": [
+          "CWM-11"
+        ],
+        "oldStatus": "Not in prototype",
+        "note": ""
+      },
+      {
+        "old": "CM-2.3",
+        "new": [
+          "CWM-19"
+        ],
+        "oldStatus": "Partly",
+        "note": ""
+      },
+      {
+        "old": "CM-2.4",
+        "new": [
+          "CWM-02"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "CM-2.5",
+        "new": [
+          "CWM-06"
+        ],
+        "oldStatus": "Not in prototype",
+        "note": ""
+      },
+      {
+        "old": "CM-2.6",
+        "new": [
+          "CWM-07"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "CM-2.7",
+        "new": [
+          "CWM-03"
+        ],
+        "oldStatus": "Not in prototype",
+        "note": ""
+      },
+      {
+        "old": "CM-2.8",
+        "new": [
+          "CWM-08"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "CM-2.9",
+        "new": [
+          "CWM-09"
+        ],
+        "oldStatus": "Partly",
+        "note": ""
+      },
+      {
+        "old": "CM-2.10",
+        "new": [],
+        "oldStatus": "",
+        "note": "Reserved ID with no need written against it; not carried into this version."
+      },
+      {
+        "old": "CM-3",
+        "new": [
+          "CWM-15"
+        ],
+        "oldStatus": "Partly",
+        "note": ""
+      },
+      {
+        "old": "CM-3.1",
+        "new": [
+          "CWM-16"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "CM-3.2",
+        "new": [
+          "CWM-12"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "CM-3.3",
+        "new": [
+          "CWM-17"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "CM-3.4",
+        "new": [
+          "CWM-04"
+        ],
+        "oldStatus": "In prototype",
+        "note": "CM-3.4 (assigning specific submissions to a caseworker) has no row of its own in this version; it sits under this need."
+      },
+      {
+        "old": "CM-4",
+        "new": [
+          "CWM-20"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "AI-1",
+        "new": [
+          "INV-01"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "AI-2",
+        "new": [
+          "INV-02"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "AI-3",
+        "new": [
+          "INV-05"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "AI-4",
+        "new": [
+          "INV-06"
+        ],
+        "oldStatus": "Partly",
+        "note": ""
+      },
+      {
+        "old": "AI-5",
+        "new": [
+          "INV-07"
+        ],
+        "oldStatus": "Partly",
+        "note": ""
+      },
+      {
+        "old": "EC-1",
+        "new": [
+          "INV-08"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "EC-2",
+        "new": [
+          "ENG-01"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "EC-3",
+        "new": [
+          "ENG-02"
+        ],
+        "oldStatus": "Partly",
+        "note": ""
+      },
+      {
+        "old": "EC-4",
+        "new": [
+          "ENG-03"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "EC-5",
+        "new": [
+          "ENG-04"
+        ],
+        "oldStatus": "Partly",
+        "note": ""
+      },
+      {
+        "old": "AP-1",
+        "new": [
+          "AUD-01"
+        ],
+        "oldStatus": "Not in prototype",
+        "note": ""
+      },
+      {
+        "old": "AP-2",
+        "new": [
+          "AUD-02"
+        ],
+        "oldStatus": "Not in prototype",
+        "note": ""
+      },
+      {
+        "old": "AP-3",
+        "new": [
+          "AUD-03"
+        ],
+        "oldStatus": "Not in prototype",
+        "note": ""
+      },
+      {
+        "old": "XC-1",
+        "new": [
+          "NFR-01"
+        ],
+        "oldStatus": "Not in prototype",
+        "note": ""
+      },
+      {
+        "old": "XC-2",
+        "new": [
+          "NFR-02"
+        ],
+        "oldStatus": "Partly",
+        "note": ""
+      },
+      {
+        "old": "XC-3",
+        "new": [
+          "NFR-03"
+        ],
+        "oldStatus": "Partly",
+        "note": ""
+      }
+    ],
+    "retiredRegister": [
+      {
+        "old": "ALLOC-01",
+        "new": [
+          "CM-1"
+        ],
+        "oldStatus": "Not in prototype",
+        "note": ""
+      },
+      {
+        "old": "ALLOC-02",
+        "new": [
+          "CM-3.1"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "ALLOC-03",
+        "new": [
+          "CM-3.2"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "ALLOC-04",
+        "new": [
+          "CM-2.1"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "ALLOC-05",
+        "new": [
+          "CM-2.2"
+        ],
+        "oldStatus": "Not in prototype",
+        "note": ""
+      },
+      {
+        "old": "ALLOC-06",
+        "new": [
+          "CM-3"
+        ],
+        "oldStatus": "Partly",
+        "note": ""
+      },
+      {
+        "old": "ALLOC-07",
+        "new": [
+          "CM-2.4"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "ALLOC-08",
+        "new": [
+          "CM-2.5"
+        ],
+        "oldStatus": "Not in prototype",
+        "note": ""
+      },
+      {
+        "old": "ALLOC-09",
+        "new": [
+          "CM-3.4"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "ALLOC-10",
+        "new": [
+          "CM-3.3"
+        ],
+        "oldStatus": "In prototype",
+        "note": "Duplicate of ALLOC-06 — the retired register flagged it \"duplicate of row 8 ?\"."
+      },
+      {
+        "old": "ALLOC-11",
+        "new": [
+          "CM-2.6"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "ALLOC-12",
+        "new": [
+          "CM-3.4"
+        ],
+        "oldStatus": "In prototype",
+        "note": "Duplicate of ALLOC-09 — the retired register flagged it \"duplicate of row 11 ?\"."
+      },
+      {
+        "old": "ALLOC-13",
+        "new": [
+          "CM-2.7"
+        ],
+        "oldStatus": "Not in prototype",
+        "note": ""
+      },
+      {
+        "old": "ALLOC-14",
+        "new": [
+          "CM-2"
+        ],
+        "oldStatus": "Partly",
+        "note": ""
+      },
+      {
+        "old": "ALLOC-15",
+        "new": [
+          "CM-2.8"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "ALLOC-16",
+        "new": [
+          "CM-4"
+        ],
+        "oldStatus": "In prototype",
+        "note": "No counterpart in the log, which has no sub-needs for the caseworker seeing their own caseload. Points at CM-4, the need covering a caseworker’s own view of their work."
+      },
+      {
+        "old": "ALLOC-17",
+        "new": [
+          "CM-4"
+        ],
+        "oldStatus": "In prototype",
+        "note": "No counterpart in the log, which has no sub-needs for ordering a caseload oldest first. Points at CM-4, the need covering a caseworker’s own view of their work."
+      },
+      {
+        "old": "ALLOC-18",
+        "new": [
+          "CM-4"
+        ],
+        "oldStatus": "Not in prototype",
+        "note": "No counterpart in the log, which has no sub-needs for seeing which cases the admin flagged as a priority. Points at CM-4, the need covering a caseworker’s own view of their work."
+      },
+      {
+        "old": "ALLOC-19",
+        "new": [
+          "CM-4"
+        ],
+        "oldStatus": "In prototype",
+        "note": "No counterpart in the log, which has no sub-needs for seeing completed cases separately. Points at CM-4, the need covering a caseworker’s own view of their work."
+      },
+      {
+        "old": "ALLOC-20",
+        "new": [
+          "CM-4"
+        ],
+        "oldStatus": "In prototype",
+        "note": "No counterpart in the log, which has no sub-needs for the case history audit trail. Points at CM-4, the need covering a caseworker’s own view of their work."
+      },
+      {
+        "old": "ALLOC-21",
+        "new": [
+          "CM-4"
+        ],
+        "oldStatus": "In prototype",
+        "note": "No counterpart in the log, which has no sub-needs for adding case notes. Points at CM-4, the need covering a caseworker’s own view of their work."
+      },
+      {
+        "old": "ALLOC-22",
+        "new": [
+          "CM-4"
+        ],
+        "oldStatus": "In prototype",
+        "note": "No counterpart in the log, which has no sub-needs for case activity logged automatically. Points at CM-4, the need covering a caseworker’s own view of their work."
+      },
+      {
+        "old": "CC1",
+        "new": [
+          "AI-1"
+        ],
+        "oldStatus": "In prototype",
+        "note": "Merged with SPV3 — the log records \"Must include previous years etc as per line 9\"."
+      },
+      {
+        "old": "CC2",
+        "new": [
+          "MA-1"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "CC3",
+        "new": [
+          "MA-2"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "CC4",
+        "new": [
+          "MA-3"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "CC5",
+        "new": [
+          "MA-4"
+        ],
+        "oldStatus": "Not in prototype",
+        "note": ""
+      },
+      {
+        "old": "CWA1",
+        "new": [
+          "CM-4"
+        ],
+        "oldStatus": "In prototype",
+        "note": "Mapped by meaning — this need has no row in the log."
+      },
+      {
+        "old": "CWA2",
+        "new": [
+          "CM-1"
+        ],
+        "oldStatus": "Not in prototype",
+        "note": ""
+      },
+      {
+        "old": "CWA3",
+        "new": [
+          "CM-2"
+        ],
+        "oldStatus": "Partly",
+        "note": ""
+      },
+      {
+        "old": "CWA4",
+        "new": [
+          "CM-4"
+        ],
+        "oldStatus": "Partly",
+        "note": ""
+      },
+      {
+        "old": "PAY1",
+        "new": [
+          "AI-5"
+        ],
+        "oldStatus": "Partly",
+        "note": ""
+      },
+      {
+        "old": "PAY2",
+        "new": [
+          "MA-5"
+        ],
+        "oldStatus": "Not in prototype",
+        "note": ""
+      },
+      {
+        "old": "PAY3",
+        "new": [
+          "MA-6"
+        ],
+        "oldStatus": "Not in prototype",
+        "note": ""
+      },
+      {
+        "old": "SAN1",
+        "new": [
+          "EC-3",
+          "EC-5"
+        ],
+        "oldStatus": "Partly",
+        "note": "Split across EC-3 and EC-5."
+      },
+      {
+        "old": "SAN2",
+        "new": [
+          "CM-1"
+        ],
+        "oldStatus": "Partly",
+        "note": "Removed as a separate need — the log records \"Remove\", \"Covered by line 14 and line 10\"."
+      },
+      {
+        "old": "SPV1",
+        "new": [
+          "AI-2"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "SPV2",
+        "new": [
+          "AI-3"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "SPV3",
+        "new": [
+          "AI-1"
+        ],
+        "oldStatus": "In prototype",
+        "note": "Merged into AI-1 — the log records \"As per line 2\"."
+      },
+      {
+        "old": "SPV4",
+        "new": [
+          "CM-1",
+          "EC-2"
+        ],
+        "oldStatus": "In prototype",
+        "note": "Split into two needs — the log records \"Split into two needs - submission notification and communciations notifications\"."
+      },
+      {
+        "old": "SPV5",
+        "new": [
+          "AI-4"
+        ],
+        "oldStatus": "Partly",
+        "note": ""
+      },
+      {
+        "old": "SPV6",
+        "new": [
+          "EC-1"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "TD1",
+        "new": [
+          "XC-1"
+        ],
+        "oldStatus": "Not in prototype",
+        "note": "Re-cut as a cross-cutting need — the log records \"Remove as need - include as ‘Cross-cutting’ user needs / Principles / Hygiene / NFRs\"."
+      },
+      {
+        "old": "TD2",
+        "new": [
+          "XC-2"
+        ],
+        "oldStatus": "Partly",
+        "note": "Re-cut as a cross-cutting need — the log records \"Remove as need - include as ‘Cross-cutting’ user needs / Principles / Hygiene / NFRs\"."
+      },
+      {
+        "old": "TD3",
+        "new": [
+          "XC-3"
+        ],
+        "oldStatus": "Partly",
+        "note": "Re-cut as a cross-cutting need — the log records \"Remove as need - include as ‘Cross-cutting’ user needs / Principles / Hygiene / NFRs\"."
+      }
+    ]
+  }
 }

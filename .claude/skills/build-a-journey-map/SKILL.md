@@ -89,10 +89,10 @@ silently invalidates the artefact.
 | `jm-src` link + section name | A doc states this | Anything grounded |
 | `govuk-tag--yellow` **Inferred** | Claude filled it in, no doc states it | Frontstage/backstage/opportunity items that make the map readable but aren't evidenced |
 | `govuk-tag--purple` **Identified by Claude** | A gap this analysis surfaced, not one the docs record | Evidence-gap items only |
-| `govuk-tag--grey` `MA-1`, `AI-1`, `CM-2.4` | The user need this opportunity meets | Opportunity items |
+| `govuk-tag--grey` `MON-01`, `INV-01`, `CWM-02` | The user need this opportunity meets | Opportunity items |
 
 Cite user-need IDs from `/docs/caseworking/research/regulator-user-needs`
-(`MA` monitoring and auto-flagging, `CM` casework management, `AI` active investigation and comparison, `EC` engagement and contact, `AP` audit preparation and inspection, `XC` cross-cutting; sub-needs use a decimal such as `CM-2.4`)
+(`MON` monitoring and auto-flagging, `CWM` casework management, `INV` active investigation and comparison, `ENG` engagement and contact, `AUD` audit inspection, `NFR` cross-cutting and non-functional; two-digit numbers such as `CWM-04`)
 on opportunities wherever one applies.
 
 A stage with nothing evidenced gets an empty state, never a filled guess:

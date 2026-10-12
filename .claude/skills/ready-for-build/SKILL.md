@@ -93,7 +93,7 @@ The design must show every state, not just the populated happy path.
 Trace the feature back to what it is supposed to satisfy.
 - Find the linked sources: requirements documents, the user needs log, acceptance criteria on tickets, and any `README.md` beside the views. Ask the user where they live if the project does not make it obvious.
 <!-- repo-only -->
-- Here: the feature's **requirements docs** (e.g. `/docs/certificates-of-compliance/requirements/*`, with IDs like `AU-1`, `BU-2`), the **central user needs log** at `/docs/caseworking/research/regulator-user-needs` (IDs `MA` monitoring and auto-flagging, `CM` casework management, `AI` active investigation and comparison, `EC` engagement and contact, `AP` audit preparation and inspection, `XC` cross-cutting; sub-needs use a decimal such as `CM-2.4`), the folder `README.md`, and any `product requirements` doc.
+- Here: the feature's **requirements docs** (e.g. `/docs/certificates-of-compliance/requirements/*`, with IDs like `AU-1`, `BU-2`), the **central user needs log** at `/docs/caseworking/research/regulator-user-needs` (IDs `MON` monitoring and auto-flagging, `CWM` casework management, `INV` active investigation and comparison, `ENG` engagement and contact, `AUD` audit inspection, `NFR` cross-cutting and non-functional; two-digit numbers such as `CWM-04`), the folder `README.md`, and any `product requirements` doc.
 <!-- /repo-only -->
 - List **every** linked requirement / user-need ID in scope for this feature.
 - For each: is it **met** by the prototype? Point to where (`file:line` / route). Mark **Met / Partial / Not met / Out of scope (with reason)**.

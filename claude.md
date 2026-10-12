@@ -38,7 +38,7 @@ This is a **GOV.UK Prototype Kit** application for exploring solutions that supp
 
 **Developer:** Interaction Designer in a UK government digital delivery team with coding experience, seeking help with complex coding concepts and creating interactive, data-driven prototypes.
 
-**User needs (validate features against these):** `/docs/caseworking/research/regulator-user-needs` — the central user needs log, grouped by activity, each need with a stable ID: `MA` monitoring and auto-flagging, `CM` casework management, `AI` active investigation and comparison, `EC` engagement and contact, `AP` audit preparation and inspection, `XC` cross-cutting. Sub-needs use a decimal (`CM-2.4`). Cite the ID when stating what a page/feature is meeting. The retired `CC`/`SPV`/`TD`/`CWA`/`PAY`/`SAN`/`ALLOC` IDs are dead — do not use them; the log's crosswalk maps them across.
+**User needs (validate features against these):** `/docs/caseworking/research/regulator-user-needs` — the central user needs log, grouped by activity, each need with a stable ID: `MON` monitoring and auto-flagging, `CWM` casework management, `INV` active investigation and comparison, `ENG` engagement and contact, `AUD` audit inspection, `NFR` cross-cutting and non-functional. Numbers are two digits (`CWM-04`). Cite the ID when stating what a page/feature is meeting. The August 2026 `MA`/`CM`/`AI`/`EC`/`AP`/`XC` IDs and the older `CC`/`SPV`/`TD`/`CWA`/`PAY`/`SAN`/`ALLOC` IDs are dead — do not use them; the log's In prototype column names the older IDs each need replaces, and the model's crosswalk maps them. Refresh the log from a new export with `node scripts/import-user-needs.js <csv>` then `node scripts/generate-user-needs.js`.
 
 **Domain references:** See `CLAUDE-REFERENCE.md` for the full index. Key locations:
 - Guidance and regulations: `app/docs/shared/guidance/`
@@ -247,7 +247,7 @@ Why admin users had no way to reverse a mis-assignment without opening
 the case detail page.
 
 Change: unassign-from-admin-search
-Needs: CM-2.8
+Needs: CWM-08
 ```
 
 Keep writing bodies as well as you already do — where no record exists, the commit body *is* what the card shows.

@@ -8,7 +8,7 @@ no citation.
 
 | Doc | Path | What it grounds |
 |---|---|---|
-| Regulator user needs | `/docs/caseworking/research/regulator-user-needs` | The central user needs log, grouped by activity, with stable IDs (`MA` monitoring and auto-flagging, `CM` casework management, `AI` active investigation and comparison, `EC` engagement and contact, `AP` audit preparation and inspection, `XC` cross-cutting; sub-needs use a decimal such as `CM-2.4`). Each need carries its pain point. Cite the ID on opportunities. |
+| Regulator user needs | `/docs/caseworking/research/regulator-user-needs` | The central user needs log, grouped by activity, with stable IDs (`MON` monitoring and auto-flagging, `CWM` casework management, `INV` active investigation and comparison, `ENG` engagement and contact, `AUD` audit inspection, `NFR` cross-cutting and non-functional; two-digit numbers such as `CWM-04`). Each need carries its pain point. Cite the ID on opportunities. |
 | Grey IT feature gaps | `/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS` | Numbered gaps between RPD and what regulators built themselves — workflow/case management (1), historical data (4), re-submission audit trail (5), Companies House + FAME (7), investigation tooling (9). Cite by number and title. |
 | Regulator teams research | `/docs/caseworking/reference/CW_REGULATOR_TEAMS` | Per-team set-up, size, remit and unique pain points. The starting point for any new team map — read this team's section first. |
 | Atos user research | `/docs/certificates-of-compliance/research/atos_ur_doc` | NPWD/obligations process, certificates and statements, monitoring and contacting producers. Also has a 'Research gaps' section — the only doc that records its own limitations. |
@@ -96,7 +96,7 @@ An item is `{text, source, sourceLabel, sourceSection, provenance, userNeedIds}`
 | `provenance: "inferred"` | yellow **Inferred** tag |
 | `provenance: "claude"` | purple **Identified by Claude** tag |
 | `provenance: "grounded"` | nothing — the source link is the provenance |
-| `userNeedIds: ["MA-5", …]` | grey user-need tags |
+| `userNeedIds: ["MON-04", …]` | grey user-need tags |
 
 Live counts bear out the grounding rules: every `painPoints` item is `grounded`
 (58 of 58 — never `inferred`), every `gaps` item is `claude`, and `inferred` only
