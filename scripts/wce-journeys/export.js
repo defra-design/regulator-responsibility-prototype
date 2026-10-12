@@ -15,7 +15,9 @@
  * Input: scripts/wce-journeys/journeys.json — one entry per journey, naming
  * the flow model, view and scenario its screens come from, and the touchpoint
  * and description of every step. A step with "screen": "<flow step id>" gets
- * that screen's screenshot; a step without one is narrative only.
+ * that screen's screenshot, a step with "image": "<repo path to a PNG>" gets
+ * that file (scaled to the capture width), and a step with neither is
+ * narrative only.
  *
  * Screens are captured with the userflow-diagram skill's capture-flow.js at
  * 1x, then cropped to "maxHeight" CSS px so the file stays small: the tool
@@ -43,6 +45,7 @@ const PUBLISHED = path.join(ROOT, 'app', 'data', 'wce-user-journeys.json') // se
 const FILE_FORMAT = 'wce-user-journeys'
 const FILE_VERSION = 1
 const MAX_FILE_BYTES = 50 * 1024 * 1024
+const MAX_WIDTH = 1280 // the capture viewport; fixed screenshots are scaled to it
 const IMAGE_DATA_URL = /^data:image\/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+\/=]+$/
 // Fixed namespace so the same slug always yields the same id
 const NAMESPACE = '6f1c2a3e-9b7d-4c48-8e21-5a0d3f7b9c11'
@@ -119,21 +122,25 @@ async function main () {
   // Crop a PNG to maxH CSS px and re-encode as png or jpeg; returns a data URL
   async function crop (buf, maxH, format, quality) {
     const size = pngSize(buf)
-    if (size.h <= maxH && format === 'png') return { url: 'data:image/png;base64,' + buf.toString('base64'), w: size.w, h: size.h, bytes: buf.length }
-    const h = Math.min(size.h, maxH)
+    if (size.h <= maxH && size.w <= MAX_WIDTH && format === 'png') return { url: 'data:image/png;base64,' + buf.toString('base64'), w: size.w, h: size.h, bytes: buf.length }
+    // A fixed screenshot may be a 2x capture: scale it to the capture width first
+    const scale = Math.min(1, MAX_WIDTH / size.w)
+    const w = Math.round(size.w * scale)
+    const h = Math.min(Math.round(size.h * scale), maxH)
     const out = await cropPage.evaluate(async function (a) {
       const img = new Image()
       img.src = a.uri
       await img.decode()
       const c = document.createElement('canvas')
-      c.width = img.width
+      c.width = a.w
       c.height = a.h
       const ctx = c.getContext('2d')
+      ctx.imageSmoothingQuality = 'high'
       if (a.format === 'jpeg') { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height) }
-      ctx.drawImage(img, 0, 0)
+      ctx.drawImage(img, 0, 0, img.width, img.height, 0, 0, Math.round(img.width * a.scale), Math.round(img.height * a.scale))
       return c.toDataURL('image/' + a.format, a.quality)
-    }, { uri: 'data:image/png;base64,' + buf.toString('base64'), h: h, format: format, quality: quality })
-    return { url: out, w: size.w, h: h, bytes: Buffer.byteLength(out.split(',')[1], 'base64') }
+    }, { uri: 'data:image/png;base64,' + buf.toString('base64'), w: w, h: h, scale: scale, format: format, quality: quality })
+    return { url: out, w: w, h: h, bytes: Buffer.byteLength(out.split(',')[1], 'base64') }
   }
 
   fs.mkdirSync(outDir, { recursive: true })
@@ -159,7 +166,14 @@ async function main () {
       const where = j.slug + ' step ' + (i + 1)
       if (!touchpointById[s.touchpointId]) problems.push(where + ': touchpoint ' + s.touchpointId + ' is not in the service map')
       let image = null
-      if (s.screen) {
+      if (s.image) {
+        // A screenshot captured elsewhere, kept inside the project
+        const file = path.resolve(ROOT, s.image)
+        if (path.relative(ROOT, file).startsWith('..')) throw new Error(where + ': image ' + s.image + ' is outside the project')
+        const img = await crop(fs.readFileSync(file), maxH, format, quality)
+        image = { url: img.url, alt: s.alt || path.basename(s.image, path.extname(s.image)) }
+        console.log('    ' + path.basename(s.image) + ': ' + img.w + 'x' + img.h + ', ' + kb(img.bytes))
+      } else if (s.screen) {
         const shot = shots[s.screen]
         const flowStep = scenario.steps.find(function (fs_) { return fs_.id === s.screen })
         if (!shot) {

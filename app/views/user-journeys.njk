@@ -155,13 +155,14 @@
                     <td class="app-uj-table__cell">
                       {% if step.hasImage %}
                         <a class="govuk-link app-uj-table__image" href="{{ step.imageHref }}"><img src="{{ step.imageHref }}" alt="{{ step.imageAlt }}" loading="lazy"><span class="govuk-visually-hidden"> (opens the full image)</span></a>
-                      {% endif %}
-                      {% if step.offSystem %}
+                      {% elif step.offSystem %}
                         <div class="app-uj-table__placeholder">{{ govukTag({ text: "Off system", classes: "govuk-tag--grey" }) }}</div>
+                      {% else %}
+                        <div class="app-uj-table__placeholder"><span class="app-uj-table__empty">No screenshot yet</span></div>
                       {% endif %}
                       {% if step.description %}
                         <p class="app-uj-table__text">{{ step.description }}</p>
-                      {% elif not step.hasImage %}
+                      {% else %}
                         <p class="app-uj-table__empty">Nothing recorded for this step</p>
                       {% endif %}
                     </td>

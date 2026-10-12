@@ -23,7 +23,9 @@ slug, so a re-export replaces a journey rather than adding a second copy.
 - `journeys.json` — the manifest. Per journey: `slug`, `name`, `view` and
   `scenario` (and `group` when the scenario name repeats) in the flow model, and
   the `steps`. A step with `screen` takes that flow step's screenshot; a step
-  without one is narrative only. `offSystem: true` marks work done outside the
+  with `image` takes a PNG kept in the project, scaled to 1280px wide (used
+  for the live sign-in screen, which the flow models never captured); a step
+  with neither is narrative only. `offSystem: true` marks work done outside the
   service (the workload tracker, checklists, Companies House, email); the
   prototype's page tags those steps, the tool ignores the flag. `source` names
   the research the step comes from and is not exported.
