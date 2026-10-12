@@ -71,6 +71,7 @@
           {% set journeyRows = (journeyRows.push([
             { html: nameCell },
             { text: journey.team },
+            { text: journey.outcomes | join(", ") },
             { text: journey.steps.length, format: "numeric" },
             { text: journey.imageCount, format: "numeric" },
             { html: downloadCell }
@@ -83,6 +84,7 @@
             head: [
               { text: "Journey" },
               { text: "Team" },
+              { text: "Outcomes" },
               { text: "Steps", format: "numeric" },
               { text: "Screenshots", format: "numeric" },
               { text: "Download" }
@@ -153,6 +155,9 @@
                   <th scope="row" class="app-uj-table__label">User journey</th>
                   {% for step in journey.steps %}
                     <td class="app-uj-table__cell">
+                      {% if step.outcome %}
+                        {{ govukTag({ text: step.outcome, classes: "govuk-tag--purple govuk-!-margin-bottom-2" }) }}
+                      {% endif %}
                       {% if step.hasImage %}
                         <a class="govuk-link app-uj-table__image" href="{{ step.imageHref }}"><img src="{{ step.imageHref }}" alt="{{ step.imageAlt }}" loading="lazy"><span class="govuk-visually-hidden"> (opens the full image)</span></a>
                       {% elif step.offSystem %}

@@ -126,6 +126,7 @@ function listJourneys () {
         step: tp ? tp.step : null,
         description: s.description,
         offSystem: Boolean(s.offSystem),
+        outcome: s.outcome || null,
         hasImage: Boolean(s.image),
         imageHref: s.image ? base + '/steps/' + encodeURIComponent(s.id) + '/image' : null,
         imageAlt: s.image ? s.image.alt : null
@@ -156,6 +157,11 @@ function listJourneys () {
         return g;
       }),
       featureTag: tags.label,
+      // The outcomes the journey covers, in the order its steps reach them
+      outcomes: steps.reduce(function (list, s) {
+        if (s.outcome && list.indexOf(s.outcome) === -1) list.push(s.outcome);
+        return list;
+      }, []),
       imageCount: steps.filter(function (s) { return s.hasImage; }).length,
       downloadHref: base + '/download'
     };

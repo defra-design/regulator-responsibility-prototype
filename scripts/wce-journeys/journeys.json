@@ -89,8 +89,8 @@
       ]
     },
     {
-      "slug": "rpd-accept-an-application",
-      "name": "RPD - Accept an application for an approved or delegated person",
+      "slug": "rpd-review-an-application",
+      "name": "RPD - Review an application for an approved or delegated person",
       "view": "current",
       "scenario": "Accept an application",
       "steps": [
@@ -135,7 +135,7 @@
         {
           "screen": "details",
           "touchpointId": "WCE-559",
-          "description": "The details of the organisation and the person appear on her screen. She checks them against Companies House, and is satisfied they match."
+          "description": "The details of the organisation and the person appear on her screen. She checks them against Companies House."
         },
         {
           "touchpointId": "WCE-559",
@@ -146,114 +146,69 @@
         {
           "screen": "accepted",
           "touchpointId": "WCE-559",
-          "description": "She selects Accept. A banner confirms that the application has been accepted."
+          "description": "If the person matches, she selects Accept. A banner confirms that the application has been accepted.",
+          "outcome": "Accepted"
         },
         {
           "touchpointId": "WCE-171",
           "description": "She retypes the outcome into the workload tracker and marks the case as done.",
           "offSystem": true,
-          "source": "grey-it-process-flow step 8"
+          "source": "grey-it-process-flow step 8",
+          "outcome": "Accepted"
         },
         {
           "touchpointId": "WCE-127",
-          "description": "The system sends an email to the producer."
+          "description": "The system sends an email to the producer.",
+          "outcome": "Accepted"
         },
         {
           "touchpointId": "WCE-128",
-          "description": "Dean opens an email telling him his application has been accepted."
-        }
-      ]
-    },
-    {
-      "slug": "rpd-reject-an-application",
-      "name": "RPD - Reject an application for an approved or delegated person",
-      "view": "current",
-      "scenario": "Reject an application",
-      "steps": [
-        {
-          "touchpointId": "WCE-612",
-          "description": "Rachel, the team leader, signs in to the service and checks each area for new submissions. The service does not tell the team when something new arrives.",
-          "source": "grey-it-process-flow step 1; CWM-01"
-        },
-        {
-          "touchpointId": "WCE-612",
-          "description": "She pulls the new submissions out of the service into a spreadsheet. Power BI copies of the data are 2 to 3 days old, so she works from the live data in the service.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 2"
-        },
-        {
-          "touchpointId": "WCE-171",
-          "description": "She adds each submission to the workload tracker spreadsheet on SharePoint and assigns it to a caseworker.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 3; CWM-04, CWM-15"
-        },
-        {
-          "touchpointId": "WCE-60",
-          "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
-        },
-        {
-          "touchpointId": "WCE-547",
-          "description": "She enters her username and password, and signs in.",
-          "image": "app/assets/images/docs/wce-journeys/rpd-sign-in.png",
-          "alt": "Sign in"
-        },
-        {
-          "touchpointId": "WCE-171",
-          "description": "Sarah opens the workload tracker spreadsheet on SharePoint and finds the cases assigned to her.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 3; CWM-20"
-        },
-        {
-          "screen": "list",
-          "touchpointId": "WCE-612",
-          "description": "She opens Applications for approved and delegated people and selects a pending application to view."
-        },
-        {
-          "screen": "details",
-          "touchpointId": "WCE-559",
-          "description": "The details of the organisation and the person appear on her screen. She checks the person at Companies House, finds no match, and selects Reject."
-        },
-        {
-          "touchpointId": "WCE-559",
-          "description": "She opens the compliance checklist spreadsheet for this producer and works through the checks by hand, recording each outcome. She checks that the person is a current director or company secretary of the producer, on the Companies House website or in Financial Analysis Made Easy (FAME).",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 4; regulator-checklist"
+          "description": "Dean opens an email telling him his application has been accepted.",
+          "outcome": "Accepted"
         },
         {
           "screen": "reason",
           "touchpointId": "WCE-559",
-          "description": "She gives the reason for rejecting the application and continues."
+          "description": "If the person does not match, she gives the reason for rejecting the application and continues.",
+          "outcome": "Rejected",
+          "scenario": "Reject an application"
         },
         {
           "screen": "rejected",
           "touchpointId": "WCE-559",
-          "description": "The application is now rejected."
+          "description": "The application is now rejected.",
+          "outcome": "Rejected",
+          "scenario": "Reject an application"
         },
         {
           "touchpointId": "WCE-559",
           "description": "She copies the reason for rejecting the application into the team's spreadsheet, because the team keeps its failure reasons outside the service.",
           "offSystem": true,
-          "source": "enrolments journey map, Enrolment approved or rejected"
+          "source": "enrolments journey map, Enrolment approved or rejected",
+          "outcome": "Rejected"
         },
         {
           "touchpointId": "WCE-171",
           "description": "She retypes the outcome into the workload tracker and marks the case as done.",
           "offSystem": true,
-          "source": "grey-it-process-flow step 8"
+          "source": "grey-it-process-flow step 8",
+          "outcome": "Rejected"
         },
         {
           "touchpointId": "WCE-127",
-          "description": "The system sends an email to the producer."
+          "description": "The system sends an email to the producer.",
+          "outcome": "Rejected"
         },
         {
           "touchpointId": "WCE-128",
-          "description": "Dean opens an email telling him his application has been rejected, and why."
+          "description": "Dean opens an email telling him his application has been rejected, and why.",
+          "outcome": "Rejected"
         }
       ]
     },
     {
-      "slug": "rpd-grant-a-registration",
-      "name": "RPD - Grant a registration",
+      "slug": "rpd-review-a-registration",
+      "name": "RPD - Review a registration",
       "view": "current",
       "scenario": "Grant a registration",
       "steps": [
@@ -315,210 +270,116 @@
         {
           "screen": "grant",
           "touchpointId": "WCE-101",
-          "description": "When she is satisfied, she selects to grant the registration and confirms."
+          "description": "When she is satisfied, she selects to grant the registration and confirms.",
+          "outcome": "Granted"
         },
         {
           "screen": "granted",
           "touchpointId": "WCE-101",
-          "description": "The registration is now granted."
+          "description": "The registration is now granted.",
+          "outcome": "Granted"
         },
         {
           "touchpointId": "WCE-171",
           "description": "She retypes the outcome into the workload tracker and marks the case as done.",
           "offSystem": true,
-          "source": "grey-it-process-flow step 8"
+          "source": "grey-it-process-flow step 8",
+          "outcome": "Granted"
         },
         {
           "touchpointId": "WCE-127",
-          "description": "The system sends an email to the producer."
+          "description": "The system sends an email to the producer.",
+          "outcome": "Granted"
         },
         {
           "touchpointId": "WCE-102",
-          "description": "Dean opens an email telling him the registration has been granted."
-        }
-      ]
-    },
-    {
-      "slug": "rpd-query-a-registration",
-      "name": "RPD - Query a registration",
-      "view": "current",
-      "scenario": "Query a registration",
-      "steps": [
-        {
-          "touchpointId": "WCE-612",
-          "description": "Rachel, the team leader, signs in to the service and checks each area for new submissions. The service does not tell the team when something new arrives.",
-          "source": "grey-it-process-flow step 1; CWM-01"
-        },
-        {
-          "touchpointId": "WCE-612",
-          "description": "She pulls the new submissions out of the service into a spreadsheet. Power BI copies of the data are 2 to 3 days old, so she works from the live data in the service.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 2"
-        },
-        {
-          "touchpointId": "WCE-171",
-          "description": "She adds each submission to the workload tracker spreadsheet on SharePoint and assigns it to a caseworker.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 3; CWM-04, CWM-15"
-        },
-        {
-          "touchpointId": "WCE-60",
-          "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
-        },
-        {
-          "touchpointId": "WCE-547",
-          "description": "She enters her username and password, and signs in.",
-          "image": "app/assets/images/docs/wce-journeys/rpd-sign-in.png",
-          "alt": "Sign in"
-        },
-        {
-          "touchpointId": "WCE-171",
-          "description": "Sarah opens the workload tracker spreadsheet on SharePoint and finds the cases assigned to her.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 3; CWM-20"
-        },
-        {
-          "screen": "details",
-          "touchpointId": "WCE-100",
-          "description": "She opens a pending registration. Something in the submission does not match what she expects, so she selects to query it."
-        },
-        {
-          "touchpointId": "WCE-100",
-          "description": "She opens the compliance checklist spreadsheet for this producer and works through the checks by hand, recording each outcome. For a large producer the checklist covers the organisation, the people, the fee and the packaging data.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 4; regulator-checklist"
-        },
-        {
-          "touchpointId": "WCE-95",
-          "description": "She looks the organisation up on the Companies House website, or in Financial Analysis Made Easy (FAME), and compares the company name, company number, company status and registered address with the submission.",
-          "offSystem": true,
-          "source": "direct-registration journey map, Compliance checks; CW_GREY_IT_FEATURE_GAPS"
+          "description": "Dean opens an email telling him the registration has been granted.",
+          "outcome": "Granted"
         },
         {
           "screen": "query",
           "touchpointId": "WCE-108",
-          "description": "She explains what she needs the producer to clarify and continues."
+          "description": "If something in the submission does not match what she expects, she selects to query it. She explains what she needs the producer to clarify and continues.",
+          "outcome": "Queried",
+          "scenario": "Query a registration"
         },
         {
           "screen": "queried",
           "touchpointId": "WCE-108",
-          "description": "The registration is now queried, and waits for the producer to respond."
+          "description": "The registration is now queried, and waits for the producer to respond.",
+          "outcome": "Queried",
+          "scenario": "Query a registration"
         },
         {
           "touchpointId": "WCE-109",
           "description": "The producer replies by email. She reads the reply in her mailbox and saves the email to SharePoint.",
           "offSystem": true,
-          "source": "direct-registration journey map, Queries, decision and payment"
+          "source": "direct-registration journey map, Queries, decision and payment",
+          "outcome": "Queried"
         },
         {
           "touchpointId": "WCE-171",
           "description": "She records the producer's reply in the workload tracker. The registration stays queried until she decides.",
           "offSystem": true,
-          "source": "grey-it-process-flow step 8"
+          "source": "grey-it-process-flow step 8",
+          "outcome": "Queried"
         },
         {
           "touchpointId": "WCE-127",
-          "description": "The system sends an email to the producer."
+          "description": "The system sends an email to the producer.",
+          "outcome": "Queried"
         },
         {
           "touchpointId": "WCE-109",
-          "description": "Dean opens an email telling him the regulator has a query about his registration."
-        }
-      ]
-    },
-    {
-      "slug": "rpd-refuse-a-registration",
-      "name": "RPD - Refuse a registration",
-      "view": "current",
-      "scenario": "Refuse a registration",
-      "steps": [
-        {
-          "touchpointId": "WCE-612",
-          "description": "Rachel, the team leader, signs in to the service and checks each area for new submissions. The service does not tell the team when something new arrives.",
-          "source": "grey-it-process-flow step 1; CWM-01"
-        },
-        {
-          "touchpointId": "WCE-612",
-          "description": "She pulls the new submissions out of the service into a spreadsheet. Power BI copies of the data are 2 to 3 days old, so she works from the live data in the service.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 2"
-        },
-        {
-          "touchpointId": "WCE-171",
-          "description": "She adds each submission to the workload tracker spreadsheet on SharePoint and assigns it to a caseworker.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 3; CWM-04, CWM-15"
-        },
-        {
-          "touchpointId": "WCE-60",
-          "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
-        },
-        {
-          "touchpointId": "WCE-547",
-          "description": "She enters her username and password, and signs in.",
-          "image": "app/assets/images/docs/wce-journeys/rpd-sign-in.png",
-          "alt": "Sign in"
-        },
-        {
-          "touchpointId": "WCE-171",
-          "description": "Sarah opens the workload tracker spreadsheet on SharePoint and finds the cases assigned to her.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 3; CWM-20"
-        },
-        {
-          "screen": "details",
-          "touchpointId": "WCE-100",
-          "description": "She opens a pending registration. The organisation does not meet the requirements, so she selects to refuse it."
-        },
-        {
-          "touchpointId": "WCE-100",
-          "description": "She opens the compliance checklist spreadsheet for this producer and works through the checks by hand, recording each outcome. For a large producer the checklist covers the organisation, the people, the fee and the packaging data.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 4; regulator-checklist"
-        },
-        {
-          "touchpointId": "WCE-95",
-          "description": "She looks the organisation up on the Companies House website, or in Financial Analysis Made Easy (FAME), and compares the company name, company number, company status and registered address with the submission.",
-          "offSystem": true,
-          "source": "direct-registration journey map, Compliance checks; CW_GREY_IT_FEATURE_GAPS"
+          "description": "Dean opens an email telling him the regulator has a query about his registration.",
+          "outcome": "Queried"
         },
         {
           "screen": "refuse",
           "touchpointId": "WCE-101",
-          "description": "She gives the reason for refusing the registration and continues."
+          "description": "If the organisation does not meet the requirements, she gives the reason for refusing the registration and continues.",
+          "outcome": "Refused",
+          "scenario": "Refuse a registration"
         },
         {
           "screen": "refused",
           "touchpointId": "WCE-101",
-          "description": "The registration is now refused."
+          "description": "The registration is now refused.",
+          "outcome": "Refused",
+          "scenario": "Refuse a registration"
         },
         {
           "touchpointId": "WCE-127",
           "description": "She emails the producer from her own mailbox with the reasons for refusing and what the producer can do next.",
           "offSystem": true,
-          "source": "grey-it-process-flow step 6"
+          "source": "grey-it-process-flow step 6",
+          "outcome": "Refused"
         },
         {
           "touchpointId": "WCE-171",
           "description": "She retypes the outcome into the workload tracker and marks the case as done.",
           "offSystem": true,
-          "source": "grey-it-process-flow step 8"
+          "source": "grey-it-process-flow step 8",
+          "outcome": "Refused"
         },
         {
           "touchpointId": "WCE-127",
-          "description": "The system sends an email to the producer."
+          "description": "The system sends an email to the producer.",
+          "outcome": "Refused"
         },
         {
           "touchpointId": "WCE-102",
-          "description": "Dean opens an email telling him the registration has been refused, and why."
+          "description": "Dean opens an email telling him the registration has been refused, and why.",
+          "outcome": "Refused"
         }
       ]
     },
     {
-      "slug": "rpd-accept-packaging-data",
-      "name": "RPD - Accept a packaging data submission",
+      "slug": "rpd-review-packaging-data",
+      "name": "RPD - Review a packaging data submission",
       "view": "current",
       "scenario": "Accept a submission",
+      "group": "Manage packaging data submissions",
       "steps": [
         {
           "touchpointId": "WCE-612",
@@ -578,129 +439,86 @@
         {
           "screen": "accept",
           "touchpointId": "WCE-108",
-          "description": "When she is satisfied, she selects Accept and confirms."
+          "description": "When she is satisfied, she selects Accept and confirms.",
+          "outcome": "Accepted"
         },
         {
           "screen": "accepted",
           "touchpointId": "WCE-108",
-          "description": "She returns to the list. A banner confirms the submission has been accepted."
+          "description": "She returns to the list. A banner confirms the submission has been accepted.",
+          "outcome": "Accepted"
         },
         {
           "touchpointId": "WCE-171",
           "description": "She retypes the outcome into the workload tracker and marks the case as done.",
           "offSystem": true,
-          "source": "grey-it-process-flow step 8"
+          "source": "grey-it-process-flow step 8",
+          "outcome": "Accepted"
         },
         {
           "touchpointId": "WCE-127",
-          "description": "The system sends an email to the producer."
+          "description": "The system sends an email to the producer.",
+          "outcome": "Accepted"
         },
         {
           "touchpointId": "WCE-109",
-          "description": "Dean opens an email telling him his packaging data has been accepted."
-        }
-      ],
-      "group": "Manage packaging data submissions"
-    },
-    {
-      "slug": "rpd-reject-packaging-data",
-      "name": "RPD - Reject a packaging data submission",
-      "view": "current",
-      "scenario": "Reject a submission",
-      "steps": [
-        {
-          "touchpointId": "WCE-612",
-          "description": "Rachel, the team leader, signs in to the service and checks each area for new submissions. The service does not tell the team when something new arrives.",
-          "source": "grey-it-process-flow step 1; CWM-01"
-        },
-        {
-          "touchpointId": "WCE-612",
-          "description": "She pulls the new submissions out of the service into a spreadsheet. Power BI copies of the data are 2 to 3 days old, so she works from the live data in the service.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 2"
-        },
-        {
-          "touchpointId": "WCE-171",
-          "description": "She adds each submission to the workload tracker spreadsheet on SharePoint and assigns it to a caseworker.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 3; CWM-04, CWM-15"
-        },
-        {
-          "touchpointId": "WCE-60",
-          "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
-        },
-        {
-          "touchpointId": "WCE-547",
-          "description": "She enters her username and password, and signs in.",
-          "image": "app/assets/images/docs/wce-journeys/rpd-sign-in.png",
-          "alt": "Sign in"
-        },
-        {
-          "touchpointId": "WCE-171",
-          "description": "Sarah opens the workload tracker spreadsheet on SharePoint and finds the cases assigned to her.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 3; CWM-20"
-        },
-        {
-          "screen": "details",
-          "touchpointId": "WCE-107",
-          "description": "She opens a pending packaging data submission. The data does not look right, so she selects Reject."
-        },
-        {
-          "touchpointId": "WCE-107",
-          "description": "She opens the compliance checklist spreadsheet for this producer and works through the checks by hand, recording each outcome. She compares the tonnes with last year's figures. She keeps those figures in her own spreadsheet, because the service deletes submissions after 6 months.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 4; regulator-checklist"
-        },
-        {
-          "touchpointId": "WCE-95",
-          "description": "She looks the organisation up on the Companies House website, or in Financial Analysis Made Easy (FAME), and compares the company name, company number, company status and registered address with the submission.",
-          "offSystem": true,
-          "source": "direct-registration journey map, Compliance checks; CW_GREY_IT_FEATURE_GAPS"
+          "description": "Dean opens an email telling him his packaging data has been accepted.",
+          "outcome": "Accepted"
         },
         {
           "screen": "reject",
           "touchpointId": "WCE-108",
-          "description": "She gives the reason for rejecting the submission and continues."
+          "description": "If the data does not look right, she gives the reason for rejecting the submission and continues.",
+          "outcome": "Rejected",
+          "scenario": "Reject a submission",
+          "group": "Manage packaging data submissions"
         },
         {
           "screen": "rejected",
           "touchpointId": "WCE-108",
-          "description": "She returns to the list. A banner confirms the submission has been rejected."
+          "description": "She returns to the list. A banner confirms the submission has been rejected.",
+          "outcome": "Rejected",
+          "scenario": "Reject a submission",
+          "group": "Manage packaging data submissions"
         },
         {
           "touchpointId": "WCE-127",
           "description": "She emails the producer from her own mailbox with the reasons for rejecting and what needs to change.",
           "offSystem": true,
-          "source": "grey-it-process-flow step 6"
+          "source": "grey-it-process-flow step 6",
+          "outcome": "Rejected"
         },
         {
           "touchpointId": "WCE-171",
           "description": "She retypes the outcome into the workload tracker and marks the case as done.",
           "offSystem": true,
-          "source": "grey-it-process-flow step 8"
+          "source": "grey-it-process-flow step 8",
+          "outcome": "Rejected"
         },
         {
           "touchpointId": "WCE-127",
-          "description": "The system sends an email to the producer."
+          "description": "The system sends an email to the producer.",
+          "outcome": "Rejected"
         },
         {
           "touchpointId": "WCE-109",
-          "description": "Dean opens an email telling him his packaging data has been rejected, and what he needs to change."
+          "description": "Dean opens an email telling him his packaging data has been rejected, and what he needs to change.",
+          "outcome": "Rejected"
         },
         {
           "touchpointId": "WCE-612",
           "description": "The service does not tell the team when the producer sends a new submission, so she checks the service again later to find it.",
-          "source": "grey-it-process-flow step 9"
+          "source": "grey-it-process-flow step 9",
+          "outcome": "Rejected"
         }
-      ],
-      "group": "Manage packaging data submissions"
+      ]
     },
     {
-      "slug": "rpd-accept-organisation-details",
-      "name": "RPD - Accept an organisation details submission",
+      "slug": "rpd-review-organisation-details",
+      "name": "RPD - Review an organisation details submission",
       "view": "current",
       "scenario": "Accept a submission",
+      "group": "Manage organisation details submissions",
       "steps": [
         {
           "touchpointId": "WCE-612",
@@ -760,133 +578,83 @@
         {
           "screen": "decide",
           "touchpointId": "WCE-108",
-          "description": "When she is satisfied, she selects Accept and confirms."
+          "description": "When she is satisfied, she selects Accept and confirms.",
+          "outcome": "Accepted"
         },
         {
           "screen": "back",
           "touchpointId": "WCE-108",
-          "description": "She returns to the list. A banner confirms the submission has been accepted."
+          "description": "She returns to the list. A banner confirms the submission has been accepted.",
+          "outcome": "Accepted"
         },
         {
           "touchpointId": "WCE-171",
           "description": "She retypes the outcome into the workload tracker and marks the case as done.",
           "offSystem": true,
-          "source": "grey-it-process-flow step 8"
+          "source": "grey-it-process-flow step 8",
+          "outcome": "Accepted"
         },
         {
           "touchpointId": "WCE-127",
-          "description": "The system sends an email to the producer."
+          "description": "The system sends an email to the producer.",
+          "outcome": "Accepted"
         },
         {
           "touchpointId": "WCE-109",
-          "description": "Dean opens an email telling him his organisation details have been accepted."
-        }
-      ],
-      "group": "Manage organisation details submissions"
-    },
-    {
-      "slug": "rpd-reject-organisation-details",
-      "name": "RPD - Reject an organisation details submission",
-      "view": "current",
-      "scenario": "Reject a submission",
-      "steps": [
-        {
-          "touchpointId": "WCE-612",
-          "description": "Rachel, the team leader, signs in to the service and checks each area for new submissions. The service does not tell the team when something new arrives.",
-          "source": "grey-it-process-flow step 1; CWM-01"
-        },
-        {
-          "touchpointId": "WCE-612",
-          "description": "She pulls the new submissions out of the service into a spreadsheet. Power BI copies of the data are 2 to 3 days old, so she works from the live data in the service.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 2"
-        },
-        {
-          "touchpointId": "WCE-171",
-          "description": "She adds each submission to the workload tracker spreadsheet on SharePoint and assigns it to a caseworker.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 3; CWM-04, CWM-15"
-        },
-        {
-          "touchpointId": "WCE-60",
-          "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
-        },
-        {
-          "touchpointId": "WCE-547",
-          "description": "She enters her username and password, and signs in.",
-          "image": "app/assets/images/docs/wce-journeys/rpd-sign-in.png",
-          "alt": "Sign in"
-        },
-        {
-          "touchpointId": "WCE-171",
-          "description": "Sarah opens the workload tracker spreadsheet on SharePoint and finds the cases assigned to her.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 3; CWM-20"
-        },
-        {
-          "screen": "list",
-          "touchpointId": "WCE-612",
-          "description": "She opens Manage organisation details submissions and selects a pending submission to check."
-        },
-        {
-          "screen": "details",
-          "touchpointId": "WCE-107",
-          "description": "The submission details appear on her screen. The details do not match what she expects, so she selects Reject."
-        },
-        {
-          "touchpointId": "WCE-107",
-          "description": "She opens the compliance checklist spreadsheet for this producer and works through the checks by hand, recording each outcome. She checks the new organisation details against the last submission.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 4; regulator-checklist"
-        },
-        {
-          "touchpointId": "WCE-95",
-          "description": "She looks the organisation up on the Companies House website, or in Financial Analysis Made Easy (FAME), and compares the company name, company number, company status and registered address with the submission.",
-          "offSystem": true,
-          "source": "direct-registration journey map, Compliance checks; CW_GREY_IT_FEATURE_GAPS"
+          "description": "Dean opens an email telling him his organisation details have been accepted.",
+          "outcome": "Accepted"
         },
         {
           "screen": "decide",
           "touchpointId": "WCE-108",
-          "description": "She gives the reason for rejecting the submission and continues."
+          "description": "If the details do not match what she expects, she gives the reason for rejecting the submission and continues.",
+          "outcome": "Rejected",
+          "scenario": "Reject a submission",
+          "group": "Manage organisation details submissions"
         },
         {
           "screen": "back",
           "touchpointId": "WCE-108",
-          "description": "She returns to the list. A banner confirms the submission has been rejected."
+          "description": "She returns to the list. A banner confirms the submission has been rejected.",
+          "outcome": "Rejected",
+          "scenario": "Reject a submission",
+          "group": "Manage organisation details submissions"
         },
         {
           "touchpointId": "WCE-127",
           "description": "She emails the producer from her own mailbox with the reasons for rejecting and what needs to change.",
           "offSystem": true,
-          "source": "grey-it-process-flow step 6"
+          "source": "grey-it-process-flow step 6",
+          "outcome": "Rejected"
         },
         {
           "touchpointId": "WCE-171",
           "description": "She retypes the outcome into the workload tracker and marks the case as done.",
           "offSystem": true,
-          "source": "grey-it-process-flow step 8"
+          "source": "grey-it-process-flow step 8",
+          "outcome": "Rejected"
         },
         {
           "touchpointId": "WCE-127",
-          "description": "The system sends an email to the producer."
+          "description": "The system sends an email to the producer.",
+          "outcome": "Rejected"
         },
         {
           "touchpointId": "WCE-109",
-          "description": "Dean opens an email telling him his organisation details have been rejected, and what he needs to change."
+          "description": "Dean opens an email telling him his organisation details have been rejected, and what he needs to change.",
+          "outcome": "Rejected"
         }
-      ],
-      "group": "Manage organisation details submissions"
+      ]
     },
     {
-      "slug": "rpd-remove-approved-person-none-nominated",
-      "name": "RPD - Remove the approved person, no one nominated",
+      "slug": "rpd-remove-the-approved-person",
+      "name": "RPD - Remove the approved person",
       "view": "current",
       "scenario": "Remove the approved person, none nominated",
       "steps": [
         {
           "touchpointId": "WCE-82",
-          "description": "A producer emails the regulator to say their approved person has left. Sarah picks the email up from the team mailbox.",
+          "description": "A producer emails the regulator to say their approved person has left or is changing. Sarah picks the email up from the team mailbox.",
           "offSystem": true,
           "source": "direct-registration journey map, Queries, decision and payment"
         },
@@ -903,7 +671,7 @@
         {
           "screen": "search",
           "touchpointId": "WCE-561",
-          "description": "A producer has told the regulator that their approved person has left. She goes to the Manage organisation and their approved person section, and searches for the organisation."
+          "description": "A producer has told the regulator that their approved person has left or is changing. She goes to the Manage organisation and their approved person section, and searches for the organisation."
         },
         {
           "screen": "results",
@@ -923,199 +691,94 @@
         {
           "screen": "nominated",
           "touchpointId": "WCE-561",
-          "description": "The producer has not nominated anyone new yet, so she selects No."
+          "description": "The producer has not nominated anyone new yet, so she selects No.",
+          "outcome": "No one nominated"
         },
         {
           "screen": "check",
           "touchpointId": "WCE-561",
-          "description": "She checks her answers and confirms."
+          "description": "She checks her answers and confirms.",
+          "outcome": "No one nominated"
         },
         {
           "screen": "done",
           "touchpointId": "WCE-561",
-          "description": "The approved person has been removed. The organisation has no approved person until someone new is nominated."
+          "description": "The approved person has been removed. The organisation has no approved person until someone new is nominated.",
+          "outcome": "No one nominated"
         },
         {
           "touchpointId": "WCE-127",
-          "description": "The system sends an email to the producer."
+          "description": "The system sends an email to the producer.",
+          "outcome": "No one nominated"
         },
         {
           "touchpointId": "WCE-171",
           "description": "She retypes the outcome into the workload tracker and marks the case as done.",
           "offSystem": true,
-          "source": "grey-it-process-flow step 8"
-        }
-      ]
-    },
-    {
-      "slug": "rpd-remove-approved-person-new-nominated",
-      "name": "RPD - Remove the approved person, someone new nominated",
-      "view": "current",
-      "scenario": "Remove the approved person, someone new nominated",
-      "steps": [
-        {
-          "touchpointId": "WCE-82",
-          "description": "A producer emails the regulator to say their approved person is changing. Sarah picks the email up from the team mailbox.",
-          "offSystem": true,
-          "source": "direct-registration journey map, Queries, decision and payment"
-        },
-        {
-          "touchpointId": "WCE-60",
-          "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
-        },
-        {
-          "touchpointId": "WCE-547",
-          "description": "She enters her username and password, and signs in.",
-          "image": "app/assets/images/docs/wce-journeys/rpd-sign-in.png",
-          "alt": "Sign in"
-        },
-        {
-          "screen": "search",
-          "touchpointId": "WCE-561",
-          "description": "A producer has told the regulator that their approved person is changing. She goes to the Manage organisation and their approved person section, and searches for the organisation."
-        },
-        {
-          "screen": "results",
-          "touchpointId": "WCE-561",
-          "description": "She finds the organisation in the results and opens it."
-        },
-        {
-          "screen": "org",
-          "touchpointId": "WCE-561",
-          "description": "On the approved person tab she selects Remove."
-        },
-        {
-          "screen": "confirm",
-          "touchpointId": "WCE-561",
-          "description": "She confirms that she wants to remove the approved person."
+          "source": "grey-it-process-flow step 8",
+          "outcome": "No one nominated"
         },
         {
           "screen": "nominated",
           "touchpointId": "WCE-561",
-          "description": "The producer has nominated someone new, so she selects Yes."
+          "description": "The producer has nominated someone new, so she selects Yes.",
+          "outcome": "Someone new nominated",
+          "scenario": "Remove the approved person, someone new nominated"
         },
         {
           "screen": "select",
           "touchpointId": "WCE-561",
-          "description": "The nominated person is not already linked to the organisation, so she selects Someone new."
+          "description": "The nominated person is not already linked to the organisation, so she selects Someone new.",
+          "outcome": "Someone new nominated",
+          "scenario": "Remove the approved person, someone new nominated"
         },
         {
           "screen": "name",
           "touchpointId": "WCE-561",
-          "description": "She enters the new person's name."
+          "description": "She enters the new person's name.",
+          "outcome": "Someone new nominated",
+          "scenario": "Remove the approved person, someone new nominated"
         },
         {
           "screen": "email",
           "touchpointId": "WCE-561",
-          "description": "She enters the new person's email address."
+          "description": "She enters the new person's email address.",
+          "outcome": "Someone new nominated",
+          "scenario": "Remove the approved person, someone new nominated"
         },
         {
           "screen": "check",
           "touchpointId": "WCE-561",
-          "description": "She checks her answers and confirms."
+          "description": "She checks her answers and confirms.",
+          "outcome": "Someone new nominated",
+          "scenario": "Remove the approved person, someone new nominated"
         },
         {
           "screen": "done",
           "touchpointId": "WCE-561",
-          "description": "The approved person has been removed and the new person has been invited."
+          "description": "The approved person has been removed and the new person has been invited.",
+          "outcome": "Someone new nominated",
+          "scenario": "Remove the approved person, someone new nominated"
         },
         {
           "touchpointId": "WCE-127",
-          "description": "The system sends an email inviting the new approved person to the service."
+          "description": "The system sends an email inviting the new approved person to the service.",
+          "outcome": "Someone new nominated"
         },
         {
           "touchpointId": "WCE-171",
           "description": "She retypes the outcome into the workload tracker and marks the case as done.",
           "offSystem": true,
-          "source": "grey-it-process-flow step 8"
+          "source": "grey-it-process-flow step 8",
+          "outcome": "Someone new nominated"
         }
       ]
     },
     {
-      "slug": "rpd-accept-a-certificate",
-      "name": "RPD - Accept a certificate or statement of compliance",
+      "slug": "rpd-review-a-certificate",
+      "name": "RPD - Review a certificate or statement of compliance",
       "view": "current",
       "scenario": "Accept a certificate",
-      "steps": [
-        {
-          "touchpointId": "WCE-612",
-          "description": "Rachel, the team leader, signs in to the service and checks each area for new submissions. The service does not tell the team when something new arrives.",
-          "source": "grey-it-process-flow step 1; CWM-01"
-        },
-        {
-          "touchpointId": "WCE-612",
-          "description": "She pulls the new submissions out of the service into a spreadsheet. Power BI copies of the data are 2 to 3 days old, so she works from the live data in the service.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 2"
-        },
-        {
-          "touchpointId": "WCE-171",
-          "description": "She adds each submission to the workload tracker spreadsheet on SharePoint and assigns it to a caseworker.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 3; CWM-04, CWM-15"
-        },
-        {
-          "touchpointId": "WCE-60",
-          "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
-        },
-        {
-          "touchpointId": "WCE-547",
-          "description": "She enters her username and password, and signs in.",
-          "image": "app/assets/images/docs/wce-journeys/rpd-sign-in.png",
-          "alt": "Sign in"
-        },
-        {
-          "touchpointId": "WCE-171",
-          "description": "Sarah opens the workload tracker spreadsheet on SharePoint and finds the cases assigned to her.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 3; CWM-20"
-        },
-        {
-          "screen": "list",
-          "touchpointId": "WCE-612",
-          "description": "She opens View certificates and statements of compliance. The pending certificates are listed. She selects an organisation to check."
-        },
-        {
-          "screen": "details",
-          "touchpointId": "WCE-108",
-          "description": "The certificate details appear on her screen. She checks the declaration and the obligations the producer has reported."
-        },
-        {
-          "touchpointId": "WCE-108",
-          "description": "She opens the compliance checklist spreadsheet for this producer and works through the checks by hand, recording each outcome. She checks the obligation totals for each material. She checks the packaging waste recycling notes (PRNs) and packaging waste export recycling notes (PERNs) accepted against the figures in the National Packaging Waste Database (NPWD).",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 4; regulator-checklist"
-        },
-        {
-          "screen": "accept",
-          "touchpointId": "WCE-108",
-          "description": "When she is satisfied, she selects to accept the certificate and confirms."
-        },
-        {
-          "touchpointId": "WCE-108",
-          "description": "The certificate is now accepted."
-        },
-        {
-          "touchpointId": "WCE-171",
-          "description": "She retypes the outcome into the workload tracker and marks the case as done.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 8"
-        },
-        {
-          "touchpointId": "WCE-127",
-          "description": "The system sends an email to the producer."
-        },
-        {
-          "touchpointId": "WCE-109",
-          "description": "Dean opens an email telling him his certificate has been accepted."
-        }
-      ]
-    },
-    {
-      "slug": "rpd-cancel-a-certificate",
-      "name": "RPD - Cancel a certificate or statement of compliance",
-      "view": "current",
-      "scenario": "Cancel a certificate",
       "steps": [
         {
           "touchpointId": "WCE-612",
@@ -1157,72 +820,98 @@
           "source": "atos_ur_doc; direct-registration journey map, Obligations, certification and enforcement"
         },
         {
+          "screen": "list",
+          "touchpointId": "WCE-612",
+          "description": "She opens View certificates and statements of compliance. The pending certificates are listed. She selects an organisation to check."
+        },
+        {
           "screen": "details",
           "touchpointId": "WCE-108",
-          "description": "She opens a pending certificate. Something in the declaration is wrong, so she selects to cancel it."
+          "description": "The certificate details appear on her screen. She checks the declaration and the obligations the producer has reported."
         },
         {
           "touchpointId": "WCE-108",
-          "description": "She opens the compliance checklist spreadsheet for this producer and works through the checks by hand, recording each outcome. She checks the obligation totals for each material. She checks the PRNs and PERNs accepted against the figures in NPWD.",
+          "description": "She opens the compliance checklist spreadsheet for this producer and works through the checks by hand, recording each outcome. She checks the obligation totals for each material. She checks the packaging waste recycling notes (PRNs) and packaging waste export recycling notes (PERNs) accepted against the figures in the National Packaging Waste Database (NPWD).",
           "offSystem": true,
           "source": "grey-it-process-flow step 4; regulator-checklist"
         },
         {
-          "screen": "cancel",
+          "screen": "accept",
           "touchpointId": "WCE-108",
-          "description": "She gives the reason for cancelling the certificate and continues."
+          "description": "When she is satisfied, she selects to accept the certificate and confirms.",
+          "outcome": "Accepted"
         },
         {
           "touchpointId": "WCE-108",
-          "description": "The certificate is now cancelled."
-        },
-        {
-          "touchpointId": "WCE-127",
-          "description": "She emails the producer from her own mailbox with the reasons for cancelling and what the producer must submit instead.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 6"
+          "description": "The certificate is now accepted.",
+          "outcome": "Accepted"
         },
         {
           "touchpointId": "WCE-171",
           "description": "She retypes the outcome into the workload tracker and marks the case as done.",
           "offSystem": true,
-          "source": "grey-it-process-flow step 8"
+          "source": "grey-it-process-flow step 8",
+          "outcome": "Accepted"
         },
         {
           "touchpointId": "WCE-127",
-          "description": "The system sends an email to the producer."
+          "description": "The system sends an email to the producer.",
+          "outcome": "Accepted"
         },
         {
           "touchpointId": "WCE-109",
-          "description": "Dean opens an email telling him his certificate has been cancelled and why, and that he must submit a new one."
-        }
-      ]
-    },
-    {
-      "slug": "rpd-view-submission-history",
-      "name": "RPD - View a certificate's submission history",
-      "view": "current",
-      "scenario": "Submission history",
-      "steps": [
-        {
-          "touchpointId": "WCE-60",
-          "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
+          "description": "Dean opens an email telling him his certificate has been accepted.",
+          "outcome": "Accepted"
         },
         {
-          "touchpointId": "WCE-547",
-          "description": "She enters her username and password, and signs in.",
-          "image": "app/assets/images/docs/wce-journeys/rpd-sign-in.png",
-          "alt": "Sign in"
+          "screen": "cancel",
+          "touchpointId": "WCE-108",
+          "description": "If something in the declaration is wrong, she gives the reason for cancelling the certificate and continues.",
+          "outcome": "Cancelled",
+          "scenario": "Cancel a certificate"
+        },
+        {
+          "touchpointId": "WCE-108",
+          "description": "The certificate is now cancelled.",
+          "outcome": "Cancelled"
+        },
+        {
+          "touchpointId": "WCE-127",
+          "description": "She emails the producer from her own mailbox with the reasons for cancelling and what the producer must submit instead.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 6",
+          "outcome": "Cancelled"
+        },
+        {
+          "touchpointId": "WCE-171",
+          "description": "She retypes the outcome into the workload tracker and marks the case as done.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 8",
+          "outcome": "Cancelled"
+        },
+        {
+          "touchpointId": "WCE-127",
+          "description": "The system sends an email to the producer.",
+          "outcome": "Cancelled"
+        },
+        {
+          "touchpointId": "WCE-109",
+          "description": "Dean opens an email telling him his certificate has been cancelled and why, and that he must submit a new one.",
+          "outcome": "Cancelled"
         },
         {
           "screen": "details",
           "touchpointId": "WCE-172",
-          "description": "She opens a certificate that was cancelled earlier in the year and re-submitted. She selects Submission history."
+          "description": "The producer submits a new certificate. She opens it and selects Submission history.",
+          "outcome": "Cancelled",
+          "scenario": "Submission history"
         },
         {
           "screen": "cancelled",
           "touchpointId": "WCE-172",
-          "description": "She opens the cancelled submission to see what was declared before and why it was cancelled."
+          "description": "She opens the cancelled submission to see what was declared before and why it was cancelled.",
+          "outcome": "Cancelled",
+          "scenario": "Submission history"
         }
       ]
     }

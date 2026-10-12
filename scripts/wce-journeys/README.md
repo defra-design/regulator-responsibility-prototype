@@ -9,7 +9,7 @@ script.
 
 ```
 node scripts/wce-journeys/export.js                  # every journey in journeys.json
-node scripts/wce-journeys/export.js --only rpd-grant-a-registration
+node scripts/wce-journeys/export.js --only rpd-review-a-registration
 node scripts/wce-journeys/export.js --out ~/Downloads/wce-journeys --format png
 ```
 
@@ -25,7 +25,12 @@ slug, so a re-export replaces a journey rather than adding a second copy.
   the `steps`. A step with `screen` takes that flow step's screenshot; a step
   with `image` takes a PNG kept in the project, scaled to 1280px wide (used
   for the live sign-in screen, which the flow models never captured); a step
-  with neither is narrative only. `offSystem: true` marks work done outside the
+  with neither is narrative only. A journey covers every outcome of its
+  process (granted, queried, refused): the shared steps come first, then each
+  outcome's steps in turn. A step whose screen belongs to another scenario
+  names that `scenario` (and `group`), and `outcome` labels which outcome the
+  step belongs to; the prototype's page shows the label as a tag, the tool
+  ignores it. `offSystem: true` marks work done outside the
   service (the workload tracker, checklists, Companies House, email); the
   prototype's page tags those steps, the tool ignores the flag. `source` names
   the research the step comes from and is not exported.
@@ -39,4 +44,4 @@ slug, so a re-export replaces a journey rather than adding a second copy.
 
 The tool refuses a file over 50MB and the main journey file is already about
 40MB, so images are 1x, cropped to `maxHeight` CSS px and JPEG by default.
-The 16 regulator journeys come to about 6MB.
+The 8 regulator journeys come to about 5.5MB.

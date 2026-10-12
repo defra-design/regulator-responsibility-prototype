@@ -17,7 +17,10 @@
  * and description of every step. A step with "screen": "<flow step id>" gets
  * that screen's screenshot, a step with "image": "<repo path to a PNG>" gets
  * that file (scaled to the capture width), and a step with neither is
- * narrative only.
+ * narrative only. A journey that covers several outcomes (granted, queried,
+ * refused) takes each outcome's screens from its own scenario: a step names
+ * the "scenario" (and "group") its screen comes from, and the "outcome" it
+ * belongs to.
  *
  * Screens are captured with the userflow-diagram skill's capture-flow.js at
  * 1x, then cropped to "maxHeight" CSS px so the file stays small: the tool
@@ -153,9 +156,19 @@ async function main () {
     if (only && only.indexOf(j.slug) === -1) continue
     console.log('Journey: ' + j.name)
     const flow = loadFlow(j.flow || manifest.flow)
-    const scenario = findScenario(flow, j.view, j.scenario, j.group)
-    const workDir = path.join(workRoot, j.slug)
-    const shots = capture(scenario, workDir)
+    // Screens come from the journey's scenario unless a step names its own;
+    // each scenario is captured once, the first time a step needs it
+    const captured = {}
+    function scenarioFor (s) {
+      const name = s.scenario || j.scenario
+      const group = s.scenario ? s.group : j.group
+      const key = name + '\u0000' + (group || '')
+      if (!captured[key]) {
+        const scenario = findScenario(flow, j.view, name, group)
+        captured[key] = { scenario: scenario, shots: capture(scenario, path.join(workRoot, j.slug, String(Object.keys(captured).length))) }
+      }
+      return captured[key]
+    }
     const maxH = j.maxHeight || defaults.maxHeight
     const format = (j.imageFormat || defaults.imageFormat) === 'jpeg' ? 'jpeg' : 'png'
     const quality = j.imageQuality || defaults.imageQuality
@@ -174,8 +187,9 @@ async function main () {
         image = { url: img.url, alt: s.alt || path.basename(s.image, path.extname(s.image)) }
         console.log('    ' + path.basename(s.image) + ': ' + img.w + 'x' + img.h + ', ' + kb(img.bytes))
       } else if (s.screen) {
-        const shot = shots[s.screen]
-        const flowStep = scenario.steps.find(function (fs_) { return fs_.id === s.screen })
+        const source = scenarioFor(s)
+        const shot = source.shots[s.screen]
+        const flowStep = source.scenario.steps.find(function (fs_) { return fs_.id === s.screen })
         if (!shot) {
           // A flow step marked "missing" is a screen nobody has captured yet
           ;(flowStep && flowStep.missing ? notes : problems).push(where + ': screen "' + s.screen + '" has no screenshot' + (flowStep && flowStep.missing ? ' (flow says: ' + flowStep.missing + ')' : ''))
@@ -189,8 +203,10 @@ async function main () {
       }
       const step = { id: uuidv5(j.slug + '/' + i), touchpointId: s.touchpointId, description: s.description == null ? null : s.description, image: image }
       // Not part of the tool's format: its importer drops unknown fields. The
-      // prototype's own page uses it to mark steps done outside the service.
+      // prototype's own page uses them to mark steps done outside the service
+      // and to label which outcome of the journey a step belongs to.
       if (s.offSystem) step.offSystem = true
+      if (s.outcome) step.outcome = s.outcome
       steps.push(step)
     }
     const journey = { id: uuidv5(j.slug), name: j.name, team: j.team || defaults.team, initiative: j.initiative === undefined ? defaults.initiative : j.initiative, steps: steps }
