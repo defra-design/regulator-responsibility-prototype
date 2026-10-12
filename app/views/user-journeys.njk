@@ -157,7 +157,7 @@
                         <a class="govuk-link app-uj-table__image" href="{{ step.imageHref }}"><img src="{{ step.imageHref }}" alt="{{ step.imageAlt }}" loading="lazy"><span class="govuk-visually-hidden"> (opens the full image)</span></a>
                       {% endif %}
                       {% if step.offSystem %}
-                        <p class="app-uj-table__text">{{ govukTag({ text: "Off system", classes: "govuk-tag--grey" }) }}</p>
+                        <div class="app-uj-table__placeholder">{{ govukTag({ text: "Off system", classes: "govuk-tag--grey" }) }}</div>
                       {% endif %}
                       {% if step.description %}
                         <p class="app-uj-table__text">{{ step.description }}</p>

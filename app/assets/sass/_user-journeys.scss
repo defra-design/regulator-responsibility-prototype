@@ -138,6 +138,22 @@ $app-uj-image-height: 250px;
   }
 }
 
+// Where an off-system step would have a screenshot: a dashed box the same
+// width, so the row keeps its rhythm and the step reads as outside the service
+.app-uj-table__placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: govuk-spacing(9) * 2;
+  margin-bottom: govuk-spacing(2);
+  border: 2px dashed $govuk-border-colour;
+  background: govuk-colour("light-grey");
+
+  .govuk-tag {
+    margin: 0;
+  }
+}
+
 // Linked user needs, pain points and features: a count that opens the list
 .app-uj-table__linked {
   margin-bottom: 0;
