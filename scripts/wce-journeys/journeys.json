@@ -9,8 +9,8 @@
   },
   "journeys": [
     {
-      "slug": "rpd-invite-a-team-member",
-      "name": "RPD - Invite a team member",
+      "slug": "rpd-manage-team-members",
+      "name": "RPD - Manage team members",
       "view": "current",
       "scenario": "Invite a team member",
       "steps": [
@@ -27,64 +27,58 @@
         {
           "screen": "team",
           "touchpointId": "WCE-563",
-          "description": "She opens Manage your account and sees the list of people on her team. She selects to add a team member."
+          "description": "If someone new joins the team, she opens Manage your account and sees the list of people on her team. She selects to add a team member.",
+          "outcome": "Team member invited"
         },
         {
           "screen": "email",
           "touchpointId": "WCE-563",
-          "description": "She enters her new colleague's email address."
+          "description": "She enters her new colleague's email address.",
+          "outcome": "Team member invited"
         },
         {
           "screen": "type",
           "touchpointId": "WCE-563",
-          "description": "She chooses the type of user account the colleague needs."
+          "description": "She chooses the type of user account the colleague needs.",
+          "outcome": "Team member invited"
         },
         {
           "screen": "check",
           "touchpointId": "WCE-563",
-          "description": "She checks the invitation details, then sends the invitation."
+          "description": "She checks the invitation details, then sends the invitation.",
+          "outcome": "Team member invited"
         },
         {
           "screen": "sent",
           "touchpointId": "WCE-563",
-          "description": "The team list shows that the invitation has been sent."
+          "description": "The team list shows that the invitation has been sent.",
+          "outcome": "Team member invited"
         },
         {
           "touchpointId": "WCE-128",
-          "description": "Her colleague receives an email inviting them to the service."
-        }
-      ]
-    },
-    {
-      "slug": "rpd-remove-a-team-member",
-      "name": "RPD - Remove a team member",
-      "view": "current",
-      "scenario": "Remove a team member",
-      "steps": [
-        {
-          "touchpointId": "WCE-60",
-          "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
-        },
-        {
-          "touchpointId": "WCE-547",
-          "description": "She enters her username and password, and signs in.",
-          "image": "app/assets/images/docs/wce-journeys/rpd-sign-in.png",
-          "alt": "Sign in"
+          "description": "Her colleague receives an email inviting them to the service.",
+          "outcome": "Team member invited"
         },
         {
           "screen": "team",
           "touchpointId": "WCE-554",
-          "description": "She opens Manage your account and finds the colleague who has left the team. She selects Remove."
+          "description": "If a colleague has left the team, she opens Manage your account and finds them. She selects Remove.",
+          "outcome": "Team member removed",
+          "scenario": "Remove a team member"
         },
         {
           "screen": "remove",
           "touchpointId": "WCE-554",
-          "description": "She confirms that she wants to remove them."
+          "description": "She confirms that she wants to remove them.",
+          "outcome": "Team member removed",
+          "scenario": "Remove a team member"
         },
         {
           "screen": "removed",
           "touchpointId": "WCE-554",
-          "description": "The colleague no longer appears in the team list."
+          "description": "The colleague no longer appears in the team list.",
+          "outcome": "Team member removed",
+          "scenario": "Remove a team member"
         }
       ]
     },

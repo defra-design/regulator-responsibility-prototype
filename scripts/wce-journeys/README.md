@@ -44,4 +44,4 @@ slug, so a re-export replaces a journey rather than adding a second copy.
 
 The tool refuses a file over 50MB and the main journey file is already about
 40MB, so images are 1x, cropped to `maxHeight` CSS px and JPEG by default.
-The 8 regulator journeys come to about 5.5MB.
+The 7 regulator journeys come to about 5.5MB.
