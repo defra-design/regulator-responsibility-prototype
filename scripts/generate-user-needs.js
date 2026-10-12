@@ -238,7 +238,7 @@ const html = `<!DOCTYPE html>
                 <li><strong class="govuk-tag govuk-tag--green">In prototype</strong> &nbsp;built and shown in the prototype</li>
                 <li><strong class="govuk-tag govuk-tag--yellow">Partly</strong> &nbsp;part of the need is shown, or only in a limited or early form</li>
                 <li><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong> &nbsp;not built yet</li>
-                <li><strong class="govuk-tag govuk-tag--blue">Not assessed</strong> &nbsp;new in this version of the log and not yet checked against the prototype</li>
+                ${counts['Not assessed'] ? '<li><strong class="govuk-tag govuk-tag--blue">Not assessed</strong> &nbsp;new in this version of the log and not yet checked against the prototype</li>' : ''}
               </ul>
               <p class="govuk-body">
                 Of ${withNeed} needs: <strong>${counts['In prototype'] || 0} in the prototype</strong>,
