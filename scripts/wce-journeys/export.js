@@ -38,7 +38,8 @@ const { spawnSync } = require('child_process')
 const ROOT = path.resolve(__dirname, '..', '..')
 const SKILL = path.join(ROOT, '.claude', 'skills', 'userflow-diagram')
 const MANIFEST = path.join(__dirname, 'journeys.json')
-const TOUCHPOINTS = path.join(__dirname, 'touchpoints.json')
+const TOUCHPOINTS = path.join(ROOT, 'app', 'data', 'wce-touchpoints.json')
+const PUBLISHED = path.join(ROOT, 'app', 'data', 'wce-user-journeys.json') // served by the prototype at /user-journeys
 const FILE_FORMAT = 'wce-user-journeys'
 const FILE_VERSION = 1
 const MAX_FILE_BYTES = 50 * 1024 * 1024
@@ -207,6 +208,17 @@ async function main () {
   const bundle = path.join(outDir, 'wce-user-journeys-' + new Date().toISOString().slice(0, 10) + '.json')
   fs.writeFileSync(bundle, bundleText)
   const bundleBytes = Buffer.byteLength(bundleText)
+  // The prototype lists the journeys and serves this copy for download, so a
+  // partial run (--only) must not replace journeys it did not rebuild.
+  let published = exported.map(function (e) { return e.journey })
+  if (only && fs.existsSync(PUBLISHED)) {
+    const current = JSON.parse(fs.readFileSync(PUBLISHED, 'utf8')).journeys || []
+    const rebuilt = {}
+    published.forEach(function (j) { rebuilt[j.id] = j })
+    published = current.map(function (j) { return rebuilt[j.id] || j })
+      .concat(published.filter(function (j) { return !current.some(function (c) { return c.id === j.id }) }))
+  }
+  fs.writeFileSync(PUBLISHED, serialise(published))
 
   console.log('')
   console.table(rows)

@@ -24,11 +24,11 @@ slug, so a re-export replaces a journey rather than adding a second copy.
   `scenario` (and `group` when the scenario name repeats) in the flow model, and
   the `steps`. A step with `screen` takes that flow step's screenshot; a step
   without one is narrative only.
-- `touchpoints.json` — the tool's touchpoint catalogue (id, name, step, stage)
+- `app/data/wce-touchpoints.json` — the tool's touchpoint catalogue (id, name, step, stage)
   and its service team and initiative lists, extracted from the HTML. Every
   step's `touchpointId` must be in it, or the tool drops the step silently.
   Re-extract when Jackie shares a new version of the tool.
-- `export.js` — the exporter.
+- `export.js` — the exporter. It also writes the bundle to `app/data/wce-user-journeys.json`, which the prototype lists and serves for download at `/user-journeys`.
 
 ## Limits
 

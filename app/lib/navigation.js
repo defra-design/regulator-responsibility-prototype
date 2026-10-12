@@ -131,7 +131,8 @@ function buildDocsNavigation (req) {
     { text: 'Prototype', href: '/', current: path === '/' },
     { text: 'Notes and thinking', href: '/docs', current: within('/docs') && !isBuildGuide },
     { text: 'Bugs', href: '/bugs', current: within('/bugs') },
-    { text: 'Build guides', href: '/build-guides', current: within('/build-guides') || isBuildGuide }
+    { text: 'Build guides', href: '/build-guides', current: within('/build-guides') || isBuildGuide },
+    { text: 'User journeys', href: '/user-journeys', current: within('/user-journeys') }
   ]
 }
 

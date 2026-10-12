@@ -1,0 +1,105 @@
+{% extends "layouts/main.html" %}
+
+{# User journeys built for the WCE service mapping tool: every journey with
+   its steps and screenshots, and the JSON file to send to whoever keeps the
+   tool's journey file. Data comes from app/data/wce-user-journeys.json via
+   app/utils/wce-journeys.js. Cell markup is captured with {% set %} blocks
+   so every value is escaped by Nunjucks. #}
+
+{% block pageTitle %}
+  User journeys – {{ serviceName }} prototype
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">User journeys</h1>
+      <p class="govuk-body">These are the regulator journeys in the packaging extended producer responsibility (pEPR) regulators' service. The file uses the format that the Waste and Circular Economy (WCE) service mapping tool imports. Each step sits on a touchpoint in the tool.</p>
+
+      {% if journeys.length %}
+        <p class="govuk-body">Download the file and send it to the person who maintains the tool's journey file. They import it from the User journey tab in the tool. A journey with the same ID as one already in the tool replaces that journey.</p>
+        <p class="govuk-body"><a class="govuk-link" href="/user-journeys/download">Download all journeys (JSON)</a></p>
+        <p class="govuk-body-s govuk-!-margin-bottom-6">File name: {{ fileName }}. Built {{ exportedAt | displayDate }}.</p>
+      {% else %}
+        <p class="govuk-body">There are no journeys yet. To build them, run the export script while the prototype is running: <code>node scripts/wce-journeys/export.js</code>.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if journeys.length %}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-full">
+        {% set journeyRows = [] %}
+        {% for journey in journeys %}
+          {% set nameCell %}<a class="govuk-link" href="#journey-{{ journey.id }}">{{ journey.name }}</a>{% endset %}
+          {% set downloadCell %}<a class="govuk-link" href="{{ journey.downloadHref }}">Download<span class="govuk-visually-hidden"> {{ journey.name }}</span> (JSON)</a>{% endset %}
+          {% set journeyRows = (journeyRows.push([
+            { html: nameCell },
+            { text: journey.team },
+            { text: journey.steps.length, format: "numeric" },
+            { text: journey.imageCount, format: "numeric" },
+            { html: downloadCell }
+          ]), journeyRows) %}
+        {% endfor %}
+        <div class="moj-scrollable-pane" role="region" tabindex="0">
+          {{ govukTable({
+            caption: "All journeys",
+            captionClasses: "govuk-table__caption--m",
+            head: [
+              { text: "Journey" },
+              { text: "Team" },
+              { text: "Steps", format: "numeric" },
+              { text: "Screenshots", format: "numeric" },
+              { text: "Download" }
+            ],
+            rows: journeyRows
+          }) }}
+        </div>
+      </div>
+    </div>
+
+    {% for journey in journeys %}
+      <div class="govuk-grid-row govuk-!-margin-top-8">
+        <div class="govuk-grid-column-full">
+          <h2 class="govuk-heading-m" id="journey-{{ journey.id }}">{{ journey.name }}</h2>
+
+          {% set stepRows = [] %}
+          {% for step in journey.steps %}
+            {% set placeCell %}
+              {% if step.touchpoint %}
+                {{ step.stage }} / {{ step.step }}<br><strong>{{ step.touchpoint }}</strong><br><span class="govuk-body-s">{{ step.touchpointId }}</span>
+              {% else %}
+                <span class="govuk-body-s">Not in the service map. Touchpoint ID: {{ step.touchpointId }}.</span>
+              {% endif %}
+            {% endset %}
+            {% set screenCell %}
+              {% if step.hasImage %}
+                <a href="{{ step.imageHref }}"><img src="{{ step.imageHref }}" alt="{{ step.imageAlt }}" width="220" loading="lazy"></a>
+              {% else %}
+                <span class="govuk-body-s">No screenshot</span>
+              {% endif %}
+            {% endset %}
+            {% set stepRows = (stepRows.push([
+              { text: step.number, format: "numeric" },
+              { html: placeCell },
+              { text: step.description },
+              { html: screenCell }
+            ]), stepRows) %}
+          {% endfor %}
+          {# Not in a scrollable pane: the description and screenshot cells grow vertically #}
+          {{ govukTable({
+            caption: "Steps in " + journey.name,
+            captionClasses: "govuk-visually-hidden",
+            head: [
+              { text: "Step", format: "numeric" },
+              { text: "Stage / step and touchpoint" },
+              { text: "What happens" },
+              { text: "Screenshot" }
+            ],
+            rows: stepRows
+          }) }}
+        </div>
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endblock %}

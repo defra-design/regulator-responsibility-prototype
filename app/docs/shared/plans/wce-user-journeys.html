@@ -126,7 +126,7 @@
             <p class="govuk-body">With the prototype running:</p>
             <pre><code>node scripts/wce-journeys/export.js
 node scripts/wce-journeys/export.js --only rpd-grant-a-registration</code></pre>
-            <p class="govuk-body">It writes one file per journey and a bundle, <code>wce-user-journeys-&lt;date&gt;.json</code>, into <code>exports/wce-journeys/</code>, and validates with the same checks the tool runs on import. Journey ids are derived from the slug, so a re-export replaces the journey in the tool rather than adding a second copy. When Jackie shares a new version of the tool, re-extract <code>touchpoints.json</code> from it so new or renamed touchpoints are known.</p>
+            <p class="govuk-body">It writes one file per journey and a bundle, <code>wce-user-journeys-&lt;date&gt;.json</code>, into <code>exports/wce-journeys/</code>, copies the bundle to <code>app/data/wce-user-journeys.json</code> so the prototype lists every journey and serves the downloads at <a class="govuk-link" href="/user-journeys">/user-journeys</a>, and validates with the same checks the tool runs on import. Journey ids are derived from the slug, so a re-export replaces the journey in the tool rather than adding a second copy. When Jackie shares a new version of the tool, re-extract <code>touchpoints.json</code> from it so new or renamed touchpoints are known.</p>
           </section>
 
           <section id="next">
