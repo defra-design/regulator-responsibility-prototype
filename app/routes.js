@@ -901,7 +901,6 @@ const DOCS_AREAS = {
       title: 'Product direction',
       docs: [
         'problem-statement-supporting-regulators',
-        'vision-outcomes-and-measures-diagram',
         'opportunity-areas',
         'regulator-tooling-opportunities'
       ]
