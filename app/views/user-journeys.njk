@@ -1,14 +1,44 @@
 {% extends "layouts/main.html" %}
 
-{# User journeys built for the WCE service mapping tool: every journey with
-   its steps and screenshots, and the JSON file to send to whoever keeps the
-   tool's journey file. Data comes from app/data/wce-user-journeys.json via
-   app/utils/wce-journeys.js. Cell markup is captured with {% set %} blocks
-   so every value is escaped by Nunjucks. #}
+{# User journeys built for the WCE service mapping tool: every journey drawn
+   the way the tool draws it (one column per step under Stage, Steps and
+   Touchpoints bands, then what happens and the user needs, pain points and
+   features the tool links to each step and touchpoint), and the JSON
+   file to send to whoever keeps the tool's journey file. Data comes from
+   app/data/wce-user-journeys.json via app/utils/wce-journeys.js, which also
+   works out the spanning bands.
+
+   The journey grids are raw tables: govukTable cannot draw spanning header
+   bands or a row-header column, and the grid needs both. #}
 
 {% block pageTitle %}
   User journeys – {{ serviceName }} prototype
 {% endblock %}
+
+{# A count of linked items that opens to the list, as the tool shows them #}
+{% macro linkedItems(items, one, many, emptyText) %}
+  {% if items.length %}
+    {% set listHtml %}
+      <ul class="govuk-list app-uj-table__linked-list">
+        {% for item in items %}
+          <li>
+            <span class="app-uj-table__linked-id">{{ item.id }}</span> {{ item.name }}
+            {% if item.team or item.status %}<br>{% endif %}
+            {% if item.team %}<strong class="govuk-tag govuk-tag--grey">{{ item.team }}</strong>{% endif %}
+            {% if item.status %}<strong class="govuk-tag govuk-tag--blue">{{ item.status }}</strong>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% endset %}
+    {{ govukDetails({
+      summaryText: items.length + " " + (one if items.length == 1 else many),
+      html: listHtml,
+      classes: "app-uj-table__linked"
+    }) }}
+  {% else %}
+    <p class="app-uj-table__empty">{{ emptyText }}</p>
+  {% endif %}
+{% endmacro %}
 
 {% block content %}
   <div class="govuk-grid-row">
@@ -61,43 +91,105 @@
     {% for journey in journeys %}
       <div class="govuk-grid-row govuk-!-margin-top-8">
         <div class="govuk-grid-column-full">
-          <h2 class="govuk-heading-m" id="journey-{{ journey.id }}">{{ journey.name }}</h2>
+          <div class="app-uj-head">
+            <h2 class="govuk-heading-m" id="journey-{{ journey.id }}">{{ journey.name }}</h2>
+            {{ govukTag({ text: journey.team, classes: "govuk-tag--blue" }) }}
+            <p class="app-uj-head__initiative">Initiative: {{ journey.initiative or "None" }}</p>
+          </div>
 
-          {% set stepRows = [] %}
-          {% for step in journey.steps %}
-            {% set placeCell %}
-              {% if step.touchpoint %}
-                {{ step.stage }} / {{ step.step }}<br><strong>{{ step.touchpoint }}</strong><br><span class="govuk-body-s">{{ step.touchpointId }}</span>
-              {% else %}
-                <span class="govuk-body-s">Not in the service map. Touchpoint ID: {{ step.touchpointId }}.</span>
-              {% endif %}
-            {% endset %}
-            {% set screenCell %}
-              {% if step.hasImage %}
-                <a href="{{ step.imageHref }}"><img src="{{ step.imageHref }}" alt="{{ step.imageAlt }}" width="220" loading="lazy"></a>
-              {% else %}
-                <span class="govuk-body-s">No screenshot</span>
-              {% endif %}
-            {% endset %}
-            {% set stepRows = (stepRows.push([
-              { text: step.number, format: "numeric" },
-              { html: placeCell },
-              { text: step.description },
-              { html: screenCell }
-            ]), stepRows) %}
-          {% endfor %}
-          {# Not in a scrollable pane: the description and screenshot cells grow vertically #}
-          {{ govukTable({
-            caption: "Steps in " + journey.name,
-            captionClasses: "govuk-visually-hidden",
-            head: [
-              { text: "Step", format: "numeric" },
-              { text: "Stage / step and touchpoint" },
-              { text: "What happens" },
-              { text: "Screenshot" }
-            ],
-            rows: stepRows
-          }) }}
+          <div class="moj-scrollable-pane" role="region" tabindex="0">
+            <table class="govuk-table app-uj-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Steps in {{ journey.name }}</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="row" class="app-uj-table__label app-uj-table__label--head app-uj-table__label--stage">Stage</th>
+                  {% for group in journey.stageGroups %}
+                    <th scope="colgroup" colspan="{{ group.span }}" class="app-uj-table__stage">{{ group.first.stage or "Unknown stage" }}</th>
+                  {% endfor %}
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="app-uj-table__label app-uj-table__label--head">Steps</th>
+                  {% for group in journey.stepGroups %}
+                    <th scope="colgroup" colspan="{{ group.span }}" class="app-uj-table__step">{{ group.first.step or "Not in the service map" }}</th>
+                  {% endfor %}
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <th scope="row" class="app-uj-table__label">Touchpoints</th>
+                  {% for group in journey.touchpointGroups %}
+                    <td colspan="{{ group.span }}" class="app-uj-table__cell">
+                      {% if group.first.touchpoint %}
+                        <p class="app-uj-table__touchpoint">{{ group.first.touchpoint }}</p>
+                      {% else %}
+                        <p class="app-uj-table__empty">Not in the service map</p>
+                      {% endif %}
+                      <span class="app-uj-table__touchpoint-id">{{ group.first.touchpointId }}</span>
+                    </td>
+                  {% endfor %}
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="app-uj-table__label">Overarching user needs</th>
+                  {% for group in journey.stepGroups %}
+                    <td colspan="{{ group.span }}" class="app-uj-table__cell">
+                      {{ linkedItems(group.userNeeds, "user need", "user needs", "No overarching user needs on this step") }}
+                    </td>
+                  {% endfor %}
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="app-uj-table__label">Overarching pain points</th>
+                  {% for group in journey.stepGroups %}
+                    <td colspan="{{ group.span }}" class="app-uj-table__cell">
+                      {{ linkedItems(group.painPoints, "pain point", "pain points", "No overarching pain points on this step") }}
+                    </td>
+                  {% endfor %}
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="app-uj-table__label">User journey</th>
+                  {% for step in journey.steps %}
+                    <td class="app-uj-table__cell">
+                      {% if step.description %}
+                        <p class="app-uj-table__text">{{ step.description }}</p>
+                      {% else %}
+                        <p class="app-uj-table__empty">Nothing recorded for this step</p>
+                      {% endif %}
+                    </td>
+                  {% endfor %}
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="app-uj-table__label">User needs</th>
+                  {% for group in journey.touchpointGroups %}
+                    <td colspan="{{ group.span }}" class="app-uj-table__cell">
+                      {{ linkedItems(group.userNeeds, "user need", "user needs", "No user needs linked to this touchpoint") }}
+                    </td>
+                  {% endfor %}
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="app-uj-table__label">Pain points</th>
+                  {% for group in journey.touchpointGroups %}
+                    <td colspan="{{ group.span }}" class="app-uj-table__cell">
+                      {{ linkedItems(group.painPoints, "pain point", "pain points", "No pain points linked to this touchpoint") }}
+                    </td>
+                  {% endfor %}
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="app-uj-table__label">Features{% if journey.featureTag %}<span class="app-uj-table__label-tagged">tagged {{ journey.featureTag }}</span>{% endif %}</th>
+                  {% for group in journey.touchpointGroups %}
+                    <td colspan="{{ group.span }}" class="app-uj-table__cell">
+                      {% if not journey.featureTag %}
+                        {% set featuresEmpty = "Choose a service team or initiative for this journey to see its features" %}
+                      {% elif group.featuresLinked > 0 %}
+                        {% set featuresEmpty = group.featuresLinked + (" feature is" if group.featuresLinked == 1 else " features are") + " linked to this touchpoint, but not tagged " + journey.featureTag %}
+                      {% else %}
+                        {% set featuresEmpty = "No features linked to this touchpoint" %}
+                      {% endif %}
+                      {{ linkedItems(group.features, "feature", "features", featuresEmpty) }}
+                    </td>
+                  {% endfor %}
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     {% endfor %}

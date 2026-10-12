@@ -37,11 +37,43 @@ function readJson (file) {
   return data;
 }
 
-function touchpointIndex () {
-  const catalogue = readJson(TOUCHPOINTS_FILE);
+/**
+ * The service map extract: touchpoints by id, and the user needs, pain points
+ * and features grouped the way the tool links them. "Overarching" needs and
+ * pain points attach to a step as a whole (by stepId) rather than to one
+ * touchpoint, exactly as the tool's userNeedsByStep and painPointsByStep do.
+ */
+function serviceMap () {
+  const catalogue = readJson(TOUCHPOINTS_FILE) || {};
+  function groupBy (rows, key) {
+    const out = {};
+    (rows || []).forEach(function (r) {
+      if (!r[key]) return;
+      (out[r[key]] = out[r[key]] || []).push(r);
+    });
+    return out;
+  }
   const byId = {};
-  ((catalogue && catalogue.touchpoints) || []).forEach(function (t) { byId[t.id] = t; });
-  return byId;
+  (catalogue.touchpoints || []).forEach(function (t) { byId[t.id] = t; });
+  return {
+    touchpointById: byId,
+    needsByTouchpoint: groupBy(catalogue.userNeeds, 'touchpointId'),
+    painsByTouchpoint: groupBy(catalogue.painPoints, 'touchpointId'),
+    featuresByTouchpoint: groupBy(catalogue.features, 'touchpointId'),
+    needsByStep: groupBy(catalogue.userNeeds, 'stepId'),
+    painsByStep: groupBy(catalogue.painPoints, 'stepId')
+  };
+}
+
+// The tool's placeholder options name no real team or initiative
+const UNTAGGED_TEAM = 'Not assigned';
+const UNTAGGED_INITIATIVES = ['None', 'Unknown'];
+
+/** Which features a journey shows: those tagged its team or its initiative. */
+function featureTags (journey) {
+  const team = journey.team && journey.team !== UNTAGGED_TEAM ? journey.team : null;
+  const initiative = journey.initiative && UNTAGGED_INITIATIVES.indexOf(journey.initiative) === -1 ? journey.initiative : null;
+  return { team: team, initiative: initiative, label: [team, initiative].filter(Boolean).join(' or ') };
 }
 
 /** The whole file as the tool exported it, or null when none has been built. */
@@ -49,6 +81,21 @@ function loadFile () {
   const file = readJson(JOURNEYS_FILE);
   if (!file || !Array.isArray(file.journeys)) return null;
   return file;
+}
+
+/** Runs of consecutive steps with the same key, each as { first, span }. */
+function groupRuns (steps, keyOf) {
+  const groups = [];
+  steps.forEach(function (s) {
+    const key = keyOf(s);
+    const last = groups[groups.length - 1];
+    if (last && last.key === key) {
+      last.span += 1;
+    } else {
+      groups.push({ key: key, first: s, span: 1 });
+    }
+  });
+  return groups;
 }
 
 function stepsOf (journey) {
@@ -63,17 +110,19 @@ function stepsOf (journey) {
 function listJourneys () {
   const file = loadFile();
   if (!file) return { exportedAt: null, journeys: [] };
-  const byId = touchpointIndex();
+  const map = serviceMap();
   const journeys = file.journeys.map(function (j) {
     const base = '/user-journeys/' + encodeURIComponent(j.id);
+    const tags = featureTags(j);
     const steps = stepsOf(j).map(function (s, i) {
-      const tp = byId[s.touchpointId] || null;
+      const tp = map.touchpointById[s.touchpointId] || null;
       return {
         id: s.id,
         number: i + 1,
         touchpointId: s.touchpointId,
         touchpoint: tp ? tp.name : null,
         stage: tp ? tp.stage : null,
+        stepId: tp ? tp.stepId : null,
         step: tp ? tp.step : null,
         description: s.description,
         hasImage: Boolean(s.image),
@@ -87,6 +136,25 @@ function listJourneys () {
       team: j.team,
       initiative: j.initiative,
       steps: steps,
+      // Header bands for the grid, the way the tool draws them: consecutive
+      // steps on the same stage, step or touchpoint share one spanning cell.
+      stageGroups: groupRuns(steps, function (s) { return s.stage; }),
+      stepGroups: groupRuns(steps, function (s) { return s.stepId; }).map(function (g) {
+        g.userNeeds = map.needsByStep[g.key] || [];
+        g.painPoints = map.painsByStep[g.key] || [];
+        return g;
+      }),
+      touchpointGroups: groupRuns(steps, function (s) { return s.touchpointId; }).map(function (g) {
+        const linked = map.featuresByTouchpoint[g.key] || [];
+        g.userNeeds = map.needsByTouchpoint[g.key] || [];
+        g.painPoints = map.painsByTouchpoint[g.key] || [];
+        g.features = linked.filter(function (f) {
+          return (tags.team !== null && f.team === tags.team) || (tags.initiative !== null && f.initiative === tags.initiative);
+        });
+        g.featuresLinked = linked.length;
+        return g;
+      }),
+      featureTag: tags.label,
       imageCount: steps.filter(function (s) { return s.hasImage; }).length,
       downloadHref: base + '/download'
     };
