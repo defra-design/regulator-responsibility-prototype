@@ -242,8 +242,7 @@ const html = `<!DOCTYPE html>
               </ul>
               <p class="govuk-body">
                 Of ${withNeed} needs: <strong>${counts['In prototype'] || 0} in the prototype</strong>,
-                <strong>${counts.Partly || 0} partly</strong>, <strong>${counts['Not in prototype'] || 0} not in the prototype</strong>
-                and <strong>${counts['Not assessed'] || 0} not assessed</strong>.
+                <strong>${counts.Partly || 0} partly</strong>, <strong>${counts['Not in prototype'] || 0} not in the prototype</strong>${counts['Not assessed'] ? ' and <strong>' + counts['Not assessed'] + ' not assessed</strong>' : ''}.
               </p>
               <p class="govuk-body">
                 Statuses were carried across from the August 2026 log by matching each need&rsquo;s wording and pain point.
