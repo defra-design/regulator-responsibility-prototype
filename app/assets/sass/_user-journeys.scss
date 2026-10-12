@@ -3,12 +3,13 @@
 // One grid per journey, laid out the way the WCE service mapping tool draws
 // it: a label column, then one column per step, with Stage and Steps bands
 // spanning the steps they cover, a Touchpoints row and the User journey row
-// (what happens), with the user needs, pain points and features the tool
+// (screenshot and what happens), with the user needs, pain points and features the tool
 // links to each step and touchpoint. Scrolls sideways inside the MoJ
 // scrollable pane; the label column stays put.
 // ============================================
 $app-uj-label-width: 140px;
 $app-uj-column-width: 320px;
+$app-uj-image-height: 250px;
 
 .app-uj-table {
   border-collapse: separate;
@@ -100,6 +101,28 @@ $app-uj-column-width: 320px;
   @include govuk-font(16, $weight: bold);
   display: block;
   margin-top: govuk-spacing(1);
+}
+
+// The screenshot shows its top 250px, as the tool does; the link opens it whole
+.app-uj-table__image {
+  display: block;
+  max-height: $app-uj-image-height;
+  overflow: hidden;
+  border: 1px solid $govuk-border-colour;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.app-uj-table__image-hint {
+  @include govuk-font(16);
+  display: block;
+  margin: govuk-spacing(1) 0 0;
+  color: $govuk-secondary-text-colour;
+  text-align: center;
 }
 
 // Linked user needs, pain points and features: a count that opens the list

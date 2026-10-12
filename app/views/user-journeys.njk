@@ -2,8 +2,9 @@
 
 {# User journeys built for the WCE service mapping tool: every journey drawn
    the way the tool draws it (one column per step under Stage, Steps and
-   Touchpoints bands, then what happens and the user needs, pain points and
-   features the tool links to each step and touchpoint), and the JSON
+   Touchpoints bands, then the screenshot and what happens, and the user
+   needs, pain points and features the tool links to each step and
+   touchpoint), and the JSON
    file to send to whoever keeps the tool's journey file. Data comes from
    app/data/wce-user-journeys.json via app/utils/wce-journeys.js, which also
    works out the spanning bands.
@@ -148,9 +149,13 @@
                   <th scope="row" class="app-uj-table__label">User journey</th>
                   {% for step in journey.steps %}
                     <td class="app-uj-table__cell">
+                      {% if step.hasImage %}
+                        <a class="govuk-link app-uj-table__image" href="{{ step.imageHref }}"><img src="{{ step.imageHref }}" alt="{{ step.imageAlt }}" loading="lazy"><span class="govuk-visually-hidden"> (opens the full image)</span></a>
+                        <span class="app-uj-table__image-hint" aria-hidden="true">Click to see the whole image</span>
+                      {% endif %}
                       {% if step.description %}
                         <p class="app-uj-table__text">{{ step.description }}</p>
-                      {% else %}
+                      {% elif not step.hasImage %}
                         <p class="app-uj-table__empty">Nothing recorded for this step</p>
                       {% endif %}
                     </td>
