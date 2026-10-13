@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b0c0c">
 
   <title>[Overview] What caseworking is made of</title>
-  <meta name="description" content="The seven parts of caseworking, the user needs behind each, the grey IT doing it today, what the prototype shows, and what the back end has to provide.">
+  <meta name="description" content="The 8 parts of caseworking, and the themes around it that caseworking depends on but does not own.">
   <meta name="artifact-type" content="flow-map">
   <meta name="artifact-date" content="2026-10-12">
 
@@ -23,94 +23,44 @@
     .govuk-table__head .govuk-table__row { background: #f3f2f1; }
     .govuk-table__header, .govuk-table__cell { padding-left: 10px; }
 
-    .key-statement { border-left: 8px solid #1d70b8; background: #f2f7fb; padding: 18px 24px; margin: 12px 0 24px; border-radius: 0 6px 6px 0; }
-    .key-statement p { margin: 0; font-weight: 700; font-size: 1.25rem; line-height: 1.35; color: #0b0c0c; }
+    .key-statement { border-left: 6px solid #1d70b8; background: #f2f7fb; padding: 14px 20px; margin: 8px 0 32px; }
+    .key-statement p { margin: 0; font-weight: 700; font-size: 1.125rem; line-height: 1.4; color: #0b0c0c; }
 
-    .src { font-size: 14px; color: #505a5f; }
-    .src a { color: #505a5f; }
+    /* Shared card */
+    .card { position: relative; border: 1px solid #b1b4b6; background: #ffffff; padding: 12px 14px; font-size: 14px; line-height: 1.4; }
+    .card__title { font-size: 15px; font-weight: 700; margin: 0 0 4px; display: flex; align-items: center; gap: 8px; }
+    .card__n { flex: 0 0 auto; background: #0b0c0c; color: #ffffff; font-weight: 700; font-size: 12px; width: 20px; height: 20px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; }
+    .card p { font-size: 14px; line-height: 1.4; margin: 0; }
+    .card__line { margin: 0 0 8px; color: #0b0c0c; }
+    .card__ids { font-weight: 700; font-size: 12px !important; color: #505a5f; margin: 0; }
 
-    /* Provenance and status tags */
-    .tag { display: inline-block; font-size: 12px; font-weight: 700; line-height: 1; padding: 4px 6px; border-radius: 3px; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; vertical-align: middle; }
-    .tag--grounded { background: #cce2d8; color: #005a30; }
-    .tag--inferred { background: #fff7bf; color: #594d00; }
-    .tag--prototype { background: #d2e2f1; color: #144e81; }
-    .tag--in { background: #cce2d8; color: #005a30; }
-    .tag--partly { background: #fff7bf; color: #594d00; }
-    .tag--not { background: #e5e6e7; color: #383f43; }
+    /* The core: 7 parts in 3 phases, framed */
+    .core { border: 3px solid #0b0c0c; margin: 16px 0 0; }
+    .core__head { background: #0b0c0c; color: #ffffff; padding: 8px 16px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .core__head h3 { font-size: 16px; font-weight: 700; margin: 0; color: #ffffff; }
+    .core__head span { font-size: 13px; color: #ffffff; }
+    .core__body { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; padding: 12px; background: #f3f2f1; }
+    .phase { background: #ffffff; border: 1px solid #b1b4b6; padding: 10px; }
+    .phase h4 { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #505a5f; margin: 0 0 10px; }
+    .phase__cards { display: grid; gap: 10px; }
+    .phase--get .phase__cards { grid-template-columns: 1fr 1fr; }
+    .phase__cards .card { border-width: 2px; border-color: #0b0c0c; }
 
-    /* The breakdown: parts across the top, lanes down the side */
-    /* One view of caseworking */
-    .map { display: grid; grid-template-columns: 180px 1fr 1fr 1fr 180px; grid-template-rows: auto auto auto; gap: 10px; margin: 16px 0 12px; font-size: 14px; }
-    .map__col { display: flex; flex-direction: column; gap: 10px; }
-    .map__phase { grid-row: 1; border: 3px solid #b1b4b6; padding: 10px 10px 12px; background: #ffffff; display: flex; flex-direction: column; gap: 10px; }
-    .map__phase h3 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #505a5f; margin: 0; }
-    .map__in { grid-column: 1; grid-row: 1; }
-    .map__out { grid-column: 5; grid-row: 1; }
-    .map__surface { grid-column: 2 / 5; grid-row: 2; }
-    .map__inlabel, .map__outlabel { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #505a5f; margin: 0; }
-    .card { position: relative; border: 2px solid #0b0c0c; background: #ffffff; padding: 10px 12px 10px; line-height: 1.3; }
-    .card--in { border-style: dashed; border-color: #505a5f; background: #f3f2f1; }
-    .card--surface { border-color: #1d70b8; background: #d2e2f1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
-    .card--out { border-color: #00703c; background: #e9f4ee; }
-    .card__n { position: absolute; top: -12px; left: 10px; background: #0b0c0c; color: #ffffff; font-weight: 700; font-size: 13px; width: 22px; height: 22px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; }
-    .card__title { font-size: 16px; font-weight: 700; margin: 2px 0 2px; }
-    .card__line { margin: 0 0 6px; color: #0b0c0c; }
-    .card__meta { margin: 0 0 6px; color: #505a5f; font-size: 13px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .card__ids { font-weight: 700; font-size: 12px; color: #505a5f; margin: 0; }
-    .card__req { margin: 0 0 6px; padding-top: 6px; border-top: 1px solid #b1b4b6; }
-    .card__reqlabel { display: block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #505a5f; }
-    .card--surface .card__req { flex-basis: 100%; }
-    .card__today { margin: 0; }
-    .card__today .tool { margin-right: 0; }
-    .arrow-h { grid-row: 1; align-self: center; text-align: center; color: #0b0c0c; font-size: 22px; }
-    .map__flow { grid-column: 1 / 6; grid-row: 3; display: grid; grid-template-columns: 180px 1fr 1fr 1fr 180px; gap: 10px; align-items: start; }
-    @media (max-width: 60em) { .map, .map__flow { grid-template-columns: 1fr; } .map__phase, .map__in, .map__out, .map__surface { grid-column: 1; } .map__surface { grid-column: 1; } }
+    /* Themes outside caseworking */
+    .themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0 8px; }
+    .themes .card, .card--theme { border-top: 4px solid #505a5f; }
+    .card--in { grid-column: 1 / -1; }
+    .core__arrowrow { grid-column: 1 / -1; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; }
+    .core__arrow { grid-column: 1; position: relative; width: 2px; height: 22px; margin: -4px auto -4px; background: #0b0c0c; }
+    .core__arrow::after { content: ""; position: absolute; left: -6px; bottom: -1px; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 9px solid #0b0c0c; }
+    .card--in .card__line { margin-bottom: 0; }
+    .themes .card__title { font-size: 15px; }
+    .themes .card__kicker { font-size: 11px !important; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #505a5f; margin: 0 0 6px; }
 
-    .tool { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 6px; border-radius: 3px; margin-right: 4px; }
-    .tool--sheet { background: #c4eed0; color: #0a3d1e; }
-    .tool--powerbi { background: #ffe08a; color: #3d2e00; }
-    .tool--sharepoint { background: #c2e7ff; color: #001d35; }
-    .tool--email { background: #c2e7ff; color: #001d35; }
-    .tool--rpd { background: #d3e3fd; color: #041e49; }
-
-    .lanes-scroll { overflow-x: auto; margin: 0 0 28px; }
-    table.lanes { font-size: 14px; width: 100%; min-width: 2050px; border-collapse: collapse; }
-    table.lanes th, table.lanes td { vertical-align: top; padding: 10px 10px 12px; border: 1px solid #b1b4b6; }
-    table.lanes thead .phase { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #505a5f; background: #ffffff; border-bottom: 0; padding-bottom: 4px; }
-    table.lanes thead .phase--blank { border: 0; }
-    table.lanes thead .part { font-size: 16px; line-height: 1.25; background: #f3f2f1; }
-    table.lanes thead .part small { display: block; font-weight: 400; font-size: 13px; color: #505a5f; margin-top: 4px; }
-    table.lanes .lane { width: 120px; background: #f3f2f1; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: #0b0c0c; }
-    table.lanes .lane small { display: block; text-transform: none; letter-spacing: 0; font-weight: 400; color: #505a5f; margin-top: 6px; }
-    table.lanes ul { list-style: none; margin: 0; padding: 0; }
-    table.lanes li { margin: 0 0 8px; line-height: 1.35; }
-    table.lanes li:last-child { margin-bottom: 0; }
-    table.lanes .id { font-weight: 700; white-space: nowrap; }
-    table.lanes .tool { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 6px; border-radius: 3px; margin-right: 4px; }
-    .tool--sheet { background: #c4eed0; color: #0a3d1e; }
-    .tool--powerbi { background: #ffe08a; color: #3d2e00; }
-    .tool--sharepoint { background: #c2e7ff; color: #001d35; }
-    .tool--email { background: #c2e7ff; color: #001d35; }
-    .tool--rpd { background: #d3e3fd; color: #041e49; }
-    table.lanes tr.backend td { background: #fbfbfb; }
-    table.lanes tr.backend td { background: #fbfbfb; }
-    .details-wide .govuk-details__text { padding-right: 0; }
-
-    /* Platform figure */
-    .platform { display: grid; grid-template-columns: 1fr 150px 1fr; gap: 0; align-items: stretch; margin: 16px 0 24px; font-size: 15px; }
-    .platform__col { border: 3px solid #b1b4b6; padding: 14px 16px 16px; background: #ffffff; }
-    .platform__col--new { border-color: #1d70b8; }
-    .platform__label { font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; margin: 0 0 4px; color: #0b0c0c; }
-    .platform__sub { margin: 0 0 12px; color: #505a5f; font-size: 14px; }
-    .platform__box { border: 2px solid #0b0c0c; background: #ffffff; padding: 8px 10px; margin-top: 8px; line-height: 1.3; }
-    .platform__box strong { display: block; font-size: 16px; }
-    .platform__box--new { border-color: #1d70b8; background: #d2e2f1; }
-    .platform__box--later { border-style: dashed; border-color: #505a5f; background: #f3f2f1; }
-    .platform__link { display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 0 8px; }
-    .platform__arrow { text-align: center; font-size: 13px; line-height: 1.3; color: #0b0c0c; }
-    .platform__arrow::before { content: ""; display: block; height: 3px; background: #0b0c0c; margin: 0 0 6px; position: relative; }
-    .platform__arrow--back::before { background: repeating-linear-gradient(90deg, #505a5f 0 8px, transparent 8px 14px); }
-    @media (max-width: 48em) { .platform { grid-template-columns: 1fr; } .platform__link { flex-direction: row; } .platform__arrow::before { display: none; } }
+    @media (max-width: 60em) {
+      .core__body, .core__arrowrow, .themes { grid-template-columns: 1fr; }
+      .phase--get .phase__cards { grid-template-columns: 1fr; }
+    }
 
     @media print {
       .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
@@ -143,12 +93,8 @@
           <nav class="moj-side-navigation" aria-label="Contents">
             <p class="moj-side-navigation__title">Contents</p>
             <ol class="moj-side-navigation__list">
-              <li class="moj-side-navigation__item"><a href="#map">Caseworking in one view</a></li>
-              <li class="moj-side-navigation__item"><a href="#platform">Where it runs</a></li>
-              <li class="moj-side-navigation__item"><a href="#backend">What the back end provides</a></li>
-              <li class="moj-side-navigation__item"><a href="#order">Proposed build order</a></li>
-              <li class="moj-side-navigation__item"><a href="#questions">Open questions</a></li>
-              <li class="moj-side-navigation__item"><a href="#details">Full details</a></li>
+              <li class="moj-side-navigation__item"><a href="#parts">The 8 parts of caseworking</a></li>
+              <li class="moj-side-navigation__item"><a href="#themes">Themes around caseworking</a></li>
               <li class="moj-side-navigation__item"><a href="#sources">Sources</a></li>
             </ol>
           </nav>
@@ -156,387 +102,131 @@
 
         <div class="govuk-grid-column-three-quarters">
 
-          <h1 class="govuk-heading-xl">[Overview] What caseworking is made of</h1>
+          <h1 class="govuk-heading-l">[Overview] What caseworking is made of</h1>
 
           <div class="key-statement">
-            <p>Work arrives, someone takes it, works it from one view of the producer, records it and sends the decision back to the pEPR Regulators&rsquo; Service (RPD). Spreadsheets do most of this today.</p>
+            <p>Regulators receive work, assign it, work it from one view of each producer, check it and record the decision, all in one service.</p>
           </div>
 
-          <section id="map">
-            <h2 class="govuk-heading-l">Caseworking in one view</h2>
-            <p class="govuk-body">Each card is one concept and what it requires. The IDs are the user needs behind it. <span class="src">(<a class="govuk-link" href="#details">full details</a> below)</span></p>
-            
-            <div class="map">
-              <div class="map__col map__in">
-                <p class="map__inlabel">Work comes from</p>
-            <div class="card card--in">
-              <h4 class="card__title">Submissions arrive</h4>
-              <p class="card__line">Registration, packaging data, certificates and people, from RPD.</p>
-              <p class="card__req"><span class="card__reqlabel">Requires</span> A read-only feed from RPD, every version kept.</p>
-              <p class="card__ids">Feed</p>
-            </div>
-            <div class="card card--in">
-              <h4 class="card__title">Checks raise flags</h4>
-              <p class="card__line">Irregular data becomes work and a reason to prioritise.</p>
-              <p class="card__req"><span class="card__reqlabel">Requires</span> Checks that run on the feed and raise each flag as an event.</p>
-              <p class="card__ids">MON-01 to 03</p>
-            </div>
-            <div class="card card--in">
-              <h4 class="card__title">Producers get in touch</h4>
-              <p class="card__line">A message or a reply becomes work.</p>
-              <p class="card__req"><span class="card__reqlabel">Requires</span> Messages and replies logged against the producer.</p>
-              <p class="card__ids">ENG-01 to 04</p>
-            </div>
-              </div>
+          <section id="parts">
+            <h2 class="govuk-heading-m">The 8 parts of caseworking</h2>
+            <p class="govuk-body-s">Each numbered card is one part of caseworking. The IDs on each card point to the <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">user needs</a> it meets.</p>
 
-              <div class="map__phase" style="grid-column: 2">
-                <h3>Get the work</h3>
-            <div class="card">
-              <span class="card__n">1</span>
-              <h4 class="card__title">Notice new work</h4>
-              <p class="card__line">Know when a submission, flag or message arrives.</p>
-              <p class="card__req"><span class="card__reqlabel">Requires</span> An event when work arrives. A notification per regulator.</p>
-              <p class="card__ids">CWM-01</p>
-            </div>
-            <div class="card">
-              <span class="card__n">2</span>
-              <h4 class="card__title">Find a producer or scheme</h4>
-              <p class="card__line">Search, and see who worked on them last.</p>
-              <p class="card__req"><span class="card__reqlabel">Requires</span> A search index over organisations and submissions. Assignment history kept.</p>
-              <p class="card__ids">CWM-02, 03</p>
-            </div>
-            <div class="card">
-              <span class="card__n">3</span>
-              <h4 class="card__title">Assign the work</h4>
-              <p class="card__line">Assign to yourself, a caseworker, a team or a location, one at a time or in bulk.</p>
-              <p class="card__req"><span class="card__reqlabel">Requires</span> An assignment record per submission: who, by whom, when. Teams with their nation. Bulk writes. Location rules held as configuration.</p>
-              <p class="card__ids">CWM-04 to 10</p>
-            </div>
-            <div class="card">
-              <span class="card__n">4</span>
-              <h4 class="card__title">Order and prioritise it</h4>
-              <p class="card__line">Sort by oldest first or other variables, and mark priorities.</p>
-              <p class="card__req"><span class="card__reqlabel">Requires</span> A priority attribute. Sort by organisation name and ID, date submitted and assigned status. Oldest first by default.</p>
-              <p class="card__ids">CWM-11 to 14</p>
-            </div>
+            <div class="core">
+              <div class="core__head">
+                <h3>Caseworking</h3>
+                <span>8 parts in 3 phases. Parts 2 and 5 to 7 use the <a class="govuk-link govuk-link--inverse" href="#theme-single-producer-view">single producer view</a>.</span>
               </div>
+              <div class="core__body">
 
-              <div class="map__phase" style="grid-column: 3">
-                <h3>Do the work</h3>
-            <div class="card">
-              <span class="card__n">5</span>
-              <h4 class="card__title">Work your queue</h4>
-              <p class="card__line">See what is assigned to you, what you have picked up and what you have finished.</p>
-              <p class="card__req"><span class="card__reqlabel">Requires</span> Cases queried by assignee and status. A status model: backlog, picked up, done. Finished cases kept.</p>
-              <p class="card__ids">CWM-20 to 23</p>
-            </div>
-            <div class="card">
-              <span class="card__n">6</span>
-              <h4 class="card__title">Record the case</h4>
-              <p class="card__line">View the submission, add notes, keep the audit trail.</p>
-              <p class="card__req"><span class="card__reqlabel">Requires</span> Case notes owned on the new platform. One audit trail of assignments, status changes, decisions and comments. Submission detail from the feed.</p>
-              <p class="card__ids">CWM-19, 24 to 26</p>
-            </div>
-              </div>
+                <div class="card card--theme card--in">
+                  <h3 class="card__title">Work comes in</h3>
+                  <p class="card__line">Submissions from RPD and messages from producers.</p>
+                </div>
+                <div class="core__arrowrow" aria-hidden="true"><div class="core__arrow"></div></div>
 
-              <div class="map__phase" style="grid-column: 4">
-                <h3>Oversee the work</h3>
-            <div class="card">
-              <span class="card__n">7</span>
-              <h4 class="card__title">See the team&rsquo;s workload</h4>
-              <p class="card__line">See workload by person and by area, assigned or unassigned.</p>
-              <p class="card__req"><span class="card__reqlabel">Requires</span> Counts over assignments and statuses by team, person and area, on live data. An area attribute on producers and caseworkers.</p>
-              <p class="card__ids">CWM-15 to 18</p>
-            </div>
-              </div>
+                <div class="phase phase--get">
+                  <h4>Get the work</h4>
+                  <div class="phase__cards">
+                    <div class="card">
+                      <h5 class="card__title"><span class="card__n">1</span>Notice new work</h5>
+                      <p class="card__line">Know when a submission or message arrives.</p>
+                      <p class="card__ids">CWM-01</p>
+                    </div>
+                    <div class="card">
+                      <h5 class="card__title"><span class="card__n">2</span>Find a producer or scheme</h5>
+                      <p class="card__line">Search, and see who worked on them last.</p>
+                      <p class="card__ids">CWM-02, 03</p>
+                    </div>
+                    <div class="card">
+                      <h5 class="card__title"><span class="card__n">3</span>Assign the work</h5>
+                      <p class="card__line">Assign to yourself, a caseworker, a team or a location, one at a time or in bulk.</p>
+                      <p class="card__ids">CWM-04 to 10</p>
+                    </div>
+                    <div class="card">
+                      <h5 class="card__title"><span class="card__n">4</span>Order and prioritise the work</h5>
+                      <p class="card__line">Sort by oldest first or by other details, and set a priority. Flags from checks mark the submissions that matter most.</p>
+                      <p class="card__ids">CWM-11 to 14</p>
+                    </div>
+                  </div>
+                </div>
 
-              <div class="map__col map__out">
-                <p class="map__outlabel">Work ends with</p>
-            <div class="card card--out">
-              <h4 class="card__title">Action the decision</h4>
-              <p class="card__line">Grant, refuse, accept or cancel. Then send the decision back to RPD.</p>
-              <p class="card__req"><span class="card__reqlabel">Requires</span> The decision written back to RPD, so it is not retyped.</p>
-              <p class="card__ids">CWM-25</p>
-            </div>
-              </div>
+                <div class="phase phase--do">
+                  <h4>Do the work</h4>
+                  <div class="phase__cards">
+                    <div class="card">
+                      <h5 class="card__title"><span class="card__n">5</span>Work your queue</h5>
+                      <p class="card__line">See what is assigned to you, what you have picked up and what you have finished.</p>
+                      <p class="card__ids">CWM-20 to 23</p>
+                    </div>
+                    <div class="card">
+                      <h5 class="card__title"><span class="card__n">6</span>Check compliance</h5>
+                      <p class="card__line">Run the checks on the submission and decide on each flag.</p>
+                      <p class="card__ids">MON-01 to 03, INV-01, 03</p>
+                    </div>
+                    <div class="card">
+                      <h5 class="card__title"><span class="card__n">7</span>Record the decision</h5>
+                      <p class="card__line">Grant, refuse, accept or cancel. Add notes and keep the audit trail.</p>
+                      <p class="card__ids">CWM-19, 24 to 26</p>
+                    </div>
+                  </div>
+                </div>
 
-              <div class="map__surface">
-            <div class="card card--surface">
-              <h4 class="card__title">Work on one view of the producer</h4>
-              <p class="card__line">Everything about the producer in one place: their details, history, notes and previous years. Cards 5 and 6 run on it.</p>
-              <p class="card__req"><span class="card__reqlabel">Requires</span> One organisation identifier shared with RPD. Details, people, submissions, history and notes on one record.</p>
-              <p class="card__ids">INV-02, 04 to 06, 08</p>
-            </div>
+                <div class="phase phase--oversee">
+                  <h4>Oversee the work</h4>
+                  <div class="phase__cards">
+                    <div class="card">
+                      <h5 class="card__title"><span class="card__n">8</span>See the team&rsquo;s workload</h5>
+                      <p class="card__line">See workload by person and by area, assigned or unassigned.</p>
+                      <p class="card__ids">CWM-15 to 18</p>
+                    </div>
+                  </div>
+                </div>
+
               </div>
             </div>
+
           </section>
 
-          <section id="platform">
-            <h2 class="govuk-heading-l">Where it runs</h2>
-            <p class="govuk-body">RPD stays the service. New parts are built on the new CDP platform and fed from it. <span class="src">(<a class="govuk-link" href="/docs/caseworking/archive/capability-build-approach">strategy for caseworking</a>, archived)</span></p>
+          <section id="themes">
+            <h2 class="govuk-heading-m govuk-!-margin-top-8">Themes around caseworking</h2>
+            <p class="govuk-body-s">Caseworking depends on these 4 themes but does not own them. Each has its own user needs and its own build.</p>
 
-            <div class="platform" role="img" aria-label="Two platforms side by side. The existing platform holds submission data, actioning and payment data. A read-only feed carries submission data to the new platform, which holds the casework store, search, notifications, workload queries and compliance checks. Decisions are written back later.">
-              <div class="platform__col">
-                <p class="platform__label">Existing platform (Azure)</p>
-                <p class="platform__sub">Where RPD runs today. The system of record, for now.</p>
-                <div class="platform__box"><strong>Submission data</strong>What producers submit. Overwritten on re-submission and hidden after 6 months.</div>
-                <div class="platform__box"><strong>Actioning</strong>Grant, refuse, accept, reject or cancel, recorded here today.</div>
-                <div class="platform__box"><strong>Payment data</strong>Fees calculated here. Payments arrive by Bacs and GOV.UK Pay.</div>
+            <div class="themes">
+              <div class="card" id="theme-trusted-data">
+                <p class="card__kicker">Feeds part 1</p>
+                <h3 class="card__title">Trusted data</h3>
+                <p class="card__line">Registration, packaging data, certificates and people arrive from RPD. Caseworking reads them and never retypes them.</p>
+                <p class="card__ids">NFR-01 to 03</p>
               </div>
-              <div class="platform__link">
-                <div class="platform__arrow">Read-only feed, every version kept</div>
-                <div class="platform__arrow">Link out to the new screens and back</div>
-                <div class="platform__arrow platform__arrow--back">Write-back of decisions, later</div>
+              <div class="card" id="theme-compliance-checks">
+                <p class="card__kicker">Feeds parts 4 and 6</p>
+                <h3 class="card__title">Compliance checks</h3>
+                <p class="card__line">Checks run on each submission and flag the ones that matter most. A flag is a reason to prioritise, not a separate piece of work.</p>
+                <p class="card__ids">MON-01 to 03</p>
               </div>
-              <div class="platform__col platform__col--new">
-                <p class="platform__label">New platform (CDP)</p>
-                <p class="platform__sub">Where all new functionality is built.</p>
-                <div class="platform__box platform__box--new"><strong>Casework store</strong>Assignments, status, priority, case notes and the audit trail. Parts 3 to 7.</div>
-                <div class="platform__box platform__box--new"><strong>Search and notifications</strong>Index over organisations and submissions. Events from the feed. Parts 1 and 2.</div>
-                <div class="platform__box platform__box--new"><strong>Workload queries</strong>By team, person and area, on live data. Part 7.</div>
-                <div class="platform__box platform__box--new"><strong>Compliance checks</strong>The core the wrapper runs around. Manual checklist first, then automated on the feed.</div>
-                <div class="platform__box platform__box--later"><strong>Payments, later</strong>Not a caseworking part. Not in this sequence.</div>
+              <div class="card" id="theme-engagement">
+                <p class="card__kicker">Feeds part 1</p>
+                <h3 class="card__title">Engagement and contact</h3>
+                <p class="card__line">A message or a reply from a producer becomes work.</p>
+                <p class="card__ids">ENG-01 to 04</p>
+              </div>
+              <div class="card" id="theme-single-producer-view">
+                <p class="card__kicker">Used by parts 2 and 5 to 7</p>
+                <h3 class="card__title">Single producer view</h3>
+                <p class="card__line">Everything about the producer in one place: details, history, notes and previous years.</p>
+                <p class="card__ids">INV-02, 04 to 06, 08</p>
               </div>
             </div>
-          </section>
-
-          <section id="backend">
-            <h2 class="govuk-heading-l">What the back end provides</h2>
-            <p class="govuk-body">Seven things, each built once.</p>
-            <ul class="govuk-list govuk-list--bullet">
-              <li><strong>Feed</strong> submissions, organisations and people from RPD, keeping every version. <span class="tag tag--grounded">Grounded</span></li>
-              <li><strong>Store</strong> assignments, status, priority, notes and the audit trail. <span class="tag tag--grounded">Grounded</span></li>
-              <li><strong>Key</strong> each record by submission type, reference and organisation. <span class="tag tag--inferred">Inferred</span></li>
-              <li><strong>Know</strong> each user&rsquo;s role, team and nation: admin user, basic user or devolved regulator. <span class="tag tag--prototype">Prototype</span></li>
-              <li><strong>Raise</strong> an event when a submission, flag or message arrives, and notify the regulator. <span class="tag tag--inferred">Inferred</span></li>
-              <li><strong>Search and count</strong> organisations, submissions and assignments, by team, person and area, on live data. <span class="tag tag--grounded">Grounded</span></li>
-              <li><strong>Send</strong> the decision back to RPD. <span class="tag tag--grounded">Grounded</span></li>
-            </ul>
-            <p class="govuk-body"><span class="tag tag--grounded">Grounded</span> in a source &nbsp; <span class="tag tag--prototype">Prototype</span> settled by the prototype's design &nbsp; <span class="tag tag--inferred">Inferred</span> our reading. Sources are in the <a class="govuk-link" href="#details">full details</a>.</p>
-          </section>
-
-          <section id="order">
-            <h2 class="govuk-heading-l">Proposed build order</h2>
-            <ol class="govuk-list govuk-list--number">
-              <li>Feed the data and make it searchable.</li>
-              <li>Run compliance checks on it.</li>
-              <li>Record the case: add notes and keep the audit trail.</li>
-              <li>Assign the work by team and role. Build your queue and the team&rsquo;s workload from the same store.</li>
-              <li>Prioritise, and notify when work arrives.</li>
-              <li>Write the decision back into RPD.</li>
-            </ol>
-            <p class="govuk-body"><span class="src">Sequence from the <a class="govuk-link" href="/docs/caseworking/archive/capability-build-approach">strategy for caseworking</a>, archived.</span></p>
-          </section>
-
-          <section id="questions">
-            <h2 class="govuk-heading-l">Open questions</h2>
-            <ul class="govuk-list govuk-list--bullet">
-              <li>Who changes a case&rsquo;s status: the action, or the caseworker? The Environment Agency (EA) does not want caseworkers to. Devolved regulators do. <span class="src">(CWM-22 note)</span></li>
-              <li>Where does a producer's area come from? Nothing holds one today. <span class="src">(CWM-06, CWM-18)</span></li>
-              <li>Can RPD raise an event when work arrives, or must each feed run be compared with the last? <span class="src">(CWM-01)</span></li>
-              <li>Who sets priority, and does a flag set it? <span class="src">(CWM-11, CWM-14, MON-01)</span></li>
-            </ul>
-          </section>
-
-          <section id="details">
-            <h2 class="govuk-heading-l">Full details</h2>
-            <details class="govuk-details details-wide" data-module="govuk-details">
-              <summary class="govuk-details__summary">
-                <span class="govuk-details__summary-text">The seven parts by user needs, grey IT today and back end</span>
-              </summary>
-              <div class="govuk-details__text">
-                <p class="govuk-body">Need wording is the log&rsquo;s own. Tags on the back-end lane say whether a point is grounded in a source, settled by the prototype&rsquo;s design, or inferred.</p>
-                <p class="govuk-body"><span class="tag tag--grounded">Grounded</span> <span class="tag tag--inferred">Inferred</span> <span class="tag tag--prototype">Prototype</span></p>
-                <div class="lanes-scroll">
-            <table class="govuk-table lanes">
-              <caption class="govuk-table__caption govuk-visually-hidden">The seven parts of caseworking by user needs, grey IT today and back end</caption>
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th scope="colgroup" class="govuk-table__header phase phase--blank"></th>
-                  <th scope="colgroup" class="govuk-table__header phase" colspan="4">Get the work</th>
-                  <th scope="colgroup" class="govuk-table__header phase" colspan="2">Do the work</th>
-                  <th scope="colgroup" class="govuk-table__header phase">Oversee the work</th>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header part">Lane</th>
-                  <th scope="col" class="govuk-table__header part">1. Intake and notification<small>Knowing work has arrived</small></th>
-                  <th scope="col" class="govuk-table__header part">2. Search and lookup<small>Finding a producer or scheme</small></th>
-                  <th scope="col" class="govuk-table__header part">3. Assignment and allocation<small>Who works on what</small></th>
-                  <th scope="col" class="govuk-table__header part">4. Prioritisation and ordering<small>What comes first</small></th>
-                  <th scope="col" class="govuk-table__header part">5. Personal workspace<small>A caseworker's own queue</small></th>
-                  <th scope="col" class="govuk-table__header part">6. Case detail and audit<small>The record of a case</small></th>
-                  <th scope="col" class="govuk-table__header part">7. Team oversight<small>Workload visibility</small></th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
-
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header lane">User needs<small><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">User needs log</a>, October 2026</small></th>
-                  <td class="govuk-table__cell">
-                    <ul>
-                      <li><span class="id">CWM-01</span> to be notified about new work coming in</li>
-                    </ul>
-                  </td>
-                  <td class="govuk-table__cell">
-                    <ul>
-                      <li><span class="id">CWM-02</span> to search for a producer or compliance scheme</li>
-                      <li><span class="id">CWM-03</span> to see who worked on a producer last</li>
-                    </ul>
-                  </td>
-                  <td class="govuk-table__cell">
-                    <ul>
-                      <li><span class="id">CWM-04</span> to assign submissions to myself or others</li>
-                      <li><span class="id">CWM-05</span> to easily view the details of a submission, to assess how to allocate it</li>
-                      <li><span class="id">CWM-06</span> to assign submissions to an area team</li>
-                      <li><span class="id">CWM-07</span> to assign a number of submissions at once across my team</li>
-                      <li><span class="id">CWM-08</span> to unassign submissions from caseworkers and myself</li>
-                      <li><span class="id">CWM-09</span> producers to be allocated based on their location</li>
-                      <li><span class="id">CWM-10</span> to be able to assign and unassign work (devolved regulator)</li>
-                    </ul>
-                  </td>
-                  <td class="govuk-table__cell">
-                    <ul>
-                      <li><span class="id">CWM-11</span> to prioritise submissions</li>
-                      <li><span class="id">CWM-12</span> to order work by different variables</li>
-                      <li><span class="id">CWM-13</span> to see the oldest submissions first</li>
-                      <li><span class="id">CWM-14</span> to see what submissions are a priority</li>
-                    </ul>
-                  </td>
-                  <td class="govuk-table__cell">
-                    <ul>
-                      <li><span class="id">CWM-20</span> to see and sort my work in one place</li>
-                      <li><span class="id">CWM-21</span> to see what's assigned to me</li>
-                      <li><span class="id">CWM-22</span> to be able to change the status of cases allocated to me</li>
-                      <li><span class="id">CWM-23</span> to see submissions I've completed</li>
-                    </ul>
-                  </td>
-                  <td class="govuk-table__cell">
-                    <ul>
-                      <li><span class="id">CWM-19</span> to comment on a submission</li>
-                      <li><span class="id">CWM-24</span> to see an audit trail of actions and comments</li>
-                      <li><span class="id">CWM-25</span> to easily view the details of a submission, to accept or cancel it</li>
-                      <li><span class="id">CWM-26</span> to see comments added to the submission</li>
-                    </ul>
-                  </td>
-                  <td class="govuk-table__cell">
-                    <ul>
-                      <li><span class="id">CWM-15</span> to see the workload across the team</li>
-                      <li><span class="id">CWM-16</span> to see which submissions are assigned or unassigned</li>
-                      <li><span class="id">CWM-17</span> to see the workload by individual team member</li>
-                      <li><span class="id">CWM-18</span> to see the workload by geographical area</li>
-                    </ul>
-                  </td>
-                </tr>
-
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header lane">Grey IT today<small><a class="govuk-link" href="/docs/shared/overview/grey-it-process-flow">Process flow</a> and <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">feature gaps</a></small></th>
-                  <td class="govuk-table__cell">
-                    <ul>
-                      <li><span class="tool tool--rpd">RPD</span> Check RPD for new submissions by hand. RPD does not notify. <span class="src">(flow, step 1)</span></li>
-                      <li><span class="tool tool--powerbi">Power BI</span> Pull data out of RPD. Copies are 2 to 3 days old. <span class="src">(flow, step 2)</span></li>
-                    </ul>
-                  </td>
-                  <td class="govuk-table__cell">
-                    <ul>
-                      <li><span class="tool tool--sheet">Spreadsheet</span> Filter the tracker or the master spreadsheet. Information on one organisation is gathered from different parts of RPD into a spreadsheet. <span class="src">(<a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS#3-organisation-overview-page">gaps, feature 3</a>)</span></li>
-                    </ul>
-                  </td>
-                  <td class="govuk-table__cell">
-                    <ul>
-                      <li><span class="tool tool--sheet">Spreadsheet</span> Add to the workload tracker, which team leaders update by hand. It records who works on each case. <span class="src">(flow, step 3; <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS#1-workflow-and-case-management">gaps, feature 1</a>)</span></li>
-                      <li>Different teams keep separate spreadsheets, repeating the same work. <span class="src">(gaps, feature 1)</span></li>
-                    </ul>
-                  </td>
-                  <td class="govuk-table__cell">
-                    <ul>
-                      <li><span class="tool tool--sheet">Spreadsheet</span> Sort and filter the tracker. Team leads plan workload from dashboard tabs. <span class="src">(<a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS#2-dashboard-and-management-reporting">gaps, feature 2</a>)</span></li>
-                    </ul>
-                  </td>
-                  <td class="govuk-table__cell">
-                    <ul>
-                      <li><span class="tool tool--sheet">Spreadsheet</span> Caseworkers use several spreadsheets to manage their workload. <span class="src">(CWM-20 pain point)</span></li>
-                      <li>At the Northern Ireland Environment Agency (NIEA) each caseworker keeps a personal spreadsheet of their own producers. <span class="src">(gaps, feature 1)</span></li>
-                    </ul>
-                  </td>
-                  <td class="govuk-table__cell">
-                    <ul>
-                      <li><span class="tool tool--sharepoint">SharePoint</span> <span class="tool tool--email">Email</span> Case notes and producer emails are kept in SharePoint folders and grey IT spreadsheets. <span class="src">(INV-06 pain point)</span></li>
-                      <li><span class="tool tool--sheet">Spreadsheet</span> Retype the outcome into the tracker after entering it in RPD. <span class="src">(flow, step 7)</span></li>
-                    </ul>
-                  </td>
-                  <td class="govuk-table__cell">
-                    <ul>
-                      <li><span class="tool tool--sheet">Spreadsheet</span> Caseworkers must change statuses by hand and do not always remember. Team leaders chase them to keep the workload view right. <span class="src">(CWM-15 pain point)</span></li>
-                    </ul>
-                  </td>
-                </tr>
-
-                
-                <tr class="govuk-table__row backend">
-                  <th scope="row" class="govuk-table__header lane">Back end<small>What has to exist for the part to work</small></th>
-                  <td class="govuk-table__cell">
-                    <ul>
-                      <li>An event when RPD receives a submission, re-submission or message, raised by the feed or detected by comparing each feed run with the one before. <span class="tag tag--inferred">Inferred</span></li>
-                      <li>A notification record per regulator with read state. <span class="tag tag--inferred">Inferred</span></li>
-                      <li>Tasks data, as set out in the regulators' information needs reference. <span class="tag tag--grounded">Grounded</span> <span class="src">(<a class="govuk-link" href="/docs/caseworking/reference/CW_DATA_SETS">data sets</a>)</span></li>
-                    </ul>
-                  </td>
-                  <td class="govuk-table__cell">
-                    <ul>
-                      <li>A search index over organisations and submissions: name, organisation ID, reference. <span class="tag tag--inferred">Inferred</span></li>
-                      <li>"Who worked on this last" is a query over assignment history, so assignments are kept, not overwritten. <span class="tag tag--inferred">Inferred</span></li>
-                    </ul>
-                  </td>
-                  <td class="govuk-table__cell">
-                    <ul>
-                      <li>An assignment record: submission type, reference, organisation, assignee, assigned by, when. One model across the five submission types, configured per type. <span class="tag tag--prototype">Prototype</span> <span class="src">(the prototype's design)</span></li>
-                      <li>Allocation state has no home in RPD, so it lives on the new platform. <span class="tag tag--grounded">Grounded</span> <span class="src">(<a class="govuk-link" href="/docs/caseworking/archive/capability-build-approach">strategy</a>, archived)</span></li>
-                      <li>Team membership with nation. Allocation is only ever within the regulator's own nation. <span class="tag tag--prototype">Prototype</span> <span class="src">(the prototype's design)</span></li>
-                      <li>Bulk writes. Allocation rules by location held as configuration. <span class="tag tag--inferred">Inferred</span></li>
-                    </ul>
-                  </td>
-                  <td class="govuk-table__cell">
-                    <ul>
-                      <li>A priority attribute on a case. Who sets it is an open question. <span class="tag tag--inferred">Inferred</span></li>
-                      <li>Sort keys the log names: organisation name, organisation ID, date submitted, assigned status. Oldest first by default. <span class="tag tag--grounded">Grounded</span> <span class="src">(CWM-12 note, CWM-13)</span></li>
-                    </ul>
-                  </td>
-                  <td class="govuk-table__cell">
-                    <ul>
-                      <li>Cases queried by assignee and status. <span class="tag tag--inferred">Inferred</span></li>
-                      <li>A case status model: backlog, picked up, done. Changed by the action, or by hand, depending on the regulator. See open questions. <span class="tag tag--inferred">Inferred</span> <span class="src">(CWM-22 and its note)</span></li>
-                      <li>Completed cases kept and queryable. <span class="tag tag--grounded">Grounded</span> <span class="src">(CWM-23)</span></li>
-                    </ul>
-                  </td>
-                  <td class="govuk-table__cell">
-                    <ul>
-                      <li>Case notes are new data owned on the new platform. They need only a shared organisation identifier. <span class="tag tag--grounded">Grounded</span> <span class="src">(strategy, archived)</span></li>
-                      <li>An audit trail: one chronological record of submissions, assignments, status changes, decisions and comments. <span class="tag tag--grounded">Grounded</span> <span class="src">(data sets: audit trail)</span></li>
-                      <li>Every version of a submission kept and never overwritten, including after RPD hides it at 6 months. <span class="tag tag--grounded">Grounded</span> <span class="src">(strategy, archived; <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS#5-re-submission-audit-trail">gaps, features 4 and 5</a>)</span></li>
-                    </ul>
-                  </td>
-                  <td class="govuk-table__cell">
-                    <ul>
-                      <li>Aggregate queries over assignments and statuses: by team, by person, assigned against unassigned. <span class="tag tag--grounded">Grounded</span> <span class="src">(data sets: workload and capacity)</span></li>
-                      <li>An area attribute on producers and caseworkers, for workload by area. <span class="tag tag--inferred">Inferred</span></li>
-                      <li>Live, not a day-old copy. <span class="tag tag--grounded">Grounded</span> <span class="src">(NFR-01; <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS#8-live-data-and-single-source-of-truth">gaps, feature 8</a>)</span></li>
-                    </ul>
-                  </td>
-                </tr>
-
-              </tbody>
-            </table>
-          </div>
-              </div>
-            </details>
           </section>
 
           <section id="sources">
-            <h2 class="govuk-heading-l">Sources</h2>
-            <ul class="govuk-list govuk-list--bullet">
+            <h2 class="govuk-heading-m govuk-!-margin-top-8">Sources</h2>
+            <ul class="govuk-list govuk-list--bullet govuk-body-s">
               <li><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a>: the parts, IDs and wording.</li>
-              <li><a class="govuk-link" href="/docs/shared/overview/grey-it-process-flow">How grey IT fits around RPD</a> and <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">grey IT feature gaps</a>: what does each part today.</li>
+              <li><a class="govuk-link" href="/docs/shared/overview/grey-it-process-flow">How grey IT fits around RPD</a> and <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">grey IT feature gaps</a>: what each part does today.</li>
               <li><a class="govuk-link" href="/docs/caseworking/reference/CW_DATA_SETS">Regulators' information needs</a>: the data groups.</li>
+              <li><a class="govuk-link" href="/docs/caseworking/product/opportunity-areas">Opportunity areas</a>: the themes and their names.</li>
               <li><a class="govuk-link" href="/docs/caseworking/archive/capability-build-approach">A strategy for caseworking</a> (archived): the platform model and the build order.</li>
               <li><a class="govuk-link" href="/docs/caseworking/product/direct-registrants-workflow">Capability map: direct registrants</a>: the casework model, core and wrapper.</li>
               <li><a class="govuk-link" href="/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements">Allocation roles and requirements</a>: what the prototype's allocation covers.</li>
