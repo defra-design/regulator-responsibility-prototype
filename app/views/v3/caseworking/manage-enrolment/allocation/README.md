@@ -4,7 +4,7 @@
 
 **Entry points:**
 - `/v3/caseworking/manage-enrolment/allocation/admin-user/applications` — admin user list with the allocation-first overview panel (to assign / assigned headline figures + the Team workload table, with per-person Assign and a bulk Assign button).
-- `/v3/caseworking/manage-enrolment/allocation/basic-user/applications` — basic user "Your tasks" list (own caseload split into Applications to action / Completed applications; allocation is managed by the admin user).
+- `/v3/caseworking/manage-enrolment/allocation/basic-user/applications` — basic user "Your tasks" list (own caseload split into To action / Completed; allocation is managed by the admin user).
 - `/v3/caseworking/manage-enrolment/allocation/admin-user/scenario` and `/v3/caseworking/manage-enrolment/allocation/basic-user/scenario` — "About this scenario" interstitials.
 
 **Route file:** `app/routes/v3/manage-enrolment-allocation.js`
@@ -21,7 +21,7 @@ only the wrapper.
 | Persona | Sub-folder | Model |
 |---------|------------|-------|
 | **Admin user** | `admin-user/` | Oversees the queue. Bulk distribute work to basic users and bulk-unassign cases back into the pot. Top of list shows the allocation-first overview and the Team workload table. |
-| **Basic user** | `basic-user/` | Reviews the cases assigned to them, split into Applications to action and Completed applications. No self-allocation. Accept/reject applications. |
+| **Basic user** | `basic-user/` | Reviews the cases assigned to them, split into To action and Completed. No self-allocation. Accept/reject applications. |
 
 ## Shared components
 

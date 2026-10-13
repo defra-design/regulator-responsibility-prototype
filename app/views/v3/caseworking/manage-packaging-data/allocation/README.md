@@ -4,7 +4,7 @@
 
 **Entry points:**
 - `/v3/caseworking/manage-packaging-data/allocation/admin-user/submissions` — admin user list with the allocation-first overview panel (to assign / assigned headline figures + the Team workload table, with per-person Assign and a bulk Assign button).
-- `/v3/caseworking/manage-packaging-data/allocation/basic-user/submissions` — basic user "Your tasks" list (own caseload split into Submissions to action / Completed submissions; allocation is managed by the admin user).
+- `/v3/caseworking/manage-packaging-data/allocation/basic-user/submissions` — basic user "Your tasks" list (own caseload split into To action / Completed; allocation is managed by the admin user).
 - `/v3/caseworking/manage-packaging-data/allocation/admin-user/scenario` and `/v3/caseworking/manage-packaging-data/allocation/basic-user/scenario` — "About this scenario" interstitials.
 
 **Route file:** `app/routes/v3/manage-packaging-data-allocation.js`
@@ -20,7 +20,7 @@ the cases assigned to them).
 | Persona | Sub-folder | Model |
 |---------|------------|-------|
 | **Admin user** | `admin-user/` | Oversees the queue. Bulk distribute work to basic users and bulk-unassign cases back into the pot. Top of list shows the allocation-first overview and the Team workload table. |
-| **Basic user** | `basic-user/` | Reviews the cases assigned to them, split into Submissions to action and Completed submissions. No self-allocation. Accept/reject submissions. |
+| **Basic user** | `basic-user/` | Reviews the cases assigned to them, split into To action and Completed. No self-allocation. Accept/reject submissions. |
 
 ## Shared components
 

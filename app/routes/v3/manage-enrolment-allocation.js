@@ -707,7 +707,7 @@ function registerManageEnrolmentAllocationRoutes (router) {
 
     // Caseworkers no longer allocate their own work — the team lead manages
     // allocation — so the caseworker page is a "Your tasks" view: their own pile
-    // split across "Applications to action" (Pending) and "Completed applications"
+    // split across "To action" (Pending) and "Completed"
     // (Accepted + Rejected, kept for audit).
     //   - Active: oldest application first (clear the most overdue work first).
     //   - Completed: most recent first (a record of what's been done).

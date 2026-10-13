@@ -79,13 +79,14 @@ function assignedToColumn () {
   }
 }
 
-// The two own-work tabs a basic user sees. Their copy is the same in every
-// workflow; only the tab labels differ, so those are passed in.
-function ownWorkTabs (labels) {
+// The two own-work tabs a basic user sees. Copy and labels are the same in
+// every workflow — "To action" and "Completed", the certificates journey's
+// labels, settled for every process on 13 October 2026.
+function ownWorkTabs () {
   return [
     {
       id: 'to-action',
-      label: labels.toAction,
+      label: 'To action',
       dataKey: 'mineTab',
       sortColumn: 'date',
       sortDir: 'ascending',
@@ -95,7 +96,7 @@ function ownWorkTabs (labels) {
     },
     {
       id: 'completed',
-      label: labels.completed,
+      label: 'Completed',
       dataKey: 'mineCompletedTab',
       sortColumn: 'date',
       sortDir: 'descending',
@@ -180,7 +181,7 @@ var registration = {
     { id: 'refused', label: 'Refused', dataKey: 'refusedTab', countKey: 'refusedCount', sortColumn: 'date', sortDir: 'descending', summaryText: 'refused submission{n_s}', captionText: 'Refused submissions', emptyText: 'No refused submissions.' }
   ],
 
-  ownWorkTabs: ownWorkTabs({ toAction: 'Submissions to action', completed: 'Completed submissions' }),
+  ownWorkTabs: ownWorkTabs(),
 
   headlineHeading: 'Pending submissions',
   workloadColumns: [
@@ -216,7 +217,7 @@ var certificates = {
   idParam: 'orgId',
   rowLabelField: 'orgName',
   rowIdAttr: true,
-  listHeading: 'Certificates and statements of compliance',
+  listHeading: 'View certificates and statements of compliance',
   listCaption: '2026 relevant year',
   defaultTab: 'pending',
   searchParam: 'mvp-coc-search',
@@ -349,7 +350,7 @@ var certificates = {
     { id: 'accepted', label: 'Accepted', dataKey: 'acceptedTab', countKey: 'acceptedCount', sortColumn: 'date', sortDir: 'ascending', summaryText: 'accepted submission{n_s}', captionText: 'Accepted submissions', emptyText: 'No accepted submissions.', downloadable: true }
   ],
 
-  ownWorkTabs: ownWorkTabs({ toAction: 'To action', completed: 'Completed' }),
+  ownWorkTabs: ownWorkTabs(),
 
   headlineHeading: 'Pending submissions',
   // A certificate's figure is not a single status: it is read from the
@@ -460,7 +461,7 @@ var packagingData = {
     { id: 'rejected', label: 'Rejected', dataKey: 'rejectedTab', countKey: 'rejectedCount', statuses: ['Rejected'], sortColumn: 'date', sortDir: 'descending', summaryText: 'rejected submission{n_s}', captionText: 'Rejected submissions', emptyText: 'No rejected submissions.' }
   ],
 
-  ownWorkTabs: ownWorkTabs({ toAction: 'Submissions to action', completed: 'Completed submissions' }),
+  ownWorkTabs: ownWorkTabs(),
 
   headlineHeading: 'Pending submissions',
   workloadColumns: [
@@ -544,7 +545,7 @@ var approvedPersons = {
     { id: 'rejected', label: 'Rejected', dataKey: 'rejectedTab', countKey: 'rejectedCount', statuses: ['Rejected'], sortColumn: 'date', sortDir: 'descending', summaryText: 'rejected application{n_s}', captionText: 'Rejected applications', emptyText: 'No rejected applications.' }
   ],
 
-  ownWorkTabs: ownWorkTabs({ toAction: 'Applications to action', completed: 'Completed applications' }),
+  ownWorkTabs: ownWorkTabs(),
 
   headlineHeading: 'Pending applications',
   workloadColumns: [
@@ -670,7 +671,7 @@ var caseworkingRegistration = {
     { id: 'refused', label: 'Refused', dataKey: 'refusedTab', countKey: 'refusedCount', statuses: ['Refused'], sortColumn: 'date', sortDir: 'ascending', summaryText: 'refused submission{n_s}', captionText: 'Refused submissions', emptyText: 'No refused submissions.' }
   ],
 
-  ownWorkTabs: ownWorkTabs({ toAction: 'Submissions to action', completed: 'Completed submissions' }),
+  ownWorkTabs: ownWorkTabs(),
 
   headlineHeading: 'Pending submissions',
   workloadColumns: [
@@ -818,7 +819,7 @@ var caseworkingPackagingData = {
     { id: 'rejected', label: 'Rejected', dataKey: 'rejectedTab', countKey: 'rejectedCount', statuses: ['Rejected'], sortColumn: 'date', sortDir: 'ascending', summaryText: 'rejected submission{n_s}', captionText: 'Rejected submissions', emptyText: 'No rejected submissions.' }
   ],
 
-  ownWorkTabs: ownWorkTabs({ toAction: 'Submissions to action', completed: 'Completed submissions' }),
+  ownWorkTabs: ownWorkTabs(),
 
   headlineHeading: 'Pending submissions',
   workloadColumns: [
@@ -942,7 +943,7 @@ var caseworkingEnrolment = {
     { id: 'rejected', label: 'Rejected', dataKey: 'rejectedTab', countKey: 'rejectedCount', statuses: ['Rejected'], sortColumn: 'date', sortDir: 'ascending', summaryText: 'rejected application{n_s}', captionText: 'Rejected applications', emptyText: 'No rejected applications.' }
   ],
 
-  ownWorkTabs: ownWorkTabs({ toAction: 'Applications to action', completed: 'Completed applications' }),
+  ownWorkTabs: ownWorkTabs(),
 
   headlineHeading: 'Pending applications',
   workloadColumns: [

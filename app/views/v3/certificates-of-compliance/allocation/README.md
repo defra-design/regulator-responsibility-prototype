@@ -85,8 +85,10 @@ status vocabulary, search columns — is the workflow's entry in
 - **13 Oct 2026:** allocation keeps the Activity timeline in place of main's
   "Current year" table — it carries the same submission events with their View
   submission links, plus assignments and notes.
-- Open: the list heading here is "Certificates and statements of compliance";
-  main's is "View certificates and statements of compliance".
+- **13 Oct 2026:** the list heading is main's, "View certificates and statements
+  of compliance", on every allocation list.
+- **13 Oct 2026:** every process's basic user tabs read "To action" and
+  "Completed" (`ownWorkTabs()` in `allocation-workflows.js`).
 
 ## Shared session keys
 
@@ -114,7 +116,7 @@ If the team lead later re-allocates the re-submission back to a caseworker, that
 
 ## Basic user list page — "Your tasks" tabs and default sorts
 
-The basic user no longer allocates their own work — the admin user manages allocation — so `basic-user/certificates.njk` shows **only their own caseload**, with no pending/accepted pool tabs. It passes `mineOnly = true` to the shared `list-body.njk`, which renders a focused **two-tab** strip (no pool tabs, no self-allocation controls). The producer-type sub-nav (Direct producers / Compliance schemes) and the search box stay. The tab labels come from the certificates workflow's `ownWorkTabs` in `app/lib/allocation-workflows.js` — "To action" and "Completed" (the other workflows say "Submissions to action" and "Completed submissions").
+The basic user no longer allocates their own work — the admin user manages allocation — so `basic-user/certificates.njk` shows **only their own caseload**, with no pending/accepted pool tabs. It passes `mineOnly = true` to the shared `list-body.njk`, which renders a focused **two-tab** strip (no pool tabs, no self-allocation controls). The producer-type sub-nav (Direct producers / Compliance schemes) and the search box stay. The tab labels come from `ownWorkTabs()` in `app/lib/allocation-workflows.js` — "To action" and "Completed", the same in every process since 13 October 2026.
 
 **Tabs (left to right):**
 

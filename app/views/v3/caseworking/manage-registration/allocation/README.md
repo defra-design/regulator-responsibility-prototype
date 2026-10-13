@@ -4,7 +4,7 @@
 
 **Entry points:**
 - `/v3/caseworking/manage-registration/allocation/admin-user/registrations` — admin user list with the allocation-first overview panel (to assign / assigned headline figures + the Team workload table, with per-person Assign and a bulk Assign button).
-- `/v3/caseworking/manage-registration/allocation/basic-user/registrations` — basic user "Your tasks" list (own caseload split into Submissions to action / Completed submissions; allocation is managed by the admin user).
+- `/v3/caseworking/manage-registration/allocation/basic-user/registrations` — basic user "Your tasks" list (own caseload split into To action / Completed; allocation is managed by the admin user).
 - `/v3/caseworking/manage-registration/allocation/admin-user/scenario` and `/v3/caseworking/manage-registration/allocation/basic-user/scenario` — "About this scenario" interstitials.
 
 **Route file:** `app/routes/v3/manage-registration-allocation.js`
@@ -23,7 +23,7 @@ can do.
 | Persona | Sub-folder | Model |
 |---------|------------|-------|
 | **Admin user** | `admin-user/` | Oversees the queue. Bulk distribute work to basic users and bulk-unassign cases back into the pot. Top of list shows the allocation-first overview and the Team workload table. |
-| **Basic user** | `basic-user/` | Reviews the cases assigned to them, split into Submissions to action and Completed submissions. No self-allocation — the admin user manages allocation. Grant/refuse registrations. |
+| **Basic user** | `basic-user/` | Reviews the cases assigned to them, split into To action and Completed. No self-allocation — the admin user manages allocation. Grant/refuse registrations. |
 
 The devolved-nations **self-organising** and **allocate-by-preassigned-list**
 journeys from the CoC allocation folder are NOT mirrored here — the
