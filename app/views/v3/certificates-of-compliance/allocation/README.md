@@ -49,7 +49,7 @@ is certificates' own lives here:
 
 ```
 allocation/
-├── admin-user/                      List + details + report (thin pages over the shared components)
+├── admin-user/                      List + details (thin pages over the shared components); the period report is main's only
 ├── basic-user/                      "Your tasks" list + details
 ├── self-organising/                 List + details — devolved small team (self-assign + self-unassign)
 ├── preassigned/                     Year-wide allocation journey (see the persona table)

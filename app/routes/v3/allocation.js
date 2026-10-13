@@ -14,7 +14,6 @@ var certificatesData = require('../../data/certificates.json')
 var allSubmissions = require('../../data/submissions.json')
 var cocUtils = require('../../lib/coc-utils')
 var cocReport = require('../../lib/coc-report')
-var reportWorkbook = require('../../lib/report-workbook')
 var teamConfig = require('../../data/team-config.json')
 var formatDisplayDate = require('../../utils/date-utils').formatDisplayDate
 var getObligationStatus = cocUtils.getObligationStatus
@@ -1704,17 +1703,17 @@ function registerM3AllocationRoutes (router) {
   })
 
   // ------------------------------------------
-  // GET /allocation/admin-user/dp-report — the period report
-  // GET|POST /allocation/admin-user/export-report-workbook — its spreadsheet
+  // The period report's view model, direct producers only.
   // ------------------------------------------
   //
-  // The same report main carries, against this journey's certificate array.
-  // The view model is built in lib, so neither the figures nor the page can
-  // drift between the two journeys — only the urls differ.
+  // The report page itself is main's (main/dp-report); it was removed from
+  // this journey on 13 October 2026 as an archived design exploration that
+  // had no place beside the allocation work. This builder stays for the
+  // examples/donut-chart component preview the docs implementation library
+  // embeds, which renders the live ring against the live figures.
   //
   // The period is resolved to its year-end shape before it is counted: nothing
-  // pending, every submission either accepted, cancelled or still owed. The
-  // list pages keep the live mid-year data.
+  // pending, every submission either accepted, cancelled or still owed.
   function buildAdminReport (req) {
     var certs = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     // Direct producers only. A scheme operator submits one certificate for
@@ -1729,128 +1728,13 @@ function registerM3AllocationRoutes (router) {
     var population = cocReport.spinReportPopulation(directProducers, cocReport.SPIN)
     var closed = cocReport.spinObligationRatio(cocReport.closeSubmissionWindow(population), cocReport.SPIN)
 
-    var base = journeyBaseFor('admin-user')
+    var mainBase = '/' + version + '/certificates-of-compliance/main'
     return cocReport.buildReportViewModel(closed, {
       complianceYear: COMPLIANCE_YEAR,
-      urlsFor: function (cert) { return submissionUrlsFor(cert, base) },
-      tabUrlFor: function (tab) { return base + '/dp-report?tab=' + tab + '#' + tab }
+      urlsFor: function (cert) { return submissionUrlsFor(cert, journeyBaseFor('admin-user')) },
+      tabUrlFor: function (tab) { return mainBase + '/dp-report?tab=' + tab + '#' + tab }
     })
   }
-
-  // The compliance schemes, the report's second population. Built here for the
-  // same reason the producers' half is: the page is one shared body and it asks
-  // for both, so a journey that supplies only one renders a sub-navigation with
-  // a dead half behind it.
-  function buildAdminSchemeReport (req) {
-    var certs = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
-    var schemes = certs.filter(function (cert) { return cert.type === 'compliance-scheme' })
-    var closed = cocReport.closeSubmissionWindow(schemes, cocReport.CLOSED_WINDOW_SCHEMES)
-    var base = journeyBaseFor('admin-user')
-    return cocReport.buildSchemeReportViewModel(closed, {
-      complianceYear: COMPLIANCE_YEAR,
-      urlsFor: function (cert) { return submissionUrlsFor(cert, base) }
-    })
-  }
-
-  // Validated here rather than trusted from the query, as main does.
-  function adminReportProducerType (req) {
-    return req.query['producer-type'] === 'compliance-scheme'
-      ? 'compliance-scheme'
-      : 'direct-producer'
-  }
-
-  router.get('/certificates-of-compliance/allocation/admin-user/dp-report', function (req, res) {
-    applyPersonaForJourney(req, 'team-lead')
-    res.render(version + '/certificates-of-compliance/allocation/admin-user/dp-report', {
-      report: buildAdminReport(req),
-      schemeReport: buildAdminSchemeReport(req),
-      producerType: adminReportProducerType(req),
-      version: version
-    })
-  })
-
-  function buildAdminReportWorkbook (req, res) {
-    reportWorkbook.buildReportWorkbook(buildAdminReport(req), { complianceYear: COMPLIANCE_YEAR })
-      .then(function (file) {
-        res.setHeader('Content-Type',
-          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
-        res.setHeader('Content-Disposition', 'attachment; filename="' + file.filename + '"')
-        res.send(file.body)
-      })
-      .catch(function (err) {
-        console.error('Report workbook failed:', err.message)
-        res.status(500).send('The report spreadsheet could not be built.')
-      })
-  }
-
-  router.get('/certificates-of-compliance/allocation/admin-user/export-report-workbook', buildAdminReportWorkbook)
-  router.post('/certificates-of-compliance/allocation/admin-user/export-report-workbook', buildAdminReportWorkbook)
-
-  // The schemes' workbook, and both populations as a single filterable sheet —
-  // the same four downloads main carries, off the same lib functions, because
-  // the report body links to all four whichever journey renders it.
-  function sendAdminSchemeWorkbook (req, res) {
-    reportWorkbook.buildSchemeReportWorkbook(buildAdminSchemeReport(req), { complianceYear: COMPLIANCE_YEAR })
-      .then(function (file) {
-        res.setHeader('Content-Type',
-          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
-        res.setHeader('Content-Disposition', 'attachment; filename="' + file.filename + '"')
-        res.send(file.body)
-      })
-      .catch(function (err) {
-        console.error('Report workbook failed:', err.message)
-        res.status(500).send('The report spreadsheet could not be built.')
-      })
-  }
-
-  // Both halves are WORKBOOKS, not CSVs, so the two downloads are the same
-  // kind of file. See the block of the same name in main-coc.js.
-  function sendAdminWorkbook (res, building) {
-    building
-      .then(function (file) {
-        res.setHeader('Content-Type',
-          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
-        res.setHeader('Content-Disposition', 'attachment; filename="' + file.filename + '"')
-        res.send(file.body)
-      })
-      .catch(function (err) {
-        console.error('Report workbook failed:', err.message)
-        res.status(500).send('The report spreadsheet could not be built.')
-      })
-  }
-
-  // CSVs, not workbooks — see the block of the same name in main-coc.js.
-  function sendAdminCsv (res, file) {
-    res.setHeader('Content-Type', 'text/csv')
-    res.setHeader('Content-Disposition', 'attachment; filename="' + file.filename + '"')
-    res.send(file.body)
-  }
-
-  function buildAdminFlatReport (req, res) {
-    var report = buildAdminReport(req)
-    sendAdminCsv(res, cocReport.buildFlatReportCsv(
-      report, cocReport.buildCombinedReportRows(report),
-      { complianceYear: COMPLIANCE_YEAR, population: 'Direct producers', filePrefix: 'direct-producers' }))
-  }
-
-  function buildAdminFlatSchemeReport (req, res) {
-    var report = buildAdminSchemeReport(req)
-    sendAdminCsv(res, cocReport.buildFlatReportCsv(
-      report, cocReport.buildCombinedSchemeRows(report),
-      {
-        complianceYear: COMPLIANCE_YEAR,
-        population: 'Compliance schemes',
-        filePrefix: 'compliance-schemes'
-      }))
-  }
-
-  var adminReportBase = '/certificates-of-compliance/allocation/admin-user/'
-  router.get(adminReportBase + 'export-scheme-report-workbook', sendAdminSchemeWorkbook)
-  router.post(adminReportBase + 'export-scheme-report-workbook', sendAdminSchemeWorkbook)
-  router.get(adminReportBase + 'export-report-flat', buildAdminFlatReport)
-  router.post(adminReportBase + 'export-report-flat', buildAdminFlatReport)
-  router.get(adminReportBase + 'export-scheme-report-flat', buildAdminFlatSchemeReport)
-  router.post(adminReportBase + 'export-scheme-report-flat', buildAdminFlatSchemeReport)
 
   router.get('/certificates-of-compliance/allocation/admin-user/certificates', function (req, res) {
     renderTeamLeadCerts(req, res, version + '/certificates-of-compliance/allocation/admin-user/certificates')
