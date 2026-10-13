@@ -871,12 +871,6 @@ const DOCS_AREAS = {
       ]
     },
     {
-      title: 'Submission allocation',
-      docs: [
-        'allocation-across-processes'
-      ]
-    },
-    {
       title: 'Compliance checks',
       docs: [
         'regulator-checklist-direct-registrants',
@@ -947,21 +941,39 @@ const DOCS_STREAMS = {
         'atos_ur_doc',
         'COC_OVERVIEW'
       ]
-    },
-    {
-      title: 'Allocation',
-      docs: [
-        'allocation-roles-and-requirements',
-        'allocation',
-        'admin-user-allocation-sitemap',
-        'basic-user-allocation-sitemap',
-        'allocation-panel-design-options',
-        'case-notes-timeline-design-options',
-        'COC_TRACKER_TEMPLATE'
-      ]
     }
   ]
 };
+
+// Topics that cut across the folders. Each is its own item in the index
+// navigation, holding the docs named here wherever their files live: the files
+// stay in their folders and keep their URLs, and only the index moves them.
+// Listed by base filename; `after` is the topic it follows in the navigation.
+const DOCS_CROSS_TOPICS = [
+  {
+    slug: 'allocation',
+    title: 'Allocation',
+    description: 'Roles, requirements, design options, sitemaps and audits for allocating submissions across every process.',
+    after: 'certificates-of-compliance',
+    docs: [
+      'allocation-roles-and-requirements',
+      'allocation',
+      'allocation-panel-design-options',
+      'case-notes-timeline-design-options',
+      'admin-user-allocation-sitemap',
+      'basic-user-allocation-sitemap',
+      'allocation-vs-main-consistency',
+      'allocation-across-processes',
+      'COC_TRACKER_TEMPLATE'
+    ]
+  }
+];
+
+// doc filename -> cross topic, built once from the list above.
+const DOCS_CROSS_TOPIC_OF = {};
+DOCS_CROSS_TOPICS.forEach(function (cross) {
+  cross.docs.forEach(function (name) { DOCS_CROSS_TOPIC_OF[name] = cross; });
+});
 
 /**
  * Split a topic's type groups by stream, using DOCS_STREAMS. Each stream keeps
@@ -1127,6 +1139,17 @@ function docBreadcrumbs (topicSlug, typeSlug, file) {
   const topic = DOCS_TOPICS.find(function (t) { return t.slug === topicSlug; });
   if (!topic) return [{ text: 'Notes and thinking', href: '/docs' }];
 
+  // A doc a cross topic claims is listed there, under its type table.
+  const cross = typeSlug !== 'archive' && DOCS_CROSS_TOPIC_OF[file];
+  if (cross) {
+    const typeTitle = DOCS_TYPE_LABELS[typeSlug] || humaniseSlug(typeSlug);
+    return [
+      { text: 'Notes and thinking', href: '/docs' },
+      { text: cross.title, href: '/docs?topic=' + cross.slug },
+      { text: typeTitle, href: '/docs?topic=' + cross.slug + '#' + docsAnchor(typeTitle) }
+    ];
+  }
+
   const group = DOCS_TOPIC_GROUPS.find(function (g) { return g.slug === DOCS_TOPIC_GROUP_OF[topicSlug]; });
   const tab = group || topic;
   const tabHref = '/docs?topic=' + tab.slug;
@@ -1166,6 +1189,20 @@ function docBreadcrumbs (topicSlug, typeSlug, file) {
  */
 function buildDocsTree () {
   const typeOrder = Object.keys(DOCS_TYPE_LABELS);
+  // Docs claimed by a cross topic, keyed by its slug then type slug. They are
+  // taken out of their folder's topic as the tree is scanned, so no topic
+  // lists a doc twice.
+  const pulled = {};
+  function pull (typeSlug, docs) {
+    return docs.filter(function (doc) {
+      const cross = DOCS_CROSS_TOPIC_OF[doc.filename];
+      if (!cross) return true;
+      pulled[cross.slug] = pulled[cross.slug] || {};
+      pulled[cross.slug][typeSlug] = pulled[cross.slug][typeSlug] || [];
+      pulled[cross.slug][typeSlug].push(doc);
+      return false;
+    });
+  }
   const built = DOCS_TOPICS.map(function (topic) {
     const topicPath = path.join(docsDir, topic.slug);
     let types = [];
@@ -1182,7 +1219,7 @@ function buildDocsTree () {
             .filter(function (f) { return !/-build-guide\.html$/.test(f); })
             .map(function (f) { return buildDocEntry(topic.slug, typeSlug, f); })
             .sort(function (a, b) { return b.lastModified - a.lastModified; });
-          return { slug: typeSlug, title: DOCS_TYPE_LABELS[typeSlug] || humaniseSlug(typeSlug), docs: docs };
+          return { slug: typeSlug, title: DOCS_TYPE_LABELS[typeSlug] || humaniseSlug(typeSlug), docs: typeSlug === 'archive' ? docs : pull(typeSlug, docs) };
         })
         .filter(function (t) { return t.docs.length; })
         .sort(function (a, b) {
@@ -1202,6 +1239,31 @@ function buildDocsTree () {
       docCount: docCount
     };
   }).filter(function (t) { return t.docCount; });
+
+  // Each cross topic becomes one item, its docs in type tables in type order,
+  // placed after the topic it names.
+  DOCS_CROSS_TOPICS.forEach(function (cross) {
+    const byType = pulled[cross.slug] || {};
+    const types = Object.keys(byType)
+      .map(function (typeSlug) {
+        return { slug: typeSlug, title: DOCS_TYPE_LABELS[typeSlug] || humaniseSlug(typeSlug), docs: byType[typeSlug] };
+      })
+      .sort(function (a, b) { return docsTypeRank(a.slug, typeOrder) - docsTypeRank(b.slug, typeOrder); });
+    const docCount = types.reduce(function (n, t) { return n + t.docs.length; }, 0);
+    if (!docCount) return;
+    const item = {
+      slug: cross.slug,
+      title: cross.title,
+      description: cross.description,
+      types: types,
+      areas: null,
+      streams: null,
+      archive: [],
+      docCount: docCount
+    };
+    const at = built.findIndex(function (t) { return t.slug === cross.after; });
+    built.splice(at === -1 ? built.length : at + 1, 0, item);
+  });
 
   return foldTopicGroups(built);
 }
