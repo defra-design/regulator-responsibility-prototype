@@ -936,8 +936,6 @@ const DOCS_STREAMS = {
       ],
       docs: [
         'ITERATION_1_REQUIREMENTS',
-        'current-year-build-guide',
-        'csoc-reporting-build-guide',
         'csoc-scenarios',
         'current-year-history',
         'cancelled-submissions',
@@ -1180,6 +1178,8 @@ function buildDocsTree () {
           const typePath = path.join(topicPath, typeSlug);
           const docs = fs.readdirSync(typePath)
             .filter(function (f) { return (f.endsWith('.md') || f.endsWith('.html')) && !f.startsWith('_'); })
+            // Build guides are listed at /build-guides, not among the notes
+            .filter(function (f) { return !/-build-guide\.html$/.test(f); })
             .map(function (f) { return buildDocEntry(topic.slug, typeSlug, f); })
             .sort(function (a, b) { return b.lastModified - a.lastModified; });
           return { slug: typeSlug, title: DOCS_TYPE_LABELS[typeSlug] || humaniseSlug(typeSlug), docs: docs };
