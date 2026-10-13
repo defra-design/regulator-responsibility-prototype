@@ -1,0 +1,83 @@
+{# ============================================================
+   Reject an organisation details submission — option 2.
+
+   Carried from the live service's page (app/assets/images/docs/
+   cdp-option-2-organisation-details-submission-gaps/
+   before--reject.png): the question as the page heading, the line
+   about who the reason is emailed to, a 500 character count, then
+   Continue and Cancel.
+
+   Two differences from v1's manage-organisation-details-reject, both
+   following the live page:
+     - No "Reject submission" heading above the question. The
+       question is the page heading, so the label carries the h1.
+     - No "Do you require a resubmission?" radios. v1 and this
+       option's packaging data reject both ask; the live
+       organisation details page does not.
+
+   The live page prints its supporting line as body text between the
+   heading and the field. Here it is the field's hint, so a screen
+   reader reads it with the question via aria-describedby. Same
+   words, grey rather than black.
+
+   Inputs:
+     submission   — the organisation details submission
+     ref          — submission.refNumber, also rendered as a hidden field
+     detailsBase  — "/v3/cdp-migration__allocation/organisation-details"
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  {{ "Error: " if errors }}Reject submission - {{ submission.orgName }} - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkText = "Back" %}
+  {% set backLinkHref = detailsBase + "/submission-details?ref=" + ref %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {% if errorList %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: errorList
+        }) }}
+      {% endif %}
+
+      <form class="form" method="post" action="reject-submission">
+        <input type="hidden" name="ref" value="{{ ref }}">
+
+        {{ govukCharacterCount({
+          name: "rejection-reason",
+          id: "rejection-reason",
+          maxlength: 500,
+          label: {
+            text: "Why are you rejecting this submission?",
+            isPageHeading: true,
+            classes: "govuk-label--l"
+          },
+          hint: {
+            text: "We'll use this information in an email to the organisation's approved and delegated people. It will also be added to the submission details."
+          },
+          errorMessage: errors.rejectionReason if errors
+        }) }}
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+
+          <a class="govuk-link" href="{{ detailsBase }}/submission-details?ref={{ ref }}">Cancel</a>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

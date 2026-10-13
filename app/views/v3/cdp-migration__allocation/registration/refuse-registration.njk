@@ -1,0 +1,73 @@
+{# ============================================================
+   Refuse registration — option 2.
+   Ported from the registration allocation mirror's refuse-registration.njk,
+   with the allocation journey's persona base swapped for option 2's own
+   detail page. Content carried across verbatim.
+
+   Inputs:
+     submission   — the registration submission
+     ref          — submission.refNumber, also rendered as a hidden field
+     detailsBase  — "/v3/cdp-migration__allocation/registration"
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+{% from "govuk/components/character-count/macro.njk" import govukCharacterCount %}
+
+{% block pageTitle %}
+  {{ "Error: " if errors }}Refuse registration - {{ submission.orgName }} - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkText = "Back" %}
+  {% set backLinkHref = detailsBase + "/registration-details?ref=" + ref %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {% if errors %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: errors.summary
+        }) }}
+      {% endif %}
+
+      <form class="form" method="post" action="refuse-registration">
+        <input type="hidden" name="ref" value="{{ ref }}">
+
+        {{ govukCharacterCount({
+          name: "refuse-reason",
+          id: "refuse-reason",
+          maxlength: 500,
+          label: {
+            text: "Why are you refusing this registration submission?",
+            classes: "govuk-label--l",
+            isPageHeading: true
+          },
+          hint: {
+            html: "If you refuse this submission, the organisation will need to re-submit their application and pay any associated fee."
+          },
+          errorMessage: errors.refuseReason if errors
+        }) }}
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Refuse registration",
+            classes: "govuk-button--warning"
+          }) }}
+
+          {{ govukButton({
+            text: "Cancel",
+            href: detailsBase + "/registration-details?ref=" + ref,
+            classes: "govuk-button--secondary"
+          }) }}
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

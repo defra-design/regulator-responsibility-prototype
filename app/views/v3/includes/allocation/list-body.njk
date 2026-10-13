@@ -43,68 +43,7 @@
       }) }}
     {% endif %}
 
-    {# ── Success banner ───────────────────────────── #}
-    {% if successBanner %}
-      {% if successBanner.type == 'distribute' %}
-        {{ govukNotificationBanner({
-          type: "success",
-          text: successBanner.count + " submissions assigned"
-        }) }}
-      {% elif successBanner.type == 'assign' %}
-        {{ govukNotificationBanner({
-          type: "success",
-          text: successBanner.count + " submission" + ("s" if successBanner.count != 1 else "") + " assigned to " + successBanner.memberName + wf.copy.assignBannerSuffix
-        }) }}
-      {% elif successBanner.type == 'self-assign' %}
-        {% set _mineHref = "?tab=mine&" + wf.subNav.param + "=" + subNavValue %}
-        {% set _selfAssignHeading = '<p class="govuk-notification-banner__heading">' + successBanner.count + ' submission' + ('s' if successBanner.count != 1 else '') + ' assigned to you</p>' %}
-        {% if wf.copy.selfAssignBannerLink %}
-          {{ govukNotificationBanner({
-            type: "success",
-            html: _selfAssignHeading + '<p class="govuk-body"><a class="govuk-notification-banner__link" href="' + _mineHref + '">View submissions assigned to you</a></p>'
-          }) }}
-        {% else %}
-          {{ govukNotificationBanner({
-            type: "success",
-            html: _selfAssignHeading + '<p class="govuk-body">'
-          }) }}
-        {% endif %}
-      {% elif successBanner.type == 'unassign' %}
-        {{ govukNotificationBanner({
-          type: "success",
-          text: successBanner.count + " submission" + ("s" if successBanner.count != 1 else "") + " unassigned"
-        }) }}
-      {% endif %}
-    {% endif %}
-
-    {# ── Action errors — nothing selected, or a case in the wrong state ──── #}
-    {% if assignError %}
-      {% if assignError.problem == 'empty' %}
-        {% if assignError.action == 'assign-caseworker' %}
-          {% set assignErrorText = "Select a submission to assign to a basic user" %}
-        {% elif assignError.action == 'unassign' %}
-          {% set assignErrorText = "Select a submission to unassign" %}
-        {% else %}
-          {% set assignErrorText = "Select a submission to assign to you" %}
-        {% endif %}
-      {% elif assignError.problem == 'already-unassigned' %}
-        {% set assignErrorText = "This submission is already unassigned" if assignError.count == 1 else "These submissions are already unassigned" %}
-      {% elif assignError.problem == 'already-assigned' %}
-        {% if assignError.action == 'assign-caseworker' %}
-          {% set assignErrorText = ("This submission is already assigned" + wf.copy.alreadyAssignedSuffix) if assignError.count == 1 else "These submissions are already assigned" %}
-        {% elif assignError.reason == 'self' %}
-          {% set assignErrorText = ("This submission is already assigned to you" + wf.copy.alreadyAssignedSuffix) if assignError.count == 1 else "These submissions are already assigned to you" %}
-        {% else %}
-          {% set assignErrorText = "You must unassign a submission before you can assign it to yourself" %}
-        {% endif %}
-      {% endif %}
-      {{ govukErrorSummary({
-        titleText: "There is a problem",
-        errorList: [
-          { text: assignErrorText }
-        ]
-      }) }}
-    {% endif %}
+    {% include "v3/includes/allocation/list-messages.njk" %}
 
     {# ── Search ───────────────────────────────────── #}
     {% set pagePath = journeyBase + "/" + wf.listPage %}

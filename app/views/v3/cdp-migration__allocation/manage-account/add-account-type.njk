@@ -1,0 +1,65 @@
+{# ============================================================
+   Add a team member — step 2 of 3, which type of account user.
+
+   Built from v1's add-account-type.njk, with the live screenshot
+   (before--user-type.png) as the authority on wording. Basic user
+   sits above Admin user on both, and only Admin carries a hint.
+
+   The field name doubles as the session key, so it carries option 2's
+   own a21acc- prefix rather than v1's accountType.
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Which type of account user do you want them to be? – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkText = "Back" %}
+  {% set backLinkHref = "/" + version + "/cdp-migration__allocation/manage-account/add-team-member" %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" method="post" action="add-account-type">
+
+        {{ govukRadios({
+          name: "a21acc-user-type",
+          fieldset: {
+            legend: {
+              text: "Which type of account user do you want them to be?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+            {
+              value: "basic",
+              text: "Basic user",
+              checked: checked("a21acc-user-type", "basic")
+            },
+            {
+              value: "admin",
+              text: "Admin user",
+              hint: {
+                text: "Admin users can add and remove team members"
+              },
+              checked: checked("a21acc-user-type", "admin")
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

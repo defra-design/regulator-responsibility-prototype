@@ -1,0 +1,181 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{# Packaging data submissions on the certificates and statements of
+   compliance page template — search, a producer-type sub-navigation and
+   status tabs. The list and its wording come from the packaging data
+   allocation mirror at
+   app/views/v3/caseworking/manage-packaging-data/allocation/, with
+   allocation taken out: no "Assigned to me" tab, no "Assigned to" column,
+   no assign actions.
+
+   Organisation names are not links — the submission detail page is not
+   ported into this option yet. #}
+
+{% block pageTitle %}
+  Manage packaging data submissions – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkText = "Back to home" %}
+  {% set backLinkHref = "/" + version + "/cdp-migration__allocation/regulator-index" %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+  {% set pagePath = "/" + version + "/cdp-migration__allocation/packaging-data/index" %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      {# A decision returns to this list, as it does in the live service, and
+         says what was decided in a success banner. Read and cleared by the
+         route, so it shows once. #}
+      {% if decision %}
+        {% set decisionBannerHtml %}
+          <p class="govuk-notification-banner__heading">You have {{ decision.action }} {{ decision.orgName }}'s packaging data submission.</p>
+        {% endset %}
+        {{ govukNotificationBanner({
+          html: decisionBannerHtml,
+          type: "success"
+        }) }}
+      {% endif %}
+
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Manage packaging data submissions</h1>
+
+      {# The current service says up front that the list is partial — current
+         pending plus six months of actioned — and where the rest lives. Without
+         it the tab counts read as the whole picture. Wording carried from the
+         live service, which scopes packaging data to 6 months where it scopes
+         registration to "the latest". The Power BI destination is a placeholder:
+         there is no real URL to point at from the prototype.
+
+         The heading's bottom margin moved onto this paragraph so the distance
+         down to the search panel is unchanged, as on the registration list. #}
+      <p class="govuk-body govuk-!-margin-bottom-7">This list shows the current pending submissions and the actioned submissions for the last 6 months. To view older submissions <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.</p>
+
+      {% include "v3/cdp-migration__allocation/includes/allocation-messages.njk" %}
+
+      {# ============================================================ #}
+      {# Search                                                        #}
+      {# ============================================================ #}
+      <div class="v3-search-panel govuk-!-margin-bottom-4">
+        <search class="moj-search v3-search-flush">
+          {# Explicit action drops any hash from the current URL (tabs set
+             location.hash on click) so submitting Search lands at the top
+             instead of jumping to the tab panel anchor. #}
+          <form method="get" action="{{ pagePath }}">
+            <input type="hidden" name="tab" value="{{ activeTab }}">
+            <input type="hidden" name="producer-type" value="{{ producerType }}">
+            {% set mojSearchButton %}
+              {{ govukButton({
+                text: "Search",
+                classes: "moj-search__button"
+              }) }}
+            {% endset %}
+            {{ govukInput({
+              inputWrapper: { classes: "moj-search__input-wrapper" },
+              formGroup: { afterInput: { html: mojSearchButton } },
+              id: "option-2-pd-search",
+              name: "reg-search",
+              type: "search",
+              value: searchTerm,
+              classes: "moj-search__input",
+              label: {
+                text: "Search by organisation name or ID",
+                classes: "moj-search__label govuk-!-font-weight-bold"
+              },
+              attributes: {
+                spellcheck: "false",
+                autocomplete: "off"
+              }
+            }) }}
+          </form>
+        </search>
+
+        <div data-results>
+          {% if searchTerm %}
+            <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+              {{ searchResults | length }} result{{ "s" if searchResults | length != 1 }} for "<strong>{{ searchTerm }}</strong>".
+              <a href="{{ pagePath }}?tab={{ activeTab }}&producer-type={{ producerType }}" class="govuk-link govuk-!-margin-left-2">Clear search</a>
+            </p>
+            {% if searchResults | length > 0 %}
+              {# Rows are built first, then handed to govukTable — Nunjucks has
+                 no array filters, so .push() is the way. #}
+              {% set searchRows = [] %}
+              {% for sub in searchResults %}
+                {% set subStatusHtml %}{{ govukTag({ text: sub.displayStatus, classes: sub.displayStatusClass + " govuk-!-font-size-16" }) }}{% endset %}
+                {% set searchRows = (searchRows.push([
+                  { text: sub.orgName },
+                  { text: sub.orgId },
+                  { text: sub.refNumber },
+                  { html: subStatusHtml }
+                ]), searchRows) %}
+              {% endfor %}
+
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                {{ govukTable({
+                  caption: "Search results",
+                  captionClasses: "govuk-visually-hidden",
+                  classes: "v3-compact-table govuk-!-margin-top-3 govuk-!-margin-bottom-0",
+                  head: [
+                    { text: "Organisation name" },
+                    { text: "Organisation ID" },
+                    { text: "Reference number" },
+                    { text: "Submission status" }
+                  ],
+                  rows: searchRows
+                }) }}
+              </div>
+            {% else %}
+              <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Check the spelling, or search for part of the organisation name or ID.</p>
+            {% endif %}
+          {% endif %}
+        </div>
+      </div>
+
+      {# ============================================================ #}
+      {# Producer-type sub-navigation                                  #}
+      {# ============================================================ #}
+      {% set _searchSuffix = ("&reg-search=" + searchTerm) if searchTerm else "" %}
+      {# MoJ's own sub-navigation macro — globally available, no import needed.
+         Renders exactly the markup this block used to spell out. #}
+      {{ mojSubNavigation({
+        label: "Filter by producer type",
+        classes: "govuk-!-margin-bottom-5 govuk-!-margin-top-6",
+        items: [
+          {
+            text: "Direct producers",
+            href: "?producer-type=direct-producer&tab=" + activeTab + _searchSuffix,
+            active: producerType == 'direct-producer'
+          },
+          {
+            text: "Compliance schemes",
+            href: "?producer-type=compliance-scheme&tab=" + activeTab + _searchSuffix,
+            active: producerType == 'compliance-scheme'
+          }
+        ]
+      }) }}
+
+      {% include "v3/cdp-migration__allocation/includes/allocation-panel.njk" %}
+
+      <form method="post" action="{{ allocActionBase }}/assign-to-basic-user" novalidate>
+        <input type="hidden" name="producer-type" value="{{ producerType }}">
+
+      {% if a21.isAdmin %}
+      {# The download, above the tabs, because it is a download of all of them.
+         Same placement, styling and wording as the registration list — the
+         current service carries an Export on this page and none on
+         registration, so option 2 had the two the wrong way round. #}
+      {{ govukButton({
+        text: "Download report (CSV)",
+        href: "/" + version + "/cdp-migration__allocation/packaging-data/export-all?producer-type=" + producerType,
+        classes: "govuk-button--secondary govuk-!-margin-top-6 govuk-!-margin-bottom-6"
+      }) }}
+      {% endif %}
+
+      {% include "v3/cdp-migration__allocation/packaging-data/includes/submissions-tabs.njk" %}
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

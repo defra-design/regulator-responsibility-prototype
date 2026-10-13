@@ -1,0 +1,117 @@
+{# ============================================================
+   Payment details — the live service's table.
+
+   Four columns (Items, Description, Units, Amount), fee lines grouped
+   under Application fee and Subsidiary fee, then sub-total and total
+   outstanding. Structure and amounts follow the live registration
+   submission details page (screenshot, 16 September 2026).
+
+   The group label prints against its first line only, as it does in the
+   live service, so the two fee groups read as blocks.
+
+   Falls back to the older registrationFees shape for any record that has
+   no feeBreakdown, so nothing renders empty.
+
+   Expects: submission (feeBreakdown amounts formatted by the route)
+   ============================================================ #}
+
+{% if submission.feeBreakdown %}
+  {% set fees = submission.feeBreakdown %}
+  {% set feeRows = [] %}
+
+  {% for group in fees.groups %}
+    {% for item in group.items %}
+      {% set _ = feeRows.push([
+        { text: group.label if loop.first else "", classes: "govuk-!-font-weight-bold" if loop.first else "" },
+        { text: item.description },
+        { text: item.units },
+        { text: "£" + (item.formattedAmount or item.amount), format: "numeric" }
+      ]) %}
+    {% endfor %}
+  {% endfor %}
+
+  {# The sub-total amount stays at normal weight; only the total outstanding
+     is bold, as on the live service. #}
+  {% set _ = feeRows.push([
+    { text: "Sub-total", classes: "govuk-!-font-weight-bold" },
+    { text: "" },
+    { text: "" },
+    { text: "£" + (fees.formattedSubTotal or fees.subTotal), format: "numeric" }
+  ]) %}
+  {% set _ = feeRows.push([
+    { text: "Total outstanding", classes: "govuk-!-font-weight-bold" },
+    { text: "" },
+    { text: "" },
+    { html: "<strong>£" + (fees.formattedTotalOutstanding or fees.totalOutstanding) + "</strong>", format: "numeric" }
+  ]) %}
+
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
+    {{ govukTable({
+      caption: "Payment details",
+      captionClasses: "govuk-visually-hidden",
+      head: [
+        { text: "Items" },
+        { text: "Description" },
+        { text: "Units" },
+        { text: "Amount", format: "numeric" }
+      ],
+      rows: feeRows
+    }) }}
+  </div>
+
+{% elif submission.registrationFees %}
+  {# Older shape — one flat breakdown, no units and no groups. #}
+  {% set fees = submission.registrationFees %}
+  {% set paymentRows = [] %}
+
+  {% set applicationFeeHtml %}
+    {% if fees.applicationFee.breakdown and fees.applicationFee.breakdown.length > 0 %}
+      {% for item in fees.applicationFee.breakdown %}
+        {{- item.label }} — £{{ item.formattedAmount or item.amount }}{% if not loop.last %}<br>{% endif %}
+      {%- endfor %}
+    {% else %}
+      {{- fees.applicationFee.description }} — £{{ fees.applicationFee.formattedTotal or fees.applicationFee.total -}}
+    {% endif %}
+  {% endset %}
+  {% set _ = paymentRows.push({
+    key: { text: "Application fee" },
+    value: { html: applicationFeeHtml }
+  }) %}
+  {% set _ = paymentRows.push({
+    key: { text: "Sub-total" },
+    value: { html: "<strong>£" + (fees.formattedSubTotal or fees.subTotal) + "</strong>" }
+  }) %}
+  {% set _ = paymentRows.push({
+    key: { text: "Total outstanding" },
+    value: { html: "<strong>£" + (fees.formattedTotalOutstanding or fees.totalOutstanding) + "</strong>" }
+  }) %}
+
+  {{ govukSummaryList({ rows: paymentRows }) }}
+{% endif %}
+
+<div class="govuk-!-margin-top-7">
+  {# The hint is held to two-thirds so its line length stays readable across
+     the full width of the card, and the amount field is sized to what it
+     holds — ten characters covers the largest total on any of these pages —
+     rather than running most of the card's width. #}
+  {{ govukInput({
+    id: "offline-payment",
+    name: "offline-payment",
+    classes: "govuk-input--width-10",
+    label: {
+      text: "Offline payment details"
+    },
+    hint: {
+      text: "Include details of any offline payments, for example, £600.00 or £193.54. Adjustments can also be added, including for negative amounts.",
+      classes: "govuk-!-width-two-thirds"
+    },
+    prefix: {
+      text: "£"
+    },
+    value: "",
+    spellcheck: false
+  }) }}
+  {{ govukButton({
+    text: "Submit offline payment"
+  }) }}
+</div>

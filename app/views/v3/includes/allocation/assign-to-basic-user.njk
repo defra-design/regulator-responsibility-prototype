@@ -8,7 +8,8 @@
 
    Expects:
      wf                workflow config — rowLabelField, idField, nameLabel,
-                       idLabel
+                       idLabel, and idColumnField where the field shown
+                       under idLabel is not the one that identifies the case
      selectedRecords   the rows being assigned
      selectedCount
      members           radio items { id, name, region?, awaitingReview }
@@ -86,7 +87,7 @@
                   {% for record in selectedRecords %}
                     <tr class="govuk-table__row">
                       <td class="govuk-table__cell">{{ record[wf.rowLabelField or 'orgName'] }}</td>
-                      <td class="govuk-table__cell">{{ record[wf.idField or 'orgId'] }}</td>
+                      <td class="govuk-table__cell">{{ record[wf.idColumnField or wf.idField or 'orgId'] }}</td>
                     </tr>
                   {% endfor %}
                 </tbody>

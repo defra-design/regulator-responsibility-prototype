@@ -1,0 +1,113 @@
+{# ============================================================
+   Check answers, NOMINATED — option 2, manage organisation.
+
+   The Yes path's check page: 3 answers, and the button is Continue
+   (screenshot, 22 September 2026).
+
+   This is deliberately a SEPARATE PAGE from the not-nominated check page
+   rather than one page with a variable summary list — the live service
+   gives the two paths different headings and different buttons, and
+   unifying them would lose that. See check-answers-not-nominated.njk.
+
+   There is no confirmation page after this one. Confirming returns to the
+   organisation page, which shows the success banner.
+
+   Inputs (from the route):
+     moBase   — "/v3/cdp-migration__allocation/manage-organisation"
+     backHref — back to the email page
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Check the details of the nominated approved person before confirming – pEPR: Regulators' Service – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkText = "Back" %}
+  {% set backLinkHref = backHref %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">Check the details of the nominated approved person before confirming</h1>
+
+    {% set nominatedText %}
+      {% if data['a21org-nominated-new-ap'] === 'yes' %}Yes{% else %}No{% endif %}
+    {% endset %}
+
+    {% set nameText %}
+      {{ data['a21org-new-ap-first-name'] }} {{ data['a21org-new-ap-last-name'] }}
+    {% endset %}
+
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: {
+            text: "Has a new approved person been nominated?"
+          },
+          value: {
+            text: nominatedText | trim
+          },
+          actions: {
+            items: [
+              {
+                href: moBase + "/nominated-new-ap?a21org-change=true",
+                text: "Change",
+                visuallyHiddenText: "whether a new approved person has been nominated"
+              }
+            ]
+          }
+        },
+        {
+          key: {
+            text: "Name"
+          },
+          value: {
+            text: nameText | trim
+          },
+          actions: {
+            items: [
+              {
+                href: moBase + "/new-ap-name?a21org-change=true",
+                text: "Change",
+                visuallyHiddenText: "name"
+              }
+            ]
+          }
+        },
+        {
+          key: {
+            text: "Email address"
+          },
+          value: {
+            text: data['a21org-new-ap-email']
+          },
+          actions: {
+            items: [
+              {
+                href: moBase + "/new-ap-email?a21org-change=true",
+                text: "Change",
+                visuallyHiddenText: "email address"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <form method="post" action="{{ moBase }}/check-answers">
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}
