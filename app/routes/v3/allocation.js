@@ -2302,11 +2302,13 @@ function registerM3AllocationRoutes (router) {
     })
 
     return {
-      selectedCerts: selectedCerts,
+      wf: WF,
+      selectedRecords: selectedCerts,
       selectedCount: selectedCerts.length,
       members: radioMembers,
-      producerType: pending.producerType,
+      subNavValue: pending.producerType,
       cancelHref: '/' + version + '/certificates-of-compliance/allocation/admin-user/certificates?producer-type=' + pending.producerType + '&tab=pending',
+      confirmUrl: '/' + version + '/certificates-of-compliance/allocation/admin-user/assign-to-basic-user/confirm',
       version: version
     }
   }
@@ -2317,7 +2319,7 @@ function registerM3AllocationRoutes (router) {
     if (!locals) {
       return res.redirect('/' + version + '/certificates-of-compliance/allocation/admin-user/certificates')
     }
-    res.render(version + '/certificates-of-compliance/allocation/admin-user/assign-to-basic-user', locals)
+    res.render('v3/includes/allocation/assign-to-basic-user.njk', locals)
   })
 
   router.post('/certificates-of-compliance/allocation/admin-user/assign-to-basic-user/confirm', function (req, res) {
@@ -2342,7 +2344,7 @@ function registerM3AllocationRoutes (router) {
         summary: [{ text: 'Select a caseworker', href: '#assign-to' }],
         assignTo: { text: 'Select a caseworker' }
       }
-      return res.render(version + '/certificates-of-compliance/allocation/admin-user/assign-to-basic-user', locals)
+      return res.render('v3/includes/allocation/assign-to-basic-user.njk', locals)
     }
 
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
@@ -2387,11 +2389,13 @@ function registerM3AllocationRoutes (router) {
     var w = workload.find(function (x) { return x.id === memberId }) || { awaitingReview: 0 }
 
     return {
+      wf: WF,
       memberId: member.id,
       memberName: member.name,
-      producerType: producerType,
+      subNavValue: producerType,
       poolCount: poolCount,
       currentCaseload: w.awaitingReview,
+      formAction: '/' + version + '/certificates-of-compliance/allocation/admin-user/assign-count',
       cancelHref: '/' + version + '/certificates-of-compliance/allocation/admin-user/certificates?producer-type=' + producerType + '&tab=pending',
       version: version
     }
@@ -2405,7 +2409,7 @@ function registerM3AllocationRoutes (router) {
     if (!locals) {
       return res.redirect('/' + version + '/certificates-of-compliance/allocation/admin-user/certificates')
     }
-    res.render(version + '/certificates-of-compliance/allocation/admin-user/assign-count', locals)
+    res.render('v3/includes/allocation/assign-count.njk', locals)
   })
 
   router.post('/certificates-of-compliance/allocation/admin-user/assign-count', function (req, res) {
@@ -2432,7 +2436,7 @@ function registerM3AllocationRoutes (router) {
     if (error) {
       locals.errors = { summary: [{ text: error, href: '#assign-count' }], count: { text: error } }
       locals.countValue = raw
-      return res.render(version + '/certificates-of-compliance/allocation/admin-user/assign-count', locals)
+      return res.render('v3/includes/allocation/assign-count.njk', locals)
     }
 
     // Draw `count` cases from the top of the unallocated pending pool and assign
@@ -3883,13 +3887,15 @@ function registerM3AllocationRoutes (router) {
     var distributeError = req.session.data['m3-distribute-error'] || false
     delete req.session.data['m3-distribute-error']
 
-    res.render(version + '/certificates-of-compliance/allocation/distribute-settings', {
+    res.render('v3/includes/allocation/distribute-settings.njk', {
       teamMembers: teamMembers,
       unallocatedCount: unallocated.length,
       unallocatedCerts: unallocated,
       statusCaption: statusCaption,
       distributeError: distributeError,
       producerType: producerType,
+      formAction: '/' + version + '/certificates-of-compliance/allocation/distribute-settings',
+      backHref: '/' + version + '/certificates-of-compliance/allocation/admin-user/certificates?producer-type=' + producerType + '&tab=pending',
       version: version
     })
   })
@@ -3958,10 +3964,12 @@ function registerM3AllocationRoutes (router) {
       totalToAssign += reviewData[i].casesToAssign
     }
 
-    res.render(version + '/certificates-of-compliance/allocation/distribute-review', {
+    res.render('v3/includes/allocation/distribute-review.njk', {
       reviewData: reviewData,
       totalToAssign: totalToAssign,
       producerType: producerType,
+      settingsHref: '/' + version + '/certificates-of-compliance/allocation/distribute-settings?producer-type=' + producerType,
+      formAction: '/' + version + '/certificates-of-compliance/allocation/distribute-review',
       version: version
     })
   })

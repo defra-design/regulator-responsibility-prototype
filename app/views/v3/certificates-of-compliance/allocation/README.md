@@ -40,9 +40,12 @@ Each journey route auto-applies its persona on entry — the first GET in any jo
 ## Folder structure
 
 The allocation **components** — list body, tabs, table cells, search panel,
-sub-nav, allocation panel, activity timeline, assign and distribute pages —
-live in `app/views/v3/includes/allocation/` and know nothing about
-certificates. What is certificates' own lives here:
+sub-nav, allocation panel, activity timeline, and the assign and distribute
+pages (`assign-to-basic-user`, `assign-count`, `distribute-settings`,
+`distribute-review`, rendered by this journey and the three caseworking
+journeys alike, in this journey's wording since 13 October 2026) — live in
+`app/views/v3/includes/allocation/` and know nothing about certificates. What
+is certificates' own lives here:
 
 ```
 allocation/
@@ -54,9 +57,6 @@ allocation/
 ├── cancel-certificate.njk           Cancel journey (pick reason) — mirrors main word for word
 ├── cancel-certificate-check.njk     Cancel journey (check answers + send) — mirrors main word for word
 ├── cancel-certificate-email-preview.njk
-├── distribute-settings.njk          Admin user bulk assign (step 1) — this journey's own copy, see "Open questions"
-├── distribute-review.njk            Admin user bulk assign (step 2) — ditto
-├── admin-user/assign-to-basic-user.njk, assign-count.njk — ditto
 ├── includes/
 │   ├── certificate-details-body.njk   ONE detail body for all four personas — main's detail-body.njk section for section, plus the Activity timeline and this journey's action buttons
 │   ├── detail-action-buttons.njk      Accept / Cancel buttons routed through journeyBase
@@ -76,20 +76,17 @@ pointing at the include that renders its panel), then includes
 status vocabulary, search columns — is the workflow's entry in
 `app/lib/allocation-workflows.js`.
 
-## Open questions
+## Decisions and open questions
 
-- The four assign and distribute pages exist twice: this journey's own copies
-  (rendered by `allocation.js`) and the shared copies in
-  `v3/includes/allocation/` (rendered by the three caseworking journeys), with
-  different wording — "Confirm" / "Confirm assignment", "Who do you want to
-  assign … to?" / "Who should … be assigned to?", "Review what you are
-  assigning" / "Review bulk assignment". One wording has to win before the
-  copies can be folded into one.
-- The list heading here is "Certificates and statements of compliance"; main's
-  is "View certificates and statements of compliance".
-- Allocation has no "Current year" submission-history table; the Activity
-  timeline carries the same submission events with their View submission
-  links, plus assignments and notes.
+- **13 Oct 2026:** the assign and distribute pages are one shared set, in this
+  journey's wording ("Who do you want to assign … to?", "Confirm", "Review what
+  you are assigning", "Workload / To assign"); the caseworking journeys
+  changed to match.
+- **13 Oct 2026:** allocation keeps the Activity timeline in place of main's
+  "Current year" table — it carries the same submission events with their View
+  submission links, plus assignments and notes.
+- Open: the list heading here is "Certificates and statements of compliance";
+  main's is "View certificates and statements of compliance".
 
 ## Shared session keys
 

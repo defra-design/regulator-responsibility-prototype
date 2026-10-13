@@ -1,6 +1,7 @@
 {# ============================================================
    Bulk assign, step 2 — check the split before it is applied.
-   Shared by every workflow.
+   Shared by every workflow; the wording is the certificates journey's,
+   settled 13 October 2026.
 
    Expects: reviewData [{ name, casesToAssign }], totalToAssign,
             settingsHref, formAction
@@ -19,7 +20,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <h1 class="govuk-heading-l">Review bulk assignment</h1>
+      <h1 class="govuk-heading-l">Review what you are assigning</h1>
 
       {% set reviewRows = [] %}
       {% for item in reviewData %}
@@ -28,7 +29,7 @@
             { text: item.name },
             { text: item.casesToAssign, format: "numeric" },
             {
-              html: '<a class="govuk-link" href="' + settingsHref + '">Change<span class="govuk-visually-hidden"> cases to be assigned to ' + item.name + '</span></a>',
+              html: '<a class="govuk-link" href="' + settingsHref + '">Change<span class="govuk-visually-hidden"> submissions to be assigned to ' + item.name + '</span></a>',
               classes: "govuk-!-text-align-right"
             }
           ]), reviewRows) %}
@@ -39,25 +40,22 @@
         <div class="moj-scrollable-pane" role="region" tabindex="0">
           {{ govukTable({
             caption: "Proposed bulk assignment",
-            captionClasses: "govuk-table__caption--m",
+            captionClasses: "govuk-visually-hidden",
             head: [
               { text: "Team member" },
-              { text: "Cases to be assigned", format: "numeric" },
+              { text: "Being assigned", format: "numeric" },
               { html: '<span class="govuk-visually-hidden">Actions</span>', classes: "govuk-!-text-align-right" }
             ],
             rows: reviewRows
           }) }}
         </div>
 
-        {{ govukWarningText({
-          text: "This will assign " + totalToAssign + " cases to team members.",
-          iconFallbackText: "Warning"
-        }) }}
-
         <form action="{{ formAction }}" method="post">
-          {{ govukButton({ text: "Confirm bulk assignment" }) }}
+          {{ govukButton({ text: "Confirm" }) }}
         </form>
       {% else %}
+        {# Only reachable on a journey whose settings step does not validate
+           the counts; the certificates journey never lands here. #}
         <h2 class="govuk-heading-m">Nothing to assign yet</h2>
         <p class="govuk-body">You haven't set a case count for any basic user. Go back and choose how many cases each person should review.</p>
         <p class="govuk-body">

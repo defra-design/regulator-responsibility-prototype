@@ -1,9 +1,11 @@
 {# ============================================================
-   Quick allocate — how many cases to give one basic user. Shared by every
-   workflow. Reached from the Team workload table; the route draws that many
-   cases off the top of the unassigned pool.
+   Quick allocate — how many pending cases to give one basic user. Shared by
+   every workflow; the wording is the certificates journey's, settled
+   13 October 2026. Reached from the Team workload table; the route draws that
+   many cases off the top of the unassigned pending pool.
 
    Expects:
+     wf               workflow config — subNav.param
      memberId, memberName, subNavValue
      poolCount        cases available to allocate
      currentCaseload  what that person is already carrying
@@ -31,7 +33,7 @@
       }) }}
     {% endif %}
 
-    <h1 class="govuk-heading-l">Assign submissions to {{ memberName }}</h1>
+    <h1 class="govuk-heading-l">Assign pending submissions to {{ memberName }}</h1>
 
     <p class="govuk-body-l govuk-!-margin-bottom-6" aria-live="polite" aria-atomic="true" id="assign-counter">
       <strong>{{ poolCount }}</strong> of {{ poolCount }} left to assign
@@ -39,7 +41,9 @@
 
     <form method="post" action="{{ formAction }}" novalidate>
       <input type="hidden" name="member" value="{{ memberId }}">
-      <input type="hidden" name="{{ wf.subNav.param }}" value="{{ subNavValue }}">
+      {% if wf.subNav %}
+        <input type="hidden" name="{{ wf.subNav.param }}" value="{{ subNavValue }}">
+      {% endif %}
 
       {{ govukInput({
         label: {
