@@ -461,7 +461,7 @@ router.get('/', function (req, res) {
         html:
           '<h3 class="govuk-heading-s govuk-!-margin-bottom-2">Closed loop registration details</h3>' +
           '<p class="govuk-body govuk-!-margin-bottom-4">Example organisation registration with closed loop packaging waste line item in the payment details section.</p>' +
-          '<p class="govuk-body"><a href="/v1/manage-registration/coc/org-registration-details?ref=R25EP1234567891" class="govuk-link">View registration details</a></p>'
+          '<p class="govuk-body"><a href="/v1/manage-registration/coc/org-registration-details?ref=R25EP1234567891-L" class="govuk-link">View registration details</a></p>'
       }
     },
     {
