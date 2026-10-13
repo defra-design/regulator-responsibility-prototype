@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>[Design options] Regulator index layout</title>
+  <meta name="description" content="Two new layouts for the CDP regulator index compared with the current one.">
+  <meta name="artifact-type" content="comparison">
+  <meta name="artifact-date" content="2026-10-13">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    .app-doc, .app-doc * { font-family: arial, sans-serif; }
+    .govuk-table__head .govuk-table__row { background: #f3f2f1; }
+    .govuk-table__header, .govuk-table__cell { padding-left: 10px; }
+    .shot { margin: 30px 0 40px; }
+    .shot img { display: block; box-sizing: border-box; width: 100%; height: auto; padding: 20px; background: #fff; border: 1px solid #b1b4b6; }
+    .shot figcaption { margin-top: 10px; font-size: 16px; color: #505a5f; }
+    .inferred { color: #505a5f; }
+    @media print {
+      .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#context">What this is</a></li>
+              <li class="moj-side-navigation__item"><a href="#current">Current layout</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-a">Option A: service links</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-b">Option B: MoJ cards</a></li>
+              <li class="moj-side-navigation__item"><a href="#compare">Side by side</a></li>
+              <li class="moj-side-navigation__item"><a href="#open">Still to decide</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+
+          <h1 class="govuk-heading-xl">Regulator index layout</h1>
+
+          <section id="context">
+            <h2 class="govuk-heading-l">What this is</h2>
+            <p class="govuk-body">The regulator index is the first page a regulator sees: seven services, each a link with a line saying what it is for. This compares two new layouts for it with the current one, before choosing one for <a class="govuk-link" href="/v3/cdp-migration__allocation/regulator-index?persona=admin-user">Option 2.1</a>.</p>
+            <p class="govuk-body">All three show the same seven services in the same words, which are option 2's. Only the layout changes. None adds a visible page heading, because there is no agreed heading wording yet.</p>
+          </section>
+
+          <section id="current">
+            <h2 class="govuk-heading-l">Current layout</h2>
+            <p class="govuk-body">One column, two thirds of the page wide. Each service is a large bold link with its description beneath, one after another.</p>
+            <figure class="shot">
+              <img src="/public/images/docs/regulator-index-layout/current.png" alt="The current regulator index: seven service links in one column, each with a description underneath.">
+              <figcaption>Current. <a class="govuk-link" href="/v3/cdp-migration__allocation/regulator-index?persona=admin-user">Open the page</a></figcaption>
+            </figure>
+          </section>
+
+          <section id="option-a">
+            <h2 class="govuk-heading-l">Option A: service links in a three-column grid</h2>
+            <p class="govuk-body">This layout comes from the Digital Prison Services home page. Services sit three to a row. Each has a thin grey line above it, its name as a bold link with a chevron to the right, and its description beneath.</p>
+            <figure class="shot">
+              <img src="/public/images/docs/regulator-index-layout/reference-dps-home.png" alt="The Digital Prison Services home page: a Services heading over a three-column grid of service links, each under a grey line with a chevron and a description.">
+              <figcaption>Source: Digital Prison Services home page, screenshot supplied 13 October 2026.</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/public/images/docs/regulator-index-layout/option-a-service-links.png" alt="Option A: the seven services in a three-column grid, each under a grey line, with the name as a bold link and a chevron, and the description beneath.">
+              <figcaption>Option A. <a class="govuk-link" href="/v3/cdp-migration__allocation/regulator-index--service-list?persona=admin-user">Open the page</a></figcaption>
+            </figure>
+            <h3 class="govuk-heading-m">What to weigh</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><span class="inferred">Observed at 1280 pixels wide:</span> all seven services fit on the screen without scrolling.</li>
+              <li>The service name is smaller than it is now. The grid and chevron are meant to make each one stand out. <span class="inferred">Not tested.</span></li>
+              <li>Only the name is a link, as on Digital Prison Services.</li>
+              <li><span class="inferred">Inferred, not tested:</span> people who move between Defra and MoJ services would recognise the pattern.</li>
+            </ul>
+          </section>
+
+          <section id="option-b">
+            <h2 class="govuk-heading-l">Option B: MoJ cards</h2>
+            <p class="govuk-body">The <a class="govuk-link" href="https://design-patterns.service.justice.gov.uk/components/card/">card component on the MoJ design patterns site</a>. Each service is a white box with a grey border and a thicker bottom edge. The service name is a large link, with the description beneath. The whole card can be clicked, not only the name.</p>
+            <figure class="shot">
+              <img src="/public/images/docs/regulator-index-layout/option-b-moj-cards.png" alt="Option B: the seven services as bordered cards, three to a row, each with a large link and a description; the seventh card sits alone on the third row.">
+              <figcaption>Option B. <a class="govuk-link" href="/v3/cdp-migration__allocation/regulator-index--cards?persona=admin-user">Open the page</a></figcaption>
+            </figure>
+            <h3 class="govuk-heading-m">What to weigh</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>The whole card is a target, which is larger and easier to hit than a link.</li>
+              <li>The MoJ site labels the card experimental, for alpha and beta services or as a starting point. It was added in November 2025 and is not part of MoJ Frontend, so its styles are copied in by hand.</li>
+              <li>The cards take up more height than option A. The seventh card sits alone on its own row.</li>
+              <li>The MoJ site recommends the card for a dashboard or home screen that presents links with a description.</li>
+            </ul>
+          </section>
+
+          <section id="compare">
+            <h2 class="govuk-heading-l">Side by side</h2>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">The three layouts compared</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header"></th>
+                  <th scope="col" class="govuk-table__header">Current</th>
+                  <th scope="col" class="govuk-table__header">Option A: service links</th>
+                  <th scope="col" class="govuk-table__header">Option B: MoJ cards</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Layout</th>
+                  <td class="govuk-table__cell">One column</td>
+                  <td class="govuk-table__cell">Three columns</td>
+                  <td class="govuk-table__cell">Three columns of cards</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">What can be clicked</th>
+                  <td class="govuk-table__cell">The service name</td>
+                  <td class="govuk-table__cell">The service name</td>
+                  <td class="govuk-table__cell">The whole card</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Service name size</th>
+                  <td class="govuk-table__cell">Large</td>
+                  <td class="govuk-table__cell">Small, bold</td>
+                  <td class="govuk-table__cell">Medium heading</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Where it comes from</th>
+                  <td class="govuk-table__cell">CSoC main regulator index</td>
+                  <td class="govuk-table__cell">Digital Prison Services home page</td>
+                  <td class="govuk-table__cell">MoJ design patterns, experimental</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="open">
+            <h2 class="govuk-heading-l">Still to decide</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Which layout, if either, goes onto the 2.1 regulator index.</li>
+              <li>Whether the page gets a visible heading above the services, as Digital Prison Services has. It would need agreed wording.</li>
+              <li>Whether the order of the services should change in a grid, where people read across a row rather than down a list.</li>
+            </ul>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>

@@ -449,6 +449,7 @@
   color: black;
   text-decoration: none;
   }
+
 }
 
 
@@ -1884,6 +1885,144 @@
     outline-color: govuk-colour("black", $variant: "tint-25");
     background-color: govuk-colour("black", $variant: "tint-25");
   }
+  // ------------------------------------------------------------------
+  // Regulator index layout — design options for CDP 2.1
+  // /docs/cdp-across-journeys/design-options/regulator-index-layout-design-options
+  // Option A: app-service-list. Option B: app-card. Neither is applied to
+  // a live page yet.
+  // ------------------------------------------------------------------
+
+  // Option A — services in a three-column grid, each under a keyline, the
+  // name a bold link with a chevron to its right, the description beneath.
+  // After the Digital Prison Services home page.
+  // A wrapping row, so each row of three starts level whatever the height of
+  // the row above — floated grid columns snag on a taller item.
+  .app-service-list {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0;
+  }
+
+  .app-service-list__item {
+    margin-bottom: govuk-spacing(6);
+
+    @include govuk-media-query($until: tablet) {
+      flex: 0 0 100%;
+    }
+  }
+
+  .app-service-list__heading {
+    position: relative;
+    margin: 0;
+    padding-top: govuk-spacing(3);
+    padding-right: govuk-spacing(6);
+    border-top: 1px solid govuk-functional-colour(border);
+
+    // The chevron: a decoration, so drawn in CSS rather than read out.
+    &::after {
+      content: "";
+      position: absolute;
+      top: govuk-spacing(3) + 7px;
+      right: govuk-spacing(1);
+      width: 7px;
+      height: 7px;
+      border-top: 2px solid govuk-functional-colour(text);
+      border-right: 2px solid govuk-functional-colour(text);
+      transform: rotate(45deg);
+    }
+  }
+
+  .app-service-list__description {
+    margin-top: govuk-spacing(2);
+    margin-bottom: 0;
+  }
+
+  // Option B — MoJ card, clickable. The MoJ design patterns site's
+  // experimental card (design-patterns.service.justice.gov.uk/components/card),
+  // rebuilt with GOV.UK Frontend tokens; it ships as copy-and-paste CSS, not
+  // in MoJ Frontend. The whole card is the link's target, through the
+  // link's own ::after, so there is one link per card and no JavaScript.
+  .app-card-group {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: govuk-spacing(3);
+    padding: 0;
+    list-style: none;
+
+    @include govuk-media-query($until: tablet) {
+      margin-bottom: govuk-spacing(6);
+    }
+  }
+
+  .app-card-group__item {
+    display: flex;
+    margin-bottom: 0;
+    list-style: none;
+
+    @include govuk-media-query($until: tablet) {
+      flex: 0 0 100%;
+    }
+
+    .app-card {
+      margin-bottom: govuk-spacing(5);
+    }
+  }
+
+  .app-card {
+    position: relative;
+    width: 100%;
+    padding: govuk-spacing(5);
+    border: 1px solid govuk-functional-colour(border);
+    background-color: govuk-colour("white");
+  }
+
+  .app-card__heading {
+    margin-top: 0;
+    margin-bottom: govuk-spacing(3);
+  }
+
+  .app-card__description {
+    margin-bottom: 0;
+  }
+
+  .app-card--clickable {
+    border-bottom-width: 5px;
+
+    .app-card__link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    &:hover,
+    &:active {
+      border-color: govuk-colour("black", $variant: "tint-50");
+
+      .app-card__link {
+        color: govuk-functional-colour(link-hover);
+        text-decoration: none;
+      }
+    }
+
+    &:active {
+      transform: translateY(1px);
+    }
+
+    // The link takes MoJ's focus style; the card, being the target, also
+    // shows the focus colour round its edge.
+    .app-card__link:focus {
+      @include govuk-focused-text;
+    }
+
+    &:focus-within {
+      outline: $govuk-focus-width solid govuk-functional-colour(focus);
+      outline-offset: 0;
+    }
+  }
+
 }
 
 // Reserve space below the page content so the last section isn't

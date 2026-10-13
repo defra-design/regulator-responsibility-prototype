@@ -1,0 +1,59 @@
+{# ============================================================
+   2.1 regulator index — the services, in a choice of layout.
+
+   Design options for the regulator index, compared at
+   /docs/cdp-across-journeys/design-options/regulator-index-layout-design-options.
+   The seven services and their descriptions are option 2's, word for word
+   (regulator-index.njk); only the layout differs.
+
+   Import with context, so the page's base and a21 resolve:
+     {% import "v3/cdp-migration__allocation/includes/service-links.njk" as services with context %}
+     {{ services.render("service-list") }}   option A, links in a three-column grid
+     {{ services.render("cards") }}          option B, MoJ cards
+
+   Each service name is a level 2 heading, so the page can be scanned by
+   heading. The visible page heading stays hidden, as on option 2. Both lists
+   carry role="list": with their bullets removed, Safari would not otherwise
+   announce them as lists.
+   ============================================================ #}
+
+{% macro render(layout) %}
+  {% set _services = [
+    { href: base + "/manage-account/index", name: "Manage your account", description: "Add or remove team members from your account" },
+    { href: base + "/approved-persons/index", name: "Manage applications for approved and delegated people", description: "View, accept or reject applications for approved and delegated persons" },
+    { href: base + "/registration/index", name: "Manage registration submissions", description: "View, accept or reject registration application submissions" },
+    { href: base + "/packaging-data/index", name: "Manage packaging data submissions", description: "View, accept or reject packaging data submissions" },
+    { href: base + "/organisation-details/index", name: "Manage organisation details submissions", description: "View, accept or reject organisation details submissions" },
+    { href: base + "/manage-organisation/index", name: "Manage organisation and their approved person", description: "Remove or invite approved persons" },
+    { href: base + "/certificates-of-compliance/" + a21.persona + "/certificates" + ("#pending" if a21.isAdmin else ""), name: "View certificates and statements of compliance", description: "View, accept or cancel certificates and statements of compliance" }
+  ] %}
+
+  {% if layout == "cards" %}
+    {# Option B — MoJ card, clickable: the whole card is the link's target. #}
+    <ul class="govuk-grid-row app-card-group" role="list">
+      {% for s in _services %}
+        <li class="govuk-grid-column-one-third app-card-group__item">
+          <div class="app-card app-card--clickable">
+            <h2 class="govuk-heading-m app-card__heading">
+              <a class="govuk-link govuk-link--no-visited-state app-card__link" href="{{ s.href }}">{{ s.name }}</a>
+            </h2>
+            <p class="govuk-body app-card__description">{{ s.description }}</p>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    {# Option A — a keyline above each service, the name as a bold link with a
+       chevron, the description beneath. #}
+    <ul class="govuk-grid-row app-service-list" role="list">
+      {% for s in _services %}
+        <li class="govuk-grid-column-one-third app-service-list__item">
+          <h2 class="govuk-heading-s app-service-list__heading">
+            <a class="govuk-link govuk-link--no-visited-state app-service-list__link" href="{{ s.href }}">{{ s.name }}</a>
+          </h2>
+          <p class="govuk-body app-service-list__description">{{ s.description }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endmacro %}
