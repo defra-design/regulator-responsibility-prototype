@@ -2,11 +2,8 @@
 
 {# 2.1: option 2's regulator index, word for word. Every section opens inside
    this folder, as the admin user or the basic user (?persona= on any page).
-
-   Certificates and statements of compliance is the exception. Option 2's
-   certificates list is main's list, and main with allocation already exists
-   as the CSoC allocation journey, so the link opens that journey as the same
-   person rather than building it a second time. #}
+   Certificates open 2.1's own instance of the CSoC allocation journey, whose
+   pages carry the persona in their path. #}
 
 {% block pageTitle %}
   pEPR: Regulators' Service – pEPR – GOV.UK
@@ -50,7 +47,7 @@
         <p class="govuk-body govuk-!-margin-top-2">Remove or invite approved persons</p>
       </li>
       <li>
-        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="/{{ version }}/certificates-of-compliance/allocation/{{ a21.persona }}/certificates{{ '#pending' if a21.isAdmin }}">View certificates and statements of compliance</a>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/certificates-of-compliance/{{ a21.persona }}/certificates{{ '#pending' if a21.isAdmin }}">View certificates and statements of compliance</a>
         {# The separate reporting page is archived. Reporting now sits inside
            this workflow — the certificates list carries the Cancelled tab and
            the report download — so there is nothing to link to beside it. #}

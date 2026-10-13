@@ -91,6 +91,10 @@ function personaMiddleware (urlBase) {
   return function (req, res, next) {
     var data = req.session.data
     if (PERSONAS[req.query.persona]) data[PERSONA_KEY] = req.query.persona
+    // The certificates pages carry the persona in their path, as the CSoC
+    // allocation journey does, so the path decides there.
+    var inPath = req.path.match(/\/(admin-user|basic-user)(\/|$)/)
+    if (inPath) data[PERSONA_KEY] = inPath[1]
     if (!PERSONAS[data[PERSONA_KEY]]) data[PERSONA_KEY] = 'admin-user'
     var persona = data[PERSONA_KEY]
     var user = PERSONAS[persona]

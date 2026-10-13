@@ -51,10 +51,25 @@ and case notes on detail pages, and the Compare data button.
 
 ## Certificates and statements of compliance
 
-Not copied. Option 2's certificates list is main's list, and main with
-allocation already exists as the CSoC allocation journey. The regulator index
-opens `/v3/certificates-of-compliance/allocation/<persona>/certificates` as the
-same person.
+Option 2's certificates list is main's list, and main with allocation already
+exists as the CSoC allocation journey. So 2.1 runs its own instance of that
+journey's code, `createCsocAllocation()` in `app/routes/v3/allocation.js`,
+under this folder's URLs and with its own session keys (`a21-csoc-*`). It
+renders the same templates and shared components. Only the admin user and
+basic user journeys and bulk distribute are registered.
+
+| Persona | List |
+|---------|------|
+| Admin user | `/v3/cdp-migration__allocation/certificates-of-compliance/admin-user/certificates` |
+| Basic user | `/v3/cdp-migration__allocation/certificates-of-compliance/basic-user/certificates` |
+
+The pages in `certificates-of-compliance/` here are thin wrappers that extend
+or include the CSoC allocation journey's pages. The list pages carry option
+2's "Back to home" link to this folder's regulator index; the detail pages
+link back to 2.1's lists. These pages carry the persona in their path, so the
+path sets 2.1's persona. The CSoC report download, the cancelled-submission
+snapshot and the cancellation email still open main's pages, as they do from
+the CSoC allocation journey.
 
 ## Manage your account and Manage organisation
 
@@ -66,7 +81,8 @@ allocated.
 | What | Where |
 |------|-------|
 | Routes | `app/routes/v3/cdp-migration-allocation.js`, a copy of option 2's `cdp-migration.js` with allocation wired in |
-| Allocation, once for every section | `app/lib/cdp-allocation-layer.js`: persona switch, seeded allocations, panel figures, own-work tabs, and the assign, assign to me, unassign, assign by count and distribute routes |
+| Certificates | `createCsocAllocation()` in `app/routes/v3/allocation.js`, the CSoC allocation journey's own code, run as a second instance |
+| Allocation, once for every other section | `app/lib/cdp-allocation-layer.js`: persona switch, seeded allocations, panel figures, own-work tabs, and the assign, assign to me, unassign, assign by count and distribute routes |
 | What allocation adds to a table | `includes/allocation-cells.njk`: the checkbox, Assigned to and Status cells, and the buttons |
 | Panel and messages | `includes/allocation-panel.njk` and `includes/allocation-messages.njk`, wrapping the shared allocation panel and banners in `app/views/v3/includes/allocation/` |
 | Assign, assign by count, distribute screens | The shared ones in `app/views/v3/includes/allocation/` |

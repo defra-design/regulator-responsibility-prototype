@@ -15,9 +15,10 @@
 //     in option 2
 //   - the registration list's two filter design variants are option 2's
 //     alone and are not carried across
-//   - certificates and statements of compliance are not copied: option 2's
-//     list is main's, and main with allocation is the CSoC allocation journey,
-//     which the regulator index opens as the same person
+//   - certificates and statements of compliance are not option 2's pages:
+//     option 2's list is main's, and main with allocation is the CSoC
+//     allocation journey, so 2.1 runs its own instance of that journey (see
+//     createCsocAllocation below) under this folder's URLs and session keys
 //
 // Exports: registerCdpMigrationAllocationRoutes
 // ============================================
@@ -26,6 +27,7 @@ var allSubmissions = require('../../data/submissions.json')
 var accountUsers = require('../../data/account-users.json')
 var allOrganisations = require('../../data/organisations.json')
 var allocationLayer = require('../../lib/cdp-allocation-layer')
+var csocAllocation = require('./allocation')
 
 var version = 'v3'
 var BASE = '/cdp-migration__allocation'
@@ -1471,6 +1473,25 @@ function registerCdpMigrationAllocationRoutes (router) {
   // Every page in the folder runs as the admin user or the basic user.
   router.use(BASE, allocationLayer.personaMiddleware('/' + version + BASE))
 
+  // Certificates and statements of compliance: 2.1's own instance of the CSoC
+  // allocation journey — the same code and templates, under this folder's URLs,
+  // with its own session keys. Only the admin user and basic user journeys and
+  // the bulk distribute screens; the scenario pages, regulator index, panel
+  // variant and the other operating models stay with the CSoC journey. Its
+  // pages are thin wrappers in certificates-of-compliance/ in this folder.
+  csocAllocation.createCsocAllocation({
+    routeRoot: BASE + '/certificates-of-compliance',
+    keyPrefix: 'a21-csoc-',
+    statusOverridesKey: 'a21-csoc-status-overrides',
+    onPersona: function (req, key) {
+      req.session.data['a21-persona'] = key === 'team-lead' ? 'admin-user' : 'basic-user'
+    },
+    routeFilter: function (path) {
+      if (/\/(scenario|regulator-index|certificates-hybrid-panel)$/.test(path)) return false
+      return /\/certificates-of-compliance\/(admin-user|basic-user|distribute-settings|distribute-review)(\/|$)/.test(path)
+    }
+  }).register(router)
+
   regAllocation.register(router, BASE + '/registration')
   pdAllocation.register(router, BASE + '/packaging-data')
   apAllocation.register(router, BASE + '/approved-persons')
@@ -1581,9 +1602,6 @@ function registerCdpMigrationAllocationRoutes (router) {
 
     res.redirect(ACC_LIST_URL)
   })
-
-  // Certificates and statements of compliance are not rebuilt here: the
-  // regulator index opens the CSoC allocation journey as the same person.
 
   // ------------------------------------------
   // Registration — Pending / Queried / Granted / Refused
