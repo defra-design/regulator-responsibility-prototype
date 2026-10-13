@@ -17,7 +17,8 @@
      wf.activityHeading  overrides the section heading, for a workflow whose
                      cases are not submissions ("Application history")
      addCommentUrl   POST endpoint for the add-note form
-     recordId        value for the hidden id field on the form
+     recordId        value for the hidden id field on the form, which is
+                     named wf.idParam (orgId where no workflow is given)
      showViewColumn  render the third column linking each event to the
                      submission it was taken on
      commentError
@@ -35,7 +36,7 @@
 {% endif %}
 
 <form method="post" action="{{ addCommentUrl }}" novalidate>
-  <input type="hidden" name="orgId" value="{{ recordId }}">
+  <input type="hidden" name="{{ wf.idParam or 'orgId' }}" value="{{ recordId }}">
   {{ govukTextarea({
     name: "comment-text",
     id: "comment-text",

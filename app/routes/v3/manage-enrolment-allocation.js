@@ -900,7 +900,7 @@ function registerManageEnrolmentAllocationRoutes (router) {
     // hidden id field `orgId`, so accept either rather than making the shared
     // component workflow-aware.
     router.post(routeBase + '/add-note', function (req, res) {
-      var id = req.body.ref || req.body.orgId
+      var id = req.body[WF.idParam] || req.body.ref || req.body.orgId
       var text = req.body['comment-text']
       var currentUser = req.session.data['currentUser'] || {}
       var detailsUrl = journeyBase + '/application-details?id=' + encodeURIComponent(id)

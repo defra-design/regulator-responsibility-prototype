@@ -5,8 +5,11 @@
    certificates is in the workflow config, not here.
      - showDistributeButton: true (bulk Assign)
      - allocation-first panel (to assign / assigned + Team workload)
-     - per-tab CSV download, and Assign / Unassign on search results
+     - Assign / Unassign on search results
+     - the report download above the tabs and the Cancelled tab, both main's
+       own components, hooked in through aboveTabsInclude and extraTabs
    Multi-select on each tab: Assign, Assign to me, Unassign.
+   No per-tab "Download list (CSV)" here: that stays on main and CDP only.
    ============================================================ #}
 {% extends "layouts/" + version + ".njk" %}
 
@@ -25,12 +28,15 @@
   {# Admin users can assign or unassign a searched submission straight from the
      results — the actions reuse the assign picker and inline unassign flows. #}
   {% set searchAllocationActions = true %}
-  {# One download of the whole population, above the tabs, in place of the
-     per-tab CSVs — the reporting design main carries. The per-tab links came
-     off because three of the four overlap and none of them answered a question
-     about the year as a whole. The export route itself is unchanged and still
-     reachable; nothing on this page links to it now. #}
-  {% set reportDownloadHref = "/" + version + "/certificates-of-compliance/main/export-all?producer-type=" + producerType %}
+  {# The deadline banner main shows once the submission deadline has passed —
+     same wording, same place. #}
+  {% set listNoticeText = "The submission deadline of 31 January 2027 has passed." if deadlinePassed else "" %}
+  {# The two pieces of this list that are certificates' own, not allocation's:
+     the report download above the tabs and the Cancelled tab. The shared
+     tabs component knows nothing about either — it renders whatever the
+     calling page names here, so another process can hook in its own. #}
+  {% set aboveTabsInclude = "v3/certificates-of-compliance/allocation/includes/report-download.njk" %}
+  {% set extraTabs = [{ id: "cancelled", label: "Cancelled", count: cancellationsTab.count, include: "v3/certificates-of-compliance/allocation/includes/cancelled-tab-panel.njk" }] if cancellationsTab else [] %}
   {# Live panel: the allocation-first design (Option 6). Other panel variants
      are kept as includes and compared in
      /docs/certificates-of-compliance/design-options/allocation-panel-design-options #}

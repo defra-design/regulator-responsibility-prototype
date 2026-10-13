@@ -19,6 +19,10 @@
      mineOnly               render the basic user shape
      showDistributeButton   render the bulk Assign button on the panel
      allocationPanelInclude path to the allocation panel to render
+     listNoticeText         optional standing notice under the heading
+     aboveTabsInclude       optional include rendered above the tabs
+     extraTabs              optional tabs the process adds beyond its status
+                            tabs — see submissions-tabs.njk
 
    Plus everything the route passes: listTabs, successBanner, assignError,
    search vars, currentUserId, activeTab, subNavValue.
@@ -29,6 +33,15 @@
 
     {% if listCaption %}<span class="govuk-caption-l">{{ listCaption }}</span>{% endif %}
     <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">{{ listHeading }}</h1>
+
+    {# ── Notice — a standing message about the list as a whole, such as a
+         deadline having passed. The calling page sets the wording. ── #}
+    {% if listNoticeText %}
+      {{ govukNotificationBanner({
+        text: listNoticeText,
+        classes: "govuk-!-margin-bottom-4"
+      }) }}
+    {% endif %}
 
     {# ── Success banner ───────────────────────────── #}
     {% if successBanner %}

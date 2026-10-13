@@ -22,5 +22,6 @@
   {% set journeyBase = "/" + version + "/certificates-of-compliance/allocation/basic-user" %}
   {% set dataSourceId = "caseworker-search-data" %}
   {% set mineOnly = true %}
+  {% set listNoticeText = "The submission deadline of 31 January 2027 has passed." if deadlinePassed else "" %}
   {% include "v3/includes/allocation/list-body.njk" %}
 {% endblock %}

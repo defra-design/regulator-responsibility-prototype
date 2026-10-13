@@ -22,6 +22,8 @@
   {% set dataSourceId = "team-lead-search-data" %}
   {% set showDistributeButton = true %}
   {% set showProducerTypeSubNav = true %}
+  {% set listNoticeText = "The submission deadline of 31 January 2027 has passed." if deadlinePassed else "" %}
+  {% set extraTabs = [{ id: "cancelled", label: "Cancelled", count: cancellationsTab.count, include: "v3/certificates-of-compliance/allocation/includes/cancelled-tab-panel.njk" }] if cancellationsTab else [] %}
   {% set allocationPanelInclude = "v3/certificates-of-compliance/allocation/includes/allocation-panel-block--hybrid.njk" %}
   {% include "v3/includes/allocation/list-body.njk" %}
 {% endblock %}

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+  <title>Allocation journeys against main: consistency audit</title>
+  <meta name="description" content="Side by side, screen by screen: the admin user and basic user allocation journeys against the signed-off main certificates design, after the 13 October 2026 catch-up — content, cancellation, cancelled submissions and the current year section.">
+  <meta name="artifact-type" content="audit">
+  <meta name="artifact-date" content="2026-10-13">
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+  <style>
+    .app-doc, .app-doc * { font-family: arial, sans-serif; }
+    .govuk-table__head .govuk-table__row { background: #f3f2f1; }
+    .govuk-table__header, .govuk-table__cell { padding-left: 10px; }
+    .shot { margin: 30px 0 40px; }
+    .shot img { display: block; box-sizing: border-box; width: 100%; height: auto; padding: 20px; background: #fff; border: 1px solid #b1b4b6; }
+    .shot figcaption { margin-top: 10px; font-size: 16px; color: #505a5f; }
+    .compare .shot { margin: 0; }
+    .compare td { vertical-align: top; width: 50%; }
+    .compare th { width: 50%; }
+    .status { display: inline-block; font-size: 14px; font-weight: 700; padding: 1px 8px; border-radius: 3px; }
+    .status--good { background: #cce2d8; color: #00703c; }
+    .status--warn { background: #fcd7b3; color: #b35900; }
+    .status--bad { background: #f6d7d2; color: #d4351c; }
+  </style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+  <!-- docs-chrome -->
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">Notes and thinking</strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+    <a href="/docs" class="govuk-back-link">&larr; All notes</a>
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#summary">Summary</a></li>
+              <li class="moj-side-navigation__item"><a href="#what-changed">What changed on allocation</a></li>
+              <li class="moj-side-navigation__item"><a href="#list">The list</a></li>
+              <li class="moj-side-navigation__item"><a href="#cancelled-submissions">Cancelled submissions</a></li>
+              <li class="moj-side-navigation__item"><a href="#details">Certificate details</a></li>
+              <li class="moj-side-navigation__item"><a href="#current-year">Current year and Activity</a></li>
+              <li class="moj-side-navigation__item"><a href="#cancellation">Cancellation journey</a></li>
+              <li class="moj-side-navigation__item"><a href="#deliberate">Deliberate differences</a></li>
+              <li class="moj-side-navigation__item"><a href="#open">Open questions</a></li>
+            </ol>
+          </nav>
+        </div>
+        <div class="govuk-grid-column-three-quarters">
+
+          <span class="govuk-caption-xl">Certificates of compliance · 13 October 2026</span>
+          <h1 class="govuk-heading-xl">Allocation journeys against main: consistency audit</h1>
+
+          <section id="summary">
+            <h2 class="govuk-heading-l">Summary</h2>
+            <p class="govuk-body">The admin user and basic user allocation journeys were brought up to date with <code>main/</code>, the signed-off certificates design, and every screen the two share was then compared side by side. Left is main; right is the allocation admin user (the basic user renders the same body).</p>
+            <p class="govuk-body"><strong>Result.</strong> Every shared screen now carries main's content word for word. The only differences left are allocation's own: the allocation panel, the Assigned to column, the tab order, and the Activity timeline standing where main has its Current year table. Those are listed under <a class="govuk-link" href="#deliberate">deliberate differences</a>, with two things that need a decision under <a class="govuk-link" href="#open">open questions</a>.</p>
+            <p class="govuk-body">Method: every page below was captured as rendered HTML before and after the change and diffed, with whitespace collapsed to what a browser shows. Only the differences listed under "What changed" appeared. The visible copy inside <code>&lt;main&gt;</code> was then diffed against the matching main page.</p>
+          </section>
+
+          <section id="what-changed">
+            <h2 class="govuk-heading-l">What changed on allocation</h2>
+            <table class="govuk-table">
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Screen</th>
+                  <th scope="col" class="govuk-table__header">Allocation before</th>
+                  <th scope="col" class="govuk-table__header">Allocation now (as main)</th>
+                  <th scope="col" class="govuk-table__header">Main since</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Cancel certificate, reason page</td><td class="govuk-table__cell">Heading had no question mark. Scheme statements read "Producer can meet…", "Producer requested to cancel", "the producer resubmitted packaging data" and "Certificate submitted". Hint said "time to buy PRNs".</td><td class="govuk-table__cell">"Why are you cancelling X's statement?" Labels follow the organisation type: "Compliance scheme can meet recycling obligations", "Compliance scheme requested to cancel", "the compliance scheme resubmitted…", "Statement submitted…". Hint reads "time to acquire PRNs or PERNs".</td><td class="govuk-table__cell">25 June 2026</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Cancel certificate, check page</td><td class="govuk-table__cell">"…and email the person who submitted it from the report packaging data service."</td><td class="govuk-table__cell">"…and email the person who submitted it."</td><td class="govuk-table__cell">May 2026</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Certificate details, Declaration</td><td class="govuk-table__cell">Section missing on a not-submitted certificate.</td><td class="govuk-table__cell">Section always shows; "No data" when not submitted.</td><td class="govuk-table__cell">16 July 2026</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Certificate details, Regulation 43</td><td class="govuk-table__cell">Extra top margin on the heading, no rule before Declaration.</td><td class="govuk-table__cell">Main's spacing and rules.</td><td class="govuk-table__cell">May 2026</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Certificate details, status block</td><td class="govuk-table__cell">Date submitted showed the date only.</td><td class="govuk-table__cell">"15 December 2026 at 12:55", derived the way main derives it.</td><td class="govuk-table__cell">Long-standing</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Certificate details, Activity timeline</td><td class="govuk-table__cell">The bold lead of every system event rendered empty ("by David Wilson" with nothing before it). Lost on 9 September 2026 when the timeline became a shared component that takes its wording from the route.</td><td class="govuk-table__cell">"Certificate of compliance submitted", "Accepted certificate", "Cancelled statement", "Unassigned", as the timeline read before 9 September.</td><td class="govuk-table__cell">Regression fixed</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Certificate details, banners and link</td><td class="govuk-table__cell">Accept and cancel banners without main's full stops; no link to the cancellation email on a cancelled record.</td><td class="govuk-table__cell">Main's banners; "View the email sent to X" on a cancelled record.</td><td class="govuk-table__cell">May 2026</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">List, search results (direct producers)</td><td class="govuk-table__cell">No Percentage met column.</td><td class="govuk-table__cell">Organisation name, ID, Submission status, Recycling obligations, Percentage met, Date submitted, as main.</td><td class="govuk-table__cell">May 2026</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">List, deadline banner</td><td class="govuk-table__cell">Never shown.</td><td class="govuk-table__cell">"The submission deadline of 31 January 2027 has passed." once the deadline has passed, as main.</td><td class="govuk-table__cell">May 2026</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">List, sub-navigation</td><td class="govuk-table__cell">Sat tight under the search panel.</td><td class="govuk-table__cell">Main's spacing above it. Also on the three caseworking lists, which render the same component.</td><td class="govuk-table__cell">May 2026</td></tr>
+              </tbody>
+            </table>
+            <p class="govuk-body">Unchanged by this work and already identical to main: the Cancelled tab (one macro, one row builder), the report download button, the status block, the Recycling obligations table, Previous years, the accept page, the cancellation email preview, and the period report.</p>
+          </section>
+
+          <section id="list">
+            <h2 class="govuk-heading-l">The list</h2>
+            <p class="govuk-body">Same columns, same tags, same empty states and same dates on every status tab. Allocation adds an Assigned to column, a checkbox column and the action buttons, and leads with Assigned to me and Not submitted because that is the allocation job.</p>
+            <table class="govuk-table compare">
+              <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Main</th><th scope="col" class="govuk-table__header">Allocation, admin user</th></tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><figure class="shot"><img src="/public/images/docs/allocation-vs-main/main-list-dp-pending.png" alt="Main list, direct producers, Pending tab"><figcaption>Direct producers, Pending</figcaption></figure></td>
+                  <td class="govuk-table__cell"><figure class="shot"><img src="/public/images/docs/allocation-vs-main/alloc-list-dp-pending.png" alt="Allocation list, direct producers, Pending tab"><figcaption>Direct producers, Pending</figcaption></figure></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><figure class="shot"><img src="/public/images/docs/allocation-vs-main/main-list-cs-pending.png" alt="Main list, compliance schemes, Pending tab"><figcaption>Compliance schemes, Pending</figcaption></figure></td>
+                  <td class="govuk-table__cell"><figure class="shot"><img src="/public/images/docs/allocation-vs-main/alloc-list-cs-pending.png" alt="Allocation list, compliance schemes, Pending tab"><figcaption>Compliance schemes, Pending</figcaption></figure></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><figure class="shot"><img src="/public/images/docs/allocation-vs-main/main-search-dp.png" alt="Main search results for aston"><figcaption>Search results, direct producers</figcaption></figure></td>
+                  <td class="govuk-table__cell"><figure class="shot"><img src="/public/images/docs/allocation-vs-main/alloc-search-dp.png" alt="Allocation search results for aston"><figcaption>Search results, direct producers. Percentage met now present; Assigned to and Action are allocation's own.</figcaption></figure></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><figure class="shot"><img src="/public/images/docs/allocation-vs-main/main-header-dp.png" alt="Main list page, whole page"><figcaption>Whole page</figcaption></figure></td>
+                  <td class="govuk-table__cell"><figure class="shot"><img src="/public/images/docs/allocation-vs-main/alloc-header-dp.png" alt="Allocation list page, whole page"><figcaption>Whole page. The allocation panel and Team workload sit between the sub-navigation and the tabs.</figcaption></figure></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="cancelled-submissions">
+            <h2 class="govuk-heading-l">Cancelled submissions</h2>
+            <p class="govuk-body">The Cancelled tab is one macro and one row builder shared with main, so it is the same table: one row per cancellation, Date submitted, Date cancelled, Cancelled by, Reason, and the re-submission's status on the most recent row. Allocation shows no per-tab CSV link, by decision (the CSV stays on main and CDP). A cancelled submission opens main's cancelled-submission page from both journeys, so that page has one definition.</p>
+            <table class="govuk-table compare">
+              <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Main</th><th scope="col" class="govuk-table__header">Allocation, admin user</th></tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><figure class="shot"><img src="/public/images/docs/allocation-vs-main/main-list-dp-cancelled.png" alt="Main Cancelled tab"><figcaption>Cancelled tab</figcaption></figure></td>
+                  <td class="govuk-table__cell"><figure class="shot"><img src="/public/images/docs/allocation-vs-main/alloc-list-dp-cancelled.png" alt="Allocation Cancelled tab"><figcaption>Cancelled tab</figcaption></figure></td>
+                </tr>
+              </tbody>
+            </table>
+            <figure class="shot"><img src="/public/images/docs/allocation-vs-main/main-cancelled-submission.png" alt="The cancelled submission page"><figcaption>The cancelled submission page both journeys open (main/cancelled-submission).</figcaption></figure>
+          </section>
+
+          <section id="details">
+            <h2 class="govuk-heading-l">Certificate details</h2>
+            <p class="govuk-body">All four allocation personas now render one body, built from main's section by section: banners, caption and heading, the freshness inset, the status block, Regulation 43, Declaration, Recycling obligations, Previous years. The visible copy of each pair below is identical apart from the Current year section, covered next.</p>
+            <table class="govuk-table compare">
+              <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Main</th><th scope="col" class="govuk-table__header">Allocation, admin user</th></tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><figure class="shot"><img src="/public/images/docs/allocation-vs-main/main-detail-dp-pending.png" alt="Main details, pending direct producer"><figcaption>Direct producer, pending</figcaption></figure></td>
+                  <td class="govuk-table__cell"><figure class="shot"><img src="/public/images/docs/allocation-vs-main/alloc-detail-dp-pending.png" alt="Allocation details, pending direct producer"><figcaption>Direct producer, pending</figcaption></figure></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><figure class="shot"><img src="/public/images/docs/allocation-vs-main/main-detail-cs.png" alt="Main details, compliance scheme"><figcaption>Compliance scheme, accepted</figcaption></figure></td>
+                  <td class="govuk-table__cell"><figure class="shot"><img src="/public/images/docs/allocation-vs-main/alloc-detail-cs.png" alt="Allocation details, compliance scheme"><figcaption>Compliance scheme, accepted</figcaption></figure></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><figure class="shot"><img src="/public/images/docs/allocation-vs-main/main-detail-dp-notsub.png" alt="Main details, submission owed after a cancellation"><figcaption>Direct producer, the submission owed after a cancellation. Declaration reads No data.</figcaption></figure></td>
+                  <td class="govuk-table__cell"><figure class="shot"><img src="/public/images/docs/allocation-vs-main/alloc-detail-dp-notsub.png" alt="Allocation details, submission owed after a cancellation"><figcaption>Direct producer, the submission owed after a cancellation. Declaration now reads No data, as main.</figcaption></figure></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><figure class="shot"><img src="/public/images/docs/allocation-vs-main/main-detail-dp-cancelled.png" alt="Main details, producer cancelled twice"><figcaption>Direct producer cancelled twice, current record</figcaption></figure></td>
+                  <td class="govuk-table__cell"><figure class="shot"><img src="/public/images/docs/allocation-vs-main/alloc-detail-dp-cancelled.png" alt="Allocation details, producer cancelled twice"><figcaption>Direct producer cancelled twice, current record</figcaption></figure></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="current-year">
+            <h2 class="govuk-heading-l">Current year and Activity</h2>
+            <p class="govuk-body">This is the one section where the two journeys differ by design. Main's Current year table lists the year's decisions: date actioned, action, by, reason, and a View submission link that opens the cancelled snapshot in a new tab. Allocation has no Current year table. Its Activity timeline carries the same submission events with the same View submission links, and adds assignments and case notes, which main does not have.</p>
+            <p class="govuk-body">Two things to note. First, the Activity timeline is built from the certificate's submission history, so a submission that is currently Accepted appears as an event only where that acceptance is in the history; on the scheme example below, main's Current year shows the acceptance and the cancellation, Activity shows the cancellation alone. Second, Activity writes times as "3:58pm" where Current year writes "15:58".</p>
+            <table class="govuk-table compare">
+              <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Main: Current year</th><th scope="col" class="govuk-table__header">Allocation: Activity (Submission history)</th></tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><figure class="shot"><img src="/public/images/docs/allocation-vs-main/main-current-year.png" alt="Main Current year section"><figcaption>Producer cancelled twice</figcaption></figure></td>
+                  <td class="govuk-table__cell"><figure class="shot"><img src="/public/images/docs/allocation-vs-main/alloc-submission-history.png" alt="Allocation Activity section"><figcaption>Same producer. Event labels restored by this change.</figcaption></figure></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="cancellation">
+            <h2 class="govuk-heading-l">Cancellation journey</h2>
+            <p class="govuk-body">Reason page, check page and email preview now mirror main word for word; only the back links are the journey's own. The scheme example shows the labels that were wrong before: allocation said "Producer" and "Certificate" to a compliance scheme.</p>
+            <table class="govuk-table compare">
+              <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Main</th><th scope="col" class="govuk-table__header">Allocation</th></tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><figure class="shot"><img src="/public/images/docs/allocation-vs-main/main-cancel-cs.png" alt="Main cancel reason page, compliance scheme"><figcaption>Compliance scheme</figcaption></figure></td>
+                  <td class="govuk-table__cell"><figure class="shot"><img src="/public/images/docs/allocation-vs-main/alloc-cancel-cs.png" alt="Allocation cancel reason page, compliance scheme"><figcaption>Compliance scheme, admin user</figcaption></figure></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><figure class="shot"><img src="/public/images/docs/allocation-vs-main/main-cancel-dp.png" alt="Main cancel reason page, direct producer"><figcaption>Direct producer</figcaption></figure></td>
+                  <td class="govuk-table__cell"><figure class="shot"><img src="/public/images/docs/allocation-vs-main/alloc-cancel-dp.png" alt="Allocation cancel reason page, direct producer"><figcaption>Direct producer, basic user</figcaption></figure></td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="govuk-body">Carried across from main as it stands, so worth a content designer's eye on main itself: the scheme hint renders "Statement submitted  with time to acquire PRNs or PERNs" with a double space, because the "as not met" phrase is dropped for schemes; and the radios carry an empty hint.</p>
+          </section>
+
+          <section id="deliberate">
+            <h2 class="govuk-heading-l">Deliberate differences</h2>
+            <table class="govuk-table">
+              <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Where</th><th scope="col" class="govuk-table__header">Main</th><th scope="col" class="govuk-table__header">Allocation</th><th scope="col" class="govuk-table__header">Why</th></tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">List, tab order</td><td class="govuk-table__cell">Pending, Accepted, Cancelled, Not submitted</td><td class="govuk-table__cell">Assigned to me, Not submitted, Pending, Accepted, Cancelled</td><td class="govuk-table__cell">The allocation job leads with the user's own work and the pool to allocate from.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">List, default sort</td><td class="govuk-table__cell">Pending and Accepted by date, newest first</td><td class="govuk-table__cell">Pending by Assigned to, unassigned first; Accepted by date, oldest first</td><td class="govuk-table__cell">Unassigned work at the top of the queue the admin user allocates from.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">List, extra columns and actions</td><td class="govuk-table__cell">None</td><td class="govuk-table__cell">Assigned to, checkbox column, Assign / Assign to me / Unassign, allocation panel, Team workload</td><td class="govuk-table__cell">Allocation.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">List, per-tab CSV</td><td class="govuk-table__cell">Download list (CSV) on every tab</td><td class="govuk-table__cell">None</td><td class="govuk-table__cell">Decision of 7 October 2026: the per-tab CSV stays on main and CDP only.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Details, Current year</td><td class="govuk-table__cell">Current year table</td><td class="govuk-table__cell">Activity timeline with case notes</td><td class="govuk-table__cell">See the section above; this is the one to confirm.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Details, actions</td><td class="govuk-table__cell">Accept and Cancel open main's pages</td><td class="govuk-table__cell">Accept and Cancel open this journey's pages, which mirror main's</td><td class="govuk-table__cell">The user stays inside the allocation journey.</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="open">
+            <h2 class="govuk-heading-l">Open questions</h2>
+            <ol class="govuk-list govuk-list--number">
+              <li><strong>List heading.</strong> Main says "View certificates and statements of compliance"; allocation says "Certificates and statements of compliance". Both have read this way since May 2026. Which should the allocation lists use?</li>
+              <li><strong>Current year on allocation.</strong> Should the allocation detail pages also carry main's Current year table above the Activity timeline, so the year's decisions read the same on both, or does Activity stand in for it?</li>
+              <li><strong>Assign and distribute pages.</strong> The four pages exist twice with different wording: the certificates journey's own copies and the shared copies the three caseworking journeys render ("Confirm" against "Confirm assignment"; "Who do you want to assign these 3 submissions to?" against "Who should these 3 submissions be assigned to?"; "Review what you are assigning" against "Review bulk assignment"; "Workload / To assign" against "Current workload / Submissions to assign"). One wording has to win before the copies can be folded into one.</li>
+              <li><strong>Basic user tab labels.</strong> Certificates say "To action" and "Completed"; the other three processes say "Submissions to action" and "Completed submissions".</li>
+            </ol>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

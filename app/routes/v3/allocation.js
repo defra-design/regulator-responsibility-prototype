@@ -390,6 +390,21 @@ function addSubmissionLinks (items, events, cert, urls) {
   })
 }
 
+// The bold lead for each system event on the Activity timeline. The shared
+// component (v3/includes/allocation/activity.njk) takes these from the route
+// so the wording can follow the document type: a scheme's statement, a
+// producer's certificate. "Assigned to <name>" is composed by the component.
+function activityLabelsFor (cert) {
+  var docType = cert && cert.type === 'compliance-scheme' ? 'Statement' : 'Certificate'
+  var docTypeLower = docType.toLowerCase()
+  return {
+    submitted: docType + ' of compliance submitted',
+    unassigned: 'Unassigned',
+    accepted: 'Accepted ' + docTypeLower,
+    cancelled: 'Cancelled ' + docTypeLower
+  }
+}
+
 function buildActivityFor (req, orgId, cert, urls) {
   var items = []
 
@@ -603,6 +618,21 @@ function enrichCertificates (sessionOverrides) {
       obligationPercent = override.obligationPercent
     }
 
+    // Generate a stable submission time from orgId if not set — the same
+    // derivation main-coc.js makes, so the status block reads "15 December
+    // 2026 at 12:55" on both journeys.
+    var submissionTime = cert.submissionTime
+    if (!submissionTime && cert.submissionStatus === 'Submitted') {
+      var hash = 0
+      for (var i = 0; i < cert.orgId.length; i++) {
+        hash = ((hash << 5) - hash) + cert.orgId.charCodeAt(i)
+        hash = hash & hash
+      }
+      var hours = Math.abs(hash % 10) + 8 // 08–17
+      var minutes = Math.abs((hash >> 4) % 60)
+      submissionTime = ('0' + hours).slice(-2) + ':' + ('0' + minutes).slice(-2)
+    }
+
     // Reg 43(3)(c) is the recycling obligation, so a compliance scheme
     // that hasn't met its recycling obligations cannot be compliant with
     // reg 43 overall — cascade the failure regardless of the source value.
@@ -615,6 +645,7 @@ function enrichCertificates (sessionOverrides) {
       obligationStatus: obligationStatus,
       obligationPercent: obligationPercent,
       breakdown: breakdown,
+      submissionTime: submissionTime,
       reg43Status: reg43Status
     })
   })
@@ -1648,6 +1679,7 @@ function registerM3AllocationRoutes (router) {
       complianceSchemeCount: complianceSchemeCount,
       successBanner: successBanner,
       assignError: assignError,
+      deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
       version: version
     }))
   }
@@ -2037,6 +2069,7 @@ function registerM3AllocationRoutes (router) {
       deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
       comments: getCommentsFor(req, orgId),
       activity: buildActivityFor(req, orgId, cert, submissionUrlsFor(cert, journeyBaseFor('admin-user'))),
+      activityLabels: activityLabelsFor(cert),
       commentError: takeCommentError(req),
       isTeamLead: true,
       addCommentUrl: '/' + version + '/certificates-of-compliance/allocation/admin-user/add-comment',
@@ -2670,6 +2703,7 @@ function registerM3AllocationRoutes (router) {
       mineSummaryBase: 'submission{n_s} to action',
       mineCaptionText: 'Active submissions',
       mineEmptyText: 'You have no submissions to action.',
+      deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
       version: version
     }))
   })
@@ -2721,6 +2755,7 @@ function registerM3AllocationRoutes (router) {
       deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
       comments: getCommentsFor(req, orgId),
       activity: buildActivityFor(req, orgId, cert, submissionUrlsFor(cert, journeyBaseFor('basic-user'))),
+      activityLabels: activityLabelsFor(cert),
       commentError: takeCommentError(req),
       isTeamLead: false,
       addCommentUrl: '/' + version + '/certificates-of-compliance/allocation/basic-user/add-comment',
@@ -2764,6 +2799,7 @@ function registerM3AllocationRoutes (router) {
     res.render(version + '/certificates-of-compliance/allocation/examples/submission-history', {
       cert: cert,
       activity: buildActivityFor(req, orgId, cert, submissionUrlsFor(cert, journeyBaseFor('admin-user'))),
+      activityLabels: activityLabelsFor(cert),
       isTeamLead: false,
       addCommentUrl: '/' + version + '/certificates-of-compliance/allocation/examples/submission-history-add-comment',
       version: version
@@ -3128,6 +3164,7 @@ function registerM3AllocationRoutes (router) {
       deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
       comments: getCommentsFor(req, orgId),
       activity: buildActivityFor(req, orgId, cert, submissionUrlsFor(cert, journeyBaseFor('self-organising'))),
+      activityLabels: activityLabelsFor(cert),
       isTeamLead: false,
       addCommentUrl: SO_BASE + '/add-comment',
       version: version
@@ -3672,6 +3709,7 @@ function registerM3AllocationRoutes (router) {
       deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
       comments: getCommentsFor(req, orgId),
       activity: buildActivityFor(req, orgId, cert, submissionUrlsFor(cert, journeyBaseFor('preassigned'))),
+      activityLabels: activityLabelsFor(cert),
       isTeamLead: false,
       addCommentUrl: PA_BASE + '/add-comment',
       version: version

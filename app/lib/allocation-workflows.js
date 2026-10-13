@@ -325,9 +325,11 @@ var certificates = {
         { key: 'obligations', kind: 'binary-tag', label: 'Recycling obligations', field: 'obligationStatus', equals: 'met', trueLabel: 'Met', falseLabel: 'Not met' }
       ]
       : [
-        { key: 'obligations', kind: 'binary-tag', label: 'Recycling obligations', field: 'obligationStatus', equals: 'met', trueLabel: 'Met', falseLabel: 'Not met' }
+        { key: 'obligations', kind: 'binary-tag', label: 'Recycling obligations', field: 'obligationStatus', equals: 'met', trueLabel: 'Met', falseLabel: 'Not met' },
+        { key: 'percentage', kind: 'percent', label: 'Percentage met', field: 'obligationPercent' }
       ]
 
+    // The same columns, in the same order, as main's search results.
     return [
       { key: 'name', kind: 'link', label: 'Organisation name', field: 'orgName', hrefField: 'viewUrl' },
       { key: 'orgId', kind: 'text', label: 'Organisation ID', field: 'orgId' },

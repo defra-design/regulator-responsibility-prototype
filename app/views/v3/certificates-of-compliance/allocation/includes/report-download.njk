@@ -1,0 +1,6 @@
+{# The certificates report download, above the allocation list's tabs.
+   Hooked into the shared tabs component through `aboveTabsInclude`; the
+   component itself knows nothing about certificates. Same macro main renders,
+   so the button cannot drift. Reads producerType from the page. #}
+{% from "v3/macros/coc-report-download/macro.njk" import cocReportDownload %}
+{{ cocReportDownload({ href: "/" + version + "/certificates-of-compliance/main/export-all?producer-type=" + producerType }) }}

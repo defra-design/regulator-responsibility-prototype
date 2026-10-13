@@ -10,7 +10,7 @@
 
 **Route file:** `app/routes/v3/allocation.js`
 
-> **Naming:** the two main roles are labelled **Admin user** and **Basic user** in the UI. In the code the personas are still keyed `team-lead` (Admin user) and `caseworker` (Basic user) — folder/URL paths were renamed to `admin-user/` and `basic-user/`, but the persona keys, `currentUser.role`, session keys and shared include file names (e.g. `team-lead-list-body.njk`) were left unchanged.
+> **Naming:** the two main roles are labelled **Admin user** and **Basic user** in the UI. In the code the personas are still keyed `team-lead` (Admin user) and `caseworker` (Basic user) — folder/URL paths were renamed to `admin-user/` and `basic-user/`, but the persona keys, `currentUser.role`, session keys and variable names (e.g. `caseworkerAllocations`) were left unchanged.
 
 ## What this folder explores
 
@@ -39,33 +39,57 @@ Each journey route auto-applies its persona on entry — the first GET in any jo
 
 ## Folder structure
 
+The allocation **components** — list body, tabs, table cells, search panel,
+sub-nav, allocation panel, activity timeline, assign and distribute pages —
+live in `app/views/v3/includes/allocation/` and know nothing about
+certificates. What is certificates' own lives here:
+
 ```
 allocation/
-├── admin-user/                      List + details (uses shared body include)
-├── basic-user/                      "Your tasks" list + details (no self-allocation)
+├── admin-user/                      List + details + report (thin pages over the shared components)
+├── basic-user/                      "Your tasks" list + details
 ├── self-organising/                 List + details — devolved small team (self-assign + self-unassign)
-├── accept-certificate.njk           Accept journey (page 1, used by basic user)
-├── cancel-certificate.njk           Cancel journey (pick reason)
-├── cancel-certificate-check.njk     Cancel journey (check answers + send)
-├── distribute-settings.njk          Admin user bulk distribute (step 1)
-├── distribute-review.njk            Admin user bulk distribute (step 2)
-├── assign.njk                       Admin user bulk individual-assign
+├── preassigned/                     Year-wide allocation journey (see the persona table)
+├── accept-certificate.njk           Accept journey — mirrors main word for word
+├── cancel-certificate.njk           Cancel journey (pick reason) — mirrors main word for word
+├── cancel-certificate-check.njk     Cancel journey (check answers + send) — mirrors main word for word
+├── cancel-certificate-email-preview.njk
+├── distribute-settings.njk          Admin user bulk assign (step 1) — this journey's own copy, see "Open questions"
+├── distribute-review.njk            Admin user bulk assign (step 2) — ditto
+├── admin-user/assign-to-basic-user.njk, assign-count.njk — ditto
 ├── includes/
-│   ├── team-lead-list-body.njk        Shared body for the admin user list page
-│   ├── producer-type-sub-nav.njk      Direct producers / Compliance schemes tabs
-│   ├── activity.njk                   Activity timeline — system events + append-only case notes
-│   ├── detail-action-buttons.njk      Accept / Cancel buttons (allocation flow)
-│   ├── allocation-panel-block.njk     Panel region (live) — wraps allocation-stats + Distribute button
-│   ├── allocation-panel-block--hybrid.njk     Panel region (variant) — two panels: Progress + Allocation pair
-│   ├── allocation-panel-block--by-status.njk  Panel region (variant) — Progress + a status × allocation table
-│   ├── allocation-panel-block--allocation-first.njk  Panel region (live, admin user certificates) — allocation-first overview: To allocate / In progress + basic user active caseload
-│   ├── allocation-stats.njk           Stat panel — status distribution row + totals row
-│   ├── compliance-progress-stats.njk  4-column stat panel
-│   ├── view-toggle.njk                All / Mine sub-nav (admin user only — basic user uses a first "Your tasks" tab instead)
-│   ├── search-panel.njk               Type-ahead organisation search
-│   └── submissions-tabs--allocation.njk  Tabs with "Assigned to" column + optional checkboxes (+ header "select all" for admin user)
+│   ├── certificate-details-body.njk   ONE detail body for all four personas — main's detail-body.njk section for section, plus the Activity timeline and this journey's action buttons
+│   ├── detail-action-buttons.njk      Accept / Cancel buttons routed through journeyBase
+│   ├── report-download.njk            "Download report (Excel)" above the tabs — hooked in via `aboveTabsInclude`
+│   ├── cancelled-tab-panel.njk        The Cancelled tab panel (main's macro) — hooked in via `extraTabs`
+│   ├── allocation-panel-block--hybrid.njk, allocation-panel-block.njk, allocation-stats.njk — the hybrid panel variant, kept for comparison
+│   └── allocation-panel-block--by-status.njk, compliance-progress-stats.njk, view-toggle.njk, email-preview.njk — no longer referenced by any page
 └── archive/                         Iteration-1 data-transfer variants (kept for reference)
 ```
+
+**How a process plugs into the shared list.** A page sets `journeyBase`,
+`dataSourceId`, `allocationPanelInclude` and, where the process has them,
+`listNoticeText` (a standing banner under the heading), `aboveTabsInclude`
+(anything above the tabs) and `extraTabs` (tabs beyond the status tabs, each
+pointing at the include that renders its panel), then includes
+`v3/includes/allocation/list-body.njk`. Everything else — columns, tabs,
+status vocabulary, search columns — is the workflow's entry in
+`app/lib/allocation-workflows.js`.
+
+## Open questions
+
+- The four assign and distribute pages exist twice: this journey's own copies
+  (rendered by `allocation.js`) and the shared copies in
+  `v3/includes/allocation/` (rendered by the three caseworking journeys), with
+  different wording — "Confirm" / "Confirm assignment", "Who do you want to
+  assign … to?" / "Who should … be assigned to?", "Review what you are
+  assigning" / "Review bulk assignment". One wording has to win before the
+  copies can be folded into one.
+- The list heading here is "Certificates and statements of compliance"; main's
+  is "View certificates and statements of compliance".
+- Allocation has no "Current year" submission-history table; the Activity
+  timeline carries the same submission events with their View submission
+  links, plus assignments and notes.
 
 ## Shared session keys
 
@@ -93,14 +117,14 @@ If the team lead later re-allocates the re-submission back to a caseworker, that
 
 ## Basic user list page — "Your tasks" tabs and default sorts
 
-The basic user no longer allocates their own work — the admin user manages allocation — so `basic-user/certificates.njk` shows **only their own caseload**, with no pending/accepted pool tabs. It passes `mineOnly = true` to `submissions-tabs--allocation.njk`, which renders a focused **two-tab** strip (no pool tabs, no self-allocation controls). The producer-type sub-nav (Direct producers / Compliance schemes) and the search box stay.
+The basic user no longer allocates their own work — the admin user manages allocation — so `basic-user/certificates.njk` shows **only their own caseload**, with no pending/accepted pool tabs. It passes `mineOnly = true` to the shared `list-body.njk`, which renders a focused **two-tab** strip (no pool tabs, no self-allocation controls). The producer-type sub-nav (Direct producers / Compliance schemes) and the search box stay. The tab labels come from the certificates workflow's `ownWorkTabs` in `app/lib/allocation-workflows.js` — "To action" and "Completed" (the other workflows say "Submissions to action" and "Completed submissions").
 
 **Tabs (left to right):**
 
 | Tab | Source data | Default sort | `sortColumn` / direction | Action button |
 |---|---|---|---|---|
-| **Submissions to action** (default) | My Pending + Not submitted ("{n} submissions to action") | Date submitted, **oldest first** (clear the most overdue work first). Not-submitted rows (no date) sort last. | `date` ascending | None |
-| **Completed submissions** | My Accepted cases + submissions I cancelled (kept as an audit trail, keyed on `reviewedBy` not live allocation) | Date submitted, **most recent first** (a record of what's been done). | `date` descending | None |
+| **To action** (default) | My Pending + Not submitted ("{n} submissions to action") | Date submitted, **oldest first** (clear the most overdue work first). Not-submitted rows (no date) sort last. | `date` ascending | None |
+| **Completed** | My Accepted cases + submissions I cancelled (kept as an audit trail, keyed on `reviewedBy` not live allocation) | Date submitted, **most recent first** (a record of what's been done). | `date` descending | None |
 
 **Why this structure:**
 
@@ -114,10 +138,10 @@ The basic user no longer allocates their own work — the admin user manages all
 
 - **Sort keys** are computed server-side in `app/routes/v3/allocation.js`:
   - `cert.displayStatusSortKey` — `<status-rank>-<iso-date>-<orgName>`. Used by the "Your tasks" "Status" column. Built in the basic user GET (not in `buildListPageData`) because the mine list is basic-user-only.
-- **Initial sort indicator** comes from the `sortColumn` param passed to `renderTabPanel` in `submissions-tabs--allocation.njk`. The macro switches `aria-sort="ascending"` onto the matching `<th>`, which moj-sortable-table reads on init.
+- **Initial sort indicator** comes from the tab's `sortColumn` in the workflow config, read by `renderTabPanel` in `v3/includes/allocation/submissions-tabs.njk`. The macro switches `aria-sort="ascending"` onto the matching `<th>`, which moj-sortable-table reads on init.
 - **Server pre-sort + client re-sort are aligned** — the route sorts the rows in the same order the client would produce by reading the data-sort-values. So the snapshot HTML and the JS-enhanced page render identically, and clicking a header to re-sort always works from a known starting state.
 
-> The pool tabs (Pending / Accepted / Not submitted) and the `pendingSortKey` / `acceptedSortKey` / `notSubmittedSortKey` keys still drive the **admin user** and **self-organising** lists, which use the full tabbed `submissions-tabs--allocation.njk` (no `mineOnly`).
+> The pool tabs (Pending / Accepted / Not submitted) and the `pendingSortKey` / `acceptedSortKey` / `notSubmittedSortKey` keys still drive the **admin user** and **self-organising** lists, which use the full tabbed `v3/includes/allocation/submissions-tabs.njk` (no `mineOnly`).
 
 **Persona scope:** the "Your tasks" list is basic-user-only — admin user and self-organising don't pass `mineOnly`, so they render the full tab strip. The mine label and active-table copy are basic-user-only too (passed as `mineTabLabel` / `mineSummaryBase` / `mineCaptionText` / `mineEmptyText`).
 

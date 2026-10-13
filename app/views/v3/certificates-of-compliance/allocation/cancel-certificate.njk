@@ -1,11 +1,12 @@
 {# ============================================================
    Cancel certificate — allocation flow
-   Used by the basic user journey.
+   Used by every allocation persona's cancel journey.
    Inputs:
      cert         — the certificate
      orgId        — cert.orgId
      journeyBase  — e.g. "/v3/certificates-of-compliance/allocation/basic-user"
-   Mirrors main/cancel-certificate.njk but with persona-specific URLs.
+   Mirrors main/cancel-certificate.njk word for word; only the back link is
+   this journey's own, so the user stays inside the allocation experience.
    ============================================================ #}
 
 {% extends "layouts/" + version + ".njk" %}
@@ -22,7 +23,11 @@
 {% endblock %}
 
 {% block content %}
+  {% set docType = "Certificate" if cert.type != "compliance-scheme" else "Statement" %}
   {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
+  {% set producerType = "Producer" if cert.type != "compliance-scheme" else "Compliance scheme" %}
+  {% set producerTypeLower = "producer" if cert.type != "compliance-scheme" else "compliance scheme" %}
+  {% set notMet = "as not met" if cert.type != "compliance-scheme" else "" %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
@@ -40,38 +45,52 @@
           name: "cancel-reason",
           fieldset: {
             legend: {
-              text: "Why are you cancelling " + cert.orgName + "'s " + docTypeLower + "",
+              text: "Why are you cancelling " + cert.orgName + "'s " + docTypeLower + "?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
+          },
+          hint: {
+            text: ""
           },
           errorMessage: errors.cancelReason if errors,
           items: [
             {
               value: "incorrect-signer",
               text: "Not signed by correct person",
-              hint: { text: "Name entered is not an approved or delegated person" }
+              hint: {
+                text: "Name entered is not an approved or delegated person"
+                    }
             },
             {
               value: "obligations-changed",
               text: "Recycling obligations changed",
-              hint: { text: "For example, the producer resubmitted packaging data" }
+              hint: {
+                text: "For example, the " + producerTypeLower + " resubmitted packaging data"
+                    }
+
             },
             {
               value: "submitted-early",
-              text: "Producer can meet recycling obligations",
-              hint: { text: "Certificate submitted as not met with time to buy PRNs" }
+              text: "" + producerType + " can meet recycling obligations",
+              hint: {
+                text: "" + docType + " submitted " + notMet + " with time to acquire PRNs or PERNs"
+                    }
             },
             {
               value: "producer-request",
-              text: "Producer requested to cancel",
-              hint: { text: "For example, to update information and resubmit" }
+              text: "" + producerType + " requested to cancel",
+              hint: {
+                text: "For example, to update information and resubmit"
+                    }
             }
           ]
         }) }}
 
         <div class="govuk-button-group">
-          {{ govukButton({ text: "Continue" }) }}
+          {{ govukButton({
+            text: "Continue"
+          }) }}
         </div>
       </form>
     </div>

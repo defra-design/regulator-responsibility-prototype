@@ -983,7 +983,7 @@ function registerManageRegistrationAllocationRoutes (router) {
     // hidden id field `orgId`; this journey's cases are keyed by refNumber, so
     // accept either rather than making the shared component workflow-aware.
     router.post(routeBase + '/add-note', function (req, res) {
-      var refNumber = req.body.ref || req.body.orgId
+      var refNumber = req.body[WF.idParam] || req.body.ref || req.body.orgId
       var text = req.body['comment-text']
       var currentUser = req.session.data['currentUser'] || {}
       var detailsUrl = journeyBase + '/registration-details?ref=' + encodeURIComponent(refNumber)

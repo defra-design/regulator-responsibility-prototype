@@ -33,17 +33,26 @@
      tabDownloadBase   export route; renders a per-tab CSV link when set
      extraTable        optional read-only second table on the "mine" tab
      actionButtonText / secondaryButtonText / tertiaryButtonText (+ FormAction)
+     aboveTabsInclude  optional include rendered above the tabs, on the admin
+                       shape only — a process's own download, say
+     extraTabs         optional [{ id, label, count, include }] — tabs a
+                       process adds beyond its status tabs, after them. The
+                       component renders the tab; the panel comes from the
+                       named include, which reads extraTabActiveTab for the
+                       tab the page opens on and is responsible for its own
+                       govuk-tabs__panel markup, including hiding itself
+                       when it is not that tab. Certificates add their
+                       Cancelled tab this way. Never on the own-work shape.
+
+   This component knows nothing about any one process. What a process adds
+   to the list — a report download, a tab of records that are not cases — it
+   hooks in through the two includes above, so the markup here stays one
+   definition for every process.
    ============================================================ #}
 
 {% set _selectable = 'none' if mineOnly else (selectableWhen or 'unallocated') %}
 
 {% import "v3/includes/allocation/_table-cells.njk" as cells with context %}
-
-{# The Cancelled panel and the report download are components, shared with
-   main and CDP migration option 2 — the certificates list is the same design
-   wherever it appears, so each piece has one definition. #}
-{% from "v3/macros/coc-cancelled-panel/macro.njk" import cocCancelledPanel %}
-{% from "v3/macros/coc-report-download/macro.njk" import cocReportDownload %}
 
 {# ----- Macro: one tab panel -----
    Everything the panel varies by is derived from the tab and the single option
@@ -105,7 +114,7 @@
        still offers the download; that file is the header row on its own. #}
     {% if o.tabDownloadBase and tab.downloadable %}
       <p class="govuk-body govuk-!-margin-bottom-4">
-        <a class="govuk-link" data-module="app-table-download" href="{{ o.tabDownloadBase }}?tab={{ tab.id }}&amp;producer-type={{ o.producerType }}">Download list (CSV)</a>
+        <a class="govuk-link" data-module="app-table-download" href="{{ o.tabDownloadBase }}?tab={{ tab.id }}{% if o.subNavParam %}&amp;{{ o.subNavParam }}={{ o.subNavValue }}{% endif %}">Download list (CSV)</a>
       </p>
     {% endif %}
 
@@ -136,7 +145,8 @@
   detailBasePath: detailBasePath,
   currentUserId: currentUserId,
   wf: wf,
-  producerType: producerType,
+  subNavParam: (wf.subNav.param if wf.subNav else null),
+  subNavValue: subNavValue,
   multiSelect: (false if mineOnly else multiSelect),
   showSelectAll: showSelectAll,
   selectable: _selectable,
@@ -177,11 +187,10 @@
 </script>
 {% endif %}
 
-{# Only where the calling page names an export route, and never on the basic
-   user's own-work view — that list is their caseload, not a population to
-   report on. #}
-{% if reportDownloadHref and not mineOnly %}
-  {{ cocReportDownload({ href: reportDownloadHref }) }}
+{# Whatever the process puts above its tabs — never on the basic user's
+   own-work view, which is their caseload, not a population to report on. #}
+{% if aboveTabsInclude and not mineOnly %}
+  {% include aboveTabsInclude %}
 {% endif %}
 
 <div class="govuk-tabs" data-module="govuk-tabs">
@@ -196,15 +205,17 @@
         </a>
       </li>
     {% endfor %}
-    {# The count is cancellations, not producers — this tab is the only one
-       whose rows are not one per record, and its label has to say the figure
-       its own list is of. #}
-    {% if cancellationsTab and not mineOnly %}
-      <li class="govuk-tabs__list-item{% if _panelOpts.activeTab == 'cancelled' %} govuk-tabs__list-item--selected{% endif %}">
-        <a class="govuk-tabs__tab" href="#cancelled" id="tab-cancelled">
-          Cancelled ({{ cancellationsTab.count | numComma }})
-        </a>
-      </li>
+    {# The process's own tabs, after the status tabs. Their count is whatever
+       their list is of — a tab of cancellations counts cancellations, not
+       records — so the label has to say the figure its own panel shows. #}
+    {% if extraTabs and not mineOnly %}
+      {% for tab in extraTabs %}
+        <li class="govuk-tabs__list-item{% if _panelOpts.activeTab == tab.id %} govuk-tabs__list-item--selected{% endif %}">
+          <a class="govuk-tabs__tab" href="#{{ tab.id }}" id="tab-{{ tab.id }}">
+            {{ tab.label }} ({{ tab.count | numComma }})
+          </a>
+        </li>
+      {% endfor %}
     {% endif %}
   </ul>
 
@@ -212,8 +223,11 @@
     {{ renderTabPanel(tab, _panelOpts) }}
   {% endfor %}
 
-  {% if cancellationsTab and not mineOnly %}
-    {{ cocCancelledPanel({ tab: cancellationsTab, activeTab: _panelOpts.activeTab }) }}
+  {% if extraTabs and not mineOnly %}
+    {% set extraTabActiveTab = _panelOpts.activeTab %}
+    {% for tab in extraTabs %}
+      {% include tab.include %}
+    {% endfor %}
   {% endif %}
 
 </div>
