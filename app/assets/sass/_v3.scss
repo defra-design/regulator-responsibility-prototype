@@ -156,6 +156,24 @@
   .v3-allocation-panel {
     background-color: govuk-colour("black", $variant: "tint-95");
     padding: govuk-spacing(4) govuk-spacing(4) govuk-spacing(2);
+
+    // MoJ Frontend's scrollable pane paints itself white, which shows as a
+    // white block on this grey panel. Repaint it in the panel's grey, keeping
+    // the pane's own recipe so its scroll shadows still appear at the edges.
+    .moj-scrollable-pane {
+      $panel-bg: govuk-colour("black", $variant: "tint-95");
+      $shadow-size: 0.75em;
+
+      background:
+        linear-gradient(to right, $panel-bg, $panel-bg, rgba(255, 255, 255, 0) calc(#{$shadow-size} * 2)),
+        radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0)),
+        linear-gradient(to left, $panel-bg, $panel-bg, rgba(255, 255, 255, 0) calc(#{$shadow-size} * 2)),
+        radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0)) 100%;
+      background-color: $panel-bg;
+      background-repeat: no-repeat;
+      background-attachment: local, scroll, local, scroll;
+      background-size: 100% 100%, $shadow-size 100%, 100% 100%, $shadow-size 100%;
+    }
   }
 
   // MoJ Frontend 11 search: the button sits inside .moj-search__input-wrapper
