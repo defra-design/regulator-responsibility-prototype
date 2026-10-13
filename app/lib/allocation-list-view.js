@@ -144,6 +144,9 @@ function buildTabs (tabSpecs, columns, data, opts) {
       summaryText: (options.labels && options.labels[spec.id + 'Summary']) || spec.summaryText,
       captionText: (options.labels && options.labels[spec.id + 'Caption']) || spec.captionText,
       emptyText: (options.labels && options.labels[spec.id + 'Empty']) || spec.emptyText,
+      // What the tab's buttons act on, for screen readers, where the caption
+      // does not read as that on its own.
+      buttonObject: spec.buttonObject || null,
       downloadable: !!spec.downloadable
     })
   })

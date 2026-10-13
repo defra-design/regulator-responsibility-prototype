@@ -345,7 +345,7 @@ var certificates = {
   // tabs and leave a re-submission in the pot, so they have no tab of their own.
   tabs: [
     { id: 'mine', label: 'Assigned to me', dataKey: 'mineTab', sortColumn: 'status', sortDir: 'ascending', summaryText: 'assigned to you', captionText: 'Assigned to you', emptyText: ' ' },
-    { id: 'not-submitted', label: 'Not submitted', dataKey: 'notSubmittedTab', countKey: 'notSubmittedCount', sortColumn: 'percentage', sortDir: 'ascending', summaryText: 'not submitted', captionText: 'Not submitted', emptyText: 'All submitted.', downloadable: true },
+    { id: 'not-submitted', label: 'Not submitted', dataKey: 'notSubmittedTab', countKey: 'notSubmittedCount', sortColumn: 'percentage', sortDir: 'ascending', summaryText: 'not submitted', captionText: 'Not submitted', buttonObject: 'not submitted submissions', emptyText: 'All submitted.', downloadable: true },
     { id: 'pending', label: 'Pending', dataKey: 'pendingTab', countKey: 'pendingCount', sortColumn: 'assigned-to', sortDir: 'ascending', summaryText: 'pending submission{n_s}', captionText: 'Pending submissions', emptyText: 'No pending submissions.', downloadable: true },
     { id: 'accepted', label: 'Accepted', dataKey: 'acceptedTab', countKey: 'acceptedCount', sortColumn: 'date', sortDir: 'ascending', summaryText: 'accepted submission{n_s}', captionText: 'Accepted submissions', emptyText: 'No accepted submissions.', downloadable: true }
   ],
@@ -488,6 +488,8 @@ var packagingData = {
 // people waiting on a decision at once. Keyed by the person's id, and the
 // sub-nav splits the two kinds of application rather than the producer type.
 var approvedPersons = {
+  // What a case is called in the hidden text on the list's buttons.
+  caseNoun: 'applications',
   key: 'approved-persons',
   listPage: 'applications',
   detailPage: 'application-details',
@@ -882,6 +884,8 @@ var caseworkingPackagingData = {
 // own — organisation, application date and the kind of person applying — and
 // the status column appears on "Assigned to me" alone, as it always has here.
 var caseworkingEnrolment = {
+  // What a case is called in the hidden text on the list's buttons.
+  caseNoun: 'applications',
   key: 'caseworking-enrolment',
   listPage: 'applications',
   detailPage: 'application-details',

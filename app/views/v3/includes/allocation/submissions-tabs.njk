@@ -54,6 +54,20 @@
 
 {% import "v3/includes/allocation/_table-cells.njk" as cells with context %}
 
+{# ----- Macro: a button's content, named for screen readers -----
+   Every status tab carries the same buttons, and every panel is in the page,
+   so each button's accessible name says which rows it acts on, in visually
+   hidden text after the visible verb — the pattern GOV.UK uses for repeated
+   Change links. "Assign" reads "Assign selected pending submissions",
+   "Assign to me" reads "Assign selected pending submissions to me".
+   Any other label is left as it is. ----- #}
+{% macro namedButton (label, phrase) -%}
+  {%- set _hidden = '<span class="govuk-visually-hidden"> ' + phrase + '</span>' -%}
+  {%- if label == 'Assign to me' -%}Assign{{ _hidden | safe }} to me
+  {%- elif label == 'Assign' or label == 'Unassign' -%}{{ label }}{{ _hidden | safe }}
+  {%- else -%}{{ label }}{%- endif -%}
+{%- endmacro %}
+
 {# ----- Macro: one tab panel -----
    Everything the panel varies by is derived from the tab and the single option
    bag, so the two branches below cannot pass a different set of options.
@@ -69,6 +83,7 @@
   {% set _panelFormAction = (o.secondaryButtonFormAction if o.mineActionable else o.mineFormAction) if _isMineTab else null %}
   {% set _secondaryButtonText = null if _isMineTab else o.secondaryButtonText %}
   {% set _tertiaryButtonText = null if _isMineTab else o.tertiaryButtonText %}
+  {% set _phrase = ('selected ' + ((o.wf.caseNoun or 'submissions') + ' assigned to you')) if _isMineTab else ('selected ' + (tab.buttonObject or (tab.captionText | lower))) %}
 
   <div class="govuk-tabs__panel{% if tab.id != o.activeTab %} govuk-tabs__panel--hidden{% endif %}" id="{{ tab.id }}">
     <p class="govuk-body-l govuk-!-margin-bottom-4">
@@ -82,26 +97,26 @@
       {% if _secondaryButtonText %}
         <div class="govuk-button-group govuk-!-margin-bottom-4">
           {{ govukButton({
-            text: _actionButtonText,
+            html: namedButton(_actionButtonText, _phrase),
             classes: ("govuk-button--secondary" if _useSecondary else ""),
             attributes: ({ formaction: _panelFormAction } if _panelFormAction else {})
           }) }}
           {% if _tertiaryButtonText %}
             {{ govukButton({
-              text: _tertiaryButtonText,
+              html: namedButton(_tertiaryButtonText, _phrase),
               classes: "govuk-button--secondary",
               attributes: ({ formaction: o.tertiaryButtonFormAction } if o.tertiaryButtonFormAction else {})
             }) }}
           {% endif %}
           {{ govukButton({
-            text: _secondaryButtonText,
+            html: namedButton(_secondaryButtonText, _phrase),
             classes: "govuk-button--secondary",
             attributes: ({ formaction: o.secondaryButtonFormAction } if o.secondaryButtonFormAction else {})
           }) }}
         </div>
       {% else %}
         {{ govukButton({
-          text: _actionButtonText,
+          html: namedButton(_actionButtonText, _phrase),
           classes: ("govuk-!-margin-bottom-4 govuk-button--secondary" if _useSecondary else "govuk-!-margin-bottom-4"),
           attributes: ({ formaction: _panelFormAction } if _panelFormAction else {})
         }) }}
