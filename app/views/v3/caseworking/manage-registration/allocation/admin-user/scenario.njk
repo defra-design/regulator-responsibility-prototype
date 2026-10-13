@@ -1,7 +1,7 @@
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  About this scenario – Team lead – Registration allocation – pEPR – GOV.UK
+  About this scenario – Admin user – Registration allocation – pEPR – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -17,15 +17,19 @@
       <div class="scenario-panel">
         <p class="scenario-panel__label">About this scenario</p>
 
-        <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Admin role</h1>
+        <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Admin user</h1>
 
         <h2 class="govuk-heading-m">The user can:</h2>
         <ul class="govuk-list govuk-list--bullet">
+          <li>view a summary of submissions</li>
           <li>view the current task allocations by individual</li>
-          <li>assign an unallocated case to an individual caseworker</li>
+          <li>view cases assigned to them</li>
+          <li>assign an unallocated case to an individual basic user</li>
+          <li>assign a case to themselves</li>
           <li>unassign a case</li>
-          <li>bulk assign cases to individual caseworker</li>
+          <li>bulk assign cases to individual basic user</li>
           <li>add a case note to a case</li>
+          <li>view submission history</li>
         </ul>
 
         {{ govukButton({

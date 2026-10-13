@@ -871,6 +871,12 @@ const DOCS_AREAS = {
       ]
     },
     {
+      title: 'Submission allocation',
+      docs: [
+        'allocation-across-processes'
+      ]
+    },
+    {
       title: 'Compliance checks',
       docs: [
         'regulator-checklist-direct-registrants',

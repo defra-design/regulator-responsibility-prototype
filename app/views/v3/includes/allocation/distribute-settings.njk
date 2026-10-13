@@ -32,7 +32,7 @@
             {% if distributeError == 'too-many' %}
               {% set distributeErrorText = "You can only assign " + unallocatedCount + " submission" + ("" if unallocatedCount == 1 else "s") + " total" %}
             {% else %}
-              {% set distributeErrorText = "Assign at least one submission to a caseworker" %}
+              {% set distributeErrorText = "Assign at least one submission to a basic user" %}
             {% endif %}
             {{ govukErrorSummary({
               titleText: "There is a problem",

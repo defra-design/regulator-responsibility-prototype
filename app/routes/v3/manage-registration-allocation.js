@@ -1110,8 +1110,8 @@ function registerManageRegistrationAllocationRoutes (router) {
         return res.redirect(BASE + '/admin-user/assign-to-basic-user')
       }
       locals.errors = {
-        summary: [{ text: 'Select a caseworker', href: '#assign-to' }],
-        assignTo: { text: 'Select a caseworker' }
+        summary: [{ text: 'Select a basic user', href: '#assign-to' }],
+        assignTo: { text: 'Select a basic user' }
       }
       return res.render('v3/includes/allocation/assign-to-basic-user.njk', locals)
     }

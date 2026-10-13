@@ -174,7 +174,7 @@ var registration = {
   // not a registration status (it belongs to the certificate process), so there
   // is no out-of-tabs bucket.
   tabs: [
-    { id: 'mine', label: 'Assigned to me', dataKey: 'mineTab', sortColumn: 'date', sortDir: 'ascending', summaryText: 'case{n_s} assigned to you', captionText: 'Cases assigned to you', emptyText: 'You have no cases assigned to you. Claim work from the Pending tab.' },
+    { id: 'mine', label: 'Assigned to me', dataKey: 'mineTab', sortColumn: 'date', sortDir: 'ascending', summaryText: 'assigned to you', captionText: 'Assigned to you', emptyText: ' ' },
     { id: 'queried', label: 'Queried', dataKey: 'queriedTab', countKey: 'queriedCount', sortColumn: 'date', sortDir: 'descending', summaryText: 'queried submission{n_s}', captionText: 'Queried submissions', emptyText: 'No queried submissions.' },
     { id: 'pending', label: 'Pending', dataKey: 'pendingTab', countKey: 'pendingCount', sortColumn: 'date', sortDir: 'ascending', summaryText: 'pending submission{n_s}', captionText: 'Pending submissions', emptyText: 'No pending submissions.' },
     { id: 'granted', label: 'Granted', dataKey: 'grantedTab', countKey: 'grantedCount', sortColumn: 'date', sortDir: 'descending', summaryText: 'granted submission{n_s}', captionText: 'Granted submissions', emptyText: 'No granted submissions.' },
@@ -389,8 +389,8 @@ var certificates = {
   workloadActivePredicate: function (c) {
     return c.reviewStatus === 'Pending' && c.submissionStatus !== 'Not submitted'
   },
-  workloadRowAction: false,
-  workloadCaption: 'Caseload by caseworker and submission status',
+  workloadRowAction: true,
+  workloadCaption: 'Caseload by basic user and submission status',
   distributeHref: function (base, subNavValue) {
     return base + '/distribute-settings?producer-type=' + subNavValue
   }
@@ -455,7 +455,7 @@ var packagingData = {
   ],
 
   tabs: [
-    { id: 'mine', label: 'Assigned to me', dataKey: 'mineTab', sortColumn: 'date', sortDir: 'ascending', summaryText: 'case{n_s} assigned to you', captionText: 'Cases assigned to you', emptyText: 'You have no cases assigned to you. Claim work from the Pending tab.' },
+    { id: 'mine', label: 'Assigned to me', dataKey: 'mineTab', sortColumn: 'date', sortDir: 'ascending', summaryText: 'assigned to you', captionText: 'Assigned to you', emptyText: ' ' },
     { id: 'pending', label: 'Pending', dataKey: 'pendingTab', countKey: 'pendingCount', statuses: ['Pending'], sortColumn: 'date', sortDir: 'ascending', summaryText: 'pending submission{n_s}', captionText: 'Pending submissions', emptyText: 'No pending submissions.' },
     { id: 'accepted', label: 'Accepted', dataKey: 'acceptedTab', countKey: 'acceptedCount', statuses: ['Accepted'], sortColumn: 'date', sortDir: 'descending', summaryText: 'accepted submission{n_s}', captionText: 'Accepted submissions', emptyText: 'No accepted submissions.' },
     { id: 'rejected', label: 'Rejected', dataKey: 'rejectedTab', countKey: 'rejectedCount', statuses: ['Rejected'], sortColumn: 'date', sortDir: 'descending', summaryText: 'rejected submission{n_s}', captionText: 'Rejected submissions', emptyText: 'No rejected submissions.' }
@@ -539,7 +539,7 @@ var approvedPersons = {
   ],
 
   tabs: [
-    { id: 'mine', label: 'Assigned to me', dataKey: 'mineTab', sortColumn: 'date', sortDir: 'ascending', summaryText: 'case{n_s} assigned to you', captionText: 'Cases assigned to you', emptyText: 'You have no cases assigned to you. Claim work from the Pending tab.' },
+    { id: 'mine', label: 'Assigned to me', dataKey: 'mineTab', sortColumn: 'date', sortDir: 'ascending', summaryText: 'assigned to you', captionText: 'Assigned to you', emptyText: ' ' },
     { id: 'pending', label: 'Pending', dataKey: 'pendingTab', countKey: 'pendingCount', statuses: ['Pending'], sortColumn: 'date', sortDir: 'ascending', summaryText: 'pending application{n_s}', captionText: 'Pending applications', emptyText: 'No pending applications.' },
     { id: 'accepted', label: 'Accepted', dataKey: 'acceptedTab', countKey: 'acceptedCount', statuses: ['Accepted'], sortColumn: 'date', sortDir: 'descending', summaryText: 'accepted application{n_s}', captionText: 'Accepted applications', emptyText: 'No accepted applications.' },
     { id: 'rejected', label: 'Rejected', dataKey: 'rejectedTab', countKey: 'rejectedCount', statuses: ['Rejected'], sortColumn: 'date', sortDir: 'descending', summaryText: 'rejected application{n_s}', captionText: 'Rejected applications', emptyText: 'No rejected applications.' }
@@ -662,7 +662,7 @@ var caseworkingRegistration = {
   ],
 
   tabs: [
-    { id: 'mine', label: 'Assigned to me', dataKey: 'mineTab', sortColumn: 'status', sortDir: 'ascending', summaryText: 'case{n_s} assigned to you', captionText: 'Cases assigned to you', emptyText: 'You have no cases assigned to you. Claim work from the Pending tab.' },
+    { id: 'mine', label: 'Assigned to me', dataKey: 'mineTab', sortColumn: 'status', sortDir: 'ascending', summaryText: 'assigned to you', captionText: 'Assigned to you', emptyText: ' ' },
     { id: 'queried', label: 'Queried', dataKey: 'queriedTab', countKey: 'queriedCount', statuses: ['Queried'], sortColumn: 'date', sortDir: 'ascending', summaryText: 'queried submission{n_s}', captionText: 'Queried submissions', emptyText: 'No queried submissions.' },
     // Unassigned first, so the work nobody is carrying is what the admin user
     // sees at the top of the queue they allocate from.
@@ -813,7 +813,7 @@ var caseworkingPackagingData = {
   ],
 
   tabs: [
-    { id: 'mine', label: 'Assigned to me', dataKey: 'mineTab', sortColumn: 'status', sortDir: 'ascending', summaryText: 'case{n_s} assigned to you', captionText: 'Cases assigned to you', emptyText: 'You have no cases assigned to you. Claim work from the Pending tab.' },
+    { id: 'mine', label: 'Assigned to me', dataKey: 'mineTab', sortColumn: 'status', sortDir: 'ascending', summaryText: 'assigned to you', captionText: 'Assigned to you', emptyText: ' ' },
     { id: 'pending', label: 'Pending', dataKey: 'pendingTab', countKey: 'pendingCount', statuses: ['Pending'], sortField: 'allocation', sortColumn: 'assigned-to', sortDir: 'ascending', summaryText: 'pending submission{n_s}', captionText: 'Pending submissions', emptyText: 'No pending submissions.' },
     { id: 'accepted', label: 'Accepted', dataKey: 'acceptedTab', countKey: 'acceptedCount', statuses: ['Accepted'], sortColumn: 'date', sortDir: 'ascending', summaryText: 'accepted submission{n_s}', captionText: 'Accepted submissions', emptyText: 'No accepted submissions.' },
     { id: 'rejected', label: 'Rejected', dataKey: 'rejectedTab', countKey: 'rejectedCount', statuses: ['Rejected'], sortColumn: 'date', sortDir: 'ascending', summaryText: 'rejected submission{n_s}', captionText: 'Rejected submissions', emptyText: 'No rejected submissions.' }
@@ -937,7 +937,7 @@ var caseworkingEnrolment = {
   ],
 
   tabs: [
-    { id: 'mine', label: 'Assigned to me', dataKey: 'mineTab', sortColumn: 'status', sortDir: 'ascending', summaryText: 'case{n_s} assigned to you', captionText: 'Cases assigned to you', emptyText: 'You have no cases assigned to you. Claim work from the Pending tab.' },
+    { id: 'mine', label: 'Assigned to me', dataKey: 'mineTab', sortColumn: 'status', sortDir: 'ascending', summaryText: 'assigned to you', captionText: 'Assigned to you', emptyText: ' ' },
     { id: 'pending', label: 'Pending', dataKey: 'pendingTab', countKey: 'pendingCount', statuses: ['Pending'], sortField: 'allocation', sortColumn: 'assigned-to', sortDir: 'ascending', summaryText: 'pending application{n_s}', captionText: 'Pending applications', emptyText: 'No pending applications.' },
     { id: 'accepted', label: 'Accepted', dataKey: 'acceptedTab', countKey: 'acceptedCount', statuses: ['Accepted'], sortColumn: 'date', sortDir: 'ascending', summaryText: 'accepted application{n_s}', captionText: 'Accepted applications', emptyText: 'No accepted applications.' },
     { id: 'rejected', label: 'Rejected', dataKey: 'rejectedTab', countKey: 'rejectedCount', statuses: ['Rejected'], sortColumn: 'date', sortDir: 'ascending', summaryText: 'rejected application{n_s}', captionText: 'Rejected applications', emptyText: 'No rejected applications.' }

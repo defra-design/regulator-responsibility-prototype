@@ -81,7 +81,7 @@
     {% if assignError %}
       {% if assignError.problem == 'empty' %}
         {% if assignError.action == 'assign-caseworker' %}
-          {% set assignErrorText = "Select a submission to assign to a caseworker" %}
+          {% set assignErrorText = "Select a submission to assign to a basic user" %}
         {% elif assignError.action == 'unassign' %}
           {% set assignErrorText = "Select a submission to unassign" %}
         {% else %}
