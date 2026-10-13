@@ -22,16 +22,24 @@
 {% macro selects(kind) %}{{ 'yes' if kind == 'status' or kind == 'mine' else '' }}{% endmacro %}
 
 {# The buttons above a panel's table. Each one names its tab, so the list
-   comes back on the tab the action was taken from. #}
-{% macro buttons(kind, tabId, actionBase) %}
+   comes back on the tab the action was taken from.
+
+   Every status tab carries the same three buttons, so each one's accessible
+   name says which rows it acts on, in visually hidden text after the visible
+   verb — the pattern GOV.UK uses for repeated Change links. On a status tab
+   the phrase is built from the tab's caption ("Pending submissions"); on
+   "Assigned to me" it is fixed, with the section's noun ("submissions" or
+   "applications"). #}
+{% macro buttons(kind, tabId, actionBase, captionText, noun) %}
+  {% set _hidden = '<span class="govuk-visually-hidden"> selected ' + ((noun or 'submissions') + ' assigned to you' if kind == 'mine' else (captionText | lower)) + '</span>' %}
   {% if kind == 'status' %}
     <div class="govuk-button-group govuk-!-margin-bottom-4">
-      {{ govukButton({ text: "Assign", name: "tab", value: tabId }) }}
-      {{ govukButton({ text: "Assign to me", name: "tab", value: tabId, classes: "govuk-button--secondary", attributes: { formaction: actionBase + "/assign-to-me" } }) }}
-      {{ govukButton({ text: "Unassign", name: "tab", value: tabId, classes: "govuk-button--secondary", attributes: { formaction: actionBase + "/unassign" } }) }}
+      {{ govukButton({ html: "Assign" + _hidden, name: "tab", value: tabId }) }}
+      {{ govukButton({ html: "Assign" + _hidden + " to me", name: "tab", value: tabId, classes: "govuk-button--secondary", attributes: { formaction: actionBase + "/assign-to-me" } }) }}
+      {{ govukButton({ html: "Unassign" + _hidden, name: "tab", value: tabId, classes: "govuk-button--secondary", attributes: { formaction: actionBase + "/unassign" } }) }}
     </div>
   {% elif kind == 'mine' %}
-    {{ govukButton({ text: "Unassign", name: "tab", value: tabId, classes: "govuk-!-margin-bottom-4 govuk-button--secondary", attributes: { formaction: actionBase + "/unassign" } }) }}
+    {{ govukButton({ html: "Unassign" + _hidden, name: "tab", value: tabId, classes: "govuk-!-margin-bottom-4 govuk-button--secondary", attributes: { formaction: actionBase + "/unassign" } }) }}
   {% endif %}
 {% endmacro %}
 

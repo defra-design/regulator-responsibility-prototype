@@ -37,7 +37,7 @@
     </p>
 
     {% if tab.data and tab.data.length > 0 %}
-      {{ alloc.buttons(kind, id, allocActionBase) }}
+      {{ alloc.buttons(kind, id, allocActionBase, captionText, 'submissions') }}
       {{ alloc.open(kind) }}
       {# Horizontal scroll on narrow viewports so the table never overflows the page. #}
       <div class="moj-scrollable-pane" role="region" tabindex="0">

@@ -42,7 +42,7 @@
 
     {% if tab.data and tab.data.length > 0 %}
       {# Horizontal scroll on narrow viewports so the table never overflows the page. #}
-      {{ alloc.buttons(kind, id, allocActionBase) }}
+      {{ alloc.buttons(kind, id, allocActionBase, captionText, 'applications') }}
       {{ alloc.open(kind) }}
       <div class="moj-scrollable-pane" role="region" tabindex="0">
       <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
