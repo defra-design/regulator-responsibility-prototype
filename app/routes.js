@@ -941,6 +941,16 @@ const DOCS_STREAMS = {
         'atos_ur_doc',
         'COC_OVERVIEW'
       ]
+    },
+    {
+      title: 'Allocation',
+      docs: [
+        'allocation',
+        'admin-user-allocation-sitemap',
+        'basic-user-allocation-sitemap',
+        'allocation-vs-main-consistency',
+        'COC_TRACKER_TEMPLATE'
+      ]
     }
   ]
 };
@@ -953,18 +963,13 @@ const DOCS_CROSS_TOPICS = [
   {
     slug: 'allocation',
     title: 'Allocation',
-    description: 'Roles, requirements, design options, sitemaps and audits for allocating submissions across every process.',
+    description: 'System-wide allocation: the roles, requirements, shared components and audits that apply to every process. Notes on one process\'s allocation journey stay with that process.',
     after: 'certificates-of-compliance',
     docs: [
       'allocation-roles-and-requirements',
-      'allocation',
       'allocation-panel-design-options',
       'case-notes-timeline-design-options',
-      'admin-user-allocation-sitemap',
-      'basic-user-allocation-sitemap',
-      'allocation-vs-main-consistency',
-      'allocation-across-processes',
-      'COC_TRACKER_TEMPLATE'
+      'allocation-across-processes'
     ]
   }
 ];
