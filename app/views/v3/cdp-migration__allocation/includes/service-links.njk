@@ -28,44 +28,55 @@
 {% macro render(layout) %}
   {% set base = "/" + version + "/cdp-migration__allocation" %}
   {% set _services = [
-    { href: base + "/manage-account/index", name: "Manage your account", description: "Add or remove team members from your account" },
-    { href: base + "/approved-persons/index", name: "Manage applications for approved and delegated people", description: "View, accept or reject applications for approved and delegated persons", links: [ { href: base + "/approved-persons/index", text: "Review current submissions" }, { href: "#", text: "View previous years" }, { href: "#", text: "View reports" } ] },
-    { href: base + "/registration/index", name: "Manage registration submissions", description: "View, accept or reject registration application submissions", links: [ { href: base + "/registration/index", text: "Review current submissions" }, { href: "#", text: "View previous years" }, { href: "#", text: "View reports" } ] },
-    { href: base + "/packaging-data/index", name: "Manage packaging data submissions", description: "View, accept or reject packaging data submissions", links: [ { href: base + "/packaging-data/index", text: "Review current submissions" }, { href: "#", text: "View previous years" }, { href: "#", text: "View reports" } ] },
-    { href: base + "/organisation-details/index", name: "Manage organisation details submissions", description: "View, accept or reject organisation details submissions", links: [ { href: base + "/organisation-details/index", text: "Review current submissions" }, { href: "#", text: "View previous years" }, { href: "#", text: "View reports" } ] },
-    { href: base + "/manage-organisation/index", name: "Manage organisation and their approved person", description: "Remove or invite approved persons" },
-    { href: base + "/certificates-of-compliance/" + a21.persona + "/certificates" + ("#pending" if a21.isAdmin else ""), name: "View certificates and statements of compliance", description: "View, accept or cancel certificates and statements of compliance", links: [ { href: base + "/certificates-of-compliance/" + a21.persona + "/certificates" + ("#pending" if a21.isAdmin else ""), text: "Review current submissions" }, { href: "#", text: "View previous years" }, { href: "#", text: "View reports" } ] }
+    { href: base + "/manage-account/index", section: "account", name: "Manage your account", description: "Add or remove team members from your account" },
+    { href: base + "/approved-persons/index", section: "people", name: "Manage applications for approved and delegated people", description: "View, accept or reject applications for approved and delegated persons", links: [ { href: base + "/approved-persons/index", text: "Review current submissions" }, { href: "#", text: "View previous years" }, { href: "#", text: "View reports" } ] },
+    { href: base + "/registration/index", section: "submissions", name: "Manage registration submissions", description: "View, accept or reject registration application submissions", links: [ { href: base + "/registration/index", text: "Review current submissions" }, { href: "#", text: "View previous years" }, { href: "#", text: "View reports" } ] },
+    { href: base + "/packaging-data/index", section: "submissions", name: "Manage packaging data submissions", description: "View, accept or reject packaging data submissions", links: [ { href: base + "/packaging-data/index", text: "Review current submissions" }, { href: "#", text: "View previous years" }, { href: "#", text: "View reports" } ] },
+    { href: base + "/organisation-details/index", section: "submissions", name: "Manage organisation details submissions", description: "View, accept or reject organisation details submissions", links: [ { href: base + "/organisation-details/index", text: "Review current submissions" }, { href: "#", text: "View previous years" }, { href: "#", text: "View reports" } ] },
+    { href: base + "/manage-organisation/index", section: "people", name: "Manage organisation and their approved person", description: "Remove or invite approved persons" },
+    { href: base + "/certificates-of-compliance/" + a21.persona + "/certificates" + ("#pending" if a21.isAdmin else ""), section: "submissions", name: "View certificates and statements of compliance", description: "View, accept or cancel certificates and statements of compliance", links: [ { href: base + "/certificates-of-compliance/" + a21.persona + "/certificates" + ("#pending" if a21.isAdmin else ""), text: "Review current submissions" }, { href: "#", text: "View previous years" }, { href: "#", text: "View reports" } ] }
   ] %}
 
   {% if layout == "cards-links" %}
-    {# Option C — MoJ card. A service with several areas of work lists a link
+    {# Option C — MoJ cards in sections, each under a level 2 heading, so the
+       card names are level 3. Manage your account fits neither section, so it
+       sits on its own under a placeholder heading.
+       A service with several areas of work lists a link
        to each, so the card itself is not a link. A service with one
        destination keeps the clickable card. Each repeated link names its
        service in visually hidden text. #}
-    <ul class="govuk-grid-row app-card-group" role="list">
-      {% for s in _services %}
-        <li class="govuk-grid-column-one-third app-card-group__item">
-          {% if s.links %}
-            <div class="app-card">
-              <h2 class="govuk-heading-m app-card__heading">{{ s.name }}</h2>
-              <p class="govuk-body app-card__description">{{ s.description }}</p>
-              <ul class="govuk-list app-card__links" role="list">
-                {% for l in s.links %}
-                  <li><a class="govuk-link govuk-link--no-visited-state" href="{{ l.href }}">{{ l.text }}<span class="govuk-visually-hidden">: {{ s.name }}</span></a></li>
-                {% endfor %}
-              </ul>
-            </div>
-          {% else %}
-            <div class="app-card app-card--clickable">
-              <h2 class="govuk-heading-m app-card__heading">
-                <a class="govuk-link govuk-link--no-visited-state app-card__link" href="{{ s.href }}">{{ s.name }}</a>
-              </h2>
-              <p class="govuk-body app-card__description">{{ s.description }}</p>
-            </div>
-          {% endif %}
-        </li>
-      {% endfor %}
-    </ul>
+    {% set _sections = [
+      { key: "submissions", heading: "Submissions" },
+      { key: "people", heading: "People applications" },
+      { key: "account", heading: "[Heading]" }
+    ] %}
+    {% for g in _sections %}
+      <h2 class="govuk-heading-l">{{ g.heading }}</h2>
+      <ul class="govuk-grid-row app-card-group" role="list">
+        {% for s in _services %}{% if s.section == g.key %}
+          <li class="govuk-grid-column-one-third app-card-group__item">
+            {% if s.links %}
+              <div class="app-card">
+                <h3 class="govuk-heading-m app-card__heading">{{ s.name }}</h3>
+                <p class="govuk-body app-card__description">{{ s.description }}</p>
+                <ul class="govuk-list app-card__links" role="list">
+                  {% for l in s.links %}
+                    <li><a class="govuk-link govuk-link--no-visited-state" href="{{ l.href }}">{{ l.text }}<span class="govuk-visually-hidden">: {{ s.name }}</span></a></li>
+                  {% endfor %}
+                </ul>
+              </div>
+            {% else %}
+              <div class="app-card app-card--clickable">
+                <h3 class="govuk-heading-m app-card__heading">
+                  <a class="govuk-link govuk-link--no-visited-state app-card__link" href="{{ s.href }}">{{ s.name }}</a>
+                </h3>
+                <p class="govuk-body app-card__description">{{ s.description }}</p>
+              </div>
+            {% endif %}
+          </li>
+        {% endif %}{% endfor %}
+      </ul>
+    {% endfor %}
   {% elif layout == "cards" %}
     {# Option B — MoJ card, clickable: the whole card is the link's target. #}
     <ul class="govuk-grid-row app-card-group" role="list">
