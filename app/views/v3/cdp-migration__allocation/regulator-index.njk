@@ -3,7 +3,11 @@
 {# 2.1: option 2's regulator index, word for word. Every section opens inside
    this folder, as the admin user or the basic user (?persona= on any page).
    Certificates open 2.1's own instance of the CSoC allocation journey, whose
-   pages carry the persona in their path. #}
+   pages carry the persona in their path.
+
+   Layout: option A from the regulator index layout design options — the
+   services three to a row. The services and their words are option 2's,
+   held in includes/service-links.njk. #}
 
 {% block pageTitle %}
   pEPR: Regulators' Service – pEPR – GOV.UK
@@ -16,44 +20,15 @@
 
 {% block content %}
 {% set base = "/" + version + "/cdp-migration__allocation" %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
+{% import "v3/cdp-migration__allocation/includes/service-links.njk" as services with context %}
 
-    <h1 class="govuk-visually-hidden">pEPR: Regulators' Service</h1>
+<h1 class="govuk-visually-hidden">pEPR: Regulators' Service</h1>
 
-    <ul class="govuk-list">
-      <li>
-        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/manage-account/index">Manage your account</a>
-        <p class="govuk-body govuk-!-margin-top-2">Add or remove team members from your account</p>
-      </li>
-      <li>
-        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/approved-persons/index">Manage applications for approved and delegated people</a>
-        <p class="govuk-body govuk-!-margin-top-2">View, accept or reject applications for approved and delegated persons</p>
-      </li>
-      <li>
-        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/registration/index">Manage registration submissions</a>
-        <p class="govuk-body govuk-!-margin-top-2">View, accept or reject registration application submissions</p>
-      </li>
-      <li>
-        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/packaging-data/index">Manage packaging data submissions</a>
-        <p class="govuk-body govuk-!-margin-top-2">View, accept or reject packaging data submissions</p>
-      </li>
-      <li>
-        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/organisation-details/index">Manage organisation details submissions</a>
-        <p class="govuk-body govuk-!-margin-top-2">View, accept or reject organisation details submissions</p>
-      </li>
-      <li>
-        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/manage-organisation/index">Manage organisation and their approved person</a>
-        <p class="govuk-body govuk-!-margin-top-2">Remove or invite approved persons</p>
-      </li>
-      <li>
-        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/certificates-of-compliance/{{ a21.persona }}/certificates{{ '#pending' if a21.isAdmin }}">View certificates and statements of compliance</a>
-        {# The separate reporting page is archived. Reporting now sits inside
-           this workflow — the certificates list carries the Cancelled tab and
-           the report download — so there is nothing to link to beside it. #}
-        <p class="govuk-body govuk-!-margin-top-2">View, accept or cancel certificates and statements of compliance</p>
-      </li>
-    </ul>
-  </div>
-</div>
+{# Option A, chosen 14 October 2026: services three to a row, from the
+   Digital Prison Services home page. The visible heading is a placeholder
+   until content design agrees its wording. See
+   /docs/cdp-across-journeys/design-options/regulator-index-layout-design-options #}
+<h2 class="govuk-heading-m">[Heading]</h2>
+
+{{ services.render("service-list") }}
 {% endblock %}
