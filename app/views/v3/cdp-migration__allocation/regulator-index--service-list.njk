@@ -1,0 +1,26 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{# Design option for the 2.1 regulator index — not the live page.
+   Option A: service links in a three-column grid, after the Digital Prison Services home page.
+   Same services and words as regulator-index.njk; only the layout differs.
+   Compared at /docs/cdp-across-journeys/design-options/regulator-index-layout-design-options #}
+
+{% block pageTitle %}
+  pEPR: Regulators' Service – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+{% set base = "/" + version + "/cdp-migration__allocation" %}
+{% import "v3/cdp-migration__allocation/includes/service-links.njk" as services with context %}
+
+<h1 class="govuk-visually-hidden">pEPR: Regulators' Service</h1>
+
+<h2 class="govuk-heading-m">[Heading]</h2>
+
+{{ services.render("service-list") }}
+{% endblock %}

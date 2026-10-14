@@ -1888,8 +1888,8 @@
   // ------------------------------------------------------------------
   // Regulator index layout — design options for CDP 2.1
   // /docs/cdp-across-journeys/design-options/regulator-index-layout-design-options
-  // Option A: app-service-list. Option B: app-card. Neither is applied to
-  // a live page yet.
+  // Option A: app-service-list. Option B: app-card, clickable.
+  // Option C (live): app-home-search, then app-card with a list of links.
   // ------------------------------------------------------------------
 
   // Option A — services in a three-column grid, each under a keyline, the
@@ -2021,6 +2021,72 @@
       outline: $govuk-focus-width solid govuk-functional-colour(focus);
       outline-offset: 0;
     }
+  }
+
+  // Option C — the links on a card that leads to several areas of work.
+  .app-card__links {
+    margin-top: govuk-spacing(4);
+    margin-bottom: 0;
+
+    > li:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  // Option C — a large search for a producer above the cards. The button is
+  // icon only and sits flush against the input.
+  .app-home-search {
+    margin-bottom: govuk-spacing(8);
+    padding: govuk-spacing(6);
+    background-color: govuk-colour("black", $variant: "tint-95");
+
+    .govuk-form-group {
+      margin-bottom: 0;
+    }
+
+    @include govuk-media-query($until: tablet) {
+      padding: govuk-spacing(4);
+    }
+  }
+
+  .app-home-search__inline {
+    display: flex;
+    max-width: 50em;
+  }
+
+  .app-home-search__input {
+    flex: 1 1 auto;
+    height: 60px;
+    margin-bottom: 0;
+    @include govuk-font-size($size: 24);
+  }
+
+  .app-home-search__button {
+    display: flex;
+    flex: 0 0 60px;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    border: 0;
+    background-color: govuk-colour("blue");
+    color: govuk-colour("white");
+    cursor: pointer;
+
+    &:hover {
+      background-color: govuk-colour("blue", $variant: "shade-50");
+    }
+
+    &:focus {
+      @include govuk-focused-text;
+      outline: $govuk-focus-width solid transparent;
+    }
+  }
+
+  .app-home-search__icon {
+    width: 27px;
+    height: 27px;
   }
 
 }
