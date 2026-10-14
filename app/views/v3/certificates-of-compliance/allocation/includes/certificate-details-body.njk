@@ -159,6 +159,7 @@
     {# Activity — system events + case notes (allocation extra). Each
        submission event links to the submission it was taken on. #}
     {% set showViewColumn = true %}
+    {% set recordId = cert.orgId %}
     {% include "v3/includes/allocation/activity.njk" %}
 
     {# Action buttons — at the bottom of the page so regulators read all
