@@ -875,7 +875,7 @@ function registerMainCocRoutes (router) {
       // Regulation 43 status — only meaningful for compliance schemes (Statements
       // of compliance). Tied to the obligation outcome: not met => not compliant
       // (mirrors the current-year rule above). Not submitted => not declared, so
-      // reg43Status is left unset and detail-previous-certificates.njk renders
+      // reg43Status is left unset and the coc-previous-years macro renders
       // the "Not applicable" empty state.
       if (cert.type === 'compliance-scheme') {
         if (state === 'not-submitted') {
@@ -1183,6 +1183,30 @@ function registerMainCocRoutes (router) {
       entry: entry,
       mock: mock,
       historicalBreakdown: historicalBreakdown,
+      version: version
+    })
+  })
+
+  // ------------------------------------------
+  // GET /main/producer-certificate — PLACEHOLDER for the certificate the
+  // producer sees when they submit. Opened in a new tab from the "Previous
+  // years" table (v3/macros/coc-previous-years) on every CSoC details page,
+  // so one page serves main, allocation, CDP migration 2 and 2.1 and the
+  // auto-accept exploration. Only the organisation and year are real.
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/main/producer-certificate', function (req, res) {
+    var orgId = req.query.orgId
+    var year = parseInt(req.query.year, 10) || 2026
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var cert = allCerts.find(function (c) { return c.orgId === orgId })
+
+    if (!cert) {
+      return res.redirect('/' + version + '/certificates-of-compliance/main/certificates')
+    }
+
+    res.render(version + '/certificates-of-compliance/main/producer-certificate', {
+      cert: cert,
+      year: year,
       version: version
     })
   })

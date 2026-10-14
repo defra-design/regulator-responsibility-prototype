@@ -141,7 +141,13 @@
 
     {# Previous certificates of compliance section #}
     <h2 class="govuk-heading-m">Previous years</h2>
-    {% include version + "/includes/detail-previous-certificates.njk" %}
+    {% from "v3/macros/coc-previous-years/macro.njk" import cocPreviousYears %}
+    {{ cocPreviousYears({
+      certificates: previousCertificates,
+      orgId: cert.orgId,
+      certificateHref: "/" + version + "/certificates-of-compliance/main/producer-certificate",
+      isStatement: cert.type == "compliance-scheme"
+    }) }}
 
     {# Action buttons — at the bottom of the page so regulators read all
        the information before deciding. The sticky-footer variant

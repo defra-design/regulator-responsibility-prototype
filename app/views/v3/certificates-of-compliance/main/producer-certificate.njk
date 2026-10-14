@@ -1,0 +1,26 @@
+{# PLACEHOLDER — the certificate or statement of compliance as the producer
+   sees it when they submit. Opened in a new tab from the "Previous years"
+   table (v3/macros/coc-previous-years) on every CSoC details page. No design
+   yet: the producer-facing certificate has not been built, so the copy is
+   bracketed placeholder tokens for the content designer to fill in. #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% set docType = "Certificate" if cert.type != "compliance-scheme" else "Statement" %}
+
+{% block pageTitle %}
+  {{ cert.orgName }} – {{ docType }} of compliance {{ year }} – GOV.UK
+{% endblock %}
+
+{# Opened in a new tab, so there is nothing to go back to. #}
+{% block beforeContent %}{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ docType }} of compliance {{ year }}</span>
+      <h1 class="govuk-heading-xl">{{ cert.orgName }}</h1>
+
+      <p class="govuk-body">[Body: the {{ docType | lower }} of compliance as {{ cert.orgName }} saw it when they submitted it for {{ year }}]</p>
+    </div>
+  </div>
+{% endblock %}
