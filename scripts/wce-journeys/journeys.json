@@ -258,6 +258,33 @@
           "source": "grey-it-process-flow step 4; regulator-checklist; user, 14 Oct 2026; direct-registration journey map, Compliance checks; CW_GREY_IT_FEATURE_GAPS; sub-step of the checklist, user 14 Oct 2026"
         },
         {
+          "screen": "list",
+          "description": "For a large producer, the registration includes the H1 packaging data, and she must accept that submission before she can grant the registration. She opens Manage packaging data submissions and enters the organisation ID to find it.",
+          "scenario": "Accept a submission",
+          "group": "Manage packaging data submissions",
+          "outcome": "Granted",
+          "touchpointId": "WCE-95",
+          "source": "user, 14 Oct 2026: H1 packaging data is part of a large producer's registration"
+        },
+        {
+          "screen": "details",
+          "description": "She checks the packaging data the same way as a packaging data submission on its own: she views the information provided, downloads the file, and works through the compliance checklist in Excel.",
+          "scenario": "Accept a submission",
+          "group": "Manage packaging data submissions",
+          "outcome": "Granted",
+          "touchpointId": "WCE-95",
+          "source": "user, 14 Oct 2026: H1 packaging data is part of a large producer's registration"
+        },
+        {
+          "screen": "accept",
+          "description": "When she is satisfied with the packaging data, she selects Accept and confirms. The registration can now be granted.",
+          "scenario": "Accept a submission",
+          "group": "Manage packaging data submissions",
+          "outcome": "Granted",
+          "touchpointId": "WCE-95",
+          "source": "user, 14 Oct 2026: H1 packaging data is part of a large producer's registration"
+        },
+        {
           "screen": "grant",
           "touchpointId": "WCE-95",
           "description": "When she is satisfied, she selects to grant the registration and confirms.",
@@ -392,7 +419,8 @@
         {
           "screen": "list",
           "touchpointId": "WCE-612",
-          "description": "She opens Manage packaging data submissions. The pending submissions are listed. She selects one to check."
+          "description": "She opens Manage packaging data submissions. The pending submissions are listed. She selects one to check. This is the H2 packaging data, which the producer submits on its own. A large producer's H1 packaging data arrives with its registration and is accepted as part of reviewing that registration.",
+          "source": "user, 14 Oct 2026"
         },
         {
           "screen": "details",
