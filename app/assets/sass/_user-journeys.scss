@@ -207,9 +207,11 @@ $app-uj-image-height: 250px;
   @include govuk-font(16, $weight: bold);
 }
 
+// A description keeps its line breaks, so a step can list short points
 .app-uj-table__text {
   @include govuk-font(16);
   margin: govuk-spacing(2) 0 0;
+  white-space: pre-line;
 }
 
 .app-uj-table__text:first-child {
