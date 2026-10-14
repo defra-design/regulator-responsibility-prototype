@@ -1,14 +1,15 @@
 {# PLACEHOLDER — the certificate or statement of compliance as the producer
    sees it when they submit. Opened in a new tab from the "Previous years"
-   table (v3/macros/coc-previous-years) on every CSoC details page. No design
-   yet: the producer-facing certificate has not been built, so the copy is
-   bracketed placeholder tokens for the content designer to fill in. #}
+   table (v3/macros/coc-previous-years) on every CSoC details page. The
+   producer-facing certificate has not been designed, and none of the old
+   certificate's content belongs here: the page is one grey box naming the
+   year and document, nothing more. #}
 {% extends "layouts/" + version + ".njk" %}
 
-{% set docType = "Certificate" if cert.type != "compliance-scheme" else "Statement" %}
+{% set docType = "certificate" if cert.type != "compliance-scheme" else "statement" %}
 
 {% block pageTitle %}
-  {{ cert.orgName }} – {{ docType }} of compliance {{ year }} – GOV.UK
+  {{ year }} {{ docType }} of compliance – GOV.UK
 {% endblock %}
 
 {# Opened in a new tab, so there is nothing to go back to. #}
@@ -16,11 +17,10 @@
 
 {% block content %}
   <div class="govuk-grid-row">
-    <div class="govuk-grid-column-two-thirds">
-      <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ docType }} of compliance {{ year }}</span>
-      <h1 class="govuk-heading-xl">{{ cert.orgName }}</h1>
-
-      <p class="govuk-body">[Body: the {{ docType | lower }} of compliance as {{ cert.orgName }} saw it when they submitted it for {{ year }}]</p>
+    <div class="govuk-grid-column-full">
+      <div class="v3-placeholder-box">
+        <h1 class="govuk-heading-m govuk-!-margin-bottom-0">{{ year }} {{ docType }} of compliance</h1>
+      </div>
     </div>
   </div>
 {% endblock %}
