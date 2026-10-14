@@ -12,6 +12,14 @@ $app-uj-label-width: 140px;
 $app-uj-column-width: 320px;
 $app-uj-image-height: 250px;
 
+// The GOV.UK type scale has no 14px point, so the grid's text size is set by
+// hand, keeping the GOV.UK font family and weight
+@mixin app-uj-font-14($weight: regular) {
+  @include govuk-font($size: false, $weight: $weight);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
 // The page's width container runs to the viewport, keeping the GOV.UK gutters,
 // so the journey grids get the whole screen
 .app-width-container--full {
@@ -55,7 +63,7 @@ $app-uj-image-height: 250px;
 }
 
 .app-uj-table__label {
-  @include govuk-font(16);
+  @include app-uj-font-14;
   width: $app-uj-label-width;
   min-width: $app-uj-label-width;
   position: sticky;
@@ -79,7 +87,7 @@ $app-uj-image-height: 250px;
 }
 
 .app-uj-table__label-tagged {
-  @include govuk-font(16);
+  @include app-uj-font-14;
   display: block;
   margin-top: govuk-spacing(1);
   color: $govuk-secondary-text-colour;
@@ -131,7 +139,7 @@ $app-uj-image-height: 250px;
 }
 
 .app-uj-table__touchpoint-id {
-  @include govuk-font(16, $weight: bold);
+  @include app-uj-font-14($weight: bold);
   display: block;
   margin-top: govuk-spacing(1);
 }
@@ -179,7 +187,7 @@ $app-uj-image-height: 250px;
   margin-bottom: 0;
 
   .govuk-details__summary {
-    @include govuk-font(16);
+    @include app-uj-font-14;
   }
 
   .govuk-details__text {
@@ -188,6 +196,7 @@ $app-uj-image-height: 250px;
 }
 
 .app-uj-table__linked-list {
+  @include app-uj-font-14;
   margin-bottom: 0;
 
   li {
@@ -204,12 +213,12 @@ $app-uj-image-height: 250px;
 }
 
 .app-uj-table__linked-id {
-  @include govuk-font(16, $weight: bold);
+  @include app-uj-font-14($weight: bold);
 }
 
 // A description keeps its line breaks, so a step can list short points
 .app-uj-table__text {
-  @include govuk-font(16);
+  @include app-uj-font-14;
   margin: govuk-spacing(2) 0 0;
   white-space: pre-line;
 }
@@ -219,7 +228,7 @@ $app-uj-image-height: 250px;
 }
 
 .app-uj-table__empty {
-  @include govuk-font(16);
+  @include app-uj-font-14;
   margin: 0;
   color: $govuk-secondary-text-colour;
   font-style: italic;
@@ -237,8 +246,12 @@ $app-uj-image-height: 250px;
   }
 }
 
-// Tags in the grid and the journey head sit among 16px text, so they match it
-.app-uj-table .govuk-tag,
+// Tags in the grid sit among 14px text and the journey head's among 16px, so
+// each matches its surroundings
+.app-uj-table .govuk-tag {
+  font-size: 14px;
+}
+
 .app-uj-head .govuk-tag {
   @include govuk-font-size($size: 16);
 }
