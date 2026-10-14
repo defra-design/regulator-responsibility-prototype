@@ -177,6 +177,9 @@
                         {{ govukTag({ text: step.outcome, classes: "govuk-tag--purple govuk-!-margin-bottom-2" }) }}
                       {% endif %}
                       {% if step.hasImage %}
+                        {% if step.offSystem %}
+                          {{ govukTag({ text: "Off system", classes: "govuk-tag--grey govuk-!-margin-bottom-2" }) }}
+                        {% endif %}
                         <a class="govuk-link app-uj-table__image" href="{{ step.imageHref }}"><img src="{{ step.imageHref }}" alt="{{ step.imageAlt }}" loading="lazy"><span class="govuk-visually-hidden"> (opens the full image)</span></a>
                       {% elif step.offSystem %}
                         <div class="app-uj-table__placeholder">{{ govukTag({ text: "Off system", classes: "govuk-tag--grey" }) }}</div>
