@@ -258,22 +258,16 @@
           "source": "grey-it-process-flow step 4; regulator-checklist; user, 14 Oct 2026; direct-registration journey map, Compliance checks; CW_GREY_IT_FEATURE_GAPS; sub-step of the checklist, user 14 Oct 2026"
         },
         {
-          "screen": "grant",
           "touchpointId": "WCE-95",
-          "description": "When she is satisfied, she selects to grant the registration and confirms.",
-          "outcome": "Granted"
-        },
-        {
-          "screen": "granted",
-          "touchpointId": "WCE-95",
-          "description": "The registration is now granted.",
-          "outcome": "Granted"
-        },
-        {
-          "touchpointId": "WCE-171",
           "description": "She retypes the outcome into the workload tracker and marks the case as done.",
           "offSystem": true,
           "source": "grey-it-process-flow step 8",
+          "outcome": "Granted"
+        },
+        {
+          "screen": "grant",
+          "touchpointId": "WCE-95",
+          "description": "When she is satisfied, she selects to grant the registration and confirms.",
           "outcome": "Granted"
         },
         {
@@ -310,7 +304,7 @@
           "outcome": "Queried"
         },
         {
-          "touchpointId": "WCE-171",
+          "touchpointId": "WCE-95",
           "description": "She records the producer's reply in the workload tracker. The registration stays queried until she decides.",
           "offSystem": true,
           "source": "grey-it-process-flow step 8",
@@ -327,6 +321,13 @@
           "description": "Dean opens an email telling him the regulator has a query about his registration.",
           "actor": "Dean, producer",
           "outcome": "Queried"
+        },
+        {
+          "touchpointId": "WCE-95",
+          "description": "She retypes the outcome into the workload tracker and marks the case as done.",
+          "offSystem": true,
+          "source": "grey-it-process-flow step 8",
+          "outcome": "Refused"
         },
         {
           "screen": "refuse",
@@ -347,13 +348,6 @@
           "description": "She emails the producer from her own mailbox with the reasons for refusing and what the producer can do next.",
           "offSystem": true,
           "source": "grey-it-process-flow step 6",
-          "outcome": "Refused"
-        },
-        {
-          "touchpointId": "WCE-171",
-          "description": "She retypes the outcome into the workload tracker and marks the case as done.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 8",
           "outcome": "Refused"
         },
         {
