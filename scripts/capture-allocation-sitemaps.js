@@ -17,7 +17,7 @@
  * Usage:
  *   node scripts/capture-allocation-sitemaps.js [basic|admin|all] [file,substrings]
  * Examples:
- *   node scripts/capture-allocation-sitemaps.js            # all 36
+ *   node scripts/capture-allocation-sitemaps.js            # all 37
  *   node scripts/capture-allocation-sitemaps.js basic      # 14 basic-user shots
  *   node scripts/capture-allocation-sitemaps.js admin 15,16 # just those admin shots
  *
@@ -79,8 +79,17 @@ async function tickMatchingRowAcrossPages (page, matchText) {
   }
   throw new Error('no matching row across pages' + (matchText ? ' for ' + matchText : ''))
 }
+// The list buttons carry visually hidden text naming the tab, so their
+// accessible names read "Assign selected pending submissions", "Assign selected
+// pending submissions to me" and "Unassign selected pending submissions"
+// ("Unassign selected submissions assigned to you" on the Assigned to me tab).
+const BUTTON_NAMES = {
+  'Assign': /^Assign selected .*submissions$/,
+  'Assign to me': /^Assign selected .*submissions to me$/,
+  'Unassign': /^Unassign selected /
+}
 async function clickBtn (page, name) {
-  await visPanel(page).getByRole('button', { name, exact: true }).first().click()
+  await visPanel(page).getByRole('button', { name: BUTTON_NAMES[name] }).first().click()
 }
 
 // ---- BASIC USER -------------------------------------------------------------
@@ -176,6 +185,7 @@ const adminScreens = [
   ['02-list-mine.png', async (p, ctx) => { const pg = await bootAdmin(ctx, 'producer-type=direct-producer&tab=mine'); await shoot(pg, OUT_ADMIN, '02-list-mine.png') }, true],
   ['03-list-not-submitted.png', async (p, ctx) => { const pg = await bootAdmin(ctx, 'producer-type=direct-producer&tab=not-submitted'); await shoot(pg, OUT_ADMIN, '03-list-not-submitted.png') }, true],
   ['04-list-accepted.png', async (p, ctx) => { const pg = await bootAdmin(ctx, 'producer-type=direct-producer&tab=accepted'); await shoot(pg, OUT_ADMIN, '04-list-accepted.png') }, true],
+  ['04a-list-cancelled.png', async (p, ctx) => { const pg = await bootAdmin(ctx, 'producer-type=direct-producer&tab=cancelled'); await shoot(pg, OUT_ADMIN, '04a-list-cancelled.png') }, true],
   ['05-list-compliance-scheme.png', async (p, ctx) => { const pg = await bootAdmin(ctx, 'producer-type=compliance-scheme&tab=pending'); await shoot(pg, OUT_ADMIN, '05-list-compliance-scheme.png') }, true],
   ['06-certificate-details.png', async (p) => { await p.goto(BASE + AU + '/certificate-details?orgId=101452'); await settle(p); await shoot(p, OUT_ADMIN, '06-certificate-details.png') }],
   ['07-assign-picker.png', async (p) => {
@@ -205,7 +215,7 @@ const adminScreens = [
     await clickBtn(p, 'Unassign'); await settle(p)
     await assertText(p, 'unassigned'); await shoot(p, OUT_ADMIN, '11-banner-unassign.png')
   }],
-  ['12-err-assign-empty.png', async (p) => { await clickBtn(p, 'Assign'); await settle(p); await assertText(p, 'Select a submission to assign to a caseworker'); await shoot(p, OUT_ADMIN, '12-err-assign-empty.png') }],
+  ['12-err-assign-empty.png', async (p) => { await clickBtn(p, 'Assign'); await settle(p); await assertText(p, 'Select a submission to assign to a basic user'); await shoot(p, OUT_ADMIN, '12-err-assign-empty.png') }],
   ['13-err-unassign-empty.png', async (p) => { await clickBtn(p, 'Unassign'); await settle(p); await assertText(p, 'Select a submission to unassign'); await shoot(p, OUT_ADMIN, '13-err-unassign-empty.png') }],
   ['14-err-assignme-empty.png', async (p) => { await clickBtn(p, 'Assign to me'); await settle(p); await assertText(p, 'Select a submission to assign to you'); await shoot(p, OUT_ADMIN, '14-err-assignme-empty.png') }],
   ['15-err-assign-already-assigned.png', async (p) => { await tickMatchingRowAcrossPages(p, null); await clickBtn(p, 'Assign'); await settle(p); await assertText(p, 'already assigned'); await shoot(p, OUT_ADMIN, '15-err-assign-already-assigned.png') }],
@@ -222,7 +232,7 @@ const adminScreens = [
   ['19-err-picker-no-caseworker.png', async (p) => {
     await tickRow(p, 'Unassigned'); await clickBtn(p, 'Assign'); await settle(p)
     await p.getByRole('button', { name: 'Confirm' }).first().click(); await settle(p)
-    await assertText(p, 'Select a caseworker'); await shoot(p, OUT_ADMIN, '19-err-picker-no-caseworker.png')
+    await assertText(p, 'Select a basic user'); await shoot(p, OUT_ADMIN, '19-err-picker-no-caseworker.png')
   }],
   ['20-err-count-empty.png', async (p) => {
     await p.goto(BASE + AU + '/assign-count?member=cs-cw-02&producer-type=direct-producer'); await settle(p)
