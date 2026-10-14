@@ -119,6 +119,9 @@ function listJourneys () {
   const file = loadFile();
   if (!file) return { exportedAt: null, journeys: [] };
   const map = serviceMap();
+  // Step ids follow the step's position, so after a re-export a step can keep
+  // its id but change its image; the export time on the URL defeats the cache
+  const version = '?v=' + encodeURIComponent(String(file.exportedAt || '').replace(/[^0-9]/g, ''));
   const journeys = file.journeys.map(function (j) {
     const base = '/user-journeys/' + encodeURIComponent(j.id);
     const tags = featureTags(j);
@@ -137,7 +140,7 @@ function listJourneys () {
         outcome: s.outcome || null,
         actor: s.actor || null,
         hasImage: Boolean(s.image),
-        imageHref: s.image ? base + '/steps/' + encodeURIComponent(s.id) + '/image' : null,
+        imageHref: s.image ? base + '/steps/' + encodeURIComponent(s.id) + '/image' + version : null,
         imageAlt: s.image ? s.image.alt : null
       };
     });
