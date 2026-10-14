@@ -1376,8 +1376,6 @@ function registerMainCocRoutes (router) {
     // one thing every spreadsheet already reads as nothing.
     var currentAction = function (r, field) {
       if (r.cancellation) return r.cancellation[field] || ''
-      // Blank in the variant, as it is for Pending: neither has been actioned.
-      if (r.status === 'Not submitted') return perSubmission ? '' : 'Not applicable'
       if (r.status !== 'Accepted') return ''
       var last = r.decisions[r.decisions.length - 1] || {}
       return last[field] || ''
@@ -1428,7 +1426,7 @@ function registerMainCocRoutes (router) {
         value: function (r) {
           if (r.cancellation) return r.cancellation.submittedDate || ''
           if (r.submissionDate) return formatDisplayDate(r.submissionDate)
-          return r.status === 'Not submitted' ? 'Not applicable' : ''
+          return ''
         }
       },
       // When that submission was actioned, and by whom. Both were readable off
@@ -1440,11 +1438,11 @@ function registerMainCocRoutes (router) {
       // A pending one is waiting, and one that has not submitted has nothing to
       // action — the same distinction Date submitted draws.
       {
-        label: 'Date actioned',
+        label: 'Date accepted',
         value: function (r) { return currentAction(r, 'date') }
       },
       {
-        label: 'Actioned by',
+        label: 'Accepted by',
         value: function (r) { return currentAction(r, 'by') }
       },
       // How many times this producer has been cancelled, and nothing else about

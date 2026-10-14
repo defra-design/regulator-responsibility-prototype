@@ -116,6 +116,7 @@ const COLUMN_WIDTHS = {
   'Organisation ID': 16,
   'Accepted by': 20,
   'Accepted date': 18,
+  'Date accepted': 18,
   'Cancelled by': 20,
   'Cancelled date': 18,
   'Most recent cancellation': 26,
