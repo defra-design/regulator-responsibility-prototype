@@ -32,7 +32,12 @@ slug, so a re-export replaces a journey rather than adding a second copy.
   step belongs to; the prototype's page shows the label as a tag, the tool
   ignores it. `offSystem: true` marks work done outside the
   service (the workload tracker, checklists, Companies House, email); the
-  prototype's page tags those steps, the tool ignores the flag. `source` names
+  prototype's page tags those steps, the tool ignores the flag. `actor` on a
+  journey names who does its steps ("Sarah, caseworker"); a step someone else
+  does (the system, the producer) names its own, and the prototype's page draws
+  a Who band from them. `follows` names the slug of the journey this one picks
+  up from (the review journeys follow the team leader's allocation journey);
+  the page links the two. The tool ignores both. `source` names
   the research the step comes from and is not exported.
 - `app/data/wce-touchpoints.json` — the tool's touchpoint catalogue (id, name, step, stage)
   and its service team and initiative lists, extracted from the HTML. Every
@@ -44,4 +49,4 @@ slug, so a re-export replaces a journey rather than adding a second copy.
 
 The tool refuses a file over 50MB and the main journey file is already about
 40MB, so images are 1x, cropped to `maxHeight` CSS px and JPEG by default.
-The 7 regulator journeys come to about 5.5MB.
+The 8 regulator journeys come to about 5.5MB.

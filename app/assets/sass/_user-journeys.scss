@@ -1,7 +1,8 @@
 // ============================================
 // User journeys grid (/user-journeys)
 // One grid per journey, laid out the way the WCE service mapping tool draws
-// it: a label column, then one column per step, with Stage and Steps bands
+// it: a label column, then one column per step, with Who (the prototype's
+// own band: who does each run of steps), Stage and Steps bands
 // spanning the steps they cover, a Touchpoints row and the User journey row
 // (screenshot and what happens), with the user needs, pain points and features the tool
 // links to each step and touchpoint. Scrolls sideways inside the MoJ
@@ -99,6 +100,17 @@ $app-uj-image-height: 250px;
   text-align: left;
   text-transform: uppercase;
   letter-spacing: 0.02em;
+}
+
+// Who does the steps below: a tag per person, so a handover reads as a break
+.app-uj-table__who {
+  padding: govuk-spacing(2) govuk-spacing(3);
+  background: govuk-colour("white");
+  text-align: left;
+
+  .govuk-tag {
+    margin: 0;
+  }
 }
 
 .app-uj-table__step {

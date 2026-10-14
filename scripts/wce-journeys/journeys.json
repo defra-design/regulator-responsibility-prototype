@@ -13,6 +13,7 @@
       "name": "RPD Regulators - Manage team members",
       "view": "current",
       "scenario": "Invite a team member",
+      "actor": "Sarah, caseworker",
       "steps": [
         {
           "touchpointId": "WCE-60",
@@ -57,6 +58,7 @@
         {
           "touchpointId": "WCE-128",
           "description": "Her colleague receives an email inviting them to the service.",
+          "actor": "Colleague",
           "outcome": "Team member invited"
         },
         {
@@ -83,10 +85,10 @@
       ]
     },
     {
-      "slug": "rpd-review-an-application",
-      "name": "RPD Regulators - Review an application for an approved or delegated person",
+      "slug": "rpd-allocate-new-submissions",
+      "name": "RPD Regulators - Find and allocate new submissions",
       "view": "current",
-      "scenario": "Accept an application",
+      "actor": "Rachel, team leader",
       "steps": [
         {
           "touchpointId": "WCE-612",
@@ -104,7 +106,17 @@
           "description": "She adds each submission to the workload tracker spreadsheet on SharePoint and assigns it to a caseworker.",
           "offSystem": true,
           "source": "grey-it-process-flow step 3; CWM-04, CWM-15"
-        },
+        }
+      ]
+    },
+    {
+      "slug": "rpd-review-an-application",
+      "name": "RPD Regulators - Review an application for an approved or delegated person",
+      "view": "current",
+      "scenario": "Accept an application",
+      "actor": "Sarah, caseworker",
+      "follows": "rpd-allocate-new-submissions",
+      "steps": [
         {
           "touchpointId": "WCE-60",
           "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
@@ -153,11 +165,13 @@
         {
           "touchpointId": "WCE-127",
           "description": "The system sends an email to the producer.",
+          "actor": "System",
           "outcome": "Accepted"
         },
         {
           "touchpointId": "WCE-128",
           "description": "Dean opens an email telling him his application has been accepted.",
+          "actor": "Dean, producer",
           "outcome": "Accepted"
         },
         {
@@ -191,11 +205,13 @@
         {
           "touchpointId": "WCE-127",
           "description": "The system sends an email to the producer.",
+          "actor": "System",
           "outcome": "Rejected"
         },
         {
           "touchpointId": "WCE-128",
           "description": "Dean opens an email telling him his application has been rejected, and why.",
+          "actor": "Dean, producer",
           "outcome": "Rejected"
         }
       ]
@@ -205,24 +221,9 @@
       "name": "RPD Regulators - Review a registration",
       "view": "current",
       "scenario": "Grant a registration",
+      "actor": "Sarah, caseworker",
+      "follows": "rpd-allocate-new-submissions",
       "steps": [
-        {
-          "touchpointId": "WCE-612",
-          "description": "Rachel, the team leader, signs in to the service and checks each area for new submissions. The service does not tell the team when something new arrives.",
-          "source": "grey-it-process-flow step 1; CWM-01"
-        },
-        {
-          "touchpointId": "WCE-612",
-          "description": "She pulls the new submissions out of the service into a spreadsheet. Power BI copies of the data are 2 to 3 days old, so she works from the live data in the service.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 2"
-        },
-        {
-          "touchpointId": "WCE-171",
-          "description": "She adds each submission to the workload tracker spreadsheet on SharePoint and assigns it to a caseworker.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 3; CWM-04, CWM-15"
-        },
         {
           "touchpointId": "WCE-60",
           "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
@@ -283,11 +284,13 @@
         {
           "touchpointId": "WCE-127",
           "description": "The system sends an email to the producer.",
+          "actor": "System",
           "outcome": "Granted"
         },
         {
           "touchpointId": "WCE-102",
           "description": "Dean opens an email telling him the registration has been granted.",
+          "actor": "Dean, producer",
           "outcome": "Granted"
         },
         {
@@ -321,11 +324,13 @@
         {
           "touchpointId": "WCE-127",
           "description": "The system sends an email to the producer.",
+          "actor": "System",
           "outcome": "Queried"
         },
         {
           "touchpointId": "WCE-109",
           "description": "Dean opens an email telling him the regulator has a query about his registration.",
+          "actor": "Dean, producer",
           "outcome": "Queried"
         },
         {
@@ -359,11 +364,13 @@
         {
           "touchpointId": "WCE-127",
           "description": "The system sends an email to the producer.",
+          "actor": "System",
           "outcome": "Refused"
         },
         {
           "touchpointId": "WCE-102",
           "description": "Dean opens an email telling him the registration has been refused, and why.",
+          "actor": "Dean, producer",
           "outcome": "Refused"
         }
       ]
@@ -374,24 +381,9 @@
       "view": "current",
       "scenario": "Accept a submission",
       "group": "Manage packaging data submissions",
+      "actor": "Sarah, caseworker",
+      "follows": "rpd-allocate-new-submissions",
       "steps": [
-        {
-          "touchpointId": "WCE-612",
-          "description": "Rachel, the team leader, signs in to the service and checks each area for new submissions. The service does not tell the team when something new arrives.",
-          "source": "grey-it-process-flow step 1; CWM-01"
-        },
-        {
-          "touchpointId": "WCE-612",
-          "description": "She pulls the new submissions out of the service into a spreadsheet. Power BI copies of the data are 2 to 3 days old, so she works from the live data in the service.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 2"
-        },
-        {
-          "touchpointId": "WCE-171",
-          "description": "She adds each submission to the workload tracker spreadsheet on SharePoint and assigns it to a caseworker.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 3; CWM-04, CWM-15"
-        },
         {
           "touchpointId": "WCE-60",
           "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
@@ -452,11 +444,13 @@
         {
           "touchpointId": "WCE-127",
           "description": "The system sends an email to the producer.",
+          "actor": "System",
           "outcome": "Accepted"
         },
         {
           "touchpointId": "WCE-109",
           "description": "Dean opens an email telling him his packaging data has been accepted.",
+          "actor": "Dean, producer",
           "outcome": "Accepted"
         },
         {
@@ -492,11 +486,13 @@
         {
           "touchpointId": "WCE-127",
           "description": "The system sends an email to the producer.",
+          "actor": "System",
           "outcome": "Rejected"
         },
         {
           "touchpointId": "WCE-109",
           "description": "Dean opens an email telling him his packaging data has been rejected, and what he needs to change.",
+          "actor": "Dean, producer",
           "outcome": "Rejected"
         },
         {
@@ -513,24 +509,9 @@
       "view": "current",
       "scenario": "Accept a submission",
       "group": "Manage organisation details submissions",
+      "actor": "Sarah, caseworker",
+      "follows": "rpd-allocate-new-submissions",
       "steps": [
-        {
-          "touchpointId": "WCE-612",
-          "description": "Rachel, the team leader, signs in to the service and checks each area for new submissions. The service does not tell the team when something new arrives.",
-          "source": "grey-it-process-flow step 1; CWM-01"
-        },
-        {
-          "touchpointId": "WCE-612",
-          "description": "She pulls the new submissions out of the service into a spreadsheet. Power BI copies of the data are 2 to 3 days old, so she works from the live data in the service.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 2"
-        },
-        {
-          "touchpointId": "WCE-171",
-          "description": "She adds each submission to the workload tracker spreadsheet on SharePoint and assigns it to a caseworker.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 3; CWM-04, CWM-15"
-        },
         {
           "touchpointId": "WCE-60",
           "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
@@ -591,11 +572,13 @@
         {
           "touchpointId": "WCE-127",
           "description": "The system sends an email to the producer.",
+          "actor": "System",
           "outcome": "Accepted"
         },
         {
           "touchpointId": "WCE-109",
           "description": "Dean opens an email telling him his organisation details have been accepted.",
+          "actor": "Dean, producer",
           "outcome": "Accepted"
         },
         {
@@ -631,11 +614,13 @@
         {
           "touchpointId": "WCE-127",
           "description": "The system sends an email to the producer.",
+          "actor": "System",
           "outcome": "Rejected"
         },
         {
           "touchpointId": "WCE-109",
           "description": "Dean opens an email telling him his organisation details have been rejected, and what he needs to change.",
+          "actor": "Dean, producer",
           "outcome": "Rejected"
         }
       ]
@@ -645,6 +630,7 @@
       "name": "RPD Regulators - Remove the approved person",
       "view": "current",
       "scenario": "Remove the approved person, none nominated",
+      "actor": "Sarah, caseworker",
       "steps": [
         {
           "touchpointId": "WCE-82",
@@ -703,6 +689,7 @@
         {
           "touchpointId": "WCE-127",
           "description": "The system sends an email to the producer.",
+          "actor": "System",
           "outcome": "No one nominated"
         },
         {
@@ -757,6 +744,7 @@
         {
           "touchpointId": "WCE-127",
           "description": "The system sends an email inviting the new approved person to the service.",
+          "actor": "System",
           "outcome": "Someone new nominated"
         },
         {
@@ -773,24 +761,9 @@
       "name": "RPD Regulators - Review a certificate or statement of compliance",
       "view": "current",
       "scenario": "Accept a certificate",
+      "actor": "Sarah, caseworker",
+      "follows": "rpd-allocate-new-submissions",
       "steps": [
-        {
-          "touchpointId": "WCE-612",
-          "description": "Rachel, the team leader, signs in to the service and checks each area for new submissions. The service does not tell the team when something new arrives.",
-          "source": "grey-it-process-flow step 1; CWM-01"
-        },
-        {
-          "touchpointId": "WCE-612",
-          "description": "She pulls the new submissions out of the service into a spreadsheet. Power BI copies of the data are 2 to 3 days old, so she works from the live data in the service.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 2"
-        },
-        {
-          "touchpointId": "WCE-171",
-          "description": "She adds each submission to the workload tracker spreadsheet on SharePoint and assigns it to a caseworker.",
-          "offSystem": true,
-          "source": "grey-it-process-flow step 3; CWM-04, CWM-15"
-        },
         {
           "touchpointId": "WCE-60",
           "description": "Sarah works on the regulator team. She opens the pEPR regulators' service from the link on her desktop."
@@ -850,11 +823,13 @@
         {
           "touchpointId": "WCE-127",
           "description": "The system sends an email to the producer.",
+          "actor": "System",
           "outcome": "Accepted"
         },
         {
           "touchpointId": "WCE-109",
           "description": "Dean opens an email telling him his certificate has been accepted.",
+          "actor": "Dean, producer",
           "outcome": "Accepted"
         },
         {
@@ -886,11 +861,13 @@
         {
           "touchpointId": "WCE-127",
           "description": "The system sends an email to the producer.",
+          "actor": "System",
           "outcome": "Cancelled"
         },
         {
           "touchpointId": "WCE-109",
           "description": "Dean opens an email telling him his certificate has been cancelled and why, and that he must submit a new one.",
+          "actor": "Dean, producer",
           "outcome": "Cancelled"
         },
         {

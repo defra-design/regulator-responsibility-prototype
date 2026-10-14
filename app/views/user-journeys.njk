@@ -5,8 +5,8 @@
 {% set containerClasses = "app-width-container--full" %}
 
 {# User journeys built for the WCE service mapping tool: every journey drawn
-   the way the tool draws it (one column per step under Stage, Steps and
-   Touchpoints bands, then the screenshot and what happens, and the user
+   the way the tool draws it (one column per step under Who, Stage, Steps and
+   Touchpoints bands — Who is the prototype's own, naming who does each run of steps — then the screenshot and what happens, and the user
    needs, pain points and features the tool links to each step and
    touchpoint), and the JSON
    file to send to whoever keeps the tool's journey file. Data comes from
@@ -103,11 +103,29 @@
             {{ govukTag({ text: journey.team, classes: "govuk-tag--blue" }) }}
             <p class="app-uj-head__initiative">Initiative: {{ journey.initiative or "None" }}</p>
           </div>
+          {% if journey.follows %}
+            <p class="govuk-body govuk-!-margin-bottom-3">Comes after <a class="govuk-link" href="#journey-{{ journey.follows.id }}">{{ journey.follows.name }}</a></p>
+          {% endif %}
+          {% if journey.leadsTo.length %}
+            <p class="govuk-body govuk-!-margin-bottom-3">Leads to {% for next in journey.leadsTo %}<a class="govuk-link" href="#journey-{{ next.id }}">{{ next.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+          {% endif %}
 
           <div class="moj-scrollable-pane app-uj-pane" role="region" tabindex="0">
             <table class="govuk-table app-uj-table">
               <caption class="govuk-table__caption govuk-visually-hidden">Steps in {{ journey.name }}</caption>
               <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="row" class="app-uj-table__label app-uj-table__label--head">Who</th>
+                  {% for group in journey.actorGroups %}
+                    <th scope="colgroup" colspan="{{ group.span }}" class="app-uj-table__who">
+                      {% if group.first.actor %}
+                        {{ govukTag({ text: group.first.actor, classes: "govuk-tag--" + group.colour }) }}
+                      {% else %}
+                        <span class="app-uj-table__empty">Not recorded</span>
+                      {% endif %}
+                    </th>
+                  {% endfor %}
+                </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="app-uj-table__label app-uj-table__label--head app-uj-table__label--stage">Stage</th>
                   {% for group in journey.stageGroups %}

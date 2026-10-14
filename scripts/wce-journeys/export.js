@@ -20,7 +20,10 @@
  * narrative only. A journey that covers several outcomes (granted, queried,
  * refused) takes each outcome's screens from its own scenario: a step names
  * the "scenario" (and "group") its screen comes from, and the "outcome" it
- * belongs to.
+ * belongs to. A journey's "actor" names who does its steps ("Sarah,
+ * caseworker"); a step that someone else does names its own. A journey that
+ * picks up where another leaves off names that journey's slug in "follows".
+ * The tool ignores all three; the prototype's page draws them.
  *
  * Screens are captured with the userflow-diagram skill's capture-flow.js at
  * 1x, then cropped to "maxHeight" CSS px so the file stays small: the tool
@@ -207,9 +210,14 @@ async function main () {
       // and to label which outcome of the journey a step belongs to.
       if (s.offSystem) step.offSystem = true
       if (s.outcome) step.outcome = s.outcome
+      if (s.actor || j.actor) step.actor = s.actor || j.actor
       steps.push(step)
     }
     const journey = { id: uuidv5(j.slug), name: j.name, team: j.team || defaults.team, initiative: j.initiative === undefined ? defaults.initiative : j.initiative, steps: steps }
+    if (j.follows) {
+      if (!manifest.journeys.some(function (o) { return o.slug === j.follows })) problems.push(j.slug + ': follows "' + j.follows + '", which is not a journey in the manifest')
+      journey.follows = uuidv5(j.follows)
+    }
     if (catalogue.serviceTeams.indexOf(journey.team) === -1) problems.push(j.slug + ': team "' + journey.team + '" is not one of the tool\'s service teams')
     if (journey.initiative != null && catalogue.serviceInitiatives.indexOf(journey.initiative) === -1) problems.push(j.slug + ': initiative "' + journey.initiative + '" is not one of the tool\'s service initiatives')
     exported.push({ slug: j.slug, journey: journey })

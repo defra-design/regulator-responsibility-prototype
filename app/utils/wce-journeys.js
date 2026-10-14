@@ -65,6 +65,14 @@ function serviceMap () {
   };
 }
 
+// Tag colour for each person in the Who band; anyone else is grey
+const ACTOR_COLOURS = {
+  'Rachel, team leader': 'yellow',
+  'Sarah, caseworker': 'blue',
+  'Dean, producer': 'green',
+  'System': 'grey'
+};
+
 // The tool's placeholder options name no real team or initiative
 const UNTAGGED_TEAM = 'Not assigned';
 const UNTAGGED_INITIATIVES = ['None', 'Unknown'];
@@ -127,6 +135,7 @@ function listJourneys () {
         description: s.description,
         offSystem: Boolean(s.offSystem),
         outcome: s.outcome || null,
+        actor: s.actor || null,
         hasImage: Boolean(s.image),
         imageHref: s.image ? base + '/steps/' + encodeURIComponent(s.id) + '/image' : null,
         imageAlt: s.image ? s.image.alt : null
@@ -140,6 +149,13 @@ function listJourneys () {
       steps: steps,
       // Header bands for the grid, the way the tool draws them: consecutive
       // steps on the same stage, step or touchpoint share one spanning cell.
+      // Who does each run of steps, so a handover between people shows as a
+      // break in the band
+      actorGroups: groupRuns(steps, function (s) { return s.actor; }).map(function (g) {
+        g.colour = ACTOR_COLOURS[g.key] || 'grey';
+        return g;
+      }),
+      follows: j.follows || null,
       stageGroups: groupRuns(steps, function (s) { return s.stage; }),
       stepGroups: groupRuns(steps, function (s) { return s.stepId; }).map(function (g) {
         g.userNeeds = map.needsByStep[g.key] || [];
@@ -165,6 +181,14 @@ function listJourneys () {
       imageCount: steps.filter(function (s) { return s.hasImage; }).length,
       downloadHref: base + '/download'
     };
+  });
+  // A journey that follows another links to it, and that one lists what it leads to
+  const byId = {};
+  journeys.forEach(function (j) { byId[j.id] = j; j.leadsTo = []; });
+  journeys.forEach(function (j) {
+    const before = j.follows && byId[j.follows];
+    j.follows = before ? { id: before.id, name: before.name } : null;
+    if (before) before.leadsTo.push({ id: j.id, name: j.name });
   });
   return { exportedAt: file.exportedAt, journeys: journeys };
 }
