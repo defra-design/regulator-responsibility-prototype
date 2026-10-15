@@ -107,6 +107,7 @@
                   <th scope="col" class="govuk-table__header">Meaning</th>
                   <th scope="col" class="govuk-table__header">Registration, live</th>
                   <th scope="col" class="govuk-table__header">Registration, prototype</th>
+                  <th scope="col" class="govuk-table__header">Packaging data, live</th>
                   <th scope="col" class="govuk-table__header">Packaging data, prototype</th>
                   <th scope="col" class="govuk-table__header">CSoC, prototype</th>
                   <th scope="col" class="govuk-table__header">Colours</th>
@@ -117,6 +118,7 @@
                   <td class="govuk-table__cell">Waiting for a decision</td>
                   <td class="govuk-table__cell"><span class="live-tag live-tag--blue">Pending</span></td>
                   <td class="govuk-table__cell"><strong class="govuk-tag">Pending</strong></td>
+                  <td class="govuk-table__cell"><span class="live-tag live-tag--blue">Pending</span></td>
                   <td class="govuk-table__cell"><strong class="govuk-tag">Pending</strong></td>
                   <td class="govuk-table__cell"><strong class="govuk-tag">Pending</strong></td>
                   <td class="govuk-table__cell"><span class="match">Match</span><br>Blue everywhere</td>
@@ -125,6 +127,7 @@
                   <td class="govuk-table__cell">Regulator has asked a question</td>
                   <td class="govuk-table__cell"><span class="live-tag live-tag--purple">Queried</span></td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--purple">Queried</strong></td>
+                  <td class="govuk-table__cell"><span class="na">Not shown</span></td>
                   <td class="govuk-table__cell"><span class="na">No equivalent</span></td>
                   <td class="govuk-table__cell"><span class="na">No equivalent</span></td>
                   <td class="govuk-table__cell"><span class="match">Match</span><br>Registration only</td>
@@ -133,6 +136,7 @@
                   <td class="govuk-table__cell">Approved</td>
                   <td class="govuk-table__cell"><span class="live-tag live-tag--green">Granted</span></td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Granted</strong></td>
+                  <td class="govuk-table__cell"><span class="live-tag live-tag--green">Accepted</span></td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Accepted</strong></td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--teal">Accepted</strong></td>
                   <td class="govuk-table__cell"><span class="differs">Differs</span><br>Green is kept for Met</td>
@@ -141,6 +145,7 @@
                   <td class="govuk-table__cell">Not approved</td>
                   <td class="govuk-table__cell"><span class="live-tag live-tag--red">Refused</span></td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Refused</strong></td>
+                  <td class="govuk-table__cell"><span class="live-tag live-tag--red">Rejected</span></td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Rejected</strong></td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Cancelled</strong><br><span class="govuk-body-s">Reject and cancel are one action</span></td>
                   <td class="govuk-table__cell"><span class="differs">Differs</span><br>Red is kept for Not met</td>
@@ -149,6 +154,7 @@
                   <td class="govuk-table__cell">Cancelled</td>
                   <td class="govuk-table__cell"><span class="live-tag live-tag--black">Cancelled</span></td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Cancelled</strong></td>
+                  <td class="govuk-table__cell"><span class="na">No equivalent</span></td>
                   <td class="govuk-table__cell"><span class="na">No equivalent</span><br><span class="govuk-body-s">Packaging data cannot be cancelled</span></td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Cancelled</strong></td>
                   <td class="govuk-table__cell"><span class="differs">Differs</span><br>Live uses black, not a GOV.UK colour</td>
@@ -157,6 +163,7 @@
                   <td class="govuk-table__cell">Nothing received yet</td>
                   <td class="govuk-table__cell"><span class="na">Not shown</span></td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not submitted</strong><br><span class="govuk-body-s">Search results only</span></td>
+                  <td class="govuk-table__cell"><span class="na">Not shown</span></td>
                   <td class="govuk-table__cell"><span class="na">Not shown</span></td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not submitted</strong></td>
                   <td class="govuk-table__cell"><span class="match">Match</span><br>Grey in both</td>
@@ -322,6 +329,7 @@
               <li>Registration, live: 8 screenshots of the live service's registration list, one per status tab, taken 14 October 2026. Not stored in the repo.</li>
               <li>Registration, prototype: <code>REGISTRATION_TAG_CLASSES</code> in <code>app/routes/v3/cdp-migration.js</code>.</li>
               <li>CSoC submission and re-submission: <code>buildCurrentYearSubmissions</code> in <code>app/lib/coc-utils.js</code> and <code>main/includes/submissions-tabs--simplified.njk</code>.</li>
+              <li>Packaging data, live: 3 screenshots of the live service's packaging data list, one each for Pending, Accepted and Rejected, taken 15 October 2026. Not stored in the repo.</li>
               <li>Packaging data, prototype: <code>PACKAGING_TAG_CLASSES</code> and <code>PACKAGING_TAB_STATUSES</code> in <code>app/routes/v3/cdp-migration.js</code>.</li>
               <li>Recycling obligations: <code>main/includes/submissions-tabs--simplified.njk</code>.</li>
               <li>Tag colours, version history and guidance quotes: <a class="govuk-link" href="https://design-system.service.gov.uk/components/tag/">Tag component, GOV.UK Design System</a>, read 15 October 2026.</li>
