@@ -1673,15 +1673,13 @@ function registerM3AllocationRoutes (router) {
     }
 
     // The Cancelled tab, built by the same helper main and the CDP options
-    // use — same rows, same order, same display cap — so a producer's
+    // use — same rows, same order — so a producer's
     // cancellations read identically wherever the regulator meets them. It
     // sits outside the allocation tabs because its rows are submissions, not
     // allocatable cases: nothing on it is assigned or selectable.
     data.cancellationsTab = cocUtils.buildCancellationRows(
       typeFilteredCerts,
-      function (cert) { return submissionUrlsFor(cert, adminJourneyBase) },
-      cocUtils.CANCELLED_TAB_LIMIT[producerType],
-      cocUtils.sessionCancelledOrgIds(req.session.data[SESSION_KEYS.STATUS_OVERRIDES])
+      function (cert) { return submissionUrlsFor(cert, adminJourneyBase) }
     )
 
     var search = buildSearchVars(req, typeFilteredCerts, journeyBaseFor('admin-user'))

@@ -1472,7 +1472,7 @@ function registerCdpMigrationRoutes (router) {
     var data = mainCoc.helpers.getSimplifiedTabsData(req)
 
     // The Cancelled tab, built by the same helper main uses — same rows, same
-    // order, same display cap — so the two lists cannot describe a producer's
+    // order — so the two lists cannot describe a producer's
     // cancellations differently. Only the links differ, and repointRows below
     // swaps those onto this option's own pages.
     data.cancellationsTab = mainCoc.helpers.buildCancellationsTab(req, data.producerType)

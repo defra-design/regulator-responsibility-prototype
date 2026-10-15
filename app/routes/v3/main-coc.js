@@ -664,12 +664,11 @@ function registerMainCocRoutes (router) {
     })
 
     // Cancelled tab — exploration view of cancelled submissions so regulators
-    // can track producers who'll need to resubmit. Capped at 8 for the
-    // prototype. Each cert is decorated with a synthesised resubmission
+    // can track producers who'll need to resubmit. Each cert is decorated with a synthesised resubmission
     // status so the tab can show follow-up state.
     var cancelledData = allCerts.filter(function (cert) {
       return cert.reviewStatus === 'Cancelled'
-    }).slice(0, 8).map(function (cert) {
+    }).map(function (cert) {
       return Object.assign({}, cert, {
         resubmissionStatus: synthesizeResubmissionStatus(cert.orgId)
       })
@@ -1288,17 +1287,11 @@ function registerMainCocRoutes (router) {
   // migration options 2 and 3 — and a tab assembled separately in each is a tab
   // that drifts. All this adds is main's own scope and URLs.
   function buildCancellationsTab (req, producerType, opts) {
-    var overrides = req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}
-    var allCerts = enrichCertificates(overrides)
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     if (opts && opts.transform) allCerts = opts.transform(allCerts)
     allCerts = allCerts.filter(function (cert) { return cert.type === producerType })
 
-    return cocUtils.buildCancellationRows(
-      allCerts,
-      submissionUrlsFor,
-      cocUtils.CANCELLED_TAB_LIMIT[producerType],
-      cocUtils.sessionCancelledOrgIds(overrides)
-    )
+    return cocUtils.buildCancellationRows(allCerts, submissionUrlsFor)
   }
 
   // ------------------------------------------

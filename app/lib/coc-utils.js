@@ -643,9 +643,13 @@ function submittedDatesFor (cert, urls) {
 //
 // @param {Array} certs - enriched certificates, already scoped to one population
 // @param {Function} urlsFor - (cert) => { detailsUrl, snapshotUrl }
-// @param {Number} [limit] - display cap, applied without splitting a producer
 // @returns {Object} { data, count }
-function buildCancellationRows (certs, urlsFor, limit, alwaysShowOrgIds) {
+//
+// Every cancellation is shown, with no display cap. A cap cut the tab off part
+// way through the alphabet, so a producer cancelled in the session could be
+// missing from the tab it had just moved into. The data is kept to a realistic
+// size instead (10 direct producer cancellations, 1 compliance scheme).
+function buildCancellationRows (certs, urlsFor) {
   var rows = []
 
   ;(certs || []).forEach(function (cert) {
@@ -689,77 +693,14 @@ function buildCancellationRows (certs, urlsFor, limit, alwaysShowOrgIds) {
     })
   })
 
-  // Organisation ascending, newest first within a producer, so the cap below
-  // can keep each producer's rows together.
+  // Organisation ascending, newest first within a producer — the order the
+  // tab opens in, as the header claims organisation name ascending.
   rows.sort(function (a, b) {
     if (a.orgName !== b.orgName) return a.orgName.localeCompare(b.orgName)
     return String(b.dateIso || '').localeCompare(String(a.dateIso || ''))
   })
 
-  // That is also the order the tab opens in — the header claims organisation
-  // name ascending, so the rows have to arrive in it.
-  var shown = limit ? capToWholeProducers(rows, limit, alwaysShowOrgIds) : rows
-
-  return { data: shown, count: shown.length }
-}
-
-// How many cancelled submissions the tab shows, per population.
-//
-// A count rather than a share, because the two populations are different sizes
-// and a proportion of each would read wrongly at both ends. The live data holds
-// 45 cancellations across 336 direct producers and 5 across 14 compliance
-// schemes — a third of each, neither of which reads as a year of casework. The
-// period report closes its own window on the same judgement.
-//
-// A display cap and nothing else. The Not submitted tab and the downloads all
-// still count every cancellation.
-var CANCELLED_TAB_LIMIT = {
-  'direct-producer': 8,
-  'compliance-scheme': 1
-}
-
-// Cut the list to the limit WITHOUT splitting a producer.
-//
-// The rows arrive grouped by producer, so cutting at a row number would show
-// one of a producer's two cancellations and hide the other — and the hidden one
-// is where the re-submission status the reader is looking at came from.
-// Producers are taken whole, in the order the table opens, until the next one
-// would take the list past the limit.
-//
-// A producer the regulator has cancelled in this session is always kept, on
-// top of the limit, wherever it falls in the order. Otherwise cancelling
-// anyone past the first few names left the cancellation reachable by search
-// but missing from the tab it had just moved into.
-function capToWholeProducers (rows, limit, alwaysShowOrgIds) {
-  var keep = (alwaysShowOrgIds || []).map(String)
-  var out = []
-  var full = false
-  var at = 0
-  while (at < rows.length) {
-    var end = at
-    while (end < rows.length && rows[end].orgId === rows[at].orgId) end++
-    var group = rows.slice(at, end)
-    if (keep.indexOf(String(rows[at].orgId)) > -1) {
-      out = out.concat(group)
-    } else if (!full) {
-      if (out.length + group.length > limit) full = true
-      else out = out.concat(group)
-    }
-    at = end
-  }
-  return out
-}
-
-// The producers the regulator has cancelled in this session, for the
-// Cancelled tab to keep past its display cap. Read from the history each
-// session action appends to, so accepting or allocating a producer does not
-// pin it, and a producer cancelled then re-accepted is still kept.
-function sessionCancelledOrgIds (overrides) {
-  return Object.keys(overrides || {}).filter(function (orgId) {
-    return (overrides[orgId].historyEntries || []).some(function (entry) {
-      return entry.action === 'Cancelled'
-    })
-  })
+  return { data: rows, count: rows.length }
 }
 
 // ============================================
@@ -768,8 +709,6 @@ function sessionCancelledOrgIds (overrides) {
 
 module.exports = {
   buildCancellationRows,
-  sessionCancelledOrgIds,
-  CANCELLED_TAB_LIMIT,
   getObligationStatus,
   isAutoAcceptCandidate,
   getMaterialBreakdown,
