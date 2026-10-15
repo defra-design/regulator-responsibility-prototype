@@ -86,7 +86,7 @@
 
             <ol class="govuk-list govuk-list--number govuk-!-margin-bottom-8">
               <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#cancelled-tab"><strong>Add a cancelled tab</strong></a><br>A fourth tab that lists every cancelled submission in the relevant year and shows the status of each re-submission.</li>
-              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#download-report"><strong>Create a downloadable report</strong></a><br>One Excel download above the tabs, holding every organisation once with its cancellations alongside. Each tab keeps its own CSV link.</li>
+              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#download-report"><strong>Create a downloadable report</strong></a><br>One Excel download above the tabs, holding every organisation once with its cancellations alongside. It replaces the CSV link in each tab.</li>
             </ol>
 
             <table class="govuk-table">
@@ -108,7 +108,7 @@
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell">A "Download list (CSV)" link inside each tab</td>
-                  <td class="govuk-table__cell">Kept on every tab, including Cancelled</td>
+                  <td class="govuk-table__cell">Removed from every tab. The Excel report is the only download.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell">No download of the whole year</td>
@@ -143,7 +143,7 @@
                   <td class="govuk-table__cell">
                     <figure class="shot">
                       <img src="/public/images/docs/csoc-reporting-build/proto-list.png" alt="Prototype list page with a Download report (Excel) button above four tabs, with the Cancelled tab open showing one row per cancellation">
-                      <figcaption>Cancelled tab open, with its own CSV link. The Excel report sits above the tabs.</figcaption>
+                      <figcaption>Cancelled tab open, with no CSV link. The Excel report above the tabs is the only download.</figcaption>
                     </figure>
                   </td>
                 </tr>
@@ -159,14 +159,13 @@
                 <ul class="govuk-list govuk-list--bullet">
                   <li><strong class="govuk-tag govuk-tag--grey">Not submitted</strong> nothing sent yet</li>
                   <li><strong class="govuk-tag">Pending</strong> sent and waiting for a decision</li>
-                  <li><strong class="govuk-tag govuk-tag--green">Accepted</strong> sent and accepted</li>
+                  <li><strong class="govuk-tag govuk-tag--teal">Accepted</strong> sent and accepted</li>
                   <li><strong class="govuk-tag govuk-tag--yellow">Cancelled</strong> sent and itself cancelled</li>
                 </ul>
               </li>
               <li>Sort A to Z by organisation name, with each organisation's most recent cancellation first.</li>
               <li>Let every column except Organisation ID be sorted.</li>
               <li>Link each organisation name to the <strong>cancelled submission page production already has</strong>: the same page a regulator sees when they view a cancellation today. No new page is needed.</li>
-              <li>Offer <strong>Download list (CSV)</strong> with the same rows and columns as the tab.</li>
               <li>Paginate like the other tabs.</li>
             </ul>
 
@@ -189,7 +188,7 @@
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell">Cancelled, re-submission accepted</td>
-                  <td class="govuk-table__cell">1 row. Re-submission status <strong class="govuk-tag govuk-tag--green">Accepted</strong>. Also on the Accepted tab.</td>
+                  <td class="govuk-table__cell">1 row. Re-submission status <strong class="govuk-tag govuk-tag--teal">Accepted</strong>. Also on the Accepted tab.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell">Cancelled more than once</td>
@@ -220,8 +219,7 @@
             <h3 class="govuk-heading-m">What it needs to do</h3>
             <ul class="govuk-list govuk-list--bullet">
               <li>Add one <strong>Download report (Excel)</strong> button above the tabs.</li>
-              <li>Keep the <strong>Download list (CSV)</strong> link in each tab.</li>
-              <li>Keep the per-tab files as production makes them: the tab's columns, A to Z by organisation name, and a title row with the download date and time.</li>
+              <li>Remove the <strong>Download list (CSV)</strong> link from every tab. The Excel report replaces it.</li>
               <li>Download the producer type being viewed: direct producers or compliance schemes.</li>
               <li>Include <strong>every organisation once</strong>: pending, accepted and not submitted.</li>
               <li>Describe each organisation's current position first, then <strong>every cancellation, oldest first</strong>, each in its own block.</li>
@@ -268,15 +266,15 @@
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Date submitted</th>
-                  <td class="govuk-table__cell">"Not applicable" if not submitted</td>
+                  <td class="govuk-table__cell">Blank if not submitted</td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">Date actioned</th>
-                  <td class="govuk-table__cell">When it was accepted. Blank if pending, "Not applicable" if not submitted.</td>
+                  <th scope="row" class="govuk-table__header">Date accepted</th>
+                  <td class="govuk-table__cell">When it was accepted. Blank if pending or not submitted.</td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">Actioned by</th>
-                  <td class="govuk-table__cell">Who accepted it. Blank if pending, "Not applicable" if not submitted.</td>
+                  <th scope="row" class="govuk-table__header">Accepted by</th>
+                  <td class="govuk-table__cell">Who accepted it. Blank if pending or not submitted.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Cancellations</th>
