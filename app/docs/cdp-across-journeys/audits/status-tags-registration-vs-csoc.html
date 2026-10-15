@@ -80,6 +80,7 @@
               <li class="moj-side-navigation__item"><a href="#side-by-side">Tags compared by meaning</a></li>
               <li class="moj-side-navigation__item"><a href="#colour-rule">Green and red on a CSoC</a></li>
               <li class="moj-side-navigation__item"><a href="#toolkits">Why tags look different</a></li>
+              <li class="moj-side-navigation__item"><a href="#design-system">What the Design System says</a></li>
               <li class="moj-side-navigation__item"><a href="#align">What to align</a></li>
               <li class="moj-side-navigation__item"><a href="#sources">Sources</a></li>
             </ol>
@@ -277,6 +278,38 @@
             <p class="govuk-body">Most of the gap is the version jump, not a design choice. Live tags will change when it moves to v5 or later.</p>
           </section>
 
+          <section id="design-system">
+            <h2 class="govuk-heading-l">What the GOV.UK Design System says</h2>
+            <p class="govuk-body">New tags should use only the default tag and these 9 colours. In v6 the default and blue look the same. Any other colour needs custom code. Source: <a class="govuk-link" href="https://design-system.service.gov.uk/components/tag/">Tag component, GOV.UK Design System</a>.</p>
+            <ul class="govuk-list tag-stack">
+              <li><strong class="govuk-tag">Default</strong></li>
+              <li><strong class="govuk-tag govuk-tag--grey">Grey</strong></li>
+              <li><strong class="govuk-tag govuk-tag--green">Green</strong></li>
+              <li><strong class="govuk-tag govuk-tag--teal">Teal</strong></li>
+              <li><strong class="govuk-tag govuk-tag--blue">Blue</strong></li>
+              <li><strong class="govuk-tag govuk-tag--purple">Purple</strong></li>
+              <li><strong class="govuk-tag govuk-tag--magenta">Magenta</strong></li>
+              <li><strong class="govuk-tag govuk-tag--red">Red</strong></li>
+              <li><strong class="govuk-tag govuk-tag--orange">Orange</strong></li>
+              <li><strong class="govuk-tag govuk-tag--yellow">Yellow</strong></li>
+            </ul>
+
+            <h3 class="govuk-heading-m">What this means for the live tags</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Black is not a GOV.UK colour, so live's black Cancelled is the only custom tag. Every other live tag is a standard colour.</li>
+              <li>Live's solid blue is the old default style: white text on a dark background. The Design System moved away from it because some users mistook these tags for buttons.</li>
+              <li>The look changed twice. v5 (December 2023) dropped bold capitals and moved to lighter colours. v6 (February 2026) refreshed the colours for the GOV.UK brand. So live's green and red will never match the prototype's exactly. Only a different meaning needs fixing.</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">Rules for new tags</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>“If you use the same tag in more than one place, make sure you keep the colour consistent.” Give each meaning one colour everywhere, including re-submissions.</li>
+              <li>“Do not use colour alone to convey information, because it’s not accessible.” The tag’s words carry the meaning, so a teal Accepted can sit next to a green Met.</li>
+              <li>“Start with the smallest number of statuses you think might work, then add more if your user research shows there’s a need for them.”</li>
+              <li>Use only the standard modifiers. Do not recreate the live look, because that needs custom CSS.</li>
+            </ul>
+          </section>
+
           <section id="align">
             <h2 class="govuk-heading-l">What to align</h2>
             <ol class="govuk-list govuk-list--number">
@@ -296,6 +329,7 @@
               <li>Registration, prototype: <code>REGISTRATION_TAG_CLASSES</code> in <code>app/routes/v3/cdp-migration.js</code>.</li>
               <li>CSoC submission and re-submission: <code>buildCurrentYearSubmissions</code> in <code>app/lib/coc-utils.js</code> and <code>main/includes/submissions-tabs--simplified.njk</code>.</li>
               <li>Recycling obligations: <code>main/includes/submissions-tabs--simplified.njk</code>.</li>
+              <li>Tag colours, version history and guidance quotes: <a class="govuk-link" href="https://design-system.service.gov.uk/components/tag/">Tag component, GOV.UK Design System</a>, read 15 October 2026.</li>
               <li>Live toolkit version: inferred from the tag style. Capital letters were removed in GOV.UK Frontend v5.</li>
             </ul>
           </section>
