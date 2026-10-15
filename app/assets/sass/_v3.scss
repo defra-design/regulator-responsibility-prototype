@@ -6,17 +6,36 @@
     text-decoration: underline;
   }
 
-  // Placeholder box — a page that stands in for a design that does not exist
-  // yet (the producer-facing certificate). One grey panel, the name of the
-  // thing centred in it, tall enough to read as a page rather than a notice.
-  .v3-placeholder-box {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: govuk-spacing(9) * 5;
+  // Certificate / statement of compliance (main/producer-certificate) — the
+  // page as the producer sees it, recreated from the producer prototype. The
+  // status panel and the table's Status column carry its styles across.
+  .v3-certificate-status {
+    margin-bottom: govuk-spacing(4);
     padding: govuk-spacing(6);
-    background-color: govuk-colour("black", $variant: "tint-95");
     text-align: center;
+  }
+
+  .v3-certificate-status--met {
+    border-bottom: 4px solid #00703c;
+    background-color: #cfe4dc;
+  }
+
+  .v3-certificate-status--not-met {
+    border-bottom: 4px solid #ca3535;
+    background-color: #f4d7d7;
+  }
+
+  .v3-certificate-table .govuk-table__header:last-child,
+  .v3-certificate-table .govuk-table__cell:last-child {
+    box-sizing: border-box;
+    width: 120px;
+    min-width: 120px;
+    white-space: nowrap;
+  }
+
+  .v3-certificate-table .govuk-table__cell:last-child .govuk-tag {
+    max-width: none;
+    white-space: nowrap;
   }
 
   // Link card — light grey container for grouped navigation links

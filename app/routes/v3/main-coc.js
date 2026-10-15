@@ -1067,7 +1067,13 @@ function registerMainCocRoutes (router) {
     var alreadyHasShortfall = cert.breakdown.some(function (m) { return m.status === 'not-met' })
     if (alreadyHasShortfall) return cert.breakdown
 
-    var pickIdx = historicalHash(cert.orgId + '-shortfall-' + year) % cert.breakdown.length
+    // Only a material with an obligation can fall short of it. Picking one
+    // with a 0 tonne obligation gave it a shortfall of 1 against nothing to
+    // meet, so the year read Not met with every material met.
+    var candidates = []
+    cert.breakdown.forEach(function (m, idx) { if ((m.obligationTonnes || 0) > 0) candidates.push(idx) })
+    if (candidates.length === 0) return cert.breakdown
+    var pickIdx = candidates[historicalHash(cert.orgId + '-shortfall-' + year) % candidates.length]
     return cert.breakdown.map(function (m, idx) {
       if (idx === pickIdx) {
         var shortfall = Math.max(1, Math.round((m.obligationTonnes || 0) * 0.15))
@@ -1187,15 +1193,22 @@ function registerMainCocRoutes (router) {
   })
 
   // ------------------------------------------
-  // GET /main/producer-certificate — PLACEHOLDER for the certificate the
-  // producer sees when they submit. Opened in a new tab from the "Previous
-  // years" table (v3/macros/coc-previous-years) on every CSoC details page,
-  // so one page serves main, allocation, CDP migration 2 and 2.1 and the
-  // auto-accept exploration. Only the organisation and year are real.
+  // GET /main/producer-certificate — the certificate or statement of
+  // compliance as the producer sees it, recreated from the producer
+  // prototype's csoc/certificate-of-compliance-met (and its not-met and
+  // statement twins). Opened in a new tab from the "Previous years" table
+  // (v3/macros/coc-previous-years) on every CSoC details page, so one page
+  // serves main, allocation, CDP migration 2 and 2.1 and the auto-accept
+  // exploration.
+  //
+  // Everything comes off the Previous years row for that year, so the page
+  // cannot disagree with the row that linked to it: met or not met,
+  // Regulation 43, the date submitted. The per-material figures are the ones
+  // the historical certificate page builds for the same year.
   // ------------------------------------------
   router.get('/certificates-of-compliance/main/producer-certificate', function (req, res) {
     var orgId = req.query.orgId
-    var year = parseInt(req.query.year, 10) || 2026
+    var year = parseInt(req.query.year, 10)
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var cert = allCerts.find(function (c) { return c.orgId === orgId })
 
@@ -1203,9 +1216,69 @@ function registerMainCocRoutes (router) {
       return res.redirect('/' + version + '/certificates-of-compliance/main/certificates')
     }
 
+    // Only a year that was submitted has a certificate to show. The table
+    // gives a Not submitted year no link, so anything else came from a typed
+    // address.
+    var entry = buildPreviousCertificates(cert).find(function (e) { return e.year === year })
+    if (!entry || entry.submissionStatus !== 'Submitted') {
+      return res.redirect('/' + version + '/certificates-of-compliance/main/certificate-details?orgId=' + encodeURIComponent(orgId))
+    }
+
+    var isMet = entry.obligationStatus === 'Met'
+    var breakdown = buildHistoricalBreakdown(cert, year, isMet)
+
+    function row (label, obligation, awaiting, accepted) {
+      var outstanding = Math.max(0, obligation - accepted)
+      return {
+        label: label,
+        obligation: obligation,
+        awaiting: awaiting,
+        accepted: accepted,
+        outstanding: outstanding,
+        met: outstanding === 0
+      }
+    }
+    function totals (rows) {
+      return rows.reduce(function (t, r) {
+        t.obligation += r.obligation
+        t.awaiting += r.awaiting
+        t.accepted += r.accepted
+        t.outstanding += r.outstanding
+        return t
+      }, { label: 'Totals', obligation: 0, awaiting: 0, accepted: 0, outstanding: 0 })
+    }
+
+    var materialRows = breakdown.map(function (m) {
+      return row(m.materialLabel, m.obligationTonnes || 0, m.awaitingTonnes || 0, m.acquiredTonnes || 0)
+    })
+    var materialTotals = totals(materialRows)
+    materialTotals.met = materialTotals.outstanding === 0
+
+    // Glass splits into remelt (75%) and remaining glass, as the details
+    // page's glass breakdown does.
+    var glass = breakdown.find(function (m) { return m.materialKey === 'glass' }) || {}
+    var glassObligation = glass.obligationTonnes || 0
+    var glassAwaiting = glass.awaitingTonnes || 0
+    var glassAccepted = glass.acquiredTonnes || 0
+    var remelt = row('Glass remelt', Math.round(glassObligation * 0.75), Math.round(glassAwaiting * 0.75), Math.round(glassAccepted * 0.75))
+    var remaining = row('Remaining glass', glassObligation - remelt.obligation, glassAwaiting - remelt.awaiting, glassAccepted - remelt.accepted)
+    var glassRows = [remelt, remaining]
+    var glassTotals = totals(glassRows)
+    glassTotals.met = glassTotals.outstanding === 0
+
     res.render(version + '/certificates-of-compliance/main/producer-certificate', {
       cert: cert,
       year: year,
+      isStatement: cert.type === 'compliance-scheme',
+      isMet: isMet,
+      reg43Met: entry.reg43Status === 'Compliant',
+      submissionDate: entry.submissionDate,
+      nameOnAccount: (cert.contact && cert.contact.name) || '',
+      signatoryName: (cert.signer && cert.signer.name) || '',
+      materialRows: materialRows,
+      materialTotals: materialTotals,
+      glassRows: glassRows,
+      glassTotals: glassTotals,
       version: version
     })
   })
