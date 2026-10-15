@@ -78,26 +78,41 @@ function sessionActions (live) {
     return { orgId: p.orgId, action: p.action, banner: bannerLoads(session, p.orgId, p.banner) }
   })
   const shown = mainCoc.enrichCertificates(session['mvp-coc-status-overrides'])
-  return done.map(d => Object.assign({}, shown.find(c => c.orgId === d.orgId), {
+  const records = done.map(d => Object.assign({}, shown.find(c => c.orgId === d.orgId), {
     sessionAction: d.action,
     bannerOnFirstLoad: d.banner[0],
     bannerOnSecondLoad: d.banner[1]
   }))
+  return { records, shown }
 }
 
 // The Cancelled tab, grouped back into organisations so a rule can compare an
 // organisation's rows with its cancellations. Built by the tab's own function
 // (coc-utils buildCancellationRows) with no display cap: the cap takes whole
 // organisations, so it cannot change how many rows one organisation has.
-function cancelledTab (live) {
+function cancelledTab (live, sessionAction) {
   const urls = () => ({ detailsUrl: 'details?', snapshotUrl: 'snapshot?' })
   const rows = cocUtils.buildCancellationRows(live, urls).data
   return live.filter(c => cancellations(c).length).map(c => ({
     orgId: c.orgId,
     orgName: c.orgName,
+    sessionAction: sessionAction ? sessionAction(c) : undefined,
     cancellations: cancellations(c).length,
     rows: rows.filter(r => r.orgId === c.orgId)
   }))
+}
+
+// Previous years: one row per organisation per year, as the Previous years
+// table and the producer's certificate show it (main-coc
+// buildPreviousCertificates), with the record's own outcome for that year, if
+// it has one, kept alongside so a rule can compare the two.
+function previousYears (live) {
+  return live.reduce((all, c) => all.concat(mainCoc.buildPreviousCertificates(c).map(e => Object.assign({}, e, {
+    orgId: c.orgId,
+    orgName: c.orgName + ', ' + e.year,
+    type: c.type,
+    recorded: (c.history || []).find(h => String(h.year) === String(e.year))
+  }))), [])
 }
 
 // The two page templates the Current year component could appear on. Not data:
@@ -114,6 +129,7 @@ const CURRENT_YEAR = /<h2[^>]*>\s*Current year\s*<\/h2>/
 
 function views () { // ctx.root is passed too; this adapter finds its files from __dirname
   const live = mainCoc.enrichCertificates({})
+  const session = sessionActions(live)
   const deadline = afterPost('/certificates-of-compliance/main/advance-deadline')
   return {
     raw: Object.values(raw),
@@ -121,8 +137,10 @@ function views () { // ctx.root is passed too; this adapter finds its files from
     closed: mainCoc.closeV2Period(live),
     deadline: mainCoc.enrichCertificates(deadline['mvp-coc-status-overrides']),
     owed: live.filter(c => c.reviewStatus === 'Cancelled').map(cocUtils.applyOwedSubmissionView),
-    session: sessionActions(live),
+    session: session.records,
     'cancelled-tab': cancelledTab(live),
+    'session-cancelled-tab': cancelledTab(session.shown, c => (session.records.find(r => r.orgId === c.orgId) || {}).sessionAction),
+    'previous-years': previousYears(live),
     templates: pageTemplates()
   }
 }
@@ -182,7 +200,26 @@ const rules = {
   },
   R15: o => o.rows.length !== o.cancellations
     ? o.rows.length + ' row(s) for ' + o.cancellations + ' cancellation(s)'
-    : null
+    : null,
+  R16: y => {
+    if (y.submissionStatus !== 'Not submitted') return null
+    if (y.obligationStatus !== 'Not met') return 'not submitted but "' + y.obligationStatus + '"'
+    return y.type === 'compliance-scheme' && y.reg43Status !== 'Not compliant' ? 'not submitted but Reg 43 "' + y.reg43Status + '"' : null
+  },
+  R17: y => {
+    if (y.type !== 'compliance-scheme') return y.reg43Status ? 'direct producer with Reg 43 "' + y.reg43Status + '"' : null
+    const compliant = y.submissionStatus === 'Submitted' && y.obligationStatus === 'Met'
+    return (y.reg43Status === 'Compliant') !== compliant ? y.submissionStatus + ', ' + y.obligationStatus + ', Reg 43 "' + y.reg43Status + '"' : null
+  },
+  R18: y => y.recorded && y.recorded.outcome !== y.obligationStatus
+    ? 'record says ' + y.recorded.outcome + ', table shows ' + y.obligationStatus
+    : null,
+  R19: y => {
+    if (y.submissionStatus !== 'Submitted') return null
+    const sent = new Date(y.submissionDate)
+    if (isNaN(sent.getTime())) return 'unreadable date "' + y.submissionDate + '"'
+    return sent > new Date(y.year + 1, 0, 31, 23, 59) ? 'submitted ' + y.submissionDate + ', after 31 January ' + (y.year + 1) : null
+  }
 }
 
 const cases = {
@@ -225,7 +262,11 @@ const cases = {
   C29: c => !!c.sessionAction && c.bannerOnFirstLoad === true && c.bannerOnSecondLoad === false,
   // Run on the deadline-passed view: the organisations the time machine leaves
   // without a submission.
-  C30: c => c.submissionStatus === 'Not submitted'
+  C30: c => c.submissionStatus === 'Not submitted',
+  C31: y => y.type === 'direct-producer' && y.submissionStatus === 'Not submitted',
+  C32: y => y.type === 'compliance-scheme' && y.submissionStatus === 'Not submitted' && y.reg43Status === 'Not compliant',
+  C33: y => y.type === 'compliance-scheme' && y.obligationStatus === 'Met' && y.reg43Status === 'Compliant',
+  C34: o => o.sessionAction && o.sessionAction !== 'accepted' && o.rows.some(r => r.replacedByStatus === 'Not submitted')
 }
 
 module.exports = {

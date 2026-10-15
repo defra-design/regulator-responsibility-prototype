@@ -103,6 +103,18 @@
       "label": "Team decision, 10 July 2026",
       "href": null,
       "kind": "team-decision"
+    },
+    {
+      "id": "team-2026-10-15",
+      "label": "Team decision, 15 October 2026",
+      "href": null,
+      "kind": "team-decision"
+    },
+    {
+      "id": "previous-years-review",
+      "label": "Previous years: build-readiness review",
+      "href": "/docs/certificates-of-compliance/audits/previous-years-build-readiness",
+      "kind": "repo-doc"
     }
   ],
   "views": [
@@ -139,7 +151,17 @@
     {
       "id": "cancelled-tab",
       "label": "Cancelled tab",
-      "detail": "The Cancelled tab rows from buildCancellationRows() in app/lib/coc-utils.js, grouped by organisation, with no display cap. The cap takes whole organisations, so it cannot change how many rows one has."
+      "detail": "The Cancelled tab rows from buildCancellationRows() in app/lib/coc-utils.js, grouped by organisation. The tab lists every cancellation: there is no display cap."
+    },
+    {
+      "id": "session-cancelled-tab",
+      "label": "Cancelled tab after session actions",
+      "detail": "The Cancelled tab rows rebuilt after the regulator actions in a session, grouped by organisation: the cancellations made in the session alongside those in certificates.json."
+    },
+    {
+      "id": "previous-years",
+      "label": "Previous years",
+      "detail": "One row per organisation per year, for the 3 compliance years before the current one, from buildPreviousCertificates() in app/routes/v3/main-coc.js: what the Previous years table on every details page and the producer's certificate it links to show. A year the record covers takes its outcome from the record. Other years follow a pattern seeded on the organisation ID."
     },
     {
       "id": "templates",
@@ -718,7 +740,7 @@
       "views": [
         "raw"
       ],
-      "statement": "A compliance scheme has no Reg 43 status until its statement is submitted. Until then the page shows No data.",
+      "statement": "A compliance scheme has no Reg 43 status until its statement is submitted. Until then the page shows No data and the Excel report leaves the cell blank.",
       "prov": [
         {
           "kind": "grounded",
@@ -756,7 +778,8 @@
       "id": "R14",
       "severity": "error",
       "views": [
-        "cancelled-tab"
+        "cancelled-tab",
+        "session-cancelled-tab"
       ],
       "statement": "The Cancelled tab gives each cancellation a re-submission status of Not submitted, Pending, Accepted or Cancelled.",
       "prov": [
@@ -776,7 +799,8 @@
       "id": "R15",
       "severity": "error",
       "views": [
-        "cancelled-tab"
+        "cancelled-tab",
+        "session-cancelled-tab"
       ],
       "statement": "The Cancelled tab lists one row per cancellation, not one per organisation.",
       "prov": [
@@ -789,6 +813,76 @@
           "kind": "team-decision",
           "src": "team-2026-10-07",
           "section": "One row per cancellation"
+        }
+      ]
+    },
+    {
+      "id": "R16",
+      "severity": "error",
+      "views": [
+        "previous-years"
+      ],
+      "statement": "A previous year with no submission is Not met, and for a compliance scheme Not compliant with Reg 43. The deadline for every previous year has passed, and submitting is a legal requirement.",
+      "prov": [
+        {
+          "kind": "grounded",
+          "src": "reg-41",
+          "section": "41(2)"
+        },
+        {
+          "kind": "team-decision",
+          "src": "team-2026-10-15",
+          "section": "Previous years: a year with no submission is Not met and Not compliant"
+        }
+      ]
+    },
+    {
+      "id": "R17",
+      "severity": "error",
+      "views": [
+        "previous-years"
+      ],
+      "statement": "In Previous years, a compliance scheme is compliant with Reg 43 only in a year it submitted and met its recycling obligation. A direct producer has no Reg 43 status.",
+      "prov": [
+        {
+          "kind": "grounded",
+          "src": "reg-43",
+          "section": "44(3) applying 43(3)(c)"
+        },
+        {
+          "kind": "grounded",
+          "src": "reg-56",
+          "section": "56(3)(a)"
+        }
+      ]
+    },
+    {
+      "id": "R18",
+      "severity": "error",
+      "views": [
+        "previous-years"
+      ],
+      "statement": "A previous year the record covers shows the outcome the record holds.",
+      "prov": [
+        {
+          "kind": "grounded",
+          "src": "previous-years-review",
+          "section": "Previous years follows the record"
+        }
+      ]
+    },
+    {
+      "id": "R19",
+      "severity": "error",
+      "views": [
+        "previous-years"
+      ],
+      "statement": "A previous year's submission is dated on or before 31 January of the year after that compliance year.",
+      "prov": [
+        {
+          "kind": "grounded",
+          "src": "reg-41",
+          "section": "41(2)"
         }
       ]
     }
@@ -1240,31 +1334,61 @@
           "section": "Business rule 8"
         }
       ]
-    }
-  ],
-  "openQuestions": [
+    },
     {
-      "id": "Q5",
-      "question": "What should a compliance scheme that has not submitted show for Reg 43? R12 says No data, because nothing has been declared yet. A team decision on 10 July 2026 said Not applicable. The reporting build guide leaves the Regulation 43 cell blank in the download.",
+      "id": "C31",
+      "label": "Direct producer, a previous year not submitted",
+      "view": "previous-years",
+      "why": "A year with no certificate shows Not submitted and Not met. Open the details page. Its Previous years table has the row.",
       "prov": [
         {
           "kind": "team-decision",
-          "src": "team-2026-10-01",
-          "section": "Reg 43 can only be compliant once the statement is submitted (R12: No data)"
-        },
+          "src": "team-2026-10-15",
+          "section": "Previous years: a year with no submission is Not met and Not compliant"
+        }
+      ]
+    },
+    {
+      "id": "C32",
+      "label": "Compliance scheme, a previous year not submitted",
+      "view": "previous-years",
+      "why": "Reg 43 is Not compliant for a year with no statement, unlike the current year, which shows No data.",
+      "prov": [
         {
           "kind": "team-decision",
-          "src": "team-2026-07-10",
-          "section": "Show Not applicable for an undeclared Regulation 43"
-        },
+          "src": "team-2026-10-15",
+          "section": "Previous years: a year with no submission is Not met and Not compliant"
+        }
+      ]
+    },
+    {
+      "id": "C33",
+      "label": "Compliance scheme, a previous year met and Reg 43 compliant",
+      "view": "previous-years",
+      "why": "How the producer's certificate page shows a compliant year.",
+      "prov": [
+        {
+          "kind": "grounded",
+          "src": "reg-43",
+          "section": "44(3) applying 43(3)(c)"
+        }
+      ]
+    },
+    {
+      "id": "C34",
+      "label": "Cancelled in this session, listed on the Cancelled tab",
+      "view": "session-cancelled-tab",
+      "why": "A cancellation the regulator has just made gets its own row, with re-submission status Not submitted.",
+      "prov": [
         {
           "kind": "grounded",
           "src": "reporting-guide",
-          "section": "2. Create a downloadable report: Fields, Regulation 43"
+          "section": "1. Add a cancelled tab: What it needs to do"
         }
       ]
     }
   ],
+  "openQuestions": [],
   "outOfScope": [
     "Allocation (assignedTo) — a separate model; see the allocation docs.",
     "Code that still checks for a Late submission status (main-coc.js, the submissions tabs macro, allocation-workflows.js). It is unreachable now that late submission is ruled out, and is left in place."

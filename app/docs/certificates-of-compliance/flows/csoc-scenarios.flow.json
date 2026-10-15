@@ -146,6 +146,55 @@
       ]
     },
     {
+      "group": "Finding a submission",
+      "name": "Previous years",
+      "description": "Each previous year with a submission opens its certificate or statement. A year with no submission shows Not met. Walks model cases C19, C31, C32 and C33.",
+      "steps": [
+        {
+          "id": "py-dp",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100196",
+          "label": "Direct producer, previous years",
+          "note": "2024 not submitted, so Not met",
+          "next": [
+            {
+              "click": "main a[href*=\"producer-certificate?orgId=100196&year=2025\"]",
+              "label": "View 2025 certificate"
+            }
+          ]
+        },
+        {
+          "id": "py-dp-cert",
+          "url": "/v3/certificates-of-compliance/main/producer-certificate?orgId=100196&year=2025",
+          "label": "2025 certificate, not met",
+          "note": "Opens in a new tab",
+          "next": [
+            {
+              "label": "Compliance scheme",
+              "style": "dashed"
+            }
+          ]
+        },
+        {
+          "id": "py-cs",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=900016",
+          "label": "Compliance scheme, previous years",
+          "note": "2023 not submitted: Not met and Reg 43 Not compliant",
+          "next": [
+            {
+              "click": "main a[href*=\"producer-certificate?orgId=900016&year=2025\"]",
+              "label": "View 2025 statement"
+            }
+          ]
+        },
+        {
+          "id": "py-cs-cert",
+          "url": "/v3/certificates-of-compliance/main/producer-certificate?orgId=900016&year=2025",
+          "label": "2025 statement, compliant",
+          "note": "Opens in a new tab"
+        }
+      ]
+    },
+    {
       "group": "Reviewing a submission",
       "name": "Accept",
       "description": "Walks CSOC-S-057, 052, 051.",
