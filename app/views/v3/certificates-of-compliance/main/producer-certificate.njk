@@ -3,7 +3,10 @@
    app/views/csoc/): certificate-of-compliance-met, -not-met,
    statement-of-compliance-met and -not-met. Wording is carried across
    verbatim from those four pages; only the year, the organisation's details
-   and the figures come from this prototype's data.
+   and the figures come from this prototype's data. One deliberate change:
+   the certificate's declaration says "approved or delegated person", as the
+   statement and this prototype's details page do, where the producer
+   prototype's certificate says "approved person" (agreed 15 Oct 2026).
 
    Opened in a new tab from the "Previous years" table
    (v3/macros/coc-previous-years) on every CSoC details page.
@@ -180,7 +183,7 @@
         <p class="govuk-body">By entering your name and submitting this certificate of compliance, you are verifying:</p>
 
         <ul class="govuk-list govuk-list--bullet">
-          <li>you are an approved person who is eligible to submit this certificate of compliance on behalf of {{ cert.orgName }}</li>
+          <li>you are an approved or delegated person who is eligible to submit this certificate of compliance on behalf of {{ cert.orgName }}</li>
           <li>the information you are submitting is accurate</li>
           <li>you understand that you may face enforcement action if you submit false or misleading information</li>
         </ul>
