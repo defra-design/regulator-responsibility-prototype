@@ -97,8 +97,8 @@ var REGISTRATION_TAG_CLASSES = {
   'Cancelled': 'govuk-tag--yellow',
   // An organisation whose registration for this cycle has not arrived yet
   // — small producers before the 1 April window, and any scheme that has
-  // not filed. No status tab matches it, so it only appears in a search
-  // result. Grey, as "Not submitted" is everywhere else in the prototype.
+  // not filed. No tab or search result shows it until the status is scoped
+  // (15 Oct 2026). Grey, as "Not submitted" is everywhere else in the prototype.
   'Not submitted': 'govuk-tag--grey'
 }
 
@@ -1654,8 +1654,12 @@ function registerCdpMigrationAllocationRoutes (router) {
       searchTerm: searchTerm,
       // Searched across every lane, not only this one — see allRegistrations.
       // Per-field matching rules — see searchRegistrations.
+      // An organisation that has not registered carries "Not submitted". It is
+      // left out of search, as it is from the tabs, until that status is scoped.
       searchResults: searchRegistrations(
-        withStatusOverrides(allRegistrations(), req),
+        withStatusOverrides(allRegistrations(), req).filter(function (r) {
+          return REGISTRATION_TAB_STATUSES.indexOf(r.registrationStatus) !== -1
+        }),
         searchTerm
       ),
       version: version

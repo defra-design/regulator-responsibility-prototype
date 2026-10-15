@@ -84,10 +84,6 @@
                 <td class="govuk-table__cell" data-sort-value="{{ reg.resubmissionStatus or 'zzz' }}">
                   {% if reg.resubmissionStatus %}
                     {{ govukTag({ text: reg.resubmissionStatus, classes: (reg.resubmissionStatusColour | tagColourClass) + " govuk-!-font-size-16" }) }}
-                  {% else %}
-                    {# The same grey tag the certificates lists use, so a status
-                       is the same word in the same colour wherever it appears. #}
-                    {{ govukTag({ text: "Not submitted", classes: "govuk-tag--grey govuk-!-font-size-16" }) }}
                   {% endif %}
                 </td>
               {% endif %}
