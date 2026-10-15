@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <!-- Index metadata — read by the /artifacts listing. Keep these accurate. -->
+  <title>Previous years: build readiness</title>
+  <meta name="description" content="Build-readiness review of Previous years on CSoC details pages and the producer certificate it opens">
+  <meta name="artifact-type" content="audit">
+  <meta name="artifact-date" content="2026-10-15">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    
+    body, .govuk-body, h1, h2, h3, .govuk-table { font-family: Arial, sans-serif; }
+    .status { display: inline-block; font-size: 14px; font-weight: 700; padding: 1px 8px; border-radius: 3px; }
+    .status--good { background: #cce2d8; color: #00703c; }
+    .status--warn { background: #fcd7b3; color: #b35900; }
+    .status--bad { background: #f6d7d2; color: #d4351c; }
+    .govuk-table__head .govuk-table__row { background: #f3f2f1; }
+    .govuk-table__header, .govuk-table__cell { padding: 10px; }
+    section + section { margin-top: 60px; }
+    .moj-scrollable-pane { margin-bottom: 30px; }
+</style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!--
+    Leave this marker in place and do not paste a header or footer into this
+    file. app/lib/docs-chrome.js swaps the marker for the Defra header and
+    service navigation when the doc is served, and adds the footer at the end
+    of the body. It renders app/views/includes/defra-chrome/*.njk — the same
+    files the prototype's own pages use, so the chrome can only change in one
+    place. A doc with no marker is treated as a fragment and left alone.
+  -->
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/artifacts" class="govuk-back-link">&larr; All artifacts</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <!--
+          Contents rail. Every doc in the library long enough to need one has
+          this: the MoJ side navigation, one item per section, ids matching the
+          section headings below. The .app-doc body class above flexes this row
+          and makes the rail sticky at the left edge of the page; _docs.scss
+          holds the styles and javascripts/docs-contents-spy.js highlights the
+          section being read. Nothing to add per page.
+
+          Use `moj-side-navigation__item--sub` on an item to set it in as a
+          second-level entry. Delete the whole column on a doc of two or three
+          sections, where a rail is noise, and widen the column beside it.
+        -->
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list"><li class="moj-side-navigation__item"><a href="#verdict">Verdict</a></li><li class="moj-side-navigation__item"><a href="#gates">Gate results</a></li><li class="moj-side-navigation__item"><a href="#trace">Requirements trace</a></li><li class="moj-side-navigation__item"><a href="#gaps">Prioritised gaps</a></li><li class="moj-side-navigation__item"><a href="#decisions">Decisions to record</a></li><li class="moj-side-navigation__item"><a href="#checks">How it was checked</a></li></ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+
+          <h1 class="govuk-heading-xl">Previous years: build readiness</h1>
+<section id="verdict"><h2 class="govuk-heading-l">Verdict</h2>
+<p class="govuk-body govuk-!-font-weight-bold govuk-!-font-size-24">Not ready. Four blockers: every past date is after its deadline, past years contradict the record, three builders disagree, and the details page fails WCAG 1.4.10 reflow.</p>
+<p class="govuk-body"><strong>Update, 15 October 2026:</strong> all four blockers fixed in <code>4cf68f65</code>, as was the year row header. A scheme&rsquo;s past year with no submission now reads "Not compliant" for Regulation 43 (decision: submitting is a legal requirement and the deadline has passed). Ready to build, with the decisions below still to record. Build guide: <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/previous-years-build-guide">Previous years: what to build</a>.</p>
+<p class="govuk-body">Reviewed 15 October 2026 against <code>main</code> at <code>b80190a6</code>/<code>4dbbfbef</code>: the Previous years table on <a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100950">certificate details</a> in every journey, and the <a class="govuk-link" href="/v3/certificates-of-compliance/main/producer-certificate?orgId=100950&amp;year=2025">producer&rsquo;s certificate</a> it opens.</p>
+</section>
+<section id="gates"><h2 class="govuk-heading-l">Gate results</h2><div class="moj-scrollable-pane" role="region" tabindex="0"><table class="govuk-table"><caption class="govuk-table__caption govuk-table__caption--s">Gate results</caption><thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Gate</th><th scope="col" class="govuk-table__header">Result</th><th scope="col" class="govuk-table__header">Findings</th></tr></thead><tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">1. All functionality working</td><td class="govuk-table__cell"><span class="status status--warn">GAP</span></td><td class="govuk-table__cell">Every Previous years link resolves in main, allocation (Admin user and Basic user), CDP migration 2 and 2.1 and the auto-accept exploration; all 926 certificate pages load (<code>main-coc.js:1209</code>). Typed addresses for an unknown organisation or a Not submitted year redirect. Gaps: the redirects land in main from every journey (<code>main-coc.js:1216, 1224</code>); the old <code>historical-certificate-details</code> page is no longer linked and renders any year, including <code>year=abc</code> as 2026 (<code>main-coc.js:1162-1193</code>); "Download this certificate as a PDF" goes nowhere (<code>producer-certificate.njk:191</code>).</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">2. All error and empty states captured</td><td class="govuk-table__cell"><span class="status status--warn">GAP</span></td><td class="govuk-table__cell">Empty table ("No data"), Not submitted row (no date, no link) and schemes (Regulation 43 column) are all rendered. Gaps: a scheme&rsquo;s Not submitted year reads "No data" for Regulation 43 in main and CDP 2 but red "Not compliant" in allocation and CDP 2.1 (<code>allocation.js:577-580</code> against <code>main-coc.js:879-881</code>); the agreed value is "Not applicable". Empty states use <code>govuk-hint</code> rather than the project&rsquo;s <code>app-empty-state</code> (<code>template.njk:34, 57</code>).</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">3. Linked requirements and user needs met</td><td class="govuk-table__cell"><span class="status status--bad">GAP</span></td><td class="govuk-table__cell">Previous years shows the last three years and opens each year&rsquo;s certificate, but the history is made up from the organisation ID, not the record: every one of the 926 submitted past years is dated after its 31 January deadline (<code>main-coc.js:797</code>, model rule R8), and 54 of 170 years disagree with the organisation&rsquo;s recorded history (<code>cert.history</code>, scenario CSOC-S-042). Three copies of the builder have drifted: main (<code>main-coc.js:827</code>), allocation and CDP 2.1 (<code>allocation.js:533</code>) and auto-accept (<code>auto-accept-coc.js:316</code>, dates a day out from the certificate it opens, no Regulation 43).</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">4. Accessibility (WCAG 2.2 AA)</td><td class="govuk-table__cell"><span class="status status--bad">GAP</span></td><td class="govuk-table__cell"><strong>Fail — AA, 1.4.10 Reflow.</strong> At 320px the details page scrolls sideways (556px for 100950, 711px for 900000): the visually hidden link text and column header escape the scrollable pane because <code>.moj-scrollable-pane</code> has no <code>position: relative</code>. The same applies to every table with hidden text at its right edge. Best practice: the year cell is not a row header (<code>firstCellIsHeader</code>). The producer certificate pages pass: axe 0 violations, reflow at 320px, headings in order, status panels 14.7:1 and 14.5:1.</td></tr></tbody></table></div></section>
+<section id="trace"><h2 class="govuk-heading-l">Requirements trace</h2><div class="moj-scrollable-pane" role="region" tabindex="0"><table class="govuk-table"><caption class="govuk-table__caption govuk-table__caption--s">Requirements trace</caption><thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">ID</th><th scope="col" class="govuk-table__header">Need or requirement</th><th scope="col" class="govuk-table__header">Status</th><th scope="col" class="govuk-table__header">Where</th></tr></thead><tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">INV-04</td><td class="govuk-table__cell">See what data a producer has submitted for previous years, to compare over time</td><td class="govuk-table__cell">Partial</td><td class="govuk-table__cell">Table and certificate per year (<code>coc-previous-years/template.njk</code>, <code>main-coc.js:1209</code>); figures are made up and there is no year-on-year comparison</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">INV-01</td><td class="govuk-table__cell">Select and compare specific data sets</td><td class="govuk-table__cell">Partial</td><td class="govuk-table__cell">Met by the data comparison proof of concept, not this table</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">NFR-02</td><td class="govuk-table__cell">Trust the data</td><td class="govuk-table__cell">Partial</td><td class="govuk-table__cell">History contradicts the record and every date is late</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Scenarios: View historical compliance years</td><td class="govuk-table__cell">Ability to view the compliance status from previous years</td><td class="govuk-table__cell">Met</td><td class="govuk-table__cell"><code>main/scenarios.json:37</code></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Current year build guide</td><td class="govuk-table__cell">Earlier years stay under Previous years</td><td class="govuk-table__cell">Met</td><td class="govuk-table__cell"><code>current-year-build-guide.html</code></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Model C18, C19</td><td class="govuk-table__cell">Previous year met / not met, repeat non-compliance a sign to the reviewer</td><td class="govuk-table__cell">Partial</td><td class="govuk-table__cell">Both states shown; no repeat non-compliance flag</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Model R8</td><td class="govuk-table__cell">A certificate is dated on or before 31 January after its year</td><td class="govuk-table__cell">Not met</td><td class="govuk-table__cell">926 of 926 dates fall in February to December (<code>main-coc.js:797</code>)</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Model R10</td><td class="govuk-table__cell">A scheme that has not met its obligations is not compliant with Regulation 43</td><td class="govuk-table__cell">Met</td><td class="govuk-table__cell">38 of 38 submitted scheme rows</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">MON-02, AUD-01 to 03, NFR-01</td><td class="govuk-table__cell">Irregularities, audit, live data</td><td class="govuk-table__cell">Out of scope</td><td class="govuk-table__cell">Not part of this feature</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Producer certificate page</td><td class="govuk-table__cell">No requirement record</td><td class="govuk-table__cell">UI with no requirement</td><td class="govuk-table__cell"><code>main/scenarios.json:197</code> entry is empty</td></tr></tbody></table></div></section>
+<section id="gaps"><h2 class="govuk-heading-l">Prioritised gaps</h2><div class="moj-scrollable-pane" role="region" tabindex="0"><table class="govuk-table"><caption class="govuk-table__caption govuk-table__caption--s">Prioritised gaps</caption><thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Priority</th><th scope="col" class="govuk-table__header">Gap</th><th scope="col" class="govuk-table__header">Fix</th></tr></thead><tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">Blocker</td><td class="govuk-table__cell">Every past certificate is dated after its 31 January deadline</td><td class="govuk-table__cell">Date past years between 1 October and 31 January of the following year</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Blocker</td><td class="govuk-table__cell">Previous years does not match the organisation&rsquo;s recorded history</td><td class="govuk-table__cell">Use <code>cert.history</code> for the years it covers; generate only the rest</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Blocker</td><td class="govuk-table__cell">Three copies of the Previous years builder disagree</td><td class="govuk-table__cell">Allocation and auto-accept use main&rsquo;s builder, as they already do for certificates</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Blocker</td><td class="govuk-table__cell">Page scrolls sideways at 320px (WCAG 1.4.10)</td><td class="govuk-table__cell"><code>.moj-scrollable-pane { position: relative; }</code> in shared Sass</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Should-fix</td><td class="govuk-table__cell">Regulation 43 on a scheme&rsquo;s Not submitted year reads "No data" or "Not compliant"</td><td class="govuk-table__cell">"Not applicable", once the builders are one (needs your sign-off: copy)</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Should-fix</td><td class="govuk-table__cell">Old historical certificate page orphaned and accepts any year</td><td class="govuk-table__cell">Redirect it to the producer certificate, or remove it</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Should-fix</td><td class="govuk-table__cell">Year cell is not a row header</td><td class="govuk-table__cell"><code>firstCellIsHeader: true</code></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Nice-to-have</td><td class="govuk-table__cell">Empty states use <code>govuk-hint</code></td><td class="govuk-table__cell"><code>app-empty-state</code></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Nice-to-have</td><td class="govuk-table__cell">Bad addresses redirect into main from every journey</td><td class="govuk-table__cell">Accept for the prototype</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Nice-to-have</td><td class="govuk-table__cell">Certificate tab titles do not name the organisation</td><td class="govuk-table__cell">Add the organisation name to the page title (copy)</td></tr></tbody></table></div></section>
+<section id="decisions"><h2 class="govuk-heading-l">Decisions to record</h2><div class="moj-scrollable-pane" role="region" tabindex="0"><table class="govuk-table"><caption class="govuk-table__caption govuk-table__caption--s">Decisions to record before build</caption><thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Question</th><th scope="col" class="govuk-table__header">Notes</th></tr></thead><tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">Can a Basic user open a case that is not theirs?</td><td class="govuk-table__cell">The details page and the certificate have no access check; only the lists are scoped (<code>allocation.js:2557</code>, <code>main-coc.js:1209</code>). Applies to the whole details page, not just Previous years.</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Certificate wording from the producer prototype</td><td class="govuk-table__cell">The certificate declaration says "approved person" where the statement says "approved or delegated person"; "Date of submission" against "Date submitted"; "All values are shown in whole tonnes" only on a met certificate. Copied verbatim; raise with the producer team.</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Placeholder details on the certificate</td><td class="govuk-table__cell">Address, regulator and scheme operator are the producer prototype&rsquo;s fixed values for every organisation.</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Auto-accept exploration</td><td class="govuk-table__cell">Uses "Compliance year", "–" and its own empty message, and no Regulation 43 column for schemes. Confirm these are deliberate.</td></tr></tbody></table></div></section>
+<section id="checks"><h2 class="govuk-heading-l">How it was checked</h2>
+<ul class="govuk-list govuk-list--bullet">
+<li>Every organisation in the data (350) and its three past years, 926 certificate pages, through the real routes.</li>
+<li>Route, design, content, requirements and persona reviews, report only.</li>
+<li>Accessibility: axe-core at 1280px and 320px, keyboard, headings, reflow and contrast. No screen reader testing.</li>
+</ul>
+</section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>
