@@ -1523,6 +1523,9 @@ function registerCdpMigrationRoutes (router) {
     if (!data) return
 
     data.cert = repointHistory(data.cert)
+    // Previous years links carry this, so a bad certificate address returns
+    // to this option rather than to main.
+    data.detailsHref = '/' + version + BASE + '/certificates-of-compliance/certificate-details'
     res.render(VIEW + '/certificates-of-compliance/certificate-details', data)
   })
 

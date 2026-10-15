@@ -15,6 +15,10 @@
     orgId            required  the organisation the certificates belong to
     certificateHref  required  path of the producer's certificate page; the
                                template adds ?orgId=…&year=… per row
+    detailsHref      optional  the details page of the journey rendering the
+                               table; carried on each link as ?from= so the
+                               certificate page can send a bad address back
+                               to this journey rather than to main
     isStatement      optional  true for a compliance scheme, which adds the
                                Regulation 43 column (Statements only)
     yearHeading      optional  first column heading, default "Relevant year"
@@ -33,6 +37,7 @@
 {% set _noDateHtml = params.noDateHtml or '<span class="app-empty-state">Not applicable</span>' %}
 {% set _emptyHtml = params.emptyHtml or '<p class="govuk-body"><span class="app-empty-state">No data</span></p>' %}
 {% set _docType = "statement" if params.isStatement else "certificate" %}
+{% set _fromQuery = ("&amp;from=" + (params.detailsHref | urlencode)) if params.detailsHref else "" %}
 
 {% if params.certificates and params.certificates.length > 0 %}
 
@@ -62,7 +67,7 @@
     {% if entry.submissionStatus == 'Not submitted' %}
       {% set row = (row.push({ text: "" }), row) %}
     {% else %}
-      {% set certificateLinkHtml %}<a class="govuk-link" href="{{ params.certificateHref }}?orgId={{ params.orgId | urlencode }}&amp;year={{ entry.year }}" target="_blank" rel="noopener noreferrer">View {{ _docType }}<span class="govuk-visually-hidden"> for {{ entry.year }}</span> (opens in new tab)</a>{% endset %}
+      {% set certificateLinkHtml %}<a class="govuk-link" href="{{ params.certificateHref }}?orgId={{ params.orgId | urlencode }}&amp;year={{ entry.year }}{{ _fromQuery | safe }}" target="_blank" rel="noopener noreferrer">View {{ _docType }}<span class="govuk-visually-hidden"> for {{ entry.year }}</span> (opens in new tab)</a>{% endset %}
       {% set row = (row.push({ html: certificateLinkHtml }), row) %}
     {% endif %}
 

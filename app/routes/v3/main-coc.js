@@ -1153,8 +1153,20 @@ function registerMainCocRoutes (router) {
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var cert = allCerts.find(function (c) { return c.orgId === orgId })
 
+    // The journey the link came from (?from=, its details page), so a bad
+    // address returns there rather than to main. Only a path inside this
+    // version that ends in /certificate-details is accepted, so the
+    // parameter cannot send anyone off the prototype.
+    var detailsPath = '/' + version + '/certificates-of-compliance/main/certificate-details'
+    var from = String(req.query.from || '')
+    if (/^\/[a-z0-9]+\/[a-z0-9_\-/]+\/certificate-details$/.test(from) &&
+        from.indexOf('/' + version + '/') === 0 && from.indexOf('//') === -1) {
+      detailsPath = from
+    }
+    var listPath = detailsPath.replace(/certificate-details$/, 'certificates')
+
     if (!cert) {
-      return res.redirect('/' + version + '/certificates-of-compliance/main/certificates')
+      return res.redirect(listPath)
     }
 
     // Only a year that was submitted has a certificate to show. The table
@@ -1162,7 +1174,7 @@ function registerMainCocRoutes (router) {
     // address.
     var entry = buildPreviousCertificates(cert).find(function (e) { return e.year === year })
     if (!entry || entry.submissionStatus !== 'Submitted') {
-      return res.redirect('/' + version + '/certificates-of-compliance/main/certificate-details?orgId=' + encodeURIComponent(orgId))
+      return res.redirect(detailsPath + '?orgId=' + encodeURIComponent(orgId))
     }
 
     var isMet = entry.obligationStatus === 'Met'

@@ -157,6 +157,7 @@
       certificates: previousCertificates,
       orgId: cert.orgId,
       certificateHref: "/" + version + "/certificates-of-compliance/main/producer-certificate",
+      detailsHref: (journeyBase + "/certificate-details") if journeyBase else null,
       isStatement: cert.type == "compliance-scheme"
     }) }}
 
