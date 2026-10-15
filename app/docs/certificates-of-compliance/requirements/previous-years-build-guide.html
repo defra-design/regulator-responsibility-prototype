@@ -75,12 +75,12 @@
             <p class="govuk-body">Two changes to the CSoC review workflow. Both apply to direct producers and compliance schemes.</p>
             <ol class="govuk-list govuk-list--number govuk-!-margin-bottom-8">
               <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#previous-years"><strong>Add a previous years table</strong></a><br>The last 3 compliance years, on the details page.</li>
-              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#producer-certificate"><strong>Show the producer&rsquo;s certificate</strong></a><br>The certificate or statement as the producer sees it. Opens from each submitted year.</li>
+              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#producer-certificate"><strong>Show the producer&rsquo;s certificate</strong></a><br>Each submitted year&rsquo;s certificate or statement, as the producer sees it.</li>
             </ol>
             <table class="govuk-table ">
               <caption class="govuk-table__caption govuk-table__caption--m">Changes required</caption>
               <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Existing</th><th scope="col" class="govuk-table__header">Proposed</th></tr></thead>
-              <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">Ends at Current year. No earlier years shown.</td><td class="govuk-table__cell">Previous years table after Current year, listing the last 3 compliance years</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">No link to earlier years&rsquo; certificates or statements</td><td class="govuk-table__cell">"View certificate (opens in new tab)" on each submitted year</td></tr></tbody>
+              <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">Ends at Current year. No earlier years shown.</td><td class="govuk-table__cell">A Previous years table with the last 3 compliance years</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">No way to open an earlier certificate or statement</td><td class="govuk-table__cell">"View certificate (opens in new tab)" on each submitted year</td></tr></tbody>
             </table>
           </section>
 
@@ -96,48 +96,44 @@
 
             <h3 class="govuk-heading-m">What it needs to do</h3>
             <ul class="govuk-list govuk-list--bullet">
-              <li>Show on every certificate and statement details page, after Current year and above Accept and Cancel.</li>
-              <li>List the 3 compliance years before the relevant year, newest first.</li>
+              <li>Show on every details page, after Current year.</li>
+              <li>List the 3 years before the relevant year, newest first, with each outcome from the organisation&rsquo;s record.</li>
               <li>Show Relevant year, Date submitted, Submission status and Recycling obligations. Compliance schemes also show Regulation 43.</li>
-              <li>Take each year&rsquo;s outcome from the organisation&rsquo;s record.</li>
-              <li>Link each submitted year to its certificate or statement in a new tab, with the year read out to screen readers.</li>
-              <li>Show a year not submitted as <strong>Not met</strong>, with no link. For a compliance scheme, also show <strong>Not compliant</strong>: the legal deadline has passed.</li>
-              <li>On narrow screens, scroll the table only, not the page.</li>
+              <li>Link each submitted year to its certificate or statement, in a new tab.</li>
+              <li>On narrow screens, scroll the table, not the page.</li>
             </ul>
 
-            <table class="govuk-table ">
+            <table class="govuk-table">
               <caption class="govuk-table__caption govuk-table__caption--m">Scenarios</caption>
-              <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Year&rsquo;s situation</th><th scope="col" class="govuk-table__header">What the row shows</th></tr></thead>
-              <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">Submitted, obligations met</td><td class="govuk-table__cell"><strong class="govuk-tag">Submitted</strong> <strong class="govuk-tag govuk-tag--green">Met</strong> and a link</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Submitted, obligations not met</td><td class="govuk-table__cell"><strong class="govuk-tag">Submitted</strong> <strong class="govuk-tag govuk-tag--red">Not met</strong> and a link</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Not submitted</td><td class="govuk-table__cell">Date "Not applicable", <strong class="govuk-tag govuk-tag--grey">Not submitted</strong> <strong class="govuk-tag govuk-tag--red">Not met</strong>, no link</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Compliance scheme, submitted, obligations met</td><td class="govuk-table__cell"><strong class="govuk-tag">Submitted</strong> <strong class="govuk-tag govuk-tag--green">Met</strong> <strong class="govuk-tag govuk-tag--green">Compliant</strong> and a link</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Compliance scheme, submitted, obligations not met</td><td class="govuk-table__cell"><strong class="govuk-tag">Submitted</strong> <strong class="govuk-tag govuk-tag--red">Not met</strong> <strong class="govuk-tag govuk-tag--red">Not compliant</strong> and a link</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Compliance scheme, not submitted</td><td class="govuk-table__cell">Date "Not applicable", <strong class="govuk-tag govuk-tag--grey">Not submitted</strong> <strong class="govuk-tag govuk-tag--red">Not met</strong> <strong class="govuk-tag govuk-tag--red">Not compliant</strong>, no link</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">No earlier years</td><td class="govuk-table__cell">"No data" in place of the table</td></tr></tbody>
+              <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Year</th><th scope="col" class="govuk-table__header">Row shows</th><th scope="col" class="govuk-table__header">Regulation 43 (schemes)</th></tr></thead>
+              <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">Submitted, obligations met</td><td class="govuk-table__cell"><strong class="govuk-tag">Submitted</strong> <strong class="govuk-tag govuk-tag--green">Met</strong> and a link</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Compliant</strong></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Submitted, obligations not met</td><td class="govuk-table__cell"><strong class="govuk-tag">Submitted</strong> <strong class="govuk-tag govuk-tag--red">Not met</strong> and a link</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Not compliant</strong></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Not submitted</td><td class="govuk-table__cell">"Not applicable" <strong class="govuk-tag govuk-tag--grey">Not submitted</strong> <strong class="govuk-tag govuk-tag--red">Not met</strong>, no link</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Not compliant</strong>, as the deadline has passed</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">No earlier years</td><td class="govuk-table__cell">"No data" in place of the table</td><td class="govuk-table__cell"></td></tr></tbody>
             </table>
 
-            <figure class="shot"><img src="/public/images/docs/previous-years-build/proto-previous-years-scheme.png" alt="Prototype Previous years table for a compliance scheme with a Regulation 43 column: 2025 submitted, met, compliant; 2024 not submitted, not met, not compliant; 2023 submitted, met, compliant"><figcaption>Compliance scheme with a Regulation 43 column and a year not submitted.</figcaption></figure>
+            <figure class="shot"><img src="/public/images/docs/previous-years-build/proto-previous-years-scheme.png" alt="Prototype Previous years table for a compliance scheme with a Regulation 43 column: 2025 submitted, met, compliant; 2024 not submitted, not met, not compliant; 2023 submitted, met, compliant"><figcaption>Compliance scheme, with a year not submitted.</figcaption></figure>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--xl">
 
           <section id="producer-certificate">
             <h2 class="govuk-heading-l">2. Show the producer&rsquo;s certificate</h2>
-            <figure class="shot shot--narrow"><img src="/public/images/docs/previous-years-build/proto-certificate-not-met.png" alt="Prototype 2024 certificate for COVESTRO UK LIMITED: Recycling obligations not met panel, obligations by material, glass breakdown, declaration and PDF download button"><figcaption>Direct producer certificate, obligations not met.</figcaption></figure>
+            <figure class="shot shot--narrow"><img src="/public/images/docs/previous-years-build/proto-certificate-not-met.png" alt="Prototype 2024 certificate for COVESTRO UK LIMITED: Recycling obligations not met panel, obligations by material, glass breakdown, declaration and PDF download button"><figcaption>Certificate, obligations not met.</figcaption></figure>
 
             <h3 class="govuk-heading-m">What it needs to do</h3>
             <ul class="govuk-list govuk-list--bullet">
-              <li>Open in a new tab from Previous years, for submitted years only.</li>
-              <li>Show a certificate of compliance for direct producers or a statement of compliance for compliance schemes.</li>
-              <li>Show the page exactly as the producer sees it.</li>
-              <li>Match the outcome and date submitted in the Previous years row that opened it.</li>
-              <li>Show recycling obligations by material and the glass breakdown, with totals. Show Met only when every material is Met.</li>
-              <li>Show the declaration and who verified it.</li>
-              <li>Offer the certificate or statement as a PDF download.</li>
+              <li>Open in a new tab from a submitted year in Previous years.</li>
+              <li>Show a certificate for direct producers and a statement for compliance schemes, as the producer sees it.</li>
+              <li>Show that year&rsquo;s figures and date submitted, matching the row that opened it.</li>
+              <li>Show Met only when every material is Met.</li>
+              <li>Offer a PDF download.</li>
             </ul>
 
             <table class="govuk-table ">
               <caption class="govuk-table__caption govuk-table__caption--m">Scenarios</caption>
-              <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Year&rsquo;s outcome</th><th scope="col" class="govuk-table__header">What the page shows</th></tr></thead>
-              <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">Direct producer, obligations met</td><td class="govuk-table__cell">"Recycling obligations met" in green</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Direct producer, obligations not met</td><td class="govuk-table__cell">"Recycling obligations not met" in red, with at least one material Not met</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Compliance scheme, obligations met</td><td class="govuk-table__cell">"Compliant with regulation 43 requirements" in green</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Compliance scheme, obligations not met</td><td class="govuk-table__cell">"Not compliant with regulation 43 requirements" in red, with the reason</td></tr></tbody>
+              <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Year</th><th scope="col" class="govuk-table__header">Page shows</th></tr></thead>
+              <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">Direct producer, obligations met</td><td class="govuk-table__cell">"Recycling obligations met" in green</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Direct producer, obligations not met</td><td class="govuk-table__cell">"Recycling obligations not met" in red</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Compliance scheme, obligations met</td><td class="govuk-table__cell">"Compliant with regulation 43 requirements" in green</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Compliance scheme, obligations not met</td><td class="govuk-table__cell">"Not compliant with regulation 43 requirements" in red</td></tr></tbody>
             </table>
 
-            <figure class="shot shot--narrow"><img src="/public/images/docs/previous-years-build/proto-statement-not-compliant-top.png" alt="Prototype 2024 statement of compliance for ERP UK Ltd with a red Not compliant with regulation 43 requirements panel and the sentence ERP UK Ltd did not meet its 2024 recycling obligations or comply with all other regulation 43 requirements"><figcaption>Compliance scheme: statement of compliance, not compliant.</figcaption></figure>
+            
           </section>
 
           <hr class="govuk-section-break govuk-section-break--xl">
@@ -147,9 +143,9 @@
             <table class="govuk-table ">
               <caption class="govuk-table__caption govuk-visually-hidden">Examples</caption>
               <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Situation</th><th scope="col" class="govuk-table__header">Example</th></tr></thead>
-              <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">Direct producer: met, not met and not submitted years</td><td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100032">COVESTRO UK LIMITED</a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Compliance scheme, year not submitted</td><td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=900006">Veolia (EA)</a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Certificate, obligations met</td><td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/producer-certificate?orgId=100032&amp;year=2023">COVESTRO UK LIMITED, 2023</a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Certificate, obligations not met</td><td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/producer-certificate?orgId=100032&amp;year=2024">COVESTRO UK LIMITED, 2024</a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Statement, compliant</td><td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/producer-certificate?orgId=900006&amp;year=2025">Veolia (EA), 2025</a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Statement, not compliant</td><td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/producer-certificate?orgId=900007&amp;year=2024">ERP UK Ltd, 2024</a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">No earlier years</td><td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100032&amp;showEmpty=previous-certificates">COVESTRO UK LIMITED, no earlier years</a></td></tr></tbody>
+              <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">Direct producer, every kind of year</td><td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100032">COVESTRO UK LIMITED</a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Compliance scheme, year not submitted</td><td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=900006">Veolia (EA)</a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Certificate, obligations met</td><td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/producer-certificate?orgId=100032&amp;year=2023">COVESTRO UK LIMITED, 2023</a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Certificate, obligations not met</td><td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/producer-certificate?orgId=100032&amp;year=2024">COVESTRO UK LIMITED, 2024</a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Statement, compliant</td><td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/producer-certificate?orgId=900006&amp;year=2025">Veolia (EA), 2025</a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Statement, not compliant</td><td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/producer-certificate?orgId=900007&amp;year=2024">ERP UK Ltd, 2024</a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">No earlier years</td><td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100032&amp;showEmpty=previous-certificates">COVESTRO UK LIMITED, no earlier years</a></td></tr></tbody>
             </table>
-            <p class="govuk-body">Current service screenshots: Regulators&rsquo; Service test environment, 28 September 2026. Prototype screenshots: 15 October 2026. In the prototype, earlier years are made up where the record has none. The PDF download does not work.</p>
+            <p class="govuk-body">Current service screenshots from the test environment, 28 September 2026; prototype, 15 October 2026. In the prototype, earlier years are made up where the record has none, and the PDF download does not work.</p>
           </section>
         </div>
       </div>
