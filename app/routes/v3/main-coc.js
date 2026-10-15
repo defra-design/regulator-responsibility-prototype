@@ -1288,14 +1288,16 @@ function registerMainCocRoutes (router) {
   // migration options 2 and 3 — and a tab assembled separately in each is a tab
   // that drifts. All this adds is main's own scope and URLs.
   function buildCancellationsTab (req, producerType, opts) {
-    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var overrides = req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}
+    var allCerts = enrichCertificates(overrides)
     if (opts && opts.transform) allCerts = opts.transform(allCerts)
     allCerts = allCerts.filter(function (cert) { return cert.type === producerType })
 
     return cocUtils.buildCancellationRows(
       allCerts,
       submissionUrlsFor,
-      cocUtils.CANCELLED_TAB_LIMIT[producerType]
+      cocUtils.CANCELLED_TAB_LIMIT[producerType],
+      Object.keys(overrides)
     )
   }
 

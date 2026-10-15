@@ -1680,7 +1680,8 @@ function registerM3AllocationRoutes (router) {
     data.cancellationsTab = cocUtils.buildCancellationRows(
       typeFilteredCerts,
       function (cert) { return submissionUrlsFor(cert, adminJourneyBase) },
-      cocUtils.CANCELLED_TAB_LIMIT[producerType]
+      cocUtils.CANCELLED_TAB_LIMIT[producerType],
+      Object.keys(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     )
 
     var search = buildSearchVars(req, typeFilteredCerts, journeyBaseFor('admin-user'))

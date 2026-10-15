@@ -645,7 +645,7 @@ function submittedDatesFor (cert, urls) {
 // @param {Function} urlsFor - (cert) => { detailsUrl, snapshotUrl }
 // @param {Number} [limit] - display cap, applied without splitting a producer
 // @returns {Object} { data, count }
-function buildCancellationRows (certs, urlsFor, limit) {
+function buildCancellationRows (certs, urlsFor, limit, alwaysShowOrgIds) {
   var rows = []
 
   ;(certs || []).forEach(function (cert) {
@@ -698,7 +698,7 @@ function buildCancellationRows (certs, urlsFor, limit) {
 
   // That is also the order the tab opens in — the header claims organisation
   // name ascending, so the rows have to arrive in it.
-  var shown = limit ? capToWholeProducers(rows, limit) : rows
+  var shown = limit ? capToWholeProducers(rows, limit, alwaysShowOrgIds) : rows
 
   return { data: shown, count: shown.length }
 }
@@ -725,14 +725,26 @@ var CANCELLED_TAB_LIMIT = {
 // is where the re-submission status the reader is looking at came from.
 // Producers are taken whole, in the order the table opens, until the next one
 // would take the list past the limit.
-function capToWholeProducers (rows, limit) {
+//
+// A producer the regulator has cancelled in this session is always kept, on
+// top of the limit, wherever it falls in the order. Otherwise cancelling
+// anyone past the first few names left the cancellation reachable by search
+// but missing from the tab it had just moved into.
+function capToWholeProducers (rows, limit, alwaysShowOrgIds) {
+  var keep = (alwaysShowOrgIds || []).map(String)
   var out = []
+  var full = false
   var at = 0
   while (at < rows.length) {
     var end = at
     while (end < rows.length && rows[end].orgId === rows[at].orgId) end++
-    if (out.length + (end - at) > limit) break
-    out = out.concat(rows.slice(at, end))
+    var group = rows.slice(at, end)
+    if (keep.indexOf(String(rows[at].orgId)) > -1) {
+      out = out.concat(group)
+    } else if (!full) {
+      if (out.length + group.length > limit) full = true
+      else out = out.concat(group)
+    }
     at = end
   }
   return out
