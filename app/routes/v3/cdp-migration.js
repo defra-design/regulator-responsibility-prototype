@@ -121,6 +121,14 @@ var REVIEW_TAG_CLASSES = {
   'Rejected': 'govuk-tag--red'
 }
 
+// Packaging data has no obligations status to share green with, so Accepted
+// is green, as Granted is on registration.
+var PACKAGING_TAG_CLASSES = {
+  'Pending': '',
+  'Accepted': 'govuk-tag--green',
+  'Rejected': 'govuk-tag--red'
+}
+
 function toIsoDate (value) {
   if (!value) return ''
   var d = new Date(value)
@@ -596,7 +604,7 @@ function loadPackagingData () {
         producerType: producerTypeFor(s),
         packagingStatus: status,
         displayStatus: status,
-        displayStatusClass: REVIEW_TAG_CLASSES[status] || '',
+        displayStatusClass: PACKAGING_TAG_CLASSES[status] || '',
         submissionDateIso: toIsoDate(s.date)
       })
     })
@@ -658,7 +666,7 @@ function withPackagingOverrides (rows, req) {
     return Object.assign({}, row, {
       packagingStatus: override.status,
       displayStatus: override.status,
-      displayStatusClass: REVIEW_TAG_CLASSES[override.status] || '',
+      displayStatusClass: PACKAGING_TAG_CLASSES[override.status] || '',
       actionedBy: override.actionedBy,
       actionVerb: override.status,
       actionStamp: override.stamp,
