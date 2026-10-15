@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>Showing re-submissions with allocation</title>
+  <meta name="description" content="Design requirement and options for showing which registration and packaging data submissions are re-submissions in Option 2.1, the CDP design with allocation">
+  <meta name="artifact-type" content="comparison">
+  <meta name="artifact-date" content="2026-10-15">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    .app-doc, .app-doc .govuk-body, .app-doc .govuk-table, .app-doc h1, .app-doc h2, .app-doc h3, .app-doc .govuk-tag { font-family: Arial, sans-serif; }
+    .govuk-table__head .govuk-table__row { background: #f3f2f1; }
+    .govuk-table__header, .govuk-table__cell { padding: 10px; }
+    main section + section { margin-top: 60px; }
+    main section > h2 { margin-bottom: 20px; }
+    main section h3 { margin-top: 40px; }
+    .moj-scrollable-pane + * { margin-top: 30px; }
+
+    .status { display: inline-block; font-size: 14px; font-weight: 700; padding: 1px 8px; border-radius: 3px; background: #e8f1f8; color: #0c2d4a; }
+    .option-card { border: 1px solid #b1b4b6; border-top: 5px solid #1d70b8; padding: 20px 24px 8px; margin: 0 0 40px; }
+    .option-card__head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+    .option-card__head .govuk-heading-m { margin: 0; }
+    .mockup { border: 1px solid #b1b4b6; background: #fff; margin: 16px 0 24px; overflow: hidden; }
+    .mockup__bar { background: #0b0c0c; color: #fff; font-size: 14px; padding: 6px 12px; }
+    .mockup__body { padding: 20px 20px 4px; pointer-events: none; overflow-x: auto; }
+    .mockup .govuk-table { font-size: 16px; }
+    .src { display: block; color: #505a5f; font-size: 16px; margin-top: 4px; }
+  </style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; All notes</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#requirement">Design requirement</a></li>
+              <li class="moj-side-navigation__item"><a href="#today">What 2.1 shows today</a></li>
+              <li class="moj-side-navigation__item"><a href="#user-needs">User needs in play</a></li>
+              <li class="moj-side-navigation__item"><a href="#options">Options</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#option-1">1. Label under the name</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#option-2">2. Submission type column</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#option-3">3. Re-submissions counted in the panel</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#option-4">4. Who handled the original</a></li>
+              <li class="moj-side-navigation__item"><a href="#open">Open questions</a></li>
+              <li class="moj-side-navigation__item"><a href="#sources">Sources</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+
+          <span class="govuk-caption-l">Option 2.1: CDP design with allocation</span>
+          <h1 class="govuk-heading-xl">Showing re-submissions with allocation</h1>
+
+          <section id="requirement">
+            <h2 class="govuk-heading-l">Design requirement</h2>
+            <p class="govuk-body-l">For registration and packaging data, a regulator can tell a re-submission from a first submission wherever they see, assign or work on it.</p>
+            <p class="govuk-body">That means every place allocation puts a submission in front of someone:</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>the admin user's status tabs and "Assigned to me"</li>
+              <li>the allocation panel's To assign count and the assign pages</li>
+              <li>the basic user's "To action" and "Completed" lists</li>
+              <li>the submission details page</li>
+            </ul>
+            <p class="govuk-body">Re-submission tags use the same colours as the submission status. See <a class="govuk-link" href="/docs/cdp-across-journeys/audits/status-tags-registration-vs-csoc#side-by-side">Status tags: registration and CSoC</a>.</p>
+          </section>
+
+          <section id="today">
+            <h2 class="govuk-heading-l">What 2.1 shows today</h2>
+            <p class="govuk-body">Re-submissions are not built yet. What exists is partial, and only for registration.</p>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--s">Where a re-submission shows in 2.1</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Where</th>
+                  <th scope="col" class="govuk-table__header">Registration</th>
+                  <th scope="col" class="govuk-table__header">Packaging data</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Pending and Queried tabs, where the work is assigned</td>
+                  <td class="govuk-table__cell">Nothing marks a row as a re-submission</td>
+                  <td class="govuk-table__cell">Nothing</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Refused and Cancelled tabs</td>
+                  <td class="govuk-table__cell">A Re-submission status column. Cancelled has no allocation controls</td>
+                  <td class="govuk-table__cell">Nothing</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Assigned to me, and the basic user's To action</td>
+                  <td class="govuk-table__cell">A Status column only</td>
+                  <td class="govuk-table__cell">A Status column only</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Allocation panel and assign pages</td>
+                  <td class="govuk-table__cell">Counts and lists do not split out re-submissions</td>
+                  <td class="govuk-table__cell">The same</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Submission details page</td>
+                  <td class="govuk-table__cell">"Status" becomes "Previous submission", with a Re-submission status row</td>
+                  <td class="govuk-table__cell">Nothing</td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+            <p class="govuk-body">So a re-submission waiting for a decision sits in the Pending tab looking like any other submission. Whoever assigns it cannot see it is one.</p>
+            <p class="govuk-body">The live registration list has a Resubmission status column and a filter for it, with Pending, Accepted and Rejected (<a class="govuk-link" href="/docs/registration/audits/cdp-option-2-registration-gaps">Registration list: gaps in the CDP design</a>). Live packaging data has not been checked for re-submissions.</p>
+          </section>
+
+          <section id="user-needs">
+            <h2 class="govuk-heading-l">User needs in play</h2>
+            <p class="govuk-body">From the <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">regulator user needs log</a>.</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>CWM-01</strong>, to be notified about new work coming in. Today regulators “have to manually go in to look at diferent reports on both RPD and PowerBI to identify new events, e.g. if a re-submission have been made.”</li>
+              <li><strong>CWM-03</strong>, to see who worked on a producer last, so work goes to “the caseworker with relevant experience”.</li>
+              <li><strong>CWM-04</strong>, to assign submissions to myself or others.</li>
+              <li><strong>CWM-21</strong>, to see what's assigned to me.</li>
+            </ul>
+          </section>
+
+          <section id="options">
+            <h2 class="govuk-heading-l">Options</h2>
+            <p class="govuk-body">These are not exclusive. Option 1 or 2 marks the row; options 3 and 4 can sit on top of either. Names and numbers in the mockups are illustrative. Text in square brackets is placeholder copy.</p>
+
+            <article class="option-card" id="option-1">
+              <div class="option-card__head">
+                <h3 class="govuk-heading-m">1. A label under the organisation name</h3>
+                <span class="status">Option</span>
+              </div>
+              <p class="govuk-body">A short line under the name, the way live shows the registration type. No new column, so it fits every list allocation uses, including the narrow ones with checkboxes and Assigned to.</p>
+              <figure class="mockup" aria-label="Mockup of option 1: Pending tab with a re-submission line under one organisation name">
+                <div class="mockup__bar">Admin user, Pending tab</div>
+                <div class="mockup__body">
+                  <table class="govuk-table">
+                    <caption class="govuk-table__caption govuk-visually-hidden">Option 1 mockup</caption>
+                    <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header"></th><th scope="col" class="govuk-table__header">Organisation name</th><th scope="col" class="govuk-table__header">Reference number</th><th scope="col" class="govuk-table__header">Date submitted</th><th scope="col" class="govuk-table__header">Assigned to</th></tr></thead>
+                    <tbody class="govuk-table__body">
+                      <tr class="govuk-table__row"><td class="govuk-table__cell">☐</td><td class="govuk-table__cell"><a href="#" class="govuk-link">VALPAK SCOTLAND LIMITED</a><span class="src">[Re-submission]</span></td><td class="govuk-table__cell">R25EP1314151617</td><td class="govuk-table__cell">2 Oct 2026</td><td class="govuk-table__cell">Unassigned</td></tr>
+                      <tr class="govuk-table__row"><td class="govuk-table__cell">☐</td><td class="govuk-table__cell"><a href="#" class="govuk-link">Amberdale Manufacturing Limited</a></td><td class="govuk-table__cell">R26EP1718192021</td><td class="govuk-table__cell">1 Oct 2026</td><td class="govuk-table__cell">Sarah Sheridan</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </figure>
+            </article>
+
+            <article class="option-card" id="option-2">
+              <div class="option-card__head">
+                <h3 class="govuk-heading-m">2. A submission type column</h3>
+                <span class="status">Option</span>
+              </div>
+              <p class="govuk-body">Every row says Submission or Re-submission, so the list can be sorted to bring re-submissions together. It matches the Submission type filter in the registration filter variants.</p>
+              <figure class="mockup" aria-label="Mockup of option 2: basic user's To action list with a submission type column">
+                <div class="mockup__bar">Basic user, To action</div>
+                <div class="mockup__body">
+                  <table class="govuk-table">
+                    <caption class="govuk-table__caption govuk-visually-hidden">Option 2 mockup</caption>
+                    <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Organisation name</th><th scope="col" class="govuk-table__header">Reference number</th><th scope="col" class="govuk-table__header">[Submission type]</th><th scope="col" class="govuk-table__header">Status</th></tr></thead>
+                    <tbody class="govuk-table__body">
+                      <tr class="govuk-table__row"><td class="govuk-table__cell"><a href="#" class="govuk-link">VALPAK SCOTLAND LIMITED</a></td><td class="govuk-table__cell">R25EP1314151617</td><td class="govuk-table__cell">[Re-submission]</td><td class="govuk-table__cell"><strong class="govuk-tag">Pending</strong></td></tr>
+                      <tr class="govuk-table__row"><td class="govuk-table__cell"><a href="#" class="govuk-link">Amberdale Manufacturing Limited</a></td><td class="govuk-table__cell">R26EP1718192021</td><td class="govuk-table__cell">[Submission]</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--purple">Queried</strong></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </figure>
+            </article>
+
+            <article class="option-card" id="option-3">
+              <div class="option-card__head">
+                <h3 class="govuk-heading-m">3. Re-submissions counted in the allocation panel</h3>
+                <span class="status">Option</span>
+              </div>
+              <p class="govuk-body">The To assign count says how many are re-submissions, so an admin user knows before opening the list. Meets the intake part of CWM-01 without notifications.</p>
+              <figure class="mockup" aria-label="Mockup of option 3: allocation panel with a re-submissions count under To assign">
+                <div class="mockup__bar">Admin user, allocation panel</div>
+                <div class="mockup__body">
+                  <div class="govuk-grid-row">
+                    <div class="govuk-grid-column-one-half"><p class="govuk-body govuk-!-margin-bottom-1">To assign</p><p class="govuk-heading-xl govuk-!-margin-bottom-1">80</p><p class="govuk-body-s">[3 re-submissions]</p></div>
+                    <div class="govuk-grid-column-one-half"><p class="govuk-body govuk-!-margin-bottom-1">Assigned</p><p class="govuk-heading-xl govuk-!-margin-bottom-1">14</p></div>
+                  </div>
+                </div>
+              </figure>
+            </article>
+
+            <article class="option-card" id="option-4">
+              <div class="option-card__head">
+                <h3 class="govuk-heading-m">4. Show who handled the original</h3>
+                <span class="status">Option</span>
+              </div>
+              <p class="govuk-body">On a re-submission, the assign page and details page name who decided the original. The admin user can send it back to the same person (CWM-03).</p>
+              <figure class="mockup" aria-label="Mockup of option 4: details page summary with who decided the original submission">
+                <div class="mockup__bar">Submission details</div>
+                <div class="mockup__body">
+                  <dl class="govuk-summary-list">
+                    <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Previous submission</dt><dd class="govuk-summary-list__value"><strong class="govuk-tag govuk-tag--green">Granted</strong></dd></div>
+                    <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">[Decided by]</dt><dd class="govuk-summary-list__value">Sarah Sheridan</dd></div>
+                    <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Re-submission status</dt><dd class="govuk-summary-list__value"><strong class="govuk-tag">Pending</strong></dd></div>
+                  </dl>
+                </div>
+              </figure>
+            </article>
+          </section>
+
+          <section id="open">
+            <h2 class="govuk-heading-l">Open questions</h2>
+            <ol class="govuk-list govuk-list--number">
+              <li>Which original does a registration re-submission follow? The tabbed list puts it under a Cancelled or Refused original. The filter variants put it under a Granted one, after the team decision of 5 October 2026.</li>
+              <li>Does packaging data have re-submissions in the live service, and with what statuses? Not yet checked.</li>
+              <li>Is a re-submission a new case to allocate, or does it stay with whoever has the original?</li>
+            </ol>
+          </section>
+
+          <section id="sources">
+            <h2 class="govuk-heading-l">Sources</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>What 2.1 shows today: the admin and basic user lists at <code>/v3/cdp-migration__allocation/registration/index</code> and <code>/packaging-data/index</code>, read 15 October 2026, and <code>app/views/v3/cdp-migration__allocation/README.md</code>.</li>
+              <li>Re-submission model in the filter variants: <code>withShownStatuses</code> in <code>app/routes/v3/cdp-migration.js</code>.</li>
+              <li>Live registration list: <a class="govuk-link" href="/docs/registration/audits/cdp-option-2-registration-gaps">Registration list: gaps in the CDP design</a>.</li>
+              <li>User needs: <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">regulator user needs log</a>, quoted verbatim.</li>
+              <li>Options 1 to 4 are design ideas, not research findings.</li>
+            </ul>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>
