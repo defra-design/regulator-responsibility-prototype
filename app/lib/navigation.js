@@ -125,12 +125,12 @@ function buildDocsNavigation (req) {
   // section rather than Notes and thinking.
   const isBuildGuide = /^\/docs\/[^/]+\/requirements\/[^/]+-build-guide$/.test(path)
 
-  // No What's changed here — the change log is reached from the footer, and
-  // from the Latest changes on each milestone card.
+  // The change log replaced Bugs here (15 Oct 2026). It is also reached
+  // from the footer, and from the Latest changes on each milestone card.
   return [
     { text: 'Prototype', href: '/', current: path === '/' },
     { text: 'Notes and thinking', href: '/docs', current: within('/docs') && !isBuildGuide },
-    { text: 'Bugs', href: '/bugs', current: within('/bugs') },
+    { text: 'Change log', href: '/changes', current: within('/changes') },
     { text: 'Build guides', href: '/build-guides', current: within('/build-guides') || isBuildGuide },
     { text: 'User journeys', href: '/user-journeys', current: within('/user-journeys') }
   ]
