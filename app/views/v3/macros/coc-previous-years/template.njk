@@ -19,9 +19,9 @@
                                Regulation 43 column (Statements only)
     yearHeading      optional  first column heading, default "Relevant year"
     noDateHtml       optional  Date submitted cell when there is no date,
-                               default a "Not applicable" hint
+                               default "Not applicable" (app-empty-state)
     emptyHtml        optional  what to show when there are no rows,
-                               default a "No data" hint
+                               default "No data" (app-empty-state)
 
   Each link carries its year as visually hidden text, so a screen reader's
   links list tells the three rows apart. A row that was never submitted has
@@ -30,8 +30,8 @@
 {% from "govuk/components/table/macro.njk" import govukTable %}
 {% from "govuk/components/tag/macro.njk" import govukTag %}
 
-{% set _noDateHtml = params.noDateHtml or '<span class="govuk-hint">Not applicable</span>' %}
-{% set _emptyHtml = params.emptyHtml or '<p class="govuk-hint">No data</p>' %}
+{% set _noDateHtml = params.noDateHtml or '<span class="app-empty-state">Not applicable</span>' %}
+{% set _emptyHtml = params.emptyHtml or '<p class="govuk-body"><span class="app-empty-state">No data</span></p>' %}
 {% set _docType = "statement" if params.isStatement else "certificate" %}
 
 {% if params.certificates and params.certificates.length > 0 %}
@@ -54,7 +54,7 @@
         {% set reg43TagHtml %}{{ govukTag({ text: entry.reg43Status, classes: entry.reg43StatusClass }) }}{% endset %}
         {% set row = (row.push({ html: reg43TagHtml }), row) %}
       {% else %}
-        {% set row = (row.push({ html: '<span class="govuk-hint">No data</span>' }), row) %}
+        {% set row = (row.push({ html: '<span class="app-empty-state">No data</span>' }), row) %}
       {% endif %}
     {% endif %}
 

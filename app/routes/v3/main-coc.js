@@ -1093,45 +1093,6 @@ function registerMainCocRoutes (router) {
     })
   }
 
-  function buildHistoricalDetails (cert, year, entry) {
-    var hash = historicalHash
-    var reviewerIdx = hash(cert.orgId + '-rev-' + year) % DEMO_CONFIG.reviewers.length
-    var reviewer = DEMO_CONFIG.reviewers[reviewerIdx]
-
-    var hourHash = hash(cert.orgId + '-hr-' + year)
-    var hours = (hourHash % 10) + 8 // 08–17
-    var minutes = ((hourHash >> 4) % 60)
-    var submissionTime = ('0' + hours).slice(-2) + ':' + ('0' + minutes).slice(-2)
-
-    // Review date: a few days after submission (mock — just tack on days)
-    var revHash = hash(cert.orgId + '-revdate-' + year)
-    var reviewOffsetDays = (revHash % 10) + 1 // 1–10 days
-    var reviewDate = entry && entry.submissionDate
-      ? addBusinessDays(entry.submissionDate, reviewOffsetDays)
-      : null
-
-    return {
-      reviewer: reviewer,
-      reviewDate: reviewDate,
-      submissionTime: submissionTime,
-      isMet: entry && entry.status === 'Met'
-    }
-  }
-
-  function addBusinessDays (displayDate, days) {
-    // displayDate is already formatted (e.g. "8 May 2024") — return same form shifted.
-    var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-    var parts = String(displayDate).split(' ')
-    if (parts.length !== 3) return displayDate
-    var day = parseInt(parts[0], 10)
-    var monthIdx = months.indexOf(parts[1])
-    var year = parseInt(parts[2], 10)
-    if (isNaN(day) || monthIdx < 0 || isNaN(year)) return displayDate
-    var d = new Date(year, monthIdx, day)
-    d.setDate(d.getDate() + days)
-    return d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear()
-  }
-
   // ------------------------------------------
   // GET /historical-certificates/certificate-details — Read-only year detail
   // ------------------------------------------
@@ -1159,41 +1120,17 @@ function registerMainCocRoutes (router) {
   })
 
   // ------------------------------------------
-  // GET /main/historical-certificate-details — mvp-journey historical detail
-  // Same data as the historical-certificates version, but skinned to match
-  // the main detail page and with a back link to the current compliance year.
+  // GET /main/historical-certificate-details — RETIRED, redirects
   // ------------------------------------------
+  // Previous years now opens the producer's certificate instead, so this page
+  // was no longer linked, and it rendered any year it was given (year=abc
+  // read as 2026). Old links — the change record, the CSoC scenarios — land
+  // on the producer certificate, which redirects a year with no certificate
+  // to the details page.
   router.get('/certificates-of-compliance/main/historical-certificate-details', function (req, res) {
-    var orgId = req.query.orgId
-    var year = parseInt(req.query.year, 10) || 2026
-    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
-    var cert = allCerts.find(function (c) { return c.orgId === orgId })
-
-    if (!cert) {
-      return res.redirect('/' + version + '/certificates-of-compliance/main/certificates')
-    }
-
-    // Generate entry data directly from helpers so any historical year
-    // works — buildComplianceHistory only covers the last 3 years.
-    var historicalStatus = getHistoricalStatus(cert.orgId, year)
-    var entry = {
-      year: year,
-      status: historicalStatus.text,
-      statusClass: historicalStatus.classes,
-      submissionDate: getHistoricalDate(cert.orgId, year),
-      reference: getHistoricalRef(cert.orgId, year)
-    }
-    var mock = buildHistoricalDetails(cert, year, entry)
-    var historicalBreakdown = buildHistoricalBreakdown(cert, year, mock.isMet)
-
-    res.render(version + '/certificates-of-compliance/main/historical-certificate-details', {
-      cert: cert,
-      year: year,
-      entry: entry,
-      mock: mock,
-      historicalBreakdown: historicalBreakdown,
-      version: version
-    })
+    res.redirect('/' + version + '/certificates-of-compliance/main/producer-certificate' +
+      '?orgId=' + encodeURIComponent(req.query.orgId || '') +
+      '&year=' + encodeURIComponent(req.query.year || ''))
   })
 
   // ------------------------------------------
