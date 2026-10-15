@@ -3,7 +3,7 @@
   "description": "One lane per journey, walking the passing scenarios in the scenarios and gaps document.",
   "topic": "certificates-of-compliance",
   "slug": "csoc-scenarios",
-  "date": "2026-10-07",
+  "date": "2026-10-15",
   "scenarios": [
     {
       "group": "Finding a submission",
@@ -471,19 +471,117 @@
           "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100167&cancellation=1",
           "label": "Second cancelled submission",
           "note": "The submission that was accepted, then cancelled",
-          "maxHeight": 1050,
+          "maxHeight": 1050
+        }
+      ]
+    },
+    {
+      "group": "After a cancellation",
+      "name": "Where a cancelled submission shows",
+      "description": "A pending submission is cancelled, then found in search, the Cancelled tab and the Not submitted tab.",
+      "steps": [
+        {
+          "id": "wcs-details",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=101419",
+          "label": "Pending certificate",
+          "note": "Nestle UK Ltd.",
           "next": [
             {
-              "label": "Scheme",
+              "click": "main a[href*=\"cancel-certificate?orgId=101419\"]",
+              "label": "Cancel certificate"
+            }
+          ]
+        },
+        {
+          "id": "wcs-reason",
+          "url": "/v3/certificates-of-compliance/main/cancel-certificate?orgId=101419",
+          "label": "Reason for cancelling",
+          "note": "Not signed by correct person",
+          "setup": [
+            {
+              "check": "input[name=\"cancel-reason\"][value=\"incorrect-signer\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "wcs-check",
+          "url": "/v3/certificates-of-compliance/main/cancel-certificate-check",
+          "label": "Check and confirm",
+          "next": [
+            {
+              "click": "main button:has-text(\"Confirm and send\")",
+              "label": "Confirm and send"
+            }
+          ]
+        },
+        {
+          "id": "wcs-done",
+          "url": "/v3/certificates-of-compliance/main/certificate-details",
+          "label": "Certificate cancelled",
+          "next": [
+            {
+              "label": "Back to the list",
               "style": "dashed"
             }
           ]
         },
         {
-          "id": "cy-scheme",
-          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=900000",
-          "label": "Scheme cancelled, then accepted",
-          "note": "Accepted above Cancelled; Regulation 43 Compliant"
+          "id": "wcs-search",
+          "url": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer",
+          "label": "Search for the organisation",
+          "note": "\"nestle\" entered",
+          "maxHeight": 900,
+          "setup": [
+            {
+              "fill": [
+                "#mvp-coc-search",
+                "nestle"
+              ]
+            }
+          ],
+          "next": [
+            {
+              "click": "main .moj-search__button",
+              "label": "Search"
+            }
+          ]
+        },
+        {
+          "id": "wcs-results",
+          "url": "/v3/certificates-of-compliance/main/certificates",
+          "label": "2 search results",
+          "note": "One Not submitted row (the re-submission) and one Cancelled row",
+          "maxHeight": 900,
+          "next": [
+            {
+              "label": "Cancelled tab",
+              "style": "dashed"
+            }
+          ]
+        },
+        {
+          "id": "wcs-cancelled",
+          "url": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer&mvp-coc-tab=cancelled#cancelled",
+          "label": "Cancelled tab",
+          "note": "Nestle UK Ltd. listed, re-submission Not submitted",
+          "next": [
+            {
+              "label": "Not submitted tab",
+              "style": "dashed"
+            }
+          ]
+        },
+        {
+          "id": "wcs-not-submitted",
+          "url": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer&mvp-coc-tab=not-submitted#not-submitted",
+          "label": "Not submitted tab",
+          "note": "Nestle UK Ltd. waiting on a re-submission"
         }
       ]
     },
