@@ -595,92 +595,13 @@ function buildPreviousCertificates (cert) {
 // ============================================
 // HELPER: Enrich certificates with obligation data
 // ============================================
-
-function enrichCertificates (sessionOverrides) {
-  var overrides = sessionOverrides || {}
-  var certs = Object.values(certificatesData.certificates)
-
-  // Apply session overrides (actioned certificates)
-  certs = certs.map(function (c) {
-    var override = overrides[c.orgId]
-    if (override) {
-      var merged = Object.assign({}, c, {
-        reviewStatus: override.reviewStatus || c.reviewStatus,
-        reviewedBy: override.reviewedBy || c.reviewedBy,
-        reviewDate: override.actionDate || c.reviewDate,
-        actionTime: override.actionTime || null,
-        cancelReason: override.cancelReason || null,
-        cancelNote: override.cancelNote || null,
-        resubmission: override.resubmission || c.resubmission || false,
-        previousCancellation: override.previousCancellation || c.previousCancellation || null
-      })
-      if (override.submissionStatus) {
-        merged.submissionStatus = override.submissionStatus
-      }
-      if (override.submissionDate) {
-        merged.submissionDate = override.submissionDate
-      }
-      // Merge the session's history entries with the static JSON history.
-      // applyCancelOverride records a Cancelled entry here; without this it is
-      // written and then dropped on read, so the cancelled submission is
-      // invisible to buildCurrentYearSubmissions and never appears.
-      if (override.historyEntries && override.historyEntries.length > 0) {
-        merged.submissionHistory = (c.submissionHistory || []).concat(override.historyEntries)
-      }
-      return merged
-    }
-    return c
-  })
-
-  // Every cancelled cert needs a Cancelled entry in its history, or the
-  // submission it closed cannot be seen. Same guarantee main/ makes.
-  certs = cocUtils.withCancellationHistory(certs, CANCEL_REASON_TEMPLATES)
-
-  // Enrich each certificate with obligation status and breakdown
-  return certs.map(function (cert) {
-    var obligationStatus = getObligationStatus(cert.materials)
-    var breakdown = getMaterialBreakdown(cert.materials)
-    var obligationPercent = getObligationPercent(breakdown, obligationStatus)
-
-    // Apply obligation overrides from session
-    var override = overrides[cert.orgId]
-    if (override && override.obligationStatus) {
-      obligationStatus = override.obligationStatus
-      obligationPercent = override.obligationPercent
-    }
-
-    // Generate a stable submission time from orgId if not set — the same
-    // derivation main-coc.js makes, so the status block reads "15 December
-    // 2026 at 12:55" on both journeys.
-    var submissionTime = cert.submissionTime
-    if (!submissionTime && cert.submissionStatus === 'Submitted') {
-      var hash = 0
-      for (var i = 0; i < cert.orgId.length; i++) {
-        hash = ((hash << 5) - hash) + cert.orgId.charCodeAt(i)
-        hash = hash & hash
-      }
-      var hours = Math.abs(hash % 10) + 8 // 08–17
-      var minutes = Math.abs((hash >> 4) % 60)
-      submissionTime = ('0' + hours).slice(-2) + ':' + ('0' + minutes).slice(-2)
-    }
-
-    // Reg 43(3)(c) is the recycling obligation, so a compliance scheme
-    // that hasn't met its recycling obligations cannot be compliant with
-    // reg 43 overall — cascade the failure regardless of the source value.
-    var reg43Status = cert.reg43Status
-    if (cert.type === 'compliance-scheme' && reg43Status && obligationStatus !== 'met') {
-      reg43Status = 'not-compliant'
-    }
-
-    return Object.assign({}, cert, {
-      obligationStatus: obligationStatus,
-      obligationPercent: obligationPercent,
-      breakdown: breakdown,
-      submissionTime: submissionTime,
-      reg43Status: reg43Status
-    })
-  })
-}
+//
+// main's own, not a copy. Every CSoC journey — main, allocation, and CDP
+// migration options 2 and 2.1 — reads certificates.json through this one
+// function, so the same producer cannot show a different status, history or
+// obligation in one journey from another. The copy this replaced had already
+// drifted: it never added the Accepted history entry main does.
+var enrichCertificates = require('./main-coc').enrichCertificates
 
 // ============================================
 // HELPER: Add allocation data to certificates
