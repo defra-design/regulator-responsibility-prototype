@@ -385,3 +385,12 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
     padding-top: govuk-spacing(3);
 }
 
+
+// Scrollable table panes — make the pane the containing block, so visually
+// hidden text in a table (a link's hidden year, a hidden column header) stays
+// inside the pane. Without it, govuk-visually-hidden's position: absolute
+// escapes the pane's overflow and the whole page scrolls sideways at 320px
+// (WCAG 1.4.10 Reflow).
+.moj-scrollable-pane {
+  position: relative;
+}

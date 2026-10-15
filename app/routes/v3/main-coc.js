@@ -475,6 +475,120 @@ function findCertOrRedirect (req, res, listPath) {
 // Read-only access to the certificates list data, for a page that shows the
 // same list outside main/ (CDP migration option 2). Filled in when the routes
 // register, because the helper lives inside that function.
+// ============================================
+// PREVIOUS YEARS — one builder for every journey
+// ============================================
+//
+// The "Previous years" table on every CSoC details page, and the producer's
+// certificate it opens, read their rows from here: main and CDP migration 2
+// through main's routes, allocation and CDP migration 2.1 and the auto-accept
+// exploration by requiring it. Copies of this in each journey had drifted —
+// dates a day apart, a different Regulation 43 for a year never submitted.
+
+function previousYearsHash (seed) {
+  var hash = 0
+  var str = String(seed)
+  for (var i = 0; i < str.length; i++) {
+    hash = ((hash << 5) - hash) + str.charCodeAt(i)
+    hash = hash & hash
+  }
+  return Math.abs(hash)
+}
+
+var MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+
+// When a year's certificate was submitted. A certificate for year Y is due by
+// 31 January Y+1 (Reg 41(2)), so the date falls between 1 October Y and that
+// deadline — never after it, and never after the regulator reviewed it.
+function getHistoricalDate (orgId, year, reviewedOn) {
+  var windowStart = new Date(year, 9, 1)
+  var deadline = new Date(year + 1, 0, 31)
+  var days = Math.round((deadline - windowStart) / 86400000)
+  // Year first in the seed: with it last, consecutive years gave
+  // consecutive days.
+  var date = new Date(year, 9, 1 + previousYearsHash(year + '-date-' + orgId) % (days + 1))
+  var reviewed = reviewedOn ? new Date(reviewedOn) : null
+  if (reviewed && !isNaN(reviewed.getTime()) && date >= reviewed) {
+    date = new Date(reviewed.getTime() - 3 * 86400000)
+  }
+  return date.getDate() + ' ' + MONTH_NAMES[date.getMonth()] + ' ' + date.getFullYear()
+}
+
+// A deterministic certificate reference for a year.
+function getHistoricalRef (orgId, year) {
+  var num = previousYearsHash(orgId + '-ref-' + year) % 9000000 + 1000000
+  return 'C' + (year % 100) + 'EP' + num
+}
+
+// The last 3 compliance years, most recent first. A year the organisation's
+// record covers (cert.history) takes its outcome from the record; the rest
+// follow a pattern seeded on orgId, so each organisation keeps a stable
+// history. Each year is one of:
+//   submitted-met       submitted, obligations met
+//   submitted-not-met   submitted, obligations not met
+//   not-submitted       no certificate submitted at all
+// A year with no submission is Not met, and for a scheme Not compliant with
+// Regulation 43: submitting is a legal requirement, and every previous year's
+// deadline has passed.
+var PREVIOUS_YEAR_PATTERNS = [
+  ['submitted-met', 'submitted-met', 'submitted-met'],
+  ['submitted-not-met', 'submitted-met', 'submitted-met'],
+  ['submitted-met', 'submitted-met', 'submitted-not-met'],
+  ['submitted-met', 'submitted-not-met', 'submitted-met'],
+  ['not-submitted', 'submitted-met', 'submitted-met'],
+  ['submitted-met', 'not-submitted', 'submitted-met'],
+  ['submitted-met', 'submitted-not-met', 'not-submitted'],
+  ['submitted-not-met', 'submitted-not-met', 'submitted-met']
+]
+
+function buildPreviousCertificates (cert) {
+  var complianceYear = parseInt(cert.complianceYear, 10) || 2026
+  var orgHash = 0
+  for (var i = 0; i < cert.orgId.length; i++) {
+    orgHash = ((orgHash << 5) - orgHash) + cert.orgId.charCodeAt(i)
+    orgHash = orgHash & orgHash
+  }
+  var pattern = PREVIOUS_YEAR_PATTERNS[Math.abs(orgHash) % PREVIOUS_YEAR_PATTERNS.length]
+  var previous = []
+
+  // Most recent year first.
+  for (var offset = 1; offset <= 3; offset++) {
+    var year = complianceYear - offset
+    var recorded = (cert.history || []).find(function (h) { return String(h.year) === String(year) })
+    var state = pattern[3 - offset]
+    if (recorded) state = recorded.outcome === 'Met' ? 'submitted-met' : 'submitted-not-met'
+    var entry = { year: year }
+
+    if (state === 'not-submitted') {
+      entry.submissionStatus = 'Not submitted'
+      entry.submissionStatusClass = 'govuk-tag--grey'
+      entry.obligationStatus = 'Not met'
+      entry.obligationStatusClass = 'govuk-tag--red'
+      entry.submissionDate = null
+      entry.reference = '–'
+    } else {
+      var isMet = state === 'submitted-met'
+      entry.submissionStatus = 'Submitted'
+      entry.submissionStatusClass = ''
+      entry.obligationStatus = isMet ? 'Met' : 'Not met'
+      entry.obligationStatusClass = isMet ? 'govuk-tag--green' : 'govuk-tag--red'
+      entry.submissionDate = getHistoricalDate(cert.orgId, year, recorded && recorded.dateReviewed)
+      entry.reference = getHistoricalRef(cert.orgId, year)
+    }
+
+    // Regulation 43 — compliance schemes (statements of compliance) only.
+    // Compliant only when the statement was submitted and obligations met.
+    if (cert.type === 'compliance-scheme') {
+      var compliant = state === 'submitted-met'
+      entry.reg43Status = compliant ? 'Compliant' : 'Not compliant'
+      entry.reg43StatusClass = compliant ? 'govuk-tag--green' : 'govuk-tag--red'
+    }
+
+    previous.push(entry)
+  }
+  return previous
+}
+
 var helpers = {}
 
 function registerMainCocRoutes (router) {
@@ -782,116 +896,6 @@ function registerMainCocRoutes (router) {
     if (val < 75) return { text: 'Met', classes: 'govuk-tag--green' }
     if (val < 88) return { text: 'Not met', classes: 'govuk-tag--red' }
     return { text: 'Met', classes: 'govuk-tag--green' }
-  }
-
-  // ------------------------------------------
-  // HELPER: Generate historical submission date from orgId + year
-  // ------------------------------------------
-  function getHistoricalDate (orgId, year) {
-    var hash = 0
-    var seed = orgId + '-date-' + year
-    for (var i = 0; i < seed.length; i++) {
-      hash = ((hash << 5) - hash) + seed.charCodeAt(i)
-      hash = hash & hash
-    }
-    var month = Math.abs(hash % 11) + 1 // 1-11 (Feb-Dec of year+1)
-    var day = (Math.abs((hash >> 4) % 28)) + 1 // 1-28
-    var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-    return day + ' ' + months[month] + ' ' + (year + 1)
-  }
-
-  // ------------------------------------------
-  // HELPER: Generate a deterministic certificate reference for a year
-  // ------------------------------------------
-  function getHistoricalRef (orgId, year) {
-    var hash = 0
-    var seed = orgId + '-ref-' + year
-    for (var i = 0; i < seed.length; i++) {
-      hash = ((hash << 5) - hash) + seed.charCodeAt(i)
-      hash = hash & hash
-    }
-    var num = Math.abs(hash % 9000000) + 1000000
-    return 'C' + (year % 100) + 'EP' + num
-  }
-
-  // ------------------------------------------
-  // HELPER: Build previous 3 compliance years for a cert
-  // Each year uses one of three states:
-  //   submitted-met       — submitted, obligations met
-  //   submitted-not-met   — submitted, obligations not met
-  //   not-submitted       — no certificate submitted at all
-  // Rule: obligation status can only be 'Met' if submitted AND obligations
-  // met. A year with no submission shows obligation as 'Not met'.
-  // Patterns are seeded from orgId so each org keeps a stable history.
-  // ------------------------------------------
-  function buildPreviousCertificates (cert) {
-    var complianceYear = parseInt(cert.complianceYear, 10) || 2026
-    var detailBase = '/' + version + '/certificates-of-compliance/main/historical-certificate-details'
-    var previous = []
-
-    var orgHash = 0
-    for (var i = 0; i < cert.orgId.length; i++) {
-      orgHash = ((orgHash << 5) - orgHash) + cert.orgId.charCodeAt(i)
-      orgHash = orgHash & orgHash
-    }
-    var patterns = [
-      ['submitted-met',     'submitted-met',     'submitted-met'],
-      ['submitted-not-met', 'submitted-met',     'submitted-met'],
-      ['submitted-met',     'submitted-met',     'submitted-not-met'],
-      ['submitted-met',     'submitted-not-met', 'submitted-met'],
-      ['not-submitted',     'submitted-met',     'submitted-met'],
-      ['submitted-met',     'not-submitted',     'submitted-met'],
-      ['submitted-met',     'submitted-not-met', 'not-submitted'],
-      ['submitted-not-met', 'submitted-not-met', 'submitted-met']
-    ]
-    var pattern = patterns[Math.abs(orgHash) % patterns.length]
-
-    // Most recent year first.
-    for (var offset = 1; offset <= 3; offset++) {
-      var year = complianceYear - offset
-      var state = pattern[3 - offset]
-      var entry = { year: year }
-
-      if (state === 'not-submitted') {
-        entry.submissionStatus = 'Not submitted'
-        entry.submissionStatusClass = 'govuk-tag--grey'
-        entry.obligationStatus = 'Not met'
-        entry.obligationStatusClass = 'govuk-tag--red'
-        entry.submissionDate = null
-        entry.reference = '–'
-        entry.linkUrl = null
-      } else {
-        var isMet = state === 'submitted-met'
-        entry.submissionStatus = 'Submitted'
-        entry.submissionStatusClass = ''
-        entry.obligationStatus = isMet ? 'Met' : 'Not met'
-        entry.obligationStatusClass = isMet ? 'govuk-tag--green' : 'govuk-tag--red'
-        entry.submissionDate = getHistoricalDate(cert.orgId, year)
-        entry.reference = getHistoricalRef(cert.orgId, year)
-        entry.linkUrl = detailBase + '?orgId=' + encodeURIComponent(cert.orgId) + '&year=' + year
-      }
-
-      // Regulation 43 status — only meaningful for compliance schemes (Statements
-      // of compliance). Tied to the obligation outcome: not met => not compliant
-      // (mirrors the current-year rule above). Not submitted => not declared, so
-      // reg43Status is left unset and the coc-previous-years macro renders
-      // the "Not applicable" empty state.
-      if (cert.type === 'compliance-scheme') {
-        if (state === 'not-submitted') {
-          entry.reg43Status = null
-          entry.reg43StatusClass = null
-        } else if (state === 'submitted-met') {
-          entry.reg43Status = 'Compliant'
-          entry.reg43StatusClass = 'govuk-tag--green'
-        } else {
-          entry.reg43Status = 'Not compliant'
-          entry.reg43StatusClass = 'govuk-tag--red'
-        }
-      }
-
-      previous.push(entry)
-    }
-    return previous
   }
 
   // ------------------------------------------
@@ -3153,4 +3157,4 @@ function registerMainCocRoutes (router) {
 
 // enrichCertificates and closeV2Period are exported for scripts/data-states,
 // which checks the data the pages show rather than the raw JSON.
-module.exports = { registerMainCocRoutes, helpers, enrichCertificates, closeV2Period }
+module.exports = { registerMainCocRoutes, helpers, enrichCertificates, closeV2Period, buildPreviousCertificates, getHistoricalDate, getHistoricalRef }

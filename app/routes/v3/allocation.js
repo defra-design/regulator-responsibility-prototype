@@ -502,10 +502,10 @@ function buildActivityFor (req, orgId, cert, urls) {
 // HELPER: Build previous-3-years history for a cert
 // ============================================
 //
-// Duplicated from mvp-coc.js so the allocation pages can render the same
-// "Previous years" block as the main detail page without coupling to the
-// main routes. The seeding is deterministic per orgId — both pages will
-// show identical history for the same producer.
+// main's own builder, not a copy, so the allocation pages and CDP migration
+// 2.1 show the same Previous years as main and option 2. The copy this
+// replaced had drifted: a scheme's Not submitted year read differently.
+var buildPreviousCertificates = require('./main-coc').buildPreviousCertificates
 
 function _orgHash (str) {
   var h = 0
@@ -514,82 +514,6 @@ function _orgHash (str) {
     h = h & h
   }
   return h
-}
-
-function _historicalDate (orgId, year) {
-  var h = _orgHash(orgId + '-date-' + year)
-  var month = Math.abs(h % 11) + 1
-  var day = Math.abs((h >> 4) % 28) + 1
-  var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-  return day + ' ' + months[month] + ' ' + (year + 1)
-}
-
-function _historicalRef (orgId, year) {
-  var h = _orgHash(orgId + '-ref-' + year)
-  var num = Math.abs(h % 9000000) + 1000000
-  return 'C' + (year % 100) + 'EP' + num
-}
-
-function buildPreviousCertificates (cert) {
-  var complianceYear = parseInt(cert.complianceYear, 10) || 2026
-  var detailBase = '/' + version + '/certificates-of-compliance/main/historical-certificate-details'
-  var previous = []
-  var orgHash = _orgHash(cert.orgId)
-  var patterns = [
-    ['submitted-met',     'submitted-met',     'submitted-met'],
-    ['submitted-not-met', 'submitted-met',     'submitted-met'],
-    ['submitted-met',     'submitted-met',     'submitted-not-met'],
-    ['submitted-met',     'submitted-not-met', 'submitted-met'],
-    ['not-submitted',     'submitted-met',     'submitted-met'],
-    ['submitted-met',     'not-submitted',     'submitted-met'],
-    ['submitted-met',     'submitted-not-met', 'not-submitted'],
-    ['submitted-not-met', 'submitted-not-met', 'submitted-met']
-  ]
-  var pattern = patterns[Math.abs(orgHash) % patterns.length]
-
-  // Most recent year first.
-  for (var offset = 1; offset <= 3; offset++) {
-    var year = complianceYear - offset
-    var state = pattern[3 - offset]
-    var entry = { year: year }
-    if (state === 'not-submitted') {
-      entry.submissionStatus = 'Not submitted'
-      entry.submissionStatusClass = 'govuk-tag--grey'
-      entry.obligationStatus = 'Not met'
-      entry.obligationStatusClass = 'govuk-tag--red'
-      entry.submissionDate = null
-      entry.reference = '–'
-      entry.linkUrl = null
-    } else {
-      var isMet = state === 'submitted-met'
-      entry.submissionStatus = 'Submitted'
-      entry.submissionStatusClass = ''
-      entry.obligationStatus = isMet ? 'Met' : 'Not met'
-      entry.obligationStatusClass = isMet ? 'govuk-tag--green' : 'govuk-tag--red'
-      entry.submissionDate = _historicalDate(cert.orgId, year)
-      entry.reference = _historicalRef(cert.orgId, year)
-      entry.linkUrl = detailBase + '?orgId=' + encodeURIComponent(cert.orgId) + '&year=' + year
-    }
-
-    // Regulation 43 status — only meaningful for compliance schemes (Statements
-    // of compliance). Tied to the obligation outcome: not met => not compliant
-    // (mirrors the current-year rule above). Not submitted => not compliant.
-    if (cert.type === 'compliance-scheme') {
-      if (state === 'not-submitted') {
-        entry.reg43Status = 'Not compliant'
-        entry.reg43StatusClass = 'govuk-tag--red'
-      } else if (state === 'submitted-met') {
-        entry.reg43Status = 'Compliant'
-        entry.reg43StatusClass = 'govuk-tag--green'
-      } else {
-        entry.reg43Status = 'Not compliant'
-        entry.reg43StatusClass = 'govuk-tag--red'
-      }
-    }
-
-    previous.push(entry)
-  }
-  return previous
 }
 
 // ============================================

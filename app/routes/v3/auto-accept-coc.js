@@ -19,6 +19,10 @@
 var certificatesData = require('../../data/certificates.json')
 var cocUtils = require('../../lib/coc-utils')
 var dateUtils = require('../../utils/date-utils')
+var mainCoc = require('./main-coc')
+var buildPreviousCertificates = mainCoc.buildPreviousCertificates
+var getHistoricalDate = mainCoc.getHistoricalDate
+var getHistoricalRef = mainCoc.getHistoricalRef
 var getObligationStatus = cocUtils.getObligationStatus
 var getMaterialBreakdown = cocUtils.getMaterialBreakdown
 var getObligationPercent = cocUtils.getObligationPercent
@@ -299,67 +303,9 @@ function registerAutoAcceptCocRoutes (router) {
     return { text: 'Met', classes: 'govuk-tag--green' }
   }
 
-  function getHistoricalDate (orgId, year) {
-    var hash = historicalHash(orgId + '-date-' + year)
-    var month = (hash % 11) + 1
-    var day = ((hash >> 4) % 28) + 1
-    var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-    return day + ' ' + months[month] + ' ' + (year + 1)
-  }
-
-  function getHistoricalRef (orgId, year) {
-    var hash = historicalHash(orgId + '-ref-' + year)
-    var num = (hash % 9000000) + 1000000
-    return 'C' + (year % 100) + 'EP' + num
-  }
-
-  function buildPreviousCertificates (cert) {
-    var complianceYear = parseInt(cert.complianceYear, 10) || 2026
-    var detailBase = '/' + version + '/certificates-of-compliance/exploration/auto-accept/historical-certificate-details'
-    var previous = []
-
-    var orgHash = historicalHash(cert.orgId)
-    var patterns = [
-      ['submitted-met',     'submitted-met',     'submitted-met'],
-      ['submitted-not-met', 'submitted-met',     'submitted-met'],
-      ['submitted-met',     'submitted-met',     'submitted-not-met'],
-      ['submitted-met',     'submitted-not-met', 'submitted-met'],
-      ['not-submitted',     'submitted-met',     'submitted-met'],
-      ['submitted-met',     'not-submitted',     'submitted-met'],
-      ['submitted-met',     'submitted-not-met', 'not-submitted'],
-      ['submitted-not-met', 'submitted-not-met', 'submitted-met']
-    ]
-    var pattern = patterns[orgHash % patterns.length]
-
-    // Most recent year first.
-    for (var offset = 1; offset <= 3; offset++) {
-      var year = complianceYear - offset
-      var state = pattern[3 - offset]
-      var entry = { year: year }
-
-      if (state === 'not-submitted') {
-        entry.submissionStatus = 'Not submitted'
-        entry.submissionStatusClass = 'govuk-tag--grey'
-        entry.obligationStatus = 'Not met'
-        entry.obligationStatusClass = 'govuk-tag--red'
-        entry.submissionDate = null
-        entry.reference = '–'
-        entry.linkUrl = null
-      } else {
-        var isMet = state === 'submitted-met'
-        entry.submissionStatus = 'Submitted'
-        entry.submissionStatusClass = ''
-        entry.obligationStatus = isMet ? 'Met' : 'Not met'
-        entry.obligationStatusClass = isMet ? 'govuk-tag--green' : 'govuk-tag--red'
-        entry.submissionDate = getHistoricalDate(cert.orgId, year)
-        entry.reference = getHistoricalRef(cert.orgId, year)
-        entry.linkUrl = detailBase + '?orgId=' + encodeURIComponent(cert.orgId) + '&year=' + year
-      }
-
-      previous.push(entry)
-    }
-    return previous
-  }
+  // Previous years come from main's one builder (and its date and reference
+  // helpers), so this exploration's rows match the producer certificate they
+  // open. Its own copy had drifted: dates a day out, no Regulation 43.
 
   // ------------------------------------------
   // GET /auto-accept/certificates — list page

@@ -1498,7 +1498,7 @@ function registerCdpMigrationRoutes (router) {
   // Current year history points at this option's pages rather than main's.
   //
   // Accept, cancel and email-cancelled still link to main's action routes, and
-  // Previous years still opens main's historical certificate page — this option
+  // Previous years still opens main's producer certificate page — this option
   // has no copy of either. That is the convention in CLAUDE.md: feature detail
   // pages link to the shared main action routes rather than copying them.
   var OPTION_LIST_PATH = '/' + version + BASE + '/certificates-of-compliance/certificates'
