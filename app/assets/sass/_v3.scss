@@ -2038,12 +2038,21 @@
 
   // Option C — the links on a card that leads to several areas of work.
   .app-card__links {
-    margin-top: govuk-spacing(4);
+    margin-top: 0;
     margin-bottom: 0;
+
+    > li {
+      margin-bottom: govuk-spacing(3);
+    }
 
     > li:last-child {
       margin-bottom: 0;
     }
+  }
+
+  // Option C has no description, so a card's heading is its last child.
+  .app-card__heading:last-child {
+    margin-bottom: 0;
   }
 
   // Option C — a large search for a producer above the cards. The button is

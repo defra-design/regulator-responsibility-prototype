@@ -15,9 +15,10 @@
      {{ services.render("cards") }}          option B, MoJ cards, one link each
 
    Option C splits each submission service into its areas of work: the
-   current year and pending submissions, previous years' completed
-   submissions, and reporting. Only the first has pages yet; the other two
-   are placeholders (href "#") until those journeys are built.
+   current year and pending submissions, and previous years. Previous years
+   is where reports live, so there is no separate reports link. Only the
+   first has pages yet; previous years is a placeholder (href "#") until
+   that journey is built.
 
    Each service name is a level 2 heading, so the page can be scanned by
    heading. The visible page heading stays hidden, as on option 2. Both lists
@@ -29,18 +30,25 @@
   {% set base = "/" + version + "/cdp-migration__allocation" %}
   {% set _services = [
     { href: base + "/manage-account/index", section: "account", name: "Manage your account", description: "Add or remove team members from your account" },
-    { href: base + "/approved-persons/index", section: "people", name: "Manage applications for approved and delegated people", description: "View, accept or reject applications for approved and delegated persons", links: [ { href: base + "/approved-persons/index", text: "Review current submissions" }, { href: "#", text: "View previous years" }, { href: "#", text: "View reports" } ] },
-    { href: base + "/registration/index", section: "submissions", name: "Manage registration submissions", description: "View, accept or reject registration application submissions", links: [ { href: base + "/registration/index", text: "Review current submissions" }, { href: "#", text: "View previous years" }, { href: "#", text: "View reports" } ] },
-    { href: base + "/packaging-data/index", section: "submissions", name: "Manage packaging data submissions", description: "View, accept or reject packaging data submissions", links: [ { href: base + "/packaging-data/index", text: "Review current submissions" }, { href: "#", text: "View previous years" }, { href: "#", text: "View reports" } ] },
-    { href: base + "/organisation-details/index", section: "submissions", name: "Manage organisation details submissions", description: "View, accept or reject organisation details submissions", links: [ { href: base + "/organisation-details/index", text: "Review current submissions" }, { href: "#", text: "View previous years" }, { href: "#", text: "View reports" } ] },
-    { href: base + "/manage-organisation/index", section: "people", name: "Manage organisation and their approved person", description: "Remove or invite approved persons" },
-    { href: base + "/certificates-of-compliance/" + a21.persona + "/certificates" + ("#pending" if a21.isAdmin else ""), section: "submissions", name: "View certificates and statements of compliance", description: "View, accept or cancel certificates and statements of compliance", links: [ { href: base + "/certificates-of-compliance/" + a21.persona + "/certificates" + ("#pending" if a21.isAdmin else ""), text: "Review current submissions" }, { href: "#", text: "View previous years" }, { href: "#", text: "View reports" } ] }
+    { href: base + "/approved-persons/index", section: "people", title: "Approved and delegated people", name: "Manage applications for approved and delegated people", description: "View, accept or reject applications for approved and delegated persons", links: [ { href: base + "/approved-persons/index", text: "Review current submissions" }, { href: "#", text: "View previous years" }, { href: base + "/manage-organisation/index", text: "Removing approved/delegated people" }, { href: base + "/manage-organisation/index", text: "Nominating a new approved/delegated person" } ] },
+    { href: base + "/registration/index", section: "submissions", title: "Registration", name: "Manage registration submissions", description: "View, accept or reject registration application submissions", links: [ { href: base + "/registration/index", text: "Review current submissions" }, { href: "#", text: "View previous years" } ] },
+    { href: base + "/packaging-data/index", section: "submissions", title: "Packaging", name: "Manage packaging data submissions", description: "View, accept or reject packaging data submissions", links: [ { href: base + "/packaging-data/index", text: "Review current submissions" }, { href: "#", text: "View previous years" } ] },
+    { href: base + "/organisation-details/index", name: "Manage organisation details submissions", description: "View, accept or reject organisation details submissions", links: [ { href: base + "/organisation-details/index", text: "Review current submissions" }, { href: "#", text: "View previous years" } ] },
+    { href: base + "/manage-organisation/index", name: "Manage organisation and their approved person", description: "Remove or invite approved persons" },
+    { href: base + "/certificates-of-compliance/" + a21.persona + "/certificates" + ("#pending" if a21.isAdmin else ""), section: "submissions", title: "Certificates and statements of compliance", name: "View certificates and statements of compliance", description: "View, accept or cancel certificates and statements of compliance", links: [ { href: base + "/certificates-of-compliance/" + a21.persona + "/certificates" + ("#pending" if a21.isAdmin else ""), text: "Review current submissions" }, { href: "#", text: "View previous years" } ] }
   ] %}
 
   {% if layout == "cards-links" %}
     {# Option C — MoJ cards in sections, each under a level 2 heading, so the
        card names are level 3. Manage your account fits neither section, so it
        sits on its own under a placeholder heading.
+       Here the links carry the actions, so a submission card's title is a
+       noun (title), not option 2's verb-led name. Organisation details has
+       no section, so option C leaves it out: regulators no longer review
+       those submissions. Manage organisation has no section either: its
+       remove and nominate journeys are links on the approved and delegated
+       people card instead. The cards carry no description: the title and the
+       links say enough.
        A service with several areas of work lists a link
        to each, so the card itself is not a link. A service with one
        destination keeps the clickable card. Each repeated link names its
@@ -57,11 +65,10 @@
           <li class="govuk-grid-column-one-third app-card-group__item">
             {% if s.links %}
               <div class="app-card">
-                <h3 class="govuk-heading-m app-card__heading">{{ s.name }}</h3>
-                <p class="govuk-body app-card__description">{{ s.description }}</p>
+                <h3 class="govuk-heading-m app-card__heading">{{ s.title or s.name }}</h3>
                 <ul class="govuk-list app-card__links" role="list">
                   {% for l in s.links %}
-                    <li><a class="govuk-link govuk-link--no-visited-state" href="{{ l.href }}">{{ l.text }}<span class="govuk-visually-hidden">: {{ s.name }}</span></a></li>
+                    <li><a class="govuk-link govuk-link--no-visited-state" href="{{ l.href }}">{{ l.text }}<span class="govuk-visually-hidden">: {{ s.title or s.name }}</span></a></li>
                   {% endfor %}
                 </ul>
               </div>
@@ -70,7 +77,6 @@
                 <h3 class="govuk-heading-m app-card__heading">
                   <a class="govuk-link govuk-link--no-visited-state app-card__link" href="{{ s.href }}">{{ s.name }}</a>
                 </h3>
-                <p class="govuk-body app-card__description">{{ s.description }}</p>
               </div>
             {% endif %}
           </li>
