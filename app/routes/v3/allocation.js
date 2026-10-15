@@ -1681,7 +1681,7 @@ function registerM3AllocationRoutes (router) {
       typeFilteredCerts,
       function (cert) { return submissionUrlsFor(cert, adminJourneyBase) },
       cocUtils.CANCELLED_TAB_LIMIT[producerType],
-      Object.keys(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+      cocUtils.sessionCancelledOrgIds(req.session.data[SESSION_KEYS.STATUS_OVERRIDES])
     )
 
     var search = buildSearchVars(req, typeFilteredCerts, journeyBaseFor('admin-user'))

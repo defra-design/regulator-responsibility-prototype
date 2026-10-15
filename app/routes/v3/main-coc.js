@@ -1297,7 +1297,7 @@ function registerMainCocRoutes (router) {
       allCerts,
       submissionUrlsFor,
       cocUtils.CANCELLED_TAB_LIMIT[producerType],
-      Object.keys(overrides)
+      cocUtils.sessionCancelledOrgIds(overrides)
     )
   }
 

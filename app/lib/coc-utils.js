@@ -750,12 +750,25 @@ function capToWholeProducers (rows, limit, alwaysShowOrgIds) {
   return out
 }
 
+// The producers the regulator has cancelled in this session, for the
+// Cancelled tab to keep past its display cap. Read from the history each
+// session action appends to, so accepting or allocating a producer does not
+// pin it, and a producer cancelled then re-accepted is still kept.
+function sessionCancelledOrgIds (overrides) {
+  return Object.keys(overrides || {}).filter(function (orgId) {
+    return (overrides[orgId].historyEntries || []).some(function (entry) {
+      return entry.action === 'Cancelled'
+    })
+  })
+}
+
 // ============================================
 // EXPORTS
 // ============================================
 
 module.exports = {
   buildCancellationRows,
+  sessionCancelledOrgIds,
   CANCELLED_TAB_LIMIT,
   getObligationStatus,
   isAutoAcceptCandidate,
