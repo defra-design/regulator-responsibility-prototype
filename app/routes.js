@@ -64,7 +64,6 @@ const {
 } = require('./utils/find-changes');
 const { findBugs, findBugBySlug } = require('./utils/find-bugs');
 const { findBuildGuides } = require('./utils/find-build-guides');
-const wceJourneys = require('./utils/wce-journeys');
 const config = require('./config.json');
 const journeys = require('./data/journeys.json');
 
@@ -1531,48 +1530,6 @@ router.get('/bugs/:slug', function (req, res, next) {
  */
 router.get('/build-guides', function (req, res) {
   res.render('build-guides', { guides: findBuildGuides() });
-});
-
-/**
- * User journeys built for the WCE service mapping tool, and the file to send
- * to whoever keeps that tool's journey file. Built by
- * scripts/wce-journeys/export.js into app/data/wce-user-journeys.json.
- *
- * Routes: GET /user-journeys                       list every journey and its steps
- *         GET /user-journeys/download              the whole file, as the tool exports it
- *         GET /user-journeys/:id/download          one journey as its own file
- *         GET /user-journeys/:id/steps/:stepId/image   one step's screenshot
- * Template: views/user-journeys.njk
- */
-router.get('/user-journeys', function (req, res) {
-  var listing = wceJourneys.listJourneys();
-  res.render('user-journeys', {
-    journeys: listing.journeys,
-    exportedAt: listing.exportedAt,
-    fileName: wceJourneys.fileName(listing.exportedAt)
-  });
-});
-
-router.get('/user-journeys/download', function (req, res, next) {
-  var file = wceJourneys.loadFile();
-  if (!file) return next();
-  res.download(wceJourneys.JOURNEYS_FILE, wceJourneys.fileName(file.exportedAt));
-});
-
-router.get('/user-journeys/:id/download', function (req, res, next) {
-  var journey = wceJourneys.findJourney(req.params.id);
-  var body = journey && wceJourneys.serialiseJourney(journey);
-  if (!body) return next();
-  res.attachment(wceJourneys.journeyFileName(journey));
-  res.send(body);
-});
-
-router.get('/user-journeys/:id/steps/:stepId/image', function (req, res, next) {
-  var image = wceJourneys.stepImage(req.params.id, req.params.stepId);
-  if (!image) return next();
-  res.set('Cache-Control', 'private, max-age=3600');
-  res.type(image.mime);
-  res.send(image.buffer);
 });
 
 /**

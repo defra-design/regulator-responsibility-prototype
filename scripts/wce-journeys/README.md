@@ -43,7 +43,7 @@ slug, so a re-export replaces a journey rather than adding a second copy.
   and its service team and initiative lists, extracted from the HTML. Every
   step's `touchpointId` must be in it, or the tool drops the step silently.
   Re-extract when Jackie shares a new version of the tool.
-- `export.js` — the exporter. It also writes the bundle to `app/data/wce-user-journeys.json`, which the prototype lists and serves for download at `/user-journeys`.
+- `export.js` — the exporter.
 
 ## Limits
 
