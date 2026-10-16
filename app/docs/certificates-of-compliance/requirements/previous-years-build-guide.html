@@ -66,6 +66,7 @@
               <li class="moj-side-navigation__item"><a href="#summary">Summary</a></li>
               <li class="moj-side-navigation__item"><a href="#previous-years">Add a previous years table</a></li>
               <li class="moj-side-navigation__item"><a href="#producer-certificate">Show the producer&rsquo;s certificate</a></li>
+              <li class="moj-side-navigation__item"><a href="#code">Code</a></li>
               <li class="moj-side-navigation__item"><a href="#try-it">Try it in the prototype</a></li>
             </ol>
           </nav>
@@ -115,7 +116,37 @@
 
             <figure class="shot"><img src="/public/images/docs/previous-years-build/proto-previous-years-scheme.png" alt="Prototype Previous years table for a compliance scheme with a Regulation 43 column: 2025 submitted, met, compliant; 2024 not submitted, not met, not compliant; 2023 submitted, met, compliant"><figcaption>Compliance scheme, with a year not submitted.</figcaption></figure>
 
-            <h3 class="govuk-heading-m">Code</h3>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+          <section id="producer-certificate">
+            <h2 class="govuk-heading-l">2. Show the producer&rsquo;s certificate</h2>
+            <figure class="shot shot--narrow"><img src="/public/images/docs/previous-years-build/proto-certificate-not-met.png" alt="Prototype 2024 certificate for COVESTRO UK LIMITED: Recycling obligations not met panel, obligations by material, glass breakdown, declaration and PDF download button"><figcaption>Certificate, obligations not met.</figcaption></figure>
+
+            <h3 class="govuk-heading-m">What it needs to do</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Open in a new tab from a submitted year in Previous years.</li>
+              <li>Show a certificate for direct producers and a statement for compliance schemes, as the producer sees it.</li>
+              <li>Show that year&rsquo;s figures and date submitted, matching the row that opened it.</li>
+              <li>Show Met only when every material is Met.</li>
+              <li>Offer a PDF download.</li>
+            </ul>
+
+            <table class="govuk-table ">
+              <caption class="govuk-table__caption govuk-table__caption--m">Scenarios</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Year</th><th scope="col" class="govuk-table__header">Page shows</th></tr></thead>
+              <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">Direct producer, obligations met</td><td class="govuk-table__cell">"Recycling obligations met" in green</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Direct producer, obligations not met</td><td class="govuk-table__cell">"Recycling obligations not met" in red</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Compliance scheme, obligations met</td><td class="govuk-table__cell">"Compliant with regulation 43 requirements" in green</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Compliance scheme, obligations not met</td><td class="govuk-table__cell">"Not compliant with regulation 43 requirements" in red</td></tr></tbody>
+            </table>
+
+            
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+          <section id="code">
+            <h2 class="govuk-heading-l">Code</h2>
+            <h3 class="govuk-heading-m">1. Add a previous years table</h3>
             <p class="govuk-body">Matches the live service&rsquo;s details page on its main branch at <code>c387b78</code> (15 October 2026). The copy is the prototype&rsquo;s, word for word.</p>
             <details class="govuk-details">
               <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/routes/certificatesOfCompliance/detail/index.njk</code> (changed)</span></summary>
@@ -225,30 +256,6 @@ previousYears: [
 ]</code></pre></div>
             </details>
             <p class="govuk-body">Live has no &ldquo;Submitted&rdquo; status yet. The status tag above adds one, in blue. Confirm the status and colour before building. In <code>cy.json</code>, add the keys with the value <code>&quot;[Welsh translation needed]&quot;</code>. Not covered here: building <code>previousYears</code> in the controller, and the code for the certificate page in section 2.</p>
-          </section>
-
-          <hr class="govuk-section-break govuk-section-break--xl">
-
-          <section id="producer-certificate">
-            <h2 class="govuk-heading-l">2. Show the producer&rsquo;s certificate</h2>
-            <figure class="shot shot--narrow"><img src="/public/images/docs/previous-years-build/proto-certificate-not-met.png" alt="Prototype 2024 certificate for COVESTRO UK LIMITED: Recycling obligations not met panel, obligations by material, glass breakdown, declaration and PDF download button"><figcaption>Certificate, obligations not met.</figcaption></figure>
-
-            <h3 class="govuk-heading-m">What it needs to do</h3>
-            <ul class="govuk-list govuk-list--bullet">
-              <li>Open in a new tab from a submitted year in Previous years.</li>
-              <li>Show a certificate for direct producers and a statement for compliance schemes, as the producer sees it.</li>
-              <li>Show that year&rsquo;s figures and date submitted, matching the row that opened it.</li>
-              <li>Show Met only when every material is Met.</li>
-              <li>Offer a PDF download.</li>
-            </ul>
-
-            <table class="govuk-table ">
-              <caption class="govuk-table__caption govuk-table__caption--m">Scenarios</caption>
-              <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Year</th><th scope="col" class="govuk-table__header">Page shows</th></tr></thead>
-              <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">Direct producer, obligations met</td><td class="govuk-table__cell">"Recycling obligations met" in green</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Direct producer, obligations not met</td><td class="govuk-table__cell">"Recycling obligations not met" in red</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Compliance scheme, obligations met</td><td class="govuk-table__cell">"Compliant with regulation 43 requirements" in green</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Compliance scheme, obligations not met</td><td class="govuk-table__cell">"Not compliant with regulation 43 requirements" in red</td></tr></tbody>
-            </table>
-
-            
           </section>
 
           <hr class="govuk-section-break govuk-section-break--xl">

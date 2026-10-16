@@ -327,26 +327,30 @@ Any file with that name is listed automatically on **Build guides**
    - For a download or export that holds all the data, list its **Fields**
      (field and what it holds) instead of scenarios. Check every field and
      value against a real download from the prototype.
-   - **Code**, when a live repository was checked: the front-end code the
-     feature needs, written as the live repository writes it, in collapsed
-     `govukDetails` blocks, one per file, each summary showing its path in the
-     live repository and whether it is new or changed. Write it from the
-     updated prototype code, never by pasting live files:
-     the page template, any component (macro, template, Sass), the locale
-     entries with the prototype's copy word for word, and the view model the
-     template reads as a sample object. Show only what the feature adds or
-     changes, not whole existing files. Use paths relative to the live
-     repository, never one from this computer. Leave out the live repository's
-     configuration, comments, environment names, internal addresses, keys and
-     tokens; a security token appears only as its macro call. View model
-     samples use the prototype's made-up data. Under the blocks, one line on what the
-     snippets leave to engineers (routes, controllers, data, translations).
+3. **Code**, its own section after the feature sections, when a live
+   repository was checked: the front-end code each feature needs, written
+   as the live repository writes it, in collapsed `govukDetails` blocks, one per file, each summary showing its path in the
+   live repository and whether it is new or changed. Write it from the
+   updated prototype code, never by pasting live files:
+   the page template, any component (macro, template, Sass), the locale
+   entries with the prototype's copy word for word, and the view model the
+   template reads as a sample object. Show only what the feature adds or
+   changes, not whole existing files. Use paths relative to the live
+   repository, never one from this computer. Leave out the live repository's
+   configuration, comments, environment names, internal addresses, keys and
+   tokens; a security token appears only as its macro call. View model
+   samples use the prototype's made-up data. Under the blocks, one line on
+   what the snippets leave to engineers (routes, controllers, data, translations).
 <!-- repo-only -->
-     Here: `cy.json` entries as `"[Welsh translation needed]"`.
+   Here: `cy.json` entries as `"[Welsh translation needed]"`.
 <!-- /repo-only -->
-3. **User flows**, its own section, if user flows exist for the feature:
+   With more than one feature, group the blocks under an `h3` per feature,
+   named as the feature's section is ("1. Add a previous years table").
+   The feature sections never hold code; they say what to build, this
+   section says how.
+4. **User flows**, its own section, if user flows exist for the feature:
    a link to each scenario.
-4. **Try it in the prototype**: a table of each situation and an example
+5. **Try it in the prototype**: a table of each situation and an example
    record that shows it, linked by its name. Then one line saying where the
    screenshots came from and any demo-only limits.
 
@@ -359,7 +363,7 @@ Put an extra-large section break between sections
 ### Leave out
 
 - Routes, controllers, data access and other back-end detail. The only code
-  is the front-end **Code** blocks above.
+  is the front-end **Code** section above.
 - Data specifications built from mock data.
 - User needs and requirement IDs. They belong in the review, not the guide.
 - A list of open decisions. Raise them with the user instead.
