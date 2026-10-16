@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>CDP option 2.1 requirements log</title>
+  <meta name="description" content="Work that needs building in the option 2.1 prototype (option 2 plus allocation), logged by area.">
+  <meta name="artifact-type" content="plan">
+  <meta name="artifact-date" content="2026-10-16">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    .app-doc, .app-doc * { font-family: arial, sans-serif; }
+
+    .govuk-table__head .govuk-table__row { background: #f3f2f1; }
+    .govuk-table__header, .govuk-table__cell { padding: 10px; }
+
+    main section + section { margin-top: 60px; }
+    main section > h2 { margin-bottom: 20px; }
+    main .moj-scrollable-pane { margin-bottom: 30px; }
+    main .moj-scrollable-pane .govuk-table { margin-bottom: 0; }
+    main .govuk-table__caption { padding-bottom: 10px; }
+    main .govuk-list > li { margin-bottom: 10px; }
+
+    @media print {
+      .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/artifacts" class="govuk-back-link">&larr; All artifacts</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#submission-history">Submission history</a></li>
+              <li class="moj-side-navigation__item"><a href="#single-producer-view">Single producer view</a></li>
+              <li class="moj-side-navigation__item"><a href="#registration">Registration</a></li>
+              <li class="moj-side-navigation__item"><a href="#packaging-data">Packaging data</a></li>
+              <li class="moj-side-navigation__item"><a href="#certificates-of-compliance">Certificates of compliance</a></li>
+              <li class="moj-side-navigation__item"><a href="#approved-persons">Approved and delegated people</a></li>
+              <li class="moj-side-navigation__item"><a href="#organisation-details">Organisation details</a></li>
+              <li class="moj-side-navigation__item"><a href="#manage-organisation">Manage organisation</a></li>
+              <li class="moj-side-navigation__item"><a href="#manage-account">Manage account</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+
+          <h1 class="govuk-heading-xl">CDP option 2.1 requirements log</h1>
+
+          <p class="govuk-body-l">Work still to build in <a class="govuk-link" href="/v3/cdp-migration__allocation/regulator-index">option 2.1</a>, which is option 2 plus allocation, grouped by area.</p>
+
+          <section id="submission-history">
+            <h2 class="govuk-heading-l">Submission history</h2>
+            <p class="govuk-body">Applies to registration, packaging data and certificates of compliance.</p>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--m">Submission history requirements</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">ID</th>
+                    <th scope="col" class="govuk-table__header">Requirement</th>
+                    <th scope="col" class="govuk-table__header">Why</th>
+                    <th scope="col" class="govuk-table__header">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">SUB-01</td>
+                    <td class="govuk-table__cell">
+                      <strong>Keep submissions from every relevant year</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">The service keeps historical registration, packaging data and certificate of compliance submissions for each relevant year.</p>
+                    </td>
+                    <td class="govuk-table__cell">Caseworkers need past years' submissions to check and compare what an organisation submitted before.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not started</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">SUB-02</td>
+                    <td class="govuk-table__cell">
+                      <strong>Store re-submissions without overwriting</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">A re-submission is stored as its own submission. The previous submission stays as it was, as certificates of compliance already work.</p>
+                    </td>
+                    <td class="govuk-table__cell">Overwriting loses the previous submission, so caseworkers cannot see what changed or what was decided before.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not started</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="single-producer-view">
+            <h2 class="govuk-heading-l">Single producer view</h2>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--m">Single producer view requirements</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">ID</th>
+                    <th scope="col" class="govuk-table__header">Requirement</th>
+                    <th scope="col" class="govuk-table__header">Why</th>
+                    <th scope="col" class="govuk-table__header">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">PRV-01</td>
+                    <td class="govuk-table__cell">
+                      <strong>Search for a producer and see all their submissions</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Search for a producer and see all their previous submissions in one place.</p>
+                    </td>
+                    <td class="govuk-table__cell">Caseworkers need a producer's full history in one place rather than searching each journey separately.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not started</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">PRV-02</td>
+                    <td class="govuk-table__cell">
+                      <strong>Search for a compliance scheme and see all its submissions</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Search for a compliance scheme and see all its previous submissions in one place.</p>
+                    </td>
+                    <td class="govuk-table__cell">Caseworkers need a scheme's full history in one place rather than searching each journey separately.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not started</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="registration">
+            <h2 class="govuk-heading-l">Registration</h2>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--m">Registration requirements</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">ID</th>
+                    <th scope="col" class="govuk-table__header">Requirement</th>
+                    <th scope="col" class="govuk-table__header">Why</th>
+                    <th scope="col" class="govuk-table__header">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">REG-01</td>
+                    <td class="govuk-table__cell">
+                      <strong>Allocate the packaging data submission with its registration</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Allocate the linked packaging data submission to the same caseworker as its registration, so it sits in their queue.</p>
+                    </td>
+                    <td class="govuk-table__cell">The caseworker cannot start work until the registration has its organisation details, registration fee and packaging data. For large producers, the packaging data is H1, the first-half submission. For small producers, it is the full year. So the caseworker needs the packaging data submission in their queue.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not started</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="packaging-data">
+            <h2 class="govuk-heading-l">Packaging data</h2>
+            <p class="govuk-body">No requirements logged yet.</p>
+          </section>
+
+          <section id="certificates-of-compliance">
+            <h2 class="govuk-heading-l">Certificates of compliance</h2>
+            <p class="govuk-body">No requirements logged yet.</p>
+          </section>
+
+          <section id="approved-persons">
+            <h2 class="govuk-heading-l">Approved and delegated people</h2>
+            <p class="govuk-body">No requirements logged yet.</p>
+          </section>
+
+          <section id="organisation-details">
+            <h2 class="govuk-heading-l">Organisation details</h2>
+            <p class="govuk-body">No requirements logged yet.</p>
+          </section>
+
+          <section id="manage-organisation">
+            <h2 class="govuk-heading-l">Manage organisation</h2>
+            <p class="govuk-body">No requirements logged yet.</p>
+          </section>
+
+          <section id="manage-account">
+            <h2 class="govuk-heading-l">Manage account</h2>
+            <p class="govuk-body">No requirements logged yet.</p>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>
