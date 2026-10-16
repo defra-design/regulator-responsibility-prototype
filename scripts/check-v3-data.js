@@ -100,6 +100,11 @@ check('Organisation names match organisations.json', [
 check('Every certificate organisation has a registration', certificates
   .map(c => String(c.orgId)).filter(id => !submissions.some(s => String(s.orgId) === id)))
 
+check('Certificate signers are people on the organisation\'s registration', certificates.filter(c => {
+  const people = submissions.filter(s => String(s.orgId) === String(c.orgId)).flatMap(s => s.persons || []).map(p => p.name)
+  return people.length && c.signer && !people.includes(c.signer.name)
+}).map(c => `${c.orgId}: ${c.signer.name}`))
+
 check('Every registered large producer and scheme has a certificate', [...new Set(submissions
   .filter(s => /Large producer|Compliance scheme/.test(s.typeLabel) && s.registrationStatus !== 'Cancelled')
   .map(s => String(s.orgId)))]

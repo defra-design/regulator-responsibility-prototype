@@ -139,6 +139,17 @@ function timeFor (key) {
 }
 function telFor (orgId) { return '07400' + String(orgId).padStart(6, '0').slice(-6) }
 
+// Sign a certificate with the organisation's own approved person, so the
+// signer is always someone on its registration.
+function signFromRegistration (cert, rec) {
+  const ap = (rec.persons || []).find(p => p.type === 'Approved person' && p.applicationStatus === 'Accepted') ||
+             (rec.persons || []).find(p => p.type === 'Approved person') || (rec.persons || [])[0]
+  if (!ap) return
+  cert.signer = Object.assign({}, cert.signer, { name: ap.name, personType: ap.type === 'Delegated person' ? 'Delegated person' : 'Approved person', role: ap.role })
+  cert.contact = Object.assign({}, cert.contact, { name: ap.name, role: ap.role, email: ap.email || cert.contact.email, phone: ap.telephone || cert.contact.phone })
+  if (cert.approvedPerson) cert.approvedPerson = Object.assign({}, cert.approvedPerson, { name: ap.name })
+}
+
 // ── 1. Merge certificates onto registered organisations ─────
 
 const aliases = {}
@@ -153,6 +164,8 @@ Object.entries(MERGE).forEach(([from, to]) => {
   cert.orgId = to
   cert.orgName = org.orgName
   cert.companyNumber = org.companyNumber || cert.companyNumber
+  const rec = submissions.find(x => String(x.orgId) === to && x.registrationStatus !== 'Cancelled') || submissions.find(x => String(x.orgId) === to)
+  signFromRegistration(cert, rec)
   certs[to] = cert
   aliases[from] = to
   stats.merged++
@@ -234,9 +247,14 @@ function schemeRecord (cert) {
     registeredAddress: SCHEME_ADDRESS[id] || '',
     companiesHouseNumber: cert.companyNumber
   }
-  Object.assign(rec, common, { companyNumber: cert.companyNumber, refNumber: base, persons: [person] })
-  rec.largeProducerSubmissions = rec.largeProducerSubmissions.map(n => Object.assign(n, common, { refNumber: base + '-L' }))
-  rec.smallProducerSubmissions = (rec.smallProducerSubmissions || []).map(n => Object.assign(n, common, { refNumber: base + '-S' }))
+  const top = dateIn2026(id + 'reg', 0, 4)
+  Object.assign(rec, common, { companyNumber: cert.companyNumber, refNumber: base, persons: [person], date: top.long, time: timeFor(id) })
+  const nested = (n, suffix) => {
+    const when = dateIn2026(id + suffix, 0, 4)
+    return Object.assign(n, common, { refNumber: base + suffix, date: when.long, time: timeFor(id + suffix) }, n.persons ? { persons: [clone(person)] } : {})
+  }
+  rec.largeProducerSubmissions = rec.largeProducerSubmissions.map(n => nested(n, '-L'))
+  rec.smallProducerSubmissions = (rec.smallProducerSubmissions || []).map(n => nested(n, '-S'))
   return rec
 }
 
@@ -289,19 +307,13 @@ needCert.forEach(s => {
   const status = pick(STATUS_MIX, id + 'status')
   const pool = templates[type + '|' + status] || templates[type + '|Pending']
   const cert = clone(pick(pool, id + 'tpl'))
-  const ap = (s.persons || []).find(p => p.type === 'Approved person' && p.applicationStatus === 'Accepted') ||
-             (s.persons || []).find(p => p.type === 'Approved person') || (s.persons || [])[0]
   cert.orgId = id
   cert.orgName = s.orgName
   cert.companyNumber = s.companyNumber || cert.companyNumber
   cert.assignedTo = null
   delete cert.submissionHistory
   delete cert.resubmission
-  if (ap) {
-    cert.signer = Object.assign({}, cert.signer, { name: ap.name, personType: ap.type === 'Delegated person' ? 'Delegated person' : 'Approved person', role: ap.role })
-    cert.contact = Object.assign({}, cert.contact, { name: ap.name, role: ap.role, email: ap.email || cert.contact.email, phone: ap.telephone || cert.contact.phone })
-  }
-  if (cert.approvedPerson && ap) cert.approvedPerson = Object.assign({}, cert.approvedPerson, { name: ap.name })
+  signFromRegistration(cert, s)
   certs[id] = cert
   stats.addedCertificates++
 })
@@ -309,6 +321,7 @@ needCert.forEach(s => {
 // ── Write ───────────────────────────────────────────────────
 
 certFile.aliases = aliases
+orgFile._comment = orgFile._comment + ' Exceptions: Packcare (900011) and Scotpak (900014) are not on the register, so their company numbers and addresses are placeholders.'
 // Keep `certificates` first so the file still reads the same way.
 const outCerts = { certificates: certs, aliases: aliases }
 
