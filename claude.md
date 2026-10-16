@@ -122,6 +122,13 @@ Pages in `app/views/` are auto-served as GET — `routes.js` is only needed for 
 
 ## Hard rules
 
+### v3 data — one source, variants by option
+**Reusable by default, a variant only when asked.** Every v3 page reads the same data and the same decisions:
+- Rows come from `app/lib/data/` (`certificates`, `registrations`, `packaging`, `applications`). Don't `require()` a data JSON into a v3 route to build rows of your own.
+- Accept, cancel, grant, refuse and query go through `app/lib/state/` (`certificates`, `decisions`), into one shared store per record type, so a decision shows in every journey.
+- A folder that needs different behaviour passes an option (its own wording, a rule flag, a separate store) and says why in its README. Don't copy the loader.
+- Before and after any data or state change: `npm run check:data`, `npm run check:journeys`, and `npm run snapshot capture <before>` / `capture <after>` / `compare <before> <after>` to prove which pages changed.
+
 ### Routes vs templates — separation of concerns
 Routes handle data, logic, and redirects. Templates handle ALL HTML and presentation. **Never build HTML strings in route files** — not even small fragments. Pass raw data objects to the template and render in Nunjucks.
 
