@@ -30,6 +30,7 @@ var version = 'v3'
 var workflows = require('../../lib/allocation-workflows')
 var workloadLib = require('../../lib/allocation-workload')
 var listView = require('../../lib/allocation-list-view')
+var certificateState = require('../../lib/state/certificates')
 var WF = workflows.certificates
 // The relevant year the list page is scoped to ("2026 relevant year" in the
 // caption). Used to name export files.
@@ -85,6 +86,10 @@ var SESSION_KEYS = {
   CANCEL_REASON: KEY_PREFIX + 'cancel-reason'
 }
 
+// Cancelling a certificate in any journey that shares this decision store
+// releases it from this journey's allocations too.
+certificateState.registerAllocationBags(STATUS_OVERRIDES_KEY, [SESSION_KEYS.ALLOCATIONS, SESSION_KEYS.DN_ALLOCATIONS, SESSION_KEYS.PA_ALLOCATIONS])
+
 // A deduped list of searchable producers (by orgId) drawn from the raw
 // submissions data — enough to resolve a search to the single producer view.
 // Mirrors the basic-user homepage producer search.
@@ -117,47 +122,10 @@ function buildProducerSearch (req) {
 // Cancel reason templates
 // ============================================
 //
-// Duplicated from mvp-coc.js so the allocation accept/cancel journey can
-// run independently. Keep semantically aligned — the underlying state
-// (STATUS_OVERRIDES) is shared, so a cancel from the allocation page must
-// produce the same data shape as a cancel from the main page.
-
-// Cancellation email content — kept in sync with mvp-coc.js
-// CANCEL_REASON_TEMPLATES (mvp is the source of truth). If you edit
-// either copy, edit both.
-// Reason templates can embed {{ cert.<path> }} tokens (e.g. the signer name).
-// The view prints these strings verbatim, so fill the tokens with live values
-// here — otherwise the unresolved braces show literally in the email.
-function fillReasonTokens (str, cert) {
-  if (!str) return str
-  return str.replace(/\{\{\s*cert\.([\w.]+)\s*\}\}/g, function (match, path) {
-    var val = path.split('.').reduce(function (obj, key) { return obj == null ? undefined : obj[key] }, cert)
-    return val == null ? '' : String(val)
-  })
-}
-
-var CANCEL_REASON_TEMPLATES = {
-  'incorrect-signer': {
-    label: 'Not signed by correct person',
-    note: 'The name you typed into the certificate of compliance declaration does not match the name on your account.',
-    note2: 'Resubmit your certificate of compliance before 31 January 2027 making sure that the name you type into the declaration exactly matches: {{ cert.signer.name }}'
-  },
-  'obligations-changed': {
-    label: 'Recycling obligations changed',
-    note: 'Your recycling obligations have changed since you submitted your certificate of compliance.',
-    note2: 'Meet your new recyling obligations and resubmit your certificate of compliance before 31 January 2027.'
-  },
-  'submitted-early': {
-    label: 'Producer can meet recycling obligations',
-    note: 'You have time to buy enough packaging recycling notes (PRNs) or packaging export recycling notes (PERNs) to meet your recycling obligations.',
-    note2: 'Buy enough PRNs or PERNs to meet the recycling obligations detailed in the report packaging data service and resubmit your certificate of compliance before 31 January 2027.'
-  },
-  'producer-request': {
-    label: 'Producer requested to cancel',
-    note: 'You have asked us to cancel your certificate of compliance.',
-    note2: 'Resubmit your certificate of compliance before 31 January 2027.'
-  }
-}
+// Cancellation email content and its {{ cert.<path> }} tokens: one copy, in
+// lib/data/certificates.js, shared with main.
+var fillReasonTokens = require('../../lib/data/certificates').fillReasonTokens
+var CANCEL_REASON_TEMPLATES = require('../../lib/data/certificates').CANCEL_REASON_TEMPLATES
 
 // ============================================
 // HELPERS: Accept / Cancel state mutations
@@ -173,65 +141,16 @@ function _findCertRaw (orgId) {
 }
 
 function applyAcceptOverride (req, orgId) {
-  var cert = _findCertRaw(orgId)
-  if (!cert) return false
-  var currentUser = req.session.data['currentUser'] || {}
-  if (!req.session.data[SESSION_KEYS.STATUS_OVERRIDES]) {
-    req.session.data[SESSION_KEYS.STATUS_OVERRIDES] = {}
-  }
-  var existingOverride = req.session.data[SESSION_KEYS.STATUS_OVERRIDES][orgId]
-  var now = new Date()
-  var actionDateDisplay = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
-  var actionTimeDisplay = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
-  var userName = currentUser.name || 'Current user'
-  var existingHistory = (existingOverride && existingOverride.historyEntries) || []
-  existingHistory = existingHistory.concat([{
-    action: 'Accepted',
-    date: actionDateDisplay,
-    time: actionTimeDisplay,
-    by: userName
-  }])
-  req.session.data[SESSION_KEYS.STATUS_OVERRIDES][orgId] = {
-    reviewStatus: 'Accepted',
-    reviewedBy: userName,
-    actionDate: now.toISOString(),
-    actionTime: actionTimeDisplay,
-    resubmission: (existingOverride && existingOverride.resubmission) || false,
-    historyEntries: existingHistory
-  }
+  if (!_findCertRaw(orgId)) return false
+  certificateState.accept(req, SESSION_KEYS.STATUS_OVERRIDES, orgId)
   return true
 }
 
+// Cancelling also releases the case from every allocation that shares the
+// decision store (see lib/state/certificates.js).
 function applyCancelOverride (req, orgId, reasonKey) {
-  var cert = _findCertRaw(orgId)
-  if (!cert) return false
-  var template = CANCEL_REASON_TEMPLATES[reasonKey] || { label: 'Other', note: '' }
-  var currentUser = req.session.data['currentUser'] || {}
-  if (!req.session.data[SESSION_KEYS.STATUS_OVERRIDES]) {
-    req.session.data[SESSION_KEYS.STATUS_OVERRIDES] = {}
-  }
-  var existingOverride = req.session.data[SESSION_KEYS.STATUS_OVERRIDES][orgId]
-  var now = new Date()
-  var actionDateDisplay = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
-  var actionTimeDisplay = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
-  var userName = currentUser.name || 'Current user'
-  var existingHistory = (existingOverride && existingOverride.historyEntries) || []
-  existingHistory = existingHistory.concat([{
-    action: 'Cancelled',
-    date: actionDateDisplay,
-    time: actionTimeDisplay,
-    by: userName,
-    reason: template.label
-  }])
-  req.session.data[SESSION_KEYS.STATUS_OVERRIDES][orgId] = {
-    reviewStatus: 'Cancelled',
-    reviewedBy: userName,
-    actionDate: now.toISOString(),
-    actionTime: actionTimeDisplay,
-    cancelReason: template.label,
-    cancelNote: template.note,
-    historyEntries: existingHistory
-  }
+  if (!_findCertRaw(orgId)) return false
+  certificateState.cancel(req, SESSION_KEYS.STATUS_OVERRIDES, orgId, reasonKey)
   return true
 }
 

@@ -21,6 +21,7 @@ var cocUtils = require('../../lib/coc-utils')
 var dateUtils = require('../../utils/date-utils')
 var mainCoc = require('./main-coc')
 var buildPreviousCertificates = mainCoc.buildPreviousCertificates
+var certificateState = require('../../lib/state/certificates')
 var getHistoricalDate = mainCoc.getHistoricalDate
 var getHistoricalRef = mainCoc.getHistoricalRef
 var getObligationStatus = cocUtils.getObligationStatus
@@ -423,36 +424,7 @@ function registerAutoAcceptCocRoutes (router) {
     var reasonKey = req.body['cancel-reason'] || req.session.data['auto-accept-cancel-reason'] || ''
     var template = CANCEL_REASON_TEMPLATES[reasonKey] || { label: 'Other', note: '' }
 
-    var currentUser = req.session.data['currentUser']
-
-    if (!req.session.data[SESSION_KEYS.STATUS_OVERRIDES]) {
-      req.session.data[SESSION_KEYS.STATUS_OVERRIDES] = {}
-    }
-
-    var now = new Date()
-    var actionDateDisplay = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
-    var actionTimeDisplay = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
-    var userName = (currentUser && currentUser.name) || 'Current user'
-
-    var existingOverride = req.session.data[SESSION_KEYS.STATUS_OVERRIDES][orgId]
-    var existingHistory = (existingOverride && existingOverride.historyEntries) || []
-    existingHistory = existingHistory.concat([{
-      action: 'Cancelled',
-      date: actionDateDisplay,
-      time: actionTimeDisplay,
-      by: userName,
-      reason: template.label
-    }])
-
-    req.session.data[SESSION_KEYS.STATUS_OVERRIDES][orgId] = {
-      reviewStatus: 'Cancelled',
-      reviewedBy: userName,
-      actionDate: now.toISOString(),
-      actionTime: actionTimeDisplay,
-      cancelReason: template.label,
-      cancelNote: template.note,
-      historyEntries: existingHistory
-    }
+    certificateState.cancel(req, SESSION_KEYS.STATUS_OVERRIDES, orgId, template)
 
     delete req.session.data['auto-accept-cancel-reason']
     req.session.data[SESSION_KEYS.CANCEL_SUCCESS] = orgId

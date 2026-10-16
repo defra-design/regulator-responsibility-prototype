@@ -59,6 +59,7 @@ var getHistoricalDate = certificates.getHistoricalDate
 var getHistoricalRef = certificates.getHistoricalRef
 var PREVIOUS_YEAR_PATTERNS = certificates.PREVIOUS_YEAR_PATTERNS
 var buildPreviousCertificates = certificates.buildPreviousCertificates
+var certificateState = require('../../lib/state/certificates')
 
 // ============================================
 // HELPER: One CSV cell
@@ -1678,35 +1679,7 @@ function registerMainCocRoutes (router) {
       return res.redirect('/' + version + '/certificates-of-compliance/main/certificate-details?orgId=' + orgId)
     }
 
-    var currentUser = req.session.data['currentUser']
-
-    if (!req.session.data[SESSION_KEYS.STATUS_OVERRIDES]) {
-      req.session.data[SESSION_KEYS.STATUS_OVERRIDES] = {}
-    }
-
-    var existingOverride = req.session.data[SESSION_KEYS.STATUS_OVERRIDES][orgId]
-
-    var now = new Date()
-    var actionDateDisplay = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
-    var actionTimeDisplay = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
-    var userName = (currentUser && currentUser.name) || 'Current user'
-
-    var existingHistory = (existingOverride && existingOverride.historyEntries) || []
-    existingHistory = existingHistory.concat([{
-      action: 'Accepted',
-      date: actionDateDisplay,
-      time: actionTimeDisplay,
-      by: userName
-    }])
-
-    req.session.data[SESSION_KEYS.STATUS_OVERRIDES][orgId] = {
-      reviewStatus: 'Accepted',
-      reviewedBy: userName,
-      actionDate: now.toISOString(),
-      actionTime: actionTimeDisplay,
-      resubmission: (existingOverride && existingOverride.resubmission) || false,
-      historyEntries: existingHistory
-    }
+    certificateState.accept(req, SESSION_KEYS.STATUS_OVERRIDES, orgId)
 
     req.session.data[SESSION_KEYS.ACCEPT_SUCCESS] = orgId
     res.redirect('/' + version + '/certificates-of-compliance/main/certificate-details?orgId=' + orgId)
@@ -1830,36 +1803,7 @@ function registerMainCocRoutes (router) {
     var reasonKey = req.body['cancel-reason'] || req.session.data['mvp-cancel-reason'] || ''
     var template = cancelReasonTemplates[reasonKey] || { label: 'Other', note: '' }
 
-    var currentUser = req.session.data['currentUser']
-
-    if (!req.session.data[SESSION_KEYS.STATUS_OVERRIDES]) {
-      req.session.data[SESSION_KEYS.STATUS_OVERRIDES] = {}
-    }
-
-    var now = new Date()
-    var actionDateDisplay = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
-    var actionTimeDisplay = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
-    var userName = (currentUser && currentUser.name) || 'Current user'
-
-    var existingOverride = req.session.data[SESSION_KEYS.STATUS_OVERRIDES][orgId]
-    var existingHistory = (existingOverride && existingOverride.historyEntries) || []
-    existingHistory = existingHistory.concat([{
-      action: 'Cancelled',
-      date: actionDateDisplay,
-      time: actionTimeDisplay,
-      by: userName,
-      reason: template.label
-    }])
-
-    req.session.data[SESSION_KEYS.STATUS_OVERRIDES][orgId] = {
-      reviewStatus: 'Cancelled',
-      reviewedBy: userName,
-      actionDate: now.toISOString(),
-      actionTime: actionTimeDisplay,
-      cancelReason: template.label,
-      cancelNote: template.note,
-      historyEntries: existingHistory
-    }
+    certificateState.cancel(req, SESSION_KEYS.STATUS_OVERRIDES, orgId, template)
 
     delete req.session.data['mvp-cancel-reason']
     req.session.data[SESSION_KEYS.CANCEL_SUCCESS] = orgId
