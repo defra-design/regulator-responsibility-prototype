@@ -62,19 +62,22 @@ has no slot for. It renders the shared activity timeline inside its own body.
 | Not submitted = chase bucket, bulk-assignable | Queried = waiting on the producer, bulk-assignable (assign a basic user to chase/monitor) |
 | Accepted — individual assignment only | Granted — individual assignment only |
 | Cancelled = history, outside the tabs | Cancelled = history, outside the tabs (still shows on "Assigned to me" if assigned) |
-| Accept / Cancel actions (`mvp-coc-status-overrides`) | Grant / Refuse actions (own `mr3-reg-status-overrides` bag) |
+| Accept / Cancel actions (`mvp-coc-status-overrides`) | Grant / Refuse actions (shared `registration-status-overrides`, `app/lib/state/decisions.js`) |
 
 **Queried submissions always stay assigned** to the basic user they were
 originally assigned to — a query is raised by whoever is reviewing the case.
 The seed assigns every queried submission, so the queried pool never holds
 unassigned work.
 
-The data pool is the 76 registration submissions in
+The data pool is the registration submissions in
 `app/data/submissions.json` (Compliance scheme, Large producer, Small
-producer). The Companies House / sole-trader records belong to other
-explorations and are excluded. The producer-type sub-nav splits direct
-producers (large + small) from compliance schemes, mirroring the CoC
-pattern.
+producer), built by `app/lib/data/registrations.js`, the same rows CDP
+migration option 2 lists. The Companies House / sole-trader records belong
+to other explorations and are excluded. Every submission is its own row: a
+scheme's large and small registrations are separate submissions in separate
+windows. The sub-nav has option 2's four lanes — Direct producers: Large,
+Direct producers: Small, Compliance schemes: Large, Compliance schemes:
+Small (decided 16 Oct 2026).
 
 ## Persona switching
 
@@ -112,7 +115,7 @@ allocation/
 | `mr3-team-lead-pending-assignment` | Assign picker staging |
 | `mr3-case-comments`       | `{ refNumber: [comment, …] }` append-only log |
 | `mr3-unassign-events`     | `{ refNumber: [event, …] }` for the activity timeline |
-| `mr3-reg-status-overrides`| Grant/refuse status overrides — this feature's own bag, NOT shared with the main manage-registration pages or any CoC folder |
+| `registration-status-overrides` | Grant/refuse decisions, keyed by refNumber — shared with CDP migration options 2 and 2.1 and the registration details explorations (`app/lib/state/decisions.js`) |
 | `mr3-grant-success` / `mr3-refuse-success` | One-time flags for the grant/refuse banners |
 | `mr3-comment-error`       | One-time "empty note" error flag |
 
@@ -121,10 +124,10 @@ allocation/
 The allocation pages have their own grant/refuse routes (under
 `/allocation/<persona>/...`) so the journey stays inside the allocation
 experience. They render the shared confirm and reason screens with this
-journey's own wording, and write into this feature's own
-`mr3-reg-status-overrides` bag — deliberately NOT the main pages'
-`justGrantedRef` / `justRefusedRef` flow, so demoing this folder never
-disturbs the main manage-registration journey.
+journey's own wording, and write into the shared registration decision
+store (`registration-status-overrides`, `app/lib/state/decisions.js`), so a
+decision here shows in CDP migration options 2 and 2.1 and the other way
+round (decided 16 Oct 2026).
 
 **Query registration** is a button with no journey behind it yet. It is
 declared as an inert action so it keeps its place between Grant and Refuse.

@@ -49,7 +49,9 @@ var ROUTE_BASE = '/compliance-checks'
 
 var SESSION_KEYS = {
   TL_CHECK_STATES: 'dr3-tl-check-states',
-  STATUS_OVERRIDES: 'dr3-reg-status-overrides'
+  // Registration decisions are shared, keyed by reference number
+  // (lib/state/decisions.js), so a grant or refuse on option 2 shows here.
+  STATUS_OVERRIDES: require('../../lib/state/decisions').STORES.registration
 }
 
 // Sub-navigation sections on the details page, driven by ?section=.
@@ -182,7 +184,7 @@ function formatRegistrationFees (sub) {
 }
 
 function enrichSubmission (sub, sessionOverrides) {
-  var override = (sessionOverrides || {})[sub.orgId]
+  var override = (sessionOverrides || {})[sub.refNumber]
   var status = (override && override.registrationStatus) || sub.registrationStatus || 'Pending'
   return Object.assign({}, sub, {
     registrationStatus: status,

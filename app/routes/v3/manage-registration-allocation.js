@@ -39,13 +39,17 @@ var listView = require('../../lib/allocation-list-view')
 var workloadLib = require('../../lib/allocation-workload')
 var WF = workflows.caseworkingRegistration
 
+var decisions = require('../../lib/state/decisions')
+var registrations = require('../../lib/data/registrations')
+
 var SESSION_KEYS = {
   ALLOCATIONS: 'mr3-allocations',
   PROPOSED: 'mr3-proposed-allocations',
   SUCCESS_BANNER: 'mr3-allocation-success',
   ASSIGN_ERROR: 'mr3-assign-error',
   COMMENT_ERROR: 'mr3-comment-error',
-  STATUS_OVERRIDES: 'mr3-reg-status-overrides',
+  // Shared with CDP migration options 2 and 2.1 and registration details.
+  STATUS_OVERRIDES: decisions.STORES.registration,
   COMMENTS: 'mr3-case-comments',
   UNASSIGN_EVENTS: 'mr3-unassign-events',
   GRANT_SUCCESS: 'mr3-grant-success',
@@ -65,20 +69,27 @@ var VIEW = version + '/caseworking/manage-registration/allocation'
 // The allocation pool is the registration submissions only — compliance
 // schemes plus large/small producers. The Companies House / sole-trader
 // records in submissions.json belong to other explorations and are
-// excluded. Submissions are keyed by refNumber (unique per registration).
+// excluded. Every submission is its own row, keyed by its refNumber: a
+// scheme's large and small submissions are two rows, in two lanes, as on
+// CDP migration option 2 (lib/data/registrations.js).
 
-var REGISTRATION_TYPE_LABELS = ['Compliance scheme', 'Large producer', 'Small producer']
+var REGISTRATION_TYPE_LABELS = registrations.REGISTRATION_TYPE_LABELS
+
+// The four lanes of the sub-navigation. An unknown value falls back to the
+// first, as the two-lane version fell back to direct producers.
+function _laneFrom (value) {
+  return registrations.laneFor(value) ? value : registrations.LANES[0].value
+}
+
+function _registrationRows () {
+  return registrations.allRows().map(function (row) {
+    return Object.assign({}, row, { typeLabel: row.typeLabel || 'Compliance scheme' })
+  })
+}
 
 function _findSubmissionRaw (refNumber) {
   if (!refNumber) return null
-  return allSubmissions.find(function (s) {
-    return s.refNumber === refNumber && REGISTRATION_TYPE_LABELS.indexOf(s.typeLabel) !== -1
-  }) || null
-}
-
-function _producerTypeFor (sub) {
-  var t = Array.isArray(sub.type) ? sub.type[0] : sub.type
-  return t === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+  return _registrationRows().find(function (s) { return s.refNumber === refNumber }) || null
 }
 
 function _toIsoDate (value) {
@@ -113,13 +124,13 @@ var STATUS_TAG_CLASSES = {
 
 function enrichRegistrations (sessionOverrides) {
   var overrides = sessionOverrides || {}
-  return allSubmissions
-    .filter(function (s) { return REGISTRATION_TYPE_LABELS.indexOf(s.typeLabel) !== -1 })
+  return _registrationRows()
     .map(function (s) {
       var override = overrides[s.refNumber]
       var status = (override && override.registrationStatus) || s.registrationStatus || 'Pending'
       return Object.assign({}, s, {
-        producerType: _producerTypeFor(s),
+        // The lane is what the sub-navigation splits on.
+        producerType: s.lane,
         registrationStatus: status,
         // `status` is the field every shared allocation component reads, so a
         // registration record carries it alongside its own status field.
@@ -139,39 +150,13 @@ function enrichRegistrations (sessionOverrides) {
 // HELPERS: Grant / Refuse state mutations
 // ============================================
 //
-// Writes into the feature's own STATUS_OVERRIDES bag. Each override carries
-// a history entry so the activity timeline can show who actioned the
-// submission and when.
+// Writes into the shared registration decision store (lib/state/decisions.js).
+// Each decision carries a history entry so the activity timeline can show who
+// actioned the submission and when.
 
 function _applyOverride (req, refNumber, action, reason) {
-  var sub = _findSubmissionRaw(refNumber)
-  if (!sub) return false
-  var currentUser = req.session.data['currentUser'] || {}
-  if (!req.session.data[SESSION_KEYS.STATUS_OVERRIDES]) {
-    req.session.data[SESSION_KEYS.STATUS_OVERRIDES] = {}
-  }
-  var existingOverride = req.session.data[SESSION_KEYS.STATUS_OVERRIDES][refNumber]
-  var now = new Date()
-  var actionDateDisplay = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
-  var actionTimeDisplay = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
-  var userName = currentUser.name || 'Current user'
-  var existingHistory = (existingOverride && existingOverride.historyEntries) || []
-  var entry = {
-    action: action,
-    date: actionDateDisplay,
-    time: actionTimeDisplay,
-    by: userName
-  }
-  if (reason) entry.reason = reason
-  existingHistory = existingHistory.concat([entry])
-  req.session.data[SESSION_KEYS.STATUS_OVERRIDES][refNumber] = {
-    registrationStatus: action,
-    actionedBy: userName,
-    actionDate: now.toISOString(),
-    actionTime: actionTimeDisplay,
-    refuseReason: reason || null,
-    historyEntries: existingHistory
-  }
+  if (!_findSubmissionRaw(refNumber)) return false
+  decisions.decide(req, 'registration', refNumber, { status: action, reason: reason })
   return true
 }
 
@@ -735,9 +720,7 @@ function registerManageRegistrationAllocationRoutes (router) {
     var currentUser = req.session.data['currentUser'] || {}
     var allRegs = loadRegs(req)
 
-    var producerType = req.query['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
-    var directProducerCount = allRegs.filter(function (r) { return r.producerType === 'direct-producer' }).length
-    var complianceSchemeCount = allRegs.filter(function (r) { return r.producerType === 'compliance-scheme' }).length
+    var producerType = _laneFrom(req.query['producer-type'])
     var typeFilteredRegs = allRegs.filter(function (r) { return r.producerType === producerType })
 
     var data = buildListPageData(typeFilteredRegs, currentUser.id)
@@ -818,8 +801,6 @@ function registerManageRegistrationAllocationRoutes (router) {
       activeTab: req.query.tab || (isAdmin ? 'pending' : 'mine'),
       currentUserId: currentUser.id,
       producerType: producerType,
-      directProducerCount: directProducerCount,
-      complianceSchemeCount: complianceSchemeCount,
       successBanner: successBanner,
       assignError: assignError,
       version: version
@@ -1022,7 +1003,7 @@ function registerManageRegistrationAllocationRoutes (router) {
 
   router.post('/caseworking/manage-registration/allocation/admin-user/assign-to-basic-user', function (req, res) {
     var selected = cleanSelection(req.body['selected-orgs'])
-    var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+    var producerType = _laneFrom(req.body['producer-type'])
     var listUrl = BASE + '/admin-user/registrations?producer-type=' + producerType + '&tab=pending'
 
     if (selected.length === 0) {
@@ -1138,7 +1119,7 @@ function registerManageRegistrationAllocationRoutes (router) {
   // ------------------------------------------
   router.post('/caseworking/manage-registration/allocation/admin-user/unassign', function (req, res) {
     var selected = cleanSelection(req.body['selected-orgs'])
-    var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+    var producerType = _laneFrom(req.body['producer-type'])
     var listUrl = BASE + '/admin-user/registrations?producer-type=' + producerType + '&tab=pending'
 
     if (selected.length === 0) {
@@ -1208,7 +1189,7 @@ function registerManageRegistrationAllocationRoutes (router) {
   router.get('/caseworking/manage-registration/allocation/admin-user/assign-count', function (req, res) {
     applyPersonaForJourney(req, 'admin-user')
     seedAllocationsIfEmpty(req)
-    var producerType = req.query['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+    var producerType = _laneFrom(req.query['producer-type'])
     var locals = buildAssignCountLocals(req, req.query.member, producerType)
     if (!locals) {
       return res.redirect(BASE + '/admin-user/registrations')
@@ -1219,7 +1200,7 @@ function registerManageRegistrationAllocationRoutes (router) {
   router.post('/caseworking/manage-registration/allocation/admin-user/assign-count', function (req, res) {
     applyPersonaForJourney(req, 'admin-user')
     seedAllocationsIfEmpty(req)
-    var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+    var producerType = _laneFrom(req.body['producer-type'])
     var memberId = req.body['member']
     var locals = buildAssignCountLocals(req, memberId, producerType)
     if (!locals) {
@@ -1290,7 +1271,7 @@ function registerManageRegistrationAllocationRoutes (router) {
     }
 
     var selected = cleanSelection(req.body['selected-orgs'])
-    var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+    var producerType = _laneFrom(req.body['producer-type'])
     var listUrl = BASE + '/' + personaKey + '/registrations?producer-type=' + producerType + '&tab=pending'
 
     if (selected.length === 0) {

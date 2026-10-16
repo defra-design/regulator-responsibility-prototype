@@ -116,6 +116,14 @@ var PRODUCER_TYPE_SUB_NAV = {
   ]
 }
 
+// The registration lanes: lib/data/registrations.js, shared with CDP
+// migration option 2.
+var REGISTRATION_LANE_SUB_NAV = {
+  ariaLabel: 'Filter by producer type',
+  param: 'producer-type',
+  items: require('./data/registrations').LANES.map(function (l) { return { value: l.value, label: l.label } })
+}
+
 // ============================================
 // REGISTRATION
 // ============================================
@@ -609,7 +617,9 @@ var caseworkingRegistration = {
   searchParam: 'reg-search',
   searchLabel: 'Search by organisation name or ID',
   searchNoResultsText: 'Check the spelling, or search for part of the organisation name or ID.',
-  subNav: PRODUCER_TYPE_SUB_NAV,
+  // One row per submission: a scheme's large and small registrations are
+  // separate submissions in separate windows, so four lanes, as option 2.
+  subNav: REGISTRATION_LANE_SUB_NAV,
   copy: CASEWORKING_COPY,
   statusRank: { 'Pending': 1, 'Queried': 2, 'Granted': 3, 'Refused': 4, 'Cancelled': 5 },
   // Everything but a settled Granted registration is still open to a decision.
@@ -627,7 +637,7 @@ var caseworkingRegistration = {
       { key: 'refNumber', kind: 'text', label: 'Reference number', ariaSort: true, field: 'refNumber' }
     ]
 
-    if (producerType !== 'compliance-scheme') {
+    if (String(producerType).indexOf('compliance-scheme') !== 0) {
       cols.push({
         key: 'registrationType',
         kind: 'text',

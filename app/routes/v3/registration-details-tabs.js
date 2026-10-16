@@ -46,7 +46,9 @@ var VIEW = version + '/compliance-checks'
 var ROUTE_PATH = '/compliance-checks/registration-details--tabs'
 
 var SESSION_KEYS = {
-  STATUS_OVERRIDES: 'dr3-reg-status-overrides',
+  // Registration decisions are shared, keyed by reference number
+  // (lib/state/decisions.js), so a grant or refuse on option 2 shows here.
+  STATUS_OVERRIDES: require('../../lib/state/decisions').STORES.registration,
   COMMENTS: 'dr3-case-comments',
   COMMENT_ERROR: 'dr3-comment-error',
   GRANT_SUCCESS: 'dr3-grant-success',
@@ -112,7 +114,7 @@ function formatRegistrationFees (sub) {
 }
 
 function enrichSubmission (sub, sessionOverrides) {
-  var override = (sessionOverrides || {})[sub.orgId]
+  var override = (sessionOverrides || {})[sub.refNumber]
   var status = (override && override.registrationStatus) || sub.registrationStatus || 'Pending'
   return Object.assign({}, sub, {
     registrationStatus: status,
@@ -180,7 +182,7 @@ function _latestActivityMs (req, orgId) {
   var sub = findSubmissionRaw(orgId)
   if (sub) bump(_activitySortTime(sub.date, sub.time))
   var overrides = req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}
-  var override = overrides[orgId]
+  var override = sub ? overrides[sub.refNumber] : null
   ;((override && override.historyEntries) || []).forEach(function (e) {
     bump(_activitySortTime(e.date, e.time))
   })
@@ -223,7 +225,8 @@ function buildActivityFor (req, orgId, sub) {
   }
 
   var overrides = req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}
-  var override = overrides[orgId]
+  // Decisions are keyed by the submission's reference number.
+  var override = sub ? overrides[sub.refNumber] : null
   ;((override && override.historyEntries) || []).forEach(function (e) {
     items.push(_systemActivityItem((e.action || '').toLowerCase(), e))
   })

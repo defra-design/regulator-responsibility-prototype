@@ -134,11 +134,37 @@ async function sharedEverywhere () {
   expect('Auto-accept: main shows a cancel made in auto-accept', tagged(r.html, 'Cancelled'))
 }
 
+async function registration () {
+  const go = session()
+  const CW = '/v3/caseworking/manage-registration/allocation/admin-user'
+  const O2 = '/v3/cdp-migration/registration'
+  // A scheme's large-producer submission, and two direct producers, all pending.
+  const schemeRef = live.filter(r => r.typeLabel === 'Compliance scheme')
+    .flatMap(r => r.largeProducerSubmissions || []).filter(n => n.registrationStatus === 'Pending').map(n => n.refNumber)[0]
+  const direct = live.filter(r => r.typeLabel === 'Large producer' && r.registrationStatus === 'Pending' &&
+    live.filter(x => x.orgId === r.orgId).length === 1)
+  const [d1, d2] = direct
+
+  await go('GET', CW + '/registrations')
+  await go('POST', CW + '/grant-registration', { ref: schemeRef, 'confirm-grant': 'yes' })
+  let r = await go('GET', O2 + '/registration-details?ref=' + schemeRef + '&size=large')
+  expect('Registration: option 2 shows a scheme grant made in caseworking', tagged(r.html, 'Granted'))
+
+  await go('POST', O2 + '/refuse-registration', { ref: d1.refNumber, 'refuse-reason': 'Journey check' })
+  r = await go('GET', CW + '/registration-details?ref=' + d1.refNumber)
+  expect('Registration: caseworking shows a refusal made in option 2', tagged(r.html, 'Refused'))
+
+  await go('POST', O2 + '/grant-registration', { ref: d2.refNumber, 'confirm-grant': 'yes' })
+  r = await go('GET', '/v3/compliance-checks/registration-details--tabs?orgId=' + d2.orgId)
+  expect('Registration: registration details shows a grant made in option 2', tagged(r.html, 'Granted'))
+}
+
 ;(async () => {
   await certificates()
   await packaging()
   await applications()
   await sharedEverywhere()
+  await registration()
   console.log(failed ? `\n${failed} check(s) failed` : '\nAll journey checks pass')
   process.exitCode = failed ? 1 : 0
 })()

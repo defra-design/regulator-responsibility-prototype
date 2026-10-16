@@ -87,6 +87,7 @@ var LEGACY_SUB_NAV = {
 // Admin/Basic user person records are account roles the organisation sets up
 // for itself, not applications a regulator decides.
 var applications = require('../../lib/data/applications')
+var registrations = require('../../lib/data/registrations')
 var decisions = require('../../lib/state/decisions')
 var APPLICATION_TYPE_LABELS = applications.APPLICATION_TYPE_LABELS
 
@@ -218,36 +219,18 @@ function loadRegistrations () {
 // rendered as itself, and only in the Large lane — its reference and
 // re-submission status are what the Cancelled tab exists to show, and the
 // cancellation applies to the scheme rather than to one of the two sizes.
+// A scheme's submissions for one size come from lib/data/registrations.js,
+// the same rows caseworking allocation lists; this adds option 2's display.
 function loadSchemeSubmissions (size) {
-  var rows = []
-  allSubmissions.forEach(function (scheme) {
-    if (scheme.typeLabel !== 'Compliance scheme') return
-
-    if (scheme.registrationStatus === 'Cancelled') {
-      if (size === 'large') rows.push(schemeRow(scheme, scheme))
-      return
-    }
-
-    var key = size === 'large' ? 'largeProducerSubmissions' : 'smallProducerSubmissions'
-    ;(scheme[key] || []).forEach(function (submission) {
-      rows.push(Object.assign(schemeRow(scheme, submission), { size: size }))
+  return registrations.schemeSubmissions(size).map(function (row) {
+    var status = row.registrationStatus || 'Pending'
+    return Object.assign({}, row, {
+      producerType: 'compliance-scheme',
+      registrationStatus: status,
+      displayStatus: status,
+      displayStatusClass: REGISTRATION_TAG_CLASSES[status] || '',
+      submissionDateIso: toIsoDate(row.date)
     })
-  })
-  return rows
-}
-
-// One scheme submission as a row, in the shape loadRegistrations produces.
-// The nested submission carries its own reference, date and status; the
-// organisation name comes from the scheme.
-function schemeRow (scheme, submission) {
-  var status = submission.registrationStatus || 'Pending'
-  return Object.assign({}, submission, {
-    orgName: scheme.orgName,
-    producerType: 'compliance-scheme',
-    registrationStatus: status,
-    displayStatus: status,
-    displayStatusClass: REGISTRATION_TAG_CLASSES[status] || '',
-    submissionDateIso: toIsoDate(submission.date)
   })
 }
 
@@ -455,10 +438,11 @@ function scopedRegistrations (producerType) {
 // REGISTRATION DETAILS AND DECISIONS
 // ============================================
 //
-// Option 2 keeps its own session bag, so granting a registration here does
-// not move a row in the allocation mirror (mr3-*) or anywhere else.
+// Decisions are shared (lib/state/decisions.js): granting a registration here
+// moves the row in caseworking registration allocation too.
 var REG_SESSION = {
-  STATUS_OVERRIDES: 'a21r-status-overrides',
+  // Shared with caseworking registration allocation and registration details.
+  STATUS_OVERRIDES: decisions.STORES.registration,
   GRANT_SUCCESS: 'a21r-grant-success',
   QUERY_SUCCESS: 'a21r-query-success',
   REFUSE_SUCCESS: 'a21r-refuse-success'
@@ -577,70 +561,14 @@ var odAllocation = allocationLayer.createAllocation({
   }
 })
 
-// A row is either a top-level record (direct producer) or one of a scheme's
-// two nested submissions. Look top level first: a cancelled scheme's parent
-// holds the same nested references as the live record, and the top-level
-// match is the row the list actually rendered.
-function findRegistrationByRef (refNumber, size) {
-  if (!refNumber) return null
-  var match = null
-
-  // A scheme's parent record and its large-producer submission can share a
-  // reference, and the parent carries the whole year's fees. So when the row
-  // came from a scheme lane, resolve that lane's submission first — otherwise
-  // the page shows the year's total where one submission's fees belong.
-  if (size === 'large' || size === 'small') {
-    var key = size === 'large' ? 'largeProducerSubmissions' : 'smallProducerSubmissions'
-    allSubmissions.forEach(function (scheme) {
-      if (match || scheme.typeLabel !== 'Compliance scheme') return
-      ;(scheme[key] || []).forEach(function (nested) {
-        if (match || nested.refNumber !== refNumber) return
-        match = {
-          record: Object.assign({}, nested, { orgName: scheme.orgName }),
-          typeLabel: scheme.typeLabel
-        }
-      })
-    })
-    if (match) return match
-  }
-
-  allSubmissions.forEach(function (record) {
-    if (match || PRODUCER_TYPE_LABELS.indexOf(record.typeLabel) === -1) return
-    if (record.refNumber === refNumber) match = { record: record, typeLabel: record.typeLabel }
-  })
-  if (match) return match
-
-  allSubmissions.forEach(function (scheme) {
-    if (match || scheme.typeLabel !== 'Compliance scheme') return
-    ;['largeProducerSubmissions', 'smallProducerSubmissions'].forEach(function (key) {
-      ;(scheme[key] || []).forEach(function (nested) {
-        if (match || nested.refNumber !== refNumber) return
-        match = {
-          record: Object.assign({}, nested, { orgName: scheme.orgName }),
-          typeLabel: scheme.typeLabel
-        }
-      })
-    })
-  })
-  return match
-}
+var findRegistrationByRef = registrations.findByRef
 
 function getStatusOverrides (req) {
   return req.session.data[REG_SESSION.STATUS_OVERRIDES] || {}
 }
 
 function applyStatusOverride (req, refNumber, status, reason) {
-  var bag = getStatusOverrides(req)
-  var user = req.session.data.currentUser || {}
-  var now = new Date()
-  bag[refNumber] = {
-    status: status,
-    reason: reason || null,
-    actionedBy: user.name || user.roleLabel || 'You',
-    stamp: now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) +
-      ' at ' + now.toTimeString().slice(0, 5)
-  }
-  req.session.data[REG_SESSION.STATUS_OVERRIDES] = bag
+  decisions.decide(req, 'registration', refNumber, { status: status, reason: reason }, REG_SESSION.STATUS_OVERRIDES)
 }
 
 // A decision taken on the details page has to move the row between tabs on
@@ -733,8 +661,8 @@ function loadPackagingData () {
 // PACKAGING DATA DETAILS AND DECISIONS
 // ============================================
 //
-// Option 2 keeps its own session bag, so accepting a submission here does not
-// move a row in the packaging data allocation mirror (pd3-*) or in v1.
+// Decisions are shared (lib/state/decisions.js): accepting a submission here
+// moves the row in caseworking packaging data allocation too.
 var PD_SESSION = {
   // Shared with option 2 and caseworking allocation (decided 16 Oct 2026).
   STATUS_OVERRIDES: decisions.STORES.packaging,
@@ -854,9 +782,8 @@ function formatSubmittedStamp (row) {
 // APPROVED AND DELEGATED PEOPLE — DETAILS AND DECISIONS
 // ============================================
 //
-// Option 2 keeps its own session bag, so accepting an application here does
-// not move a row in the enrolment allocation mirror (ap3-*), in option 3
-// (cdp-ap-*) or in v1.
+// Decisions are shared (lib/state/decisions.js): accepting an application here
+// moves the row in caseworking enrolment allocation too.
 var AP_SESSION = {
   // Shared with option 2 and caseworking allocation (decided 16 Oct 2026).
   STATUS_OVERRIDES: decisions.STORES.application,
