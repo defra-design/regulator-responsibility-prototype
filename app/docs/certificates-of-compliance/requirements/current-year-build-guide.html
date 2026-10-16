@@ -32,6 +32,10 @@
     /* Bullet lists that carry tags: room between the tags */
     .govuk-list li:has(.govuk-tag) { margin-bottom: 15px; }
 
+    /* Code blocks */
+    .app-code { margin: 0; padding: 15px; overflow-x: auto; background: #f3f2f1; border: 1px solid #b1b4b6; font-size: 14px; line-height: 1.5; }
+    .app-doc code, .app-doc code * { font-family: monospace; }
+
 
     @media print {
       .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
@@ -66,6 +70,7 @@
             <ol class="moj-side-navigation__list">
               <li class="moj-side-navigation__item"><a href="#summary">Summary</a></li>
               <li class="moj-side-navigation__item"><a href="#current-year">How the current year component should work</a></li>
+              <li class="moj-side-navigation__item"><a href="#code">Code</a></li>
               <li class="moj-side-navigation__item"><a href="#user-flows">User flows</a></li>
               <li class="moj-side-navigation__item"><a href="#try-it">Try it in the prototype</a></li>
             </ol>
@@ -206,6 +211,120 @@
                 </tr>
               </tbody>
             </table>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+          <!-- ============ CODE ============ -->
+          <section id="code">
+            <h2 class="govuk-heading-l">Code</h2>
+            <p class="govuk-body">Matches the live service&rsquo;s details page on its main branch at <code>c387b78</code> (15 October 2026). The copy is the prototype&rsquo;s, word for word.</p>
+            <details class="govuk-details">
+              <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/routes/certificatesOfCompliance/detail/index.njk</code> (changed)</span></summary>
+              <div class="govuk-details__text"><pre class="app-code"><code>{# Replaces the Current year section, after Recycling obligations #}
+{% if showCurrentYear %}
+  &lt;h2 class="govuk-heading-m"&gt;{{ i18n.t('currentYear.heading') }}&lt;/h2&gt;
+  {% if currentYearActions.length === 0 %}
+    &lt;p class="govuk-hint"&gt;{{ i18n.t('currentYear.noPreviousSubmissions') }}&lt;/p&gt;
+  {% else %}
+    &lt;div class="moj-scrollable-pane" role="region" aria-label="{{ i18n.t('currentYear.tableCaption') }}" tabindex="0"&gt;
+      &lt;table class="govuk-table" data-testid="current-year-table"&gt;
+        &lt;caption class="govuk-table__caption govuk-visually-hidden"&gt;{{ i18n.t('currentYear.tableCaption') }}&lt;/caption&gt;
+        &lt;thead class="govuk-table__head"&gt;
+          &lt;tr class="govuk-table__row"&gt;
+            &lt;th scope="col" class="govuk-table__header"&gt;{{ i18n.t('currentYear.date') }}&lt;/th&gt;
+            &lt;th scope="col" class="govuk-table__header"&gt;{{ i18n.t('currentYear.action') }}&lt;/th&gt;
+            &lt;th scope="col" class="govuk-table__header"&gt;{{ i18n.t('currentYear.by') }}&lt;/th&gt;
+            &lt;th scope="col" class="govuk-table__header"&gt;{{ i18n.t('currentYear.reason') }}&lt;/th&gt;
+            &lt;th scope="col" class="govuk-table__header"&gt;&lt;span class="govuk-visually-hidden"&gt;{{ i18n.t('currentYear.viewSubmissionHidden') }}&lt;/span&gt;&lt;/th&gt;
+          &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody class="govuk-table__body"&gt;
+          {% for row in currentYearActions %}
+            &lt;tr class="govuk-table__row"&gt;
+              &lt;td class="govuk-table__cell"&gt;
+                {%- if row.date -%}
+                  {{ row.date }}
+                {%- else -%}
+                  &lt;span class="govuk-hint"&gt;{{ t(locale, 'certificatesOfCompliance.common.noData') }}&lt;/span&gt;
+                {%- endif -%}
+              &lt;/td&gt;
+              &lt;td class="govuk-table__cell"&gt;
+                {{ appSubmissionStatusTag({ status: row.action, locale: locale }) }}
+              &lt;/td&gt;
+              &lt;td class="govuk-table__cell"&gt;
+                {%- if row.by -%}
+                  {{ row.by }}
+                {%- else -%}
+                  &lt;span class="govuk-hint"&gt;{{ t(locale, 'certificatesOfCompliance.common.noData') }}&lt;/span&gt;
+                {%- endif -%}
+              &lt;/td&gt;
+              &lt;td class="govuk-table__cell"&gt;
+                {%- if row.reason -%}
+                  {{ row.reason }}
+                {%- else -%}
+                  &lt;span class="govuk-hint"&gt;{{ i18n.t('currentYear.reasonNotApplicable') }}&lt;/span&gt;
+                {%- endif -%}
+              &lt;/td&gt;
+              &lt;td class="govuk-table__cell"&gt;
+                {% if row.viewSubmissionUrl %}
+                  &lt;a href="{{ row.viewSubmissionUrl }}" class="govuk-link govuk-link--no-visited-state" target="_blank" rel="noopener noreferrer"&gt;
+                    {{- i18n.t('currentYear.viewSubmissionLink') -}}
+                    &lt;span class="govuk-visually-hidden"&gt; {{ i18n.t('currentYear.fromDate', { date: row.date }) }}&lt;/span&gt;
+                    ({{ t(locale, 'common.opensInNewTab') }})
+                  &lt;/a&gt;
+                {% endif %}
+              &lt;/td&gt;
+            &lt;/tr&gt;
+          {% endfor %}
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+  {% endif %}
+
+  &lt;hr class="govuk-section-break govuk-section-break--l"&gt;
+{% endif %}</code></pre></div>
+            </details>
+            <details class="govuk-details">
+              <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/locales/en.json</code> and <code>cy.json</code> (changed)</span></summary>
+              <div class="govuk-details__text"><pre class="app-code"><code>// certificatesOfCompliance.detail.currentYear — change
+"viewSubmissionHidden": "Actions",
+"viewSubmissionLink": "View submission",
+
+// certificatesOfCompliance.detail.currentYear — add
+"fromDate": "from {{date}}"</code></pre></div>
+            </details>
+            <details class="govuk-details">
+              <summary class="govuk-details__summary"><span class="govuk-details__summary-text">View model</span></summary>
+              <div class="govuk-details__text"><pre class="app-code"><code>// Passed to the view by the detail controller. showCurrentYear is false on a
+// cancelled submission. One row per acceptance or cancellation in the
+// compliance year, newest first. Pending and Not submitted add no row.
+showCurrentYear: true,
+currentYearActions: [
+  {
+    date: '8 January 2027 at 14:20',  // the decision, not the submission; null shows "No data"
+    action: 'Cancelled',              // 'Accepted' | 'Cancelled', for appSubmissionStatusTag
+    by: 'Emily Chen',                 // null shows "No data"
+    reason: 'Obligations have changed',
+    viewSubmissionUrl: '/certificates-of-compliance/…' // the submission it cancelled
+  },
+  {
+    date: '20 December 2026 at 09:00',
+    action: 'Accepted',
+    by: 'Rachel Thompson',
+    reason: null,                     // shows "Not applicable"
+    viewSubmissionUrl: null           // acceptances never link
+  },
+  {
+    date: '10 November 2026 at 15:10',
+    action: 'Cancelled',
+    by: 'Mark Anderson',
+    reason: 'Submitted early with time to purchase PRNs',
+    viewSubmissionUrl: '/certificates-of-compliance/…'
+  }
+]</code></pre></div>
+            </details>
+            <p class="govuk-body">In <code>cy.json</code>, add and change the keys with the value <code>&quot;[Welsh translation needed]&quot;</code>. Not covered here: the controller and history mapping, which today pass &ldquo;No data&rdquo; and &ldquo;Not applicable&rdquo; as text and need to pass <code>null</code> instead.</p>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--xl">

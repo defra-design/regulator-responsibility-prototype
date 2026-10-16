@@ -35,6 +35,10 @@
     /* Bullet lists that carry tags: room between the tags */
     .govuk-list li:has(.govuk-tag) { margin-bottom: 15px; }
 
+    /* Code blocks in the Code section */
+    .app-code { margin: 0; padding: 15px; overflow-x: auto; background: #f3f2f1; border: 1px solid #b1b4b6; font-size: 14px; line-height: 1.5; }
+    .app-doc code, .app-doc code * { font-family: monospace; }
+
     @media print {
       .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
     }
@@ -69,6 +73,7 @@
               <li class="moj-side-navigation__item"><a href="#summary">Summary</a></li>
               <li class="moj-side-navigation__item"><a href="#cancelled-tab">Add a cancelled tab</a></li>
               <li class="moj-side-navigation__item"><a href="#download-report">Create a downloadable report</a></li>
+              <li class="moj-side-navigation__item"><a href="#code">Code</a></li>
               <li class="moj-side-navigation__item"><a href="#try-it">Try it in the prototype</a></li>
             </ol>
           </nav>
@@ -302,6 +307,171 @@
                 </tr>
               </tbody>
             </table>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+          <!-- ============ CODE ============ -->
+          <section id="code">
+            <h2 class="govuk-heading-l">Code</h2>
+            <h3 class="govuk-heading-m">1. Add a cancelled tab</h3>
+            <p class="govuk-body">Matches the live service&rsquo;s list page on its main branch at <code>c387b78</code> (15 October 2026). The copy is the prototype&rsquo;s, word for word.</p>
+            <details class="govuk-details">
+              <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/routes/certificatesOfCompliance/list/index.njk</code> (changed)</span></summary>
+              <div class="govuk-details__text"><pre class="app-code"><code>{# In the tabs list, between Accepted and Not submitted #}
+&lt;li class=&quot;govuk-tabs__list-item{% if activeTab == &#x27;cancelled&#x27; %} govuk-tabs__list-item--selected{% endif %}&quot;&gt;
+  &lt;a class=&quot;govuk-tabs__tab&quot; href=&quot;{{ localeUrl(&#x27;?type=&#x27; ~ organisationType ~ &#x27;&amp;tab=cancelled&amp;clearSort=true&#x27;) }}&quot; {% if activeTab == &#x27;cancelled&#x27; %} aria-current=&quot;page&quot; {% endif %}&gt;
+    {{ tabLabels.cancelled }}
+  &lt;/a&gt;
+&lt;/li&gt;
+
+{# In the tab count block, after the accepted branch #}
+{% elif activeTab == &#x27;cancelled&#x27; %}
+  {% set tabCount = totalCancelled %}
+  {% set tabSummaryText = i18n.t(&#x27;tabSummary.cancelledOne&#x27; if totalCancelled == 1 else &#x27;tabSummary.cancelled&#x27;) %}
+
+{# Replaces the tab-panel include #}
+{% if activeTab == &#x27;cancelled&#x27; %}
+  {% include &quot;certificatesOfCompliance/partials/cancelled-tab-panel.njk&quot; %}
+{% else %}
+  {% include &quot;certificatesOfCompliance/partials/tab-panel.njk&quot; %}
+{% endif %}</code></pre></div>
+            </details>
+            <details class="govuk-details">
+              <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/routes/certificatesOfCompliance/partials/cancelled-tab-panel.njk</code> (new)</span></summary>
+              <div class="govuk-details__text"><pre class="app-code"><code>{% from &quot;sorting-column-header/macro.njk&quot; import appSortingColumnHeader %}
+{% from &quot;submission-status-tag/macro.njk&quot; import appSubmissionStatusTag %}
+{% from &quot;organisation-link/macro.njk&quot; import appOrganisationLink with context %}
+{% set noData = t(locale, &#x27;certificatesOfCompliance.common.noData&#x27;) %}
+&lt;div class=&quot;govuk-tabs__panel&quot; id=&quot;cancelled&quot;&gt;
+  &lt;p class=&quot;govuk-body-l govuk-!-margin-bottom-4&quot;&gt;
+    &lt;strong&gt;{{ tabCount }}&lt;/strong&gt;
+    {{ tabSummaryText }}
+  &lt;/p&gt;
+  {% if items.length &gt; 0 %}
+    &lt;div class=&quot;moj-scrollable-pane&quot; role=&quot;region&quot; aria-label=&quot;{{ i18n.t(&#x27;cancelledTab.caption&#x27;) }}&quot; tabindex=&quot;0&quot;&gt;
+      &lt;table class=&quot;govuk-table v3-compact-table&quot;&gt;
+        &lt;caption class=&quot;govuk-table__caption govuk-visually-hidden&quot;&gt;{{ i18n.t(&#x27;cancelledTab.caption&#x27;) }}&lt;/caption&gt;
+        &lt;thead class=&quot;govuk-table__head&quot;&gt;
+          &lt;tr class=&quot;govuk-table__row&quot;&gt;
+            {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;OrganisationName&#x27;, columnLabel: t(locale, &#x27;certificatesOfCompliance.common.columns.organisationName&#x27;), defaultDirection: &#x27;asc&#x27;, locale: locale, i18n: i18n }) }}
+            {{ appSortingColumnHeader({ sortable: false, columnName: &#x27;OrganisationId&#x27;, columnLabel: t(locale, &#x27;certificatesOfCompliance.common.columns.organisationId&#x27;), locale: locale, i18n: i18n }) }}
+            {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;DateSubmitted&#x27;, columnLabel: t(locale, &#x27;certificatesOfCompliance.common.columns.dateSubmitted&#x27;), defaultDirection: &#x27;desc&#x27;, locale: locale, i18n: i18n }) }}
+            {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;DateCancelled&#x27;, columnLabel: t(locale, &#x27;certificatesOfCompliance.common.columns.dateCancelled&#x27;), defaultDirection: &#x27;desc&#x27;, locale: locale, i18n: i18n }) }}
+            {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;CancelledBy&#x27;, columnLabel: t(locale, &#x27;certificatesOfCompliance.common.columns.cancelledBy&#x27;), locale: locale, i18n: i18n }) }}
+            {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;Reason&#x27;, columnLabel: t(locale, &#x27;certificatesOfCompliance.common.columns.reason&#x27;), locale: locale, i18n: i18n }) }}
+            {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;ResubmissionStatus&#x27;, columnLabel: t(locale, &#x27;certificatesOfCompliance.common.columns.resubmissionStatus&#x27;), locale: locale, i18n: i18n }) }}
+          &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody class=&quot;govuk-table__body&quot;&gt;
+          {% for item in items %}
+            &lt;tr class=&quot;govuk-table__row&quot;&gt;
+              &lt;th scope=&quot;row&quot; class=&quot;govuk-table__header&quot;&gt;
+                {{ appOrganisationLink({ item: item, organisationType: organisationType, activeTab: activeTab, routePrefix: routePrefix, complianceYear: complianceYear }) }}
+              &lt;/th&gt;
+              &lt;td class=&quot;govuk-table__cell&quot;&gt;{{ item.organisationReferenceNumber }}&lt;/td&gt;
+              &lt;td class=&quot;govuk-table__cell&quot;&gt;{{ item.dateSubmitted or noData }}&lt;/td&gt;
+              &lt;td class=&quot;govuk-table__cell&quot;&gt;{{ item.dateCancelled or noData }}&lt;/td&gt;
+              &lt;td class=&quot;govuk-table__cell&quot;&gt;{{ item.cancelledBy or noData }}&lt;/td&gt;
+              &lt;td class=&quot;govuk-table__cell&quot;&gt;{{ item.reason or noData }}&lt;/td&gt;
+              &lt;td class=&quot;govuk-table__cell&quot;&gt;{{ appSubmissionStatusTag({ status: item.resubmissionStatus, locale: locale }) }}&lt;/td&gt;
+            &lt;/tr&gt;
+          {% endfor %}
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+    {% include &quot;pagination/template.njk&quot; %}
+  {% endif %}
+&lt;/div&gt;</code></pre></div>
+            </details>
+            <details class="govuk-details">
+              <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/locales/en.json</code> and <code>cy.json</code> (changed)</span></summary>
+              <div class="govuk-details__text"><pre class="app-code"><code>// certificatesOfCompliance.common.columns — add
+&quot;dateCancelled&quot;: &quot;Date cancelled&quot;,
+&quot;cancelledBy&quot;: &quot;Cancelled by&quot;,
+&quot;reason&quot;: &quot;Reason&quot;,
+&quot;resubmissionStatus&quot;: &quot;Re-submission status&quot;
+
+// certificatesOfCompliance.list.tabs — add
+&quot;cancelled&quot;: &quot;Cancelled ({{count}})&quot;
+
+// certificatesOfCompliance.list.tabSummary — add
+&quot;cancelled&quot;: &quot;cancelled submissions&quot;,
+&quot;cancelledOne&quot;: &quot;cancelled submission&quot;
+
+// certificatesOfCompliance.list — add
+&quot;cancelledTab&quot;: {
+  &quot;caption&quot;: &quot;Cancelled submissions, with who cancelled each one, why, and the status of the submission sent to replace it&quot;
+}</code></pre></div>
+            </details>
+            <details class="govuk-details">
+              <summary class="govuk-details__summary"><span class="govuk-details__summary-text">View model</span></summary>
+              <div class="govuk-details__text"><pre class="app-code"><code>// Passed to the list view when tab=cancelled, alongside organisationType,
+// routePrefix, complianceYear, sort and pagination. One item per
+// cancellation, organisation name A to Z, most recent cancellation first.
+activeTab: &#x27;cancelled&#x27;,
+totalCancelled: 10,
+tabLabels: {
+  // pending, accepted and notSubmitted as now
+  cancelled: &#x27;Cancelled (10)&#x27;
+},
+items: [
+  {
+    id: &#x27;cancelled-submission-2&#x27;,     // this cancelled submission, so the name opens the cancelled submission page
+    organisationId: &#x27;organisation-100105&#x27;,
+    organisationName: &#x27;Aston &amp; Fincher Limited&#x27;,
+    organisationReferenceNumber: &#x27;100105&#x27;,
+    dateSubmitted: &#x27;28 November 2026&#x27;,
+    dateCancelled: &#x27;5 December 2026&#x27;,
+    cancelledBy: &#x27;Emily Chen&#x27;,
+    reason: &quot;Person signing the declaration doesn&#x27;t match approved or delegated person&quot;,
+    resubmissionStatus: &#x27;Pending&#x27;     // most recent cancellation: &#x27;Not submitted&#x27; | &#x27;Pending&#x27; | &#x27;Accepted&#x27;
+  },
+  {
+    id: &#x27;cancelled-submission-1&#x27;,
+    organisationId: &#x27;organisation-100105&#x27;,
+    organisationName: &#x27;Aston &amp; Fincher Limited&#x27;,
+    organisationReferenceNumber: &#x27;100105&#x27;,
+    dateSubmitted: &#x27;27 October 2026&#x27;,
+    dateCancelled: &#x27;2 November 2026&#x27;,
+    cancelledBy: &#x27;Rachel Thompson&#x27;,
+    reason: &#x27;Obligations have changed&#x27;,
+    resubmissionStatus: &#x27;Cancelled&#x27;   // earlier cancellation: its replacement was itself cancelled
+  }
+]</code></pre></div>
+            </details>
+            <h3 class="govuk-heading-m">2. Create a downloadable report</h3>
+            <p class="govuk-body">Matches the live service&rsquo;s list page on its main branch at <code>c387b78</code> (15 October 2026). The copy is the prototype&rsquo;s, word for word.</p>
+            <details class="govuk-details">
+              <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/routes/certificatesOfCompliance/list/index.njk</code> (changed)</span></summary>
+              <div class="govuk-details__text"><pre class="app-code"><code>{# After the producer sub-navigation include, before the tabs #}
+{{ govukButton({
+  text: i18n.t(&#x27;downloadReport&#x27;),
+  href: localeUrl(routePrefix ~ &#x27;/download-report?organisation_type=&#x27; ~ organisationType),
+  classes: &quot;govuk-button--secondary govuk-!-margin-top-6 govuk-!-margin-bottom-6&quot;
+}) }}</code></pre></div>
+            </details>
+            <details class="govuk-details">
+              <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/routes/certificatesOfCompliance/partials/tab-panel.njk</code> (changed)</span></summary>
+              <div class="govuk-details__text"><pre class="app-code"><code>{# Remove the per-tab download link, above the table #}
+&lt;p class=&quot;govuk-body govuk-!-margin-bottom-4&quot;&gt;
+  &lt;a
+    class=&quot;govuk-link&quot;
+    data-module=&quot;app-table-download&quot;
+    href=&quot;{{ localeUrl(routePrefix ~ &#x27;/download?organisation_type=&#x27; ~ organisationType ~ &#x27;&amp;submission_status=&#x27; ~ activeTab) }}&quot;&gt;
+    {{ i18n.t(&#x27;downloadLink&#x27;) }}
+  &lt;/a&gt;
+&lt;/p&gt;</code></pre></div>
+            </details>
+            <details class="govuk-details">
+              <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/locales/en.json</code> and <code>cy.json</code> (changed)</span></summary>
+              <div class="govuk-details__text"><pre class="app-code"><code>// certificatesOfCompliance.list — add
+&quot;downloadReport&quot;: &quot;Download report (Excel)&quot;
+
+// certificatesOfCompliance.list — remove
+&quot;downloadLink&quot;: &quot;Download list (CSV)&quot;</code></pre></div>
+            </details>
+            <p class="govuk-body">The prototype shows no message on an empty Cancelled tab, only the count, so the panel has none. In <code>cy.json</code>, add the keys with the value <code>&quot;[Welsh translation needed]&quot;</code>. Not covered here: building the cancellation items, count and sorting in the controller, accepting <code>cancelled</code> as a tab, and the route that generates the Excel file.</p>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--xl">

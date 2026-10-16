@@ -328,25 +328,27 @@ Any file with that name is listed automatically on **Build guides**
      (field and what it holds) instead of scenarios. Check every field and
      value against a real download from the prototype.
 3. **Code**, its own section after the feature sections, when a live
-   repository was checked: the front-end code each feature needs, written
-   as the live repository writes it, in collapsed `govukDetails` blocks, one per file, each summary showing its path in the
-   live repository and whether it is new or changed. Write it from the
-   updated prototype code, never by pasting live files:
-   the page template, any component (macro, template, Sass), the locale
-   entries with the prototype's copy word for word, and the view model the
-   template reads as a sample object. Show only what the feature adds or
-   changes, not whole existing files. Use paths relative to the live
-   repository, never one from this computer. Leave out the live repository's
+   repository was checked. It holds the front-end code each feature needs,
+   written the way the live repository writes it. Put each file in its own
+   collapsed `govukDetails` block, with a summary that shows its path in the
+   live repository and whether the file is new or changed. Write the code
+   from the updated prototype, not by pasting live files. Include the page
+   template, any component (macro, template, Sass), the locale entries with
+   the prototype's copy word for word, and the view model the template
+   reads, as a sample object. Show only what the feature adds or changes,
+   not whole existing files. Use paths relative to the live repository,
+   never one from this computer. Leave out the live repository's
    configuration, comments, environment names, internal addresses, keys and
-   tokens; a security token appears only as its macro call. View model
-   samples use the prototype's made-up data. Under the blocks, one line on
-   what the snippets leave to engineers (routes, controllers, data, translations).
+   tokens. Show a security token only as its macro call. View model samples
+   use the prototype's made-up data. Below the blocks, add one line saying
+   what engineers still need to build: routes, controllers, data, and any
+   translations still to come.
 <!-- repo-only -->
    Here: `cy.json` entries as `"[Welsh translation needed]"`.
 <!-- /repo-only -->
    With more than one feature, group the blocks under an `h3` per feature,
-   named as the feature's section is ("1. Add a previous years table").
-   The feature sections never hold code; they say what to build, this
+   named as the feature's section is ("1. Add a search results tab").
+   The feature sections never hold code. They say what to build; this
    section says how.
 4. **User flows**, its own section, if user flows exist for the feature:
    a link to each scenario.
