@@ -78,6 +78,19 @@ function links (html) {
   return out
 }
 
+// The dev server restarts whenever any file in app/ changes (other sessions
+// share the working tree), so wait for it rather than record a failure.
+async function fetchRetrying (url, opts) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await fetch(url, opts)
+    } catch (e) {
+      if (attempt >= 30) throw e
+      await new Promise(resolve => setTimeout(resolve, 2000))
+    }
+  }
+}
+
 async function capture (name) {
   const dir = path.join(OUT, name)
   fs.rmSync(dir, { recursive: true, force: true })
@@ -101,7 +114,7 @@ async function capture (name) {
       let target = BASE + url
       let cookie = ''
       for (let hop = 0; hop < 4; hop++) {
-        res = await fetch(target, { redirect: 'manual', headers: cookie ? { cookie } : {} })
+        res = await fetchRetrying(target, { redirect: 'manual', headers: cookie ? { cookie } : {} })
         const set = res.headers.getSetCookie ? res.headers.getSetCookie() : []
         if (set.length) cookie = set.map(c => c.split(';')[0]).join('; ')
         if (res.status < 300 || res.status >= 400) break

@@ -72,64 +72,8 @@ var SCENARIOS = {
   }
 }
 
-// ============================================
-// HELPER: Enrich certificates with obligation data
-// ============================================
-
-function enrichCertificates (sessionOverrides) {
-  var overrides = sessionOverrides || {}
-  var certs = Object.values(certificatesData.certificates)
-
-  // Apply session overrides (actioned certificates)
-  certs = certs.map(function (c) {
-    var override = overrides[c.orgId]
-    if (override) {
-      var merged = Object.assign({}, c, {
-        reviewStatus: override.reviewStatus || c.reviewStatus,
-        reviewedBy: override.reviewedBy || c.reviewedBy,
-        reviewDate: override.actionDate || c.reviewDate,
-        actionTime: override.actionTime || null,
-        cancelReason: override.cancelReason || null,
-        cancelNote: override.cancelNote || null,
-        resubmission: override.resubmission || c.resubmission || false,
-        previousCancellation: override.previousCancellation || c.previousCancellation || null
-      })
-      if (override.submissionStatus) {
-        merged.submissionStatus = override.submissionStatus
-      }
-      if (override.submissionDate) {
-        merged.submissionDate = override.submissionDate
-      }
-      if (override.contacted) {
-        merged.contacted = override.contacted
-        merged.contactedDate = override.contactedDate
-        merged.contactedScenario = override.contactedScenario
-      }
-      return merged
-    }
-    return c
-  })
-
-  // Enrich each certificate with obligation status and breakdown
-  return certs.map(function (cert) {
-    var obligationStatus = getObligationStatus(cert.materials)
-    var breakdown = getMaterialBreakdown(cert.materials)
-    var obligationPercent = getObligationPercent(breakdown, obligationStatus)
-
-    // Apply obligation overrides from session
-    var override = overrides[cert.orgId]
-    if (override && override.obligationStatus) {
-      obligationStatus = override.obligationStatus
-      obligationPercent = override.obligationPercent
-    }
-
-    return Object.assign({}, cert, {
-      obligationStatus: obligationStatus,
-      obligationPercent: obligationPercent,
-      breakdown: breakdown
-    })
-  })
-}
+// Certificate rows: the same rows main shows, from one shared module.
+var enrichCertificates = require('../../lib/data/certificates').enrichCertificates
 
 // ============================================
 // HELPER: Get scenario counts

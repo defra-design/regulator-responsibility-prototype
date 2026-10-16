@@ -59,104 +59,13 @@ var CANCEL_REASON_TEMPLATES = {
   }
 }
 
-function synthesizeCancellationDetails (orgId) {
-  var keys = Object.keys(CANCEL_REASON_TEMPLATES)
-  var hash = 0
-  var seed = (orgId || '') + '-cancel-reason'
-  for (var i = 0; i < seed.length; i++) {
-    hash = ((hash << 5) - hash) + seed.charCodeAt(i)
-    hash = hash & hash
-  }
-  return CANCEL_REASON_TEMPLATES[keys[Math.abs(hash) % keys.length]]
-}
-
-// ============================================
-// HELPER: Enrich certificates with obligation data
-// AUTO-ACCEPT BEHAVIOUR: any cert that has been submitted (and was
-// not cancelled in-session) is treated as Accepted. The underlying
-// JSON data is unchanged — we only flip the in-memory reviewStatus
-// for the regulator-facing view.
-// ============================================
+// Certificate rows come from the shared module, with this exploration's own
+// cancel reason wording and its one rule: anything submitted is accepted.
+var sharedCertificates = require('../../lib/data/certificates')
 function enrichCertificates (sessionOverrides) {
-  var overrides = sessionOverrides || {}
-  var certs = Object.values(certificatesData.certificates)
-
-  certs = certs.map(function (c) {
-    var override = overrides[c.orgId]
-    if (override) {
-      var merged = Object.assign({}, c, {
-        reviewStatus: override.reviewStatus || c.reviewStatus,
-        reviewedBy: override.reviewedBy || c.reviewedBy,
-        reviewDate: override.actionDate || c.reviewDate,
-        actionTime: override.actionTime || null,
-        cancelReason: override.cancelReason || null,
-        cancelNote: override.cancelNote || null
-      })
-      if (override.historyEntries && override.historyEntries.length > 0) {
-        merged.submissionHistory = (c.submissionHistory || []).concat(override.historyEntries)
-      }
-      return merged
-    }
-    return c
-  })
-
-  // Auto-accept: anything submitted that is still Pending in the
-  // source data gets flipped to Accepted for this view.
-  certs = certs.map(function (cert) {
-    if (cert.submissionStatus === 'Submitted' && cert.reviewStatus === 'Pending') {
-      return Object.assign({}, cert, { reviewStatus: 'Accepted' })
-    }
-    return cert
-  })
-
-  // Synthesise cancellation details so every cancelled cert renders
-  // with a reason/note (matches main behaviour for static-JSON cancellations).
-  certs = certs.map(function (cert) {
-    if (cert.reviewStatus !== 'Cancelled') return cert
-    var synth = synthesizeCancellationDetails(cert.orgId)
-    var cancelReason = cert.cancelReason || synth.label
-    var cancelNote = cert.cancelNote || synth.note
-    var hasCancel = (cert.submissionHistory || []).some(function (h) { return h.action === 'Cancelled' })
-    var nextHistory = cert.submissionHistory || []
-    if (!hasCancel) {
-      nextHistory = nextHistory.concat([{
-        action: 'Cancelled',
-        date: cert.reviewDate || null,
-        time: cert.actionTime || null,
-        by: cert.reviewedBy || '',
-        reason: cancelReason
-      }])
-    }
-    return Object.assign({}, cert, {
-      cancelReason: cancelReason,
-      cancelNote: cancelNote,
-      submissionHistory: nextHistory
-    })
-  })
-
-  return certs.map(function (cert) {
-    var obligationStatus = getObligationStatus(cert.materials)
-    var breakdown = getMaterialBreakdown(cert.materials)
-    var obligationPercent = getObligationPercent(breakdown, obligationStatus)
-
-    var submissionTime = cert.submissionTime
-    if (!submissionTime && cert.submissionStatus === 'Submitted') {
-      var hash = 0
-      for (var i = 0; i < cert.orgId.length; i++) {
-        hash = ((hash << 5) - hash) + cert.orgId.charCodeAt(i)
-        hash = hash & hash
-      }
-      var hours = Math.abs(hash % 10) + 8
-      var minutes = Math.abs((hash >> 4) % 60)
-      submissionTime = ('0' + hours).slice(-2) + ':' + ('0' + minutes).slice(-2)
-    }
-
-    return Object.assign({}, cert, {
-      obligationStatus: obligationStatus,
-      obligationPercent: obligationPercent,
-      breakdown: breakdown,
-      submissionTime: submissionTime
-    })
+  return sharedCertificates.enrichCertificates(sessionOverrides, {
+    cancelReasonTemplates: CANCEL_REASON_TEMPLATES,
+    autoAcceptPending: true
   })
 }
 

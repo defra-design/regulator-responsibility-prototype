@@ -193,7 +193,12 @@ function buildEventLog (cert) {
 // HELPER: Enrich certificates with obligation data
 // ============================================
 
-function enrichCertificates (sessionOverrides) {
+// opts (for journeys that ask for a variant):
+//   cancelReasonTemplates  the journey's own cancel reason wording
+//   autoAcceptPending      treat every submitted, still-pending certificate
+//                          as Accepted (the auto-accept exploration)
+function enrichCertificates (sessionOverrides, opts) {
+  opts = opts || {}
   var overrides = sessionOverrides || {}
   var certs = Object.values(certificatesData.certificates)
 
@@ -221,6 +226,12 @@ function enrichCertificates (sessionOverrides) {
       if (override.historyEntries && override.historyEntries.length > 0) {
         merged.submissionHistory = (c.submissionHistory || []).concat(override.historyEntries)
       }
+      // A producer contacted from the notifications journey
+      if (override.contacted) {
+        merged.contacted = override.contacted
+        merged.contactedDate = override.contactedDate
+        merged.contactedScenario = override.contactedScenario
+      }
       return merged
     }
     return c
@@ -231,13 +242,24 @@ function enrichCertificates (sessionOverrides) {
   // page shows it. Static JSON cancellations don't ship a history array;
   // session-cancelled certs already get one via override.historyEntries.
   // Shared with allocation/, which needs the same guarantee — see coc-utils.
-  certs = cocUtils.withCancellationHistory(certs, CANCEL_REASON_TEMPLATES)
+  certs = cocUtils.withCancellationHistory(certs, opts.cancelReasonTemplates || CANCEL_REASON_TEMPLATES)
 
   // The same guarantee for acceptances. The static JSON marks certs Accepted
   // without a history array, so without this the period report — which counts
   // review events rather than terminal statuses — finds one Accepted event
   // across the whole cohort.
   certs = cocUtils.withAcceptanceHistory(certs)
+
+  // Auto-accept has no review event, so it is applied after the acceptance
+  // history: an auto-accepted certificate carries no Accepted entry.
+  if (opts.autoAcceptPending) {
+    certs = certs.map(function (cert) {
+      if (cert.submissionStatus === 'Submitted' && cert.reviewStatus === 'Pending') {
+        return Object.assign({}, cert, { reviewStatus: 'Accepted' })
+      }
+      return cert
+    })
+  }
 
   // Enrich each certificate with obligation status and breakdown
   return certs.map(function (cert) {
