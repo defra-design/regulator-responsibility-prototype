@@ -24,6 +24,9 @@
     main .govuk-list > li { margin-bottom: 10px; }
     .statement { font-size: 24px; font-weight: 700; line-height: 1.35; border-left: 6px solid #0b0c0c; padding: 4px 0 4px 20px; margin: 0 0 30px; }
     code { font-family: monospace !important; background: #f3f2f1; padding: 0 4px; font-size: 0.9em; }
+    .status { display: inline-block; font-size: 14px; font-weight: 700; padding: 1px 8px; border-radius: 3px; }
+    .status--good { background: #cce2d8; color: #005a30; }
+    .status--warn { background: #fcd7b3; color: #6e3619; }
   </style>
 </head>
 <body class="govuk-template__body app-doc">
@@ -45,6 +48,7 @@
             <p class="moj-side-navigation__title">Contents</p>
             <ol class="moj-side-navigation__list">
               <li class="moj-side-navigation__item"><a href="#answer">Short answer</a></li>
+              <li class="moj-side-navigation__item"><a href="#progress">Where it stands</a></li>
               <li class="moj-side-navigation__item"><a href="#why">Why the data differs</a></li>
               <li class="moj-side-navigation__item"><a href="#bugs">Inconsistencies found</a></li>
               <li class="moj-side-navigation__item"><a href="#model">Proposed model</a></li>
@@ -64,6 +68,18 @@
             <p class="statement">Every v3 page already reads the same two files. The drift comes from each route file rebuilding rows itself and keeping its own store of decisions. One shared data layer is feasible, but a few data decisions have to be made first.</p>
             <p class="govuk-body">CSoC already works this way. Allocation calls main's <code>enrichCertificates</code> and reads the shared <code>mvp-coc-status-overrides</code> store (<code>app/routes/v3/allocation.js:58-67</code>, <code>:528</code>). The split between allocation and non-allocation is real only for <strong>registration, packaging data and approved persons</strong>, where the caseworking mirrors (<code>mr3/pd3/ap3</code>) and CDP option 2 (<code>o2*</code>) each build their own rows and keep their own decisions.</p>
             <p class="govuk-body">Verdict: <strong>feasible with caveats</strong>. Nothing technical blocks it. The caveats are team decisions about the data and visible changes to pages that disagree today.</p>
+          </section>
+
+          <section id="progress">
+            <h2 class="govuk-heading-l">Where it stands, 16 October 2026</h2>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--m">Progress against the plan</caption>
+                <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Area</th><th scope="col" class="govuk-table__header">What changed</th><th scope="col" class="govuk-table__header">Status</th></tr></thead>
+                <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">Safety net</td><td class="govuk-table__cell"><code>npm run snapshot</code>, <code>check:data</code> and <code>check:journeys</code></td><td class="govuk-table__cell"><span class="status status--good">Done</span></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">One organisation list</td><td class="govuk-table__cell">Certificates and registrations share 532 organisations; 15 certificates moved onto their registered orgId, old ids redirect</td><td class="govuk-table__cell"><span class="status status--good">Done</span></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Certificates</td><td class="govuk-table__cell">One module builds the rows and Previous years for main, allocation, notifications, auto-accept and CDP migration; one writer for accept and cancel</td><td class="govuk-table__cell"><span class="status status--good">Done</span></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Approved people</td><td class="govuk-table__cell">One list, so there are no duplicate people</td><td class="govuk-table__cell"><span class="status status--good">Done</span></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Packaging data</td><td class="govuk-table__cell">One source of rows</td><td class="govuk-table__cell"><span class="status status--good">Done</span></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Registration</td><td class="govuk-table__cell">One row per submission in four lanes, in caseworking and option 2</td><td class="govuk-table__cell"><span class="status status--good">Done</span></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Re-submissions</td><td class="govuk-table__cell">Their own submissions: Accepted or Rejected, nothing after a cancellation</td><td class="govuk-table__cell"><span class="status status--good">Done</span></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Shared decisions</td><td class="govuk-table__cell">Registration, packaging, approved people and certificates, across caseworking, options 2 and 2.1, registration details, main and auto-accept</td><td class="govuk-table__cell"><span class="status status--good">Done</span></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Exploration folder</td><td class="govuk-table__cell">Archived to <code>/v3/archive/</code></td><td class="govuk-table__cell"><span class="status status--good">Done</span></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Compare data</td><td class="govuk-table__cell">Names refreshed; opens the right organisation</td><td class="govuk-table__cell"><span class="status status--good">Done</span></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">One allocation engine</td><td class="govuk-table__cell">Five allocation journeys still carry copies of the same helpers</td><td class="govuk-table__cell"><span class="status status--warn">Not started</span></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Option 2.1 on option 2's code</td><td class="govuk-table__cell">2.1 is still a hand-ported copy of option 2's route file</td><td class="govuk-table__cell"><span class="status status--warn">Not started</span></td></tr></tbody>
+              </table>
+            </div>
+            <p class="govuk-body">The rule now lives in CLAUDE.md under "v3 data: one source, variants by option".</p>
           </section>
 
           <section id="why">
