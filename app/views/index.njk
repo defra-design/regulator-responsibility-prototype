@@ -187,7 +187,6 @@
             <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
               EXPLORATION - Case allocation and resource planning
             </h3>
-            <p class="govuk-body govuk-!-margin-bottom-4">Exploring how we could introduce allocation different regulator workflows.</p>
 
             {# The stable allocation journey and its requirements moved to the
                Option 2.1 card (v4, CDP migration). Its v3 pages still run. #}
@@ -357,7 +356,6 @@
             ],
             context: {
               summaryText: "CSoC",
-              body: "Exploring how we could introduce allocation different regulator workflows.",
               links: [
                 { text: "Activity timeline example", href: "/v4/certificates-of-compliance/basic-user/certificate-details?orgId=100105", hint: "A submission showing every activity type — system events and case notes" },
                 { text: "Admin user screen sitemap", href: "/docs/certificates-of-compliance/audits/admin-user-allocation-sitemap", hint: "Every screen end to end, including success and error states" },
@@ -430,7 +428,6 @@
 
                   {% if option.context %}
                     {% set contextHtml %}
-                      <p class="govuk-body">{{ option.context.body }}</p>
                       <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
                         {% for item in option.context.links %}
                           <li>
