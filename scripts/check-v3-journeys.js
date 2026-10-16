@@ -70,7 +70,7 @@ async function certificates () {
   expect('Certificates: cancelling in main releases the case from allocation', tab(r.html, 'Assigned to me') === assignedBefore,
     'Assigned to me is ' + tab(r.html, 'Assigned to me'))
   r = await go('GET', ALLOC + '/certificate-details?orgId=' + x)
-  expect('Certificates: allocation shows a cancel made in main', /Cancelled/.test(text(r.html)))
+  expect('Certificates: allocation shows a cancel made in main', tagged(r.html, 'Cancelled'))
 
   await go('POST', ALLOC + '/accept-certificate', { orgId: y, 'confirm-accept': 'yes' })
   r = await go('GET', MAIN + '/certificate-details?orgId=' + y)
@@ -117,10 +117,28 @@ async function applications () {
   expect('Approved people: caseworking shows an accept made in option 2', tagged(r.html, 'Accepted'))
 }
 
+async function sharedEverywhere () {
+  const go = session()
+  // Option 2.1: a packaging accept shows in caseworking.
+  const ref = live.filter(r => r.packagingStatus === 'Pending' && r.typeLabel === 'Large producer').map(r => r.refNumber)[2]
+  await go('GET', '/v3/cdp-migration__allocation/packaging-data/index')
+  await go('POST', '/v3/cdp-migration__allocation/packaging-data/accept-submission', { ref: ref, 'confirm-accept': 'yes' })
+  let r = await go('GET', '/v3/caseworking/manage-packaging-data/allocation/admin-user/submission-details?ref=' + ref)
+  expect('Option 2.1: caseworking shows a packaging accept made in 2.1', tagged(r.html, 'Accepted'))
+
+  // Auto-accept: a cancel shows in main.
+  const certs = require('../app/data/certificates.json').certificates
+  const orgId = Object.values(certs).filter(c => c.reviewStatus === 'Pending' && c.type === 'direct-producer').map(c => c.orgId).sort()[5]
+  await go('POST', '/v3/certificates-of-compliance/exploration/auto-accept/cancel-certificate-confirm', { orgId: orgId, 'cancel-reason': 'incorrect-signer' })
+  r = await go('GET', MAIN + '/certificate-details?orgId=' + orgId)
+  expect('Auto-accept: main shows a cancel made in auto-accept', tagged(r.html, 'Cancelled'))
+}
+
 ;(async () => {
   await certificates()
   await packaging()
   await applications()
+  await sharedEverywhere()
   console.log(failed ? `\n${failed} check(s) failed` : '\nAll journey checks pass')
   process.exitCode = failed ? 1 : 0
 })()

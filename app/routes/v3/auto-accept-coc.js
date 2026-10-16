@@ -31,12 +31,12 @@ var filterBySearch = cocUtils.filterBySearch
 var formatDisplayDate = dateUtils.formatDisplayDate
 var version = 'v3'
 
-// All session keys are namespaced "auto-accept-coc-*" so this POC
-// never reads or writes the main prototype's session state.
+// Page state is namespaced "auto-accept-coc-*". Accept and cancel decisions
+// are main's, shared with every certificate journey (decided 16 Oct 2026).
 var SESSION_KEYS = {
   TAB: 'auto-accept-coc-tab',
   SEARCH: 'auto-accept-coc-search',
-  STATUS_OVERRIDES: 'auto-accept-coc-status-overrides',
+  STATUS_OVERRIDES: 'mvp-coc-status-overrides',
   CANCEL_SUCCESS: 'auto-accept-coc-cancel-success'
 }
 

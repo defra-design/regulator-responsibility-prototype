@@ -11,8 +11,9 @@
 //   - the assign / assign to me / unassign / assign by count / distribute routes
 //
 // Differences from option 2 that are not allocation:
-//   - session keys are a21*-, not o2*-, so a decision here never moves a row
-//     in option 2
+//   - allocation session keys are a21*-, not o2*-. Decisions are not: they
+//     are shared with option 2, caseworking and main (decided 16 Oct 2026),
+//     through app/lib/state/
 //   - the registration list's two filter design variants are option 2's
 //     alone and are not carried across
 //   - certificates and statements of compliance are not option 2's pages:
@@ -735,7 +736,8 @@ function loadPackagingData () {
 // Option 2 keeps its own session bag, so accepting a submission here does not
 // move a row in the packaging data allocation mirror (pd3-*) or in v1.
 var PD_SESSION = {
-  STATUS_OVERRIDES: 'a21p-status-overrides',
+  // Shared with option 2 and caseworking allocation (decided 16 Oct 2026).
+  STATUS_OVERRIDES: decisions.STORES.packaging,
   ACCEPT_SUCCESS: 'a21p-accept-success',
   REJECT_SUCCESS: 'a21p-reject-success'
 }
@@ -856,7 +858,8 @@ function formatSubmittedStamp (row) {
 // not move a row in the enrolment allocation mirror (ap3-*), in option 3
 // (cdp-ap-*) or in v1.
 var AP_SESSION = {
-  STATUS_OVERRIDES: 'a21a-status-overrides',
+  // Shared with option 2 and caseworking allocation (decided 16 Oct 2026).
+  STATUS_OVERRIDES: decisions.STORES.application,
   ACCEPT_SUCCESS: 'a21a-accept-success',
   REJECT_SUCCESS: 'a21a-reject-success',
   TRANSFERS: 'a21a-transfers',
@@ -1461,7 +1464,8 @@ function registerCdpMigrationAllocationRoutes (router) {
   csocAllocation.createCsocAllocation({
     routeRoot: BASE + '/certificates-of-compliance',
     keyPrefix: 'a21-csoc-',
-    statusOverridesKey: 'a21-csoc-status-overrides',
+    // Accept and cancel decisions are main's, shared (decided 16 Oct 2026).
+    statusOverridesKey: 'mvp-coc-status-overrides',
     onPersona: function (req, key) {
       req.session.data['a21-persona'] = key === 'team-lead' ? 'admin-user' : 'basic-user'
     },
