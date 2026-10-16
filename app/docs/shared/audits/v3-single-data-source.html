@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+  <title>One data source for v3</title>
+  <meta name="description" content="Why allocation and non-allocation pages show different data, whether one shared data layer can feed all of v3, pros and cons, and a staged plan">
+  <meta name="artifact-type" content="audit">
+  <meta name="artifact-date" content="2026-10-15">
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+  <style>
+    .app-doc, .app-doc * { font-family: arial, sans-serif; }
+    .govuk-table__head .govuk-table__row { background: #f3f2f1; }
+    .govuk-table__header, .govuk-table__cell { padding: 10px; }
+    main section + section { margin-top: 60px; }
+    main section > h2 { margin-bottom: 20px; }
+    main section > h3 { margin-top: 40px; margin-bottom: 15px; }
+    main section > h2 + h3, main section > h2 + p + h3 { margin-top: 30px; }
+    main .moj-scrollable-pane { margin-bottom: 30px; }
+    main .moj-scrollable-pane .govuk-table { margin-bottom: 0; }
+    main .govuk-table__caption { padding-bottom: 10px; }
+    main .govuk-list > li { margin-bottom: 10px; }
+    .statement { font-size: 24px; font-weight: 700; line-height: 1.35; border-left: 6px solid #0b0c0c; padding: 4px 0 4px 20px; margin: 0 0 30px; }
+    code { font-family: monospace !important; background: #f3f2f1; padding: 0 4px; font-size: 0.9em; }
+  </style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+  <!-- docs-chrome -->
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">Notes and thinking</strong>
+        <span class="govuk-phase-banner__text">Code audit, 15 October 2026. Nothing here is agreed.</span>
+      </p>
+    </div>
+    <a href="/docs" class="govuk-back-link">All notes and thinking</a>
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#answer">Short answer</a></li>
+              <li class="moj-side-navigation__item"><a href="#why">Why the data differs</a></li>
+              <li class="moj-side-navigation__item"><a href="#bugs">Inconsistencies found</a></li>
+              <li class="moj-side-navigation__item"><a href="#model">Proposed model</a></li>
+              <li class="moj-side-navigation__item"><a href="#separate">What stays separate</a></li>
+              <li class="moj-side-navigation__item"><a href="#pros-cons">Pros and cons</a></li>
+              <li class="moj-side-navigation__item"><a href="#decisions">Decisions</a></li>
+              <li class="moj-side-navigation__item"><a href="#plan">Staged plan</a></li>
+              <li class="moj-side-navigation__item"><a href="#guardrails">Stopping drift returning</a></li>
+            </ol>
+          </nav>
+        </div>
+        <div class="govuk-grid-column-three-quarters">
+          <h1 class="govuk-heading-xl">One data source for v3</h1>
+
+          <section id="answer">
+            <h2 class="govuk-heading-l">Short answer</h2>
+            <p class="statement">Every v3 page already reads the same two files. The drift comes from each route file rebuilding rows itself and keeping its own store of decisions. One shared data layer is feasible, but a few data decisions have to be made first.</p>
+            <p class="govuk-body">CSoC already works this way. Allocation calls main's <code>enrichCertificates</code> and reads the shared <code>mvp-coc-status-overrides</code> store (<code>app/routes/v3/allocation.js:58-67</code>, <code>:528</code>). The split between allocation and non-allocation is real only for <strong>registration, packaging data and approved persons</strong>, where the caseworking mirrors (<code>mr3/pd3/ap3</code>) and CDP option 2 (<code>o2*</code>) each build their own rows and keep their own decisions.</p>
+            <p class="govuk-body">Verdict: <strong>feasible with caveats</strong>. Nothing technical blocks it. The caveats are team decisions about the data and visible changes to pages that disagree today.</p>
+          </section>
+
+          <section id="why">
+            <h2 class="govuk-heading-l">Why the data differs</h2>
+            <p class="govuk-body">The differences sit in three layers on top of the shared raw files:</p>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--m">Where allocation and non-allocation diverge</caption>
+                <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Layer</th><th scope="col" class="govuk-table__header">What happens today</th><th scope="col" class="govuk-table__header">Genuine need?</th></tr></thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Building rows</td><td class="govuk-table__cell">About 14 v3 route files <code>require()</code> <code>submissions.json</code> or <code>certificates.json</code> and reshape them locally. None use <code>data-loader.js</code> (only v1/v2 do). The only reason written down is <code>manage-registration-allocation.js:20-25</code>: allocation wanted one case per scheme, and the loader splits a scheme by size.</td><td class="govuk-table__cell">No. Inferred copy-and-adapt drift</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Decision stores</td><td class="govuk-table__cell">Registration decisions are held in 7 session stores with 3 different shapes and 2 different keys (refNumber or orgId). Packaging and approved persons follow the same pattern.</td><td class="govuk-table__cell">Partly. Option 2 and 2.1 are isolated on purpose (<code>cdp-migration-allocation.js:13-21</code>), but the shapes differ for no stated reason</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Assignment</td><td class="govuk-table__cell">Who holds which case: assignment maps, rosters and seeds</td><td class="govuk-table__cell">Yes. This is the only thing allocation genuinely adds</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="govuk-body">Separately, <code>certificates.json</code> uses a different set of organisations from <code>submissions.json</code> and <code>organisations.json</code> (0 of its 350 orgIds match). The proof-of-concept files (<code>casework-poc</code>, <code>compliance-checking</code>, <code>org-single-view-poc</code>, <code>data-comparison-poc</code>) are also their own sets of organisations.</p>
+          </section>
+
+          <section id="bugs">
+            <h2 class="govuk-heading-l">Inconsistencies found</h2>
+            <p class="govuk-body">These were verified by running node against the data, or by reading the code.</p>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--m">Confirmed drift</caption>
+                <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">What</th><th scope="col" class="govuk-table__header">Effect</th><th scope="col" class="govuk-table__header">Evidence</th></tr></thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Scheme registration status</td><td class="govuk-table__cell">In 13 of 24 schemes, the top-level status matches none of the size-level statuses. The same scheme can show Pending in registration allocation and Not submitted in option 2</td><td class="govuk-table__cell"><code>manage-registration-allocation.js:114-138</code> vs <code>cdp-migration.js:185-245</code></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Approved-person pool</td><td class="govuk-table__cell">609 rows but only 589 person ids. Duplicate rows share state</td><td class="govuk-table__cell"><code>manage-enrolment-allocation.js:69-98</code>. Option 2 de-duplicates at <code>cdp-migration.js:835-893</code></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Previous-years history</td><td class="govuk-table__cell">Two generators disagree on 414 of 1,050 org-years</td><td class="govuk-table__cell"><code>main-coc.js:544-591</code> vs <code>:889-901</code>, copied to <code>auto-accept-coc.js:290-305</code></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Certificate enrich</td><td class="govuk-table__cell">3 copies of <code>enrichCertificates</code> plus one variant. Notifications reads main's store but skips main's history and Reg 43 rules</td><td class="govuk-table__cell"><code>main-coc.js:227</code>, <code>notifications.js:79</code>, <code>auto-accept-coc.js:79</code>, <code>certificates-of-compliance.js:191</code></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Accept wipes state</td><td class="govuk-table__cell">Accepting replaces the override, so it drops the submission and obligation fields set by the advance-deadline control</td><td class="govuk-table__cell"><code>main-coc.js:2192-2199</code> vs <code>:2385-2393</code></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Cancel in main</td><td class="govuk-table__cell">Cancelling in main does not release the case from allocation. Cancelling in allocation does</td><td class="govuk-table__cell"><code>allocation.js:246-253</code>. No equivalent in <code>main-coc.js</code></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Orphan session keys</td><td class="govuk-table__cell"><code>dr3-reg-status-overrides</code> and <code>v3-actioned-refs</code> are read but never written</td><td class="govuk-table__cell"><code>registration-details-tabs.js:49,114</code>, <code>org-single-view.js:304-305</code></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Compare data link</td><td class="govuk-table__cell"><code>data-comparison-poc.json</code> is stale: 64 of 77 orgIds now belong to different organisations, so "Compare data" can open the wrong company</td><td class="govuk-table__cell"><code>manage-registration-allocation.js:868</code>, <code>manage-packaging-data-allocation.js:794</code></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Copied code</td><td class="govuk-table__cell">About 25 allocation helpers are copied across the three mirrors. Option 2.1's route file is a hand-ported copy of option 2's</td><td class="govuk-table__cell"><code>cdp-migration-allocation.js:1-23</code> ("port the change here")</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="model">
+            <h2 class="govuk-heading-l">Proposed model</h2>
+            <p class="govuk-body">Four layers, each with one owner. Folders keep their own routes, URLs and templates, and ask for variants through options.</p>
+            <ol class="govuk-list govuk-list--number">
+              <li><strong>Canonical data</strong> in <code>app/data/</code>: <code>organisations.json</code>, <code>submissions.json</code> and <code>certificates.json</code>. Generated files are rebuilt from these, never edited by hand.</li>
+              <li><strong>One repository module per record type</strong> in <code>app/lib/data/</code>: <code>registrations</code>, <code>packaging</code>, <code>applications</code>, <code>certificates</code> and a shared <code>synthesis</code>. Each returns one row shape with one id. Registration and CSoC vocabularies stay in separate modules.</li>
+              <li><strong>One decision store per record type</strong> in <code>app/lib/state/</code>. Each has <code>applyDecision()</code>, which merges and does not replace, and a cancel hook that releases the case from allocation. The namespace is shared by default.</li>
+              <li><strong>Allocation as a thin layer</strong> on top: one engine (<code>lib/cdp-allocation-layer.js</code> already points this way), configured per process, with one roster source.</li>
+            </ol>
+            <p class="govuk-body">A variant is something a folder declares in config, for example <code>{ namespace: 'a21' }</code> for option 2.1, <code>{ rules: { autoAcceptPending: true } }</code> for auto-accept, or <code>{ dataset: 'separate' }</code> for a scripted POC. A copied file is no longer how a variant gets made. This puts "reusable by default, variant on request" into practice.</p>
+          </section>
+
+          <section id="separate">
+            <h2 class="govuk-heading-l">What stays separate</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>The registration and CSoC status vocabularies.</li>
+              <li>The key for each process: CSoC by orgId, registration and packaging by refNumber, approved persons by person id.</li>
+              <li>Allocation state for each operating model (Admin user, self-organising, preassigned). This becomes one engine with a namespace, not a copy.</li>
+              <li>Option 2 and option 2.1 sessions, so they can be demoed side by side. This becomes a namespace option.</li>
+              <li>Auto-accept's isolated state, which is a namespace plus a rule flag.</li>
+              <li>Scripted POC demos built around one example organisation (casework, compliance checking, producer view version 2), until the team decides to rewrite them. They would be flagged as separate data sets.</li>
+              <li>UI-only flags such as banners, filters and selections.</li>
+              <li>v1, v2 and <code>data-loader.js</code>.</li>
+            </ul>
+          </section>
+
+          <section id="pros-cons">
+            <h2 class="govuk-heading-l">Pros and cons</h2>
+            <h3 class="govuk-heading-m">Pros</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Removes the confirmed inconsistencies: the same scheme stops showing two statuses, duplicate rows go and there is one history.</li>
+              <li>A data rule (Met/Not met, Reg 43, re-submission, cancel reasons) is changed once and every v3 page follows.</li>
+              <li>Decisions carry across journeys by default. For example, the basic user homepage today counts registrations from <code>mr3</code> only.</li>
+              <li>Fixes hidden bugs: accept wiping state, cancel not releasing the case, and orphan keys.</li>
+              <li>Less code. Fixes are no longer ported between copies by hand.</li>
+              <li><code>model-data-states</code> checks and build guides have one model to check against.</li>
+            </ul>
+            <h3 class="govuk-heading-m">Cons</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Pages that disagree today will change visibly: registration tabs and counts, approved-person list lengths and previous-years outcomes. Each step needs a change record, and demo scripts may need updating.</li>
+              <li>The data decisions need the team, not just code (see below).</li>
+              <li>Linking certificates to the organisation list is the biggest data change, and it may change which organisations demos walk through.</li>
+              <li>Shared-by-default can surprise people. Folders that were quietly isolated will start reacting to main unless they opt out, so each folder's intent needs confirming.</li>
+              <li>The work is real. v3 route files total about 24,000 lines, and parallel sessions share one working tree, so steps must be small and committed one at a time.</li>
+              <li>"One data set" won't literally cover 100% of v3 while the scripted POCs stay separate.</li>
+            </ul>
+          </section>
+
+          <section id="decisions">
+            <h2 class="govuk-heading-l">Decisions</h2>
+            <h3 class="govuk-heading-m">Made on 16 October 2026</h3>
+            <ol class="govuk-list govuk-list--number">
+              <li><strong>In the UI, every registration submission is its own row.</strong> The original and every re-submission stay distinct and are never merged. This does not apply to reporting sheets. In the UI, so a caseworker can see that something is a re-submission and compare it with the previous submission. A compliance scheme registers for all its members, so one file can cover about 2,000 producers. Schemes re-submit roughly monthly as membership changes. A scheme's large and small submissions are separate submissions, so each submission's own status is the source of truth, not the scheme's top-level status.</li>
+              <li><strong>A re-submission follows a Granted or Refused original, and is itself Accepted or Rejected.</strong> Accept and reject work the same way as grant and refuse. A re-submission's status is independent of the original's: it can be Rejected while the original stays Granted. <strong>Cancelled applies only to an original registration.</strong> Cancelling removes the producer from the public register and the regime and cancels their obligations. A re-submission is never cancelled, only rejected. Packaging data will follow the same re-submission rule later. Cancel does not apply to packaging data. CLAUDE.md was updated to this rule on 16 October.</li>
+              <li><strong>Previous-years history uses <code>buildPreviousCertificates</code></strong> in <code>main-coc.js</code>, the version updated on 15 October. The older generator is still used by main's search results (<code>main-coc.js:934</code>) and auto-accept (<code>auto-accept-coc.js:492</code>). Both should move to it.</li>
+            </ol>
+            <h3 class="govuk-heading-m">Still open</h3>
+            <p class="govuk-body"><strong>4. Should certificates link to the organisation list?</strong> Today <code>certificates.json</code> holds 350 certificates, all for compliance year 2026, and none of their orgIds are in <code>submissions.json</code> (198 organisations). Linking them would give each organisation the full chain: registration, then 2025 packaging data, then 2026 obligations, then the certificate. That is the cycle in CLAUDE.md, and the producer view and cross-process workload could show real data instead of faking it with a hash. The cost: the two sets are different sizes, so certificates need matching registrations and packaging data, or organisations that have only a certificate need to be added. Previous years are generated today and could stay generated, keyed by the same orgId. The recommendation is to link them, as the last step in the plan.</p>
+            <p class="govuk-body"><strong>5. Which folders should stay separate?</strong> Each journey below keeps its own record of decisions such as grant, refuse, accept and cancel. A decision made in one doesn't show in the others. For each row, is that intended or accidental?</p>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--m">Where decisions are kept separate today</caption>
+                <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Record type</th><th scope="col" class="govuk-table__header">Shared</th><th scope="col" class="govuk-table__header">Separate</th><th scope="col" class="govuk-table__header">Question</th></tr></thead>
+                <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">Certificates</td><td class="govuk-table__cell">Main, allocation, notifications</td><td class="govuk-table__cell">Auto-accept; option 2.1; the exploration folder</td><td class="govuk-table__cell">Main, allocation and notifications already share. Auto-accept and 2.1 are separate on purpose. The exploration folder is separate with no stated reason.</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Registration</td><td class="govuk-table__cell">Caseworking registration allocation</td><td class="govuk-table__cell">Option 2; option 2.1; registration details (tabs and task list)</td><td class="govuk-table__cell">Should a decision in caseworking show in option 2? Registration details reads a store that nothing writes to.</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Packaging data</td><td class="govuk-table__cell">Caseworking packaging allocation</td><td class="govuk-table__cell">Option 2; option 2.1</td><td class="govuk-table__cell">Should a decision in caseworking show in option 2?</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Approved people</td><td class="govuk-table__cell">Caseworking enrolment allocation</td><td class="govuk-table__cell">Option 2; option 2.1</td><td class="govuk-table__cell">Should a decision in caseworking show in option 2?</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="plan">
+            <h2 class="govuk-heading-l">Staged plan</h2>
+            <p class="govuk-body">Lowest risk first. Each step can ship on its own and is one commit.</p>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--m">Migration steps</caption>
+                <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Step</th><th scope="col" class="govuk-table__header">Effort</th><th scope="col" class="govuk-table__header">Visible change?</th></tr></thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">1. Agree the open decisions and add all of them to CLAUDE.md data conventions</td><td class="govuk-table__cell">S</td><td class="govuk-table__cell">No</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">2. Read-only data integrity script (<code>scripts/check-v3-data.js</code>) and rendered-HTML snapshots of key pages, starting in warn mode</td><td class="govuk-table__cell">S</td><td class="govuk-table__cell">No</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">3. Move CSoC helpers (enrich, history, cancel reasons, hash) into <code>app/lib/data/</code>, with main and allocation importing them</td><td class="govuk-table__cell">S–M</td><td class="govuk-table__cell">No, proven by snapshot</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">4. CSoC decision writer that merges, and cancel releasing allocation everywhere</td><td class="govuk-table__cell">S</td><td class="govuk-table__cell">Bug fixes only</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">5. Put notifications and auto-accept on the shared CSoC module</td><td class="govuk-table__cell">M</td><td class="govuk-table__cell">Yes: history and Reg 43</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">6. Settle the exploration folder (archive or port)</td><td class="govuk-table__cell">S–M</td><td class="govuk-table__cell">Depends</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">7. Approved-persons repository with de-duplication</td><td class="govuk-table__cell">S</td><td class="govuk-table__cell">Yes: 20 fewer rows</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">8. Packaging repository (a mechanical move)</td><td class="govuk-table__cell">S</td><td class="govuk-table__cell">No</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">9. Registrations repository on the agreed grain, with registration details keyed by refNumber</td><td class="govuk-table__cell">M</td><td class="govuk-table__cell">Yes: about 13 schemes move tab</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">10. One decision store per record type, with isolation as a namespace</td><td class="govuk-table__cell">L</td><td class="govuk-table__cell">Yes: decisions carry across journeys</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">11. One allocation engine. The basic user homepage depends on all four modules' exports, so this is high risk</td><td class="govuk-table__cell">L</td><td class="govuk-table__cell">Seeded workloads shift</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">12. Option 2.1 becomes a thin wrapper over option 2 with <code>namespace: 'a21'</code></td><td class="govuk-table__cell">M</td><td class="govuk-table__cell">No, proven by snapshot</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">13. Optional, last: link certificates and the POC data to the organisation list, and regenerate <code>data-comparison-poc.json</code></td><td class="govuk-table__cell">L</td><td class="govuk-table__cell">Yes: demo organisations</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="guardrails">
+            <h2 class="govuk-heading-l">Stopping drift returning</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>A CLAUDE.md hard rule:</strong> v3 routes never <code>require()</code> <code>app/data/*.json</code>. They get rows from <code>app/lib/data/</code> and decisions from <code>app/lib/state/</code>. Isolation is declared in the folder README with a reason.</li>
+              <li><strong>A grep check in <code>npm test</code></strong> that fails when a v3 route requires the raw JSON or defines <code>enrichCertificates</code>, <code>stableHash</code> or <code>CANCEL_REASON_TEMPLATES</code> outside <code>app/lib</code>.</li>
+              <li><strong>A data integrity script</strong> that checks:
+                <ul class="govuk-list govuk-list--bullet">
+                  <li>ids are unique</li>
+                  <li>scheme statuses are consistent</li>
+                  <li>Met means every material is Met</li>
+                  <li>vocabularies are not mixed</li>
+                  <li>orgIds exist in <code>organisations.json</code></li>
+                  <li>generated files are not stale</li>
+                </ul>
+              </li>
+              <li><strong>A session-key registry</strong> (<code>app/lib/state/keys.js</code>) listing every key, its owner, and whether it is shared or namespaced. The check flags unregistered keys, which catches orphans like <code>dr3-</code>.</li>
+              <li><strong>Rendered-HTML snapshots</strong> of key pages, so a refactor can prove nothing visible changed.</li>
+              <li><strong>Extend the <code>model-data-states</code> adapters</strong> to registrations, packaging and applications.</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
