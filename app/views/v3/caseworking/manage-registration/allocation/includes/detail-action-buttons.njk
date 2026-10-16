@@ -5,8 +5,9 @@
    inside the allocation experience.
 
    Conditional rendering logic (carried over from the main details page):
-   - When status is "Granted" AND resubmissionStatus is "Granted" or not
-     set: only "Query registration" is shown
+   - When status is "Granted", or a re-submission's "Accepted": only
+     "Query registration" is shown. A re-submission is its own submission
+     with its own page, so it is decided there, not from its original.
    - Otherwise: all three action buttons are shown
 
    Expects:
@@ -15,7 +16,7 @@
                    "/v3/caseworking/manage-registration/allocation/basic-user"
    ============================================================ #}
 <div class="govuk-button-group">
-  {% if submission.displayStatus !== "Granted" or (submission.displayStatus === "Granted" and submission.resubmissionStatus and submission.resubmissionStatus !== "Granted") %}
+  {% if submission.displayStatus !== "Granted" and submission.displayStatus !== "Accepted" %}
     {{ govukButton({
       text: "Grant registration",
       href: journeyBase + "/grant-registration?ref=" + submission.refNumber
@@ -28,7 +29,7 @@
     classes: "govuk-button--secondary"
   }) }}
 
-  {% if submission.displayStatus !== "Granted" or (submission.displayStatus === "Granted" and submission.resubmissionStatus and submission.resubmissionStatus !== "Granted") %}
+  {% if submission.displayStatus !== "Granted" and submission.displayStatus !== "Accepted" %}
     {{ govukButton({
       text: "Refuse registration",
       classes: "govuk-button--warning",

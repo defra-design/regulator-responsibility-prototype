@@ -110,6 +110,9 @@ var STATUS_TAG_CLASSES = {
   'Queried': 'govuk-tag--purple',
   'Granted': 'govuk-tag--green',
   'Refused': 'govuk-tag--red',
+  // A re-submission's decisions, coloured as Granted and Refused are.
+  'Accepted': 'govuk-tag--green',
+  'Rejected': 'govuk-tag--red',
   'Cancelled': 'govuk-tag--yellow',
   // An organisation whose registration for this cycle has not arrived yet
   // — small producers before the 1 April window, and any scheme that has
@@ -124,17 +127,20 @@ var STATUS_TAG_CLASSES = {
 
 function enrichRegistrations (sessionOverrides) {
   var overrides = sessionOverrides || {}
-  return _registrationRows()
+  return registrations.withResubmissionStatus(_registrationRows()
     .map(function (s) {
       var override = overrides[s.refNumber]
       var status = (override && override.registrationStatus) || s.registrationStatus || 'Pending'
+      // An Accepted or Rejected re-submission sits in the Granted or Refused
+      // tab; its tag says Accepted or Rejected.
+      var tabStatus = registrations.tabStatusFor(status)
       return Object.assign({}, s, {
         // The lane is what the sub-navigation splits on.
         producerType: s.lane,
-        registrationStatus: status,
+        registrationStatus: tabStatus,
         // `status` is the field every shared allocation component reads, so a
         // registration record carries it alongside its own status field.
-        status: status,
+        status: tabStatus,
         displayStatus: status,
         displayStatusClass: STATUS_TAG_CLASSES[status] || '',
         actionedBy: (override && override.actionedBy) || null,
@@ -143,7 +149,7 @@ function enrichRegistrations (sessionOverrides) {
         refuseReason: (override && override.refuseReason) || null,
         submissionDateIso: _toIsoDate(s.date)
       })
-    })
+    }))
 }
 
 // ============================================
@@ -156,7 +162,8 @@ function enrichRegistrations (sessionOverrides) {
 
 function _applyOverride (req, refNumber, action, reason) {
   if (!_findSubmissionRaw(refNumber)) return false
-  decisions.decide(req, 'registration', refNumber, { status: action, reason: reason })
+  // Granting or refusing a re-submission records Accepted or Rejected.
+  decisions.decide(req, 'registration', refNumber, { status: registrations.decisionStatusFor(refNumber, action), reason: reason })
   return true
 }
 

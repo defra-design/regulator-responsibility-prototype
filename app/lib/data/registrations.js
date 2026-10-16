@@ -60,8 +60,83 @@ function schemeSubmissions (size) {
   return rows
 }
 
+// A re-submission is its own submission, nested under the original it
+// follows (decided 16 Oct 2026). As a row it carries the organisation's
+// details, its own reference, date and status, and the original's reference
+// and status. The original keeps its own status: Granted or Refused.
+function resubmissionRow (original, resubmission) {
+  var row = Object.assign({}, original, resubmission, {
+    isResubmission: true,
+    originalRef: original.refNumber,
+    originalStatus: original.registrationStatus
+  })
+  delete row.resubmissions
+  return row
+}
+
+// A record, then each of its re-submissions.
+function withResubmissions (record) {
+  return [record].concat((record.resubmissions || []).map(function (r) { return resubmissionRow(record, r) }))
+}
+
 function directSubmissions (typeLabel) {
-  return allSubmissions.filter(function (s) { return s.typeLabel === typeLabel })
+  var rows = []
+  allSubmissions.forEach(function (s) {
+    if (s.typeLabel === typeLabel) rows = rows.concat(withResubmissions(s))
+  })
+  return rows
+}
+
+// Every top-level registration record, each followed by its re-submissions.
+function topLevelRows () {
+  var rows = []
+  allSubmissions.forEach(function (s) {
+    if (REGISTRATION_TYPE_LABELS.indexOf(s.typeLabel) !== -1) rows = rows.concat(withResubmissions(s))
+  })
+  return rows
+}
+
+// The re-submissions that follow one original, as rows.
+function resubmissionRowsOf (refNumber) {
+  return topLevelRows().filter(function (r) { return r.isResubmission && r.originalRef === refNumber })
+}
+
+// A re-submission's decision is Accepted or Rejected; an original's is
+// Granted or Refused. A journey asks to grant or refuse; this names it.
+var RESUBMISSION_DECISION = { Granted: 'Accepted', Refused: 'Rejected' }
+function decisionStatusFor (refNumber, status) {
+  var match = findByRef(refNumber)
+  if (match && match.record.isResubmission) return RESUBMISSION_DECISION[status] || status
+  return status
+}
+
+// The status tab a row sits in: an Accepted re-submission in Granted, a
+// Rejected one in Refused (decided 16 Oct 2026). Its tag still says
+// Accepted or Rejected.
+var TAB_STATUS = { Accepted: 'Granted', Rejected: 'Refused' }
+function tabStatusFor (status) {
+  return TAB_STATUS[status] || status
+}
+
+// Colour names for the Re-submission status tag on an original
+// (read through the tagColourClass filter).
+var STATUS_COLOURS = { Pending: 'blue', Queried: 'purple', Accepted: 'green', Rejected: 'red' }
+
+// On each original that has re-submissions, the status of its latest one,
+// so the Re-submission status column and summary row show it. Run after a
+// journey has laid its decisions over the rows; statusField names the field
+// holding each row's own status (displayStatus by default).
+function withResubmissionStatus (rows, statusField) {
+  var field = statusField || 'displayStatus'
+  var latest = {}
+  rows.forEach(function (r) { if (r.isResubmission) latest[r.originalRef] = r[field] })
+  return rows.map(function (r) {
+    if (r.isResubmission || !latest[r.refNumber]) return r
+    return Object.assign({}, r, {
+      resubmissionStatus: latest[r.refNumber],
+      resubmissionStatusColour: STATUS_COLOURS[latest[r.refNumber]] || 'blue'
+    })
+  })
 }
 
 // The rows in one lane.
@@ -105,6 +180,9 @@ function findByRef (refNumber, size) {
   allSubmissions.forEach(function (record) {
     if (match || REGISTRATION_TYPE_LABELS.indexOf(record.typeLabel) === -1) return
     if (record.refNumber === refNumber) match = { record: record, typeLabel: record.typeLabel }
+    ;(record.resubmissions || []).forEach(function (r) {
+      if (!match && r.refNumber === refNumber) match = { record: resubmissionRow(record, r), typeLabel: record.typeLabel }
+    })
   })
   if (match) return match
 
@@ -127,5 +205,10 @@ module.exports = {
   laneRows: laneRows,
   allRows: allRows,
   schemeSubmissions: schemeSubmissions,
-  findByRef: findByRef
+  topLevelRows: topLevelRows,
+  resubmissionRowsOf: resubmissionRowsOf,
+  findByRef: findByRef,
+  decisionStatusFor: decisionStatusFor,
+  tabStatusFor: tabStatusFor,
+  withResubmissionStatus: withResubmissionStatus
 }

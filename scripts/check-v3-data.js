@@ -36,6 +36,7 @@ const rows = []
 submissions.forEach(s => {
   rows.push({ row: s, parent: null })
   ;(s.largeProducerSubmissions || []).concat(s.smallProducerSubmissions || []).forEach(n => rows.push({ row: n, parent: s }))
+  ;(s.resubmissions || []).forEach(r => rows.push({ row: Object.assign({}, r, { isResubmission: true, originalStatus: s.registrationStatus }), parent: s }))
 })
 
 // ── Registration ────────────────────────────────────────────
@@ -60,6 +61,10 @@ check('Re-submissions use Pending, Queried, Accepted or Rejected', rows
 check('Re-submissions follow a Granted or Refused original', rows
   .filter(({ row }) => row.isResubmission && !['Granted', 'Refused'].includes(row.originalStatus))
   .map(({ row }) => `${row.refNumber || row.orgId}: original ${row.originalStatus || 'missing'}`))
+
+check('Nothing follows a cancelled registration', submissions
+  .filter(s => s.registrationStatus === 'Cancelled' && (s.resubmissionStatus || (s.resubmissions || []).length))
+  .map(s => s.refNumber))
 
 check('Approved and delegated person ids are unique among live registrations', (() => {
   const seen = {}

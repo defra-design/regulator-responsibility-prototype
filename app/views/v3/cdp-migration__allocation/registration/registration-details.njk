@@ -346,7 +346,7 @@
        Logic carried from the allocation mirror's action buttons. #}
     {% if allocation.canDecide %}
     <div class="govuk-button-group">
-      {% if submission.displayStatus !== "Granted" or (submission.displayStatus === "Granted" and submission.resubmissionStatus and submission.resubmissionStatus !== "Granted") %}
+      {% if submission.displayStatus !== "Granted" and submission.displayStatus !== "Accepted" %}
         {{ govukButton({
           text: "Grant registration",
           href: detailsBase + "/grant-registration?ref=" + submission.refNumber
@@ -359,7 +359,7 @@
         href: detailsBase + "/query-registration?ref=" + submission.refNumber
       }) }}
 
-      {% if submission.displayStatus !== "Granted" or (submission.displayStatus === "Granted" and submission.resubmissionStatus and submission.resubmissionStatus !== "Granted") %}
+      {% if submission.displayStatus !== "Granted" and submission.displayStatus !== "Accepted" %}
         {{ govukButton({
           text: "Refuse registration",
           classes: "govuk-button--warning",

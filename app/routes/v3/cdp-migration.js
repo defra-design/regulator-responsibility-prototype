@@ -106,6 +106,9 @@ var REGISTRATION_TAG_CLASSES = {
   'Queried': 'govuk-tag--purple',
   'Granted': 'govuk-tag--green',
   'Refused': 'govuk-tag--red',
+  // A re-submission's decisions, coloured as Granted and Refused are.
+  'Accepted': 'govuk-tag--green',
+  'Rejected': 'govuk-tag--red',
   'Cancelled': 'govuk-tag--yellow',
   // An organisation whose registration for this cycle has not arrived yet
   // — small producers before the 1 April window, and any scheme that has
@@ -186,13 +189,16 @@ function filterBy (records, searchTerm, fields) {
 }
 
 function loadRegistrations () {
-  return allSubmissions
+  // Each record followed by its re-submissions (lib/data/registrations.js).
+  return registrations.topLevelRows()
     .filter(function (s) { return PRODUCER_TYPE_LABELS.indexOf(s.typeLabel) !== -1 })
     .map(function (s) {
       var status = s.registrationStatus || 'Pending'
       return Object.assign({}, s, {
         producerType: producerTypeFor(s),
-        registrationStatus: status,
+        // An Accepted or Rejected re-submission sits in the Granted or
+        // Refused tab; its tag says Accepted or Rejected.
+        registrationStatus: registrations.tabStatusFor(status),
         displayStatus: status,
         displayStatusClass: REGISTRATION_TAG_CLASSES[status] || '',
         submissionDateIso: toIsoDate(s.date)
@@ -347,28 +353,15 @@ function applyRegistrationFilters (rows, filters) {
 // The two statuses a filter variant's list shows for a row.
 //
 // A re-submission's row shows its original's status as the Submission status
-// and its own as the Re-submission status. The original is always Granted: a
-// re-submission is how a producer reports a change to a granted registration
-// ("report any changes within 28 days… by submitting new files", GOV.UK
-// guidance, app/docs/shared/guidance/gov-guidance.md, "After you've submitted
-// your registration application"; reg 31(c)). A refused registration needs a
-// further application instead (reg 28(3)(b), epr-regs.md). Team decision,
-// 5 Oct 2026. The data doesn't link a re-submission to its original record,
-// so the original's status is mocked on the re-submission as originalStatus.
+// and its own as the Re-submission status. Since 16 Oct 2026 a re-submission
+// is its own submission, nested under the original it follows
+// (lib/data/registrations.js), which sets originalStatus on its row. It
+// follows a Granted or Refused original and is itself Pending, Queried,
+// Accepted or Rejected; nothing follows a Cancelled registration (CLAUDE.md,
+// "Status vocabularies").
 //
-// originalStatus, not isResubmission, is what marks a re-submission here.
-// isResubmission is read by v2 and app/lib/case-management.js, so the three
-// accepted examples — Granted re-submissions R25EP1122334455, R26EP5354555657
-// and R26EP7172737475 — carry originalStatus only, and nothing outside this
-// folder changes.
-//
-// A record marked as a re-submission whose own status is "Not submitted" has
-// nothing re-submitted yet: it shows its Granted original with a blank
-// re-submission status, and counts as a submission, not a re-submission.
-//
-// Any other row shows its own status and no re-submission status — under
-// this rule nothing follows a Refused or Cancelled registration as a
-// re-submission.
+// Any other row, an original included, shows its own status and no
+// re-submission status.
 function withShownStatuses (row) {
   var shown = { shownStatus: row.registrationStatus, shownStatusClass: row.displayStatusClass }
   if (row.originalStatus) {
@@ -451,18 +444,19 @@ function getStatusOverrides (req) {
 }
 
 function applyStatusOverride (req, refNumber, status, reason) {
-  decisions.decide(req, 'registration', refNumber, { status: status, reason: reason }, REG_SESSION.STATUS_OVERRIDES)
+  // Granting or refusing a re-submission records Accepted or Rejected.
+  decisions.decide(req, 'registration', refNumber, { status: registrations.decisionStatusFor(refNumber, status), reason: reason }, REG_SESSION.STATUS_OVERRIDES)
 }
 
 // A decision taken on the details page has to move the row between tabs on
 // the list, so both read the same bag.
 function withStatusOverrides (rows, req) {
   var bag = getStatusOverrides(req)
-  return rows.map(function (row) {
+  return registrations.withResubmissionStatus(rows.map(function (row) {
     var override = bag[row.refNumber]
     if (!override) return row
     return Object.assign({}, row, {
-      registrationStatus: override.status,
+      registrationStatus: registrations.tabStatusFor(override.status),
       displayStatus: override.status,
       displayStatusClass: REGISTRATION_TAG_CLASSES[override.status] || '',
       actionedBy: override.actionedBy,
@@ -470,7 +464,7 @@ function withStatusOverrides (rows, req) {
       actionStamp: override.stamp,
       actionReason: override.reason
     })
-  })
+  }))
 }
 
 function formatAmount (value) {
@@ -1611,7 +1605,12 @@ function registerCdpMigrationRoutes (router) {
       organisationDetailsFile: fileName
     })
 
-    var submission = withFormattedFees(withStatusOverrides([row], req)[0])
+    // Its re-submissions ride along so an original can show the latest one's
+    // status, with this session's decisions laid over both.
+    var family = [row].concat(registrations.resubmissionRowsOf(row.refNumber).map(function (r) {
+      return Object.assign({}, r, { displayStatus: r.registrationStatus })
+    }))
+    var submission = withFormattedFees(withStatusOverrides(family, req)[0])
     var ref = submission.refNumber
 
     var grantSuccess = req.session.data[REG_SESSION.GRANT_SUCCESS] === ref

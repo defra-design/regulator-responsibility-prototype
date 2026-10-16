@@ -159,12 +159,32 @@ async function registration () {
   expect('Registration: registration details shows a grant made in option 2', tagged(r.html, 'Granted'))
 }
 
+async function resubmissions () {
+  const go = session()
+  const CW = '/v3/caseworking/manage-registration/allocation/admin-user'
+  const O2 = '/v3/cdp-migration/registration'
+  const original = live.find(r => (r.resubmissions || []).some(x => x.registrationStatus === 'Pending'))
+  const resub = original.resubmissions.find(x => x.registrationStatus === 'Pending').refNumber
+
+  let r = await go('GET', O2 + '/registration-details?ref=' + resub)
+  expect('Re-submission: opens as its own submission, Pending', tagged(r.html, 'Pending'))
+
+  await go('GET', CW + '/registrations')
+  await go('POST', CW + '/grant-registration', { ref: resub, 'confirm-grant': 'yes' })
+  r = await go('GET', O2 + '/registration-details?ref=' + resub)
+  expect('Re-submission: granting it in caseworking records Accepted, shown in option 2', tagged(r.html, 'Accepted'))
+  r = await go('GET', O2 + '/registration-details?ref=' + original.refNumber)
+  expect('Re-submission: its original stays Granted and shows the re-submission Accepted',
+    tagged(r.html, 'Granted') && tagged(r.html, 'Accepted'))
+}
+
 ;(async () => {
   await certificates()
   await packaging()
   await applications()
   await sharedEverywhere()
   await registration()
+  await resubmissions()
   console.log(failed ? `\n${failed} check(s) failed` : '\nAll journey checks pass')
   process.exitCode = failed ? 1 : 0
 })()
