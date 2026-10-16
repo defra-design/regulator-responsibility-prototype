@@ -16,8 +16,8 @@
 //
 // From that base year the script generates the previous 4 years (2022-2025),
 // each split into H1 and H2, with small deterministic year-on-year drift — plus
-// PLANTED anomalies on the hero producer 123456 (Aluminium Packaging Recycling
-// Organisation, the single producer view worked example) and a milder one on a second
+// PLANTED anomalies on the hero producer 123456 (VALPAK LIMITED, the single
+// producer view worked example) and a milder one on a second
 // producer, so the comparison checks have real issues to surface.
 //
 // Deterministic: a seeded PRNG (mulberry32) makes the committed JSON stable.
@@ -107,12 +107,25 @@ function readProducers () {
     };
   });
   // Hero first, then the rest in their natural order.
-  const list = Object.values(byOrg);
+  let list = Object.values(byOrg);
   list.sort(function (a, b) {
     if (a.orgId === HERO_ORG_ID) return -1;
     if (b.orgId === HERO_ORG_ID) return 1;
     return 0;
   });
+
+  // Keep the producers the comparison already covers, in the same order, so
+  // the seeded figures (seeded by position) do not move. Their names and
+  // details are refreshed from submissions.json. submissions.json grew to
+  // every organisation with a certificate on 16 Oct 2026 (scripts/
+  // join-organisation-data.js); covering them all would make this file about
+  // 10 MB, and the Compare data link only shows for producers covered here.
+  if (fs.existsSync(OUT)) {
+    const covered = JSON.parse(fs.readFileSync(OUT, 'utf8')).producers
+      .map(function (p) { return p.orgId; })
+      .filter(function (id) { return byOrg[id]; });
+    if (covered.length) list = covered.map(function (id) { return byOrg[id]; });
+  }
   return list;
 }
 
