@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>Prototype architecture review</title>
+  <meta name="description" content="Four-agent review of code architecture, GDS front-end fit, alignment with the live regulators front end, and the version folder model">
+  <meta name="artifact-type" content="audit">
+  <meta name="artifact-date" content="2026-10-16">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    body, .govuk-body, .govuk-heading-xl, .govuk-heading-l, .govuk-heading-m, .govuk-table, .govuk-list { font-family: Arial, sans-serif; }
+    section { margin-bottom: 60px; }
+    h3.govuk-heading-m { margin-top: 40px; }
+    .govuk-table { margin-bottom: 30px; }
+    .govuk-table__head .govuk-table__row { background: #f3f2f1; }
+    .govuk-table__header, .govuk-table__cell { padding: 10px; }
+    pre { background: #f3f2f1; padding: 16px 18px; overflow: auto; font-size: 14px; }
+    code { font-size: 0.9em; }
+  </style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">Notes and thinking</strong>
+        <span class="govuk-phase-banner__text">Agent review, not signed off. Line numbers are as of 16 October 2026.</span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">All notes and thinking</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#tldr">Summary</a></li>
+              <li class="moj-side-navigation__item"><a href="#versions">Version folders</a></li>
+              <li class="moj-side-navigation__item"><a href="#code">Code architecture</a></li>
+              <li class="moj-side-navigation__item"><a href="#frontend">GDS front end</a></li>
+              <li class="moj-side-navigation__item"><a href="#live">Live service alignment</a></li>
+              <li class="moj-side-navigation__item"><a href="#plan">Recommended fixes</a></li>
+              <li class="moj-side-navigation__item"><a href="#method">How this was done</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+
+          <h1 class="govuk-heading-xl">Prototype architecture review</h1>
+
+          <section id="tldr">
+            <h2 class="govuk-heading-l">Summary</h2>
+            <p class="govuk-body">The core shape is sound. That covers one data source (<code>app/lib/data</code>) and one decision store (<code>app/lib/state</code>), a README for each feature folder, shallow layouts and macro+template components. Four things make the prototype harder to read and hand over than it needs to be:</p>
+            <ol class="govuk-list govuk-list--number">
+              <li><strong>A version number means two things.</strong> v0 to v2 are snapshots in time, while v3 and v4 are topics. v3 is labelled "Certificates of compliance", but certificates are only 101 of its 345 templates.</li>
+              <li><strong>Code is copied rather than shared.</strong> The case-notes and activity helpers are in 6 route files. <code>_v3.scss</code> and <code>_v4.scss</code> differ by 7 lines in about 2,285.</li>
+              <li><strong>The docs disagree with the disk.</strong> CLAUDE.md names a <code>baseline/</code> folder and m1 to m3 folders, none of which exist. <code>config.json</code> leaves out v4, and v3's VERSION.md tree is out of date.</li>
+              <li><strong>Handover gaps with the live service.</strong> Data field names, URL shapes and how copy is held all differ. The live service has a CSoC <em>Queried</em> status that CLAUDE.md rules out.</li>
+            </ol>
+            <p class="govuk-body">None of this needs a restructure or a URL change. Most fixes are documentation, plus pulling a few duplicated blocks into a shared module.</p>
+          </section>
+
+          <section id="versions">
+            <h2 class="govuk-heading-l">Version folders</h2>
+            <p class="govuk-body"><strong>Verdict:</strong> the folders are a reasonable store, but the home page is how people actually find things. Write that down, and stop expecting the version number to explain what a folder holds.</p>
+
+            <h3 class="govuk-heading-m">What is on disk</h3>
+<pre>app/views/
+├── v0/  (10)   Baseline: the regulator service as it is today          frozen
+├── v1/  (45)   Release 17: registration, packaging, approved persons  frozen
+├── v2/  (48)   Caseworking experiment (team lead and caseworker)      frozen
+├── v3/  (345)  labelled "Certificates of compliance", holds far more
+│   ├── certificates-of-compliance/ (101)  main/ (canonical), allocation/, exploration/
+│   ├── caseworking/ (126)                 POCs: compliance checking, data comparison, producer view…
+│   ├── cdp-migration/ (46)                CDP Option 2, frozen
+│   ├── compliance-checks/ (12), branding/ (8), archive/, includes/, macros/
+└── v4/  (83)   CDP migration (was Option 2.1): source of truth         active</pre>
+            <p class="govuk-body">The counts are <code>.njk</code> files, including includes and macros.</p>
+
+            <h3 class="govuk-heading-m">Findings</h3>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Version folder findings</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Finding</th>
+                <th scope="col" class="govuk-table__header">Evidence</th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">The folder name doesn't tell you the status. Frozen and active are written down only in CLAUDE.md, v4's VERSION.md and the home page tags.</td><td class="govuk-table__cell"><code>v3/cdp-migration</code>, <code>v3/certificates-of-compliance/allocation</code>, v0 to v2</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><code>config.json</code> is incomplete</td><td class="govuk-table__cell">v4 is missing, v2 and v3 both have <code>order: 1</code>, v3's description is empty, and <code>routes.js:643</code> accepts a <code>v5</code> that doesn't exist</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">CLAUDE.md doesn't match the disk</td><td class="govuk-table__cell"><code>baseline/</code> is really <code>v0/</code>, and m1 to m3 don't exist. The feature folder list is wrong: notifications and auto-accept are under <code>exploration/</code>, and dashboard and historical-certificates are under <code>v3/caseworking/</code>.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">v3 VERSION.md is out of date</td><td class="govuk-table__cell">It doesn't mention caseworking, compliance-checks or branding. It lists a removed <code>org-single-view/</code>, describes filter variants that are now archived as live, and uses "MVP" wording.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Variants are shown in five different ways</td><td class="govuk-table__cell">A <code>--suffix</code> (59 files), <code>_experiment</code> (3), <code>version-1/</code> and <code>version-2/</code> folders, dated <code>.html</code> snapshots (15), and <code>archive/</code> folders at three different levels</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Stale entries in milestones</td><td class="govuk-table__cell"><code>milestones.json</code> still has <code>paths</code> for the deleted CDP options 1, 3 and 4</td></tr>
+              </tbody>
+            </table>
+
+            <h3 class="govuk-heading-m">Recommended model: no URL changes</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>A version number says where something was built, not what it is.</strong> The home page is the map.</li>
+              <li>Add one "Where things live" table to CLAUDE.md, with these columns: topic, folder, status (Active, Frozen or Archived), entry URL and milestone.</li>
+              <li>Add a one-line <code>Status: frozen</code> to the README or VERSION.md of every frozen area.</li>
+              <li>From now on, new CDP work goes only in v4, and new experiments go only in <code>v3/caseworking/&lt;topic&gt;/</code>. Only create a v5 for a new release that has a fixed end date.</li>
+              <li>Use <code>--suffix</code> for a page variant and <code>params.variant</code> for a component variant. Stop creating <code>_experiment</code> files and <code>version-N/</code> folders.</li>
+              <li>Leave the folder names, the persona folders and the nesting depth as they are. Renaming would break shared links and the history in <code>historicalPaths</code>.</li>
+            </ul>
+          </section>
+
+          <section id="code">
+            <h2 class="govuk-heading-l">Code architecture</h2>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Code architecture findings</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">#</th>
+                <th scope="col" class="govuk-table__header">Finding</th>
+                <th scope="col" class="govuk-table__header">Smallest fix</th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">1</td><td class="govuk-table__cell">The case-notes and activity helpers (<code>getCommentsFor</code>, <code>buildActivityFor</code> and 6 more) are copied into <code>v3/allocation.js</code>, the 3 manage-*-allocation routes, <code>registration-details-tabs.js</code> and <code>v4/certificates-of-compliance.js</code></td><td class="govuk-table__cell">Make one factory in <code>lib/state/case-activity.js</code>. v4 can use it because lib/state is already shared.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">2</td><td class="govuk-table__cell">v3 routes still <code>require()</code> data JSON directly, which breaks the hard rule. Examples: <code>certificates-of-compliance.js:10</code>, <code>main-coc.js:15</code>, <code>allocation.js:14</code>. Four of these requires are never used.</td><td class="govuk-table__cell">Add <code>findCertificate</code> and <code>findByOrgId</code> to <code>lib/data</code>, and delete the unused requires</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">3</td><td class="govuk-table__cell"><code>routes.js:378-479</code> builds the home page accordion as HTML strings. It is the only place that breaks the rule against HTML in routes.</td><td class="govuk-table__cell">Pass objects to <code>index.njk</code> and keep the copy word for word</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">4</td><td class="govuk-table__cell"><code>routes.js</code> has 1,711 lines and handles the home page, the flow recorder, about 760 lines of the docs library, bugs and changes</td><td class="govuk-table__cell">Move the code into <code>routes/docs.js</code> and <code>routes/flow-recorder.js</code> without changing it</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">5</td><td class="govuk-table__cell">Very large files: <code>v3/allocation.js</code> (3,740 lines) and its v4 copy (3,729), the two cdp-migration route files (about 2,750 each), and <code>main-coc.js</code> (2,547)</td><td class="govuk-table__cell">Don't split them. Take out the shared helpers (fix 1) and add a "sections in this file" index at the top of each.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">6</td><td class="govuk-table__cell">Names in <code>app/lib</code> don't say who uses them. <code>allocation.js</code> is v2 only, the <code>casework-*</code> files belong to one POC, and functions are still named <code>registerM2…</code> and <code>registerM3…</code>.</td><td class="govuk-table__cell">Add an <code>app/lib/README.md</code> with columns for module, used by and purpose</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">7</td><td class="govuk-table__cell"><code>routes/v3/main/index.js</code> is mounted, but its view <code>v3/main/index</code> doesn't exist. Checked: the folder is missing.</td><td class="govuk-table__cell">Delete the file and the line that requires it</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">8</td><td class="govuk-table__cell">The CoC report pipeline is repeated 3 times, and <code>findCertOrRedirect</code> is defined 3 times</td><td class="govuk-table__cell">Export one of each from <code>coc-report.js</code> and <code>lib/data/certificates.js</code></td></tr>
+              </tbody>
+            </table>
+            <p class="govuk-body"><strong>Working well:</strong> lib/data and lib/state, the comment headers on files in <code>lib/</code>, the config-over-copy approach in <code>allocation-workflows.js</code>, the register-per-feature setup in <code>routes/v3/index.js</code> with its redirects for old URLs, and a small <code>filters.js</code>.</p>
+          </section>
+
+          <section id="frontend">
+            <h2 class="govuk-heading-l">GDS front end</h2>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Front-end findings</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">#</th>
+                <th scope="col" class="govuk-table__header">Finding</th>
+                <th scope="col" class="govuk-table__header">Smallest fix</th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">1</td><td class="govuk-table__cell"><code>_v3.scss</code> (2,284 lines) and <code>_v4.scss</code> (2,287) differ by 7 lines. Checked. Together they are over half of all the Sass. The two layout files are also close copies.</td><td class="govuk-table__cell">Move the shared rules into one partial, and leave only what is specific to each version in <code>_v3</code> and <code>_v4</code></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">2</td><td class="govuk-table__cell">About 165 <code>.v3-*</code> class names, which v4 reuses. The <code>.v3 {}</code> wrapper already scopes the styles, so the prefix adds nothing. One of these classes has already reached production.</td><td class="govuk-table__cell">Give new classes the <code>app-</code> prefix. No mass rename.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">3</td><td class="govuk-table__cell">67 inline <code>style=""</code> attributes, for example <code>padding: 30px</code>, which is off the GOV.UK spacing scale. <code>summary-card-comments.njk</code> is copied into v1, v3 and v4.</td><td class="govuk-table__cell">Use <code>govuk-!-</code> utilities, and make the copied include one macro</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">4</td><td class="govuk-table__cell">Unnecessary <code>{% from "govuk/…" %}</code> imports. Macros are global in Prototype Kit 13.</td><td class="govuk-table__cell">Delete the govuk and moj imports, and keep the imports of project macros</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">5</td><td class="govuk-table__cell"><code>.govuk-modal-overlay</code> in <code>_v4.scss:533</code> is a made-up class in the reserved govuk namespace</td><td class="govuk-table__cell">Rename it to <code>app-modal-overlay</code>, and check its focus trap</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">6</td><td class="govuk-table__cell">There are inline <code>&lt;script&gt;</code> blocks in <code>index.njk</code> and <code>v2/dashboard.njk</code>. <code>application.js</code> is one 839-line file that doesn't use govuk-frontend's <code>Component</code> and <code>createAll</code>.</td><td class="govuk-table__cell">Move the inline scripts out into <code>assets/javascripts/</code>. The pattern can change later.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">7</td><td class="govuk-table__cell">135 links without <code>govuk-link</code>. Some are in side navigation, where that is fine. Links that open in a new tab need the class and a hint that they open in a new tab.</td><td class="govuk-table__cell">Fix the links that open in a new tab first</td></tr>
+              </tbody>
+            </table>
+            <p class="govuk-body"><strong>Working well:</strong> a shallow layout chain from <code>main.njk</code>, consistent <code>.vN</code> scoping, <code>!important</code> used almost only in print styles, scrollable panes on nearly every table, and JS that runs only when its <code>data-module</code> marker is present.</p>
+          </section>
+
+          <section id="live">
+            <h2 class="govuk-heading-l">Live service alignment</h2>
+            <p class="govuk-body">This compares the prototype with <code>waste-packaging-regulators-fe</code>, which so far covers only certificates of compliance: list, detail, accept, cancel and download.</p>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Prototype compared with the live service</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Area</th>
+                <th scope="col" class="govuk-table__header">Live service</th>
+                <th scope="col" class="govuk-table__header">Prototype</th>
+                <th scope="col" class="govuk-table__header">Handover risk</th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Copy</td><td class="govuk-table__cell">Held in <code>locales/en.json</code> and <code>cy.json</code>, with Welsh</td><td class="govuk-table__cell">Written directly in the <code>.njk</code> templates</td><td class="govuk-table__cell">High</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Identity fields</td><td class="govuk-table__cell"><code>organisationId</code>, <code>organisationName</code>, <code>companiesHouseNumber</code>, <code>registrationType</code></td><td class="govuk-table__cell"><code>orgId</code>, <code>orgName</code>, <code>companyNumber</code>, <code>type</code></td><td class="govuk-table__cell">High</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Obligations</td><td class="govuk-table__cell">An array of <code>{material, tonnages, status}</code>, with glass split into remelt and other glass</td><td class="govuk-table__cell">An object keyed by material, with a single glass value</td><td class="govuk-table__cell">High</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">CSoC status</td><td class="govuk-table__cell">Includes <strong>Queried</strong> (<code>src/mocks/identities.js:13</code>, checked)</td><td class="govuk-table__cell">Pending, Accepted, Cancelled and Not submitted</td><td class="govuk-table__cell">Needs a decision</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">URLs</td><td class="govuk-table__cell">Path parameters, for example <code>/{organisationId}/{documentType}/{id}/cancel/reason</code></td><td class="govuk-table__cell">Query strings, for example <code>?orgId=</code></td><td class="govuk-table__cell">Medium</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Structure</td><td class="govuk-table__cell">One folder per page, holding <code>index.js</code>, <code>controller.js</code> and <code>index.njk</code></td><td class="govuk-table__cell">Flat page files, with routes kept separate</td><td class="govuk-table__cell">Medium</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Components</td><td class="govuk-table__cell"><code>components/&lt;name&gt;/{macro,template}.njk</code>, named <code>app&lt;Name&gt;</code></td><td class="govuk-table__cell">The same pattern in some places, such as <code>main/macros/report-table/</code>. Includes elsewhere.</td><td class="govuk-table__cell">Low</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Sass</td><td class="govuk-table__cell"><code>stylelint-config-gds</code>, <code>app-</code> prefixes, files split into partials</td><td class="govuk-table__cell">One file per version, <code>v3-</code> prefixes, no lint. <code>.v3-compact-table</code> is already in live (checked).</td><td class="govuk-table__cell">Medium</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Libraries</td><td class="govuk-table__cell">govuk-frontend 6.3.0, no DWP Frontend</td><td class="govuk-table__cell">govuk-frontend 6.5.1, DWP Frontend 4</td><td class="govuk-table__cell">Flag in build guides</td></tr>
+              </tbody>
+            </table>
+            <p class="govuk-body">These already match and can be copied straight across: the <code>cancel-reason</code> input name, the macro+template components, the scrollable panes on tables, and tab panels that are all rendered with <code>--hidden</code>.</p>
+          </section>
+
+          <section id="plan">
+            <h2 class="govuk-heading-l">Recommended fixes</h2>
+            <p class="govuk-body">They are in order of value for the effort. None changes a URL or any copy.</p>
+            <h3 class="govuk-heading-m">Now: documentation and config, low risk</h3>
+            <ol class="govuk-list govuk-list--number">
+              <li>Correct CLAUDE.md: replace <code>baseline/</code> with <code>v0/</code>, remove m1 to m3, fix the feature folder list, and add the "Where things live" table.</li>
+              <li>Add v4 to <code>config.json</code>, give v2 and v3 their own orders, and build <code>validVersions</code> from the config.</li>
+              <li>Rewrite v3 VERSION.md's folder tree, and mark every frozen area.</li>
+              <li>Remove the deleted CDP options from <code>milestones.json</code> <code>paths</code>, keeping <code>historicalPaths</code>.</li>
+              <li>Delete the dead <code>routes/v3/main</code> scaffold and the unused JSON requires.</li>
+              <li>Add an <code>app/lib/README.md</code> module table.</li>
+            </ol>
+            <h3 class="govuk-heading-m">Next: removing duplication, run check:data, check:journeys and snapshot around each step</h3>
+            <ol class="govuk-list govuk-list--number" start="7">
+              <li>Move the case-activity helpers into <code>lib/state/case-activity.js</code>.</li>
+              <li>Move the rules that <code>_v3.scss</code> and <code>_v4.scss</code> share into one partial.</li>
+              <li>Move the home page accordion HTML out of <code>routes.js</code>, and split the docs routes into their own file.</li>
+            </ol>
+            <h3 class="govuk-heading-m">Decisions for the team</h3>
+            <ol class="govuk-list govuk-list--number" start="10">
+              <li>Does a CSoC have a Queried status? The live service and CLAUDE.md disagree.</li>
+              <li>Should <code>lib/data</code> output the live service's field names and obligations array, so that templates match the engineering view model?</li>
+              <li>Should handover pages carry i18n key annotations next to their copy?</li>
+            </ol>
+          </section>
+
+          <section id="method">
+            <h2 class="govuk-heading-l">How this was done</h2>
+            <p class="govuk-body">Four agents reviewed the code in parallel without changing it: a technical architect, a front-end engineer, a live service comparison and a version structure review. The headline claims were checked by hand: the Sass diff, the line counts, the missing <code>v3/main</code> view, <code>v5</code> in <code>validVersions</code>, Queried in the live mocks, and <code>.v3-compact-table</code> in live. The other line references come from the agents and may be slightly out. Not covered: pages were not rendered, and no tests were run. The scope was also limited to the modal's accessibility, the colour contrast, the data schemas, and fields other than certificate fields.</p>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
