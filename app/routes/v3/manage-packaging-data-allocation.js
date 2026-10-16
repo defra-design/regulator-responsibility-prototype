@@ -41,13 +41,15 @@ var WF = workflows.caseworkingPackagingData
 // packaging-data producer classification, so they are excluded from this pool.
 var PRODUCER_TYPE_LABELS = ['Compliance scheme', 'Large producer', 'Small producer']
 
+var decisions = require('../../lib/state/decisions')
 var SESSION_KEYS = {
   ALLOCATIONS: 'pd3-allocations',
   PROPOSED: 'pd3-proposed-allocations',
   SUCCESS_BANNER: 'pd3-allocation-success',
   ASSIGN_ERROR: 'pd3-assign-error',
   COMMENT_ERROR: 'pd3-comment-error',
-  STATUS_OVERRIDES: 'pd3-status-overrides',
+  // Shared with CDP migration option 2, so a decision shows in both.
+  STATUS_OVERRIDES: decisions.STORES.packaging,
   COMMENTS: 'pd3-case-comments',
   UNASSIGN_EVENTS: 'pd3-unassign-events',
   ACCEPT_SUCCESS: 'pd3-accept-success',
@@ -139,34 +141,8 @@ function enrichSubmissions (sessionOverrides) {
 // submission and when.
 
 function _applyOverride (req, refNumber, action, reason) {
-  var sub = _findSubmissionRaw(refNumber)
-  if (!sub) return false
-  var currentUser = req.session.data['currentUser'] || {}
-  if (!req.session.data[SESSION_KEYS.STATUS_OVERRIDES]) {
-    req.session.data[SESSION_KEYS.STATUS_OVERRIDES] = {}
-  }
-  var existingOverride = req.session.data[SESSION_KEYS.STATUS_OVERRIDES][refNumber]
-  var now = new Date()
-  var actionDateDisplay = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
-  var actionTimeDisplay = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
-  var userName = currentUser.name || 'Current user'
-  var existingHistory = (existingOverride && existingOverride.historyEntries) || []
-  var entry = {
-    action: action,
-    date: actionDateDisplay,
-    time: actionTimeDisplay,
-    by: userName
-  }
-  if (reason) entry.reason = reason
-  existingHistory = existingHistory.concat([entry])
-  req.session.data[SESSION_KEYS.STATUS_OVERRIDES][refNumber] = {
-    packagingStatus: action,
-    actionedBy: userName,
-    actionDate: now.toISOString(),
-    actionTime: actionTimeDisplay,
-    rejectReason: reason || null,
-    historyEntries: existingHistory
-  }
+  if (!_findSubmissionRaw(refNumber)) return false
+  decisions.decide(req, 'packaging', refNumber, { status: action, reason: reason })
   return true
 }
 

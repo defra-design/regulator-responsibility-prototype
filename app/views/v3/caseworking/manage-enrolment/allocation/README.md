@@ -104,7 +104,7 @@ allocation/
 | `ap3-team-lead-pending-assignment` | Assign picker staging |
 | `ap3-case-comments`       | `{ personId: [comment, …] }` append-only log |
 | `ap3-unassign-events`     | `{ personId: [event, …] }` for the activity timeline |
-| `ap3-status-overrides`    | Accept/reject status overrides — this feature's own bag |
+| `application-status-overrides` | Accept/reject decisions — shared with CDP migration option 2 (`app/lib/state/decisions.js`) |
 | `ap3-accept-success` / `ap3-reject-success` | One-time flags for the accept/reject banners |
 | `ap3-comment-error`       | One-time "empty note" error flag |
 

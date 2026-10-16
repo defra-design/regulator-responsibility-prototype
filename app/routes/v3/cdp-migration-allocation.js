@@ -86,6 +86,7 @@ var LEGACY_SUB_NAV = {
 // Admin/Basic user person records are account roles the organisation sets up
 // for itself, not applications a regulator decides.
 var applications = require('../../lib/data/applications')
+var decisions = require('../../lib/state/decisions')
 var APPLICATION_TYPE_LABELS = applications.APPLICATION_TYPE_LABELS
 
 // Registration statuses are Pending, Queried, Granted, Refused — distinct from
@@ -759,18 +760,7 @@ function getPackagingOverrides (req) {
 }
 
 function applyPackagingOverride (req, refNumber, status, reason, resubmission) {
-  var bag = getPackagingOverrides(req)
-  var user = req.session.data.currentUser || {}
-  var now = new Date()
-  bag[refNumber] = {
-    status: status,
-    reason: reason || null,
-    resubmissionRequired: resubmission || null,
-    actionedBy: user.name || user.roleLabel || 'You',
-    stamp: now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) +
-      ' at ' + now.toTimeString().slice(0, 5)
-  }
-  req.session.data[PD_SESSION.STATUS_OVERRIDES] = bag
+  decisions.decide(req, 'packaging', refNumber, { status: status, reason: reason, resubmissionRequired: resubmission }, PD_SESSION.STATUS_OVERRIDES)
 }
 
 // A decision taken on the details page has to move the row between tabs on
@@ -892,17 +882,7 @@ function getApplicationOverrides (req) {
 }
 
 function applyApplicationOverride (req, personId, status, reason) {
-  var bag = getApplicationOverrides(req)
-  var user = req.session.data.currentUser || {}
-  var now = new Date()
-  bag[personId] = {
-    status: status,
-    reason: reason || null,
-    actionedBy: user.name || user.roleLabel || 'You',
-    stamp: now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) +
-      ' at ' + now.toTimeString().slice(0, 5)
-  }
-  req.session.data[AP_SESSION.STATUS_OVERRIDES] = bag
+  decisions.decide(req, 'application', personId, { status: status, reason: reason }, AP_SESSION.STATUS_OVERRIDES)
 }
 
 // A person's application with this session's decision laid over it.

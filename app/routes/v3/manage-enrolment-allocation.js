@@ -39,13 +39,15 @@ var WF = workflows.caseworkingEnrolment
 var applications = require('../../lib/data/applications')
 var APPLICATION_TYPE_LABELS = applications.APPLICATION_TYPE_LABELS
 
+var decisions = require('../../lib/state/decisions')
 var SESSION_KEYS = {
   ALLOCATIONS: 'ap3-allocations',
   PROPOSED: 'ap3-proposed-allocations',
   SUCCESS_BANNER: 'ap3-allocation-success',
   ASSIGN_ERROR: 'ap3-assign-error',
   COMMENT_ERROR: 'ap3-comment-error',
-  STATUS_OVERRIDES: 'ap3-status-overrides',
+  // Shared with CDP migration option 2, so a decision shows in both.
+  STATUS_OVERRIDES: decisions.STORES.application,
   COMMENTS: 'ap3-case-comments',
   UNASSIGN_EVENTS: 'ap3-unassign-events',
   ACCEPT_SUCCESS: 'ap3-accept-success',
@@ -160,34 +162,8 @@ function enrichApplications (sessionOverrides) {
 // application and when.
 
 function _applyOverride (req, id, action, reason) {
-  var app = _findApplicationRaw(id)
-  if (!app) return false
-  var currentUser = req.session.data['currentUser'] || {}
-  if (!req.session.data[SESSION_KEYS.STATUS_OVERRIDES]) {
-    req.session.data[SESSION_KEYS.STATUS_OVERRIDES] = {}
-  }
-  var existingOverride = req.session.data[SESSION_KEYS.STATUS_OVERRIDES][id]
-  var now = new Date()
-  var actionDateDisplay = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
-  var actionTimeDisplay = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
-  var userName = currentUser.name || 'Current user'
-  var existingHistory = (existingOverride && existingOverride.historyEntries) || []
-  var entry = {
-    action: action,
-    date: actionDateDisplay,
-    time: actionTimeDisplay,
-    by: userName
-  }
-  if (reason) entry.reason = reason
-  existingHistory = existingHistory.concat([entry])
-  req.session.data[SESSION_KEYS.STATUS_OVERRIDES][id] = {
-    applicationStatus: action,
-    actionedBy: userName,
-    actionDate: now.toISOString(),
-    actionTime: actionTimeDisplay,
-    rejectReason: reason || null,
-    historyEntries: existingHistory
-  }
+  if (!_findApplicationRaw(id)) return false
+  decisions.decide(req, 'application', id, { status: action, reason: reason })
   return true
 }
 

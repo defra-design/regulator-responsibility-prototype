@@ -98,7 +98,7 @@ allocation/
 | `pd3-team-lead-pending-assignment` | Assign picker staging |
 | `pd3-case-comments`       | `{ refNumber: [comment, …] }` append-only log |
 | `pd3-unassign-events`     | `{ refNumber: [event, …] }` for the activity timeline |
-| `pd3-status-overrides`    | Accept/reject status overrides — this feature's own bag |
+| `packaging-status-overrides` | Accept/reject decisions — shared with CDP migration option 2 (`app/lib/state/decisions.js`) |
 | `pd3-accept-success` / `pd3-reject-success` | One-time flags for the accept/reject banners |
 | `pd3-comment-error`       | One-time "empty note" error flag |
 

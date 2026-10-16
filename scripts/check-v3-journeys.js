@@ -77,8 +77,50 @@ async function certificates () {
   expect('Certificates: main shows an accept made in allocation', /Accepted by/.test(text(r.html)))
 }
 
+// The status tag a details page shows for the record.
+const tagged = (h, status) => new RegExp('govuk-tag[^"]*"[^>]*>\\s*' + status + '\\s*<').test(h)
+
+const submissions = require('../app/data/submissions.json')
+const live = submissions.filter(r => r.registrationStatus !== 'Cancelled')
+
+async function packaging () {
+  const go = session()
+  const [a, b] = live.filter(r => r.packagingStatus === 'Pending' && r.typeLabel === 'Large producer').map(r => r.refNumber)
+  const CW = '/v3/caseworking/manage-packaging-data/allocation/admin-user'
+  const O2 = '/v3/cdp-migration/packaging-data'
+
+  await go('GET', CW + '/submissions')
+  await go('POST', CW + '/accept-submission', { ref: a, 'confirm-accept': 'yes' })
+  let r = await go('GET', O2 + '/submission-details?ref=' + a)
+  expect('Packaging data: option 2 shows an accept made in caseworking', tagged(r.html, 'Accepted'))
+
+  await go('POST', O2 + '/accept-submission', { ref: b, 'confirm-accept': 'yes' })
+  r = await go('GET', CW + '/submission-details?ref=' + b)
+  expect('Packaging data: caseworking shows an accept made in option 2', tagged(r.html, 'Accepted'))
+}
+
+async function applications () {
+  const go = session()
+  const pending = []
+  live.forEach(rec => (rec.persons || []).forEach(p => { if (p.type === 'Approved person' && p.applicationStatus === 'Pending') pending.push(p.id) }))
+  const [a, b] = pending
+  const CW = '/v3/caseworking/manage-enrolment/allocation/admin-user'
+  const O2 = '/v3/cdp-migration/approved-persons'
+
+  await go('GET', CW + '/applications')
+  await go('POST', CW + '/accept-application?id=' + a, { id: a, action: 'accept' })
+  let r = await go('GET', O2 + '/application-details?id=' + a)
+  expect('Approved people: option 2 shows an accept made in caseworking', tagged(r.html, 'Accepted'))
+
+  await go('POST', O2 + '/application-details', { id: b })
+  r = await go('GET', CW + '/application-details?id=' + b)
+  expect('Approved people: caseworking shows an accept made in option 2', tagged(r.html, 'Accepted'))
+}
+
 ;(async () => {
   await certificates()
+  await packaging()
+  await applications()
   console.log(failed ? `\n${failed} check(s) failed` : '\nAll journey checks pass')
   process.exitCode = failed ? 1 : 0
 })()
