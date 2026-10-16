@@ -142,8 +142,7 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
 
 // ── CDP migration: the design-option ladder ──────────────────────────────
 // Within each section the options sit in scope order — each takes on
-// more change than the one above it. So the ordering is the layout: a
-// numbered spine, rungs in scope order. The option being settled is in
+// more change than the one above it. The option being settled is in
 // colour and can be opened; the ruled-out options are muted.
 .index__ladder {
     list-style: none;
@@ -157,49 +156,11 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
 }
 
 .index__ladder-rung {
-    position: relative;
-    padding-left: govuk-spacing(8);
     padding-bottom: govuk-spacing(6);
-
-    // The spine, running marker to marker behind the numbers. The last rung
-    // drops it so the ladder ends at its last option rather than trailing away.
-    &:before {
-        content: "";
-        position: absolute;
-        // Centred under the marker: its 2px border, then half of the 36px
-        // inner width, less half the 2px spine.
-        left: 19px;
-        top: 0;
-        bottom: 0;
-        width: 2px;
-        background-color: govuk-functional-colour(border);
-    }
 
     &:last-child {
         padding-bottom: 0;
-
-        &:before {
-            display: none;
-        }
     }
-}
-
-.index__ladder-marker {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 40px;
-    height: 40px;
-    box-sizing: border-box;
-    background-color: govuk-colour("white");
-    border: 2px solid govuk-functional-colour(border);
-    color: govuk-functional-colour(secondary-text);
-    text-align: center;
-    line-height: 36px;
-    font-weight: bold;
-    // Over the spine, so the line runs between the markers rather than
-    // through them.
-    z-index: 1;
 }
 
 // The option being settled: green, to match the MVP card's treatment
@@ -208,12 +169,6 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
     background-color: govuk-colour("white");
     border: 1px solid rgba(#00A33B, 0.35);
     border-bottom: 4px solid #00A33B;
-}
-
-.index__ladder-rung--current .index__ladder-marker {
-    background-color: #00A33B;
-    border-color: #00A33B;
-    color: govuk-colour("white");
 }
 
 // A concept rung sets its text beside a small shot; the current rung gives

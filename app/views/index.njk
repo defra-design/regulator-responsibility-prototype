@@ -329,7 +329,6 @@
         {% set cdpOptions = [
           {
             key: "option-1",
-            number: "1",
             state: "concept",
             status: "Not viable",
             statusClass: "govuk-tag--red",
@@ -340,7 +339,6 @@
           },
           {
             key: "option-2-1",
-            number: "2.1",
             state: "current",
             status: "In progress",
             statusClass: "govuk-tag--blue",
@@ -370,7 +368,6 @@
           },
           {
             key: "option-2",
-            number: "2",
             state: "concept",
             status: "Not viable",
             statusClass: "govuk-tag--red",
@@ -388,7 +385,6 @@
           },
           {
             key: "option-3",
-            number: "3",
             state: "concept",
             status: "Not viable",
             statusClass: "govuk-tag--red",
@@ -413,10 +409,6 @@
           {% for option in cdpOptions %}
           {% if (option.viable or false) == section.viable %}
           <li class="index__ladder-rung index__ladder-rung--{{ option.state }}">
-            {# The number repeats what the heading already says, so it is
-               decoration for anyone listening rather than reading. #}
-            <span class="index__ladder-marker" aria-hidden="true">{{ option.number }}</span>
-
             <div class="index__card--milestone{% if option.state == 'current' %} index__card--current{% endif %}">
               <div class="index__ladder-body">
                 <div class="index__ladder-text">
