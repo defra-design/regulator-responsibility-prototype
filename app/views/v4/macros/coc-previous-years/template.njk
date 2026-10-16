@@ -1,0 +1,100 @@
+{#
+  The "Previous years" table on a certificate or statement of compliance
+  details page: the last 3 compliance years, most recent first, with a link
+  in the last column to the certificate the producer sees when they submit.
+
+  Rendered by every CSoC journey that has a details page — main, CDP
+  migration option 2 (through main's detail body), the shared allocation body
+  used by all four allocation personas and CDP migration 2.1, and the
+  auto-accept exploration. One definition, so the table cannot drift.
+
+  Params
+    certificates     required  the rows from buildPreviousCertificates: year,
+                               submissionDate, submissionStatus(+Class),
+                               obligationStatus(+Class), reg43Status(+Class)
+    orgId            required  the organisation the certificates belong to
+    certificateHref  required  path of the producer's certificate page; the
+                               template adds ?orgId=…&year=… per row
+    detailsHref      optional  the details page of the journey rendering the
+                               table; carried on each link as ?from= so the
+                               certificate page can send a bad address back
+                               to this journey rather than to main
+    isStatement      optional  true for a compliance scheme, which adds the
+                               Regulation 43 column (Statements only)
+    yearHeading      optional  first column heading, default "Relevant year"
+    noDateHtml       optional  Date submitted cell when there is no date,
+                               default "Not applicable" (app-empty-state)
+    emptyHtml        optional  what to show when there are no rows,
+                               default "No data" (app-empty-state)
+
+  Each link carries its year as visually hidden text, so a screen reader's
+  links list tells the three rows apart. A row that was never submitted has
+  no certificate to open, so its last cell is empty.
+#}
+{% from "govuk/components/table/macro.njk" import govukTable %}
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+
+{% set _noDateHtml = params.noDateHtml or '<span class="app-empty-state">Not applicable</span>' %}
+{% set _emptyHtml = params.emptyHtml or '<p class="govuk-body"><span class="app-empty-state">No data</span></p>' %}
+{% set _docType = "statement" if params.isStatement else "certificate" %}
+{% set _fromQuery = ("&amp;from=" + (params.detailsHref | urlencode)) if params.detailsHref else "" %}
+
+{% if params.certificates and params.certificates.length > 0 %}
+
+  {% set previousRows = [] %}
+  {% for entry in params.certificates %}
+    {% set submissionTagHtml %}{{ govukTag({ text: entry.submissionStatus, classes: entry.submissionStatusClass }) }}{% endset %}
+    {% set obligationTagHtml %}{{ govukTag({ text: entry.obligationStatus, classes: entry.obligationStatusClass }) }}{% endset %}
+
+    {% set row = [
+      { text: entry.year },
+      { html: entry.submissionDate or _noDateHtml },
+      { html: submissionTagHtml },
+      { html: obligationTagHtml }
+    ] %}
+
+    {# Regulation 43 status — Statements only. #}
+    {% if params.isStatement %}
+      {% if entry.reg43Status %}
+        {% set reg43TagHtml %}{{ govukTag({ text: entry.reg43Status, classes: entry.reg43StatusClass }) }}{% endset %}
+        {% set row = (row.push({ html: reg43TagHtml }), row) %}
+      {% else %}
+        {% set row = (row.push({ html: '<span class="app-empty-state">No data</span>' }), row) %}
+      {% endif %}
+    {% endif %}
+
+    {# The producer's certificate, in a new tab — last column. #}
+    {% if entry.submissionStatus == 'Not submitted' %}
+      {% set row = (row.push({ text: "" }), row) %}
+    {% else %}
+      {% set certificateLinkHtml %}<a class="govuk-link" href="{{ params.certificateHref }}?orgId={{ params.orgId | urlencode }}&amp;year={{ entry.year }}{{ _fromQuery | safe }}" target="_blank" rel="noopener noreferrer">View {{ _docType }}<span class="govuk-visually-hidden"> for {{ entry.year }}</span> (opens in new tab)</a>{% endset %}
+      {% set row = (row.push({ html: certificateLinkHtml }), row) %}
+    {% endif %}
+
+    {% set previousRows = (previousRows.push(row), previousRows) %}
+  {% endfor %}
+
+  {% set headCols = [
+    { text: params.yearHeading or "Relevant year" },
+    { text: "Date submitted" },
+    { text: "Submission status" },
+    { text: "Recycling obligations" }
+  ] %}
+  {% if params.isStatement %}
+    {% set headCols = (headCols.push({ text: "Regulation 43" }), headCols) %}
+  {% endif %}
+  {% set headCols = (headCols.push({ html: '<span class="govuk-visually-hidden">' + (_docType | capitalize) + '</span>' }), headCols) %}
+
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
+    {{ govukTable({
+      caption: "Last 3 compliance years",
+      captionClasses: "govuk-visually-hidden",
+      firstCellIsHeader: true,
+      head: headCols,
+      rows: previousRows
+    }) }}
+  </div>
+
+{% else %}
+  {{ _emptyHtml | safe }}
+{% endif %}

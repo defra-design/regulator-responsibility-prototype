@@ -1,0 +1,109 @@
+{# ============================================================
+   Bulk assign, step 1 — how many pending submissions each basic user gets.
+   Shared by every workflow; the wording is the certificates journey's,
+   settled 13 October 2026.
+
+   Expects:
+     teamMembers      [{ id, name, currentWorkload }]
+     unallocatedCount
+     distributeError  'empty' | 'too-many' — one-shot flag the POST sets when
+                      the counts did not add up
+     formAction, backHref
+   ============================================================ #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Bulk assign submissions – pEPR case management – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back", href: backHref }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form action="{{ formAction }}" method="post">
+
+        {% if teamMembers and teamMembers.length > 0 and unallocatedCount > 0 %}
+
+          {% if distributeError %}
+            {% if distributeError == 'too-many' %}
+              {% set distributeErrorText = "You can only assign " + unallocatedCount + " submission" + ("" if unallocatedCount == 1 else "s") + " total" %}
+            {% else %}
+              {% set distributeErrorText = "Assign at least one submission to a basic user" %}
+            {% endif %}
+            {{ govukErrorSummary({
+              titleText: "There is a problem",
+              errorList: [
+                { text: distributeErrorText, href: "#count-" + teamMembers[0].id }
+              ]
+            }) }}
+          {% endif %}
+
+          <h1 class="govuk-heading-l">Assign pending submissions</h1>
+
+          <p class="govuk-body-l govuk-!-margin-bottom-6" aria-live="polite" aria-atomic="true" id="distribute-remaining-counter">
+            <strong>{{ unallocatedCount }}</strong> of {{ unallocatedCount }} left to assign
+          </p>
+
+          <div class="moj-scrollable-pane" role="region" tabindex="0">
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m govuk-visually-hidden">Set submissions per team member</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th class="govuk-table__header" scope="col">Team member</th>
+                  <th class="govuk-table__header govuk-table__header--numeric" scope="col">Workload</th>
+                  <th class="govuk-table__header govuk-table__header--numeric" scope="col">To assign</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                {% for member in teamMembers %}
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">{{ member.name }}</td>
+                    <td class="govuk-table__cell govuk-table__cell--numeric">{{ member.currentWorkload }}</td>
+                    <td class="govuk-table__cell govuk-table__cell--numeric">
+                      <input class="govuk-input govuk-input--width-3" id="count-{{ member.id }}" name="count-{{ member.id }}" type="number" value="0" min="0" inputmode="numeric" spellcheck="false" aria-label="Submissions to assign to {{ member.name }}" data-distribute-count-input>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+
+          {{ govukButton({ text: "Continue" }) }}
+
+        {% elif teamMembers and teamMembers.length > 0 %}
+
+          <h1 class="govuk-heading-l">All submissions are assigned</h1>
+          <p class="govuk-body">There are no unassigned submissions to distribute.</p>
+
+        {% else %}
+
+          <h1 class="govuk-heading-l">No basic users available</h1>
+          <p class="govuk-body">You need at least one basic user on your team before you can bulk assign submissions. Add a basic user, or contact your service administrator.</p>
+
+        {% endif %}
+
+      </form>
+
+      <script>
+        (function() {
+          var total = {{ unallocatedCount }};
+          var inputs = document.querySelectorAll('[data-distribute-count-input]');
+          var counter = document.getElementById('distribute-remaining-counter');
+          if (!counter) return;
+          function update() {
+            var sum = 0;
+            inputs.forEach(function(input) { sum += parseInt(input.value, 10) || 0; });
+            var remaining = Math.max(0, total - sum);
+            counter.innerHTML = '<strong>' + remaining + '</strong> of ' + total + ' left to assign';
+          }
+          inputs.forEach(function(input) { input.addEventListener('input', update); });
+        })();
+      </script>
+
+    </div>
+  </div>
+{% endblock %}

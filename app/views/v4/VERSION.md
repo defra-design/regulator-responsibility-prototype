@@ -1,0 +1,123 @@
+# CDP migration (v4)
+
+v4 is the source of truth for the CDP migration: the regulator index, every
+workflow's list and detail pages, and allocation across them. All new CDP
+migration and allocation work goes here.
+
+It started as Option 2.1 (Option 2 with allocation), which lived at
+`app/views/v3/cdp-migration__allocation/` until 16 Oct 2026. The folder was
+flattened as it moved: `/v3/cdp-migration__allocation/x` is now `/v4/x`, and
+the old URLs redirect.
+
+v3 stays as it is. It is the source of truth for certificates of compliance
+(`v3/certificates-of-compliance/main/`), and Option 2
+(`v3/cdp-migration/`) is frozen there as the agreed design v4 was built from.
+Changes to Option 2 are no longer ported here, and changes here are not
+ported back.
+
+**Entry points:** `/v4/regulator-index?persona=admin-user` and
+`?persona=basic-user`. Both are on the Option 2.1 card at
+`/?tab=caseworking&section=cdp-migration`. `/v4` redirects to the regulator
+index.
+
+**Milestone:** `cdp-migration-option-2-1` in `app/data/milestones.json`.
+
+## What v4 owns, and what it shares with v3
+
+v4 runs without any v3 route, template, style or allocation code. Editing
+anything in the left column changes v4 only.
+
+| v4's own | Where |
+|----------|-------|
+| Pages | `app/views/v4/` |
+| Layout and chrome includes | `app/views/layouts/v4.njk`, `app/views/v4/includes/` |
+| Allocation components (panel, tabs, table cells, assign and distribute screens) | `app/views/v4/includes/allocation/` |
+| Certificate detail body | `app/views/v4/includes/detail-*.njk` |
+| Macros | `app/views/v4/macros/` |
+| Styles | `app/assets/sass/_v4.scss`, scoped to `.v4` |
+| Router | `app/routes/v4/index.js` |
+| Routes for every section | `app/routes/v4/cdp-migration.js` |
+| Certificates and statements of compliance | `app/routes/v4/certificates-of-compliance.js` |
+| Allocation logic | `app/lib/v4/` (`allocation-layer`, `allocation-workflows`, `allocation-workload`, `allocation-list-view`) |
+
+Shared with v3 on purpose, so both show the same organisations and the same
+decisions:
+
+| Shared | Where | Why |
+|--------|-------|-----|
+| Data | `app/data/`, `app/lib/data/` | One data set across the prototype |
+| Decisions | `app/lib/state/` | A grant, accept or cancel in v4 shows in v3's journeys, and the reverse |
+| CSoC helpers | `app/lib/coc-utils.js`, `app/lib/coc-report.js`, `app/utils/date-utils.js` | Obligation and report maths, not design |
+| Chrome plumbing | `app/lib/branding.js`, `app/lib/navigation.js`, `app/lib/rbac.js` | Defra header, account menu, team lookup |
+
+Links that still open v3 pages: the certificate report download (Excel), the
+cancelled-submission snapshot, the producer's certificate for a previous year,
+the cancellation email, and the footer's "Advance past deadline" tool. They
+are main's pages, and point at `/v3/certificates-of-compliance/main/`
+explicitly.
+
+## Who you are
+
+The whole folder runs as one of two people, held in the session. Add
+`?persona=admin-user` or `?persona=basic-user` to any page to switch. Without
+it, the last choice stands, and the admin user is the default.
+
+| Persona | Person | What they see |
+|---------|--------|---------------|
+| Admin user | Rachel Adams | Every case. The allocation panel, Team workload, "Assigned to me" and option 2's status tabs, with assign controls |
+| Basic user | Sarah Sheridan | Only their own cases, as "To action" and "Completed". They can decide a case only when it is assigned to them |
+
+They are the same two people v3's registration, packaging data and enrolment
+allocation explorations use, from the compliance-schemes team in
+`app/data/team-config.json`.
+
+## What allocation adds
+
+| Section | Admin user list | Basic user list | Detail page |
+|---------|-----------------|-----------------|-------------|
+| Registration | "Assigned to me", then Pending, Queried, Granted, Refused, Cancelled | To action (Pending, Queried), Completed | Grant, Query, Refuse only for the admin user or the assigned basic user |
+| Packaging data | "Assigned to me", then Pending, Accepted, Rejected | To action (Pending), Completed | Accept, Reject gated the same way |
+| Approved and delegated people | "Assigned to me", then Pending, Accepted, Rejected | To action (Pending), Completed | Accept, Reject gated the same way |
+| Organisation details | As packaging data. Renders empty, as in option 2: there is no dataset | As packaging data | Gated the same way |
+
+On the admin user's list: the allocation panel (To assign, Assigned, the
+Assign button and Team workload) sits under the sub-navigation, followed by an
+"All submissions" heading. Each status tab gains a checkbox column, an
+"Assigned to" column and the Assign, Assign to me and Unassign buttons.
+"Assigned to me" carries a Status column and Unassign. Registration's
+Cancelled tab is a record of cancellations, so it has no allocation controls.
+The whole-lane Download report (CSV) is the admin user's only.
+
+Everything else on each page is option 2's: the standing Power BI paragraph,
+the search, the sub-navigation lanes, the columns, the sort and the Cancelled
+tab.
+
+Not carried across from the allocation explorations: the activity timeline
+and case notes on the registration, packaging data, approved people and
+organisation details pages, and the Compare data button. Certificate details
+do show the activity timeline.
+
+## Certificates and statements of compliance
+
+The certificates lists come from `createCsocAllocation()` in
+`app/routes/v4/certificates-of-compliance.js`. It started as a copy of the CSoC
+allocation journey's code (`app/routes/v3/allocation.js`), and is now v4's own.
+v4 registers only the admin user and basic user journeys and bulk distribute,
+under its own session keys (`a21-csoc-*`).
+
+| Persona | List |
+|---------|------|
+| Admin user | `/v4/certificates-of-compliance/admin-user/certificates` |
+| Basic user | `/v4/certificates-of-compliance/basic-user/certificates` |
+
+These pages carry the persona in their path, so the path sets v4's persona.
+
+## Manage your account and Manage organisation
+
+Copied from option 2 unchanged. Neither is a work queue, so neither is
+allocated.
+
+## Session keys
+
+Allocation keys are `a21*-`, so an assignment here never moves a row in the v3
+allocation explorations. Decisions are shared with v3 through `app/lib/state/`.

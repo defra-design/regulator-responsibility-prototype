@@ -96,7 +96,10 @@ Use only macros available in Prototype Kit v13 — do NOT use `govukSectionBreak
 ## Architecture
 
 ### Versioned routes and views
-- Versioned folders: `baseline/`, `v1/`, `v2/`, `v3/`. Each has its own routes (`app/routes/{version}/`), views (`app/views/{version}/`), layout (`app/views/layouts/{version}.njk`), and SCSS (`app/assets/sass/_v{n}.scss`).
+- Versioned folders: `baseline/`, `v1/`, `v2/`, `v3/`, `v4/`. Each has its own routes (`app/routes/{version}/`), views (`app/views/{version}/`), layout (`app/views/layouts/{version}.njk`), and SCSS (`app/assets/sass/_v{n}.scss`).
+- **v3 and v4 are independent — never port changes between them.**
+  - **v3** is the source of truth for certificates of compliance (`v3/certificates-of-compliance/main/`). Option 2 (`v3/cdp-migration/`) and the v3 CSoC allocation journey stay frozen there.
+  - **v4** is the source of truth for the CDP migration: regulator index, every workflow, and allocation across them. All new CDP migration and allocation work goes in v4. It was Option 2.1 (`v3/cdp-migration__allocation/`, flattened into `v4/` on 16 Oct 2026). v4 has its own templates, layout, Sass, routes and allocation logic (`app/lib/v4/`); it shares only data (`app/data`, `app/lib/data`), decisions (`app/lib/state`) and chrome plumbing with v3. Read `app/views/v4/VERSION.md`.
 - Shared logic lives in `lib/`, `data/`, `utils/`.
 - Version metadata in `app/config.json`.
 

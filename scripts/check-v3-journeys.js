@@ -119,12 +119,12 @@ async function applications () {
 
 async function sharedEverywhere () {
   const go = session()
-  // Option 2.1: a packaging accept shows in caseworking.
+  // v4 (Option 2.1): a packaging accept shows in v3 caseworking.
   const ref = live.filter(r => r.packagingStatus === 'Pending' && r.typeLabel === 'Large producer').map(r => r.refNumber)[2]
-  await go('GET', '/v3/cdp-migration__allocation/packaging-data/index')
-  await go('POST', '/v3/cdp-migration__allocation/packaging-data/accept-submission', { ref: ref, 'confirm-accept': 'yes' })
+  await go('GET', '/v4/packaging-data/index')
+  await go('POST', '/v4/packaging-data/accept-submission', { ref: ref, 'confirm-accept': 'yes' })
   let r = await go('GET', '/v3/caseworking/manage-packaging-data/allocation/admin-user/submission-details?ref=' + ref)
-  expect('Option 2.1: caseworking shows a packaging accept made in 2.1', tagged(r.html, 'Accepted'))
+  expect('v4: v3 caseworking shows a packaging accept made in v4', tagged(r.html, 'Accepted'))
 
   // Auto-accept: a cancel shows in main.
   const certs = require('../app/data/certificates.json').certificates

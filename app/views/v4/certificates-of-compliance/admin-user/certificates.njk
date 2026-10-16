@@ -1,0 +1,33 @@
+{# ============================================================
+   2.1 — certificates and statements of compliance, admin user.
+
+   The CSoC allocation journey's admin user list, run by 2.1's own instance of
+   that journey (app/routes/v3/cdp-migration-allocation.js), with its own
+   session keys. Same shared list body, panel, report download and Cancelled
+   tab. Only the URLs and the back link are 2.1's: the back link is option 2's,
+   to this folder's regulator index.
+   ============================================================ #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Certificates and statements of compliance — Admin user — pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkText = "Back to home" %}
+  {% set backLinkHref = "/" + version + "/regulator-index" %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+  {% set journeyBase = "/" + version + "/certificates-of-compliance/admin-user" %}
+  {% set dataSourceId = "team-lead-search-data" %}
+  {% set showDistributeButton = true %}
+  {% set searchAllocationActions = true %}
+  {% set listNoticeText = "The submission deadline of 31 January 2027 has passed." if deadlinePassed else "" %}
+  {% set aboveTabsInclude = "v4/certificates-of-compliance/includes/report-download.njk" %}
+  {% set extraTabs = [{ id: "cancelled", label: "Cancelled", count: cancellationsTab.count, include: "v4/certificates-of-compliance/includes/cancelled-tab-panel.njk" }] if cancellationsTab else [] %}
+  {% set allocationPanelInclude = "v4/includes/allocation/allocation-panel--allocation-first.njk" %}
+  {% include "v4/includes/allocation/list-body.njk" %}
+{% endblock %}

@@ -1,0 +1,265 @@
+{# ============================================================
+   Packaging data submission details — option 2.
+
+   Field list and wording carried from the live service's packaging
+   data submission details page (screenshot, 15 September 2026):
+   organisation type, organisation ID and the Power BI line, then a
+   Submission details card naming the submission period, the
+   cannot-resubmit warning and Accept / Reject.
+
+   Built in the style of this option's registration details page
+   (registration/registration-details.njk) — same summary lists,
+   same success banners, same button group — rather than the
+   allocation mirror it shares data with: no assigned-to row, no
+   activity timeline, no case notes, no Compare data button.
+
+   The accept and reject journeys are ported from v1's
+   packaging-data-accept and packaging-data-reject, which are what
+   the live service's two buttons lead to. "Reason for rejection" is
+   the allocation mirror's own label for the same row
+   (caseworking/manage-packaging-data/allocation/includes/
+   submission-details-body.njk).
+
+   The reject page asks whether a resubmission is required and the
+   answer is held, but no source page shows it back, so this page
+   does not either.
+
+   Inputs (from the route):
+     submission    packaging record, displayStatus applied
+     detailsBase   "/v4/packaging-data"
+     listUrl       back to the list, on the right lane and tab
+     downloadUrl   packaging data file download
+     acceptSuccess, rejectSuccess
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  {{ submission.orgName }} - Packaging data submission details - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkText = "Back" %}
+  {% set backLinkHref = listUrl %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% set submissionStatusHtml %}
+<strong class="govuk-tag {{ submission.displayStatusClass }}">
+  {{ submission.displayStatus }}</strong>{% endset %}
+
+{% set submissionDateHtml %}
+  {% if submission.submittedStamp %}
+    {{ submission.submittedStamp }}
+  {% elif submission.date %}
+    {{ submission.date }}
+  {% else %}
+    Not provided
+  {% endif %}
+{% endset %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    {# One-time success banners, cleared by the route once read. #}
+    {% if acceptSuccess %}
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          {% set acceptBannerHtml %}
+            <h3 class="govuk-notification-banner__heading">
+              {{ submission.orgName }}'s packaging submission has been accepted
+            </h3>
+            <p class="govuk-body">The organisation has been notified by email.</p>
+          {% endset %}
+          {{ govukNotificationBanner({
+            html: acceptBannerHtml,
+            type: "success",
+            titleText: "Submission has been accepted"
+          }) }}
+        </div>
+      </div>
+    {% elif rejectSuccess %}
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          {% set rejectBannerHtml %}
+            <h3 class="govuk-notification-banner__heading">
+              {{ submission.orgName }}'s packaging data submission has been rejected
+            </h3>
+            <p class="govuk-body">An email has been sent to the organisation with the reason for rejection.</p>
+          {% endset %}
+          {{ govukNotificationBanner({
+            html: rejectBannerHtml,
+            type: "information",
+            titleText: "Submission has been rejected"
+          }) }}
+        </div>
+      </div>
+    {% endif %}
+
+    <span class="govuk-caption-xl">Manage packaging data submissions</span>
+    <h1 class="govuk-heading-xl">{{ submission.orgName }}</h1>
+
+    {{ govukSummaryList({
+        rows: [
+            {
+                key: {
+                    text: "Organisation type"
+                },
+                value: {
+                    text: submission.typeLabel or "Not provided"
+                }
+            },
+            {
+                key: {
+                    text: "Organisation ID"
+                },
+                value: {
+                    text: submission.orgId or "Not provided"
+                }
+            },
+            {
+                key: {
+                    text: "Packaging data"
+                },
+                value: {
+                    html: 'To view a summary of the packaging data and any previous submissions, <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.'
+                }
+            }
+        ]
+    }) }}
+
+    {% set baseRows = [
+      {
+        key: {
+          text: "Status"
+        },
+        value: {
+          html: submissionStatusHtml | safe
+        }
+      },
+      {
+        key: {
+          text: "Time and date of submission"
+        },
+        value: {
+          html: submissionDateHtml
+        }
+      },
+      {
+        key: {
+          text: "Submitted by"
+        },
+        value: {
+          html: submission.submittedBy if submission.submittedBy else "Not provided"
+        }
+      },
+      {
+        key: {
+          text: "Account role"
+        },
+        value: {
+          html: submission.accountRole if submission.accountRole else "Not provided"
+        }
+      },
+      {
+        key: {
+          text: "Telephone"
+        },
+        value: {
+          text: submission.telephone if submission.telephone else "Not provided"
+        }
+      },
+      {
+        key: {
+          text: "Email"
+        },
+        value: {
+          text: submission.email if submission.email else "Not provided"
+        }
+      }
+    ] %}
+
+    {% if submission.packagingDataFile %}
+      {% set _ = baseRows.push({
+        key: {
+          text: "Packaging data"
+        },
+        value: {
+          html: submission.packagingDataFile
+        },
+        actions: {
+          items: [
+            {
+              href: downloadUrl,
+              text: "Download",
+              visuallyHiddenText: "packaging data file"
+            }
+          ]
+        }
+      }) %}
+    {% endif %}
+
+    {# Who accepted or rejected it, and when — held in session. #}
+    {% if submission.actionedBy %}
+      {% set _ = baseRows.push({
+        key: { text: submission.actionVerb + " by" },
+        value: { text: submission.actionedBy }
+      }) %}
+      {% set _ = baseRows.push({
+        key: { text: submission.actionVerb + " date" },
+        value: { text: submission.actionStamp }
+      }) %}
+      {% if submission.actionReason %}
+        {% set _ = baseRows.push({
+          key: { text: "Reason for rejection" },
+          value: { text: submission.actionReason }
+        }) %}
+      {% endif %}
+    {% endif %}
+
+    {{ govukSummaryList({
+      card: {
+        title: {
+          text: "Submission details - " + submission.SubmissionPeriod + " submission period" if submission.SubmissionPeriod else "Submission details"
+        }
+      },
+      rows: baseRows
+    }) }}
+
+    {# 2.1: the decision is gated by allocation — the admin user can decide any
+       case, a basic user only one assigned to them (allocation.canDecide). #}
+    {% if submission.displayStatus == "Pending" and allocation.canDecide %}
+      {# Warning text, a deliberate departure from the live page, which renders
+         this as a grey-bar inset (screenshot, cdp-option-2-packaging-data-details-gaps/
+         before--current-service-pending.png). Option 2 gives the line the
+         warning component's icon and bold text, so a caseworker cannot miss
+         that the producer is blocked until someone actions it. The wording is
+         unchanged. Matches the organisation details submission page, which
+         carries the same line. #}
+      {{ govukWarningText({
+        text: submission.orgName + " cannot resubmit until this submission has been actioned.",
+        iconFallbackText: "Warning"
+      }) }}
+
+      <div class="govuk-button-group">
+        {{ govukButton({
+          text: "Accept",
+          href: detailsBase + "/accept-submission?ref=" + submission.refNumber
+        }) }}
+
+        {{ govukButton({
+          text: "Reject",
+          classes: "govuk-button--warning",
+          href: detailsBase + "/reject-submission?ref=" + submission.refNumber
+        }) }}
+      </div>
+    {% endif %}
+
+    <p class="govuk-body">
+      <a href="{{ listUrl }}" class="govuk-link">Go back to all submissions</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

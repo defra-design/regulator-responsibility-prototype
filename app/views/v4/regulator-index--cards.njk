@@ -1,0 +1,24 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{# Design option for the 2.1 regulator index — not the live page.
+   Option B: MoJ cards (experimental component, design-patterns.service.justice.gov.uk/components/card).
+   Same services and words as regulator-index.njk; only the layout differs.
+   Compared at /docs/cdp-across-journeys/design-options/regulator-index-layout-design-options #}
+
+{% block pageTitle %}
+  pEPR: Regulators' Service – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+{% set base = "/" + version + "" %}
+{% import "v4/includes/service-links.njk" as services with context %}
+
+<h1 class="govuk-visually-hidden">pEPR: Regulators' Service</h1>
+
+{{ services.render("cards") }}
+{% endblock %}

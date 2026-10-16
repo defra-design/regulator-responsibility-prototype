@@ -1,0 +1,90 @@
+{# ============================================================
+   Reject a packaging data submission — option 2.
+   Ported from v1's packaging-data-reject.njk, with the v1 journey's
+   base swapped for option 2's own detail page. Content carried
+   across verbatim.
+
+   Inputs:
+     submission   — the packaging data submission
+     ref          — submission.refNumber, also rendered as a hidden field
+     detailsBase  — "/v4/packaging-data"
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  {{ "Error: " if errors }}Reject submission - {{ submission.orgName }} - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkText = "Back" %}
+  {% set backLinkHref = detailsBase + "/submission-details?ref=" + ref %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {% if errorList %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: errorList
+        }) }}
+      {% endif %}
+
+      <h1 class="govuk-heading-l">Reject submission</h1>
+
+      {# The live page names the person who submitted it, not the
+         organisation, and says the reason is emailed to them. #}
+      <p class="govuk-body">We'll use this information in an email to {{ submission.submittedBy if submission.submittedBy else "the submitter" }} and add it to the submission details.</p>
+
+      <form class="form" method="post" action="reject-submission">
+        <input type="hidden" name="ref" value="{{ ref }}">
+
+        {{ govukCharacterCount({
+          name: "rejection-reason",
+          id: "rejection-reason",
+          maxlength: 500,
+          label: {
+            text: "Why are you rejecting this submission?",
+            classes: "govuk-label--m"
+          },
+          errorMessage: errors.rejectionReason if errors
+        }) }}
+
+        {{ govukRadios({
+          name: "require-resubmission",
+          fieldset: {
+            legend: {
+              text: "Do you require a resubmission?",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [
+            {
+              value: "yes",
+              text: "Yes"
+            },
+            {
+              value: "no",
+              text: "No"
+            }
+          ],
+          errorMessage: errors.requireResubmission if errors
+        }) }}
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+
+          <a class="govuk-link" href="{{ detailsBase }}/submission-details?ref={{ ref }}">Cancel</a>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

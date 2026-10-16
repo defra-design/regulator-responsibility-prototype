@@ -1,0 +1,228 @@
+{# ============================================================
+   Registration submissions tabs — 2.1, option 2 with allocation
+
+   Option 2's registration tabs, word for word, with allocation added through
+   the 2.1 allocation cells:
+
+     admin user   "Assigned to me" in front of option 2's five tabs. Every
+                  status tab gains a checkbox column, an "Assigned to" column
+                  and the Assign, Assign to me and Unassign buttons. Cancelled
+                  stays a record of cancellations, with nothing to allocate.
+     basic user   their own caseload only: "To action" (Pending, Queried)
+                  and "Completed" (Granted, Refused).
+
+   SNAPSHOT-SAFE: every panel is rendered into the DOM. Inactive
+   panels carry govuk-tabs__panel--hidden so the GOV.UK Tabs JS
+   can toggle them. See "Tabbed list pages" in CLAUDE.md.
+
+   Expects:
+     activeTab       'mine' | 'pending' | 'queried' | 'granted' | 'refused'
+                     | 'cancelled' | 'to-action' | 'completed'
+     pendingTab, queriedTab, grantedTab, refusedTab, cancelledTab,
+     mineTab, toActionTab, completedTab      { data, count }
+     producerType    'large-producer' | 'small-producer'
+                     | 'compliance-scheme-large' | 'compliance-scheme-small'
+     a21             { isAdmin }
+     allocActionBase where the allocation buttons post
+     version
+   ============================================================ #}
+
+{% import "v4/includes/allocation-cells.njk" as alloc with context %}
+
+{# ----- Macro: render one tab panel ----- #}
+{% macro renderTabPanel (id, tab, summaryText, captionText, emptyText, activeTab, producerType, kind) %}
+  <div class="govuk-tabs__panel{% if id != activeTab %} govuk-tabs__panel--hidden{% endif %}" id="{{ id }}">
+    <p class="govuk-body-l govuk-!-margin-bottom-4">
+      <strong>{{ tab.count }}</strong> {{ summaryText | replace("{n}", tab.count) | safe }}
+    </p>
+
+    {% if tab.data and tab.data.length > 0 %}
+      {{ alloc.buttons(kind, id, allocActionBase, captionText, 'submissions') }}
+      {{ alloc.open(kind) }}
+      {# Horizontal scroll on narrow viewports so the table never overflows the page. #}
+      <div class="moj-scrollable-pane" role="region" tabindex="0">
+      <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
+        <caption class="govuk-table__caption govuk-visually-hidden">{{ captionText }}</caption>
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            {{ alloc.headLead(kind, id) }}
+            <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="none">Organisation name</th>
+            {# Not sortable on Cancelled, matching the CoC Cancelled tab: the
+               ID is a lookup key, not an order to work in. #}
+            <th class="govuk-table__header" scope="col"{% if id != 'cancelled' %} aria-sort="none"{% endif %}>Organisation ID</th>
+            <th class="govuk-table__header" scope="col" aria-sort="none">Reference number</th>
+            {# descending must match the route's newest-first sort — MoJ's
+               sortable table honours aria-sort on init, it does not re-sort. #}
+            <th class="govuk-table__header" scope="col" aria-sort="descending" data-type="date">Date submitted</th>
+            {# The registration year the submission is FOR, which is not the year
+               it arrived in: a producer registers by 1 October for the year after,
+               and a late one registers for a year already under way. Sorting on
+               Date submitted therefore interleaves the years rather than
+               separating them, which is why the column is here and not implied.
+               Not format: "numeric" — a year is a label, not a quantity. #}
+            <th class="govuk-table__header" scope="col" aria-sort="none">Relevant year</th>
+            {# A cancellation leaves the producer owing a new registration, so the
+               Cancelled panel tracks whether that has arrived yet. #}
+            {% if id == 'cancelled' or id == 'refused' %}
+              <th class="govuk-table__header" scope="col" aria-sort="none">Re-submission status</th>
+            {% endif %}
+            {{ alloc.headTrail(kind) }}
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          {% for reg in tab.data %}
+            <tr class="govuk-table__row">
+              {{ alloc.rowLead(kind, id, reg.refNumber, reg.orgName) }}
+              {# Link cells need data-sort-value or MoJ's sortable table sorts on the markup. #}
+              <td class="govuk-table__cell" data-sort-value="{{ reg.orgName | lower }}"><a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/registration/registration-details?ref={{ reg.refNumber | urlencode }}{% if reg.size %}&size={{ reg.size }}{% endif %}">{{ reg.orgName }}</a></td>
+              <td class="govuk-table__cell">{{ reg.orgId }}</td>
+              <td class="govuk-table__cell">{{ reg.refNumber }}</td>
+              <td class="govuk-table__cell" data-sort-value="{{ reg.submissionDateIso }}">{{ reg.date or '—' }}</td>
+              <td class="govuk-table__cell">{{ reg.year or '—' }}</td>
+              {% if id == 'cancelled' or id == 'refused' %}
+                {# Tags are indicators, never controls — no link wrapped around them. #}
+                <td class="govuk-table__cell" data-sort-value="{{ reg.resubmissionStatus or 'zzz' }}">
+                  {% if reg.resubmissionStatus %}
+                    {{ govukTag({ text: reg.resubmissionStatus, classes: (reg.resubmissionStatusColour | tagColourClass) + " govuk-!-font-size-16" }) }}
+                  {% endif %}
+                </td>
+              {% endif %}
+              {{ alloc.rowTrail(kind, reg, reg.displayStatus, reg.displayStatusClass) }}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+      {{ alloc.close(kind) }}
+
+      {# Visual pagination is layered on by application.js
+         (PaginatedSortableTable) — driven by the data-paginate-rows
+         attribute on the table above. #}
+
+    {% else %}
+      <p class="govuk-body">{{ emptyText }}</p>
+    {% endif %}
+  </div>
+{% endmacro %}
+
+{# govuk-frontend's tabs JS reads window.location.hash on init and falls
+   back to the FIRST tab if it's empty. Wait for the tabs JS to initialise,
+   then synthesise a click on the desired tab — that goes through
+   govuk-tabs' own id-removal trick so the hash gets updated without the
+   browser scrolling. #}
+<script>
+  (function () {
+    if (window.location.hash) return
+    document.addEventListener('DOMContentLoaded', function () {
+      setTimeout(function () {
+        var desired = document.querySelector('a.govuk-tabs__tab[href="#{{ activeTab }}"]')
+        if (!desired) return
+        var li = desired.closest('.govuk-tabs__list-item')
+        if (li && li.classList.contains('govuk-tabs__list-item--selected')) return
+        desired.click()
+      }, 0)
+    })
+  })()
+</script>
+
+<div class="govuk-tabs" data-module="govuk-tabs">
+
+  <h2 class="govuk-tabs__title">Contents</h2>
+
+  <ul class="govuk-tabs__list">
+    {% if a21.isAdmin %}
+      <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'mine' }}">
+        <a class="govuk-tabs__tab" href="#mine" id="tab-mine">
+          Assigned to me ({{ mineTab.count | numComma }})
+        </a>
+      </li>
+      <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'pending' }}">
+        <a class="govuk-tabs__tab" href="#pending" id="tab-pending">
+          Pending ({{ pendingTab.count | numComma }})
+        </a>
+      </li>
+      <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'queried' }}">
+        <a class="govuk-tabs__tab" href="#queried" id="tab-queried">
+          Queried ({{ queriedTab.count | numComma }})
+        </a>
+      </li>
+      <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'granted' }}">
+        <a class="govuk-tabs__tab" href="#granted" id="tab-granted">
+          Granted ({{ grantedTab.count | numComma }})
+        </a>
+      </li>
+      <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'refused' }}">
+        <a class="govuk-tabs__tab" href="#refused" id="tab-refused">
+          Refused ({{ refusedTab.count | numComma }})
+        </a>
+      </li>
+      <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'cancelled' }}">
+        <a class="govuk-tabs__tab" href="#cancelled" id="tab-cancelled">
+          Cancelled ({{ cancelledTab.count | numComma }})
+        </a>
+      </li>
+    {% else %}
+      <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'to-action' }}">
+        <a class="govuk-tabs__tab" href="#to-action" id="tab-to-action">
+          To action ({{ toActionTab.count | numComma }})
+        </a>
+      </li>
+      <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'completed' }}">
+        <a class="govuk-tabs__tab" href="#completed" id="tab-completed">
+          Completed ({{ completedTab.count | numComma }})
+        </a>
+      </li>
+    {% endif %}
+  </ul>
+
+  {% if a21.isAdmin %}
+  {{ renderTabPanel('mine', mineTab,
+       'assigned to you',
+       'Assigned to you',
+       ' ',
+       activeTab, producerType, 'mine') }}
+
+  {{ renderTabPanel('pending', pendingTab,
+       'pending submission{n_s}' | replace("{n_s}", "s" if pendingTab.count != 1 else ""),
+       'Pending submissions',
+       'No pending submissions.',
+       activeTab, producerType, 'status') }}
+
+  {{ renderTabPanel('queried', queriedTab,
+       'queried submission{n_s}' | replace("{n_s}", "s" if queriedTab.count != 1 else ""),
+       'Queried submissions',
+       'No queried submissions.',
+       activeTab, producerType, 'status') }}
+
+  {{ renderTabPanel('granted', grantedTab,
+       'granted submission{n_s}' | replace("{n_s}", "s" if grantedTab.count != 1 else ""),
+       'Granted submissions',
+       'No granted submissions.',
+       activeTab, producerType, 'status') }}
+
+  {{ renderTabPanel('refused', refusedTab,
+       'refused submission{n_s}' | replace("{n_s}", "s" if refusedTab.count != 1 else ""),
+       'Refused submissions',
+       'No refused submissions.',
+       activeTab, producerType, 'status') }}
+
+  {{ renderTabPanel('cancelled', cancelledTab,
+       'cancelled submission{n_s}' | replace("{n_s}", "s" if cancelledTab.count != 1 else ""),
+       'Cancelled submissions',
+       'No cancelled submissions.',
+       activeTab, producerType, 'record') }}
+  {% else %}
+  {{ renderTabPanel('to-action', toActionTab,
+       'submission{n_s} to action' | replace("{n_s}", "s" if toActionTab.count != 1 else ""),
+       'Active submissions',
+       'You have no submissions to action.',
+       activeTab, producerType, 'own') }}
+
+  {{ renderTabPanel('completed', completedTab,
+       'completed submission{n_s}' | replace("{n_s}", "s" if completedTab.count != 1 else ""),
+       'Completed submissions',
+       'No completed submissions.',
+       activeTab, producerType, 'own') }}
+  {% endif %}
+
+</div>

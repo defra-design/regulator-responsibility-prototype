@@ -1,0 +1,68 @@
+{# ============================================================
+   Search for an organisation — option 2, manage organisation.
+
+   The journey's entry point. This is the one section of option 2 that is
+   NOT a work queue: it starts from a search for a named organisation, so
+   the certificates list template does not apply here. The search screens
+   carry over from v1 as they are, wording unchanged (screenshot,
+   22 September 2026).
+
+   Replaces this section's "[Content to go here]" placeholder.
+
+   Inputs (from the route):
+     moBase   — "/v4/manage-organisation"
+     backHref — back to the regulator index
+     errors, errorSummary — set when the search box is submitted empty
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  {{ "Error: " if errorSummary }}What is the name or ID of the organisation you want to manage? – pEPR: Regulators' Service – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkText = "Back" %}
+  {% set backLinkHref = backHref %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if errorSummary %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: errorSummary
+      }) }}
+    {% endif %}
+
+    <form method="post" action="{{ moBase }}/index">
+
+      {{ govukInput({
+        label: {
+          text: "What is the name or ID of the organisation you want to manage?",
+          isPageHeading: true,
+          classes: "govuk-label--l"
+        },
+        hint: {
+          text: "For example, Acme Org Ltd or 123 456"
+        },
+        id: "a21org-search",
+        name: "a21org-search",
+        value: data['a21org-search'],
+        spellcheck: false,
+        errorMessage: errors['a21org-search'] if errors
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}

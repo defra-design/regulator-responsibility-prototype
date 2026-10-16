@@ -1,0 +1,152 @@
+{#
+  The Cancelled tab panel on a certificates list.
+
+  Rendered by every journey that shows cancellations — main,
+  CDP migration option 2, and the shared allocation list used by the allocation
+  admin user and CDP migration option 3. The rows all come from one builder
+  (buildCancellationRows in app/lib/coc-utils.js), so the table and its data
+  have a single definition apiece and cannot drift between journeys.
+
+  ONE ROW PER CANCELLATION, not per producer. Several producers have been
+  cancelled more than once, and a row each could name only the most recent
+  reason and the most recent caseworker — which is the one thing this list
+  exists to show. It is the same grain and the same first five columns as the
+  cancelled-submissions table on the period report, so the two reconcile.
+
+  RE-SUBMISSION STATUS is the last column, and it is the status of the
+  submission the producer sent to replace this one — never the producer's own
+  status.
+
+  The tabs either side of this one are lists of PRODUCERS, one row each, so a
+  column headed for a state got read as the producer's state, which is the one
+  thing a row in a list of SUBMISSIONS cannot tell you: the producer's live
+  submission is a different row in a different tab. Naming the subject is what
+  stops that, so the heading says whose status the tag is.
+
+  It is also the column that says whether there is anything left to do. Not
+  submitted is a producer that never came back and has to be chased; Pending is
+  one waiting on a decision; Accepted is done.
+
+  ONLY THE MOST RECENT CANCELLATION CARRIES IT. That is the only row of a
+  producer's whose replacement is the submission they are actually on. An
+  earlier cancellation was replaced by one that was itself cancelled, and
+  tagging that put a second status against the same producer with nothing in it
+  for the reader — the row above already says where they got to. Those rows read
+  Cancelled, because their replacement was itself cancelled, so a producer's
+  live re-submission status is on the page once however many times it was
+  cancelled.
+
+  The tags are the shared vocabulary, so the grey Not submitted here is the same
+  tag the Not submitted tab puts against the very same submission.
+
+  No obligation and no percentage columns. Those describe a producer's whole
+  year, and a row here is one submission inside it.
+
+  In the allocation journeys this panel sits outside the config-driven table
+  that renders every other tab: its rows are submissions, not allocatable cases,
+  so it carries no checkboxes, no "Assigned to" column and no assign actions.
+
+  STYLING. v3-compact-table and app-empty-state are defined
+  inside `.v3` in _v3.scss. Every page that renders this is a v3 page, so they
+  resolve. A caller outside v3 would need those rules lifted out of that scope.
+
+  Params:
+    tab       — { data, count } from buildCancellationRows
+    activeTab — the id of the open tab; this panel hides unless it is 'cancelled'
+    downloadHref — optional; the tab's "Download list (CSV)" route. The
+                   allocation journeys pass none, so they show no link.
+#}
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+
+<div class="govuk-tabs__panel{% if params.activeTab != 'cancelled' %} govuk-tabs__panel--hidden{% endif %}" id="cancelled">
+  <p class="govuk-body-l govuk-!-margin-bottom-4">
+    <strong>{{ params.tab.count }}</strong> cancelled submission{{ "s" if params.tab.count != 1 }}
+  </p>
+
+  {% if params.downloadHref %}
+    <p class="govuk-body govuk-!-margin-bottom-4">
+      <a class="govuk-link" data-module="app-table-download" href="{{ params.downloadHref }}">Download list (CSV)</a>
+    </p>
+  {% endif %}
+
+  {% if params.tab.data and params.tab.data.length > 0 %}
+    <div class="moj-scrollable-pane" role="region" tabindex="0">
+    <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
+      <caption class="govuk-table__caption govuk-visually-hidden">Cancelled submissions, with who cancelled each one, why, and the status of the submission sent to replace it</caption>
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          {# Organisation name opens sorted ascending, which is the order the
+             rows arrive in, so the header states the sort rather than claiming
+             one the table does not have. #}
+          <th class="govuk-table__header" scope="col" aria-sort="ascending">Organisation name</th>
+          {# Not sortable: the ID is a lookup key, not an order to work in. #}
+          <th class="govuk-table__header" scope="col">Organisation ID</th>
+          <th class="govuk-table__header" scope="col" aria-sort="none" data-type="date">Date submitted</th>
+          <th class="govuk-table__header" scope="col" aria-sort="none" data-type="date">Date cancelled</th>
+          <th class="govuk-table__header" scope="col" aria-sort="none">Cancelled by</th>
+          <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="none">Reason</th>
+          <th class="govuk-table__header" scope="col" aria-sort="none">Re-submission status</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for row in params.tab.data %}
+          <tr class="govuk-table__row" data-org-id="{{ row.orgId }}">
+            {# data-sort-value, because the cell holds a LINK: without it MoJ
+               sorts this column on the href, which is the organisation ID and
+               the cancellation index — so the table opened in ID order under a
+               header claiming it was in name order, with a producer's
+               cancellations back to front.
+
+               Name only. MoJ's comparator returns 0 for a tie and Array sort is
+               stable, so a producer's own rows keep the order they arrive in —
+               newest cancellation first — when sorted by name. #}
+            <td class="govuk-table__cell" data-sort-value="{{ row.orgName }}">
+              {# THIS cancelled submission, carrying which of the producer's
+                 cancellations it is — not the producer's current submission,
+                 which is a row in one of the other tabs. #}
+              <a href="{{ row.viewUrl }}" class="govuk-link govuk-link--no-visited-state">{{ row.orgName }}</a>
+            </td>
+            <td class="govuk-table__cell">{{ row.orgId }}</td>
+            {# When this cancelled submission arrived. #}
+            <td class="govuk-table__cell" data-sort-value="{{ row.submittedDateIso }}">
+              {% if row.submittedDate %}{{ row.submittedDate }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
+            </td>
+            {# Sorts on dateIso, not on the words. "14 January 2027" sorted as
+               text puts April before January and 2027 among 2026. #}
+            <td class="govuk-table__cell" data-sort-value="{{ row.dateIso }}">
+              {% if row.date %}{{ row.date }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
+            </td>
+            <td class="govuk-table__cell" data-sort-value="{{ row.by }}">
+              {% if row.by %}{{ row.by }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
+            </td>
+            <td class="govuk-table__cell" data-sort-value="{{ row.reason }}">
+              {% if row.reason %}{{ row.reason }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
+            </td>
+            {# The re-submission's own tag, in the vocabulary every other list
+               here uses — grey not submitted, blue pending, teal accepted — so a
+               status is the same word in the same colour wherever the regulator
+               meets it. It is what tells the reader whether this cancellation
+               still needs chasing.
+
+               A superseded row reads Cancelled, in the yellow Cancelled tag:
+               the submission that replaced it was itself cancelled, which is
+               the row above it.
+
+               Sorted in the order the regulator works: nothing arrived first,
+               then waiting for a decision, then done, then the superseded rows,
+               which carry nothing to act on. #}
+            <td class="govuk-table__cell" data-sort-value="{% if not row.isLatestCancellation %}4{% elif row.replacedByStatus == 'Not submitted' %}1{% elif row.replacedByStatus == 'Pending' %}2{% else %}3{% endif %}">
+              {% if row.isLatestCancellation %}
+                {{ govukTag({ text: row.replacedByStatus, classes: row.replacedByClass + " govuk-!-font-size-16" }) }}
+              {% else %}
+                {# The submission that replaced this one was itself cancelled. #}
+                {{ govukTag({ text: "Cancelled", classes: "govuk-tag--yellow govuk-!-font-size-16" }) }}
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  {% endif %}
+</div>

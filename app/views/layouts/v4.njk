@@ -1,0 +1,52 @@
+{% extends "layouts/main.html" %}
+{% from "../" ~ version ~ "/includes/manage-registration/summary-card-comments.njk" import summaryCardComments %}
+{% from "../" ~ version ~ "/includes/changelog-modal.njk" import changelogModal %}
+{# `brandClasses` comes from lib/branding.js and is "" unless this URL is in a
+   branded folder. It carries the Defra typeface token to the whole document. #}
+{% set bodyClasses = (version ~ " " ~ brandClasses) | trim %}
+
+{# Only show the per-page "Scenario context" modal trigger when the page has populated content. #}
+{% set _hasPageScenario = false %}
+{% if currentPageScenario %}
+  {% if currentPageScenario.title or currentPageScenario.purpose or (currentPageScenario.requirements and currentPageScenario.requirements.length) %}
+    {% set _hasPageScenario = true %}
+  {% endif %}
+{% endif %}
+{% set _pageContextTrigger = '' %}
+{% if _hasPageScenario %}
+  {% set _pageContextTrigger = ' <button type="button" class="govuk-phase-banner__text-link" id="page-context-modal-trigger" aria-controls="page-context-modal">View requirements</button>' %}
+{% endif %}
+
+{# GOV.UK Frontend 6 wraps `main` in a `container` block that also renders
+   `beforeContent` (via `containerStart`) outside `main`. This layout renders
+   `beforeContent` itself, inside `main`, so `container` is overridden to stop
+   it rendering twice. Pages can still override `main`. #}
+{% block container %}
+{% block main %}
+  <div class="govuk-width-container{%- if containerClasses %} {{ containerClasses }}{% endif %}">
+    {{ govukPhaseBanner({
+      tag: {
+        html: "Prototype: &nbsp" ~ version,
+        classes: 'govuk-tag--green'
+      },
+      html: 'This is used to test new ideas and get feedback from users. <button type="button" class="govuk-phase-banner__text-link" id="changelog-modal-trigger" aria-controls="changelog-modal" style="display: none;">View page changes</button>' ~ _pageContextTrigger
+    }) }}
+    {% block beforeContent %}
+      {% set showBackLink = true %}
+      {% include version ~ "/includes/before-content.njk" %}
+    {% endblock %}
+    <main class="govuk-main-wrapper{%- if mainClasses %} {{ mainClasses }}{% endif %}" id="main-content"{%- if mainLang %} lang="{{ mainLang }}"{% endif %}>
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+{% endblock %}
+{% endblock %}
+
+{% block footer%}
+  {% if brand %}{{ super() }}{% else %}{% include version ~ "/includes/footer.njk" %}{% endif %}
+{% endblock %}
+
+{% block bodyEnd %}
+  {{ super() }}
+  {% include "includes/page-context-card.njk" %}
+{% endblock %}

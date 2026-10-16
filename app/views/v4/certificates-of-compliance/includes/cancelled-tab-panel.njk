@@ -1,0 +1,10 @@
+{# The Cancelled tab panel on the allocation certificates list.
+   Hooked into the shared tabs component through `extraTabs`; the component
+   renders the tab and leaves the panel to this include. Same macro main
+   renders, so the table cannot drift. Its rows are submissions, not
+   allocatable cases, so it carries no checkboxes and no Assigned to column.
+   No download link: the per-tab CSV stays on main and CDP only.
+   Reads cancellationsTab from the route and extraTabActiveTab from the tabs
+   component, which is the tab the page opens on. #}
+{% from "v4/macros/coc-cancelled-panel/macro.njk" import cocCancelledPanel %}
+{{ cocCancelledPanel({ tab: cancellationsTab, activeTab: extraTabActiveTab }) }}

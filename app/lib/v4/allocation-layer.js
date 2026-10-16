@@ -1,0 +1,580 @@
+// ============================================
+// V4 — ALLOCATION LAYER
+// ============================================
+//
+// What allocation adds to v4's sections, written once so every section —
+// registration, packaging data, approved and delegated people, organisation
+// details — allocates the same way. Moved from app/lib/cdp-allocation-layer.js
+// when Option 2.1 became v4 (16 Oct 2026).
+//
+// What it adds, per section:
+//   - an allocation stamp on each row: allocatedTo / allocatedToName
+//   - a seeded starting state, once per session, so the lists are not empty
+//   - the admin user's allocation panel figures and Team workload table
+//   - the admin user's "Assigned to me" tab, and the basic user's own caseload
+//     split into "To action" and "Completed"
+//   - the routes behind the list's buttons: assign to a basic user (pick a
+//     person, then confirm), assign to me, unassign, assign a number of cases
+//     to one person, and bulk distribute
+//
+// The screens behind those routes, the panel and the workload table are the
+// allocation set in app/views/v4/includes/allocation/, v4's copy of the one
+// v3's allocation explorations render.
+//
+// Persona: every v4 page runs as one of two people, held in the session
+// and switched with ?persona=admin-user or ?persona=basic-user on any page.
+// They are the same two people v3's registration, packaging data and enrolment
+// allocation explorations use.
+//
+// Exports: PERSONAS, personaMiddleware, createAllocation
+// ============================================
+
+var teamConfig = require('../../data/team-config.json')
+var workloadLib = require('./allocation-workload')
+var navigation = require('../navigation')
+
+var TEAM = 'compliance-schemes'
+var PERSONA_KEY = 'a21-persona'
+
+var PERSONAS = {
+  'admin-user': {
+    id: 'cs-tl-01',
+    name: 'Rachel Adams',
+    userName: 'Rachel Adams',
+    role: 'team-lead',
+    team: TEAM,
+    teamLabel: 'Environment Agency',
+    roleLabel: 'Admin user'
+  },
+  'basic-user': {
+    id: 'cs-cw-01',
+    name: 'Sarah Sheridan',
+    userName: 'Sarah Sheridan',
+    role: 'caseworker',
+    team: TEAM,
+    teamLabel: 'Environment Agency',
+    roleLabel: 'Basic user'
+  }
+}
+
+function basicUsers () {
+  return teamConfig.teams[TEAM].members.caseworker || []
+}
+
+function everyone () {
+  var members = teamConfig.teams[TEAM].members
+  return (members.caseworker || []).concat(members['team-lead'] || [])
+}
+
+function nameFor (id) {
+  var hit = everyone().filter(function (m) { return m.id === id })[0]
+  return hit ? hit.name : null
+}
+
+// Strip the Prototype Kit's checkbox sentinel from a selection.
+function cleanSelection (value) {
+  var selected = value
+  if (!selected) selected = []
+  if (!Array.isArray(selected)) selected = [selected]
+  return selected.filter(function (v) { return v && v !== '_unchecked' })
+}
+
+// ============================================
+// PERSONA
+// ============================================
+//
+// Mounted on the folder's base path. ?persona= switches; otherwise the session
+// keeps whoever was chosen last, defaulting to the admin user. currentUser is
+// re-asserted on every request because other journeys set it too.
+function personaMiddleware (urlBase) {
+  return function (req, res, next) {
+    var data = req.session.data
+    if (PERSONAS[req.query.persona]) data[PERSONA_KEY] = req.query.persona
+    // The certificates pages carry the persona in their path, as the CSoC
+    // allocation journey does, so the path decides there.
+    var inPath = req.path.match(/\/(admin-user|basic-user)(\/|$)/)
+    if (inPath) data[PERSONA_KEY] = inPath[1]
+    if (!PERSONAS[data[PERSONA_KEY]]) data[PERSONA_KEY] = 'admin-user'
+    var persona = data[PERSONA_KEY]
+    var user = PERSONAS[persona]
+    var current = data.currentUser
+    if (!current || current.id !== user.id || current.role !== user.role) {
+      data.currentUser = Object.assign({}, user)
+    }
+    res.locals.currentUser = data.currentUser
+    // The account menu was built before this ran, from whoever was signed in
+    // then, so build it again for this persona.
+    res.locals.accountNavigation = navigation.buildAccountNavigation(data.currentUser)
+    res.locals.a21 = {
+      persona: persona,
+      isAdmin: persona === 'admin-user',
+      base: urlBase
+    }
+    next()
+  }
+}
+
+function isAdmin (req) {
+  return req.session.data[PERSONA_KEY] !== 'basic-user'
+}
+
+// ============================================
+// ONE SECTION'S ALLOCATION
+// ============================================
+//
+// config:
+//   key              short name, used in the session keys: a21-<key>-*
+//   urlBase          the section's folder URL, e.g. /v4/registration
+//   listPage         the list page's name in that folder, e.g. 'index'
+//   idField          the field that identifies a case on a row
+//   rowLabelField    the field that names a case on the assign screen
+//   idLabel          column heading for the ID column on the assign screen
+//   idColumnField    the field shown in that column, when it is not idField
+//   nameLabel        column heading for rowLabelField on the assign screen
+//   statusField      the field holding the row's status
+//   poolStatus       the status the admin user allocates from: 'Pending'
+//   activeStatuses   statuses that are still work: on "To action" and
+//                    counted as active in the workload
+//   workloadColumns  [{ key, label, status }] — one per status tab
+//   workloadCaption  visually-hidden caption for the Team workload table
+//   headlineHeading  heading above the To assign / Assigned figures
+//   subNavParam      query parameter the list's sub-navigation uses, or null
+//   defaultSubNav    the sub-navigation value when none is given
+//   allRows(req)     every row the section has, every lane, decisions applied
+//   rowsFor(req, v)  the rows on one sub-navigation lane
+function createAllocation (config) {
+  var keys = {
+    ALLOCATIONS: 'a21-' + config.key + '-allocations',
+    SUCCESS: 'a21-' + config.key + '-allocation-success',
+    ERROR: 'a21-' + config.key + '-assign-error',
+    PENDING_ASSIGN: 'a21-' + config.key + '-pending-assignment',
+    BULK: 'a21-' + config.key + '-bulk'
+  }
+
+  var subNavParam = config.subNavParam || null
+
+  // The workflow shape the shared allocation screens read.
+  var wf = {
+    idField: config.idField,
+    rowLabelField: config.rowLabelField,
+    idLabel: config.idLabel,
+    idColumnField: config.idColumnField,
+    nameLabel: config.nameLabel,
+    subNav: subNavParam ? { param: subNavParam } : null,
+    workloadColumns: config.workloadColumns,
+    workloadRowAction: true,
+    workloadCaption: config.workloadCaption,
+    // The caseworking processes' wording for the banners and buttons, as the
+    // registration, packaging data and enrolment explorations use it.
+    copy: {
+      assignBannerSuffix: '',
+      alreadyAssignedSuffix: '.',
+      selfAssignBannerLink: false,
+      mineUnassignLabel: 'Unassign'
+    }
+  }
+
+  function lane (value) {
+    if (!subNavParam) return null
+    return config.normaliseSubNav ? config.normaliseSubNav(value) : (value || config.defaultSubNav)
+  }
+
+  function listUrl (subNavValue, tab) {
+    var params = []
+    if (subNavParam && subNavValue) params.push(subNavParam + '=' + encodeURIComponent(subNavValue))
+    if (tab) params.push('tab=' + tab)
+    return config.urlBase + '/' + config.listPage + (params.length ? '?' + params.join('&') : '')
+  }
+
+  function statusOf (row) {
+    return row[config.statusField]
+  }
+
+  // Once per session: about half of each lane's pending cases are assigned —
+  // the first ten to the basic user persona, the rest round-robin across the
+  // others — so there is work to allocate and work already being carried.
+  function seed (req) {
+    if (req.session.data[keys.ALLOCATIONS]) return
+    var people = basicUsers()
+    var allocations = {}
+    var pool = config.allRows(req)
+      .filter(function (r) { return statusOf(r) === config.poolStatus })
+      .sort(function (a, b) { return String(a[config.rowLabelField]).localeCompare(String(b[config.rowLabelField])) })
+    var others = people.slice(1)
+    var assigned = 0
+    pool.forEach(function (row, i) {
+      if (i % 2 === 1) return
+      var target = assigned < 10 || others.length === 0 ? people[0] : others[(assigned - 10) % others.length]
+      allocations[row[config.idField]] = target.id
+      assigned++
+    })
+    // Every other active status is already in someone's hands: a query, say,
+    // is raised by the person reviewing the case.
+    config.activeStatuses.forEach(function (status) {
+      if (status === config.poolStatus) return
+      config.allRows(req)
+        .filter(function (r) { return statusOf(r) === status })
+        .forEach(function (row, i) { allocations[row[config.idField]] = people[i % people.length].id })
+    })
+    req.session.data[keys.ALLOCATIONS] = allocations
+  }
+
+  function allocations (req) {
+    seed(req)
+    return req.session.data[keys.ALLOCATIONS] || {}
+  }
+
+  // The allocation stamp on each row.
+  function stamp (req, rows) {
+    var bag = allocations(req)
+    return rows.map(function (row) {
+      var id = bag[row[config.idField]] || null
+      return Object.assign({}, row, { allocatedTo: id, allocatedToName: id ? nameFor(id) : null })
+    })
+  }
+
+  function workload (rows, people, bag) {
+    return workloadLib.workloadFor(rows, bag, people, {
+      idField: config.idField,
+      columns: config.workloadColumns,
+      statusField: config.statusField,
+      activeStatuses: config.activeStatuses
+    })
+  }
+
+  function unallocatedPool (rows) {
+    return rows.filter(function (r) { return statusOf(r) === config.poolStatus && !r.allocatedTo })
+  }
+
+  // ------------------------------------------
+  // What a list page needs. `rows` are the lane's rows, already stamped.
+  // ------------------------------------------
+  function listLocals (req, rows, subNavValue) {
+    var user = req.session.data.currentUser || {}
+    var admin = isAdmin(req)
+    var mine = rows.filter(function (r) { return r.allocatedTo === user.id })
+
+    var locals = {
+      allocWf: wf,
+      allocListUrl: listUrl(subNavValue),
+      allocActionBase: config.urlBase,
+      currentUserId: user.id,
+      mineTab: { data: mine, count: mine.length }
+    }
+
+    // The basic user's own caseload: work still to do, then work done.
+    var isActive = function (r) { return config.activeStatuses.indexOf(statusOf(r)) !== -1 }
+    locals.toActionTab = { data: mine.filter(isActive), count: mine.filter(isActive).length }
+    var done = mine.filter(function (r) { return !isActive(r) })
+    locals.completedTab = { data: done, count: done.length }
+
+    if (admin) {
+      var bag = allocations(req)
+      var pool = rows.filter(function (r) { return statusOf(r) === config.poolStatus })
+      var assignedInPool = pool.filter(function (r) { return !!r.allocatedTo }).length
+      var people = workload(rows, basicUsers(), bag)
+        .sort(function (a, b) { return b.awaitingReview - a.awaitingReview })
+      var me = workload(rows, [{ id: user.id, name: user.name }], bag)[0]
+      var totals = {}
+      config.workloadColumns.forEach(function (col) {
+        totals[col.key] = people.reduce(function (n, p) { return n + (p[col.key] || 0) }, 0) + (me[col.key] || 0)
+      })
+      Object.assign(locals, {
+        wf: wf,
+        subNavValue: subNavValue,
+        headlineHeading: config.headlineHeading,
+        allocationStats: { toAllocate: pool.length - assignedInPool, inProgress: assignedInPool },
+        caseworkerAllocations: people,
+        myAllocation: me,
+        workloadTotals: totals,
+        showDistributeButton: true,
+        distributeHref: config.urlBase + '/distribute-settings' + (subNavParam ? '?' + subNavParam + '=' + encodeURIComponent(subNavValue) : ''),
+        assignCountBase: config.urlBase + '/assign-count'
+      })
+    }
+
+    locals.allocSuccess = req.session.data[keys.SUCCESS] || null
+    delete req.session.data[keys.SUCCESS]
+    locals.allocError = req.session.data[keys.ERROR] || null
+    delete req.session.data[keys.ERROR]
+    return locals
+  }
+
+  // ------------------------------------------
+  // What a detail page needs for one case.
+  // ------------------------------------------
+  function detailLocals (req, id) {
+    var user = req.session.data.currentUser || {}
+    var assignee = allocations(req)[id] || null
+    return {
+      allocatedToName: assignee ? nameFor(assignee) : null,
+      isMine: !!assignee && assignee === user.id,
+      // The admin user can decide any case; a basic user only their own.
+      canDecide: isAdmin(req) || (!!assignee && assignee === user.id)
+    }
+  }
+
+  // ------------------------------------------
+  // Routes behind the list's buttons and panel
+  // ------------------------------------------
+  function register (router, routeBase) {
+    function laneRows (req, value) {
+      return stamp(req, config.rowsFor(req, value))
+    }
+
+    function backToList (req, res, value, tab) {
+      res.redirect(listUrl(value, encodeURIComponent(tab || 'pending')))
+    }
+
+    // Assign to a basic user, step 1: remember the selection.
+    router.post(routeBase + '/assign-to-basic-user', function (req, res) {
+      var value = lane(req.body[subNavParam])
+      var selected = cleanSelection(req.body['selected-orgs'])
+      var bag = allocations(req)
+      if (!selected.length) {
+        req.session.data[keys.ERROR] = { action: 'assign-caseworker', problem: 'empty' }
+        return backToList(req, res, value, req.body.tab)
+      }
+      var taken = selected.filter(function (id) { return !!bag[id] })
+      if (taken.length) {
+        req.session.data[keys.ERROR] = { action: 'assign-caseworker', problem: 'already-assigned', count: taken.length }
+        return backToList(req, res, value, req.body.tab)
+      }
+      req.session.data[keys.PENDING_ASSIGN] = { ids: selected, lane: value, tab: req.body.tab }
+      res.redirect(config.urlBase + '/assign-to-basic-user')
+    })
+
+    function pickerLocals (req) {
+      var pending = req.session.data[keys.PENDING_ASSIGN]
+      if (!pending || !pending.ids || !pending.ids.length) return null
+      var rows = stamp(req, config.allRows(req))
+      var bag = allocations(req)
+      var load = {}
+      workload(rows, basicUsers(), bag).forEach(function (w) { load[w.id] = w })
+      return {
+        wf: wf,
+        selectedRecords: pending.ids.map(function (id) {
+          return rows.filter(function (r) { return r[config.idField] === id })[0]
+        }).filter(Boolean),
+        selectedCount: pending.ids.length,
+        members: basicUsers().map(function (m) {
+          var w = load[m.id] || { awaitingReview: 0, totalAllocated: 0 }
+          return { id: m.id, name: m.name, region: m.region || null, awaitingReview: w.awaitingReview, totalAllocated: w.totalAllocated }
+        }),
+        subNavValue: pending.lane,
+        cancelHref: listUrl(pending.lane, pending.tab || 'pending'),
+        confirmUrl: config.urlBase + '/assign-to-basic-user/confirm',
+        version: 'v4'
+      }
+    }
+
+    // Step 2: pick the person.
+    router.get(routeBase + '/assign-to-basic-user', function (req, res) {
+      var locals = pickerLocals(req)
+      if (!locals) return res.redirect(listUrl(lane()))
+      res.render('v4/includes/allocation/assign-to-basic-user.njk', locals)
+    })
+
+    // Step 3: apply it.
+    router.post(routeBase + '/assign-to-basic-user/confirm', function (req, res) {
+      var pending = req.session.data[keys.PENDING_ASSIGN]
+      if (!pending || !pending.ids || !pending.ids.length) return res.redirect(listUrl(lane()))
+      var memberId = req.body['assign-to']
+      var valid = basicUsers().some(function (m) { return m.id === memberId })
+      if (!valid) {
+        var locals = pickerLocals(req)
+        locals.errors = {
+          summary: [{ text: 'Select a basic user', href: '#assign-to' }],
+          assignTo: { text: 'Select a basic user' }
+        }
+        return res.render('v4/includes/allocation/assign-to-basic-user.njk', locals)
+      }
+      var bag = allocations(req)
+      pending.ids.forEach(function (id) { bag[id] = memberId })
+      req.session.data[keys.ALLOCATIONS] = bag
+      req.session.data[keys.SUCCESS] = { type: 'assign', count: pending.ids.length, memberName: nameFor(memberId) }
+      delete req.session.data[keys.PENDING_ASSIGN]
+      backToList(req, res, pending.lane, pending.tab)
+    })
+
+    // Unassign: back to the pool.
+    router.post(routeBase + '/unassign', function (req, res) {
+      var value = lane(req.body[subNavParam])
+      var selected = cleanSelection(req.body['selected-orgs'])
+      var bag = allocations(req)
+      if (!selected.length) {
+        req.session.data[keys.ERROR] = { action: 'unassign', problem: 'empty' }
+        return backToList(req, res, value, req.body.tab)
+      }
+      var held = selected.filter(function (id) { return !!bag[id] })
+      if (!held.length) {
+        req.session.data[keys.ERROR] = { action: 'unassign', problem: 'already-unassigned', count: selected.length }
+        return backToList(req, res, value, req.body.tab)
+      }
+      held.forEach(function (id) { delete bag[id] })
+      req.session.data[keys.ALLOCATIONS] = bag
+      req.session.data[keys.SUCCESS] = { type: 'unassign', count: held.length }
+      backToList(req, res, value, req.body.tab)
+    })
+
+    // Assign to me: only cases nobody holds.
+    router.post(routeBase + '/assign-to-me', function (req, res) {
+      var user = req.session.data.currentUser || {}
+      var value = lane(req.body[subNavParam])
+      var selected = cleanSelection(req.body['selected-orgs'])
+      var bag = allocations(req)
+      if (!selected.length) {
+        req.session.data[keys.ERROR] = { action: 'assign-me', problem: 'empty' }
+        return backToList(req, res, value, req.body.tab)
+      }
+      var toOther = selected.filter(function (id) { return bag[id] && bag[id] !== user.id })
+      var toSelf = selected.filter(function (id) { return bag[id] === user.id })
+      if (toOther.length || toSelf.length) {
+        req.session.data[keys.ERROR] = {
+          action: 'assign-me',
+          problem: 'already-assigned',
+          count: toOther.length + toSelf.length,
+          reason: toOther.length ? 'other' : 'self'
+        }
+        return backToList(req, res, value, req.body.tab)
+      }
+      selected.forEach(function (id) { bag[id] = user.id })
+      req.session.data[keys.ALLOCATIONS] = bag
+      req.session.data[keys.SUCCESS] = { type: 'self-assign', count: selected.length }
+      backToList(req, res, value, req.body.tab)
+    })
+
+    // Assign a number of pending cases to one person, from the Team workload table.
+    function countLocals (req, memberId, value) {
+      var member = basicUsers().filter(function (m) { return m.id === memberId })[0]
+      if (!member) return null
+      var rows = laneRows(req, value)
+      var mineNow = workload(rows, [member], allocations(req))[0] || { awaitingReview: 0 }
+      return {
+        wf: wf,
+        memberId: member.id,
+        memberName: member.name,
+        subNavValue: value,
+        poolCount: unallocatedPool(rows).length,
+        currentCaseload: mineNow.awaitingReview,
+        formAction: config.urlBase + '/assign-count',
+        cancelHref: listUrl(value, 'pending'),
+        version: 'v4'
+      }
+    }
+
+    router.get(routeBase + '/assign-count', function (req, res) {
+      var value = lane(req.query[subNavParam])
+      var locals = countLocals(req, req.query.member, value)
+      if (!locals) return res.redirect(listUrl(value))
+      res.render('v4/includes/allocation/assign-count.njk', locals)
+    })
+
+    router.post(routeBase + '/assign-count', function (req, res) {
+      var value = lane(req.body[subNavParam])
+      var locals = countLocals(req, req.body.member, value)
+      if (!locals) return res.redirect(listUrl(value))
+      var raw = String(req.body['assign-count'] || '').trim()
+      var count = parseInt(raw, 10)
+      var error = null
+      if (raw === '' || isNaN(count)) error = 'Enter how many submissions to assign'
+      else if (count < 1) error = 'Enter a number of 1 or more'
+      else if (count > locals.poolCount) {
+        error = 'There ' + (locals.poolCount === 1 ? 'is' : 'are') + ' only ' + locals.poolCount +
+          ' pending submission' + (locals.poolCount === 1 ? '' : 's') + ' to allocate'
+      }
+      if (error) {
+        locals.errors = { summary: [{ text: error, href: '#assign-count' }], count: { text: error } }
+        locals.countValue = raw
+        return res.render('v4/includes/allocation/assign-count.njk', locals)
+      }
+      var bag = allocations(req)
+      var pool = unallocatedPool(laneRows(req, value)).slice(0, count)
+      pool.forEach(function (r) { bag[r[config.idField]] = locals.memberId })
+      req.session.data[keys.ALLOCATIONS] = bag
+      req.session.data[keys.SUCCESS] = { type: 'assign', count: pool.length, memberName: locals.memberName }
+      backToList(req, res, value, 'pending')
+    })
+
+    // Bulk distribute the lane's unassigned pending cases: how many each, then review.
+    router.get(routeBase + '/distribute-settings', function (req, res) {
+      var value = lane(req.query[subNavParam] || (req.session.data[keys.BULK] || {}).lane)
+      req.session.data[keys.BULK] = { lane: value }
+      var rows = laneRows(req, value)
+      var people = basicUsers()
+      var load = workload(rows, people, allocations(req))
+      res.render('v4/includes/allocation/distribute-settings.njk', {
+        wf: wf,
+        teamMembers: people.map(function (m, i) {
+          return { name: m.name, id: m.id, currentWorkload: load[i] ? load[i].totalAllocated : 0 }
+        }),
+        unallocatedCount: unallocatedPool(rows).length,
+        statusCaption: config.headlineHeading,
+        formAction: config.urlBase + '/distribute-settings',
+        backHref: listUrl(value, 'pending'),
+        version: 'v4'
+      })
+    })
+
+    router.post(routeBase + '/distribute-settings', function (req, res) {
+      var bulk = req.session.data[keys.BULK] || {}
+      // No lane in hand means the settings page was never opened: start again.
+      if (!bulk.lane && subNavParam) return res.redirect(listUrl(lane()))
+      var people = basicUsers()
+      var counts = {}
+      people.forEach(function (m) { counts[m.id] = parseInt(req.body['count-' + m.id], 10) || 0 })
+      var pool = unallocatedPool(laneRows(req, bulk.lane))
+      var proposed = {}
+      var i = 0
+      people.forEach(function (m) {
+        for (var n = 0; n < counts[m.id] && i < pool.length; n++, i++) {
+          proposed[pool[i][config.idField]] = m.id
+        }
+      })
+      req.session.data[keys.BULK] = { lane: bulk.lane, counts: counts, proposed: proposed }
+      res.redirect(config.urlBase + '/distribute-review')
+    })
+
+    router.get(routeBase + '/distribute-review', function (req, res) {
+      var bulk = req.session.data[keys.BULK] || {}
+      if (!bulk.proposed) return res.redirect(listUrl(lane()))
+      var counts = bulk.counts || {}
+      var reviewData = basicUsers().map(function (m) { return { name: m.name, casesToAssign: counts[m.id] || 0 } })
+      res.render('v4/includes/allocation/distribute-review.njk', {
+        wf: wf,
+        reviewData: reviewData,
+        totalToAssign: reviewData.reduce(function (n, r) { return n + r.casesToAssign }, 0),
+        settingsHref: config.urlBase + '/distribute-settings',
+        formAction: config.urlBase + '/distribute-review',
+        version: 'v4'
+      })
+    })
+
+    router.post(routeBase + '/distribute-review', function (req, res) {
+      var bulk = req.session.data[keys.BULK] || {}
+      if (!bulk.proposed) return res.redirect(listUrl(lane()))
+      var proposed = bulk.proposed || {}
+      var bag = allocations(req)
+      Object.assign(bag, proposed)
+      req.session.data[keys.ALLOCATIONS] = bag
+      req.session.data[keys.SUCCESS] = { type: 'distribute', count: Object.keys(proposed).length }
+      delete req.session.data[keys.BULK]
+      backToList(req, res, bulk.lane, 'pending')
+    })
+  }
+
+  return {
+    wf: wf,
+    stamp: stamp,
+    listLocals: listLocals,
+    detailLocals: detailLocals,
+    register: register
+  }
+}
+
+module.exports = {
+  PERSONAS: PERSONAS,
+  personaMiddleware: personaMiddleware,
+  isAdmin: isAdmin,
+  createAllocation: createAllocation
+}

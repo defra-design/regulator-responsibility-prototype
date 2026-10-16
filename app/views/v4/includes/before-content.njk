@@ -1,0 +1,25 @@
+{# GRID #}
+<div class="govuk-grid-row">
+    {# BACK LINK #}
+    {% if showBackLink %}
+        <div class="govuk-grid-column-one-half">
+            {{ govukBackLink({
+                text: backLinkText or "Back",
+                href: backLinkHref or "javascript:history.back()",
+                classes: "govuk-!-display-inline-block"
+            }) }} 
+        </div>
+    {% endif %}
+    {# LANGUAGE SELECTOR #}
+    {% if showBackLink %}
+    <div class="govuk-grid-column-one-half">
+        {% include version ~ "/includes/language-selector.njk" %}
+    </div>
+    {% else %}
+        <div class="govuk-grid-column-full">
+            {% include version ~ "/includes/language-selector.njk" %}
+        </div>
+    {% endif %}
+</div>
+
+{# Create a v1 to stress test the versioning approach created #}

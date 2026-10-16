@@ -1,0 +1,25 @@
+{# ============================================================
+   Basic user — certificate details.
+   Renders the certificate details body main renders, with the activity
+   timeline; only the
+   back link is this page's own. Action buttons (Accept / Cancel) render on the basic user's own cases.
+   See v3/includes/detail-body.njk.
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  {{ cert.orgName }} – {{ "Certificate" if cert.type != "compliance-scheme" else "Statement" }} of compliance – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back to all submissions",
+    href: "/" + version + "/certificates-of-compliance/basic-user/certificates"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  {% set showActivity = true %}
+  {% include "v4/includes/detail-body.njk" %}
+{% endblock %}

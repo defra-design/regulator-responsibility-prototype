@@ -1,0 +1,170 @@
+{# ============================================================
+   Search panel — shared across every v3 allocation list.
+
+   A moj-search input that submits via GET, with a server-rendered results
+   table. Where the workflow ships a client-side dataset the v3-search module
+   takes over as soon as the user types; without JS the GET fallback stands.
+
+   The results table renders its cells through the same shared cell macros the
+   main list uses, so a status tag or an empty state looks the same in both.
+
+   Expects (from the calling page / route):
+     wf                workflow config — searchParam, searchLabel, idField,
+                       idParam, searchColumns
+     pagePath          form action (GET URL of the list page)
+     detailBasePath    URL of the detail page
+     dataSourceId      unique id for the input and the inline dataset
+     searchTerm        current search term
+     searchResults     server-side filtered rows
+     activeTab
+   Optional:
+     subNavValue       current sub-nav selection, preserved across the search
+     activeView        'all' | 'mine', on workflows whose config sets
+                       hasViewParam
+     searchError       true when Search was submitted with an empty box
+     searchData        dataset for the client-side filter
+     searchAllocationActions  add Assigned to / Action columns to the results:
+                       an unassigned case gets Assign (POSTs the single id into
+                       the assign picker), an assigned one gets Unassign
+     searchActionBase  base URL those action forms POST to
+   ============================================================ #}
+
+{% import "v4/includes/allocation/_table-cells.njk" as cells with context %}
+
+{% set _clearHref = pagePath + "?tab=" + activeTab %}
+{% if wf.hasViewParam %}
+  {% set _clearHref = _clearHref + "&view=" + activeView %}
+{% endif %}
+{% if subNavValue and wf.subNav %}
+  {% set _clearHref = _clearHref + "&" + wf.subNav.param + "=" + subNavValue %}
+{% endif %}
+
+{% if searchError %}
+  {{ govukErrorSummary({
+    titleText: "There is a problem",
+    errorList: [
+      { text: wf.searchErrorText, href: "#" + dataSourceId + "-input" }
+    ]
+  }) }}
+{% endif %}
+
+<div class="v3-search-panel govuk-!-margin-bottom-4">
+  <search class="moj-search v3-search-flush">
+    {# Explicit action drops any hash from the current URL (tabs set
+       location.hash on click) so submitting Search lands at the top instead of
+       jumping to the tab panel anchor. #}
+    <form method="get" action="{{ pagePath }}">
+      <input type="hidden" name="tab" value="{{ activeTab }}">
+      {% if wf.hasViewParam %}
+        <input type="hidden" name="view" value="{{ activeView }}">
+      {% endif %}
+      {% if subNavValue and wf.subNav %}
+        <input type="hidden" name="{{ wf.subNav.param }}" value="{{ subNavValue }}">
+      {% endif %}
+      {% set mojSearchButton %}
+        {{ govukButton({
+          text: "Search",
+          classes: "moj-search__button"
+        }) }}
+      {% endset %}
+      {{ govukInput({
+        inputWrapper: { classes: "moj-search__input-wrapper" },
+        formGroup: { afterInput: { html: mojSearchButton } },
+        id: dataSourceId + "-input",
+        name: wf.searchParam,
+        type: "search",
+        value: searchTerm,
+        classes: "moj-search__input",
+        label: {
+          text: wf.searchLabel,
+          classes: "moj-search__label govuk-!-font-weight-bold"
+        },
+        errorMessage: { text: wf.searchErrorText } if searchError else undefined,
+        attributes: {
+          spellcheck: "false",
+          autocomplete: "off"
+        }
+      }) }}
+    </form>
+  </search>
+
+  {# Inline dataset for the client-side substring search, filtered server-side
+     to the current scope so we only ship what is relevant. #}
+  {% if searchData %}
+    <script type="application/json" id="{{ dataSourceId }}">{{ searchData | dump | safe }}</script>
+  {% endif %}
+
+  {# Live results container — the search module overwrites this as soon as the
+     user types. Server-rendered fallback below for no-JS. #}
+  <div data-results>
+    {% if searchTerm %}
+      <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+        {{ searchResults | length }} result{{ "s" if searchResults | length != 1 }} for "<strong>{{ searchTerm }}</strong>".
+        <a href="{{ _clearHref }}" class="govuk-link govuk-!-margin-left-2">Clear search</a>
+      </p>
+      {% if searchResults | length > 0 %}
+        <div class="moj-scrollable-pane" role="region" tabindex="0">
+          <table class="govuk-table{% if wf.searchTableCompact %} v3-compact-table{% endif %} govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+            <caption class="govuk-table__caption govuk-visually-hidden">Search results</caption>
+            <thead class="govuk-table__head">
+              <tr class="govuk-table__row">
+                {% for col in searchColumns %}
+                  <th class="govuk-table__header" scope="col">{{ col.label }}</th>
+                {% endfor %}
+                {% if searchAllocationActions %}
+                  <th class="govuk-table__header" scope="col">Assigned to</th>
+                  <th class="govuk-table__header" scope="col">Action</th>
+                {% endif %}
+              </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+              {% for row in searchResults %}
+                <tr class="govuk-table__row">
+                  {% for col in searchColumns %}{{ cells.renderCell(row, col, detailBasePath, wf) }}{% endfor %}
+                  {% if searchAllocationActions %}
+                    {# A cancelled submission keeps the name of whoever cancelled it —
+                       they were the one working it. The action is a different matter:
+                       it belongs to the producer's live case only, or a producer with
+                       three submissions offers Assign three times, twice on
+                       submissions nobody can work. #}
+                    <td class="govuk-table__cell">
+                      {% if row.assignedToName %}
+                        {{ row.assignedToName }}
+                      {% elif row.isLiveSubmission %}
+                        <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Unassigned</span>
+                      {% else %}
+                        <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Not applicable</span>
+                      {% endif %}
+                    </td>
+                    <td class="govuk-table__cell">
+                      {# Single-case action reusing the bulk handlers: Assign feeds one
+                         id into the assign picker; Unassign posts into the inline
+                         unassign handler (no reason screen, banner on return). #}
+                      {% if not row.isLiveSubmission %}
+                        <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Not applicable</span>
+                      {% elif row.allocatedTo %}
+                        <form method="post" action="{{ searchActionBase }}/unassign" novalidate>
+                          <input type="hidden" name="{{ wf.subNav.param }}" value="{{ subNavValue }}">
+                          <input type="hidden" name="selected-orgs" value="{{ row[wf.idField] }}">
+                          <button type="submit" class="v3-link-button">Unassign<span class="govuk-visually-hidden"> {{ row[wf.rowLabelField or 'orgName'] }}</span></button>
+                        </form>
+                      {% else %}
+                        <form method="post" action="{{ searchActionBase }}/assign-to-basic-user" novalidate>
+                          <input type="hidden" name="{{ wf.subNav.param }}" value="{{ subNavValue }}">
+                          <input type="hidden" name="selected-orgs" value="{{ row[wf.idField] }}">
+                          <button type="submit" class="v3-link-button">Assign<span class="govuk-visually-hidden"> {{ row[wf.rowLabelField or 'orgName'] }}</span></button>
+                        </form>
+                      {% endif %}
+                    </td>
+                  {% endif %}
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">{{ wf.searchNoResultsText }}</p>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>

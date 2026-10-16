@@ -1,0 +1,113 @@
+{# ============================================================
+   2.1 regulator index — the services, in a choice of layout.
+
+   Design options for the regulator index, compared at
+   /docs/cdp-across-journeys/design-options/regulator-index-layout-design-options.
+   The seven services and their descriptions are option 2's, word for word
+   (regulator-index.njk); only the layout differs.
+
+   Import with context, so version and a21 resolve. The folder's base URL is
+   built here: a page's own {% set base %} sits inside its content block, and
+   an imported macro cannot see block-scoped variables.
+     {% import "v4/includes/service-links.njk" as services with context %}
+     {{ services.render("cards-links") }}    option C, MoJ cards with several links (live on regulator-index)
+     {{ services.render("service-list") }}   option A, links in a three-column grid
+     {{ services.render("cards") }}          option B, MoJ cards, one link each
+
+   Option C splits each submission service into its areas of work: the
+   current year and pending submissions, and previous years. Previous years
+   is where reports live, so there is no separate reports link. Only the
+   first has pages yet; previous years is a placeholder (href "#") until
+   that journey is built.
+
+   Each service name is a level 2 heading, so the page can be scanned by
+   heading. The visible page heading stays hidden, as on option 2. Both lists
+   carry role="list": with their bullets removed, Safari would not otherwise
+   announce them as lists.
+   ============================================================ #}
+
+{% macro render(layout) %}
+  {% set base = "/" + version + "" %}
+  {% set _services = [
+    { href: base + "/manage-account/index", section: "account", name: "Manage your account", description: "Add or remove team members from your account" },
+    { href: base + "/approved-persons/index", section: "people", title: "Approved and delegated people", name: "Manage applications for approved and delegated people", description: "View, accept or reject applications for approved and delegated persons", links: [ { href: base + "/approved-persons/index", text: "Review current submissions" }, { href: "#", text: "View previous years" }, { href: base + "/manage-organisation/index", text: "Removing approved/delegated people" }, { href: base + "/manage-organisation/index", text: "Nominating a new approved/delegated person" } ] },
+    { href: base + "/registration/index", section: "submissions", title: "Registration", name: "Manage registration submissions", description: "View, accept or reject registration application submissions", links: [ { href: base + "/registration/index", text: "Review current submissions" }, { href: "#", text: "View previous years" } ] },
+    { href: base + "/packaging-data/index", section: "submissions", title: "Packaging", name: "Manage packaging data submissions", description: "View, accept or reject packaging data submissions", links: [ { href: base + "/packaging-data/index", text: "Review current submissions" }, { href: "#", text: "View previous years" } ] },
+    { href: base + "/manage-organisation/index", name: "Manage organisation and their approved person", description: "Remove or invite approved persons" },
+    { href: base + "/certificates-of-compliance/" + a21.persona + "/certificates" + ("#pending" if a21.isAdmin else ""), section: "submissions", title: "Certificates and statements of compliance", name: "View certificates and statements of compliance", description: "View, accept or cancel certificates and statements of compliance", links: [ { href: base + "/certificates-of-compliance/" + a21.persona + "/certificates" + ("#pending" if a21.isAdmin else ""), text: "Review current submissions" }, { href: "#", text: "View previous years" } ] }
+  ] %}
+
+  {% if layout == "cards-links" %}
+    {# Option C — MoJ cards in sections, each under a level 2 heading, so the
+       card names are level 3. Manage your account fits neither section, so it
+       sits on its own under a placeholder heading.
+       Here the links carry the actions, so a submission card's title is a
+       noun (title), not option 2's verb-led name. Organisation details has
+       no section, so option C leaves it out: regulators no longer review
+       those submissions. Manage organisation has no section either: its
+       remove and nominate journeys are links on the approved and delegated
+       people card instead. The cards carry no description: the title and the
+       links say enough.
+       A service with several areas of work lists a link
+       to each, so the card itself is not a link. A service with one
+       destination keeps the clickable card. Each repeated link names its
+       service in visually hidden text. #}
+    {% set _sections = [
+      { key: "submissions", heading: "Submissions" },
+      { key: "people", heading: "People applications" },
+      { key: "account", heading: "[Heading]" }
+    ] %}
+    {% for g in _sections %}
+      <h2 class="govuk-heading-l">{{ g.heading }}</h2>
+      <ul class="govuk-grid-row app-card-group" role="list">
+        {% for s in _services %}{% if s.section == g.key %}
+          <li class="govuk-grid-column-one-third app-card-group__item">
+            {% if s.links %}
+              <div class="app-card">
+                <h3 class="govuk-heading-m app-card__heading">{{ s.title or s.name }}</h3>
+                <ul class="govuk-list app-card__links" role="list">
+                  {% for l in s.links %}
+                    <li><a class="govuk-link govuk-link--no-visited-state" href="{{ l.href }}">{{ l.text }}<span class="govuk-visually-hidden">: {{ s.title or s.name }}</span></a></li>
+                  {% endfor %}
+                </ul>
+              </div>
+            {% else %}
+              <div class="app-card app-card--clickable">
+                <h3 class="govuk-heading-m app-card__heading">
+                  <a class="govuk-link govuk-link--no-visited-state app-card__link" href="{{ s.href }}">{{ s.name }}</a>
+                </h3>
+              </div>
+            {% endif %}
+          </li>
+        {% endif %}{% endfor %}
+      </ul>
+    {% endfor %}
+  {% elif layout == "cards" %}
+    {# Option B — MoJ card, clickable: the whole card is the link's target. #}
+    <ul class="govuk-grid-row app-card-group" role="list">
+      {% for s in _services %}
+        <li class="govuk-grid-column-one-third app-card-group__item">
+          <div class="app-card app-card--clickable">
+            <h2 class="govuk-heading-m app-card__heading">
+              <a class="govuk-link govuk-link--no-visited-state app-card__link" href="{{ s.href }}">{{ s.name }}</a>
+            </h2>
+            <p class="govuk-body app-card__description">{{ s.description }}</p>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    {# Option A — a keyline above each service, the name as a bold link with a
+       chevron, the description beneath. #}
+    <ul class="govuk-grid-row app-service-list" role="list">
+      {% for s in _services %}
+        <li class="govuk-grid-column-one-third app-service-list__item">
+          <h2 class="govuk-heading-s app-service-list__heading">
+            <a class="govuk-link govuk-link--no-visited-state app-service-list__link" href="{{ s.href }}">{{ s.name }}</a>
+          </h2>
+          <p class="govuk-body app-service-list__description">{{ s.description }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endmacro %}

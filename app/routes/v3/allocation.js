@@ -41,17 +41,13 @@ var COMPLIANCE_YEAR = '2026'
 // ============================================
 //
 // Everything from here to module.exports is one CSoC allocation journey,
-// built by createCsocAllocation(opts). The prototype runs two of them:
+// built by createCsocAllocation(opts). v3 runs one of them, the CSoC
+// allocation journey at /v3/certificates-of-compliance/allocation (registered
+// by registerM3AllocationRoutes). Option 2.1 ran a second instance until it
+// became v4 (16 Oct 2026); v4 now has its own copy of this file at
+// app/routes/v4/certificates-of-compliance.js.
 //
-//   - the CSoC allocation journey at /v3/certificates-of-compliance/allocation
-//     (the default instance, registered by registerM3AllocationRoutes)
-//   - Option 2.1's certificates at
-//     /v3/cdp-migration__allocation/certificates-of-compliance, with its own
-//     session keys and only the admin user and basic user journeys
-//
-// Both render the same templates and the same shared allocation components.
-// A view is found at the route root's path under app/views/v3, so 2.1 keeps
-// thin page wrappers in its own folder that extend or include this journey's.
+// A view is found at the route root's path under app/views/v3.
 // The body is left unindented so its history stays readable.
 //
 // opts:

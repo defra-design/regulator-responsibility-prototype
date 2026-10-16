@@ -1,0 +1,189 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{# Option 2's registration list, word for word, with allocation added:
+   the action messages under the standing paragraph, the admin user's
+   allocation panel under the sub-navigation, and the tabs inside a form so
+   their buttons can post the ticked rows. The basic user's list is their own
+   caseload, so the whole-lane download is the admin user's only.
+   See registration/includes/submissions-tabs.njk for the tabs. #}
+
+{% block pageTitle %}
+  Manage registration submissions – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {# The shared include puts the back link and the English / Cymraeg selector on
+     one row. Calling govukBackLink directly, as this page used to, drops the
+     language selector — the regulator index has always had it. #}
+  {% set showBackLink = true %}
+  {% set backLinkText = "Back to home" %}
+  {% set backLinkHref = "/" + version + "/regulator-index" %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+  {% set pagePath = "/" + version + "/registration/index" %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Manage registration submissions</h1>
+
+      {# The current service says up front that the list is partial — current
+         pending plus the latest actioned — and where the rest lives. Without it
+         the list reads as if it were everything. Wording carried from the live
+         service. The Power BI destination is a placeholder: there is no real URL
+         to point at from the prototype.
+
+         The heading's bottom margin moved onto this paragraph so the distance
+         down to the search panel is unchanged. #}
+      <p class="govuk-body govuk-!-margin-bottom-7">This list shows the current pending submissions and the latest actioned submissions. To view older submissions <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.</p>
+
+      {% include "v4/includes/allocation-messages.njk" %}
+
+      {# ============================================================ #}
+      {# Search                                                        #}
+      {# ============================================================ #}
+      <div class="v3-search-panel govuk-!-margin-bottom-4">
+        <search class="moj-search v3-search-flush">
+          {# Explicit action drops any hash from the current URL (tabs set
+             location.hash on click) so submitting Search lands at the top
+             instead of jumping to the tab panel anchor. #}
+          <form method="get" action="{{ pagePath }}">
+            <input type="hidden" name="tab" value="{{ activeTab }}">
+            <input type="hidden" name="producer-type" value="{{ producerType }}">
+            {% set mojSearchButton %}
+              {{ govukButton({
+                text: "Search",
+                classes: "moj-search__button"
+              }) }}
+            {% endset %}
+            {{ govukInput({
+              inputWrapper: { classes: "moj-search__input-wrapper" },
+              formGroup: { afterInput: { html: mojSearchButton } },
+              id: "option-2-reg-search",
+              name: "reg-search",
+              type: "search",
+              value: searchTerm,
+              classes: "moj-search__input",
+              label: {
+                text: "Search by organisation name, ID or reference number",
+                classes: "moj-search__label govuk-!-font-weight-bold"
+              },
+              attributes: {
+                spellcheck: "false",
+                autocomplete: "off"
+              }
+            }) }}
+          </form>
+        </search>
+
+        <div data-results>
+          {% if searchTerm %}
+            <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+              {{ searchResults | length }} result{{ "s" if searchResults | length != 1 }} for "<strong>{{ searchTerm }}</strong>".
+              <a href="{{ pagePath }}?tab={{ activeTab }}&producer-type={{ producerType }}" class="govuk-link govuk-!-margin-left-2">Clear search</a>
+            </p>
+            {% if searchResults | length > 0 %}
+              {# Rows are built first, then handed to govukTable — Nunjucks has
+                 no array filters, so .push() is the way. #}
+              {% set searchRows = [] %}
+              {% for reg in searchResults %}
+                {# Linked as the list's rows are, so a result found in
+                   another lane opens without hunting for it. #}
+                {% set regNameHtml %}<a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/registration/registration-details?ref={{ reg.refNumber | urlencode }}{% if reg.size %}&size={{ reg.size }}{% endif %}">{{ reg.orgName }}</a>{% endset %}
+                {% set regStatusHtml %}{{ govukTag({ text: reg.displayStatus, classes: reg.displayStatusClass + " govuk-!-font-size-16" }) }}{% endset %}
+                {% set searchRows = (searchRows.push([
+                  { html: regNameHtml },
+                  { text: reg.orgId },
+                  { text: reg.refNumber },
+                  { text: reg.laneLabel },
+                  { html: regStatusHtml }
+                ]), searchRows) %}
+              {% endfor %}
+
+              {# Producer type is here because a search covers all four lanes,
+                 so a result can sit outside the list on screen — the row has
+                 to say which lane it belongs to. #}
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                {{ govukTable({
+                  caption: "Search results",
+                  captionClasses: "govuk-visually-hidden",
+                  classes: "v3-compact-table govuk-!-margin-top-3 govuk-!-margin-bottom-0",
+                  head: [
+                    { text: "Organisation name" },
+                    { text: "Organisation ID" },
+                    { text: "Reference number" },
+                    { text: "Producer type" },
+                    { text: "Submission status" }
+                  ],
+                  rows: searchRows
+                }) }}
+              </div>
+            {% else %}
+              <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Check the spelling, or search for part of the organisation name or ID.</p>
+            {% endif %}
+          {% endif %}
+        </div>
+      </div>
+
+      {# ============================================================ #}
+      {# Producer-type sub-navigation                                  #}
+      {# ============================================================ #}
+      {% set _searchSuffix = ("&reg-search=" + searchTerm) if searchTerm else "" %}
+      {# MoJ's own sub-navigation macro. It is globally available — the kit
+         injects every plugin-registered macro into the branded layout this page
+         extends, the same way govukTable and the rest arrive — so no import is
+         needed. Renders exactly the markup this block used to spell out. #}
+      {{ mojSubNavigation({
+        label: "Filter by producer type",
+        classes: "govuk-!-margin-bottom-5 govuk-!-margin-top-6",
+        items: [
+          {
+            text: "Direct producers: Large",
+            href: "?producer-type=large-producer&tab=" + activeTab + _searchSuffix,
+            active: producerType == 'large-producer'
+          },
+          {
+            text: "Direct producers: Small",
+            href: "?producer-type=small-producer&tab=" + activeTab + _searchSuffix,
+            active: producerType == 'small-producer'
+          },
+          {
+            text: "Compliance schemes: Large",
+            href: "?producer-type=compliance-scheme-large&tab=" + activeTab + _searchSuffix,
+            active: producerType == 'compliance-scheme-large'
+          },
+          {
+            text: "Compliance schemes: Small",
+            href: "?producer-type=compliance-scheme-small&tab=" + activeTab + _searchSuffix,
+            active: producerType == 'compliance-scheme-small'
+          }
+        ]
+      }) }}
+
+      {% include "v4/includes/allocation-panel.njk" %}
+
+      <form method="post" action="{{ allocActionBase }}/assign-to-basic-user" novalidate>
+        <input type="hidden" name="producer-type" value="{{ producerType }}">
+
+      {% if a21.isAdmin %}
+      {# The download, above the tabs, because it is a download of all of them.
+
+         A button rather than a link: as a link it sat immediately under the
+         producer-type sub-navigation, in the same blue, and read as a third
+         item in it. Secondary rather than default, because Search is the page's
+         primary action and this should not compete with it. Named for the
+         format it actually serves. Mirrors the certificates list. #}
+      {{ govukButton({
+        text: "Download report (CSV)",
+        href: "/" + version + "/registration/export-all?producer-type=" + producerType,
+        classes: "govuk-button--secondary govuk-!-margin-top-6 govuk-!-margin-bottom-6"
+      }) }}
+      {% endif %}
+
+      {% include "v4/registration/includes/submissions-tabs.njk" %}
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

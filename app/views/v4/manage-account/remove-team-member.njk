@@ -1,0 +1,51 @@
+{# ============================================================
+   Remove a team member.
+
+   No v1 page exists — v1's team table renders an empty action cell and
+   its route file has no remove handler — so this is built from the live
+   screenshot alone (before--remove.png). Every string here is read off
+   that screenshot, including the second paragraph's missing full stop.
+
+   The live page offers only the destructive button; the back link is
+   the way out, so no Cancel is invented.
+
+   Inputs:
+     member — the active account user being removed
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Remove {{ member.name }} from your team – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkText = "Back" %}
+  {% set backLinkHref = "/" + version + "/manage-account/index" %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-l">Remove {{ member.name }} from your team</h1>
+
+      <p class="govuk-body">If you remove {{ member.name }} from your team, they cannot access your organisation's account.</p>
+
+      <p class="govuk-body">If you need them to work on the account in the future, you must invite them again</p>
+
+      <form class="form" method="post" action="remove-team-member">
+        <input type="hidden" name="id" value="{{ member.id }}">
+
+        {{ govukButton({
+          text: "Remove",
+          classes: "govuk-button--warning"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

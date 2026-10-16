@@ -189,38 +189,13 @@
             </h3>
             <p class="govuk-body govuk-!-margin-bottom-4">Exploring how we could introduce allocation different regulator workflows.</p>
 
-            {{ govukTabs({
-              classes: "govuk-!-margin-bottom-2",
-              items: [
-                {
-                  label: "Stable",
-                  id: "allocation-stable",
-                  panel: { html:
-                    '
-                    <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
-                      <li><a href="/v3/certificates-of-compliance/allocation/admin-user/scenario" class="govuk-link">Admin user</a></li>
-                      <li><a href="/v3/certificates-of-compliance/allocation/basic-user/scenario" class="govuk-link">Basic user</a></li>
-                      <li><a href="/v3/certificates-of-compliance/allocation/basic-user/certificate-details?orgId=100105" class="govuk-link">Activity timeline example</a><br><span class="govuk-body-s">A submission showing every activity type — system events and case notes</span></li>
-                    </ul>
-                    <p class="govuk-body govuk-!-margin-bottom-2"><a href="/docs/certificates-of-compliance/audits/admin-user-allocation-sitemap" class="govuk-link">Admin user screen sitemap</a><br><span class="govuk-body-s">Every screen end to end, including success and error states</span></p>
-                    <p class="govuk-body"><a href="/docs/certificates-of-compliance/audits/basic-user-allocation-sitemap" class="govuk-link">Basic user screen sitemap</a><br><span class="govuk-body-s">Every screen end to end, including success and error states</span></p>'
-                  }
-                },
-                {
-                  label: "Exploration",
-                  id: "allocation-exploration",
-                  panel: { html:
-                    '<p class="govuk-body-s govuk-!-margin-bottom-2">Exploring alternative allocation models for smaller teams</p>
-                    <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
-                      <li><a href="/v3/certificates-of-compliance/allocation/self-organising/certificates" class="govuk-link">Self-organising team</a><br><span class="govuk-body-s">A small devolved regulator team that self-organises — no admin user</span></li>
-                      <li><a href="/v3/certificates-of-compliance/allocation/preassigned/certificates" class="govuk-link">Caseworker work queue</a><br><span class="govuk-body-s">A caseworker’s producers, split into those needing attention and those with no action needed</span></li>
-                    </ul>'
-                  }
-                }
-              ]
-            }) }}
-
-            <p class="govuk-body"><a href="https://eaflood.atlassian.net/wiki/spaces/EDIA/pages/6529483819/Iteration+3+Regulator+CSoC+Scope+Case+allocation#Ways-of-working---Large-and-small-teams">View requirements</a></p>
+            {# The stable allocation journey and its requirements moved to the
+               Option 2.1 card (v4, CDP migration). Its v3 pages still run. #}
+            <p class="govuk-body-s govuk-!-margin-bottom-2">Exploring alternative allocation models for smaller teams</p>
+            <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-4">
+              <li><a href="/v3/certificates-of-compliance/allocation/self-organising/certificates" class="govuk-link">Self-organising team</a><br><span class="govuk-body-s">A small devolved regulator team that self-organises — no admin user</span></li>
+              <li><a href="/v3/certificates-of-compliance/allocation/preassigned/certificates" class="govuk-link">Caseworker work queue</a><br><span class="govuk-body-s">A caseworker’s producers, split into those needing attention and those with no action needed</span></li>
+            </ul>
 
             {{ milestoneChanges(changesByMilestone, "coc-iteration-2") }}
           </div>
@@ -371,16 +346,27 @@
             statusClass: "govuk-tag--blue",
             viable: true,
             heading: "Option 2.1: allocation",
+            variantsLabel: "Index page",
             body: "Builds on the work in Option 2 and adds the ability to allocate work.",
             links: [
-              { text: "Admin user", href: "/v3/cdp-migration__allocation/regulator-index?persona=admin-user" },
-              { text: "Basic user", href: "/v3/cdp-migration__allocation/regulator-index?persona=basic-user" }
+              { text: "Admin user", href: "/v4/regulator-index?persona=admin-user" },
+              { text: "Basic user", href: "/v4/regulator-index?persona=basic-user" }
             ],
             variants: [
-              { text: "Regulator index: service links", href: "/v3/cdp-migration__allocation/regulator-index--service-list?persona=admin-user", hint: "Services three to a row, from the Digital Prison Services home page" },
-              { text: "Regulator index: MoJ cards", href: "/v3/cdp-migration__allocation/regulator-index--cards?persona=admin-user", hint: "Each service as a card you can select, from the MoJ design patterns site" },
+              { text: "Regulator index: service links", href: "/v4/regulator-index--service-list?persona=admin-user", hint: "Services three to a row, from the Digital Prison Services home page" },
+              { text: "Regulator index: MoJ cards", href: "/v4/regulator-index--cards?persona=admin-user", hint: "Each service as a card you can select, from the MoJ design patterns site" },
               { text: "Regulator index: layout options compared", href: "/docs/cdp-across-journeys/design-options/regulator-index-layout-design-options", hint: "The current layout and the three options side by side" }
-            ]
+            ],
+            context: {
+              summaryText: "CSoC",
+              body: "Exploring how we could introduce allocation different regulator workflows.",
+              links: [
+                { text: "Activity timeline example", href: "/v4/certificates-of-compliance/basic-user/certificate-details?orgId=100105", hint: "A submission showing every activity type — system events and case notes" },
+                { text: "Admin user screen sitemap", href: "/docs/certificates-of-compliance/audits/admin-user-allocation-sitemap", hint: "Every screen end to end, including success and error states" },
+                { text: "Basic user screen sitemap", href: "/docs/certificates-of-compliance/audits/basic-user-allocation-sitemap", hint: "Every screen end to end, including success and error states" },
+                { text: "View requirements", href: "https://eaflood.atlassian.net/wiki/spaces/EDIA/pages/6529483819/Iteration+3+Regulator+CSoC+Scope+Case+allocation#Ways-of-working---Large-and-small-teams" }
+              ]
+            }
           },
           {
             key: "option-2",
@@ -412,6 +398,9 @@
             links: []
           }
         ] %}
+
+        {# Option 2.1's `context` was the certificates of compliance tab's
+           Iteration 2 card, which now keeps only its exploration links. #}
 
         {# The viable option first, then the ones ruled out. #}
         {% set cdpSections = [
@@ -448,6 +437,25 @@
                     }) }}
                   {% endfor %}
 
+                  {% if option.context %}
+                    {% set contextHtml %}
+                      <p class="govuk-body">{{ option.context.body }}</p>
+                      <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+                        {% for item in option.context.links %}
+                          <li>
+                            <a href="{{ item.href }}" class="govuk-link">{{ item.text }}</a>
+                            {% if item.hint %}<br><span class="govuk-body-s">{{ item.hint }}</span>{% endif %}
+                          </li>
+                        {% endfor %}
+                      </ul>
+                    {% endset %}
+                    {{ govukDetails({
+                      summaryText: option.context.summaryText,
+                      html: contextHtml,
+                      classes: "govuk-!-margin-top-2 govuk-!-margin-bottom-0"
+                    }) }}
+                  {% endif %}
+
                   {# Design variants of the option's pages, as on the other
                      milestone cards. #}
                   {% if option.variants and option.variants.length %}
@@ -462,11 +470,12 @@
                       </ul>
                     {% endset %}
                     {{ govukDetails({
-                      summaryText: "Design variants (" + option.variants.length + ")",
+                      summaryText: option.variantsLabel or ("Design variants (" + option.variants.length + ")"),
                       html: variantsHtml,
                       classes: "govuk-!-margin-top-2 govuk-!-margin-bottom-0"
                     }) }}
                   {% endif %}
+
 
                 </div>
 

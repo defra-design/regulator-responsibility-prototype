@@ -1,0 +1,188 @@
+{# ============================================================
+   Packaging data submissions tabs — 2.1, option 2 with allocation
+
+   The packaging data allocation mirror's tabs with the allocation
+   removed: no "Assigned to me" tab, no "Assigned to" column, no
+   checkbox column and no assign buttons. Each tab is a single
+   status, so no status column either.
+
+   SNAPSHOT-SAFE: every panel is rendered into the DOM. Inactive
+   panels carry govuk-tabs__panel--hidden so the GOV.UK Tabs JS
+   can toggle them. See "Tabbed list pages" in CLAUDE.md.
+
+   Expects:
+     activeTab       'pending' | 'accepted' | 'rejected'
+     pendingTab      { data, count }
+     acceptedTab     { data, count }
+     rejectedTab     { data, count }
+     producerType    'direct-producer' | 'compliance-scheme'
+     version
+   ============================================================ #}
+
+{# 2.1: option 2's tabs, word for word, with allocation added through the 2.1
+   allocation cells. The admin user gets "Assigned to me" in front of the
+   status tabs, and each status tab gains a checkbox column, an "Assigned to"
+   column and the Assign, Assign to me and Unassign buttons. The basic user
+   sees their own caseload only: "To action" (Pending) and "Completed".
+   Extra inputs: mineTab, toActionTab, completedTab, a21, allocActionBase. #}
+
+{% import "v4/includes/allocation-cells.njk" as alloc with context %}
+
+{# ----- Macro: render one tab panel ----- #}
+{% macro renderTabPanel (id, tab, summaryText, captionText, emptyText, activeTab, producerType, kind) %}
+  {% set isCs = (producerType == 'compliance-scheme') %}
+  <div class="govuk-tabs__panel{% if id != activeTab %} govuk-tabs__panel--hidden{% endif %}" id="{{ id }}">
+    <p class="govuk-body-l govuk-!-margin-bottom-4">
+      <strong>{{ tab.count }}</strong> {{ summaryText | replace("{n}", tab.count) | safe }}
+    </p>
+
+    {% if tab.data and tab.data.length > 0 %}
+      {# Horizontal scroll on narrow viewports so the table never overflows the page. #}
+      {{ alloc.buttons(kind, id, allocActionBase, captionText, 'submissions') }}
+      {{ alloc.open(kind) }}
+      <div class="moj-scrollable-pane" role="region" tabindex="0">
+      <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
+        <caption class="govuk-table__caption govuk-visually-hidden">{{ captionText }}</caption>
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            {{ alloc.headLead(kind, id) }}
+            <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="none">Organisation name</th>
+            <th class="govuk-table__header" scope="col" aria-sort="none">Organisation ID</th>
+            {% if not isCs %}
+              <th class="govuk-table__header" scope="col" aria-sort="none">Organisation type</th>
+            {% endif %}
+            {# descending must match the route's newest-first sort — MoJ's
+               sortable table honours aria-sort on init, it does not re-sort. #}
+            <th class="govuk-table__header" scope="col" aria-sort="descending" data-type="date">Date submitted</th>
+            <th class="govuk-table__header" scope="col" aria-sort="none">Submission period</th>
+            {{ alloc.headTrail(kind) }}
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          {% for sub in tab.data %}
+            <tr class="govuk-table__row">
+              {{ alloc.rowLead(kind, id, sub.refNumber, sub.orgName) }}
+              <td class="govuk-table__cell" data-sort-value="{{ sub.orgName | lower }}"><a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/packaging-data/submission-details?ref={{ sub.refNumber | urlencode }}">{{ sub.orgName }}</a></td>
+              <td class="govuk-table__cell">{{ sub.orgId }}</td>
+              {% if not isCs %}
+                <td class="govuk-table__cell" data-sort-value="{{ sub.typeLabel }}">{{ sub.typeLabel }}</td>
+              {% endif %}
+              <td class="govuk-table__cell" data-sort-value="{{ sub.submissionDateIso }}">{{ sub.date or '—' }}</td>
+              <td class="govuk-table__cell" data-sort-value="{{ sub.SubmissionPeriod }}">{{ sub.SubmissionPeriod or '—' }}</td>
+              {{ alloc.rowTrail(kind, sub, sub.displayStatus, sub.displayStatusClass) }}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+      {{ alloc.close(kind) }}
+
+      {# Visual pagination is layered on by application.js
+         (PaginatedSortableTable) — driven by the data-paginate-rows
+         attribute on the table above. #}
+
+    {% else %}
+      <p class="govuk-body">{{ emptyText }}</p>
+    {% endif %}
+  </div>
+{% endmacro %}
+
+{# govuk-frontend's tabs JS reads window.location.hash on init and falls
+   back to the FIRST tab if it's empty. Wait for the tabs JS to initialise,
+   then synthesise a click on the desired tab — that goes through
+   govuk-tabs' own id-removal trick so the hash gets updated without the
+   browser scrolling. #}
+<script>
+  (function () {
+    if (window.location.hash) return
+    document.addEventListener('DOMContentLoaded', function () {
+      setTimeout(function () {
+        var desired = document.querySelector('a.govuk-tabs__tab[href="#{{ activeTab }}"]')
+        if (!desired) return
+        var li = desired.closest('.govuk-tabs__list-item')
+        if (li && li.classList.contains('govuk-tabs__list-item--selected')) return
+        desired.click()
+      }, 0)
+    })
+  })()
+</script>
+
+<div class="govuk-tabs" data-module="govuk-tabs">
+
+  <h2 class="govuk-tabs__title">Contents</h2>
+
+  <ul class="govuk-tabs__list">
+    {% if a21.isAdmin %}
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'mine' }}">
+      <a class="govuk-tabs__tab" href="#mine" id="tab-mine">
+        Assigned to me ({{ mineTab.count | numComma }})
+      </a>
+    </li>
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'pending' }}">
+      <a class="govuk-tabs__tab" href="#pending" id="tab-pending">
+        Pending ({{ pendingTab.count | numComma }})
+      </a>
+    </li>
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'accepted' }}">
+      <a class="govuk-tabs__tab" href="#accepted" id="tab-accepted">
+        Accepted ({{ acceptedTab.count | numComma }})
+      </a>
+    </li>
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'rejected' }}">
+      <a class="govuk-tabs__tab" href="#rejected" id="tab-rejected">
+        Rejected ({{ rejectedTab.count | numComma }})
+      </a>
+    </li>
+    {% else %}
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'to-action' }}">
+      <a class="govuk-tabs__tab" href="#to-action" id="tab-to-action">
+        To action ({{ toActionTab.count | numComma }})
+      </a>
+    </li>
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'completed' }}">
+      <a class="govuk-tabs__tab" href="#completed" id="tab-completed">
+        Completed ({{ completedTab.count | numComma }})
+      </a>
+    </li>
+    {% endif %}
+  </ul>
+
+  {% if a21.isAdmin %}
+  {{ renderTabPanel('mine', mineTab,
+       'assigned to you',
+       'Assigned to you',
+       ' ',
+       activeTab, producerType, 'mine') }}
+
+  {{ renderTabPanel('pending', pendingTab,
+       'pending submission{n_s}' | replace("{n_s}", "s" if pendingTab.count != 1 else ""),
+       'Pending submissions',
+       'No pending submissions.',
+       activeTab, producerType, 'status') }}
+
+  {{ renderTabPanel('accepted', acceptedTab,
+       'accepted submission{n_s}' | replace("{n_s}", "s" if acceptedTab.count != 1 else ""),
+       'Accepted submissions',
+       'No accepted submissions.',
+       activeTab, producerType, 'status') }}
+
+  {{ renderTabPanel('rejected', rejectedTab,
+       'rejected submission{n_s}' | replace("{n_s}", "s" if rejectedTab.count != 1 else ""),
+       'Rejected submissions',
+       'No rejected submissions.',
+       activeTab, producerType, 'status') }}
+  {% else %}
+  {{ renderTabPanel('to-action', toActionTab,
+       'submission{n_s} to action' | replace("{n_s}", "s" if toActionTab.count != 1 else ""),
+       'Active submissions',
+       'You have no submissions to action.',
+       activeTab, producerType, 'own') }}
+
+  {{ renderTabPanel('completed', completedTab,
+       'completed submission{n_s}' | replace("{n_s}", "s" if completedTab.count != 1 else ""),
+       'Completed submissions',
+       'No completed submissions.',
+       activeTab, producerType, 'own') }}
+  {% endif %}
+
+</div>

@@ -1,0 +1,57 @@
+{# ============================================================
+   Confirm remove — option 2, manage organisation.
+
+   This page states the REGULATORY CONSEQUENCE of the action, not just a
+   warning to take care: the organisation cannot submit packaging data
+   until it has a new approved person, and any delegated persons will be
+   emailed to say they are now basic users and cannot submit data. That is
+   why the nomination question follows it, so the wording is carried
+   verbatim from the live service (screenshot, 22 September 2026).
+
+   Inputs (from the route):
+     organisation — the organisations.json record
+     person       — the approved person being removed
+     moBase       — "/v4/manage-organisation"
+     backHref     — back to the organisation page
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  You have selected {{ person.name }} to be removed from {{ organisation.orgName }} account – pEPR: Regulators' Service – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkText = "Back" %}
+  {% set backLinkHref = backHref %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">You have selected {{ person.name }} to be removed from {{ organisation.orgName }} account</h1>
+
+    {{ govukWarningText({
+      text: "The organisation will not be able to submit packaging data until it has a new approved person.",
+      iconFallbackText: "Warning"
+    }) }}
+
+    <p class="govuk-body">Any delegated persons linked to the organisation will receive an email telling them they are basic users and unable to submit data.</p>
+
+    {# No query string on the action: the POST handler reads neither parameter,
+       and the organisation and person were both put in session by the GET that
+       rendered this page. #}
+    <form method="post" action="{{ moBase }}/confirm-remove">
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}

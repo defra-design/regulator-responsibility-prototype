@@ -1,0 +1,2287 @@
+// v4 — the CDP migration. A copy of _v3.scss, scoped to .v4 so v4 can change
+// its styles without touching v3. The .v3-* class names are kept: they are the
+// names the v4 templates use.
+.v4 {
+  // Regulator index header (regulator-index page only)
+  // Persistent underline on the Sign out link (header links only
+  // underline on hover by default).
+  .v3-header-signout {
+    text-decoration: underline;
+  }
+
+  // Certificate / statement of compliance (main/producer-certificate) — the
+  // page as the producer sees it, recreated from the producer prototype. The
+  // status panel and the table's Status column carry its styles across.
+  .v3-certificate-status {
+    margin-bottom: govuk-spacing(4);
+    padding: govuk-spacing(6);
+    text-align: center;
+  }
+
+  .v3-certificate-status--met {
+    border-bottom: 4px solid #00703c;
+    background-color: #cfe4dc;
+  }
+
+  .v3-certificate-status--not-met {
+    border-bottom: 4px solid #ca3535;
+    background-color: #f4d7d7;
+  }
+
+  .v3-certificate-table .govuk-table__header:last-child,
+  .v3-certificate-table .govuk-table__cell:last-child {
+    box-sizing: border-box;
+    width: 120px;
+    min-width: 120px;
+    white-space: nowrap;
+  }
+
+  .v3-certificate-table .govuk-table__cell:last-child .govuk-tag {
+    max-width: none;
+    white-space: nowrap;
+  }
+
+  // Link card — light grey container for grouped navigation links
+  .v3-link-card {
+    background-color: govuk-colour("black", $variant: "tint-95");
+    padding: govuk-spacing(3) govuk-spacing(4);
+  }
+
+  // "No data" and "Not applicable" — an absence the system is stating, not a
+  // value the organisation gave. Secondary text so a cell the service has
+  // nothing for is visibly not a cell it has an answer for, without the words
+  // disappearing: the Design System's secondary colour holds its contrast.
+  //
+  // "No data" where a value could still arrive, "Not applicable" where the row
+  // can never have one. The class was already on six templates and had no rule
+  // anywhere, so every one of them rendered the absence as ordinary data.
+  .app-empty-state {
+    color: govuk-functional-colour(secondary-text);
+  }
+
+  // MoJ Frontend's scrollable pane stops every cell wrapping below a 1020px
+  // window, so the columns jump to their single-line widths and the table
+  // overflows at once. Let cells wrap as a GOV.UK table normally does: the
+  // columns shrink by wrapping until each is at its narrowest, and only then
+  // does the pane scroll.
+  .moj-scrollable-pane .govuk-table__header,
+  .moj-scrollable-pane .govuk-table__cell {
+    white-space: normal;
+  }
+
+  // Report — a producer's decisions in the order they happened, as a row of
+  // tags with an arrow between each. A list rather than a sentence, so a screen
+  // reader reads it as the sequence it is.
+  .v3-journey {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    // Never wrapped. A sequence broken across two lines puts an arrow at the
+    // start of the second one, pointing at nothing the eye has just left. The
+    // column is sized to hold the longest journey, and below that width the
+    // table scrolls inside its .moj-scrollable-pane rather than the sequence folding.
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: govuk-spacing(1);
+  }
+
+  .v3-journey__step {
+    display: flex;
+    align-items: center;
+    gap: govuk-spacing(1);
+  }
+
+  // A tag is 19px on desktop, which sat a size above the govuk-body-s cells
+  // around it and made a row of them read as the loudest thing in the table.
+  // The 16px step of the same scale, so the tags track the cell text at both
+  // breakpoints rather than only matching it on desktop.
+  .v3-journey .govuk-tag {
+    @include govuk-font($size: 16);
+    // A tag is one word here, and breaking it would defeat the line above.
+    max-width: none;
+    white-space: nowrap;
+  }
+
+  .v3-journey__step + .v3-journey__step::before {
+    content: "\2192";
+    // The same arrow, declared again with empty alternative text, so a screen
+    // reader that reads generated content does not announce "right arrow"
+    // between every pair of tags — the cell already says "then" in visually
+    // hidden text. A browser that does not support the alt syntax drops this
+    // line as invalid and keeps the arrow from the one above.
+    content: "\2192" / "";
+    color: govuk-functional-colour(secondary-text);
+  }
+
+  // Compact table rows: only on list pages with .v3-compact-table
+  .v3-compact-table .govuk-table__body .govuk-table__cell {
+    font-size: 1rem;
+    vertical-align: middle;
+  }
+
+  // Column headings and row headings match the 16px cells.
+  .v3-compact-table .govuk-table__header {
+    font-size: 1rem;
+    vertical-align: middle;
+  }
+
+  // Strip checkbox touch-target sizing inside compact tables so rows stay tight.
+  // GOV.UK sets a 44px touch target that forces row height. Reset to match
+  // the visible 24px small checkbox and remove all offsets.
+  .v3-compact-table .moj-multi-select__checkbox {
+    min-height: 0;
+    padding-top: 0;
+    margin-bottom: 0;
+  }
+
+  .v3-compact-table .govuk-checkboxes--small .govuk-checkboxes__input {
+    width: 24px;
+    height: 24px;
+    margin-left: 0;
+  }
+
+  .v3-compact-table .govuk-checkboxes--small .govuk-checkboxes__label {
+    padding: 0;
+  }
+
+  .v3-compact-table .govuk-checkboxes--small .govuk-checkboxes__label::before {
+    top: 0;
+    left: 0;
+  }
+
+  .v3-compact-table .govuk-checkboxes--small .govuk-checkboxes__label::after {
+    top: 7px;
+    left: 6px;
+  }
+
+
+  // govukTag macro renders <strong> with inner whitespace/newlines that
+  // inflates row height. Collapse it so tags sit tight in cells.
+  .v3-compact-table .govuk-tag {
+    display: inline-block;
+    line-height: 1;
+    padding: 2px 8px;
+  }
+
+  // Override GOV.UK tag max-width to fit content
+  .govuk-tag {
+    max-width: none !important;
+    width: auto !important;
+    white-space: nowrap;
+  }
+
+  .flex-right {
+    justify-content: right;
+    display: flex;
+  }
+
+  .regulator-filter {
+    padding: govuk-spacing(3);
+    background-color: govuk-colour("black", $variant: "tint-95");
+    border: 1px solid govuk-functional-colour(border);
+  }
+
+  .v3-search-panel {
+    // Wrapper kept (margin utilities + wireframe-mode hook target it),
+    // but the grey container/padding has been removed so the search sits
+    // flush with the rest of the page content.
+  }
+
+  .v3-allocation-panel {
+    background-color: govuk-colour("black", $variant: "tint-95");
+    padding: govuk-spacing(4) govuk-spacing(4) govuk-spacing(2);
+
+    // MoJ Frontend's scrollable pane paints itself white, which shows as a
+    // white block on this grey panel. Repaint it in the panel's grey, keeping
+    // the pane's own recipe so its scroll shadows still appear at the edges.
+    .moj-scrollable-pane {
+      $panel-bg: govuk-colour("black", $variant: "tint-95");
+      $shadow-size: 0.75em;
+
+      background:
+        linear-gradient(to right, $panel-bg, $panel-bg, rgba(255, 255, 255, 0) calc(#{$shadow-size} * 2)),
+        radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0)),
+        linear-gradient(to left, $panel-bg, $panel-bg, rgba(255, 255, 255, 0) calc(#{$shadow-size} * 2)),
+        radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0)) 100%;
+      background-color: $panel-bg;
+      background-repeat: no-repeat;
+      background-attachment: local, scroll, local, scroll;
+      background-size: 100% 100%, $shadow-size 100%, 100% 100%, $shadow-size 100%;
+    }
+  }
+
+  // MoJ Frontend 11 search: the button sits inside .moj-search__input-wrapper
+  // (a flex row) next to the input. The input takes half the row, the button
+  // sits flush against it.
+  .v3-search-flush {
+    .moj-search__input-wrapper > .moj-search__input {
+      flex: 0 1 50%;
+    }
+
+    .moj-search__button {
+      margin-left: 0;
+    }
+
+    @include govuk-media-query($until: tablet) {
+      .moj-search__input-wrapper > .moj-search__input {
+        flex: 1 1 auto;
+      }
+    }
+  }
+
+  // MoJ filter layout, used by the two registration filter variants in
+  // cdp-migration/registration/ (index--moj-filter, index--moj-filter-side).
+  .v3-filter-layout {
+    // MoJ's Sass points its icons at /assets/images/, which this kit does not
+    // serve; the plugin serves them under /plugin-assets/.
+    $moj-plugin-images: "/plugin-assets/%40ministryofjustice%2Ffrontend/moj/assets/images/";
+
+    .moj-filter__close::before {
+      background-image: url("#{$moj-plugin-images}icon-close-cross-black.svg");
+    }
+
+    .moj-filter__tag::after {
+      background-image: url("#{$moj-plugin-images}icon-tag-remove-cross.svg");
+    }
+
+    .moj-filter__tag:hover::after {
+      background-image: url("#{$moj-plugin-images}icon-tag-remove-cross-white.svg");
+    }
+
+    // Every piece of text in the filter panel at 16px. Weights are untouched.
+    .moj-filter {
+      .govuk-heading-m,
+      .govuk-heading-s,
+      .govuk-fieldset__legend,
+      .govuk-label,
+      .govuk-hint,
+      .govuk-button,
+      .moj-filter__close,
+      p {
+        @include govuk-font-size($size: 16);
+      }
+    }
+  }
+
+  // Panel beside the list at MoJ's own minimum width (MoJ lets it grow to
+  // 385px), so the table keeps more of the page.
+  .v3-filter-layout--side {
+    .moj-filter-layout__filter {
+      @include govuk-media-query(desktop) {
+        max-width: 260px;
+        margin-right: govuk-spacing(6);
+      }
+    }
+  }
+
+  // The compact variant's action bar, which sits above the stacked layout:
+  // Show filter first in the row, the download button after it, no divider.
+  // MoJ floats the toggle right below desktop and draws a keyline after it
+  // on desktop.
+  .v3-filter-action-bar--stacked .moj-action-bar__filter {
+    float: none;
+    margin-right: govuk-spacing(2);
+    padding-right: 0;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  // Panel above the list rather than beside it, so an open filter never
+  // narrows the table. Below desktop MoJ's own overlay still applies.
+  .v3-filter-layout--stacked {
+    .moj-filter-layout__filter {
+      @include govuk-media-query(desktop) {
+        float: none;
+        max-width: none;
+        margin-right: 0;
+        margin-bottom: govuk-spacing(6);
+      }
+    }
+
+    // Selected filters in a row — each category's heading beside its tags —
+    // rather than stacked. The heading row still spans the panel.
+    .moj-filter__selected {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: govuk-spacing(2);
+    }
+
+    .moj-filter__selected-heading {
+      flex: 0 0 100%;
+    }
+
+    .moj-filter__selected .moj-filter-tags {
+      margin-right: govuk-spacing(4);
+      margin-bottom: 0;
+    }
+
+    .moj-filter__selected .moj-filter-tags li:last-child {
+      margin-right: 0;
+    }
+
+    // Each group's options in one row. GOV.UK has an inline modifier for
+    // radios but not checkboxes, so this does the same for checkboxes.
+    .govuk-checkboxes {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: govuk-spacing(6);
+    }
+
+    // Each option keeps its label on one line. GOV.UK caps the label at the
+    // item's width less the box, which wraps it when the item sizes to its
+    // content.
+    .govuk-checkboxes__item {
+      flex: 0 0 auto;
+    }
+
+    .govuk-checkboxes__label {
+      max-width: none;
+    }
+
+    // On desktop the Hide filter button sits just above the panel, so MoJ's
+    // Close would be a second control for the same thing.
+    @include govuk-media-query(desktop) {
+      .moj-filter__header-action {
+        display: none;
+      }
+    }
+  }
+
+  .v3-search-flush--full-width {
+    .moj-search__input-wrapper > .moj-search__input {
+      flex: 1 1 auto;
+    }
+  }
+
+  // Homepage producer-search container — a light-grey card holding the inline
+  // search results beneath the input.
+  .app-homepage-search {
+    background-color: govuk-colour("black", $variant: "tint-95");
+    padding: govuk-spacing(4);
+  }
+
+  // Index tile — bordered box grouping related links (Allocation /
+  // Submission processes) on the preassigned coordinator index. Sits inside a
+  // .v3-tile-row so paired tiles stretch to equal height.
+  .v3-tile-row {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .v3-tile {
+    border: 1px solid govuk-functional-colour(border);
+    margin-bottom: govuk-spacing(4);
+    height: 100%;
+  }
+
+  // Full-width light-grey title strip at the top of a tile.
+  .v3-tile__title {
+    background-color: govuk-colour("black", $variant: "tint-95");
+    padding: govuk-spacing(3) govuk-spacing(4);
+    margin-bottom: 0;
+  }
+
+  .v3-tile__body {
+    padding: govuk-spacing(4);
+  }
+
+  // Bordered container wrapping the registration progress breakdown. Uses the
+  // shared tile header strip (.v3-tile__title) + padded body (.v3-tile__body);
+  // stat tiles inside carry no bottom margin on desktop so bottom padding stays
+  // even.
+  .v3-progress-panel {
+    border: 1px solid govuk-functional-colour(border);
+
+    @include govuk-media-query($until: tablet) {
+      .govuk-grid-column-one-third {
+        margin-bottom: govuk-spacing(3);
+
+        &:last-child { margin-bottom: 0; }
+      }
+    }
+  }
+
+  // Status stat tile — big count + label with a coloured top strip, used for
+  // the registration progress breakdown.
+  .v3-stat-tile {
+    border-top: 4px solid govuk-functional-colour(border);
+    padding: govuk-spacing(3) 0 0;
+
+    &--grey { border-top-color: govuk-colour("black", $variant: "tint-80"); }
+    &--blue { border-top-color: govuk-colour("blue"); }
+    &--green { border-top-color: govuk-colour("green"); }
+  }
+
+  .v3-stat-tile__number {
+    @include govuk-font($size: 48, $weight: bold);
+    display: block;
+  }
+
+  .v3-stat-tile__label {
+    @include govuk-font($size: 19);
+    display: block;
+  }
+
+  // Link-styled submit button — a POST action rendered inline in a table
+  // row where a link would normally sit (mirrors .v2-link-button).
+  .v3-link-button {
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    color: govuk-functional-colour(link);
+    @include govuk-link-common;
+    @include govuk-link-style-no-visited-state;
+    font-family: inherit;
+    font-size: inherit;
+  }
+
+  .v3-action-bar {
+    background-color: govuk-colour("black", $variant: "tint-95");
+    padding: govuk-spacing(3);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: govuk-spacing(2);
+  }
+
+  .display-flex {
+    display: inline-flex;
+    flex-wrap: wrap;
+    width: -webkit-fill-available;
+
+    @media (max-width:768px) {
+      display: block;
+
+    }
+
+    .govuk-checkboxes__item {
+      align-content: baseline;
+      flex: 0 0 10rem;
+    }
+  }
+
+  .apply-filters {
+    align-items: baseline;
+
+    .govuk-button {
+      margin-right: govuk-spacing(3);
+    }
+  }
+
+.summary-list {
+  &__heading--reset {
+  color: black;
+  text-decoration: none;
+  font-weight: bold;
+  }
+
+  &__text--reset {
+  color: black;
+  text-decoration: none;
+  }
+
+}
+
+
+// PROD SPECIFIC CLASSES - WILL REFACTOR THESE POST R17
+.epr-filter-panel-checkbox-layout {
+
+  @media (min-width: 769px) {
+    width: 49.5555555555%;
+    float: left;
+    box-sizing: border-box;
+  }
+
+  @media (min-width: 1024px) {
+    width: 33%;
+  }
+}
+
+.epr-filter-panel-checkbox {
+  @media (min-width: 768px) {
+    margin-bottom: 10px;
+  }
+}
+
+// PROD SPECIFIC CLASSES - WILL REFACTOR THESE POST R17
+.epr-filter-panel-checkboxes {
+  overflow: hidden; // Clear floats
+
+  .govuk-checkboxes__item {
+    @media (min-width: 769px) {
+      width: 49.5555555555%;
+      float: left;
+      box-sizing: border-box;
+    }
+
+    @media (min-width: 1024px) {
+      width: 33%;
+    }
+
+    @media (min-width: 768px) {
+      margin-bottom: 10px;
+    }
+  }
+}
+
+  // Changes Modal Component
+  .govuk-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: govuk-spacing(4);
+    box-sizing: border-box;
+  }
+
+  .govuk-modal-overlay[hidden] {
+    display: none;
+  }
+
+  .govuk-modal {
+    background-color: #ffffff;
+    border: 1px solid govuk-functional-colour(border);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .govuk-modal__content {
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+    overflow: hidden;
+  }
+
+  .govuk-modal__header {
+    padding: govuk-spacing(4);
+    border-bottom: 1px solid govuk-functional-colour(border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-shrink: 0;
+  }
+
+  .govuk-modal__title {
+    margin: 0;
+    flex: 1;
+  }
+
+  .govuk-modal__close {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    margin-left: govuk-spacing(3);
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .govuk-modal__close:hover {
+    opacity: 0.7;
+  }
+
+  .govuk-modal__close:focus {
+    outline: 3px solid #ffdd00;
+    outline-offset: 2px;
+  }
+
+  .govuk-modal__close-icon {
+    width: 24px;
+    height: 24px;
+    fill: govuk-functional-colour(text);
+  }
+
+  .govuk-modal__body {
+    padding: govuk-spacing(4);
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .govuk-modal__footer {
+    padding: govuk-spacing(4);
+    border-top: 1px solid govuk-functional-colour(border);
+    flex-shrink: 0;
+  }
+
+  .govuk-modal__button {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 640px) {
+    .govuk-modal {
+      max-width: 100%;
+      margin: 0;
+    }
+
+    .govuk-modal-overlay {
+      padding: govuk-spacing(2);
+    }
+  }
+
+  // MoJ sub-navigation
+  .moj-sub-navigation {
+    margin-top: 0;
+    margin-bottom: govuk-spacing(6);
+  }
+
+  .moj-sub-navigation__list {
+    margin: 0;
+    padding: 0;
+    font-size: 0;
+    list-style: none;
+
+    @include govuk-media-query($from: tablet) {
+      width: 100%;
+      box-shadow: inset 0 -1px 0 govuk-functional-colour(border);
+    }
+  }
+
+  .moj-sub-navigation__item {
+    display: block;
+    margin-top: -1px;
+    box-shadow: inset 0 -1px 0 govuk-functional-colour(border);
+    @include govuk-font(19);
+
+    &:last-child {
+      box-shadow: none;
+    }
+
+    @include govuk-media-query($from: tablet) {
+      display: inline-block;
+      margin-top: 0;
+      margin-right: govuk-spacing(4);
+      box-shadow: none;
+    }
+  }
+
+  .moj-sub-navigation__link {
+    display: block;
+    position: relative;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    padding-left: govuk-spacing(3);
+    @include govuk-link-common;
+    @include govuk-link-style-default;
+
+    @include govuk-media-query($from: tablet) {
+      padding-left: 0;
+    }
+
+    &:link,
+    &:visited,
+    &:hover,
+    &:active {
+      text-decoration: none;
+    }
+
+    &:link,
+    &:visited {
+      color: govuk-functional-colour(link);
+    }
+
+    &:hover {
+      color: govuk-functional-colour(link-hover);
+    }
+
+    &:focus {
+      position: relative;
+      color: govuk-colour("black");
+      box-shadow: none;
+    }
+
+    &:focus::before {
+      content: "";
+      display: block;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background-color: govuk-colour("black");
+
+      @include govuk-media-query($from: tablet) {
+        width: 100%;
+        height: 5px;
+      }
+    }
+
+    &--current {
+      color: govuk-colour("black");
+      position: relative;
+
+      &::before {
+        content: "";
+        display: block;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 5px;
+        height: 100%;
+        background-color: govuk-colour("black");
+
+        @include govuk-media-query($from: tablet) {
+          width: 100%;
+          height: 5px;
+        }
+      }
+    }
+  }
+
+  // Phase banner ChangeLog button styling
+  .govuk-phase-banner__text-link {
+    background: none;
+    border: none;
+    padding: 0;
+    margin-left: govuk-spacing(2);
+    color: govuk-functional-colour(link);
+    text-decoration: underline;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
+
+    &:hover {
+      color: govuk-functional-colour(link-hover);
+    }
+
+    &:focus {
+      outline: 3px solid #ffdd00;
+      outline-offset: 2px;
+    }
+  }
+
+  // ============================================================
+  // Design variant: Top filter bar (certificates--top-filters)
+  // ============================================================
+  .v3-top-filter-bar {
+    background-color: govuk-colour("black", $variant: "tint-95");
+    border: 1px solid govuk-functional-colour(border);
+    padding: govuk-spacing(3);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: govuk-spacing(3);
+  }
+
+  .v3-top-filter-field {
+    // Allow form groups inside the bar to sit inline without extra bottom margin
+    .govuk-form-group {
+      margin-bottom: 0;
+    }
+
+    .govuk-select {
+      margin-bottom: 0;
+    }
+  }
+
+  .v3-top-filter-actions {
+    display: flex;
+    align-items: center;
+    padding-bottom: govuk-spacing(1); // align baseline with select labels
+  }
+
+  // ============================================================
+  // Design variant: Task-first quick filters (certificates--task-filters)
+  // ============================================================
+  .v3-combined-filter-panel {
+    background-color: govuk-colour("black", $variant: "tint-95");
+    border: 1px solid govuk-functional-colour(border);
+    padding: govuk-spacing(3);
+  }
+
+  .v3-segment-row {
+    margin-bottom: govuk-spacing(3);
+    padding-bottom: govuk-spacing(3);
+    border-bottom: 1px solid govuk-functional-colour(border);
+
+    .govuk-fieldset__legend {
+      float: left;
+      margin-right: govuk-spacing(3);
+      padding-top: govuk-spacing(1);
+    }
+  }
+
+  .v3-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: govuk-spacing(3);
+
+    @include govuk-media-query($until: tablet) {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  .v3-segment-radios {
+    .govuk-radios__item {
+      margin-right: govuk-spacing(5);
+    }
+
+    .govuk-radios__label {
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    @include govuk-media-query($until: tablet) {
+      .govuk-radios__item {
+        display: block;
+        margin-right: 0;
+      }
+
+      .govuk-radios__label {
+        white-space: normal;
+      }
+    }
+  }
+
+  // ============================================================
+  // Design variant: MoJ filter tags (certificates--moj-filters)
+  // ============================================================
+
+  // Scoped to that page's filter column. Unscoped, these restyled every MoJ
+  // filter in v3 and broke MoJ's own layout on the registration filter
+  // variants in cdp-migration/registration/.
+  .v3-coc-moj-filters {
+    // MoJ filter panel structural styles
+    // (complements any moj-frontend CSS already loaded)
+    .moj-filter {
+      border: 1px solid govuk-functional-colour(border);
+      margin-bottom: govuk-spacing(6);
+    }
+
+    .moj-filter__header {
+      background-color: govuk-colour("black", $variant: "tint-95");
+      border-bottom: 1px solid govuk-functional-colour(border);
+      padding: govuk-spacing(3);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+
+      .govuk-heading-m {
+        margin-bottom: 0;
+      }
+    }
+
+    .moj-filter__header-title,
+    .moj-filter__header-action {
+      display: inline-block;
+    }
+
+    .moj-filter__content {
+      padding: govuk-spacing(3);
+    }
+
+    .moj-filter__selected {
+      margin-bottom: govuk-spacing(4);
+      padding-bottom: govuk-spacing(4);
+      border-bottom: 1px solid govuk-functional-colour(border);
+    }
+
+    .moj-filter__selected-heading {
+      .govuk-heading-s {
+        margin-bottom: govuk-spacing(2);
+      }
+    }
+
+    .moj-filter__options {
+      // Standard spacing between filter sections
+      .govuk-form-group {
+        margin-bottom: govuk-spacing(4);
+      }
+    }
+
+    // Active filter chips (tags that can be removed)
+    .moj-filter-tags {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: govuk-spacing(1);
+    }
+
+    .moj-filter__tag {
+      display: inline-block;
+      padding: govuk-spacing(1) govuk-spacing(2);
+      background-color: govuk-colour("blue");
+      color: govuk-colour("white");
+      @include govuk-font(16);
+      text-decoration: none;
+
+      &::after {
+        content: " \00d7"; // multiplication sign as close indicator
+        font-weight: bold;
+      }
+
+      &:hover {
+        background-color: darken(govuk-colour("blue"), 10%);
+        color: govuk-colour("white");
+      }
+
+      &:focus {
+        outline: 3px solid govuk-functional-colour(focus);
+        outline-offset: 0;
+        color: govuk-colour("black");
+        background-color: govuk-functional-colour(focus);
+      }
+    }
+  }
+
+  // ============================================
+  // Activity log cards
+  // ============================================
+
+  .v3-activity-entry {
+    border: 1px solid govuk-functional-colour(border);
+    border-left: 5px solid govuk-colour("black", $variant: "tint-25");
+    padding: govuk-spacing(3);
+    margin-bottom: govuk-spacing(4);
+
+    &--email { border-left-color: govuk-colour("blue"); }
+    &--guidance { border-left-color: govuk-colour("teal"); }
+    &--contact { border-left-color: govuk-colour("teal"); }
+    &--queried { border-left-color: govuk-colour("purple"); }
+    &--reminder { border-left-color: govuk-colour("yellow"); }
+    &--cancelled { border-left-color: govuk-colour("red"); }
+    &--accepted { border-left-color: govuk-colour("green"); }
+  }
+
+  .v3-activity-header {
+    display: flex;
+    align-items: baseline;
+    gap: govuk-spacing(2);
+    margin-bottom: govuk-spacing(2);
+    flex-wrap: wrap;
+  }
+
+  .v3-activity-meta {
+    @include govuk-font($size: 16);
+    color: govuk-functional-colour(secondary-text);
+  }
+
+  .v3-activity-content {
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  // Red notification banner variant for cancellations
+  .govuk-notification-banner--error {
+    border-color: govuk-colour("red");
+
+    .govuk-notification-banner__header {
+      background-color: govuk-colour("red");
+    }
+  }
+
+  // Dark grey notification banner variant
+  .v3-notification-banner--grey {
+    border-color: govuk-colour("black", $variant: "tint-25");
+
+    .govuk-notification-banner__header {
+      background-color: govuk-colour("black", $variant: "tint-25");
+    }
+  }
+
+  // Notification banner without header
+  .v3-notification-banner--no-header {
+    .govuk-notification-banner__header {
+      display: none;
+    }
+  }
+
+  // Email notification preview — simulates a GOV.UK Notify email
+  .v3-email-preview {
+    max-width: 640px;
+    margin: 0 auto govuk-spacing(6);
+    font-family: Helvetica, Arial, sans-serif;
+  }
+
+  .v3-email-preview__header {
+    background-color: govuk-colour("blue");
+    padding: govuk-spacing(3) 48px;
+  }
+
+  .v3-email-preview__govuk-logo svg {
+    display: block;
+    height: 30px;
+    width: auto;
+  }
+
+  // Department identity, GOV.UK org-logo pattern: green keyline + crest + name.
+  .v3-email-preview__org {
+    background-color: govuk-colour("white");
+    border-left: 1px solid govuk-functional-colour(border);
+    border-right: 1px solid govuk-functional-colour(border);
+    padding: govuk-spacing(4) 48px 0;
+  }
+
+  .v3-email-preview__org-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    border-left: 4px solid #00a33b;
+    padding-left: 11px;
+
+    img {
+      display: block;
+      width: 36px;
+      height: auto;
+    }
+
+    span {
+      @include govuk-font($size: 19);
+      font-family: Helvetica, Arial, sans-serif;
+      color: govuk-colour("black");
+    }
+  }
+
+  .v3-email-preview__meta {
+    background-color: #f8f8f8;
+    border-left: 1px solid govuk-functional-colour(border);
+    border-right: 1px solid govuk-functional-colour(border);
+    padding: govuk-spacing(3) 48px;
+
+    p {
+      @include govuk-font($size: 16);
+      margin-bottom: govuk-spacing(1);
+      color: govuk-colour("black", $variant: "tint-25");
+    }
+
+    strong {
+      color: govuk-colour("black");
+      font-weight: normal;
+    }
+  }
+
+  .v3-email-preview__body {
+    background-color: govuk-colour("white");
+    border-left: 1px solid govuk-functional-colour(border);
+    border-right: 1px solid govuk-functional-colour(border);
+    border-bottom: 1px solid govuk-functional-colour(border);
+    padding: 48px;
+
+    // Override GOV.UK font to look more like a real email
+    p, li, h2 {
+      font-family: Helvetica, Arial, sans-serif;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid govuk-functional-colour(border);
+      margin: govuk-spacing(5) 0;
+    }
+  }
+
+  // ============================================
+  // Progress dashboard (Phase 26)
+  // ============================================
+
+  // Tinted header colour variables (O3)
+  $v3-blue-tint:  #d2e2f1;
+  $v3-light-blue-tint: #e8f1f8;
+  $v3-blue-text:  #144e81;
+  $v3-green-tint: #cce2d8;
+  $v3-green-text: #005a30;
+  $v3-red-tint:   #f6d7d2;
+  $v3-red-text:   #942514;
+
+  // Chart accent colours — used for arcs, swatches, and gradients.
+  //
+  // Every one of them is a GOV.UK Design System colour, so each is looked up
+  // in the palette rather than written out as a hex. Six hard-coded values
+  // that happened to match the palette are six that could quietly stop
+  // matching it. The names are kept because the call sites read better for
+  // them, and because a chart colour is a role — the palette is where the
+  // value lives.
+  // https://design-system.service.gov.uk/styles/colour/
+  $v3-chart-grey:      govuk-colour("black", $variant: "tint-80");
+  $v3-chart-blue:      govuk-colour("blue");
+  $v3-chart-green:     govuk-colour("green");
+  $v3-chart-red:       govuk-colour("red");
+  $v3-chart-orange:    govuk-colour("orange");
+  $v3-chart-dark-grey: govuk-colour("black", $variant: "tint-25");
+
+  .v3-progress-dashboard {
+    padding: 0;
+  }
+
+  // Individual data viz card — light grey border, no background
+  .v3-progress-card {
+    border: 1px solid govuk-functional-colour(border);
+    padding: govuk-spacing(4);
+    overflow: hidden;
+  }
+
+  // A row of cards, stretched to the tallest of them. Without this a heading
+  // that wraps to two lines pushes its own figure down and leaves the row
+  // reading as three cards of three different sizes.
+  //
+  // The column is made a flex container and the card told to grow, rather than
+  // giving the card height:100%. A percentage height against the negative
+  // margins on the card's own header resolved taller than the row, so the cards
+  // hung out of the bottom of it and over whatever came next.
+  .v3-card-row {
+    display: flex;
+    flex-wrap: wrap;
+
+    > [class*="govuk-grid-column"] {
+      display: flex;
+    }
+
+    .v3-progress-card {
+      flex: 1 1 auto;
+    }
+  }
+
+  .v3-progress-card__header {
+    @include govuk-font($size: 16, $weight: bold);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: govuk-spacing(2);
+    margin: calc(-#{govuk-spacing(4)} - 1px) calc(-#{govuk-spacing(4)} - 1px) govuk-spacing(4);
+  }
+
+  .v3-progress-card__header--grey {
+    background-color: govuk-colour("black", $variant: "tint-95");
+    color: govuk-colour("black", $variant: "tint-25");
+  }
+
+  .v3-progress-card__header--blue {
+    background-color: $v3-blue-tint;
+    color: $v3-blue-text;
+  }
+
+  .v3-progress-card__header--light-blue {
+    background-color: $v3-light-blue-tint;
+    color: $v3-blue-text;
+  }
+
+  .v3-progress-card__header--green {
+    background-color: $v3-green-tint;
+    color: $v3-green-text;
+  }
+
+  .v3-progress-card__header--red {
+    background-color: $v3-red-tint;
+    color: $v3-red-text;
+  }
+
+  .v3-progress-card__header--dark-grey {
+    background-color: $v3-chart-dark-grey;
+    color: govuk-colour("white");
+  }
+
+  // ============================================
+  // Half-doughnut chart (semicircular progress arc)
+  // ============================================
+  .v3-half-doughnut {
+    width: 200px;
+    height: 100px;
+    overflow: hidden;
+    position: relative;
+    margin: 0 auto;
+  }
+
+  // Arc uses CSS custom property --gradient-stop for dynamic fill (I1)
+  .v3-half-doughnut__arc {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    position: relative;
+  }
+
+  .v3-half-doughnut__arc--grey {
+    background: conic-gradient(from 0.75turn, $v3-chart-grey var(--gradient-stop), govuk-colour("black", $variant: "tint-95") var(--gradient-stop));
+  }
+
+  .v3-half-doughnut__arc--blue {
+    background: conic-gradient(from 0.75turn, $v3-chart-blue var(--gradient-stop), govuk-colour("black", $variant: "tint-95") var(--gradient-stop));
+  }
+
+  .v3-half-doughnut__arc--green {
+    background: conic-gradient(from 0.75turn, $v3-chart-green var(--gradient-stop), govuk-colour("black", $variant: "tint-95") var(--gradient-stop));
+  }
+
+  .v3-half-doughnut__arc--red {
+    background: conic-gradient(from 0.75turn, $v3-chart-red var(--gradient-stop), govuk-colour("black", $variant: "tint-95") var(--gradient-stop));
+  }
+
+  .v3-half-doughnut__arc--dark-grey {
+    background: conic-gradient(from 0.75turn, $v3-chart-dark-grey var(--gradient-stop), govuk-colour("black", $variant: "tint-95") var(--gradient-stop));
+  }
+
+  // Inverted half-doughnut — accent colour fills from the right side inward,
+  // so the coloured area represents the problem/outstanding amount.
+  .v3-half-doughnut__arc--inverted {
+    &.v3-half-doughnut__arc--blue {
+      background: conic-gradient(from 0.75turn, govuk-colour("black", $variant: "tint-95") calc(50% - var(--gradient-stop)), $v3-chart-blue calc(50% - var(--gradient-stop)));
+    }
+
+    &.v3-half-doughnut__arc--grey {
+      background: conic-gradient(from 0.75turn, govuk-colour("black", $variant: "tint-95") calc(50% - var(--gradient-stop)), $v3-chart-grey calc(50% - var(--gradient-stop)));
+    }
+
+    &.v3-half-doughnut__arc--green {
+      background: conic-gradient(from 0.75turn, govuk-colour("black", $variant: "tint-95") calc(50% - var(--gradient-stop)), $v3-chart-green calc(50% - var(--gradient-stop)));
+    }
+
+    &.v3-half-doughnut__arc--red {
+      background: conic-gradient(from 0.75turn, govuk-colour("black", $variant: "tint-95") calc(50% - var(--gradient-stop)), $v3-chart-red calc(50% - var(--gradient-stop)));
+    }
+  }
+
+  .v3-half-doughnut__cutout {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background-color: govuk-colour("white");
+    position: absolute;
+    top: 25px;
+    left: 25px;
+  }
+
+  .v3-half-doughnut__value {
+    position: absolute;
+    top: 48px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    @include govuk-font($size: 48, $weight: bold);
+    line-height: 1;
+    padding-top: govuk-spacing(2);
+    z-index: 1;
+  }
+
+  .v3-half-doughnut__count {
+    text-align: center;
+    @include govuk-font($size: 16);
+    line-height: 1.3;
+    color: govuk-functional-colour(secondary-text);
+    margin-top: govuk-spacing(1);
+    margin-bottom: 0;
+  }
+
+  // ============================================
+  // Big-stat (large typographic numbers for stats variant)
+  // ============================================
+  .v3-big-stat {
+    text-align: center;
+  }
+
+  .v3-big-stat__number {
+    @include govuk-font($size: 80, $weight: bold);
+    line-height: 1;
+    color: govuk-functional-colour(text);
+  }
+
+  // The report's cards, where the figure that leads is the total above them
+  // rather than any one card. At 80px each card outshouted the total it is a
+  // part of, and three of them in a row read as three headlines.
+  .v3-big-stat--compact {
+    .v3-big-stat__number {
+      @include govuk-font($size: 36, $weight: bold);
+      line-height: 1;
+    }
+
+    .v3-big-stat__percent {
+      @include govuk-font($size: 19);
+    }
+  }
+
+  .v3-big-stat__percent {
+    @include govuk-font($size: 24);
+    color: govuk-functional-colour(secondary-text);
+    margin-top: govuk-spacing(1);
+  }
+
+  .v3-big-stat__denominator {
+    @include govuk-font($size: 19);
+    color: govuk-functional-colour(secondary-text);
+    margin-top: govuk-spacing(3);
+    margin-bottom: govuk-spacing(1);
+  }
+
+  // ============================================
+  // Full doughnut chart (Phase 26 — doughnut variant)
+  // ============================================
+
+  .v3-full-doughnut {
+    width: 250px;
+    height: 250px;
+    position: relative;
+    margin: 0 auto;
+  }
+
+  // Ring uses CSS custom properties --stop1/2/3/4 for dynamic slice positions (I2)
+  .v3-full-doughnut__ring {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    cursor: pointer;
+    background: conic-gradient(
+      $v3-chart-green     0%            var(--stop1),
+      $v3-chart-orange    var(--stop1)  var(--stop2),
+      $v3-chart-grey      var(--stop2)  var(--stop3),
+      $v3-chart-blue      var(--stop3)  var(--stop4),
+      $v3-chart-dark-grey var(--stop4)  100%
+    );
+  }
+
+  // White circle punched out of the centre to create the doughnut hole
+  .v3-full-doughnut__cutout {
+    $cutout-size: 170px;
+    $offset: calc((250px - #{$cutout-size}) / 2);
+    width: $cutout-size;
+    height: $cutout-size;
+    border-radius: 50%;
+    background-color: govuk-colour("white");
+    position: absolute;
+    top: $offset;
+    left: $offset;
+  }
+
+  // Text container sitting in the middle of the hole
+  .v3-full-doughnut__centre {
+    $cutout-size: 170px;
+    $offset: calc((250px - #{$cutout-size}) / 2);
+    position: absolute;
+    top: $offset;
+    left: $offset;
+    width: $cutout-size;
+    height: $cutout-size;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 1;
+  }
+
+  .v3-full-doughnut__centre-number {
+    @include govuk-font($size: 48, $weight: bold);
+    line-height: 1;
+    display: block;
+  }
+
+  .v3-full-doughnut__centre-label {
+    @include govuk-font($size: 16);
+    color: govuk-functional-colour(secondary-text);
+    display: block;
+    margin-top: govuk-spacing(1);
+  }
+
+  .v3-full-doughnut__tooltip {
+    position: absolute;
+    align-items: center;
+    gap: govuk-spacing(1);
+    display: none;
+
+    &:not([hidden]) {
+      display: flex;
+    }
+    @include govuk-font($size: 16, $weight: bold);
+    background-color: govuk-functional-colour(text);
+    color: govuk-colour("white");
+    padding: govuk-spacing(1) govuk-spacing(2);
+    border-radius: 4px;
+    white-space: nowrap;
+    z-index: 10;
+    transform: translate(-50%, -100%);
+    margin-top: -(govuk-spacing(1));
+  }
+
+  .v3-full-doughnut__tooltip-swatch {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  // ============================================
+  // Card doughnut (full circle inside individual cards)
+  // ============================================
+
+  .v3-card-doughnut {
+    width: 180px;
+    height: 180px;
+    position: relative;
+    margin: 0 auto;
+  }
+
+  .v3-card-doughnut__ring {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .v3-card-doughnut__ring--grey {
+    background: conic-gradient($v3-chart-grey 0% var(--fill), govuk-colour("black", $variant: "tint-95") var(--fill) 100%);
+  }
+
+  .v3-card-doughnut__ring--blue {
+    background: conic-gradient($v3-chart-blue 0% var(--fill), govuk-colour("black", $variant: "tint-95") var(--fill) 100%);
+  }
+
+  .v3-card-doughnut__ring--green {
+    background: conic-gradient($v3-chart-green 0% var(--fill), govuk-colour("black", $variant: "tint-95") var(--fill) 100%);
+  }
+
+  .v3-card-doughnut__ring--red {
+    background: conic-gradient($v3-chart-red 0% var(--fill), govuk-colour("black", $variant: "tint-95") var(--fill) 100%);
+  }
+
+  .v3-card-doughnut__ring--dark-grey {
+    background: conic-gradient($v3-chart-dark-grey 0% var(--fill), govuk-colour("black", $variant: "tint-95") var(--fill) 100%);
+  }
+
+  // Inverted ring — accent colour fills the REMAINING portion (100% - fill),
+  // so the coloured area represents the problem/outstanding amount.
+  // Grey fills clockwise from 0 showing resolved progress.
+  .v3-card-doughnut__ring--inverted {
+    &.v3-card-doughnut__ring--blue {
+      background: conic-gradient(govuk-colour("black", $variant: "tint-95") 0% calc(100% - var(--fill)), $v3-chart-blue calc(100% - var(--fill)) 100%);
+    }
+
+    &.v3-card-doughnut__ring--grey {
+      background: conic-gradient(govuk-colour("black", $variant: "tint-95") 0% calc(100% - var(--fill)), $v3-chart-grey calc(100% - var(--fill)) 100%);
+    }
+
+    &.v3-card-doughnut__ring--green {
+      background: conic-gradient(govuk-colour("black", $variant: "tint-95") 0% calc(100% - var(--fill)), $v3-chart-green calc(100% - var(--fill)) 100%);
+    }
+
+    &.v3-card-doughnut__ring--red {
+      background: conic-gradient(govuk-colour("black", $variant: "tint-95") 0% calc(100% - var(--fill)), $v3-chart-red calc(100% - var(--fill)) 100%);
+    }
+  }
+
+  .v3-card-doughnut__cutout {
+    $cutout-size: 120px;
+    $offset: calc((180px - #{$cutout-size}) / 2);
+    width: $cutout-size;
+    height: $cutout-size;
+    border-radius: 50%;
+    background-color: govuk-colour("white");
+    position: absolute;
+    top: $offset;
+    left: $offset;
+  }
+
+  .v3-card-doughnut__centre {
+    $cutout-size: 120px;
+    $offset: calc((180px - #{$cutout-size}) / 2);
+    position: absolute;
+    top: $offset;
+    left: $offset;
+    width: $cutout-size;
+    height: $cutout-size;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 1;
+  }
+
+  .v3-card-doughnut__value {
+    @include govuk-font($size: 36, $weight: bold);
+    line-height: 1;
+    display: block;
+  }
+
+  .v3-card-doughnut__count {
+    @include govuk-font($size: 16);
+    color: govuk-functional-colour(secondary-text);
+    display: block;
+    margin-top: govuk-spacing(1);
+  }
+
+  // ============================================
+  // Chart legend (Phase 26)
+  // ============================================
+
+  .v3-chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: govuk-spacing(4);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .v3-chart-legend__item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  // Unstyled button wrapping legend content — keyboard accessible (A4)
+  .v3-chart-legend__btn {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: govuk-spacing(1);
+    background: none;
+    border: none;
+    padding: govuk-spacing(1) govuk-spacing(2);
+    margin: 0;
+    cursor: pointer;
+    border-radius: 4px;
+    &:focus {
+      outline: $govuk-focus-width solid govuk-functional-colour(focus);
+      outline-offset: 0;
+      box-shadow: inset 0 0 0 0;
+    }
+
+    &[aria-pressed="true"] {
+      background-color: govuk-colour("black", $variant: "tint-95");
+    }
+  }
+
+  // Inactive state via CSS class instead of inline opacity (A7)
+  .v3-chart-legend__item--inactive .v3-chart-legend__btn {
+    opacity: 0.5;
+  }
+
+  // Colour swatch square — colours via modifier classes (I3)
+  .v3-chart-legend__swatch {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .v3-chart-legend__swatch--green  { background-color: $v3-chart-green; }
+  .v3-chart-legend__swatch--grey   { background-color: $v3-chart-grey; }
+  .v3-chart-legend__swatch--blue   { background-color: $v3-chart-blue; }
+  .v3-chart-legend__swatch--red    { background-color: $v3-chart-red; }
+  .v3-chart-legend__swatch--orange    { background-color: $v3-chart-orange; }
+  .v3-chart-legend__swatch--dark-grey { background-color: $v3-chart-dark-grey; }
+
+  .v3-chart-legend__label {
+    @include govuk-font($size: 16);
+  }
+
+  .v3-chart-legend__value {
+    @include govuk-font($size: 16, $weight: bold);
+  }
+
+  // ============================================
+  // Report summary bars
+  // ============================================
+  //
+  // The numbers answer to the summary ring: the same figures read down a column,
+  // with a proportional bar per row doing the job the ring's arc lengths do.
+  // Counts and percentages sit on a shared right edge so they can be compared
+  // without reading each one, which is what cards could not do.
+  //
+  // The bar is decorative. Every row states its count and its percentage as
+  // text, so nothing depends on the bar or on its colour.
+
+  .v3-report-bars {
+    table-layout: fixed;
+
+    // The bar takes the slack. The other three columns are sized to their
+    // content so the figures do not drift apart as the page widens.
+    th:first-child { width: 16em; }
+    th:nth-child(3) { width: 8em; }
+    th:nth-child(4) { width: 7em; }
+  }
+
+  .v3-report-bars__cell {
+    vertical-align: middle;
+  }
+
+  // Holds the row's full width open, so every bar is measured against the same
+  // baseline and two rows can be compared by length alone.
+  .v3-report-bars__track {
+    display: block;
+    width: 100%;
+    height: 20px;
+    background-color: govuk-colour("black", $variant: "tint-95");
+  }
+
+  .v3-report-bars__fill {
+    display: block;
+    height: 100%;
+    // Set inline per row, following the half-doughnut already in v3 — a custom
+    // property rather than a width, so the value stays out of the stylesheet
+    // and the rule stays readable.
+    width: var(--bar-width, 0%);
+    // A share small enough to round to nothing still happened, so it keeps a
+    // sliver rather than disappearing. The figure beside it is exact either way.
+    min-width: 2px;
+  }
+
+  .v3-report-bars__fill--accepted-met     { background-color: govuk-colour("green"); }
+  .v3-report-bars__fill--accepted-not-met { background-color: govuk-colour("red"); }
+  .v3-report-bars__fill--cancelled        { background-color: govuk-colour("orange"); }
+  .v3-report-bars__fill--not-submitted    { background-color: $v3-chart-dark-grey; }
+
+  // The whole, under the rows that are shares of it. No bar: it is not a state
+  // competing with the three, so there is no length to draw for it. Shared with
+  // the plain summary table, which has no bar to leave out in the first place.
+  .v3-report-bars__total {
+    font-weight: bold;
+
+    .govuk-table__cell,
+    .govuk-table__header {
+      border-bottom: 0;
+    }
+  }
+
+  // Plain summary table (design option 3). Sized to its content rather than
+  // stretched across the column, so the counts and the percentages stay beside
+  // the state they belong to instead of drifting to the far edge.
+  .v3-report-summary-table {
+    th:first-child { width: 24em; }
+  }
+
+  // ============================================
+  // Report sections (design option 5)
+  // ============================================
+  //
+  // The containers themselves are govuk-summary-card — bordered box, grey
+  // title band, padded body — so nothing here restyles them. What is left is
+  // the two things the Design System has no answer for: three cards that end
+  // level with each other, and a figure marked with the report's own colours.
+  //
+  // Colour is carried on a keyline down the left of each figure, meaning what
+  // it means everywhere else in the report — green for obligations met, red
+  // for not met, grey for the absence of a submission. It is decorative:
+  // every figure states its count and its percentage as text.
+
+  // Flex on the row, so the three cards are equal height whatever their
+  // breakdowns come to and their headline figures sit on one line. The columns
+  // keep their grid widths — a float is ignored inside a flex container — and
+  // wrap to full width at mobile as they already did.
+  .v3-report-section-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+
+    // Each column is a flex container of its own, so the card inside it grows
+    // to the height the row stretched the column to. A percentage height was
+    // tried first and overflowed the row — the row closed at its own content
+    // height and the download link under it ran through the borders.
+    > .govuk-grid-column-one-third {
+      display: flex;
+    }
+
+    .govuk-summary-card {
+      flex: 1;
+    }
+  }
+
+  .v3-report-figure {
+    border-left: 4px solid govuk-functional-colour(border);
+    padding-left: govuk-spacing(3);
+
+    // 32px, not a spacing step: govuk-spacing(4) at 20px let the figures run
+    // together and (5) at 30px was still short of separating them.
+    + .v3-report-figure {
+      margin-top: 32px;
+    }
+  }
+
+  .v3-report-figure--accepted-met     { border-left-color: govuk-colour("green"); }
+  .v3-report-figure--accepted-not-met { border-left-color: govuk-colour("red"); }
+  .v3-report-figure--cancelled        { border-left-color: govuk-colour("orange"); }
+  // Grey for the absence of a submission, and for the population total under
+  // the two outcomes — it is the whole they are shares of, and the only figure
+  // in the container that is not a state anything is in.
+  .v3-report-figure--not-submitted,
+  .v3-report-figure--total            { border-left-color: $v3-chart-dark-grey; }
+
+
+  // Sticky decision panel — sticks to viewport bottom while scrolling,
+  // unsticks when parent container ends (never overlaps footer).
+  .v3-sticky-action-panel {
+    position: sticky;
+    bottom: 0;
+    z-index: 100;
+    background-color: govuk-colour("black", $variant: "tint-95");
+    border-top: 1px solid govuk-functional-colour(border);
+    border-bottom: 1px solid govuk-functional-colour(border);
+    padding: govuk-spacing(6) 0;
+    margin-top: govuk-spacing(6);
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+    padding-left: calc(50vw - 50%);
+    padding-right: calc(50vw - 50%);
+
+    .govuk-button-group {
+      margin-bottom: 0;
+    }
+
+    .govuk-button {
+      margin-bottom: 0;
+    }
+  }
+
+  // M3 Allocation — stats panel (replicates v2-management-stats pattern)
+  .v3-m3-stats {
+    display: flex;
+    gap: govuk-spacing(4);
+    margin-bottom: govuk-spacing(6);
+
+    &__stat {
+      flex: 1;
+      padding: govuk-spacing(4);
+      border: 1px solid govuk-colour("black", $variant: "tint-80");
+      text-align: center;
+    }
+
+    &__number {
+      display: block;
+      @include govuk-font($size: 48, $weight: bold);
+      line-height: 1;
+      margin-bottom: govuk-spacing(1);
+    }
+
+    &__label {
+      display: block;
+      @include govuk-font($size: 19);
+      color: govuk-functional-colour(secondary-text);
+    }
+
+    &__number--orange {
+      color: govuk-colour("orange");
+    }
+
+    &__number--green {
+      color: govuk-colour("green");
+    }
+  }
+
+  .v3-tab-count {
+    @include govuk-font($size: 16, $weight: bold);
+    display: inline-block;
+    margin-left: govuk-spacing(1);
+    padding: 1px 6px;
+    border-radius: 2px;
+    background-color: govuk-colour("black", $variant: "tint-95");
+    color: govuk-functional-colour(text);
+  }
+
+  .v3-tab-count--action {
+    background-color: govuk-colour("red");
+    color: govuk-colour("white");
+  }
+
+  .v3-m3-assign-bar {
+    display: flex;
+    align-items: flex-end;
+    gap: govuk-spacing(3);
+    margin-bottom: govuk-spacing(4);
+
+    .govuk-form-group {
+      margin-bottom: 0;
+    }
+  }
+
+  // Sticky-footer action bar — pins to the viewport bottom on a light-grey
+  // strip with a grey top border. Used by the certificate-details
+  // ?layout=sticky-footer variant so regulators always see Accept/Cancel
+  // while scrolling. Removed from flow (position: fixed) so the inner
+  // content scrolls under it.
+  .v3-sticky-actions {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background-color: govuk-colour("black", $variant: "tint-95");
+    border-top: 1px solid govuk-functional-colour(border);
+    padding: govuk-spacing(5) 0;
+    box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.05);
+
+    .govuk-button-group,
+    .govuk-button {
+      margin-bottom: 0;
+    }
+  }
+
+  // ── View switch ──────────────────────────────────
+  // Two-state switch (e.g. "All submissions" / "Assigned to me").
+  // Built around a real <input type="checkbox" role="switch"> so it's
+  // accessible by default and works without JS (form submits via the
+  // visible Apply button).
+  .v3-view-switch {
+    @include govuk-font(19);
+    display: flex;
+    align-items: center;
+    gap: govuk-spacing(3);
+    margin-bottom: govuk-spacing(6);
+  }
+
+  .v3-view-switch__label {
+    display: inline-flex;
+    align-items: center;
+    gap: govuk-spacing(2);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .v3-view-switch__option {
+    color: govuk-functional-colour(secondary-text);
+
+    &--active {
+      color: govuk-functional-colour(text);
+      font-weight: 700;
+    }
+  }
+
+  // The native checkbox: visually hidden but kept in the layout so
+  // focus/click still works. Visible track + thumb is drawn via the
+  // sibling .v3-view-switch__track span.
+  .v3-view-switch__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .v3-view-switch__track {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    background-color: govuk-colour("black", $variant: "tint-80");
+    border-radius: 12px;
+    transition: background-color 0.15s ease-in-out;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      background-color: govuk-colour("white");
+      border-radius: 50%;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+      transition: transform 0.15s ease-in-out;
+    }
+  }
+
+  .v3-view-switch__input:checked + .v3-view-switch__track {
+    background-color: govuk-functional-colour(link);
+
+    &::before {
+      transform: translateX(20px);
+    }
+  }
+
+  .v3-view-switch__input:focus + .v3-view-switch__track {
+    outline: 3px solid govuk-functional-colour(focus);
+    outline-offset: 0;
+  }
+
+  // Grey variant of MoJ notification badge — used on neutral counts
+  // (e.g. Pending tab) where the default red would over-signal urgency.
+  .moj-notification-badge--grey {
+    outline-color: govuk-colour("black", $variant: "tint-25");
+    background-color: govuk-colour("black", $variant: "tint-25");
+  }
+  // ------------------------------------------------------------------
+  // Regulator index layout — design options for CDP 2.1
+  // /docs/cdp-across-journeys/design-options/regulator-index-layout-design-options
+  // Option A: app-service-list. Option B: app-card, clickable.
+  // Option C (live): app-home-search, then app-card with a list of links.
+  // ------------------------------------------------------------------
+
+  // Option A — services in a three-column grid, each under a keyline, the
+  // name a bold link with a chevron to its right, the description beneath.
+  // After the Digital Prison Services home page.
+  // A wrapping row, so each row of three starts level whatever the height of
+  // the row above — floated grid columns snag on a taller item.
+  .app-service-list {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0;
+  }
+
+  .app-service-list__item {
+    margin-bottom: govuk-spacing(6);
+
+    @include govuk-media-query($until: tablet) {
+      flex: 0 0 100%;
+    }
+  }
+
+  .app-service-list__heading {
+    position: relative;
+    margin: 0;
+    padding-top: govuk-spacing(3);
+    padding-right: govuk-spacing(6);
+    border-top: 1px solid govuk-functional-colour(border);
+
+    // The chevron: a decoration, so drawn in CSS rather than read out.
+    &::after {
+      content: "";
+      position: absolute;
+      top: govuk-spacing(3) + 7px;
+      right: govuk-spacing(1);
+      width: 7px;
+      height: 7px;
+      border-top: 2px solid govuk-functional-colour(text);
+      border-right: 2px solid govuk-functional-colour(text);
+      transform: rotate(45deg);
+    }
+  }
+
+  .app-service-list__description {
+    margin-top: govuk-spacing(2);
+    margin-bottom: 0;
+  }
+
+  // Option B — MoJ card, clickable. The MoJ design patterns site's
+  // experimental card (design-patterns.service.justice.gov.uk/components/card),
+  // rebuilt with GOV.UK Frontend tokens; it ships as copy-and-paste CSS, not
+  // in MoJ Frontend. The whole card is the link's target, through the
+  // link's own ::after, so there is one link per card and no JavaScript.
+  .app-card-group {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: govuk-spacing(3);
+    padding: 0;
+    list-style: none;
+
+    @include govuk-media-query($until: tablet) {
+      margin-bottom: govuk-spacing(6);
+    }
+  }
+
+  .app-card-group__item {
+    display: flex;
+    margin-bottom: 0;
+    list-style: none;
+
+    @include govuk-media-query($until: tablet) {
+      flex: 0 0 100%;
+    }
+
+    .app-card {
+      margin-bottom: govuk-spacing(5);
+    }
+  }
+
+  .app-card {
+    position: relative;
+    width: 100%;
+    padding: govuk-spacing(5);
+    border: 1px solid govuk-functional-colour(border);
+    background-color: govuk-colour("white");
+  }
+
+  .app-card__heading {
+    margin-top: 0;
+    margin-bottom: govuk-spacing(3);
+  }
+
+  .app-card__description {
+    margin-bottom: 0;
+  }
+
+  .app-card--clickable {
+    border-bottom-width: 5px;
+
+    .app-card__link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    &:hover,
+    &:active {
+      border-color: govuk-colour("black", $variant: "tint-50");
+
+      .app-card__link {
+        color: govuk-functional-colour(link-hover);
+        text-decoration: none;
+      }
+    }
+
+    &:active {
+      transform: translateY(1px);
+    }
+
+    // The link takes MoJ's focus style; the card, being the target, also
+    // shows the focus colour round its edge.
+    .app-card__link:focus {
+      @include govuk-focused-text;
+    }
+
+    &:focus-within {
+      outline: $govuk-focus-width solid govuk-functional-colour(focus);
+      outline-offset: 0;
+    }
+  }
+
+  // Option C — the links on a card that leads to several areas of work.
+  .app-card__links {
+    margin-top: 0;
+    margin-bottom: 0;
+
+    > li {
+      margin-bottom: govuk-spacing(3);
+    }
+
+    > li:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  // Option C has no description, so a card's heading is its last child.
+  .app-card__heading:last-child {
+    margin-bottom: 0;
+  }
+
+  // Option C — a large search for a producer above the cards. The button is
+  // icon only and sits flush against the input.
+  .app-home-search {
+    margin-bottom: govuk-spacing(8);
+    padding: govuk-spacing(6);
+    background-color: govuk-colour("black", $variant: "tint-95");
+
+    .govuk-form-group {
+      margin-bottom: 0;
+    }
+
+    @include govuk-media-query($until: tablet) {
+      padding: govuk-spacing(4);
+    }
+  }
+
+  .app-home-search__inline {
+    display: flex;
+    max-width: 50em;
+  }
+
+  .app-home-search__input {
+    flex: 1 1 auto;
+    height: 60px;
+    margin-bottom: 0;
+    @include govuk-font-size($size: 24);
+  }
+
+  .app-home-search__button {
+    display: flex;
+    flex: 0 0 60px;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    border: 0;
+    background-color: govuk-colour("blue");
+    color: govuk-colour("white");
+    cursor: pointer;
+
+    &:hover {
+      background-color: govuk-colour("blue", $variant: "shade-50");
+    }
+
+    &:focus {
+      @include govuk-focused-text;
+      outline: $govuk-focus-width solid transparent;
+    }
+  }
+
+  .app-home-search__icon {
+    width: 27px;
+    height: 27px;
+  }
+
+}
+
+// Reserve space below the page content so the last section isn't
+// obscured by the fixed action bar. Outside the .v3 wrapper because
+// we're targeting <body>, which sits above .v3.
+body:has(.v3-sticky-actions) {
+  padding-bottom: 140px;
+
+  @include govuk-media-query($until: tablet) {
+    padding-bottom: 100px;
+  }
+}
+
+// ============================================
+// Data comparison POC (caseworking milestone)
+// Summary panel + GitHub-PR-style side-by-side diff.
+// Scoped under .v3; self-contained block.
+// ============================================
+.v4 {
+
+  // ---- "What the system found" summary panel ----
+  .v3-summary {
+    padding: govuk-spacing(3) govuk-spacing(4);
+    margin-bottom: govuk-spacing(6);
+    border-left: 5px solid govuk-functional-colour(border);
+    background: govuk-colour("black", $variant: "tint-95");
+  }
+  .v3-summary--bad  { border-left-color: govuk-colour("red");   background: #fbeceb; }
+  .v3-summary--warn { border-left-color: #b35900;               background: #fdf3e8; }
+  .v3-summary--good { border-left-color: govuk-colour("green"); background: #e9f4ee; }
+
+  .v3-summary__list { margin-bottom: 0; }
+  .v3-summary__item {
+    display: flex;
+    gap: govuk-spacing(2);
+    align-items: baseline;
+    padding: govuk-spacing(2) 0;
+    border-top: 1px solid rgba(11, 12, 12, 0.1);
+  }
+  .v3-summary__item:first-child { border-top: 0; padding-top: 0; }
+  .v3-summary__tag  { flex: 0 0 auto; min-width: 90px; text-align: center; }
+  .v3-summary__text { flex: 1 1 auto; }
+
+  // ---- Side-by-side diff table ----
+  .v3-diff__gutter {
+    width: 30px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+  .v3-diff__row--added   { background: #eef7f1; }
+  .v3-diff__row--added   .v3-diff__gutter { color: govuk-colour("green"); }
+  .v3-diff__row--removed { background: #fdf0ef; }
+  .v3-diff__row--removed .v3-diff__gutter { color: govuk-colour("red"); }
+  .v3-diff__row--changed.v3-diff__row--flagged { background: #fef6e9; }
+  .v3-diff__row--changed .v3-diff__gutter { color: #b35900; }
+
+  .v3-diff__key {
+    display: inline-block;
+    margin-right: govuk-spacing(3);
+    font-weight: bold;
+  }
+  .v3-diff__key--added   { color: govuk-colour("green"); }
+  .v3-diff__key--removed { color: govuk-colour("red"); }
+  .v3-diff__key--changed { color: #b35900; }
+
+  // Case-note "Show more" truncation (allocation activity timeline).
+  // Collapsed long notes; JS sets the max-height and injects the toggle only
+  // when a note overflows ~4 lines. No-JS: the full note shows, no toggle.
+  .v3-note-text {
+    display: block;
+  }
+
+  // Link-styled toggle button. A button (not a link) because it shows/hides
+  // content on the page rather than navigating.
+  .v3-note-toggle {
+    @include govuk-font(16);
+    display: inline-block;
+    margin-top: govuk-spacing(1);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: govuk-functional-colour(link);
+    text-decoration: underline;
+    cursor: pointer;
+
+    &:hover {
+      color: govuk-functional-colour(link-hover);
+    }
+
+    &:focus {
+      @include govuk-focused-text;
+    }
+  }
+
+  // Compliance checking POC — producer identity strip. A full-bleed light green
+  // band (a tint of the Defra brand green #00a33b, matching the defra-internal
+  // chrome) that separates the organisation identity from the sub-navigation
+  // below. The inner .govuk-width-container keeps its content aligned with the
+  // rest of the page.
+  .cc-producer-header {
+    background-color: govuk-colour("green", $variant: "tint-95");
+    padding-top: govuk-spacing(2);
+    padding-bottom: govuk-spacing(4);
+  }
+
+  // Compliance checking POC — the full-width submitted-file viewer. Lifts the
+  // width-container cap so a wide submission spreadsheet uses the full page.
+  // Removing the cap makes govuk-width-container's side margins switch to `auto`
+  // at wide viewports, collapsing to 0 and leaving the table flush against the
+  // viewport edge — so pin the standard gutter back to keep breathing room.
+  .cc-width-container--full {
+    max-width: none;
+
+    @include govuk-media-query($from: desktop) {
+      margin-right: govuk-spacing(6);
+      margin-left: govuk-spacing(6);
+    }
+  }
+
+  // Compliance checking POC — the registration "Submission to review" panel.
+  // Wraps the three summary lists (overview, files, payment) in one bordered
+  // container under a single heading.
+  .cc-submission-panel {
+    border: 1px solid govuk-functional-colour(border);
+    padding: govuk-spacing(4);
+
+    // The last summary list/heading inside the panel keeps the bottom padding
+    // tidy by dropping its own trailing margin.
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  // Registration details (tabs design option) — organisation header band.
+  // Full-bleed: the band runs the full width of the viewport and its inner
+  // .govuk-width-container keeps the content aligned with the sections below,
+  // so the padding here is vertical only. Separates the org identity (back
+  // link, caption, name, overview list) from the sectioned content under the
+  // sub-navigation.
+  .v3-detail-header {
+    background-color: govuk-colour("black", $variant: "tint-95");
+    border-bottom: 1px solid govuk-functional-colour(border);
+    padding-top: govuk-spacing(2);
+    padding-bottom: govuk-spacing(2);
+
+    .govuk-width-container > :last-child {
+      margin-bottom: 0;
+    }
+  }
+}

@@ -34,7 +34,6 @@ const { registerComplianceCheckingRoutes } = require('./compliance-checking');
 const { registerBasicUserHomepageRoutes } = require('./basic-user-homepage');
 const { registerSubmissionFilesRoutes } = require('./submission-files');
 const { registerCdpMigrationRoutes } = require('./cdp-migration');
-const { registerCdpMigrationAllocationRoutes } = require('./cdp-migration-allocation');
 const { registerRegistrationDetailsTabsRoutes } = require('./registration-details-tabs');
 const { registerRegistrationDetailsTasklistRoutes } = require('./registration-details-tasklist');
 
@@ -122,7 +121,6 @@ registerComplianceCheckingRoutes(router);
 registerBasicUserHomepageRoutes(router);
 registerSubmissionFilesRoutes(router);
 registerCdpMigrationRoutes(router);
-registerCdpMigrationAllocationRoutes(router);
 registerRegistrationDetailsTabsRoutes(router);
 registerRegistrationDetailsTasklistRoutes(router);
 
@@ -180,6 +178,13 @@ router.get(/^\/cdp-migration\/option-2(\/.*)?$/, function (req, res) {
 });
 router.get(/^\/cdp-migration\/(option-[134]|admin-user|basic-user)(\/.*)?$/, function (req, res) {
   res.redirect(301, '/v3/cdp-migration/regulator-index');
+});
+
+// CDP migration Option 2.1 (option 2 with allocation) moved out of v3 to
+// become v4, with its folder flattened: /v3/cdp-migration__allocation/x is
+// now /v4/x. Docs, change records and the milestone still carry the old paths.
+router.get(/^\/cdp-migration__allocation(\/.*)?$/, function (req, res) {
+  res.redirect(301, '/v4' + (req.params[0] || '/regulator-index') + urlSuffix(req));
 });
 
 // Query strings carry the orgId, tab and producer-type these pages need,

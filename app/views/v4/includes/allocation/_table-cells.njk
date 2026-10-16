@@ -1,0 +1,156 @@
+{# ============================================================
+   Table cells and rows — shared across every v3 allocation table.
+
+   Held apart from the tabs component so the search-results table renders its
+   cells through exactly the same code. A cell's markup therefore exists once
+   in the codebase, whichever table it appears in.
+
+   Import with context so the Prototype Kit's global component macros
+   (govukTag and friends) resolve:
+
+     {% import "v4/includes/allocation/_table-cells.njk" as cells with context %}
+   ============================================================ #}
+
+{# ----- Macro: one cell -----
+   `col.kind` decides how the value renders; every kind reads its value off the
+   row by field name, so no workflow needs cell markup of its own.
+     link         organisation / person name, linked to the detail page
+     text         plain value with an optional fallback
+     date         value with "No data" / "Not applicable" empty states
+     tag          govukTag from a value plus a class held on the row
+     tag-optional govukTag rendered only when the row carries a value
+     binary-tag   two-state tag (Met / Not met, Compliant / Not compliant)
+     percent      numeric value with a % suffix
+     assigned-to  the allocated caseworker, or "Unassigned"
+
+   A column carrying a `sortValue` spec always renders data-sort-value; the
+   value itself was resolved server-side, so an empty string still renders the
+   attribute (which is what the sortable table expects).
+   ----- #}
+{% macro renderCell (row, col, detailBasePath, wf) %}
+  {%- set _empty = (col.emptyWhen and (row[col.emptyWhen.field] in col.emptyWhen.in)) or (col.emptyWhenBlank and not row[col.field]) -%}
+  {%- if col.kind == 'link' %}
+  <td class="govuk-table__cell"{% if col.sortValue %} data-sort-value="{{ row.sortValues[col.key] }}"{% endif %}>
+    <a href="{% if col.hrefField and row[col.hrefField] %}{{ row[col.hrefField] }}{% else %}{{ detailBasePath }}?{{ wf.idParam }}={{ row[wf.idField] }}{% endif %}" class="govuk-link govuk-link--no-visited-state">{{ row[col.field] }}</a>
+  </td>
+  {%- elif col.kind == 'date' %}
+  <td class="govuk-table__cell"{% if col.sortValue %} data-sort-value="{{ row.sortValues[col.key] }}"{% endif %}>
+    {%- if row[col.field] %}
+      {%- if col.filter == 'displayDate' %}{{ row[col.field] | displayDate }}{% else %}{{ row[col.field] }}{% endif %}
+    {%- elif _empty %}<span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ col.emptyText }}</span>
+    {%- elif col.noDataText %}<span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ col.noDataText }}</span>
+    {%- else %}{{ col.fallback or '—' }}{% endif %}
+  </td>
+  {%- elif col.kind == 'tag' %}
+  <td class="govuk-table__cell"{% if col.sortValue %} data-sort-value="{{ row.sortValues[col.key] }}"{% endif %}>
+    {{ govukTag({ text: row[col.field], classes: row[col.classField] + ' govuk-!-font-size-16' }) }}
+  </td>
+  {%- elif col.kind == 'tag-optional' %}
+  <td class="govuk-table__cell"{% if col.sortValue %} data-sort-value="{{ row.sortValues[col.key] }}"{% endif %}>
+    {%- if row[col.field] %}<strong class="govuk-tag {{ row[col.colourField] | tagColourClass }} govuk-!-font-size-16">{{ row[col.field] }}</strong>{% endif %}
+  </td>
+  {%- elif col.kind == 'binary-tag' %}
+    {%- if _empty %}
+  <td class="govuk-table__cell" data-sort-value="{{ col.emptySortValue }}"><span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ col.emptyText }}</span></td>
+    {%- else %}
+  <td class="govuk-table__cell"{% if col.sortValue %} data-sort-value="{{ row.sortValues[col.key] }}"{% endif %}>
+    {%- if row[col.field] == col.equals %}{{ govukTag({ text: col.trueLabel, classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+    {%- else %}{{ govukTag({ text: col.falseLabel, classes: "govuk-tag--red govuk-!-font-size-16" }) }}{% endif %}
+  </td>
+    {%- endif %}
+  {%- elif col.kind == 'percent' %}
+  <td class="govuk-table__cell"{% if col.sortValue %} data-sort-value="{{ row.sortValues[col.key] }}"{% endif %}>{{ row[col.field] }}%</td>
+  {%- elif col.kind == 'assigned-to' %}
+  <td class="govuk-table__cell"{% if col.sortValue %} data-sort-value="{{ row.sortValues[col.key] }}"{% endif %}>
+    {%- if row.allocatedToName %}{{ row.allocatedToName }}
+    {%- else %}<span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Unassigned</span>{% endif %}
+  </td>
+  {%- else %}
+  <td class="govuk-table__cell"{% if col.sortValue %} data-sort-value="{{ row.sortValues[col.key] }}"{% endif %}>{% if row[col.field] %}{{ row[col.field] }}{% else %}{{ col.fallback or '' }}{% endif %}</td>
+  {%- endif %}
+{% endmacro %}
+
+{# ----- Macro: one rows table (thead + tbody) -----
+   Extracted so a panel can render more than one table — the admin user's
+   "Assigned to me" tab carries a second, read-only table of cancelled records
+   beneath the active list.
+   ----- #}
+{% macro renderRowsTable (tab, captionText, multiSelect, showSelectAll, selectable,
+                          detailBasePath, currentUserId, wf) %}
+  {% set _sortDir = tab.sortDir or 'ascending' %}
+  {# Only render the checkbox column when this panel actually allows selection —
+     avoids an empty column on the basic user's own-work tabs. #}
+  {% set _showSelectCol = multiSelect and selectable != 'none' %}
+  {# moj-multi-select and moj-sortable-table cannot share one data-module
+     attribute — govuk-frontend's createAll uses an exact-match selector and both
+     modules silently fail to attach. Where we render our own select-all we use a
+     plain wrapper to keep the MoJ module off these tables entirely. #}
+  {% if multiSelect %}
+    {% if showSelectAll %}
+  <div class="v3-multi-select">
+    {% else %}
+  <div data-module="moj-multi-select" data-moj-multi-select-id-prefix="select-{{ tab.id }}-">
+    {% endif %}
+  {% endif %}
+  {# Horizontal scroll on narrow viewports so the table never overflows the page. #}
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
+  <table class="govuk-table v3-compact-table"
+    data-module="moj-sortable-table"
+    data-paginate-rows="50">
+    <caption class="govuk-table__caption govuk-visually-hidden">{{ captionText }}</caption>
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        {% if _showSelectCol %}
+          <th class="govuk-table__header" scope="col" id="select-{{ tab.id }}-select-all" style="width: 40px;">
+            {# Render the header select-all wherever every visible row is
+               selectable — the status panels, and "Assigned to me", where every
+               row is already the current user's. #}
+            {% if showSelectAll and (selectable == 'all' or selectable == 'mine') %}
+              <div class="govuk-checkboxes__item govuk-checkboxes--small moj-multi-select__checkbox">
+                <input type="checkbox" class="govuk-checkboxes__input v3-table-select-all" id="select-all-{{ tab.id }}">
+                <label class="govuk-label govuk-checkboxes__label" for="select-all-{{ tab.id }}">
+                  <span class="govuk-visually-hidden">Select all</span>
+                </label>
+              </div>
+            {% endif %}
+          </th>
+        {% endif %}
+        {% for col in tab.columns %}
+          <th class="govuk-table__header{% if col.headerClasses %} {{ col.headerClasses }}{% endif %}" scope="col"{% if col.ariaSort and not (col.noSortTabs and tab.id in col.noSortTabs) %} aria-sort="{% if col.key == tab.sortColumn %}{{ _sortDir }}{% else %}none{% endif %}"{% endif %}{% if col.dataType %} data-type="{{ col.dataType }}"{% endif %}>{{ col.label }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody class="govuk-table__body">
+      {% for row in tab.rows %}
+        {# Which rows this persona may select. #}
+        {% set _isMine = row.allocatedTo and row.allocatedTo == currentUserId %}
+        {% set _rowSelectable = multiSelect and (
+             (selectable == 'all') or
+             (selectable == 'unallocated' and not row.allocatedTo) or
+             (selectable == 'mine' and _isMine)
+           ) %}
+        {# data-org-id lets app-table-download read the current sort order
+           straight off the DOM rather than scraping cell text. #}
+        <tr class="govuk-table__row"{% if wf.rowIdAttr %} data-org-id="{{ row[wf.idField] }}"{% endif %}>
+          {% if _showSelectCol %}
+            <td class="govuk-table__cell">
+              {% if _rowSelectable %}
+                <div class="govuk-checkboxes__item govuk-checkboxes--small">
+                  <input class="govuk-checkboxes__input" type="checkbox" name="selected-orgs" id="select-{{ row[wf.idField] }}-{{ tab.id }}" value="{{ row[wf.idField] }}">
+                  <label class="govuk-label govuk-checkboxes__label" for="select-{{ row[wf.idField] }}-{{ tab.id }}">
+                    <span class="govuk-visually-hidden">Select {{ row[wf.rowLabelField or 'orgName'] }}</span>
+                  </label>
+                </div>
+              {% endif %}
+            </td>
+          {% endif %}
+          {% for col in tab.columns %}{{ renderCell(row, col, detailBasePath, wf) }}{% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% if multiSelect %}
+  </div>
+  {% endif %}
+{% endmacro %}

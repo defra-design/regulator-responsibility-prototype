@@ -1,0 +1,14 @@
+{# ============================================================
+   2.1 list messages — what an allocation action reports back.
+
+   The shared allocation list's own banners and error summary, so the wording
+   is the allocation explorations' wording. Sits under the list's heading and
+   its standing paragraph, above the search, where the shared list puts them.
+
+   Expects (from cdp-allocation-layer listLocals):
+     allocWf, allocSuccess, allocError, producerType or subNavValue
+   ============================================================ #}
+{% set wf = allocWf %}
+{% set successBanner = allocSuccess %}
+{% set assignError = allocError %}
+{% include "v4/includes/allocation/list-messages.njk" %}

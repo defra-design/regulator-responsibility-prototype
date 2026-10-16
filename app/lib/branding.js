@@ -42,6 +42,8 @@ const BRANDED_PATHS = [
   ['/v1', null],
   ['/v2', null],
   ['/v3', 'defra-internal'],
+  // v4, the CDP migration, carries the same chrome as v3.
+  ['/v4', 'defra-internal'],
 
   // ...except the deliberate GDS comparison page. It exists to show the same
   // page in standard GOV.UK chrome next to the Defra one, so branding it would
