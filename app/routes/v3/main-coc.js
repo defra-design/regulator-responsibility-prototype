@@ -394,22 +394,6 @@ function registerMainCocRoutes (router) {
   }
 
   // ------------------------------------------
-  // HELPER: Generate historical compliance status from orgId + year
-  // ------------------------------------------
-  function getHistoricalStatus (orgId, year) {
-    var hash = 0
-    var seed = orgId + '-' + year
-    for (var i = 0; i < seed.length; i++) {
-      hash = ((hash << 5) - hash) + seed.charCodeAt(i)
-      hash = hash & hash
-    }
-    var val = Math.abs(hash % 100)
-    if (val < 75) return { text: 'Met', classes: 'govuk-tag--green' }
-    if (val < 88) return { text: 'Not met', classes: 'govuk-tag--red' }
-    return { text: 'Met', classes: 'govuk-tag--green' }
-  }
-
-  // ------------------------------------------
   // HELPER: Build compliance history for an org (last 3 years)
   // ------------------------------------------
   function buildComplianceHistory (cert, searchTerm) {
@@ -441,12 +425,12 @@ function registerMainCocRoutes (router) {
           entry.reference = cert.refNumber || getHistoricalRef(cert.orgId, year)
         }
       } else {
-        // Historical — seeded from orgId
-        var historicalStatus = getHistoricalStatus(cert.orgId, year)
-        entry.status = historicalStatus.text
-        entry.statusClass = historicalStatus.classes
-        entry.submissionDate = getHistoricalDate(cert.orgId, year)
-        entry.reference = getHistoricalRef(cert.orgId, year)
+        // Previous years — the same outcome the Previous years table shows
+        var outcome = certificates.previousYearOutcome(cert, year)
+        entry.status = outcome.text
+        entry.statusClass = outcome.classes
+        entry.submissionDate = outcome.submissionDate
+        entry.reference = outcome.reference
       }
       var qs = '?orgId=' + encodeURIComponent(cert.orgId) + '&year=' + year
       if (searchTerm) {

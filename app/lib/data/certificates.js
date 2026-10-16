@@ -556,6 +556,17 @@ function buildPreviousCertificates (cert) {
   return previous
 }
 
+// One previous year's outcome for a producer, from the Previous years
+// builder, in the { text, classes } shape the older history pages use.
+// Every page that shows a previous year now agrees with Previous years.
+function previousYearOutcome (cert, year) {
+  var row = buildPreviousCertificates(cert).find(function (r) { return Number(r.year) === Number(year) })
+  if (!row || row.submissionStatus === 'Not submitted') {
+    return { text: 'Not submitted', classes: 'govuk-tag--grey', submitted: false, submissionDate: null, reference: '–' }
+  }
+  return { text: row.obligationStatus, classes: row.obligationStatusClass, submitted: true, submissionDate: row.submissionDate, reference: row.reference }
+}
+
 module.exports = {
   DEMO_CONFIG: DEMO_CONFIG,
   fillReasonTokens: fillReasonTokens,
@@ -576,5 +587,6 @@ module.exports = {
   getHistoricalDate: getHistoricalDate,
   getHistoricalRef: getHistoricalRef,
   PREVIOUS_YEAR_PATTERNS: PREVIOUS_YEAR_PATTERNS,
-  buildPreviousCertificates: buildPreviousCertificates
+  buildPreviousCertificates: buildPreviousCertificates,
+  previousYearOutcome: previousYearOutcome
 }

@@ -206,13 +206,6 @@ function registerAutoAcceptCocRoutes (router) {
     return Math.abs(h)
   }
 
-  function getHistoricalStatus (orgId, year) {
-    var val = historicalHash(orgId + '-' + year) % 100
-    if (val < 75) return { text: 'Met', classes: 'govuk-tag--green' }
-    if (val < 88) return { text: 'Not met', classes: 'govuk-tag--red' }
-    return { text: 'Met', classes: 'govuk-tag--green' }
-  }
-
   // Previous years come from main's one builder (and its date and reference
   // helpers), so this exploration's rows match the producer certificate they
   // open. Its own copy had drifted: dates a day out, no Regulation 43.
@@ -370,13 +363,14 @@ function registerAutoAcceptCocRoutes (router) {
       return res.redirect('/' + version + '/certificates-of-compliance/exploration/auto-accept/certificates')
     }
 
-    var historicalStatus = getHistoricalStatus(cert.orgId, year)
+    // The same outcome the Previous years table shows for this year
+    var outcome = sharedCertificates.previousYearOutcome(cert, year)
     var entry = {
       year: year,
-      status: historicalStatus.text,
-      statusClass: historicalStatus.classes,
-      submissionDate: getHistoricalDate(cert.orgId, year),
-      reference: getHistoricalRef(cert.orgId, year)
+      status: outcome.text,
+      statusClass: outcome.classes,
+      submissionDate: outcome.submissionDate,
+      reference: outcome.reference
     }
     var isMet = entry.status === 'Met'
     var historicalBreakdown = (cert.breakdown || []).map(function (m) {
