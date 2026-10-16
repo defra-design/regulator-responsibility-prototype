@@ -36,7 +36,8 @@ var WF = workflows.caseworkingEnrolment
 // the same records the v1 approved-person-applications list renders.
 // Admin/Basic user person records belong to account management, not the
 // enrolment approval journey, so they are excluded.
-var APPLICATION_TYPE_LABELS = ['Approved person', 'Delegated person']
+var applications = require('../../lib/data/applications')
+var APPLICATION_TYPE_LABELS = applications.APPLICATION_TYPE_LABELS
 
 var SESSION_KEYS = {
   ALLOCATIONS: 'ap3-allocations',
@@ -66,33 +67,30 @@ var VIEW = version + '/caseworking/manage-enrolment/allocation'
 // mirrors the v1 approved-person-applications route exactly, plus the
 // record's applicationStatus for the tab model.
 
+// Who is listed comes from lib/data/applications.js, the same list CDP
+// migration reads: each person once, from their live record.
 function buildAllApplications () {
-  var apps = []
-  allSubmissions.forEach(function (submission) {
-    if (submission.persons && submission.persons.length > 0) {
-      submission.persons.forEach(function (person) {
-        if (APPLICATION_TYPE_LABELS.indexOf(person.type) === -1) return
-        apps.push({
-          id: person.id,
-          organisation: submission.orgName,
-          organisationType: submission.organisationType || submission.typeLabel || 'Companies House Company',
-          registeredAddress: submission.registeredAddress || '',
-          companiesHouseNumber: submission.companiesHouseNumber || '',
-          registeredNation: submission.registeredNation || 'England',
-          applicationDate: person.applicationDate || submission.date || '',
-          type: person.type,
-          name: person.name,
-          companyRole: person.role,
-          telephone: person.telephone,
-          email: person.email,
-          submissionId: submission.orgId,
-          submissionRefNumber: submission.refNumber,
-          applicationStatus: person.applicationStatus || 'Pending'
-        })
-      })
+  return applications.getApplicants().map(function (a) {
+    var submission = a.record
+    var person = a.person
+    return {
+      id: person.id,
+      organisation: submission.orgName,
+      organisationType: submission.organisationType || submission.typeLabel || 'Companies House Company',
+      registeredAddress: submission.registeredAddress || '',
+      companiesHouseNumber: submission.companiesHouseNumber || '',
+      registeredNation: submission.registeredNation || 'England',
+      applicationDate: person.applicationDate || submission.date || '',
+      type: person.type,
+      name: person.name,
+      companyRole: person.role,
+      telephone: person.telephone,
+      email: person.email,
+      submissionId: submission.orgId,
+      submissionRefNumber: submission.refNumber,
+      applicationStatus: person.applicationStatus || 'Pending'
     }
   })
-  return apps
 }
 
 var allApplications = buildAllApplications()

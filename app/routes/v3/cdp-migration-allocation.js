@@ -85,7 +85,8 @@ var LEGACY_SUB_NAV = {
 
 // Admin/Basic user person records are account roles the organisation sets up
 // for itself, not applications a regulator decides.
-var APPLICATION_TYPE_LABELS = ['Approved person', 'Delegated person']
+var applications = require('../../lib/data/applications')
+var APPLICATION_TYPE_LABELS = applications.APPLICATION_TYPE_LABELS
 
 // Registration statuses are Pending, Queried, Granted, Refused — distinct from
 // the Pending / Accepted / Rejected the other two sections use.
@@ -951,18 +952,19 @@ function requestStatus (people) {
 function loadRequests (req) {
   var bag = req ? getApplicationOverrides(req) : {}
   var transfers = req ? (req.session.data[AP_SESSION.TRANSFERS] || {}) : {}
-  var records = allSubmissions.filter(function (r) { return r.registrationStatus !== 'Cancelled' })
-    .concat(allSubmissions.filter(function (r) { return r.registrationStatus === 'Cancelled' }))
-    .filter(function (r) { return !transfers[r.orgId] })
-  var seen = {}
+  // Who is listed is decided once, in lib/data/applications.js. Group the
+  // applicants back onto their records, in reading order.
+  var records = []
+  var byRecord = new Map()
+  applications.getApplicants(function (orgId) { return !!transfers[orgId] }).forEach(function (a) {
+    if (!byRecord.has(a.record)) { byRecord.set(a.record, []); records.push(a.record) }
+    byRecord.get(a.record).push(a.person)
+  })
   var requests = []
 
   records.forEach(function (record) {
     var buckets = { open: [], decided: [] }
-    ;(record.persons || []).forEach(function (person) {
-      if (APPLICATION_TYPE_LABELS.indexOf(person.type) === -1) return
-      if (seen[person.id]) return
-      seen[person.id] = true
+    byRecord.get(record).forEach(function (person) {
       var bucket = (person.applicationStatus || 'Pending') === 'Pending' ? 'open' : 'decided'
       buckets[bucket].push(person)
     })
@@ -1022,18 +1024,7 @@ function findRequest (personId, req) {
 // live record's persons under a -C reference, so the same person id can sit on
 // two records; the live one is preferred, as it is the organisation as it now
 // stands.
-function findApplicationRecord (personId) {
-  if (!personId) return null
-  var match = null
-  allSubmissions.forEach(function (record) {
-    var holds = (record.persons || []).some(function (p) { return p.id === personId })
-    if (!holds) return
-    if (!match || (match.registrationStatus === 'Cancelled' && record.registrationStatus !== 'Cancelled')) {
-      match = record
-    }
-  })
-  return match
-}
+var findApplicationRecord = applications.findApplicationRecord
 
 function findPerson (record, personId) {
   var found = null
