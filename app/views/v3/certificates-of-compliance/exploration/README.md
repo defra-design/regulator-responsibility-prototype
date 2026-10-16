@@ -2,35 +2,17 @@
 
 **Status:** Archived (superseded by main/ and dashboard/ implementations)
 
-**Entry point:** `/v3/certificates-of-compliance/exploration/certificates-of-compliance`
+## What was archived (16 Oct 2026)
 
-**Route file:** `app/routes/v3/certificates-of-compliance.js`
+The early list variants and action pages (tabs, minimal filters, MoJ filters, top filters, task filters, unified status, receipt and decision, certificate details, accept, cancel, add note, contact producer, and the three email pages) are now static HTML snapshots in `app/views/v3/archive/`, served at `/v3/archive/<page>` by the `/archive/:page` route in `app/routes/v3/index.js`. Entry point: `/v3/archive/certificates-of-compliance`.
 
-## Filter variants
+They are visual references only. The snapshots have no data or session behind them. The live templates, their includes and their routes were removed; `git log` has them.
 
-These explored different approaches to filtering the certificates list before the current tab-based design was chosen:
+`app/routes/v3/certificates-of-compliance.js` now only serves `/v3/certificates-of-compliance/main/certificates--task-filters`.
 
-| File | Variant | Description |
-|------|---------|-------------|
-| `certificates-of-compliance.njk` | Baseline | Original list layout |
-| `certificates-of-compliance--minimal-filters.njk` | Minimal filters | Simplified filter controls |
-| `certificates-of-compliance--moj-filters.njk` | MoJ filter pattern | MoJ-style side panel filters |
-| `certificates-of-compliance--top-filters.njk` | Top filter bar | Horizontal filter bar above table |
-| `certificates-of-compliance--task-filters.njk` | Task-based filters | Filters organised by task type |
-| `certificates-of-compliance--unified-status.njk` | Unified status | Single combined status column |
-| `certificates-of-compliance--receipt-decision.njk` | Receipt + decision | Two-stage status display |
+## Still live in this folder
 
-## Workflow pages
-
-Early versions of action flows (now implemented in main/):
-
-| File | Purpose |
-|------|---------|
-| `certificate-details.njk` | Early detail page layout |
-| `accept-certificate.njk` | Early accept flow |
-| `cancel-certificate.njk` | Early cancel flow |
-| `contact-producer.njk` | Contact producer flow (not carried forward) |
-| `add-note.njk` | Add case note (not carried forward) |
-| `email-organisation.njk` | Email compose screen |
-| `email-edit.njk` | Email editor |
-| `email-check.njk` | Email review before sending |
+| Folder | Route file |
+|--------|-----------|
+| `auto-accept/` | `app/routes/v3/auto-accept-coc.js` |
+| `notifications/` | `app/routes/v3/notifications.js` |

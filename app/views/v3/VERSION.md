@@ -44,8 +44,8 @@ v3/
 | Certificate details | /v3/certificates-of-compliance/main/coc/certificate-details?orgId= | Detail view with materials, declaration, status |
 | Accept certificate | /v3/certificates-of-compliance/main/coc/accept-certificate?orgId= | Acceptance confirmation |
 | Cancel certificate | /v3/certificates-of-compliance/main/coc/cancel-certificate?orgId= | Cancellation with reason |
-| Exploration (tabs) | /v3/certificates-of-compliance/exploration/certificates-of-compliance | Tab-based list variant |
-| Exploration (MoJ) | /v3/certificates-of-compliance/exploration/certificates-of-compliance--moj-filters | Sidebar filter variant |
+| Exploration (tabs, archived) | /v3/archive/certificates-of-compliance | Tab-based list variant |
+| Exploration (MoJ, archived) | /v3/archive/certificates-of-compliance--moj-filters | Sidebar filter variant |
 | Org single view (search) | /v3/caseworking/producer-view/version-1/regulator-index--single-org | Search-first entry point |
 | Org single view (detail) | /v3/caseworking/producer-view/version-1?orgId=123456 | Consolidated org view with 6 sections |
 
@@ -54,7 +54,7 @@ v3/
 - `app/routes/v3/main-coc.js` — MVP certificate review, accept, cancel, email workflows
 - `app/routes/v3/notifications.js` — Bulk email notifications
 - `app/routes/v3/allocation.js` — Case allocation and distribution
-- `app/routes/v3/certificates-of-compliance.js` — Exploration filter variants
+- `app/routes/v3/certificates-of-compliance.js` — serves the main task-filters list only (exploration variants archived to `app/views/v3/archive/`)
 - `app/routes/v3/org-single-view.js` — Organisation single view search + detail
 
 ## Shared lib files

@@ -8,6 +8,7 @@
 // the router and registers its routes.
 // ============================================
 
+const path = require('path');
 const govukPrototypeKit = require("govuk-prototype-kit");
 const router = govukPrototypeKit.requests.setupRouter("/v3");
 
@@ -36,6 +37,15 @@ const { registerCdpMigrationRoutes } = require('./cdp-migration');
 const { registerCdpMigrationAllocationRoutes } = require('./cdp-migration-allocation');
 const { registerRegistrationDetailsTabsRoutes } = require('./registration-details-tabs');
 const { registerRegistrationDetailsTasklistRoutes } = require('./registration-details-tasklist');
+
+// Serve archived pages as static HTML snapshots (views/v3/archive/), the way
+// v2 does. The snapshots are visual references: they need no data or session.
+router.get('/archive/:page', function (req, res) {
+  var filePath = path.join(__dirname, '..', '..', 'views', 'v3', 'archive', req.params.page + '.html')
+  res.sendFile(filePath, function (err) {
+    if (err && !res.headersSent) res.status(404).send('Archived page not found')
+  })
+})
 
 // Set default currentUser in session for v3 so assign/activity log works
 router.use(function (req, res, next) {
