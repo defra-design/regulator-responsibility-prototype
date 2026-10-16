@@ -39,7 +39,8 @@ var WF = workflows.caseworkingPackagingData
 // registration-stage org type ("Companies House Company", "Sole Trader")
 // describe how the organisation was identified at registration, not a
 // packaging-data producer classification, so they are excluded from this pool.
-var PRODUCER_TYPE_LABELS = ['Compliance scheme', 'Large producer', 'Small producer']
+var packaging = require('../../lib/data/packaging')
+var PRODUCER_TYPE_LABELS = packaging.PRODUCER_TYPE_LABELS
 
 var decisions = require('../../lib/state/decisions')
 var SESSION_KEYS = {
@@ -70,12 +71,7 @@ var VIEW = version + '/caseworking/manage-packaging-data/allocation'
 // has packagingStatus, matching the population shown on the v1 list page.
 // Submissions are keyed by refNumber (unique per record).
 
-function _findSubmissionRaw (refNumber) {
-  if (!refNumber) return null
-  return allSubmissions.find(function (s) {
-    return s.refNumber === refNumber && PRODUCER_TYPE_LABELS.indexOf(s.typeLabel) !== -1
-  }) || null
-}
+var _findSubmissionRaw = packaging.findByRef
 
 function _producerTypeFor (sub) {
   var t = Array.isArray(sub.type) ? sub.type[0] : sub.type
@@ -107,14 +103,12 @@ var STATUS_TAG_CLASSES = {
 
 function enrichSubmissions (sessionOverrides) {
   var overrides = sessionOverrides || {}
-  return allSubmissions
-    .filter(function (s) { return PRODUCER_TYPE_LABELS.indexOf(s.typeLabel) !== -1 })
+  // Rows from lib/data/packaging.js, the same CDP migration lists.
+  return packaging.rows()
     .map(function (s) {
       var override = overrides[s.refNumber]
-      // Use packagingStatus from the session override first, then the record,
-      // then fall back to the generic status field — matching how the v1 list
-      // handles packagingStatus / status.
-      var status = (override && override.packagingStatus) || s.packagingStatus || s.status || 'Pending'
+      // The session's decision first, then the record's packaging status.
+      var status = (override && override.packagingStatus) || packaging.statusOf(s)
       return Object.assign({}, s, {
         producerType: _producerTypeFor(s),
         packagingStatus: status,

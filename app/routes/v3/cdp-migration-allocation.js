@@ -88,6 +88,7 @@ var LEGACY_SUB_NAV = {
 // for itself, not applications a regulator decides.
 var applications = require('../../lib/data/applications')
 var registrations = require('../../lib/data/registrations')
+var packagingRows = require('../../lib/data/packaging')
 var decisions = require('../../lib/state/decisions')
 var APPLICATION_TYPE_LABELS = applications.APPLICATION_TYPE_LABELS
 
@@ -634,13 +635,11 @@ var ORG_DETAILS_FILES = {
   'Compliance scheme': 'sample-registration.csv'
 }
 
+// Rows from lib/data/packaging.js, the same caseworking allocation lists.
 function loadPackagingData () {
-  return allSubmissions
-    .filter(function (s) { return PRODUCER_TYPE_LABELS.indexOf(s.typeLabel) !== -1 })
+  return packagingRows.rows()
     .map(function (s) {
-      // packagingStatus first, then the generic status field — the same
-      // fallback the v1 packaging-data list uses.
-      var status = s.packagingStatus || s.status || 'Pending'
+      var status = packagingRows.statusOf(s)
       return Object.assign({}, s, {
         producerType: producerTypeFor(s),
         packagingStatus: status,
