@@ -10,8 +10,10 @@
 
   Params
     certificates     required  the rows from buildPreviousCertificates: year,
-                               submissionDate, submissionStatus(+Class),
-                               obligationStatus(+Class), reg43Status(+Class)
+                               submissionDate, submissionStatus,
+                               obligationStatus, reg43Status. The tag colour
+                               comes from the status here, not from the row,
+                               the way the live service's tag components work
     orgId            required  the organisation the certificates belong to
     certificateHref  required  path of the producer's certificate page; the
                                template adds ?orgId=…&year=… per row
@@ -38,13 +40,20 @@
 {% set _emptyHtml = params.emptyHtml or '<p class="govuk-body"><span class="app-empty-state">No data</span></p>' %}
 {% set _docType = "statement" if params.isStatement else "certificate" %}
 {% set _fromQuery = ("&amp;from=" + (params.detailsHref | urlencode)) if params.detailsHref else "" %}
+{%- set _tagClass = {
+  "Not submitted": "govuk-tag--grey",
+  "Met": "govuk-tag--green",
+  "Not met": "govuk-tag--red",
+  "Compliant": "govuk-tag--green",
+  "Not compliant": "govuk-tag--red"
+} %}
 
 {% if params.certificates and params.certificates.length > 0 %}
 
   {% set previousRows = [] %}
   {% for entry in params.certificates %}
-    {% set submissionTagHtml %}{{ govukTag({ text: entry.submissionStatus, classes: entry.submissionStatusClass }) }}{% endset %}
-    {% set obligationTagHtml %}{{ govukTag({ text: entry.obligationStatus, classes: entry.obligationStatusClass }) }}{% endset %}
+    {% set submissionTagHtml %}{{ govukTag({ text: entry.submissionStatus, classes: _tagClass[entry.submissionStatus] }) }}{% endset %}
+    {% set obligationTagHtml %}{{ govukTag({ text: entry.obligationStatus, classes: _tagClass[entry.obligationStatus] }) }}{% endset %}
 
     {% set row = [
       { text: entry.year },
@@ -56,7 +65,7 @@
     {# Regulation 43 status — Statements only. #}
     {% if params.isStatement %}
       {% if entry.reg43Status %}
-        {% set reg43TagHtml %}{{ govukTag({ text: entry.reg43Status, classes: entry.reg43StatusClass }) }}{% endset %}
+        {% set reg43TagHtml %}{{ govukTag({ text: entry.reg43Status, classes: _tagClass[entry.reg43Status] }) }}{% endset %}
         {% set row = (row.push({ html: reg43TagHtml }), row) %}
       {% else %}
         {% set row = (row.push({ html: '<span class="app-empty-state">No data</span>' }), row) %}

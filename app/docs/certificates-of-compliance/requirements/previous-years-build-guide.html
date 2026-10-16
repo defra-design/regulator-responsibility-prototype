@@ -8,7 +8,7 @@
   <title>Previous years: what to build</title>
   <meta name="description" content="Previous years on the certificate details page and the producer&#39;s certificate it opens: what changes from production, what each must do, and the scenarios to cover.">
   <meta name="artifact-type" content="guide">
-  <meta name="artifact-date" content="2026-10-15">
+  <meta name="artifact-date" content="2026-10-16">
 
   <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
   <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
@@ -19,6 +19,10 @@
 
   <style>
     .app-doc, .app-doc * { font-family: arial, sans-serif; }
+
+    /* Code examples */
+    .app-code { margin: 0; padding: 15px; overflow-x: auto; background: #f3f2f1; border: 1px solid #b1b4b6; font-size: 14px; line-height: 1.5; }
+    .app-doc code, .app-doc code * { font-family: monospace; }
 
     /* Screenshot frame: the image on white inside a light grey keyline, caption below */
     .shot { margin: 30px 0 40px; }
@@ -110,6 +114,117 @@
             </table>
 
             <figure class="shot"><img src="/public/images/docs/previous-years-build/proto-previous-years-scheme.png" alt="Prototype Previous years table for a compliance scheme with a Regulation 43 column: 2025 submitted, met, compliant; 2024 not submitted, not met, not compliant; 2023 submitted, met, compliant"><figcaption>Compliance scheme, with a year not submitted.</figcaption></figure>
+
+            <h3 class="govuk-heading-m">Code</h3>
+            <p class="govuk-body">Matches the live service&rsquo;s details page on its main branch at <code>c387b78</code> (15 October 2026). The copy is the prototype&rsquo;s, word for word.</p>
+            <details class="govuk-details">
+              <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/routes/certificatesOfCompliance/detail/index.njk</code> (changed)</span></summary>
+              <div class="govuk-details__text"><pre class="app-code"><code>{# After the Current year section, before the Accept and Cancel buttons #}
+&lt;h2 class="govuk-heading-m"&gt;{{ i18n.t('previousYears.heading') }}&lt;/h2&gt;
+{% if previousYears.length === 0 %}
+  &lt;p class="govuk-body"&gt;{{ t(locale, 'certificatesOfCompliance.common.noData') }}&lt;/p&gt;
+{% else %}
+  &lt;div class="moj-scrollable-pane" role="region" aria-label="{{ i18n.t('previousYears.tableCaption') }}" tabindex="0"&gt;
+    &lt;table class="govuk-table" data-testid="previous-years-table"&gt;
+      &lt;caption class="govuk-table__caption govuk-visually-hidden"&gt;{{ i18n.t('previousYears.tableCaption') }}&lt;/caption&gt;
+      &lt;thead class="govuk-table__head"&gt;
+        &lt;tr class="govuk-table__row"&gt;
+          &lt;th scope="col" class="govuk-table__header"&gt;{{ i18n.t('previousYears.relevantYear') }}&lt;/th&gt;
+          &lt;th scope="col" class="govuk-table__header"&gt;{{ t(locale, 'certificatesOfCompliance.common.columns.dateSubmitted') }}&lt;/th&gt;
+          &lt;th scope="col" class="govuk-table__header"&gt;{{ t(locale, 'certificatesOfCompliance.common.columns.submissionStatus') }}&lt;/th&gt;
+          &lt;th scope="col" class="govuk-table__header"&gt;{{ t(locale, 'certificatesOfCompliance.common.columns.recyclingObligations') }}&lt;/th&gt;
+          {% if registrationType == 'ComplianceScheme' %}
+            &lt;th scope="col" class="govuk-table__header"&gt;{{ t(locale, 'certificatesOfCompliance.common.columns.regulation43') }}&lt;/th&gt;
+          {% endif %}
+          &lt;th scope="col" class="govuk-table__header"&gt;&lt;span class="govuk-visually-hidden"&gt;{{ i18n.t('previousYears.documentHidden.' ~ documentType) }}&lt;/span&gt;&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody class="govuk-table__body"&gt;
+        {% for row in previousYears %}
+          &lt;tr class="govuk-table__row"&gt;
+            &lt;th scope="row" class="govuk-table__header"&gt;{{ row.year }}&lt;/th&gt;
+            &lt;td class="govuk-table__cell"&gt;{{ row.dateSubmitted or i18n.t('previousYears.notApplicable') }}&lt;/td&gt;
+            &lt;td class="govuk-table__cell"&gt;{{ appSubmissionStatusTag({ status: row.submissionStatus, locale: locale }) }}&lt;/td&gt;
+            &lt;td class="govuk-table__cell"&gt;{{ materialStatusTag(row.recyclingObligations) }}&lt;/td&gt;
+            {% if registrationType == 'ComplianceScheme' %}
+              &lt;td class="govuk-table__cell"&gt;
+                {{ appStatusTag({ value: row.regulation43Met, trueText: i18n.ct('statusTag', 'compliant'), falseText: i18n.ct('statusTag', 'notCompliant'), locale: locale, i18n: i18n }) }}
+              &lt;/td&gt;
+            {% endif %}
+            &lt;td class="govuk-table__cell"&gt;
+              {% if row.viewUrl %}
+                &lt;a href="{{ row.viewUrl }}" class="govuk-link" target="_blank" rel="noopener noreferrer"&gt;
+                  {{- i18n.t('previousYears.viewLink.' ~ documentType) -}}
+                  &lt;span class="govuk-visually-hidden"&gt; {{ i18n.t('previousYears.forYear', { year: row.year }) }}&lt;/span&gt;
+                  ({{ t(locale, 'common.opensInNewTab') }})
+                &lt;/a&gt;
+              {% endif %}
+            &lt;/td&gt;
+          &lt;/tr&gt;
+        {% endfor %}
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+{% endif %}
+&lt;hr class="govuk-section-break govuk-section-break--l"&gt;</code></pre></div>
+            </details>
+            <details class="govuk-details">
+              <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/common/components/submission-status-tag/template.njk</code> (changed)</span></summary>
+              <div class="govuk-details__text"><pre class="app-code"><code>{% set submissionStatusTag = {
+  'Pending': { colour: 'blue', key: 'pending' },
+  'Submitted': { colour: 'blue', key: 'submitted' },
+  'Accepted': { colour: 'teal', key: 'accepted' },
+  'Cancelled': { colour: 'yellow', key: 'cancelled' },
+  'Not submitted': { colour: 'grey', key: 'notSubmitted' }
+}[params.status] %}</code></pre></div>
+            </details>
+            <details class="govuk-details">
+              <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/locales/en.json</code> and <code>cy.json</code> (changed)</span></summary>
+              <div class="govuk-details__text"><pre class="app-code"><code>// certificatesOfCompliance.common.submissionStatus — add
+"submitted": "Submitted"
+
+// certificatesOfCompliance.detail — add
+"previousYears": {
+  "heading": "Previous years",
+  "tableCaption": "Last 3 compliance years",
+  "relevantYear": "Relevant year",
+  "notApplicable": "Not applicable",
+  "documentHidden": {
+    "certificate": "Certificate",
+    "statement": "Statement"
+  },
+  "viewLink": {
+    "certificate": "View certificate",
+    "statement": "View statement"
+  },
+  "forYear": "for {{year}}"
+}</code></pre></div>
+            </details>
+            <details class="govuk-details">
+              <summary class="govuk-details__summary"><span class="govuk-details__summary-text">View model</span></summary>
+              <div class="govuk-details__text"><pre class="app-code"><code>// Passed to the view by the detail controller, alongside registrationType
+// and documentType ('certificate' or 'statement'). The 3 compliance years
+// before the relevant year, newest first.
+previousYears: [
+  {
+    year: 2025,
+    dateSubmitted: '28 January 2026',
+    submissionStatus: 'Submitted',
+    recyclingObligations: 'met',     // 'met' | 'not-met', for materialStatusTag
+    regulation43Met: true,           // schemes only: true | false | null (No data)
+    viewUrl: '/certificates-of-compliance/…' // the producer's certificate; null when not submitted
+  },
+  {
+    year: 2024,
+    dateSubmitted: null,             // shows "Not applicable"
+    submissionStatus: 'Not submitted',
+    recyclingObligations: 'not-met',
+    regulation43Met: false,
+    viewUrl: null
+  }
+]</code></pre></div>
+            </details>
+            <p class="govuk-body">Live has no &ldquo;Submitted&rdquo; status yet. The status tag above adds one, in blue. Confirm the status and colour before building. In <code>cy.json</code>, add the keys with the value <code>&quot;[Welsh translation needed]&quot;</code>. Not covered here: building <code>previousYears</code> in the controller, and the code for the certificate page in section 2.</p>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--xl">
