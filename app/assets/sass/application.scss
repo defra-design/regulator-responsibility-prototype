@@ -393,4 +393,7 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
 // (WCAG 1.4.10 Reflow).
 .moj-scrollable-pane {
   position: relative;
+  // overflow-x: scroll forces overflow-y to auto, so the sortable table's 1px
+  // visually hidden status div below the table made the pane scroll vertically.
+  overflow-y: hidden;
 }
