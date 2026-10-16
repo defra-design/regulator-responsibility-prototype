@@ -8,6 +8,13 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
 {% from "macros/defra-internal/header/macro.njk" import defraHeader %}
 {% from "macros/defra-internal/footer/macro.njk" import defraFooter %}
 
+{# Defra favicon, from https://digital.defra.gov.uk/design/branding. #}
+{% block headIcons %}
+  <link rel="icon" href="/public/images/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" sizes="48x48" href="/public/images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" href="/public/images/favicon/apple-touch-icon.png">
+{% endblock %}
+
 {# The typeface token, carried on <body>. The version layouts append it to their
    own scope class, but a page that extends THIS layout directly — the homepage,
    the documentation library, the change log — has no version layout to do it,
