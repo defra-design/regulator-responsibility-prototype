@@ -70,6 +70,19 @@ router.use(function (req, res, next) {
   next()
 })
 
+// Certificates that moved onto an organisation's registered orgId keep their
+// old orgId as an alias in certificates.json (scripts/join-organisation-data.js).
+// Send any v3 link that still uses an old orgId to the same page with the new one,
+// so links in docs and change records keep working.
+const certificateAliases = require('../../data/certificates.json').aliases || {};
+router.use(function (req, res, next) {
+  const id = req.query && req.query.orgId;
+  if (req.method !== 'GET' || !id || !certificateAliases[id]) return next();
+  const url = new URL(req.originalUrl, 'http://localhost');
+  url.searchParams.set('orgId', certificateAliases[id]);
+  res.redirect(301, url.pathname + url.search);
+});
+
 // The chrome's two navigation lists, built upstream and put on res.locals the
 // way the real service builds them in its Nunjucks context. See lib/navigation.js.
 //
