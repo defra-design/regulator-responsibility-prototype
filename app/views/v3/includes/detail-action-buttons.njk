@@ -8,6 +8,8 @@
      docTypeLower    'certificate' or 'statement'
      isMonitoring    true for not-submitted/late certs (no actions)
      deadlinePassed  true to hide the Cancel button on accepted certs
+     journeyBase     optional persona root on the allocation journeys —
+                     the buttons go to that journey's accept and cancel pages
      secondaryClass  optional override for the Cancel button class —
                      defaults to 'govuk-button--secondary'. The sticky-
                      footer variant passes 'govuk-button--inverse' (the
@@ -15,18 +17,20 @@
                      darker footer background.
    ============================================================ #}
 {% set secondaryClass = secondaryClass or 'govuk-button--secondary' %}
+{# Main by default; the allocation journeys set journeyBase to the persona root. #}
+{% set _base = journeyBase or "/" + version + "/certificates-of-compliance/main" %}
 {% if not isMonitoring and cert.reviewStatus != 'Cancelled' %}
   {% if cert.reviewStatus == 'Pending' %}
     <div class="govuk-button-group">
       {{ govukButton({
         text: "Accept " + docTypeLower,
-        href: "/" + version + "/certificates-of-compliance/main/accept-certificate?orgId=" + cert.orgId
+        href: _base + "/accept-certificate?orgId=" + cert.orgId
       }) }}
       {% if not deadlinePassed %}
         {{ govukButton({
           text: "Cancel " + docTypeLower,
           classes: secondaryClass,
-          href: "/" + version + "/certificates-of-compliance/main/cancel-certificate?orgId=" + cert.orgId
+          href: _base + "/cancel-certificate?orgId=" + cert.orgId
         }) }}
       {% endif %}
     </div>
@@ -35,7 +39,7 @@
       {{ govukButton({
         text: "Cancel " + docTypeLower,
         classes: secondaryClass,
-        href: "/" + version + "/certificates-of-compliance/main/cancel-certificate?orgId=" + cert.orgId
+        href: _base + "/cancel-certificate?orgId=" + cert.orgId
       }) }}
     </div>
   {% endif %}

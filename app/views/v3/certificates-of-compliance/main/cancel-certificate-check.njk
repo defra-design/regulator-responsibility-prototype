@@ -1,5 +1,9 @@
 {% extends "layouts/" + version + ".njk" %}
 
+{# Also rendered by every allocation journey: their routes set journeyBase to
+   the persona root, so the links stay inside that journey. Main sets nothing. #}
+{% set journeyBase = journeyBase or "/" + version + "/certificates-of-compliance/main" %}
+
 {% block pageTitle %}
   Confirm and send cancellation email - {{ cert.orgName }} - GOV.UK
 {% endblock %}
@@ -7,7 +11,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "/" + version + "/certificates-of-compliance/main/cancel-certificate?orgId=" + orgId
+    href: journeyBase + "/cancel-certificate?orgId=" + orgId
   }) }}
 {% endblock %}
 
@@ -19,7 +23,7 @@
       <h1 class="govuk-heading-l">Confirm and send cancellation email</h1>
 
       {% set emailLinkHtml %}
-        <a class="govuk-link" href="/{{ version }}/certificates-of-compliance/main/cancel-certificate-email-preview?orgId={{ orgId }}" target="_blank" rel="noreferrer noopener">View the cancellation email (opens in new tab)</a>
+        <a class="govuk-link" href="{{ journeyBase }}/cancel-certificate-email-preview?orgId={{ orgId }}" target="_blank" rel="noreferrer noopener">View the cancellation email (opens in new tab)</a>
       {% endset %}
 
       {{ govukSummaryList({
@@ -34,7 +38,7 @@
             actions: {
               items: [
                 {
-                  href: "/" + version + "/certificates-of-compliance/main/cancel-certificate?orgId=" + orgId,
+                  href: journeyBase + "/cancel-certificate?orgId=" + orgId,
                   text: "Change",
                   visuallyHiddenText: "reason for cancelling"
                 }

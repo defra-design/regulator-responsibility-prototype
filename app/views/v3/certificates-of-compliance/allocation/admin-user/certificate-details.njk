@@ -1,8 +1,9 @@
 {# ============================================================
    Admin user — certificate details.
-   Renders the allocation detail body shared by all four personas; only the
+   Renders the certificate details body main renders, with the activity
+   timeline; only the
    back link is this page's own. The admin user can accept or cancel any case.
-   See includes/certificate-details-body.njk.
+   See v3/includes/detail-body.njk.
    ============================================================ #}
 
 {% extends "layouts/" + version + ".njk" %}
@@ -19,5 +20,6 @@
 {% endblock %}
 
 {% block content %}
-  {% include "v3/certificates-of-compliance/allocation/includes/certificate-details-body.njk" %}
+  {% set showActivity = true %}
+  {% include "v3/includes/detail-body.njk" %}
 {% endblock %}

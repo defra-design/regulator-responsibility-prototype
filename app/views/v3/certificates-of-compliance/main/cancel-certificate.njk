@@ -1,13 +1,17 @@
 {% extends "layouts/" + version + ".njk" %}
 
+{# Also rendered by every allocation journey: their routes set journeyBase to
+   the persona root, so the links stay inside that journey. Main sets nothing. #}
+{% set journeyBase = journeyBase or "/" + version + "/certificates-of-compliance/main" %}
+
 {% block pageTitle %}
-  {{ "Error: " if errors }}Cancel {{ docTypeLower }} - {{ cert.orgName }} - GOV.UK
+  {{ "Error: " if errors }}Cancel {{ "certificate" if cert.type != "compliance-scheme" else "statement" }} - {{ cert.orgName }} - GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "/" + version + "/certificates-of-compliance/main/certificate-details?orgId=" + orgId
+    href: journeyBase + "/certificate-details?orgId=" + orgId
   }) }}
 {% endblock %}
 

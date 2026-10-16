@@ -155,17 +155,19 @@
 {# Producer-type sub-navigation                                  #}
 {# ============================================================ #}
 {% set _searchSuffix = ("&mvp-coc-search=" + searchTerm) if searchTerm else "" %}
-<nav class="moj-sub-navigation govuk-!-margin-bottom-5 govuk-!-margin-top-6" aria-label="Filter by producer type">
-  <ul class="moj-sub-navigation__list">
-    <li class="moj-sub-navigation__item">
-      <a class="moj-sub-navigation__link"
-        {% if producerType == 'direct-producer' %}aria-current="page"{% endif %}
-        href="?producer-type=direct-producer&mvp-coc-tab={{ activeTab }}{{ _searchSuffix }}">Direct producers</a>
-    </li>
-    <li class="moj-sub-navigation__item">
-      <a class="moj-sub-navigation__link"
-        {% if producerType == 'compliance-scheme' %}aria-current="page"{% endif %}
-        href="?producer-type=compliance-scheme&mvp-coc-tab={{ activeTab }}{{ _searchSuffix }}">Compliance schemes</a>
-    </li>
-  </ul>
-</nav>
+{{ mojSubNavigation({
+  label: "Filter by producer type",
+  classes: "govuk-!-margin-bottom-5 govuk-!-margin-top-6",
+  items: [
+    {
+      text: "Direct producers",
+      href: "?producer-type=direct-producer&mvp-coc-tab=" + (activeTab or "") + _searchSuffix,
+      active: producerType == "direct-producer"
+    },
+    {
+      text: "Compliance schemes",
+      href: "?producer-type=compliance-scheme&mvp-coc-tab=" + (activeTab or "") + _searchSuffix,
+      active: producerType == "compliance-scheme"
+    }
+  ]
+}) }}

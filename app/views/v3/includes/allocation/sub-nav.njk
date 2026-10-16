@@ -1,7 +1,7 @@
 {# ============================================================
    List sub-navigation — shared across every v3 allocation list.
 
-   A MoJ sub-nav that splits a list page in two: direct producers from
+   A MoJ sub-nav (the mojSubNavigation macro) that splits a list page in two: direct producers from
    compliance schemes on the certificate, registration and packaging-data
    lists; approved from delegated people on the enrolment list.
 
@@ -17,15 +17,17 @@
    ============================================================ #}
 {% if wf.subNav %}
   {% set _tabSuffix = "&tab=" + (activeTab or wf.defaultTab) %}
-  <nav class="moj-sub-navigation govuk-!-margin-bottom-5 govuk-!-margin-top-6" aria-label="{{ wf.subNav.ariaLabel }}">
-    <ul class="moj-sub-navigation__list">
-      {% for item in wf.subNav.items %}
-        <li class="moj-sub-navigation__item">
-          <a class="moj-sub-navigation__link"
-            {% if subNavValue == item.value %}aria-current="page"{% endif %}
-            href="?{{ wf.subNav.param }}={{ item.value }}{{ _tabSuffix }}">{{ item.label }}</a>
-        </li>
-      {% endfor %}
-    </ul>
-  </nav>
+  {% set _subNavItems = [] %}
+  {% for item in wf.subNav.items %}
+    {% set _subNavItems = (_subNavItems.push({
+      text: item.label,
+      href: "?" + wf.subNav.param + "=" + item.value + _tabSuffix,
+      active: subNavValue == item.value
+    }), _subNavItems) %}
+  {% endfor %}
+  {{ mojSubNavigation({
+    label: wf.subNav.ariaLabel,
+    classes: "govuk-!-margin-bottom-5 govuk-!-margin-top-6",
+    items: _subNavItems
+  }) }}
 {% endif %}

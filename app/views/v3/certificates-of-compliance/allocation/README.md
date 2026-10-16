@@ -53,17 +53,16 @@ allocation/
 ├── basic-user/                      "Your tasks" list + details
 ├── self-organising/                 List + details — devolved small team (self-assign + self-unassign)
 ├── preassigned/                     Year-wide allocation journey (see the persona table)
-├── accept-certificate.njk           Accept journey — mirrors main word for word
-├── cancel-certificate.njk           Cancel journey (pick reason) — mirrors main word for word
-├── cancel-certificate-check.njk     Cancel journey (check answers + send) — mirrors main word for word
-├── cancel-certificate-email-preview.njk
+│                                    Every persona's details page renders main's v3/includes/detail-body.njk with showActivity set (Activity timeline in place of "Current year"); journeyBase routes Accept / Cancel to this journey
+├── accept-certificate.njk           Accept journey — extends main's page; links follow journeyBase
+├── cancel-certificate.njk           Cancel journey (pick reason) — extends main's page
+├── cancel-certificate-check.njk     Cancel journey (check answers + send) — extends main's page
+├── cancel-certificate-email-preview.njk  Includes main's preview
 ├── includes/
-│   ├── certificate-details-body.njk   ONE detail body for all four personas — main's detail-body.njk section for section, plus the Activity timeline and this journey's action buttons
-│   ├── detail-action-buttons.njk      Accept / Cancel buttons routed through journeyBase
 │   ├── report-download.njk            "Download report (Excel)" above the tabs — hooked in via `aboveTabsInclude`
 │   ├── cancelled-tab-panel.njk        The Cancelled tab panel (main's macro) — hooked in via `extraTabs`
 │   ├── allocation-panel-block--hybrid.njk, allocation-panel-block.njk, allocation-stats.njk — the hybrid panel variant, kept for comparison
-│   └── allocation-panel-block--by-status.njk, compliance-progress-stats.njk, view-toggle.njk, email-preview.njk — no longer referenced by any page
+│   └── allocation-panel-block--by-status.njk, compliance-progress-stats.njk, view-toggle.njk — no longer referenced by any page
 └── archive/                         Iteration-1 data-transfer variants (kept for reference)
 ```
 

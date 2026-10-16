@@ -1,23 +1,29 @@
 {#
   The certificate details page body: everything inside the content block.
 
-  Rendered by main/certificate-details and by CDP migration option 2, which
-  wraps it in its own CDP chrome back link. main is the signed-off design and
-  this is it; there is no second copy to keep in step.
+  Rendered by main/certificate-details, by CDP migration option 2, which
+  wraps it in its own CDP chrome back link, and by every allocation persona
+  (admin user, basic user, self-organising, preassigned, and option 2.1). main
+  is the signed-off design and this is it; there is no second copy to keep in
+  step.
 
   An include, not a macro: it is rendered once per page, and a macro would lose
   the caller's context — every value below would have to be passed by hand.
 
-  The allocation folders are NOT callers. Each has its own wrapper template and
-  pulls in the same detail-* section includes this one does.
+  Allocation differs from main in two places only, both switched by the caller:
+    - showActivity: the Activity timeline (system events plus case notes)
+      replaces the "Current year" submission history
+    - journeyBase: Accept and Cancel go to that journey's own action pages,
+      and Previous years links to its details page. Unset, they go to main.
 
-  Accept, cancel and email-cancelled links point at main's action routes on
-  purpose — see "Accept/cancel actions" in CLAUDE.md: feature detail pages link
-  to the shared main action routes rather than copying them.
+  The email-cancelled link points at main on purpose — see "Accept/cancel
+  actions" in CLAUDE.md.
 
   Reads from the caller's context, all set by the route:
     cert, obligationStatus, breakdown, activeTab, acceptSuccess, cancelSuccess,
     isMonitoring, deadlinePassed, previousCertificates, stickyFooter
+  Allocation journeys also: assignSuccess, activity, addCommentUrl,
+    commentError, journeyBase — and set showActivity before including.
 #}
 {% set docType = "Certificate" if cert.type != "compliance-scheme" else "Statement" %}
 {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
@@ -26,7 +32,26 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
 
-    {# Notification banners (one-time display after accept or cancel action) #}
+    {# One-time banners.
+       assignSuccess — after self-assigning from this page (allocation, self-organising)
+       acceptSuccess — after the accept action
+       cancelSuccess — after the cancel action #}
+    {% if assignSuccess %}
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          {% set assignBannerHtml %}
+            <p class="govuk-body govuk-!-margin-bottom-0">This case is now assigned to you.</p>
+          {% endset %}
+          {{ govukNotificationBanner({
+            html: assignBannerHtml,
+            titleText: "Case assigned",
+            titleHeadingLevel: 3,
+            type: "success"
+          }) }}
+        </div>
+      </div>
+    {% endif %}
+
     {% if acceptSuccess %}
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
@@ -129,8 +154,9 @@
 
     {# Submission history section. Not on a cancelled submission, as on
        cancelled-submission-body.njk: the year's history lives on the current
-       submission only. #}
-    {% if cert.reviewStatus != 'Cancelled' %}
+       submission only. The allocation journeys show their Activity timeline
+       instead, further down. #}
+    {% if not showActivity and cert.reviewStatus != 'Cancelled' %}
       <hr class="govuk-section-break govuk-section-break--l">
 
       <h2 class="govuk-heading-m">Current year</h2>
@@ -146,9 +172,19 @@
       certificates: previousCertificates,
       orgId: cert.orgId,
       certificateHref: "/" + version + "/certificates-of-compliance/main/producer-certificate",
-      detailsHref: detailsHref,
+      detailsHref: detailsHref or ((journeyBase + "/certificate-details") if journeyBase else null),
       isStatement: cert.type == "compliance-scheme"
     }) }}
+
+    {% if showActivity %}
+      <hr class="govuk-section-break govuk-section-break--l">
+
+      {# Activity — system events + case notes (allocation extra). Each
+         submission event links to the submission it was taken on. #}
+      {% set showViewColumn = true %}
+      {% set recordId = cert.orgId %}
+      {% include "v3/includes/allocation/activity.njk" %}
+    {% endif %}
 
     {# Action buttons — at the bottom of the page so regulators read all
        the information before deciding. The sticky-footer variant
