@@ -821,7 +821,21 @@ const DOCS_TOPIC_GROUPS = [
     slug: 'cdp-migration',
     title: 'CDP move & improve',
     description: 'Audits and design thinking for the regulator journeys as they move to CDP — registration, packaging data, approved and delegated people, manage your account, organisation details, and manage organisation and their approved person.',
-    members: ['cdp-across-journeys', 'registration', 'packaging-data', 'approved-persons', 'manage-account', 'organisation-details', 'manage-organisation']
+    members: ['cdp-across-journeys', 'registration', 'packaging-data', 'approved-persons', 'manage-account', 'organisation-details', 'manage-organisation'],
+    // Split by the option a doc is about: 2.1 (v4, since 16 Oct 2026) is
+    // listed by filename; everything else is option 2.0 (v3/cdp-migration).
+    streams: [
+      {
+        title: 'Option 2.1',
+        docs: [
+          'cdp-option-2-1-requirements-log',
+          'regulator-index-layout-design-options',
+          'resubmissions-with-allocation-design-options',
+          'manage-people-design-options'
+        ]
+      }
+    ],
+    streamFallback: 'Option 2.0'
   }
 ];
 
@@ -1311,11 +1325,36 @@ function foldTopicGroups (topics) {
       description: group.description,
       types: [],
       areas: areas,
+      streams: group.streams ? groupAreasByStream(group, areas) : null,
       archive: archive,
       docCount: members.reduce(function (n, member) { return n + member.docCount; }, 0)
     });
   });
   return out;
+}
+
+/**
+ * Split a group's member sections by stream: each stream heading holds the
+ * member sections again, with only its own docs. Docs no stream lists go to
+ * the group's fallback stream.
+ */
+function groupAreasByStream (group, areas) {
+  const streamOf = {};
+  group.streams.forEach(function (stream) {
+    stream.docs.forEach(function (name) { streamOf[name] = stream.title; });
+  });
+  const titles = group.streams.map(function (s) { return s.title; }).concat(group.streamFallback);
+  return titles.map(function (title) {
+    return {
+      title: title,
+      types: areas.map(function (area) {
+        return {
+          title: area.title,
+          docs: area.docs.filter(function (d) { return (streamOf[d.filename] || group.streamFallback) === title; })
+        };
+      }).filter(function (t) { return t.docs.length; })
+    };
+  }).filter(function (s) { return s.types.length; });
 }
 
 /**
