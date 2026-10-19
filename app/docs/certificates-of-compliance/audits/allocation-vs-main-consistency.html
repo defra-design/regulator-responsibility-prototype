@@ -7,7 +7,7 @@
   <title>Allocation journeys against main: consistency audit</title>
   <meta name="description" content="Side by side, screen by screen: the admin user and basic user allocation journeys against the signed-off main certificates design, after the 13 October 2026 catch-up — content, cancellation, cancelled submissions and the current year section.">
   <meta name="artifact-type" content="audit">
-  <meta name="artifact-date" content="2026-10-13">
+  <meta name="artifact-date" content="2026-10-19">
   <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
   <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
   <style>
@@ -44,6 +44,7 @@
           <nav class="moj-side-navigation" aria-label="Contents">
             <p class="moj-side-navigation__title">Contents</p>
             <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#recheck-19-oct">Re-check, 19 October</a></li>
               <li class="moj-side-navigation__item"><a href="#summary">Summary</a></li>
               <li class="moj-side-navigation__item"><a href="#what-changed">What changed on allocation</a></li>
               <li class="moj-side-navigation__item"><a href="#list">The list</a></li>
@@ -59,8 +60,37 @@
         </div>
         <div class="govuk-grid-column-three-quarters">
 
-          <span class="govuk-caption-xl">Certificates of compliance · 13 October 2026</span>
+          <span class="govuk-caption-xl">Certificates of compliance · 13 October 2026, re-checked 19 October 2026</span>
           <h1 class="govuk-heading-xl">Allocation journeys against main: consistency audit</h1>
+
+          <section id="recheck-19-oct">
+            <h2 class="govuk-heading-l">Re-check, 19 October 2026</h2>
+            <p class="govuk-body">The <a class="govuk-link" href="/v3/certificates-of-compliance/allocation/admin-user/certificates#pending">admin user</a> and <a class="govuk-link" href="/v3/certificates-of-compliance/allocation/basic-user/certificates">basic user</a> journeys checked against main again, after the CSoC changes made since 7 October.</p>
+            <p class="govuk-body"><strong>Result: no content or design drift.</strong> The only differences are the deliberate ones already listed below. There is one open question, about the basic user’s report download.</p>
+            <p class="govuk-body">Method: rendered HTML from main, the admin user and the basic user, compared for visible text and for the classes on every element. The pages compared were both lists (direct producers and schemes, every tab panel); certificate details for no decisions (100032), accepted (105226), cancelled then accepted (100455), not submitted (101452), a pending statement (456789) and a cancelled statement (394041); the accept, cancel reason, cancel check and email preview pages; and the accept and cancel banners. Accepts and cancels ran in throwaway sessions. Admin user and basic user detail pages render identical text.</p>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">CSoC changes since 7 October, on the allocation pages</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Main since</th><th scope="col" class="govuk-table__header">Change</th><th scope="col" class="govuk-table__header">Commits</th><th scope="col" class="govuk-table__header">Checked on</th><th scope="col" class="govuk-table__header">Result</th></tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">7 Oct</td><td class="govuk-table__cell">Search uses MoJ Frontend 11 markup; GOV.UK Frontend 6 tag and utility classes</td><td class="govuk-table__cell"><code>d4e06b15, 7d14190c</code></td><td class="govuk-table__cell">List</td><td class="govuk-table__cell"><span class="status status--good">Same as main</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">7 Oct</td><td class="govuk-table__cell">“Date cancelled” on the list; “Submission status” on cancelled and historical pages</td><td class="govuk-table__cell"><code>e5ac374a, 16fc5f8a</code></td><td class="govuk-table__cell">Cancelled tab, cancelled submission</td><td class="govuk-table__cell"><span class="status status--good">Same as main</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">8 Oct</td><td class="govuk-table__cell">Every table in a MoJ scrollable pane</td><td class="govuk-table__cell"><code>de4664c1</code></td><td class="govuk-table__cell">Every list tab, Activity table</td><td class="govuk-table__cell"><span class="status status--good">Same as main</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">14 Oct</td><td class="govuk-table__cell">Per-tab Download list (CSV) links removed</td><td class="govuk-table__cell"><code>45d35def</code></td><td class="govuk-table__cell">List: none on either persona</td><td class="govuk-table__cell"><span class="status status--good">Same as main</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">14–15 Oct</td><td class="govuk-table__cell">Each previous year links to the producer’s certificate</td><td class="govuk-table__cell"><code>9525d42d, b80190a6, 4dbbfbef, dd222984, da00734e</code></td><td class="govuk-table__cell">Details: links to main’s producer certificate, with the journey in <code>from</code></td><td class="govuk-table__cell"><span class="status status--good">Same as main</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">15 Oct</td><td class="govuk-table__cell">Cancelled tab shows session cancellations, no cut-off</td><td class="govuk-table__cell"><code>e9f8361d, 54f91943, 75bf8812</code></td><td class="govuk-table__cell">A cancel made in allocation shows in both Cancelled tabs (11)</td><td class="govuk-table__cell"><span class="status status--good">Same as main</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">15 Oct</td><td class="govuk-table__cell">A bad certificate address returns to the journey it came from</td><td class="govuk-table__cell"><code>c5c02724</code></td><td class="govuk-table__cell">Details and producer certificate go back to each persona’s own list</td><td class="govuk-table__cell"><span class="status status--good">Same as main</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">16 Oct</td><td class="govuk-table__cell">One set of CSoC components; one writer for decisions; cancel releases allocation</td><td class="govuk-table__cell"><code>e5815e37, 4de5a545</code></td><td class="govuk-table__cell"><code>npm run check:journeys</code> passes, including the cross-journey checks</td><td class="govuk-table__cell"><span class="status status--good">Same as main</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Earlier</td><td class="govuk-table__cell">Current year hidden once cancelled; Recycling obligations on cancelled scheme statements</td><td class="govuk-table__cell"><code>731eb2a5, 46cd8a99</code></td><td class="govuk-table__cell">Cancelled statement 394041</td><td class="govuk-table__cell"><span class="status status--good">Same as main</span></td></tr>
+              </tbody>
+            </table>
+            <h3 class="govuk-heading-m">Open question</h3>
+            <p class="govuk-body"><strong>Basic user report download.</strong> Main and the admin user show “Download report (Excel)” above the tabs; the basic user list does not. This has been the case since 13 October and is not recorded as a decision. Is it deliberate?</p>
+            <h3 class="govuk-heading-m">Not drift, noted</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>A comment in <code>app/lib/allocation-workflows.js</code> says cancelled certificates “have no tab of their own”. The admin user list has a Cancelled tab, added through <code>extraTabs</code>. The comment is out of date; the page is right.</li>
+              <li><code>npm run check:data</code>: 14 of 15 checks pass. The one failure is duplicate approved and delegated person IDs in registrations, which is not CSoC data.</li>
+            </ul>
+          </section>
 
           <section id="summary">
             <h2 class="govuk-heading-l">Summary</h2>
