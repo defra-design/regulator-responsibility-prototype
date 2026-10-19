@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>Managing approved and delegated people in one place — design options</title>
+  <meta name="description" content="Three ways to put approving, removing and nominating approved and delegated people behind one link on the v4 regulator index, for the admin user and the basic user">
+  <meta name="artifact-type" content="comparison">
+  <meta name="artifact-date" content="2026-10-19">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    .app-doc, .app-doc * { font-family: arial, sans-serif; }
+    main section + section { margin-top: 60px; }
+    main section > h2 { margin-bottom: 20px; }
+    main section > h3 { margin-top: 40px; margin-bottom: 15px; }
+    main section > h2 + h3, main section > h2 + p + h3 { margin-top: 30px; }
+    main .moj-scrollable-pane { margin-bottom: 30px; }
+    main .moj-scrollable-pane .govuk-table { margin-bottom: 0; }
+    main .govuk-table__caption { padding-bottom: 10px; }
+    main .govuk-list > li { margin-bottom: 10px; }
+    .govuk-table__head .govuk-table__row { background: #f3f2f1; }
+    .govuk-table__header, .govuk-table__cell { padding-left: 10px; }
+
+    /* Low-fidelity wireframes: grey keylines, no colour, so they read as structure not design */
+    .wf { border: 1px solid #b1b4b6; padding: 20px; margin: 10px 0 30px; background: #fff; font-size: 15px; }
+    .wf__h { font-weight: 700; font-size: 19px; margin: 0 0 12px; }
+    .wf__cap { color: #505a5f; font-size: 14px; margin: 0 0 4px; }
+    .wf__box { border: 1px dashed #b1b4b6; padding: 10px 12px; margin: 8px 0; }
+    .wf__nav { border-bottom: 1px solid #b1b4b6; margin: 0 0 12px; padding-bottom: 6px; }
+    .wf__nav span { margin-right: 18px; }
+    .wf__nav .is-on { font-weight: 700; border-bottom: 4px solid #1d70b8; padding-bottom: 4px; }
+    .wf__link { color: #1d70b8; text-decoration: underline; }
+    .wf__btn { display: inline-block; background: #00703c; color: #fff; padding: 4px 10px; margin-right: 8px; font-size: 14px; }
+    .wf__btn--2 { background: #f3f2f1; color: #0b0c0c; }
+    .wf__btn--warn { background: #d4351c; }
+    .wf__muted { color: #505a5f; }
+
+    @media print {
+      .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; All notes</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#today">How it works today</a></li>
+              <li class="moj-side-navigation__item"><a href="#principles">What a good answer does</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-a">Option A — one section, two views</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-b">Option B — one organisation page</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-c">Option C — task picker</a></li>
+              <li class="moj-side-navigation__item"><a href="#compare">How they differ</a></li>
+              <li class="moj-side-navigation__item"><a href="#recommendation">Recommendation and plan</a></li>
+              <li class="moj-side-navigation__item"><a href="#questions">Open questions</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+
+          <h1 class="govuk-heading-xl">Managing approved and delegated people in one place — design options</h1>
+
+          <p class="govuk-body">Approving, removing and nominating approved and delegated people are three jobs about one thing: who can act for an organisation. On the <a class="govuk-link" href="/v4/regulator-index?persona=admin-user">v4 regulator index</a> they sit behind two links, and nominating can only be reached by removing someone first. These options put all three behind one link, for the admin user and the basic user.</p>
+
+          <section>
+            <h2 class="govuk-heading-l" id="today">How it works today</h2>
+
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--s">The three jobs in v4 today</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">Job</th>
+                    <th scope="col" class="govuk-table__header">Index link</th>
+                    <th scope="col" class="govuk-table__header">Starts from</th>
+                    <th scope="col" class="govuk-table__header">Allocated</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">Accept, reject or transfer an application</td>
+                    <td class="govuk-table__cell"><a class="govuk-link" href="/v4/approved-persons/index">Manage applications for approved and delegated people</a></td>
+                    <td class="govuk-table__cell">A work queue (Pending, Accepted, Rejected)</td>
+                    <td class="govuk-table__cell">Yes — basic user decides only their own cases</td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">Remove an approved person</td>
+                    <td class="govuk-table__cell"><a class="govuk-link" href="/v4/manage-organisation/index">Manage organisation and their approved person</a></td>
+                    <td class="govuk-table__cell">A search for a named organisation, then its four people tabs</td>
+                    <td class="govuk-table__cell">No — anyone can</td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">Nominate a new approved person</td>
+                    <td class="govuk-table__cell">None</td>
+                    <td class="govuk-table__cell">Only as the last three questions of removing</td>
+                    <td class="govuk-table__cell">No</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="govuk-body">What that costs the user:</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Two links for one subject. Someone dealing with an organisation's approved person has to know which link holds which half.</li>
+              <li>Two ways of finding the same organisation: a search box on the applications list, and a separate search page in manage organisation.</li>
+              <li>Two organisation pages: application details (company details plus applications) and organisation details (company details plus people). Neither shows the other's information.</li>
+              <li>After rejecting an approved person the organisation has nobody who can submit data, but there is no route from there to nominating someone.</li>
+              <li>A nomination does not appear in the applications queue, so you cannot see a nomination move from nominated to accepted.</li>
+            </ul>
+            <p class="govuk-body">This matches the research: regulators need <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">to see all information on a producer in one place (INV-02)</a> and <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">to see and sort their work in one place (CWM-20)</a>. The Enrolments team also reports <a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">re-enrolment issues with emails and organisation IDs</a>. It needs to <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">track multiple enrolment attempts per organisation</a> (Grey IT feature gaps, section 1). Both are easier when every attempt for an organisation is on one page.</p>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l" id="principles">What a good answer does</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Starts from what the user already has: either a queue of new applications or the name of an organisation (<a class="govuk-link" href="https://www.gov.uk/service-manual/design/scoping-your-service">GDS: scope around the user's whole problem</a>).</li>
+              <li>Leaves the queue unchanged for both personas, including allocation and the "To action" and "Completed" views.</li>
+              <li>Has one page per organisation, so every action on its people is one click from there.</li>
+              <li>Keeps each action's own confirm and check pages — removing someone stops an organisation submitting data, so it keeps its warning.</li>
+              <li>Reuses existing GOV.UK and MoJ components: sub-navigation, tabs, summary cards, the MoJ search. No new patterns.</li>
+              <li>Efficiency over one-thing-per-page: these are expert users doing this many times a week.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l" id="option-a">Option A — one section, two views</h2>
+            <p class="govuk-body">Merge the two index links into one. The section opens on MoJ sub-navigation with two views: the existing applications queue, and the existing organisation search. Every page underneath stays as it is.</p>
+
+            <div class="wf" aria-label="Wireframe of option A">
+              <p class="wf__cap">Regulator index</p>
+              <p class="wf__box"><span class="wf__link">[Manage approved and delegated people]</span><br><span class="wf__muted">[Description]</span></p>
+              <p class="wf__cap">Section landing page</p>
+              <p class="wf__h">[Heading]</p>
+              <div class="wf__nav"><span class="is-on">Applications</span><span>Find an organisation</span></div>
+              <div class="wf__box">Today's applications list: search, allocation panel (admin user), status tabs or To action / Completed (basic user)</div>
+              <p class="wf__muted">"Find an organisation" shows today's search → organisation details → Remove → nominate.</p>
+            </div>
+
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Gets right:</strong> one link, no change to any journey, quickest to build and to test.</li>
+              <li><strong>Leaves:</strong> two organisation pages, two searches, and nominating still hidden inside removing.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l" id="option-b">Option B — one organisation page</h2>
+            <p class="govuk-body">One link opens one list. Its search finds any organisation, not only ones with applications. Every organisation, whether reached from the queue or the search, opens the same page. That page shows company details, then the people tabs, with each pending application on the person it belongs to. All three actions start from there.</p>
+
+            <div class="wf" aria-label="Wireframe of option B, list page">
+              <p class="wf__cap">Section landing page — the queue, with one search</p>
+              <p class="wf__h">[Heading]</p>
+              <div class="wf__box">Search by organisation name or ID <span class="wf__btn wf__btn--2">Search</span><br><span class="wf__muted">Finds every organisation. Results say whether each has a pending application.</span></div>
+              <div class="wf__box">Today's queue, unchanged: allocation panel and status tabs (admin user), To action / Completed (basic user)</div>
+            </div>
+
+            <div class="wf" aria-label="Wireframe of option B, organisation page">
+              <p class="wf__cap">Organisation page — replaces both application details and organisation details</p>
+              <p class="wf__h">Acme Packaging Ltd</p>
+              <div class="wf__box">Organisation ID · Organisation type · Registered address · Companies House number · Registered nation <span class="wf__link">Transfer to another environmental regulator</span></div>
+              <div class="wf__nav"><span class="is-on">Approved person</span><span>Delegated persons</span><span>Admin users</span><span>Basic users</span></div>
+              <div class="wf__box">
+                <strong>Jo Patel</strong> &nbsp; <strong class="govuk-tag govuk-tag--yellow">Pending</strong><br>
+                Company role · Telephone · Email<br>
+                <span class="wf__btn">Accept</span><span class="wf__btn wf__btn--warn">Reject</span>
+              </div>
+              <div class="wf__box">
+                <strong>Sam Okafor</strong> &nbsp; <strong class="govuk-tag govuk-tag--green">Accepted</strong> &nbsp; <span class="wf__link">Remove</span><br>
+                Company role · Telephone · Email
+              </div>
+              <p class="wf__muted">When there is no accepted or pending approved person: <span class="wf__link">[Nominate a new approved person]</span></p>
+            </div>
+
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Approving: Accept and Reject sit on the person's card. Reject keeps its reason page; transfer stays a link in the company details. Allocation still gates who can decide: the basic user sees Accept and Reject only on cases assigned to them.</li>
+              <li>Removing: unchanged from today's Remove link onwards — confirm page, then the nomination questions, back to the organisation page with a success banner.</li>
+              <li>Nominating: the same three questions as today.</li>
+              <li>Nominating can also start on its own whenever an organisation has no approved person — for example straight after a rejection.</li>
+              <li>The nomination then shows on the card as pending.</li>
+              <li>Every application an organisation has made, including rejected and earlier attempts, sits with that organisation, so the Enrolments team can see every attempt.</li>
+            </ul>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Gets right:</strong> one link, one search, one organisation page; all three jobs one click from it; meets INV-02 and CWM-20 directly.</li>
+              <li><strong>Costs:</strong> merges two existing detail pages, so more to build and test than A. Approving moves from a dedicated page to a card, which needs testing with the Enrolments team.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l" id="option-c">Option C — task picker</h2>
+            <p class="govuk-body">One link opens a question page — "What do you need to do?" — with three radios: review applications, remove an approved person, nominate a new approved person. Each answer goes into today's journey.</p>
+
+            <div class="wf" aria-label="Wireframe of option C">
+              <p class="wf__h">[What do you need to do?]</p>
+              <div class="wf__box">( ) [Review applications]<br>( ) [Remove an approved person]<br>( ) [Nominate a new approved person]</div>
+              <span class="wf__btn">Continue</span>
+            </div>
+
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Gets right:</strong> one link, every job named and findable, including nominating.</li>
+              <li><strong>Leaves:</strong> an extra click before every visit, for users who mostly go to the queue. Nothing about the organisation is joined up: the two organisation pages and two searches stay. A routing question suits occasional users choosing a route, not an expert using the tool every day.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l" id="compare">How they differ</h2>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--s">The three options side by side</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header"></th>
+                    <th scope="col" class="govuk-table__header">A — two views</th>
+                    <th scope="col" class="govuk-table__header">B — one organisation page</th>
+                    <th scope="col" class="govuk-table__header">C — task picker</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row">
+                    <th scope="row" class="govuk-table__header">Index links</th>
+                    <td class="govuk-table__cell">1</td>
+                    <td class="govuk-table__cell">1</td>
+                    <td class="govuk-table__cell">1</td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <th scope="row" class="govuk-table__header">Searches</th>
+                    <td class="govuk-table__cell">2</td>
+                    <td class="govuk-table__cell">1</td>
+                    <td class="govuk-table__cell">2</td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <th scope="row" class="govuk-table__header">Organisation pages</th>
+                    <td class="govuk-table__cell">2</td>
+                    <td class="govuk-table__cell">1</td>
+                    <td class="govuk-table__cell">2</td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <th scope="row" class="govuk-table__header">Nominate without removing</th>
+                    <td class="govuk-table__cell">No</td>
+                    <td class="govuk-table__cell">Yes</td>
+                    <td class="govuk-table__cell">Yes</td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <th scope="row" class="govuk-table__header">Clicks to the queue</th>
+                    <td class="govuk-table__cell">1</td>
+                    <td class="govuk-table__cell">1</td>
+                    <td class="govuk-table__cell">2</td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <th scope="row" class="govuk-table__header">Admin and basic user queues</th>
+                    <td class="govuk-table__cell">Unchanged</td>
+                    <td class="govuk-table__cell">Unchanged</td>
+                    <td class="govuk-table__cell">Unchanged</td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <th scope="row" class="govuk-table__header">Effort</th>
+                    <td class="govuk-table__cell">Small</td>
+                    <td class="govuk-table__cell">Medium</td>
+                    <td class="govuk-table__cell">Small</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l" id="recommendation">Recommendation and plan</h2>
+            <p class="govuk-body"><strong>Build option B.</strong> It is the only option that joins up the organisation, which is the real problem, rather than just grouping links. Option A is a fair first step if the team wants something to test quickly — B builds on it without throwing it away. Option C is not recommended.</p>
+
+            <h3 class="govuk-heading-m">Plan</h3>
+            <ol class="govuk-list govuk-list--number">
+              <li>Replace the two index links with one, for both personas. Copy for the link and its description to come from content design.</li>
+              <li>Widen the applications list's search to find every organisation, and say in each result whether it has a pending application.</li>
+              <li>Build the one organisation page from today's organisation details page: add registered nation and the transfer link, and show each pending application on its person's card with Accept and Reject.</li>
+              <li>Point the queue's organisation links and the search results at the new page. Retire application details and the separate search page, keeping redirects.</li>
+              <li>Add "Nominate a new approved person" when an organisation has no approved person, reusing today's three nomination questions and check page. Show the nomination on the card as pending.</li>
+              <li>Keep allocation gating as it is: the basic user sees Accept and Reject only on cases assigned to them. Check both personas end to end.</li>
+              <li>Test with the Enrolments team: can they find an organisation, decide an application and replace an approved person without help?</li>
+            </ol>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l" id="questions">Open questions</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Can a basic user remove or nominate an approved person, or only the admin user? Today anyone can, because neither is allocated.</li>
+              <li>Is there a real need to nominate without removing — for example after a rejection — or does the organisation always do this itself in the producer service?</li>
+              <li>Does a regulator nomination create an application that goes through the same accept or reject step, or is it accepted on entry?</li>
+              <li>Should delegated persons be removable too? Today only the approved person has a Remove link, as on the live service.</li>
+            </ul>
+          </section>
+
+        </div>
+      </div>
+
+        </div>
+
+      </div>
+    </main>
+  </div>
+</body>
+</html>
