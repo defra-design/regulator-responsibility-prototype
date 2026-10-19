@@ -864,12 +864,6 @@ const DOCS_TYPE_LABELS = {
 const DOCS_AREAS = {
   caseworking: [
     {
-      title: 'What caseworking is made of',
-      docs: [
-        'caseworking-breakdown'
-      ]
-    },
-    {
       title: 'Compliance checks',
       docs: [
         'regulator-checklist-direct-registrants',
@@ -899,9 +893,7 @@ const DOCS_AREAS = {
     {
       title: 'Product direction',
       docs: [
-        'problem-statement-supporting-regulators',
-        'opportunity-areas',
-        'regulator-tooling-opportunities'
+        'problem-statement-supporting-regulators'
       ]
     },
     {
@@ -947,7 +939,6 @@ const DOCS_STREAMS = {
         'allocation',
         'admin-user-allocation-sitemap',
         'basic-user-allocation-sitemap',
-        'allocation-vs-main-consistency',
         'COC_TRACKER_TEMPLATE'
       ]
     }
