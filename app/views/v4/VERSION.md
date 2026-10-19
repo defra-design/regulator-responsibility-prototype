@@ -112,6 +112,19 @@ under its own session keys (`a21-csoc-*`).
 
 These pages carry the persona in their path, so the path sets v4's persona.
 
+## Approved and delegated people: one link
+
+Since 19 Oct 2026 (design option B in
+`/docs/cdp-across-journeys/design-options/manage-people-design-options`) approving,
+removing and nominating sit behind one index link, to the applications list.
+Its search finds every organisation. The queue and the search open one
+organisation page, `manage-organisation/organisation-details`, where pending
+applications are accepted or rejected, the approved person removed, and a new
+one nominated (`manage-organisation/nominate`) when nobody holds the role.
+`approved-persons/application-details` now redirects there. The old
+`manage-organisation/index` search still works for the regulator index design
+options that use it.
+
 ## Manage your account and Manage organisation
 
 Copied from option 2 unchanged. Neither is a work queue, so neither is

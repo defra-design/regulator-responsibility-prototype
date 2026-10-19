@@ -44,6 +44,9 @@
       {{ data['a21org-new-ap-first-name'] }} {{ data['a21org-new-ap-last-name'] }}
     {% endset %}
 
+    {# Nominating from the organisation page, without removing anyone, the
+       first answer was never asked, so its row is left out (the macro skips a
+       false row). #}
     {{ govukSummaryList({
       rows: [
         {
@@ -62,7 +65,7 @@
               }
             ]
           }
-        },
+        } if not nominateOnly else false,
         {
           key: {
             text: "Name"

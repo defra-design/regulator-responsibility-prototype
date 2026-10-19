@@ -62,7 +62,7 @@
           {% for app in tab.data %}
             <tr class="govuk-table__row">
               {{ alloc.rowLead(kind, id, app.id, app.organisation) }}
-              <td class="govuk-table__cell" data-sort-value="{{ app.organisation | lower }}"><a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/approved-persons/application-details?id={{ app.id | urlencode }}">{{ app.organisation }}</a></td>
+              <td class="govuk-table__cell" data-sort-value="{{ app.organisation | lower }}"><a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/manage-organisation/organisation-details?id={{ app.submissionId | urlencode }}">{{ app.organisation }}</a></td>
               <td class="govuk-table__cell" data-sort-value="{{ app.applicationDateIso }}">{{ app.applicationDate or '—' }}</td>
               <td class="govuk-table__cell" data-sort-value="{{ app.typeSortValue }}">
                 {# Whether the request holds one application or several, so a

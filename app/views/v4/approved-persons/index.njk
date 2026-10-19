@@ -13,11 +13,13 @@
    by when it arrived. The Type cell says whether a request holds one
    application or several.
 
-   Each organisation name opens the request's details page
-   (application-details.njk). #}
+   Each organisation name opens the one organisation page
+   (manage-organisation/organisation-details.njk), where applications are
+   decided and approved people removed or nominated. The search finds every
+   organisation, not only those with a request. #}
 
 {% block pageTitle %}
-  Manage applications for approved and delegated people – pEPR – GOV.UK
+  Manage approved and delegated people – pEPR – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -43,13 +45,16 @@
         }) }}
       {% endif %}
 
-      <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Manage applications for approved and delegated people</h1>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Manage approved and delegated people</h1>
 
       {% include "v4/includes/allocation-messages.njk" %}
 
       {# ============================================================ #}
-      {# Search                                                        #}
+      {# Find an organisation — the way in to remove or nominate.      #}
+      {# Placeholder copy until content design confirms it.            #}
       {# ============================================================ #}
+      <h2 class="govuk-heading-l">[Heading]</h2>
+      <p class="govuk-body">[Body]</p>
       <div class="v3-search-panel govuk-!-margin-bottom-4">
         <search class="moj-search v3-search-flush">
           {# Explicit action drops any hash from the current URL (tabs set
@@ -94,10 +99,15 @@
                  no array filters, so .push() is the way. #}
               {% set searchRows = [] %}
               {% for app in searchResults %}
-                {% set appStatusHtml %}{{ govukTag({ text: app.displayStatus, classes: app.displayStatusClass + " govuk-!-font-size-16" }) }}{% endset %}
+                {% set appStatusHtml %}{% if app.displayStatus %}{{ govukTag({ text: app.displayStatus, classes: app.displayStatusClass + " govuk-!-font-size-16" }) }}{% else %}<span class="app-empty-state">Not applicable</span>{% endif %}{% endset %}
+                {% set orgLinkHtml %}<a class="govuk-link govuk-link--no-visited-state" href="{{ app.href }}">{{ app.organisation }}</a>{% endset %}
+                {% set approvedHtml %}{% if app.approvedPeople | length %}{{ app.approvedPeople | join("<br>") | safe }}{% else %}<span class="app-empty-state">[Empty state]</span>{% endif %}{% endset %}
+                {% set delegatedHtml %}{% if app.delegatedPeople | length %}{{ app.delegatedPeople | join("<br>") | safe }}{% else %}<span class="app-empty-state">[Empty state]</span>{% endif %}{% endset %}
                 {% set searchRows = (searchRows.push([
-                  { text: app.organisation },
+                  { html: orgLinkHtml },
                   { text: app.submissionId },
+                  { html: approvedHtml },
+                  { html: delegatedHtml },
                   { html: appStatusHtml }
                 ]), searchRows) %}
               {% endfor %}
@@ -110,6 +120,8 @@
                   head: [
                     { text: "Organisation" },
                     { text: "Organisation ID" },
+                    { text: "[Column heading]" },
+                    { text: "[Column heading]" },
                     { text: "Application status" }
                   ],
                   rows: searchRows
@@ -122,7 +134,8 @@
         </div>
       </div>
 
-      <div class="govuk-!-margin-top-6">
+      <div class="govuk-!-margin-top-9">
+      <h2 class="govuk-heading-l">[Heading]</h2>
       {% include "v4/includes/allocation-panel.njk" %}
 
       <form method="post" action="{{ allocActionBase }}/assign-to-basic-user" novalidate>

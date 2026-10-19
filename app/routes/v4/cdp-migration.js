@@ -1168,7 +1168,15 @@ var ORG_SESSION = {
   REMOVED_PERSON_IDS: 'a21org-removed-person-ids',
   // Set by a Change link on a check page, so the answer returns there
   // instead of carrying on through the journey.
-  CHANGE: 'a21org-change'
+  CHANGE: 'a21org-change',
+  // 'nominate' when the journey started from the organisation page's own
+  // nominate link rather than from removing someone.
+  MODE: 'a21org-mode',
+  // Nominations made this session, keyed by orgId. They show on the
+  // organisation page as a pending approved person.
+  NOMINATIONS: 'a21org-nominations',
+  // Set by a nominate-only check page, read once by the organisation page.
+  NOMINATED_NAME: 'a21org-nominated-name'
 }
 
 // Router paths, and the absolute base every link and redirect is built from.
@@ -1194,8 +1202,9 @@ function organisationList () {
 }
 
 function findOrganisation (orgId) {
-  if (!orgId) return null
-  return (allOrganisations.organisations || {})[orgId] || null
+  var bag = allOrganisations.organisations || {}
+  // Own keys only, so ?id=constructor finds nothing rather than Object.
+  return orgId && Object.prototype.hasOwnProperty.call(bag, orgId) ? bag[orgId] : null
 }
 
 // The page asks for "the name or ID", so both match as substrings — that is
@@ -1335,20 +1344,50 @@ function completeRemoval (req) {
   req.session.data[ORG_SESSION.REMOVED_PERSON_IDS] = removed
   req.session.data[ORG_SESSION.REMOVED] = req.session.data[ORG_SESSION.SELECTED_PERSON_NAME] || 'Removed'
 
-  // The answers are done with. Clearing them means a second run through the
-  // journey starts empty rather than pre-filled from the first.
+  recordNomination(req, orgId)
+  clearAnswers(req)
+  return orgUrlFor(orgId)
+}
+
+// Nominating without removing anyone: the nominee joins the page as a pending
+// approved person, and the banner names them.
+function completeNomination (req) {
+  var orgId = req.session.data[ORG_SESSION.SELECTED_ORG_ID]
+  var nomination = recordNomination(req, orgId)
+  if (nomination) req.session.data[ORG_SESSION.NOMINATED_NAME] = nomination.name
+  clearAnswers(req)
+  return orgUrlFor(orgId)
+}
+
+function recordNomination (req, orgId) {
+  if (req.session.data[ORG_SESSION.NOMINATED] !== 'yes') return null
+  var name = [req.session.data[ORG_SESSION.FIRST_NAME], req.session.data[ORG_SESSION.LAST_NAME]]
+    .map(function (part) { return String(part || '').trim() }).filter(Boolean).join(' ')
+  if (!name) return null
+  var nominations = req.session.data[ORG_SESSION.NOMINATIONS] || {}
+  nominations[orgId] = { name: name, email: req.session.data[ORG_SESSION.EMAIL] || '' }
+  req.session.data[ORG_SESSION.NOMINATIONS] = nominations
+  return nominations[orgId]
+}
+
+// The answers are done with. Clearing them means a second run through the
+// journey starts empty rather than pre-filled from the first.
+function clearAnswers (req) {
   ;[
     ORG_SESSION.NOMINATED,
     ORG_SESSION.SELECTION,
     ORG_SESSION.FIRST_NAME,
     ORG_SESSION.LAST_NAME,
     ORG_SESSION.EMAIL,
-    ORG_SESSION.CHANGE
+    ORG_SESSION.CHANGE,
+    ORG_SESSION.MODE
   ].forEach(function (key) {
     delete req.session.data[key]
   })
+}
 
-  return orgUrlFor(orgId)
+function nominateOnly (req) {
+  return req.session.data[ORG_SESSION.MODE] === 'nominate'
 }
 
 function orgUrlFor (orgId) {
@@ -1795,10 +1834,33 @@ function registerCdpMigrationRoutes (router) {
       acceptedTab: tabFor('Accepted'),
       rejectedTab: tabFor('Rejected'),
       searchTerm: searchTerm,
-      searchResults: filterBy(requests, searchTerm, ['organisation', 'submissionId', 'personNames']),
+      searchResults: organisationSearchResults(searchTerm, requests, req),
       version: version
     }))
   })
+
+  // The list's search finds every organisation, not only those with a request,
+  // and each result opens the one organisation page. Status is the
+  // organisation's open request where it has one, otherwise its latest.
+  // Each result names who holds each role now, so the regulator can see
+  // whether to remove or nominate before opening the organisation.
+  function organisationSearchResults (searchTerm, requests, req) {
+    function names (people) { return people.map(function (p) { return p.name }) }
+    return searchOrganisations(searchTerm).map(function (org) {
+      var own = requests.filter(function (r) { return r.submissionId === org.orgId })
+      var current = own.filter(function (r) { return r.applicationStatus === 'Pending' })[0] || own[0] || null
+      var people = peopleFor(org.orgId, req)
+      return {
+        organisation: org.orgName,
+        submissionId: org.orgId,
+        href: orgUrlFor(org.orgId),
+        approvedPeople: names(people.approved),
+        delegatedPeople: names(people.delegated),
+        displayStatus: current ? current.displayStatus : null,
+        displayStatusClass: current ? current.displayStatusClass : ''
+      }
+    })
+  }
 
   // ------------------------------------------
   // Application details, and the accept / reject journeys
@@ -1809,6 +1871,13 @@ function registerCdpMigrationRoutes (router) {
   // the repo has to the live page. Accept posts straight from the details page
   // with no confirmation, as in v1 and on the live service's two buttons.
   // A delegated person waits for the approved person on the same request.
+  // The page shows Accept and Reject only to the admin user or the assigned
+  // basic user; the routes hold to the same rule.
+  function cannotDecide (personId, req) {
+    var request = findRequest(personId, req)
+    return !request || !apAllocation.detailLocals(req, request.id).canDecide
+  }
+
   function heldBack (personId, req) {
     var request = findRequest(personId, req)
     if (!request) return false
@@ -1822,47 +1891,13 @@ function registerCdpMigrationRoutes (router) {
     return AP_DETAILS_BASE + '/application-details?id=' + encodeURIComponent(personId)
   }
 
+  // Applications are decided on the organisation page now, so the old details
+  // URL — still the target of the accept, reject and transfer pages — opens it.
+  // The accept and reject banners are read there.
   router.get(BASE + '/approved-persons/application-details', function (req, res) {
     var request = findRequest(req.query.id, req)
     if (!request) return res.redirect(AP_LIST_URL)
-
-    var acceptedId = req.session.data[AP_SESSION.ACCEPT_SUCCESS]
-    var rejectedId = req.session.data[AP_SESSION.REJECT_SUCCESS]
-    delete req.session.data[AP_SESSION.ACCEPT_SUCCESS]
-    delete req.session.data[AP_SESSION.REJECT_SUCCESS]
-
-    function inRequest (id) {
-      var found = null
-      request.people.forEach(function (p) { if (!found && p.id === id) found = p })
-      return found
-    }
-
-    // The live page holds a delegated person back until the approved person
-    // on the same request is decided.
-    var approvedPending = request.people.some(function (p) {
-      return p.type === 'Approved person' && p.status === 'Pending'
-    })
-
-    var groups = APPLICATION_TYPE_LABELS.map(function (type) {
-      return {
-        type: type,
-        people: request.people.filter(function (p) { return p.type === type })
-      }
-    }).filter(function (group) { return group.people.length > 0 })
-
-    res.render(VIEW + '/approved-persons/application-details', {
-      allocation: apAllocation.detailLocals(req, request.id),
-      requestId: request.id,
-      organisation: request.record,
-      applicationGroups: groups,
-      approvedPending: approvedPending,
-      detailsBase: AP_DETAILS_BASE,
-      // Back to the tab the request now sits in.
-      listUrl: AP_LIST_URL + '?tab=' + request.applicationStatus.toLowerCase(),
-      acceptedPerson: acceptedId ? inRequest(acceptedId) : null,
-      rejectedPerson: rejectedId ? inRequest(rejectedId) : null,
-      version: version
-    })
+    res.redirect(orgUrlFor(request.submissionId))
   })
 
   router.post(BASE + '/approved-persons/application-details', function (req, res) {
@@ -1872,7 +1907,7 @@ function registerCdpMigrationRoutes (router) {
 
     // The page offers no Accept on a delegated person while the approved
     // person is pending, and the route holds to the same rule.
-    if (heldBack(personId, req)) return res.redirect(apDetailsUrlFor(personId))
+    if (heldBack(personId, req) || cannotDecide(personId, req)) return res.redirect(apDetailsUrlFor(personId))
 
     applyApplicationOverride(req, personId, 'Accepted')
     req.session.data[AP_SESSION.ACCEPT_SUCCESS] = personId
@@ -1885,7 +1920,7 @@ function registerCdpMigrationRoutes (router) {
 
     var person = findPerson(record, req.query.id)
     if (!person) return res.redirect(AP_LIST_URL)
-    if (heldBack(person.id, req)) return res.redirect(apDetailsUrlFor(person.id))
+    if (heldBack(person.id, req) || cannotDecide(person.id, req)) return res.redirect(apDetailsUrlFor(person.id))
 
     res.render(VIEW + '/approved-persons/reject-application', {
       person: person,
@@ -1901,7 +1936,7 @@ function registerCdpMigrationRoutes (router) {
     var record = findApplicationRecord(personId)
     if (!record) return res.redirect(AP_LIST_URL)
 
-    if (heldBack(personId, req)) return res.redirect(apDetailsUrlFor(personId))
+    if (heldBack(personId, req) || cannotDecide(personId, req)) return res.redirect(apDetailsUrlFor(personId))
 
     var reason = String(req.body['rejection-reason'] || '').trim()
     applyApplicationOverride(req, personId, 'Rejected', reason)
@@ -2553,14 +2588,58 @@ function registerCdpMigrationRoutes (router) {
     req.session.data[ORG_SESSION.SELECTED_ORG_NAME] = organisation.orgName
 
     var removed = req.session.data[ORG_SESSION.REMOVED]
-    if (removed) delete req.session.data[ORG_SESSION.REMOVED]
+    var nominatedName = req.session.data[ORG_SESSION.NOMINATED_NAME]
+    var acceptedId = req.session.data[AP_SESSION.ACCEPT_SUCCESS]
+    var rejectedId = req.session.data[AP_SESSION.REJECT_SUCCESS]
+    ;[ORG_SESSION.REMOVED, ORG_SESSION.NOMINATED_NAME, AP_SESSION.ACCEPT_SUCCESS, AP_SESSION.REJECT_SUCCESS].forEach(function (key) {
+      delete req.session.data[key]
+    })
+
+    // Each applicant's application, with whether this user can decide it
+    // (allocation) and whether it waits on the request's approved person.
+    var requests = loadRequests(req).filter(function (r) { return r.submissionId === organisation.orgId })
+    var applicationsById = {}
+    requests.forEach(function (request) {
+      var canDecide = apAllocation.detailLocals(req, request.id).canDecide
+      var approvedPending = request.people.some(function (p) {
+        return p.type === 'Approved person' && p.status === 'Pending'
+      })
+      request.people.forEach(function (p) {
+        applicationsById[p.id] = Object.assign({}, p, {
+          canDecide: canDecide,
+          heldBack: p.type === 'Delegated person' && p.status === 'Pending' && approvedPending
+        })
+      })
+    })
+
+    var people = peopleFor(organisation.orgId, req)
+    Object.keys(people).forEach(function (key) {
+      people[key] = people[key].map(function (person) {
+        return Object.assign({}, person, { application: applicationsById[person.id] || null })
+      })
+    })
+
+    // Nominate is offered while nobody holds, or is applying for, the role.
+    var nomination = (req.session.data[ORG_SESSION.NOMINATIONS] || {})[organisation.orgId] || null
+    var hasApprovedPerson = people.approved.some(function (p) {
+      return !p.application || p.application.status !== 'Rejected'
+    })
+    var record = recordForOrganisation(organisation.orgId)
 
     res.render(VIEW + '/manage-organisation/organisation-details',
-      moView('organisation-details', MO_BASE + '/search-results', {
+      moView('organisation-details', AP_LIST_URL, {
         organisation: withLiveType(organisation),
+        registeredNation: (record && record.registeredNation) || null,
+        transferId: requests.length ? requests[0].id : null,
         addressLines: addressLinesFor(organisation.registeredAddress),
-        people: peopleFor(organisation.orgId, req),
-        removed: removed || null
+        people: people,
+        nomination: nomination,
+        canNominate: !hasApprovedPerson && !nomination,
+        detailsBase: AP_DETAILS_BASE,
+        removed: removed || null,
+        nominatedName: nominatedName || null,
+        acceptedPerson: acceptedId ? applicationsById[acceptedId] || null : null,
+        rejectedPerson: rejectedId ? applicationsById[rejectedId] || null : null
       }))
   })
 
@@ -2581,6 +2660,7 @@ function registerCdpMigrationRoutes (router) {
     req.session.data[ORG_SESSION.SELECTED_ORG_NAME] = organisation.orgName
     req.session.data[ORG_SESSION.SELECTED_PERSON_ID] = person.id
     req.session.data[ORG_SESSION.SELECTED_PERSON_NAME] = person.name
+    delete req.session.data[ORG_SESSION.MODE]
 
     res.render(VIEW + '/manage-organisation/confirm-remove',
       moView('confirm-remove', orgUrlFor(organisation.orgId), {
@@ -2627,12 +2707,35 @@ function registerCdpMigrationRoutes (router) {
     res.redirect(MO_BASE + '/check-answers-not-nominated')
   })
 
+  // Nominate without removing anyone, from the organisation page. The answer
+  // to "has the organisation nominated" is already yes, so the journey starts
+  // at who.
+  router.get(MO_PAGES + '/nominate', function (req, res) {
+    var organisation = findOrganisation(req.query.id)
+    if (!organisation) return res.redirect(AP_LIST_URL)
+
+    clearAnswers(req)
+    delete req.session.data[ORG_SESSION.SELECTED_PERSON_ID]
+    delete req.session.data[ORG_SESSION.SELECTED_PERSON_NAME]
+    req.session.data[ORG_SESSION.SELECTED_ORG_ID] = organisation.orgId
+    req.session.data[ORG_SESSION.SELECTED_ORG_NAME] = organisation.orgName
+    req.session.data[ORG_SESSION.MODE] = 'nominate'
+    req.session.data[ORG_SESSION.NOMINATED] = 'yes'
+    res.redirect(MO_BASE + '/select-new-ap')
+  })
+
+  function selectBackHref (req) {
+    return nominateOnly(req)
+      ? orgUrlFor(req.session.data[ORG_SESSION.SELECTED_ORG_ID])
+      : MO_BASE + '/nominated-new-ap'
+  }
+
   // Yes — who has been nominated.
   router.get(MO_PAGES + '/select-new-ap', function (req, res) {
     var orgId = req.session.data[ORG_SESSION.SELECTED_ORG_ID]
 
     res.render(VIEW + '/manage-organisation/select-new-ap',
-      moView('select-new-ap', MO_BASE + '/nominated-new-ap', {
+      moView('select-new-ap', selectBackHref(req), {
         radioItems: nominationItems(orgId, req)
       }))
   })
@@ -2644,7 +2747,7 @@ function registerCdpMigrationRoutes (router) {
     if (!selection) {
       var errText = 'Select who has been nominated as the new approved person'
       return res.render(VIEW + '/manage-organisation/select-new-ap',
-        moView('select-new-ap', MO_BASE + '/nominated-new-ap', {
+        moView('select-new-ap', selectBackHref(req), {
           radioItems: nominationItems(orgId, req),
           errors: { 'a21org-new-ap-selection': { text: errText } },
           errorSummary: [{ text: errText, href: '#a21org-new-ap-selection' }]
@@ -2740,11 +2843,11 @@ function registerCdpMigrationRoutes (router) {
   // The two check pages. Both end the journey on the organisation page.
   router.get(MO_PAGES + '/check-answers', function (req, res) {
     res.render(VIEW + '/manage-organisation/check-answers',
-      moView('check-answers', MO_BASE + '/new-ap-email'))
+      moView('check-answers', MO_BASE + '/new-ap-email', { nominateOnly: nominateOnly(req) }))
   })
 
   router.post(MO_PAGES + '/check-answers', function (req, res) {
-    res.redirect(completeRemoval(req))
+    res.redirect(nominateOnly(req) ? completeNomination(req) : completeRemoval(req))
   })
 
   router.get(MO_PAGES + '/check-answers-not-nominated', function (req, res) {
