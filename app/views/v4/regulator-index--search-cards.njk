@@ -1,0 +1,53 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{# Design option for the 2.1 regulator index — not the live page.
+   Option C: a large search for a producer, then the services as MoJ cards.
+   It was the live layout from 14 to 19 October 2026. A submission service's
+   card links to each of its areas of work, so each area's journey can be
+   split out. The search and the account section heading are placeholder
+   copy. See includes/service-links.njk and
+   /docs/cdp-across-journeys/design-options/regulator-index-layout-design-options
+
+   The search is raw markup, not govukInput, so the icon-only button can sit
+   flush against the input (CLAUDE.md, search boxes). It uses manage
+   organisation's search (by organisation name or ID)
+   until a producer search of its own exists. #}
+
+{% block pageTitle %}
+  pEPR: Regulators' Service – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+{% set base = "/" + version + "" %}
+{% import "v4/includes/service-links.njk" as services with context %}
+
+<h1 class="govuk-visually-hidden">pEPR: Regulators' Service</h1>
+
+<div class="app-home-search">
+  <form method="post" action="{{ base }}/manage-organisation/index" novalidate>
+    <search>
+      <div class="govuk-form-group">
+        <label class="govuk-label govuk-label--m" for="a21org-search">[Search for a producer]</label>
+        <div id="a21org-search-hint" class="govuk-hint">[Hint]</div>
+        <div class="app-home-search__inline">
+          <input class="govuk-input app-home-search__input" id="a21org-search" name="a21org-search" type="search" spellcheck="false" aria-describedby="a21org-search-hint">
+          <button class="app-home-search__button" type="submit">
+            <span class="govuk-visually-hidden">Search</span>
+            <svg class="app-home-search__icon" width="27" height="27" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+              <circle cx="12.0161" cy="11.0161" r="8.51613" stroke="currentColor" stroke-width="3"/>
+              <line x1="17.8668" y1="17.3587" x2="26.4475" y2="25.9393" stroke="currentColor" stroke-width="3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </search>
+  </form>
+</div>
+
+{{ services.render("cards-links") }}
+{% endblock %}
