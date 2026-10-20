@@ -7,7 +7,6 @@
      version         current version slug (for URLs)
      docTypeLower    'certificate' or 'statement'
      isMonitoring    true for not-submitted/late certs (no actions)
-     deadlinePassed  true to hide the Cancel button on accepted certs
      journeyBase     optional persona root on the allocation journeys —
                      the buttons go to that journey's accept and cancel pages
      secondaryClass  optional override for the Cancel button class —
@@ -15,6 +14,8 @@
                      footer variant passes 'govuk-button--inverse' (the
                      GDS on-dark button) for better contrast against the
                      darker footer background.
+   Cancel stays after the deadline: the team decided on 1 October 2026 that
+   cancelling after 31 January is allowed (csoc-states model Q2, T7).
    ============================================================ #}
 {% set secondaryClass = secondaryClass or 'govuk-button--secondary' %}
 {# Main by default; the allocation journeys set journeyBase to the persona root. #}
@@ -26,15 +27,13 @@
         text: "Accept " + docTypeLower,
         href: _base + "/accept-certificate?orgId=" + cert.orgId
       }) }}
-      {% if not deadlinePassed %}
-        {{ govukButton({
-          text: "Cancel " + docTypeLower,
-          classes: secondaryClass,
-          href: _base + "/cancel-certificate?orgId=" + cert.orgId
-        }) }}
-      {% endif %}
+      {{ govukButton({
+        text: "Cancel " + docTypeLower,
+        classes: secondaryClass,
+        href: _base + "/cancel-certificate?orgId=" + cert.orgId
+      }) }}
     </div>
-  {% elif cert.reviewStatus == 'Accepted' and not deadlinePassed %}
+  {% elif cert.reviewStatus == 'Accepted' %}
     <div class="govuk-button-group">
       {{ govukButton({
         text: "Cancel " + docTypeLower,

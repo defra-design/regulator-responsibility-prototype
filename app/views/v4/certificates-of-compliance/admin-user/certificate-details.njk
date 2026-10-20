@@ -15,7 +15,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back to all submissions",
-    href: "/" + version + "/certificates-of-compliance/admin-user/certificates"
+    href: "/" + version + "/certificates-of-compliance/admin-user/certificates?producer-type=" + cert.type + "&tab=" + activeTab
   }) }}
 {% endblock %}
 

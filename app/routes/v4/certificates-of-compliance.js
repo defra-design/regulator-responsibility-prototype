@@ -74,7 +74,9 @@ var SESSION_KEYS = {
   UNASSIGN_EVENTS: KEY_PREFIX + 'unassign-events',
   ACCEPT_SUCCESS: KEY_PREFIX + 'accept-success',
   CANCEL_SUCCESS: KEY_PREFIX + 'cancel-success',
-  CANCEL_REASON: KEY_PREFIX + 'cancel-reason'
+  CANCEL_REASON: KEY_PREFIX + 'cancel-reason',
+  // The admin list's tab, so details' back link returns to it.
+  TAB: KEY_PREFIX + 'tab'
 }
 
 // Cancelling a certificate in any journey that shares this decision store
@@ -119,30 +121,190 @@ var fillReasonTokens = require('../../lib/data/certificates').fillReasonTokens
 var CANCEL_REASON_TEMPLATES = require('../../lib/data/certificates').CANCEL_REASON_TEMPLATES
 
 // ============================================
-// HELPERS: Accept / Cancel state mutations
+// HELPERS: Accept / Cancel guards (ported from v3 main-coc.js)
 // ============================================
 //
-// Used by the caseworker accept/cancel routes. Writes into the same
-// STATUS_OVERRIDES bag the main routes use, so the underlying state
-// stays consistent across all entry points.
-
-function _findCertRaw (orgId) {
-  if (!orgId) return null
-  return certificatesData.certificates && certificatesData.certificates[orgId] ? certificatesData.certificates[orgId] : null
+// The decisions details offers, so a page reached by URL, or a form posted a
+// second time with the browser's Back button, cannot act on a record that has
+// moved on. Accept needs a submitted Pending record; cancel a submitted one
+// still Pending or already Accepted (cancelling after the deadline is allowed).
+function isSubmitted (cert) {
+  return cert.submissionStatus !== 'Not submitted' && cert.submissionStatus !== 'Late'
+}
+function canAccept (cert) {
+  return isSubmitted(cert) && cert.reviewStatus === 'Pending'
+}
+function canCancel (cert) {
+  return isSubmitted(cert) && (cert.reviewStatus === 'Pending' || cert.reviewStatus === 'Accepted')
 }
 
-function applyAcceptOverride (req, orgId) {
-  if (!_findCertRaw(orgId)) return false
-  certificateState.accept(req, SESSION_KEYS.STATUS_OVERRIDES, orgId)
-  return true
+// A scheme's reasons read 'Compliance scheme …' on the radios, so the label
+// recorded and emailed says the same.
+function cancelTemplateFor (reasonKey, cert) {
+  var template = CANCEL_REASON_TEMPLATES[reasonKey]
+  if (!template || cert.type !== 'compliance-scheme') return template
+  return Object.assign({}, template, { label: template.label.replace(/^Producer /, 'Compliance scheme ') })
 }
 
-// Cancelling also releases the case from every allocation that shares the
-// decision store (see lib/state/certificates.js).
-function applyCancelOverride (req, orgId, reasonKey) {
-  if (!_findCertRaw(orgId)) return false
-  certificateState.cancel(req, SESSION_KEYS.STATUS_OVERRIDES, orgId, reasonKey)
-  return true
+// The reason chosen on the cancel page, held for that producer only, so one
+// left from another producer's abandoned cancel cannot carry over.
+function heldCancelReason (req, cert) {
+  var held = req.session.data[SESSION_KEYS.CANCEL_REASON]
+  return held && held.orgId === cert.orgId && CANCEL_REASON_TEMPLATES[held.reason] ? held.reason : null
+}
+
+// The list's tabs, so ?tab= can only name one that exists.
+var LIST_TAB_IDS = WF.tabs.map(function (t) { return t.id }).concat('cancelled')
+function validTab (tab) {
+  return LIST_TAB_IDS.indexOf(tab) !== -1 ? tab : null
+}
+
+// ============================================
+// ACCEPT / CANCEL JOURNEY — one set of routes per persona
+// ============================================
+//
+// The same flow and templates for every persona, routed through the persona's
+// base so back and forward stay in its journey. Decisions go into the shared
+// STATUS_OVERRIDES store, so a case reads the same on every page.
+//   persona        URL segment (admin-user, basic-user, self-organising, preassigned)
+//   personaKey     what applyPersonaForJourney takes
+//   allocationKey  the allocation bag a cancelled case leaves
+function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
+  var base = '/' + version + ROUTE_ROOT + '/' + persona
+  var path = ROUTE_ROOT + '/' + persona
+  var view = version + ROUTE_ROOT
+
+  function detailsUrl (orgId) {
+    return base + '/certificate-details?orgId=' + encodeURIComponent(orgId)
+  }
+
+  // The record with this session's decisions applied, or null once it has
+  // redirected: to the list when unknown, to details when `allowed` says no.
+  function certFor (req, res, orgId, allowed) {
+    var cert = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+      .find(function (c) { return c.orgId === orgId })
+    if (!cert) { res.redirect(base + '/certificates'); return null }
+    if (allowed && !allowed(cert)) { res.redirect(detailsUrl(orgId)); return null }
+    return cert
+  }
+
+  function locals (cert, extra) {
+    return Object.assign({ cert: cert, orgId: cert.orgId, journeyBase: base, version: version }, extra || {})
+  }
+
+  function reasonLocals (cert, reasonKey) {
+    var template = cancelTemplateFor(reasonKey, cert)
+    return locals(cert, {
+      reasonKey: reasonKey,
+      reasonLabel: template.label,
+      reasonNote: fillReasonTokens(template.note, cert),
+      reasonNote2: fillReasonTokens(template.note2, cert)
+    })
+  }
+
+  router.get(path + '/accept-certificate', function (req, res) {
+    applyPersonaForJourney(req, personaKey)
+    var cert = certFor(req, res, req.query.orgId, canAccept)
+    if (!cert) return
+    res.render(view + '/accept-certificate', locals(cert))
+  })
+
+  router.post(path + '/accept-certificate', function (req, res) {
+    var orgId = req.body.orgId
+    var cert = certFor(req, res, orgId, canAccept)
+    if (!cert) return
+    var choice = req.body['confirm-accept']
+    if (choice !== 'yes' && choice !== 'no') {
+      var errText = 'Select yes or no'
+      return res.render(view + '/accept-certificate', locals(cert, {
+        errors: {
+          summary: [{ text: errText, href: '#confirm-accept' }],
+          confirmAccept: { text: errText }
+        }
+      }))
+    }
+    if (choice !== 'yes') return res.redirect(detailsUrl(orgId))
+    certificateState.accept(req, SESSION_KEYS.STATUS_OVERRIDES, orgId)
+    req.session.data[SESSION_KEYS.ACCEPT_SUCCESS] = orgId
+    res.redirect(detailsUrl(orgId))
+  })
+
+  router.get(path + '/cancel-certificate', function (req, res) {
+    applyPersonaForJourney(req, personaKey)
+    var cert = certFor(req, res, req.query.orgId, canCancel)
+    if (!cert) return
+    res.render(view + '/cancel-certificate', locals(cert))
+  })
+
+  router.post(path + '/cancel-certificate', function (req, res) {
+    var orgId = req.body.orgId
+    var cert = certFor(req, res, orgId, canCancel)
+    if (!cert) return
+    var reason = req.body['cancel-reason']
+    if (!CANCEL_REASON_TEMPLATES[reason]) {
+      return res.render(view + '/cancel-certificate', locals(cert, {
+        errors: {
+          summary: [{ text: 'Select why you are cancelling this certificate', href: '#cancel-reason' }],
+          cancelReason: { text: 'Select why you are cancelling this certificate' }
+        }
+      }))
+    }
+    req.session.data[SESSION_KEYS.CANCEL_REASON] = { orgId: orgId, reason: reason }
+    res.redirect(base + '/cancel-certificate-check?orgId=' + encodeURIComponent(orgId))
+  })
+
+  router.get(path + '/cancel-certificate-check', function (req, res) {
+    applyPersonaForJourney(req, personaKey)
+    var cert = certFor(req, res, req.query.orgId, canCancel)
+    if (!cert) return
+    // No reason chosen for this producer yet, so ask for one.
+    var reasonKey = heldCancelReason(req, cert)
+    if (!reasonKey) return res.redirect(base + '/cancel-certificate?orgId=' + encodeURIComponent(cert.orgId))
+    res.render(view + '/cancel-certificate-check', reasonLocals(cert, reasonKey))
+  })
+
+  // Read-only preview of the cancellation email, from the check page. ?reason=
+  // lets the index deep-link to one template.
+  router.get(path + '/cancel-certificate-email-preview', function (req, res) {
+    applyPersonaForJourney(req, personaKey)
+    var cert = certFor(req, res, req.query.orgId)
+    if (!cert) return
+    var reasonKey = CANCEL_REASON_TEMPLATES[req.query.reason] ? req.query.reason : (heldCancelReason(req, cert) || 'incorrect-signer')
+    res.render(view + '/cancel-certificate-email-preview', reasonLocals(cert, reasonKey))
+  })
+
+  router.post(path + '/cancel-certificate-confirm', function (req, res) {
+    var orgId = req.body.orgId
+    // Already cancelled — a second Confirm and send, from the Back button.
+    var cert = certFor(req, res, orgId, canCancel)
+    if (!cert) return
+    var reasonKey = req.body['cancel-reason']
+    if (!CANCEL_REASON_TEMPLATES[reasonKey]) {
+      return res.redirect(base + '/cancel-certificate?orgId=' + encodeURIComponent(orgId))
+    }
+    certificateState.cancel(req, SESSION_KEYS.STATUS_OVERRIDES, orgId, cancelTemplateFor(reasonKey, cert))
+    // The re-submission the producer now owes is fresh, unassigned work, so it
+    // returns to the pot rather than staying with whoever cancelled it. The
+    // cancelled submission stays on their own table.
+    returnCancelledCaseToPot(req, allocationKey, orgId)
+    delete req.session.data[SESSION_KEYS.CANCEL_REASON]
+    req.session.data[SESSION_KEYS.CANCEL_SUCCESS] = orgId
+    res.redirect(detailsUrl(orgId))
+  })
+
+  // A Previous years link. A bad address (unknown organisation, a year with no
+  // certificate) returns to this journey rather than to v3.
+  // shortcut: a good one opens v3's producer certificate page, as v4 linked
+  // before; copy that page into v4 if it needs v4's layout.
+  router.get(path + '/producer-certificate', function (req, res) {
+    var orgId = req.query.orgId
+    var year = parseInt(req.query.year, 10)
+    var cert = certFor(req, res, orgId)
+    if (!cert) return
+    var entry = buildPreviousCertificates(cert).find(function (e) { return e.year === year })
+    if (!entry || entry.submissionStatus !== 'Submitted') return res.redirect(detailsUrl(orgId))
+    res.redirect('/v3/certificates-of-compliance/main/producer-certificate?orgId=' + encodeURIComponent(orgId) + '&year=' + year)
+  })
 }
 
 // A cancellation ends the current submission; the producer must make a
@@ -1457,8 +1619,12 @@ function registerM3AllocationRoutes (router) {
       }
     })
 
+    // Only a tab the list has; remembered so details' back link returns to it.
+    var activeTab = validTab(req.query.tab) || 'pending'
+    req.session.data[SESSION_KEYS.TAB] = activeTab
+
     res.render(viewName, Object.assign(data, search, listLocals, {
-      activeTab: req.query.tab || 'pending',
+      activeTab: activeTab,
       currentUserId: currentUser.id,
       producerType: producerType,
       directProducerCount: directProducerCount,
@@ -1745,6 +1911,8 @@ function registerM3AllocationRoutes (router) {
       isTeamLead: true,
       addCommentUrl: '/' + version + ROUTE_ROOT + '/admin-user/add-comment',
       journeyBase: '/' + version + ROUTE_ROOT + '/admin-user',
+      // The back link returns to the tab the list was last on.
+      activeTab: validTab(req.query.tab) || req.session.data[SESSION_KEYS.TAB] || 'pending',
       version: version
     })
   })
@@ -1765,143 +1933,7 @@ function registerM3AllocationRoutes (router) {
     res.redirect(detailsUrl + '#case-notes')
   })
 
-  // ------------------------------------------
-  // ACCEPT / CANCEL JOURNEY (admin user)
-  // ------------------------------------------
-  // Mirrors the basic-user accept/cancel routes but stays under /admin-user/
-  // so navigation returns to the admin-user detail page after acting.
-
-  router.get(ROUTE_ROOT + '/admin-user/accept-certificate', function (req, res) {
-    applyPersonaForJourney(req, 'team-lead')
-    var orgId = req.query.orgId
-    var cert = _findCertRaw(orgId)
-    if (!cert) return res.redirect('/' + version + ROUTE_ROOT + '/admin-user/certificates')
-    res.render(version + ROUTE_ROOT + '/accept-certificate', {
-      cert: cert,
-      orgId: cert.orgId,
-      journeyBase: '/' + version + ROUTE_ROOT + '/admin-user',
-      version: version
-    })
-  })
-
-  router.post(ROUTE_ROOT + '/admin-user/accept-certificate', function (req, res) {
-    var orgId = req.body.orgId
-    var cert = _findCertRaw(orgId)
-    if (!cert) {
-      return res.redirect('/' + version + ROUTE_ROOT + '/admin-user/certificates')
-    }
-    var choice = req.body['confirm-accept']
-    if (choice !== 'yes' && choice !== 'no') {
-      var errText = 'Select yes or no'
-      return res.render(version + ROUTE_ROOT + '/accept-certificate', {
-        cert: cert,
-        orgId: cert.orgId,
-        journeyBase: '/' + version + ROUTE_ROOT + '/admin-user',
-        version: version,
-        errors: {
-          summary: [{ text: errText, href: '#confirm-accept' }],
-          confirmAccept: { text: errText }
-        }
-      })
-    }
-    if (choice !== 'yes') {
-      return res.redirect('/' + version + ROUTE_ROOT + '/admin-user/certificate-details?orgId=' + encodeURIComponent(orgId))
-    }
-    applyAcceptOverride(req, orgId)
-    req.session.data[SESSION_KEYS.ACCEPT_SUCCESS] = orgId
-    res.redirect('/' + version + ROUTE_ROOT + '/admin-user/certificate-details?orgId=' + encodeURIComponent(orgId))
-  })
-
-  router.get(ROUTE_ROOT + '/admin-user/cancel-certificate', function (req, res) {
-    applyPersonaForJourney(req, 'team-lead')
-    var orgId = req.query.orgId
-    var cert = _findCertRaw(orgId)
-    if (!cert) return res.redirect('/' + version + ROUTE_ROOT + '/admin-user/certificates')
-    res.render(version + ROUTE_ROOT + '/cancel-certificate', {
-      cert: cert,
-      orgId: cert.orgId,
-      journeyBase: '/' + version + ROUTE_ROOT + '/admin-user',
-      version: version
-    })
-  })
-
-  router.post(ROUTE_ROOT + '/admin-user/cancel-certificate', function (req, res) {
-    var orgId = req.body.orgId
-    var cert = _findCertRaw(orgId)
-    if (!cert) {
-      return res.redirect('/' + version + ROUTE_ROOT + '/admin-user/certificates')
-    }
-    var reason = req.body['cancel-reason']
-    var validReasons = Object.keys(CANCEL_REASON_TEMPLATES)
-    if (!reason || validReasons.indexOf(reason) === -1) {
-      return res.render(version + ROUTE_ROOT + '/cancel-certificate', {
-        cert: cert,
-        orgId: cert.orgId,
-        journeyBase: '/' + version + ROUTE_ROOT + '/admin-user',
-        version: version,
-        errors: {
-          summary: [{ text: 'Select why you are cancelling this certificate', href: '#cancel-reason' }],
-          cancelReason: { text: 'Select why you are cancelling this certificate' }
-        }
-      })
-    }
-    req.session.data[SESSION_KEYS.CANCEL_REASON] = reason
-    res.redirect('/' + version + ROUTE_ROOT + '/admin-user/cancel-certificate-check?orgId=' + encodeURIComponent(orgId))
-  })
-
-  router.get(ROUTE_ROOT + '/admin-user/cancel-certificate-check', function (req, res) {
-    applyPersonaForJourney(req, 'team-lead')
-    var orgId = req.query.orgId
-    var cert = _findCertRaw(orgId)
-    if (!cert) return res.redirect('/' + version + ROUTE_ROOT + '/admin-user/certificates')
-    var reasonKey = req.session.data[SESSION_KEYS.CANCEL_REASON] || 'incorrect-signer'
-    var template = CANCEL_REASON_TEMPLATES[reasonKey] || CANCEL_REASON_TEMPLATES['incorrect-signer']
-    res.render(version + ROUTE_ROOT + '/cancel-certificate-check', {
-      cert: cert,
-      orgId: cert.orgId,
-      reasonKey: reasonKey,
-      reasonLabel: template.label,
-      reasonNote: fillReasonTokens(template.note, cert),
-      reasonNote2: fillReasonTokens(template.note2, cert),
-      journeyBase: '/' + version + ROUTE_ROOT + '/admin-user',
-      version: version
-    })
-  })
-
-  router.get(ROUTE_ROOT + '/admin-user/cancel-certificate-email-preview', function (req, res) {
-    applyPersonaForJourney(req, 'team-lead')
-    var orgId = req.query.orgId
-    var cert = _findCertRaw(orgId)
-    if (!cert) return res.redirect('/' + version + ROUTE_ROOT + '/admin-user/certificates')
-    var reasonKey = req.query.reason || req.session.data[SESSION_KEYS.CANCEL_REASON] || 'incorrect-signer'
-    var template = CANCEL_REASON_TEMPLATES[reasonKey] || CANCEL_REASON_TEMPLATES['incorrect-signer']
-    res.render(version + ROUTE_ROOT + '/cancel-certificate-email-preview', {
-      cert: cert,
-      orgId: cert.orgId,
-      reasonKey: reasonKey,
-      reasonLabel: template.label,
-      reasonNote: fillReasonTokens(template.note, cert),
-      reasonNote2: fillReasonTokens(template.note2, cert),
-      journeyBase: '/' + version + ROUTE_ROOT + '/admin-user',
-      version: version
-    })
-  })
-
-  router.post(ROUTE_ROOT + '/admin-user/cancel-certificate-confirm', function (req, res) {
-    var orgId = req.body.orgId
-    if (!_findCertRaw(orgId)) {
-      return res.redirect('/' + version + ROUTE_ROOT + '/admin-user/certificates')
-    }
-    var reasonKey = req.body['cancel-reason'] || req.session.data[SESSION_KEYS.CANCEL_REASON] || ''
-    applyCancelOverride(req, orgId, reasonKey)
-    // The re-submission the producer now owes is fresh, unassigned work — it
-    // returns to the pot for the team lead to re-allocate rather than staying
-    // with whoever cancelled it. The cancelled submission stays on their table.
-    returnCancelledCaseToPot(req, SESSION_KEYS.ALLOCATIONS, orgId)
-    delete req.session.data[SESSION_KEYS.CANCEL_REASON]
-    req.session.data[SESSION_KEYS.CANCEL_SUCCESS] = orgId
-    res.redirect('/' + version + ROUTE_ROOT + '/admin-user/certificate-details?orgId=' + encodeURIComponent(orgId))
-  })
+  registerDecisionRoutes(router, 'admin-user', 'team-lead', SESSION_KEYS.ALLOCATIONS)
 
   // ------------------------------------------
   // Multi-select assign-to-basic-user flow
@@ -2598,143 +2630,7 @@ function registerM3AllocationRoutes (router) {
   // Underlying state writes (STATUS_OVERRIDES) match the main shape so the
   // case shows the same status on either page.
 
-  router.get(ROUTE_ROOT + '/basic-user/accept-certificate', function (req, res) {
-    applyPersonaForJourney(req, 'caseworker')
-    var orgId = req.query.orgId
-    var cert = _findCertRaw(orgId)
-    if (!cert) return res.redirect('/' + version + ROUTE_ROOT + '/basic-user/certificates')
-    res.render(version + ROUTE_ROOT + '/accept-certificate', {
-      cert: cert,
-      orgId: cert.orgId,
-      journeyBase: '/' + version + ROUTE_ROOT + '/basic-user',
-      version: version
-    })
-  })
-
-  router.post(ROUTE_ROOT + '/basic-user/accept-certificate', function (req, res) {
-    var orgId = req.body.orgId
-    var cert = _findCertRaw(orgId)
-    if (!cert) {
-      return res.redirect('/' + version + ROUTE_ROOT + '/basic-user/certificates')
-    }
-    var choice = req.body['confirm-accept']
-    if (choice !== 'yes' && choice !== 'no') {
-      var docTypeLower = cert.type === 'compliance-scheme' ? 'statement' : 'certificate'
-      var errText = 'Select yes or no'
-      return res.render(version + ROUTE_ROOT + '/accept-certificate', {
-        cert: cert,
-        orgId: cert.orgId,
-        journeyBase: '/' + version + ROUTE_ROOT + '/basic-user',
-        version: version,
-        errors: {
-          summary: [{ text: errText, href: '#confirm-accept' }],
-          confirmAccept: { text: errText }
-        }
-      })
-    }
-    if (choice !== 'yes') {
-      return res.redirect('/' + version + ROUTE_ROOT + '/basic-user/certificate-details?orgId=' + encodeURIComponent(orgId))
-    }
-    applyAcceptOverride(req, orgId)
-    req.session.data[SESSION_KEYS.ACCEPT_SUCCESS] = orgId
-    res.redirect('/' + version + ROUTE_ROOT + '/basic-user/certificate-details?orgId=' + encodeURIComponent(orgId))
-  })
-
-  router.get(ROUTE_ROOT + '/basic-user/cancel-certificate', function (req, res) {
-    applyPersonaForJourney(req, 'caseworker')
-    var orgId = req.query.orgId
-    var cert = _findCertRaw(orgId)
-    if (!cert) return res.redirect('/' + version + ROUTE_ROOT + '/basic-user/certificates')
-    res.render(version + ROUTE_ROOT + '/cancel-certificate', {
-      cert: cert,
-      orgId: cert.orgId,
-      journeyBase: '/' + version + ROUTE_ROOT + '/basic-user',
-      version: version
-    })
-  })
-
-  router.post(ROUTE_ROOT + '/basic-user/cancel-certificate', function (req, res) {
-    var orgId = req.body.orgId
-    var cert = _findCertRaw(orgId)
-    if (!cert) {
-      return res.redirect('/' + version + ROUTE_ROOT + '/basic-user/certificates')
-    }
-    var reason = req.body['cancel-reason']
-    var validReasons = Object.keys(CANCEL_REASON_TEMPLATES)
-    if (!reason || validReasons.indexOf(reason) === -1) {
-      return res.render(version + ROUTE_ROOT + '/cancel-certificate', {
-        cert: cert,
-        orgId: cert.orgId,
-        journeyBase: '/' + version + ROUTE_ROOT + '/basic-user',
-        version: version,
-        errors: {
-          summary: [{ text: 'Select why you are cancelling this certificate', href: '#cancel-reason' }],
-          cancelReason: { text: 'Select why you are cancelling this certificate' }
-        }
-      })
-    }
-    req.session.data[SESSION_KEYS.CANCEL_REASON] = reason
-    res.redirect('/' + version + ROUTE_ROOT + '/basic-user/cancel-certificate-check?orgId=' + encodeURIComponent(orgId))
-  })
-
-  router.get(ROUTE_ROOT + '/basic-user/cancel-certificate-check', function (req, res) {
-    applyPersonaForJourney(req, 'caseworker')
-    var orgId = req.query.orgId
-    var cert = _findCertRaw(orgId)
-    if (!cert) return res.redirect('/' + version + ROUTE_ROOT + '/basic-user/certificates')
-    var reasonKey = req.session.data[SESSION_KEYS.CANCEL_REASON] || 'incorrect-signer'
-    var template = CANCEL_REASON_TEMPLATES[reasonKey] || CANCEL_REASON_TEMPLATES['incorrect-signer']
-    res.render(version + ROUTE_ROOT + '/cancel-certificate-check', {
-      cert: cert,
-      orgId: cert.orgId,
-      reasonKey: reasonKey,
-      reasonLabel: template.label,
-      reasonNote: fillReasonTokens(template.note, cert),
-      reasonNote2: fillReasonTokens(template.note2, cert),
-      journeyBase: '/' + version + ROUTE_ROOT + '/basic-user',
-      version: version
-    })
-  })
-
-  // GET /allocation/basic-user/cancel-certificate-email-preview — read-only
-  // preview of the cancellation email surfaced from the check page so the
-  // caseworker can see what the producer will receive before confirming.
-  router.get(ROUTE_ROOT + '/basic-user/cancel-certificate-email-preview', function (req, res) {
-    applyPersonaForJourney(req, 'caseworker')
-    var orgId = req.query.orgId
-    var cert = _findCertRaw(orgId)
-    if (!cert) return res.redirect('/' + version + ROUTE_ROOT + '/basic-user/certificates')
-    // Allow ?reason=<key> to override session so the index can deep-link
-    // directly to a specific template variant for demo purposes.
-    var reasonKey = req.query.reason || req.session.data[SESSION_KEYS.CANCEL_REASON] || 'incorrect-signer'
-    var template = CANCEL_REASON_TEMPLATES[reasonKey] || CANCEL_REASON_TEMPLATES['incorrect-signer']
-    res.render(version + ROUTE_ROOT + '/cancel-certificate-email-preview', {
-      cert: cert,
-      orgId: cert.orgId,
-      reasonKey: reasonKey,
-      reasonLabel: template.label,
-      reasonNote: fillReasonTokens(template.note, cert),
-      reasonNote2: fillReasonTokens(template.note2, cert),
-      journeyBase: '/' + version + ROUTE_ROOT + '/basic-user',
-      version: version
-    })
-  })
-
-  router.post(ROUTE_ROOT + '/basic-user/cancel-certificate-confirm', function (req, res) {
-    var orgId = req.body.orgId
-    if (!_findCertRaw(orgId)) {
-      return res.redirect('/' + version + ROUTE_ROOT + '/basic-user/certificates')
-    }
-    var reasonKey = req.body['cancel-reason'] || req.session.data[SESSION_KEYS.CANCEL_REASON] || ''
-    applyCancelOverride(req, orgId, reasonKey)
-    // The re-submission returns to the pot for the team lead to re-allocate
-    // rather than staying with the caseworker who cancelled it (the cancelled
-    // submission itself stays on their Completed submissions table).
-    returnCancelledCaseToPot(req, SESSION_KEYS.ALLOCATIONS, orgId)
-    delete req.session.data[SESSION_KEYS.CANCEL_REASON]
-    req.session.data[SESSION_KEYS.CANCEL_SUCCESS] = orgId
-    res.redirect('/' + version + ROUTE_ROOT + '/basic-user/certificate-details?orgId=' + encodeURIComponent(orgId))
-  })
+  registerDecisionRoutes(router, 'basic-user', 'caseworker', SESSION_KEYS.ALLOCATIONS)
 
   // ============================================
   // DEVOLVED NATIONS — SELF-ORGANISING JOURNEY
@@ -2941,113 +2837,7 @@ function registerM3AllocationRoutes (router) {
     res.redirect(listUrl)
   })
 
-  // ------------------------------------------
-  // ACCEPT / CANCEL JOURNEY (self-organising)
-  // ------------------------------------------
-  // Same flow and templates as the caseworker accept/cancel, routed through the
-  // self-organising base so back/forward stays in this journey. Underlying
-  // state (STATUS_OVERRIDES) is shared, so a case reads the same on every page.
-
-  router.get(ROUTE_ROOT + '/self-organising/accept-certificate', function (req, res) {
-    applyPersonaForJourney(req, 'self-organising')
-    var cert = _findCertRaw(req.query.orgId)
-    if (!cert) return res.redirect(SO_BASE + '/certificates')
-    res.render(version + ROUTE_ROOT + '/accept-certificate', {
-      cert: cert, orgId: cert.orgId, journeyBase: SO_BASE, version: version
-    })
-  })
-
-  router.post(ROUTE_ROOT + '/self-organising/accept-certificate', function (req, res) {
-    var orgId = req.body.orgId
-    var cert = _findCertRaw(orgId)
-    if (!cert) return res.redirect(SO_BASE + '/certificates')
-    var choice = req.body['confirm-accept']
-    if (choice !== 'yes' && choice !== 'no') {
-      var errText = 'Select yes or no'
-      return res.render(version + ROUTE_ROOT + '/accept-certificate', {
-        cert: cert, orgId: cert.orgId, journeyBase: SO_BASE, version: version,
-        errors: {
-          summary: [{ text: errText, href: '#confirm-accept' }],
-          confirmAccept: { text: errText }
-        }
-      })
-    }
-    if (choice !== 'yes') {
-      return res.redirect(SO_BASE + '/certificate-details?orgId=' + encodeURIComponent(orgId))
-    }
-    applyAcceptOverride(req, orgId)
-    req.session.data[SESSION_KEYS.ACCEPT_SUCCESS] = orgId
-    res.redirect(SO_BASE + '/certificate-details?orgId=' + encodeURIComponent(orgId))
-  })
-
-  router.get(ROUTE_ROOT + '/self-organising/cancel-certificate', function (req, res) {
-    applyPersonaForJourney(req, 'self-organising')
-    var cert = _findCertRaw(req.query.orgId)
-    if (!cert) return res.redirect(SO_BASE + '/certificates')
-    res.render(version + ROUTE_ROOT + '/cancel-certificate', {
-      cert: cert, orgId: cert.orgId, journeyBase: SO_BASE, version: version
-    })
-  })
-
-  router.post(ROUTE_ROOT + '/self-organising/cancel-certificate', function (req, res) {
-    var orgId = req.body.orgId
-    var cert = _findCertRaw(orgId)
-    if (!cert) return res.redirect(SO_BASE + '/certificates')
-    var reason = req.body['cancel-reason']
-    var validReasons = Object.keys(CANCEL_REASON_TEMPLATES)
-    if (!reason || validReasons.indexOf(reason) === -1) {
-      return res.render(version + ROUTE_ROOT + '/cancel-certificate', {
-        cert: cert, orgId: cert.orgId, journeyBase: SO_BASE, version: version,
-        errors: {
-          summary: [{ text: 'Select why you are cancelling this certificate', href: '#cancel-reason' }],
-          cancelReason: { text: 'Select why you are cancelling this certificate' }
-        }
-      })
-    }
-    req.session.data[SESSION_KEYS.CANCEL_REASON] = reason
-    res.redirect(SO_BASE + '/cancel-certificate-check?orgId=' + encodeURIComponent(orgId))
-  })
-
-  router.get(ROUTE_ROOT + '/self-organising/cancel-certificate-check', function (req, res) {
-    applyPersonaForJourney(req, 'self-organising')
-    var cert = _findCertRaw(req.query.orgId)
-    if (!cert) return res.redirect(SO_BASE + '/certificates')
-    var reasonKey = req.session.data[SESSION_KEYS.CANCEL_REASON] || 'incorrect-signer'
-    var template = CANCEL_REASON_TEMPLATES[reasonKey] || CANCEL_REASON_TEMPLATES['incorrect-signer']
-    res.render(version + ROUTE_ROOT + '/cancel-certificate-check', {
-      cert: cert, orgId: cert.orgId, reasonKey: reasonKey, reasonLabel: template.label,
-      reasonNote: fillReasonTokens(template.note, cert),
-      reasonNote2: fillReasonTokens(template.note2, cert),
-      journeyBase: SO_BASE, version: version
-    })
-  })
-
-  router.get(ROUTE_ROOT + '/self-organising/cancel-certificate-email-preview', function (req, res) {
-    applyPersonaForJourney(req, 'self-organising')
-    var cert = _findCertRaw(req.query.orgId)
-    if (!cert) return res.redirect(SO_BASE + '/certificates')
-    var reasonKey = req.query.reason || req.session.data[SESSION_KEYS.CANCEL_REASON] || 'incorrect-signer'
-    var template = CANCEL_REASON_TEMPLATES[reasonKey] || CANCEL_REASON_TEMPLATES['incorrect-signer']
-    res.render(version + ROUTE_ROOT + '/cancel-certificate-email-preview', {
-      cert: cert, orgId: cert.orgId, reasonKey: reasonKey, reasonLabel: template.label,
-      reasonNote: fillReasonTokens(template.note, cert),
-      reasonNote2: fillReasonTokens(template.note2, cert),
-      journeyBase: SO_BASE, version: version
-    })
-  })
-
-  router.post(ROUTE_ROOT + '/self-organising/cancel-certificate-confirm', function (req, res) {
-    var orgId = req.body.orgId
-    if (!_findCertRaw(orgId)) return res.redirect(SO_BASE + '/certificates')
-    var reasonKey = req.body['cancel-reason'] || req.session.data[SESSION_KEYS.CANCEL_REASON] || ''
-    applyCancelOverride(req, orgId, reasonKey)
-    // The re-submission returns to the shared pool for anyone on the team to
-    // pick up, rather than staying with the person who cancelled it.
-    returnCancelledCaseToPot(req, SESSION_KEYS.DN_ALLOCATIONS, orgId)
-    delete req.session.data[SESSION_KEYS.CANCEL_REASON]
-    req.session.data[SESSION_KEYS.CANCEL_SUCCESS] = orgId
-    res.redirect(SO_BASE + '/certificate-details?orgId=' + encodeURIComponent(orgId))
-  })
+  registerDecisionRoutes(router, 'self-organising', 'self-organising', SESSION_KEYS.DN_ALLOCATIONS)
 
 
   // ============================================
@@ -3403,110 +3193,7 @@ function registerM3AllocationRoutes (router) {
   // ------------------------------------------
   // ACCEPT / CANCEL JOURNEY (allocate-by-preassigned-list)
   // ------------------------------------------
-  // Same flow and templates as the caseworker accept/cancel, routed through the
-  // preassigned base so back/forward stays in this journey. Underlying state
-  // (STATUS_OVERRIDES) is shared, so a case reads the same on every page.
-
-  router.get(ROUTE_ROOT + '/preassigned/accept-certificate', function (req, res) {
-    applyPersonaForJourney(req, 'allocate-by-preassigned-list')
-    var cert = _findCertRaw(req.query.orgId)
-    if (!cert) return res.redirect(PA_BASE + '/certificates')
-    res.render(version + ROUTE_ROOT + '/accept-certificate', {
-      cert: cert, orgId: cert.orgId, journeyBase: PA_BASE, version: version
-    })
-  })
-
-  router.post(ROUTE_ROOT + '/preassigned/accept-certificate', function (req, res) {
-    var orgId = req.body.orgId
-    var cert = _findCertRaw(orgId)
-    if (!cert) return res.redirect(PA_BASE + '/certificates')
-    var choice = req.body['confirm-accept']
-    if (choice !== 'yes' && choice !== 'no') {
-      var errText = 'Select yes or no'
-      return res.render(version + ROUTE_ROOT + '/accept-certificate', {
-        cert: cert, orgId: cert.orgId, journeyBase: PA_BASE, version: version,
-        errors: {
-          summary: [{ text: errText, href: '#confirm-accept' }],
-          confirmAccept: { text: errText }
-        }
-      })
-    }
-    if (choice !== 'yes') {
-      return res.redirect(PA_BASE + '/certificate-details?orgId=' + encodeURIComponent(orgId))
-    }
-    applyAcceptOverride(req, orgId)
-    req.session.data[SESSION_KEYS.ACCEPT_SUCCESS] = orgId
-    res.redirect(PA_BASE + '/certificate-details?orgId=' + encodeURIComponent(orgId))
-  })
-
-  router.get(ROUTE_ROOT + '/preassigned/cancel-certificate', function (req, res) {
-    applyPersonaForJourney(req, 'allocate-by-preassigned-list')
-    var cert = _findCertRaw(req.query.orgId)
-    if (!cert) return res.redirect(PA_BASE + '/certificates')
-    res.render(version + ROUTE_ROOT + '/cancel-certificate', {
-      cert: cert, orgId: cert.orgId, journeyBase: PA_BASE, version: version
-    })
-  })
-
-  router.post(ROUTE_ROOT + '/preassigned/cancel-certificate', function (req, res) {
-    var orgId = req.body.orgId
-    var cert = _findCertRaw(orgId)
-    if (!cert) return res.redirect(PA_BASE + '/certificates')
-    var reason = req.body['cancel-reason']
-    var validReasons = Object.keys(CANCEL_REASON_TEMPLATES)
-    if (!reason || validReasons.indexOf(reason) === -1) {
-      return res.render(version + ROUTE_ROOT + '/cancel-certificate', {
-        cert: cert, orgId: cert.orgId, journeyBase: PA_BASE, version: version,
-        errors: {
-          summary: [{ text: 'Select why you are cancelling this certificate', href: '#cancel-reason' }],
-          cancelReason: { text: 'Select why you are cancelling this certificate' }
-        }
-      })
-    }
-    req.session.data[SESSION_KEYS.CANCEL_REASON] = reason
-    res.redirect(PA_BASE + '/cancel-certificate-check?orgId=' + encodeURIComponent(orgId))
-  })
-
-  router.get(ROUTE_ROOT + '/preassigned/cancel-certificate-check', function (req, res) {
-    applyPersonaForJourney(req, 'allocate-by-preassigned-list')
-    var cert = _findCertRaw(req.query.orgId)
-    if (!cert) return res.redirect(PA_BASE + '/certificates')
-    var reasonKey = req.session.data[SESSION_KEYS.CANCEL_REASON] || 'incorrect-signer'
-    var template = CANCEL_REASON_TEMPLATES[reasonKey] || CANCEL_REASON_TEMPLATES['incorrect-signer']
-    res.render(version + ROUTE_ROOT + '/cancel-certificate-check', {
-      cert: cert, orgId: cert.orgId, reasonKey: reasonKey, reasonLabel: template.label,
-      reasonNote: fillReasonTokens(template.note, cert),
-      reasonNote2: fillReasonTokens(template.note2, cert),
-      journeyBase: PA_BASE, version: version
-    })
-  })
-
-  router.get(ROUTE_ROOT + '/preassigned/cancel-certificate-email-preview', function (req, res) {
-    applyPersonaForJourney(req, 'allocate-by-preassigned-list')
-    var cert = _findCertRaw(req.query.orgId)
-    if (!cert) return res.redirect(PA_BASE + '/certificates')
-    var reasonKey = req.query.reason || req.session.data[SESSION_KEYS.CANCEL_REASON] || 'incorrect-signer'
-    var template = CANCEL_REASON_TEMPLATES[reasonKey] || CANCEL_REASON_TEMPLATES['incorrect-signer']
-    res.render(version + ROUTE_ROOT + '/cancel-certificate-email-preview', {
-      cert: cert, orgId: cert.orgId, reasonKey: reasonKey, reasonLabel: template.label,
-      reasonNote: fillReasonTokens(template.note, cert),
-      reasonNote2: fillReasonTokens(template.note2, cert),
-      journeyBase: PA_BASE, version: version
-    })
-  })
-
-  router.post(ROUTE_ROOT + '/preassigned/cancel-certificate-confirm', function (req, res) {
-    var orgId = req.body.orgId
-    if (!_findCertRaw(orgId)) return res.redirect(PA_BASE + '/certificates')
-    var reasonKey = req.body['cancel-reason'] || req.session.data[SESSION_KEYS.CANCEL_REASON] || ''
-    applyCancelOverride(req, orgId, reasonKey)
-    // The re-submission returns to the shared claim pool rather than staying
-    // with the person who cancelled it.
-    returnCancelledCaseToPot(req, SESSION_KEYS.PA_ALLOCATIONS, orgId)
-    delete req.session.data[SESSION_KEYS.CANCEL_REASON]
-    req.session.data[SESSION_KEYS.CANCEL_SUCCESS] = orgId
-    res.redirect(PA_BASE + '/certificate-details?orgId=' + encodeURIComponent(orgId))
-  })
+  registerDecisionRoutes(router, 'preassigned', 'allocate-by-preassigned-list', SESSION_KEYS.PA_ALLOCATIONS)
 
 
   // ============================================
