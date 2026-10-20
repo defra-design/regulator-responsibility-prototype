@@ -716,7 +716,9 @@ window.GOVUKPrototypeKit.documentReady(() => {
         '<p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">' +
         '<strong>' + matches.length + '</strong> result' + (matches.length === 1 ? '' : 's') + ' for "<strong>' + escapeHtml(query) + '</strong>".' +
         '</p>' +
+        '<div class="moj-scrollable-pane" role="region" tabindex="0">' +
         '<table class="govuk-table v3-compact-table govuk-!-margin-top-3 govuk-!-margin-bottom-0">' +
+        '<caption class="govuk-table__caption govuk-visually-hidden">' + matches.length + ' result' + (matches.length === 1 ? '' : 's') + ' for "' + escapeHtml(query) + '"</caption>' +
         '<thead class="govuk-table__head"><tr class="govuk-table__row">' +
         '<th class="govuk-table__header" scope="col">Organisation name</th>' +
         '<th class="govuk-table__header" scope="col">Organisation ID</th>' +
@@ -725,7 +727,8 @@ window.GOVUKPrototypeKit.documentReady(() => {
         '<th class="govuk-table__header" scope="col">Percentage met</th>' +
         '</tr></thead>' +
         '<tbody class="govuk-table__body">' + rowsHtml + '</tbody>' +
-        '</table>'
+        '</table>' +
+        '</div>'
     }
 
     var filterTimer = null

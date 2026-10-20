@@ -190,7 +190,7 @@
        the information before deciding. The sticky-footer variant
        (?layout=sticky-footer) keeps the same buttons pinned to the
        viewport bottom on a light-grey strip so they're always visible. #}
-    {% if not isMonitoring and cert.reviewStatus != 'Cancelled' and(cert.reviewStatus == 'Pending' or(cert.reviewStatus == 'Accepted' and not deadlinePassed)) %}
+    {% if not isMonitoring and cert.reviewStatus != 'Cancelled' and(cert.reviewStatus == 'Pending' or cert.reviewStatus == 'Accepted') %}
       {% if not stickyFooter %}
         <hr class="govuk-section-break govuk-section-break--l">
         {% include version + "/includes/detail-action-buttons.njk" %}
@@ -210,7 +210,7 @@
 {# Sticky-footer variant — pins the action buttons to the viewport
    bottom on a light-grey strip so regulators always see them while
    scrolling. Activated when stickyFooter is set by the route. #}
-{% if stickyFooter and not isMonitoring and cert.reviewStatus != 'Cancelled' and(cert.reviewStatus == 'Pending' or(cert.reviewStatus == 'Accepted' and not deadlinePassed)) %}
+{% if stickyFooter and not isMonitoring and cert.reviewStatus != 'Cancelled' and(cert.reviewStatus == 'Pending' or cert.reviewStatus == 'Accepted') %}
   <div class="v3-sticky-actions" role="region" aria-label="Actions">
     <div class="govuk-width-container">
       {% set secondaryClass = "govuk-button--inverse" %}

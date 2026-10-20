@@ -130,6 +130,12 @@
 
 {{ cocReportDownload({ href: params.exportHref }) }}
 
+{# govuk-frontend Tabs opens the tab named in the URL hash, or else the first,
+   so a link to ?mvp-coc-tab=cancelled would open Pending. Name the server's
+   tab in the hash before Tabs starts — this runs as the page parses. #}
+{% if params.activeTab and params.activeTab != 'pending' %}
+  <script>if (!window.location.hash) history.replaceState(null, '', '#' + {{ params.activeTab | dump | safe }})</script>
+{% endif %}
 <div class="govuk-tabs" data-module="govuk-tabs">
 
   <h2 class="govuk-tabs__title">Contents</h2>

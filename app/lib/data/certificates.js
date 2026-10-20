@@ -223,8 +223,11 @@ function enrichCertificates (sessionOverrides, opts) {
         merged.submissionDate = override.submissionDate
       }
       // Merge session history entries with static JSON history
+      // A cert accepted in the data has no Accepted event of its own, so add it
+      // before the session's decisions, or cancelling it loses the acceptance.
       if (override.historyEntries && override.historyEntries.length > 0) {
-        merged.submissionHistory = (c.submissionHistory || []).concat(override.historyEntries)
+        merged.submissionHistory = cocUtils.withAcceptanceHistory([c])[0].submissionHistory || []
+        merged.submissionHistory = merged.submissionHistory.concat(override.historyEntries)
       }
       // A producer contacted from the notifications journey
       if (override.contacted) {

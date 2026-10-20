@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-07",
+  "generated": "2026-10-20",
   "scope": "CSoC main",
   "scenarios": [
     {
@@ -82,7 +82,7 @@
       "situation": "Search returns one row per submission for a producer cancelled twice",
       "preconditions": "Aston & Fincher Limited (100105) and HERO UK FOODS LIMITED (100167): both Pending with 2 cancellations.",
       "steps": "Search 'Aston', then '100167'. Click each Cancelled row.",
-      "expected": "3 rows, newest first: Pending (links to details), then 2 Cancelled rows, each with the date that submission arrived. Each Cancelled row opens its own snapshot (&cancellation=1, &cancellation=0). The prototype gives both Cancelled rows the bare snapshot URL, so both open the latest cancellation.",
+      "expected": "3 rows, newest first: Pending (links to details), then 2 Cancelled rows, each with the date that submission arrived. Each Cancelled row opens its own snapshot (&cancellation=1, &cancellation=0).",
       "source": "main-coc.js getSimplifiedTabsData searchResults; coc-utils.js buildCancellationRows comment; ITERATION_1_REQUIREMENTS.html Req 7",
       "sourceKind": "inferred",
       "exampleUrl": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer&mvp-coc-search=Aston",
@@ -90,10 +90,14 @@
         "state-x-page",
         "edges"
       ],
-      "result": "gap",
+      "result": "pass",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer&mvp-coc-search=Aston",
       "observed": "The Aston & Fincher (100105) rows are Pending (20 December 2026, links to details), then Cancelled 28 November 2026, then Cancelled 27 October 2026, newest first. The search also returns ASTON MARTIN LAGONDA 104233, so it shows 4 results in all. HERO 100167 shows the same pattern (Pending 15 Jan 2027, Cancelled 4 Jan 2027, Cancelled 31 Oct 2026). Both Cancelled rows link to the bare cancelled-submission?orgId=100105 (and ?orgId=100167) with no &cancellation=N, so each opens the latest cancellation, not its own snapshot.",
-      "gap": {
+      "fixed": {
+        "date": "2026-10-20",
+        "how": "Each Cancelled row now opens its own snapshot: the shared submissions builder adds &cancellation=n to every cancelled submission's link."
+      },
+      "resolvedGap": {
         "type": "behaviour-missing",
         "severity": "medium",
         "gap": "Server-rendered search results give every Cancelled row the bare cancelled-submission?orgId= URL, so for a producer cancelled twice (100105, 100167) both rows open the latest cancellation, not their own snapshot; the Cancelled tab rows do carry &cancellation=N.",
@@ -125,17 +129,21 @@
       "situation": "Search term with '&' carried into the sub-nav",
       "preconditions": "H.Weston & Sons Limited (100080)",
       "steps": "Search 'H.Weston & Sons', then click the Compliance schemes sub-nav link.",
-      "expected": "The term carries across intact. The prototype puts it in the href unencoded, so '&' splits it to 'H.Weston ' (and '#' would cut it). The build must URL-encode the term.",
+      "expected": "The term carries across intact.",
       "source": "certificates-page-header.njk _searchSuffix (no urlencode)",
       "sourceKind": "inferred",
       "exampleUrl": "/v3/certificates-of-compliance/main/certificates?mvp-coc-search=H.Weston%20%26%20Sons",
       "lenses": [
         "edges"
       ],
-      "result": "gap",
+      "result": "pass",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/certificates?mvp-coc-search=H.Weston%20%26%20Sons",
       "observed": "The search finds H.Weston & Sons Limited 100080. The sub-nav href is ...&mvp-coc-search=H.Weston & Sons with no encoding. Clicking Compliance schemes goes to ...mvp-coc-search=H.Weston%20&%20Sons, and the search box and results read 'H.Weston' ('0 results for \"H.Weston\"'), so the term is cut at '&'.",
-      "gap": {
+      "fixed": {
+        "date": "2026-10-20",
+        "how": "The term is URL-encoded in the producer type links."
+      },
+      "resolvedGap": {
         "type": "behaviour-missing",
         "severity": "low",
         "gap": "The sub-nav links append the search term unencoded (_searchSuffix), so a term containing '&' or '#' is cut when switching producer type.",
@@ -185,17 +193,21 @@
       "situation": "Search results table has no caption and no scroll wrapper",
       "preconditions": "Any search with results",
       "steps": "Search 'Limited'. Check the table at 320px and with a screen reader.",
-      "expected": "Every table needs a caption, and a wide table should scroll in its own container. The results table has neither, so its 6 columns may push the page sideways.",
+      "expected": "Every table needs a caption, and a wide table should scroll in its own container.",
       "source": "CLAUDE.md Component anti-patterns ('Always a caption on tables'); certificates-page-header.njk",
       "sourceKind": "team-decision",
       "exampleUrl": "/v3/certificates-of-compliance/main/certificates?mvp-coc-search=Limited",
       "lenses": [
         "edges"
       ],
-      "result": "gap",
+      "result": "pass",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/certificates?mvp-coc-search=Limited",
       "observed": "Search gives '215 results for \"Limited\"'. The results table has no <caption> and is not inside a .v3-table-scroll wrapper. At a 320px viewport, document scrollWidth is 710 against a clientWidth of 320, so the page scrolls sideways.",
-      "gap": {
+      "fixed": {
+        "date": "2026-10-20",
+        "how": "The results table, server-rendered and live, has a visually hidden caption and scrolls in its own container."
+      },
+      "resolvedGap": {
         "type": "contradicts-rule",
         "severity": "low",
         "gap": "The server-rendered search results table has no caption and no scroll wrapper, so it breaks the team's 'always a caption on tables' rule and pushes the page sideways at 320px.",
@@ -538,10 +550,14 @@
       "lenses": [
         "edges"
       ],
-      "result": "gap",
+      "result": "pass",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/certificates?mvp-coc-tab=bogus",
       "observed": "mvp-coc-tab=bogus falls back to Pending. The server does remember the tab: after visiting mvp-coc-tab=cancelled, the server HTML for /certificates with no parameter marks Cancelled as selected and unhides only its panel (checked with curl). But with JavaScript on, govuk-frontend Tabs ignores that and opens the first tab (Pending) unless the URL has a #hash. So in the browser, both ?mvp-coc-tab=cancelled and a return visit with no parameter show Pending. Only with JavaScript off does the remembered tab show.",
-      "gap": {
+      "fixed": {
+        "date": "2026-10-20",
+        "how": "The certificates tabs name the server's tab in the URL hash before govuk-frontend Tabs starts, so a tab link opens that tab."
+      },
+      "resolvedGap": {
         "type": "behaviour-missing",
         "severity": "medium",
         "gap": "With JavaScript on, govuk-frontend Tabs ignores the server-selected tab and opens Pending unless the URL has a #hash. So ?mvp-coc-tab=cancelled, the session-remembered tab and any deep link to a tab (e.g. compliance-scheme&mvp-coc-tab=accepted) all land on Pending.",
@@ -555,17 +571,21 @@
       "situation": "Back to all submissions keeps the tab and producer type",
       "preconditions": "Compliance schemes, Accepted tab",
       "steps": "Open Wastepack GB (SEPA) (900000), then Back to all submissions.",
-      "expected": "Returns to compliance schemes, Accepted tab. The prototype sends mvp-coc-tab=submitted (invalid, so Pending) and drops producer-type, landing on direct producers.",
+      "expected": "Returns to compliance schemes, Accepted tab.",
       "source": "certificate-details.njk back link; main-coc.js getCertificateDetailsData activeTab default",
       "sourceKind": "inferred",
       "exampleUrl": "/v3/certificates-of-compliance/main/certificates?producer-type=compliance-scheme&mvp-coc-tab=accepted",
       "lenses": [
         "journeys"
       ],
-      "result": "gap",
+      "result": "pass",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/certificates?producer-type=compliance-scheme&mvp-coc-tab=accepted",
       "observed": "On Wastepack GB (SEPA) 900000, 'Back to all submissions' is /v3/certificates-of-compliance/main/certificates?mvp-coc-tab=submitted. It lands on the Pending (266) tab with Direct producers as aria-current, so both the Accepted tab and the compliance scheme producer type are lost.",
-      "gap": {
+      "fixed": {
+        "date": "2026-10-20",
+        "how": "The back link returns to the tab the list was last on and carries producer-type."
+      },
+      "resolvedGap": {
         "type": "behaviour-missing",
         "severity": "medium",
         "gap": "The details page 'Back to all submissions' link goes to certificates?mvp-coc-tab=submitted, which is not a valid tab id, and drops producer-type. The user always lands on direct producers, Pending.",
@@ -920,17 +940,21 @@
       "situation": "Missing company number",
       "preconditions": "Under Armour Europe B.V. (106635), Pending, no companyNumber (also 116470)",
       "steps": "Open certificate-details?orgId=106635 and read Company number.",
-      "expected": "Shows 'No data' and no Companies House link. The prototype shows a blank and a broken link to …/company/.",
+      "expected": "Shows 'No data' and no Companies House link.",
       "source": "detail-status-block.njk chLinkHtml; memory reference-empty-state-styling",
       "sourceKind": "inferred",
       "exampleUrl": "/v3/certificates-of-compliance/main/certificate-details?orgId=106635",
       "lenses": [
         "edges"
       ],
-      "result": "gap",
+      "result": "pass",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/certificate-details?orgId=106635",
       "observed": "Company number row is blank and 'View on Companies House (opens in new tab)' still renders, linking to https://find-and-update.company-information.service.gov.uk/company/ (broken). No 'No data'.",
-      "gap": {
+      "fixed": {
+        "date": "2026-10-20",
+        "how": "A missing company number shows 'No data' with no link, on details and the snapshot."
+      },
+      "resolvedGap": {
         "type": "behaviour-missing",
         "severity": "medium",
         "gap": "When companyNumber is missing (106635, 116470), Company number renders blank and a broken 'View on Companies House' link to …/company/, with no 'No data' empty state.",
@@ -944,17 +968,21 @@
       "situation": "'Opens in new tab' text is inconsistent",
       "preconditions": "Any submitted certificate, e.g. 100167",
       "steps": "Compare the Companies House link with a Current year 'View submission' link, by eye and with a screen reader.",
-      "expected": "Both open a new tab and should say so visibly. The Current year link shows '(opens in new tab)'; the Companies House link hides it from sighted users. Align them.",
+      "expected": "Both open a new tab and say so visibly.",
       "source": "current-year-build-guide.html 'View submission (opens in new tab)'; detail-status-block.njk; detail-submission-history.njk",
       "sourceKind": "grounded",
       "exampleUrl": "/v3/certificates-of-compliance/main/certificate-details?orgId=100167",
       "lenses": [
         "edges"
       ],
-      "result": "gap",
+      "result": "pass",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/certificate-details?orgId=100167",
       "observed": "Companies House link markup: 'View on Companies House<span class=\"govuk-visually-hidden\"> (opens in new tab)</span>' hides the warning from sighted users. The Current year link shows '(opens in new tab)' visibly: 'View submission<span class=\"govuk-visually-hidden\"> from 8 January 2027 at 14:20</span> (opens in new tab)'. Both links have target=_blank. They are inconsistent.",
-      "gap": {
+      "fixed": {
+        "date": "2026-10-20",
+        "how": "'(opens in new tab)' is visible link text on the Companies House link, as on the Current year link."
+      },
+      "resolvedGap": {
         "type": "contradicts-rule",
         "severity": "low",
         "gap": "The Companies House link hides '(opens in new tab)' from sighted users, while the Current year link shows it visibly as the current-year build guide asks. Both open a new tab.",
@@ -986,7 +1014,7 @@
       "situation": "Accept a pending, met certificate (model T2, C1, C26)",
       "preconditions": "COVESTRO UK LIMITED (100032), Pending, fresh session",
       "steps": "Details > Accept certificate > Yes > Continue. Return to the list.",
-      "expected": "Details: green 'Certificate accepted' banner. Accepted, Accepted by the current user, date and time. Current year 1 Accepted row, no link, Reason 'Not applicable'. Cancel certificate still shows. Moves from Pending to Accepted tab; counts update. The action date must not be earlier than Submitted on; the prototype stamps today (October 2026) before 15 December 2026.",
+      "expected": "Details: green 'Certificate accepted' banner. Accepted, Accepted by the current user, date and time. Current year 1 Accepted row, no link, Reason 'Not applicable'. Cancel certificate still shows. Moves from Pending to Accepted tab; counts update. The action date is not earlier than Submitted on.",
       "source": "csoc-states.model.json T2, C1, C26; ITERATION_1_REQUIREMENTS.html Req 16, Req 28; main-coc.js POST accept-certificate",
       "sourceKind": "grounded",
       "exampleUrl": "/v3/certificates-of-compliance/main/accept-certificate?orgId=100032",
@@ -995,10 +1023,14 @@
         "journeys",
         "rules"
       ],
-      "result": "gap",
+      "result": "pass",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/accept-certificate?orgId=100032",
       "observed": "Mostly as expected: green 'Certificate accepted / Certificate has been accepted.' banner, Submission status Accepted, Accepted by Sarah Sheridan, Accepted date '7 October 2026 at 16:59'; Current year one row '7 October 2026 at 16:59 | Accepted | Sarah Sheridan | Not applicable' with no link; only 'Cancel certificate' button left; tabs went Pending 266 -> 265, Accepted 38 -> 39 and the COVESTRO row moved from Pending to Accepted. FAILS on the date rule: Accepted date 7 October 2026 is earlier than Submitted on 15 December 2026 at 12:55. Also seen: when the real Continue button is clicked, Chromium follows the 302 before the file session store finishes saving (express-session writes headers first), so the first details load showed Pending with no banner in 3 of 3 click runs, and in one fresh-cookie run the acceptance was lost entirely (stayed Pending after reloads). Results above are from a POST that waited for the full response, then a GET.",
-      "gap": {
+      "fixed": {
+        "date": "2026-10-20",
+        "how": "Decisions are dated the day after the latest date on the record, never before Submitted on. Every redirect now waits for the session to save, so the banner shows."
+      },
+      "resolvedGap": {
         "type": "behaviour-missing",
         "severity": "medium",
         "gap": "Accept works, but the Accepted date is stamped from the real clock (7 October 2026), earlier than Submitted on (15 December 2026). Also, express-session sends the redirect before the session store finishes saving, so a real click often loads a stale details page with no banner.",
@@ -1143,7 +1175,7 @@
       "situation": "Accept reached by URL for a not-submitted or cancelled organisation",
       "preconditions": "Raynor Foods (100049) Not submitted; Canon Europa NV (105300) Cancelled",
       "steps": "Open accept-certificate?orgId=100049, Yes, Continue. Repeat for 105300.",
-      "expected": "Refused, e.g. redirect to details, as details offers no Accept. The prototype asks 'Are you sure…' and records Accepted with no check: 100049 breaks R3, and 105300 is accepted without a re-submission (T5).",
+      "expected": "Refused, e.g. redirect to details, as details offers no Accept.",
       "source": "csoc-states.model.json R3, T5, R9; main-coc.js accept routes (no status guard)",
       "sourceKind": "inferred",
       "exampleUrl": "/v3/certificates-of-compliance/main/accept-certificate?orgId=100049",
@@ -1151,10 +1183,14 @@
         "journeys",
         "edges"
       ],
-      "result": "gap",
+      "result": "pass",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/accept-certificate?orgId=100049",
       "observed": "Not refused. Details for 100049 (Not submitted) and 105300 (Cancelled) offer no buttons, but accept-certificate renders 'Are you sure you want to accept this certificate for …?' for both. 100049 after Yes: 'Certificate accepted' banner while Submission status still reads 'Not submitted', with a Current year Accepted row (breaks R3). 105300 after Yes: Submission status Accepted with no re-submission (T5), and Current year shows only the new Accepted row.",
-      "gap": {
+      "fixed": {
+        "date": "2026-10-20",
+        "how": "Accept, GET and POST, redirects to details unless the record is submitted and Pending."
+      },
+      "resolvedGap": {
         "type": "behaviour-missing",
         "severity": "low",
         "gap": "Accept-certificate has no status guard. Reached by URL, it accepts a Not submitted record (breaking R3) and accepts a Cancelled record with no re-submission (breaking T5), although details offers no Accept button. Only reachable by URL, so it is low.",
@@ -1168,7 +1204,7 @@
       "situation": "Accept submitted twice (back and resubmit)",
       "preconditions": "COVESTRO (100032) just accepted",
       "steps": "Press Back to the accept form and Continue with Yes again.",
-      "expected": "One acceptance only. The prototype adds a second Accepted entry, so Current year shows two rows and the report double-counts.",
+      "expected": "One acceptance only.",
       "source": "main-coc.js POST accept-certificate (no hasAccept guard, unlike advance-deadline)",
       "sourceKind": "inferred",
       "exampleUrl": "/v3/certificates-of-compliance/main/accept-certificate?orgId=100032",
@@ -1176,10 +1212,14 @@
         "journeys",
         "edges"
       ],
-      "result": "gap",
+      "result": "pass",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/accept-certificate?orgId=100032",
       "observed": "Posting Yes a second time for the already accepted COVESTRO is accepted with no guard. Current year now shows two identical rows '7 October 2026 at 17:00 | Accepted | Sarah Sheridan | Not applicable'. List counts did not double: Accepted stays 39.",
-      "gap": {
+      "fixed": {
+        "date": "2026-10-20",
+        "how": "Accept is refused once the record is Accepted, so a second post adds nothing."
+      },
+      "resolvedGap": {
         "type": "behaviour-missing",
         "severity": "medium",
         "gap": "Going back to the accept form and posting Yes again appends a second Accepted entry. Current year then shows two identical rows, and anything that counts review events counts the acceptance twice. The browser Back button reaches this.",
@@ -1279,10 +1319,10 @@
       "observed": "Statement wording and the 'Statement cancelled / … email sent to the compliance scheme' banner are correct. The Not submitted tab row shows Regulation 43 'No data' and Not met. But: (1) the chosen reason is labelled 'Producer requested to cancel', not 'Compliance scheme requested to cancel', on the check page, in the status block and in the email. (2) The email note reads 'You have asked us to cancel your certificate of compliance.' for a statement. (3) The scheme Cancelled tab still shows 1, with only the Ecosurety (EA) 900005 row, so Smart Comply gains no row.",
       "gap": {
         "type": "behaviour-missing",
-        "severity": "medium",
-        "gap": "For a scheme, the radio reads 'Compliance scheme requested to cancel', but the stored reason label is 'Producer requested to cancel'. That label shows on the check page, in the status block and in the email, and the email note says 'certificate'. The scheme Cancelled tab not gaining a row is the deliberate cap of 1, not a gap.",
+        "severity": "low",
+        "gap": "The stored label now matches the radio: 'Compliance scheme requested to cancel'. The email note still says 'certificate' for a statement. Changing it is a wording change.",
         "source": "cancel-certificate.njk line 71 (producerType + ' requested to cancel'); main-coc.js CANCEL_REASON_TEMPLATES 'producer-request' label; csoc-states.model.json R12, C22",
-        "suggestedFix": "Make the stored label and the note depend on cert type, using the same wording as the radio. Content wording needs content designer sign-off."
+        "suggestedFix": "Ask the content designer for the statement wording of the cancellation notes."
       }
     },
     {
@@ -1336,10 +1376,14 @@
       "lenses": [
         "journeys"
       ],
-      "result": "gap",
+      "result": "pass",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/cancel-certificate-check?orgId=100036",
       "observed": "The Change link goes to cancel-certificate?orgId=100036 with no radio preselected (0 checked), as expected. When the POST is allowed to finish before the GET, the check page shows 'Producer requested to cancel' with hidden cancel-reason=producer-request, so the route logic is right. With real button clicks, though, the check page showed the OLD reason in 4 of 4 runs ('Not signed by correct person' after changing to 'Producer requested to cancel'). The new reason only appeared after a reload. Cause: express-session sends the 302 headers before the file store saves, and Chromium follows the redirect first. A user who confirms straight away sends the stale reason (it is in the hidden field).",
-      "gap": {
+      "fixed": {
+        "date": "2026-10-20",
+        "how": "Every redirect now waits for the session to save, so the check page shows the new reason. Tested with real clicks."
+      },
+      "resolvedGap": {
         "type": "behaviour-missing",
         "severity": "high",
         "gap": "After choosing 'Producer requested to cancel' with real clicks, the check page showed 'Not signed by correct person', even after a reload. Confirm and send then recorded that wrong reason. The racing GET reads the old session and saves it back over the POST's write, so the regulator's chosen reason can be lost and the wrong reason emailed.",
@@ -1389,7 +1433,7 @@
       "situation": "Check page with no reason, or a stale reason from another organisation",
       "preconditions": "No reason in session, or one left from an abandoned cancel of another organisation",
       "steps": "Open cancel-certificate-check?orgId=100045 directly > Confirm and send. POST cancel-certificate-confirm with no reason.",
-      "expected": "Sends the user back to choose a reason. The prototype assumes 'Not signed by correct person' (or carries over the other reason), and confirm with no reason records 'Other'.",
+      "expected": "Sends the user back to choose a reason.",
       "source": "main-coc.js GET cancel-certificate-check default; POST cancel-certificate-confirm fallback; csoc-states.model.json R5",
       "sourceKind": "inferred",
       "exampleUrl": "/v3/certificates-of-compliance/main/cancel-certificate-check?orgId=100045",
@@ -1397,10 +1441,14 @@
         "journeys",
         "edges"
       ],
-      "result": "gap",
+      "result": "pass",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/cancel-certificate-check?orgId=100045",
       "observed": "Not sent back to choose a reason. With no reason in session, the check page for 100045 shows Cancel reason 'Not signed by correct person' (hidden incorrect-signer). After choosing 'Producer can meet recycling obligations' for 100036, the check page for 100045 carries that reason over. POSTing cancel-certificate-confirm with no reason cancels 100045 with Reason for cancellation 'Other'.",
-      "gap": {
+      "fixed": {
+        "date": "2026-10-20",
+        "how": "The reason is held for one producer only. The check page sends the user back to choose one when none is held, and Confirm and send refuses an unknown reason."
+      },
+      "resolvedGap": {
         "type": "behaviour-missing",
         "severity": "low",
         "gap": "With no reason in session, the check page silently defaults to 'Not signed by correct person'. A reason left from another organisation's abandoned cancel carries over, and confirming with no reason records 'Other'. By URL this is low, but the same default is what users see after the session race in CSOC-S-067.",
@@ -1414,17 +1462,21 @@
       "situation": "Confirm and send submitted twice",
       "preconditions": "Tamar (100036) just cancelled",
       "steps": "Press Back to the check page and Confirm and send again.",
-      "expected": "No second cancellation and no second email. The prototype adds another Cancelled entry, so the Cancelled tab shows 2 rows and the report counts 2.",
+      "expected": "No second cancellation and no second email.",
       "source": "main-coc.js POST cancel-certificate-confirm (no status guard); csoc-states.model.json R15",
       "sourceKind": "inferred",
       "exampleUrl": "/v3/certificates-of-compliance/main/cancel-certificate-check?orgId=100036",
       "lenses": [
         "journeys"
       ],
-      "result": "gap",
+      "result": "pass",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/cancel-certificate-check?orgId=100036",
       "observed": "A second Confirm and send for the already cancelled Tamar is accepted. The owed view (resubmissionView=not-submitted) Current year shows two identical rows: '7 October 2026 at 17:03 | Cancelled | Sarah Sheridan | Not signed by correct person', each with a View submission link. The Cancelled tab count stays 8 and Tamar is not visible there (8-row cap).",
-      "gap": {
+      "fixed": {
+        "date": "2026-10-20",
+        "how": "Confirm and send is refused once the record is Cancelled, so a second post adds nothing."
+      },
+      "resolvedGap": {
         "type": "behaviour-missing",
         "severity": "medium",
         "gap": "Going back to the check page and pressing Confirm and send again records a second identical cancellation, and in a real service would send a second email. Current year then shows two rows, and the cancellation rows and report count 2. The browser Back button reaches this.",
@@ -1438,7 +1490,7 @@
       "situation": "Cancel reached by URL for an organisation that cannot be cancelled",
       "preconditions": "Canon Europa NV (105300) Cancelled; Raynor Foods (100049) Not submitted",
       "steps": "Open cancel-certificate?orgId=105300 > reason > Confirm. Repeat for 100049.",
-      "expected": "Refused, matching details, which offers no Cancel here. The prototype records a phantom cancellation, or a cancelled not-submitted record that breaks R3. (Accepted after the deadline is covered by the Q2 decision: cancel allowed.)",
+      "expected": "Refused, matching details, which offers no Cancel here. (Accepted after the deadline is covered by the Q2 decision: cancel allowed.)",
       "source": "detail-action-buttons.njk; main-coc.js cancel routes (no status guard); csoc-states.model.json R3, Q2",
       "sourceKind": "inferred",
       "exampleUrl": "/v3/certificates-of-compliance/main/cancel-certificate?orgId=105300",
@@ -1446,10 +1498,14 @@
         "journeys",
         "edges"
       ],
-      "result": "gap",
+      "result": "pass",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/cancel-certificate?orgId=105300",
       "observed": "Not refused: details show no buttons, but the reason page renders for both. 105300 (already Cancelled): the phantom cancellation replaces the original. The Cancelled tab row now reads '… 7 October 2026 Sarah Sheridan Not signed by correct person', where it was 1 Jan 2027 'Recycling obligations changed'. The owed-view Current year shows only the new cancellation. 100049 (Not submitted): 'Certificate cancelled' banner while status reads Not submitted, plus a Current year Cancelled row with a 'View submission' link to a submission that never existed (breaks R3).",
-      "gap": {
+      "fixed": {
+        "date": "2026-10-20",
+        "how": "The cancel pages and posts redirect to details unless the record is submitted and Pending or Accepted."
+      },
+      "resolvedGap": {
         "type": "behaviour-missing",
         "severity": "low",
         "gap": "Cancel routes have no status guard. Reached by URL, cancelling the statically Cancelled Canon replaces its original 1 January 2027 cancellation, because the override's history replaces the synthesised entry. Cancelling the Not submitted Raynor Foods creates a cancelled record with a link to a submission that never existed (breaking R3).",
@@ -1463,7 +1519,7 @@
       "situation": "Cancel a certificate already accepted in the data (model T4, C28)",
       "preconditions": "The Lakes Distillery (105226): Accepted, no submissionHistory, deadline not passed",
       "steps": "Cancel certificate > reason > Confirm. Open the owed view, cancelled-submission?orgId=105226&cancellation=0 and the Excel report.",
-      "expected": "Cancelled with reason; Cancelled tab row with Not submitted. Owed view Current year: Cancelled (link) then Accepted (no link). Snapshot and Excel 'status when cancelled' say Accepted. The prototype loses the acceptance: only Cancelled shows and status when cancelled reads Pending.",
+      "expected": "Cancelled with reason; Cancelled tab row with Not submitted. Owed view Current year: Cancelled (link) then Accepted (no link). Snapshot and Excel 'status when cancelled' say Accepted.",
       "source": "csoc-states.model.json T4, C11, C28; ITERATION_1_REQUIREMENTS.html Req 24; csoc-reporting-build-guide.html 'Cancellation N status when cancelled'; coc-utils withAcceptanceHistory",
       "sourceKind": "grounded",
       "exampleUrl": "/v3/certificates-of-compliance/main/cancel-certificate?orgId=105226",
@@ -1472,10 +1528,14 @@
         "journeys",
         "rules"
       ],
-      "result": "gap",
+      "result": "pass",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/cancel-certificate?orgId=105226",
       "observed": "Before: Accepted by Mark Anderson, 7 January 2027, with a Current year Accepted row and a Cancel certificate button. After cancel: Cancelled with the reason; Accepted 38 -> 37 and Not submitted 32 -> 33. The org is not visible on the Cancelled tab (cap). The acceptance is lost: the owed view Current year shows only the Cancelled row, with no Accepted row under it. The Excel export row for 105226 has 'Status when cancelled' = Pending. The snapshot (cancellation=0) has no status-when-cancelled field and says 'Submitted on 3 October 2026'. The Excel says Date submitted '4 October 2026'. Details say 17 December 2026 at 12:38.",
-      "gap": {
+      "fixed": {
+        "date": "2026-10-20",
+        "how": "A certificate accepted in the data keeps its Accepted event when the session adds a decision, so the cancellation records Accepted as its status when cancelled."
+      },
+      "resolvedGap": {
         "type": "contradicts-rule",
         "severity": "high",
         "gap": "Cancelling a certificate that is Accepted in the static data (105226) loses the acceptance. The override history contains only the Cancelled entry, and withAcceptanceHistory runs only for Accepted certs. So Current year has no Accepted row, and the Excel 'Cancellation 1 status when cancelled' reads Pending instead of Accepted. The submitted dates also differ between the snapshot, the Excel and the details page.",
@@ -1537,10 +1597,14 @@
         "rules",
         "edges"
       ],
-      "result": "gap",
+      "result": "pass",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/cancelled-submission?orgId=100167&cancellation=1",
       "observed": "Each snapshot shows its own cancellation details. index 0: Mark Anderson, 10 November 2026 at 15:10, 'Submitted early with time to purchase PRNs', Submitted on 31 October 2026. index 1: Emily Chen, 8 January 2027 at 14:20, 'Obligations have changed'. No index opens the latest (index 1). All show the Cancelled tag, no buttons, no Current year and no Previous years. But index 1 shows Submitted on 4 January 2027, which is after that submission's 20 December 2026 acceptance (Rachel Thompson, per details page), so the worked-out date is impossible. The page also gives no sign that its status was Accepted when cancelled.",
-      "gap": {
+      "fixed": {
+        "date": "2026-10-20",
+        "how": "Every decision on one submission now shares that submission's date, worked out from its first decision. HERO's second submission reads 17 December 2026."
+      },
+      "resolvedGap": {
         "type": "contradicts-rule",
         "severity": "medium",
         "gap": "The second HERO snapshot (cancellation=1) shows 'Submitted on 4 January 2027' for a submission accepted on 20 December 2026 and cancelled on 8 January 2027. A submission cannot arrive after its own acceptance. Everything else on the snapshot is correct.",
@@ -1597,7 +1661,7 @@
       "situation": "Back link on the snapshot",
       "preconditions": "Arrived from the scheme Cancelled tab (Ecosurety (EA), 900005)",
       "steps": "Click Back to all submissions.",
-      "expected": "Returns to the scheme Cancelled tab. The prototype always goes to the Not submitted tab and drops producer-type, landing on direct producers.",
+      "expected": "Returns to the scheme Cancelled tab.",
       "source": "cancelled-submission.njk govukBackLink",
       "sourceKind": "inferred",
       "exampleUrl": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=900005&cancellation=0",
@@ -1605,10 +1669,14 @@
         "state-x-page",
         "journeys"
       ],
-      "result": "gap",
+      "result": "pass",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/cancelled-submission?orgId=900005&cancellation=0",
       "observed": "From the scheme Cancelled tab, clicking Ecosurety and then the Back link goes to certificates?mvp-coc-tab=not-submitted, which drops producer-type. That lands on the direct producers list on the Not submitted tab, not the scheme Cancelled tab.",
-      "gap": {
+      "fixed": {
+        "date": "2026-10-20",
+        "how": "The snapshot's back link goes to the Cancelled tab and carries producer-type."
+      },
+      "resolvedGap": {
         "type": "behaviour-missing",
         "severity": "low",
         "gap": "The snapshot's Back link is hard-coded to certificates?mvp-coc-tab=not-submitted with no producer-type, so a user who came from the scheme Cancelled tab lands on direct producers, Not submitted.",
@@ -1661,17 +1729,21 @@
       "situation": "Missing company number on a snapshot",
       "preconditions": "Canon Europa NV (105300), no companyNumber",
       "steps": "Open cancelled-submission?orgId=105300.",
-      "expected": "'No data' and no Companies House link. The prototype shows a blank and a link to /company/.",
+      "expected": "'No data' and no Companies House link.",
       "source": "cancelled-submission-body.njk chLinkHtml",
       "sourceKind": "inferred",
       "exampleUrl": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=105300",
       "lenses": [
         "edges"
       ],
-      "result": "gap",
+      "result": "pass",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/cancelled-submission?orgId=105300",
       "observed": "Canon snapshot: Company number blank; 'View on Companies House' link still rendered to .../company/ (broken). No 'No data'.",
-      "gap": {
+      "fixed": {
+        "date": "2026-10-20",
+        "how": "A missing company number shows 'No data' with no link."
+      },
+      "resolvedGap": {
         "type": "behaviour-missing",
         "severity": "low",
         "gap": "Canon Europa NV (105300) has no companyNumber. The snapshot and the details status block both render a blank value and a 'View on Companies House' link to /company/ with no number, instead of 'No data'.",
@@ -1743,7 +1815,7 @@
       "situation": "Scheme re-submission pending after a cancellation (model C22, no record in data)",
       "preconditions": "No scheme is Pending after a cancellation. Stand-ins: Veolia (EA) (900006) or Ecosurety (EA) (900005) with resubmissionView=pending.",
       "steps": "Open certificate-details?orgId=900006&resubmissionView=pending, then accept or cancel.",
-      "expected": "Pending statement with Reg 43 matching the new statement, Current year 1 Cancelled row, Accept and Cancel statement, on Pending tab and on Cancelled tab with Pending. The overlay forces every material Met at 100% but leaves Veolia Reg 43 Not compliant, and Submitted on shows the cancelled date. Add a static record.",
+      "expected": "Pending statement with Reg 43 matching the new statement, Current year 1 Cancelled row, Accept and Cancel statement, on Pending tab and on Cancelled tab with Pending.",
       "source": "csoc-states.model.json C22; ITERATION_1_REQUIREMENTS.html Req 22, Business rule 7; main-coc.js resubmissionView overlay",
       "sourceKind": "grounded",
       "exampleUrl": "/v3/certificates-of-compliance/main/certificate-details?orgId=900006&resubmissionView=pending",
@@ -1751,10 +1823,14 @@
         "state-x-page",
         "rules"
       ],
-      "result": "gap",
+      "result": "pass",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/certificate-details?orgId=900006&resubmissionView=pending",
       "observed": "No static scheme record is Pending after a cancellation. The Veolia stand-in (resubmissionView=pending) forces every material to Met, yet Reg 43 stays Not compliant from the cancelled statement. Submitted on shows 21 December 2026 at 14:55, the cancelled statement's date and before the 7 Jan 2027 cancellation. It does show 1 Cancelled Current year row and Accept/Cancel statement. Veolia is not on the scheme Pending tab, and not on the Cancelled tab at all. Accepting from the stand-in redirects to details, which still shows Cancelled, while the Accepted tab then lists Veolia as Not compliant, Not met (the forced Met is lost).",
-      "gap": {
+      "fixed": {
+        "date": "2026-10-20",
+        "how": "Packcare (900011) is now a Pending re-submission after a cancellation on 30 November 2026."
+      },
+      "resolvedGap": {
         "type": "no-example-data",
         "severity": "medium",
         "gap": "No compliance scheme in certificates.json is a Pending re-submission after a cancellation (model case C22). Schemes with submissionHistory (900000, 900001) are Accepted, and 900005/6/7 are Cancelled with no history. The resubmissionView=pending stand-in is a legacy overlay that main/ never links to and that leaves Reg 43 and Submitted on inconsistent, so it does not count as coverage.",
@@ -1833,10 +1909,14 @@
         "journeys",
         "rules"
       ],
-      "result": "gap",
+      "result": "pass",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/certificate-details?orgId=100105",
       "observed": "Cancelling is allowed. After Confirm and send, the details page still shows Submission status Pending, Submitted on 20 Dec 2026, only 2 Cancelled rows in Current year, and Accept/Cancel buttons. The Cancelled tab does get 3 rows, but in the wrong order: cancellation=1 (Cancelled), cancellation=0 (Cancelled), then the new cancellation=2 (Not submitted) last, not newest first. The new row reads 'Date submitted 6 December 2026, Date cancelled 7 October 2026', so it was cancelled before it was submitted. cancellation=2 opens the newest, with Submitted on 6 December 2026 and Cancelled 7 October 2026 at 16:59. Pending count is 265 and Not submitted 33 (Aston moved), but the tab count reads '7 cancelled submissions'.",
-      "gap": {
+      "fixed": {
+        "date": "2026-10-20",
+        "how": "Decisions are dated the day after the latest date on the record, so a new cancellation sorts newest first."
+      },
+      "resolvedGap": {
         "type": "behaviour-missing",
         "severity": "medium",
         "gap": "Cancelling a third time works (I re-ran it with reloads and details show Cancelled; the 'still Pending' observation was the session-save race). But the new cancellation is stamped with the real clock (7 October 2026), which is earlier than the data's dates. So the Cancelled tab shows it last instead of newest first, and the row reads Date submitted 6 December 2026 with Date cancelled 7 October 2026. The 7-row count comes from the deliberate cap.",
@@ -1939,7 +2019,11 @@
       "result": "pass",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/certificate-details?orgId=900000",
       "observed": "Scheme Accepted tab: Compliant, Met (green). Details: Accepted (Emily Chen, 27 Dec 2026 08:09), Reg 43 Compliant. Current year: 27 December 2026 at 08:09, Accepted, Emily Chen, Not applicable; then 23 November 2026 at 15:58, Cancelled, David Wilson, 'Not signed by correct person', with a link. Cancel statement is shown. Excel export: Status Accepted, Cancellations 1.",
-      "gap": null
+      "fixed": {
+        "date": "2026-10-20",
+        "how": "BEYONDLY LTD (454647) now has a cancellation on 4 December 2026 before its acceptance."
+      },
+      "resolvedGap": null
     },
     {
       "id": "CSOC-S-096",
@@ -1954,10 +2038,14 @@
       "lenses": [
         "edges"
       ],
-      "result": "gap",
+      "result": "pass",
       "checkedUrl": "none",
       "observed": "No certificate in certificates.json has a Current year decision entry missing its date or 'by', and no simulation parameter produces one. A test fixture or a static record with such an entry is needed to render it in the running prototype.",
-      "gap": {
+      "fixed": {
+        "date": "2026-10-20",
+        "how": "?showEmpty=history-fields blanks every row's date and name. The link's hidden text drops 'from' when there is no date."
+      },
+      "resolvedGap": {
         "type": "no-example-data",
         "severity": "low",
         "gap": "No record and no showEmpty option renders a Current year decision row with no date or no 'by'. All submissionHistory entries in certificates.json have both, so the guide's 'No data' and 'Not applicable' rules cannot be demonstrated.",
@@ -2227,7 +2315,7 @@
       "situation": "Cancel button after the deadline (model T7, Q2)",
       "preconditions": "Deadline advanced. Tamar (100036) Pending; The Lakes Distillery (105226) and British Polythene (105449) Accepted.",
       "steps": "Open each details page, in both button layouts.",
-      "expected": "Cancelling after 31 January is allowed but rare, so Cancel shows on Pending and Accepted (Business rule 10). The prototype shows Accept only on Pending and no buttons on Accepted.",
+      "expected": "Cancelling after 31 January is allowed but rare, so Cancel shows on Pending and Accepted (Business rule 10).",
       "source": "csoc-states.model.json T7, Q2; ITERATION_1_REQUIREMENTS.html Business rule 10, Req 24; detail-action-buttons.njk deadlinePassed",
       "sourceKind": "team-decision",
       "exampleUrl": "/v3/certificates-of-compliance/main/certificate-details?orgId=100036",
@@ -2236,10 +2324,14 @@
         "journeys",
         "rules"
       ],
-      "result": "gap",
+      "result": "pass",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/certificate-details?orgId=100036",
       "observed": "After the deadline is advanced, Tamar 100036 (Pending) shows only 'Accept certificate', with no Cancel, in both the default and layout=sticky-footer layouts. The Lakes Distillery 105226 and British Polythene 105449 (Accepted) show no buttons in either layout. Business rule 10 expects Cancel on Pending and Accepted.",
-      "gap": {
+      "fixed": {
+        "date": "2026-10-20",
+        "how": "Cancel shows on Pending and Accepted after the deadline, on every journey that uses the shared action buttons."
+      },
+      "resolvedGap": {
         "type": "contradicts-rule",
         "severity": "high",
         "gap": "After the deadline, detail-action-buttons.njk hides Cancel on both Pending and Accepted certificates. The team decided on 1 October 2026 (Q2/T7) that cancelling after 31 January is allowed, and Business rule 10 says the Cancel button should then stay visible.",
@@ -2315,17 +2407,21 @@
       "situation": "Advance the deadline after session decisions",
       "preconditions": "Cancel COVESTRO (100032, Pending, met) and accept another met pending organisation in the session",
       "steps": "Advance past deadline, then open 100032.",
-      "expected": "100032 stays Cancelled (not compliant). The prototype flips it to Accepted with an Accepted entry after the Cancelled one. The session-accepted organisation keeps its entry but its reviewer is overwritten.",
+      "expected": "100032 stays Cancelled (not compliant).",
       "source": "main-coc.js POST advance-deadline toComplete loop; csoc-states.model.json T8, C20, R4",
       "sourceKind": "inferred",
       "exampleUrl": "/v3/certificates-of-compliance/main/certificate-details?orgId=100032",
       "lenses": [
         "journeys"
       ],
-      "result": "gap",
+      "result": "pass",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/certificate-details?orgId=100032",
       "observed": "In one session I cancelled 100032 (status Cancelled) and accepted 101387 (Accepted by Sarah Sheridan), then advanced the deadline. 100032 then reads Submission status Accepted, Accepted by Rachel Thompson. Its Current year shows 'Accepted / Rachel Thompson (20 December 2026)' above 'Cancelled / Sarah Sheridan', so it flipped to Accepted. 101387 keeps its single Current year entry (Sarah Sheridan), but the summary 'Accepted by' is overwritten to Rachel Thompson.",
-      "gap": {
+      "fixed": {
+        "date": "2026-10-20",
+        "how": "The time machine reads the session's decisions first, so it leaves an organisation the regulator has already accepted or cancelled as it is."
+      },
+      "resolvedGap": {
         "type": "behaviour-missing",
         "severity": "medium",
         "gap": "Advance-deadline picks the organisations to auto-accept from base data that ignores session overrides, so an organisation cancelled in the session (100032) flips to Accepted. A session-accepted organisation also gets its reviewer overwritten. This breaks T8 and R4.",

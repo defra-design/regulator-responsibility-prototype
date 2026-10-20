@@ -51,9 +51,13 @@
 {% endset %}
 
 {# Companies House link #}
+{# No company number means no Companies House record to link to. #}
 {% set chLinkHtml %}
-{{ cert.companyNumber }}<br>
-<a href="https://find-and-update.company-information.service.gov.uk/company/{{ cert.companyNumber }}" class="govuk-link govuk-link--no-visited-state" target="_blank" rel="noopener noreferrer">View on Companies House<span class="govuk-visually-hidden"> (opens in new tab)</span></a>
+  {% if cert.companyNumber %}
+    {{ cert.companyNumber }}<br><a href="https://find-and-update.company-information.service.gov.uk/company/{{ cert.companyNumber }}" class="govuk-link govuk-link--no-visited-state" target="_blank" rel="noopener noreferrer">View on Companies House (opens in new tab)</a>
+  {% else %}
+    <span class="app-empty-state">No data</span>
+  {% endif %}
 {% endset %}
 
 {# Status summary list — merges review info when accepted/cancelled #}

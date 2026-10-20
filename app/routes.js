@@ -278,6 +278,24 @@ function getPageList(versionPath) {
 }
 
 // ============================================
+// REDIRECTS — save the session before sending one
+// ============================================
+// express-session writes the 302 headers before the file store finishes
+// saving, so the browser can follow the redirect and read the old session.
+// A decision posted a moment ago then shows stale on the next page, and that
+// page's own save writes the stale copy back over it. Saving first closes the
+// race for every POST-then-redirect in the prototype.
+router.use(function (req, res, next) {
+  var redirect = res.redirect
+  res.redirect = function () {
+    var args = arguments
+    if (!req.session || typeof req.session.save !== 'function') return redirect.apply(res, args)
+    req.session.save(function () { redirect.apply(res, args) })
+  }
+  next()
+});
+
+// ============================================
 // BRANDING — resolve which chrome this URL gets
 // ============================================
 // Mounted here, above every route in this file, because the index route below

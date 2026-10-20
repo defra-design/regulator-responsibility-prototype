@@ -80,6 +80,7 @@
       {% if searchResults | length > 0 %}
         <div class="moj-scrollable-pane" role="region" tabindex="0">
           <table class="govuk-table v3-compact-table govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+            <caption class="govuk-table__caption govuk-visually-hidden">{{ searchResults | length }} result{{ "s" if searchResults | length != 1 }} for "{{ searchTerm }}"</caption>
             <thead class="govuk-table__head">
               <tr class="govuk-table__row">
                 <th class="govuk-table__header" scope="col">Organisation name</th>
@@ -154,7 +155,7 @@
 {# ============================================================ #}
 {# Producer-type sub-navigation                                  #}
 {# ============================================================ #}
-{% set _searchSuffix = ("&mvp-coc-search=" + searchTerm) if searchTerm else "" %}
+{% set _searchSuffix = ("&mvp-coc-search=" + (searchTerm | urlencode)) if searchTerm else "" %}
 {{ mojSubNavigation({
   label: "Filter by producer type",
   classes: "govuk-!-margin-bottom-5 govuk-!-margin-top-6",

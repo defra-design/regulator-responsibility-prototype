@@ -17,6 +17,7 @@
 // ============================================
 
 var CANCEL_REASON_TEMPLATES = require('../data/certificates').CANCEL_REASON_TEMPLATES
+var certificatesData = require('../../data/certificates.json')
 
 // The decision itself. Everything else held for a producer is left alone.
 var DECISION_FIELDS = ['reviewStatus', 'reviewedBy', 'actionDate', 'actionTime', 'resubmission', 'cancelReason', 'cancelNote', 'historyEntries']
@@ -30,9 +31,28 @@ function registerAllocationBags (storeKey, bagKeys) {
   bagKeys.forEach(function (k) { if (list.indexOf(k) === -1) list.push(k) })
 }
 
-function stamp (req) {
+// The data is set later in the cycle than the real clock, so a decision taken
+// today would be dated before the submission it decides on. Date it the day
+// after the latest date already on the producer's record instead.
+function latestDateFor (orgId, held) {
+  var cert = (certificatesData.certificates || {})[orgId] || {}
+  var dates = [cert.submissionDate, cert.reviewDate, (held || {}).submissionDate]
+  ;(cert.submissionHistory || []).concat((held || {}).historyEntries || []).forEach(function (h) { dates.push(h.date) })
+  return dates.reduce(function (latest, d) {
+    var parsed = d ? new Date(d) : null
+    return parsed && !isNaN(parsed.getTime()) && (!latest || parsed > latest) ? parsed : latest
+  }, null)
+}
+
+function stamp (req, storeKey, orgId) {
   var currentUser = req.session.data['currentUser'] || {}
   var now = new Date()
+  var latest = latestDateFor(orgId, (req.session.data[storeKey] || {})[orgId])
+  if (latest && latest >= now) {
+    latest.setDate(latest.getDate() + 1)
+    latest.setHours(now.getHours(), now.getMinutes(), now.getSeconds())
+    now = latest
+  }
   return {
     iso: now.toISOString(),
     date: now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }),
@@ -52,7 +72,7 @@ function write (req, storeKey, orgId, decision, historyEntry) {
 }
 
 function accept (req, storeKey, orgId) {
-  var s = stamp(req)
+  var s = stamp(req, storeKey, orgId)
   var existing = (req.session.data[storeKey] || {})[orgId] || {}
   return write(req, storeKey, orgId, {
     reviewStatus: 'Accepted',
@@ -68,7 +88,7 @@ function cancel (req, storeKey, orgId, reasonKeyOrTemplate) {
   var template = typeof reasonKeyOrTemplate === 'object' && reasonKeyOrTemplate
     ? reasonKeyOrTemplate
     : (CANCEL_REASON_TEMPLATES[reasonKeyOrTemplate] || { label: 'Other', note: '' })
-  var s = stamp(req)
+  var s = stamp(req, storeKey, orgId)
   var held = write(req, storeKey, orgId, {
     reviewStatus: 'Cancelled',
     reviewedBy: s.by,

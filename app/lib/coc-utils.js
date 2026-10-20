@@ -405,7 +405,9 @@ function buildCurrentYearSubmissions (cert, urls) {
         // first if an acceptance sits before the cancellation in its own
         // events (see orgId 100167); otherwise it was still waiting on one.
         statusWhenCancelled: events.some(function (e) { return e.action === 'Accepted' }) ? 'Accepted' : 'Pending',
-        viewUrl: snapshotUrl,
+        // Which cancellation, so a producer cancelled twice opens each one's
+        // own snapshot. Every submission pushed so far was cancelled.
+        viewUrl: snapshotUrl + '&cancellation=' + submissions.length,
         events: events
       })
       events = []
@@ -508,21 +510,23 @@ function sentHash (seed) {
   return Math.abs(h)
 }
 
-function submittedDateFor (cert, index, total, decidedOn, currentSubmission) {
-  var decided = decidedOn[index]
-  if (!decided) return null
-  var previous = index > 0 ? decidedOn[index - 1] : null
+// A submission can be decided on more than once — accepted, then cancelled —
+// so its date comes from its FIRST decision (start), and every decision on it
+// gets the same date. previous is the cancellation that closed the submission
+// before it.
+function submittedDateFor (cert, start, isLastSubmission, decidedOn, previous, currentSubmission) {
+  var first = decidedOn[start]
+  if (!first) return null
 
   // The certificate's own submission date belongs to the submission the LAST
   // decision was taken on. Used only where it sits between the decision before
   // it and the decision it led to — otherwise the sequence would read backwards.
-  var isLast = index === total - 1
-  if (isLast && currentSubmission && currentSubmission <= decided &&
+  if (isLastSubmission && currentSubmission && currentSubmission <= first &&
       (!previous || currentSubmission > previous)) {
     return currentSubmission
   }
 
-  var candidate = new Date(decided.getTime() - (3 + sentHash(cert.orgId + '-sent-' + index) % 8) * ONE_DAY)
+  var candidate = new Date(first.getTime() - (3 + sentHash(cert.orgId + '-sent-' + start) % 8) * ONE_DAY)
   // Never on or before the decision that closed the submission before this one.
   if (previous && candidate <= previous) candidate = new Date(previous.getTime() + ONE_DAY)
   return candidate
@@ -548,10 +552,25 @@ function buildEventLog (cert, urls) {
   var decidedOn = entries.map(function (entry) { return toDate(entry.date) })
   var currentSubmission = toDate(cert.submissionDate)
 
+  // Which submission each decision was taken on: a cancellation closes one.
+  var starts = []
+  var closedBefore = []
+  var start = 0
+  var closed = null
+  entries.forEach(function (entry, index) {
+    starts.push(start)
+    closedBefore.push(closed)
+    if (entry.action === 'Cancelled') {
+      start = index + 1
+      closed = decidedOn[index]
+    }
+  })
+
   return entries.map(function (entry, index) {
     var parsed = entry.date ? new Date(entry.date) : null
     var valid = parsed && !isNaN(parsed.getTime())
-    var submitted = submittedDateFor(cert, index, entries.length, decidedOn, currentSubmission)
+    var submitted = submittedDateFor(cert, starts[index], starts[index] === starts[entries.length - 1],
+      decidedOn, closedBefore[index], currentSubmission)
     return {
       orgId: cert.orgId,
       orgName: cert.orgName,
@@ -685,10 +704,10 @@ function buildCancellationRows (certs, urlsFor) {
         // re-submission has not arrived — the producer never came back.
         replacedByStatus: replacedBy.status,
         replacedByClass: replacedBy.statusClass,
-        // THIS cancelled submission, named by its position in the producer's
-        // cancellations. Without the index a producer cancelled twice has one
-        // link for both rows, and it can only ever open one of them.
-        viewUrl: event.viewUrl + '&cancellation=' + index
+        // THIS cancelled submission. buildCurrentYearSubmissions names it by
+        // its position in the producer's cancellations, so a producer cancelled
+        // twice has a link for each row.
+        viewUrl: event.viewUrl
       })
     })
   })

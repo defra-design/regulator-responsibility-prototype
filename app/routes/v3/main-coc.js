@@ -92,6 +92,38 @@ function findCertOrRedirect (req, res, listPath) {
   return cert
 }
 
+// The decisions details offers, so a page reached by URL, or a form posted a
+// second time with the browser's Back button, cannot act on a record that has
+// moved on. Accept needs a submitted Pending record; cancel a submitted one
+// still Pending or already Accepted (cancelling after the deadline is allowed).
+function isSubmitted (cert) {
+  return cert.submissionStatus !== 'Not submitted' && cert.submissionStatus !== 'Late'
+}
+function canAccept (cert) {
+  return isSubmitted(cert) && cert.reviewStatus === 'Pending'
+}
+function canCancel (cert) {
+  return isSubmitted(cert) && (cert.reviewStatus === 'Pending' || cert.reviewStatus === 'Accepted')
+}
+function detailsPath (cert) {
+  return '/' + version + '/certificates-of-compliance/main/certificate-details?orgId=' + cert.orgId
+}
+
+// A scheme's reasons read 'Compliance scheme …' on the radios, so the label
+// recorded and emailed says the same.
+function cancelTemplateFor (reasonKey, cert) {
+  var template = CANCEL_REASON_TEMPLATES[reasonKey]
+  if (!template || cert.type !== 'compliance-scheme') return template
+  return Object.assign({}, template, { label: template.label.replace(/^Producer /, 'Compliance scheme ') })
+}
+
+// The reason chosen on the cancel page, held for that producer only, so one
+// left from another producer's abandoned cancel cannot carry over.
+function heldCancelReason (req, cert) {
+  var held = req.session.data['mvp-cancel-reason']
+  return held && held.orgId === cert.orgId && CANCEL_REASON_TEMPLATES[held.reason] ? held.reason : null
+}
+
 // ============================================
 // ROUTE REGISTRATION
 // ============================================
@@ -1401,7 +1433,9 @@ function registerMainCocRoutes (router) {
   // Returns null when it has already redirected.
   function getCertificateDetailsData (req, res, opts) {
     var options = opts || {}
-    var activeTab = req.query[SESSION_KEYS.TAB] || 'submitted'
+    // The back link returns to the tab the list was last on.
+    var activeTab = req.query[SESSION_KEYS.TAB] || req.session.data[SESSION_KEYS.TAB] || 'pending'
+    if (['pending', 'accepted', 'cancelled', 'not-submitted'].indexOf(activeTab) === -1) activeTab = 'pending'
     var cert = findCertOrRedirect(req, res, options.listPath)
     if (!cert) return null
 
@@ -1480,6 +1514,11 @@ function registerMainCocRoutes (router) {
       previousCertificates = []
     } else if (showEmpty === 'submission-history') {
       renderedCert = Object.assign({}, cert, { submissionHistory: [] })
+    } else if (showEmpty === 'history-fields') {
+      // Every row with no date and no name, so the cells' empty states show.
+      renderedCert.submissionHistory = renderedCert.submissionHistory.map(function (row) {
+        return Object.assign({}, row, { date: null, time: null, by: null })
+      })
     }
 
     return {
@@ -1606,6 +1645,7 @@ function registerMainCocRoutes (router) {
   router.get('/certificates-of-compliance/main/accept-certificate', function (req, res) {
     var cert = findCertOrRedirect(req, res)
     if (!cert) return
+    if (!canAccept(cert)) return res.redirect(detailsPath(cert))
 
     // Support ?showError=1 so the error-audit doc can deep-link directly
     // into the error state without making the user submit the form first.
@@ -1637,6 +1677,10 @@ function registerMainCocRoutes (router) {
     if (!orgId || !allCerts[orgId]) {
       return res.redirect('/' + version + '/certificates-of-compliance/main/certificates')
     }
+
+    var current = findCertOrRedirect(req, res)
+    if (!current) return
+    if (!canAccept(current)) return res.redirect(detailsPath(current))
 
     var choice = req.body['confirm-accept']
 
@@ -1675,6 +1719,7 @@ function registerMainCocRoutes (router) {
   router.get('/certificates-of-compliance/main/cancel-certificate', function (req, res) {
     var cert = findCertOrRedirect(req, res)
     if (!cert) return
+    if (!canCancel(cert)) return res.redirect(detailsPath(cert))
 
     // Support ?showError=1 so the error-audit doc can deep-link directly
     // into the error state without making the user submit the form first.
@@ -1708,6 +1753,10 @@ function registerMainCocRoutes (router) {
       return res.redirect('/' + version + '/certificates-of-compliance/main/certificates')
     }
 
+    var current = findCertOrRedirect(req, res)
+    if (!current) return
+    if (!canCancel(current)) return res.redirect(detailsPath(current))
+
     var reason = req.body['cancel-reason']
     var validReasons = Object.keys(cancelReasonTemplates)
     if (!reason || validReasons.indexOf(reason) === -1) {
@@ -1725,7 +1774,7 @@ function registerMainCocRoutes (router) {
       })
     }
 
-    req.session.data['mvp-cancel-reason'] = reason
+    req.session.data['mvp-cancel-reason'] = { orgId: orgId, reason: reason }
     res.redirect('/' + version + '/certificates-of-compliance/main/cancel-certificate-check?orgId=' + orgId)
   })
 
@@ -1735,9 +1784,14 @@ function registerMainCocRoutes (router) {
   router.get('/certificates-of-compliance/main/cancel-certificate-check', function (req, res) {
     var cert = findCertOrRedirect(req, res)
     if (!cert) return
+    if (!canCancel(cert)) return res.redirect(detailsPath(cert))
 
-    var reasonKey = req.session.data['mvp-cancel-reason'] || 'incorrect-signer'
-    var template = cancelReasonTemplates[reasonKey] || cancelReasonTemplates['incorrect-signer']
+    // No reason chosen for this producer yet, so ask for one.
+    var reasonKey = heldCancelReason(req, cert)
+    if (!reasonKey) {
+      return res.redirect('/' + version + '/certificates-of-compliance/main/cancel-certificate?orgId=' + cert.orgId)
+    }
+    var template = cancelTemplateFor(reasonKey, cert)
 
     res.render(version + '/certificates-of-compliance/main/cancel-certificate-check', {
       cert: cert,
@@ -1761,8 +1815,8 @@ function registerMainCocRoutes (router) {
 
     // Allow ?reason=<key> to override session so the index can deep-link
     // directly to a specific template variant for demo purposes.
-    var reasonKey = req.query.reason || req.session.data['mvp-cancel-reason'] || 'incorrect-signer'
-    var template = cancelReasonTemplates[reasonKey] || cancelReasonTemplates['incorrect-signer']
+    var reasonKey = cancelReasonTemplates[req.query.reason] ? req.query.reason : (heldCancelReason(req, cert) || 'incorrect-signer')
+    var template = cancelTemplateFor(reasonKey, cert)
 
     res.render(version + '/certificates-of-compliance/main/cancel-certificate-email-preview', {
       cert: cert,
@@ -1784,10 +1838,17 @@ function registerMainCocRoutes (router) {
       return res.redirect('/' + version + '/certificates-of-compliance/main/certificates')
     }
 
-    var reasonKey = req.body['cancel-reason'] || req.session.data['mvp-cancel-reason'] || ''
-    var template = cancelReasonTemplates[reasonKey] || { label: 'Other', note: '' }
+    var cert = findCertOrRedirect(req, res)
+    if (!cert) return
+    // Already cancelled — a second Confirm and send, from the Back button.
+    if (!canCancel(cert)) return res.redirect(detailsPath(cert))
 
-    certificateState.cancel(req, SESSION_KEYS.STATUS_OVERRIDES, orgId, template)
+    var reasonKey = req.body['cancel-reason']
+    if (!cancelReasonTemplates[reasonKey]) {
+      return res.redirect('/' + version + '/certificates-of-compliance/main/cancel-certificate?orgId=' + orgId)
+    }
+
+    certificateState.cancel(req, SESSION_KEYS.STATUS_OVERRIDES, orgId, cancelTemplateFor(reasonKey, cert))
 
     delete req.session.data['mvp-cancel-reason']
     req.session.data[SESSION_KEYS.CANCEL_SUCCESS] = orgId
@@ -1798,7 +1859,10 @@ function registerMainCocRoutes (router) {
   // POST /main/advance-deadline — Time machine toggle
   // ------------------------------------------
   router.post('/certificates-of-compliance/main/advance-deadline', function (req, res) {
-    var baseCerts = enrichCertificates({})
+    // Read the period as it stands in this session, so an organisation the
+    // regulator has already accepted or cancelled is left as they decided it.
+    var existingOverrides = req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}
+    var baseCerts = enrichCertificates(existingOverrides)
     var notSubmitted = baseCerts.filter(function (c) {
       return c.submissionStatus === 'Not submitted'
     }).sort(function (a, b) {
@@ -1813,7 +1877,6 @@ function registerMainCocRoutes (router) {
 
     var metCount = Math.round(toMove.length * DEMO_CONFIG.metRatio)
 
-    var existingOverrides = req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}
     var newOverrides = {}
     toMove.forEach(function (c, index) {
       var dateOffset = Math.round((index / (toMove.length - 1)) * dateRange)

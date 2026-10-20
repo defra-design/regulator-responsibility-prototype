@@ -8,7 +8,7 @@
   <title>CSoC scenarios and gaps</title>
   <meta name="description" content="Every scenario a certificate or statement of compliance can be in, whether the prototype shows it, and what is missing.">
   <meta name="artifact-type" content="audit">
-  <meta name="artifact-date" content="2026-10-15">
+  <meta name="artifact-date" content="2026-10-20">
 
   <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
   <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
@@ -69,6 +69,7 @@
             <h2 class="govuk-heading-l">Summary</h2>
             <p class="govuk-body">Every situation a certificate or statement of compliance can be in, tested in the prototype. Covers the main CSoC journey only, not allocation.</p>
             <p class="govuk-body">6 scenarios about the per-tab Download list (CSV) no longer apply: it was removed on 14 October 2026.</p>
+            <p class="govuk-body">Re-checked on 20 October 2026: 24 of the 30 gaps are fixed, and each fixed scenario says how. 6 remain, each waiting on a decision or new wording.</p>
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-visually-hidden">Totals</caption>
               <thead class="govuk-table__head">
@@ -84,11 +85,11 @@
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell">114</td>
-                  <td class="govuk-table__cell">84</td>
-                  <td class="govuk-table__cell">30</td>
-                  <td class="govuk-table__cell">3</td>
-                  <td class="govuk-table__cell">17</td>
-                  <td class="govuk-table__cell">10</td>
+                  <td class="govuk-table__cell">108</td>
+                  <td class="govuk-table__cell">6</td>
+                  <td class="govuk-table__cell">0</td>
+                  <td class="govuk-table__cell">4</td>
+                  <td class="govuk-table__cell">2</td>
                 </tr>
               </tbody>
             </table>
@@ -105,7 +106,7 @@
 
           <section id="gaps">
             <h2 class="govuk-heading-l">Gaps</h2>
-            <p class="govuk-body">5 contradict a rule, 20 are missing behaviour, 3 need example data and 2 need a decision. Highest severity first.</p>
+            <p class="govuk-body">4 are missing behaviour and 2 need a decision. Highest severity first.</p>
             <div class="app-scroll">
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-visually-hidden">Gaps</caption>
@@ -119,81 +120,9 @@
               </thead>
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-067">S067</a></td>
-                  <td class="govuk-table__cell">After choosing 'Producer requested to cancel' with real clicks, the check page showed 'Not signed by correct person', even after a reload. Confirm and send then recorded that wrong reason. The racing GET reads the old session and saves it back over the POST's write, so the regulator's chosen reason can be lost and the wrong reason emailed.<br><span class="govuk-body-s app-muted">Fix: Call req.session.save(cb) before redirecting in the cancel and accept POSTs, or carry the reason in the redirect query string. Do not default the check page to incorrect-signer.</span></td>
-                  <td class="govuk-table__cell">Behaviour missing</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">High</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-073">S073</a></td>
-                  <td class="govuk-table__cell">Cancelling a certificate that is Accepted in the static data (105226) loses the acceptance. The override history contains only the Cancelled entry, and withAcceptanceHistory runs only for Accepted certs. So Current year has no Accepted row, and the Excel 'Cancellation 1 status when cancelled' reads Pending instead of Accepted. The submitted dates also differ between the snapshot, the Excel and the details page.<br><span class="govuk-body-s app-muted">Fix: Before appending the Cancelled entry in cancel-certificate-confirm, add a synthesised Accepted entry if the cert is Accepted and its history has none. Or run the acceptance synthesis on the pre-override record.</span></td>
-                  <td class="govuk-table__cell">Contradicts a rule</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">High</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-110">S110</a></td>
-                  <td class="govuk-table__cell">After the deadline, detail-action-buttons.njk hides Cancel on both Pending and Accepted certificates. The team decided on 1 October 2026 (Q2/T7) that cancelling after 31 January is allowed, and Business rule 10 says the Cancel button should then stay visible.<br><span class="govuk-body-s app-muted">Fix: Remove the deadlinePassed guards on the Cancel button, and update Business rule 10 with the decision.</span></td>
-                  <td class="govuk-table__cell">Contradicts a rule</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">High</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-005">S005</a></td>
-                  <td class="govuk-table__cell">Server-rendered search results give every Cancelled row the bare cancelled-submission?orgId= URL, so for a producer cancelled twice (100105, 100167) both rows open the latest cancellation, not their own snapshot; the Cancelled tab rows do carry &amp;cancellation=N.<br><span class="govuk-body-s app-muted">Fix: Build search result rows for cancelled submissions with the same per-cancellation viewUrl (&amp;cancellation=index) that buildCancellationRows uses.</span></td>
-                  <td class="govuk-table__cell">Behaviour missing</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-012">S012</a></td>
                   <td class="govuk-table__cell">Req 8 says the organisation column is sortable (marked 'Yes' in the prototype) but its sort order is 'XXX'; on Pending/Accepted/Not submitted the Organisation name and ID headers have no sort, while the Cancelled tab does sort by name. Req 10 and 12 orders are also 'XXX'.<br><span class="govuk-body-s app-muted">Fix: Ask BA to agree the organisation, obligation and status sort orders, then either make Organisation name sortable on every tab or change Req 8's prototype column to 'No'.</span></td>
                   <td class="govuk-table__cell">Rule unclear</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-028">S028</a></td>
-                  <td class="govuk-table__cell">With JavaScript on, govuk-frontend Tabs ignores the server-selected tab and opens Pending unless the URL has a #hash. So ?mvp-coc-tab=cancelled, the session-remembered tab and any deep link to a tab (e.g. compliance-scheme&amp;mvp-coc-tab=accepted) all land on Pending.<br><span class="govuk-body-s app-muted">Fix: Append #&lt;tab-id&gt; to tab links and redirects, or add a small script that selects the server-marked tab on load. State in the build guide that a tab link must open that tab.</span></td>
-                  <td class="govuk-table__cell">Behaviour missing</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-029">S029</a></td>
-                  <td class="govuk-table__cell">The details page 'Back to all submissions' link goes to certificates?mvp-coc-tab=submitted, which is not a valid tab id, and drops producer-type. The user always lands on direct producers, Pending.<br><span class="govuk-body-s app-muted">Fix: Default activeTab to the tab the user came from (or 'pending') and carry producer-type in the back link (cancelled-submission.njk too).</span></td>
-                  <td class="govuk-table__cell">Behaviour missing</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-047">S047</a></td>
-                  <td class="govuk-table__cell">When companyNumber is missing (106635, 116470), Company number renders blank and a broken 'View on Companies House' link to …/company/, with no 'No data' empty state.<br><span class="govuk-body-s app-muted">Fix: Wrap chLinkHtml in an if companyNumber check and otherwise render the app-empty-state 'No data'.</span></td>
-                  <td class="govuk-table__cell">Behaviour missing</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-050">S050</a></td>
-                  <td class="govuk-table__cell">Accept works, but the Accepted date is stamped from the real clock (7 October 2026), earlier than Submitted on (15 December 2026). Also, express-session sends the redirect before the session store finishes saving, so a real click often loads a stale details page with no banner.<br><span class="govuk-body-s app-muted">Fix: Use a demo 'today' later than the data's dates for session actions. Call req.session.save() before res.redirect in the accept and cancel POST handlers.</span></td>
-                  <td class="govuk-table__cell">Behaviour missing</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-059">S059</a></td>
-                  <td class="govuk-table__cell">Going back to the accept form and posting Yes again appends a second Accepted entry. Current year then shows two identical rows, and anything that counts review events counts the acceptance twice. The browser Back button reaches this.<br><span class="govuk-body-s app-muted">Fix: Ignore the POST, or redirect, when the cert is already Accepted in the overrides.</span></td>
-                  <td class="govuk-table__cell">Behaviour missing</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-064">S064</a></td>
-                  <td class="govuk-table__cell">For a scheme, the radio reads 'Compliance scheme requested to cancel', but the stored reason label is 'Producer requested to cancel'. That label shows on the check page, in the status block and in the email, and the email note says 'certificate'.<br><span class="govuk-body-s app-muted">Fix: Make the stored label and the note depend on cert type, using the same wording as the radio. Content wording needs content designer sign-off.</span></td>
-                  <td class="govuk-table__cell">Behaviour missing</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-071">S071</a></td>
-                  <td class="govuk-table__cell">Going back to the check page and pressing Confirm and send again records a second identical cancellation, and in a real service would send a second email. Current year then shows two rows, and the cancellation rows and report count 2. The browser Back button reaches this.<br><span class="govuk-body-s app-muted">Fix: Ignore the confirm, or redirect, when the cert is already Cancelled in the session overrides.</span></td>
-                  <td class="govuk-table__cell">Behaviour missing</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-076">S076</a></td>
-                  <td class="govuk-table__cell">The second HERO snapshot (cancellation=1) shows 'Submitted on 4 January 2027' for a submission accepted on 20 December 2026 and cancelled on 8 January 2027. A submission cannot arrive after its own acceptance. Everything else on the snapshot is correct.<br><span class="govuk-body-s app-muted">Fix: Work out each cancelled submission's date so it falls between the previous cancellation and that submission's first decision (here 10 November to 20 December 2026).</span></td>
-                  <td class="govuk-table__cell">Contradicts a rule</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
                 </tr>
                 <tr class="govuk-table__row">
@@ -203,26 +132,8 @@
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-086">S086</a></td>
-                  <td class="govuk-table__cell">No compliance scheme in certificates.json is a Pending re-submission after a cancellation (model case C22). Schemes with submissionHistory (900000, 900001) are Accepted, and 900005 is Cancelled with no history. The resubmissionView=pending stand-in is a legacy overlay that main/ never links to and that leaves Reg 43 and Submitted on inconsistent, so it does not count as coverage.<br><span class="govuk-body-s app-muted">Fix: Add a static scheme record with reviewStatus Pending, resubmission true and a submissionHistory with one Cancelled entry before its submissionDate, and a reg43Status consistent with its materials.</span></td>
-                  <td class="govuk-table__cell">No example data</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-095">S095</a></td>
-                  <td class="govuk-table__cell">No compliance scheme in certificates.json was cancelled and then accepted. 900000 no longer has a cancellation, so a scheme's Current year cannot show an Accepted row above a Cancelled one.<br><span class="govuk-body-s app-muted">Fix: Add a Cancelled entry, dated before its acceptance, to the submissionHistory of a static Accepted scheme.</span></td>
-                  <td class="govuk-table__cell">No example data</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-090">S090</a></td>
-                  <td class="govuk-table__cell">Cancelling a third time works (I re-ran it with reloads and details show Cancelled; the 'still Pending' observation was the session-save race). But the new cancellation is stamped with the real clock (7 October 2026), which is earlier than the data's dates. So the Cancelled tab shows it last instead of newest first, and the row reads Date submitted 6 December 2026 with Date cancelled 7 October 2026.<br><span class="govuk-body-s app-muted">Fix: Stamp session actions with a prototype 'today' after the latest date in the data (for example a configured demo date in January 2027), or no earlier than the cert's latest submission or history date.</span></td>
-                  <td class="govuk-table__cell">Behaviour missing</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-108">S108</a></td>
-                  <td class="govuk-table__cell">The advance-deadline time machine cannot be reached in the UI: the v3 layout renders the brand footer, not v3/includes/footer.njk, and nothing else links to it. When POSTed directly it moves no Not submitted organisations (keepNotSubmitted 88 is above the count) and cancels no not-met originals, so it disagrees with model T9/C30.<br><span class="govuk-body-s app-muted">Fix: Expose Prototype tools in the branded footer (or a link on the list page), and either align the handler with T9 or update T9/C30 to describe what it actually does.</span></td>
+                  <td class="govuk-table__cell">The advance-deadline time machine cannot be reached in the UI: the v3 layout renders the brand footer, not v3/includes/footer.njk, and nothing else links to it. When POSTed directly it moves no Not submitted organisations, because the data already holds the period's submissions (keepNotSubmitted 88 is above the 28 not submitted). It no longer overrides session decisions (S114).<br><span class="govuk-body-s app-muted">Fix: Decide where the prototype tools should sit, and whether T9 should describe the simulation as it now runs.</span></td>
                   <td class="govuk-table__cell">Behaviour missing</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
                 </tr>
@@ -233,69 +144,15 @@
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-114">S114</a></td>
-                  <td class="govuk-table__cell">Advance-deadline picks the organisations to auto-accept from base data that ignores session overrides, so an organisation cancelled in the session (100032) flips to Accepted. A session-accepted organisation also gets its reviewer overwritten. This breaks T8 and R4.<br><span class="govuk-body-s app-muted">Fix: Build originalMet from certificates with the session overrides applied, skip any organisation already Cancelled or Accepted in the session, and keep the existing reviewedBy.</span></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-064">S064</a></td>
+                  <td class="govuk-table__cell">The stored label now matches the radio: 'Compliance scheme requested to cancel'. The email note still says 'certificate' for a statement. Changing it is a wording change.<br><span class="govuk-body-s app-muted">Fix: Ask the content designer for the statement wording of the cancellation notes.</span></td>
                   <td class="govuk-table__cell">Behaviour missing</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-007">S007</a></td>
-                  <td class="govuk-table__cell">The sub-nav links append the search term unencoded (_searchSuffix), so a term containing '&amp;' or '#' is cut when switching producer type.<br><span class="govuk-body-s app-muted">Fix: Pipe searchTerm through urlencode in _searchSuffix (and the Clear search/tab links) and note in the build guide that the term must be URL-encoded.</span></td>
-                  <td class="govuk-table__cell">Behaviour missing</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-010">S010</a></td>
-                  <td class="govuk-table__cell">The search results table has no caption. It now scrolls in its own container.<br><span class="govuk-body-s app-muted">Fix: Add a visually hidden caption and wrap the table in v3-table-scroll (and in the JS-rendered results).</span></td>
-                  <td class="govuk-table__cell">Contradicts a rule</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-039">S039</a></td>
                   <td class="govuk-table__cell">The details page labels the signer 'Name on account', but the cancelled snapshot labels the same row with the signer's role ('Approved person' / 'Delegated person'). So the role is visible on one page and not the other, and no source says which label is right.<br><span class="govuk-body-s app-muted">Fix: Ask content/BA which label to use, and apply it to both pages so the delegated-person case is shown the same way.</span></td>
                   <td class="govuk-table__cell">Rule unclear</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-048">S048</a></td>
-                  <td class="govuk-table__cell">The Companies House link hides '(opens in new tab)' from sighted users, while the Current year link shows it visibly as the current-year build guide asks. Both open a new tab.<br><span class="govuk-body-s app-muted">Fix: Make '(opens in new tab)' visible link text on the Companies House link on both detail and snapshot pages.</span></td>
-                  <td class="govuk-table__cell">Contradicts a rule</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-058">S058</a></td>
-                  <td class="govuk-table__cell">Accept-certificate has no status guard. Reached by URL, it accepts a Not submitted record (breaking R3) and accepts a Cancelled record with no re-submission (breaking T5), although details offers no Accept button. Only reachable by URL, so it is low.<br><span class="govuk-body-s app-muted">Fix: In both the GET and the POST, redirect to details unless reviewStatus is Pending and submissionStatus is Submitted.</span></td>
-                  <td class="govuk-table__cell">Behaviour missing</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-070">S070</a></td>
-                  <td class="govuk-table__cell">With no reason in session, the check page silently defaults to 'Not signed by correct person'. A reason left from another organisation's abandoned cancel carries over, and confirming with no reason records 'Other'. By URL this is low, but the same default is what users see after the session race in CSOC-S-067.<br><span class="govuk-body-s app-muted">Fix: Store the reason keyed by orgId. Redirect to the reason page when none is held. Reject confirm without a valid reason.</span></td>
-                  <td class="govuk-table__cell">Behaviour missing</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-072">S072</a></td>
-                  <td class="govuk-table__cell">Cancel routes have no status guard. Reached by URL, cancelling the statically Cancelled Canon replaces its original 1 January 2027 cancellation, because the override's history replaces the synthesised entry. Cancelling the Not submitted Raynor Foods creates a cancelled record with a link to a submission that never existed (breaking R3).<br><span class="govuk-body-s app-muted">Fix: Allow the cancel journey only for Pending or Accepted submitted certs. Otherwise redirect to details.</span></td>
-                  <td class="govuk-table__cell">Behaviour missing</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-079">S079</a></td>
-                  <td class="govuk-table__cell">The snapshot's Back link is hard-coded to certificates?mvp-coc-tab=not-submitted with no producer-type, so a user who came from the scheme Cancelled tab lands on direct producers, Not submitted.<br><span class="govuk-body-s app-muted">Fix: Point the back link at the Cancelled tab and carry producer-type, for example from the cert type or a returnTo query parameter.</span></td>
-                  <td class="govuk-table__cell">Behaviour missing</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-082">S082</a></td>
-                  <td class="govuk-table__cell">Canon Europa NV (105300) has no companyNumber. The snapshot and the details status block both render a blank value and a 'View on Companies House' link to /company/ with no number, instead of 'No data'.<br><span class="govuk-body-s app-muted">Fix: Wrap both Company number cells in {% if cert.companyNumber %}. Otherwise show 'No data' with no link.</span></td>
-                  <td class="govuk-table__cell">Behaviour missing</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-096">S096</a></td>
-                  <td class="govuk-table__cell">No record and no showEmpty option renders a Current year decision row with no date or no 'by'. All submissionHistory entries in certificates.json have both, so the guide's 'No data' and 'Not applicable' rules cannot be demonstrated.<br><span class="govuk-body-s app-muted">Fix: Add a showEmpty option (for example showEmpty=history-fields) or one static history entry with a missing by or date, so the empty-cell state can be opened.</span></td>
-                  <td class="govuk-table__cell">No example data</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
                 </tr>
               </tbody>
@@ -311,6 +168,9 @@
             <ol class="govuk-list govuk-list--number">
               <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSOC-S-012">S012</a>: Req 8 says the organisation column is sortable (marked 'Yes' in the prototype) but its sort order is 'XXX'; on Pending/Accepted/Not submitted the Organisation name and ID headers have no sort, while the Cancelled tab does sort by name. Req 10 and 12 orders are also 'XXX'.</li>
               <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSOC-S-039">S039</a>: The details page labels the signer 'Name on account', but the cancelled snapshot labels the same row with the signer's role ('Approved person' / 'Delegated person'). So the role is visible on one page and not the other, and no source says which label is right.</li>
+                          <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSOC-S-077">S077</a>: The cancelled snapshot shows the signer, materials and totals from the current record, while its inset says the information was correct at the time of submission. Should a snapshot keep the submission's own figures, which the data does not hold yet, or may it show today's and say so?</li>
+              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSOC-S-108">S108</a>: Where should the prototype's deadline time machine sit now the branded footer hides it, and should T9 describe the simulation as it runs today?</li>
+              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSOC-S-112">S112</a>: After the deadline, how should a cancelled organisation with nothing accepted show as not compliant: on the list, on details, in the downloads?</li>
             </ol>
           </section>
 
@@ -365,8 +225,8 @@
                 <tr class="govuk-table__row" id="CSOC-S-005">
                   <td class="govuk-table__cell">S005</td>
                   <td class="govuk-table__cell">Search returns one row per submission for a producer cancelled twice</td>
-                  <td class="govuk-table__cell">3 rows, newest first: Pending (links to details), then 2 Cancelled rows, each with the date that submission arrived. Each Cancelled row opens its own snapshot (&amp;cancellation=1, &amp;cancellation=0). The prototype gives both Cancelled rows the bare snapshot URL, so both open the latest cancellation.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">3 rows, newest first: Pending (links to details), then 2 Cancelled rows, each with the date that submission arrived. Each Cancelled row opens its own snapshot (&amp;cancellation=1, &amp;cancellation=0).<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: Each Cancelled row now opens its own snapshot: the shared submissions builder adds &amp;cancellation=n to every cancelled submission's link.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer&amp;mvp-coc-search=Aston">Open</a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-006">
@@ -379,8 +239,8 @@
                 <tr class="govuk-table__row" id="CSOC-S-007">
                   <td class="govuk-table__cell">S007</td>
                   <td class="govuk-table__cell">Search term with '&amp;' carried into the sub-nav</td>
-                  <td class="govuk-table__cell">The term carries across intact. The prototype puts it in the href unencoded, so '&amp;' splits it to 'H.Weston ' (and '#' would cut it). The build must URL-encode the term.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">The term carries across intact.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: The term is URL-encoded in the producer type links.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates?mvp-coc-search=H.Weston%20%26%20Sons">Open</a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-008">
@@ -400,8 +260,8 @@
                 <tr class="govuk-table__row" id="CSOC-S-010">
                   <td class="govuk-table__cell">S010</td>
                   <td class="govuk-table__cell">Search results table has no caption and no scroll wrapper</td>
-                  <td class="govuk-table__cell">Every table needs a caption, and a wide table should scroll in its own container. The results table now scrolls in its own container but still has no caption.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">Every table needs a caption, and a wide table should scroll in its own container.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: The results table, server-rendered and live, has a visually hidden caption and scrolls in its own container.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates?mvp-coc-search=Limited">Open</a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-011">
@@ -526,15 +386,15 @@
                 <tr class="govuk-table__row" id="CSOC-S-028">
                   <td class="govuk-table__cell">S028</td>
                   <td class="govuk-table__cell">Invalid tab, and the tab remembered in the session</td>
-                  <td class="govuk-table__cell">A bogus value falls back to Pending. With no parameter, the last tab chosen in the session opens.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">A bogus value falls back to Pending. With no parameter, the last tab chosen in the session opens.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: The certificates tabs name the server's tab in the URL hash before govuk-frontend Tabs starts, so a tab link opens that tab.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates#bogus">Open</a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-029">
                   <td class="govuk-table__cell">S029</td>
                   <td class="govuk-table__cell">Back to all submissions keeps the tab and producer type</td>
-                  <td class="govuk-table__cell">Returns to compliance schemes, Accepted tab. The prototype sends mvp-coc-tab=submitted (invalid, so Pending) and drops producer-type, landing on direct producers.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">Returns to compliance schemes, Accepted tab.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: The back link returns to the tab the list was last on and carries producer-type.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates?producer-type=compliance-scheme#accepted">Open</a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-030">
@@ -678,15 +538,15 @@
                 <tr class="govuk-table__row" id="CSOC-S-047">
                   <td class="govuk-table__cell">S047</td>
                   <td class="govuk-table__cell">Missing company number</td>
-                  <td class="govuk-table__cell">Shows 'No data' and no Companies House link. The prototype shows a blank and a broken link to …/company/.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">Shows 'No data' and no Companies House link.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: A missing company number shows 'No data' with no link, on details and the snapshot.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=106635">Open</a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-048">
                   <td class="govuk-table__cell">S048</td>
                   <td class="govuk-table__cell">'Opens in new tab' text is inconsistent</td>
-                  <td class="govuk-table__cell">Both open a new tab and should say so visibly. The Current year link shows '(opens in new tab)'; the Companies House link hides it from sighted users. Align them.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">Both open a new tab and say so visibly.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: '(opens in new tab)' is visible link text on the Companies House link, as on the Current year link.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100167">Open</a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-049">
@@ -718,8 +578,8 @@
                 <tr class="govuk-table__row" id="CSOC-S-050">
                   <td class="govuk-table__cell">S050</td>
                   <td class="govuk-table__cell">Accept a pending, met certificate (model T2, C1, C26)</td>
-                  <td class="govuk-table__cell">Details: green 'Certificate accepted' banner. Accepted, Accepted by the current user, date and time. Current year 1 Accepted row, no link, Reason 'Not applicable'. Cancel certificate still shows. Moves from Pending to Accepted tab; counts update. The action date must not be earlier than Submitted on; the prototype stamps today (October 2026) before 15 December 2026.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">Details: green 'Certificate accepted' banner. Accepted, Accepted by the current user, date and time. Current year 1 Accepted row, no link, Reason 'Not applicable'. Cancel certificate still shows. Moves from Pending to Accepted tab; counts update. The action date is not earlier than Submitted on.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: Decisions are dated the day after the latest date on the record, never before Submitted on. Every redirect now waits for the session to save, so the banner shows.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/accept-certificate?orgId=100032">Open</a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-051">
@@ -774,15 +634,15 @@
                 <tr class="govuk-table__row" id="CSOC-S-058">
                   <td class="govuk-table__cell">S058</td>
                   <td class="govuk-table__cell">Accept reached by URL for a not-submitted or cancelled organisation</td>
-                  <td class="govuk-table__cell">Refused, e.g. redirect to details, as details offers no Accept. The prototype asks 'Are you sure…' and records Accepted with no check: 100049 breaks R3, and 105300 is accepted without a re-submission (T5).</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">Refused, e.g. redirect to details, as details offers no Accept.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: Accept, GET and POST, redirects to details unless the record is submitted and Pending.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/accept-certificate?orgId=100049">Open</a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-059">
                   <td class="govuk-table__cell">S059</td>
                   <td class="govuk-table__cell">Accept submitted twice (back and resubmit)</td>
-                  <td class="govuk-table__cell">One acceptance only. The prototype adds a second Accepted entry, so Current year shows two rows and the report double-counts.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">One acceptance only.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: Accept is refused once the record is Accepted, so a second post adds nothing.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/accept-certificate?orgId=100032">Open</a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-060">
@@ -856,8 +716,8 @@
                 <tr class="govuk-table__row" id="CSOC-S-067">
                   <td class="govuk-table__cell">S067</td>
                   <td class="govuk-table__cell">Change the reason from the check page</td>
-                  <td class="govuk-table__cell">Back on the check page with the new reason and email template. The reason page does not preselect the earlier choice.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">Back on the check page with the new reason and email template. The reason page does not preselect the earlier choice.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: Every redirect now waits for the session to save, so the check page shows the new reason. Tested with real clicks.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancel-certificate-check?orgId=100036">Open</a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-068">
@@ -877,29 +737,29 @@
                 <tr class="govuk-table__row" id="CSOC-S-070">
                   <td class="govuk-table__cell">S070</td>
                   <td class="govuk-table__cell">Check page with no reason, or a stale reason from another organisation</td>
-                  <td class="govuk-table__cell">Sends the user back to choose a reason. The prototype assumes 'Not signed by correct person' (or carries over the other reason), and confirm with no reason records 'Other'.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">Sends the user back to choose a reason.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: The reason is held for one producer only. The check page sends the user back to choose one when none is held, and Confirm and send refuses an unknown reason.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancel-certificate-check?orgId=100045">Open</a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-071">
                   <td class="govuk-table__cell">S071</td>
                   <td class="govuk-table__cell">Confirm and send submitted twice</td>
-                  <td class="govuk-table__cell">No second cancellation and no second email. The prototype adds another Cancelled entry, so the Cancelled tab shows 2 rows and the report counts 2.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">No second cancellation and no second email.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: Confirm and send is refused once the record is Cancelled, so a second post adds nothing.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancel-certificate-check?orgId=100036">Open</a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-072">
                   <td class="govuk-table__cell">S072</td>
                   <td class="govuk-table__cell">Cancel reached by URL for an organisation that cannot be cancelled</td>
-                  <td class="govuk-table__cell">Refused, matching details, which offers no Cancel here. The prototype records a phantom cancellation, or a cancelled not-submitted record that breaks R3. (Accepted after the deadline is covered by the Q2 decision: cancel allowed.)</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">Refused, matching details, which offers no Cancel here. (Accepted after the deadline is covered by the Q2 decision: cancel allowed.)<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: The cancel pages and posts redirect to details unless the record is submitted and Pending or Accepted.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancel-certificate?orgId=105300">Open</a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-073">
                   <td class="govuk-table__cell">S073</td>
                   <td class="govuk-table__cell">Cancel a certificate already accepted in the data (model T4, C28)</td>
-                  <td class="govuk-table__cell">Cancelled with reason; Cancelled tab row with Not submitted. Owed view Current year: Cancelled (link) then Accepted (no link). Snapshot and Excel 'status when cancelled' say Accepted. The prototype loses the acceptance: only Cancelled shows and status when cancelled reads Pending.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">Cancelled with reason; Cancelled tab row with Not submitted. Owed view Current year: Cancelled (link) then Accepted (no link). Snapshot and Excel 'status when cancelled' say Accepted.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: A certificate accepted in the data keeps its Accepted event when the session adds a decision, so the cancellation records Accepted as its status when cancelled.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancel-certificate?orgId=105226">Open</a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-074">
@@ -938,8 +798,8 @@
                 <tr class="govuk-table__row" id="CSOC-S-076">
                   <td class="govuk-table__cell">S076</td>
                   <td class="govuk-table__cell">Each cancelled submission of a producer cancelled twice</td>
-                  <td class="govuk-table__cell">Each shows its own Cancelled by, date and reason (index 0: 10 November 2026 at 15:10; index 1: 8 January 2027 at 14:20, Emily Chen, status when cancelled Accepted) and its own worked-out Submitted on. Cancelled tag, no buttons, no Current year, no Previous years. No index opens the latest. (The edges lens expected a Current year that stops at that cancellation; R13 says none.)</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">Each shows its own Cancelled by, date and reason (index 0: 10 November 2026 at 15:10; index 1: 8 January 2027 at 14:20, Emily Chen, status when cancelled Accepted) and its own worked-out Submitted on. Cancelled tag, no buttons, no Current year, no Previous years. No index opens the latest. (The edges lens expected a Current year that stops at that cancellation; R13 says none.)<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: Every decision on one submission now shares that submission's date, worked out from its first decision. HERO's second submission reads 17 December 2026.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancelled-submission?orgId=100167&amp;cancellation=1">Open</a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-077">
@@ -959,8 +819,8 @@
                 <tr class="govuk-table__row" id="CSOC-S-079">
                   <td class="govuk-table__cell">S079</td>
                   <td class="govuk-table__cell">Back link on the snapshot</td>
-                  <td class="govuk-table__cell">Returns to the scheme Cancelled tab. The prototype always goes to the Not submitted tab and drops producer-type, landing on direct producers.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">Returns to the scheme Cancelled tab.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: The snapshot's back link goes to the Cancelled tab and carries producer-type.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancelled-submission?orgId=900005&amp;cancellation=0">Open</a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-080">
@@ -980,8 +840,8 @@
                 <tr class="govuk-table__row" id="CSOC-S-082">
                   <td class="govuk-table__cell">S082</td>
                   <td class="govuk-table__cell">Missing company number on a snapshot</td>
-                  <td class="govuk-table__cell">'No data' and no Companies House link. The prototype shows a blank and a link to /company/.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">'No data' and no Companies House link.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: A missing company number shows 'No data' with no link.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancelled-submission?orgId=105300">Open</a></td>
                 </tr>
               </tbody>
@@ -1027,8 +887,8 @@
                 <tr class="govuk-table__row" id="CSOC-S-086">
                   <td class="govuk-table__cell">S086</td>
                   <td class="govuk-table__cell">Scheme re-submission pending after a cancellation (model C22, no record in data)</td>
-                  <td class="govuk-table__cell">Pending statement with Reg 43 matching the new statement, Current year 1 Cancelled row, Accept and Cancel statement, on Pending tab and on Cancelled tab with Pending. The overlay forces every material Met at 100% but leaves Veolia Reg 43 Not compliant, and Submitted on shows the cancelled date. Add a static record.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">Pending statement with Reg 43 matching the new statement, Current year 1 Cancelled row, Accept and Cancel statement, on Pending tab and on Cancelled tab with Pending.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: Packcare (900011) is now a Pending re-submission after a cancellation on 30 November 2026.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=900006&amp;resubmissionView=pending">Open</a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-087">
@@ -1055,8 +915,8 @@
                 <tr class="govuk-table__row" id="CSOC-S-090">
                   <td class="govuk-table__cell">S090</td>
                   <td class="govuk-table__cell">Cancel a pending re-submission that already has two cancellations (Req 19, 22)</td>
-                  <td class="govuk-table__cell">Allowed. Third cancellation recorded with reason. Cancelled tab 3 rows, newest first: latest Not submitted, older rows Cancelled. cancellation=2 opens the newest.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">Allowed. Third cancellation recorded with reason. Cancelled tab 3 rows, newest first: latest Not submitted, older rows Cancelled. cancellation=2 opens the newest.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: Decisions are dated the day after the latest date on the record, so a new cancellation sorts newest first.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100105">Open</a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-091">
@@ -1109,15 +969,15 @@
                 <tr class="govuk-table__row" id="CSOC-S-095">
                   <td class="govuk-table__cell">S095</td>
                   <td class="govuk-table__cell">Scheme cancelled then accepted (model C17)</td>
-                  <td class="govuk-table__cell">Tab: Compliant, Met. Details: Accepted, Compliant. Current year: Accepted, then Cancelled with a link. Cancel statement before the deadline. Excel: Accepted, Cancellations 1. No scheme in the data is cancelled then accepted, so this cannot be shown.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">Tab: Compliant, Met. Details: Accepted, Compliant. Current year: Accepted, then Cancelled with a link. Cancel statement before the deadline. Excel: Accepted, Cancellations 1. No scheme in the data is cancelled then accepted, so this cannot be shown.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: BEYONDLY LTD (454647) now has a cancellation on 4 December 2026 before its acceptance.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=900000">Open</a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-096">
                   <td class="govuk-table__cell">S096</td>
                   <td class="govuk-table__cell">Decision row with no date or no name</td>
-                  <td class="govuk-table__cell">Date actioned and By show 'No data'. Accepted Reason 'Not applicable'. The link's hidden text drops 'from' when there is no date.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">Date actioned and By show 'No data'. Accepted Reason 'Not applicable'. The link's hidden text drops 'from' when there is no date.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: ?showEmpty=history-fields blanks every row's date and name. The link's hidden text drops 'from' when there is no date.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><span class="app-empty-state">None</span></td>
                 </tr>
               </tbody>
@@ -1252,8 +1112,8 @@
                 <tr class="govuk-table__row" id="CSOC-S-110">
                   <td class="govuk-table__cell">S110</td>
                   <td class="govuk-table__cell">Cancel button after the deadline (model T7, Q2)</td>
-                  <td class="govuk-table__cell">Cancelling after 31 January is allowed but rare, so Cancel shows on Pending and Accepted (Business rule 10). The prototype shows Accept only on Pending and no buttons on Accepted.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">Cancelling after 31 January is allowed but rare, so Cancel shows on Pending and Accepted (Business rule 10).<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: Cancel shows on Pending and Accepted after the deadline, on every journey that uses the shared action buttons.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100036">Open</a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-111">
@@ -1280,8 +1140,8 @@
                 <tr class="govuk-table__row" id="CSOC-S-114">
                   <td class="govuk-table__cell">S114</td>
                   <td class="govuk-table__cell">Advance the deadline after session decisions</td>
-                  <td class="govuk-table__cell">100032 stays Cancelled (not compliant). The prototype flips it to Accepted with an Accepted entry after the Cancelled one. The session-accepted organisation keeps its entry but its reviewer is overwritten.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">100032 stays Cancelled (not compliant).<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: The time machine reads the session's decisions first, so it leaves an organisation the regulator has already accepted or cancelled as it is.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100032">Open</a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-115">

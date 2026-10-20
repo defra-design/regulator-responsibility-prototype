@@ -7,7 +7,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back to all submissions",
-    href: "/" + version + "/certificates-of-compliance/main/certificates?mvp-coc-tab=not-submitted"
+    href: "/" + version + "/certificates-of-compliance/main/certificates?producer-type=" + cert.type + "&mvp-coc-tab=cancelled"
   }) }}
 {% endblock %}
 
