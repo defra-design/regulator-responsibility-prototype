@@ -1,203 +1,136 @@
 {
   "title": "CSoC scenarios: user flows",
-  "description": "One lane per journey, walking the passing scenarios in the scenarios and gaps document.",
+  "description": "One lane per task a regulator does, following the screens they click through.",
   "topic": "certificates-of-compliance",
   "slug": "csoc-scenarios",
-  "date": "2026-10-15",
+  "date": "2026-10-20",
   "scenarios": [
     {
-      "group": "Finding a submission",
-      "name": "List and tabs",
-      "description": "Walks CSOC-S-001, 002, 003, 013, 016, 018, 026.",
+      "group": "Find a submission",
+      "name": "Search for a certificate",
       "steps": [
         {
-          "id": "list-dp",
+          "id": "find-list",
           "url": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer",
           "label": "Direct producer list",
-          "note": "Four tabs with counts: Pending, Accepted, Cancelled, Not submitted",
           "maxHeight": 900,
+          "setup": [
+            {
+              "fill": [
+                "input[name=\"mvp-coc-search\"]",
+                "100036"
+              ]
+            }
+          ],
           "next": [
             {
-              "label": "Search 10003",
-              "style": "dashed"
+              "click": "main .moj-search__button",
+              "label": "Search"
             }
           ]
         },
         {
-          "id": "list-search",
-          "url": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer&mvp-coc-search=10003",
-          "label": "Search by partial ID",
-          "note": "Finds COVESTRO and Tamar; tab counts do not change",
+          "id": "find-results",
+          "url": "/v3/certificates-of-compliance/main/certificates",
+          "label": "Search results",
           "maxHeight": 900,
           "next": [
             {
-              "label": "Cancelled tab",
-              "style": "dashed"
+              "click": "main a[href*=\"certificate-details?orgId=100036\"] >> visible=true",
+              "label": "Tamar Packaging"
             }
           ]
         },
         {
-          "id": "list-cancelled",
-          "url": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer#cancelled",
-          "label": "Cancelled tab",
-          "note": "One row per cancellation, newest first, with Re-submission status",
-          "maxHeight": 900,
-          "next": [
-            {
-              "label": "Schemes, Not submitted tab",
-              "style": "dashed"
-            }
-          ]
-        },
-        {
-          "id": "list-scheme-ns",
-          "url": "/v3/certificates-of-compliance/main/certificates?producer-type=compliance-scheme#not-submitted",
-          "label": "Scheme Not submitted tab",
-          "note": "Regulation 43 column, no Date submitted column",
-          "maxHeight": 900,
-          "next": [
-            {
-              "label": "Empty Pending tab",
-              "style": "dashed"
-            }
-          ]
-        },
-        {
-          "id": "list-empty",
-          "url": "/v3/certificates-of-compliance/main/certificates?showEmpty=pending",
-          "label": "Empty Pending tab",
-          "note": "Pending (0) with an empty message and no table",
-          "maxHeight": 900
+          "id": "find-details",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100036",
+          "label": "Certificate details"
         }
       ]
     },
     {
-      "group": "Finding a submission",
-      "name": "Certificate details",
-      "description": "Walks CSOC-S-033, 034, 036, 040, 046.",
+      "group": "Find a submission",
+      "name": "Look at a compliance scheme",
       "steps": [
         {
-          "id": "cd-search",
-          "url": "/v3/certificates-of-compliance/main/certificates?mvp-coc-search=100032",
-          "label": "Search for 100032",
-          "note": "One result: COVESTRO UK LIMITED",
+          "id": "cs-list",
+          "url": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer",
+          "label": "Direct producer list",
           "maxHeight": 900,
           "next": [
             {
-              "click": "main a[href*=\"certificate-details?orgId=100032\"]",
-              "label": "Open certificate"
+              "click": "main a.moj-sub-navigation__link:has-text(\"Compliance schemes\")",
+              "label": "Compliance schemes"
             }
           ]
         },
         {
-          "id": "cd-pending-met",
-          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100032",
-          "label": "Pending, met",
-          "note": "Every material Met, no decisions yet, Accept and Cancel buttons",
+          "id": "cs-schemes",
+          "url": "/v3/certificates-of-compliance/main/certificates",
+          "label": "Compliance scheme list",
+          "maxHeight": 900,
           "next": [
             {
-              "label": "Not met on one material",
-              "style": "dashed"
+              "click": "main a[href*=\"certificate-details?orgId=900011\"]",
+              "label": "Open a scheme"
             }
           ]
         },
         {
-          "id": "cd-one-not-met",
-          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=101095",
-          "label": "Not met on one material",
-          "note": "One material Not met; percentage stays under 100%",
-          "next": [
-            {
-              "label": "Accepted, met",
-              "style": "dashed"
-            }
-          ]
-        },
-        {
-          "id": "cd-accepted",
-          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=105226",
-          "label": "Accepted, met",
-          "note": "Accepted by and date; Current year has 1 Accepted row",
-          "next": [
-            {
-              "label": "Scheme, not met",
-              "style": "dashed"
-            }
-          ]
-        },
-        {
-          "id": "cd-scheme-not-met",
-          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=900013",
-          "label": "Scheme, recycling not met",
-          "note": "Regulation 43 Not compliant",
-          "next": [
-            {
-              "label": "Nothing acquired",
-              "style": "dashed"
-            }
-          ]
-        },
-        {
-          "id": "cd-zero",
-          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=101452",
-          "label": "0% met",
-          "note": "Outstanding equals obligation on every material"
+          "id": "cs-details",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=900011",
+          "label": "Statement details"
         }
       ]
     },
     {
-      "group": "Finding a submission",
-      "name": "Previous years",
-      "description": "Each previous year with a submission opens its certificate or statement. A year with no submission shows Not met. Walks model cases C19, C31, C32 and C33.",
+      "group": "Find a submission",
+      "name": "Look at a previous year",
       "steps": [
         {
-          "id": "py-dp",
-          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100196",
-          "label": "Direct producer, previous years",
-          "note": "2024 not submitted, so Not met",
+          "id": "py-details",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100036",
+          "label": "Certificate details",
           "next": [
             {
-              "click": "main a[href*=\"producer-certificate?orgId=100196&year=2025\"]",
-              "label": "View 2025 certificate"
+              "click": "main a[href*=\"producer-certificate?orgId=100036&year=2025\"]",
+              "label": "2025"
             }
           ]
         },
         {
-          "id": "py-dp-cert",
-          "url": "/v3/certificates-of-compliance/main/producer-certificate?orgId=100196&year=2025",
-          "label": "2025 certificate, not met",
-          "note": "Opens in a new tab",
-          "next": [
-            {
-              "label": "Compliance scheme",
-              "style": "dashed"
-            }
-          ]
-        },
-        {
-          "id": "py-cs",
-          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=900016",
-          "label": "Compliance scheme, previous years",
-          "note": "2023 not submitted: Not met and Reg 43 Not compliant",
-          "next": [
-            {
-              "click": "main a[href*=\"producer-certificate?orgId=900016&year=2025\"]",
-              "label": "View 2025 statement"
-            }
-          ]
-        },
-        {
-          "id": "py-cs-cert",
-          "url": "/v3/certificates-of-compliance/main/producer-certificate?orgId=900016&year=2025",
-          "label": "2025 statement, compliant",
-          "note": "Opens in a new tab"
+          "id": "py-cert",
+          "url": "/v3/certificates-of-compliance/main/producer-certificate?orgId=100036&year=2025",
+          "label": "2025 certificate"
         }
       ]
     },
     {
-      "group": "Reviewing a submission",
-      "name": "Accept",
-      "description": "Walks CSOC-S-057, 052, 051.",
+      "group": "Find a submission",
+      "name": "Download the report",
+      "steps": [
+        {
+          "id": "rep-list",
+          "url": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer",
+          "label": "Direct producer list",
+          "note": "Download report (Excel) button above the tabs",
+          "next": [
+            {
+              "click": "main a[href*=\"export-all\"]",
+              "label": "Download report (Excel)"
+            }
+          ]
+        },
+        {
+          "id": "rep-file",
+          "label": "Spreadsheet downloaded",
+          "missing": "Excel file of every direct producer for the year: current state, then each cancellation"
+        }
+      ]
+    },
+    {
+      "group": "Decide on a submission",
+      "name": "Accept a certificate",
       "steps": [
         {
           "id": "acc-details",
@@ -215,28 +148,16 @@
           "id": "acc-question",
           "url": "/v3/certificates-of-compliance/main/accept-certificate?orgId=100036",
           "label": "Accept certificate",
-          "note": "Nothing selected",
+          "note": "Yes selected",
           "next": [
             {
               "click": "main button:has-text(\"Continue\")",
               "label": "Continue"
             }
-          ]
-        },
-        {
-          "id": "acc-error",
-          "url": "/v3/certificates-of-compliance/main/accept-certificate",
-          "label": "Error: select yes or no",
-          "note": "Error summary and inline error; Yes then selected",
+          ],
           "setup": [
             {
               "check": "input[name=\"confirm-accept\"][value=\"yes\"]"
-            }
-          ],
-          "next": [
-            {
-              "click": "main button:has-text(\"Continue\")",
-              "label": "Continue"
             }
           ]
         },
@@ -259,17 +180,16 @@
         },
         {
           "id": "acc-tab",
-          "url": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer&mvp-coc-search=100036",
+          "url": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer#accepted",
           "label": "On the Accepted tab",
-          "note": "Red Not met tag, 96%",
+          "note": "Tamar Packaging moves from Pending to Accepted",
           "maxHeight": 900
         }
       ]
     },
     {
-      "group": "Reviewing a submission",
-      "name": "Cancel",
-      "description": "Walks CSOC-S-066, 061, 075.",
+      "group": "Decide on a submission",
+      "name": "Cancel a certificate",
       "steps": [
         {
           "id": "can-details",
@@ -287,28 +207,16 @@
           "id": "can-reason",
           "url": "/v3/certificates-of-compliance/main/cancel-certificate?orgId=100036",
           "label": "Reason for cancelling",
-          "note": "No reason chosen",
+          "note": "Not signed by correct person selected",
           "next": [
             {
               "click": "main button:has-text(\"Continue\")",
               "label": "Continue"
             }
-          ]
-        },
-        {
-          "id": "can-error",
-          "url": "/v3/certificates-of-compliance/main/cancel-certificate",
-          "label": "Error: select a reason",
-          "note": "Not signed by correct person then chosen",
+          ],
           "setup": [
             {
               "check": "input[name=\"cancel-reason\"][value=\"incorrect-signer\"]"
-            }
-          ],
-          "next": [
-            {
-              "click": "main button:has-text(\"Continue\")",
-              "label": "Continue"
             }
           ]
         },
@@ -351,400 +259,58 @@
     },
     {
       "group": "After a cancellation",
-      "name": "Cancelled submission",
-      "description": "Walks CSOC-S-020, 078, 080, 081.",
+      "name": "Open a cancelled submission from the list",
       "steps": [
         {
-          "id": "cs-tab",
-          "url": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer#cancelled",
+          "id": "cl-list",
+          "url": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer",
+          "label": "Direct producer list",
+          "maxHeight": 900,
+          "next": [
+            {
+              "click": "main a.govuk-tabs__tab[href=\"#cancelled\"]",
+              "label": "Cancelled"
+            }
+          ]
+        },
+        {
+          "id": "cl-tab",
+          "url": "/v3/certificates-of-compliance/main/certificates",
           "label": "Cancelled tab",
-          "note": "Aston & Fincher has 2 rows",
           "maxHeight": 900,
           "next": [
             {
               "click": "main a[href*=\"cancelled-submission?orgId=100105&cancellation=1\"]",
-              "label": "Open newer row"
+              "label": "Open a cancelled submission"
             }
           ]
         },
         {
-          "id": "cs-snapshot",
+          "id": "cl-snapshot",
           "url": "/v3/certificates-of-compliance/main/cancelled-submission",
-          "label": "Cancelled submission",
-          "note": "That cancellation’s by, date and reason; no Current year",
-          "next": [
-            {
-              "label": "Never cancelled",
-              "style": "dashed"
-            }
-          ]
-        },
-        {
-          "id": "cs-never",
-          "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100032",
-          "label": "Never cancelled",
-          "note": "Redirects to certificate details",
-          "next": [
-            {
-              "label": "Index out of range",
-              "style": "dashed"
-            }
-          ]
-        },
-        {
-          "id": "cs-range",
-          "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100167&cancellation=5",
-          "label": "Index out of range",
-          "note": "Shows the latest cancellation, no error"
+          "label": "Cancelled submission"
         }
       ]
     },
     {
       "group": "After a cancellation",
-      "name": "Re-submission",
-      "description": "Walks CSOC-S-083, 085.",
+      "name": "Open a cancelled submission from the certificate",
       "steps": [
         {
-          "id": "rs-tab",
-          "url": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer&mvp-coc-search=105300",
-          "label": "Search 105300",
-          "note": "Canon is on Not submitted and Cancelled only",
-          "maxHeight": 900,
-          "next": [
-            {
-              "label": "Open Not submitted row",
-              "style": "dashed"
-            }
-          ]
-        },
-        {
-          "id": "rs-owed",
-          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=105300&resubmissionView=not-submitted",
-          "label": "Re-submission not sent",
-          "note": "Monitoring view, Declaration No data, no buttons",
-          "next": [
-            {
-              "label": "View submission",
-              "style": "dashed"
-            }
-          ]
-        },
-        {
-          "id": "rs-snapshot",
-          "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=105300&cancellation=0",
-          "label": "The cancelled submission",
-          "note": "Linked from the Current year row",
-          "next": [
-            {
-              "label": "Scheme",
-              "style": "dashed"
-            }
-          ]
-        },
-        {
-          "id": "rs-scheme",
-          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=900005&resubmissionView=not-submitted",
-          "label": "Scheme re-submission not sent",
-          "note": "Regulation 43 and Declaration No data"
-        }
-      ]
-    },
-    {
-      "group": "After a cancellation",
-      "name": "Current year",
-      "description": "Walks CSOC-S-092, 093, 094, 095. Each View submission link opens a cancelled submission.",
-      "steps": [
-        {
-          "id": "cy-none",
-          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100032&showEmpty=submission-history",
-          "label": "No decisions yet",
-          "note": "Current year: No previous submissions",
-          "next": [
-            {
-              "label": "Re-submitted and accepted",
-              "style": "dashed"
-            }
-          ]
-        },
-        {
-          "id": "cy-c10",
+          "id": "cc-details",
           "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100455",
-          "label": "Cancelled, then accepted",
-          "note": "Accepted row above a Cancelled row with a link",
+          "label": "Certificate details",
           "next": [
             {
-              "click": "main a[href*=\"cancellation=0\"]",
-              "label": "View submission"
+              "click": "main a[href*=\"cancelled-submission?orgId=100455&cancellation=0\"]",
+              "label": "Open the cancelled submission"
             }
           ]
         },
         {
-          "id": "cy-c10-snap",
-          "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100455&cancellation=0",
-          "label": "Cancelled submission",
-          "note": "Current year does not show on a cancelled submission",
-          "maxHeight": 1050,
-          "next": [
-            {
-              "label": "Cancelled again",
-              "style": "dashed"
-            }
-          ]
-        },
-        {
-          "id": "cy-c11",
-          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100167",
-          "label": "Cancelled, accepted, cancelled again",
-          "note": "3 rows, newest first",
-          "next": [
-            {
-              "click": "main a[href*=\"cancellation=0\"]",
-              "label": "View submission, first cancellation"
-            }
-          ]
-        },
-        {
-          "id": "cy-c11-snap0",
-          "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100167&cancellation=0",
-          "label": "First cancelled submission",
-          "maxHeight": 1050,
-          "next": [
-            {
-              "label": "View submission, second cancellation",
-              "style": "dashed"
-            }
-          ]
-        },
-        {
-          "id": "cy-c11-snap1",
-          "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100167&cancellation=1",
-          "label": "Second cancelled submission",
-          "note": "The submission that was accepted, then cancelled",
-          "maxHeight": 1050
-        }
-      ]
-    },
-    {
-      "group": "After a cancellation",
-      "name": "Where a cancelled submission shows",
-      "description": "A pending submission is cancelled, then found in search, the Cancelled tab and the Not submitted tab.",
-      "steps": [
-        {
-          "id": "wcs-details",
-          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=101419",
-          "label": "Pending certificate",
-          "note": "Nestle UK Ltd.",
-          "next": [
-            {
-              "click": "main a[href*=\"cancel-certificate?orgId=101419\"]",
-              "label": "Cancel certificate"
-            }
-          ]
-        },
-        {
-          "id": "wcs-reason",
-          "url": "/v3/certificates-of-compliance/main/cancel-certificate?orgId=101419",
-          "label": "Reason for cancelling",
-          "note": "Not signed by correct person",
-          "setup": [
-            {
-              "check": "input[name=\"cancel-reason\"][value=\"incorrect-signer\"]"
-            }
-          ],
-          "next": [
-            {
-              "click": "main button:has-text(\"Continue\")",
-              "label": "Continue"
-            }
-          ]
-        },
-        {
-          "id": "wcs-check",
-          "url": "/v3/certificates-of-compliance/main/cancel-certificate-check",
-          "label": "Check and confirm",
-          "next": [
-            {
-              "click": "main button:has-text(\"Confirm and send\")",
-              "label": "Confirm and send"
-            }
-          ]
-        },
-        {
-          "id": "wcs-done",
-          "url": "/v3/certificates-of-compliance/main/certificate-details",
-          "label": "Certificate cancelled",
-          "next": [
-            {
-              "label": "Back to the list",
-              "style": "dashed"
-            }
-          ]
-        },
-        {
-          "id": "wcs-search",
-          "url": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer",
-          "label": "Search for the organisation",
-          "note": "\"nestle\" entered",
-          "maxHeight": 900,
-          "setup": [
-            {
-              "fill": [
-                "#mvp-coc-search",
-                "nestle"
-              ]
-            }
-          ],
-          "next": [
-            {
-              "click": "main .moj-search__button",
-              "label": "Search"
-            }
-          ]
-        },
-        {
-          "id": "wcs-results",
-          "url": "/v3/certificates-of-compliance/main/certificates",
-          "label": "2 search results",
-          "note": "One Not submitted row (the re-submission) and one Cancelled row",
-          "maxHeight": 900,
-          "next": [
-            {
-              "label": "Cancelled tab",
-              "style": "dashed"
-            }
-          ]
-        },
-        {
-          "id": "wcs-cancelled",
-          "url": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer&mvp-coc-tab=cancelled#cancelled",
-          "label": "Cancelled tab",
-          "note": "Nestle UK Ltd. listed, re-submission Not submitted",
-          "next": [
-            {
-              "label": "Not submitted tab",
-              "style": "dashed"
-            }
-          ]
-        },
-        {
-          "id": "wcs-not-submitted",
-          "url": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer&mvp-coc-tab=not-submitted#not-submitted",
-          "label": "Not submitted tab",
-          "note": "Nestle UK Ltd. waiting on a re-submission"
-        }
-      ]
-    },
-    {
-      "group": "Deadline and reporting",
-      "name": "Deadline",
-      "description": "Walks CSOC-S-109, 115, 113.",
-      "steps": [
-        {
-          "id": "dl-before",
-          "url": "/v3/certificates-of-compliance/main/certificates",
-          "label": "Before the deadline",
-          "note": "Before Advance past deadline is used",
-          "maxHeight": 900,
-          "next": [
-            {
-              "label": "Advance past deadline",
-              "style": "dashed"
-            }
-          ]
-        },
-        {
-          "id": "dl-after",
-          "url": "/v3/certificates-of-compliance/main/certificates",
-          "label": "After the deadline",
-          "note": "No Late status or tab; Not submitted counts unchanged",
-          "maxHeight": 900,
-          "setup": [
-            {
-              "goto": "/v3/branding/regulator-index-gds"
-            },
-            {
-              "click": "summary:has-text(\"Prototype tools\")"
-            },
-            {
-              "click": "button:has-text(\"Advance past deadline\")"
-            }
-          ],
-          "next": [
-            {
-              "label": "Not submitted scheme",
-              "style": "dashed"
-            }
-          ]
-        },
-        {
-          "id": "dl-scheme",
-          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=900015",
-          "label": "Not submitted at the deadline",
-          "note": "Monitoring view, Regulation 43 No data, no actions"
-        }
-      ]
-    },
-    {
-      "group": "Deadline and reporting",
-      "name": "Download report",
-      "description": "A spreadsheet of every direct producer for the year, downloaded from the list page.",
-      "steps": [
-        {
-          "id": "rep-list",
-          "url": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer",
-          "label": "Direct producer list",
-          "note": "Download report (Excel) button above the tabs",
-          "next": [
-            {
-              "click": "main a[href*=\"export-all\"]",
-              "label": "Download report (Excel)"
-            }
-          ]
-        },
-        {
-          "id": "rep-file",
-          "label": "Spreadsheet downloaded",
-          "missing": "Excel file of every direct producer for the year: current state, then each cancellation"
-        }
-      ]
-    },
-    {
-      "group": "Errors and edge cases",
-      "name": "Invalid identifiers",
-      "description": "Walks CSOC-S-116, 117, 120.",
-      "steps": [
-        {
-          "id": "err-unknown",
-          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=999999",
-          "label": "Unknown organisation ID",
-          "note": "Redirects to the certificates list",
-          "maxHeight": 900,
-          "next": [
-            {
-              "label": "ID with a space",
-              "style": "dashed"
-            }
-          ]
-        },
-        {
-          "id": "err-space",
-          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=%20100032",
-          "label": "ID with a leading space",
-          "note": "Not trimmed: redirects to the list",
-          "maxHeight": 900,
-          "next": [
-            {
-              "label": "Invalid year",
-              "style": "dashed"
-            }
-          ]
-        },
-        {
-          "id": "err-year",
-          "url": "/v3/certificates-of-compliance/main/producer-certificate?orgId=100032&year=abc",
-          "label": "Previous year, invalid year",
-          "note": "Redirects to the details page",
-          "maxHeight": 900
+          "id": "cc-snapshot",
+          "url": "/v3/certificates-of-compliance/main/cancelled-submission",
+          "label": "Cancelled submission"
         }
       ]
     }

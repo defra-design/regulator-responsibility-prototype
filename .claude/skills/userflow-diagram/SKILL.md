@@ -137,6 +137,15 @@ Then branch:
 
 - **A scenario is one linear path** (happy path, error path, cancel path…).
   Branches in a journey = separate scenarios, one lane each.
+- **A lane is a task the user does, not a set of states.** Each step is the
+  screen the user reaches by clicking or submitting on the step before it.
+  Never fill a lane with the same page in different data states (pending,
+  accepted, 0% met…) opened by URL: that is a gallery, not a flow, and those
+  states belong in a states or scenarios document. Aim to cover every
+  route (each button, link and branch a user can take) once, not every data
+  variation. A validation error the user hits on the way can sit inline in
+  the lane. Edge cases reached only by typing a URL (unknown IDs, bad
+  query values) are not flows: leave them out.
 - Capture **drives the real journey**: it clicks the actual button/link to get
   to the next screen, so POST → redirect states (success banners, validation
   errors) are captured exactly as a user reaches them. Each scenario gets a
@@ -151,7 +160,9 @@ manifest land in the project.
 
 ### 1. Agree the flow
 Start from the URL the user gave. Establish: which journey, which
-persona/context, and which scenarios (paths) to show. Read the relevant routes/templates to find real URLs and the
+persona/context, and which scenarios (paths) to show. List the tasks a user
+does there and the routes between screens; one lane per task, until every
+route is covered. Read the relevant routes/templates to find real URLs and the
 selectors of the buttons that link the screens. If a page needs data (e.g.
 `?id=`), pull a valid id from the relevant list/data file first. Confirm
 scope with the user only if genuinely ambiguous.
