@@ -2,8 +2,13 @@
 name: ready-for-build
 description: >
   For GOV.UK Prototype Kit prototypes only. Assess whether a prototype
-  feature is ready to hand to engineers to build. Runs a page, a folder of
-  pages, or a user flow through a build-readiness review against four gates —
+  feature is ready to hand to engineers to build. First lists every scenario
+  the feature should handle, from the code, routes, memory, research,
+  analysis and guidance, each traced to its source, tests each one in the
+  running prototype, and shows the user the gaps it could not disprove (a
+  scenarios catalogue and a scenarios and gaps doc).
+  Then runs a page, a folder of pages, or a user flow through a
+  build-readiness review against four gates —
   all functionality working (buttons, links, flows, POST handlers), all error
   and empty states captured, all linked requirements and user needs met, and
   accessibility (WCAG 2.2 AA) implemented — plus supporting design-coverage
@@ -17,15 +22,23 @@ description: >
   its scenarios, and front-end code examples in the live repository's shape.
   Use when the user asks to "get a feature ready for build", "is this ready
   to build", "check this design / folder / flow is ready for build",
-  "build-readiness check", "ready for handover", "write a build guide", or
-  hands a feature over for engineering.
+  "build-readiness check", "ready for handover", "write a build guide",
+  "scenarios and gaps", "what scenarios are we missing", "find the gaps in
+  X", "does the prototype cover every case", "QA say we miss scenarios", or
+  hands a feature over for engineering. For a gaps-only check, stop after
+  the scenarios and gaps doc.
 ---
 
 # ready-for-build
 
-Decide whether a feature is **ready to hand to engineers**. Run the target
-through four gates, back each finding with `file:line`, and give an honest
+Decide whether a feature is **ready to hand to engineers**. List every
+scenario it should handle and test each one, run the target through four
+gates, back each finding with `file:line`, and give an honest
 **Ready / Not ready** verdict with a prioritised gap list.
+
+When the user only wants to know what is missing ("what scenarios are we
+missing", "find the gaps"), stop after the scenarios and gaps doc: it
+changes nothing.
 
 Then, once the prototype is prepared, write a **build guide**: the short,
 visual document developers build from (see "The build guide" below).
@@ -73,7 +86,158 @@ Before reviewing, confirm you know:
 - Read its context: the views, the routes in `app/routes.js` (and any files it loads), any `README.md` beside the views, and the data it uses.<!-- repo-only --> Here also `app/routes/{version}/`, `app/views/{version}/VERSION.md` and any dated snapshots.<!-- /repo-only -->
 - Note every place it branches on who is signed in, their role, or session data.<!-- repo-only --> Here: `currentUser` / team / role / `assignedTo`.<!-- /repo-only -->
 
+## Scenarios and gaps: the evidence for Gates 1 to 3
+
+List every scenario the feature should handle, test each one in the running
+prototype, and keep the list as a catalogue. Gates 1 to 3 are judged on it, the
+user sees its gaps first, and the build guide's scenario tables come from it.
+
+**You write the catalogue. A script builds the doc from it.**
+
+```bash
+node <skill>/build-scenarios-doc.js <catalogue.json> --check   # validate only
+node <skill>/build-scenarios-doc.js <catalogue.json>           # build the doc next to it
+```
+
+`<skill>` means this skill's folder<!-- repo-only --> — `.claude/skills/ready-for-build` in this repo<!-- /repo-only -->.
+The doc's counts, tags, gap table and questions are all worked out from the
+catalogue. Never edit the doc by hand: change the catalogue and rebuild, or
+the two drift apart.
+
+| File | What it holds |
+|---|---|
+| `_<feature>-scenarios.json` | The catalogue: the doc's own wording (`doc`) and every scenario |
+| `<feature>-scenarios-and-gaps.html` | The doc, built from the catalogue |
+
+Save both in the project's docs area; ask where if it has none.
+<!-- repo-only -->
+Here: `app/docs/<topic>/audits/`, served at `/docs/<topic>/audits/<feature>-scenarios-and-gaps`. A caseworking doc must be added to an area in `DOCS_AREAS` in `app/routes.js`. Worked example: `app/docs/certificates-of-compliance/audits/_csoc-scenarios.json`.
+<!-- /repo-only -->
+
+If a catalogue for the feature already exists, re-check it (below) rather
+than start again.
+
+### Gather the sources
+
+Read before listing anything, and note each source's path or link, because
+every scenario cites one.
+
+- **Code**: the feature's routes, views, shared includes and data loaders.
+  The statuses, branches, error messages and redirects each imply scenarios.
+- **Data**: the records the pages read, and which ones show each state.
+- **Memory and project notes**: decisions the team has made (these become
+  `team-decision` sources) and rules already settled.
+- **Research and analysis**: user needs, research findings, requirement docs,
+  existing build guides, any states model.
+- **Guidance and regulations** linked from the project or given by the user.
+  Read the copy in the project where there is one, and fetch an outside page
+  only when the user gives the link. Cite the exact section, not from memory.
+
+### List the scenarios
+
+Look at the feature in four ways, called lenses. They overlap on purpose: a
+scenario found twice is listed once, with both lenses.
+
+| Lens | Asks | Feeds |
+|---|---|---|
+| `journeys` | Every path a user takes, start to finish, including going back | Gate 1 |
+| `state-x-page` | Every state a record can be in, on every page that shows it | Gate 2 |
+| `edges` | Errors, empty lists, missing fields, bad IDs, limits, two of something | Gate 2 |
+| `rules` | Every requirement, user need, rule and decision: is it visibly met? | Gate 3 |
+
+For a large feature, run the four lenses as separate agents in parallel, each
+given the sources, then merge and remove duplicates.
+
+Each scenario is one entry in `scenarios`:
+
+| Field | Holds |
+|---|---|
+| `id` | `<PREFIX>-S-001`, numbered in order. Never renumber or reuse an ID |
+| `journey` | The group it shows under in the doc |
+| `situation` | One line: the situation being tested |
+| `preconditions`, `steps` | What has to be true first, and what to do |
+| `expected` | What should happen, specific enough to check |
+| `source` | The exact source: file and section, research point, guidance page |
+| `sourceKind` | `grounded` (a document says so), `team-decision`, or `inferred` |
+| `exampleUrl` | A prototype URL that shows it, or `null` |
+| `lenses` | Which lenses found it |
+
+Mark a scenario `inferred` when no source states it, only that it follows
+from one. Never
+pass an inference off as grounded.
+
+### Test each scenario
+
+Open each scenario's URL, follow its steps, and record what you saw.
+Follow "Prototypes only" above: only open `localhost` or the declared
+prototype, and ask before submitting a form. Use
+Playwright or the browser for anything that needs clicks, JavaScript or a
+session. Don't change the prototype's code or data to test; clear anything
+you changed in the session afterwards.
+
+| Field | Holds |
+|---|---|
+| `result` | `pass` or `gap` |
+| `checkedUrl` | The URL you tested |
+| `observed` | What the page actually did, in plain words |
+| `gap` | For a `gap`: `type`, `severity`, `gap`, `source`, `suggestedFix`, and optionally `question` |
+| `notAGap` | Why a gap was disproved (not shown on the page) |
+| `resolvedGap`, `fixed` | A gap that has since been fixed, and how (see "Re-check"); the page shows `fixed` |
+
+Gap `type` is one of `behaviour-missing`, `rule-unclear` (the sources disagree
+or say nothing), `contradicts-rule`, or `no-example-data` (it may work, but no
+record shows it). Severity is `high` (wrong outcome for a user, or a rule
+broken), `medium` or `low`. A `rule-unclear` gap is listed under "Decisions
+needed" automatically; give any other gap a `question` when it needs a
+decision before it can be built.
+
+### Try to disprove every gap
+
+Give each gap to a fresh agent with the scenario and its sources. The agent
+only reads, and follows "Prototypes only". Ask it to prove the prototype does handle it: another page, another record, a
+decision that settles it. Keep only the gaps it cannot disprove. For one it
+disproves, set `result` to `pass` and say why in `notAGap`.
+
+### Build the doc and show the user the gaps
+
+Write `doc` before the first build:
+
+| Field | Holds |
+|---|---|
+| `title`, `description` | Page title and one-line description |
+| `caption`, `heading` | The caption over the h1 (the subject) and the h1 |
+| `idPrefix` | The part of the ID to drop in the doc (`APP-` shows `S001`) |
+| `summary` | Paragraphs above the totals: scope, anything that no longer applies, when it was re-checked |
+| `method` | How the list was made, one item per step |
+| `footnote` | When it was checked against the prototype |
+| `flows` | Optional: links to existing user flows (`url`, `intro`, `lanes`, and `journeys` mapping a journey to its lane number) |
+| `chrome` | Optional: page elements to match the project's other docs: `phaseTag` (tag text), `backLink` (`href`, `text`), `printHide` (selectors hidden when printing), `slot` (a marker the project's server fills in) |
+
+`summary`, `method` and `chrome.slot` are inserted as written, so they can
+hold links; never paste text from data or outside sources into them.
+Everything else is escaped, and every link must be a path on the prototype. Run `--check`, then build. Before going on to the gates, give the user the
+doc's address, the totals, each high-severity gap in a line, and the
+questions that need a decision.
+
+### Re-check an existing catalogue
+
+- Re-test every `gap`, and every scenario whose pages or rules changed.
+- A gap that now works: `result: "pass"`, move `gap` to `resolvedGap`, and
+  add `fixed: { "date": "YYYY-MM-DD", "how": "..." }`. The doc shows how it
+  was fixed.
+- A scenario that no longer applies because the feature was removed:
+  `result: "removed"`, and say why in `expected`. It stays listed but out of
+  the totals.
+- New scenarios take the next free ID.
+- Update `generated`, `summary` and `footnote`, then rebuild.
+
+After the prototype is prepared for build (Process step 8), re-check the
+catalogue so the build guide reflects the fixed prototype.
+
 ## The four gates (all must pass to be "Ready")
+
+Gates 1 to 3 do not pass while the catalogue has a high-severity gap under
+the lenses that feed them (see the lens table). Each gate's own checks below still apply on top.
 
 ### Gate 1 — All functionality working
 Every interactive element does what it should.
@@ -243,12 +407,13 @@ the prototype runs. Show the list of changes and get a yes before making them.
 
 1. **Scope** the target and read its context (routes, views, README, data, the places it branches by user).
 2. **List the linked requirements / user needs** (Gate 3 sources) as concrete IDs.
-3. **Run the checks** — do the functional checks against the running prototype, and run the accessibility-review skill for Gate 4. Spawn the relevant quality agents **in parallel** (`route-checker`, `design-reviewer`, `content-designer`, `qa-reviewer`), and ask each to report only.<!-- repo-only --> Here also `persona-journey-tracer`.<!-- /repo-only -->
-4. **Check the front end against the live service** ("Fit the front end to the live service").
-5. **Score** each gate, supporting dimension and the live-service fit: **PASS** / **GAP** (with `file:line` + the fix) / **N/A**.
-6. **Report** with an overall verdict.
-7. **Prepare the prototype** for build: fix the gaps the user wants fixed, including the live-service fit. Show each code change and get a yes before making it.
-8. **Write the build guide** (below), once the prototype is in the state developers will build from.
+3. **Scenarios and gaps** — build or re-check the catalogue, build its doc, and show the user the gaps ("Scenarios and gaps" above). For a gaps-only check, stop here.
+4. **Run the checks** — do the functional checks against the running prototype, and run the accessibility-review skill for Gate 4. Spawn the relevant quality agents **in parallel** (`route-checker`, `design-reviewer`, `content-designer`, `qa-reviewer`), and ask each to report only.<!-- repo-only --> Here also `persona-journey-tracer`.<!-- /repo-only -->
+5. **Check the front end against the live service** ("Fit the front end to the live service").
+6. **Score** each gate, supporting dimension and the live-service fit: **PASS** / **GAP** (with `file:line` + the fix) / **N/A**.
+7. **Report** with an overall verdict.
+8. **Prepare the prototype** for build: fix the gaps the user wants fixed, including the live-service fit. Show each code change and get a yes before making it.
+9. **Write the build guide** (below), once the prototype is in the state developers will build from.
 
 ## Output
 
@@ -256,6 +421,7 @@ the prototype runs. Show the list of changes and get a yes before making them.
 <!-- repo-only -->
   Here it goes in the docs library instead: copy `app/docs/_template.html` to `app/docs/<topic>/audits/<feature>-build-readiness.html`, and give the user the `/docs/<topic>/audits/<feature>-build-readiness` URL. (Follows the project's "human-facing deliverables → docs library" rule; obey the docs house style — no callout boxes, plain headings, a bold statement block for the verdict.)
 <!-- /repo-only -->
+- **Scenarios and gaps** → the catalogue and its doc (see "Scenarios and gaps"). Link the doc from the review.
 - **Quick check** → a short chat summary is fine.
 
 Structure the report as:
@@ -322,8 +488,9 @@ Any file with that name is listed automatically on **Build guides**
      Leave it out when the summary already shows the component and the
      Changes required table covers what changes.
    - **What it needs to do**: short bullets, one behaviour each.
-   - **Scenarios**: a table of each situation and what the feature shows.
-     Only where behaviour changes with the situation.
+   - **Scenarios**: a table of each situation and what the feature shows,
+     taken from the scenarios catalogue. Only where behaviour changes with
+     the situation.
    - For a download or export that holds all the data, list its **Fields**
      (field and what it holds) instead of scenarios. Check every field and
      value against a real download from the prototype.
@@ -353,7 +520,8 @@ Any file with that name is listed automatically on **Build guides**
 4. **User flows**, its own section, if user flows exist for the feature:
    a link to each scenario.
 5. **Try it in the prototype**: a table of each situation and an example
-   record that shows it, linked by its name. Then one line saying where the
+   record that shows it, linked by its name, from the catalogue's
+   `exampleUrl`s. Then one line saying where the
    screenshots came from and any demo-only limits.
 
 Put a contents side navigation (one link per section) in a quarter-width

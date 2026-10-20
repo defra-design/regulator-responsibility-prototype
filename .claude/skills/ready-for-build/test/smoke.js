@@ -7,8 +7,9 @@
  *   SKILL_DIR       this skill as installed, not the repo copy
  *   PROTOTYPE_URL   where the kit is running
  *
- * ready-for-build is instructions for Claude, with no scripts of its own.
- * What it relies on is checked here: the kit's pages load, and the
+ * ready-for-build is mostly instructions for Claude. Its one script, the
+ * scenarios doc builder, has its own test, run here. Also checked: the kit's
+ * pages load, and the
  * accessibility-review skill it uses for Gate 4 is installed beside it and
  * runs against the kit. Exits non-zero on the first failure.
  */
@@ -42,3 +43,9 @@ try {
 } catch (e) { out = String(e.stdout) + String(e.stderr) }
 const ran = !/Could not load/.test(out) && /across 1 page\(s\)/.test(out)
 check(ran, 'the kit\'s home page loads, and Gate 4\'s accessibility check runs against it' + (ran ? '' : ':\n' + out))
+
+let built = ''
+try {
+  built = execFileSync('node', [path.join(SKILL, 'test', 'build-scenarios-doc.test.js')], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
+} catch (e) { built = String(e.stdout) + String(e.stderr) }
+check(/all checks passed/.test(built), 'the scenarios doc builder renders and validates a catalogue' + (/all checks passed/.test(built) ? '' : ':\n' + built))
