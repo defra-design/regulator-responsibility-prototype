@@ -13,6 +13,9 @@
      {{ services.render("cards-links") }}    option C, MoJ cards with several links (regulator-index--search-cards)
      {{ services.render("service-list") }}   option A, links in a three-column grid
      {{ services.render("cards") }}          option B, MoJ cards, one link each
+     {{ services.render("tasks") }}          option D, a task card per service with
+                                             a pending count (regulator-index--dashboard;
+                                             needs taskCounts from its route)
 
    Option C splits each submission service into its areas of work: the
    current year and pending submissions, and previous years. Previous years
@@ -30,14 +33,30 @@
   {% set base = "/" + version + "" %}
   {% set _services = [
     { href: base + "/manage-account/index", section: "account", name: "Manage your account", description: "Add or remove team members from your account" },
-    { href: base + "/approved-persons/index", section: "people", title: "Approved and delegated people", name: "Manage applications for approved and delegated people", description: "View, accept or reject applications for approved and delegated persons", links: [ { href: base + "/approved-persons/index", text: "Review current submissions" }, { href: "#", text: "View previous years" }, { href: base + "/manage-organisation/index", text: "Removing approved/delegated people" }, { href: base + "/manage-organisation/index", text: "Nominating a new approved/delegated person" } ] },
-    { href: base + "/registration/index", section: "submissions", title: "Registration", name: "Manage registration submissions", description: "View, accept or reject registration application submissions", links: [ { href: base + "/registration/index", text: "Review current submissions" }, { href: "#", text: "View previous years" } ] },
-    { href: base + "/packaging-data/index", section: "submissions", title: "Packaging", name: "Manage packaging data submissions", description: "View, accept or reject packaging data submissions", links: [ { href: base + "/packaging-data/index", text: "Review current submissions" }, { href: "#", text: "View previous years" } ] },
+    { href: base + "/approved-persons/index", section: "people", task: "people", title: "Approved and delegated people", name: "Manage applications for approved and delegated people", description: "View, accept or reject applications for approved and delegated persons", links: [ { href: base + "/approved-persons/index", text: "Review current submissions" }, { href: "#", text: "View previous years" }, { href: base + "/manage-organisation/index", text: "Removing approved/delegated people" }, { href: base + "/manage-organisation/index", text: "Nominating a new approved/delegated person" } ] },
+    { href: base + "/registration/index", section: "submissions", task: "registration", title: "Registration", name: "Manage registration submissions", description: "View, accept or reject registration application submissions", links: [ { href: base + "/registration/index", text: "Review current submissions" }, { href: "#", text: "View previous years" } ] },
+    { href: base + "/packaging-data/index", section: "submissions", task: "packaging", title: "Packaging", name: "Manage packaging data submissions", description: "View, accept or reject packaging data submissions", links: [ { href: base + "/packaging-data/index", text: "Review current submissions" }, { href: "#", text: "View previous years" } ] },
     { href: base + "/manage-organisation/index", name: "Manage organisation and their approved person", description: "Remove or invite approved persons" },
-    { href: base + "/certificates-of-compliance/" + a21.persona + "/certificates" + ("?tab=pending" if a21.isAdmin else ""), section: "submissions", title: "Certificates and statements of compliance", name: "View certificates and statements of compliance", description: "View, accept or cancel certificates and statements of compliance", links: [ { href: base + "/certificates-of-compliance/" + a21.persona + "/certificates" + ("?tab=pending" if a21.isAdmin else ""), text: "Review current submissions" }, { href: "#", text: "View previous years" } ] }
+    { href: base + "/certificates-of-compliance/" + a21.persona + "/certificates" + ("?tab=pending" if a21.isAdmin else ""), section: "submissions", task: "certificates", title: "Certificates and statements of compliance", name: "View certificates and statements of compliance", description: "View, accept or cancel certificates and statements of compliance", links: [ { href: base + "/certificates-of-compliance/" + a21.persona + "/certificates" + ("?tab=pending" if a21.isAdmin else ""), text: "Review current submissions" }, { href: "#", text: "View previous years" } ] }
   ] %}
 
-  {% if layout == "cards-links" %}
+  {% if layout == "tasks" %}
+    {# Option D — one full-width card per service with a review queue, shown
+       even when the count is 0, after
+       the pEPR batteries regulator dashboard (screenshot supplied 20 Oct
+       2026). The tag is the pending count. The description and the tag's
+       wording are placeholder copy; the link is option C's first link. #}
+    {% for s in _services %}{% if s.task %}
+      <div class="app-card app-task-card">
+        <div class="app-task-card__header">
+          <h3 class="govuk-heading-m app-card__heading">{{ s.title }}</h3>
+          {{ govukTag({ text: taskCounts[s.task] + " [Tag]", classes: "govuk-tag--light-blue" }) }}
+        </div>
+        <p class="govuk-body">[Description]</p>
+        <p class="govuk-body govuk-!-margin-bottom-0"><a class="govuk-link govuk-link--no-visited-state" href="{{ s.links[0].href }}">{{ s.links[0].text }}<span class="govuk-visually-hidden">: {{ s.title }}</span></a></p>
+      </div>
+    {% endif %}{% endfor %}
+  {% elif layout == "cards-links" %}
     {# Option C — MoJ cards in sections, each under a level 2 heading, so the
        card names are level 3. Manage your account fits neither section, so it
        sits on its own under a placeholder heading.

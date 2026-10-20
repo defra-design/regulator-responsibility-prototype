@@ -59,6 +59,7 @@
               <li class="moj-side-navigation__item"><a href="#option-a">Option A: service links</a></li>
               <li class="moj-side-navigation__item"><a href="#option-b">Option B: MoJ cards</a></li>
               <li class="moj-side-navigation__item"><a href="#option-c">Option C: MoJ cards with several links</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-d">Option D: task dashboard</a></li>
               <li class="moj-side-navigation__item"><a href="#compare">Side by side</a></li>
               <li class="moj-side-navigation__item"><a href="#decision">Decision</a></li>
               <li class="moj-side-navigation__item"><a href="#open">Still to decide</a></li>
@@ -72,7 +73,7 @@
 
           <section id="context">
             <h2 class="govuk-heading-l">What this is</h2>
-            <p class="govuk-body">The regulator index is the first page a regulator sees: seven services, each a link with a line saying what it is for. This compares three new layouts for it with the current one, before choosing one for <a class="govuk-link" href="/v4/regulator-index?persona=admin-user">Option 2.1</a>.</p>
+            <p class="govuk-body">The regulator index is the first page a regulator sees: seven services, each a link with a line saying what it is for. This compares four new layouts for it with the current one, before choosing one for <a class="govuk-link" href="/v4/regulator-index?persona=admin-user">Option 2.1</a>.</p>
             <p class="govuk-body">All four show the same seven services with the same names and descriptions, which are option 2's. Options A and B change only the layout. Option C also adds a search and more links.</p>
           </section>
 
@@ -143,10 +144,30 @@
             </ul>
           </section>
 
+          <section id="option-d">
+            <h2 class="govuk-heading-l">Option D: task dashboard</h2>
+            <p class="govuk-body">This layout comes from a pEPR batteries regulator dashboard. Each service that reviews submissions or applications gets a full-width card at the top, with a pending count and a link to its current submissions. Option C's cards follow.</p>
+            <figure class="shot">
+              <img src="/public/images/docs/regulator-index-layout/reference-batteries-dashboard.png" alt="A pEPR batteries regulator dashboard: a Tasks section of full-width cards, each with a service name, a short description, a link and a count tag such as 3 awaiting review, then a grid of link cards for organisations, reports and reference data.">
+              <figcaption>Source: pEPR batteries regulator dashboard, screenshot supplied 20 October 2026.</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/public/images/docs/regulator-index-layout/option-d-task-dashboard.png" alt="Option D: four full-width task cards, each with a pending count, then option C's cards.">
+              <figcaption>Option D. <a class="govuk-link" href="/v4/regulator-index--dashboard?persona=admin-user">Open the page</a></figcaption>
+            </figure>
+            <h3 class="govuk-heading-m">What to weigh</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>The counts are live. They come from the same rows and decisions as each list, so a decision on a submission or application changes them.</li>
+              <li>The counts include everything pending, not only the signed-in user's. <span class="inferred">Inferred, not tested:</span> a basic user may want their own count instead.</li>
+              <li>Review current submissions appears twice, in the task card and in the cards below.</li>
+              <li>On the page, the section heading, the descriptions and the tag wording are placeholders in square brackets.</li>
+            </ul>
+          </section>
+
           <section id="compare">
             <h2 class="govuk-heading-l">Side by side</h2>
             <table class="govuk-table">
-              <caption class="govuk-table__caption govuk-table__caption--m">The four layouts compared</caption>
+              <caption class="govuk-table__caption govuk-table__caption--m">The five layouts compared</caption>
               <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
                   <th scope="col" class="govuk-table__header"></th>
@@ -154,6 +175,7 @@
                   <th scope="col" class="govuk-table__header">Option A: service links</th>
                   <th scope="col" class="govuk-table__header">Option B: MoJ cards</th>
                   <th scope="col" class="govuk-table__header">Option C: MoJ cards with several links</th>
+                  <th scope="col" class="govuk-table__header">Option D: task dashboard</th>
                 </tr>
               </thead>
               <tbody class="govuk-table__body">
@@ -163,6 +185,7 @@
                   <td class="govuk-table__cell">Three columns</td>
                   <td class="govuk-table__cell">Three columns of cards</td>
                   <td class="govuk-table__cell">Search, then three columns of cards</td>
+                  <td class="govuk-table__cell">Full-width task cards, then three columns of cards</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">What can be clicked</th>
@@ -170,11 +193,13 @@
                   <td class="govuk-table__cell">The service name</td>
                   <td class="govuk-table__cell">The whole card</td>
                   <td class="govuk-table__cell">Up to three links on a card, or the whole card</td>
+                  <td class="govuk-table__cell">One link on a task card, then as option C</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <th scope="row" class="govuk-table__header">Service name size</th>
                   <td class="govuk-table__cell">Large</td>
                   <td class="govuk-table__cell">Small, bold</td>
+                  <td class="govuk-table__cell">Medium heading</td>
                   <td class="govuk-table__cell">Medium heading</td>
                   <td class="govuk-table__cell">Medium heading</td>
                 </tr>
@@ -184,6 +209,7 @@
                   <td class="govuk-table__cell">Digital Prison Services home page</td>
                   <td class="govuk-table__cell">MoJ design patterns, experimental</td>
                   <td class="govuk-table__cell">MoJ design patterns, experimental</td>
+                  <td class="govuk-table__cell">pEPR batteries regulator dashboard</td>
                 </tr>
               </tbody>
             </table>
@@ -194,6 +220,7 @@
             <p class="govuk-body">Option C is on the <a class="govuk-link" href="/v4/regulator-index?persona=admin-user">2.1 regulator index</a>, decided 14 October 2026. It replaced option A, which had been chosen earlier the same day. The cards allow more than one link, so the journeys for each area of work can be split apart. The services are grouped under section headings. The account section heading reads [Heading] until content design agrees its wording.</p>
             <p class="govuk-body">On 19 October 2026 the 2.1 regulator index went back to the current layout. Option C stays as a design variant: <a class="govuk-link" href="/v4/regulator-index--search-cards?persona=admin-user">option C</a>.</p>
             <p class="govuk-body">Option A and option B stay as design variants: <a class="govuk-link" href="/v4/regulator-index--service-list?persona=admin-user">option A</a>, <a class="govuk-link" href="/v4/regulator-index--cards?persona=admin-user">option B</a>.</p>
+            <p class="govuk-body">Option D was added on 20 October 2026 and is not decided yet: <a class="govuk-link" href="/v4/regulator-index--dashboard?persona=admin-user">option D, task dashboard</a>.</p>
           </section>
 
           <section id="open">

@@ -1926,6 +1926,7 @@
   // /docs/cdp-across-journeys/design-options/regulator-index-layout-design-options
   // Option A: app-service-list. Option B: app-card, clickable.
   // Option C (live): app-home-search, then app-card with a list of links.
+  // Option D: app-task-card, then option C's cards.
   // ------------------------------------------------------------------
 
   // Option A — services in a three-column grid, each under a keyline, the
@@ -2132,6 +2133,26 @@
   .app-home-search__icon {
     width: 27px;
     height: 27px;
+  }
+
+  // Option D — a task card: the service name and its pending count on one
+  // line, the count's tag pushed to the right.
+  .app-task-card {
+    box-sizing: border-box;
+    margin-bottom: govuk-spacing(5);
+
+    .app-card__heading {
+      margin-bottom: 0;
+    }
+  }
+
+  .app-task-card__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: govuk-spacing(2) govuk-spacing(4);
+    margin-bottom: govuk-spacing(3);
   }
 
 }

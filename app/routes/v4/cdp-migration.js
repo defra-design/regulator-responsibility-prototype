@@ -89,6 +89,7 @@ var applications = require('../../lib/data/applications')
 var registrations = require('../../lib/data/registrations')
 var packagingRows = require('../../lib/data/packaging')
 var decisions = require('../../lib/state/decisions')
+var enrichCertificates = require('../../lib/data/certificates').enrichCertificates
 var APPLICATION_TYPE_LABELS = applications.APPLICATION_TYPE_LABELS
 
 // Registration statuses are Pending, Queried, Granted, Refused — distinct from
@@ -1457,6 +1458,26 @@ function registerCdpMigrationRoutes (router) {
   pdAllocation.register(router, BASE + '/packaging-data')
   apAllocation.register(router, BASE + '/approved-persons')
   odAllocation.register(router, BASE + '/organisation-details')
+
+  // Regulator index design option D (task dashboard): how many of each
+  // submission service's cases are pending, from the same rows and shared
+  // decisions the lists use.
+  router.get(BASE + '/regulator-index--dashboard', function (req, res) {
+    function pending (rows, field) {
+      return rows.filter(function (r) { return r[field] === 'Pending' }).length
+    }
+    var certs = enrichCertificates(req.session.data['mvp-coc-status-overrides'] || {})
+    res.render(VIEW + '/regulator-index--dashboard', {
+      taskCounts: {
+        registration: pending(withStatusOverrides(allRegistrations(), req), 'registrationStatus'),
+        packaging: pending(withPackagingOverrides(loadPackagingData(), req), 'packagingStatus'),
+        people: pending(loadRequests(req), 'applicationStatus'),
+        certificates: certs.filter(function (c) {
+          return c.reviewStatus === 'Pending' && c.submissionStatus !== 'Not submitted' && c.submissionStatus !== 'Late'
+        }).length
+      }
+    })
+  })
 
   // ------------------------------------------
   // Manage account details — the team list

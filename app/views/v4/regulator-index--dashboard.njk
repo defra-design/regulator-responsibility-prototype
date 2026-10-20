@@ -1,0 +1,32 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{# Design option for the 2.1 regulator index — not the live page.
+   Option D: a task dashboard, after the pEPR batteries regulator dashboard.
+   A task card for each service that reviews submissions or applications,
+   showing how many are pending, then option C's cards in full (the task
+   services repeat there, with their previous years and other links). The counts come from the route
+   (app/routes/v4/cdp-migration.js), so this page is not auto-served. The
+   section headings, descriptions and tag wording are placeholder copy.
+   Compared at /docs/cdp-across-journeys/design-options/regulator-index-layout-design-options #}
+
+{% block pageTitle %}
+  pEPR: Regulators' Service – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+{% import "v4/includes/service-links.njk" as services with context %}
+
+<h1 class="govuk-visually-hidden">pEPR: Regulators' Service</h1>
+
+<h2 class="govuk-heading-l">[Heading]</h2>
+{{ services.render("tasks") }}
+
+<div class="govuk-!-margin-top-8">
+  {{ services.render("cards-links") }}
+</div>
+{% endblock %}
