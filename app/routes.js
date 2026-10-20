@@ -849,7 +849,8 @@ const DOCS_TOPIC_GROUPS = [
           'cdp-option-2-1-requirements-log',
           'regulator-index-layout-design-options',
           'resubmissions-with-allocation-design-options',
-          'manage-people-design-options'
+          'manage-people-design-options',
+          'register-of-producers-pain-points'
         ]
       }
     ],

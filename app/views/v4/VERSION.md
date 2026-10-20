@@ -22,6 +22,12 @@ index.
 
 **Milestone:** `cdp-migration-option-2-1` in `app/data/milestones.json`.
 
+**Reference when building a section:** the data pain points in the live
+register, `/docs/cdp-across-journeys/research/register-of-producers-pain-points`
+(from `app/assets/Public_Register_Producers_16_October_2026.csv`). They cover
+search, nation and allocation, organisation details, groups and
+re-submissions.
+
 ## What v4 owns, and what it shares with v3
 
 v4 runs without any v3 route, template, style or allocation code. Editing
