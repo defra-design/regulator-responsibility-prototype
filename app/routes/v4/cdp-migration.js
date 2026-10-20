@@ -526,6 +526,10 @@ var apAllocation = allocationLayer.createAllocation({
   workloadColumns: REVIEW_WORKLOAD,
   workloadCaption: 'Caseload by basic user and application status',
   headlineHeading: 'Pending applications',
+  // The enrolment team is much smaller than the other processes', and every
+  // pending application is already with someone, in batches of 10.
+  teamSize: 4,
+  seedBatch: 10,
   subNavParam: null,
   allRows: function (req) { return loadRequests(req) },
   rowsFor: function (req) { return loadRequests(req) }
@@ -851,6 +855,8 @@ function requestStatus (people) {
 //
 // An organisation transferred to another regulator this session leaves the
 // list altogether: it is no longer the Environment Agency's to decide.
+var AP_PENDING_LIMIT = 30
+
 function loadRequests (req) {
   var bag = req ? getApplicationOverrides(req) : {}
   var transfers = req ? (req.session.data[AP_SESSION.TRANSFERS] || {}) : {}
@@ -863,6 +869,7 @@ function loadRequests (req) {
     byRecord.get(a.record).push(a.person)
   })
   var requests = []
+  var openIds = []
 
   records.forEach(function (record) {
     var buckets = { open: [], decided: [] }
@@ -894,7 +901,10 @@ function loadRequests (req) {
           return all.indexOf(t) === i
         }),
         personNames: people.map(function (p) { return p.name }).join(' '),
-        // Sorting the Type column puts multiple applications together, then
+        // New for an organisation enrolling; Change for one already registered
+        // (a granted registration) changing its people.
+        requestType: record.registrationStatus === 'Granted' ? 'Change' : 'New',
+        // Sorting the Applications column puts multiple applications together, then
         // single ones by type.
         typeSortValue: (people.length > 1 ? 'multiple ' : 'single ') +
           people.map(function (p) { return p.type }).filter(function (t, i, all) {
@@ -906,9 +916,19 @@ function loadRequests (req) {
         displayStatus: status,
         displayStatusClass: REVIEW_TAG_CLASSES[status] || ''
       })
+      if (bucket === 'open') openIds.push(people[0].id)
     })
   })
-  return requests
+  // The enrolment team is small: only the newest open requests are kept, so
+  // the pending list is a size four people can carry. Decided on the data's
+  // own status, so accepting one does not pull another in.
+  var keep = requests.filter(function (r) { return openIds.indexOf(r.id) !== -1 })
+    .sort(function (a, b) { return a.applicationDateIso < b.applicationDateIso ? 1 : -1 })
+    .slice(0, AP_PENDING_LIMIT)
+    .map(function (r) { return r.id })
+  return requests.filter(function (r) {
+    return openIds.indexOf(r.id) === -1 || keep.indexOf(r.id) !== -1
+  })
 }
 
 // The request a person belongs to — any of its people opens it.
@@ -1834,30 +1854,20 @@ function registerCdpMigrationRoutes (router) {
       acceptedTab: tabFor('Accepted'),
       rejectedTab: tabFor('Rejected'),
       searchTerm: searchTerm,
-      searchResults: organisationSearchResults(searchTerm, requests, req),
+      searchResults: organisationSearchResults(searchTerm),
       version: version
     }))
   })
 
-  // The list's search finds every organisation, not only those with a request,
-  // and each result opens the one organisation page. Status is the
-  // organisation's open request where it has one, otherwise its latest.
-  // Each result names who holds each role now, so the regulator can see
-  // whether to remove or nominate before opening the organisation.
-  function organisationSearchResults (searchTerm, requests, req) {
-    function names (people) { return people.map(function (p) { return p.name }) }
+  // The list's search finds every organisation, not only those with a request.
+  // Each result opens the one organisation page, which shows its people and
+  // open applications.
+  function organisationSearchResults (searchTerm) {
     return searchOrganisations(searchTerm).map(function (org) {
-      var own = requests.filter(function (r) { return r.submissionId === org.orgId })
-      var current = own.filter(function (r) { return r.applicationStatus === 'Pending' })[0] || own[0] || null
-      var people = peopleFor(org.orgId, req)
       return {
         organisation: org.orgName,
         submissionId: org.orgId,
-        href: orgUrlFor(org.orgId),
-        approvedPeople: names(people.approved),
-        delegatedPeople: names(people.delegated),
-        displayStatus: current ? current.displayStatus : null,
-        displayStatusClass: current ? current.displayStatusClass : ''
+        href: orgUrlFor(org.orgId)
       }
     })
   }

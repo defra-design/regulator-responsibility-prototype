@@ -142,7 +142,14 @@ function isAdmin (req) {
 //   defaultSubNav    the sub-navigation value when none is given
 //   allRows(req)     every row the section has, every lane, decisions applied
 //   rowsFor(req, v)  the rows on one sub-navigation lane
+//   teamSize         optional: only the first n basic users work this section
+//   seedBatch        optional: seed EVERY pending case, n to a person in turn
 function createAllocation (config) {
+  function team () {
+    var all = basicUsers()
+    return config.teamSize ? all.slice(0, config.teamSize) : all
+  }
+
   var keys = {
     ALLOCATIONS: 'a21-' + config.key + '-allocations',
     SUCCESS: 'a21-' + config.key + '-allocation-success',
@@ -195,7 +202,7 @@ function createAllocation (config) {
   // others — so there is work to allocate and work already being carried.
   function seed (req) {
     if (req.session.data[keys.ALLOCATIONS]) return
-    var people = basicUsers()
+    var people = team()
     var allocations = {}
     var pool = config.allRows(req)
       .filter(function (r) { return statusOf(r) === config.poolStatus })
@@ -203,6 +210,10 @@ function createAllocation (config) {
     var others = people.slice(1)
     var assigned = 0
     pool.forEach(function (row, i) {
+      if (config.seedBatch) {
+        allocations[row[config.idField]] = people[Math.floor(i / config.seedBatch) % people.length].id
+        return
+      }
       if (i % 2 === 1) return
       var target = assigned < 10 || others.length === 0 ? people[0] : others[(assigned - 10) % others.length]
       allocations[row[config.idField]] = target.id
@@ -272,7 +283,7 @@ function createAllocation (config) {
       var bag = allocations(req)
       var pool = rows.filter(function (r) { return statusOf(r) === config.poolStatus })
       var assignedInPool = pool.filter(function (r) { return !!r.allocatedTo }).length
-      var people = workload(rows, basicUsers(), bag)
+      var people = workload(rows, team(), bag)
         .sort(function (a, b) { return b.awaitingReview - a.awaitingReview })
       var me = workload(rows, [{ id: user.id, name: user.name }], bag)[0]
       var totals = {}
@@ -350,14 +361,14 @@ function createAllocation (config) {
       var rows = stamp(req, config.allRows(req))
       var bag = allocations(req)
       var load = {}
-      workload(rows, basicUsers(), bag).forEach(function (w) { load[w.id] = w })
+      workload(rows, team(), bag).forEach(function (w) { load[w.id] = w })
       return {
         wf: wf,
         selectedRecords: pending.ids.map(function (id) {
           return rows.filter(function (r) { return r[config.idField] === id })[0]
         }).filter(Boolean),
         selectedCount: pending.ids.length,
-        members: basicUsers().map(function (m) {
+        members: team().map(function (m) {
           var w = load[m.id] || { awaitingReview: 0, totalAllocated: 0 }
           return { id: m.id, name: m.name, region: m.region || null, awaitingReview: w.awaitingReview, totalAllocated: w.totalAllocated }
         }),
@@ -380,7 +391,7 @@ function createAllocation (config) {
       var pending = req.session.data[keys.PENDING_ASSIGN]
       if (!pending || !pending.ids || !pending.ids.length) return res.redirect(listUrl(lane()))
       var memberId = req.body['assign-to']
-      var valid = basicUsers().some(function (m) { return m.id === memberId })
+      var valid = team().some(function (m) { return m.id === memberId })
       if (!valid) {
         var locals = pickerLocals(req)
         locals.errors = {
@@ -446,7 +457,7 @@ function createAllocation (config) {
 
     // Assign a number of pending cases to one person, from the Team workload table.
     function countLocals (req, memberId, value) {
-      var member = basicUsers().filter(function (m) { return m.id === memberId })[0]
+      var member = team().filter(function (m) { return m.id === memberId })[0]
       if (!member) return null
       var rows = laneRows(req, value)
       var mineNow = workload(rows, [member], allocations(req))[0] || { awaitingReview: 0 }
@@ -501,7 +512,7 @@ function createAllocation (config) {
       var value = lane(req.query[subNavParam] || (req.session.data[keys.BULK] || {}).lane)
       req.session.data[keys.BULK] = { lane: value }
       var rows = laneRows(req, value)
-      var people = basicUsers()
+      var people = team()
       var load = workload(rows, people, allocations(req))
       res.render('v4/includes/allocation/distribute-settings.njk', {
         wf: wf,
@@ -520,7 +531,7 @@ function createAllocation (config) {
       var bulk = req.session.data[keys.BULK] || {}
       // No lane in hand means the settings page was never opened: start again.
       if (!bulk.lane && subNavParam) return res.redirect(listUrl(lane()))
-      var people = basicUsers()
+      var people = team()
       var counts = {}
       people.forEach(function (m) { counts[m.id] = parseInt(req.body['count-' + m.id], 10) || 0 })
       var pool = unallocatedPool(laneRows(req, bulk.lane))
@@ -539,7 +550,7 @@ function createAllocation (config) {
       var bulk = req.session.data[keys.BULK] || {}
       if (!bulk.proposed) return res.redirect(listUrl(lane()))
       var counts = bulk.counts || {}
-      var reviewData = basicUsers().map(function (m) { return { name: m.name, casesToAssign: counts[m.id] || 0 } })
+      var reviewData = team().map(function (m) { return { name: m.name, casesToAssign: counts[m.id] || 0 } })
       res.render('v4/includes/allocation/distribute-review.njk', {
         wf: wf,
         reviewData: reviewData,
