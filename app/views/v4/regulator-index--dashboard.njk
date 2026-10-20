@@ -3,10 +3,11 @@
 {# Design option for the 2.1 regulator index — not the live page.
    Option D: a task dashboard, after the pEPR batteries regulator dashboard.
    A task card for each service that reviews submissions or applications,
-   showing how many are pending, then option C's cards in full (the task
-   services repeat there, with their previous years and other links). The counts come from the route
+   showing how many are pending, then cards for organisations, reports and
+   the public register, whose links are placeholders until those journeys
+   exist. The counts come from the route
    (app/routes/v4/cdp-migration.js), so this page is not auto-served. The
-   section headings, descriptions and tag wording are placeholder copy.
+   descriptions and the lower cards' links are placeholder copy.
    Compared at /docs/cdp-across-journeys/design-options/regulator-index-layout-design-options #}
 
 {% block pageTitle %}
@@ -23,10 +24,20 @@
 
 <h1 class="govuk-visually-hidden">pEPR: Regulators' Service</h1>
 
-<h2 class="govuk-heading-l">[Heading]</h2>
+<h2 class="govuk-heading-l">Submissions</h2>
 {{ services.render("tasks") }}
 
-<div class="govuk-!-margin-top-8">
-  {{ services.render("cards-links") }}
-</div>
+<h2 class="govuk-heading-l govuk-!-margin-top-8">Organisations, reports and reference data</h2>
+<ul class="govuk-grid-row app-card-group" role="list">
+  {% for title in ["Organisations", "Reports", "Public register"] %}
+    <li class="govuk-grid-column-one-third app-card-group__item">
+      <div class="app-card">
+        <h3 class="govuk-heading-m app-card__heading">{{ title }}</h3>
+        <ul class="govuk-list app-card__links" role="list">
+          <li><a class="govuk-link govuk-link--no-visited-state" href="#">[Link]<span class="govuk-visually-hidden">: {{ title }}</span></a></li>
+        </ul>
+      </div>
+    </li>
+  {% endfor %}
+</ul>
 {% endblock %}

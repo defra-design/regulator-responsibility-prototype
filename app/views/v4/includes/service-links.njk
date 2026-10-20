@@ -44,13 +44,13 @@
     {# Option D — one full-width card per service with a review queue, shown
        even when the count is 0, after
        the pEPR batteries regulator dashboard (screenshot supplied 20 Oct
-       2026). The tag is the pending count. The description and the tag's
-       wording are placeholder copy; the link is option C's first link. #}
+       2026). The tag is the pending count. The description is placeholder
+       copy; the link is option C's first link. #}
     {% for s in _services %}{% if s.task %}
       <div class="app-card app-task-card">
         <div class="app-task-card__header">
           <h3 class="govuk-heading-m app-card__heading">{{ s.title }}</h3>
-          {{ govukTag({ text: taskCounts[s.task] + " [Tag]", classes: "govuk-tag--light-blue" }) }}
+          {{ govukTag({ text: taskCounts[s.task] + " pending", classes: "govuk-tag--light-blue" }) }}
         </div>
         <p class="govuk-body">[Description]</p>
         <p class="govuk-body govuk-!-margin-bottom-0"><a class="govuk-link govuk-link--no-visited-state" href="{{ s.links[0].href }}">{{ s.links[0].text }}<span class="govuk-visually-hidden">: {{ s.title }}</span></a></p>
