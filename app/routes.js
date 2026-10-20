@@ -850,7 +850,7 @@ const DOCS_TOPIC_GROUPS = [
           'regulator-index-layout-design-options',
           'resubmissions-with-allocation-design-options',
           'manage-people-design-options',
-          'register-of-producers-pain-points'
+          'rpd-regulators-pain-points'
         ]
       }
     ],
