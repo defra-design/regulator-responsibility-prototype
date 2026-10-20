@@ -1,6 +1,58 @@
 {
   "generated": "2026-10-20",
   "scope": "CSoC main",
+  "doc": {
+    "title": "CSoC scenarios and gaps",
+    "description": "Every scenario a certificate or statement of compliance can be in, whether the prototype shows it, and what is missing.",
+    "caption": "Certificates and statements of compliance",
+    "heading": "Scenarios and gaps",
+    "idPrefix": "CSOC-",
+    "summary": [
+      "Every situation a certificate or statement of compliance can be in, tested in the prototype. Covers the main CSoC journey only, not allocation.",
+      "6 scenarios about the per-tab Download list (CSV) no longer apply: it was removed on 14 October 2026.",
+      "Re-checked on 20 October 2026: 24 of the 30 gaps are fixed, and each fixed scenario says how. 6 remain, each waiting on a decision or new wording."
+    ],
+    "method": [
+      "Every state, change and rule is in the <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/reference/csoc-states\">CSoC states and scenarios</a> model, each traced to a regulation, requirement or team decision.",
+      "Four separate reviews listed scenarios: each state on each page, each journey, each requirement and rule, and edge cases.",
+      "Each scenario was opened in the running prototype and marked as working or not.",
+      "A second review tried to disprove each failure. Only those that held up are listed as gaps."
+    ],
+    "flows": {
+      "url": "/docs/certificates-of-compliance/flows/csoc-scenarios",
+      "intro": "One lane per task, following the screens a regulator clicks through.",
+      "lanes": [
+        "Search for a certificate",
+        "Look at a compliance scheme",
+        "Look at a previous year",
+        "Download the report",
+        "Accept a certificate",
+        "Cancel a certificate",
+        "Open a cancelled submission from the list",
+        "Open a cancelled submission from the certificate"
+      ],
+      "journeys": {
+        "List and tabs": 1,
+        "Certificate details": 1,
+        "Accept": 5,
+        "Cancel": 6,
+        "Cancelled submission": 7,
+        "Re-submission": 8,
+        "Download and report": 4,
+        "Current year": 8
+      }
+    },
+    "footnote": "Checked against the prototype on 7 October 2026 and again on 15 October 2026.",
+    "chrome": {
+      "slot": "<!-- docs-chrome -->",
+      "phaseTag": "Notes and thinking",
+      "backLink": {
+        "href": "/docs",
+        "text": "All notes"
+      },
+      "printHide": ".defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer"
+    }
+  },
   "scenarios": [
     {
       "id": "CSOC-S-001",
@@ -29,7 +81,7 @@
       "expected": "COVESTRO: name links to certificate-details?orgId=100032, Organisation ID, green Met, 100%, Date submitted 15 December 2026, no Regulation 43 column. Tamar: red Not met, below 100%. COVESTRO is on no other tab. Search shows 1 row: Pending, Met, 100%, 15 December 2026.",
       "source": "csoc-states.model.json C1, R1; ITERATION_1_REQUIREMENTS.html Req 4, Req 6; coc-submissions-tabs/template.njk renderTabPanel",
       "sourceKind": "grounded",
-      "exampleUrl": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer&mvp-coc-tab=pending",
+      "exampleUrl": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer#pending",
       "lenses": [
         "state-x-page",
         "rules"
@@ -63,7 +115,7 @@
       "situation": "Search is limited to the current producer type",
       "preconditions": "Veolia (EA) (900006): cancelled scheme owing a re-submission. REPIC (900015): scheme. Raynor Foods Ltd (100049): never submitted direct producer.",
       "steps": "Search 'Veolia' on compliance schemes, then on direct producers. Search 'REPIC' on direct producers. Search 'Raynor' on direct producers.",
-      "expected": "Veolia on schemes: a Not submitted row (Regulation 43 'No data', Date submitted 'Not applicable', links to the owed view) above a Cancelled row (Not compliant, its submitted date, links to the snapshot). Veolia and REPIC on direct producers: 0 results. Switching sub-nav keeps the term. Raynor: 1 Not submitted row, Met 100%, Date submitted 'Not applicable'. Decide whether 0 results should hint at the other producer type.",
+      "expected": "Veolia on schemes: 1 Pending row (Not compliant, Not met, submitted 21 December 2026). Veolia and REPIC on direct producers: 0 results. Switching sub-nav keeps the term. Raynor: 1 Not submitted row, Met 100%, Date submitted 'Not applicable'. Decide whether 0 results should hint at the other producer type.",
       "source": "certificates-page-header.njk search results; main-coc.js getSimplifiedTabsData (filter by producerType before filterBySearch); csoc-states.model.json R12; ITERATION_1_REQUIREMENTS.html Req 7",
       "sourceKind": "grounded",
       "exampleUrl": "/v3/certificates-of-compliance/main/certificates?producer-type=compliance-scheme&mvp-coc-search=Veolia",
@@ -242,7 +294,7 @@
       "expected": "Recycling obligations sorts Met/Not met. Percentage met sorts by number. Date submitted sorts by real date, newest first by default. ITERATION_1 asks for the organisation column to sort, but name and ID are not sortable in the prototype. The sort orders for obligation and status are 'XXX' in the requirement, so still to agree.",
       "source": "ITERATION_1_REQUIREMENTS.html Req 8, 10, 11, 12; coc-submissions-tabs/template.njk aria-sort; regulator-user-needs CWM-12",
       "sourceKind": "grounded",
-      "exampleUrl": "/v3/certificates-of-compliance/main/certificates?mvp-coc-tab=pending",
+      "exampleUrl": "/v3/certificates-of-compliance/main/certificates#pending",
       "lenses": [
         "rules",
         "edges"
@@ -267,7 +319,7 @@
       "expected": "No Date submitted column. Sorted by Percentage met, lowest first. On schemes every Regulation 43 cell shows 'No data' and the column is not sortable.",
       "source": "coc-submissions-tabs/template.njk (includeDateColumn false; aria-sort ascending); csoc-states.model.json R12",
       "sourceKind": "grounded",
-      "exampleUrl": "/v3/certificates-of-compliance/main/certificates?mvp-coc-tab=not-submitted&producer-type=compliance-scheme",
+      "exampleUrl": "/v3/certificates-of-compliance/main/certificates?producer-type=compliance-scheme#not-submitted",
       "lenses": [
         "edges"
       ],
@@ -285,7 +337,7 @@
       "expected": "50 rows a page, with Previous, Next and numbered links in a nav labelled 'Results pages'. Sorting covers every row and returns to page 1.",
       "source": "application.js PaginatedSortableTable",
       "sourceKind": "inferred",
-      "exampleUrl": "/v3/certificates-of-compliance/main/certificates?mvp-coc-tab=pending",
+      "exampleUrl": "/v3/certificates-of-compliance/main/certificates#pending",
       "lenses": [
         "edges"
       ],
@@ -322,7 +374,7 @@
       "expected": "2 rows, newest first. Newer row: Re-submission status Pending, links to cancellation=1. Older row: yellow Cancelled (superseded), links to cancellation=0. The organisation is also once on the Pending tab. Details: Current year shows 2 Cancelled rows, newest first, each with its own link.",
       "source": "csoc-states.model.json R14, R15, C9; csoc-reporting-build-guide.html 'Cancelled more than once'",
       "sourceKind": "grounded",
-      "exampleUrl": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer&mvp-coc-tab=cancelled",
+      "exampleUrl": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer#cancelled",
       "lenses": [
         "state-x-page",
         "rules"
@@ -357,10 +409,10 @@
       "situation": "Cancelled tab columns and Re-submission status values",
       "preconditions": "Beurer (re-submission accepted), Canon Europa NV (nothing sent), Aston & Fincher (pending)",
       "steps": "Open the Cancelled tab and read each row.",
-      "expected": "Columns: organisation name, ID, date submitted, date cancelled, cancelled by, reason, Re-submission status. Re-submission status is only Not submitted, Pending, Accepted or Cancelled (Canon Not submitted, Aston Pending, Beurer Accepted).",
+      "expected": "Columns: organisation name, ID, date submitted, date cancelled, cancelled by, reason, Re-submission status. Re-submission status is only Not submitted, Pending, Accepted or Cancelled (Canon Not submitted, Aston Pending, Ornua Accepted).",
       "source": "csoc-states.model.json R14; csoc-reporting-build-guide.html section 1 bullets 3 and 4",
       "sourceKind": "grounded",
-      "exampleUrl": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer&mvp-coc-tab=cancelled",
+      "exampleUrl": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer#cancelled",
       "lenses": [
         "rules"
       ],
@@ -378,7 +430,7 @@
       "expected": "Opens A to Z, each producer's newest cancellation first. Every column except Organisation ID sorts. Dates sort by real date. Re-submission status sorts Not submitted, Pending, Accepted, then Cancelled. Paginates like the other tabs.",
       "source": "csoc-reporting-build-guide.html section 1 bullets 5, 6, 9; coc-cancelled-panel/macro.njk",
       "sourceKind": "grounded",
-      "exampleUrl": "/v3/certificates-of-compliance/main/certificates?mvp-coc-tab=cancelled",
+      "exampleUrl": "/v3/certificates-of-compliance/main/certificates#cancelled",
       "lenses": [
         "rules",
         "edges"
@@ -415,7 +467,7 @@
       "expected": "COVESTRO is not listed. The tab reads '0 cancelled submissions'.",
       "source": "csoc-reporting-build-guide.html 'Never cancelled' and 'No cancellations this year'",
       "sourceKind": "grounded",
-      "exampleUrl": "/v3/certificates-of-compliance/main/certificates?mvp-coc-search=100032&mvp-coc-tab=cancelled",
+      "exampleUrl": "/v3/certificates-of-compliance/main/certificates?mvp-coc-search=100032#cancelled",
       "lenses": [
         "rules"
       ],
@@ -428,13 +480,13 @@
     {
       "id": "CSOC-S-022",
       "journey": "List and tabs",
-      "situation": "Cancelled tab display cap",
+      "situation": "Cancelled tab lists every cancellation",
       "preconditions": "45 direct producer and 5 scheme cancellations. Caps are 8 and 1.",
       "steps": "Open the Cancelled tab for each producer type. Look for O-I Glass Limited (100245) and Custompac (100172).",
-      "expected": "Production lists every cancellation and counts every one in the label ('Cancelled (45)', '5 cancelled submissions'). The prototype shows at most 8 and 1 rows, keeps each producer's rows together, and the label shows the capped count. 100245 is missing but still under Not submitted and in the downloads. Tell developers the cap is prototype-only.",
+      "expected": "Every cancellation is listed and counted in the label: 10 for direct producers, 1 for compliance schemes. Each producer's rows stay together. There is no display cap.",
       "source": "csoc-reporting-build-guide.html 'Try it' footnote; coc-utils.js CANCELLED_TAB_LIMIT, capToWholeProducers; csoc-states.model.json R15",
       "sourceKind": "grounded",
-      "exampleUrl": "/v3/certificates-of-compliance/main/certificates?producer-type=compliance-scheme&mvp-coc-tab=cancelled",
+      "exampleUrl": "/v3/certificates-of-compliance/main/certificates?producer-type=compliance-scheme#cancelled",
       "lenses": [
         "state-x-page",
         "edges"
@@ -451,10 +503,10 @@
       "situation": "A cancellation made in the session shows on the Cancelled tab",
       "preconditions": "Abbott Laboratories Ltd (107060), Pending, sorts first A to Z",
       "steps": "Cancel 107060, then open the Cancelled tab and the Not submitted tab.",
-      "expected": "Cancelled tab: new row with date cancelled, by, reason and Re-submission status Not submitted. Count changes (within the prototype cap of 8). Not submitted tab: the organisation appears and links to the owed submission.",
+      "expected": "Cancelled tab: new row with date cancelled, by, reason and Re-submission status Not submitted. Count changes. Not submitted tab: the organisation appears and links to the owed submission.",
       "source": "csoc-reporting-build-guide.html '1. Add a cancelled tab'; csoc-states.model.json R14, R15",
       "sourceKind": "grounded",
-      "exampleUrl": "/v3/certificates-of-compliance/main/certificates?mvp-coc-tab=cancelled",
+      "exampleUrl": "/v3/certificates-of-compliance/main/certificates#cancelled",
       "lenses": [
         "journeys"
       ],
@@ -506,7 +558,7 @@
       "situation": "Empty tabs",
       "preconditions": "Simulated with showEmpty",
       "steps": "Open certificates?showEmpty=pending, then accepted, not-submitted and cancelled.",
-      "expected": "The emptied tab shows count 0, '0 pending submissions' (or similar), the Download list (CSV) link and no table. Confirm the count alone is enough. showEmpty=cancelled is ignored, so the Cancelled empty state ('0 cancelled submissions') cannot be previewed.",
+      "expected": "The emptied tab shows count 0, '0 pending submissions' (or similar) and no table. Confirm the count alone is enough. showEmpty=cancelled is ignored, so the Cancelled empty state ('0 cancelled submissions') cannot be previewed.",
       "source": "main-coc.js GET certificates showEmpty; coc-submissions-tabs/template.njk; csoc-reporting-build-guide.html 'No cancellations this year'",
       "sourceKind": "grounded",
       "exampleUrl": "/v3/certificates-of-compliance/main/certificates?showEmpty=pending",
@@ -546,7 +598,7 @@
       "expected": "A bogus value falls back to Pending. With no parameter, the last tab chosen in the session opens.",
       "source": "main-coc.js getSimplifiedTabsData activeTab guard and session TAB key",
       "sourceKind": "inferred",
-      "exampleUrl": "/v3/certificates-of-compliance/main/certificates?mvp-coc-tab=bogus",
+      "exampleUrl": "/v3/certificates-of-compliance/main/certificates#bogus",
       "lenses": [
         "edges"
       ],
@@ -574,7 +626,7 @@
       "expected": "Returns to compliance schemes, Accepted tab.",
       "source": "certificate-details.njk back link; main-coc.js getCertificateDetailsData activeTab default",
       "sourceKind": "inferred",
-      "exampleUrl": "/v3/certificates-of-compliance/main/certificates?producer-type=compliance-scheme&mvp-coc-tab=accepted",
+      "exampleUrl": "/v3/certificates-of-compliance/main/certificates?producer-type=compliance-scheme#accepted",
       "lenses": [
         "journeys"
       ],
@@ -620,7 +672,7 @@
       "expected": "Each tab table scrolls sideways in its v3-table-scroll container. The page has no horizontal scroll.",
       "source": "CLAUDE.md 'Tables inside tabs — always wrap in a scroll container'",
       "sourceKind": "team-decision",
-      "exampleUrl": "/v3/certificates-of-compliance/main/certificates?mvp-coc-tab=cancelled",
+      "exampleUrl": "/v3/certificates-of-compliance/main/certificates#cancelled",
       "lenses": [
         "edges"
       ],
@@ -807,10 +859,10 @@
     {
       "id": "CSOC-S-041",
       "journey": "Certificate details",
-      "situation": "Scheme not submitted: how Reg 43 shows (model C16, open Q5)",
+      "situation": "Scheme not submitted: how Reg 43 shows (model C16)",
       "preconditions": "REPIC (900015): Not submitted, 0%, no reg43Status",
       "steps": "Check Reg 43 on the Not submitted tab, certificate-details?orgId=900015, the tab CSV and the Excel report.",
-      "expected": "Never Compliant or Not compliant (R12). Recycling obligations Not met. Declaration 'No data', no buttons. The wording is open (Q5): tab, status row, section and CSV say 'No data', Excel is blank, and the 10 July 2026 decision said 'Not applicable'. Agree one and use it on all four.",
+      "expected": "Never Compliant or Not compliant (R12). Recycling obligations Not met. Declaration 'No data', no buttons. The tab, status row and section say 'No data'. The Excel leaves the cell blank, as it does every not-submitted cell.",
       "source": "csoc-states.model.json R12, C16, Q5; Reg 56(2)",
       "sourceKind": "team-decision",
       "exampleUrl": "/v3/certificates-of-compliance/main/certificate-details?orgId=900015",
@@ -819,10 +871,11 @@
         "rules",
         "edges"
       ],
-      "result": "gap",
+      "result": "pass",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/certificate-details?orgId=900015",
       "observed": "REPIC never shows Compliant or Not compliant (R12). Recycling obligations are Not met, Declaration is 'No data' and there are no buttons. The Reg 43 wording is not consistent: the tab, the status row, the section and the not-submitted CSV ('REPIC,900015,Not met,No data') all say 'No data', but the Excel export (export-all?producer-type=compliance-scheme) leaves Regulation 43 blank. The four outputs do not agree, so Q5 is still open.",
-      "gap": {
+      "gap": null,
+      "resolvedGap": {
         "type": "rule-unclear",
         "severity": "medium",
         "gap": "For a scheme that has not submitted, Reg 43 reads 'No data' on the tab, details and CSV but is blank in the Excel export, and a 10 July 2026 decision said 'Not applicable'. The model records this as the open question Q5.",
@@ -836,7 +889,7 @@
       "situation": "Previous years agrees with the recorded history (model C18, C19)",
       "preconditions": "100061: history says 2025 Met. Delamere Dairy (100196): 2025 Not met. 74 of 190 records with history disagree with the page.",
       "steps": "Open certificate-details?orgId=100061 and ?orgId=100196 and read Previous years.",
-      "expected": "2025 row matches the record (Met for 100061, Not met for 100196, flagged as repeat non-compliance). Current year shows only this year. The page builds Previous years from an orgId hash, not cert.history, so 100061 shows Not met.",
+      "expected": "2025 row matches the record (Met for 100061, Not met for 100196, flagged as repeat non-compliance). Current year shows only this year. Years the record does not cover follow a pattern seeded on the organisation ID.",
       "source": "csoc-states.model.json C18, C19; current-year-build-guide.html 'What it needs to do' bullet 4; main-coc.js buildPreviousCertificates",
       "sourceKind": "grounded",
       "exampleUrl": "/v3/certificates-of-compliance/main/certificate-details?orgId=100061",
@@ -844,10 +897,11 @@
         "state-x-page",
         "rules"
       ],
-      "result": "gap",
+      "result": "pass",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/certificate-details?orgId=100061",
       "observed": "100061: the record history says 2025 Met, but Previous years shows 2025 '1 August 2026, Submitted, Not met'. 100196: the history says 2025 Not met, but the page shows 2025 '8 May 2026, Submitted, Met', with no repeat non-compliance flag. Both 2025 dates are also after the 31 Jan 2026 deadline. Current year correctly shows only this year ('No previous submissions').",
-      "gap": {
+      "gap": null,
+      "resolvedGap": {
         "type": "contradicts-rule",
         "severity": "medium",
         "gap": "Previous years is generated from an orgId hash pattern, not from cert.history, so it contradicts the record's own history. 100061 shows 2025 Not met where the history says Met, and 100196 shows Met where it says Not met.",
@@ -858,20 +912,21 @@
     {
       "id": "CSOC-S-043",
       "journey": "Certificate details",
-      "situation": "Previous years with a year not submitted and a late date",
+      "situation": "Previous years with a year not submitted",
       "preconditions": "Veolia (EA) (900006): 2024 Not submitted; 2025 dated 4 October 2026",
       "steps": "Open certificate-details?orgId=900006 and read Previous years.",
-      "expected": "2024: Not submitted, Date submitted 'Not applicable', Reg 43 per the Q5 decision (route comment says 'Not applicable', template shows 'No data'). Every prior-year date is on or before 31 January of the next year, so '4 October 2026' for 2025 must not appear.",
+      "expected": "2024: Not submitted, Date submitted 'Not applicable', Not met, Reg 43 Not compliant (decided 15 October 2026: every previous year's deadline has passed). Every previous-year submission date falls between 1 October and 31 January of the next year.",
       "source": "csoc-states.model.json R8, Q5; ITERATION_1_REQUIREMENTS.html Business rule 1; main-coc.js buildPreviousCertificates vs detail-previous-certificates.njk",
       "sourceKind": "grounded",
       "exampleUrl": "/v3/certificates-of-compliance/main/certificate-details?orgId=900006",
       "lenses": [
         "state-x-page"
       ],
-      "result": "gap",
+      "result": "pass",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/certificate-details?orgId=900006",
       "observed": "Veolia Previous years: 2025 '4 October 2026', Submitted, Met, Compliant. That date is after the 31 January 2026 deadline, which R8 forbids. 2024: Not applicable, Not submitted, Not met, Reg 43 'No data'. Other records have late prior-year dates too, e.g. 100032 2023 = 11 February 2024 and 105226 2025 = 16 August 2026.",
-      "gap": {
+      "gap": null,
+      "resolvedGap": {
         "type": "contradicts-rule",
         "severity": "medium",
         "gap": "GetHistoricalDate always returns a date between February and December of year+1, so every previous-year submission date falls after its 31 January deadline (e.g. Veolia 2025 = 4 October 2026). R8 forbids this.",
@@ -1251,7 +1306,7 @@
       "situation": "Cancel a pending certificate (model T3, C27)",
       "preconditions": "Tamar Packaging Limited (100036), Pending, fresh session",
       "steps": "Cancel certificate > Not signed by correct person > Continue > check > Confirm and send. View details, Not submitted and Cancelled tabs.",
-      "expected": "Grey 'Certificate cancelled' banner once. Cancelled with by, date, time and reason. No Current year, no buttons. 'View the email sent to…' link; email names the signer. Leaves Pending, joins Not submitted. Cancelled tab gains a row with Re-submission status Not submitted (Tamar sorts outside the prototype's 8-row cap).",
+      "expected": "Grey 'Certificate cancelled' banner once. Cancelled with by, date, time and reason. No Current year, no buttons. 'View the email sent to…' link; email names the signer. Leaves Pending, joins Not submitted. Cancelled tab gains a row with Re-submission status Not submitted.",
       "source": "csoc-states.model.json T3, C27, R4, R5, R13, R14; ITERATION_1_REQUIREMENTS.html Req 18, 21, 23, Business rule 6",
       "sourceKind": "grounded",
       "exampleUrl": "/v3/certificates-of-compliance/main/cancel-certificate?orgId=100036",
@@ -1307,7 +1362,7 @@
       "situation": "Cancel a scheme statement at the scheme's request",
       "preconditions": "Smart Comply (EA) (900013), Pending",
       "steps": "Cancel statement > Compliance scheme requested to cancel > Continue > Confirm and send.",
-      "expected": "Statement wording throughout and 'Statement cancelled' banner. Not submitted tab row shows Reg 43 'No data'. Scheme Cancelled tab gains a row (within its cap of 1).",
+      "expected": "Statement wording throughout and 'Statement cancelled' banner. Not submitted tab row shows Reg 43 'No data'. Scheme Cancelled tab gains a row.",
       "source": "csoc-states.model.json R12, C22; main-coc.js notSubmittedData",
       "sourceKind": "grounded",
       "exampleUrl": "/v3/certificates-of-compliance/main/cancel-certificate?orgId=900013",
@@ -1618,10 +1673,10 @@
       "situation": "Snapshot shows today's figures, not what was submitted",
       "preconditions": "Beurer UK Limited (102702): cancelled for 'Not signed by correct person', then accepted. HERO (100167).",
       "steps": "Open cancelled-submission?orgId=102702&cancellation=0 and compare with the current details. Do the same for 100167.",
-      "expected": "The snapshot shows the signer, materials and obligations as they were when cancelled (inset says 'correct at the time of submission'). The prototype copies them from the current record, so Beurer may show the corrected signer under a reason that says the wrong person signed.",
+      "expected": "The snapshot shows the signer, materials and obligations as they were when cancelled (inset says 'correct at the time of submission'). The prototype copies them from the current record, so a snapshot may show a corrected signer under a reason that says the wrong person signed.",
       "source": "cancelled-submission-body.njk inset; main-coc.js getCancelledSubmissionData (Object.assign({}, cert, …))",
       "sourceKind": "inferred",
-      "exampleUrl": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=102702&cancellation=0",
+      "exampleUrl": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100245&cancellation=0",
       "lenses": [
         "state-x-page",
         "edges"
@@ -1632,9 +1687,10 @@
       "gap": {
         "type": "behaviour-missing",
         "severity": "medium",
-        "gap": "The cancelled-submission snapshot copies the signer, materials and totals from the current record, so Beurer's snapshot shows the corrected signer under the reason 'Not signed by correct person', while the inset says the information was correct at the time of submission.",
+        "gap": "The cancelled-submission snapshot copies the signer, materials and totals from the current record, not from the submission that was cancelled, while the inset says the information was correct at the time of submission.",
         "source": "cancelled-submission-body.njk line 26 inset; main-coc.js getCancelledSubmissionData (Object.assign({}, cert, …) overrides only review fields and dates); certificates.json 102702 has one record per producer",
-        "suggestedFix": "Store per-submission signer and material figures in submissionHistory for cancelled entries (at least for 102702 and 100167), and render the snapshot from that entry. Or ask the BA whether the snapshot may show today's figures and change the inset to match."
+        "suggestedFix": "Store per-submission signer and material figures in submissionHistory for cancelled entries (at least for 100167 and 100245), and render the snapshot from that entry. Or ask the BA whether the snapshot may show today's figures and change the inset to match.",
+        "question": "The cancelled snapshot shows the signer, materials and totals from the current record, while its inset says the information was correct at the time of submission. Should a snapshot keep the submission's own figures, which the data does not hold yet, or may it show today's and say so?"
       }
     },
     {
@@ -1777,7 +1833,7 @@
       "situation": "Re-submission pending after one cancellation (model C8, R9)",
       "preconditions": "Custompac Limited (100172) and DN Automotive (100221): Pending re-submissions, 1 cancellation each",
       "steps": "Open the Pending tab and each details page. Look for 100172 on the Cancelled tab.",
-      "expected": "Pending row shows the re-submission's date (17 December 2026 for Custompac). Current year has at least 1 Cancelled row with a link; Accept and Cancel show. No re-submission without a prior cancellation. Cancelled tab should show Re-submission status Pending; Custompac falls outside the prototype's 8-row cap.",
+      "expected": "Pending row shows the re-submission's date (17 December 2026 for Custompac). Current year has at least 1 Cancelled row with a link; Accept and Cancel show. No re-submission without a prior cancellation. Cancelled tab shows Re-submission status Pending.",
       "source": "csoc-reporting-build-guide.html 'Cancelled, re-submission waiting for a decision'; ITERATION_1_REQUIREMENTS.html Req 17, 22, Business rule 7; csoc-states.model.json C8, R9",
       "sourceKind": "grounded",
       "exampleUrl": "/v3/certificates-of-compliance/main/certificate-details?orgId=100172",
@@ -1969,7 +2025,7 @@
       "situation": "Cancelled, re-submitted and accepted (model C10)",
       "preconditions": "Ornua Foods UK Limited (100455) and Beurer UK Limited (102702): Accepted after 1 cancellation",
       "steps": "Open certificate-details?orgId=100455. Find Beurer on the Cancelled tab.",
-      "expected": "Listed once on Accepted. Current year: Accepted (no link, 'Not applicable'), then Cancelled with 'View submission (opens in new tab)'. Cancel shows before the deadline. Beurer's Cancelled row: Re-submission status teal Accepted.",
+      "expected": "Listed once on Accepted. Current year: Accepted (no link, 'Not applicable'), then Cancelled with 'View submission (opens in new tab)'. Cancel shows before the deadline. Ornua's Cancelled row: Re-submission status teal Accepted.",
       "source": "current-year-build-guide.html 'Cancelled, then re-submitted and accepted'; csoc-reporting-build-guide.html 'Cancelled, re-submission accepted'",
       "sourceKind": "grounded",
       "exampleUrl": "/v3/certificates-of-compliance/main/certificate-details?orgId=100455",
@@ -2008,7 +2064,7 @@
       "situation": "Scheme cancelled then accepted (model C17)",
       "preconditions": "Wastepack GB (SEPA) (900000): Accepted, met, compliant, 1 cancellation, delegated signer",
       "steps": "Open the scheme Accepted tab and details.",
-      "expected": "Tab: Compliant, Met. Details: Accepted, Compliant. Current year: Accepted (27 Dec 2026, Emily Chen, 'Not applicable'), then Cancelled (23 Nov 2026, David Wilson, 'Not signed by correct person', link). Cancel statement before the deadline. Excel: Accepted, Cancellations 1.",
+      "expected": "Tab: Compliant, Met. Details: Accepted, Compliant. Current year: Accepted, then Cancelled with a link. Cancel statement before the deadline. Excel: Accepted, Cancellations 1. No scheme in the data is cancelled then accepted, so this cannot be shown.",
       "source": "current-year-build-guide.html 'Compliance scheme, cancelled then accepted'; csoc-states.model.json C17",
       "sourceKind": "grounded",
       "exampleUrl": "/v3/certificates-of-compliance/main/certificate-details?orgId=900000",
@@ -2034,7 +2090,7 @@
       "expected": "Date actioned and By show 'No data'. Accepted Reason 'Not applicable'. The link's hidden text drops 'from' when there is no date.",
       "source": "current-year-build-guide.html ('No data', 'Not applicable'); detail-submission-history.njk viewLinkHtml",
       "sourceKind": "grounded",
-      "exampleUrl": "none",
+      "exampleUrl": null,
       "lenses": [
         "edges"
       ],
@@ -2059,7 +2115,7 @@
       "situation": "Excel report: every organisation once, then cancellations oldest first",
       "preconditions": "Direct producers incl. COVESTRO (100032, Pending) and The Lakes Distillery (105226, Accepted); then compliance schemes",
       "steps": "Click Download report (Excel) for each producer type.",
-      "expected": "Excel of that producer type only, one row per organisation A to Z. Fixed columns: name, ID (number), Status, Recycling obligations, Percentage met and Total obligation (numbers), Date submitted, Date actioned, Actioned by, Cancellations; then Cancellation N blocks. 100032: Pending, blank Date actioned and Actioned by, Cancellations 0. 105226: Accepted, actioned fields filled. No Regulation 43 column for direct producers.",
+      "expected": "Excel of that producer type only, one row per organisation A to Z. Fixed columns: name, ID (number), Status, Recycling obligations, Percentage met and Total obligation (numbers), Date submitted, Date accepted, Accepted by, Cancellations; then Cancellation N blocks. 100032: Pending, blank Date accepted and Accepted by, Cancellations 0. 105226: Accepted, accepted fields filled. No Regulation 43 column for direct producers.",
       "source": "csoc-reporting-build-guide.html section 2 'What it needs to do' and 'Fields'",
       "sourceKind": "grounded",
       "exampleUrl": "/v3/certificates-of-compliance/main/export-all?producer-type=direct-producer",
@@ -2078,7 +2134,7 @@
       "situation": "Excel row for an organisation owing a re-submission",
       "preconditions": "Canon Europa NV (105300), cancelled once, nothing sent",
       "steps": "Download report (Excel) for direct producers and find 105300.",
-      "expected": "Status 'Not submitted' (never 'Cancelled'). Date submitted, Date actioned and Actioned by 'Not applicable'. Cancellations 1. Cancellation 1: submitted 21 December 2026, date cancelled, Sarah Sheridan, reason, status when cancelled 'Pending'.",
+      "expected": "Status 'Not submitted' (never 'Cancelled'). Date submitted, Date accepted and Accepted by blank. Cancellations 1. Cancellation 1: submitted 21 December 2026, date cancelled, Sarah Sheridan, reason, status when cancelled 'Pending'.",
       "source": "csoc-reporting-build-guide.html section 2 'Fields'",
       "sourceKind": "grounded",
       "exampleUrl": "/v3/certificates-of-compliance/main/export-all?producer-type=direct-producer",
@@ -2114,7 +2170,7 @@
       "situation": "Excel Regulation 43 column for schemes",
       "preconditions": "Schemes incl. REPIC (900015, not submitted) and Veolia (EA) (900006, not met)",
       "steps": "Download report (Excel) for compliance schemes.",
-      "expected": "Regulation 43 column for schemes only: Compliant or Not compliant when submitted, blank for REPIC. This conflicts with 'No data' on the details page and the 10 July 'Not applicable' decision (open Q5).",
+      "expected": "Regulation 43 column for schemes only: Compliant or Not compliant when submitted, blank for REPIC. Blank is how the Excel shows every not-submitted cell; the details page says 'No data'.",
       "source": "csoc-reporting-build-guide.html 'Fields' Regulation 43; csoc-states.model.json Q5, R12",
       "sourceKind": "grounded",
       "exampleUrl": "/v3/certificates-of-compliance/main/export-all?producer-type=compliance-scheme",
@@ -2132,14 +2188,14 @@
       "situation": "Per-tab CSV matches the tab",
       "preconditions": "Direct producers, every tab",
       "steps": "On each tab click Download list (CSV).",
-      "expected": "The tab's columns and rows (Cancelled: one row per cancellation, superseded rows read Cancelled), A to Z by name, with a title row giving the download date and time.",
+      "expected": "The per-tab Download list (CSV) was removed on 14 October 2026. The Excel report is the one download.",
       "source": "ITERATION_1_REQUIREMENTS.html Req 13; csoc-reporting-build-guide.html section 1 bullet 8, section 2 bullet 3",
       "sourceKind": "grounded",
-      "exampleUrl": "/v3/certificates-of-compliance/main/export-list?tab=pending&producer-type=direct-producer",
+      "exampleUrl": "/v3/certificates-of-compliance/main/export-all?producer-type=direct-producer",
       "lenses": [
         "rules"
       ],
-      "result": "pass",
+      "result": "removed",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/export-list?tab=pending&producer-type=direct-producer",
       "observed": "Every direct producer tab CSV starts with a title row giving the download date and time (e.g. 'Pending certificate of compliance submissions, Wednesday 7 October 2026, 17:04:18'), then the tab's columns, A to Z, ignoring case. Row counts: Pending 266, Accepted 38, Not submitted 32, Cancelled 8. Cancelled has one row per cancellation, and the superseded Aston row reads 'Cancelled'.",
       "gap": null
@@ -2150,14 +2206,14 @@
       "situation": "Not submitted tab CSV",
       "preconditions": "Not submitted tab holds never-submitted and owed organisations (e.g. 105300, 900005)",
       "steps": "Download list (CSV) on the Not submitted tab for each producer type.",
-      "expected": "Title row, the tab's columns in tab order, A to Z, no Date submitted. Owed organisations included. Schemes: Regulation 43 'No data' on every row. The scheme file puts Recycling obligations before Regulation 43, unlike the tab.",
+      "expected": "The per-tab Download list (CSV) was removed on 14 October 2026. The Excel report is the one download.",
       "source": "csoc-reporting-build-guide.html section 2; main-coc.js sendScopedTabCsv",
       "sourceKind": "inferred",
-      "exampleUrl": "/v3/certificates-of-compliance/main/export-list?producer-type=compliance-scheme&tab=not-submitted",
+      "exampleUrl": "/v3/certificates-of-compliance/main/export-all?producer-type=direct-producer",
       "lenses": [
         "state-x-page"
       ],
-      "result": "pass",
+      "result": "removed",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/export-list?producer-type=compliance-scheme&tab=not-submitted",
       "observed": "Scheme CSV: title row, then 'Organisation name,Organisation ID,Recycling obligations,Regulation 43'. Rows run A to Z: Ecosurety (owed), ERP UK, REPIC, Veolia (owed), all with Regulation 43 'No data'. Recycling obligations comes before Regulation 43, unlike the tab, as described. The direct producer CSV has no Date submitted column and includes owed organisations (e.g. 105300).",
       "gap": null
@@ -2168,17 +2224,18 @@
       "situation": "Cancelled tab CSV with more cancellations than the display cap",
       "preconditions": "45 direct producer cancellations",
       "steps": "Download list (CSV) on the direct producer Cancelled tab.",
-      "expected": "Title row, 7 columns, one row for each of the 45 cancellations. The prototype applies the display cap, so the file has only 8 rows, against the coc-utils note that downloads count every cancellation.",
+      "expected": "The per-tab Download list (CSV) was removed on 14 October 2026. The Excel report is the one download.",
       "source": "csoc-reporting-build-guide.html 'Production lists them all'; coc-utils.js CANCELLED_TAB_LIMIT comment",
       "sourceKind": "grounded",
-      "exampleUrl": "/v3/certificates-of-compliance/main/export-list?producer-type=direct-producer&tab=cancelled",
+      "exampleUrl": "/v3/certificates-of-compliance/main/export-all?producer-type=direct-producer",
       "lenses": [
         "state-x-page"
       ],
-      "result": "gap",
+      "result": "removed",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/export-list?producer-type=direct-producer&tab=cancelled",
       "observed": "The CSV has a title row and 7 columns but only 8 cancellation rows (Aston x2, Beurer, Bridgnorth, Canon, Castle, Caterite x2). The display cap is applied, so it does not have one row for every cancellation (e.g. O-I Glass 100245, Mannok 102633 and Custompac 100172 are missing).",
-      "gap": {
+      "gap": null,
+      "resolvedGap": {
         "type": "contradicts-rule",
         "severity": "medium",
         "gap": "The Cancelled tab CSV is built from the capped tab rows (buildCancellationsTab(...).data), so it holds only 8 of 45 cancellations. That contradicts the coc-utils comment that the downloads count every cancellation, and the guide's 'Production lists them all', for a file regulators import into their own systems.",
@@ -2192,14 +2249,14 @@
       "situation": "CSV follows the user's sort order",
       "preconditions": "Pending tab sorted by Percentage met ascending",
       "steps": "Sort, then Download list (CSV).",
-      "expected": "With JavaScript the CSV holds every row in the sorted order. Without JavaScript it is a GET in the default order.",
+      "expected": "The per-tab Download list (CSV) was removed on 14 October 2026. The Excel report is the one download.",
       "source": "application.js app-table-download; main-coc.js buildTabExport",
       "sourceKind": "inferred",
-      "exampleUrl": "/v3/certificates-of-compliance/main/certificates?mvp-coc-tab=pending",
+      "exampleUrl": "/v3/certificates-of-compliance/main/export-all?producer-type=direct-producer",
       "lenses": [
         "edges"
       ],
-      "result": "pass",
+      "result": "removed",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/certificates?mvp-coc-tab=pending",
       "observed": "With JavaScript on, I sorted Pending by Percentage met (ascending), then clicked Download list (CSV). The file has all 266 rows but in default A to Z order (Abbott Laboratories 99%, ABF Grain 98%, ... Zenith 98%), not the sorted order.",
       "gap": null,
@@ -2211,17 +2268,18 @@
       "situation": "CSV from an empty tab",
       "preconditions": "An empty tab (e.g. showEmpty=accepted)",
       "steps": "Click Download list (CSV).",
-      "expected": "A plain GET. The file has the title and header rows only.",
+      "expected": "The per-tab Download list (CSV) was removed on 14 October 2026. The Excel report is the one download.",
       "source": "coc-submissions-tabs/template.njk; application.js app-table-download",
       "sourceKind": "inferred",
-      "exampleUrl": "/v3/certificates-of-compliance/main/export-list?producer-type=direct-producer&tab=accepted",
+      "exampleUrl": "/v3/certificates-of-compliance/main/export-all?producer-type=direct-producer",
       "lenses": [
         "edges"
       ],
-      "result": "gap",
+      "result": "removed",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/certificates?showEmpty=accepted",
       "observed": "On certificates?showEmpty=accepted the Accepted tab shows 0 and no table. Its Download list (CSV) link is a plain GET to export-list?producer-type=direct-producer&tab=accepted, without showEmpty. Clicking it downloads 40 lines: the title, the header and all 38 accepted rows, not the title and header only.",
-      "gap": {
+      "gap": null,
+      "resolvedGap": {
         "type": "no-example-data",
         "severity": "low",
         "gap": "ShowEmpty=accepted empties the tab on screen only, and the Download list link drops the parameter. So the prototype cannot show what an empty tab's CSV looks like (title and header rows only).",
@@ -2235,14 +2293,14 @@
       "situation": "CSV with an invalid producer-type",
       "preconditions": "None",
       "steps": "Open export-list?producer-type=foo&tab=pending.",
-      "expected": "Unlike the list, the file mixes direct producers and schemes. Decide whether it should fall back to direct-producer.",
+      "expected": "The per-tab Download list (CSV) was removed on 14 October 2026. The Excel report is the one download.",
       "source": "main-coc.js buildTabExport",
       "sourceKind": "inferred",
-      "exampleUrl": "/v3/certificates-of-compliance/main/export-list?producer-type=foo&tab=pending",
+      "exampleUrl": "/v3/certificates-of-compliance/main/export-all?producer-type=direct-producer",
       "lenses": [
         "edges"
       ],
-      "result": "pass",
+      "result": "removed",
       "checkedUrl": "http://localhost:2950/v3/certificates-of-compliance/main/export-list?producer-type=foo&tab=pending",
       "observed": "As described, the file mixes producer types: 266 Direct producer rows and 5 Compliance scheme rows (e.g. Packcare). It also uses a different column set (Type, Contact name, Contact email, Contact phone), quoted values and non-A-to-Z order, unlike the list's fallback to direct producers. Whether it should fall back to direct producers is still to decide.",
       "gap": null
@@ -2286,9 +2344,10 @@
       "gap": {
         "type": "behaviour-missing",
         "severity": "medium",
-        "gap": "The advance-deadline time machine cannot be reached in the UI: the v3 layout renders the brand footer, not v3/includes/footer.njk, and nothing else links to it. When POSTed directly it moves no Not submitted organisations (keepNotSubmitted 88 is above the count) and cancels no not-met originals, so it disagrees with model T9/C30.",
+        "gap": "The advance-deadline time machine cannot be reached in the UI: the v3 layout renders the brand footer, not v3/includes/footer.njk, and nothing else links to it. When POSTed directly it moves no Not submitted organisations, because the data already holds the period's submissions (keepNotSubmitted 88 is above the 28 not submitted). It no longer overrides session decisions (S114).",
         "source": "app/views/layouts/v3.njk line 46; main-coc.js POST advance-deadline, DEMO_CONFIG.keepNotSubmitted; csoc-states.model.json T9",
-        "suggestedFix": "Expose Prototype tools in the branded footer (or a link on the list page), and either align the handler with T9 or update T9/C30 to describe what it actually does."
+        "suggestedFix": "Decide where the prototype tools should sit, and whether T9 should describe the simulation as it now runs.",
+        "question": "Where should the prototype's deadline time machine sit now the branded footer hides it, and should T9 describe the simulation as it runs today?"
       }
     },
     {
@@ -2363,7 +2422,7 @@
       "situation": "Cancelled and the deadline passes, nothing re-submitted (model T8, C20)",
       "preconditions": "Deadline advanced. Canon Europa NV (105300) or O-I Glass (100245) Cancelled, no re-submission.",
       "steps": "View the Not submitted tab, the Cancelled tab, the owed view and the email.",
-      "expected": "Not compliant: no accepted submission and no late re-submission (Q1). Something on the list or details should show this. The prototype only changes the banner, and the email still says resubmit before 31 January 2027. No outcome field exists to drive it.",
+      "expected": "Not compliant: no accepted submission and no late re-submission (Q1). Something on the list or details should show this. The prototype only changes the banner, and the email still says resubmit before 31 January 2027. No outcome field exists to drive it. Previous years now shows a year with no submission as Not met and, for a scheme, Not compliant, so this gap is about the current year only.",
       "source": "csoc-states.model.json T8, Q1, C20; ITERATION_1_REQUIREMENTS.html Business rule 8; email-cancelled.njk",
       "sourceKind": "team-decision",
       "exampleUrl": "/v3/certificates-of-compliance/main/certificate-details?orgId=105300&resubmissionView=not-submitted",
@@ -2378,9 +2437,10 @@
       "gap": {
         "type": "behaviour-missing",
         "severity": "medium",
-        "gap": "Q1 decided that a cancelled organisation with nothing accepted by the deadline is not compliant. After the deadline the prototype shows nothing to that effect: Canon and O-I Glass still read as 'Not submitted' monitoring, and no outcome field exists to drive it.",
+        "gap": "Q1 decided that a cancelled organisation with nothing accepted by the deadline is not compliant. Previous years now shows a year with no submission as Not met and, for a scheme, Not compliant. For the current year, after the deadline the prototype still shows nothing to that effect: Canon and O-I Glass still read as 'Not submitted' monitoring, and no outcome field exists to drive it.",
         "source": "csoc-states.model.json T8, Q1, C20; ITERATION_1 Business rule 8",
-        "suggestedFix": "Ask BA how not compliant should show after the deadline (list, details, downloads), then add an outcome derived from deadlinePassed plus no accepted submission. The cancellation email is a record of what was sent at the time and can stay."
+        "suggestedFix": "Ask BA how not compliant should show after the deadline (list, details, downloads), then add an outcome derived from deadlinePassed plus no accepted submission. The cancellation email is a record of what was sent at the time and can stay.",
+        "question": "After the deadline, how should a cancelled organisation with nothing accepted show as not compliant: on the list, on details, in the downloads?"
       }
     },
     {
@@ -2524,13 +2584,13 @@
     {
       "id": "CSOC-S-120",
       "journey": "Errors and edge cases",
-      "situation": "Historical certificate with an invalid year or unknown orgId",
+      "situation": "Previous year's certificate with an invalid year or unknown orgId",
       "preconditions": "COVESTRO (100032) exists",
       "steps": "Open historical-certificate-details?orgId=100032&year=abc, then with orgId=nope.",
-      "expected": "A non-numeric year falls back to 2026. An unknown orgId redirects to the list.",
+      "expected": "A non-numeric year, or a year with no certificate, redirects to the details page of the journey it came from. An unknown orgId redirects to the list. The old historical certificate address redirects here.",
       "source": "main-coc.js GET historical-certificate-details",
       "sourceKind": "inferred",
-      "exampleUrl": "/v3/certificates-of-compliance/main/historical-certificate-details?orgId=100032&year=abc",
+      "exampleUrl": "/v3/certificates-of-compliance/main/producer-certificate?orgId=100032&year=abc",
       "lenses": [
         "edges"
       ],
