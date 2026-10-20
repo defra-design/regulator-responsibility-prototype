@@ -32,6 +32,9 @@
     main .govuk-table__caption { padding-bottom: 10px; }
     main .govuk-list > li { margin-bottom: 10px; }
     main .govuk-table__cell .govuk-body { font-size: inherit; line-height: inherit; }
+    main .govuk-table__head .govuk-table__header { position: sticky; top: 0; z-index: 1; background: #f3f2f1; }
+    /* A scrolling pane traps sticky headers inside it, so let the table overflow normally once it fits */
+    @media (min-width: 641px) { main .moj-scrollable-pane { overflow: visible; } }
   </style>
 </head>
 <body class="govuk-template__body app-doc">
