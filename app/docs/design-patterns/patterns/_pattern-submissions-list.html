@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <!-- Index metadata — read by the /docs listing. Keep these accurate. -->
+  <title>Submissions list</title>
+  <meta name="description" content="Give caseworkers one list of submissions or applications they can search, filter by status and sort, newest first.">
+  <meta name="artifact-type" content="reference">
+  <meta name="artifact-date" content="2026-10-20">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <!-- The real compiled GOV.UK Frontend + app stylesheet — same as the rest of the docs. -->
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="patterns" class="govuk-back-link">Patterns</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <!-- MoJ side navigation, not a bespoke one: it is the same job, and it
+               brings the responsive behaviour and GDS focus states with it. The
+               title is a `p`, not a heading — it sits above the `h1`. -->
+          <nav class="moj-side-navigation" aria-label="Design patterns">
+            <p class="moj-side-navigation__title"><a class="govuk-link" href="patterns">Patterns</a></p>
+            <ul class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="_pattern-submission-history">Submission history</a></li>
+              <li class="moj-side-navigation__item"><a href="_pattern-allocation">Allocation</a></li>
+              <li class="moj-side-navigation__item"><a href="_pattern-workload-overview">Workload overview</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--active"><a href="_pattern-submissions-list" aria-current="page">Submissions list</a></li>
+              <li class="moj-side-navigation__item"><a href="_pattern-make-a-decision">Make a decision</a></li>
+              <li class="moj-side-navigation__item"><a href="_pattern-empty-values">Empty values</a></li>
+              <li class="moj-side-navigation__item"><a href="_pattern-header-with-navigation">Header and service navigation</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+          <h1 class="govuk-heading-xl">Submissions list</h1>
+          <p class="govuk-body-l">The submissions list is where a caseworker finds work. It has a search, a tab for each status and a sortable table, with the newest submissions first.</p>
+
+          <h2 class="govuk-heading-l" id="example">Example</h2>
+          <p class="govuk-body">The admin user&rsquo;s registration submissions list. The search sits above the tabs, each tab shows its count, and the table opens sorted by date submitted, newest first.</p>
+          <div class="x-example">
+            <div class="x-example__bar">
+              <span class="x-example__label">Registration submissions list</span>
+              <a class="govuk-link" href="/v4/registration/index?persona=admin-user" target="_blank" rel="noopener">Open in new tab</a>
+            </div>
+            <iframe class="x-example__frame" src="/v4/registration/index?persona=admin-user" title="Registration submissions list" height="960" loading="lazy"></iframe>
+          </div>
+
+          <h2 class="govuk-heading-l" id="terminology">Submissions and applications</h2>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>&lsquo;submissions&rsquo; are data an organisation sends: registration, packaging data, organisation details and certificates of compliance</li>
+            <li>&lsquo;applications&rsquo; are people: approved and delegated persons</li>
+          </ul>
+          <p class="govuk-body">The pattern is the same for both. Only the word changes.</p>
+
+          <h2 class="govuk-heading-l" id="when-to-use">When to use this pattern</h2>
+          <p class="govuk-body">Use this pattern when caseworkers work through a queue of submissions or applications. For example:</p>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>when they need to find a submission by organisation name, ID or reference</li>
+            <li>when they need to see what is waiting for a decision and what has been decided</li>
+            <li>when they need to see their own work separately from the team&rsquo;s</li>
+          </ul>
+
+          <h2 class="govuk-heading-l" id="when-not-to-use">When not to use this pattern</h2>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>do not use it to show the history of one organisation &mdash; use the <a class="govuk-link" href="_pattern-submission-history">submission history</a> on its detail page</li>
+            <li>do not use it as a report &mdash; offer a download for that</li>
+          </ul>
+
+          <h2 class="govuk-heading-l" id="how-it-works">How it works</h2>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>put the search at the top of the page, above the tabs</li>
+            <li>give the admin user a tab for each status, such as Pending, Accepted and Rejected, or Pending, Queried, Granted, Refused and Cancelled for registration, with &lsquo;Assigned to me&rsquo; first</li>
+            <li>give the basic user two tabs for their own work: &lsquo;To action&rsquo; and &lsquo;Completed&rsquo;</li>
+            <li>show the count in each tab label</li>
+            <li>render every tab panel on the page and hide the inactive ones with <code>govuk-tabs__panel--hidden</code>, so the page works without JavaScript and a screenshot shows the whole list</li>
+            <li>make the table sortable with the MoJ sortable table, and wrap it in <code>moj-scrollable-pane</code> so it scrolls on its own on a narrow screen</li>
+            <li>give every link cell a <code>data-sort-value</code>, or the table sorts on the link&rsquo;s markup instead of its text</li>
+            <li>show 50 rows a page, with <code>data-paginate-rows="50"</code></li>
+            <li>sort by &lsquo;Date submitted&rsquo;, newest first, when the page opens</li>
+            <li>show every submission as its own row &mdash; a re-submission is a new row, not merged into the original</li>
+            <li>put the download above the tabs, because it downloads every tab, as a secondary button so it does not compete with Search &mdash; for the admin user only</li>
+          </ul>
+
+          <h3 class="govuk-heading-m" id="download-wording">Download wording</h3>
+          <p class="govuk-body">The download is worded four ways. We have not chosen one yet.</p>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>&lsquo;Download report (CSV)&rsquo; on registration, packaging data and organisation details (v4/registration/index.njk, v4/packaging-data/index.njk, v4/organisation-details/index.njk)</li>
+            <li>&lsquo;Download report (Excel)&rsquo; on certificates of compliance (v4/macros/coc-report-download/template.njk)</li>
+            <li>&lsquo;Download list (CSV)&rsquo; in the per-tab download that is still in the templates (v4/includes/allocation/submissions-tabs.njk, v4/macros/coc-cancelled-panel/template.njk)</li>
+            <li>&lsquo;Download report (spreadsheet)&rsquo; on the v3 certificates report pages (v3/certificates-of-compliance/main/includes/report-tables.njk)</li>
+          </ul>
+          <p class="govuk-body">The approved and delegated people list has no download. The date column is also headed &lsquo;Submission date and time&rsquo; on organisation details (v4/organisation-details/includes/submissions-tabs.njk).</p>
+
+          <div class="govuk-inset-text">
+            This pattern is used in registration, packaging data, organisation details, approved and delegated people, and certificates of compliance.
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+
+  <!-- govuk-frontend's own JS: the header menu button, the skip link and, on the
+       implementation page, the code tabs. Without it every tab panel renders
+       stacked, which is how govuk-tabs degrades. -->
+  <script type="module">
+    import { initAll } from '/plugin-assets/govuk-frontend/dist/govuk/govuk-frontend.min.js'
+    initAll()
+  </script>
+</body>
+</html>

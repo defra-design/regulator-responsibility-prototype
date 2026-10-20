@@ -52,6 +52,9 @@
               <li class="moj-side-navigation__item"><a href="_pattern-submission-history">Submission history</a></li>
               <li class="moj-side-navigation__item moj-side-navigation__item--active"><a href="_pattern-allocation" aria-current="page">Allocation</a></li>
               <li class="moj-side-navigation__item"><a href="_pattern-workload-overview">Workload overview</a></li>
+              <li class="moj-side-navigation__item"><a href="_pattern-submissions-list">Submissions list</a></li>
+              <li class="moj-side-navigation__item"><a href="_pattern-make-a-decision">Make a decision</a></li>
+              <li class="moj-side-navigation__item"><a href="_pattern-empty-values">Empty values</a></li>
               <li class="moj-side-navigation__item"><a href="_pattern-header-with-navigation">Header and service navigation</a></li>
             </ul>
           </nav>
@@ -66,9 +69,9 @@
           <div class="x-example">
             <div class="x-example__bar">
               <span class="x-example__label">Allocation on the certificates list</span>
-              <a class="govuk-link" href="/v3/certificates-of-compliance/allocation/admin-user/certificates#pending" target="_blank" rel="noopener">Open in new tab</a>
+              <a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates#pending" target="_blank" rel="noopener">Open in new tab</a>
             </div>
-            <iframe class="x-example__frame" src="/v3/certificates-of-compliance/allocation/admin-user/certificates#pending" title="Allocation on the team lead certificates list" height="900" loading="lazy"></iframe>
+            <iframe class="x-example__frame" src="/v4/certificates-of-compliance/admin-user/certificates#pending" title="Allocation on the team lead certificates list" height="900" loading="lazy"></iframe>
           </div>
 
           <h2 class="govuk-heading-l" id="actions">The three actions</h2>
@@ -102,10 +105,12 @@
             <li>make Assign the primary action and let Assign to me and Unassign sit beside it, so the common case is the obvious one</li>
             <li>show an &lsquo;Assigned to&rsquo; column, so the team can see who has what without leaving the list</li>
             <li>keep an allocation summary above the list, so whoever is distributing work can see what is left to allocate before they start</li>
+            <li>put an &lsquo;Assigned to me&rsquo; tab first, for the cases the team lead holds themselves</li>
+            <li>to share out a batch in one go, the Assign button in the summary opens a page where the team lead enters how many pending submissions each caseworker gets, then a page to review the split before they confirm (v4/includes/allocation/distribute-settings.njk, v4/includes/allocation/distribute-review.njk)</li>
           </ul>
 
           <div class="govuk-inset-text">
-            This pattern is used in the certificates of compliance journey, where regulators share the work of reviewing certificates by a deadline.
+            This pattern is used in the registration, packaging data, organisation details, approved and delegated people, and certificates of compliance journeys, where regulators share the work of reviewing submissions and applications.
           </div>
         </div>
 
