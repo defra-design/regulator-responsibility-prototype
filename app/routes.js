@@ -951,7 +951,7 @@ const DOCS_STREAMS = {
       title: 'MVP',
       // Listed first in the stream, ahead of the type tables
       sections: [
-        { title: 'Scenarios and states', docs: ['csoc-states', 'csoc-scenarios-and-gaps', 'csoc-scenarios'] }
+        { title: 'Audits', docs: ['csoc-states', 'csoc-scenarios-and-gaps', 'csoc-scenarios'] }
       ],
       docs: [
         'ITERATION_1_REQUIREMENTS',
@@ -1048,7 +1048,13 @@ function groupTopicByStream (topicSlug, types) {
           })
         };
       });
-    return { title: title, types: sections.concat(streamTypes).filter(function (t) { return t.docs.length; }) };
+    // A section titled like a type table joins that table, its docs first
+    const merged = sections.filter(function (s) {
+      const type = streamTypes.find(function (t) { return t.title === s.title; });
+      if (type) type.docs = s.docs.concat(type.docs);
+      return !type;
+    });
+    return { title: title, types: merged.concat(streamTypes).filter(function (t) { return t.docs.length; }) };
   }).filter(function (s) { return s.types.length; });
 }
 
