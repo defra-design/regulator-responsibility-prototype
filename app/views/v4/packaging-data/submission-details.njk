@@ -228,6 +228,13 @@
       rows: baseRows
     }) }}
 
+    {% from "v4/macros/submission-history/macro.njk" import submissionHistory %}
+    {{ submissionHistory({
+      currentYear: history.currentYear,
+      previousYears: history.previousYears,
+      downloadHref: downloadUrl
+    }) }}
+
     {# 2.1: the decision is gated by allocation — the admin user can decide any
        case, a basic user only one assigned to them (allocation.canDecide). #}
     {% if submission.displayStatus == "Pending" and allocation.canDecide %}

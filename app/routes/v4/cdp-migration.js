@@ -92,6 +92,7 @@ var decisions = require('../../lib/state/decisions')
 var enrichCertificates = require('../../lib/data/certificates').enrichCertificates
 // Each regulator's pools hold only the producers in its own nation.
 var inRegulatorPool = require('../../lib/v4/regulator-nation').inRegulatorPool
+var submissionHistory = require('../../lib/v4/submission-history')
 var APPLICATION_TYPE_LABELS = applications.APPLICATION_TYPE_LABELS
 
 // Registration statuses are Pending, Queried, Granted, Refused — distinct from
@@ -1790,7 +1791,17 @@ function registerCdpMigrationRoutes (router) {
     var family = [row].concat(registrations.resubmissionRowsOf(row.refNumber).map(function (r) {
       return Object.assign({}, r, { displayStatus: r.registrationStatus })
     }))
-    var submission = withFormattedFees(withStatusOverrides(family, req)[0])
+    var decided = withStatusOverrides(family, req)
+    var submission = withFormattedFees(decided[0])
+
+    // History lists the whole family, so a re-submission's page shows its
+    // original too.
+    var originalRef = match.record.originalRef
+    var historyFamily = originalRef
+      ? withStatusOverrides([findRegistrationByRef(originalRef, req.query.size).record]
+        .concat(registrations.resubmissionRowsOf(originalRef))
+        .map(function (r) { return Object.assign({}, r, { displayStatus: r.registrationStatus }) }), req)
+      : decided
     var ref = submission.refNumber
 
     var grantSuccess = req.session.data[REG_SESSION.GRANT_SUCCESS] === ref
@@ -1806,6 +1817,7 @@ function registerCdpMigrationRoutes (router) {
       detailsBase: REG_DETAILS_BASE,
       listUrl: REG_LIST_URL,
       downloadUrl: '/public/submission-files/organisation-details/' + fileName,
+      history: submissionHistory.registrationHistory(historyFamily, REGISTRATION_TAG_CLASSES),
       grantSuccess: grantSuccess,
       querySuccess: querySuccess,
       refuseSuccess: refuseSuccess,
@@ -2247,6 +2259,7 @@ function registerCdpMigrationRoutes (router) {
       listUrl: pdListUrlFor(submission),
       downloadUrl: '/public/submission-files/packaging-data/' +
         (PACKAGING_EXAMPLE_FILES[submission.typeLabel] || PACKAGING_EXAMPLE_FILES['Large producer']),
+      history: submissionHistory.packagingHistory(submission, PACKAGING_TAG_CLASSES),
       acceptSuccess: acceptSuccess,
       rejectSuccess: rejectSuccess,
       version: version

@@ -317,6 +317,14 @@
       rows: summaryRows
     }) }}
 
+    {% from "v4/macros/submission-history/macro.njk" import submissionHistory %}
+    {{ submissionHistory({
+      currentYear: history.currentYear,
+      previousYears: history.previousYears,
+      showReference: true,
+      downloadHref: downloadUrl
+    }) }}
+
     {# The card shell is written out rather than passed to the macro so the
        offline payment box sits inside the card, as it does on the live
        service. The rows themselves are still the macro's. #}
