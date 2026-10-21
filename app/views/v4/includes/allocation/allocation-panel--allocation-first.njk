@@ -84,7 +84,11 @@
             {% endfor %}
             {% if wf.workloadRowAction %}
               <td class="govuk-table__cell">
-                <a class="govuk-link govuk-link--no-visited-state" href="{{ assignCountBase }}?member={{ cw.id }}&{{ wf.subNav.param }}={{ subNavValue }}">Assign<span class="govuk-visually-hidden"> to {{ cw.name }}</span></a>
+                {# Someone outside this producer type's team holds some of its
+                   cases, but can't be assigned more from here. #}
+                {% if not cw.outsideRoster %}
+                  <a class="govuk-link govuk-link--no-visited-state" href="{{ assignCountBase }}?member={{ cw.id }}&amp;{{ wf.subNav.param }}={{ subNavValue }}">Assign<span class="govuk-visually-hidden"> to {{ cw.name }}</span></a>
+                {% endif %}
               </td>
             {% endif %}
           </tr>

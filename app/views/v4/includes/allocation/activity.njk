@@ -21,19 +21,11 @@
                      named wf.idParam (orgId where no workflow is given)
      showViewColumn  render the third column linking each event to the
                      submission it was taken on
-     commentError
+     commentError    shows the message by the note field; the summary is in
+                     detail-body.njk, at the top of the page
    ============================================================ #}
 
 <h2 class="govuk-heading-m" id="case-notes">{{ wf.activityHeading or "Submission history" }}</h2>
-
-{% if commentError %}
-  {{ govukErrorSummary({
-    titleText: "There is a problem",
-    errorList: [
-      { text: "Enter a note", href: "#comment-text" }
-    ]
-  }) }}
-{% endif %}
 
 <form method="post" action="{{ addCommentUrl }}" novalidate>
   <input type="hidden" name="{{ wf.idParam or 'orgId' }}" value="{{ recordId }}">

@@ -55,7 +55,8 @@
 
   <p class="govuk-!-margin-bottom-3">All values are in tonnes.</p>
 
-  <div class="moj-scrollable-pane" role="region" tabindex="0">
+  {# Named by the "Recycling obligations" heading in detail-body.njk #}
+  <div class="moj-scrollable-pane" role="region" tabindex="0" aria-labelledby="recycling-obligations-heading">
     {{ govukTable({
       head: [
         { text: "Material" },
@@ -143,9 +144,9 @@
       ]
     ] %}
 
-    <h3 class="govuk-heading-s govuk-!-margin-top-8">Glass recycling obligation breakdown</h3>
+    <h3 class="govuk-heading-s govuk-!-margin-top-8" id="glass-breakdown-heading">Glass recycling obligation breakdown</h3>
 
-    <div class="moj-scrollable-pane" role="region" tabindex="0">
+    <div class="moj-scrollable-pane" role="region" tabindex="0" aria-labelledby="glass-breakdown-heading">
       {{ govukTable({
         head: [
           { text: "Material" },

@@ -4,6 +4,8 @@
    settled 13 October 2026.
 
    Expects: reviewData [{ name, casesToAssign }], totalToAssign,
+            shortfall — how many of the counts set can no longer be met,
+            because others assigned those submissions meanwhile
             settingsHref, formAction
    ============================================================ #}
 {% extends "layouts/" + version + ".njk" %}
@@ -36,6 +38,13 @@
         {% endif %}
       {% endfor %}
 
+      {# Shown before Confirm, so the counts can be changed. #}
+      {% if shortfall %}
+        {{ govukWarningText({
+          html: shortfall + ' submission' + ('s have' if shortfall != 1 else ' has') + ' been assigned to someone else since you set the numbers, so ' + totalToAssign + ' will be assigned. <a class="govuk-link" href="' + settingsHref + '">Change the numbers</a> if you need to.'
+        }) }}
+      {% endif %}
+
       {% if reviewRows.length > 0 %}
         <div class="moj-scrollable-pane" role="region" tabindex="0">
           {{ govukTable({
@@ -53,7 +62,7 @@
         <form action="{{ formAction }}" method="post">
           {{ govukButton({ text: "Confirm" }) }}
         </form>
-      {% else %}
+      {% elif not shortfall %}
         {# Only reachable on a journey whose settings step does not validate
            the counts; the certificates journey never lands here. #}
         <h2 class="govuk-heading-m">Nothing to assign yet</h2>

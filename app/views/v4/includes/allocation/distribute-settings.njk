@@ -4,16 +4,17 @@
    settled 13 October 2026.
 
    Expects:
-     teamMembers      [{ id, name, currentWorkload }]
+     teamMembers      [{ id, name, currentWorkload, value }]
      unallocatedCount
-     distributeError  'empty' | 'too-many' — one-shot flag the POST sets when
-                      the counts did not add up
+     errors           { summary, group, fields: { <member id>: text } } — set
+                      by the POST when a count is not a whole number, or the
+                      counts do not add up
      formAction, backHref
    ============================================================ #}
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  Bulk assign submissions – pEPR case management – GOV.UK
+  {% if errors %}Error: {% endif %}Bulk assign submissions – pEPR case management – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -24,21 +25,14 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form action="{{ formAction }}" method="post">
+      <form action="{{ formAction }}" method="post" novalidate>
 
         {% if teamMembers and teamMembers.length > 0 and unallocatedCount > 0 %}
 
-          {% if distributeError %}
-            {% if distributeError == 'too-many' %}
-              {% set distributeErrorText = "You can only assign " + unallocatedCount + " submission" + ("" if unallocatedCount == 1 else "s") + " total" %}
-            {% else %}
-              {% set distributeErrorText = "Assign at least one submission to a basic user" %}
-            {% endif %}
+          {% if errors %}
             {{ govukErrorSummary({
               titleText: "There is a problem",
-              errorList: [
-                { text: distributeErrorText, href: "#count-" + teamMembers[0].id }
-              ]
+              errorList: errors.summary
             }) }}
           {% endif %}
 
@@ -47,6 +41,15 @@
           <p class="govuk-body-l govuk-!-margin-bottom-6" aria-live="polite" aria-atomic="true" id="distribute-remaining-counter">
             <strong>{{ unallocatedCount }}</strong> of {{ unallocatedCount }} left to assign
           </p>
+
+          {# A total that does not add up is an error on the whole group of
+             counts, so the message sits above the table in an error group. #}
+          {% if errors and errors.group %}
+            <div class="govuk-form-group govuk-form-group--error">
+              <p class="govuk-error-message" id="distribute-counts-error">
+                <span class="govuk-visually-hidden">Error:</span> {{ errors.group }}
+              </p>
+          {% endif %}
 
           <div class="moj-scrollable-pane" role="region" tabindex="0">
             <table class="govuk-table">
@@ -63,14 +66,25 @@
                   <tr class="govuk-table__row">
                     <td class="govuk-table__cell">{{ member.name }}</td>
                     <td class="govuk-table__cell govuk-table__cell--numeric">{{ member.currentWorkload }}</td>
-                    <td class="govuk-table__cell govuk-table__cell--numeric">
-                      <input class="govuk-input govuk-input--width-3" id="count-{{ member.id }}" name="count-{{ member.id }}" type="number" value="0" min="0" inputmode="numeric" spellcheck="false" aria-label="Submissions to assign to {{ member.name }}" data-distribute-count-input>
+                    {% set _fieldError = errors.fields[member.id] if errors and errors.fields else null %}
+                    {% set _describedBy = ("count-" + member.id + "-error " if _fieldError else "") + ("distribute-counts-error" if errors and errors.group else "") %}
+                    <td class="govuk-table__cell govuk-table__cell--numeric{% if _fieldError %} govuk-form-group--error{% endif %}">
+                      {% if _fieldError %}
+                        <p class="govuk-error-message" id="count-{{ member.id }}-error">
+                          <span class="govuk-visually-hidden">Error:</span> {{ _fieldError }}
+                        </p>
+                      {% endif %}
+                      <input class="govuk-input govuk-input--width-3{% if _fieldError %} govuk-input--error{% endif %}" id="count-{{ member.id }}" name="count-{{ member.id }}" type="text" value="{{ member.value }}" inputmode="numeric" spellcheck="false" aria-label="Submissions to assign to {{ member.name }}"{% if _describedBy %} aria-describedby="{{ _describedBy | trim }}"{% endif %} data-distribute-count-input>
                     </td>
                   </tr>
                 {% endfor %}
               </tbody>
             </table>
           </div>
+
+          {% if errors and errors.group %}
+            </div>
+          {% endif %}
 
           {{ govukButton({ text: "Continue" }) }}
 
@@ -101,6 +115,7 @@
             counter.innerHTML = '<strong>' + remaining + '</strong> of ' + total + ' left to assign';
           }
           inputs.forEach(function(input) { input.addEventListener('input', update); });
+          update();
         })();
       </script>
 

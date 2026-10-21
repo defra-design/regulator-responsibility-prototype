@@ -1,0 +1,1981 @@
+{
+ "generated": "2026-10-21",
+ "scope": "v4 CSoC allocation: admin user and basic user lists, assign, assign to me, unassign, assign by count, bulk assign, and deciding a case as a basic user",
+ "doc": {
+  "title": "CSoC allocation scenarios and gaps (v4)",
+  "description": "Every allocation scenario on the v4 certificates and statements of compliance lists, whether the prototype handles it, and what is missing.",
+  "caption": "Certificates and statements of compliance",
+  "heading": "Allocation scenarios and gaps",
+  "idPrefix": "CSA-",
+  "summary": [
+   "Allocation on the v4 certificates lists: the <a class=\"govuk-link\" href=\"/v4/certificates-of-compliance/admin-user/certificates?tab=pending\">admin user list</a> and the <a class=\"govuk-link\" href=\"/v4/certificates-of-compliance/basic-user/certificates\">basic user list</a>, and the pages they lead to. Reviewing and deciding a certificate is covered by the <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/audits/csoc-scenarios-and-gaps\">CSoC scenarios and gaps</a>.",
+   "Checked on 20 October 2026. Re-checked on 21 October 2026: 13 gaps fixed, and three settled by team decisions."
+  ],
+  "method": [
+   "Requirements came from the <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements\">allocation roles and requirements</a> (TL, CW and DR IDs), the user needs log, v4's VERSION.md and the team's recorded decisions.",
+   "Four separate reviews listed scenarios: each journey, each allocation state on each page, edge cases, and each requirement and rule.",
+   "Each scenario was tried in the running prototype in a fresh session, as the admin user and the basic user.",
+   "A second review tried to disprove each gap. Only those that held up are listed."
+  ],
+  "footnote": "Checked against the prototype on 20 October 2026 and again on 21 October 2026.",
+  "chrome": {
+   "slot": "<!-- docs-chrome -->",
+   "phaseTag": "Notes and thinking",
+   "backLink": {
+    "href": "/docs",
+    "text": "All notes"
+   },
+   "printHide": ".defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer"
+  },
+  "slug": "v4-csoc-allocation-scenarios-and-gaps"
+ },
+ "scenarios": [
+  {
+   "id": "CSA-S-001",
+   "journey": "Allocation panel",
+   "situation": "Admin user lands on the list and sees what is left to assign and each basic user's caseload",
+   "preconditions": "Fresh session, admin user, direct producers",
+   "steps": "Open the admin user list",
+   "expected": "Panel shows To assign and Assigned counts that add up to the Pending tab total, an Assign link to bulk assign, and a Team workload row per basic user with Not submitted, Pending, Accepted and an 'Assign to <name>' link, plus an 'Assigned to me' row and a Total row",
+   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02 (new work is the unassigned work), TL-05; app/routes/v4/certificates-of-compliance.js buildListPageData / GET admin-user/certificates (~1692); app/docs/caseworking/research/_user-needs.json (rendered at /docs/caseworking/research/regulator-user-needs) CWM-15 (Partly), CWM-17",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=pending",
+   "lenses": [
+    "journeys",
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=pending",
+   "observed": "200. To assign 279 + Assigned 65 = Pending (344). Ten basic users listed with counts and an Assign link each; 'Assigned to me' and Total rows shown.",
+   "gap": null,
+   "requirementId": "CWM-17"
+  },
+  {
+   "id": "CSA-S-002",
+   "journey": "Allocation panel",
+   "situation": "Direct producers: To assign and Assigned add up to the Pending tab, and the Team workload Pending total matches Assigned",
+   "preconditions": "Fresh session, admin user, direct producers",
+   "steps": "Open the admin list on the Pending tab. Read To assign, Assigned, the Pending tab count and the Team workload Total row.",
+   "expected": "To assign + Assigned = Pending tab count. Team workload Pending column total (including the 'Assigned to me' row) = Assigned.",
+   "source": "app/routes/v4/certificates-of-compliance.js buildListPageData (line 867, toAllocate/inProgress ~952); allocation-panel--allocation-first.njk header comment",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?tab=pending",
+   "lenses": [
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?tab=pending",
+   "observed": "To assign 279 + Assigned 65 = Pending (344). Workload Pending total 65. Held after every assign, unassign, distribute and assign-by-count in the session (for example 267 + 73 = 340).",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-003",
+   "journey": "Allocation panel",
+   "situation": "Compliance schemes: panel, tabs and workload agree",
+   "preconditions": "Fresh session, admin user, compliance schemes",
+   "steps": "Open the admin list with producer-type=compliance-scheme.",
+   "expected": "To assign + Assigned = Pending. Workload Pending total = Assigned. Every person who holds a scheme has a row.",
+   "source": "app/routes/v4/certificates-of-compliance.js renderTeamLeadCerts, 'otherHolders' (lines ~1460-1485)",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme&tab=pending",
+   "lenses": [
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme&tab=pending",
+   "observed": "To assign 8 + Assigned 9 = Pending 17. Workload total 9. Sarah Sheridan (from the direct producer team) appears because she holds 5 schemes.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-004",
+   "journey": "Allocation panel",
+   "situation": "A cancelled-then-re-submitted case waiting in Pending can be told apart from an original when assigning",
+   "preconditions": "Custompac Limited (100172) and HERO UK FOODS (100167) were cancelled and have re-submitted (Pending, unassigned)",
+   "steps": "Look at their rows on the Pending tab and on the assign picker.",
+   "expected": "The admin user can tell the row is a re-submission, and can see who cancelled the original so it can go back to the same person (CWM-03).",
+   "source": "app/docs/cdp-across-journeys/design-options/resubmissions-with-allocation-design-options.html (problem statement, and the option naming who decided the original). Written for registration, so applying it to CSoC is inferred",
+   "sourceKind": "inferred",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?tab=pending",
+   "lenses": [
+    "state-x-page"
+   ],
+   "result": "gap",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?tab=pending",
+   "observed": "Both rows look like any other Pending row: Unassigned, no marker, no previous decider. The previous cancellations only show on the Cancelled tab and in the details activity.",
+   "gap": {
+    "type": "rule-unclear",
+    "severity": "low",
+    "gap": "The re-submissions design options doc covers registration and packaging data only (line 87). Nobody has decided whether CSoC re-submissions in Pending need a marker or the name of whoever cancelled the original.",
+    "source": "resubmissions-with-allocation-design-options.html",
+    "suggestedFix": "Decide whether the re-submissions option applies to CSoC. If it does, add a marker and the previous decider to the row or the picker.",
+    "question": "Should the re-submission marker and 'decided by' treatment be extended to CSoC re-submissions, which the doc currently leaves out?"
+   }
+  },
+  {
+   "id": "CSA-S-005",
+   "journey": "Allocation panel",
+   "situation": "Cancelled tab rows are records only, with no allocation controls",
+   "preconditions": "Admin user",
+   "steps": "Open the Cancelled tab.",
+   "expected": "No checkboxes or Assign buttons. Each row links to the cancelled-submission snapshot (a documented v3 main link).",
+   "source": "allocation-workflows.js tabs comment; VERSION.md 'Links that still open v3 pages'",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?tab=cancelled",
+   "lenses": [
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?tab=cancelled",
+   "observed": "No checkboxes. Rows link to /v3/certificates-of-compliance/main/cancelled-submission, as documented.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-006",
+   "journey": "Allocation panel",
+   "situation": "Admin has nothing in \"Assigned to me\".",
+   "preconditions": "Admin unassigns their own cases.",
+   "steps": "Open the Assigned to me tab.",
+   "expected": "Clear empty state: count of 0 and no empty table or buttons.",
+   "source": "app/lib/v4/allocation-workflows.js line 189 (emptyText deliberately a space)",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?tab=mine#mine",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?tab=mine",
+   "observed": "\"0 assigned to you\", no table, no buttons. An empty paragraph is rendered (deliberate blank empty text).",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-007",
+   "journey": "Allocation panel",
+   "situation": "Admin user sees which cases are assigned and to whom",
+   "preconditions": "Fresh isolated session (own cookie jar), seeded allocations",
+   "steps": "Open the admin user list, Pending tab",
+   "expected": "TL-01: \"The admin user can view a list of cases which are assigned/unassigned, so they can see what cases are allocated to whom\"",
+   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html line 294 (TL-01); app/routes/v4/certificates-of-compliance.js renderTeamLeadCerts ~1443; app/docs/caseworking/research/_user-needs.json (rendered at /docs/caseworking/research/regulator-user-needs) CWM-16",
+   "sourceKind": "grounded",
+   "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending",
+   "observed": "Panel shows To assign 279 / Assigned 65; every status tab has an \"Assigned to\" column reading a name or \"Unassigned\" (text, not colour).",
+   "gap": null,
+   "requirementId": "TL-01"
+  },
+  {
+   "id": "CSA-S-008",
+   "journey": "Allocation panel",
+   "situation": "New work is the unassigned work",
+   "preconditions": "Fresh isolated session (own cookie jar), seeded allocations",
+   "steps": "Open the admin list; read the To assign figure and Unassigned rows",
+   "expected": "TL-02: \"The admin user can view/differentiate new cases, so they can delegate the work to basic users\" - met by team decision \"New work is the unassigned work\" (6 Jul 2026)",
+   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html line 363 (Scope and decisions)",
+   "sourceKind": "team-decision",
+   "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending",
+   "observed": "To assign count and \"Unassigned\" in the Assigned to column identify new work. No \"new since last visit\" marker, as decided.",
+   "gap": null,
+   "requirementId": "TL-02"
+  },
+  {
+   "id": "CSA-S-009",
+   "journey": "Allocation panel",
+   "situation": "Admin user checks the workload across basic users",
+   "preconditions": "Fresh isolated session (own cookie jar), seeded allocations",
+   "steps": "Read the Team workload table; open the Assign picker; open Assign to <name>; open the bulk Assign screen",
+   "expected": "TL-05: \"The admin user can view an overview of the current case workload across basic users, so they can ensure an even workload\"",
+   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html line 298 (TL-05); app/routes/v4/certificates-of-compliance.js ~1460-1512, buildAssignPickerLocals ~1980, buildAssignCountLocals ~2080, distribute-settings ~3206; app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-05; app/routes/v4/certificates-of-compliance.js buildAssignPickerLocals awaitingReview (~1990-2005), distribute-settings totalAllocated (~3236); app/routes/v4/certificates-of-compliance.js distribute-settings currentWorkload = totalAllocated (line 3240) vs panel per-status columns",
+   "sourceKind": "grounded",
+   "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending",
+   "lenses": [
+    "rules",
+    "journeys",
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending",
+   "observed": "Sarah Sheridan reads 16 on the picker, assign by count and bulk assign, the total of her Team workload row (0, 10 and 6).",
+   "gap": null,
+   "requirementId": "TL-05",
+   "resolvedGap": {
+    "type": "rule-unclear",
+    "severity": "medium",
+    "gap": "Workload figure for one basic user differs across the panel, assign picker, assign-by-count and bulk assign screens, so an admin cannot reliably balance work.",
+    "source": "app/routes/v4/certificates-of-compliance.js buildAssignPickerLocals (no producer-type filter, awaitingReview) vs distribute-settings (totalAllocated) vs panel (per-status columns)",
+    "suggestedFix": "Use one workload measure (pending awaiting review, current producer type) on every allocation screen, labelled the same way.",
+    "question": "Which figure is \"workload\": pending awaiting review, or everything held?"
+   },
+   "fixed": {
+    "date": "2026-10-21",
+    "how": "Team decision, 21 October 2026: workload is everything assigned to the person, broken down by state in Team workload. The picker, assign by count and bulk assign now all show that total, for the producer type being assigned."
+   }
+  },
+  {
+   "id": "CSA-S-010",
+   "journey": "Allocation panel",
+   "situation": "Allocation state kept distinct from review status",
+   "preconditions": "Fresh isolated session (own cookie jar), seeded allocations",
+   "steps": "Compare the status tabs, Assigned to column and Team workload table",
+   "expected": "\"Keep allocation ... and submission/review status ... as separate concerns in the UI. Don't mix allocation metrics and status metrics in the same panel.\"",
+   "source": "memory/feedback-allocation-vs-status.md; app/views/v4/includes/allocation/allocation-panel--allocation-first.njk lines 41-93",
+   "sourceKind": "team-decision",
+   "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending",
+   "observed": "Status lives in the tabs and allocation in its own column, as required. But the allocation panel's Team workload table is \"Caseload by basic user and submission status\", with Not submitted / Pending / Accepted columns per person - allocation and status counts in one panel.",
+   "gap": null,
+   "notAGap": "The feedback note is about the self-allocation preassigned queue and links to project-coc-allocation-preassigned. On the admin/basic model, Team workload is the agreed TL-05 surface, marked Met in allocation-roles-and-requirements.html:298 and described as part of the panel in VERSION.md:88-89. The 13 Oct 2026 cross-process pass (memory project-shared-allocation-components.md:58-71) settled its column header and its row action across all four processes."
+  },
+  {
+   "id": "CSA-S-011",
+   "journey": "Allocation panel",
+   "situation": "Admin user sees who holds a case from its details page",
+   "preconditions": "Case assigned to someone",
+   "steps": "Open the case details page as the admin user",
+   "expected": "CWM-05: \"to easily view the details of a submission, that I can assess how to allocate it\"",
+   "source": "app/docs/caseworking/research/_user-needs.json (rendered at /docs/caseworking/research/regulator-user-needs) CWM-05; RD line 337; allocation-roles-and-requirements.html TL-03; v4/includes/detail-body.njk (no allocation fields); app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-03 (view details to prioritise), TL-11 (actions timestamped); app/routes/v4/certificates-of-compliance.js buildActivityFor records only unassign events (~547)",
+   "sourceKind": "inferred",
+   "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032",
+   "lenses": [
+    "rules",
+    "state-x-page",
+    "journeys"
+   ],
+   "result": "gap",
+   "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032",
+   "observed": "Details page shows no assignee and no assign/unassign controls; who holds the case is only visible on the list.",
+   "gap": {
+    "type": "behaviour-missing",
+    "severity": "low",
+    "gap": "Case details do not show who the case is assigned to, so an admin assessing how to allocate has to go back to the list.",
+    "source": "app/docs/caseworking/research/_user-needs.json (rendered at /docs/caseworking/research/regulator-user-needs) CWM-05",
+    "suggestedFix": "Add an \"Assigned to\" row to the details summary (read-only is enough).",
+    "question": "Does the admin need to assign from the details page, or is the list enough?"
+   },
+   "requirementId": "CWM-05"
+  },
+  {
+   "id": "CSA-S-012",
+   "journey": "Allocation panel",
+   "situation": "Known allocation needs not covered",
+   "preconditions": "-",
+   "steps": "-",
+   "expected": "CWM-01 notification of new work; CWM-03 who last worked a producer; CWM-11/CWM-14 priority; CWM-06/CWM-18 area allocation and workload",
+   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html \"Gaps and deferred needs\"; app/docs/caseworking/research/_user-needs.json (rendered at /docs/caseworking/research/regulator-user-needs)",
+   "sourceKind": "grounded",
+   "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending",
+   "observed": "None of these appear in v4 CSoC allocation. All are already documented as not covered or deferred in the requirements doc.",
+   "gap": null,
+   "requirementId": "CWM-01",
+   "notAGap": "These needs are already recorded as not covered or deferred in the allocation requirements doc, so they are known scope, not a gap in this feature."
+  },
+  {
+   "id": "CSA-S-013",
+   "journey": "Assign",
+   "situation": "Admin user assigns selected pending rows to a basic user",
+   "preconditions": "Two unassigned pending rows (COVESTRO 100032, Goedhuis Waddesdon 111491)",
+   "steps": "Tick both rows on the Pending tab, press 'Assign selected pending submissions', choose James Cooper, press Confirm",
+   "expected": "Picker page lists the 2 selected rows and every basic user; on Confirm the list returns with a success banner '2 submissions assigned to James Cooper', both rows show James Cooper, To assign drops by 2 and James's Pending count rises by 2",
+   "source": "app/routes/v4/certificates-of-compliance.js POST/GET admin-user/assign-to-basic-user and /confirm (~1952-2075); app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-06, TL-07; app/routes/v4/certificates-of-compliance.js POST admin-user/assign-to-basic-user and /confirm (lines 1952-2067); TL-06/TL-07 in allocation-roles-and-requirements.html; app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html line 299 (TL-06); app/routes/v4/certificates-of-compliance.js ~1952-2075",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/assign-to-basic-user",
+   "lenses": [
+    "journeys",
+    "state-x-page",
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/assign-to-basic-user",
+   "observed": "Picker showed 'Who do you want to assign these 2 submissions to?' with the two rows. Confirm redirected with banner '2 submissions assigned to James Cooper'; rows read James Cooper; To assign 279→277, James Pending 6→8.",
+   "gap": null,
+   "requirementId": "TL-06"
+  },
+  {
+   "id": "CSA-S-014",
+   "journey": "Assign",
+   "situation": "Admin user presses Confirm on the picker without choosing anyone",
+   "preconditions": "On the picker with rows in flight",
+   "steps": "Press Confirm with no radio chosen",
+   "expected": "Page re-shows with an error summary and inline error 'Select a basic user'; selection kept",
+   "source": "app/routes/v4/certificates-of-compliance.js POST admin-user/assign-to-basic-user/confirm (~2028-2050)",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/assign-to-basic-user",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/assign-to-basic-user",
+   "observed": "200 with 'There is a problem – Select a basic user' and inline error; the two rows still listed.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-015",
+   "journey": "Assign",
+   "situation": "Admin user goes back or cancels from the picker",
+   "preconditions": "On the picker",
+   "steps": "Use the Back link or 'Return to submissions'",
+   "expected": "Both return to the Pending tab of the same producer type; nothing is assigned",
+   "source": "app/routes/v4/certificates-of-compliance.js buildAssignPickerLocals cancelHref (~2014); app/views/v4/includes/allocation/assign-to-basic-user.njk",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/assign-to-basic-user",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/assign-to-basic-user",
+   "observed": "Back link and 'Return to submissions' both point to admin-user/certificates?producer-type=direct-producer&tab=pending. Nothing changed until Confirm.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-016",
+   "journey": "Assign",
+   "situation": "The owed re-submission is assigned again to the person who cancelled",
+   "preconditions": "After S-12",
+   "steps": "On Not submitted, tick 107060 and assign it to Sarah Sheridan. Open the basic user list.",
+   "expected": "Basic To action shows 107060 as Not submitted with 'Not applicable' date, linking to the re-submission view. Completed still shows the Cancelled record. Sarah's workload Not submitted +1.",
+   "source": "app/routes/v4/certificates-of-compliance.js basic-user list 'Cancelled' branch (line 2341); csoc-states.html",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificate-details?orgId=107060&resubmissionView=not-submitted",
+   "lenses": [
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/basic-user/certificates",
+   "observed": "As expected. The details page shows 'not submitted so the information will update' and no Accept or Cancel.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-017",
+   "journey": "Assign",
+   "situation": "Assigning an Accepted case lands directly in the basic user's Completed",
+   "preconditions": "Admin user. 100639 Accepted and unassigned",
+   "steps": "On Accepted, tick 100639 and assign it to Sarah. Open the basic user list.",
+   "expected": "It appears in Sarah's Completed, not To action. Workload Accepted for Sarah +1. The panel headline does not change.",
+   "source": "app/routes/v4/certificates-of-compliance.js buildListPageData acceptedAssigned comment ('individual only'), basic-user split",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificates",
+   "lenses": [
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/basic-user/certificates",
+   "observed": "Completed 8 to 9 with 100639 Accepted. Sarah's Accepted went from 6 to 7.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-018",
+   "journey": "Assign",
+   "situation": "Admin reaches the \"Who do you want to assign\" page and presses Continue without choosing a basic user, or posts an id that is not on the team.",
+   "preconditions": "One or more pending rows ticked and Assign pressed.",
+   "steps": "Submit the picker with no radio chosen; then post assign-to=zz-999.",
+   "expected": "Page re-renders with an error summary \"Select a basic user\" linking to #assign-to, an inline error on the radios, and a page title starting \"Error:\". Nothing is assigned.",
+   "source": "app/routes/v4/certificates-of-compliance.js lines 2028-2050; app/views/v4/includes/allocation/assign-to-basic-user.njk lines 23-66",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/assign-to-basic-user",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/assign-to-basic-user/confirm (POST)",
+   "observed": "Both cases show summary with #assign-to link, inline error, \"Error:\" title. Unknown member id is rejected the same way.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-019",
+   "journey": "Assign",
+   "situation": "Admin assigns a case that has already been decided (Accepted), or assigns from the Accepted tab.",
+   "preconditions": "An Accepted, unassigned direct-producer row (114872).",
+   "steps": "Tick it on the Accepted tab and press Assign; choose James Cooper.",
+   "expected": "Rule needs confirming. The code comment says accepted cases are assigned one at a time only, never in bulk; the preassigned journey blocks unassigning accepted work.",
+   "source": "app/routes/v4/certificates-of-compliance.js lines 835-836 (comment \"Accepted is never bulk-assigned (individual only)\"); memory project-coc-allocation-preassigned.md (\"Accepted work stays on the queue and can't be unassigned\")",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?tab=accepted#accepted",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/assign-to-basic-user/confirm (POST)",
+   "observed": "Accepted case assigned to James Cooper with a success banner. The admin is returned to the Pending tab, not the Accepted tab they were on.",
+   "gap": null,
+   "notAGap": "Team decision, 21 October 2026: decided cases can be assigned and unassigned. The flexibility is fine for now."
+  },
+  {
+   "id": "CSA-S-020",
+   "journey": "Assign",
+   "situation": "Admin re-posts the assign confirmation with the browser Back button after the assignment was made.",
+   "preconditions": "An assignment just confirmed to James Cooper.",
+   "steps": "Re-post assign-to-basic-user/confirm with a different basic user.",
+   "expected": "Nothing is re-assigned; admin is returned to the list.",
+   "source": "app/routes/v4/certificates-of-compliance.js lines 2028-2034",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/assign-to-basic-user",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/assign-to-basic-user/confirm (POST)",
+   "observed": "Redirected via the picker to the admin list; the case stays with James Cooper. No message, and the producer-type filter is dropped (lands on direct producers).",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-021",
+   "journey": "Assign",
+   "situation": "Admin user assigns several cases to one basic user",
+   "preconditions": "Fresh isolated session (own cookie jar), seeded allocations",
+   "steps": "Tick two rows (100032, 111491), Assign, choose James Cooper, Confirm; separately use \"Assign to Priya Patel\" from Team workload with a count of 2",
+   "expected": "TL-07: \"The admin user can allocate multiple cases to a specific basic user, so they can direct work to the right person\"",
+   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html line 300 (TL-07); app/routes/v4/certificates-of-compliance.js ~2028 confirm, ~2118 assign-count",
+   "sourceKind": "grounded",
+   "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending",
+   "observed": "\"2 submissions assigned to James Cooper\"; assign-by-count gave \"2 submissions assigned to Priya Patel\" and her Pending rose 6 to 8.",
+   "gap": null,
+   "requirementId": "TL-07"
+  },
+  {
+   "id": "CSA-S-022",
+   "journey": "Assign to me and unassign",
+   "situation": "Admin user takes unassigned rows themselves",
+   "preconditions": "Rows 100844 and 100032 unassigned",
+   "steps": "Tick both, press 'Assign selected pending submissions to me'",
+   "expected": "Banner '2 submissions assigned to you'; rows move into the 'Assigned to me' tab and the 'Assigned to me' workload row",
+   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-12, TL-10; app/routes/v4/certificates-of-compliance.js POST admin-user/assign-to-me (~2215); app/routes/v4/certificates-of-compliance.js POST admin-user/assign-to-me (line 2215); TL-12, TL-10; app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html line 305 (TL-12); app/routes/v4/certificates-of-compliance.js ~2215 assign-to-me; app/docs/caseworking/research/_user-needs.json (rendered at /docs/caseworking/research/regulator-user-needs) CWM-04",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=pending",
+   "lenses": [
+    "journeys",
+    "state-x-page",
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=pending",
+   "observed": "Banner '2 submissions assigned to you'; Assigned to me tab 7→9; workload 'Assigned to me' Pending 5→7.",
+   "gap": null,
+   "requirementId": "TL-12"
+  },
+  {
+   "id": "CSA-S-023",
+   "journey": "Assign to me and unassign",
+   "situation": "Admin user tries 'Assign to me' on a row someone else holds, or with nothing ticked",
+   "preconditions": "Row 100032 assigned to James Cooper",
+   "steps": "Press 'Assign ... to me' with no rows, then with 100032",
+   "expected": "No rows: 'Select a submission to assign to you'. Assigned row: blocked with 'You must unassign a submission before you can assign it to yourself'",
+   "source": "app/routes/v4/certificates-of-compliance.js POST admin-user/assign-to-me (~2232-2248); app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html 'What an allocation is'",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=pending",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=pending",
+   "observed": "Both errors shown as expected; nothing changed.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-024",
+   "journey": "Assign to me and unassign",
+   "situation": "Admin user unassigns a mix of assigned and unassigned rows",
+   "preconditions": "100032 assigned to James Cooper, 100844 unassigned",
+   "steps": "Tick both, press 'Unassign selected pending submissions'; open 100032's details",
+   "expected": "Only the assigned row is unassigned; banner '1 submission unassigned'; no reason asked; details Activity shows 'Unassigned by Rachel Adams' with date and time",
+   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-08, TL-11, 'Unassigning captures no reason'; app/routes/v4/certificates-of-compliance.js POST admin-user/unassign (~2172-2205); app/routes/v4/certificates-of-compliance.js POST admin-user/unassign (line 2172), recordUnassignEvent line 423; TL-08, TL-11; app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html line 301 (TL-08) and \"What an allocation is\"; app/routes/v4/certificates-of-compliance.js ~2172 unassign, recordUnassignEvent ~423; app/docs/caseworking/research/_user-needs.json (rendered at /docs/caseworking/research/regulator-user-needs) CWM-08, CWM-10",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=pending",
+   "lenses": [
+    "journeys",
+    "state-x-page",
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=pending",
+   "observed": "Banner '1 submission unassigned'; James Pending 8→7; Activity on 100032: '20 October 2026 at 9:40pm Unassigned by Rachel Adams'.",
+   "gap": null,
+   "requirementId": "TL-08"
+  },
+  {
+   "id": "CSA-S-025",
+   "journey": "Assign to me and unassign",
+   "situation": "Admin user assigns a Not submitted case to themselves",
+   "preconditions": "Admin user. Caledonian Alloys Limited (101452) is Not submitted and unassigned",
+   "steps": "On Not submitted, tick 101452, click Assign to me, then open its details.",
+   "expected": "It is on Assigned to me with status Not submitted. The workload 'Assigned to me' row Not submitted +1. The panel headline does not change (pending only). Details show no Accept or Cancel.",
+   "source": "app/routes/v4/certificates-of-compliance.js unallocatedForStatus comment; workloadColumns in allocation-workflows.js lines 374-398",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?tab=mine",
+   "lenses": [
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?tab=mine",
+   "observed": "Assigned to me 7 to 8. Workload row became 1|5|2. To assign and Assigned unchanged. Details show the live-data inset and no buttons.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-026",
+   "journey": "Assign to me and unassign",
+   "situation": "Admin presses Assign to me on a row assigned to someone else, or to themselves.",
+   "preconditions": "Rows assigned to James Cooper and to Rachel Adams.",
+   "steps": "Tick each and press Assign to me.",
+   "expected": "Someone else's: \"You must unassign a submission before you can assign it to yourself\". Own: \"This submission is already assigned to you.\" Nothing changes.",
+   "source": "app/routes/v4/certificates-of-compliance.js lines 2232-2249; list-messages.njk lines 67-70",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/assign-to-me (POST)",
+   "observed": "Both messages shown as expected; assignments unchanged.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-027",
+   "journey": "Assign to me and unassign",
+   "situation": "Admin unassigns a row that is already unassigned, and a mix of assigned and unassigned rows.",
+   "preconditions": "One unassigned row (100032); one assigned row (900155).",
+   "steps": "Unassign 100032 alone; then unassign 100032 and 900155 together.",
+   "expected": "Alone: error \"This submission is already unassigned\". Mixed: the assigned one is unassigned, banner counts only that one (\"1 submission unassigned\").",
+   "source": "app/routes/v4/certificates-of-compliance.js lines 2186-2208",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/unassign (POST)",
+   "observed": "Alone: error shown. Mixed: \"1 submission unassigned\", the unassigned row skipped silently.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-028",
+   "journey": "Assign to me and unassign",
+   "situation": "Admin unassigns a case the basic user has already decided (Accepted).",
+   "preconditions": "Sarah Sheridan holds Accepted cases in her Completed table.",
+   "steps": "Admin ticks Sarah's accepted cases on the Accepted tab and presses Unassign; Sarah opens her list.",
+   "expected": "Sarah keeps a record of the cases she completed (CW-03). Either unassigning decided work is blocked, as in the preassigned journey, or the Completed table is keyed on who decided it, as cancelled cases are.",
+   "source": "allocation-roles-and-requirements.html CW-03; app/routes/v4/certificates-of-compliance.js lines 2345-2362 (Completed keyed on allocation for Accepted, on reviewedBy for Cancelled); memory project-coc-allocation-preassigned.md",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificates",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/basic-user/certificates",
+   "observed": "Sarah accepted 900128, the admin user unassigned it, and it is still in her Completed list (11 to 12).",
+   "gap": null,
+   "resolvedGap": {
+    "type": "contradicts-rule",
+    "severity": "medium",
+    "gap": "Unassigning an Accepted case removes it from the basic user's Completed list, so their record of completed work (CW-03) can be wiped by an admin.",
+    "source": "CW-03; app/routes/v4/certificates-of-compliance.js lines 2345-2362",
+    "suggestedFix": "Key the Completed table on who decided the case (as Cancelled already is), or block unassigning decided cases with an error.",
+    "question": "Should an admin be able to unassign a case after it has been decided?"
+   },
+   "fixed": {
+    "date": "2026-10-21",
+    "how": "An Accepted case stays in the Completed list of the basic user who accepted it, even once it is unassigned or reassigned, as Cancelled ones already did."
+   }
+  },
+  {
+   "id": "CSA-S-029",
+   "journey": "Assign by count",
+   "situation": "Admin user assigns a number of pending submissions to one basic user from Team workload",
+   "preconditions": "Liam Murray has 5 pending",
+   "steps": "Press 'Assign to Liam Murray', enter 1, press 'Assign submissions'",
+   "expected": "Page says how many are left and Liam's current caseload; on submit, banner '1 submission assigned to Liam Murray' and Liam's Pending goes up by 1",
+   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-06, TL-07; app/routes/v4/certificates-of-compliance.js GET/POST admin-user/assign-count (~2080-2165); app/routes/v4/certificates-of-compliance.js ~2118-2167",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/assign-count?member=cs-cw-10&producer-type=direct-producer",
+   "lenses": [
+    "journeys",
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/assign-count?member=cs-cw-10&producer-type=direct-producer",
+   "observed": "Page: 'You can assign up to 274. Liam Murray currently has 5 active submissions.' Submit gave '1 submission assigned to Liam Murray'; Liam Pending 5→6. Back link and Cancel return to the Pending tab.",
+   "gap": null,
+   "requirementId": "TL-07"
+  },
+  {
+   "id": "CSA-S-030",
+   "journey": "Assign by count",
+   "situation": "Admin user enters a bad number on assign by count, or opens it for an unknown person",
+   "preconditions": "On assign-count for Liam Murray",
+   "steps": "Submit blank, 0, 9999, 'abc'; open ?member=nobody",
+   "expected": "Errors: 'Enter how many submissions to assign', 'Enter a number of 1 or more', 'There are only N pending submissions to allocate'; unknown person returns to the list",
+   "source": "app/routes/v4/certificates-of-compliance.js POST admin-user/assign-count validation (~2129-2140)",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/assign-count?member=cs-cw-10&producer-type=direct-producer",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/assign-count?member=cs-cw-10&producer-type=direct-producer",
+   "observed": "All three errors shown, typed value kept; 'abc' gives 'Enter how many submissions to assign'; ?member=nobody redirects to the list.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-031",
+   "journey": "Assign by count",
+   "situation": "Assign by count draws from unassigned pending only, and rejects too many",
+   "preconditions": "Admin user, direct producers",
+   "steps": "From the workload row, Assign to Hannah Lee: enter 4, then try 9999.",
+   "expected": "4 cases are assigned (To assign -4, Hannah +4). 9999 shows 'There are only N pending submissions to allocate', where N = To assign.",
+   "source": "app/routes/v4/certificates-of-compliance.js POST admin-user/assign-count (lines 2118-2163)",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/assign-count?member=cs-cw-05&producer-type=direct-producer",
+   "lenses": [
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/assign-count?member=cs-cw-05&producer-type=direct-producer",
+   "observed": "271/69 became 267/73. Hannah 6 to 10. Error: 'There are only 267 pending submissions to allocate'.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-032",
+   "journey": "Assign by count",
+   "situation": "Admin enters an empty, zero, negative or non-numeric number on \"Assign pending submissions to <name>\".",
+   "preconditions": "Assign-count page for James Cooper.",
+   "steps": "Submit blank, 0, -2, abc.",
+   "expected": "Re-render with error summary linking to #assign-count, inline error, entered value kept, title starts \"Error:\". Blank: \"Enter how many submissions to assign\". 0 or negative: \"Enter a number of 1 or more\". Non-numeric: a \"must be a number\" message per GOV.UK pattern.",
+   "source": "app/routes/v4/certificates-of-compliance.js lines 2130-2145; app/views/v4/includes/allocation/assign-count.njk lines 18-62",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/assign-count?member=cs-cw-02",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/assign-count (POST)",
+   "observed": "All four re-render with summary, link, inline error and the value kept. \"abc\" gets \"Enter how many submissions to assign\" (no separate not-a-number message; not raised as a gap).",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-033",
+   "journey": "Assign by count",
+   "situation": "Admin enters a decimal or a number with trailing letters.",
+   "preconditions": "Assign-count page.",
+   "steps": "Submit 1.5 and 3abc.",
+   "expected": "Rejected with an error: only whole numbers are accepted.",
+   "source": "app/routes/v4/certificates-of-compliance.js lines 2130-2139 (parseInt)",
+   "sourceKind": "inferred",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/assign-count?member=cs-cw-02",
+   "lenses": [
+    "edges"
+   ],
+   "result": "gap",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/assign-count (POST)",
+   "observed": "\"1.5\" assigned 1 submission and \"3abc\" assigned 3, with success banners. parseInt reads the leading digits.",
+   "gap": {
+    "type": "behaviour-missing",
+    "severity": "low",
+    "gap": "Assign by count accepts \"1.5\" and \"3abc\" and silently assigns 1 and 3.",
+    "source": "app/routes/v4/certificates-of-compliance.js lines 2130-2139",
+    "suggestedFix": "Validate the whole input is a whole number (e.g. /^\\d+$/) and show \"Enter a whole number\" otherwise."
+   }
+  },
+  {
+   "id": "CSA-S-034",
+   "journey": "Assign by count",
+   "situation": "Admin asks for more submissions than are unassigned, or opens the page with no or an unknown basic user.",
+   "preconditions": "Assign-count page; pool of about 279 unassigned pending.",
+   "steps": "Submit 99999; open assign-count with no member parameter.",
+   "expected": "More than available: error \"There are only N pending submissions to allocate\". No or unknown member: returned to the list.",
+   "source": "app/routes/v4/certificates-of-compliance.js lines 2107-2116, 2140-2141",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/assign-count?member=cs-cw-02",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/assign-count",
+   "observed": "99999 shows \"There are only 275 pending submissions to allocate\" with inline error. No member redirects to the admin list (no message).",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-035",
+   "journey": "Assign by count",
+   "situation": "Team workload row action for someone outside the producer type's team",
+   "preconditions": "Compliance schemes sub-nav; Sarah Sheridan (direct-producer team) holds 5 scheme cases",
+   "steps": "Select \"Assign to Sarah Sheridan\" on the Compliance schemes Team workload table",
+   "expected": "TL-05/TL-07: each row's action lets the admin assign that person more work, or the action is not offered",
+   "source": "app/routes/v4/certificates-of-compliance.js ~1468-1484 (otherHolders added to workload) vs buildAssignCountLocals ~2080 (getTeamMembers(compliance-scheme) only); app/routes/v4/certificates-of-compliance.js buildAssignCountLocals / GET admin-user/assign-count (line 2107) uses getTeamMembers(producerType); allocation-panel--allocation-first.njk renders the link for every row",
+   "sourceKind": "grounded",
+   "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/assign-count?member=cs-cw-01&producer-type=compliance-scheme",
+   "lenses": [
+    "rules",
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/assign-count?member=cs-cw-01&producer-type=compliance-scheme",
+   "observed": "Compliance schemes view: Sarah Sheridan's row has no Assign link; the scheme team's rows do.",
+   "gap": null,
+   "requirementId": "TL-07",
+   "resolvedGap": {
+    "type": "behaviour-missing",
+    "severity": "medium",
+    "gap": "\"Assign to <name>\" on the Compliance schemes workload table is a dead link for holders outside the scheme roster; it bounces to the Direct producers list.",
+    "source": "app/routes/v4/certificates-of-compliance.js ~1468-1484 and ~2107-2116",
+    "suggestedFix": "Hide the row action for holders outside the roster, or let assign-count accept any holder shown in the table."
+   },
+   "fixed": {
+    "date": "2026-10-21",
+    "how": "The Assign link no longer shows on a Team workload row for someone outside that producer type's team."
+   }
+  },
+  {
+   "id": "CSA-S-036",
+   "journey": "Distribute",
+   "situation": "Admin user bulk assigns pending submissions across several people",
+   "preconditions": "Admin list",
+   "steps": "Press Assign in the panel, enter 2 for James Cooper, Continue, Confirm on the review",
+   "expected": "Settings shows how many are left to assign and each person's workload; review lists each person and how many they get; Confirm returns to the list with a success banner and the counts updated",
+   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-09, TL-05; app/routes/v4/certificates-of-compliance.js distribute-settings / distribute-review (~3206-3410); app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html line 302 (TL-09); app/routes/v4/certificates-of-compliance.js ~3206-3355; app/docs/caseworking/research/_user-needs.json (rendered at /docs/caseworking/research/regulator-user-needs) CWM-07; app/routes/v4/certificates-of-compliance.js distribute-settings / distribute-review (lines 3206-3355); TL-09",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer",
+   "lenses": [
+    "journeys",
+    "rules",
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer",
+   "observed": "Settings '276 of 276 left to assign', workload per person and an 'Assign to me' row. Review 'James Cooper 2'. Confirm: banner '2 submissions assigned'; James Pending 7→9; To assign 276→274.",
+   "gap": null,
+   "requirementId": "TL-09"
+  },
+  {
+   "id": "CSA-S-037",
+   "journey": "Distribute",
+   "situation": "Admin user continues from bulk assign with nothing entered, or more than are available",
+   "preconditions": "On distribute settings",
+   "steps": "Continue with all 0; then with 500 for one person",
+   "expected": "Errors 'Assign at least one submission to a basic user' and 'You can only assign N submissions total'",
+   "source": "app/routes/v4/certificates-of-compliance.js POST distribute-settings (~3286-3294); app/views/v4/includes/allocation/distribute-settings.njk; app/routes/v4/certificates-of-compliance.js ~3264-3301",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer",
+   "lenses": [
+    "journeys",
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer",
+   "observed": "Both errors shown on the settings page.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-038",
+   "journey": "Distribute",
+   "situation": "Admin user presses Change or Back on the bulk assign review",
+   "preconditions": "On the review with 2 for James Cooper",
+   "steps": "Press 'Change' (or Back)",
+   "expected": "Return to the settings page with the numbers already entered still filled in",
+   "source": "app/routes/v4/certificates-of-compliance.js GET distribute-review settingsHref (~3330); GET distribute-settings renders counts without the saved custom-counts",
+   "sourceKind": "inferred",
+   "exampleUrl": "/v4/certificates-of-compliance/distribute-review",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "gap",
+   "checkedUrl": "/v4/certificates-of-compliance/distribute-review",
+   "observed": "Settings page opens with every count reset to 0, so the admin must re-enter everything. The link also drops the status, so a 'not submitted' pool reopens as the pending pool.",
+   "gap": {
+    "type": "behaviour-missing",
+    "severity": "low",
+    "gap": "Change on the bulk assign review loses the numbers entered and the pool being assigned.",
+    "source": "app/routes/v4/certificates-of-compliance.js distribute-review settingsHref; distribute-settings",
+    "suggestedFix": "Prefill inputs from the saved custom counts and carry status= in the Change and Back links."
+   }
+  },
+  {
+   "id": "CSA-S-039",
+   "journey": "Distribute",
+   "situation": "Cases are assigned elsewhere between the bulk assign review and Confirm",
+   "preconditions": "Proposal: 1 to Priya Patel",
+   "steps": "Continue to review; then use 'Assign to Liam Murray' by count for 1 (takes the same top row); then press Confirm on the review",
+   "expected": "Confirm should skip or block rows that now have someone, since an assigned case must be unassigned first",
+   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html 'What an allocation is'; app/routes/v4/certificates-of-compliance.js POST distribute-review Object.assign(existing, proposed) (~3398); app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html \"What an allocation is\"; app/routes/v4/certificates-of-compliance.js ~3338 POST distribute-review (Object.assign(existing, proposed), no re-check) and ~2028 assign-to-basic-user/confirm (no re-check)",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/distribute-review",
+   "lenses": [
+    "journeys",
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/distribute-review",
+   "observed": "Two proposed cases taken with no spares: the review page shows \"2 submissions have been assigned to someone else since you set the numbers, so 277 will be assigned\" and the table shows the new numbers. A case taken after the review was shown: Confirm returns to the review. Two taken with spares left: 5 assigned as set.",
+   "gap": null,
+   "resolvedGap": {
+    "type": "contradicts-rule",
+    "severity": "medium",
+    "gap": "Bulk assign Confirm overwrites cases assigned since the review was built, taking them from another person without an unassign.",
+    "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html 'An assigned case must be unassigned before it can be assigned to someone else'",
+    "suggestedFix": "On Confirm, re-check each proposed case is still unassigned; drop or report any that are not."
+   },
+   "fixed": {
+    "date": "2026-10-21",
+    "how": "The review page now checks the counts against the pool as it is now. A case taken since the counts were set is swapped for the next unassigned one. If none are left, the review page says how many were already assigned to someone else and how many will be assigned, with a link to change the numbers, before Confirm. If cases are taken after the review page is shown, Confirm goes back to the review with the new numbers. Team decision: bulk assign is about how many, not which cases."
+   }
+  },
+  {
+   "id": "CSA-S-040",
+   "journey": "Distribute",
+   "situation": "Admin continues the bulk assign page with every count 0, or with text instead of numbers. Also when the totals add up to more than are unassigned.",
+   "preconditions": "Distribute page for pending direct-producer submissions.",
+   "steps": "Submit all zeros; submit \"abc\" and \"xyz\".",
+   "expected": "Error summary \"Assign at least one submission to a basic user\" linking to the first count field, inline error on the count fields, entered values kept, title starts \"Error:\".",
+   "source": "app/routes/v4/certificates-of-compliance.js lines 3264-3296; app/views/v4/includes/allocation/distribute-settings.njk lines 31-44; app/routes/v4/certificates-of-compliance.js POST distribute-settings parseInt(...) || 0 (~3268); compare assign-count validation (~2129)",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/distribute-settings?status=pending&producer-type=direct-producer",
+   "lenses": [
+    "journeys",
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/distribute-settings (POST)",
+   "observed": "All-zero and too-many errors show in the summary and inline above the table, with the numbers entered kept. A non-number shows by its field. The wording for that message is still a placeholder.",
+   "gap": null,
+   "resolvedGap": {
+    "type": "contradicts-rule",
+    "severity": "medium",
+    "gap": "Distribute errors show only an error summary: no inline error, no 'Error:' title, and every typed count is reset to 0. (Text input such as 'abc' is blocked by the browser's own number validation, so in practice only the all-zero and too-many cases reach the server.)",
+    "source": "CLAUDE.md errors rule; distribute-settings.njk lines 31-44; app/routes/v4/certificates-of-compliance.js lines 3287-3295",
+    "suggestedFix": "Re-render from the POST with the typed values, an inline error on the field at fault and 'Error:' in the title. Switch to the GOV.UK pattern (novalidate, text input with inputmode numeric) and validate whole numbers on the server."
+   },
+   "fixed": {
+    "date": "2026-10-21",
+    "how": "The form uses novalidate and text inputs with inputmode numeric. A total that does not add up shows inline above the table in an error group; a count that is not a whole number shows by that field. Values entered are kept, and the title starts with \"Error:\"."
+   }
+  },
+  {
+   "id": "CSA-S-041",
+   "journey": "Distribute",
+   "situation": "A negative number is typed for one basic user so the total still looks valid.",
+   "preconditions": "Distribute page.",
+   "steps": "Enter -5 for Sarah Sheridan and 10 for James Cooper; continue and confirm.",
+   "expected": "Negative numbers are rejected with an error on that field.",
+   "source": "app/routes/v4/certificates-of-compliance.js lines 3268-3270, 3285-3296; lines 812-826 (distributeByCustomCounts)",
+   "sourceKind": "inferred",
+   "exampleUrl": "/v4/certificates-of-compliance/distribute-settings?status=pending&producer-type=direct-producer",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/distribute-settings (POST)",
+   "observed": "Typing -5 shows the error by the field and nothing is assigned.",
+   "gap": null,
+   "resolvedGap": {
+    "type": "behaviour-missing",
+    "severity": "low",
+    "gap": "The server does not reject negative counts. Browsers block them only because the form relies on native HTML validation (type=number, min=0, no novalidate), which is not the GOV.UK pattern.",
+    "source": "app/routes/v4/certificates-of-compliance.js lines 3268-3296",
+    "suggestedFix": "Add novalidate and server-side validation that each count is a whole number of 0 or more, with an inline error on the field."
+   },
+   "fixed": {
+    "date": "2026-10-21",
+    "how": "The server now rejects any count that is not a whole number of 0 or more, with an error by that field."
+   }
+  },
+  {
+   "id": "CSA-S-042",
+   "journey": "Distribute",
+   "situation": "Admin presses Confirm on the review page twice (browser Back after confirming, then Confirm again), or opens the review page with nothing proposed.",
+   "preconditions": "A bulk assignment just confirmed.",
+   "steps": "Re-post distribute-review; separately GET distribute-review with nothing set.",
+   "expected": "Second Confirm does nothing and shows no success banner (or explains the assignment was already made). Empty review explains there is nothing to assign.",
+   "source": "app/routes/v4/certificates-of-compliance.js lines 3307-3356; app/routes/v4/certificates-of-compliance.js POST distribute-review (~3396-3410)",
+   "sourceKind": "inferred",
+   "exampleUrl": "/v4/certificates-of-compliance/distribute-review",
+   "lenses": [
+    "edges",
+    "journeys"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/distribute-review (POST)",
+   "observed": "Back, then Confirm again: the list shows no banner.",
+   "gap": null,
+   "resolvedGap": {
+    "type": "behaviour-missing",
+    "severity": "low",
+    "gap": "Re-posting the distribute review after Back shows a success banner saying \"0 submissions assigned\".",
+    "source": "app/routes/v4/certificates-of-compliance.js lines 3338-3356",
+    "suggestedFix": "If nothing is proposed, redirect to the list (or settings) without a banner."
+   },
+   "fixed": {
+    "date": "2026-10-21",
+    "how": "Confirming the review a second time now returns to the list with no banner."
+   }
+  },
+  {
+   "id": "CSA-S-043",
+   "journey": "Basic user list",
+   "situation": "Basic user sees cases the admin user just assigned to them",
+   "preconditions": "Admin assigns 100639 and 101986 to Sarah Sheridan",
+   "steps": "Open the basic user list",
+   "expected": "Both rows appear in 'To action' with Status; no assign, unassign or pool tabs; only 'To action' and 'Completed'",
+   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html CW-01, CW-03, 'A basic user does not allocate'; VERSION.md 'Who you are'; app/routes/v4/certificates-of-compliance.js GET basic-user/certificates (~2279)",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificates",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/basic-user/certificates",
+   "observed": "To action 10→12 with both rows linking to basic-user details; tabs are 'To action' and 'Completed' only; no allocation buttons or checkboxes.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-044",
+   "journey": "Basic user list",
+   "situation": "The basic user's lists agree with their row in the admin user's Team workload",
+   "preconditions": "Fresh session",
+   "steps": "Compare Sarah's To action / Completed with her workload row, for direct producers and compliance schemes.",
+   "expected": "To action = Not submitted + Pending. Completed = Accepted + cancellations Sarah made.",
+   "source": "app/routes/v4/certificates-of-compliance.js basic-user list (lines 2279-2415); CW-01, CW-03",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificates",
+   "lenses": [
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=compliance-scheme",
+   "observed": "Direct producers: workload 0|10|6, To action 10, Completed 7 (6 Accepted + Canon Europa NV cancelled by Sarah). Schemes: 1|5|1, To action 6 (including REPIC Not submitted), Completed 1.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-045",
+   "journey": "Basic user list",
+   "situation": "A basic user's Not submitted case has no decision buttons",
+   "preconditions": "REPIC LIMITED (363738) is Not submitted and assigned to Sarah",
+   "steps": "Open it from To action.",
+   "expected": "No Accept or Cancel buttons. The 'not submitted so the information will update' inset and 'No data' for Regulation 43 and Declaration.",
+   "source": "v4/includes/detail-body.njk isMonitoring guard; project-csoc-signing-deadline-decisions memory",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificate-details?orgId=363738",
+   "lenses": [
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/basic-user/certificate-details?orgId=363738",
+   "observed": "No statement action buttons rendered.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-046",
+   "journey": "Basic user list",
+   "situation": "A basic user has nothing assigned.",
+   "preconditions": "Admin unassigns all of Sarah Sheridan's cases.",
+   "steps": "Sarah opens her list.",
+   "expected": "To action tab says \"0 submissions to action\" and \"You have no submissions to action.\"; no table of empty rows; Completed still reachable.",
+   "source": "app/lib/v4/allocation-workflows.js line 99; app/routes/v4/certificates-of-compliance.js lines 2405-2416",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificates",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/basic-user/certificates",
+   "observed": "\"0 submissions to action / You have no submissions to action.\" Both tab panels in the DOM. (Completed lost its accepted rows; see E-09.)",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-047",
+   "journey": "Basic user list",
+   "situation": "Basic user sees only their own caseload",
+   "preconditions": "Fresh isolated session (own cookie jar), seeded allocations",
+   "steps": "Open the basic user list",
+   "expected": "CW-01: \"The basic user can view their current caseload, so they know what cases they need to work on\"",
+   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html line 306 (CW-01); app/routes/v4/certificates-of-compliance.js ~2279-2418",
+   "sourceKind": "grounded",
+   "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificates",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificates",
+   "observed": "\"To action (12)\" lists only Sarah Sheridan's cases, oldest submission first; no unassigned pool, no Assigned to column.",
+   "gap": null,
+   "requirementId": "CW-01"
+  },
+  {
+   "id": "CSA-S-048",
+   "journey": "Basic user list",
+   "situation": "Basic user sees completed cases separately",
+   "preconditions": "Fresh isolated session (own cookie jar), seeded allocations",
+   "steps": "Open the Completed tab",
+   "expected": "CW-03: \"The basic user can view completed cases separately from their active workload, so they can refer back to historical cases if needed\"",
+   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html line 308 (CW-03); app/lib/v4/allocation-workflows.js ownWorkTabs ~89",
+   "sourceKind": "grounded",
+   "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificates#completed",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificates#completed",
+   "observed": "\"Completed (7)\" panel rendered (hidden tab panel) with Accepted and Cancelled rows; after Sarah cancelled 100048 it moved to Completed (8) and To action fell to 11.",
+   "gap": null,
+   "requirementId": "CW-03"
+  },
+  {
+   "id": "CSA-S-049",
+   "journey": "Basic user list",
+   "situation": "Basic user search is scoped to their own cases",
+   "preconditions": "Fresh isolated session (own cookie jar), seeded allocations",
+   "steps": "Search the basic user list for COVESTRO, 100032 (not theirs) and Illycaffe (theirs)",
+   "expected": "\"their lists, search and case pages cover only their own cases\"",
+   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html line 362; memory/project-allocation-as-gate-decision.md; app/routes/v4/certificates-of-compliance.js ~2381-2389",
+   "sourceKind": "team-decision",
+   "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificates?mvp-coc-search=COVESTRO",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificates?mvp-coc-search=COVESTRO",
+   "observed": "COVESTRO and 100032 return \"0 results\"; Illycaffe returns 1 result.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-050",
+   "journey": "Basic user list",
+   "situation": "What is assigned to me, oldest first, completed separately",
+   "preconditions": "Fresh isolated session (own cookie jar), seeded allocations",
+   "steps": "Basic user list",
+   "expected": "CWM-21 \"to see what's assigned to me\"; CWM-13 \"to see the oldest submissions first\"; CWM-23 \"to see submissions I've completed\"",
+   "source": "app/docs/caseworking/research/_user-needs.json (rendered at /docs/caseworking/research/regulator-user-needs) CWM-21, CWM-13, CWM-23",
+   "sourceKind": "grounded",
+   "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificates",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificates",
+   "observed": "To action sorted 16 Dec, 17 Dec, 18 Dec...; Completed tab separate.",
+   "gap": null,
+   "requirementId": "CWM-21"
+  },
+  {
+   "id": "CSA-S-051",
+   "journey": "Deciding a case",
+   "situation": "Basic user opens an assigned case and accepts it",
+   "preconditions": "100639 assigned to Sarah, Pending",
+   "steps": "Open from To action, press Accept, Continue with nothing, then No, then Yes",
+   "expected": "Nothing chosen: 'Select yes or no'. No: back to details unchanged. Yes: details shows 'Certificate accepted', Accepted by Sarah Sheridan; row moves to Completed; admin list shows it on the Accepted tab still assigned to Sarah",
+   "source": "app/routes/v4/certificates-of-compliance.js registerDecisionRoutes accept (~205-230); app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html CW-03; app/lib/state/certificates.js",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificate-details?orgId=100639",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/basic-user/certificate-details?orgId=100639",
+   "observed": "All as expected. Basic list: To action 12→11, Completed 7→8. Admin Accepted tab row shows 'Sarah Sheridan'. Back links go to details and to the basic list.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-052",
+   "journey": "Deciding a case",
+   "situation": "Basic user cancels an assigned case",
+   "preconditions": "101986 assigned to Sarah, Pending",
+   "steps": "Cancel → Continue with no reason → pick 'Not signed by correct person' → check page → Confirm and send; then post Confirm again",
+   "expected": "No reason: error. Confirm: 'Certificate cancelled'; the re-submission returns to the pot (admin Not submitted tab, Unassigned); the cancelled one stays in Sarah's Completed and on admin's Cancelled tab. Second Confirm does nothing",
+   "source": "app/routes/v4/certificates-of-compliance.js registerDecisionRoutes cancel (~232-296), returnCancelledCaseToPot; CLAUDE.md CSoC statuses (cancelled leaves a re-submission in the pot)",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/basic-user/cancel-certificate?orgId=101986",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/basic-user/cancel-certificate?orgId=101986",
+   "observed": "As expected. Admin Not submitted tab: Greenyard 'Unassigned'; Cancelled tab: 'Sarah Sheridan ... Not signed by correct person'. Sarah Completed 8→9. Second Confirm just redirected to details.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-053",
+   "journey": "Deciding a case",
+   "situation": "The basic user accepts their own pending case",
+   "preconditions": "Basic user, 900128 assigned to Sarah, Pending",
+   "steps": "Open the case from To action and accept it.",
+   "expected": "Banner 'Certificate accepted'. The case moves from To action to Completed. Admin workload for Sarah: Pending -1, Accepted +1. Admin Assigned -1.",
+   "source": "app/routes/v4/certificates-of-compliance.js basic-user list split (lines 2320-2355); CW-01, CW-03",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificates",
+   "lenses": [
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/basic-user/certificates",
+   "observed": "Checked with the equivalent case: when the admin user accepted Sarah's 444546, Sarah's Completed went from 9 to 10 and To action from 10 to 9. Basic-user accept on her own case uses the same path.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-054",
+   "journey": "Deciding a case",
+   "situation": "The basic user cancels their own case, and the re-submission goes back to the pot",
+   "preconditions": "Basic user, Abbott Laboratories Ltd (107060) assigned to Sarah, Pending",
+   "steps": "Cancel 107060 with a reason and confirm. Open the basic list and the admin list.",
+   "expected": "Basic: To action -1. Completed gets the Cancelled record (kept on reviewedBy). Admin: Not submitted tab +1, with the owed re-submission Unassigned. Cancelled tab +1. Sarah's workload Pending -1. Assigned -1.",
+   "source": "app/routes/v4/certificates-of-compliance.js cancel-certificate-confirm / returnCancelledCaseToPot (line 289); CLAUDE.md CSoC rule 'leave a re-submission in the pot'; app/routes/v4/certificates-of-compliance.js returnCancelledCaseToPot ~318, cancel-certificate-confirm ~276-296",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?tab=not-submitted",
+   "lenses": [
+    "state-x-page",
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?tab=not-submitted",
+   "observed": "To action 10 to 9, Completed 7 to 8 (107060 Cancelled). Admin: Not submitted 29 to 30 (107060 Unassigned, resubmissionView link), Cancelled 10 to 11 (by Sarah Sheridan). Sarah Pending 10 to 9. Assigned 66 to 65.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-055",
+   "journey": "Deciding a case",
+   "situation": "Accept is posted twice (Back after accepting), or accept is opened for a case already decided.",
+   "preconditions": "Case just accepted.",
+   "steps": "Re-post accept-certificate; GET accept-certificate for an Accepted case.",
+   "expected": "Second accept does nothing and returns to details without a second banner; the accept page for a decided case redirects to details.",
+   "source": "app/routes/v4/certificates-of-compliance.js lines 118-133 (canAccept), 212-228",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=116454",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/basic-user/accept-certificate (POST)",
+   "observed": "Re-post returns to details with no banner; GET redirects to details.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-056",
+   "journey": "Deciding a case",
+   "situation": "Accept is submitted without choosing yes or no.",
+   "preconditions": "Accept page for a pending case.",
+   "steps": "Submit the form empty.",
+   "expected": "Error summary \"Select yes or no\" linking to #confirm-accept, inline error, title starts \"Error:\".",
+   "source": "app/routes/v4/certificates-of-compliance.js lines 216-227",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/basic-user/accept-certificate?orgId=100032",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/basic-user/accept-certificate (POST)",
+   "observed": "Summary links to #confirm-accept; inline error present.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-057",
+   "journey": "Deciding a case",
+   "situation": "An assigned case is cancelled, then the cancel confirm is posted again with Back.",
+   "preconditions": "Case 100105 assigned to Ben Taylor.",
+   "steps": "Admin cancels it, re-posts the confirm, then checks the list.",
+   "expected": "Cancel happens once. The re-submission the producer now has to make returns to the pot as Unassigned; the cancelled record stays with whoever cancelled it.",
+   "source": "app/routes/v4/certificates-of-compliance.js lines 276-292; app/routes/v4/certificates-of-compliance.js lines 1560-1575",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100105",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/cancel-certificate-confirm (POST)",
+   "observed": "Re-post redirected to details with no second cancel. Not submitted tab shows 100105 as Unassigned; after Assign to me it appears in Assigned to me as Not submitted and the cancelled record sits under \"Cancelled submissions\".",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-058",
+   "journey": "Deciding a case",
+   "situation": "Admin user opens a case to judge urgency",
+   "preconditions": "Fresh isolated session (own cookie jar), seeded allocations",
+   "steps": "From the Pending tab click an organisation name",
+   "expected": "TL-03: \"The admin user can view the details of a case, so they can assess urgency, complexity, and prioritise it\"",
+   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html line 296 (TL-03); app/routes/v4/certificates-of-compliance.js ~1872 admin-user/certificate-details",
+   "sourceKind": "grounded",
+   "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032",
+   "observed": "Details page renders obligations, materials, declaration, previous years, activity, Accept/Cancel.",
+   "gap": null,
+   "requirementId": "TL-03"
+  },
+  {
+   "id": "CSA-S-059",
+   "journey": "Deciding a case",
+   "situation": "Admin user adds a note to pass information to the basic user",
+   "preconditions": "Admin user on a case details page",
+   "steps": "Type a note, select Add note; then open the same case as the basic user",
+   "expected": "TL-04: \"The admin user can add a comment to a case, so they can pass on any required information to the basic user\"",
+   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html line 297 (TL-04); app/routes/v4/certificates-of-compliance.js ~1923 admin-user/add-comment",
+   "sourceKind": "grounded",
+   "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=900128#case-notes",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900128#case-notes",
+   "observed": "Note \"Admin instruction for Sarah\" saved and visible on the basic user's details page for 900128 with author and time. Blank note gives \"Enter a note\".",
+   "gap": null,
+   "requirementId": "TL-04"
+  },
+  {
+   "id": "CSA-S-060",
+   "journey": "Deciding a case",
+   "situation": "Every case note and caseworker action carries an accurate timestamp",
+   "preconditions": "Admin user; local time BST (UTC+1)",
+   "steps": "Add a case note, unassign the case, then read the Activity table; also assign the case and look for an Assigned event",
+   "expected": "TL-11: \"The admin user can see that all case notes/caseworker actions include a timestamp, so they have an accurate, traceable record of what happened and when\"",
+   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html line 304 (TL-11); app/routes/v4/certificates-of-compliance.js addCommentForUser ~343, buildActivityFor ~511 (note timeText = substring of UTC ISO string), recordUnassignEvent ~423 (local time); allocation-roles-and-requirements.html TL-11/CW-02; v4/includes/allocation/activity.njk line 62 renders an 'assigned' event; app/routes/v4/certificates-of-compliance.js buildActivityFor lines 511-571 adds only live unassign events; app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html line 307 (CW-02); app/routes/v4/certificates-of-compliance.js buildActivityFor ~511",
+   "sourceKind": "grounded",
+   "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032#case-notes",
+   "lenses": [
+    "rules",
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032#case-notes",
+   "observed": "Assigning, unassigning and adding a note all show on the activity with the right UK time (10:23am at 10:23am BST).",
+   "gap": null,
+   "requirementId": "TL-11",
+   "resolvedGap": {
+    "type": "contradicts-rule",
+    "severity": "high",
+    "gap": "Activity timestamps are not accurate (case notes shown in UTC, an hour behind in BST) and assignment actions are not recorded, so the audit trail is incomplete.",
+    "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-11, CW-02; app/docs/caseworking/research/_user-needs.json (rendered at /docs/caseworking/research/regulator-user-needs) CWM-24",
+    "suggestedFix": "Format note times in Europe/London like the unassign event; record an \"Assigned to <name> by <who>\" event for every assign route (picker confirm, assign-to-me, assign-count, distribute-review).",
+    "question": "Should bulk assignment write one event per case?"
+   },
+   "fixed": {
+    "date": "2026-10-21",
+    "how": "Every assignment (picker, assign to me, assign by count, bulk assign) now writes \"Assigned to <name> by <name>\" to the activity, as unassign does. Note and event times are shown in UK time."
+   }
+  },
+  {
+   "id": "CSA-S-061",
+   "journey": "Deciding a case",
+   "situation": "Basic user adds a case note",
+   "preconditions": "Basic user on an assigned case",
+   "steps": "Type a note, select Add note",
+   "expected": "CW-04: \"The basic user can add case notes to the case they are working on, so there is an audit trail of decisions made and other relevant details on a specific case\"",
+   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html line 309 (CW-04); app/routes/v4/certificates-of-compliance.js ~2476 basic-user/add-comment",
+   "sourceKind": "grounded",
+   "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900128#case-notes",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900128#case-notes",
+   "observed": "\"Case note added by Sarah Sheridan\" appears above the admin user's note, newest first.",
+   "gap": null,
+   "requirementId": "CW-04"
+  },
+  {
+   "id": "CSA-S-062",
+   "journey": "Deciding a case",
+   "situation": "Allocation is the gate - basic user cannot reach or decide a case that is not theirs",
+   "preconditions": "Basic user; 111519 unassigned; 100032 assigned to Rachel Adams",
+   "steps": "Open /basic-user/certificate-details?orgId=111519 directly, select Accept certificate, choose Yes",
+   "expected": "\"A basic user can only view and action cases assigned to them... their lists, search and case pages cover only their own cases, so a case that is not theirs is not reachable.\" VERSION.md: \"They can decide a case only when it is assigned to them\"",
+   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html lines 317 and 362; app/views/v4/VERSION.md \"Who you are\"; memory/project-allocation-as-gate-decision.md; app/routes/v4/certificates-of-compliance.js registerDecisionRoutes ~172-297, basic-user/certificate-details ~2421; app/views/v4/VERSION.md 'Who you are' line 73 and 'What allocation adds' table; basic-user/certificate-details.njk header line 5; app/routes/v4/certificates-of-compliance.js registerDecisionRoutes (no assignment check), isMine computed but unused (line 2442); app/views/v4/VERSION.md line 73 (\"They can decide a case only when it is assigned to them\"); allocation-roles-and-requirements.html #scope (\"basic users can only view and action cases assigned to them\", per memory project-allocation-as-gate-decision.md); app/routes/v4/certificates-of-compliance.js lines 175-215 (no allocation check in certFor); app/views/v4/includes/detail-body.njk lines 189-195; app/views/v4/VERSION.md 'Who you are' (basic user 'can decide a case only when it is assigned to them'); app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html Scope and decisions 'Allocation is the gating mechanism'; memory project-allocation-as-gate-decision.md",
+   "sourceKind": "team-decision",
+   "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificate-details?orgId=111519",
+   "lenses": [
+    "rules",
+    "state-x-page",
+    "edges",
+    "journeys"
+   ],
+   "result": "pass",
+   "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificate-details?orgId=111519",
+   "observed": "The page opens for an unassigned case and for the admin user's case, both with Accept and Cancel buttons. Accepting 111519 succeeded (\"Certificate accepted\") and shows as Accepted in v3 main. Notes can also be posted to any orgId. isMine is computed but nothing uses it.",
+   "gap": null,
+   "notAGap": "Team decision, 21 October 2026: a basic user does not need to be blocked from opening or deciding a case that is not assigned to them, because every decision is logged against who made it."
+  },
+  {
+   "id": "CSA-S-063",
+   "journey": "Deciding a case",
+   "situation": "Decisions are shared with v3 through app/lib/state",
+   "preconditions": "Basic user accepted 111519 in v4",
+   "steps": "Open v3 main certificate details and v3 allocation list for 111519",
+   "expected": "\"A grant, accept or cancel in v4 shows in v3's journeys, and the reverse\"",
+   "source": "app/views/v4/VERSION.md \"What v4 owns\"; app/routes/v4/cdp-migration.js ~1494 statusOverridesKey mvp-coc-status-overrides",
+   "sourceKind": "team-decision",
+   "exampleUrl": "http://localhost:3000/v3/certificates-of-compliance/main/certificate-details?orgId=111519",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "http://localhost:3000/v3/certificates-of-compliance/main/certificate-details?orgId=111519",
+   "observed": "v3 main shows Submission status Accepted; v3 allocation list places 111519 in its Accepted tab.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-064",
+   "journey": "Deciding a case",
+   "situation": "Re-submission after cancellation vs \"keep with the original caseworker\"",
+   "preconditions": "A cancelled certificate leaves a re-submission",
+   "steps": "Compare CSoC behaviour with the CDP 2.1 requirements for registration and packaging",
+   "expected": "Consistent rule across journeys, or a recorded reason for the difference",
+   "source": "app/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log.html REG-02, PKG-01 (\"allocated to the caseworker who worked on the original submission\"); Certificates of compliance section: \"No requirements logged yet\"",
+   "sourceKind": "inferred",
+   "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending",
+   "observed": "CSoC sends the re-submission back to the unassigned pot, while REG-02/PKG-01 keep queried and re-submitted work with the original caseworker. No CSoC requirement is logged either way.",
+   "gap": null,
+   "notAGap": "The CSoC rule is a recorded, deliberate decision. v3 allocation/README.md:109-114 says 'the re-submission returns to the pot', CLAUDE.md says cancelled certificates 'leave a re-submission in the pot', and v4 implements it with returnCancelledCaseToPot (certificates-of-compliance.js:289, 318). REG-02/PKG-01 are 'Not started' and cover queried work, which CSoC has no equivalent of. The real gap is narrower: the reason is not in v4's VERSION.md or the 2.1 log. The reason is not yet written in v4 VERSION.md or the 2.1 requirements log."
+  },
+  {
+   "id": "CSA-S-065",
+   "journey": "Deciding a case",
+   "situation": "Audit trail and comments visible on the case",
+   "preconditions": "Case with notes",
+   "steps": "Read Activity as admin and basic user",
+   "expected": "CWM-24 \"to see an audit trail of actions and comments\"; CWM-26 \"to see comments added to the submission\"; CWM-19 \"to comment on a submission\"",
+   "source": "app/docs/caseworking/research/_user-needs.json (rendered at /docs/caseworking/research/regulator-user-needs) CWM-24, CWM-26, CWM-19 (Partly: no note at the point of assigning)",
+   "sourceKind": "grounded",
+   "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900128#case-notes",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900128#case-notes",
+   "observed": "Notes from both personas visible; decisions and unassign events listed. Timestamp and missing-assign-event defects logged under TL-11. CWM-19: no note can be added while assigning (known, Partly).",
+   "gap": null,
+   "requirementId": "CWM-24"
+  },
+  {
+   "id": "CSA-S-066",
+   "journey": "Who sees what",
+   "situation": "Admin user unassigns one of the basic user's cases",
+   "preconditions": "101045 assigned to Sarah, Pending",
+   "steps": "Admin unassigns it; open basic user list",
+   "expected": "The case leaves Sarah's To action list and shows Unassigned to the admin",
+   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-08, CW-01; app/routes/v4/certificates-of-compliance.js POST admin-user/unassign",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificates",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/basic-user/certificates",
+   "observed": "Sarah's To action 8→7; case not in her lists or search.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-067",
+   "journey": "Who sees what",
+   "situation": "Admin user accepts or cancels a case assigned to a basic user",
+   "preconditions": "900128 and 444546 assigned to Sarah",
+   "steps": "Admin accepts 900128 and cancels 444546; open basic user list",
+   "expected": "Accepted case shows in Sarah's Completed (Accepted by Rachel Adams). Cancelled case's re-submission returns to the pot; the cancelled record follows who cancelled it (the admin)",
+   "source": "app/routes/v4/certificates-of-compliance.js basic-user list Completed keyed on reviewedBy (~2357-2366); returnCancelledCaseToPot (~305)",
+   "sourceKind": "inferred",
+   "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificates",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/basic-user/certificates",
+   "observed": "900128 in Sarah's Completed, 'Accepted by Rachel Adams'. 444546 left Sarah's lists entirely (To action 10→8, Completed 9→10). Works as coded; no rule says whether Sarah should still see a case the admin cancelled for her.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-068",
+   "journey": "Who sees what",
+   "situation": "Each user's search finds only what they should",
+   "preconditions": "Admin and basic user lists",
+   "steps": "Basic user searches RAJAPACK (not theirs), GRAFTON and Greenyard (theirs); admin searches RAJAPACK",
+   "expected": "Basic user: 0 results for cases not theirs, finds their accepted and cancelled ones. Admin: finds any case with Assigned to and an Assign action that opens the picker",
+   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html Scope 'Allocation is the gating mechanism'; memory project-allocation-as-gate-decision.md (search scoped to own cases; admin results carry Assign/Unassign)",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificates?mvp-coc-search=RAJAPACK",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/basic-user/certificates?mvp-coc-search=RAJAPACK",
+   "observed": "Basic: '0 results for RAJAPACK', 1 result each for GRAFTON (Accepted) and Greenyard (Cancelled). Admin: RAJAPACK with 'Unassigned' and an Assign button posting to assign-to-basic-user.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-069",
+   "journey": "Who sees what",
+   "situation": "Admin user cancels a case they hold, and one that someone else holds",
+   "preconditions": "Admin user holds 100844. 111491 is assigned to James Cooper",
+   "steps": "Cancel both from their details pages. Open Assigned to me.",
+   "expected": "Both owed re-submissions are Unassigned on Not submitted. Both cancelled records show under 'Cancelled submissions' on Rachel's Assigned to me, because she cancelled them. Assigned to me -1. James's workload loses the case.",
+   "source": "app/routes/v4/certificates-of-compliance.js mineCancelledRows (line 1561), returnCancelledCaseToPot",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?tab=mine",
+   "lenses": [
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?tab=mine",
+   "observed": "Assigned to me 8 to 7. 'Cancelled submissions' table lists 100844 and 111491. Not submitted 30 to 32. Cancelled 11 to 13. James's Accepted 1 to 0.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-070",
+   "journey": "Who sees what",
+   "situation": "Admin user decides a case assigned to a basic user",
+   "preconditions": "444546 assigned to Sarah, Pending",
+   "steps": "As the admin user, accept 444546. Open Sarah's list.",
+   "expected": "The admin user can decide any case (admin-user/certificate-details.njk header). The case moves to Sarah's Completed and the activity says the admin user accepted it.",
+   "source": "v4/certificates-of-compliance/admin-user/certificate-details.njk header; VERSION.md 'What allocation adds' ('only for the admin user or the assigned basic user')",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificates",
+   "lenses": [
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/basic-user/certificates",
+   "observed": "Sarah's Completed lists 444546 as Accepted. Activity: 'Accepted certificate by Rachel Adams'.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-071",
+   "journey": "Who sees what",
+   "situation": "A search returns no results, for either persona; a basic user searches for a case assigned to someone else.",
+   "preconditions": "Admin and basic user lists.",
+   "steps": "Search \"zzzqqq\" on both; basic user searches \"116454\" (Ben Taylor's).",
+   "expected": "\"0 results for ...\" with a Clear search link and a hint; the basic user's search does not find other people's cases.",
+   "source": "memory project-allocation-as-gate-decision.md (basic search scoped to own cases); app/routes/v4/certificates-of-compliance.js lines 2384-2394",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificates?mvp-coc-search=116454",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?mvp-coc-search=zzzqqq",
+   "observed": "Both show \"0 results\" with Clear search and a hint; the basic user's search for 116454 returns 0. Small bug: the admin Clear search link contains \"view=undefined\".",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-072",
+   "journey": "Who sees what",
+   "situation": "The persona is switched mid-journey: ?persona=basic-user on an admin page, or the basic-user list opened in another tab before pressing Assign to me on the admin list.",
+   "preconditions": "Admin list open.",
+   "steps": "Open admin-user/certificates?persona=basic-user; open basic-user list, then post Assign to me from the admin list.",
+   "expected": "The path decides the persona: the admin page stays an admin page, and Assign to me assigns to the admin user, not the basic user.",
+   "source": "app/views/v4/VERSION.md lines 66-68 and 107 (\"These pages carry the persona in their path\")",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?persona=basic-user",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/assign-to-me (POST)",
+   "observed": "Admin page kept all admin controls; Assign to me assigned 111491 to Rachel Adams.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-073",
+   "journey": "Who sees what",
+   "situation": "A not-yet-submitted re-submission shows a blank date in Assigned to me.",
+   "preconditions": "A cancelled case re-allocated to the admin.",
+   "steps": "Look at the Date submitted cell.",
+   "expected": "The empty date reads \"No data\" (could exist later), not \"Not applicable\" (never exists).",
+   "source": "memory reference-empty-state-styling.md (\"No data\" for a submission date not yet set)",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?tab=mine#mine",
+   "lenses": [
+    "edges"
+   ],
+   "result": "gap",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?tab=mine",
+   "observed": "Date submitted reads \"Not applicable\" for the not-submitted re-submission of 100105.",
+   "gap": {
+    "type": "rule-unclear",
+    "severity": "low",
+    "gap": "Not-submitted rows show 'Not applicable' for Date submitted across v3 and v4, by design. The empty-state rule says a date not yet set is 'No data'. Content needs a ruling.",
+    "source": "reference-empty-state-styling.md; app/views/v4/includes/allocation/_table-cells.njk lines 40, 54",
+    "suggestedFix": "Confirm the wording with the content designer; do not change the copy without agreement.",
+    "question": "Is \"Not applicable\" deliberate here?"
+   }
+  },
+  {
+   "id": "CSA-S-074",
+   "journey": "Who sees what",
+   "situation": "Admin user sees their own caseload",
+   "preconditions": "Admin user holds cases",
+   "steps": "Open the \"Assigned to me\" tab",
+   "expected": "TL-10: \"The admin user can view their current caseload, so they have an overview of what cases they need to work on\"",
+   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html line 303 (TL-10); app/routes/v4/certificates-of-compliance.js ~1536-1590",
+   "sourceKind": "grounded",
+   "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=mine",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=mine",
+   "observed": "\"Assigned to me (7)\" tab first, with Status column and Unassign; a \"Cancelled submissions\" record table sits beneath it.",
+   "gap": null,
+   "requirementId": "TL-10"
+  },
+  {
+   "id": "CSA-S-075",
+   "journey": "Who sees what",
+   "situation": "A devolved regulator works alone in the admin user role",
+   "preconditions": "Admin user persona standing in for a one-person devolved team",
+   "steps": "Use Assign to me, Unassign and bulk assign with only the \"Assign to me\" row",
+   "expected": "DR-01: \"All caseworkers can be assigned the admin user role, so they can continue to work independently with their producers and cases\"",
+   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html line 310 (DR-01) and \"Devolved nations - small team\"",
+   "sourceKind": "grounded",
+   "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending",
+   "observed": "The admin view supports self-assign, unassign and deciding without allocating. Note: v4 has only EA personas (Rachel Adams, Sarah Sheridan); no devolved persona or devolved roster exists in v4, so the devolved case is met by design (\"reuses the admin user role without changes\"), not demonstrated.",
+   "gap": null,
+   "requirementId": "DR-01"
+  },
+  {
+   "id": "CSA-S-076",
+   "journey": "Who sees what",
+   "situation": "Defra measures how often allocation and case notes are used",
+   "preconditions": "-",
+   "steps": "-",
+   "expected": "DF-01 / DF-02: \"DEFRA can understand how frequently case allocation [and case notes] is used across EA, NRW, SEPA and NIEA...\"",
+   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html lines 311-312 and Gaps (line 322)",
+   "sourceKind": "grounded",
+   "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending",
+   "observed": "Out of scope: usage analytics is explicitly excluded from this work. Not a gap.",
+   "gap": null,
+   "requirementId": "DF-01"
+  },
+  {
+   "id": "CSA-S-077",
+   "journey": "Who sees what",
+   "situation": "Allocation only within the regulator's own nation - assignees",
+   "preconditions": "Admin user (Environment Agency)",
+   "steps": "Open the assign picker, bulk assign and Team workload",
+   "expected": "\"A regulator allocates producers only to caseworkers in its own nation, never across nations. The service only offers assignees from the user's own regulator.\"",
+   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html line 365; memory/project-allocation-within-nation.md",
+   "sourceKind": "team-decision",
+   "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/assign-to-basic-user",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/assign-to-basic-user",
+   "observed": "Picker offers only the 10 England EA basic users (scheme team: 4 EA people, no region); posting a Wales caseworker id (dn-cw-01) is rejected with \"Select a basic user\".",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-078",
+   "journey": "Who sees what",
+   "situation": "Allocation only within the regulator's own nation - producers",
+   "preconditions": "Admin user (Environment Agency)",
+   "steps": "Read the basic user list / admin pending list",
+   "expected": "EA admin user allocates only producers regulated by the EA to EA caseworkers",
+   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html line 365; memory/project-allocation-within-nation.md; app/data/organisations.json 444546",
+   "sourceKind": "team-decision",
+   "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificates",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificates",
+   "observed": "The Environment Agency lists, counts and bulk assign show no Scottish, Welsh or Northern Irish producers. Direct producers Pending drops from 344 to 309.",
+   "gap": null,
+   "resolvedGap": {
+    "type": "rule-unclear",
+    "severity": "low",
+    "gap": "The shared CSoC data has no regulator or nation field, so the EA pool includes Scottish and NI producers (37 of 454). The assignee rule is met; producer scoping is only implied.",
+    "source": "memory/project-allocation-within-nation.md; app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html Scope and decisions",
+    "suggestedFix": "Add the producer's regulator/nation to the data and scope the EA lists and seeding to EA producers.",
+    "question": "Should the build scope each regulator's CSoC pool by the producer's regulator, and should the prototype data carry that field?"
+   },
+   "fixed": {
+    "date": "2026-10-21",
+    "how": "Team decision, 21 October 2026: each regulator's pool holds only the producers in its own nation. Every v4 pool now leaves out producers from other nations, worked out from the company number and the registered address's postcode."
+   }
+  },
+  {
+   "id": "CSA-S-079",
+   "journey": "Who sees what",
+   "situation": "Requirements doc still describes the basic user search as pool-wide",
+   "preconditions": "-",
+   "steps": "Read Scope and decisions",
+   "expected": "Docs match the prototype",
+   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html line 362 (\"The prototype's basic user search box currently indexes the whole producer pool\")",
+   "sourceKind": "grounded",
+   "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificates?mvp-coc-search=COVESTRO",
+   "lenses": [
+    "rules"
+   ],
+   "result": "gap",
+   "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificates?mvp-coc-search=COVESTRO",
+   "observed": "Search is scoped (see previous scenario), so the doc sentence is stale. The same doc also traces accept/cancel to dead user-need IDs \"MA\" and \"CC\".",
+   "gap": {
+    "type": "rule-unclear",
+    "severity": "low",
+    "gap": "Requirements doc is out of date: says basic user search is pool-wide, and cites retired MA/CC need IDs.",
+    "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html lines 330, 352, 362; CLAUDE.md user needs (dead IDs)",
+    "suggestedFix": "Remove the stale sentence; replace MA/CC with current MON/CWM IDs."
+   }
+  },
+  {
+   "id": "CSA-S-080",
+   "journey": "Who sees what",
+   "situation": "Basic user does not allocate",
+   "preconditions": "Fresh isolated session (own cookie jar), seeded allocations",
+   "steps": "Look for assign, assign to me, unassign or bulk assign controls on the basic user list and details",
+   "expected": "\"A basic user does not allocate. They cannot assign, self-assign or unassign cases.\"",
+   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html line 316",
+   "sourceKind": "grounded",
+   "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificates",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificates",
+   "observed": "No checkboxes, allocation buttons, panel or Team workload on the basic user list; only a search form. Note: personas are scaffolding - posting to an /admin-user/ URL switches the session to the admin user, as the doc says real auth is needed in the build.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-081",
+   "journey": "Who sees what",
+   "situation": "Admin user / Basic user naming",
+   "preconditions": "Fresh isolated session (own cookie jar), seeded allocations",
+   "steps": "Read URLs, picker legend, workload headings",
+   "expected": "\"Admin user\" and \"Basic user\" in UI and URLs; internal keys team-lead/caseworker kept",
+   "source": "memory/project-coc-allocation-role-rename.md",
+   "sourceKind": "team-decision",
+   "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending",
+   "observed": "URLs /admin-user/ and /basic-user/; picker error \"Select a basic user\"; table header \"Basic user\"; \"Caseload by basic user and submission status\". No \"team lead\"/\"caseworker\" visible on these pages.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-082",
+   "journey": "Who sees what",
+   "situation": "v4 allocation state is independent of v3",
+   "preconditions": "Fresh isolated session (own cookie jar), seeded allocations",
+   "steps": "Assign 100032 to Rachel Adams in v4, then open v3's CSoC allocation admin list in the same session",
+   "expected": "\"Allocation keys are a21*-, so an assignment here never moves a row in the v3 allocation explorations.\"",
+   "source": "app/views/v4/VERSION.md \"Session keys\"; app/routes/v4/cdp-migration.js ~1490 (keyPrefix a21-csoc-)",
+   "sourceKind": "team-decision",
+   "exampleUrl": "http://localhost:3000/v3/certificates-of-compliance/allocation/admin-user/certificates?tab=pending",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "http://localhost:3000/v3/certificates-of-compliance/allocation/admin-user/certificates?tab=pending",
+   "observed": "100032 and 111491 read \"Unassigned\" in v3 while assigned in v4.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-083",
+   "journey": "Who sees what",
+   "situation": "Sortable lists without JavaScript",
+   "preconditions": "Admin list",
+   "steps": "Inspect column headers",
+   "expected": "CWM-12 \"to order work by different variables\"; doc: \"Sortable case lists set aria-sort on every column header\"",
+   "source": "app/docs/caseworking/research/_user-needs.json (rendered at /docs/caseworking/research/regulator-user-needs) CWM-12; app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html Accessibility notes",
+   "sourceKind": "grounded",
+   "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending",
+   "observed": "25 sortable headers carry aria-sort (5 ascending, 20 none); server order matches.",
+   "gap": null,
+   "requirementId": "CWM-12"
+  },
+  {
+   "id": "CSA-S-084",
+   "journey": "Errors and edge cases",
+   "situation": "Admin user presses Assign with nothing ticked, or with a row that already has someone",
+   "preconditions": "Admin list",
+   "steps": "Post Assign with no rows; then with one assigned (100032) and one unassigned row",
+   "expected": "No rows: error 'Select a submission to assign to a basic user'. Any already-assigned row: whole action blocked with an error saying it must be unassigned first; nothing changes",
+   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html 'An assigned case must be unassigned before it can be assigned to someone else'; app/routes/v4/certificates-of-compliance.js POST admin-user/assign-to-basic-user (~1960-1972); app/routes/v4/certificates-of-compliance.js lines 1966-1972; list-messages.njk lines 64-66; app/routes/v4/certificates-of-compliance.js lines 1966-1972 and 2236-2247; app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html \"What an allocation is\"; app/routes/v4/certificates-of-compliance.js ~1966-1972, ~2238-2248",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=pending",
+   "lenses": [
+    "journeys",
+    "edges",
+    "state-x-page",
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=pending",
+   "observed": "Errors shown: 'Select a submission to assign to a basic user' and 'This submission is already assigned.'; no allocation changed.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-085",
+   "journey": "Errors and edge cases",
+   "situation": "Someone assigns a row while the admin user is on the picker, then the admin confirms",
+   "preconditions": "Row 102760 unassigned",
+   "steps": "Select 102760 and open the picker; in the same session press 'Assign to me' on 102760; go back to the picker and confirm Daniel Wright",
+   "expected": "Confirm should refuse or warn, because the row is now assigned (an assigned case must be unassigned first)",
+   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html Functional requirements, 'What an allocation is'; app/routes/v4/certificates-of-compliance.js POST /confirm (~2053) writes allocations without re-checking",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/assign-to-basic-user",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/assign-to-basic-user",
+   "observed": "Choosing a case, having it assigned elsewhere, then confirming: back to the list with \"This submission is already assigned.\" The other case chosen is not assigned either.",
+   "gap": null,
+   "resolvedGap": {
+    "type": "contradicts-rule",
+    "severity": "medium",
+    "gap": "The picker's Confirm does not re-check that the selected rows are still unassigned, so it can silently take a case away from someone else.",
+    "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html 'An assigned case must be unassigned before it can be assigned to someone else'",
+    "suggestedFix": "On Confirm, drop or block rows that now have an assignee and show the same 'already assigned' error as the list."
+   },
+   "fixed": {
+    "date": "2026-10-21",
+    "how": "Confirm now re-checks the chosen cases. If any has been assigned since, nothing is assigned and the list shows the existing \"already assigned\" error. Team decision: specific cases are never taken from someone else."
+   }
+  },
+  {
+   "id": "CSA-S-086",
+   "journey": "Errors and edge cases",
+   "situation": "Admin user presses Unassign with nothing ticked or only unassigned rows",
+   "preconditions": "Admin list",
+   "steps": "Post Unassign with no rows, then with unassigned row 100844",
+   "expected": "Errors 'Select a submission to unassign' and 'This submission is already unassigned'",
+   "source": "app/routes/v4/certificates-of-compliance.js POST admin-user/unassign (~2180-2190)",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=pending",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=pending",
+   "observed": "Both errors shown; nothing changed.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-087",
+   "journey": "Errors and edge cases",
+   "situation": "Rows on the Cancelled tab open a page in a different prototype version",
+   "preconditions": "A cancelled certificate (101986)",
+   "steps": "Click the row on the admin Cancelled tab",
+   "expected": "Open a v4 page so the user stays in this journey",
+   "source": "app/routes/v4/certificates-of-compliance.js cancelled tab links; app/views/v4/certificates-of-compliance/includes/cancelled-tab-panel.njk; memory feedback-option-folders-independent-shared-components.md ('never link out to another journey')",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=pending#cancelled",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=pending#cancelled",
+   "observed": "Row links to /v3/certificates-of-compliance/main/cancelled-submission?orgId=101986&cancellation=0, leaving v4.",
+   "gap": null,
+   "notAGap": "Recorded deliberate exception: VERSION.md:58-62 lists 'the cancelled-submission snapshot' among the links that 'still open v3 pages … They are main's pages, and point at /v3/certificates-of-compliance/main/ explicitly.'"
+  },
+  {
+   "id": "CSA-S-088",
+   "journey": "Errors and edge cases",
+   "situation": "Admin presses Assign, Unassign or Assign to me with no rows ticked.",
+   "preconditions": "Admin user list, Pending tab, nothing selected.",
+   "steps": "Press each of the three buttons with no checkbox ticked.",
+   "expected": "The list reloads with an error summary at the top whose message links to the checkbox column, and an inline error message next to the checkboxes. Page title starts \"Error:\". Messages: \"Select a submission to assign to a basic user\", \"Select a submission to unassign\", \"Select a submission to assign to you\".",
+   "source": "CLAUDE.md \"Component anti-patterns\" (errors = govukErrorSummary + inline errorMessage); app/routes/v4/certificates-of-compliance.js lines 1952-1964, 2172-2183, 2215-2230; app/views/v4/includes/allocation/list-messages.njk lines 52-79; CLAUDE.md 'Component anti-patterns' (govukErrorSummary at page top + inline errorMessage); app/views/v4/includes/allocation/list-messages.njk; app/routes/v4/certificates-of-compliance.js ~1958, ~2181, ~2227; list-messages.njk ~60-70",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending",
+   "lenses": [
+    "edges",
+    "journeys",
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/assign-to-basic-user (POST)",
+   "observed": "Pressing Assign with nothing ticked: \"Error:\" title, summary takes focus, its link moves focus to the select-all, inline message by the checkboxes.",
+   "gap": null,
+   "resolvedGap": {
+    "type": "contradicts-rule",
+    "severity": "medium",
+    "gap": "Nothing-selected errors on the list only show an error summary: no link to the field, no inline error, no \"Error:\" in the page title.",
+    "source": "CLAUDE.md \"Component anti-patterns\" errors rule; list-messages.njk lines 73-78",
+    "suggestedFix": "Give the summary item an href to the first checkbox in the active tab, wrap the checkbox column in an error state with an inline message, and prefix the page title with \"Error:\".",
+    "question": "Where should the inline error sit on a table of checkboxes: above the table, or on the select-all header?"
+   },
+   "fixed": {
+    "date": "2026-10-21",
+    "how": "The error summary sits above the heading and links to the select-all checkbox on the open tab. The same message shows inline, in an error group around that tab's buttons and table. The page title starts with \"Error:\"."
+   }
+  },
+  {
+   "id": "CSA-S-089",
+   "journey": "Errors and edge cases",
+   "situation": "The hidden \"_unchecked\" value the Prototype Kit adds to checkbox groups is the only value posted.",
+   "preconditions": "Admin user list.",
+   "steps": "POST selected-orgs=_unchecked to assign-to-basic-user, unassign and assign-to-me.",
+   "expected": "Treated as nothing selected: the nothing-selected error shows; no row named \"_unchecked\" is assigned.",
+   "source": "CLAUDE.md \"Checkbox POST handlers — strip _unchecked\"; app/routes/v4/certificates-of-compliance.js lines 1956, 2176, 2224",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/unassign (POST)",
+   "observed": "All three routes strip the sentinel and show the nothing-selected error.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-090",
+   "journey": "Errors and edge cases",
+   "situation": "A row id that does not exist is posted to Assign to me (tampered or stale form).",
+   "preconditions": "Admin user list.",
+   "steps": "POST selected-orgs=NOPE123 to assign-to-me.",
+   "expected": "Rejected: ids not in the data set are ignored and, if none are left, the nothing-selected error shows. No success banner.",
+   "source": "app/routes/v4/certificates-of-compliance.js lines 2252-2265 (no check the id exists)",
+   "sourceKind": "inferred",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending",
+   "lenses": [
+    "edges"
+   ],
+   "result": "gap",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/assign-to-me (POST)",
+   "observed": "Success banner \"1 submission assigned to you\" and the made-up id is written to the allocations store. It does not show in any table, so the banner count is wrong.",
+   "gap": {
+    "type": "behaviour-missing",
+    "severity": "low",
+    "gap": "Assign to me (and Assign) accept any posted id, so a stale or tampered form reports success for a case that does not exist.",
+    "source": "app/routes/v4/certificates-of-compliance.js lines 2252-2265",
+    "suggestedFix": "In the build, check each posted id exists and is assignable before writing; count only real assignments in the banner."
+   }
+  },
+  {
+   "id": "CSA-S-091",
+   "journey": "Errors and edge cases",
+   "situation": "After an action from a tab other than Pending (Accepted, Not submitted, Assigned to me), the admin lands back on a different tab.",
+   "preconditions": "Admin on the Accepted or Not submitted tab.",
+   "steps": "Tick a row on the Accepted tab and press Unassign (or trigger an error).",
+   "expected": "The list returns to the tab the action was taken on, so the success banner or error sits next to the row it concerns.",
+   "source": "app/routes/v4/certificates-of-compliance.js lines 1958, 2178, 2227 (listUrl hard-codes tab=pending); line 1622-1623 (tab remembered in session); app/routes/v4/certificates-of-compliance.js redirects hard-code tab=pending (lines 1958, 2067, 2163, 2178, 2226); app/routes/v4/certificates-of-compliance.js list redirects listUrl '&tab=pending' (~1958, 2178, 2230); details back link uses ?tab or the last loaded tab (~1915)",
+   "sourceKind": "inferred",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?tab=accepted#accepted",
+   "lenses": [
+    "edges",
+    "state-x-page",
+    "journeys"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/unassign (POST)",
+   "observed": "Unassign with nothing ticked on the Accepted tab returns to the Accepted tab, with the error inline there.",
+   "gap": null,
+   "resolvedGap": {
+    "type": "behaviour-missing",
+    "severity": "low",
+    "gap": "Actions taken on the Accepted, Not submitted or Assigned to me tab always return the admin to the Pending tab.",
+    "source": "app/routes/v4/certificates-of-compliance.js lines 1958, 2178, 2227",
+    "suggestedFix": "Post the active tab with the form and redirect back to it."
+   },
+   "fixed": {
+    "date": "2026-10-21",
+    "how": "Each tab's buttons post which tab they are on, so Assign, Assign to me, Unassign and their errors return to that tab."
+   }
+  },
+  {
+   "id": "CSA-S-092",
+   "journey": "Errors and edge cases",
+   "situation": "Certificate details or accept is opened with a missing or unknown organisation id.",
+   "preconditions": "Either persona.",
+   "steps": "Open certificate-details with no orgId and with orgId=NOPE; open accept-certificate?orgId=NOPE.",
+   "expected": "Returned to the persona's own list, never an error page or another persona's page.",
+   "source": "app/routes/v4/certificates-of-compliance.js lines 1880-1883, 2430-2433, 186-191",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=NOPE",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/basic-user/certificate-details?orgId=NOPE",
+   "observed": "All redirect (302) to the persona's certificates list. No message explains why.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-093",
+   "journey": "Errors and edge cases",
+   "situation": "Very long organisation names and phone-width screens.",
+   "preconditions": "Names such as \"Graphic Packaging International Foodservice Europe Ltd\".",
+   "steps": "Open admin list, basic list and distribute page at 375px wide.",
+   "expected": "No horizontal page scroll; every table sits in a moj-scrollable-pane.",
+   "source": "CLAUDE.md \"Tables — always wrap in the MoJ scrollable pane\"",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?tab=pending",
+   "observed": "At 375px scrollWidth equals viewport on all three pages; every table (6 on admin, 2 on basic, 1 on distribute, 1 on picker) is wrapped in a scrollable pane.",
+   "gap": null
+  },
+  {
+   "id": "CSA-S-094",
+   "journey": "Errors and edge cases",
+   "situation": "Blank case note",
+   "preconditions": "Any details page",
+   "steps": "Select Add note with an empty box",
+   "expected": "govukErrorSummary at the top of the page plus inline error (CLAUDE.md \"Errors\")",
+   "source": "CLAUDE.md Component anti-patterns; app/views/v4/includes/allocation/activity.njk lines 27-35",
+   "sourceKind": "grounded",
+   "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032#case-notes",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032#case-notes",
+   "observed": "Adding a blank note: \"Error:\" title, summary at the top with focus, \"Enter a note\" by the field.",
+   "gap": null,
+   "resolvedGap": {
+    "type": "contradicts-rule",
+    "severity": "low",
+    "gap": "Case note error summary is mid-page rather than at the top of main.",
+    "source": "CLAUDE.md \"Errors: govukErrorSummary at page top\"",
+    "suggestedFix": "Render the summary at the top of the content block when commentError is set."
+   },
+   "fixed": {
+    "date": "2026-10-21",
+    "how": "The case note error summary now sits at the top of the page, above the heading, and the page returns to the top so the summary takes focus."
+   }
+  }
+ ]
+}

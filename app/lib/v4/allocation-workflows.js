@@ -356,7 +356,7 @@ var certificates = {
   // Cancelled certificates are historical records that sit outside the status
   // tabs and leave a re-submission in the pot, so they have no tab of their own.
   tabs: [
-    { id: 'mine', label: 'Assigned to me', dataKey: 'mineTab', sortColumn: 'status', sortDir: 'ascending', summaryText: 'assigned to you', captionText: 'Assigned to you', emptyText: ' ' },
+    { id: 'mine', label: 'Assigned to me', dataKey: 'mineTab', sortColumn: 'status', sortDir: 'ascending', summaryText: 'assigned to you', captionText: 'Assigned to you', emptyText: 'You have no submissions assigned to you.' },
     { id: 'not-submitted', label: 'Not submitted', dataKey: 'notSubmittedTab', countKey: 'notSubmittedCount', sortColumn: 'percentage', sortDir: 'ascending', summaryText: 'not submitted', captionText: 'Not submitted', buttonObject: 'not submitted submissions', emptyText: 'All submitted.', downloadable: true },
     { id: 'pending', label: 'Pending', dataKey: 'pendingTab', countKey: 'pendingCount', sortColumn: 'assigned-to', sortDir: 'ascending', summaryText: 'pending submission{n_s}', captionText: 'Pending submissions', emptyText: 'No pending submissions.', downloadable: true },
     { id: 'accepted', label: 'Accepted', dataKey: 'acceptedTab', countKey: 'acceptedCount', sortColumn: 'date', sortDir: 'ascending', summaryText: 'accepted submission{n_s}', captionText: 'Accepted submissions', emptyText: 'No accepted submissions.', downloadable: true }

@@ -70,7 +70,7 @@ it, the last choice stands, and the admin user is the default.
 | Persona | Person | What they see |
 |---------|--------|---------------|
 | Admin user | Rachel Adams | Every case. The allocation panel, Team workload, "Assigned to me" and option 2's status tabs, with assign controls |
-| Basic user | Sarah Sheridan | Only their own cases, as "To action" and "Completed". They can decide a case only when it is assigned to them |
+| Basic user | Sarah Sheridan | Only their own cases, as "To action" and "Completed". A case opened by its address is not blocked, even if it is not theirs: every decision is logged against who made it (team decision, 21 Oct 2026) |
 
 They are the same two people v3's registration, packaging data and enrolment
 allocation explorations use, from the compliance-schemes team in

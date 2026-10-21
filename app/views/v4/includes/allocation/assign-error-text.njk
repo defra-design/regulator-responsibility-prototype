@@ -1,0 +1,26 @@
+{# ============================================================
+   The message for an allocation action that had nothing selected or hit a
+   case in the wrong state. A macro, not an include, because two templates
+   need the text: the error summary (list-messages.njk) and the inline error
+   by the checkboxes (submissions-tabs.njk).
+
+   assignError   { action, problem, count, reason }
+   copy          wf.copy, for alreadyAssignedSuffix
+   ============================================================ #}
+{% macro assignErrorText (assignError, copy) -%}
+  {%- if assignError.problem == 'empty' -%}
+    {%- if assignError.action == 'assign-caseworker' -%}Select a submission to assign to a basic user
+    {%- elif assignError.action == 'unassign' -%}Select a submission to unassign
+    {%- else -%}Select a submission to assign to you
+    {%- endif -%}
+  {%- elif assignError.problem == 'already-unassigned' -%}
+    {{- "This submission is already unassigned" if assignError.count == 1 else "These submissions are already unassigned" -}}
+  {%- elif assignError.problem == 'already-assigned' -%}
+    {%- if assignError.action == 'assign-caseworker' -%}
+      {{- ("This submission is already assigned" + copy.alreadyAssignedSuffix) if assignError.count == 1 else "These submissions are already assigned" -}}
+    {%- elif assignError.reason == 'self' -%}
+      {{- ("This submission is already assigned to you" + copy.alreadyAssignedSuffix) if assignError.count == 1 else "These submissions are already assigned to you" -}}
+    {%- else -%}You must unassign a submission before you can assign it to yourself
+    {%- endif -%}
+  {%- endif -%}
+{%- endmacro %}

@@ -340,6 +340,10 @@ window.GOVUKPrototypeKit.documentReady(() => {
         currentPage = page
         applyPagination()
         table.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        // The clicked link was rebuilt away, so take focus to the table rather
+        // than let it fall back to the top of the page (WCAG 2.4.3).
+        table.setAttribute('tabindex', '-1')
+        table.focus({ preventScroll: true })
       }
     })
 

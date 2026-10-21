@@ -417,19 +417,35 @@ function _latestActivityMs (req, orgId) {
   return max
 }
 
-// Record an unassign event on the case timeline. Stamped just after the most
-// recent activity (so it lands at the top of the newest-first timeline, the
-// same way notes are) and stored per orgId in the session.
-function recordUnassignEvent (req, orgId, byName) {
+// A moment as UK date and 24-hour time ("3 November 2026", "10:15"), whatever
+// the server's own time zone, so live events and notes read in UK time.
+function _ukDateTime (d) {
+  var opts = { timeZone: 'Europe/London' }
+  return {
+    date: d.toLocaleDateString('en-GB', Object.assign({ day: 'numeric', month: 'long', year: 'numeric' }, opts)),
+    time: d.toLocaleTimeString('en-GB', Object.assign({ hour: '2-digit', minute: '2-digit', hour12: false }, opts))
+  }
+}
+
+// Record an assign (toName given) or unassign event on the case timeline.
+// Stamped just after the most recent activity (so it lands at the top of the
+// newest-first timeline, the same way notes are) and stored per orgId in the
+// session.
+function recordAllocationEvent (req, orgId, byName, toName) {
   if (!orgId) return
-  var stampMs = Math.max(Date.now(), _latestActivityMs(req, orgId) + 60000)
-  var d = new Date(stampMs)
-  var dateStr = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
-  var timeStr = (d.getHours() < 10 ? '0' : '') + d.getHours() + ':' + (d.getMinutes() < 10 ? '0' : '') + d.getMinutes()
+  var at = _ukDateTime(new Date(Math.max(Date.now(), _latestActivityMs(req, orgId) + 60000)))
   var bag = req.session.data[SESSION_KEYS.UNASSIGN_EVENTS] || {}
   if (!bag[orgId]) bag[orgId] = []
-  bag[orgId].push({ by: byName || 'Unknown user', date: dateStr, time: timeStr })
+  bag[orgId].push({ type: toName ? 'assigned' : 'unassigned', to: toName || '', by: byName || 'Unknown user', date: at.date, time: at.time })
   req.session.data[SESSION_KEYS.UNASSIGN_EVENTS] = bag
+}
+
+// The name behind an allocation id, for the timeline.
+function memberNameFor (req, memberId) {
+  var currentUser = req.session.data['currentUser'] || {}
+  if (memberId === currentUser.id) return currentUser.name
+  var m = getAllTeamMembers().filter(function (x) { return x.id === memberId })[0]
+  return m ? m.name : memberId
 }
 
 // Format a 24-hour "HH:MM" string into GOV.UK style: 12-hour clock, lowercase
@@ -544,14 +560,16 @@ function buildActivityFor (req, orgId, cert, urls) {
     }), cert, urls)
   }
 
-  // Live unassign events (session) — recorded by the unassign action.
+  // Live assign and unassign events (session) — recorded by the allocation
+  // actions. Older entries carry no type and are unassigns.
   var unassignBag = req.session.data[SESSION_KEYS.UNASSIGN_EVENTS] || {}
   ;(unassignBag[orgId] || []).forEach(function (e) {
-    items.push(_systemActivityItem('unassigned', e))
+    items.push(_systemActivityItem(e.type || 'unassigned', e))
   })
 
   // Live case notes (session).
   getCommentsFor(req, orgId).forEach(function (c) {
+    var at = _ukDateTime(new Date(c.timestamp))
     items.push({
       kind: 'note',
       author: c.author || 'Unknown user',
@@ -560,7 +578,8 @@ function buildActivityFor (req, orgId, cert, urls) {
       region: c.region || '',
       text: c.text || '',
       timestamp: c.timestamp,
-      timeText: _displayTime((c.timestamp || '').substring(11, 16)),
+      dateText: at.date,
+      timeText: _displayTime(at.time),
       sortTime: new Date(c.timestamp).getTime() || 0
     })
   })
@@ -657,11 +676,10 @@ function getAllTeamMembers () {
 // The admin user can take a share of a bulk assign themselves, so they sit at
 // the foot of the assign list below their caseworkers. Kept as one helper so
 // the settings page, the POST and the review step all work from the same list.
-// The name is a placeholder until content design agrees the label.
 function getAssignableMembers (req, producerType) {
   var currentUser = req.session.data['currentUser'] || {}
   return getTeamMembers(producerType).concat([
-    { name: 'Assign to me', id: currentUser.id }
+    { name: (currentUser.name || 'Unknown user') + ' (you)', id: currentUser.id }
   ])
 }
 
@@ -844,6 +862,41 @@ function unallocatedForStatus (allCerts, status) {
            cert.submissionStatus !== 'Late' &&
            cert.reviewStatus === 'Pending'
   })
+}
+
+// Bulk assign is about how many each person gets, not which cases. Matches the
+// counts set on the settings page against the pool as it is now: each person
+// keeps their proposed cases that are still unassigned and is topped up from
+// the rest of the pool. When there is nothing left to top up from, whoever
+// lost cases gets fewer, and `shortfall` says how many could not be assigned.
+function reconcileBulkAssign (req, producerType, members) {
+  var proposed = req.session.data[SESSION_KEYS.PROPOSED] || {}
+  var customCounts = req.session.data[KEY_PREFIX + 'custom-counts'] || {}
+  var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+  var status = normaliseBulkAssignStatus(req.session.data[KEY_PREFIX + 'bulk-assign-status'])
+  var typeCerts = addAllocationData(enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}), allocations, getTeamMembers())
+    .filter(function (c) { return c.type === producerType })
+  // Arrays in list order: object keys would sort numeric orgIds.
+  var freeIds = unallocatedForStatus(typeCerts, status).map(function (c) { return c.orgId })
+  var spares = freeIds.filter(function (orgId) { return proposed[orgId] === undefined })
+  var plan = []
+  var perMember = {}
+  var shortfall = 0
+  members.forEach(function (m) {
+    var want = customCounts[m.id] || 0
+    var mine = freeIds.filter(function (orgId) { return proposed[orgId] === m.id }).slice(0, want)
+    while (mine.length < want && spares.length > 0) mine.push(spares.shift())
+    shortfall += want - mine.length
+    perMember[m.id] = mine.length
+    mine.forEach(function (orgId) { plan.push({ orgId: orgId, memberId: m.id }) })
+  })
+  return { plan: plan, perMember: perMember, shortfall: shortfall }
+}
+
+// The admin list tab an allocation action was taken on, posted by the button
+// pressed, so the user lands back where they were. Pending when unknown.
+function listTabFrom (value) {
+  return ['mine', 'not-submitted', 'pending', 'accepted'].indexOf(value) > -1 ? value : 'pending'
 }
 
 // Normalise the ?status= param / session value to a known pool.
@@ -1483,6 +1536,8 @@ function registerM3AllocationRoutes (router) {
     })
 
     data.caseworkerAllocations = getWorkloadBreakdown(typeFilteredCerts, allocations, getTeamMembers(producerType).concat(otherHolders))
+      // Holders outside the roster can't be assigned more from this view.
+      .map(function (cw) { return seenHolder[cw.id] ? Object.assign({}, cw, { outsideRoster: true }) : cw })
       .sort(function (a, b) { return b.pending - a.pending })
 
     // The admin user holds cases themselves, so their own caseload sits at the
@@ -1927,7 +1982,8 @@ function registerM3AllocationRoutes (router) {
     var detailsUrl = '/' + version + ROUTE_ROOT + '/admin-user/certificate-details?orgId=' + encodeURIComponent(orgId)
     if (!text || !text.trim()) {
       req.session.data[SESSION_KEYS.COMMENT_ERROR] = true
-      return res.redirect(detailsUrl + '#case-notes')
+      // To the top, where the error summary takes focus and links to the note.
+      return res.redirect(detailsUrl)
     }
     addCommentForUser(req, orgId, text, currentUser)
     res.redirect(detailsUrl + '#case-notes')
@@ -1955,7 +2011,8 @@ function registerM3AllocationRoutes (router) {
     if (!Array.isArray(selected)) selected = [selected]
     selected = selected.filter(function (v) { return v && v !== '_unchecked' })
     var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
-    var listUrl = '/' + version + ROUTE_ROOT + '/admin-user/certificates?producer-type=' + producerType + '&tab=pending'
+    var tab = listTabFrom(req.body.tab)
+    var listUrl = '/' + version + ROUTE_ROOT + '/admin-user/certificates?producer-type=' + producerType + '&tab=' + tab
 
     if (selected.length === 0) {
       req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'assign-caseworker', problem: 'empty' }
@@ -1971,7 +2028,7 @@ function registerM3AllocationRoutes (router) {
       return res.redirect(listUrl)
     }
 
-    req.session.data[PENDING_ASSIGN_KEY] = { orgIds: selected, producerType: producerType }
+    req.session.data[PENDING_ASSIGN_KEY] = { orgIds: selected, producerType: producerType, tab: tab }
     res.redirect('/' + version + ROUTE_ROOT + '/admin-user/assign-to-basic-user')
   })
 
@@ -1985,12 +2042,15 @@ function registerM3AllocationRoutes (router) {
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
     var enrichedCerts = addAllocationData(allCerts, allocations, members)
+    // Workload is everything assigned to the person in this producer type, the
+    // total of their row in Team workload.
+    var typeCerts = enrichedCerts.filter(function (c) { return c.type === pending.producerType })
 
     var selectedCerts = pending.orgIds
       .map(function (orgId) { return enrichedCerts.find(function (c) { return c.orgId === orgId }) })
       .filter(Boolean)
 
-    var workload = getWorkloadBreakdown(enrichedCerts, allocations, members)
+    var workload = getWorkloadBreakdown(typeCerts, allocations, members)
     var workloadById = {}
     for (var i = 0; i < workload.length; i++) workloadById[workload[i].id] = workload[i]
     var radioMembers = members.map(function (m) {
@@ -1999,7 +2059,7 @@ function registerM3AllocationRoutes (router) {
         id: m.id,
         name: m.name,
         region: m.region || null,
-        awaitingReview: w.awaitingReview,
+        awaitingReview: w.totalAllocated,
         totalAllocated: w.totalAllocated
       }
     })
@@ -2010,7 +2070,7 @@ function registerM3AllocationRoutes (router) {
       selectedCount: selectedCerts.length,
       members: radioMembers,
       subNavValue: pending.producerType,
-      cancelHref: '/' + version + ROUTE_ROOT + '/admin-user/certificates?producer-type=' + pending.producerType + '&tab=pending',
+      cancelHref: '/' + version + ROUTE_ROOT + '/admin-user/certificates?producer-type=' + pending.producerType + '&tab=' + listTabFrom(pending.tab),
       confirmUrl: '/' + version + ROUTE_ROOT + '/admin-user/assign-to-basic-user/confirm',
       version: version
     }
@@ -2050,12 +2110,26 @@ function registerM3AllocationRoutes (router) {
       return res.render('v4/includes/allocation/assign-to-basic-user.njk', locals)
     }
 
-    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
-    pending.orgIds.forEach(function (orgId) { allocations[orgId] = memberId })
-    req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
-
     var memberName = memberId
     for (var i = 0; i < members.length; i++) if (members[i].id === memberId) { memberName = members[i].name; break }
+
+    var byName = (req.session.data['currentUser'] || {}).name
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+
+    // Someone may have taken a chosen case while the picker was open. These
+    // are specific cases, so stop and say so rather than take it from them.
+    var taken = pending.orgIds.filter(function (orgId) { return !!allocations[orgId] })
+    if (taken.length > 0) {
+      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'assign-caseworker', problem: 'already-assigned', count: taken.length }
+      delete req.session.data[PENDING_ASSIGN_KEY]
+      return res.redirect('/' + version + ROUTE_ROOT + '/admin-user/certificates?producer-type=' + pending.producerType + '&tab=' + listTabFrom(pending.tab))
+    }
+
+    pending.orgIds.forEach(function (orgId) {
+      allocations[orgId] = memberId
+      recordAllocationEvent(req, orgId, byName, memberName)
+    })
+    req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
 
     req.session.data[SESSION_KEYS.SUCCESS_BANNER] = {
       type: 'assign',
@@ -2064,7 +2138,7 @@ function registerM3AllocationRoutes (router) {
     }
     delete req.session.data[PENDING_ASSIGN_KEY]
 
-    res.redirect('/' + version + ROUTE_ROOT + '/admin-user/certificates?producer-type=' + pending.producerType + '&tab=pending')
+    res.redirect('/' + version + ROUTE_ROOT + '/admin-user/certificates?producer-type=' + pending.producerType + '&tab=' + listTabFrom(pending.tab))
   })
 
   // ------------------------------------------
@@ -2097,7 +2171,7 @@ function registerM3AllocationRoutes (router) {
       memberName: member.name,
       subNavValue: producerType,
       poolCount: poolCount,
-      currentCaseload: w.awaitingReview,
+      currentCaseload: w.totalAllocated || 0,
       formAction: '/' + version + ROUTE_ROOT + '/admin-user/assign-count',
       cancelHref: '/' + version + ROUTE_ROOT + '/admin-user/certificates?producer-type=' + producerType + '&tab=pending',
       version: version
@@ -2150,8 +2224,10 @@ function registerM3AllocationRoutes (router) {
     var pool = unallocatedForStatus(enriched.filter(function (c) { return c.type === producerType }), 'pending')
 
     var assigned = Math.min(count, pool.length)
+    var byName = (req.session.data['currentUser'] || {}).name
     for (var i = 0; i < assigned; i++) {
       allocations[pool[i].orgId] = memberId
+      recordAllocationEvent(req, pool[i].orgId, byName, locals.memberName)
     }
     req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
 
@@ -2175,7 +2251,7 @@ function registerM3AllocationRoutes (router) {
     if (!Array.isArray(selected)) selected = [selected]
     selected = selected.filter(function (v) { return v && v !== '_unchecked' })
     var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
-    var listUrl = '/' + version + ROUTE_ROOT + '/admin-user/certificates?producer-type=' + producerType + '&tab=pending'
+    var listUrl = '/' + version + ROUTE_ROOT + '/admin-user/certificates?producer-type=' + producerType + '&tab=' + listTabFrom(req.body.tab)
 
     if (selected.length === 0) {
       req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'unassign', problem: 'empty' }
@@ -2196,7 +2272,7 @@ function registerM3AllocationRoutes (router) {
     assignable.forEach(function (orgId) {
       if (allocations[orgId]) {
         delete allocations[orgId]
-        recordUnassignEvent(req, orgId, currentUser.name)
+        recordAllocationEvent(req, orgId, currentUser.name)
         unassigned++
       }
     })
@@ -2223,7 +2299,7 @@ function registerM3AllocationRoutes (router) {
     if (!Array.isArray(selected)) selected = [selected]
     selected = selected.filter(function (v) { return v && v !== '_unchecked' })
     var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
-    var listUrl = '/' + version + ROUTE_ROOT + '/admin-user/certificates?producer-type=' + producerType + '&tab=pending'
+    var listUrl = '/' + version + ROUTE_ROOT + '/admin-user/certificates?producer-type=' + producerType + '&tab=' + listTabFrom(req.body.tab)
 
     if (selected.length === 0) {
       req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'assign-me', problem: 'empty' }
@@ -2250,6 +2326,7 @@ function registerM3AllocationRoutes (router) {
     var assigned = 0
     selected.forEach(function (orgId) {
       allocations[orgId] = currentUser.id
+      recordAllocationEvent(req, orgId, currentUser.name, currentUser.name)
       assigned++
     })
     req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
@@ -2356,9 +2433,13 @@ function registerM3AllocationRoutes (router) {
     // Cancelled submissions persist with the caseworker who cancelled them as an
     // audit trail, even though the re-submission they leave owing has returned
     // to the pot (so the cert is no longer allocated). Keyed on reviewedBy, not
-    // the live allocation, so they still show here once cancelled.
+    // the live allocation, so they still show here once cancelled. Accepted ones
+    // they decided stay too, even once unassigned or passed to someone else.
+    var mineIds = {}
+    mineCerts.forEach(function (c) { mineIds[c.orgId] = true })
     typeFilteredCerts.filter(function (c) {
-      return c.reviewStatus === 'Cancelled' && c.reviewedBy === currentUser.name
+      if (c.reviewedBy !== currentUser.name) return false
+      return c.reviewStatus === 'Cancelled' || (c.reviewStatus === 'Accepted' && !mineIds[c.orgId])
     }).forEach(function (cert) {
       var d = deriveDisplayStatus(cert)
       var iso = toIsoDate(cert.submissionDate)
@@ -2380,7 +2461,7 @@ function registerM3AllocationRoutes (router) {
     // reviewedBy), so it must keep surfacing in their search.
     var mineForSearch = filterToMine(typeFilteredCerts, currentUser.id)
     typeFilteredCerts.forEach(function (c) {
-      if (c.reviewStatus === 'Cancelled' && c.reviewedBy === currentUser.name &&
+      if ((c.reviewStatus === 'Cancelled' || c.reviewStatus === 'Accepted') && c.reviewedBy === currentUser.name &&
           mineForSearch.indexOf(c) === -1) {
         mineForSearch = mineForSearch.concat([c])
       }
@@ -2480,7 +2561,8 @@ function registerM3AllocationRoutes (router) {
     var detailsUrl = '/' + version + ROUTE_ROOT + '/basic-user/certificate-details?orgId=' + encodeURIComponent(orgId)
     if (!text || !text.trim()) {
       req.session.data[SESSION_KEYS.COMMENT_ERROR] = true
-      return res.redirect(detailsUrl + '#case-notes')
+      // To the top, where the error summary takes focus and links to the note.
+      return res.redirect(detailsUrl)
     }
     addCommentForUser(req, orgId, text, currentUser)
     res.redirect(detailsUrl + '#case-notes')
@@ -2829,7 +2911,7 @@ function registerM3AllocationRoutes (router) {
     var unassigned = 0
     assignable.forEach(function (orgId) {
       delete allocations[orgId]
-      recordUnassignEvent(req, orgId, currentUser.name)
+      recordAllocationEvent(req, orgId, currentUser.name)
       unassigned++
     })
     req.session.data[SESSION_KEYS.DN_ALLOCATIONS] = allocations
@@ -3233,24 +3315,28 @@ function registerM3AllocationRoutes (router) {
     var members = getAssignableMembers(req, producerType)
     var workload = getWorkloadBreakdown(typeCerts, allocations, members)
 
+    // One-shot errors and the values entered, set by the POST when the counts
+    // did not add up. Otherwise the counts from the review step, so Change
+    // comes back to what was entered.
+    var distributeErrors = req.session.data[KEY_PREFIX + 'distribute-error'] || null
+    delete req.session.data[KEY_PREFIX + 'distribute-error']
+    var values = (distributeErrors && distributeErrors.values) || req.session.data[KEY_PREFIX + 'custom-counts'] || {}
+
     var teamMembers = members.map(function (m, i) {
       return {
         name: m.name,
         id: m.id,
-        currentWorkload: workload[i] ? workload[i].totalAllocated : 0
+        currentWorkload: workload[i] ? workload[i].totalAllocated : 0,
+        value: values[m.id] !== undefined ? values[m.id] : 0
       }
     })
-
-    // One-shot error flag set by the POST when nothing was assigned.
-    var distributeError = req.session.data[KEY_PREFIX + 'distribute-error'] || false
-    delete req.session.data[KEY_PREFIX + 'distribute-error']
 
     res.render('v4/includes/allocation/distribute-settings.njk', {
       teamMembers: teamMembers,
       unallocatedCount: unallocated.length,
       unallocatedCerts: unallocated,
       statusCaption: statusCaption,
-      distributeError: distributeError,
+      errors: distributeErrors,
       producerType: producerType,
       formAction: '/' + version + ROUTE_ROOT + '/distribute-settings',
       backHref: '/' + version + ROUTE_ROOT + '/admin-user/certificates?producer-type=' + producerType + '&tab=pending',
@@ -3264,9 +3350,19 @@ function registerM3AllocationRoutes (router) {
   router.post(ROUTE_ROOT + '/distribute-settings', function (req, res) {
     var producerType = req.session.data[KEY_PREFIX + 'bulk-assign-producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
     var members = getAssignableMembers(req, producerType)
+    // Each count must be blank (0) or a whole number. Anything else is an
+    // error on that field, and the values entered go back to the page.
     var customCounts = {}
+    var values = {}
+    var fieldErrors = {}
     for (var i = 0; i < members.length; i++) {
-      customCounts[members[i].id] = parseInt(req.body['count-' + members[i].id], 10) || 0
+      var raw = (req.body['count-' + members[i].id] || '').toString().trim()
+      values[members[i].id] = raw
+      if (raw !== '' && !/^\d+$/.test(raw)) {
+        fieldErrors[members[i].id] = 'Enter a whole number of 0 or more for ' + members[i].name
+      } else {
+        customCounts[members[i].id] = parseInt(raw, 10) || 0
+      }
     }
 
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
@@ -3285,12 +3381,19 @@ function registerM3AllocationRoutes (router) {
     //  - more than what's available: can't assign submissions that don't exist
     var totalToAssign = 0
     for (var id in customCounts) { totalToAssign += customCounts[id] }
-    if (totalToAssign < 1) {
-      req.session.data[KEY_PREFIX + 'distribute-error'] = 'empty'
-      return res.redirect(settingsUrl)
+    var fieldIds = Object.keys(fieldErrors)
+    var groupError = null
+    if (fieldIds.length === 0 && totalToAssign < 1) {
+      groupError = 'Assign at least one submission to a basic user'
+    } else if (fieldIds.length === 0 && totalToAssign > available) {
+      groupError = 'You can only assign ' + available + ' submission' + (available === 1 ? '' : 's') + ' total'
     }
-    if (totalToAssign > available) {
-      req.session.data[KEY_PREFIX + 'distribute-error'] = 'too-many'
+    if (fieldIds.length > 0 || groupError) {
+      // Each field's own error links to that field; a total that does not add
+      // up is about the whole group, so it links to the first field.
+      var summary = fieldIds.map(function (id) { return { text: fieldErrors[id], href: '#count-' + id } })
+      if (groupError) summary.push({ text: groupError, href: '#count-' + members[0].id })
+      req.session.data[KEY_PREFIX + 'distribute-error'] = { summary: summary, group: groupError, fields: fieldErrors, values: values }
       return res.redirect(settingsUrl)
     }
 
@@ -3305,15 +3408,19 @@ function registerM3AllocationRoutes (router) {
   // GET /m3/distribute-review
   // ------------------------------------------
   router.get(ROUTE_ROOT + '/distribute-review', function (req, res) {
-    var proposed = req.session.data[SESSION_KEYS.PROPOSED] || {}
-    var customCounts = req.session.data[KEY_PREFIX + 'custom-counts'] || {}
     var producerType = req.session.data[KEY_PREFIX + 'bulk-assign-producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
     var members = getAssignableMembers(req, producerType)
+
+    // What will actually be assigned, against the pool as it is now. A
+    // shortfall is shown here, before Confirm, so the counts can be changed;
+    // the POST compares against the shortfall this page showed.
+    var reconciled = reconcileBulkAssign(req, producerType, members)
+    req.session.data[KEY_PREFIX + 'bulk-assign-shown-shortfall'] = reconciled.shortfall
 
     var reviewData = members.map(function (m) {
       return {
         name: m.name,
-        casesToAssign: customCounts[m.id] || 0
+        casesToAssign: reconciled.perMember[m.id] || 0
       }
     })
 
@@ -3325,6 +3432,7 @@ function registerM3AllocationRoutes (router) {
     res.render('v4/includes/allocation/distribute-review.njk', {
       reviewData: reviewData,
       totalToAssign: totalToAssign,
+      shortfall: reconciled.shortfall,
       producerType: producerType,
       settingsHref: '/' + version + ROUTE_ROOT + '/distribute-settings?producer-type=' + producerType,
       formAction: '/' + version + ROUTE_ROOT + '/distribute-review',
@@ -3337,19 +3445,37 @@ function registerM3AllocationRoutes (router) {
   // ------------------------------------------
   router.post(ROUTE_ROOT + '/distribute-review', function (req, res) {
     var proposed = req.session.data[SESSION_KEYS.PROPOSED] || {}
-    var existing = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
-    Object.assign(existing, proposed)
-    req.session.data[SESSION_KEYS.ALLOCATIONS] = existing
-
     var producerType = req.session.data[KEY_PREFIX + 'bulk-assign-producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
-    var count = Object.keys(proposed).length
+    var listUrl = '/' + version + ROUTE_ROOT + '/admin-user/certificates?producer-type=' + producerType + '&tab=pending'
+    var proposedIds = Object.keys(proposed)
+    // Confirmed already (Back, then Confirm again): nothing left to assign.
+    if (proposedIds.length === 0) return res.redirect(listUrl)
+
+    // Someone may have taken cases since the review page was shown. If that
+    // leaves a shortfall the user has not seen, go back to the review, which
+    // now shows it, rather than assign fewer than they agreed to.
+    var members = getAssignableMembers(req, producerType)
+    var reconciled = reconcileBulkAssign(req, producerType, members)
+    if (reconciled.shortfall > 0 && reconciled.shortfall !== req.session.data[KEY_PREFIX + 'bulk-assign-shown-shortfall']) {
+      return res.redirect('/' + version + ROUTE_ROOT + '/distribute-review')
+    }
+
+    var existing = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    var byName = (req.session.data['currentUser'] || {}).name
+    reconciled.plan.forEach(function (p) {
+      existing[p.orgId] = p.memberId
+      recordAllocationEvent(req, p.orgId, byName, memberNameFor(req, p.memberId))
+    })
+    var count = reconciled.plan.length
+    req.session.data[SESSION_KEYS.ALLOCATIONS] = existing
     delete req.session.data[SESSION_KEYS.PROPOSED]
     delete req.session.data[KEY_PREFIX + 'custom-counts']
     delete req.session.data[KEY_PREFIX + 'bulk-assign-status']
     delete req.session.data[KEY_PREFIX + 'bulk-assign-producer-type']
+    delete req.session.data[KEY_PREFIX + 'bulk-assign-shown-shortfall']
 
     req.session.data[SESSION_KEYS.SUCCESS_BANNER] = { type: 'distribute', count: count }
-    res.redirect('/' + version + ROUTE_ROOT + '/admin-user/certificates?producer-type=' + producerType + '&tab=pending')
+    res.redirect(listUrl)
   })
 
 }

@@ -20,7 +20,7 @@
   {% if successBanner.type == 'distribute' %}
     {{ govukNotificationBanner({
       type: "success",
-      text: successBanner.count + " submissions assigned"
+      text: successBanner.count + " submission" + ("s" if successBanner.count != 1 else "") + " assigned"
     }) }}
   {% elif successBanner.type == 'assign' %}
     {{ govukNotificationBanner({
@@ -49,31 +49,15 @@
   {% endif %}
 {% endif %}
 
-{# ── Action errors — nothing selected, or a case in the wrong state ──── #}
+{# ── Action errors — nothing selected, or a case in the wrong state ────
+     The summary links to the select-all checkbox on the open tab, where
+     submissions-tabs.njk shows the same message inline. ── #}
 {% if assignError %}
-  {% if assignError.problem == 'empty' %}
-    {% if assignError.action == 'assign-caseworker' %}
-      {% set assignErrorText = "Select a submission to assign to a basic user" %}
-    {% elif assignError.action == 'unassign' %}
-      {% set assignErrorText = "Select a submission to unassign" %}
-    {% else %}
-      {% set assignErrorText = "Select a submission to assign to you" %}
-    {% endif %}
-  {% elif assignError.problem == 'already-unassigned' %}
-    {% set assignErrorText = "This submission is already unassigned" if assignError.count == 1 else "These submissions are already unassigned" %}
-  {% elif assignError.problem == 'already-assigned' %}
-    {% if assignError.action == 'assign-caseworker' %}
-      {% set assignErrorText = ("This submission is already assigned" + wf.copy.alreadyAssignedSuffix) if assignError.count == 1 else "These submissions are already assigned" %}
-    {% elif assignError.reason == 'self' %}
-      {% set assignErrorText = ("This submission is already assigned to you" + wf.copy.alreadyAssignedSuffix) if assignError.count == 1 else "These submissions are already assigned to you" %}
-    {% else %}
-      {% set assignErrorText = "You must unassign a submission before you can assign it to yourself" %}
-    {% endif %}
-  {% endif %}
+  {% from "v4/includes/allocation/assign-error-text.njk" import assignErrorText %}
   {{ govukErrorSummary({
     titleText: "There is a problem",
     errorList: [
-      { text: assignErrorText }
+      { text: assignErrorText(assignError, wf.copy), href: "#select-all-" + (activeTab or "pending") }
     ]
   }) }}
 {% endif %}

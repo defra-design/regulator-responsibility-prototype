@@ -90,6 +90,17 @@
       <strong>{{ tab.count }}</strong> {{ tab.summaryText | replace("{n_s}", "s" if tab.count != 1 else "") | replace("{n}", tab.count) | safe }}
     </p>
 
+    {# An allocation action on this tab failed: the message sits by the
+       checkboxes, inside an error group, as GOV.UK does for a checkbox group.
+       The error summary above the heading links to the select-all. #}
+    {% set _showError = o.assignErrorText and tab.id == o.activeTab and tab.rows and tab.rows.length > 0 and o.multiSelect %}
+    {% if _showError %}
+      <div class="govuk-form-group govuk-form-group--error">
+        <p class="govuk-error-message" id="{{ tab.id }}-selection-error">
+          <span class="govuk-visually-hidden">Error:</span> {{ o.assignErrorText }}
+        </p>
+    {% endif %}
+
     {% if tab.rows and tab.rows.length > 0 and o.multiSelect and _actionButtonText %}
       {# Panels that override the wrapping form action use the secondary button
          style; the calling page can also opt the default button into secondary. #}
@@ -97,18 +108,24 @@
       {% if _secondaryButtonText %}
         <div class="govuk-button-group govuk-!-margin-bottom-4">
           {{ govukButton({
+            name: "tab",
+            value: tab.id,
             html: namedButton(_actionButtonText, _phrase),
             classes: ("govuk-button--secondary" if _useSecondary else ""),
             attributes: ({ formaction: _panelFormAction } if _panelFormAction else {})
           }) }}
           {% if _tertiaryButtonText %}
             {{ govukButton({
+              name: "tab",
+              value: tab.id,
               html: namedButton(_tertiaryButtonText, _phrase),
               classes: "govuk-button--secondary",
               attributes: ({ formaction: o.tertiaryButtonFormAction } if o.tertiaryButtonFormAction else {})
             }) }}
           {% endif %}
           {{ govukButton({
+            name: "tab",
+            value: tab.id,
             html: namedButton(_secondaryButtonText, _phrase),
             classes: "govuk-button--secondary",
             attributes: ({ formaction: o.secondaryButtonFormAction } if o.secondaryButtonFormAction else {})
@@ -116,6 +133,8 @@
         </div>
       {% else %}
         {{ govukButton({
+          name: "tab",
+          value: tab.id,
           html: namedButton(_actionButtonText, _phrase),
           classes: ("govuk-!-margin-bottom-4 govuk-button--secondary" if _useSecondary else "govuk-!-margin-bottom-4"),
           attributes: ({ formaction: _panelFormAction } if _panelFormAction else {})
@@ -138,6 +157,10 @@
            _selectable, o.detailBasePath, o.currentUserId, o.wf) }}
     {% else %}
       <p class="govuk-body">{{ tab.emptyText }}</p>
+    {% endif %}
+
+    {% if _showError %}
+      </div>
     {% endif %}
 
     {# A second, read-only table beneath the active list — cancelled records on
@@ -175,7 +198,8 @@
   tertiaryButtonText: tertiaryButtonText,
   tertiaryButtonFormAction: tertiaryButtonFormAction,
   tabDownloadBase: tabDownloadBase,
-  extraTable: extraTable
+  extraTable: extraTable,
+  assignErrorText: listAssignErrorText
 } %}
 
 {# govuk-frontend's tabs JS reads window.location.hash on init and falls back to

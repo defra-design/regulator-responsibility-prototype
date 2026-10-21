@@ -10,7 +10,7 @@
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  Certificates and statements of compliance — Admin user — pEPR – GOV.UK
+  {% if assignError %}Error: {% endif %}Certificates and statements of compliance — Admin user — pEPR – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}

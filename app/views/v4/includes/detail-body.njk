@@ -32,6 +32,17 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
 
+    {# A blank case note: the summary goes at the top of the page, as GOV.UK
+       does; activity.njk shows the message by the note field. #}
+    {% if commentError %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          { text: "Enter a note", href: "#comment-text" }
+        ]
+      }) }}
+    {% endif %}
+
     {# One-time banners.
        assignSuccess — after self-assigning from this page (allocation, self-organising)
        acceptSuccess — after the accept action
@@ -149,7 +160,7 @@
     <hr class="govuk-section-break govuk-section-break--l">
 
     {# Material obligations section #}
-    <h2 class="govuk-heading-m">Recycling obligations</h2>
+    <h2 class="govuk-heading-m" id="recycling-obligations-heading">Recycling obligations</h2>
     {% include version + "/includes/detail-materials.njk" %}
 
     {# Submission history section. Not on a cancelled submission, as on
