@@ -1,4 +1,4 @@
-# [Reference] Regulator teams
+# Regulator teams and their pain points: reference
 
 <!-- description: A reference list of the regulator teams, what each one does, and the pain points they report. -->
 

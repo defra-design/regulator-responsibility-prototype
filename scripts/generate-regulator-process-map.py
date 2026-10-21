@@ -827,7 +827,7 @@ PAGE = f'''<!DOCTYPE html>
   <meta name="theme-color" content="#0b0c0c">
 
   <!-- Index metadata — read by the /docs listing. Keep these accurate. -->
-  <title>How regulator work is triggered across the pEPR year</title>
+  <title>Regulator work triggers across the pEPR year: process map</title>
   <meta name="description" content="A one-page process map: the yearly cycle of a large producer, a small producer and a compliance scheme, and the regulator workflow each step starts.">
   <meta name="artifact-type" content="flow-map">
   <meta name="artifact-date" content="2026-10-08">
@@ -869,7 +869,7 @@ PAGE = f'''<!DOCTYPE html>
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-full">
 
-          <h1 class="govuk-heading-xl">How regulator work is triggered across the pEPR year</h1>
+          <h1 class="govuk-heading-xl">Regulator work triggers across the pEPR year: process map</h1>
 
           <div class="prose">
             <p class="govuk-body-l">Every regulator workflow starts with something a producer or compliance scheme does. This map shows each producer type's yearly cycle, step by step, and the regulator work each step starts. Recycling evidence means packaging recycling notes (PRNs) and packaging export recycling notes (PERNs).</p>

@@ -1,4 +1,4 @@
-# Extended producer responsibility for packaging — GOV.UK guidance
+# Extended producer responsibility for packaging: GOV.UK guidance
 
 Collection
 Extended producer responsibility for packaging

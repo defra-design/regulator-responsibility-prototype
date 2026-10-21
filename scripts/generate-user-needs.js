@@ -112,7 +112,7 @@ const html = `<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0c0c">
 
-  <title>[Research] Regulator user needs</title>
+  <title>Regulator user needs: central log</title>
   <meta name="description" content="The central log of every regulator user need, grouped by activity with a stable ID and whether the prototype meets it.">
   <meta name="artifact-type" content="research">
   <meta name="artifact-date" content="${esc(model.meta.imported)}">
@@ -189,7 +189,7 @@ const html = `<!DOCTYPE html>
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-full">
 
-          <h1 class="govuk-heading-xl">[Research] Regulator user needs</h1>
+          <h1 class="govuk-heading-xl">Regulator user needs: central log</h1>
 
           <div class="govuk-grid-row">
             <div class="govuk-grid-column-two-thirds">

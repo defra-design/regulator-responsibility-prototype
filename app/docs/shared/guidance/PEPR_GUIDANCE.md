@@ -1,4 +1,4 @@
-# pEPR guidance reference
+# pEPR guidance: summary
 
 Summary of key rules from [GOV.UK guidance: Extended producer responsibility for packaging](https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-who-is-affected-and-what-to-do).
 

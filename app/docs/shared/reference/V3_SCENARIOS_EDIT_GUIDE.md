@@ -1,4 +1,4 @@
-# Scenario documentation — edit guide
+# Scenario pages: edit guide
 
 Scenario pages and per-page context cards help stakeholders understand what a v3 prototype journey covers. This guide explains how to edit the content without touching any code.
 

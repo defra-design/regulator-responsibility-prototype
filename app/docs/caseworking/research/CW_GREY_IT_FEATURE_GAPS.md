@@ -1,4 +1,4 @@
-# [Research] Grey IT feature gaps
+# Grey IT feature gaps: research
 
 <!-- description: What regulators built for themselves in spreadsheets and side tools, and the RPD feature gaps those workarounds expose. -->
 

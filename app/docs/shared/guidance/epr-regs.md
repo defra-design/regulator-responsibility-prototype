@@ -1,4 +1,4 @@
-# Producer responsibility (packaging) regulations 2024 — full text
+# Producer responsibility (packaging) regulations 2024: full text
 
 Status: This is the original version (as it was originally made).
 STATUTORY INSTRUMENTS

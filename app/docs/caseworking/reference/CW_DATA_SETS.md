@@ -1,4 +1,4 @@
-# [Reference] Regulators' information needs — organisation vs scheme
+# Regulator information needs: organisation and scheme reference
 
 <!-- description: What data regulators need to see, split between organisation-level data for checking one organisation and scheme-level data for spotting patterns. -->
 

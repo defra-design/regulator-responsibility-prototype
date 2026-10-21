@@ -1,4 +1,4 @@
-# Prototype guidance
+# Prototype structure: developer guide
 
 This document explains the structure of this GOV.UK prototype and where to add different types of code.
 
