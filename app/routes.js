@@ -14,6 +14,7 @@
 
 const govukPrototypeKit = require("govuk-prototype-kit");
 const router = govukPrototypeKit.requests.setupRouter();
+require('./lib/session-store-reaper');
 const fs = require('fs');
 const path = require('path');
 const { marked } = require('marked');
