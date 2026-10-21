@@ -1181,7 +1181,7 @@ function docBreadcrumbs (topicSlug, typeSlug, file) {
     return [
       { text: 'Notes and thinking', href: '/docs' },
       { text: cross.title, href: '/docs?topic=' + cross.slug },
-      { text: typeTitle, href: '/docs?topic=' + cross.slug + '#' + docsAnchor(typeTitle) }
+      { text: typeTitle, href: '/docs?topic=' + cross.slug + '#' + docsAnchor(cross.slug + ' ' + typeTitle) }
     ];
   }
 
@@ -1208,12 +1208,12 @@ function docBreadcrumbs (topicSlug, typeSlug, file) {
   if (section && DOCS_STREAMS[topicSlug]) {
     const stream = DOCS_STREAMS[topicSlug].find(function (s) { return s.docs.indexOf(file) !== -1; });
     const streamTitle = stream ? stream.title : 'Not yet placed in a stream';
-    crumbs.push({ text: streamTitle, href: tabHref + '#' + docsAnchor(streamTitle) });
+    crumbs.push({ text: streamTitle, href: tabHref + '#' + docsAnchor(tab.slug + ' ' + streamTitle) });
     const within = docStreamSection(stream, file) || section;
-    crumbs.push({ text: within, href: tabHref + '#' + docsAnchor(streamTitle + ' ' + within) });
+    crumbs.push({ text: within, href: tabHref + '#' + docsAnchor(tab.slug + ' ' + streamTitle + ' ' + within) });
     return crumbs;
   }
-  if (section) crumbs.push({ text: section, href: tabHref + '#' + docsAnchor(section) });
+  if (section) crumbs.push({ text: section, href: tabHref + '#' + docsAnchor(tab.slug + ' ' + section) });
   else crumbs.push({ text: 'Archive', href: tabHref });
   return crumbs;
 }
@@ -1410,7 +1410,7 @@ function findDocByFilename (filename) {
 router.get('/docs', function (req, res) {
   try {
     const topics = buildDocsTree();
-    const active = topics.find(function (t) { return t.slug === req.query.topic; }) || topics[0];
+    const active = topics.find(function (t) { return t.slug === req.query.topic; });
     res.render('docs-index', { topics: topics, activeTopic: active ? active.slug : null, docsAnchor: docsAnchor });
   } catch (err) {
     console.error('Error loading documentation index:', err);
