@@ -1,5 +1,7 @@
 # MoJ Frontend component reference
 
+<!-- description: The MoJ Frontend components available to the prototype, and why they suit internal caseworking tools better than GOV.UK components. -->
+
 This prototype uses `@ministryofjustice/frontend` v8 alongside GOV.UK Frontend v5. MoJ Frontend provides components designed for **internal staff-facing caseworking tools** — not citizen-facing services.
 
 ## Why MoJ over GDS

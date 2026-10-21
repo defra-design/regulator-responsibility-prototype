@@ -1,5 +1,7 @@
 # EPR helpdesk questions and answers
 
+<!-- description: Questions producers have asked the EPR helpdesk, with the answers, covering payments, fees and deadlines, and a calendar of key dates. -->
+
 CATEGORY QUESTION ANSWER
 Payments
 Direct debit issues

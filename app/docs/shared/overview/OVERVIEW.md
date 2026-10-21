@@ -1,5 +1,7 @@
 # Prototype structure: developer guide
 
+<!-- description: How the prototype is structured, and where to add pages, routes, data and styles. For developers. -->
+
 This document explains the structure of this GOV.UK prototype and where to add different types of code.
 
 ## Quick reference

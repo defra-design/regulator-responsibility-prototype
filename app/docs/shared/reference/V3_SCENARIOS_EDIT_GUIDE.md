@@ -1,5 +1,7 @@
 # Scenario pages: edit guide
 
+<!-- description: How to edit the scenario pages and page context cards in v3 journeys without touching code. -->
+
 Scenario pages and per-page context cards help stakeholders understand what a v3 prototype journey covers. This guide explains how to edit the content without touching any code.
 
 Inspired by the GDS post on [interactive design documentation for GOV.UK One Login](https://gds.blog.gov.uk/2025/04/01/creating-interactive-design-documentation-for-gov-uk-one-login/).

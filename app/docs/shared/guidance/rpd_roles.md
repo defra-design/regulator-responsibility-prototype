@@ -1,5 +1,7 @@
 # RPD roles and permissions
 
+<!-- description: Which user roles in RPD can do what, for producers and regulators. -->
+
 This document serves as a live tracker for the mapping of user roles to permissions within RPD. The aim is for this document to be kept up to date in line with business requirements as features and roles are delivered.
 
 ## Role types

@@ -1,5 +1,7 @@
 # pEPR regulations 2024: summary
 
+<!-- description: A summary of the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024, part by part. -->
+
 Summary of [The Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/contents?view=plain).
 
 This is the statutory instrument that governs pEPR. The prototype must reflect these regulations accurately.

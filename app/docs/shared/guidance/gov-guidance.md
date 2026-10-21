@@ -1,5 +1,7 @@
 # Extended producer responsibility for packaging: GOV.UK guidance
 
+<!-- description: A saved copy of the GOV.UK guidance collection on extended producer responsibility for packaging, last updated 8 October 2025. -->
+
 Collection
 Extended producer responsibility for packaging
 Guidance covering extended producer responsibility (EPR) for packaging for producers, reprocessors, exporters, compliance schemes, material facilities and other groups.

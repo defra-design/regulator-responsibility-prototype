@@ -1,5 +1,7 @@
 # Screenshot capture tool
 
+<!-- description: How to capture screenshots of every page in a prototype version, or only the pages that have changed. -->
+
 A tool for automatically capturing screenshots of all pages in a GOV.UK Prototype Kit version folder. Useful for documenting prototypes, creating visual change logs, and quality assurance.
 
 This tool uses Playwright for reliable browser automation and screenshot capture.

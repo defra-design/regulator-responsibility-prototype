@@ -1,5 +1,7 @@
 # PRN and PERN obligations under pEPR: guidance
 
+<!-- description: What packaging recovery notes (PRNs and PERNs) are, how recycling obligations are calculated, and how obligation status is tracked. -->
+
 This document covers Packaging Recovery Notes (PRNs) and Packaging Export Recovery Notes (PERNs) within the Extended Producer Responsibility (EPR) scheme for packaging. Use this when building PRN obligation tracking features, dashboards, or compliance views in the prototype.
 
 ## What are PRNs and PERNs?
