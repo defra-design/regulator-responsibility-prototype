@@ -90,6 +90,8 @@ var registrations = require('../../lib/data/registrations')
 var packagingRows = require('../../lib/data/packaging')
 var decisions = require('../../lib/state/decisions')
 var enrichCertificates = require('../../lib/data/certificates').enrichCertificates
+// Each regulator's pools hold only the producers in its own nation.
+var inRegulatorPool = require('../../lib/v4/regulator-nation').inRegulatorPool
 var APPLICATION_TYPE_LABELS = applications.APPLICATION_TYPE_LABELS
 
 // Registration statuses are Pending, Queried, Granted, Refused — distinct from
@@ -422,10 +424,11 @@ function scopedRegistrations (producerType) {
   var SCHEME_PREFIX = 'compliance-scheme-'
   if (producerType.indexOf(SCHEME_PREFIX) === 0) {
     return loadSchemeSubmissions(producerType.slice(SCHEME_PREFIX.length))
+      .filter(function (r) { return inRegulatorPool(r.orgId) })
   }
 
   var typeLabel = REGISTRATION_SUB_NAV[producerType]
-  return loadRegistrations().filter(function (r) { return r.typeLabel === typeLabel })
+  return loadRegistrations().filter(function (r) { return r.typeLabel === typeLabel && inRegulatorPool(r.orgId) })
 }
 
 // ============================================
@@ -642,6 +645,7 @@ var ORG_DETAILS_FILES = {
 // Rows from lib/data/packaging.js, the same caseworking allocation lists.
 function loadPackagingData () {
   return packagingRows.rows()
+    .filter(function (s) { return inRegulatorPool(s.orgId) })
     .map(function (s) {
       var status = packagingRows.statusOf(s)
       return Object.assign({}, s, {
@@ -865,7 +869,8 @@ function loadRequests (req) {
   // applicants back onto their records, in reading order.
   var records = []
   var byRecord = new Map()
-  applications.getApplicants(function (orgId) { return !!transfers[orgId] }).forEach(function (a) {
+  // Another nation's producers are never this regulator's, as a transfer.
+  applications.getApplicants(function (orgId) { return !!transfers[orgId] || !inRegulatorPool(orgId) }).forEach(function (a) {
     if (!byRecord.has(a.record)) { byRecord.set(a.record, []); records.push(a.record) }
     byRecord.get(a.record).push(a.person)
   })
@@ -1515,6 +1520,7 @@ function registerCdpMigrationRoutes (router) {
       return rows.filter(function (r) { return r[field] === 'Pending' }).length
     }
     var certs = enrichCertificates(req.session.data['mvp-coc-status-overrides'] || {})
+      .filter(function (c) { return inRegulatorPool(c.orgId) })
     res.render(VIEW + '/regulator-index--dashboard', {
       queues: allocationLayer.isAdmin(req) ? null : basicUserQueues(req, csoc),
       taskCounts: {

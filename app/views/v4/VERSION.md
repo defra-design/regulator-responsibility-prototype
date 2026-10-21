@@ -76,6 +76,16 @@ They are the same two people v3's registration, packaging data and enrolment
 allocation explorations use, from the compliance-schemes team in
 `app/data/team-config.json`.
 
+## Each regulator's own nation
+
+Since 21 Oct 2026 every v4 pool holds only the producers in the signed-in
+regulator's nation: the Environment Agency works England, and so on. Both
+personas are Environment Agency, so every list, count, search and assignment
+in registration, packaging data, approved people and certificates leaves out
+Scottish, Welsh and Northern Irish producers. The data has no nation field;
+`app/lib/v4/regulator-nation.js` works it out from the company number and the
+registered address's postcode. Detail pages still open by address.
+
 ## What allocation adds
 
 | Section | Admin user list | Basic user list | Detail page |

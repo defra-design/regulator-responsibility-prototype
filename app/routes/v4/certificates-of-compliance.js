@@ -616,7 +616,13 @@ function _orgHash (str) {
 // function, so the same producer cannot show a different status, history or
 // obligation in one journey from another. The copy this replaced had already
 // drifted: it never added the Accepted history entry main does.
-var enrichCertificates = require('../../lib/data/certificates').enrichCertificates
+// Each regulator's pool holds only the producers in its own nation, so every
+// list, count and assignment here reads the filtered set.
+var inRegulatorPool = require('../../lib/v4/regulator-nation').inRegulatorPool
+var enrichAllCertificates = require('../../lib/data/certificates').enrichCertificates
+function enrichCertificates (overrides) {
+  return enrichAllCertificates(overrides).filter(function (c) { return inRegulatorPool(c.orgId) })
+}
 
 // ============================================
 // HELPER: Add allocation data to certificates
