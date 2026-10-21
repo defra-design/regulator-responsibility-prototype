@@ -146,22 +146,28 @@
 
           <section id="option-d">
             <h2 class="govuk-heading-l">Option D: task dashboard</h2>
-            <p class="govuk-body">This layout comes from a pEPR batteries regulator dashboard. Each service that reviews submissions or applications gets a full-width card at the top, under a Submissions heading, with a pending count and a link to its current submissions. Below, under Organisations, reports and reference data, are cards for organisations, reports and the public register.</p>
+            <p class="govuk-body">This layout comes from a pEPR batteries regulator dashboard. Each service that reviews submissions or applications gets a full-width card at the top, under a Submissions heading, with a pending count and a link to its current submissions. Below, under Organisations, reports and the public register, is a search for an organisation, then three cards: links to remove or nominate an approved or delegated person, a report for each of packaging, registration, certificates and statements of compliance, and approved and delegated people, and the public register.</p>
             <figure class="shot">
               <img src="/public/images/docs/regulator-index-layout/reference-batteries-dashboard.png" alt="A pEPR batteries regulator dashboard: a Tasks section of full-width cards, each with a service name, a short description, a link and a count tag such as 3 awaiting review, then a grid of link cards for organisations, reports and reference data.">
               <figcaption>Source: pEPR batteries regulator dashboard, screenshot supplied 20 October 2026.</figcaption>
             </figure>
             <figure class="shot">
-              <img src="/public/images/docs/regulator-index-layout/option-d-task-dashboard.png" alt="Option D: four full-width cards under Submissions, each with a pending count, then three cards for organisations, reports and the public register.">
-              <figcaption>Option D. <a class="govuk-link" href="/v4/regulator-index--dashboard?persona=admin-user">Open the page</a></figcaption>
+              <img src="/public/images/docs/regulator-index-layout/option-d-task-dashboard.png" alt="Option D: four full-width cards under Submissions, each with a pending count, then an organisation search and three cards: two organisation links, four reports, and the public register.">
+              <figcaption>Option D, admin user. <a class="govuk-link" href="/v4/regulator-index--dashboard?persona=admin-user">Open the page</a></figcaption>
+            </figure>
+            <p class="govuk-body">A basic user sees their own work instead of the task cards: a tab for each submission type, counting what they still have to do. Each tab has a To action table and, below it, a Completed table. When the basic user decides a submission or application, it moves from To action to Completed, so it stays in view. The tables are the same rows, decisions and allocation as each list, in that list's columns. They are grouped by producer type, as the lists are, but show only direct producers for now: compliance schemes are worked by a different team, so one person rarely holds both.</p>
+            <figure class="shot">
+              <img src="/public/images/docs/regulator-index-layout/option-d-task-dashboard-basic-user.png" alt="Option D for a basic user: under Submissions, tabs for Registration, Packaging, CSoC and People applications, each with a count; the registration tab shows a Direct producers heading, a To action table of 11 submissions and an empty Completed section.">
+              <figcaption>Option D, basic user. <a class="govuk-link" href="/v4/regulator-index--dashboard?persona=basic-user">Open the page</a></figcaption>
             </figure>
             <h3 class="govuk-heading-m">What to weigh</h3>
             <ul class="govuk-list govuk-list--bullet">
               <li>The counts are live. They come from the same rows and decisions as each list, so a decision on a submission or application changes them.</li>
-              <li>The counts include everything pending, not only the signed-in user's. <span class="inferred">Inferred, not tested:</span> a basic user may want their own count instead.</li>
-              <li>The task cards link only to current submissions. Previous years, and removing or nominating approved and delegated people, have no link on this page.</li>
+              <li>The admin user's counts include everything pending, not only their own.</li>
+              <li>The task cards link only to current submissions. Previous years have no link on this page.</li>
               <li>There is no link to manage your account.</li>
-              <li>On the page, the card descriptions and the organisations, reports and public register links are placeholders in square brackets. Those links do not open a page yet.</li>
+              <li>On the page, the card descriptions and the basic user's empty tables are placeholders in square brackets. Only the certificates and statements of compliance report works: it downloads the main certificates Excel report. The other reports and the public register do not open a page yet.</li>
+              <li>The organisation search uses the manage organisation search, by organisation name or ID. Remove and nominate open that search too, because that is where they start.</li>
             </ul>
           </section>
 

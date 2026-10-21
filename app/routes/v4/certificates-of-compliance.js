@@ -3364,6 +3364,13 @@ function registerM3AllocationRoutes (router) {
 // bag (SESSION_KEYS.ALLOCATIONS) and seeds it on first call so counts match the
 // basic-user certificates page. Active = anything not yet Accepted or Cancelled.
 function getCaseworkerActiveItems (req, currentUserId, ver) {
+  return getCaseworkerItems(req, currentUserId, ver).filter(function (c) { return c.active })
+}
+
+// Every certificate allocated to the user, outstanding or not, each flagged
+// `active` (not yet Accepted or Cancelled). The regulator index's task
+// dashboard shows the inactive ones as completed.
+function getCaseworkerItems (req, currentUserId, ver) {
   if (!currentUserId) return []
   seedAllocationsIfEmpty(req)
   var toIso = function (value) {
@@ -3377,9 +3384,11 @@ function getCaseworkerActiveItems (req, currentUserId, ver) {
   return certs
     .filter(function (c) { return c.allocatedTo === currentUserId })
     .map(function (c) { return Object.assign({}, c, deriveDisplayStatus(c)) })
-    .filter(function (c) { return c.displayStatus !== 'Accepted' && c.displayStatus !== 'Cancelled' })
     .map(function (c) {
       return {
+        active: c.displayStatus !== 'Accepted' && c.displayStatus !== 'Cancelled',
+        type: c.type,
+        submissionStatus: c.submissionStatus,
         processKey: 'coc',
         process: 'Certificate of compliance',
         orgName: c.orgName,
@@ -3410,7 +3419,7 @@ function register (router) {
   })
 }
 
-return { register: register, getCaseworkerActiveItems: getCaseworkerActiveItems }
+return { register: register, getCaseworkerActiveItems: getCaseworkerActiveItems, getCaseworkerItems: getCaseworkerItems }
 }
 
 module.exports = { createCsocAllocation: createCsocAllocation }

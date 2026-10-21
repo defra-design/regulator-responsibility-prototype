@@ -1430,6 +1430,53 @@ function moView (page, backHref, extra) {
   }, extra || {})
 }
 
+// The basic user's own work on the regulator index task dashboard: a queue
+// per submission type, each split into still to do and completed. Rows are
+// each list's own, with its decisions and allocation stamp; `kind` tells the
+// template which list's columns to show. Split by producer type, as the
+// lists are, but only direct producers for now: compliance schemes are
+// worked by a different team, so one person rarely holds both.
+function basicUserQueues (req, csoc) {
+  var userId = (req.session.data.currentUser || {}).id
+  if (!userId) return []
+  function byNewest (a, b) {
+    return String(b.dateIso || '').localeCompare(String(a.dateIso || ''))
+  }
+  function group (heading, items) {
+    items = items.slice().sort(byNewest)
+    return {
+      heading: heading,
+      toAction: items.filter(function (i) { return i.active }),
+      completed: items.filter(function (i) { return !i.active })
+    }
+  }
+  function mine (allocation, rows, statusField, activeStatuses) {
+    return allocation.stamp(req, rows)
+      .filter(function (r) { return r.allocatedTo === userId })
+      .map(function (r) { return Object.assign({}, r, { active: activeStatuses.indexOf(r[statusField]) !== -1, dateIso: r.submissionDateIso || r.applicationDateIso }) })
+  }
+  function queue (key, label, groups) {
+    return {
+      key: key,
+      label: label,
+      count: groups.reduce(function (n, g) { return n + g.toAction.length }, 0),
+      groups: groups
+    }
+  }
+  var DIRECT = 'Direct producers'
+  var directRegistrations = scopedRegistrations('large-producer').concat(scopedRegistrations('small-producer'))
+  return [
+    queue('registration', 'Registration', [group(DIRECT,
+      mine(regAllocation, withStatusOverrides(directRegistrations, req), 'registrationStatus', ['Pending', 'Queried']))]),
+    queue('packaging', 'Packaging', [group(DIRECT,
+      mine(pdAllocation, withPackagingOverrides(loadPackagingData().filter(function (r) { return r.producerType === 'direct-producer' }), req), 'packagingStatus', ['Pending']))]),
+    queue('certificates', 'CSoC', [group(DIRECT,
+      csoc.getCaseworkerItems(req, userId, version).filter(function (c) { return c.type === 'direct-producer' }))]),
+    queue('people', 'People applications', [group(null,
+      mine(apAllocation, loadRequests(req), 'applicationStatus', ['Pending']))])
+  ]
+}
+
 function registerCdpMigrationRoutes (router) {
   // Every page in the folder runs as the admin user or the basic user.
   router.use(allocationLayer.personaMiddleware('/' + version))
@@ -1440,7 +1487,7 @@ function registerCdpMigrationRoutes (router) {
   // the bulk distribute screens; the scenario pages, regulator index, panel
   // variant and the other operating models stay with the CSoC journey. Its
   // pages are thin wrappers in certificates-of-compliance/ in this folder.
-  csocAllocation.createCsocAllocation({
+  var csoc = csocAllocation.createCsocAllocation({
     routeRoot: BASE + '/certificates-of-compliance',
     keyPrefix: 'a21-csoc-',
     // Accept and cancel decisions are main's, shared (decided 16 Oct 2026).
@@ -1452,7 +1499,8 @@ function registerCdpMigrationRoutes (router) {
       if (/\/(scenario|regulator-index|certificates-hybrid-panel)$/.test(path)) return false
       return /\/certificates-of-compliance\/(admin-user|basic-user|distribute-settings|distribute-review)(\/|$)/.test(path)
     }
-  }).register(router)
+  })
+  csoc.register(router)
 
   regAllocation.register(router, BASE + '/registration')
   pdAllocation.register(router, BASE + '/packaging-data')
@@ -1468,6 +1516,7 @@ function registerCdpMigrationRoutes (router) {
     }
     var certs = enrichCertificates(req.session.data['mvp-coc-status-overrides'] || {})
     res.render(VIEW + '/regulator-index--dashboard', {
+      queues: allocationLayer.isAdmin(req) ? null : basicUserQueues(req, csoc),
       taskCounts: {
         registration: pending(withStatusOverrides(allRegistrations(), req), 'registrationStatus'),
         packaging: pending(withPackagingOverrides(loadPackagingData(), req), 'packagingStatus'),

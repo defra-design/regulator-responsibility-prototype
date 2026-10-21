@@ -2,10 +2,12 @@
 
 {# Design option for the 2.1 regulator index — not the live page.
    Option D: a task dashboard, after the pEPR batteries regulator dashboard.
+   The admin user sees a task card per review queue; the basic user sees
+   their own work instead, a tab per submission type (queues, from the route).
    A task card for each service that reviews submissions or applications,
    showing how many are pending, then cards for organisations, reports and
-   the public register, whose links are placeholders until those journeys
-   exist. The counts come from the route
+   the public register. Reports' link is a placeholder and View public
+   register goes nowhere (#) until those journeys exist. The counts come from the route
    (app/routes/v4/cdp-migration.js), so this page is not auto-served. The
    descriptions and the lower cards' links are placeholder copy.
    Compared at /docs/cdp-across-journeys/design-options/regulator-index-layout-design-options #}
@@ -25,16 +27,181 @@
 <h1 class="govuk-visually-hidden">pEPR: Regulators' Service</h1>
 
 <h2 class="govuk-heading-l">Submissions</h2>
-{{ services.render("tasks") }}
+{% if queues %}
+  {# The basic user: their own work, a tab per submission type. What they
+     still have to do comes first; what they have decided drops to a
+     Completed table at the bottom of the same tab, so it stays in view.
+     Every panel is rendered, inactive ones hidden (CLAUDE.md, tabbed list
+     pages). #}
+  {# One queue table, in the columns of that submission type's own basic
+     user list (registration/index, packaging-data/index, CSoC basic-user
+     certificates, approved-persons/index), direct producers' where the
+     columns differ by producer type. #}
+  {% macro queueTable(id, caption, service, kind, items) %}
+    {% if items.length %}
+      <div class="moj-scrollable-pane" role="region" tabindex="0">
+        <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50" id="{{ id }}">
+          <caption class="govuk-table__caption govuk-table__caption--m">{{ caption }}<span class="govuk-visually-hidden">: {{ service }}</span></caption>
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              {% if kind == "people" %}
+                <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="none">Organisation</th>
+                <th class="govuk-table__header" scope="col" aria-sort="descending" data-type="date">Date submitted</th>
+                <th class="govuk-table__header" scope="col" aria-sort="none">Type</th>
+                <th class="govuk-table__header" scope="col" aria-sort="none">Applications</th>
+              {% else %}
+                <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="none">Organisation name</th>
+                <th class="govuk-table__header" scope="col" aria-sort="none">Organisation ID</th>
+                {% if kind == "registration" %}
+                  <th class="govuk-table__header" scope="col" aria-sort="none">Reference number</th>
+                {% elif kind == "packaging" %}
+                  <th class="govuk-table__header" scope="col" aria-sort="none">Organisation type</th>
+                {% elif kind == "certificates" %}
+                  <th class="govuk-table__header" scope="col" aria-sort="none">Recycling obligations</th>
+                  <th class="govuk-table__header" scope="col" aria-sort="none">Percentage met</th>
+                {% endif %}
+                <th class="govuk-table__header" scope="col" aria-sort="descending" data-type="date">Date submitted</th>
+                {% if kind == "registration" %}
+                  <th class="govuk-table__header" scope="col" aria-sort="none">Relevant year</th>
+                {% elif kind == "packaging" %}
+                  <th class="govuk-table__header" scope="col" aria-sort="none">Submission period</th>
+                {% endif %}
+              {% endif %}
+              <th class="govuk-table__header" scope="col" aria-sort="none">Status</th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            {% for i in items %}
+              <tr class="govuk-table__row">
+                {% if kind == "people" %}
+                  <td class="govuk-table__cell" data-sort-value="{{ i.organisation | lower }}"><a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/manage-organisation/organisation-details?id={{ i.submissionId | urlencode }}">{{ i.organisation }}</a></td>
+                  <td class="govuk-table__cell" data-sort-value="{{ i.applicationDateIso }}">{{ i.applicationDate or '—' }}</td>
+                  <td class="govuk-table__cell">{{ i.requestType }}</td>
+                  <td class="govuk-table__cell" data-sort-value="{{ i.typeSortValue }}">
+                    <p class="govuk-body govuk-!-font-size-16 govuk-!-font-weight-bold govuk-!-margin-bottom-1">{{ "Multiple applications" if i.people | length > 1 else "Single application" }}</p>
+                    <ul class="govuk-list govuk-!-font-size-16 govuk-!-margin-bottom-0">
+                      {% for t in i.types %}<li>{{ t }}</li>{% endfor %}
+                    </ul>
+                  </td>
+                  <td class="govuk-table__cell" data-sort-value="{{ i.displayStatus }}">{{ govukTag({ text: i.displayStatus, classes: (i.displayStatusClass or '') + ' govuk-!-font-size-16' }) }}</td>
+                {% elif kind == "certificates" %}
+                  <td class="govuk-table__cell" data-sort-value="{{ i.orgName | lower }}"><a class="govuk-link govuk-link--no-visited-state" href="{{ i.detailHref }}">{{ i.orgName }}</a></td>
+                  <td class="govuk-table__cell">{{ i.orgId }}</td>
+                  <td class="govuk-table__cell" data-sort-value="{{ 1 if i.obligationStatus == 'met' else 0 }}">
+                    {%- if i.obligationStatus == 'met' %}{{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                    {%- else %}{{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}{% endif %}
+                  </td>
+                  <td class="govuk-table__cell" data-sort-value="{{ i.obligationPercent }}">{{ i.obligationPercent }}%</td>
+                  <td class="govuk-table__cell" data-sort-value="{{ i.dateIso }}">
+                    {%- if i.submissionStatus == 'Not submitted' or i.submissionStatus == 'Late' %}<span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Not applicable</span>
+                    {%- elif i.dateLabel %}{{ i.dateLabel | displayDate }}
+                    {%- else %}<span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">No data</span>{% endif %}
+                  </td>
+                  <td class="govuk-table__cell" data-sort-value="{{ i.status }}">{{ govukTag({ text: i.status, classes: (i.statusClass or '') + ' govuk-!-font-size-16' }) }}</td>
+                {% else %}
+                  {% set href = ("/" + version + "/registration/registration-details?ref=" + (i.refNumber | urlencode) + (("&size=" + i.size) if i.size else "")) if kind == "registration" else ("/" + version + "/packaging-data/submission-details?ref=" + (i.refNumber | urlencode)) %}
+                  <td class="govuk-table__cell" data-sort-value="{{ i.orgName | lower }}"><a class="govuk-link govuk-link--no-visited-state" href="{{ href }}">{{ i.orgName }}</a></td>
+                  <td class="govuk-table__cell">{{ i.orgId }}</td>
+                  {% if kind == "registration" %}
+                    <td class="govuk-table__cell">{{ i.refNumber }}</td>
+                  {% else %}
+                    <td class="govuk-table__cell" data-sort-value="{{ i.typeLabel }}">{{ i.typeLabel }}</td>
+                  {% endif %}
+                  <td class="govuk-table__cell" data-sort-value="{{ i.submissionDateIso }}">{{ i.date or '—' }}</td>
+                  {% if kind == "registration" %}
+                    <td class="govuk-table__cell">{{ i.year or '—' }}</td>
+                  {% else %}
+                    <td class="govuk-table__cell" data-sort-value="{{ i.SubmissionPeriod }}">{{ i.SubmissionPeriod or '—' }}</td>
+                  {% endif %}
+                  <td class="govuk-table__cell" data-sort-value="{{ i.displayStatus }}">{{ govukTag({ text: i.displayStatus, classes: (i.displayStatusClass or '') + ' govuk-!-font-size-16' }) }}</td>
+                {% endif %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <h3 class="govuk-heading-m">{{ caption }}<span class="govuk-visually-hidden">: {{ service }}</span></h3>
+      <p class="govuk-body">[Empty state]</p>
+    {% endif %}
+  {% endmacro %}
 
-<h2 class="govuk-heading-l govuk-!-margin-top-8">Organisations, reports and reference data</h2>
+  <div class="govuk-tabs" data-module="govuk-tabs">
+    <h2 class="govuk-tabs__title">[Contents]</h2>
+    <ul class="govuk-tabs__list">
+      {% for q in queues %}
+        <li class="govuk-tabs__list-item{% if loop.first %} govuk-tabs__list-item--selected{% endif %}">
+          <a class="govuk-tabs__tab" href="#{{ q.key }}">{{ q.label }} ({{ q.count }})</a>
+        </li>
+      {% endfor %}
+    </ul>
+    {% for q in queues %}
+      <div class="govuk-tabs__panel{% if not loop.first %} govuk-tabs__panel--hidden{% endif %}" id="{{ q.key }}">
+        {% for g in q.groups %}
+          {% set gid = q.key + loop.index %}
+          {% if g.heading %}<h3 class="govuk-heading-l">{{ g.heading }}</h3>{% endif %}
+          {{ queueTable(gid + "-to-action", "To action", q.label, q.key, g.toAction) }}
+          <div class="govuk-!-margin-top-8">
+            {{ queueTable(gid + "-completed", "Completed", q.label, q.key, g.completed) }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  {{ services.render("tasks") }}
+{% endif %}
+
+<h2 class="govuk-heading-l govuk-!-margin-top-8">Organisations, reports and the public register</h2>
+{# The organisation search and the remove and nominate links all open manage
+   organisation's search (by organisation name or ID), where remove and
+   nominate start. The certificates report is main's Excel download; the
+   other reports and the public register go nowhere (#) until they exist. #}
+{% set orgSearch = "/" + version + "/manage-organisation/index" %}
+{% set cards = [
+  { title: "Organisations", links: [
+    { href: orgSearch, text: "Remove an approved/delegated person" },
+    { href: orgSearch, text: "Nominate an approved/delegate person" }
+  ] },
+  { title: "Reports", links: [
+    { href: "#", text: "Packaging report" },
+    { href: "#", text: "Registration report" },
+    { href: "/v3/certificates-of-compliance/main/export-all?producer-type=direct-producer", text: "Certificates and statements of compliance report" },
+    { href: "#", text: "Approved and delegated people report" }
+  ] },
+  { title: "Public register", links: [ { href: "#", text: "View public register" } ] }
+] %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <search class="moj-search govuk-!-margin-bottom-6">
+      <form method="post" action="{{ orgSearch }}" novalidate>
+        {% set mojSearchButton %}
+          {{ govukButton({ text: "Search", classes: "moj-search__button" }) }}
+        {% endset %}
+        {{ govukInput({
+          inputWrapper: { classes: "moj-search__input-wrapper" },
+          formGroup: { afterInput: { html: mojSearchButton } },
+          id: "a21org-search",
+          name: "a21org-search",
+          type: "search",
+          classes: "moj-search__input",
+          label: { text: "Search for an organisation", classes: "moj-search__label" },
+          attributes: { spellcheck: "false", autocomplete: "off" }
+        }) }}
+      </form>
+    </search>
+  </div>
+</div>
+
 <ul class="govuk-grid-row app-card-group" role="list">
-  {% for title in ["Organisations", "Reports", "Public register"] %}
+  {% for card in cards %}
     <li class="govuk-grid-column-one-third app-card-group__item">
       <div class="app-card">
-        <h3 class="govuk-heading-m app-card__heading">{{ title }}</h3>
+        <h3 class="govuk-heading-m app-card__heading">{{ card.title }}</h3>
         <ul class="govuk-list app-card__links" role="list">
-          <li><a class="govuk-link govuk-link--no-visited-state" href="#">[Link]<span class="govuk-visually-hidden">: {{ title }}</span></a></li>
+          {% for l in card.links %}
+            <li><a class="govuk-link govuk-link--no-visited-state" href="{{ l.href }}">{{ l.text }}</a></li>
+          {% endfor %}
         </ul>
       </div>
     </li>
