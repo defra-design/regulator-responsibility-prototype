@@ -1,0 +1,240 @@
+{
+  "slug": "cdp-option-2-1-packaging-data-side-by-side",
+  "title": "Manage packaging data submissions: Option 2.1 and the current service side by side",
+  "description": "Every Option 2.1 packaging data screen, for the admin user and the basic user, set against the current service’s screen for the same job.",
+  "heading": "Manage packaging data submissions",
+  "intro": [
+    "Each row sets a current-service screen (left) against the Option 2.1 screen that does the same job (right), for both the admin user and the basic user. Where one side has no equivalent, it says so.",
+    "Option 2.1 screens were captured from the prototype on 21 October 2026, 1280 pixels wide. Current-service screens come from rwd-dev9, captured on 28 September 2026, and from the Option 2 side by side. The two use different test data.",
+    "Flags under each pair say whether Option 2.1 meets a current need, is missing something the current service does, or needs to change. Each names its source and whether it is grounded in a source, a team decision, or inferred."
+  ],
+  "summary": {
+    "meets": [
+      {
+        "type": "meets",
+        "text": "The admin user can see assigned and unassigned work, each person’s workload, and assign singly, by number or in bulk, which the current service cannot do at all.",
+        "source": "User needs log, CWM-04, CWM-07, CWM-15, CWM-16; Allocation roles and requirements, TL-01, TL-05 to TL-09",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "meets",
+        "text": "A basic user has their own To action and Completed lists.",
+        "source": "User needs log, CWM-21, CWM-23; Allocation roles and requirements, CW-01, CW-03",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "meets",
+        "text": "Accept and reject work as they do today, and the details page now records who decided and when.",
+        "source": "User needs log, CWM-24, CWM-25",
+        "sourceKind": "grounded"
+      }
+    ],
+    "missing": [
+      {
+        "type": "missing",
+        "text": "The rejected submission does not show whether a resubmission is required, which the current service shows.",
+        "source": "Current-service screen (03-detail-rejected)",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "missing",
+        "text": "There is no filter by submission year or period, which the current service has.",
+        "source": "Current-service screen (08-list-filtered-year-2026); RPD regulators’ pain points (rpd-regulators-pain-points), #9",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "missing",
+        "text": "A basic user cannot accept or reject a submission not assigned to them, which any regulator user can do today.",
+        "source": "Current-service screen (details-pending)",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "missing",
+        "text": "No comments, case notes or activity on the submission, and no hint of who last worked on the producer.",
+        "source": "User needs log, CWM-03, CWM-19, CWM-24; Allocation roles and requirements, TL-04, CW-04",
+        "sourceKind": "grounded"
+      }
+    ],
+    "change": [
+      {
+        "type": "change",
+        "text": "Search results do not link to the submission or show its assignee.",
+        "source": "User needs log, CWM-02",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "change",
+        "text": "The details page does not say who holds the submission, and a basic user on someone else’s case gets no buttons and no reason why.",
+        "source": "User needs log, CWM-16",
+        "sourceKind": "inferred"
+      },
+      {
+        "type": "change",
+        "text": "Lists open newest first; the user needs ask for oldest first.",
+        "source": "User needs log, CWM-13",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "change",
+        "text": "Re-submissions are not yet routed to the caseworker who handled the original.",
+        "source": "Option 2.1 requirements log, PKG-01",
+        "sourceKind": "grounded"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "list",
+      "title": "Packaging data list, admin user",
+      "note": "The current service has one unfiltered list with a filter panel. Option 2.1 splits the same work into producer-type lanes and status tabs, and adds allocation for the admin user.",
+      "pairs": [
+        {
+          "id": "pending-admin",
+          "title": "Pending tab, with the allocation panel and Team workload, admin user",
+          "note": "The current service opens on every type and status, oldest first, with filters. Option 2.1 opens on direct producers’ pending submissions, newest first, under an allocation panel and a Team workload table, with an Assigned to column and Assign, Assign to me and Unassign buttons.",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-packaging-data-gaps/before--current-service-pending.png",
+            "alt": "The current service's Manage packaging data submissions page as it opens. A line says the list shows current pending submissions and actioned submissions for the last 6 months, with a link to log in to Power BI. A Filter options panel holds organisation name, organisation ID, organisation type, submission status, submission year and submission period, above Apply filters, Export and Clear filters. Below it a table of twenty rows with columns for organisation, organisation ID, submission date and time, submission period and status. Every organisation name is a link with its type beneath, every row is pending, and the oldest submission is first. Pagination runs to 464 pages.",
+            "label": "Current service, reused from the Option 2 side by side"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/option-2-1--admin-pending.png",
+            "alt": "Option 2.1’s Manage packaging data submissions page for the admin user, Rachel Adams, with the heading Manage packaging data submissions, the line saying the list shows current pending submissions and actioned submissions for the last 6 months with a log in to Power BI link, a Search by organisation name or ID box, and Direct producers and Compliance schemes sub-navigation. A grey Pending submissions panel shows To assign 35 and Assigned 35 with a green Assign button. A Team workload table lists ten basic users with Pending, Accepted and Rejected counts and an Assign link on each row, then Assigned to me and a Total row. Below a rule, an All submissions heading and a Download report (CSV) button. Then tabs for Assigned to me (0), Pending (70), Accepted (321) and Rejected (13), open on Pending. The Pending panel says 70 pending submissions and has Assign, Assign to me and Unassign buttons above a table with a checkbox column, organisation name, organisation ID, organisation type, date submitted, submission period and Assigned to, where each row names a basic user or says Unassigned. Newest submission first, with pagination to a second page.",
+            "url": "/v4/packaging-data/index?producer-type=direct-producer&tab=pending&persona=admin-user",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "meets",
+              "text": "The admin user can see which pending submissions are assigned and to whom, and how many are left to assign.",
+              "source": "User needs log, CWM-16; Allocation roles and requirements, TL-01",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "meets",
+              "text": "Team workload shows each basic user’s caseload by status, which the current service has no way to show.",
+              "source": "User needs log, CWM-15, CWM-17; Allocation roles and requirements, TL-05; RPD regulators’ pain points (rpd-regulators-pain-points), #8",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "meets",
+              "text": "Every column sorts, including Assigned to, so work can be ordered by name, ID, date or assigned status.",
+              "source": "User needs log, CWM-12",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "change",
+              "text": "The list opens newest first; the current service opens oldest first, which is the order the user needs say to work in.",
+              "source": "User needs log, CWM-13; current-service screen",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "change",
+              "text": "The line that the list shows only the last 6 months is carried over, and regulators named this text as out of date and the 6-month cut-off as a pain.",
+              "source": "RPD regulators’ pain points (rpd-regulators-pain-points), #1, #38; Option 2.1 requirements log, SUB-01",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "meets",
+              "text": "The pool holds only the Environment Agency’s own (English) producers.",
+              "source": "Team decision, 21 Oct 2026 (project-v4-regulator-nation-pools)",
+              "sourceKind": "team-decision"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "basic-list",
+      "title": "Packaging data list, basic user",
+      "note": "The current service shows every regulator the same full list. Option 2.1 shows a basic user only their own cases.",
+      "pairs": [
+        {
+          "id": "to-action-basic",
+          "title": "To action tab, basic user",
+          "note": "The basic user sees only the pending submissions assigned to them, with a Status column, and no allocation panel or assign buttons.",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-packaging-data-gaps/before--current-service-pending.png",
+            "alt": "The current service's Manage packaging data submissions page as it opens. A line says the list shows current pending submissions and actioned submissions for the last 6 months, with a link to log in to Power BI. A Filter options panel holds organisation name, organisation ID, organisation type, submission status, submission year and submission period, above Apply filters, Export and Clear filters. Below it a table of twenty rows with columns for organisation, organisation ID, submission date and time, submission period and status. Every organisation name is a link with its type beneath, every row is pending, and the oldest submission is first. Pagination runs to 464 pages.",
+            "label": "Current service, reused from the Option 2 side by side"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/option-2-1--basic-to-action.png",
+            "alt": "Option 2.1’s Manage packaging data submissions page for the basic user, with the same heading, 6-month line, search and sub-navigation, then two tabs, To action (9) and Completed (0). The To action panel says 9 submissions to action above a table of organisation name, organisation ID, organisation type, date submitted, submission period and a Pending status tag. No checkboxes, allocation panel or assign buttons.",
+            "url": "/v4/packaging-data/index?producer-type=direct-producer&tab=to-action&persona=basic-user",
+            "persona": "Basic user"
+          },
+          "flags": [
+            {
+              "type": "meets",
+              "text": "The basic user’s own work is in one place.",
+              "source": "User needs log, CWM-20, CWM-21; Allocation roles and requirements, CW-01",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "missing",
+              "text": "The basic user cannot browse the pending submissions nobody holds or assign work to themselves, which every regulator user can see in the current list.",
+              "source": "User needs log, CWM-10; current-service screen",
+              "sourceKind": "inferred"
+            },
+            {
+              "type": "change",
+              "text": "To action opens newest first, though the allocation requirements say the basic user list sorts oldest first.",
+              "source": "Allocation roles and requirements, coverage of CWM-11, CWM-14",
+              "sourceKind": "grounded"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "details",
+      "title": "Submission details",
+      "note": "Option 2.1 keeps the current page’s fields and adds the status as a row, who decided and when. It shows no assignee and no activity.",
+      "pairs": [
+        {
+          "id": "details-pending-admin",
+          "title": "Pending submission, admin user",
+          "note": "Same fields and order. The status moves from a tag in the card header to the first row, the cannot-resubmit line becomes warning text, and nothing says who the submission is assigned to.",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-packaging-data-details-gaps/before--current-service-pending.png",
+            "alt": "The current service's packaging data submission details page for VALPAK LIMITED, under the caption Manage packaging data submissions. Above the card sit organisation type Compliance scheme, organisation ID 101601, and a Packaging data heading saying that to view a summary of the packaging data and any previous submissions, log in to Power BI. A card headed Submission details - January to June 2024 submission period carries a PENDING tag on the right of its header and lists time and date of submission 12:51pm on 04 September 2024, submitted by CSFirstName CSLastName, account role Approved Person, telephone, email, and a packaging data row naming POM_CS_VALPAK_2024P1.csv with a Download link. Below the card a grey-bar inset says the organisation cannot resubmit until this submission has been actioned, followed by Accept and Reject buttons and a Go back to all submissions link.",
+            "label": "Current service, reused from the Option 2 side by side"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/option-2-1--admin-details-pending.png",
+            "alt": "Option 2.1’s packaging data submission details page for Beckenham Optical Limited, captioned Manage packaging data submissions. Above the card, organisation type Large producer, organisation ID 900134 and the Power BI sentence. A card headed Submission details - January to June 2025 submission period lists Status Pending, time and date of submission 3:04pm on 16 September 2026, submitted by Ben Lindsay, account role Delegated Person, telephone, email and a packaging data file 900134-2025_large_H1_producer_POM.csv with a Download link. Below, warning text saying Beckenham Optical Limited cannot resubmit until this submission has been actioned, Accept and Reject buttons, and a Go back to all submissions link.",
+            "url": "/v4/packaging-data/submission-details?ref=R26EP9045344948&persona=admin-user",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "meets",
+              "text": "The details a caseworker needs to decide, and to judge how to allocate, are all here, as in the current service.",
+              "source": "User needs log, CWM-05, CWM-25; Allocation roles and requirements, TL-03",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "change",
+              "text": "The details page does not say who the submission is assigned to, so the admin user must go back to the list to find out.",
+              "source": "User needs log, CWM-16; Option 2.1 screen",
+              "sourceKind": "inferred"
+            },
+            {
+              "type": "missing",
+              "text": "There is no way to add a comment or case note, or see the case’s activity, though the allocation requirements count these as met for certificates.",
+              "source": "User needs log, CWM-19, CWM-24, CWM-26; Allocation roles and requirements, TL-04, TL-11, CW-04",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "change",
+              "text": "Previous submissions are still only reachable through Power BI.",
+              "source": "RPD regulators’ pain points (rpd-regulators-pain-points), #1, #2; Option 2.1 requirements log, SUB-02, PRV-01",
+              "sourceKind": "grounded"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

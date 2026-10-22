@@ -1,0 +1,257 @@
+{
+  "slug": "cdp-option-2-1-approved-people-side-by-side",
+  "title": "Approved and delegated people: Option 2.1 and the current service side by side",
+  "description": "Every screen of Option 2.1's approved and delegated people section, for the admin user and the basic user, set against the current service's two workflows.",
+  "heading": "Approved and delegated people",
+  "intro": [
+    "In the current service this work is two workflows: Manage applications for approved and delegated people, and Manage organisations and their approved person. In Option 2.1 they are one. One link opens the applications list. Its search finds any organisation, and one organisation page is where applications are accepted, rejected or transferred, the approved person removed, and a new one nominated.",
+    "The sections follow the jobs: applications, accepting, rejecting or transferring, finding an organisation, removing and nominating, then allocation, which only Option 2.1 has. Option 2.1 screens were captured from the prototype on 21 October 2026 at 1280 pixels wide, as the admin user and the basic user. Current-service screens come from rwd-dev9 on 28 September 2026, some reused from the Option 2 comparison. The organisations differ because the prototype holds its own data.",
+    "Each pair carries flags. Meets: Option 2.1 meets the need. Missing: the current service does something Option 2.1 cannot. Change: Option 2.1 does it, but something needs changing. Each flag names its source and says whether it is grounded, a team decision or inferred."
+  ],
+  "summary": {
+    "meets": [
+      {
+        "type": "meets",
+        "text": "One organisation page holds the company details, every person in its four tabs, and each pending application on the person it belongs to.",
+        "source": "User needs log INV-02; Manage people design options, option B",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "meets",
+        "text": "The admin user sees each basic user's pending, accepted and rejected applications in a Team workload table, which the current service has no way to show.",
+        "source": "User needs log CWM-15, CWM-17; Allocation requirements TL-05",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "meets",
+        "text": "The admin user can assign chosen applications to a basic user, with each person's current workload shown beside their name.",
+        "source": "User needs log CWM-04; Allocation requirements TL-06, TL-07",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "meets",
+        "text": "The admin user can share a number of pending applications across the team at once, and review the numbers before confirming.",
+        "source": "User needs log CWM-07; Allocation requirements TL-09",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "meets",
+        "text": "The basic user sees only their own caseload, split into To action and Completed.",
+        "source": "User needs log CWM-20, CWM-21, CWM-23; Allocation requirements CW-01, CW-03",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "meets",
+        "text": "Only the admin user and the basic user the application is assigned to see Accept and Reject.",
+        "source": "Allocation requirements CW-01; team decision: allocation is the gate (project-allocation-as-gate-decision)",
+        "sourceKind": "team-decision"
+      },
+      {
+        "type": "meets",
+        "text": "Transfer to another environmental regulator is kept, as a link on the registered nation row of the organisation page.",
+        "source": "Current-service screen 03-applications/05-transfer/01-choose-regulator",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "meets",
+        "text": "A new approved person can be nominated without removing anyone, from the organisation page, once nobody holds or is applying for the role.",
+        "source": "Manage people design options, option B",
+        "sourceKind": "team-decision"
+      },
+      {
+        "type": "meets",
+        "text": "The queue holds only producers this regulator regulates, where the current service's Environment Agency list also shows producers such as a Glasgow company.",
+        "source": "RPD regulators' pain points #30; team decision: regulator pools hold only their own nation (project-v4-regulator-nation-pools)",
+        "sourceKind": "team-decision"
+      }
+    ],
+    "missing": [
+      {
+        "type": "missing",
+        "text": "The current service filters the list to approved person or delegated person applications; Option 2.1 has no type filter and says Single or Multiple applications in each row instead.",
+        "source": "Current-service screen 03-applications/01-browse/04-list-filtered-delegated-person; app/routes/v4/cdp-migration.js (list comment: no type filter)",
+        "sourceKind": "grounded"
+      }
+    ],
+    "change": [
+      {
+        "type": "change",
+        "text": "The list sorts newest first, where the current service shows the oldest applications first and regulators need to see the oldest first.",
+        "source": "User needs log CWM-13; current-service screen 03-applications/01-browse/01-list",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "change",
+        "text": "A pending delegated person sits in the second tab, and nothing in the first tab says an application is waiting there.",
+        "source": "Option 2.1 screen; organisation-details.njk (applications are shown on the person's own tab)",
+        "sourceKind": "inferred"
+      },
+      {
+        "type": "change",
+        "text": "The organisation page does not say who an application is assigned to, so a basic user sees a pending card with no buttons and no reason why.",
+        "source": "User needs log CWM-16; Option 2.1 screen",
+        "sourceKind": "inferred"
+      },
+      {
+        "type": "change",
+        "text": "The nominee list offers the applicant who has just been rejected as approved person.",
+        "source": "Option 2.1 screen (nominate after rejecting John Irvine)",
+        "sourceKind": "inferred"
+      },
+      {
+        "type": "change",
+        "text": "The heading above the tabs, the basic user's counts, the allocation error messages and the assign screens say submissions, where these are applications for people.",
+        "source": "Team decision: submissions are data, applications are people (feedback-submissions-vs-applications)",
+        "sourceKind": "team-decision"
+      },
+      {
+        "type": "change",
+        "text": "The organisation search is not limited to the regulator's nation, so it finds organisations another regulator is responsible for.",
+        "source": "RPD regulators' pain points #30; project-v4-regulator-nation-pools (\"Manage organisation search is not filtered\")",
+        "sourceKind": "inferred"
+      },
+      {
+        "type": "change",
+        "text": "Accepted and rejected requests are listed for the admin user, but whether regulators want historical applications at all, and where, is still an open question.",
+        "source": "Option 2.1 requirements log APP-Q01",
+        "sourceKind": "grounded"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "applications",
+      "title": "Applications list, admin user",
+      "note": "The current service's Manage applications for approved and delegated people list. In Option 2.1 the list adds allocation, and its tabs differ by persona.",
+      "pairs": [
+        {
+          "id": "admin-pending",
+          "title": "Pending tab, admin user",
+          "note": "The current list is one table of pending applications behind a filter panel, one row per person, oldest first, 20 to a page. Option 2.1 adds a search for any organisation, the allocation panel, Team workload and status tabs, with one row per request, newest first, and an Assigned to column.",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-approved-persons-gaps/before--current-service.png",
+            "alt": "The current service's Applications for approved and delegated people page, under the caption Environment Agency and a Back to home link. A Filter options panel holds an organisation name text box and Application type checkboxes for Approved person and Delegated person, above Apply filters and Clear filters. Below it a table of twenty rows with columns Organisation, Application date, Type and Action. Every row is an approved person, dated 14 to 29 November 2025, oldest first, each with a View link. Pagination runs to 255 pages.",
+            "label": "rwd-dev9, from the Option 2 comparison"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-approved-people-side-by-side/option-2-1--admin-pending.png",
+            "alt": "Option 2.1's Manage approved and delegated people page as the admin user. A grey panel headed Remove or nominate an approved or delegated person holds a Search by organisation name or ID box. Below, an Applications heading, a Pending applications panel showing To assign 0 and Assigned 30 with an Assign button, and a Team workload table listing Sarah Sheridan, James Cooper and Priya Patel with 10 pending each, Michael O'Brien with 0, an Assigned to me row and a total, each person with an Assign link. Under an All submissions heading, tabs Assigned to me (0), Pending (30), Accepted (454) and Rejected (0). The Pending tab has Assign, Assign to me and Unassign buttons above a table with a checkbox column and sortable columns Organisation, Date submitted, Type, Applications and Assigned to, newest first from 11 Aug 2026. Each Applications cell says Single application or Multiple applications in bold above the types.",
+            "url": "/v4/approved-persons/index?persona=admin-user",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "meets",
+              "text": "Every row says who it is assigned to, and the allocation panel counts how many pending applications are still to assign.",
+              "source": "User needs log CWM-16; Allocation requirements TL-01",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "meets",
+              "text": "The admin user sees each basic user's pending, accepted and rejected applications in a Team workload table, which the current service has no way to show.",
+              "source": "User needs log CWM-15, CWM-17; Allocation requirements TL-05",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "change",
+              "text": "The list sorts newest first, where the current service shows the oldest applications first and regulators need to see the oldest first.",
+              "source": "User needs log CWM-13; current-service screen 03-applications/01-browse/01-list",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "meets",
+              "text": "A Type column says whether each request is New or a Change, which the current service does not show.",
+              "source": "RPD regulators' pain points #29",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "meets",
+              "text": "The queue holds only producers this regulator regulates, where the current service's Environment Agency list also shows producers such as a Glasgow company.",
+              "source": "RPD regulators' pain points #30; team decision: regulator pools hold only their own nation (project-v4-regulator-nation-pools)",
+              "sourceKind": "team-decision"
+            },
+            {
+              "type": "meets",
+              "text": "The queue is the live list, where the team leader works today from a Power BI copy that is 2 to 3 days old.",
+              "source": "User needs log NFR-01; project-where-teams-pull-new-submissions",
+              "sourceKind": "team-decision"
+            },
+            {
+              "type": "change",
+              "text": "The heading above the tabs, the basic user's counts, the allocation error messages and the assign screens say submissions, where these are applications for people.",
+              "source": "Team decision: submissions are data, applications are people (feedback-submissions-vs-applications)",
+              "sourceKind": "team-decision"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "basic-applications",
+      "title": "Applications list, basic user",
+      "pairs": [
+        {
+          "id": "basic-to-action",
+          "title": "To action tab, basic user",
+          "note": "No equivalent in the current service, where everyone sees the whole list. The basic user sees only the applications assigned to them, with no allocation panel and no checkboxes.",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-approved-persons-gaps/before--current-service.png",
+            "alt": "The current service's Applications for approved and delegated people page, under the caption Environment Agency and a Back to home link. A Filter options panel holds an organisation name text box and Application type checkboxes for Approved person and Delegated person, above Apply filters and Clear filters. Below it a table of twenty rows with columns Organisation, Application date, Type and Action. Every row is an approved person, dated 14 to 29 November 2025, oldest first, each with a View link. Pagination runs to 255 pages.",
+            "label": "rwd-dev9, from the Option 2 comparison"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-approved-people-side-by-side/option-2-1--basic-to-action.png",
+            "alt": "Option 2.1's list as the basic user. The same Remove or nominate search panel, then an Applications heading and two tabs, To action (10) and Completed (0). The To action tab reads 10 submissions to action, above a table with columns Organisation, Date submitted, Type, Applications and Status, every row tagged Pending, from JOE & THE JUICE UK LTD on 8 Jul 2026 to Hogs Back Brewery Limited on 16 Nov 2025.",
+            "url": "/v4/approved-persons/index?persona=basic-user",
+            "persona": "Basic user"
+          },
+          "flags": [
+            {
+              "type": "meets",
+              "text": "The basic user sees only their own caseload, split into To action and Completed.",
+              "source": "User needs log CWM-20, CWM-21, CWM-23; Allocation requirements CW-01, CW-03",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "change",
+              "text": "The heading above the tabs, the basic user's counts, the allocation error messages and the assign screens say submissions, where these are applications for people.",
+              "source": "Team decision: submissions are data, applications are people (feedback-submissions-vs-applications)",
+              "sourceKind": "team-decision"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decide",
+      "title": "Accept, reject or transfer",
+      "note": "In the current service applications are decided on their own page. In Option 2.1 they are decided on the organisation page, on the card of the person who applied.",
+      "pairs": [
+        {
+          "id": "org-single",
+          "title": "Request with one application",
+          "note": "Different organisations and a different person type: the current capture is a single approved person, the Option 2.1 capture a single delegated person.",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-approved-persons-details-gaps/before--current-service-pending.png",
+            "alt": "The current service's page for SOFTWARE QUALITY SOLUTIONS LIMITED. It lists organisation type Companies House Company, a registered address over three lines, Companies House number 06695311 and a View on Companies House register link, then Registered nation: England with the transfer link. Under Applications and an Approved person subheading, one card headed Matt Hayhurst lists company role Director, telephone and email, then the inset warning and Accept and Reject buttons.",
+            "label": "rwd-dev9, from the Option 2 comparison"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-approved-people-side-by-side/option-2-1--org-single-delegated.png",
+            "alt": "Option 2.1's organisation page for Target Components Ltd as the admin user, with the same summary list and four tabs. The Approved person tab shows the organisation's accepted approved person with a Remove link; the pending delegated person is in the Delegated persons tab.",
+            "url": "/v4/manage-organisation/organisation-details?id=900107&persona=admin-user",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "change",
+              "text": "A pending delegated person sits in the second tab, and nothing in the first tab says an application is waiting there.",
+              "source": "Option 2.1 screen; organisation-details.njk (applications are shown on the person's own tab)",
+              "sourceKind": "inferred"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

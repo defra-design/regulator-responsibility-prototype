@@ -773,6 +773,13 @@ const SAFE_DOC_SEGMENT = /^[a-zA-Z0-9_-]+$/;
 // Topics in display order. Folders not listed here (Archive, screenshots) are
 // ignored by the index. Add a topic here to surface it.
 const DOCS_TOPICS = [
+  // First, so the CDP move & improve group (which sits where its first
+  // member does) leads the index.
+  {
+    slug: 'cdp-across-journeys',
+    title: 'Across the journeys',
+    description: 'Comparisons and thinking that span every CDP journey rather than sitting inside one of them.'
+  },
   {
     slug: 'certificates-of-compliance',
     title: 'Certificates of compliance',
@@ -782,11 +789,6 @@ const DOCS_TOPICS = [
     slug: 'caseworking',
     title: 'Caseworking',
     description: 'Overview, data audits, research and reference for the caseworking prototype.'
-  },
-  {
-    slug: 'cdp-across-journeys',
-    title: 'Across the journeys',
-    description: 'Comparisons and thinking that span every CDP journey rather than sitting inside one of them.'
   },
   {
     slug: 'registration',
@@ -851,7 +853,10 @@ const DOCS_TOPIC_GROUPS = [
           'regulator-index-layout-design-options',
           'resubmissions-with-allocation-design-options',
           'manage-people-design-options',
-          'rpd-regulators-pain-points'
+          'rpd-regulators-pain-points',
+          'cdp-option-2-1-registration-side-by-side',
+          'cdp-option-2-1-packaging-data-side-by-side',
+          'cdp-option-2-1-approved-people-side-by-side'
         ]
       }
     ],
