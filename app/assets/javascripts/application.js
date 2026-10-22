@@ -172,6 +172,16 @@ window.GOVUKPrototypeKit.documentReady(() => {
     setTimeout(restoreScrollPosition, 50);
   });
 
+  // A tab's hash in the URL (?tab=pending#pending) makes the browser jump to
+  // that tab's panel on load, past the heading and panel above it. On a slow
+  // host (Heroku) the jump lands after the page has drawn. The hash is only
+  // there to pick the tab, so open the page at the top instead.
+  var hashTarget = window.location.hash && document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+  if (hashTarget && hashTarget.classList.contains('govuk-tabs__panel') && sessionStorage.getItem('scrollFromFilter') !== 'true') {
+    var toTop = function () { setTimeout(function () { window.scrollTo({ top: 0, behavior: 'instant' }); }, 0); };
+    if (document.readyState === 'complete') toTop(); else window.addEventListener('load', toTop);
+  }
+
   // --------------------------------------------
   // Table "select all" checkbox (v3 allocation)
   // A header checkbox (.v3-table-select-all) toggles every row checkbox in
