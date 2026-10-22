@@ -45,6 +45,30 @@
         "text": "Query and refuse require a reason, which the current service does not enforce.",
         "source": "~/Desktop/rwd-dev9-screens/manifest.json notes on 04-query and 05-refuse",
         "sourceKind": "grounded"
+      },
+      {
+        "type": "meets",
+        "text": "Refusing asks for the reason, then “Are you sure you want to refuse this registration application?”, as the current service does.",
+        "source": "Prototype: /v4/registration/refuse-registration and refuse-registration-confirm, built 22 October 2026; current-service screen ~/Desktop/rwd-dev9-screens/04-registration-submissions/05-refuse/02-confirm.png",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "meets",
+        "text": "An admin user passes a note to the basic user by querying the submission: the query reason is recorded with who raised it and when, and shows on the details page.",
+        "source": "Prototype: /v4/registration/query-registration; team decision 22 October 2026 that the query is how a note is passed",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "meets",
+        "text": "Registration is allocated by producer: a queried submission or a re-submission stays with the basic user who holds the producer, and assigning or unassigning one moves all of that producer's submissions.",
+        "source": "Prototype: app/lib/v4/allocation-layer.js (familyKeyOf, afterSave) and the registration and packaging data allocation in app/routes/v4/cdp-migration.js, built 22 October 2026; app/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log.html REG-02",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "meets",
+        "text": "A producer's packaging data goes to whoever holds its registration, and moves with it when the registration is assigned or unassigned.",
+        "source": "Prototype: app/lib/v4/allocation-layer.js (familyKeyOf, afterSave) and the registration and packaging data allocation in app/routes/v4/cdp-migration.js, built 22 October 2026; app/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log.html REG-01",
+        "sourceKind": "grounded"
       }
     ],
     "missing": [
@@ -56,26 +80,8 @@
       },
       {
         "type": "missing",
-        "text": "There is no confirmation step before a refusal, which the current service has.",
-        "source": "Current-service screen ~/Desktop/rwd-dev9-screens/04-registration-submissions/05-refuse/02-confirm.png",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "missing",
-        "text": "The details page has no case notes, activity or assignee row (the producer and regulator comment cards hold fixed sample text), so an admin user cannot pass a note to the basic user and there is no record of who did what.",
+        "text": "The details page has no activity or assignee row, so beyond the latest decision there is no record of who did what, and nothing on the page says who holds the submission.",
         "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-04, TL-11, CW-02, CW-04; user need CWM-24 in app/docs/caseworking/research/_user-needs.json; template app/views/v4/registration/registration-details.njk header comment (\"no Assigned-to row, no activity timeline, no case notes\")",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "missing",
-        "text": "Nothing keeps a queried or re-submitted registration with the basic user who worked on the original; a re-submission arrives in the pool like any other pending submission.",
-        "source": "app/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log.html REG-02 (Not started)",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "missing",
-        "text": "The linked packaging data submission is not allocated with its registration, so a basic user holding a registration does not get its packaging data in their queue.",
-        "source": "app/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log.html REG-01 (Not started)",
         "sourceKind": "grounded"
       },
       {
@@ -268,8 +274,14 @@
               "sourceKind": "grounded"
             },
             {
+              "type": "meets",
+              "text": "An admin user passes a note to the basic user by querying the submission: the query reason is recorded with who raised it and when, and shows on the details page.",
+              "source": "Prototype: /v4/registration/query-registration; team decision 22 October 2026 that the query is how a note is passed",
+              "sourceKind": "grounded"
+            },
+            {
               "type": "missing",
-              "text": "The details page has no case notes, activity or assignee row (the producer and regulator comment cards hold fixed sample text), so an admin user cannot pass a note to the basic user and there is no record of who did what.",
+              "text": "The details page has no activity or assignee row, so beyond the latest decision there is no record of who did what, and nothing on the page says who holds the submission.",
               "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-04, TL-11, CW-02, CW-04; user need CWM-24 in app/docs/caseworking/research/_user-needs.json; template app/views/v4/registration/registration-details.njk header comment (\"no Assigned-to row, no activity timeline, no case notes\")",
               "sourceKind": "grounded"
             },
