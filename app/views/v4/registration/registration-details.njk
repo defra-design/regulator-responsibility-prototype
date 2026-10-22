@@ -355,8 +355,8 @@
     {% set showViewColumn = true %}
     {% include "v4/includes/allocation/activity.njk" %}
 
-    {# Grant and Refuse drop away once a registration is granted, unless a
-       re-submission is outstanding. Query stays available throughout.
+    {# Grant, Refuse and Query drop away once a registration is granted;
+       a granted original can then only be cancelled.
        Logic carried from the allocation mirror's action buttons. #}
     {% if allocation.canDecide %}
     <div class="govuk-button-group">
@@ -369,11 +369,15 @@
         }) }}
       {% endif %}
 
-      {{ govukButton({
-        text: "Query registration",
-        classes: "govuk-button--secondary",
-        href: detailsBase + "/query-registration?ref=" + submission.refNumber
-      }) }}
+      {# Once granted (or a re-submission accepted) there is nothing to query:
+         a granted registration can only be cancelled. #}
+      {% if submission.displayStatus !== "Granted" and submission.displayStatus !== "Accepted" %}
+        {{ govukButton({
+          text: "Query registration",
+          classes: "govuk-button--secondary",
+          href: detailsBase + "/query-registration?ref=" + submission.refNumber
+        }) }}
+      {% endif %}
 
       {% if submission.displayStatus !== "Granted" and submission.displayStatus !== "Accepted" %}
         {{ govukButton({
