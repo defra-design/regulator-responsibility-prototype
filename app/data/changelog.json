@@ -1,9 +1,26 @@
 {
-  "generatedAt": "2026-10-16T13:47:47.846Z",
+  "generatedAt": "2026-10-22T07:14:07.433Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": null,
+        "title": "fix(coc): close 24 of the 30 gaps in the CSoC scenarios audit",
+        "body": "Why the main CSoC journey could record the wrong cancellation reason,\naccept or cancel twice from the Back button, act on records reached by\nURL, lose a data-acceptance on cancel, date decisions before the\nsubmission, hide Cancel after the deadline, and open the wrong tab or\nsnapshot.\n\n- Every redirect waits for the session to save (routes.js)\n- Decisions are dated after the record's latest date (lib/state)\n- Accept and cancel are guarded by status; the reason is held per producer\n- Cancelled snapshots link by index; one submission, one worked-out date\n- Two scheme examples: Packcare re-submission, BEYONDLY cancel then accept\n- Audit doc updated: 6 gaps left, each waiting on a decision or wording",
+        "date": "2026-10-20",
+        "isoDate": "2026-10-20T14:01:53+01:00",
+        "fileCount": 18,
+        "commits": [
+          {
+            "sha": "3587c11bd9c3cbaf12fc3ed5af4c18c3d9bfe057",
+            "shortSha": "3587c11",
+            "subject": "fix(coc): close 24 of the 30 gaps in the CSoC scenarios audit",
+            "isoDate": "2026-10-20T14:01:53+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3587c11bd9c3cbaf12fc3ed5af4c18c3d9bfe057"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "refactor(coc): one set of CSoC components for main, allocation and options 2/2.1",
@@ -496,26 +513,26 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6228f6938bf716279decd71d15c4f736e0c8cb65"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "feat(certificates): download the report as Excel with grouped cancellation headings",
-        "body": "Why the cancellation columns were introduced by a blank \"Cancellation N\"\ncolumn, so it was hard to see which five columns belonged to which\ncancellation. A CSV cannot merge cells, so the report is now an Excel\nworkbook: each Cancellation N heading is a merged cell over its five\ncolumns, in a row above the column headings.\n\nHeadings are light grey (#F3F2F1), a shade darker (#DEDDDC) under a\ncancellation. Every cell carries the same thin grey border, because a\nfill hides the gridlines and Excel and Numbers draw them in different\ngreys. Filters and freeze sit on the column headings row.\n\nThe shared download button now reads \"Download report (Excel)\" on main,\ncertificates--v2, CDP migration and the allocation admin user's list.\nThe one-row-per-submission variant is Excel too, with no group row.",
-        "date": "2026-10-06",
-        "isoDate": "2026-10-06T16:42:07+01:00",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "facdc730f30fcc53cc84515a2161cfcdf864b3b9",
-            "shortSha": "facdc73",
-            "subject": "feat(certificates): download the report as Excel with grouped cancellation headings",
-            "isoDate": "2026-10-06T16:42:07+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/facdc730f30fcc53cc84515a2161cfcdf864b3b9"
-          }
-        ]
       }
     ],
     "coc-iteration-2": [
+      {
+        "slug": "v4-cdp-migration",
+        "title": "feat(v4): move Option 2.1 out of v3 into its own v4 version",
+        "body": "Why v3 was carrying two products: CSoC main and the CDP migration with\nallocation. Every allocation change touched both. v4 is now the CDP\nmigration's own cut, free to evolve, while v3 stays as the CSoC source\nof truth.\n\n- v3/cdp-migration__allocation/ flattened into v4/ (/v3/cdp-migration__allocation/x\n  now /v4/x, old URLs 301). README becomes v4/VERSION.md.\n- v4 owns its templates, layout, Sass (.v4), router, routes, CSoC\n  allocation factory and allocation libs (app/lib/v4/). It shares only\n  data, decisions (lib/state) and chrome plumbing with v3.\n- Rendered <main> of all 358 Option 2.1 pages is unchanged in v4; every\n  other v3 page is unchanged.\n- Homepage: Option 2.1 card points at v4 and gains a CSoC fold-out (the\n  stable allocation links and requirements from Iteration 2); its\n  variants fold-out is \"Index page\". Iteration 2 keeps only exploration.",
+        "date": "2026-10-16",
+        "isoDate": "2026-10-16T14:52:01+01:00",
+        "fileCount": 110,
+        "commits": [
+          {
+            "sha": "aa9a19ebc4679c1b8c6affcb7d0fc233429a109c",
+            "shortSha": "aa9a19e",
+            "subject": "feat(v4): move Option 2.1 out of v3 into its own v4 version",
+            "isoDate": "2026-10-16T14:52:01+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/aa9a19ebc4679c1b8c6affcb7d0fc233429a109c"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "refactor(coc): one set of CSoC components for main, allocation and options 2/2.1",
@@ -1097,30 +1114,6 @@
             "subject": "refactor(views): move report-chart into the v3 macros folder",
             "isoDate": "2026-09-17T16:55:37+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/666e62e4b080e7ece2a80e34c4042ad80404445a"
-          }
-        ]
-      },
-      {
-        "slug": "csoc-reporting-in-the-workflow",
-        "title": "change(coc): drop the archived reporting link from the regulator indexes",
-        "body": "Why the separate reporting page is archived — reporting now sits inside the\ncertificates workflow, on the list itself. The index still offered it as a\nbullet under \"View certificates and statements of compliance\", so the journey\nled to a design that has been superseded.\n\nThe bullet comes off all four indexes: main, the allocation admin user, CDP\nmigration option 2, and option 3 — where it came from the shared service list,\nso both roles lose it together. Each certificates item now reads exactly like\nthe six services above it.\n\nThe report page itself is untouched and still served; it stays reachable from\nthe \"Reporting design exploration\" list on the prototype index, which is where\nthe archived options already live.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-17",
-        "isoDate": "2026-09-17T12:53:36+01:00",
-        "fileCount": 25,
-        "commits": [
-          {
-            "sha": "fa478114bdc00747f2c1e339d0df7637697c229c",
-            "shortSha": "fa47811",
-            "subject": "change(coc): drop the archived reporting link from the regulator indexes",
-            "isoDate": "2026-09-17T12:53:36+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fa478114bdc00747f2c1e339d0df7637697c229c"
-          },
-          {
-            "sha": "a4bbc1f8b81f791118572a6da99ca5adc9a13af9",
-            "shortSha": "a4bbc1f",
-            "subject": "feat(coc): one cancelled tab and one report download on every certificates list",
-            "isoDate": "2026-09-17T12:53:36+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a4bbc1f8b81f791118572a6da99ca5adc9a13af9"
           }
         ]
       }
@@ -2079,23 +2072,6 @@
             "subject": "feat(v3): scenario documentation overlay for CoC journeys",
             "isoDate": "2026-04-22T20:25:58+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7d67b2198bafc7f031b8bffb7c81c6795c87a36e"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "docs: update architecture docs and add README to each feature folder",
-        "body": "Rewrite CLAUDE.md milestone section to reflect actual folder structure\n(certificates-of-compliance/{feature}/ pattern, correct route file names).\nAdd README.md to each of the 6 feature folders with purpose, status,\nkey pages table, and entry point URL — helps content designers navigate\ndirectly through the file system.",
-        "date": "2026-04-20",
-        "isoDate": "2026-04-20T14:44:29+01:00",
-        "fileCount": 6,
-        "commits": [
-          {
-            "sha": "d772078632bb1277761844994f90b18e9f9fb082",
-            "shortSha": "d772078",
-            "subject": "docs: update architecture docs and add README to each feature folder",
-            "isoDate": "2026-04-20T14:44:29+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d772078632bb1277761844994f90b18e9f9fb082"
           }
         ]
       }
@@ -4211,23 +4187,6 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7d67b2198bafc7f031b8bffb7c81c6795c87a36e"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "docs: update architecture docs and add README to each feature folder",
-        "body": "Rewrite CLAUDE.md milestone section to reflect actual folder structure\n(certificates-of-compliance/{feature}/ pattern, correct route file names).\nAdd README.md to each of the 6 feature folders with purpose, status,\nkey pages table, and entry point URL — helps content designers navigate\ndirectly through the file system.",
-        "date": "2026-04-20",
-        "isoDate": "2026-04-20T14:44:29+01:00",
-        "fileCount": 6,
-        "commits": [
-          {
-            "sha": "d772078632bb1277761844994f90b18e9f9fb082",
-            "shortSha": "d772078",
-            "subject": "docs: update architecture docs and add README to each feature folder",
-            "isoDate": "2026-04-20T14:44:29+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d772078632bb1277761844994f90b18e9f9fb082"
-          }
-        ]
       }
     ],
     "caseworking-historical-certificates": [
@@ -4586,57 +4545,6 @@
             "subject": "feat(v3): scenario documentation overlay for CoC journeys",
             "isoDate": "2026-04-22T20:25:58+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7d67b2198bafc7f031b8bffb7c81c6795c87a36e"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v3): self-contained historical certificates journey",
-        "body": "Search results now route into the historical-certificates folder\ninstead of jumping to mvp/certificate-details. Each org shows a\n3-year compliance history table, and each row links to a new\nread-only year-aware detail page within historical-certificates/.",
-        "date": "2026-04-20",
-        "isoDate": "2026-04-20T15:01:12+01:00",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "b399b840c0d7d66713e13b4fa2a56751264e2f20",
-            "shortSha": "b399b84",
-            "subject": "feat(v3): self-contained historical certificates journey",
-            "isoDate": "2026-04-20T15:01:12+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b399b840c0d7d66713e13b4fa2a56751264e2f20"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(docs): correct entry point URL in historical-certificates README",
-        "body": "",
-        "date": "2026-04-20",
-        "isoDate": "2026-04-20T14:45:14+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "b637ac515c8acb9349dcd438a622bdfca4abafff",
-            "shortSha": "b637ac5",
-            "subject": "fix(docs): correct entry point URL in historical-certificates README",
-            "isoDate": "2026-04-20T14:45:14+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b637ac515c8acb9349dcd438a622bdfca4abafff"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "docs: update architecture docs and add README to each feature folder",
-        "body": "Rewrite CLAUDE.md milestone section to reflect actual folder structure\n(certificates-of-compliance/{feature}/ pattern, correct route file names).\nAdd README.md to each of the 6 feature folders with purpose, status,\nkey pages table, and entry point URL — helps content designers navigate\ndirectly through the file system.",
-        "date": "2026-04-20",
-        "isoDate": "2026-04-20T14:44:29+01:00",
-        "fileCount": 6,
-        "commits": [
-          {
-            "sha": "d772078632bb1277761844994f90b18e9f9fb082",
-            "shortSha": "d772078",
-            "subject": "docs: update architecture docs and add README to each feature folder",
-            "isoDate": "2026-04-20T14:44:29+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d772078632bb1277761844994f90b18e9f9fb082"
           }
         ]
       }
@@ -5938,6 +5846,275 @@
     ],
     "cdp-migration-option-2-1": [
       {
+        "slug": "submission-type-column",
+        "title": "feat(v4): Submission type column on registration, packaging and people lists",
+        "body": "Why caseworkers could not tell a re-submission from a new submission in the\nlists. Option 5 from the re-submissions design options: a \"Submission type\"\ncolumn reading New or Re-submission, just before Assigned to (admin status\ntabs) or Status (Assigned to me, To action, Completed). Approved people\ncall it \"Application type\", New or Change, replacing the old Type column.\nRecords-only tabs (Cancelled) don't get it.",
+        "date": "2026-10-22",
+        "isoDate": "2026-10-22T08:12:24+01:00",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "db90fd6814102e10e66d7ef7bdbe626aa332547a",
+            "shortSha": "db90fd6",
+            "subject": "feat(v4): Submission type column on registration, packaging and people lists",
+            "isoDate": "2026-10-22T08:12:24+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/db90fd6814102e10e66d7ef7bdbe626aa332547a"
+          }
+        ]
+      },
+      {
+        "slug": "submission-history-on-details",
+        "title": "feat(v4): submission history as one newest-first list in the details card",
+        "body": "Why the Current year / Previous years split made a producer's history hard\nto scan, and on registration it sat apart from the submission it belongs to.\nIt is now one list, most recent first, inside the Submission details card on\nregistration (under the card on packaging data). Each row shows its\nSubmission type (New or Re-submission) and its own Submission status. A\nre-submission keeps the original's producer registration number, with no\n-R1. Earlier years are all Granted, some with an Accepted re-submission.",
+        "date": "2026-10-22",
+        "isoDate": "2026-10-22T08:12:23+01:00",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "bbc005342771e6304959238dbe545c439e2de861",
+            "shortSha": "bbc0053",
+            "subject": "feat(v4): submission history as one newest-first list in the details card",
+            "isoDate": "2026-10-22T08:12:23+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/bbc005342771e6304959238dbe545c439e2de861"
+          },
+          {
+            "sha": "1b88a16e518f61bbf76bafb3837611eeb531e0a3",
+            "shortSha": "1b88a16",
+            "subject": "feat(v4): submission history on registration and packaging data details",
+            "isoDate": "2026-10-21T14:05:41+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1b88a16e518f61bbf76bafb3837611eeb531e0a3"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(v4): each regulator's pools hold only its own nation's producers",
+        "body": "Why: a regulator only regulates producers in its own nation, so the\nEnvironment Agency's lists should not offer Scottish, Welsh or Northern\nIrish producers to review or assign (team decision, 21 October 2026).\nEvery v4 pool now reads through inRegulatorPool(): registration, packaging\ndata, approved people (as a transfer), certificates and the regulator\nindex dashboard counts. The data has no nation field, so\nlib/v4/regulator-nation.js works it out from the company number prefix and\nthe registered address's postcode. Both v4 personas are Environment\nAgency, so the pool is England. v3 is unchanged.",
+        "date": "2026-10-21",
+        "isoDate": "2026-10-21T12:36:54+01:00",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "007283c0cd7697ca067b112c7b46c6e95866a78f",
+            "shortSha": "007283c",
+            "subject": "feat(v4): each regulator's pools hold only its own nation's producers",
+            "isoDate": "2026-10-21T12:36:54+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/007283c0cd7697ca067b112c7b46c6e95866a78f"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(v4): CSoC allocation ready for build: activity, errors, races and workload",
+        "body": "Why: the ready-for-build review of v4 CSoC allocation found five blockers\nand a set of should-fix gaps. Fixed here:\n- every assignment (picker, assign to me, by count, bulk) is recorded on\n  the activity, and note and event times show in UK time\n- errors on the list, bulk assign and case notes follow the GOV.UK\n  pattern: summary above the heading linking to the field, inline message,\n  \"Error:\" title; bulk assign keeps the numbers entered and validates whole\n  numbers on the server\n- assigning chosen cases stops if any was taken meanwhile; bulk assign tops\n  up from the next unassigned and warns on the review page before Confirm\n  when the pool has run short\n- focus moves to the table after paging; obligations tables are named\n- workload is everything assigned to a person on every screen; accepted\n  cases stay in the decider's Completed list; actions return to their tab;\n  no dead Assign link on the schemes workload; \"1 submission assigned\";\n  an \"Assigned to me\" empty state; \"<name> (you)\" on bulk assign\nTeam decisions recorded: a basic user is not blocked from a case that\nisn't theirs (every decision is logged); decided cases can be reassigned.\nScenarios catalogue, scenarios and gaps doc and build-readiness report\nadded under certificates-of-compliance/audits.",
+        "date": "2026-10-21",
+        "isoDate": "2026-10-21T12:36:29+01:00",
+        "fileCount": 21,
+        "commits": [
+          {
+            "sha": "2d24236fa945f2c882bc94401353fe468f23c3e2",
+            "shortSha": "2d24236",
+            "subject": "feat(v4): CSoC allocation ready for build: activity, errors, races and workload",
+            "isoDate": "2026-10-21T12:36:29+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2d24236fa945f2c882bc94401353fe468f23c3e2"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(v4): option D basic user work queue, organisation search and report links",
+        "body": "Why the basic user sees their own work on the regulator index rather than\nlinks to each process: a tab per submission type (Registration, Packaging,\nCSoC, People applications), each with To action and Completed tables that\nuse the columns of that process's own list, direct producers only for now.\nThe admin user's lower section becomes \"Organisations, reports and the\npublic register\" with an organisation search under the heading and report\nlinks. The People applications column is 16px here and on the approved\npeople list. Design options doc updated to match.",
+        "date": "2026-10-21",
+        "isoDate": "2026-10-21T12:36:18+01:00",
+        "fileCount": 8,
+        "commits": [
+          {
+            "sha": "45b366e608c864f8f7670e247666aab7bbac31df",
+            "shortSha": "45b366e",
+            "subject": "feat(v4): option D basic user work queue, organisation search and report links",
+            "isoDate": "2026-10-21T12:36:18+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/45b366e608c864f8f7670e247666aab7bbac31df"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(v4): option D task dashboard under Submissions, with organisations, reports and public register cards",
+        "body": "Why the task cards sit under a Submissions heading with \"N pending\" tags,\nand option C's cards give way to an Organisations, reports and reference\ndata row whose links are placeholders until those journeys exist.",
+        "date": "2026-10-20",
+        "isoDate": "2026-10-20T16:39:43+01:00",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "46edb5283bc0ac153f202650d71dd9215b75f241",
+            "shortSha": "46edb52",
+            "subject": "feat(v4): option D task dashboard under Submissions, with organisations, reports and public register cards",
+            "isoDate": "2026-10-20T16:39:43+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/46edb5283bc0ac153f202650d71dd9215b75f241"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(v4): regulator index option D, a task dashboard",
+        "body": "Why a design option after the pEPR batteries regulator dashboard: a card\nper review queue with a live pending count, then option C's cards. Counts\nuse the same rows and shared decisions as each list. Heading, descriptions\nand tag wording are placeholders. Added to the layout design options doc\nand the Option 2.1 home card.",
+        "date": "2026-10-20",
+        "isoDate": "2026-10-20T16:31:43+01:00",
+        "fileCount": 8,
+        "commits": [
+          {
+            "sha": "c64a802aa58d0c80e3630dbcbb9807efdaaf4c43",
+            "shortSha": "c64a802",
+            "subject": "feat(v4): regulator index option D, a task dashboard",
+            "isoDate": "2026-10-20T16:31:43+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c64a802aa58d0c80e3630dbcbb9807efdaaf4c43"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "docs(cdp): RPD regulators' pain points replace the register data analysis",
+        "body": "The register of producers analysis was the wrong source. The reference for\nv4 CDP work is the consolidated pain points spreadsheet: 45 pain points from\nthe as is review, research round 1 and the baseline survey, reproduced as\nwritten and grouped by their matched user need. The register CSV goes too.",
+        "date": "2026-10-20",
+        "isoDate": "2026-10-20T16:20:27+01:00",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "bdc6518cf47f7100274d522812c62e3dfaf48abc",
+            "shortSha": "bdc6518",
+            "subject": "docs(cdp): RPD regulators' pain points replace the register data analysis",
+            "isoDate": "2026-10-20T16:20:27+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/bdc6518cf47f7100274d522812c62e3dfaf48abc"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "docs(cdp): data pain points from the 16 October 2026 register of producers",
+        "body": "Why the CDP move in v4 needs to design for the data the current service\naccepts unchecked: free-text country, regulator only in the registration\nnumber, unvalidated yes/no and postcodes, missing or shared Companies House\nnumbers, and groups of over a thousand rows.\n\n- Research doc listed under CDP move & improve, Option 2.1\n- Register CSV kept beside the March one as the source\n- v4 VERSION.md points builders at it",
+        "date": "2026-10-20",
+        "isoDate": "2026-10-20T14:41:51+01:00",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "9c72e236bc3eab1fc72df2964343bab207525566",
+            "shortSha": "9c72e23",
+            "subject": "docs(cdp): data pain points from the 16 October 2026 register of producers",
+            "isoDate": "2026-10-20T14:41:51+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9c72e236bc3eab1fc72df2964343bab207525566"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "fix(v4): port the CSoC scenarios audit fixes to v4 certificates",
+        "body": "Why the v3 gap fixes from the scenarios audit never reached v4's own\ncertificate routes and includes.\n\n- Accept and cancel guarded by status; no double decisions from Back\n- Cancel reason held per producer; check page needs a reason\n- Cancel stays on Pending and Accepted after the deadline\n- Schemes record \"Compliance scheme requested to cancel\"\n- Missing company number shows \"No data\"; \"(opens in new tab)\" visible\n- Unknown ?tab= opens Pending; admin back link keeps producer type and tab\n- Bad previous-year links return to the v4 journey\n- One registerDecisionRoutes replaces four accept/cancel copies",
+        "date": "2026-10-20",
+        "isoDate": "2026-10-20T14:27:43+01:00",
+        "fileCount": 7,
+        "commits": [
+          {
+            "sha": "3c3a2cacdbeeafd6e213ba957e1a885ba64971b9",
+            "shortSha": "3c3a2ca",
+            "subject": "fix(v4): port the CSoC scenarios audit fixes to v4 certificates",
+            "isoDate": "2026-10-20T14:27:43+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3c3a2cacdbeeafd6e213ba957e1a885ba64971b9"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "style(v4): grey border round allocation and search panels",
+        "body": "Why the grey containers didn't stand out from the page.",
+        "date": "2026-10-20",
+        "isoDate": "2026-10-20T14:27:42+01:00",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "010fc3cce85c3b349807aae92a509cb0b07a0381",
+            "shortSha": "010fc3c",
+            "subject": "style(v4): grey border round allocation and search panels",
+            "isoDate": "2026-10-20T14:27:42+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/010fc3cce85c3b349807aae92a509cb0b07a0381"
+          }
+        ]
+      },
+      {
+        "slug": "manage-approved-delegated-people-one-place",
+        "title": "feat(v4): clearer remove and nominate journey on approved and delegated people",
+        "body": "Why regulators couldn't see how to nominate or remove approved people: the\nonly search looked like a filter for the application tabs.\n\n- Grey section \"Remove or nominate an approved or delegated person\" with\n  intro and organisation search; results link to the organisation page\n- Second section headed \"Applications\"; Type column renamed Applications,\n  new Type column shows New (enrolling) or Change (already registered)\n- \"Date submitted\" column, as on the other processes\n- Enrolment team is 4 basic users, 30 pending applications, every one\n  assigned in batches of 10 (teamSize and seedBatch allocation options)",
+        "date": "2026-10-20",
+        "isoDate": "2026-10-20T14:27:41+01:00",
+        "fileCount": 9,
+        "commits": [
+          {
+            "sha": "bfa2b2b653cec54fa35884b5985e52b783bcf0b4",
+            "shortSha": "bfa2b2b",
+            "subject": "feat(v4): clearer remove and nominate journey on approved and delegated people",
+            "isoDate": "2026-10-20T14:27:41+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/bfa2b2b653cec54fa35884b5985e52b783bcf0b4"
+          },
+          {
+            "sha": "4cb8395a5f5ad20db2af5c600ae4a51d3d52a2e1",
+            "shortSha": "4cb8395",
+            "subject": "feat(v4): one place to manage approved and delegated people",
+            "isoDate": "2026-10-19T16:50:20+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4cb8395a5f5ad20db2af5c600ae4a51d3d52a2e1"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "fix(v4): open the admin certificates list at the top of the page",
+        "body": "Why links carried #pending, so the browser jumped down to the tab panel.\n?tab=pending opens the same tab without scrolling, as v3 did on 14 Oct.",
+        "date": "2026-10-19",
+        "isoDate": "2026-10-19T14:25:17+01:00",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "4ec1df11542d802ebc73e4e7264f50854f00b831",
+            "shortSha": "4ec1df1",
+            "subject": "fix(v4): open the admin certificates list at the top of the page",
+            "isoDate": "2026-10-19T14:25:17+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4ec1df11542d802ebc73e4e7264f50854f00b831"
+          }
+        ]
+      },
+      {
+        "slug": "v4-regulator-index-revert-to-list",
+        "title": "feat(v4): regulator index back to option 2's list; search and cards become a design option",
+        "body": "Why the search-and-cards layout (option C) is set aside for now; the\n2.1 index goes back to option 2's list of services, word for word.\nOption C stays at regulator-index--search-cards, listed under the Option\n2.1 card's index page variants.",
+        "date": "2026-10-19",
+        "isoDate": "2026-10-19T11:29:11+01:00",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "25db5494c8d56d8985ceabf48fbc302ee956f517",
+            "shortSha": "25db549",
+            "subject": "feat(v4): regulator index back to option 2's list; search and cards become a design option",
+            "isoDate": "2026-10-19T11:29:11+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/25db5494c8d56d8985ceabf48fbc302ee956f517"
+          }
+        ]
+      },
+      {
+        "slug": "v4-cdp-migration",
+        "title": "feat(v4): move Option 2.1 out of v3 into its own v4 version",
+        "body": "Why v3 was carrying two products: CSoC main and the CDP migration with\nallocation. Every allocation change touched both. v4 is now the CDP\nmigration's own cut, free to evolve, while v3 stays as the CSoC source\nof truth.\n\n- v3/cdp-migration__allocation/ flattened into v4/ (/v3/cdp-migration__allocation/x\n  now /v4/x, old URLs 301). README becomes v4/VERSION.md.\n- v4 owns its templates, layout, Sass (.v4), router, routes, CSoC\n  allocation factory and allocation libs (app/lib/v4/). It shares only\n  data, decisions (lib/state) and chrome plumbing with v3.\n- Rendered <main> of all 358 Option 2.1 pages is unchanged in v4; every\n  other v3 page is unchanged.\n- Homepage: Option 2.1 card points at v4 and gains a CSoC fold-out (the\n  stable allocation links and requirements from Iteration 2); its\n  variants fold-out is \"Index page\". Iteration 2 keeps only exploration.",
+        "date": "2026-10-16",
+        "isoDate": "2026-10-16T14:52:01+01:00",
+        "fileCount": 110,
+        "commits": [
+          {
+            "sha": "aa9a19ebc4679c1b8c6affcb7d0fc233429a109c",
+            "shortSha": "aa9a19e",
+            "subject": "feat(v4): move Option 2.1 out of v3 into its own v4 version",
+            "isoDate": "2026-10-16T14:52:01+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/aa9a19ebc4679c1b8c6affcb7d0fc233429a109c"
+          }
+        ]
+      },
+      {
         "slug": null,
         "title": "refactor(packaging): one source for packaging data rows",
         "body": "Why caseworking packaging allocation and CDP migration options 2 and\n2.1 each kept a copy of which records are packaging submissions and how\ntheir status is read. app/lib/data/packaging.js now holds both; each\njourney adds its own display on top.\n\nChecked: packaging pages identical in the snapshot comparison;\ncheck:journeys passes.",
@@ -6217,23 +6394,6 @@
             "subject": "docs(cdp-migration): two layout options for the 2.1 regulator index",
             "isoDate": "2026-10-13T20:10:30+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3d2c59c7cf20d1ceb7250dfa8aaba5ba315a3cb0"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(cdp-migration): add the Option 2.1 allocation card and an empty folder for it",
-        "body": "Why allocation is the next piece of work on the agreed CDP design.\nIt builds on Option 2 and adds the ability to allocate work, so it\ngets its own card above Option 2 on the CDP migration section, its\nown milestone, and an empty folder at cdp-migration__allocation/ to\nbuild into.",
-        "date": "2026-10-13",
-        "isoDate": "2026-10-13T17:28:57+01:00",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "814a159edad17ecd6518382346e0c624f546df9f",
-            "shortSha": "814a159",
-            "subject": "feat(cdp-migration): add the Option 2.1 allocation card and an empty folder for it",
-            "isoDate": "2026-10-13T17:28:57+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/814a159edad17ecd6518382346e0c624f546df9f"
           }
         ]
       }
@@ -7521,6 +7681,23 @@
     ],
     "design-system-branding": [
       {
+        "slug": "v4-cdp-migration",
+        "title": "feat(v4): move Option 2.1 out of v3 into its own v4 version",
+        "body": "Why v3 was carrying two products: CSoC main and the CDP migration with\nallocation. Every allocation change touched both. v4 is now the CDP\nmigration's own cut, free to evolve, while v3 stays as the CSoC source\nof truth.\n\n- v3/cdp-migration__allocation/ flattened into v4/ (/v3/cdp-migration__allocation/x\n  now /v4/x, old URLs 301). README becomes v4/VERSION.md.\n- v4 owns its templates, layout, Sass (.v4), router, routes, CSoC\n  allocation factory and allocation libs (app/lib/v4/). It shares only\n  data, decisions (lib/state) and chrome plumbing with v3.\n- Rendered <main> of all 358 Option 2.1 pages is unchanged in v4; every\n  other v3 page is unchanged.\n- Homepage: Option 2.1 card points at v4 and gains a CSoC fold-out (the\n  stable allocation links and requirements from Iteration 2); its\n  variants fold-out is \"Index page\". Iteration 2 keeps only exploration.",
+        "date": "2026-10-16",
+        "isoDate": "2026-10-16T14:52:01+01:00",
+        "fileCount": 110,
+        "commits": [
+          {
+            "sha": "aa9a19ebc4679c1b8c6affcb7d0fc233429a109c",
+            "shortSha": "aa9a19e",
+            "subject": "feat(v4): move Option 2.1 out of v3 into its own v4 version",
+            "isoDate": "2026-10-16T14:52:01+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/aa9a19ebc4679c1b8c6affcb7d0fc233429a109c"
+          }
+        ]
+      },
+      {
         "slug": null,
         "title": "chore(docs): remove the User journeys page and its navigation item",
         "body": "Why the page is no longer needed. The WCE journey exporter still writes\nits per-journey files and bundle to exports/wce-journeys/; it no longer\ncopies the bundle into app/data for the prototype to serve.",
@@ -8108,23 +8285,6 @@
             "subject": "docs(defra-internal): the README carries the two-lists rule",
             "isoDate": "2026-08-18T10:25:00+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/acd726ece060649698162d4c7cc97cf89a252345"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(defra-internal): defraHeader takes navigation, not a user object",
-        "body": "Why the header asked for `user: { name, signOutUrl }`, a shape the real service\ncannot supply. Its Nunjucks context carries no user at all — the signed-in\nperson lives in the session and never reaches a template. The one thing it does\nbuild upstream is a navigation array of { text, href, current }.\n\nSo the account menu becomes a list in that shape. An item with an `href` is a\nlink; one without is plain text, which is how the person's name renders — the\nsame branch govuk-frontend's own service navigation uses. `current` sets\naria-current=\"page\", matching it. `visuallyHiddenText` is the one addition,\nkeeping the \"Signed in as\" prefix that tells a screen reader the name is a\nperson rather than a link; a plain production array omits it.\n\n`params.user` is gone rather than kept alongside — three call sites, all here.\nRendered output is unchanged on every branded page and both previews.",
-        "date": "2026-08-18",
-        "isoDate": "2026-08-18T10:24:21+01:00",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "7bf5277fe85f87e6a0476576321787a1e1efa6eb",
-            "shortSha": "7bf5277",
-            "subject": "feat(defra-internal): defraHeader takes navigation, not a user object",
-            "isoDate": "2026-08-18T10:24:21+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7bf5277fe85f87e6a0476576321787a1e1efa6eb"
           }
         ]
       }
