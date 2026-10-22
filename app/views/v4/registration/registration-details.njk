@@ -187,17 +187,7 @@
         ]
     }) }}
 
-    {# The submission's status. With a re-submission present it is dropped
-       below, as Resubmission status leads and the history shows this one. #}
     {% set baseRows = [
-      {
-        key: {
-          text: "Previous submission" if submission.resubmissionStatus else "Status"
-        },
-        value: {
-          html: submissionStatusHtml | safe
-        }
-      },
       {
         key: {
           text: "Submitted"
@@ -308,25 +298,23 @@
       {% endif %}
     {% endif %}
 
-    {% if submission.resubmissionStatus %}
-      {% set summaryRows = [
-        {
-          key: {
-            text: "Resubmission status"
-          },
-          value: {
-            html: resubmissionStatusHtml | safe
-          }
-        }
-      ] %}
-      {# The original's own status row is left out: the submission history
-         shows it, next to the re-submission. #}
-      {% for row in baseRows %}
-        {% if not loop.first %}{% set _ = summaryRows.push(row) %}{% endif %}
-      {% endfor %}
-    {% else %}
-      {% set summaryRows = baseRows %}
-    {% endif %}
+    {# Led by what kind of submission this is and its status. An original
+       with a re-submission is about the re-submission now in play, so it
+       shows that one's type and status; the history shows the original's. #}
+    {% set _isResub = submission.isResubmission or submission.resubmissionStatus %}
+    {% set summaryRows = [
+      {
+        key: { text: "Submission type" },
+        value: { text: "Re-submission" if _isResub else "New" }
+      },
+      {
+        key: { text: "Submission status" },
+        value: { html: (resubmissionStatusHtml if submission.resubmissionStatus else submissionStatusHtml) | safe }
+      }
+    ] %}
+    {% for row in baseRows %}
+      {% set _ = summaryRows.push(row) %}
+    {% endfor %}
 
     {{ govukSummaryList({
       card: {
