@@ -61,8 +61,13 @@
   {% endif %}
 {% endmacro %}
 
-{# Trailing header cells. #}
-{% macro headTrail(kind) %}
+{# Trailing header cells. typeLabel, when given, heads a column saying
+   whether each row is new or a re-submission (or a change), just before
+   Status or Assigned to. #}
+{% macro headTrail(kind, typeLabel) %}
+  {% if typeLabel and kind != 'record' %}
+    <th class="govuk-table__header" scope="col" aria-sort="none">{{ typeLabel }}</th>
+  {% endif %}
   {% if kind == 'mine' or kind == 'own' %}
     <th class="govuk-table__header" scope="col" aria-sort="none">Status</th>
   {% elif kind == 'status' %}
@@ -84,8 +89,11 @@
   {% endif %}
 {% endmacro %}
 
-{# Trailing row cells. #}
-{% macro rowTrail(kind, row, status, statusClass) %}
+{# Trailing row cells. typeText fills headTrail's typeLabel column. #}
+{% macro rowTrail(kind, row, status, statusClass, typeText) %}
+  {% if typeText and kind != 'record' %}
+    <td class="govuk-table__cell">{{ typeText }}</td>
+  {% endif %}
   {% if kind == 'mine' or kind == 'own' %}
     <td class="govuk-table__cell" data-sort-value="{{ status }}">
       {{ govukTag({ text: status, classes: (statusClass or '') + ' govuk-!-font-size-16' }) }}

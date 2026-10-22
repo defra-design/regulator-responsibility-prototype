@@ -55,7 +55,7 @@
                sortable table honours aria-sort on init, it does not re-sort. #}
             <th class="govuk-table__header" scope="col" aria-sort="descending" data-type="date">Date submitted</th>
             <th class="govuk-table__header" scope="col" aria-sort="none">Submission period</th>
-            {{ alloc.headTrail(kind) }}
+            {{ alloc.headTrail(kind, "Submission type") }}
           </tr>
         </thead>
         <tbody class="govuk-table__body">
@@ -69,7 +69,7 @@
               {% endif %}
               <td class="govuk-table__cell" data-sort-value="{{ sub.submissionDateIso }}">{{ sub.date or '—' }}</td>
               <td class="govuk-table__cell" data-sort-value="{{ sub.SubmissionPeriod }}">{{ sub.SubmissionPeriod or '—' }}</td>
-              {{ alloc.rowTrail(kind, sub, sub.displayStatus, sub.displayStatusClass) }}
+              {{ alloc.rowTrail(kind, sub, sub.displayStatus, sub.displayStatusClass, "Re-submission" if sub.isResubmission else "New") }}
             </tr>
           {% endfor %}
         </tbody>

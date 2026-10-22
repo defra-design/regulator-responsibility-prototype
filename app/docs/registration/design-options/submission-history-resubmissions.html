@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>Re-submissions in submission history: design options</title>
+  <meta name="description" content="Ways to show re-submissions in the registration details submission history so the current decision is easy to scan">
+  <meta name="artifact-type" content="comparison">
+  <meta name="artifact-date" content="2026-10-21">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    .app-doc, .app-doc * { font-family: arial, sans-serif; }
+
+    .govuk-table__head .govuk-table__row { background: #f3f2f1; }
+    .govuk-table__header, .govuk-table__cell { padding: 10px; }
+
+    main section + section { margin-top: 60px; }
+    main section > h2 { margin-bottom: 20px; }
+    main section > h3 { margin-top: 40px; margin-bottom: 15px; }
+    main section > h2 + h3, main section > h2 + p + h3 { margin-top: 30px; }
+    main .moj-scrollable-pane { margin-bottom: 30px; }
+    main .moj-scrollable-pane .govuk-table { margin-bottom: 0; }
+    main .govuk-table__caption { padding-bottom: 10px; }
+    main .govuk-list > li { margin-bottom: 10px; }
+
+    /* Mock-up frame: white padding inside a light grey keyline */
+    .mock { border: 1px solid #b1b4b6; background: #fff; padding: 20px; margin-bottom: 20px; }
+    .mock .govuk-table { margin-bottom: 0; font-size: 16px; }
+    .mock .govuk-tag { white-space: nowrap; }
+
+    /* Option 3: re-submissions grouped above their original, linked down to it */
+    .mock .group + .group .govuk-table__row:first-child > * { border-top: 3px solid #b1b4b6; }
+    .mock .nested > :first-child { padding-left: 30px; position: relative; }
+    .mock .nested > :first-child::before { content: ""; position: absolute; left: 12px; top: 50%; bottom: -1px; width: 10px; border-left: 2px solid #b1b4b6; border-top: 2px solid #b1b4b6; }
+
+    .mock-tabs { list-style: none; margin: 0 0 15px; padding: 0; display: flex; flex-wrap: wrap; border-bottom: 1px solid #b1b4b6; font-size: 16px; }
+    .mock-tabs__item { padding: 8px 15px; margin: 0 4px -1px 0; background: #f3f2f1; color: #1d70b8; text-decoration: underline; }
+    .mock-tabs__item--selected { background: #fff; color: #0b0c0c; text-decoration: none; border: 1px solid #b1b4b6; border-bottom-color: #fff; }
+    main section h4 { margin-top: 30px; }
+    .mock__label { font-weight: 700; margin: 0 0 15px; font-size: 16px; }
+    .secondary { display: block; color: #505a5f; font-size: 14px; margin-top: 4px; }
+
+    .standing { font-size: 24px; font-weight: 700; border-left: 5px solid #0b0c0c; padding-left: 15px; margin: 20px 0 30px; max-width: 40em; }
+
+    @media print {
+      .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">Notes and thinking</strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; All notes and thinking</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#problem">The problem</a></li>
+              <li class="moj-side-navigation__item"><a href="#needs">User needs in play</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-1">Option 1: two status columns</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-2">Option 2: a submission type column</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-3">Option 3: grouped with their original</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-4">Option 4: one row per year, timeline on demand</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-5">Option 5: a Submission type column</a></li>
+              <li class="moj-side-navigation__item"><a href="#compare">How they compare</a></li>
+              <li class="moj-side-navigation__item"><a href="#questions">Open questions</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+
+          <span class="govuk-caption-l">Registration details</span>
+          <h1 class="govuk-heading-xl">Re-submissions in submission history: design options</h1>
+
+          <section id="problem">
+            <h2 class="govuk-heading-l">The problem</h2>
+            <p class="govuk-body">The submission history on <a class="govuk-link" href="/v4/registration/registration-details?ref=R25EP1011121314-R1">registration details</a> lists every submission, most recent first. A re-submission keeps its original's producer registration number.</p>
+            <p class="govuk-body">A rejected re-submission does not replace the original, so the granted original remains current. A caseworker needs to see both statuses. Today, two status columns show both, which is hard to scan.</p>
+            <p class="standing">A caseworker should see, at a glance, which decision is current for each year and which rows are re-submissions.</p>
+            <p class="govuk-body">Rule source: <code>CLAUDE.md</code>, "Status vocabularies". This is a project rule, not a regulation. An accepted re-submission becomes the current record. A rejected one leaves the original as the current record.</p>
+            <p class="govuk-body">Recommendation: option 2, a submission type column on the details page and in the list, with the current decision tagged.</p>
+            <p class="govuk-body">Whatever is chosen has to work in two places: the submission history on the details page, and the <a class="govuk-link" href="/v4/registration/index">submissions list</a>, where every submission is its own row in a status tab.</p>
+            <p class="govuk-body">Every mock-up below uses the same example: in 2026 the original was granted, the first re-submission was rejected and a second is pending. In 2024 an accepted re-submission replaced the original.</p>
+            <p class="govuk-body">Square brackets mark placeholder wording still to write, such as [Tag].</p>
+          </section>
+
+          <section id="needs">
+            <h2 class="govuk-heading-l">User needs in play</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">INV-04</a>: to see what data a producer has submitted for previous years, so that I can compare their data over time</li>
+              <li><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">INV-05</a>: to see how a producer is progressing with submissions within a relevant year, so I can nudge them towards compliance if needed</li>
+              <li><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">INV-06</a>: to be able to see the history of a producer's system activity and notes, so I can make informed decisions</li>
+            </ul>
+          </section>
+
+          <section id="option-1">
+            <h2 class="govuk-heading-l">Option 1: two status columns (today)</h2>
+            <p class="govuk-body">On a re-submission row, Submission status shows the original's status and Resubmission status shows the re-submission's own status.</p>
+            <h3 class="govuk-heading-m">Submission history</h3>
+            <div class="mock">
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                <table class="govuk-table">
+                  <caption class="govuk-table__caption govuk-visually-hidden">Option 1</caption>
+                  <thead class="govuk-table__head"><tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">Relevant year</th>
+                    <th scope="col" class="govuk-table__header">Producer registration number</th>
+                    <th scope="col" class="govuk-table__header">Date submitted</th>
+                    <th scope="col" class="govuk-table__header">Submission status</th>
+                    <th scope="col" class="govuk-table__header">Resubmission status</th>
+                  </tr></thead>
+                  <tbody class="govuk-table__body">
+                    <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">2026</th><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">10 October 2026</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Granted</strong></td><td class="govuk-table__cell"><strong class="govuk-tag">Pending</strong></td></tr>
+                    <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">2026</th><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">25 September 2026</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Granted</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Rejected</strong></td></tr>
+                    <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">2026</th><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">25 August 2026</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Granted</strong></td><td class="govuk-table__cell"></td></tr>
+                    <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">2025</th><td class="govuk-table__cell">R24EP2784963297</td><td class="govuk-table__cell">1 April 2025</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Granted</strong></td><td class="govuk-table__cell"></td></tr>
+                    <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">2024</th><td class="govuk-table__cell">R23EP2784963296</td><td class="govuk-table__cell">15 August 2024</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Granted</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Accepted</strong></td></tr>
+                    <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">2024</th><td class="govuk-table__cell">R23EP2784963296</td><td class="govuk-table__cell">13 February 2024</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Granted</strong></td><td class="govuk-table__cell"></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <h3 class="govuk-heading-m">Submissions list</h3>
+            <p class="govuk-body">On a re-submission row, Submission status is the original's and Resubmission status is the row's own. On an original, Resubmission status is empty. The basic user's list gains both columns. The admin user's list gains only the re-submission one, as its tabs already show status.</p>
+            <h4 class="govuk-heading-s">Admin user</h4>
+            <p class="govuk-body">The admin user's tabs already group submissions by status, so the admin user's list does not need Submission status. It keeps one column, Re-submission status. A decided re-submission lands in the tab for its own decision: an accepted one in Granted, a rejected one in Refused. In Refused, the column is the one the tab already has for refused originals, so it holds both: a re-submission's own status, and the status of a refused original's re-submission.</p>
+            <div class="mock">
+              <p class="mock__label">Admin user: Pending tab</p>
+              <ul class="mock-tabs" aria-label="Tabs"><li class="mock-tabs__item">Assigned to me (0)</li><li class="mock-tabs__item mock-tabs__item--selected">Pending (62)</li><li class="mock-tabs__item">Queried (1)</li><li class="mock-tabs__item">Granted (315)</li><li class="mock-tabs__item">Refused (7)</li><li class="mock-tabs__item">Cancelled (1)</li></ul>
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                <table class="govuk-table v3-compact-table">
+                  <caption class="govuk-table__caption govuk-visually-hidden">Option 1, Admin user: Pending tab</caption>
+                  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">Select all</span></th><th scope="col" class="govuk-table__header">Organisation name</th><th scope="col" class="govuk-table__header">Organisation ID</th><th scope="col" class="govuk-table__header">Reference number</th><th scope="col" class="govuk-table__header">Date submitted</th><th scope="col" class="govuk-table__header">Relevant year</th><th scope="col" class="govuk-table__header">Re-submission status</th><th scope="col" class="govuk-table__header">Assigned to</th></tr></thead>
+                  <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-1" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-1"><span class="govuk-visually-hidden">Select A to Z Catering Supplies Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">A to Z Catering Supplies Limited</a></td><td class="govuk-table__cell">101112</td><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">10 October 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell"><strong class="govuk-tag">Pending</strong></td><td class="govuk-table__cell">Sarah Sheridan</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-2" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-2"><span class="govuk-visually-hidden">Select Beckenham Optical Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">Beckenham Optical Limited</a></td><td class="govuk-table__cell">900134</td><td class="govuk-table__cell">R26EP9045344948</td><td class="govuk-table__cell">16 September 2026</td><td class="govuk-table__cell">2027</td><td class="govuk-table__cell"></td><td class="govuk-table__cell">Sarah Sheridan</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="mock">
+              <p class="mock__label">Admin user: Granted tab</p>
+              <ul class="mock-tabs" aria-label="Tabs"><li class="mock-tabs__item">Assigned to me (0)</li><li class="mock-tabs__item">Pending (62)</li><li class="mock-tabs__item">Queried (1)</li><li class="mock-tabs__item mock-tabs__item--selected">Granted (315)</li><li class="mock-tabs__item">Refused (7)</li><li class="mock-tabs__item">Cancelled (1)</li></ul>
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                <table class="govuk-table v3-compact-table">
+                  <caption class="govuk-table__caption govuk-visually-hidden">Option 1, Admin user: Granted tab</caption>
+                  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">Select all</span></th><th scope="col" class="govuk-table__header">Organisation name</th><th scope="col" class="govuk-table__header">Organisation ID</th><th scope="col" class="govuk-table__header">Reference number</th><th scope="col" class="govuk-table__header">Date submitted</th><th scope="col" class="govuk-table__header">Relevant year</th><th scope="col" class="govuk-table__header">Re-submission status</th><th scope="col" class="govuk-table__header">Assigned to</th></tr></thead>
+                  <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-3" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-3"><span class="govuk-visually-hidden">Select Amberdale Manufacturing Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">Amberdale Manufacturing Limited</a></td><td class="govuk-table__cell">171819</td><td class="govuk-table__cell">R25EP1718192021</td><td class="govuk-table__cell">1 October 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Accepted</strong></td><td class="govuk-table__cell">James Cooper</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-4" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-4"><span class="govuk-visually-hidden">Select A to Z Catering Supplies Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">A to Z Catering Supplies Limited</a></td><td class="govuk-table__cell">101112</td><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">25 August 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell"></td><td class="govuk-table__cell">Sarah Sheridan</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-5" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-5"><span class="govuk-visually-hidden">Select Amberdale Manufacturing Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">Amberdale Manufacturing Limited</a></td><td class="govuk-table__cell">171819</td><td class="govuk-table__cell">R25EP1718192021</td><td class="govuk-table__cell">12 August 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell"></td><td class="govuk-table__cell">James Cooper</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="mock">
+              <p class="mock__label">Admin user: Refused tab</p>
+              <ul class="mock-tabs" aria-label="Tabs"><li class="mock-tabs__item">Assigned to me (0)</li><li class="mock-tabs__item">Pending (62)</li><li class="mock-tabs__item">Queried (1)</li><li class="mock-tabs__item">Granted (315)</li><li class="mock-tabs__item mock-tabs__item--selected">Refused (7)</li><li class="mock-tabs__item">Cancelled (1)</li></ul>
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                <table class="govuk-table v3-compact-table">
+                  <caption class="govuk-table__caption govuk-visually-hidden">Option 1, Admin user: Refused tab</caption>
+                  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">Select all</span></th><th scope="col" class="govuk-table__header">Organisation name</th><th scope="col" class="govuk-table__header">Organisation ID</th><th scope="col" class="govuk-table__header">Reference number</th><th scope="col" class="govuk-table__header">Date submitted</th><th scope="col" class="govuk-table__header">Relevant year</th><th scope="col" class="govuk-table__header">Re-submission status</th><th scope="col" class="govuk-table__header">Assigned to</th></tr></thead>
+                  <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-6" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-6"><span class="govuk-visually-hidden">Select A to Z Catering Supplies Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">A to Z Catering Supplies Limited</a></td><td class="govuk-table__cell">101112</td><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">25 September 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Rejected</strong></td><td class="govuk-table__cell">Sarah Sheridan</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-7" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-7"><span class="govuk-visually-hidden">Select Valpak Retail WEEE Services Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">Valpak Retail WEEE Services Limited</a></td><td class="govuk-table__cell">567890</td><td class="govuk-table__cell">R25EP3210987654</td><td class="govuk-table__cell">24 August 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell"></td><td class="govuk-table__cell">Unassigned</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <h4 class="govuk-heading-s">Basic user</h4>
+            <p class="govuk-body">The basic user's tabs are To action and Completed, and their Status column becomes the two status columns.</p>
+            <div class="mock">
+              <p class="mock__label">Basic user: To action tab</p>
+              <ul class="mock-tabs" aria-label="Tabs"><li class="mock-tabs__item mock-tabs__item--selected">To action (9)</li><li class="mock-tabs__item">Completed (2)</li></ul>
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                <table class="govuk-table v3-compact-table">
+                  <caption class="govuk-table__caption govuk-visually-hidden">Option 1, Basic user: To action tab</caption>
+                  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Organisation name</th><th scope="col" class="govuk-table__header">Organisation ID</th><th scope="col" class="govuk-table__header">Reference number</th><th scope="col" class="govuk-table__header">Date submitted</th><th scope="col" class="govuk-table__header">Relevant year</th><th scope="col" class="govuk-table__header">Submission status</th><th scope="col" class="govuk-table__header">Resubmission status</th></tr></thead>
+                  <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#">A to Z Catering Supplies Limited</a></td><td class="govuk-table__cell">101112</td><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">10 October 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Granted</strong></td><td class="govuk-table__cell"><strong class="govuk-tag">Pending</strong></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#">Beckenham Optical Limited</a></td><td class="govuk-table__cell">900134</td><td class="govuk-table__cell">R26EP9045344948</td><td class="govuk-table__cell">16 September 2026</td><td class="govuk-table__cell">2027</td><td class="govuk-table__cell"><strong class="govuk-tag">Pending</strong></td><td class="govuk-table__cell"></td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="mock">
+              <p class="mock__label">Basic user: Completed tab</p>
+              <ul class="mock-tabs" aria-label="Tabs"><li class="mock-tabs__item">To action (9)</li><li class="mock-tabs__item mock-tabs__item--selected">Completed (2)</li></ul>
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                <table class="govuk-table v3-compact-table">
+                  <caption class="govuk-table__caption govuk-visually-hidden">Option 1, Basic user: Completed tab</caption>
+                  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Organisation name</th><th scope="col" class="govuk-table__header">Organisation ID</th><th scope="col" class="govuk-table__header">Reference number</th><th scope="col" class="govuk-table__header">Date submitted</th><th scope="col" class="govuk-table__header">Relevant year</th><th scope="col" class="govuk-table__header">Submission status</th><th scope="col" class="govuk-table__header">Resubmission status</th></tr></thead>
+                  <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#">A to Z Catering Supplies Limited</a></td><td class="govuk-table__cell">101112</td><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">25 September 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Granted</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Rejected</strong></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#">A to Z Catering Supplies Limited</a></td><td class="govuk-table__cell">101112</td><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">25 August 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Granted</strong></td><td class="govuk-table__cell"></td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <h3 class="govuk-heading-m">What is wrong with option 1</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>The original's status is repeated on every re-submission row, so one decision looks like three.</li>
+              <li>The two columns mean different things on different rows: Submission status is the row's own status on an original, but the original's status on a re-submission.</li>
+              <li>Nothing shows which decision is current. The caseworker has to work out the rule: an accepted re-submission replaces the original, and a rejected one does not.</li>
+              <li>A screen reader announces an empty Resubmission status cell on every original.</li>
+            </ul>
+          </section>
+
+          <section id="option-2">
+            <h2 class="govuk-heading-l">Option 2: a submission type column, current decision tagged</h2>
+            <p class="govuk-body">Each row shows only its own status. A new column says whether the row is the original or a re-submission, in words, on every row. The same column goes in the history and in the list.</p>
+            <h3 class="govuk-heading-m">Submission history</h3>
+            <p class="govuk-body">The row with the current decision for each year gets a second tag, [Tag].</p>
+            <div class="mock">
+              <p class="mock__label">Details page: submission history</p>
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                <table class="govuk-table">
+                  <caption class="govuk-table__caption govuk-visually-hidden">Details page: submission history</caption>
+                  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Relevant year</th><th scope="col" class="govuk-table__header">Producer registration number</th><th scope="col" class="govuk-table__header">[Column]</th><th scope="col" class="govuk-table__header">Date submitted</th><th scope="col" class="govuk-table__header">Submission status</th></tr></thead>
+                  <tbody class="govuk-table__body"><tr class="govuk-table__row"><th scope="row" class="govuk-table__header">2026</th><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">Re-submission</td><td class="govuk-table__cell">10 October 2026</td><td class="govuk-table__cell"><strong class="govuk-tag">Pending</strong></td></tr><tr class="govuk-table__row"><th scope="row" class="govuk-table__header">2026</th><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">Re-submission</td><td class="govuk-table__cell">25 September 2026</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Rejected</strong></td></tr><tr class="govuk-table__row"><th scope="row" class="govuk-table__header">2026</th><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">[Original]</td><td class="govuk-table__cell">25 August 2026</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Granted</strong> <strong class="govuk-tag govuk-tag--grey">[Tag]</strong></td></tr><tr class="govuk-table__row"><th scope="row" class="govuk-table__header">2025</th><td class="govuk-table__cell">R24EP2784963297</td><td class="govuk-table__cell">[Original]</td><td class="govuk-table__cell">1 April 2025</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Granted</strong> <strong class="govuk-tag govuk-tag--grey">[Tag]</strong></td></tr><tr class="govuk-table__row"><th scope="row" class="govuk-table__header">2024</th><td class="govuk-table__cell">R23EP2784963296</td><td class="govuk-table__cell">Re-submission</td><td class="govuk-table__cell">15 August 2024</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Accepted</strong> <strong class="govuk-tag govuk-tag--grey">[Tag]</strong></td></tr><tr class="govuk-table__row"><th scope="row" class="govuk-table__header">2024</th><td class="govuk-table__cell">R23EP2784963296</td><td class="govuk-table__cell">[Original]</td><td class="govuk-table__cell">13 February 2024</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Granted</strong></td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <h3 class="govuk-heading-m">Submissions list</h3>
+            <p class="govuk-body">The list gains the same column, and it can be sorted, so re-submissions can be brought together in any tab.</p>
+            <h4 class="govuk-heading-s">Admin user</h4>
+            <p class="govuk-body">The admin user's tabs are by status, so a decided re-submission lands in the tab for its own decision: an accepted one in Granted, a rejected one in Refused. In Granted, the column tells the accepted re-submission apart from the original it replaced. In Refused, a rejected re-submission says, on that row only, that the granted original is the current record, so nobody reads the producer as refused.</p>
+            <div class="mock">
+              <p class="mock__label">Admin user: Pending tab</p>
+              <ul class="mock-tabs" aria-label="Tabs"><li class="mock-tabs__item">Assigned to me (0)</li><li class="mock-tabs__item mock-tabs__item--selected">Pending (62)</li><li class="mock-tabs__item">Queried (1)</li><li class="mock-tabs__item">Granted (315)</li><li class="mock-tabs__item">Refused (7)</li><li class="mock-tabs__item">Cancelled (1)</li></ul>
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                <table class="govuk-table v3-compact-table">
+                  <caption class="govuk-table__caption govuk-visually-hidden">Option 2, Admin user: Pending tab</caption>
+                  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">Select all</span></th><th scope="col" class="govuk-table__header">Organisation name</th><th scope="col" class="govuk-table__header">Organisation ID</th><th scope="col" class="govuk-table__header">Reference number</th><th scope="col" class="govuk-table__header">[Column]</th><th scope="col" class="govuk-table__header">Date submitted</th><th scope="col" class="govuk-table__header">Relevant year</th><th scope="col" class="govuk-table__header">Assigned to</th></tr></thead>
+                  <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-8" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-8"><span class="govuk-visually-hidden">Select A to Z Catering Supplies Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">A to Z Catering Supplies Limited</a></td><td class="govuk-table__cell">101112</td><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">Re-submission</td><td class="govuk-table__cell">10 October 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell">Sarah Sheridan</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-9" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-9"><span class="govuk-visually-hidden">Select Beckenham Optical Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">Beckenham Optical Limited</a></td><td class="govuk-table__cell">900134</td><td class="govuk-table__cell">R26EP9045344948</td><td class="govuk-table__cell">[Original]</td><td class="govuk-table__cell">16 September 2026</td><td class="govuk-table__cell">2027</td><td class="govuk-table__cell">Sarah Sheridan</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="mock">
+              <p class="mock__label">Admin user: Granted tab</p>
+              <ul class="mock-tabs" aria-label="Tabs"><li class="mock-tabs__item">Assigned to me (0)</li><li class="mock-tabs__item">Pending (62)</li><li class="mock-tabs__item">Queried (1)</li><li class="mock-tabs__item mock-tabs__item--selected">Granted (315)</li><li class="mock-tabs__item">Refused (7)</li><li class="mock-tabs__item">Cancelled (1)</li></ul>
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                <table class="govuk-table v3-compact-table">
+                  <caption class="govuk-table__caption govuk-visually-hidden">Option 2, Admin user: Granted tab</caption>
+                  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">Select all</span></th><th scope="col" class="govuk-table__header">Organisation name</th><th scope="col" class="govuk-table__header">Organisation ID</th><th scope="col" class="govuk-table__header">Reference number</th><th scope="col" class="govuk-table__header">[Column]</th><th scope="col" class="govuk-table__header">Date submitted</th><th scope="col" class="govuk-table__header">Relevant year</th><th scope="col" class="govuk-table__header">Assigned to</th></tr></thead>
+                  <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-10" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-10"><span class="govuk-visually-hidden">Select Amberdale Manufacturing Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">Amberdale Manufacturing Limited</a></td><td class="govuk-table__cell">171819</td><td class="govuk-table__cell">R25EP1718192021</td><td class="govuk-table__cell">Re-submission</td><td class="govuk-table__cell">1 October 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell">James Cooper</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-11" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-11"><span class="govuk-visually-hidden">Select A to Z Catering Supplies Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">A to Z Catering Supplies Limited</a></td><td class="govuk-table__cell">101112</td><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">[Original]</td><td class="govuk-table__cell">25 August 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell">Sarah Sheridan</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-12" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-12"><span class="govuk-visually-hidden">Select Amberdale Manufacturing Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">Amberdale Manufacturing Limited</a></td><td class="govuk-table__cell">171819</td><td class="govuk-table__cell">R25EP1718192021</td><td class="govuk-table__cell">[Original]</td><td class="govuk-table__cell">12 August 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell">James Cooper</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="mock">
+              <p class="mock__label">Admin user: Refused tab</p>
+              <ul class="mock-tabs" aria-label="Tabs"><li class="mock-tabs__item">Assigned to me (0)</li><li class="mock-tabs__item">Pending (62)</li><li class="mock-tabs__item">Queried (1)</li><li class="mock-tabs__item">Granted (315)</li><li class="mock-tabs__item mock-tabs__item--selected">Refused (7)</li><li class="mock-tabs__item">Cancelled (1)</li></ul>
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                <table class="govuk-table v3-compact-table">
+                  <caption class="govuk-table__caption govuk-visually-hidden">Option 2, Admin user: Refused tab</caption>
+                  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">Select all</span></th><th scope="col" class="govuk-table__header">Organisation name</th><th scope="col" class="govuk-table__header">Organisation ID</th><th scope="col" class="govuk-table__header">Reference number</th><th scope="col" class="govuk-table__header">[Column]</th><th scope="col" class="govuk-table__header">Date submitted</th><th scope="col" class="govuk-table__header">Relevant year</th><th scope="col" class="govuk-table__header">Re-submission status</th><th scope="col" class="govuk-table__header">Assigned to</th></tr></thead>
+                  <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-13" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-13"><span class="govuk-visually-hidden">Select A to Z Catering Supplies Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">A to Z Catering Supplies Limited</a></td><td class="govuk-table__cell">101112</td><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">Re-submission<span class="secondary">[Current record label] <strong class="govuk-tag govuk-tag--green">Granted</strong></span></td><td class="govuk-table__cell">25 September 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell"></td><td class="govuk-table__cell">Sarah Sheridan</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-14" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-14"><span class="govuk-visually-hidden">Select Valpak Retail WEEE Services Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">Valpak Retail WEEE Services Limited</a></td><td class="govuk-table__cell">567890</td><td class="govuk-table__cell">R25EP3210987654</td><td class="govuk-table__cell">[Original]</td><td class="govuk-table__cell">24 August 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell"></td><td class="govuk-table__cell">Unassigned</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <h4 class="govuk-heading-s">Basic user</h4>
+            <p class="govuk-body">The basic user's tabs are To action and Completed, with a Status column. The column sits in the same place, and Completed carries the same line on a rejected re-submission.</p>
+            <div class="mock">
+              <p class="mock__label">Basic user: To action tab</p>
+              <ul class="mock-tabs" aria-label="Tabs"><li class="mock-tabs__item mock-tabs__item--selected">To action (9)</li><li class="mock-tabs__item">Completed (2)</li></ul>
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                <table class="govuk-table v3-compact-table">
+                  <caption class="govuk-table__caption govuk-visually-hidden">Option 2, Basic user: To action tab</caption>
+                  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Organisation name</th><th scope="col" class="govuk-table__header">Organisation ID</th><th scope="col" class="govuk-table__header">Reference number</th><th scope="col" class="govuk-table__header">[Column]</th><th scope="col" class="govuk-table__header">Date submitted</th><th scope="col" class="govuk-table__header">Relevant year</th><th scope="col" class="govuk-table__header">Status</th></tr></thead>
+                  <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#">A to Z Catering Supplies Limited</a></td><td class="govuk-table__cell">101112</td><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">Re-submission</td><td class="govuk-table__cell">10 October 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell"><strong class="govuk-tag">Pending</strong></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#">Beckenham Optical Limited</a></td><td class="govuk-table__cell">900134</td><td class="govuk-table__cell">R26EP9045344948</td><td class="govuk-table__cell">[Original]</td><td class="govuk-table__cell">16 September 2026</td><td class="govuk-table__cell">2027</td><td class="govuk-table__cell"><strong class="govuk-tag">Pending</strong></td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="mock">
+              <p class="mock__label">Basic user: Completed tab</p>
+              <ul class="mock-tabs" aria-label="Tabs"><li class="mock-tabs__item">To action (9)</li><li class="mock-tabs__item mock-tabs__item--selected">Completed (2)</li></ul>
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                <table class="govuk-table v3-compact-table">
+                  <caption class="govuk-table__caption govuk-visually-hidden">Option 2, Basic user: Completed tab</caption>
+                  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Organisation name</th><th scope="col" class="govuk-table__header">Organisation ID</th><th scope="col" class="govuk-table__header">Reference number</th><th scope="col" class="govuk-table__header">[Column]</th><th scope="col" class="govuk-table__header">Date submitted</th><th scope="col" class="govuk-table__header">Relevant year</th><th scope="col" class="govuk-table__header">Status</th></tr></thead>
+                  <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#">A to Z Catering Supplies Limited</a></td><td class="govuk-table__cell">101112</td><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">Re-submission<span class="secondary">[Current record label] <strong class="govuk-tag govuk-tag--green">Granted</strong></span></td><td class="govuk-table__cell">25 September 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Rejected</strong></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#">A to Z Catering Supplies Limited</a></td><td class="govuk-table__cell">101112</td><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">[Original]</td><td class="govuk-table__cell">25 August 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Granted</strong></td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <h3 class="govuk-heading-m">For screen reader users</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>The column has its own header, so moving along a row announces "[Column], Re-submission". Nothing depends on position, indent or grey text.</li>
+              <li>Every row has a value, original or re-submission, so there are no empty cells to announce.</li>
+              <li>Status always means the row's own status: in the history, in the basic user's Status column, and in the admin user's tab name.</li>
+              <li>[Tag] is text, so the current decision is announced, not shown by colour.</li>
+            </ul>
+          </section>
+
+          <section id="option-3">
+            <h2 class="govuk-heading-l">Option 3: re-submissions grouped with their original</h2>
+            <p class="govuk-body">Rows are grouped by registration. Inside each group the newest submission comes first, so re-submissions sit above the original they follow, and the original closes the group. A heavier rule separates each group, and the groups are ordered newest first.</p>
+            <h3 class="govuk-heading-m">Submission history</h3>
+            <div class="mock">
+              <p class="mock__label">Details page: submission history</p>
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                <table class="govuk-table">
+                  <caption class="govuk-table__caption govuk-visually-hidden">Details page: submission history</caption>
+                  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Producer registration number</th><th scope="col" class="govuk-table__header">Relevant year</th><th scope="col" class="govuk-table__header">Date submitted</th><th scope="col" class="govuk-table__header">Submission status</th></tr></thead>
+                  <tbody class="govuk-table__body group"><tr class="govuk-table__row nested"><th scope="row" class="govuk-table__header">Re-submission</th><td class="govuk-table__cell">2026</td><td class="govuk-table__cell">10 October 2026</td><td class="govuk-table__cell"><strong class="govuk-tag">Pending</strong></td></tr><tr class="govuk-table__row nested"><th scope="row" class="govuk-table__header">Re-submission</th><td class="govuk-table__cell">2026</td><td class="govuk-table__cell">25 September 2026</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Rejected</strong></td></tr><tr class="govuk-table__row"><th scope="row" class="govuk-table__header">R25EP1011121314<span class="secondary">[Original]</span></th><td class="govuk-table__cell">2026</td><td class="govuk-table__cell">25 August 2026</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Granted</strong> <strong class="govuk-tag govuk-tag--grey">[Tag]</strong></td></tr></tbody><tbody class="govuk-table__body group"><tr class="govuk-table__row"><th scope="row" class="govuk-table__header">R24EP2784963297<span class="secondary">[Original]</span></th><td class="govuk-table__cell">2025</td><td class="govuk-table__cell">1 April 2025</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Granted</strong> <strong class="govuk-tag govuk-tag--grey">[Tag]</strong></td></tr></tbody><tbody class="govuk-table__body group"><tr class="govuk-table__row nested"><th scope="row" class="govuk-table__header">Re-submission</th><td class="govuk-table__cell">2024</td><td class="govuk-table__cell">15 August 2024</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Accepted</strong> <strong class="govuk-tag govuk-tag--grey">[Tag]</strong></td></tr><tr class="govuk-table__row"><th scope="row" class="govuk-table__header">R23EP2784963296<span class="secondary">[Original]</span></th><td class="govuk-table__cell">2024</td><td class="govuk-table__cell">13 February 2024</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Granted</strong></td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <h3 class="govuk-heading-m">Submissions list</h3>
+            <p class="govuk-body">The list can't group rows. An original and its re-submission usually sit in different tabs, and sorting or paging would split a group. So in the list the group becomes a line under the organisation name: the row is a re-submission, and this is the original's status.</p>
+            <h4 class="govuk-heading-s">Admin user</h4>
+            <p class="govuk-body">In the admin user's status tabs the line reads differently by tab: in Pending it says what the re-submission could replace, in Granted it tells an accepted re-submission from its original, and in Refused it shows the original still granted.</p>
+            <div class="mock">
+              <p class="mock__label">Admin user: Pending tab</p>
+              <ul class="mock-tabs" aria-label="Tabs"><li class="mock-tabs__item">Assigned to me (0)</li><li class="mock-tabs__item mock-tabs__item--selected">Pending (62)</li><li class="mock-tabs__item">Queried (1)</li><li class="mock-tabs__item">Granted (315)</li><li class="mock-tabs__item">Refused (7)</li><li class="mock-tabs__item">Cancelled (1)</li></ul>
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                <table class="govuk-table v3-compact-table">
+                  <caption class="govuk-table__caption govuk-visually-hidden">Option 3, Admin user: Pending tab</caption>
+                  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">Select all</span></th><th scope="col" class="govuk-table__header">Organisation name</th><th scope="col" class="govuk-table__header">Organisation ID</th><th scope="col" class="govuk-table__header">Reference number</th><th scope="col" class="govuk-table__header">Date submitted</th><th scope="col" class="govuk-table__header">Relevant year</th><th scope="col" class="govuk-table__header">Assigned to</th></tr></thead>
+                  <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-15" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-15"><span class="govuk-visually-hidden">Select A to Z Catering Supplies Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">A to Z Catering Supplies Limited</a><span class="secondary">Re-submission. [Original status label] <strong class="govuk-tag govuk-tag--green">Granted</strong></span></td><td class="govuk-table__cell">101112</td><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">10 October 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell">Sarah Sheridan</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-16" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-16"><span class="govuk-visually-hidden">Select Beckenham Optical Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">Beckenham Optical Limited</a></td><td class="govuk-table__cell">900134</td><td class="govuk-table__cell">R26EP9045344948</td><td class="govuk-table__cell">16 September 2026</td><td class="govuk-table__cell">2027</td><td class="govuk-table__cell">Sarah Sheridan</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="mock">
+              <p class="mock__label">Admin user: Granted tab</p>
+              <ul class="mock-tabs" aria-label="Tabs"><li class="mock-tabs__item">Assigned to me (0)</li><li class="mock-tabs__item">Pending (62)</li><li class="mock-tabs__item">Queried (1)</li><li class="mock-tabs__item mock-tabs__item--selected">Granted (315)</li><li class="mock-tabs__item">Refused (7)</li><li class="mock-tabs__item">Cancelled (1)</li></ul>
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                <table class="govuk-table v3-compact-table">
+                  <caption class="govuk-table__caption govuk-visually-hidden">Option 3, Admin user: Granted tab</caption>
+                  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">Select all</span></th><th scope="col" class="govuk-table__header">Organisation name</th><th scope="col" class="govuk-table__header">Organisation ID</th><th scope="col" class="govuk-table__header">Reference number</th><th scope="col" class="govuk-table__header">Date submitted</th><th scope="col" class="govuk-table__header">Relevant year</th><th scope="col" class="govuk-table__header">Assigned to</th></tr></thead>
+                  <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-17" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-17"><span class="govuk-visually-hidden">Select Amberdale Manufacturing Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">Amberdale Manufacturing Limited</a><span class="secondary">Re-submission. [Original status label] <strong class="govuk-tag govuk-tag--green">Granted</strong></span></td><td class="govuk-table__cell">171819</td><td class="govuk-table__cell">R25EP1718192021</td><td class="govuk-table__cell">1 October 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell">James Cooper</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-18" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-18"><span class="govuk-visually-hidden">Select A to Z Catering Supplies Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">A to Z Catering Supplies Limited</a></td><td class="govuk-table__cell">101112</td><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">25 August 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell">Sarah Sheridan</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-19" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-19"><span class="govuk-visually-hidden">Select Amberdale Manufacturing Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">Amberdale Manufacturing Limited</a></td><td class="govuk-table__cell">171819</td><td class="govuk-table__cell">R25EP1718192021</td><td class="govuk-table__cell">12 August 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell">James Cooper</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="mock">
+              <p class="mock__label">Admin user: Refused tab</p>
+              <ul class="mock-tabs" aria-label="Tabs"><li class="mock-tabs__item">Assigned to me (0)</li><li class="mock-tabs__item">Pending (62)</li><li class="mock-tabs__item">Queried (1)</li><li class="mock-tabs__item">Granted (315)</li><li class="mock-tabs__item mock-tabs__item--selected">Refused (7)</li><li class="mock-tabs__item">Cancelled (1)</li></ul>
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                <table class="govuk-table v3-compact-table">
+                  <caption class="govuk-table__caption govuk-visually-hidden">Option 3, Admin user: Refused tab</caption>
+                  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">Select all</span></th><th scope="col" class="govuk-table__header">Organisation name</th><th scope="col" class="govuk-table__header">Organisation ID</th><th scope="col" class="govuk-table__header">Reference number</th><th scope="col" class="govuk-table__header">Date submitted</th><th scope="col" class="govuk-table__header">Relevant year</th><th scope="col" class="govuk-table__header">Re-submission status</th><th scope="col" class="govuk-table__header">Assigned to</th></tr></thead>
+                  <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-20" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-20"><span class="govuk-visually-hidden">Select A to Z Catering Supplies Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">A to Z Catering Supplies Limited</a><span class="secondary">Re-submission. [Original status label] <strong class="govuk-tag govuk-tag--green">Granted</strong></span></td><td class="govuk-table__cell">101112</td><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">25 September 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell"></td><td class="govuk-table__cell">Sarah Sheridan</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-21" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-21"><span class="govuk-visually-hidden">Select Valpak Retail WEEE Services Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">Valpak Retail WEEE Services Limited</a></td><td class="govuk-table__cell">567890</td><td class="govuk-table__cell">R25EP3210987654</td><td class="govuk-table__cell">24 August 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell"></td><td class="govuk-table__cell">Unassigned</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <h4 class="govuk-heading-s">Basic user</h4>
+            <p class="govuk-body">The basic user sees the same line in To action and Completed.</p>
+            <div class="mock">
+              <p class="mock__label">Basic user: To action tab</p>
+              <ul class="mock-tabs" aria-label="Tabs"><li class="mock-tabs__item mock-tabs__item--selected">To action (9)</li><li class="mock-tabs__item">Completed (2)</li></ul>
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                <table class="govuk-table v3-compact-table">
+                  <caption class="govuk-table__caption govuk-visually-hidden">Option 3, Basic user: To action tab</caption>
+                  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Organisation name</th><th scope="col" class="govuk-table__header">Organisation ID</th><th scope="col" class="govuk-table__header">Reference number</th><th scope="col" class="govuk-table__header">Date submitted</th><th scope="col" class="govuk-table__header">Relevant year</th><th scope="col" class="govuk-table__header">Status</th></tr></thead>
+                  <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#">A to Z Catering Supplies Limited</a><span class="secondary">Re-submission. [Original status label] <strong class="govuk-tag govuk-tag--green">Granted</strong></span></td><td class="govuk-table__cell">101112</td><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">10 October 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell"><strong class="govuk-tag">Pending</strong></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#">Beckenham Optical Limited</a></td><td class="govuk-table__cell">900134</td><td class="govuk-table__cell">R26EP9045344948</td><td class="govuk-table__cell">16 September 2026</td><td class="govuk-table__cell">2027</td><td class="govuk-table__cell"><strong class="govuk-tag">Pending</strong></td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="mock">
+              <p class="mock__label">Basic user: Completed tab</p>
+              <ul class="mock-tabs" aria-label="Tabs"><li class="mock-tabs__item">To action (9)</li><li class="mock-tabs__item mock-tabs__item--selected">Completed (2)</li></ul>
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                <table class="govuk-table v3-compact-table">
+                  <caption class="govuk-table__caption govuk-visually-hidden">Option 3, Basic user: Completed tab</caption>
+                  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Organisation name</th><th scope="col" class="govuk-table__header">Organisation ID</th><th scope="col" class="govuk-table__header">Reference number</th><th scope="col" class="govuk-table__header">Date submitted</th><th scope="col" class="govuk-table__header">Relevant year</th><th scope="col" class="govuk-table__header">Status</th></tr></thead>
+                  <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#">A to Z Catering Supplies Limited</a><span class="secondary">Re-submission. [Original status label] <strong class="govuk-tag govuk-tag--green">Granted</strong></span></td><td class="govuk-table__cell">101112</td><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">25 September 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Rejected</strong></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#">A to Z Catering Supplies Limited</a></td><td class="govuk-table__cell">101112</td><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">25 August 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Granted</strong></td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <h3 class="govuk-heading-m">For screen reader users</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Each group is its own table body and starts with the row header "Re-submission" or the registration number, so the words, not the indent, say which is which.</li>
+              <li>The registration number is only on the original, at the bottom of its group. A screen reader user meets the re-submissions before the number they belong to.</li>
+              <li>In the list, the line is read as part of the organisation name link's cell, after the name: "A to Z Catering Supplies Limited, Re-submission, [Original status label] Granted".</li>
+            </ul>
+          </section>
+
+          <section id="option-4">
+            <h2 class="govuk-heading-l">Option 4: one row per year, timeline on demand</h2>
+            <p class="govuk-body">The table shows one row per relevant year with the current decision. A year with re-submissions has an expandable section underneath. It lists every submission for that year as a timeline, newest first.</p>
+            <div class="mock">
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                <table class="govuk-table">
+                  <caption class="govuk-table__caption govuk-visually-hidden">Option 4</caption>
+                  <thead class="govuk-table__head"><tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">Relevant year</th>
+                    <th scope="col" class="govuk-table__header">Producer registration number</th>
+                    <th scope="col" class="govuk-table__header">Submission status</th>
+                    <th scope="col" class="govuk-table__header">[Column]</th>
+                  </tr></thead>
+                  <tbody class="govuk-table__body">
+                    <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">2026</th><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Granted</strong></td><td class="govuk-table__cell">[Count of re-submissions]</td></tr>
+                    <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">2025</th><td class="govuk-table__cell">R24EP2784963297</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Granted</strong></td><td class="govuk-table__cell"></td></tr>
+                    <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">2024</th><td class="govuk-table__cell">R23EP2784963296</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Accepted</strong></td><td class="govuk-table__cell">[Count of re-submissions]</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <details class="govuk-details govuk-!-margin-top-6 govuk-!-margin-bottom-0" open>
+                <summary class="govuk-details__summary"><span class="govuk-details__summary-text">[Details summary] 2026</span></summary>
+                <div class="govuk-details__text">
+                  <div class="moj-timeline">
+                    <div class="moj-timeline__item">
+                      <div class="moj-timeline__header"><h4 class="moj-timeline__title">Re-submission <strong class="govuk-tag">Pending</strong></h4></div>
+                      <p class="moj-timeline__date"><time>10 October 2026</time></p>
+                    </div>
+                    <div class="moj-timeline__item">
+                      <div class="moj-timeline__header"><h4 class="moj-timeline__title">Re-submission <strong class="govuk-tag govuk-tag--red">Rejected</strong></h4></div>
+                      <p class="moj-timeline__date"><time>25 September 2026</time></p>
+                    </div>
+                    <div class="moj-timeline__item">
+                      <div class="moj-timeline__header"><h4 class="moj-timeline__title">[Original submission] <strong class="govuk-tag govuk-tag--green">Granted</strong></h4></div>
+                      <p class="moj-timeline__date"><time>25 August 2026</time></p>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>The simplest table: one row and one status per year. The status shown is always the current one, so no [Tag] is needed.</li>
+              <li>Every submission is one click away, in a list that reads top to bottom.</li>
+              <li>A pending re-submission is hidden until the section opens, so the count column must show that one exists.</li>
+              <li>Each submission's download moves into the timeline.</li>
+              <li>It does not carry over to the list, which is a work queue with one row per submission to assign and decide. The list would need option 2 or 3 alongside it.</li>
+            </ul>
+          </section>
+
+          <section id="option-5">
+            <h2 class="govuk-heading-l">Option 5: a Submission type column, new or re-submission</h2>
+            <p class="govuk-body">Every list gets a Submission type column that says, in words, New or Re-submission. What follows it depends on the list:</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>where a list holds more than one status (the submission history, the admin user's Assigned to me tab, the basic user's To action and Completed tabs), Submission type is followed by the submission status</li>
+              <li>where a tab already is a status (the admin user's Pending, Granted, Refused and Accepted tabs), the list shows Submission type only, as the tab says the status</li>
+            </ul>
+            <p class="govuk-body">It works the same way for registration and packaging data. CSoC has no re-submissions, so it does not get the column.</p>
+
+            <h3 class="govuk-heading-m">Submission history</h3>
+            <p class="govuk-body">Each row shows its own status. A rejected re-submission and the granted original it leaves in place sit next to each other, each with its own status.</p>
+            <div class="mock">
+              <p class="mock__label">Registration details: submission history</p>
+              
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                <table class="govuk-table v3-compact-table">
+                  <caption class="govuk-table__caption govuk-visually-hidden">Option 5, Registration details: submission history</caption>
+                  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Relevant year</th><th scope="col" class="govuk-table__header">Producer registration number</th><th scope="col" class="govuk-table__header">Date submitted</th><th scope="col" class="govuk-table__header">Submission type</th><th scope="col" class="govuk-table__header">Submission status</th></tr></thead>
+                  <tbody class="govuk-table__body"><tr class="govuk-table__row"><th scope="row" class="govuk-table__header">2026</th><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">10 October 2026</td><td class="govuk-table__cell">Re-submission</td><td class="govuk-table__cell"><strong class="govuk-tag">Pending</strong></td></tr><tr class="govuk-table__row"><th scope="row" class="govuk-table__header">2026</th><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">25 September 2026</td><td class="govuk-table__cell">Re-submission</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Rejected</strong></td></tr><tr class="govuk-table__row"><th scope="row" class="govuk-table__header">2026</th><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">25 August 2026</td><td class="govuk-table__cell">New</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Granted</strong></td></tr><tr class="govuk-table__row"><th scope="row" class="govuk-table__header">2025</th><td class="govuk-table__cell">R24EP2784963297</td><td class="govuk-table__cell">1 April 2025</td><td class="govuk-table__cell">New</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Granted</strong></td></tr><tr class="govuk-table__row"><th scope="row" class="govuk-table__header">2024</th><td class="govuk-table__cell">R23EP2784963296</td><td class="govuk-table__cell">15 August 2024</td><td class="govuk-table__cell">Re-submission</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Accepted</strong></td></tr><tr class="govuk-table__row"><th scope="row" class="govuk-table__header">2024</th><td class="govuk-table__cell">R23EP2784963296</td><td class="govuk-table__cell">13 February 2024</td><td class="govuk-table__cell">New</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Granted</strong></td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="mock">
+              <p class="mock__label">Packaging data details: submission history</p>
+              
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                <table class="govuk-table v3-compact-table">
+                  <caption class="govuk-table__caption govuk-visually-hidden">Option 5, Packaging data details: submission history</caption>
+                  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Submission period</th><th scope="col" class="govuk-table__header">Date submitted</th><th scope="col" class="govuk-table__header">Submission type</th><th scope="col" class="govuk-table__header">Submission status</th></tr></thead>
+                  <tbody class="govuk-table__body"><tr class="govuk-table__row"><th scope="row" class="govuk-table__header">January to June 2025</th><td class="govuk-table__cell">10 October 2026</td><td class="govuk-table__cell">Re-submission</td><td class="govuk-table__cell"><strong class="govuk-tag">Pending</strong></td></tr><tr class="govuk-table__row"><th scope="row" class="govuk-table__header">July to December 2025</th><td class="govuk-table__cell">20 March 2026</td><td class="govuk-table__cell">New</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Accepted</strong></td></tr><tr class="govuk-table__row"><th scope="row" class="govuk-table__header">January to June 2025</th><td class="govuk-table__cell">25 September 2025</td><td class="govuk-table__cell">New</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Accepted</strong></td></tr><tr class="govuk-table__row"><th scope="row" class="govuk-table__header">July to December 2024</th><td class="govuk-table__cell">28 March 2025</td><td class="govuk-table__cell">New</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Accepted</strong></td></tr><tr class="govuk-table__row"><th scope="row" class="govuk-table__header">January to June 2024</th><td class="govuk-table__cell">26 September 2024</td><td class="govuk-table__cell">New</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Accepted</strong></td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <h3 class="govuk-heading-m">Registration</h3>
+            <h4 class="govuk-heading-s">Admin user</h4>
+            <p class="govuk-body">Assigned to me holds every status, so it shows Submission type and Submission status. The status tabs show Submission type only. A rejected re-submission sits in the Refused tab, next to the tab's existing Re-submission status column for refused originals.</p>
+            <div class="mock">
+              <p class="mock__label">Registration, admin user: Assigned to me tab</p>
+              <ul class="mock-tabs" aria-label="Tabs"><li class="mock-tabs__item mock-tabs__item--selected">Assigned to me (3)</li><li class="mock-tabs__item">Pending (62)</li><li class="mock-tabs__item">Queried (1)</li><li class="mock-tabs__item">Granted (315)</li><li class="mock-tabs__item">Refused (7)</li><li class="mock-tabs__item">Cancelled (1)</li></ul>
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                <table class="govuk-table v3-compact-table">
+                  <caption class="govuk-table__caption govuk-visually-hidden">Option 5, Registration, admin user: Assigned to me tab</caption>
+                  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">Select all</span></th><th scope="col" class="govuk-table__header">Organisation name</th><th scope="col" class="govuk-table__header">Organisation ID</th><th scope="col" class="govuk-table__header">Reference number</th><th scope="col" class="govuk-table__header">Date submitted</th><th scope="col" class="govuk-table__header">Relevant year</th><th scope="col" class="govuk-table__header">Submission type</th><th scope="col" class="govuk-table__header">Submission status</th><th scope="col" class="govuk-table__header">Assigned to</th></tr></thead>
+                  <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-101" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-101"><span class="govuk-visually-hidden">Select A to Z Catering Supplies Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">A to Z Catering Supplies Limited</a></td><td class="govuk-table__cell">101112</td><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">10 October 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell">Re-submission</td><td class="govuk-table__cell"><strong class="govuk-tag">Pending</strong></td><td class="govuk-table__cell">Rachel Adams</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-102" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-102"><span class="govuk-visually-hidden">Select Beckenham Optical Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">Beckenham Optical Limited</a></td><td class="govuk-table__cell">900134</td><td class="govuk-table__cell">R26EP9045344948</td><td class="govuk-table__cell">16 September 2026</td><td class="govuk-table__cell">2027</td><td class="govuk-table__cell">New</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--purple">Queried</strong></td><td class="govuk-table__cell">Rachel Adams</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-103" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-103"><span class="govuk-visually-hidden">Select Amberdale Manufacturing Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">Amberdale Manufacturing Limited</a></td><td class="govuk-table__cell">171819</td><td class="govuk-table__cell">R25EP1718192021</td><td class="govuk-table__cell">1 October 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell">Re-submission</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Accepted</strong></td><td class="govuk-table__cell">Rachel Adams</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="mock">
+              <p class="mock__label">Registration, admin user: Pending tab</p>
+              <ul class="mock-tabs" aria-label="Tabs"><li class="mock-tabs__item">Assigned to me (3)</li><li class="mock-tabs__item mock-tabs__item--selected">Pending (62)</li><li class="mock-tabs__item">Queried (1)</li><li class="mock-tabs__item">Granted (315)</li><li class="mock-tabs__item">Refused (7)</li><li class="mock-tabs__item">Cancelled (1)</li></ul>
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                <table class="govuk-table v3-compact-table">
+                  <caption class="govuk-table__caption govuk-visually-hidden">Option 5, Registration, admin user: Pending tab</caption>
+                  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">Select all</span></th><th scope="col" class="govuk-table__header">Organisation name</th><th scope="col" class="govuk-table__header">Organisation ID</th><th scope="col" class="govuk-table__header">Reference number</th><th scope="col" class="govuk-table__header">Date submitted</th><th scope="col" class="govuk-table__header">Relevant year</th><th scope="col" class="govuk-table__header">Submission type</th><th scope="col" class="govuk-table__header">Assigned to</th></tr></thead>
+                  <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-104" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-104"><span class="govuk-visually-hidden">Select A to Z Catering Supplies Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">A to Z Catering Supplies Limited</a></td><td class="govuk-table__cell">101112</td><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">10 October 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell">Re-submission</td><td class="govuk-table__cell">Sarah Sheridan</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-105" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-105"><span class="govuk-visually-hidden">Select Beckenham Optical Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">Beckenham Optical Limited</a></td><td class="govuk-table__cell">900134</td><td class="govuk-table__cell">R26EP9045344948</td><td class="govuk-table__cell">16 September 2026</td><td class="govuk-table__cell">2027</td><td class="govuk-table__cell">New</td><td class="govuk-table__cell">Sarah Sheridan</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="mock">
+              <p class="mock__label">Registration, admin user: Refused tab</p>
+              <ul class="mock-tabs" aria-label="Tabs"><li class="mock-tabs__item">Assigned to me (3)</li><li class="mock-tabs__item">Pending (62)</li><li class="mock-tabs__item">Queried (1)</li><li class="mock-tabs__item">Granted (315)</li><li class="mock-tabs__item mock-tabs__item--selected">Refused (7)</li><li class="mock-tabs__item">Cancelled (1)</li></ul>
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                <table class="govuk-table v3-compact-table">
+                  <caption class="govuk-table__caption govuk-visually-hidden">Option 5, Registration, admin user: Refused tab</caption>
+                  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">Select all</span></th><th scope="col" class="govuk-table__header">Organisation name</th><th scope="col" class="govuk-table__header">Organisation ID</th><th scope="col" class="govuk-table__header">Reference number</th><th scope="col" class="govuk-table__header">Date submitted</th><th scope="col" class="govuk-table__header">Relevant year</th><th scope="col" class="govuk-table__header">Submission type</th><th scope="col" class="govuk-table__header">Re-submission status</th><th scope="col" class="govuk-table__header">Assigned to</th></tr></thead>
+                  <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-106" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-106"><span class="govuk-visually-hidden">Select A to Z Catering Supplies Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">A to Z Catering Supplies Limited</a></td><td class="govuk-table__cell">101112</td><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">25 September 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell">Re-submission</td><td class="govuk-table__cell"></td><td class="govuk-table__cell">Sarah Sheridan</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-107" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-107"><span class="govuk-visually-hidden">Select Valpak Retail WEEE Services Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">Valpak Retail WEEE Services Limited</a></td><td class="govuk-table__cell">567890</td><td class="govuk-table__cell">R25EP3210987654</td><td class="govuk-table__cell">24 August 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell">New</td><td class="govuk-table__cell"></td><td class="govuk-table__cell">Unassigned</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <h4 class="govuk-heading-s">Basic user</h4>
+            <p class="govuk-body">To action and Completed both hold more than one status, so both show Submission type then Status.</p>
+            <div class="mock">
+              <p class="mock__label">Registration, basic user: To action tab</p>
+              <ul class="mock-tabs" aria-label="Tabs"><li class="mock-tabs__item mock-tabs__item--selected">To action (9)</li><li class="mock-tabs__item">Completed (2)</li></ul>
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                <table class="govuk-table v3-compact-table">
+                  <caption class="govuk-table__caption govuk-visually-hidden">Option 5, Registration, basic user: To action tab</caption>
+                  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Organisation name</th><th scope="col" class="govuk-table__header">Organisation ID</th><th scope="col" class="govuk-table__header">Reference number</th><th scope="col" class="govuk-table__header">Date submitted</th><th scope="col" class="govuk-table__header">Relevant year</th><th scope="col" class="govuk-table__header">Submission type</th><th scope="col" class="govuk-table__header">Status</th></tr></thead>
+                  <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#">A to Z Catering Supplies Limited</a></td><td class="govuk-table__cell">101112</td><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">10 October 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell">Re-submission</td><td class="govuk-table__cell"><strong class="govuk-tag">Pending</strong></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#">Beckenham Optical Limited</a></td><td class="govuk-table__cell">900134</td><td class="govuk-table__cell">R26EP9045344948</td><td class="govuk-table__cell">16 September 2026</td><td class="govuk-table__cell">2027</td><td class="govuk-table__cell">New</td><td class="govuk-table__cell"><strong class="govuk-tag">Pending</strong></td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="mock">
+              <p class="mock__label">Registration, basic user: Completed tab</p>
+              <ul class="mock-tabs" aria-label="Tabs"><li class="mock-tabs__item">To action (9)</li><li class="mock-tabs__item mock-tabs__item--selected">Completed (2)</li></ul>
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                <table class="govuk-table v3-compact-table">
+                  <caption class="govuk-table__caption govuk-visually-hidden">Option 5, Registration, basic user: Completed tab</caption>
+                  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Organisation name</th><th scope="col" class="govuk-table__header">Organisation ID</th><th scope="col" class="govuk-table__header">Reference number</th><th scope="col" class="govuk-table__header">Date submitted</th><th scope="col" class="govuk-table__header">Relevant year</th><th scope="col" class="govuk-table__header">Submission type</th><th scope="col" class="govuk-table__header">Status</th></tr></thead>
+                  <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#">A to Z Catering Supplies Limited</a></td><td class="govuk-table__cell">101112</td><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">25 September 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell">Re-submission</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Rejected</strong></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#">A to Z Catering Supplies Limited</a></td><td class="govuk-table__cell">101112</td><td class="govuk-table__cell">R25EP1011121314</td><td class="govuk-table__cell">25 August 2026</td><td class="govuk-table__cell">2026</td><td class="govuk-table__cell">New</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Granted</strong></td></tr></tbody>
+                </table>
+              </div>
+            </div>
+
+            <h3 class="govuk-heading-m">Packaging data</h3>
+            <p class="govuk-body">The same rule, with the packaging data columns. Packaging data does not have re-submissions in the prototype yet, so these rows are made up for the example.</p>
+            <h4 class="govuk-heading-s">Admin user</h4>
+            <div class="mock">
+              <p class="mock__label">Packaging data, admin user: Assigned to me tab</p>
+              <ul class="mock-tabs" aria-label="Tabs"><li class="mock-tabs__item mock-tabs__item--selected">Assigned to me (2)</li><li class="mock-tabs__item">Pending (70)</li><li class="mock-tabs__item">Accepted (321)</li><li class="mock-tabs__item">Rejected (13)</li></ul>
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                <table class="govuk-table v3-compact-table">
+                  <caption class="govuk-table__caption govuk-visually-hidden">Option 5, Packaging data, admin user: Assigned to me tab</caption>
+                  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">Select all</span></th><th scope="col" class="govuk-table__header">Organisation name</th><th scope="col" class="govuk-table__header">Organisation ID</th><th scope="col" class="govuk-table__header">Organisation type</th><th scope="col" class="govuk-table__header">Date submitted</th><th scope="col" class="govuk-table__header">Submission period</th><th scope="col" class="govuk-table__header">Submission type</th><th scope="col" class="govuk-table__header">Submission status</th><th scope="col" class="govuk-table__header">Assigned to</th></tr></thead>
+                  <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-108" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-108"><span class="govuk-visually-hidden">Select Euro Packaging UK Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">Euro Packaging UK Limited</a></td><td class="govuk-table__cell">565758</td><td class="govuk-table__cell">Large producer</td><td class="govuk-table__cell">10 October 2026</td><td class="govuk-table__cell">January to June 2025</td><td class="govuk-table__cell">Re-submission</td><td class="govuk-table__cell"><strong class="govuk-tag">Pending</strong></td><td class="govuk-table__cell">Rachel Adams</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-109" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-109"><span class="govuk-visually-hidden">Select Calders &amp; Grandidge (Boston) Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">Calders &amp; Grandidge (Boston) Limited</a></td><td class="govuk-table__cell">900123</td><td class="govuk-table__cell">Large producer</td><td class="govuk-table__cell">15 September 2026</td><td class="govuk-table__cell">January to June 2025</td><td class="govuk-table__cell">New</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Accepted</strong></td><td class="govuk-table__cell">Rachel Adams</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="mock">
+              <p class="mock__label">Packaging data, admin user: Accepted tab</p>
+              <ul class="mock-tabs" aria-label="Tabs"><li class="mock-tabs__item">Assigned to me (2)</li><li class="mock-tabs__item">Pending (70)</li><li class="mock-tabs__item mock-tabs__item--selected">Accepted (321)</li><li class="mock-tabs__item">Rejected (13)</li></ul>
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                <table class="govuk-table v3-compact-table">
+                  <caption class="govuk-table__caption govuk-visually-hidden">Option 5, Packaging data, admin user: Accepted tab</caption>
+                  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">Select all</span></th><th scope="col" class="govuk-table__header">Organisation name</th><th scope="col" class="govuk-table__header">Organisation ID</th><th scope="col" class="govuk-table__header">Organisation type</th><th scope="col" class="govuk-table__header">Date submitted</th><th scope="col" class="govuk-table__header">Submission period</th><th scope="col" class="govuk-table__header">Submission type</th><th scope="col" class="govuk-table__header">Assigned to</th></tr></thead>
+                  <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-110" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-110"><span class="govuk-visually-hidden">Select Caves de Pierre Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">Caves de Pierre Limited</a></td><td class="govuk-table__cell">900105</td><td class="govuk-table__cell">Large producer</td><td class="govuk-table__cell">30 September 2026</td><td class="govuk-table__cell">January to June 2025</td><td class="govuk-table__cell">Re-submission</td><td class="govuk-table__cell">James Cooper</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="mock-cb-111" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="mock-cb-111"><span class="govuk-visually-hidden">Select Euro Packaging UK Limited</span></label></div></div></td><td class="govuk-table__cell"><a class="govuk-link" href="#">Euro Packaging UK Limited</a></td><td class="govuk-table__cell">565758</td><td class="govuk-table__cell">Large producer</td><td class="govuk-table__cell">25 September 2025</td><td class="govuk-table__cell">January to June 2025</td><td class="govuk-table__cell">New</td><td class="govuk-table__cell">Unassigned</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <h4 class="govuk-heading-s">Basic user</h4>
+            <div class="mock">
+              <p class="mock__label">Packaging data, basic user: Completed tab</p>
+              <ul class="mock-tabs" aria-label="Tabs"><li class="mock-tabs__item">To action (9)</li><li class="mock-tabs__item mock-tabs__item--selected">Completed (2)</li></ul>
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                <table class="govuk-table v3-compact-table">
+                  <caption class="govuk-table__caption govuk-visually-hidden">Option 5, Packaging data, basic user: Completed tab</caption>
+                  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Organisation name</th><th scope="col" class="govuk-table__header">Organisation ID</th><th scope="col" class="govuk-table__header">Organisation type</th><th scope="col" class="govuk-table__header">Date submitted</th><th scope="col" class="govuk-table__header">Submission period</th><th scope="col" class="govuk-table__header">Submission type</th><th scope="col" class="govuk-table__header">Status</th></tr></thead>
+                  <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#">Caves de Pierre Limited</a></td><td class="govuk-table__cell">900105</td><td class="govuk-table__cell">Large producer</td><td class="govuk-table__cell">30 September 2026</td><td class="govuk-table__cell">January to June 2025</td><td class="govuk-table__cell">Re-submission</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Accepted</strong></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#">Caves de Pierre Limited</a></td><td class="govuk-table__cell">900105</td><td class="govuk-table__cell">Large producer</td><td class="govuk-table__cell">9 September 2026</td><td class="govuk-table__cell">January to June 2025</td><td class="govuk-table__cell">New</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Rejected</strong></td></tr></tbody>
+                </table>
+              </div>
+            </div>
+
+            <h3 class="govuk-heading-m">For screen reader users</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>The column header means each row is announced as "Submission type, Re-submission" or "Submission type, New".</li>
+              <li>Every row has a value, so there are no empty cells.</li>
+              <li>Status always means the row's own status, whether it is in a column or the tab name.</li>
+            </ul>
+          </section>
+
+          <section id="compare">
+            <h2 class="govuk-heading-l">How they compare</h2>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--s">Options against what the caseworker needs</caption>
+                <thead class="govuk-table__head"><tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Option</th>
+                  <th scope="col" class="govuk-table__header">Which decision is current</th>
+                  <th scope="col" class="govuk-table__header">Which rows are re-submissions</th>
+                  <th scope="col" class="govuk-table__header">Works in the list</th>
+                </tr></thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">1: two columns</th><td class="govuk-table__cell">Has to be worked out</td><td class="govuk-table__cell">A second column is filled</td><td class="govuk-table__cell">Partly: the Refused and Cancelled tabs have a Re-submission status column</td></tr>
+                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">2: type column</th><td class="govuk-table__cell">Tagged</td><td class="govuk-table__cell">Its own column, on every row</td><td class="govuk-table__cell">Yes, the same column, and sortable</td></tr>
+                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">3: grouped</th><td class="govuk-table__cell">Tagged</td><td class="govuk-table__cell">Grouped above the original</td><td class="govuk-table__cell">As a line under the name, not as groups</td></tr>
+                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">5: Submission type column</th><td class="govuk-table__cell">Each row's own status, side by side</td><td class="govuk-table__cell">New or Re-submission, in words, on every row</td><td class="govuk-table__cell">Yes: Submission type and status in mixed lists, Submission type only in status tabs</td></tr>
+                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">4: per year, timeline</th><td class="govuk-table__cell">The only status shown</td><td class="govuk-table__cell">In the timeline</td><td class="govuk-table__cell">No</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="govuk-body">Recommendation: option 2. It is the only option that looks and reads the same on the details page and in the list, and the column header gives screen reader users the meaning on every row. Option 3's grouping is easier to read on the details page, but it has to change shape in the list.</p>
+          </section>
+
+          <section id="questions">
+            <h2 class="govuk-heading-l">Open questions</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Do caseworkers scan the history by date or by registration? The answer decides between options 2 and 3.</li>
+              <li>The list shows a re-submission's reference with -R1 on the end. The mock-ups use the original's number, as the producer registration number does.</li>
+              <li>Should a pending re-submission also flag the row it might replace?</li>
+              <li>Should packaging data follow the same pattern once it has re-submissions?</li>
+              <li>Option 5: in the Refused tab, is the Re-submission tag enough for a caseworker to know the granted original still stands, or does that row also need the current record line from option 2?</li>
+              <li>Option 5: the basic user's lists call the column Status, and the history calls it Submission status. Should they match?</li>
+            </ul>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>

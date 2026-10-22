@@ -56,9 +56,8 @@
             {# descending must match the route's newest-first sort — MoJ's
                sortable table honours aria-sort on init, it does not re-sort. #}
             <th class="govuk-table__header" scope="col" aria-sort="descending" data-type="date">Date submitted</th>
-            <th class="govuk-table__header" scope="col" aria-sort="none">Type</th>
             <th class="govuk-table__header" scope="col" aria-sort="none">Applications</th>
-            {{ alloc.headTrail(kind) }}
+            {{ alloc.headTrail(kind, "Application type") }}
           </tr>
         </thead>
         <tbody class="govuk-table__body">
@@ -67,7 +66,6 @@
               {{ alloc.rowLead(kind, id, app.id, app.organisation) }}
               <td class="govuk-table__cell" data-sort-value="{{ app.organisation | lower }}"><a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/manage-organisation/organisation-details?id={{ app.submissionId | urlencode }}">{{ app.organisation }}</a></td>
               <td class="govuk-table__cell" data-sort-value="{{ app.applicationDateIso }}">{{ app.applicationDate or '—' }}</td>
-              <td class="govuk-table__cell">{{ app.requestType }}</td>
               <td class="govuk-table__cell" data-sort-value="{{ app.typeSortValue }}">
                 {# Whether the request holds one application or several, so a
                    two-person request stands out without a type filter. #}
@@ -76,7 +74,7 @@
                   {% for t in app.types %}<li>{{ t }}</li>{% endfor %}
                 </ul>
               </td>
-              {{ alloc.rowTrail(kind, app, app.displayStatus, app.displayStatusClass) }}
+              {{ alloc.rowTrail(kind, app, app.displayStatus, app.displayStatusClass, app.requestType) }}
             </tr>
           {% endfor %}
         </tbody>
