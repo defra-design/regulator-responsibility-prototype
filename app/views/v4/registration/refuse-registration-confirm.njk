@@ -1,0 +1,60 @@
+{# ============================================================
+   Refuse registration, confirm — option 2.1.
+   The yes/no step after the refusal reason, as on the current service
+   (question wording from its "Are you sure" page). Built to the shape of
+   grant-registration.njk.
+
+   Inputs:
+     submission   — the registration submission
+     ref          — submission.refNumber, also rendered as a hidden field
+     detailsBase  — "/v4/registration"
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  {{ "Error: " if errors }}Refuse registration - {{ submission.orgName }} - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkText = "Back" %}
+  {% set backLinkHref = detailsBase + "/refuse-registration?ref=" + ref %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {% if errors %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: errors.summary
+        }) }}
+      {% endif %}
+
+      <form method="post" action="refuse-registration-confirm">
+        <input type="hidden" name="ref" value="{{ ref }}">
+
+        {{ govukRadios({
+          name: "confirm-refuse",
+          fieldset: {
+            legend: {
+              text: "Are you sure you want to refuse this registration application?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          errorMessage: errors.confirmRefuse if errors,
+          items: [
+            { value: "yes", text: "Yes" },
+            { value: "no", text: "No" }
+          ]
+        }) }}
+
+        {{ govukButton({ text: "Continue" }) }}
+      </form>
+    </div>
+  </div>
+{% endblock %}

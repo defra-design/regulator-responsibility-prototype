@@ -8,6 +8,9 @@
      submission   — the registration submission
      ref          — submission.refNumber, also rendered as a hidden field
      detailsBase  — "/v4/registration"
+     reason       — the reason already written, when back from the confirm page
+
+   Continue goes to refuse-registration-confirm.njk, which refuses.
    ============================================================ #}
 
 {% extends "layouts/" + version + ".njk" %}
@@ -42,6 +45,7 @@
           name: "refuse-reason",
           id: "refuse-reason",
           maxlength: 500,
+          value: reason,
           label: {
             text: "Why are you refusing this registration submission?",
             classes: "govuk-label--l",
@@ -54,9 +58,10 @@
         }) }}
 
         <div class="govuk-button-group">
+          {# Continue, not Refuse: the refusal happens on the confirm page
+             that follows, as on the current service. #}
           {{ govukButton({
-            text: "Refuse registration",
-            classes: "govuk-button--warning"
+            text: "Continue"
           }) }}
 
           {{ govukButton({

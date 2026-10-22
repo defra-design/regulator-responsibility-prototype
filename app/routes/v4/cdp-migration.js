@@ -443,7 +443,9 @@ var REG_SESSION = {
   STATUS_OVERRIDES: decisions.STORES.registration,
   GRANT_SUCCESS: 'a21r-grant-success',
   QUERY_SUCCESS: 'a21r-query-success',
-  REFUSE_SUCCESS: 'a21r-refuse-success'
+  REFUSE_SUCCESS: 'a21r-refuse-success',
+  // The refusal reason, held between the reason page and the confirm page.
+  REFUSE_REASON: 'a21r-refuse-reason'
 }
 
 var REG_LIST_URL = '/' + version + BASE + '/registration/index'
@@ -1829,14 +1831,14 @@ function registerCdpMigrationRoutes (router) {
     return REG_DETAILS_BASE + '/registration-details?ref=' + encodeURIComponent(refNumber)
   }
 
-  function renderDecision (res, page, match, errors) {
-    res.render(VIEW + '/registration/' + page, {
+  function renderDecision (res, page, match, errors, extra) {
+    res.render(VIEW + '/registration/' + page, Object.assign({
       submission: match.record,
       ref: match.record.refNumber,
       detailsBase: REG_DETAILS_BASE,
       errors: errors,
       version: version
-    })
+    }, extra))
   }
 
   // Grant — a yes/no confirmation, as in the allocation mirror.
@@ -1893,7 +1895,8 @@ function registerCdpMigrationRoutes (router) {
   router.get(BASE + '/registration/refuse-registration', function (req, res) {
     var match = findRegistrationByRef(req.query.ref)
     if (!match) return res.redirect(REG_LIST_URL)
-    renderDecision(res, 'refuse-registration', match)
+    // Back from the confirm page keeps the reason already written.
+    renderDecision(res, 'refuse-registration', match, null, { reason: heldRefuseReason(req, match.record.refNumber) })
   })
 
   router.post(BASE + '/registration/refuse-registration', function (req, res) {
@@ -1909,9 +1912,47 @@ function registerCdpMigrationRoutes (router) {
       })
     }
 
-    applyStatusOverride(req, match.record.refNumber, 'Refused', reason)
-    req.session.data[REG_SESSION.REFUSE_SUCCESS] = match.record.refNumber
-    res.redirect(detailsUrlFor(match.record.refNumber))
+    // A yes/no confirmation follows, as on the current service.
+    req.session.data[REG_SESSION.REFUSE_REASON] = { ref: match.record.refNumber, reason: reason }
+    res.redirect(REG_DETAILS_BASE + '/refuse-registration-confirm?ref=' + encodeURIComponent(match.record.refNumber))
+  })
+
+  function heldRefuseReason (req, ref) {
+    var held = req.session.data[REG_SESSION.REFUSE_REASON]
+    return held && held.ref === ref ? held.reason : null
+  }
+
+  router.get(BASE + '/registration/refuse-registration-confirm', function (req, res) {
+    var match = findRegistrationByRef(req.query.ref)
+    if (!match) return res.redirect(REG_LIST_URL)
+    // Without a reason there is nothing to confirm: start again.
+    if (!heldRefuseReason(req, match.record.refNumber)) {
+      return res.redirect(REG_DETAILS_BASE + '/refuse-registration?ref=' + encodeURIComponent(match.record.refNumber))
+    }
+    renderDecision(res, 'refuse-registration-confirm', match)
+  })
+
+  router.post(BASE + '/registration/refuse-registration-confirm', function (req, res) {
+    var match = findRegistrationByRef(req.body.ref)
+    if (!match) return res.redirect(REG_LIST_URL)
+    var ref = match.record.refNumber
+    var reason = heldRefuseReason(req, ref)
+    if (!reason) return res.redirect(REG_DETAILS_BASE + '/refuse-registration?ref=' + encodeURIComponent(ref))
+    var choice = req.body['confirm-refuse']
+
+    if (choice !== 'yes' && choice !== 'no') {
+      var errText = 'Select yes or no'
+      return renderDecision(res, 'refuse-registration-confirm', match, {
+        summary: [{ text: errText, href: '#confirm-refuse' }],
+        confirmRefuse: { text: errText }
+      })
+    }
+    delete req.session.data[REG_SESSION.REFUSE_REASON]
+    if (choice === 'no') return res.redirect(detailsUrlFor(ref))
+
+    applyStatusOverride(req, ref, 'Refused', reason)
+    req.session.data[REG_SESSION.REFUSE_SUCCESS] = ref
+    res.redirect(detailsUrlFor(ref))
   })
 
   // ------------------------------------------
