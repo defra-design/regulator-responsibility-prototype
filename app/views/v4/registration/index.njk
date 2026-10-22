@@ -86,19 +86,37 @@
             {% if searchResults | length > 0 %}
               {# Rows are built first, then handed to govukTable — Nunjucks has
                  no array filters, so .push() is the way. #}
+              {% import "v4/includes/allocation-cells.njk" as searchAlloc with context %}
+              {% set searchHead = [
+                { text: "Organisation name" },
+                { text: "Organisation ID" },
+                { text: "Reference number" },
+                { text: "Producer type" },
+                { text: "Submission type" },
+                { text: "Submission status" }
+              ] %}
+              {% if a21.isAdmin %}
+                {% set _ = searchHead.push({ text: "Assigned to" }, { text: "Action" }) %}
+              {% endif %}
               {% set searchRows = [] %}
               {% for reg in searchResults %}
                 {# Linked as the list's rows are, so a result found in
                    another lane opens without hunting for it. #}
                 {% set regNameHtml %}<a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/registration/registration-details?ref={{ reg.refNumber | urlencode }}{% if reg.size %}&size={{ reg.size }}{% endif %}">{{ reg.orgName }}</a>{% endset %}
                 {% set regStatusHtml %}{{ govukTag({ text: reg.displayStatus, classes: reg.displayStatusClass + " govuk-!-font-size-16" }) }}{% endset %}
-                {% set searchRows = (searchRows.push([
+                {% set searchRow = [
                   { html: regNameHtml },
                   { text: reg.orgId },
                   { text: reg.refNumber },
                   { text: reg.laneLabel },
+                  { text: "Re-submission" if reg.isResubmission else "First submission" },
                   { html: regStatusHtml }
-                ]), searchRows) %}
+                ] %}
+                {% if a21.isAdmin %}
+                  {% set _ = searchRow.push({ html: searchAlloc.searchAssigned(reg) }) %}
+                  {% set _ = searchRow.push({ html: searchAlloc.searchAction(reg, allocActionBase, "producer-type", reg.lane or producerType, reg.orgName) }) %}
+                {% endif %}
+                {% set searchRows = (searchRows.push(searchRow), searchRows) %}
               {% endfor %}
 
               {# Producer type is here because a search covers all four lanes,
@@ -109,13 +127,7 @@
                   caption: "Search results",
                   captionClasses: "govuk-visually-hidden",
                   classes: "v3-compact-table govuk-!-margin-top-3 govuk-!-margin-bottom-0",
-                  head: [
-                    { text: "Organisation name" },
-                    { text: "Organisation ID" },
-                    { text: "Reference number" },
-                    { text: "Producer type" },
-                    { text: "Submission status" }
-                  ],
+                  head: searchHead,
                   rows: searchRows
                 }) }}
               </div>

@@ -223,6 +223,14 @@
           value: { text: submission.actionReason }
         }) %}
       {% endif %}
+      {# The answer to "Do you require a resubmission?", as the live service
+         shows it on a rejected submission. #}
+      {% if submission.displayStatus == "Rejected" and submission.resubmissionRequired %}
+        {% set _ = baseRows.push({
+          key: { text: "Resubmission required" },
+          value: { text: "Yes" if submission.resubmissionRequired == "yes" else "No" }
+        }) %}
+      {% endif %}
     {% endif %}
 
     {{ govukSummaryList({

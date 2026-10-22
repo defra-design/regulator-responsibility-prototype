@@ -756,7 +756,13 @@ function withPackagingOverrides (rows, req) {
       // Decisions already in the data get a seeded decider, as registration's do.
       var seeded = row.actionedBy || PD_DECIDED_STATUSES.indexOf(row.packagingStatus) === -1 ? null : seededDecision(row, row.packagingStatus)
       return seeded
-        ? Object.assign({}, row, { actionedBy: seeded.by, actionVerb: seeded.action, actionStamp: seeded.stamp })
+        ? Object.assign({}, row, {
+          actionedBy: seeded.by,
+          actionVerb: seeded.action,
+          actionStamp: seeded.stamp,
+          // A rejection in the data recorded no answer; most ask for one.
+          resubmissionRequired: row.resubmissionRequired || (seeded.action === 'Rejected' ? 'yes' : null)
+        })
         : row
     }
     return Object.assign({}, row, {
@@ -1743,12 +1749,13 @@ function registerCdpMigrationRoutes (router) {
       // Per-field matching rules — see searchRegistrations.
       // An organisation that has not registered carries "Not submitted". It is
       // left out of search, as it is from the tabs, until that status is scoped.
-      searchResults: searchRegistrations(
+      // Stamped, so the admin user sees who holds each result, as on CSoC.
+      searchResults: regAllocation.stamp(req, searchRegistrations(
         withStatusOverrides(allRegistrations(), req).filter(function (r) {
           return REGISTRATION_TAB_STATUSES.indexOf(r.registrationStatus) !== -1
         }),
         searchTerm
-      ),
+      )),
       version: version
     }))
   })
@@ -2341,7 +2348,10 @@ function registerCdpMigrationRoutes (router) {
       acceptedTab: tabFor('Accepted'),
       rejectedTab: tabFor('Rejected'),
       searchTerm: searchTerm,
-      searchResults: filterBy(scoped, searchTerm, ['orgName', 'orgId', 'refNumber']),
+      // Across both producer types, as registration's search covers all its
+      // lanes, stamped so the admin user sees who holds each result.
+      searchResults: pdAllocation.stamp(req, filterBy(withPackagingOverrides(loadPackagingData(), req), searchTerm, ['orgName', 'orgId', 'refNumber']))
+        .map(function (s) { return Object.assign({}, s, { laneLabel: s.producerType === 'compliance-scheme' ? 'Compliance schemes' : 'Direct producers' }) }),
       version: version
     }))
   })

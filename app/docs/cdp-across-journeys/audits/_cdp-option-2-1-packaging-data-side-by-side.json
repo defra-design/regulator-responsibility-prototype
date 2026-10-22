@@ -51,27 +51,27 @@
         "text": "Anyone who can open a submission can accept or reject it, including a basic user on a submission someone else holds, as any regulator user can today. Every decision is recorded with who took it.",
         "source": "Team decision 22 October 2026; prototype app/lib/v4/allocation-layer.js detailLocals (canDecide)",
         "sourceKind": "grounded"
-      }
-    ],
-    "missing": [
+      },
       {
-        "type": "missing",
-        "text": "The rejected submission does not show whether a resubmission is required, which the current service shows.",
-        "source": "Current-service screen (03-detail-rejected)",
+        "type": "meets",
+        "text": "A rejected submission shows “Resubmission required” (Yes or No) after the reason for rejection, the answer given on the reject page, as the current service shows it.",
+        "source": "Prototype: /v4/packaging-data/submission-details, built 22 October 2026; current-service screen ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/02-view/03-detail-rejected.png",
         "sourceKind": "grounded"
       },
       {
-        "type": "missing",
-        "text": "There is no filter by submission year or period, which the current service has.",
-        "source": "Current-service screen (08-list-filtered-year-2026); RPD regulators’ pain points (rpd-regulators-pain-points), #9",
+        "type": "meets",
+        "text": "Search works the same way as on registration and CSoC: it covers both producer types, each result links to its submission and says its producer type and submission type, and the admin user sees who holds it with an Assign or Unassign.",
+        "source": "Prototype: /v4/packaging-data/index search, built 22 October 2026; /v4/registration/index and /v4/certificates-of-compliance/admin-user/certificates search",
         "sourceKind": "grounded"
       }
     ],
-    "change": [
+    "missing": [],
+    "change": [],
+    "explore": [
       {
-        "type": "change",
-        "text": "Search results do not link to the submission or show its assignee.",
-        "source": "User needs log, CWM-02",
+        "type": "explore",
+        "text": "The current service filters by submission year and period; Option 2.1 has none. Allocation may make this less needed, as each basic user works their own queue, but it may not. Explore a filter pattern that works with the producer type tabs, status tabs and allocation panel.",
+        "source": "Current-service screen ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/08-list-filtered-year-2026.png; team view 22 October 2026",
         "sourceKind": "grounded"
       }
     ]

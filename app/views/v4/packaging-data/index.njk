@@ -101,15 +101,38 @@
             {% if searchResults | length > 0 %}
               {# Rows are built first, then handed to govukTable — Nunjucks has
                  no array filters, so .push() is the way. #}
+              {# The same shape as registration's and CSoC's results: the name
+                 opens the submission, and the admin user sees who holds it
+                 with an Assign or Unassign. #}
+              {% import "v4/includes/allocation-cells.njk" as searchAlloc with context %}
+              {% set searchHead = [
+                { text: "Organisation name" },
+                { text: "Organisation ID" },
+                { text: "Reference number" },
+                { text: "Producer type" },
+                { text: "Submission type" },
+                { text: "Submission status" }
+              ] %}
+              {% if a21.isAdmin %}
+                {% set _ = searchHead.push({ text: "Assigned to" }, { text: "Action" }) %}
+              {% endif %}
               {% set searchRows = [] %}
               {% for sub in searchResults %}
+                {% set subNameHtml %}<a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/packaging-data/submission-details?ref={{ sub.refNumber | urlencode }}">{{ sub.orgName }}</a>{% endset %}
                 {% set subStatusHtml %}{{ govukTag({ text: sub.displayStatus, classes: sub.displayStatusClass + " govuk-!-font-size-16" }) }}{% endset %}
-                {% set searchRows = (searchRows.push([
-                  { text: sub.orgName },
+                {% set searchRow = [
+                  { html: subNameHtml },
                   { text: sub.orgId },
                   { text: sub.refNumber },
+                  { text: sub.laneLabel },
+                  { text: "Re-submission" if sub.isResubmission else "First submission" },
                   { html: subStatusHtml }
-                ]), searchRows) %}
+                ] %}
+                {% if a21.isAdmin %}
+                  {% set _ = searchRow.push({ html: searchAlloc.searchAssigned(sub) }) %}
+                  {% set _ = searchRow.push({ html: searchAlloc.searchAction(sub, allocActionBase, "producer-type", sub.producerType, sub.orgName) }) %}
+                {% endif %}
+                {% set searchRows = (searchRows.push(searchRow), searchRows) %}
               {% endfor %}
 
               <div class="moj-scrollable-pane" role="region" tabindex="0">
@@ -117,12 +140,7 @@
                   caption: "Search results",
                   captionClasses: "govuk-visually-hidden",
                   classes: "v3-compact-table govuk-!-margin-top-3 govuk-!-margin-bottom-0",
-                  head: [
-                    { text: "Organisation name" },
-                    { text: "Organisation ID" },
-                    { text: "Reference number" },
-                    { text: "Submission status" }
-                  ],
+                  head: searchHead,
                   rows: searchRows
                 }) }}
               </div>

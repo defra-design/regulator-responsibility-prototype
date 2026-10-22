@@ -105,3 +105,28 @@
     </td>
   {% endif %}
 {% endmacro %}
+
+{# Search results, admin user only, as on CSoC: who holds each result, and a
+   single-case Assign or Unassign that reuses the list's bulk handlers. A
+   cancelled registration is a record, not work, so it gets neither. #}
+{% macro searchAssigned(row) %}
+  {% if row.registrationStatus == 'Cancelled' %}
+    <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Not applicable</span>
+  {% elif row.allocatedToName %}
+    {{ row.allocatedToName }}
+  {% else %}
+    <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Unassigned</span>
+  {% endif %}
+{% endmacro %}
+
+{% macro searchAction(row, actionBase, subNavParam, subNavValue, label) %}
+  {% if row.registrationStatus == 'Cancelled' %}
+    <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Not applicable</span>
+  {% else %}
+    <form method="post" action="{{ actionBase }}/{{ 'unassign' if row.allocatedTo else 'assign-to-basic-user' }}" novalidate>
+      <input type="hidden" name="{{ subNavParam }}" value="{{ subNavValue }}">
+      <input type="hidden" name="selected-orgs" value="{{ row.refNumber }}">
+      <button type="submit" class="v3-link-button">{{ 'Unassign' if row.allocatedTo else 'Assign' }}<span class="govuk-visually-hidden"> {{ label }}</span></button>
+    </form>
+  {% endif %}
+{% endmacro %}
