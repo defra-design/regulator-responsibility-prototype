@@ -99,6 +99,21 @@
           }) }}
         </div>
       </div>
+    {% elif cancelSuccess %}
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          {% set cancelBannerHtml %}
+            <h3 class="govuk-notification-banner__heading">
+              {{ submission.orgName }}'s registration has been cancelled
+            </h3>
+            <p class="govuk-body">The organisation has been notified by email.</p>
+          {% endset %}
+          {{ govukNotificationBanner({
+            html: cancelBannerHtml,
+            titleText: "Registration has been cancelled"
+          }) }}
+        </div>
+      </div>
     {% elif querySuccess %}
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
@@ -373,6 +388,15 @@
           text: "Reject re-submission" if submission.isResubmission else "Refuse registration",
           classes: "govuk-button--warning",
           href: detailsBase + "/refuse-registration?ref=" + submission.refNumber
+        }) }}
+      {% endif %}
+
+      {# Only a granted original can be cancelled, as on the live service. #}
+      {% if submission.displayStatus == "Granted" and not submission.isResubmission %}
+        {{ govukButton({
+          text: "Cancel registration",
+          classes: "govuk-button--secondary",
+          href: detailsBase + "/cancel-registration?ref=" + submission.refNumber
         }) }}
       {% endif %}
     </div>

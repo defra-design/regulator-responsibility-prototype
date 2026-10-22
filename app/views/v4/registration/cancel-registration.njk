@@ -1,0 +1,67 @@
+{# ============================================================
+   Cancel registration — option 2.1.
+   A granted original only. Copied from the live service's cancel page:
+   one reason, then cancelled (its next step was not followed, so there is
+   no confirm page). Built to the shape of refuse-registration.njk.
+
+   Inputs:
+     submission   — the registration submission
+     ref          — submission.refNumber, also rendered as a hidden field
+     detailsBase  — "/v4/registration"
+     listUrl      — the submissions list, for "Go back to all submissions"
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+{% from "govuk/components/character-count/macro.njk" import govukCharacterCount %}
+
+{% block pageTitle %}
+  {{ "Error: " if errors }}Why are you cancelling this registration? - {{ submission.orgName }} - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkText = "Back" %}
+  {% set backLinkHref = detailsBase + "/registration-details?ref=" + ref %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {% if errors %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: errors.summary
+        }) }}
+      {% endif %}
+
+      <form class="form" method="post" action="cancel-registration">
+        <input type="hidden" name="ref" value="{{ ref }}">
+
+        <span class="govuk-caption-l">Manage registration submissions</span>
+        {{ govukCharacterCount({
+          name: "cancel-reason",
+          id: "cancel-reason",
+          maxlength: 400,
+          label: {
+            text: "Why are you cancelling this registration?",
+            classes: "govuk-label--l",
+            isPageHeading: true
+          },
+          errorMessage: errors.cancelReason if errors
+        }) }}
+
+        {{ govukButton({
+          text: "Save and continue",
+          classes: "govuk-button--secondary"
+        }) }}
+
+        <p class="govuk-body">
+          <a href="{{ listUrl }}" class="govuk-link">Go back to all submissions</a>
+        </p>
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

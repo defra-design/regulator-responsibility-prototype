@@ -444,6 +444,7 @@ var REG_SESSION = {
   GRANT_SUCCESS: 'a21r-grant-success',
   QUERY_SUCCESS: 'a21r-query-success',
   REFUSE_SUCCESS: 'a21r-refuse-success',
+  CANCEL_SUCCESS: 'a21r-cancel-success',
   // The refusal reason, held between the reason page and the confirm page.
   REFUSE_REASON: 'a21r-refuse-reason'
 }
@@ -1818,6 +1819,8 @@ function registerCdpMigrationRoutes (router) {
     var grantSuccess = req.session.data[REG_SESSION.GRANT_SUCCESS] === ref
     var querySuccess = req.session.data[REG_SESSION.QUERY_SUCCESS] === ref
     var refuseSuccess = req.session.data[REG_SESSION.REFUSE_SUCCESS] === ref
+    var cancelSuccess = req.session.data[REG_SESSION.CANCEL_SUCCESS] === ref
+    if (cancelSuccess) delete req.session.data[REG_SESSION.CANCEL_SUCCESS]
     if (grantSuccess) delete req.session.data[REG_SESSION.GRANT_SUCCESS]
     if (querySuccess) delete req.session.data[REG_SESSION.QUERY_SUCCESS]
     if (refuseSuccess) delete req.session.data[REG_SESSION.REFUSE_SUCCESS]
@@ -1832,6 +1835,7 @@ function registerCdpMigrationRoutes (router) {
       grantSuccess: grantSuccess,
       querySuccess: querySuccess,
       refuseSuccess: refuseSuccess,
+      cancelSuccess: cancelSuccess,
       version: version
     })
   })
@@ -1924,6 +1928,40 @@ function registerCdpMigrationRoutes (router) {
     // A yes/no confirmation follows, as on the current service.
     req.session.data[REG_SESSION.REFUSE_REASON] = { ref: match.record.refNumber, reason: reason }
     res.redirect(REG_DETAILS_BASE + '/refuse-registration-confirm?ref=' + encodeURIComponent(match.record.refNumber))
+  })
+
+  // Cancel — a granted original only, as on the live service: one reason
+  // page, then cancelled. A re-submission is never cancelled, only rejected.
+  function cancellable (req, match) {
+    if (!match || match.record.isResubmission) return false
+    var row = withStatusOverrides([match.record], req)[0]
+    return (row.displayStatus || row.registrationStatus) === 'Granted'
+  }
+
+  router.get(BASE + '/registration/cancel-registration', function (req, res) {
+    var match = findRegistrationByRef(req.query.ref)
+    if (!match) return res.redirect(REG_LIST_URL)
+    if (!cancellable(req, match)) return res.redirect(detailsUrlFor(match.record.refNumber))
+    renderDecision(res, 'cancel-registration', match, null, { listUrl: REG_LIST_URL })
+  })
+
+  router.post(BASE + '/registration/cancel-registration', function (req, res) {
+    var match = findRegistrationByRef(req.body.ref)
+    if (!match) return res.redirect(REG_LIST_URL)
+    if (!cancellable(req, match)) return res.redirect(detailsUrlFor(match.record.refNumber))
+    var reason = (req.body['cancel-reason'] || '').trim()
+
+    if (!reason) {
+      var errText = 'Enter why you are cancelling this registration'
+      return renderDecision(res, 'cancel-registration', match, {
+        summary: [{ text: errText, href: '#cancel-reason' }],
+        cancelReason: { text: errText }
+      }, { listUrl: REG_LIST_URL })
+    }
+
+    applyStatusOverride(req, match.record.refNumber, 'Cancelled', reason)
+    req.session.data[REG_SESSION.CANCEL_SUCCESS] = match.record.refNumber
+    res.redirect(detailsUrlFor(match.record.refNumber))
   })
 
   function heldRefuseReason (req, ref) {

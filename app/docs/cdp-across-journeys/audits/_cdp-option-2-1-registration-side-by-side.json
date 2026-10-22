@@ -81,15 +81,15 @@
         "text": "A re-submission is decided with “Accept re-submission” and “Reject re-submission”, recording Accepted or Rejected; only an original is granted or refused.",
         "source": "Prototype: /v4/registration/registration-details on a re-submission, built 22 October 2026; team decision 22 October 2026 that re-submissions always use accept or reject; CLAUDE.md \"Status vocabularies\"",
         "sourceKind": "grounded"
+      },
+      {
+        "type": "meets",
+        "text": "A granted registration can be cancelled from its details page, as on the live service: “Cancel registration” asks why, then moves it to the Cancelled tab. A re-submission is never cancelled.",
+        "source": "Prototype: /v4/registration/cancel-registration, built 22 October 2026; current-service screens ~/Desktop/rwd-dev9-screens/04-registration-submissions/02-view/02-detail-granted.png and 08-cancel/01-reason.png",
+        "sourceKind": "grounded"
       }
     ],
     "missing": [
-      {
-        "type": "missing",
-        "text": "The current service lets a regulator cancel a granted registration from its details page; Option 2.1 has no cancel action, so the Cancelled tab can only show cancellations already in the data.",
-        "source": "Current-service screens ~/Desktop/rwd-dev9-screens/04-registration-submissions/02-view/06-detail-granted-resubmission-pending.png (\"Cancel registration\" button) and 08-cancel/01-reason.png; Option 2.1 routes app/routes/v4/cdp-migration.js have no cancel route",
-        "sourceKind": "grounded"
-      },
       {
         "type": "missing",
         "text": "The details page has no activity or assignee row, so beyond the latest decision there is no record of who did what, and nothing on the page says who holds the submission.",
