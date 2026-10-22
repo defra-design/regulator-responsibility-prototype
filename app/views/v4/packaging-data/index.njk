@@ -40,18 +40,10 @@
         }) }}
       {% endif %}
 
-      <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Manage packaging data submissions</h1>
-
-      {# The current service says up front that the list is partial — current
-         pending plus six months of actioned — and where the rest lives. Without
-         it the tab counts read as the whole picture. Wording carried from the
-         live service, which scopes packaging data to 6 months where it scopes
-         registration to "the latest". The Power BI destination is a placeholder:
-         there is no real URL to point at from the prototype.
-
-         The heading's bottom margin moved onto this paragraph so the distance
-         down to the search panel is unchanged, as on the registration list. #}
-      <p class="govuk-body govuk-!-margin-bottom-7">This list shows the current pending submissions and the actioned submissions for the last 6 months. To view older submissions <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.</p>
+      {# No "last 6 months" line: the live service's cut-off and its wording
+         were named by regulators as out of date and a pain, and this list
+         holds every submission, so there is nothing older to send them to. #}
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-7">Manage packaging data submissions</h1>
 
       {% include "v4/includes/allocation-messages.njk" %}
 

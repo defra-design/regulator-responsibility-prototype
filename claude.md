@@ -66,6 +66,8 @@ Example: 2025 obligations are based on 2024 packaging data, certified by 31 Janu
   - **Why re-submissions happen (pEPR Regs 2024, `app/docs/shared/guidance/epr-regs.md`):** after a **refusal** the producer must submit a further application within 28 days of the refusal notice (Reg 28(3)(b)); the regulator serves that notice within 28 days of deciding, with reasons and the Reg 104 right of appeal (Reg 30(3)); fees are not refunded once the regulator has begun to consider the application (Sch 1 para 1(3)), so a re-submission pays again. While **registered**, the producer must tell the regulator about any material change to its details within 28 days (Reg 31(c)) — in RPD by re-submitting registration files (inferred). **Packaging data** found to be wrong must be re-submitted as an amended report with a resubmission charge (Reg 39(3)): £714 per producer for a direct registrant, £430 per producer through a scheme (Sch 1 paras 2(3), 3(3)). An outside summary quotes £807/£512 — possibly inflation-uplifted (Sch 1 para 8), unverified. The Regs set no resubmission charge for registration files.
 - **CSoC submissions** (`certificates.json`): statuses are **Pending, Accepted, Cancelled, Not submitted** (reject and cancel are the same action). Cancelled certificates are historical records that sit outside the status tabs and leave a re-submission in the pot.
 
+**Allocation — basic users never assign themselves work:** only the admin user allocates. A basic user works the queue they are given; they cannot browse unassigned submissions or assign work to themselves (no "Assign to me" for them). This is by design, not a gap — never flag it as one. They can still open and decide any case they reach, for example from search.
+
 ---
 
 ## Tech stack / constraints
