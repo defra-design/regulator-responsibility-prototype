@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>Shared design system for regulator caseworking tools: plan</title>
+  <meta name="description" content="How to turn the prototype's Defra chrome, components, patterns and page templates into one library other teams install, documented like the GOV.UK Design System.">
+  <meta name="artifact-type" content="plan">
+  <meta name="artifact-date" content="2026-10-22">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    body, .govuk-body, .govuk-heading-xl, .govuk-heading-l, .govuk-heading-m, .govuk-table, .govuk-list, .govuk-inset-text { font-family: Arial, sans-serif; }
+    section { margin-bottom: 60px; }
+    h3.govuk-heading-m { margin-top: 40px; }
+    .govuk-table { margin-bottom: 30px; }
+    .govuk-table__head .govuk-table__row { background: #f3f2f1; }
+    .govuk-table__header, .govuk-table__cell { padding: 10px; }
+    pre { background: #f3f2f1; padding: 16px 18px; overflow: auto; font-size: 14px; line-height: 1.4; }
+    code { font-size: 0.95em; }
+    .status { display: inline-block; font-size: 14px; font-weight: 700; padding: 1px 8px; border-radius: 3px; white-space: nowrap; }
+    .status--good { background: #cce2d8; color: #00703c; }
+    .status--warn { background: #fcd7b3; color: #b35900; }
+    .status--grey { background: #e5e5e5; color: #383f43; }
+    @media print { .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; } }
+  </style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">Notes and thinking</strong>
+        <span class="govuk-phase-banner__text">A plan, not a decision. Nothing here is built yet.</span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; Notes and thinking</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#summary">Summary</a></li>
+              <li class="moj-side-navigation__item"><a href="#today">What exists today</a></li>
+              <li class="moj-side-navigation__item"><a href="#package">The package</a></li>
+              <li class="moj-side-navigation__item"><a href="#site">The documentation site</a></li>
+              <li class="moj-side-navigation__item"><a href="#phases">Phases</a></li>
+              <li class="moj-side-navigation__item"><a href="#rules">Rules that keep it maintainable</a></li>
+              <li class="moj-side-navigation__item"><a href="#decisions">Decisions needed first</a></li>
+              <li class="moj-side-navigation__item"><a href="#sources">Sources</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+
+          <span class="govuk-caption-xl">Design patterns</span>
+          <h1 class="govuk-heading-xl">Shared design system for regulator caseworking tools</h1>
+
+          <section id="summary">
+            <h2 class="govuk-heading-l">Summary</h2>
+            <p class="govuk-body">One library, two faces: a package other prototypes install, and a site that shows what is in it and how to use it. Both come from what this prototype already has. Nothing is built from scratch.</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>GOV.UK Frontend is the base.</strong> The library adds Defra internal branding, components the GOV.UK Design System does not have, caseworking patterns and page templates on top. It never restyles a GOV.UK component except the service navigation tint that already exists.</li>
+              <li><strong>The package is a Prototype Kit plugin.</strong> That is how MoJ Frontend and DWP Frontend ship: a folder with a <code>govuk-prototype-kit.config.json</code> that declares its macros, Sass, assets and page templates. The kit makes every declared macro global in the installing project, so a page calls <code>defraHeader(...)</code> with no import. Confirmed in the kit's own loader (<code>node_modules/govuk-prototype-kit/lib/plugins/plugins.js</code>) and build step (<code>lib/build.js</code>), and in the two installed examples (<code>@ministryofjustice/frontend</code>, <code>@dwp/dwp-frontend</code>).</li>
+              <li><strong>It starts inside this repo</strong>, at <code>packages/defra-internal-frontend/</code>, installed into the prototype as a <code>file:</code> dependency. The prototype is its first consumer and proves every change with the existing snapshot tooling. It moves to its own repo when a second team installs it. npm publishing is a later, one-line change.</li>
+              <li><strong>The site mirrors the GOV.UK Design System's shape</strong>: Get started, Styles, Components, Patterns, plus a Pages section the GOV.UK site does not need. Served by the prototype at <code>/design-system</code> in the Defra documentation chrome that <code>/docs</code> already uses. Every example is the real macro rendered live, so the site cannot drift from the code.</li>
+              <li><strong>v4 is the consumer, v3 is not.</strong> v3 and v4 are independent by rule. v4 is the current CDP work and where the pattern examples already point, so it moves onto the package first. v3 keeps its copies until it is retired.</li>
+            </ul>
+          </section>
+
+          <section id="today">
+            <h2 class="govuk-heading-l">What exists today</h2>
+            <p class="govuk-body">The prototype has most of a design system already, spread across five places. The work is sorting it, not inventing it.</p>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Inventory and what happens to each part</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">What</th>
+                  <th scope="col" class="govuk-table__header">Where it is now</th>
+                  <th scope="col" class="govuk-table__header">Shape</th>
+                  <th scope="col" class="govuk-table__header">Plan</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Defra internal header and footer</td>
+                  <td class="govuk-table__cell"><code>app/views/macros/defra-internal/</code>, <code>_defra-internal.scss</code></td>
+                  <td class="govuk-table__cell">Macros, GOV.UK Frontend shape, relative includes, README</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Move as is</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Brand tokens: green, link colours, Arial typeface, favicon</td>
+                  <td class="govuk-table__cell"><code>_defra-internal.scss</code> variables, <code>settings.scss</code>, <code>layouts/main.njk</code></td>
+                  <td class="govuk-table__cell">Sass variables and a body class</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Move</span> into a settings partial the package ships</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Service navigation restyle and the two-list rule (places to go, who you are)</td>
+                  <td class="govuk-table__cell"><code>.defra-internal</code> scope, <code>lib/navigation.js</code></td>
+                  <td class="govuk-table__cell">CSS over <code>govukServiceNavigation</code>, plus a worked example of building the lists</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Move CSS</span>, document the list-building as a pattern</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Component previews</td>
+                  <td class="govuk-table__cell"><code>app/views/v3/branding/examples/</code></td>
+                  <td class="govuk-table__cell">Standalone pages, embedded in the implementation doc</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Reuse</span> as the site's example mechanism</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Implementation doc with live header, footer, typeface and Nunjucks</td>
+                  <td class="govuk-table__cell"><code>/docs/design-patterns/implementation/defra-internal-components</code></td>
+                  <td class="govuk-table__cell">Self-contained HTML</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Becomes</span> the first three component pages</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Ten caseworking patterns (submissions list, make a decision, allocation, workload overview, submission history, empty values, header, footer, navigation)</td>
+                  <td class="govuk-table__cell"><code>/docs/design-patterns/patterns</code></td>
+                  <td class="govuk-table__cell">One HTML page built from fragment files</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Becomes</span> the Patterns section, one page each</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">v4 macros: submission history, previous years, cancelled panel, report download</td>
+                  <td class="govuk-table__cell"><code>app/views/v4/macros/</code></td>
+                  <td class="govuk-table__cell">Macros, GOV.UK Frontend shape</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Move</span> submission history. <span class="status status--warn">Assess</span> the other three: they are certificate-specific and may stay in the prototype</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Allocation set: list body, tabs, table cells, search panel, sub nav, activity timeline, allocation panel, assign, distribute, confirm, reason, detail body</td>
+                  <td class="govuk-table__cell"><code>app/views/v4/includes/allocation/</code> (and a v3 copy)</td>
+                  <td class="govuk-table__cell">Includes that read the caller's variables and a workflow config</td>
+                  <td class="govuk-table__cell"><span class="status status--warn">Convert</span> each to a macro taking a params object, through the <code>include-or-macro</code> skill. This is the bulk of the work</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Detail page fragments: status block, materials, action buttons, submission history, before content, footer links</td>
+                  <td class="govuk-table__cell"><code>app/views/v4/includes/</code></td>
+                  <td class="govuk-table__cell">Includes</td>
+                  <td class="govuk-table__cell"><span class="status status--warn">Convert</span> the generic ones (status block, action buttons); materials is certificate-specific</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">CSS-only components: card and card group, service list, task card, big stat, doughnut, chart legend, empty state, action bar, detail header, compact table, diff, email preview, modal, home search</td>
+                  <td class="govuk-table__cell"><code>_v3.scss</code>, <code>_v4.scss</code>, <code>_casework.scss</code>, <code>_data-table.scss</code></td>
+                  <td class="govuk-table__cell">Class names under <code>.v3</code> / <code>.v4</code> scopes, markup written inline on pages</td>
+                  <td class="govuk-table__cell"><span class="status status--warn">Convert</span>: each gets a macro, one Sass partial, one BEM name. Cards, stat, empty state, action bar and timeline first; they are the ones other teams will want</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Folder-level brand switching and docs chrome splicing</td>
+                  <td class="govuk-table__cell"><code>lib/branding.js</code>, <code>lib/docs-chrome.js</code></td>
+                  <td class="govuk-table__cell">Prototype plumbing</td>
+                  <td class="govuk-table__cell"><span class="status status--grey">Stays</span> in the prototype. A consumer calls the macros in its layout</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Older caseworking chrome (<code>.cw-chrome-*</code>) and the HODS-era names</td>
+                  <td class="govuk-table__cell"><code>includes/caseworking-patterns/</code></td>
+                  <td class="govuk-table__cell">Imported verbatim for one page</td>
+                  <td class="govuk-table__cell"><span class="status status--grey">Left behind</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="package">
+            <h2 class="govuk-heading-l">The package</h2>
+            <p class="govuk-body">Working name <code>defra-internal-frontend</code>, after <code>moj-frontend</code> and <code>dwp-frontend</code>. The prefix <code>defra-internal</code> is already the component and Sass naming in this repo, so nothing gets renamed.</p>
+<pre><code>packages/defra-internal-frontend/
+  package.json                       name, version, peer: govuk-frontend ^6
+  govuk-prototype-kit.config.json    what the kit loads (below)
+  CHANGELOG.md
+  defra-internal/
+    all.scss                         imports settings then every component partial
+    settings/_colours.scss           $defra-internal-brand, link colours
+    settings/_typography.scss        Arial token
+    components/
+      header/    macro.njk  template.njk  _header.scss  README.md  fixtures.json
+      footer/    ...
+      card/      ...
+      big-stat/  ...
+      submissions-tabs/ ...
+      (one folder per component, same four files)
+    templates/                       page templates the kit offers under "Templates"
+      list-with-tabs.njk
+      detail.njk
+      make-a-decision.njk
+      assign.njk
+      distribute.njk
+    assets/images/favicon/           the Defra favicon set</code></pre>
+            <p class="govuk-body">The config file is the contract with the kit. Shape copied from MoJ Frontend's:</p>
+<pre><code>{
+  "meta": { "description": "Defra internal branding and caseworking components" },
+  "pluginDependencies": [{ "packageName": "govuk-frontend", "minVersion": "6.0.0" }],
+  "nunjucksPaths": ["/"],
+  "nunjucksMacros": [
+    { "importFrom": "defra-internal/components/header/macro.njk", "macroName": "defraHeader" },
+    { "importFrom": "defra-internal/components/footer/macro.njk", "macroName": "defraFooter" }
+  ],
+  "sass": ["/defra-internal/all.scss"],
+  "assets": ["/defra-internal/assets"],
+  "templates": [
+    { "name": "List with tabs", "path": "/defra-internal/templates/list-with-tabs.njk", "type": "nunjucks" }
+  ]
+}</code></pre>
+            <p class="govuk-body">How it is installed, in order of distance from this repo:</p>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Install routes</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Who</th>
+                  <th scope="col" class="govuk-table__header">How</th>
+                  <th scope="col" class="govuk-table__header">When</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">This prototype</td>
+                  <td class="govuk-table__cell"><code>"defra-internal-frontend": "file:packages/defra-internal-frontend"</code>. npm symlinks it into <code>node_modules</code>, where the kit looks for the config file</td>
+                  <td class="govuk-table__cell">Phase 1</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Another team's prototype</td>
+                  <td class="govuk-table__cell"><code>npm install github:&lt;org&gt;/defra-internal-frontend#v0.1.0</code> once the folder is its own repo. The kit treats it like any dependency</td>
+                  <td class="govuk-table__cell">Phase 5</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">A built service</td>
+                  <td class="govuk-table__cell">Same package: Nunjucks macros and Sass with no kit dependency. The config file is ignored outside the kit. The README's "Porting the components into a service" already covers the one Sass line a service adds</td>
+                  <td class="govuk-table__cell">When a build team asks</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">npm registry</td>
+                  <td class="govuk-table__cell"><code>npm publish</code> from the package folder. Nothing else changes</td>
+                  <td class="govuk-table__cell">When two or more teams consume it</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="govuk-inset-text">
+              Sass order needs one decision. Plugin stylesheets compile before the project's own, which is why <code>application.scss</code> re-asserts the font token today. The package should ship its tokens as a settings partial a consumer imports from its <code>settings.scss</code>, before <code>govuk-frontend</code>, so the typeface and image path are set once at the top rather than patched at the bottom. Phase 1 tests this; it is the one place the move could change rendered CSS.
+            </div>
+          </section>
+
+          <section id="site">
+            <h2 class="govuk-heading-l">The documentation site</h2>
+            <p class="govuk-body">Same information architecture as the GOV.UK Design System, so anyone who has used that site knows where to look. In the Defra documentation chrome, with the section links in the service navigation and a "Pages in this section" list down the left, as the GOV.UK site does.</p>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Sections, after the GOV.UK Design System</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Section</th>
+                  <th scope="col" class="govuk-table__header">Pages</th>
+                  <th scope="col" class="govuk-table__header">Comes from</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Get started</td>
+                  <td class="govuk-table__cell">Prototyping setup (install the plugin, call a macro, add the body class). Production setup (Nunjucks paths, Sass import). How-to guides: extending a component with a param, slot or variant; building the two navigation lists</td>
+                  <td class="govuk-table__cell">Package README, <code>defra-internal/README.md</code>, the variant rule in CLAUDE.md</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Styles</td>
+                  <td class="govuk-table__cell">Colour (brand green, link colours, status tag colours and what each means). Typography (Arial, why, and the GDS Transport fallback). Layout and spacing: GOV.UK's, unchanged, stated once</td>
+                  <td class="govuk-table__cell">Settings partials, typeface example page, status tags audit</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Components</td>
+                  <td class="govuk-table__cell">One page per component folder in the package</td>
+                  <td class="govuk-table__cell">Generated from the folder: README, fixtures, template</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Patterns</td>
+                  <td class="govuk-table__cell">One page per pattern: submissions list, make a decision, allocation, workload overview, submission history, empty values, header with navigation</td>
+                  <td class="govuk-table__cell">The ten existing pattern fragments</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Pages</td>
+                  <td class="govuk-table__cell">One page per template: list with tabs, detail, make a decision, assign, distribute, confirm, reason, index</td>
+                  <td class="govuk-table__cell">The package's <code>templates/</code>; each page shows the template rendered with placeholder copy and the v4 page that uses it</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Contribute</td>
+                  <td class="govuk-table__cell">How to propose a component, the four-file rule, versioning, changelog</td>
+                  <td class="govuk-table__cell">The rules section below</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3 class="govuk-heading-m">Anatomy of a component page</h3>
+            <p class="govuk-body">Copied from the GOV.UK button page, in this order: name, when to use it, how it works, one subsection per variant, research, recent changes, where it is used.</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Each example is live.</strong> An iframe loads <code>/design-system/examples/&lt;component&gt;/&lt;variant&gt;</code>, a bare page that calls the real macro with the fixture for that variant. This is the mechanism <code>v3/branding/examples/</code> already uses. Change the macro and every example changes.</li>
+              <li><strong>HTML and Nunjucks tabs</strong> under each example. The route renders the example to a string for the HTML tab and prints the fixture as a macro call for the Nunjucks tab. No hand-written code samples to go stale.</li>
+              <li><strong>Options table</strong> from the component's README, the way GOV.UK Frontend documents params.</li>
+              <li><strong>Recent changes</strong> from <code>git log</code> on the component folder, the way <code>/changes</code> already infers milestone activity from paths.</li>
+              <li><strong>Used on</strong>: a grep of the prototype's views for the macro name, listed as links. Shows a visiting team the component in context.</li>
+            </ul>
+            <p class="govuk-body">Mechanically this is one Nunjucks layout, one route file that reads a registry (the package's folder listing plus each README) and the examples route. No static site generator yet. If the package leaves this repo, the same pages run from a bare Prototype Kit in the package repo, or move to Eleventy as the GOV.UK site did. That is a later choice and nothing here forecloses it.</p>
+          </section>
+
+          <section id="phases">
+            <h2 class="govuk-heading-l">Phases</h2>
+            <p class="govuk-body">Each phase ends with the prototype rendering exactly as before, proven with <code>npm run snapshot</code>, <code>check:data</code> and <code>check:journeys</code>. That is the test that the move changed nothing.</p>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Order of work</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Phase</th>
+                  <th scope="col" class="govuk-table__header">Does</th>
+                  <th scope="col" class="govuk-table__header">Done when</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">0. Decide</td>
+                  <td class="govuk-table__cell">The three decisions below</td>
+                  <td class="govuk-table__cell">Answers recorded in this doc</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">1. Package the chrome</td>
+                  <td class="govuk-table__cell">Create the package folder with the config file. Move header, footer, settings and favicon into it. Install with <code>file:</code>. Delete the originals from <code>app/</code>. Resolve the Sass order question</td>
+                  <td class="govuk-table__cell">Snapshot compare shows no page changed. The kit's Manage prototype page lists the plugin</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">2. Site shell</td>
+                  <td class="govuk-table__cell"><code>/design-system</code> with Get started, Styles, the three chrome component pages and the Patterns section rebuilt from the existing fragments. The old implementation doc and patterns page redirect to the new pages</td>
+                  <td class="govuk-table__cell">A visitor can install the plugin and render a branded page from the site alone</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">3. Promote components</td>
+                  <td class="govuk-table__cell">One component at a time, highest reuse first: card and card group, big stat, empty state, action bar, activity timeline, status block, submissions tabs, search panel, allocation panel, assign and distribute. Include to macro through the <code>include-or-macro</code> skill; CSS into the component partial; v4 pages switched to the macro; a component page on the site</td>
+                  <td class="govuk-table__cell">Per component: rendered HTML of every v4 page using it is byte-identical before and after</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">4. Page templates</td>
+                  <td class="govuk-table__cell">The list, detail, decision, assign, distribute, confirm, reason and index templates in the package's <code>templates/</code> with bracketed placeholder copy, and a Pages section on the site</td>
+                  <td class="govuk-table__cell">Manage prototype's Templates page can create each one in a fresh kit</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">5. Share</td>
+                  <td class="govuk-table__cell">Tag v0.1.0. Changelog. A second team installs from the git URL into a fresh kit and renders the list template. Move the folder to its own repo if that goes well</td>
+                  <td class="govuk-table__cell">A page in another project rendered with no code copied by hand</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="govuk-body">Phases 1 and 2 are small and unblock the sharing conversation. Phase 3 is the long tail and can run one component per task for as long as it is useful; the package is shareable after phase 2.</p>
+          </section>
+
+          <section id="rules">
+            <h2 class="govuk-heading-l">Rules that keep it maintainable</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Four files per component</strong>: <code>macro.njk</code>, <code>template.njk</code>, one Sass partial, <code>README.md</code> with the params table. Plus <code>fixtures.json</code> for its examples. A component without a README is not in the site.</li>
+              <li><strong>Macros only, one params object.</strong> No includes in the package. An include reads the caller's variables, so it cannot be documented or reused. A macro imported from a plugin loses the caller's context, so each template imports the GOV.UK macros it uses with <code>{% from %}</code>, as MoJ's do.</li>
+              <li><strong>Components take data, never fetch it.</strong> A table macro takes rows. Building rows from <code>certificates.json</code> stays in the consuming project's routes.</li>
+              <li><strong>A variant is a param, a slot or <code>params.variant</code>.</strong> Never a copied file. This is already the rule in this repo.</li>
+              <li><strong>Name everything <code>defra-internal-&lt;component&gt;</code></strong>, BEM, no version scopes. <code>.v3-big-stat</code> becomes <code>.defra-internal-big-stat</code>.</li>
+              <li><strong>GOV.UK Frontend is a peer, never restyled</strong> beyond the service navigation tint. MoJ Frontend is a peer too, for sortable tables and multi-select only.</li>
+              <li><strong>Semantic versions and a changelog.</strong> A renamed param or class is a major version. Consumers pin a tag.</li>
+              <li><strong>Content in examples is placeholder copy</strong> in brackets, or copied verbatim from a live page and labelled as from there.</li>
+            </ul>
+          </section>
+
+          <section id="decisions">
+            <h2 class="govuk-heading-l">Decisions needed first</h2>
+            <ol class="govuk-list govuk-list--number">
+              <li><strong>Name.</strong> <code>defra-internal-frontend</code> is the working name, after MoJ's and DWP's. The site needs a title too: "Defra internal design system" or something owned by the portfolio.</li>
+              <li><strong>What is portfolio-wide and what is pEPR.</strong> Chrome, cards, stats, lists, allocation, decisions and the activity timeline look generic. Materials tables, previous years, cancelled panel and report download are certificates of compliance. The line decides what goes in the package and what stays here.</li>
+              <li><strong>Whether v3 ever moves onto the package.</strong> The plan says no, by the v3 and v4 independence rule. If v3 is to be retired, that settles it; if it lives on, its copies drift from the package the day the first component is promoted.</li>
+            </ol>
+          </section>
+
+          <section id="sources">
+            <h2 class="govuk-heading-l">Sources</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><a class="govuk-link" href="https://design-system.service.gov.uk/get-started/">GOV.UK Design System: Get started</a>, the site shape this plan copies, and its <a class="govuk-link" href="https://design-system.service.gov.uk/components/button/">button page</a> for the component page anatomy.</li>
+              <li><a class="govuk-link" href="https://prototype-kit.service.gov.uk/docs/">GOV.UK Prototype Kit documentation</a>. The plugin discovery and macro injection read in this repo at <code>node_modules/govuk-prototype-kit/lib/plugins/plugins.js</code> and <code>lib/build.js</code>.</li>
+              <li>Worked plugin configs installed here: <code>node_modules/@ministryofjustice/frontend/govuk-prototype-kit.config.json</code> and <code>node_modules/@dwp/dwp-frontend/govuk-prototype-kit.config.json</code>.</li>
+              <li><code>app/views/macros/defra-internal/README.md</code>, the component set this grows from, and <a class="govuk-link" href="/docs/design-patterns/implementation/defra-internal-components">its implementation doc</a>.</li>
+              <li><a class="govuk-link" href="/docs/design-patterns/patterns/patterns">Caseworking design patterns</a>, the ten patterns that become the Patterns section.</li>
+              <li><a class="govuk-link" href="/docs/shared/audits/architecture-review-2026-10">Architecture review, October 2026</a>, which already recommends making the copied includes macros.</li>
+            </ul>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
