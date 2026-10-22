@@ -2,15 +2,11 @@
 // Historical submissions on the registration and packaging data details pages
 // ============================================
 //
-// Split the way CSoC's details page is: "Current year" lists every submission
-// in the current cycle, re-submissions included, plus any re-submission made
-// now for an older year; "Previous years" gives one final outcome per year
-// (per submission period for packaging data, which has two a year). Each list
-// is most recent submission first.
+// One list per page, most recent submission first: every submission in the
+// current cycle, re-submissions included, then earlier years.
 //
-// The data holds only the current year, so previous years and older-year
-// re-submissions are seeded on orgId, as buildPreviousCertificates does for
-// CSoC: each organisation keeps a stable history.
+// The data holds only the current year, so earlier years are seeded on
+// orgId, as buildPreviousCertificates does for CSoC: each organisation keeps a stable history.
 
 var certificates = require('../data/certificates')
 
@@ -53,48 +49,35 @@ function registrationRef (orgId, year) {
   return 'R' + ((year - 1) % 100) + 'EP' + (hash(orgId + '-reg-ref-' + year) % 9000000000 + 1000000000)
 }
 
-// A previous year's final outcome. Mostly granted; now and then refused, or
-// granted then cancelled.
-function registrationOutcome (orgId, year) {
-  var n = hash(orgId + '-reg-outcome-' + year) % 10
-  return n === 0 ? 'Refused' : (n === 1 ? 'Cancelled' : 'Granted')
-}
-
 // family: the record on the page and its re-submissions, decisions applied.
+// One list, newest first. Every previous year ends granted; now and then
+// a year also has an accepted re-submission. A re-submission shows the
+// original's producer registration number: the data's -R1 suffix is only a key.
 function registrationHistory (family, tagClasses) {
   var record = family[0]
   var orgId = String(record.orgId)
   var year = parseInt(record.year, 10)
-  var current = new Date(record.date)
 
-  var currentYear = family.map(function (row) {
+  var rows = family.map(function (row) {
     return entry({
       year: year,
-      ref: row.refNumber,
+      ref: String(row.refNumber).replace(/-R\d+$/, ''),
+      resubmission: !!row.originalRef || /-R\d+$/.test(row.refNumber),
       status: row.displayStatus || row.registrationStatus
     }, new Date(row.date), tagClasses)
   })
 
-  // A re-submission only follows a granted or refused original.
-  var lastYearOutcome = registrationOutcome(orgId, year - 1)
-  if (hasOlderYearResubmission(orgId, 'reg') && lastYearOutcome !== 'Cancelled') {
-    currentYear.push(entry({
-      year: year - 1,
-      ref: registrationRef(orgId, year - 1) + '-R1',
-      status: 'Pending'
-    }, seededDate(orgId + '-reg-older', new Date(year, 0, 1), new Date(current - 86400000)), tagClasses))
-  }
-
-  var previousYears = []
   for (var y = year - 1; y >= year - PREVIOUS_YEARS; y--) {
-    previousYears.push(entry({
-      year: y,
-      ref: registrationRef(orgId, y),
-      status: registrationOutcome(orgId, y)
-    }, seededDate(orgId + '-reg-date-' + y, new Date(y, 0, 1), new Date(y, 5, 30)), tagClasses))
+    var ref = registrationRef(orgId, y)
+    var granted = seededDate(orgId + '-reg-date-' + y, new Date(y, 0, 1), new Date(y, 5, 30))
+    rows.push(entry({ year: y, ref: ref, status: 'Granted' }, granted, tagClasses))
+    if (hash(orgId + '-reg-resub-' + y) % 2 === 0) {
+      rows.push(entry({ year: y, ref: ref, resubmission: true, status: 'Accepted' },
+        seededDate(orgId + '-reg-resub-date-' + y, new Date(granted.getTime() + 86400000), new Date(y, 11, 31)), tagClasses))
+    }
   }
 
-  return { currentYear: newestFirst(currentYear), previousYears: newestFirst(previousYears) }
+  return newestFirst(rows)
 }
 
 // ------------------------------------------
@@ -138,6 +121,7 @@ function packagingHistory (submission, tagClasses) {
     var lastPeriods = periodsFor(submission.typeLabel, year - 1)
     currentYear.push(entry({
       period: lastPeriods[lastPeriods.length - 1],
+      resubmission: true,
       status: 'Pending'
     }, seededDate(orgId + '-pd-older', new Date(current.getFullYear(), 0, 1), new Date(current - 86400000)), tagClasses))
   }
@@ -153,7 +137,7 @@ function packagingHistory (submission, tagClasses) {
     })
   }
 
-  return { currentYear: newestFirst(currentYear), previousYears: newestFirst(previousYears) }
+  return newestFirst(currentYear.concat(previousYears))
 }
 
 module.exports = {

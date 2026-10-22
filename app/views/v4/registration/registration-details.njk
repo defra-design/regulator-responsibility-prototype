@@ -308,22 +308,25 @@
       {% set summaryRows = baseRows %}
     {% endif %}
 
-    {{ govukSummaryList({
-      card: {
-        title: {
-          text: "Submission details"
-        }
-      },
-      rows: summaryRows
-    }) }}
-
+    {# The card shell is written out so the submission history sits inside
+       the card, under the submission's rows. #}
     {% from "v4/macros/submission-history/macro.njk" import submissionHistory %}
-    {{ submissionHistory({
-      currentYear: history.currentYear,
-      previousYears: history.previousYears,
-      showReference: true,
-      downloadHref: downloadUrl
-    }) }}
+    <div class="govuk-summary-card">
+      <div class="govuk-summary-card__title-wrapper">
+        <h2 class="govuk-summary-card__title">Submission details</h2>
+      </div>
+      <div class="govuk-summary-card__content">
+        {{ govukSummaryList({
+          rows: summaryRows
+        }) }}
+
+        {{ submissionHistory({
+          rows: history,
+          showReference: true,
+          downloadHref: downloadUrl
+        }) }}
+      </div>
+    </div>
 
     {# The card shell is written out rather than passed to the macro so the
        offline payment box sits inside the card, as it does on the live

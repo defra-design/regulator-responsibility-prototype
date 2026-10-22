@@ -230,8 +230,7 @@
 
     {% from "v4/macros/submission-history/macro.njk" import submissionHistory %}
     {{ submissionHistory({
-      currentYear: history.currentYear,
-      previousYears: history.previousYears,
+      rows: history,
       downloadHref: downloadUrl
     }) }}
 

@@ -1,16 +1,13 @@
 {#
   Historical submissions on the registration and packaging data details pages,
-  in a details component under the submission's own download. Split as CSoC's
-  details page is: Current year, then Previous years (final outcome only).
-  Each row has a Download and no link to a page. shortcut: every row
+  in a details component: one list, most recent submission first. Each row has a Download and no link to a page. shortcut: every row
   downloads the one sample file (downloadHref), as no record holds its own;
   give rows an href once the data has per-submission files.
 
   Params
-    currentYear      required  rows from lib/v4/submission-history.js, newest first
-    previousYears    required  rows as above
+    rows             required  rows from lib/v4/submission-history.js, newest first
     showReference    optional  true for registration: Relevant year and
-                               Application reference columns; otherwise
+                               Producer registration number columns; otherwise
                                Submission period (packaging data)
     downloadHref     required  the file each row downloads
 #}
@@ -18,49 +15,48 @@
 {% from "govuk/components/table/macro.njk" import govukTable %}
 {% from "govuk/components/tag/macro.njk" import govukTag %}
 
-{% set _head = [{ text: "Relevant year" }, { text: "Application reference" }] if params.showReference else [{ text: "Submission period" }] %}
+{% set _head = [{ text: "Relevant year" }, { text: "Producer registration number" }] if params.showReference else [{ text: "Submission period" }] %}
 {% set _head = (_head.push(
   { text: "Date submitted" },
-  { text: "Submission status" },
+  { text: "Submission type" },
+  { text: "Submission status" }
+), _head) %}
+{% set _head = (_head.push(
   { html: '<span class="govuk-visually-hidden">Download</span>' }
 ), _head) %}
 
 {% set historyHtml %}
-  {% for section in [
-    { heading: "Current year", rows: params.currentYear },
-    { heading: "Previous years", rows: params.previousYears }
-  ] %}
-    <h3 class="govuk-heading-s">{{ section.heading }}</h3>
-    {% if section.rows and section.rows.length > 0 %}
-      {% set tableRows = [] %}
-      {% for entry in section.rows %}
-        {% set label = entry.ref if params.showReference else entry.period %}
-        {% set statusTagHtml %}{{ govukTag({ text: entry.status, classes: entry.statusClass }) }}{% endset %}
-        {% set downloadHtml %}<a class="govuk-link govuk-link--no-visited-state" href="{{ params.downloadHref }}" download>Download<span class="govuk-visually-hidden"> for {{ label }}</span></a>{% endset %}
-        {% set row = [{ text: entry.year }, { text: entry.ref }] if params.showReference else [{ text: entry.period }] %}
-        {% set row = (row.push(
-          { text: entry.date },
-          { html: statusTagHtml },
-          { html: downloadHtml }
-        ), row) %}
-        {% set tableRows = (tableRows.push(row), tableRows) %}
-      {% endfor %}
-      <div class="moj-scrollable-pane" role="region" tabindex="0">
-        {{ govukTable({
-          caption: section.heading,
-          captionClasses: "govuk-visually-hidden",
-          firstCellIsHeader: true,
-          head: _head,
-          rows: tableRows
-        }) }}
-      </div>
-    {% else %}
-      <p class="govuk-body"><span class="app-empty-state">No data</span></p>
-    {% endif %}
-  {% endfor %}
+  {% if params.rows and params.rows.length > 0 %}
+    {% set tableRows = [] %}
+    {% for entry in params.rows %}
+      {% set label = entry.ref if params.showReference else entry.period %}
+      {% set statusTagHtml %}{{ govukTag({ text: entry.status, classes: entry.statusClass }) }}{% endset %}
+      {% set downloadHtml %}<a class="govuk-link govuk-link--no-visited-state" href="{{ params.downloadHref }}" download>Download<span class="govuk-visually-hidden"> for {{ label }}</span></a>{% endset %}
+      {% set row = [{ text: entry.year }, { text: entry.ref }] if params.showReference else [{ text: entry.period }] %}
+      {% set row = (row.push(
+        { text: entry.date },
+        { text: "Re-submission" if entry.resubmission else "New" },
+        { html: statusTagHtml }
+      ), row) %}
+      {% set row = (row.push({ html: downloadHtml }), row) %}
+      {% set tableRows = (tableRows.push(row), tableRows) %}
+    {% endfor %}
+    <div class="moj-scrollable-pane" role="region" tabindex="0">
+      {{ govukTable({
+        caption: "Submission history",
+        captionClasses: "govuk-visually-hidden",
+        firstCellIsHeader: true,
+        head: _head,
+        rows: tableRows
+      }) }}
+    </div>
+  {% else %}
+    <p class="govuk-body"><span class="app-empty-state">No data</span></p>
+  {% endif %}
 {% endset %}
 
 {{ govukDetails({
   summaryText: "Submission history",
+  classes: "govuk-!-margin-top-6",
   html: historyHtml
 }) }}
