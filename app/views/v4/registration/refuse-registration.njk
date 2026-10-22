@@ -17,7 +17,7 @@
 {% from "govuk/components/character-count/macro.njk" import govukCharacterCount %}
 
 {% block pageTitle %}
-  {{ "Error: " if errors }}Refuse registration - {{ submission.orgName }} - GOV.UK
+  {{ "Error: " if errors }}{{ "Reject re-submission" if submission.isResubmission else "Refuse registration" }} - {{ submission.orgName }} - GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -41,19 +41,22 @@
       <form class="form" method="post" action="refuse-registration">
         <input type="hidden" name="ref" value="{{ ref }}">
 
+        {# Rejecting a re-submission leaves the original standing, so the
+           hint about re-submitting and paying again is for originals only. #}
+        {% set refuseHint = undefined if submission.isResubmission else {
+          html: "If you refuse this submission, the organisation will need to re-submit their application and pay any associated fee."
+        } %}
         {{ govukCharacterCount({
           name: "refuse-reason",
           id: "refuse-reason",
           maxlength: 500,
           value: reason,
           label: {
-            text: "Why are you refusing this registration submission?",
+            text: "Why are you rejecting this re-submission?" if submission.isResubmission else "Why are you refusing this registration submission?",
             classes: "govuk-label--l",
             isPageHeading: true
           },
-          hint: {
-            html: "If you refuse this submission, the organisation will need to re-submit their application and pay any associated fee."
-          },
+          hint: refuseHint,
           errorMessage: errors.refuseReason if errors
         }) }}
 

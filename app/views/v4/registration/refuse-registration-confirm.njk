@@ -13,7 +13,7 @@
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  {{ "Error: " if errors }}Refuse registration - {{ submission.orgName }} - GOV.UK
+  {{ "Error: " if errors }}{{ "Reject re-submission" if submission.isResubmission else "Refuse registration" }} - {{ submission.orgName }} - GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -41,7 +41,7 @@
           name: "confirm-refuse",
           fieldset: {
             legend: {
-              text: "Are you sure you want to refuse this registration application?",
+              text: "Are you sure you want to reject this re-submission?" if submission.isResubmission else "Are you sure you want to refuse this registration application?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }

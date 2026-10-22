@@ -72,14 +72,14 @@
         <div class="govuk-grid-column-two-thirds">
           {% set grantBannerHtml %}
             <h3 class="govuk-notification-banner__heading">
-              {{ submission.orgName }}'s submission has been granted
+              {% if submission.isResubmission %}{{ submission.orgName }}'s re-submission has been accepted{% else %}{{ submission.orgName }}'s submission has been granted{% endif %}
             </h3>
             <p class="govuk-body">The organisation has been notified by email.</p>
           {% endset %}
           {{ govukNotificationBanner({
             html: grantBannerHtml,
             type: "success",
-            titleText: "Submission has been granted"
+            titleText: "Re-submission has been accepted" if submission.isResubmission else "Submission has been granted"
           }) }}
         </div>
       </div>
@@ -88,14 +88,14 @@
         <div class="govuk-grid-column-two-thirds">
           {% set refuseBannerHtml %}
             <h3 class="govuk-notification-banner__heading">
-              {{ submission.orgName }}'s registrationsubmission has been refused
+              {% if submission.isResubmission %}{{ submission.orgName }}'s re-submission has been rejected{% else %}{{ submission.orgName }}'s registrationsubmission has been refused{% endif %}
             </h3>
             <p class="govuk-body">The organisation has been notified by email.</p>
           {% endset %}
           {{ govukNotificationBanner({
             html: refuseBannerHtml,
             type: "error",
-            titleText: "Submission has been refused"
+            titleText: "Re-submission has been rejected" if submission.isResubmission else "Submission has been refused"
           }) }}
         </div>
       </div>
@@ -353,9 +353,11 @@
        Logic carried from the allocation mirror's action buttons. #}
     {% if allocation.canDecide %}
     <div class="govuk-button-group">
+      {# A re-submission is accepted or rejected; only an original is granted
+         or refused. #}
       {% if submission.displayStatus !== "Granted" and submission.displayStatus !== "Accepted" %}
         {{ govukButton({
-          text: "Grant registration",
+          text: "Accept re-submission" if submission.isResubmission else "Grant registration",
           href: detailsBase + "/grant-registration?ref=" + submission.refNumber
         }) }}
       {% endif %}
@@ -368,7 +370,7 @@
 
       {% if submission.displayStatus !== "Granted" and submission.displayStatus !== "Accepted" %}
         {{ govukButton({
-          text: "Refuse registration",
+          text: "Reject re-submission" if submission.isResubmission else "Refuse registration",
           classes: "govuk-button--warning",
           href: detailsBase + "/refuse-registration?ref=" + submission.refNumber
         }) }}

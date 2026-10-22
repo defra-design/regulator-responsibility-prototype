@@ -13,7 +13,7 @@
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  {{ "Error: " if errors }}Grant registration - {{ submission.orgName }} - GOV.UK
+  {{ "Error: " if errors }}{{ "Accept re-submission" if submission.isResubmission else "Grant registration" }} - {{ submission.orgName }} - GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -41,7 +41,7 @@
           name: "confirm-grant",
           fieldset: {
             legend: {
-              text: "Are you sure you want to grant this registration?",
+              text: "Are you sure you want to accept this re-submission?" if submission.isResubmission else "Are you sure you want to grant this registration?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }

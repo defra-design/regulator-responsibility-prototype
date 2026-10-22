@@ -1914,7 +1914,7 @@ function registerCdpMigrationRoutes (router) {
     var reason = (req.body['refuse-reason'] || '').trim()
 
     if (!reason) {
-      var errText = 'Enter why you are refusing this registration'
+      var errText = match.record.isResubmission ? 'Enter why you are rejecting this re-submission' : 'Enter why you are refusing this registration'
       return renderDecision(res, 'refuse-registration', match, {
         summary: [{ text: errText, href: '#refuse-reason' }],
         refuseReason: { text: errText }
