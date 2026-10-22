@@ -406,8 +406,11 @@ function createAllocation (config) {
     return {
       allocatedToName: assignee ? nameFor(assignee) : null,
       isMine: !!assignee && assignee === user.id,
-      // The admin user can decide any case; a basic user only their own.
-      canDecide: isAdmin(req) || (!!assignee && assignee === user.id)
+      // Anyone who can open a case can decide it, a basic user included on a
+      // case someone else holds (decided 22 October 2026): people work from
+      // their own queue, so this is a rare edge case, and every action is
+      // recorded with who took it.
+      canDecide: true
     }
   }
 

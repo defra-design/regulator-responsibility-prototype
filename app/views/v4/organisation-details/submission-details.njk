@@ -286,8 +286,8 @@
        nothing wired up there is no status at all, so the warning and the
        buttons still render — the point of this build is that the whole
        design can be read against the live screenshot. #}
-    {# 2.1: the decision is gated by allocation — the admin user can decide any
-       case, a basic user only one assigned to them (allocation.canDecide). #}
+    {# 2.1: anyone who can open the case can decide it, a basic user included
+       (allocation.canDecide). #}
     {% if (not submission.displayStatus or submission.displayStatus == "Pending") and allocation.canDecide %}
       {# Warning text, a deliberate departure from the live page, which renders
          this as a grey-bar inset (screenshot, 22 September 2026). Option 2

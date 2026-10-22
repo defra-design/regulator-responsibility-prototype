@@ -2150,8 +2150,8 @@ function registerCdpMigrationRoutes (router) {
   // the repo has to the live page. Accept posts straight from the details page
   // with no confirmation, as in v1 and on the live service's two buttons.
   // A delegated person waits for the approved person on the same request.
-  // The page shows Accept and Reject only to the admin user or the assigned
-  // basic user; the routes hold to the same rule.
+  // The page and the routes share one rule for who may decide
+  // (allocation canDecide): anyone who can open the request.
   function cannotDecide (personId, req) {
     var request = findRequest(personId, req)
     return !request || !apAllocation.detailLocals(req, request.id).canDecide

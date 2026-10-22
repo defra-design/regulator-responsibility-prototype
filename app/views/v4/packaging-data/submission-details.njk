@@ -234,8 +234,8 @@
       downloadHref: downloadUrl
     }) }}
 
-    {# 2.1: the decision is gated by allocation — the admin user can decide any
-       case, a basic user only one assigned to them (allocation.canDecide). #}
+    {# 2.1: anyone who can open the case can decide it, a basic user included
+       (allocation.canDecide). #}
     {% if submission.displayStatus == "Pending" and allocation.canDecide %}
       {# Warning text, a deliberate departure from the live page, which renders
          this as a grey-bar inset (screenshot, cdp-option-2-packaging-data-details-gaps/

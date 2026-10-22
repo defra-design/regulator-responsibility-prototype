@@ -93,24 +93,23 @@
         "text": "The details page records who took each action and when, as CSoC does: “Granted by” (or Queried, Refused, Accepted, Rejected, Cancelled) with the date and reason, and an Activity timeline of the submission and each decision. It records actions, not who holds the submission.",
         "source": "Prototype: /v4/registration/registration-details, built 22 October 2026, following the CSoC details page (/v4/certificates-of-compliance/admin-user/certificate-details); team decision 22 October 2026 to record actions rather than the holder's name",
         "sourceKind": "grounded"
+      },
+      {
+        "type": "meets",
+        "text": "Anyone who can open a submission can decide it, including a basic user on a submission someone else holds, for example from search. People work from their own queue, so this is a rare case, and every decision is recorded with who took it.",
+        "source": "Team decision 22 October 2026; prototype app/lib/v4/allocation-layer.js detailLocals (canDecide)",
+        "sourceKind": "grounded"
       }
     ],
     "missing": [],
-    "change": [
+    "change": [],
+    "explore": [
       {
-        "type": "change",
-        "text": "A basic user can open a submission that someone else holds, for example from search, but it shows no Grant, Query or Refuse buttons: only the admin user and the person holding it can decide it. The team agreed a basic user is not blocked from opening such a case. Confirm whether that means view only, as now, or that they can decide it too.",
-        "source": "memory/project-allocation-workload-and-decided-cases.md (21 October 2026: a basic user opening a case that is not theirs is not blocked); prototype app/lib/v4/allocation-layer.js detailLocals (canDecide)",
+        "type": "explore",
+        "text": "Team workload, and a basic user's To action and Completed lists, show one producer type tab at a time (large producers, small producers, scheme large or scheme small), so someone with work in more than one has to switch tabs. Open question: in England people work in teams on each process, but the devolved nations do not, so confirm whether to keep separate large and small producer tabs or show large and small together.",
+        "source": "Team view 22 October 2026; memory/project-allocation-workload-and-decided-cases.md (workload is everything assigned, within the producer type)",
         "sourceKind": "grounded"
       },
-      {
-        "type": "change",
-        "text": "Team workload shows everything assigned to each person, by status, but only for the producer type tab being viewed (large producers, small producers, scheme large or scheme small), as agreed. Pending is the figure that matters for allocating. A basic user's To action and Completed lists are split the same way, so someone with work in more than one producer type has to switch tabs to see it all.",
-        "source": "memory/project-allocation-workload-and-decided-cases.md (21 October 2026: workload is everything assigned, within the producer type); user needs CWM-17 and CWM-20 in app/docs/caseworking/research/_user-needs.json",
-        "sourceKind": "grounded"
-      }
-    ],
-    "explore": [
       {
         "type": "explore",
         "text": "The current service filters by relevant year (2025 to 2027); Option 2.1 has no relevant year filter. Relevant year mostly shows which submissions are for older reporting years, so the need to filter by it is weak. Keep a relevant year filter as a design option.",
@@ -227,9 +226,9 @@
               "sourceKind": "grounded"
             },
             {
-              "type": "change",
-              "text": "Team workload shows everything assigned to each person, by status, but only for the producer type tab being viewed (large producers, small producers, scheme large or scheme small), as agreed. Pending is the figure that matters for allocating. A basic user's To action and Completed lists are split the same way, so someone with work in more than one producer type has to switch tabs to see it all.",
-              "source": "memory/project-allocation-workload-and-decided-cases.md (21 October 2026: workload is everything assigned, within the producer type); user needs CWM-17 and CWM-20 in app/docs/caseworking/research/_user-needs.json",
+              "type": "explore",
+              "text": "Team workload, and a basic user's To action and Completed lists, show one producer type tab at a time (large producers, small producers, scheme large or scheme small), so someone with work in more than one has to switch tabs. Open question: in England people work in teams on each process, but the devolved nations do not, so confirm whether to keep separate large and small producer tabs or show large and small together.",
+              "source": "Team view 22 October 2026; memory/project-allocation-workload-and-decided-cases.md (workload is everything assigned, within the producer type)",
               "sourceKind": "grounded"
             },
             {
