@@ -856,7 +856,7 @@ const DOCS_TOPIC_GROUPS = [
           'cdp-option-2-1-registration-side-by-side',
           'cdp-option-2-1-packaging-data-side-by-side',
           'cdp-option-2-1-approved-people-side-by-side',
-          'submission-history-resubmissions'
+          'resubmissions-display'
         ],
         // Docs about one journey that live in cdp-across-journeys, filed
         // under that journey's section without moving them (their URLs stay).
@@ -876,7 +876,8 @@ const DOCS_TOPIC_GROUPS = [
 
 // Old doc filename -> new filename, for docs whose file was renamed.
 const DOCS_RENAMED = {
-  'cdp-option-2-journeys': 'regulator-journeys'
+  'cdp-option-2-journeys': 'regulator-journeys',
+  'submission-history-resubmissions': 'resubmissions-display'
 };
 
 // member slug -> group slug, built once from the list above.
