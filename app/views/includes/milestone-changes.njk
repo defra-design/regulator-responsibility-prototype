@@ -40,7 +40,7 @@
           {% for change in changes %}
             <li class="govuk-!-margin-bottom-2">
               <span class="govuk-body-s govuk-!-font-weight-bold">{{ change.date | displayDate }}</span><br>
-              {% if change.type and _typeLabels[change.type] %}<span class="govuk-!-display-inline-block govuk-!-margin-bottom-1"><strong class="govuk-tag {{ _typeColours[change.type] }} govuk-!-font-size-16">{{ _typeLabels[change.type] }}</strong></span><br>{% endif %}{% if change.hasRecord %}<a class="govuk-link" href="/changes/{{ change.slug }}">{{ change.title }}</a>{% else %}<span class="govuk-body-s">{{ change.title }}</span>{% endif %}
+              {% if change.type and _typeLabels[change.type] %}<span class="govuk-!-display-inline-block govuk-!-margin-right-1"><strong class="govuk-tag {{ _typeColours[change.type] }} govuk-!-font-size-16">{{ _typeLabels[change.type] }}</strong></span> {% endif %}{% if change.hasRecord %}<a class="govuk-link govuk-!-font-size-16" href="/changes/{{ change.slug }}">{{ change.title }}</a>{% else %}<span class="govuk-!-font-size-16">{{ change.title }}</span>{% endif %}
             </li>
           {% endfor %}
         </ul>
