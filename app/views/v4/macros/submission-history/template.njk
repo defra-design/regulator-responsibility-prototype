@@ -1,6 +1,6 @@
 {#
   Historical submissions on the registration and packaging data details pages,
-  in its own "Submission history" summary card, always shown: one list, most recent submission first. Each row has a Download and no link to a page. shortcut: every row
+  in its own "Previous submissions" summary card, always shown: one list, most recent submission first. Each row has a Download and no link to a page. shortcut: every row
   downloads the one sample file (downloadHref), as no record holds its own;
   give rows an href once the data has per-submission files.
 
@@ -42,7 +42,7 @@
     {% endfor %}
     <div class="moj-scrollable-pane" role="region" tabindex="0">
       {{ govukTable({
-        caption: "Submission history",
+        caption: "Previous submissions",
         captionClasses: "govuk-visually-hidden",
         firstCellIsHeader: true,
         head: _head,
@@ -58,7 +58,7 @@
    summary list rows, not a table. #}
 <div class="govuk-summary-card">
   <div class="govuk-summary-card__title-wrapper">
-    <h2 class="govuk-summary-card__title">Submission history</h2>
+    <h2 class="govuk-summary-card__title">Previous submissions</h2>
   </div>
   <div class="govuk-summary-card__content">
     {{ historyHtml | safe }}

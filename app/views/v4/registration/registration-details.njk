@@ -47,6 +47,14 @@
 {% endset %}
 
 {% block content %}
+{# A blank case note: the summary goes at the top of the page, as on CSoC;
+   the activity component shows the message by the note field. #}
+{% if commentError %}
+  {{ govukErrorSummary({
+    titleText: "There is a problem",
+    errorList: [{ text: "Enter a note", href: "#comment-text" }]
+  }) }}
+{% endif %}
 
 {# These two are set inside the block on purpose. The kit injects the govuk and
    moj macros into the layout this page extends, and that scope reaches a
@@ -347,10 +355,11 @@
     })
   }}
 
-    {# Activity, as on CSoC: who took each action and when. No note form:
-       a note passes between people as the reason on a query. #}
-    {% set wf = { activityHeading: "Activity" } %}
-    {% set showNoteForm = false %}
+    {# Submission history, CSoC's component: every submission and decision in
+       the case, with who took it, and the case notes, newest first. Notes
+       are shared by an original and its re-submissions. #}
+    {% set wf = { idParam: "ref" } %}
+    {% set recordId = submission.refNumber %}
     {% set showViewColumn = true %}
     <div class="govuk-!-margin-bottom-8">
       {% include "v4/includes/allocation/activity.njk" %}

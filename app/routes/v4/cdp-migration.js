@@ -1888,7 +1888,9 @@ function registerCdpMigrationRoutes (router) {
       querySuccess: querySuccess,
       refuseSuccess: refuseSuccess,
       cancelSuccess: cancelSuccess,
-      activity: registrationActivity(req, historyFamily, submission.refNumber),
+      activity: registrationActivity(req, historyFamily, submission.refNumber, { notesKey: registrationNotesKey(submission.refNumber) }),
+      addCommentUrl: REG_DETAILS_BASE + '/add-note',
+      commentError: takeCaseNoteError(req, registrationNotesKey(submission.refNumber)),
       activityLabels: REGISTRATION_ACTIVITY_LABELS,
       version: version
     })
@@ -1901,6 +1903,62 @@ function registerCdpMigrationRoutes (router) {
   // left out; the query reason is how a note passes between people.
   // opts (packaging data): overrides, statusOf, urlFor in place of
   // registration's.
+  // Case notes, as on CSoC: one append-only list per case, shared by an
+  // original and its re-submissions. Key: 'registration:<original ref>' or
+  // 'packaging:<ref>'.
+  var CASE_NOTES = 'a21-case-notes'
+  var CASE_NOTE_ERROR = 'a21-case-note-error'
+
+  function addCaseNote (req, key, text) {
+    var user = req.session.data.currentUser || {}
+    var bag = req.session.data[CASE_NOTES] || {}
+    bag[key] = (bag[key] || []).concat([{ author: user.name || 'Unknown user', text: text, timestamp: new Date().toISOString() }])
+    req.session.data[CASE_NOTES] = bag
+  }
+
+  function caseNoteItems (req, key) {
+    return ((req.session.data[CASE_NOTES] || {})[key] || []).map(function (n) {
+      var d = new Date(n.timestamp)
+      var date = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' })
+      var time = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Europe/London' })
+      return { kind: 'note', author: n.author, text: n.text, timestamp: n.timestamp, dateText: date, timeText: displayTime(time), sortTime: d.getTime() }
+    })
+  }
+
+  // Read-and-clear the one-time "empty note" flag for this case.
+  function takeCaseNoteError (req, key) {
+    var hit = req.session.data[CASE_NOTE_ERROR] === key
+    if (hit) delete req.session.data[CASE_NOTE_ERROR]
+    return hit
+  }
+
+  // POST a note, then back to the page it was added on.
+  function noteRoute (path, keyFor, urlFor) {
+    router.post(BASE + path, function (req, res) {
+      var ref = req.body.ref
+      var text = String(req.body['comment-text'] || '').trim()
+      var key = keyFor(ref)
+      if (!key) return res.redirect(REG_LIST_URL)
+      if (!text) {
+        req.session.data[CASE_NOTE_ERROR] = key
+        // To the top, where the error summary takes focus and links to the note.
+        return res.redirect(urlFor(ref))
+      }
+      addCaseNote(req, key, text)
+      res.redirect(urlFor(ref) + '#case-notes')
+    })
+  }
+
+  function registrationNotesKey (ref) {
+    var match = findRegistrationByRef(ref)
+    return match ? 'registration:' + (match.record.originalRef || match.record.refNumber) : null
+  }
+
+  noteRoute('/registration/add-note', registrationNotesKey, function (ref) { return detailsUrlFor(ref) })
+  noteRoute('/packaging-data/add-note', function (ref) { return findPackagingByRef(ref) ? 'packaging:' + ref : null }, function (ref) {
+    return '/' + version + BASE + '/packaging-data/submission-details?ref=' + encodeURIComponent(ref)
+  })
+
   function registrationActivity (req, rows, currentRef, opts) {
     opts = opts || {}
     var overrides = opts.overrides || getStatusOverrides(req)
@@ -1932,6 +1990,7 @@ function registerCdpMigrationRoutes (router) {
         if (seeded) add(prefix + seeded.action.toLowerCase(), seeded)
       }
     })
+    if (opts.notesKey) items = items.concat(caseNoteItems(req, opts.notesKey))
     return items.sort(function (a, b) { return b.sortTime - a.sortTime })
   }
 
@@ -2481,8 +2540,11 @@ function registerCdpMigrationRoutes (router) {
       activity: registrationActivity(req, [submission], ref, {
         overrides: getPackagingOverrides(req),
         statusOf: function (r) { return r.packagingStatus },
-        urlFor: pdDetailsUrlFor
+        urlFor: pdDetailsUrlFor,
+        notesKey: 'packaging:' + ref
       }),
+      addCommentUrl: PD_DETAILS_BASE + '/add-note',
+      commentError: takeCaseNoteError(req, 'packaging:' + ref),
       activityLabels: PACKAGING_ACTIVITY_LABELS,
       acceptSuccess: acceptSuccess,
       rejectSuccess: rejectSuccess,

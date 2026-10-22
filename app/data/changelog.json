@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-22T11:57:17.698Z",
+  "generatedAt": "2026-10-22T13:06:18.229Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -5847,6 +5847,149 @@
     "cdp-migration-option-2-1": [
       {
         "slug": null,
+        "title": "fix(v4): drop the packaging data \"last 6 months\" line; basic users never self-assign",
+        "body": "Why regulators named the live service's \"actioned submissions for the last\n6 months\" line, and the cut-off behind it, as out of date and a pain, and\nthis list holds every submission. The line is removed from the packaging\ndata list; the heading keeps the same space above the search.\n\nAlso records, in CLAUDE.md, that basic users never assign themselves work\nor browse unassigned submissions: only the admin user allocates. The\npackaging side by side flags on both now meet.",
+        "date": "2026-10-22",
+        "isoDate": "2026-10-22T13:41:54+01:00",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "d4c7ce86afdf7a7116ef3e07a141c14e15ae7e40",
+            "shortSha": "d4c7ce8",
+            "subject": "fix(v4): drop the packaging data \"last 6 months\" line; basic users never self-assign",
+            "isoDate": "2026-10-22T13:41:54+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d4c7ce86afdf7a7116ef3e07a141c14e15ae7e40"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(v4): resubmission required on packaging data, and search alike everywhere",
+        "body": "Why a rejected packaging data submission did not show whether a\nresubmission is required, which the current service shows, and search\nbehaved differently in each workflow.\n\n- A rejected packaging data submission now shows \"Resubmission required\"\n  (Yes or No) after the reason for rejection, the answer from the reject\n  page, as the live service does. Rejections already in the data show Yes.\n- Registration and packaging data search now match CSoC: every result links\n  to its submission, says its producer type and submission type, and the\n  admin user sees who holds it with a single-case Assign or Unassign.\n  Packaging data search covers both producer types, as registration's\n  covers all four.\n- Packaging side by side: those two flags meet; the year or period filter\n  becomes a design exploration (a filter pattern that works with the tabs\n  and allocation).",
+        "date": "2026-10-22",
+        "isoDate": "2026-10-22T13:37:36+01:00",
+        "fileCount": 7,
+        "commits": [
+          {
+            "sha": "07c5d00f8bbfa7522b271df1c3699ac8f7e5ff7f",
+            "shortSha": "07c5d00",
+            "subject": "feat(v4): resubmission required on packaging data, and search alike everywhere",
+            "isoDate": "2026-10-22T13:37:36+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/07c5d00f8bbfa7522b271df1c3699ac8f7e5ff7f"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(v4): packaging data details follow registration's allocation approach",
+        "body": "Why packaging data should work the same way as registration for admin and\nbasic users. Its details page now opens Submission details with\n\"Submission type\" (First submission or Re-submission) and \"Submission\nstatus\", says who accepted or rejected it and when (decisions already in\nthe data get a seeded basic user and date), and has an Activity timeline of\nthe submission and each decision, with no note form and space below it.\nProducer-level allocation, the Submission type column, a basic user\ndeciding any case and To action oldest first already apply. The packaging\nside by side flags on activity, deciding and the holder now meet or are\nremoved.",
+        "date": "2026-10-22",
+        "isoDate": "2026-10-22T13:25:01+01:00",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "927a6efa909d7ebdef73e30d4a1a79936f4e45d8",
+            "shortSha": "927a6ef",
+            "subject": "feat(v4): packaging data details follow registration's allocation approach",
+            "isoDate": "2026-10-22T13:25:01+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/927a6efa909d7ebdef73e30d4a1a79936f4e45d8"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(v4): a basic user's To action list opens oldest first",
+        "body": "Why a basic user works their queue in the order submissions arrived (user\nneed CWM-13), while the admin user wants new, unallocated work at the top.\nTo action now opens oldest first, with the date column's sort arrow to\nmatch, in registration, packaging data, approved people and organisation\ndetails. Admin lists and Completed stay newest first. The side by sides'\nsort flags now meet in registration, packaging data and approved people.",
+        "date": "2026-10-22",
+        "isoDate": "2026-10-22T13:23:14+01:00",
+        "fileCount": 11,
+        "commits": [
+          {
+            "sha": "c5c2f8356c3ca273e7a008343e7e6124e8ce576d",
+            "shortSha": "c5c2f83",
+            "subject": "feat(v4): a basic user's To action list opens oldest first",
+            "isoDate": "2026-10-22T13:23:14+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c5c2f8356c3ca273e7a008343e7e6124e8ce576d"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(v4): a basic user can decide a case someone else holds",
+        "body": "Why most people only ever work from their own queue, so a basic user\nopening someone else's case is a rare edge case with little risk, and every\ndecision is recorded with who took it. Anyone who can open a registration,\npackaging data, organisation details or approved person case can now\ndecide it. In the registration side by side that flag now meets, and the\nproducer type tabs flag becomes a design exploration: keep separate large\nand small producer tabs, or combine them, as England works in teams per\nprocess and the devolved nations do not.",
+        "date": "2026-10-22",
+        "isoDate": "2026-10-22T13:19:54+01:00",
+        "fileCount": 7,
+        "commits": [
+          {
+            "sha": "d37428c6bfcc5d0207ab8d2b9651c17de1d575a0",
+            "shortSha": "d37428c",
+            "subject": "feat(v4): a basic user can decide a case someone else holds",
+            "isoDate": "2026-10-22T13:19:54+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d37428c6bfcc5d0207ab8d2b9651c17de1d575a0"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "style(v4): space below the Activity table on registration details",
+        "body": "",
+        "date": "2026-10-22",
+        "isoDate": "2026-10-22T13:05:53+01:00",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "cb7d84a2c93b4f114878493c0df2df17a046ec4e",
+            "shortSha": "cb7d84a",
+            "subject": "style(v4): space below the Activity table on registration details",
+            "isoDate": "2026-10-22T13:05:53+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/cb7d84a2c93b4f114878493c0df2df17a046ec4e"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(v4): a granted registration offers only Cancel registration",
+        "body": "Why once a registration is granted there is nothing to query; the only\naction left is to cancel it. Query registration now drops away with Grant\nand Refuse on a granted original, and on an accepted re-submission, which\nis never cancelled, so it has no actions.",
+        "date": "2026-10-22",
+        "isoDate": "2026-10-22T13:04:48+01:00",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "444eef912c36982e6488b8542b0ce9db2a8a9ef3",
+            "shortSha": "444eef9",
+            "subject": "feat(v4): a granted registration offers only Cancel registration",
+            "isoDate": "2026-10-22T13:04:48+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/444eef912c36982e6488b8542b0ce9db2a8a9ef3"
+          }
+        ]
+      },
+      {
+        "slug": "submission-type-column",
+        "title": "content(v4): \"First submission\" instead of \"New\" for Submission type",
+        "body": "Why \"New\" read as recent, but a submission marked New may have arrived\nmonths ago. What it means is the first submission, the one before any\nre-submissions. Content designer's recommendation: \"First submission\",\nbeside \"Re-submission\", under the same \"Submission type\" heading. Changed\nin the registration and packaging data lists, the Submission details card,\nthe submission history, the \"How we display re-submissions\" doc and the two\nchange records (screenshots retaken). Approved people's Application type\nkeeps New and Change: there New means a new organisation enrolling.",
+        "date": "2026-10-22",
+        "isoDate": "2026-10-22T12:57:20+01:00",
+        "fileCount": 14,
+        "commits": [
+          {
+            "sha": "bd2f610d18e25c23bbe90aad1fde162ba761586f",
+            "shortSha": "bd2f610",
+            "subject": "content(v4): \"First submission\" instead of \"New\" for Submission type",
+            "isoDate": "2026-10-22T12:57:20+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/bd2f610d18e25c23bbe90aad1fde162ba761586f"
+          },
+          {
+            "sha": "db90fd6814102e10e66d7ef7bdbe626aa332547a",
+            "shortSha": "db90fd6",
+            "subject": "feat(v4): Submission type column on registration, packaging and people lists",
+            "isoDate": "2026-10-22T08:12:24+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/db90fd6814102e10e66d7ef7bdbe626aa332547a"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "feat(v4): one linked Activity across an original and its re-submissions",
         "body": "Why the activity can be shared even though each submission is viewed,\naccepted and rejected on its own page. An original's page and each of its\nre-submissions' pages now show the same Activity: every submission and\ndecision in the family, newest first. Events from another submission link\nto its page (\"View submission\", as on CSoC); deciding stays on each\nsubmission's own page, which keeps its own type, status and \"by\" rows.",
         "date": "2026-10-22",
@@ -6054,23 +6197,6 @@
         ]
       },
       {
-        "slug": "submission-type-column",
-        "title": "feat(v4): Submission type column on registration, packaging and people lists",
-        "body": "Why caseworkers could not tell a re-submission from a new submission in the\nlists. Option 5 from the re-submissions design options: a \"Submission type\"\ncolumn reading New or Re-submission, just before Assigned to (admin status\ntabs) or Status (Assigned to me, To action, Completed). Approved people\ncall it \"Application type\", New or Change, replacing the old Type column.\nRecords-only tabs (Cancelled) don't get it.",
-        "date": "2026-10-22",
-        "isoDate": "2026-10-22T08:12:24+01:00",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "db90fd6814102e10e66d7ef7bdbe626aa332547a",
-            "shortSha": "db90fd6",
-            "subject": "feat(v4): Submission type column on registration, packaging and people lists",
-            "isoDate": "2026-10-22T08:12:24+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/db90fd6814102e10e66d7ef7bdbe626aa332547a"
-          }
-        ]
-      },
-      {
         "slug": null,
         "title": "feat(v4): each regulator's pools hold only its own nation's producers",
         "body": "Why: a regulator only regulates producers in its own nation, so the\nEnvironment Agency's lists should not offer Scottish, Welsh or Northern\nIrish producers to review or assign (team decision, 21 October 2026).\nEvery v4 pool now reads through inRegulatorPool(): registration, packaging\ndata, approved people (as a transfer), certificates and the regulator\nindex dashboard counts. The data has no nation field, so\nlib/v4/regulator-nation.js works it out from the company number prefix and\nthe registered address's postcode. Both v4 personas are Environment\nAgency, so the pool is England. v3 is unchanged.",
@@ -6261,125 +6387,6 @@
             "subject": "fix(v4): open the admin certificates list at the top of the page",
             "isoDate": "2026-10-19T14:25:17+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4ec1df11542d802ebc73e4e7264f50854f00b831"
-          }
-        ]
-      },
-      {
-        "slug": "v4-regulator-index-revert-to-list",
-        "title": "feat(v4): regulator index back to option 2's list; search and cards become a design option",
-        "body": "Why the search-and-cards layout (option C) is set aside for now; the\n2.1 index goes back to option 2's list of services, word for word.\nOption C stays at regulator-index--search-cards, listed under the Option\n2.1 card's index page variants.",
-        "date": "2026-10-19",
-        "isoDate": "2026-10-19T11:29:11+01:00",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "25db5494c8d56d8985ceabf48fbc302ee956f517",
-            "shortSha": "25db549",
-            "subject": "feat(v4): regulator index back to option 2's list; search and cards become a design option",
-            "isoDate": "2026-10-19T11:29:11+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/25db5494c8d56d8985ceabf48fbc302ee956f517"
-          }
-        ]
-      },
-      {
-        "slug": "v4-cdp-migration",
-        "title": "feat(v4): move Option 2.1 out of v3 into its own v4 version",
-        "body": "Why v3 was carrying two products: CSoC main and the CDP migration with\nallocation. Every allocation change touched both. v4 is now the CDP\nmigration's own cut, free to evolve, while v3 stays as the CSoC source\nof truth.\n\n- v3/cdp-migration__allocation/ flattened into v4/ (/v3/cdp-migration__allocation/x\n  now /v4/x, old URLs 301). README becomes v4/VERSION.md.\n- v4 owns its templates, layout, Sass (.v4), router, routes, CSoC\n  allocation factory and allocation libs (app/lib/v4/). It shares only\n  data, decisions (lib/state) and chrome plumbing with v3.\n- Rendered <main> of all 358 Option 2.1 pages is unchanged in v4; every\n  other v3 page is unchanged.\n- Homepage: Option 2.1 card points at v4 and gains a CSoC fold-out (the\n  stable allocation links and requirements from Iteration 2); its\n  variants fold-out is \"Index page\". Iteration 2 keeps only exploration.",
-        "date": "2026-10-16",
-        "isoDate": "2026-10-16T14:52:01+01:00",
-        "fileCount": 110,
-        "commits": [
-          {
-            "sha": "aa9a19ebc4679c1b8c6affcb7d0fc233429a109c",
-            "shortSha": "aa9a19e",
-            "subject": "feat(v4): move Option 2.1 out of v3 into its own v4 version",
-            "isoDate": "2026-10-16T14:52:01+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/aa9a19ebc4679c1b8c6affcb7d0fc233429a109c"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(packaging): one source for packaging data rows",
-        "body": "Why caseworking packaging allocation and CDP migration options 2 and\n2.1 each kept a copy of which records are packaging submissions and how\ntheir status is read. app/lib/data/packaging.js now holds both; each\njourney adds its own display on top.\n\nChecked: packaging pages identical in the snapshot comparison;\ncheck:journeys passes.",
-        "date": "2026-10-16",
-        "isoDate": "2026-10-16T11:23:08+01:00",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "39453308752306f7202709af8070dd8c4a8768f4",
-            "shortSha": "3945330",
-            "subject": "refactor(packaging): one source for packaging data rows",
-            "isoDate": "2026-10-16T11:23:08+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/39453308752306f7202709af8070dd8c4a8768f4"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(registration): re-submissions are their own submissions, Accepted or Rejected",
-        "body": "Why one registration record stood for both an original and its\nre-submission, cancelled registrations still carried re-submissions, and\na re-submission's decision was Granted. Decided 16 Oct 2026: every\nsubmission is its own row in the UI; a re-submission follows a Granted\nor Refused original and is itself Pending, Queried, Accepted or\nRejected; nothing follows a cancelled registration.\n\n- Data (scripts/resubmissions-own-rows.js): the five re-submissions are\n  nested under their Granted original (reference <original>-R1, dated a\n  month later); three records with nothing re-submitted are their\n  Granted original; the cancelled -C records lose their re-submission.\n  Also removes the originalStatus the organisation join had copied onto\n  332 new registrations, which made option 2's filter variants count\n  them all as re-submissions (now 5).\n- lib/data/registrations.js lists each re-submission as its own row\n  after its original, and gives the original its latest re-submission's\n  status. Every registration journey reads it.\n- An Accepted re-submission sits in the Granted tab and a Rejected one\n  in Refused, tagged Accepted / Rejected. Granting or refusing a\n  re-submission records Accepted or Rejected, in every journey.\n- Detail pages offer decisions on a re-submission's own page, not on\n  its original's: no Grant or Refuse on anything Granted or Accepted.\n\nHow a re-submission row is marked in a list is left to the open\nre-submissions-with-allocation design options.\n\nChecked: packaging data pages unchanged; registration Granted tabs gain\nthe 5 new rows; check:data re-submission checks pass; check:journeys\ngains three re-submission checks.",
-        "date": "2026-10-16",
-        "isoDate": "2026-10-16T11:19:18+01:00",
-        "fileCount": 12,
-        "commits": [
-          {
-            "sha": "122dcc4b3d5a1314b634299481cf2e75414c1820",
-            "shortSha": "122dcc4",
-            "subject": "feat(registration): re-submissions are their own submissions, Accepted or Rejected",
-            "isoDate": "2026-10-16T11:19:18+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/122dcc4b3d5a1314b634299481cf2e75414c1820"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(registration): one row per submission, decisions shared across journeys",
-        "body": "Why caseworking registration allocation listed a compliance scheme as one\nrow with the scheme's own status, which matched neither of its size\nsubmissions in 13 of 24 schemes, so it disagreed with CDP migration\noption 2; and every registration journey kept its own decisions, one of\nthem (registration details) reading a store nothing wrote to.\n\nDecided 16 Oct 2026: a scheme's large and small registrations are\nseparate submissions in separate windows, so each is its own row.\n\n- app/lib/data/registrations.js builds the rows for every journey, in\n  option 2's four lanes; options 2 and 2.1 and caseworking all read it.\n- Caseworking registration allocation gets option 2's four-lane\n  sub-navigation (Direct producers: Large / Small, Compliance schemes:\n  Large / Small), and opens a scheme submission by its -L/-S reference.\n- Grant, query and refuse in caseworking, options 2 and 2.1 write the\n  shared registration store; registration details reads it by\n  reference number.\n\nChecked: per lane, caseworking and option 2 list the same references\n(except option 2's Cancelled tab, which caseworking does not have); all\n48 scheme submissions open in caseworking; check:journeys gains three\nregistration checks, which a fresh session fails as it should.",
-        "date": "2026-10-16",
-        "isoDate": "2026-10-16T11:06:56+01:00",
-        "fileCount": 9,
-        "commits": [
-          {
-            "sha": "990f333760eb73503f9ead697465172bbb70668a",
-            "shortSha": "990f333",
-            "subject": "feat(registration): one row per submission, decisions shared across journeys",
-            "isoDate": "2026-10-16T11:06:56+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/990f333760eb73503f9ead697465172bbb70668a"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v3): option 2.1 and auto-accept share decisions with every journey",
-        "body": "Why the team decided on 16 Oct 2026 that option 2.1 and the auto-accept\nexploration should share decisions too, not only data.\n\n- Option 2.1's packaging and application decisions use the shared stores\n  in app/lib/state/decisions.js; its certificates use main's\n  mvp-coc-status-overrides. Allocation state stays 2.1's own (a21-*).\n- Auto-accept's accept and cancel decisions are main's.\n\ncheck:journeys gains a 2.1 and an auto-accept check. A fresh session\nholds no decisions, so no page renders differently.",
-        "date": "2026-10-16",
-        "isoDate": "2026-10-16T10:51:25+01:00",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "55e520826a9b7553642bb8392d597208da0b62e3",
-            "shortSha": "55e5208",
-            "subject": "feat(v3): option 2.1 and auto-accept share decisions with every journey",
-            "isoDate": "2026-10-16T10:51:25+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/55e520826a9b7553642bb8392d597208da0b62e3"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(coc): one set of CSoC components for main, allocation and options 2/2.1",
-        "body": "Why allocation/ held copies of main's details body, action buttons,\naccept/cancel/check pages and email preview that differed only in their\nURLs, so every change to main had to be made twice. Variants now extend\nthe existing component instead of copying it.\n\n- detail-body.njk is the one details body: allocation sets showActivity\n  (Activity timeline instead of \"Current year\") and journeyBase\n- detail-action-buttons.njk and main's action pages follow journeyBase,\n  defaulting to main; allocation and 2.1 pages extend main's\n- allocation's email preview includes main's; dead copies deleted\n- both producer-type sub-navs now use the mojSubNavigation macro\n- main's cancel page title now names the document type (\"Cancel\n  certificate\"), which it was missing\n\nIncludes, not macros: each renders once per page and reads the page's\nroute data. Rendered HTML diffed before/after on 586 details/action\npages and 84 list pages: identical apart from the title fix.\n\nAdds the variants rule to CLAUDE.md and the component audit doc.",
-        "date": "2026-10-16",
-        "isoDate": "2026-10-16T10:50:44+01:00",
-        "fileCount": 25,
-        "commits": [
-          {
-            "sha": "e5815e37a2f00d1ad698bdbcd053b8fc43e7ac93",
-            "shortSha": "e5815e3",
-            "subject": "refactor(coc): one set of CSoC components for main, allocation and options 2/2.1",
-            "isoDate": "2026-10-16T10:50:44+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e5815e37a2f00d1ad698bdbcd053b8fc43e7ac93"
           }
         ]
       }
