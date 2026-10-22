@@ -177,6 +177,9 @@ function allocationListLocals (allocation, req, rows, laneValue, statusTabs, sor
   ;['mineTab', 'toActionTab', 'completedTab'].forEach(function (key) {
     locals[key] = buildTab(locals[key].data.slice().sort(sort))
   })
+  // A basic user works their queue oldest first (user need CWM-13); the
+  // admin user's lists stay newest first, to catch new unallocated work.
+  locals.toActionTab = buildTab(locals.toActionTab.data.slice().reverse())
   var isAdmin = allocationLayer.isAdmin(req)
   locals.activeTab = normaliseTab(req.query.tab,
     isAdmin ? ['mine'].concat(statusTabs) : ['to-action', 'completed'],

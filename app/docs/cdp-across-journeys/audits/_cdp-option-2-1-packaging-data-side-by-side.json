@@ -33,6 +33,12 @@
         "text": "Packaging data is allocated by producer, and a producer goes to whoever holds its registration, so a re-submission will stay with that basic user. The sample data has no packaging re-submissions yet.",
         "source": "Prototype: app/lib/v4/allocation-layer.js (familyKeyOf, afterSave) and the registration and packaging data allocation in app/routes/v4/cdp-migration.js, built 22 October 2026; app/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log.html PKG-01",
         "sourceKind": "grounded"
+      },
+      {
+        "type": "meets",
+        "text": "The admin user's lists open newest first, so new work that is not yet allocated is at the top; a basic user's To action list opens oldest first, so they work in the right order (user need CWM-13).",
+        "source": "Team decision 22 October 2026; user need CWM-13 in app/docs/caseworking/research/_user-needs.json; prototype allocationListLocals in app/routes/v4/cdp-migration.js",
+        "sourceKind": "grounded"
       }
     ],
     "missing": [
@@ -73,12 +79,6 @@
         "text": "The details page does not say who holds the submission, and a basic user on someone else’s case gets no buttons and no reason why.",
         "source": "User needs log, CWM-16",
         "sourceKind": "inferred"
-      },
-      {
-        "type": "change",
-        "text": "Lists open newest first; the user needs ask for oldest first.",
-        "source": "User needs log, CWM-13",
-        "sourceKind": "grounded"
       }
     ]
   },
@@ -123,9 +123,9 @@
               "sourceKind": "grounded"
             },
             {
-              "type": "change",
-              "text": "The list opens newest first; the current service opens oldest first, which is the order the user needs say to work in.",
-              "source": "User needs log, CWM-13; current-service screen",
+              "type": "meets",
+              "text": "The admin user's lists open newest first, so new work that is not yet allocated is at the top; a basic user's To action list opens oldest first, so they work in the right order (user need CWM-13).",
+              "source": "Team decision 22 October 2026; user need CWM-13 in app/docs/caseworking/research/_user-needs.json; prototype allocationListLocals in app/routes/v4/cdp-migration.js",
               "sourceKind": "grounded"
             },
             {
@@ -178,9 +178,9 @@
               "sourceKind": "inferred"
             },
             {
-              "type": "change",
-              "text": "To action opens newest first, though the allocation requirements say the basic user list sorts oldest first.",
-              "source": "Allocation roles and requirements, coverage of CWM-11, CWM-14",
+              "type": "meets",
+              "text": "A basic user's To action list opens oldest first, so they work on submissions in the right order (user need CWM-13).",
+              "source": "Team decision 22 October 2026; user need CWM-13 in app/docs/caseworking/research/_user-needs.json; prototype allocationListLocals in app/routes/v4/cdp-migration.js",
               "sourceKind": "grounded"
             }
           ]

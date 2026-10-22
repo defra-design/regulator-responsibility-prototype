@@ -55,7 +55,7 @@
             <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="none">Organisation</th>
             {# descending must match the route's newest-first sort — MoJ's
                sortable table honours aria-sort on init, it does not re-sort. #}
-            <th class="govuk-table__header" scope="col" aria-sort="descending" data-type="date">Date submitted</th>
+            <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if id == 'to-action' else 'descending' }}" data-type="date">Date submitted</th>
             <th class="govuk-table__header" scope="col" aria-sort="none">Applications</th>
             {{ alloc.headTrail(kind, "Application type") }}
           </tr>
