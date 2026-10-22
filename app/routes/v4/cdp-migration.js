@@ -1869,19 +1869,17 @@ function registerCdpMigrationRoutes (router) {
       querySuccess: querySuccess,
       refuseSuccess: refuseSuccess,
       cancelSuccess: cancelSuccess,
-      // On an original with re-submissions, the "by" rows and the Activity
-      // follow the latest re-submission, the one now being decided.
-      latestResubmission: decided.filter(function (r) { return r.isResubmission }).slice(-1)[0] || null,
-      activity: registrationActivity(req, submission.isResubmission ? [submission] : decided),
+      // Each submission's Activity is its own: an original and its
+      // re-submission are separate records.
+      activity: registrationActivity(req, [submission]),
       activityLabels: REGISTRATION_ACTIVITY_LABELS,
       version: version
     })
   })
 
-  // The registration's Activity: when each submission arrived, then each
-  // decision with who took it, newest first. On an original, its
-  // re-submissions' actions are in it too. Assignment is not an action, so
-  // it is left out; the query reason is how a note passes between people.
+  // A submission's Activity: when it arrived, then each decision with who
+  // took it, newest first. Assignment is not an action, so it is left out;
+  // the query reason is how a note passes between people.
   function registrationActivity (req, rows) {
     var items = []
     function add (event, e) {

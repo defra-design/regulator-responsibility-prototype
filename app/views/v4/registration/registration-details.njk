@@ -58,11 +58,6 @@
   text: submission.displayStatus,
   classes: submission.displayStatusClass
 }) }}{% endset %}
-
-{% set resubmissionStatusHtml %}{{ govukTag({
-  text: submission.resubmissionStatus,
-  classes: (submission.resubmissionStatusColour | tagColourClass)
-}) }}{% endset %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
 
@@ -246,11 +241,9 @@
       }
     ] %}
 
-    {# Who granted, queried or refused it, and when. On an original with a
-       re-submission, these follow the latest re-submission: that is the
-       decision in play (none yet while it is pending). #}
-    {% set _acted = latestResubmission if submission.resubmissionStatus else submission %}
-    {% if _acted and _acted.actionedBy %}
+    {# Who granted, queried or refused this submission, and when. #}
+    {% set _acted = submission %}
+    {% if _acted.actionedBy %}
       {% set _ = baseRows.push({
         key: { text: _acted.actionVerb + " by" },
         value: { text: _acted.actionedBy }
@@ -298,18 +291,17 @@
       {% endif %}
     {% endif %}
 
-    {# Led by what kind of submission this is and its status. An original
-       with a re-submission is about the re-submission now in play, so it
-       shows that one's type and status; the history shows the original's. #}
-    {% set _isResub = submission.isResubmission or submission.resubmissionStatus %}
+    {# Led by what kind of submission this is and its own status. An original
+       stays its own record even after a re-submission arrives: granted is
+       still granted and valid. The re-submission is in the history. #}
     {% set summaryRows = [
       {
         key: { text: "Submission type" },
-        value: { text: "Re-submission" if _isResub else "New" }
+        value: { text: "Re-submission" if submission.isResubmission else "New" }
       },
       {
         key: { text: "Submission status" },
-        value: { html: (resubmissionStatusHtml if submission.resubmissionStatus else submissionStatusHtml) | safe }
+        value: { html: submissionStatusHtml | safe }
       }
     ] %}
     {% for row in baseRows %}
