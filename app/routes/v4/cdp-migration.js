@@ -596,11 +596,14 @@ function applyStatusOverride (req, refNumber, status, reason) {
 // user, a few days after it was submitted. Activity records actions, never
 // who merely holds the case, so this is not the holder.
 var REG_DECIDED_STATUSES = ['Queried', 'Granted', 'Refused', 'Accepted', 'Rejected', 'Cancelled']
+var PD_DECIDED_STATUSES = ['Accepted', 'Rejected']
 var seedHash = require('../../lib/data/certificates').previousYearsHash
 var SEED_MONTHS = require('../../lib/data/certificates').MONTH_NAMES
 
-function seededDecision (row) {
-  if (REG_DECIDED_STATUSES.indexOf(row.registrationStatus) === -1) return null
+// status: the row's own status, the registration status when not given.
+function seededDecision (row, status) {
+  status = status || row.registrationStatus
+  if (REG_DECIDED_STATUSES.indexOf(status) === -1) return null
   var submitted = new Date(row.date)
   if (isNaN(submitted)) return null
   var people = allocationLayer.basicUsers()
@@ -611,7 +614,7 @@ function seededDecision (row) {
   var date = at.getDate() + ' ' + SEED_MONTHS[at.getMonth()] + ' ' + at.getFullYear()
   var time = (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm
   return {
-    action: row.registrationStatus,
+    action: status,
     by: people.length ? people[h % people.length].name : 'Unknown user',
     date: date,
     time: time,
@@ -749,7 +752,13 @@ function withPackagingOverrides (rows, req) {
   var bag = getPackagingOverrides(req)
   return rows.map(function (row) {
     var override = bag[row.refNumber]
-    if (!override) return row
+    if (!override) {
+      // Decisions already in the data get a seeded decider, as registration's do.
+      var seeded = row.actionedBy || PD_DECIDED_STATUSES.indexOf(row.packagingStatus) === -1 ? null : seededDecision(row, row.packagingStatus)
+      return seeded
+        ? Object.assign({}, row, { actionedBy: seeded.by, actionVerb: seeded.action, actionStamp: seeded.stamp })
+        : row
+    }
     return Object.assign({}, row, {
       packagingStatus: override.status,
       displayStatus: override.status,
@@ -1883,7 +1892,12 @@ function registerCdpMigrationRoutes (router) {
   // Events from another submission link to it, as CSoC's do; deciding stays
   // on each submission's own page. Assignment is not an action, so it is
   // left out; the query reason is how a note passes between people.
-  function registrationActivity (req, rows, currentRef) {
+  // opts (packaging data): overrides, statusOf, urlFor in place of
+  // registration's.
+  function registrationActivity (req, rows, currentRef, opts) {
+    opts = opts || {}
+    var overrides = opts.overrides || getStatusOverrides(req)
+    var urlFor = opts.urlFor || detailsUrlFor
     var items = []
     var viewUrl = null
     function add (event, e) {
@@ -1899,15 +1913,15 @@ function registerCdpMigrationRoutes (router) {
       })
     }
     rows.forEach(function (row) {
-      viewUrl = row.refNumber === currentRef ? null : detailsUrlFor(row.refNumber)
+      viewUrl = row.refNumber === currentRef ? null : urlFor(row.refNumber)
       var prefix = row.isResubmission ? 'resubmission-' : ''
       add(prefix + 'submitted', { date: row.date, time: row.time })
-      var override = getStatusOverrides(req)[row.refNumber]
+      var override = overrides[row.refNumber]
       var entries = (override && override.historyEntries) || []
       if (entries.length) {
         entries.forEach(function (e) { add(prefix + String(e.action).toLowerCase(), e) })
       } else {
-        var seeded = seededDecision(row)
+        var seeded = seededDecision(row, opts.statusOf ? opts.statusOf(row) : null)
         if (seeded) add(prefix + seeded.action.toLowerCase(), seeded)
       }
     })
@@ -2420,6 +2434,15 @@ function registerCdpMigrationRoutes (router) {
       '&tab=' + String(submission.displayStatus || 'Pending').toLowerCase()
   }
 
+  var PACKAGING_ACTIVITY_LABELS = {
+    submitted: 'Packaging data submitted',
+    accepted: 'Accepted packaging data',
+    rejected: 'Rejected packaging data',
+    'resubmission-submitted': 'Re-submission submitted',
+    'resubmission-accepted': 'Accepted re-submission',
+    'resubmission-rejected': 'Rejected re-submission'
+  }
+
   router.get(BASE + '/packaging-data/submission-details', function (req, res) {
     var row = findPackagingByRef(req.query.ref)
     if (!row) return res.redirect(PD_LIST_URL)
@@ -2444,6 +2467,13 @@ function registerCdpMigrationRoutes (router) {
       downloadUrl: '/public/submission-files/packaging-data/' +
         (PACKAGING_EXAMPLE_FILES[submission.typeLabel] || PACKAGING_EXAMPLE_FILES['Large producer']),
       history: submissionHistory.packagingHistory(submission, PACKAGING_TAG_CLASSES),
+      // Who took each action and when, as on registration.
+      activity: registrationActivity(req, [submission], ref, {
+        overrides: getPackagingOverrides(req),
+        statusOf: function (r) { return r.packagingStatus },
+        urlFor: pdDetailsUrlFor
+      }),
+      activityLabels: PACKAGING_ACTIVITY_LABELS,
       acceptSuccess: acceptSuccess,
       rejectSuccess: rejectSuccess,
       version: version

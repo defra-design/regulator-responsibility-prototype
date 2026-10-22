@@ -130,10 +130,16 @@
         ]
     }) }}
 
+    {# Led by what kind of submission this is and its own status, as on
+       registration. #}
     {% set baseRows = [
       {
+        key: { text: "Submission type" },
+        value: { text: "Re-submission" if submission.isResubmission else "First submission" }
+      },
+      {
         key: {
-          text: "Status"
+          text: "Submission status"
         },
         value: {
           html: submissionStatusHtml | safe
@@ -233,6 +239,14 @@
       rows: history,
       downloadHref: downloadUrl
     }) }}
+
+    {# Activity, as on registration: who took each action and when. #}
+    {% set wf = { activityHeading: "Activity" } %}
+    {% set showNoteForm = false %}
+    {% set showViewColumn = true %}
+    <div class="govuk-!-margin-bottom-8">
+      {% include "v4/includes/allocation/activity.njk" %}
+    </div>
 
     {# 2.1: anyone who can open the case can decide it, a basic user included
        (allocation.canDecide). #}

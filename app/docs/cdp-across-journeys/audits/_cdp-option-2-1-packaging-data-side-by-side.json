@@ -39,6 +39,18 @@
         "text": "The admin user's lists open newest first, so new work that is not yet allocated is at the top; a basic user's To action list opens oldest first, so they work in the right order (user need CWM-13).",
         "source": "Team decision 22 October 2026; user need CWM-13 in app/docs/caseworking/research/_user-needs.json; prototype allocationListLocals in app/routes/v4/cdp-migration.js",
         "sourceKind": "grounded"
+      },
+      {
+        "type": "meets",
+        "text": "The details page records who accepted or rejected the submission and when, and an Activity timeline lists the submission and each decision, as on registration. It records actions, not who holds the submission; there is no separate note form.",
+        "source": "Prototype: /v4/packaging-data/submission-details, built 22 October 2026, following registration details; team decision 22 October 2026 to record actions rather than the holder's name",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "meets",
+        "text": "Anyone who can open a submission can accept or reject it, including a basic user on a submission someone else holds, as any regulator user can today. Every decision is recorded with who took it.",
+        "source": "Team decision 22 October 2026; prototype app/lib/v4/allocation-layer.js detailLocals (canDecide)",
+        "sourceKind": "grounded"
       }
     ],
     "missing": [
@@ -53,18 +65,6 @@
         "text": "There is no filter by submission year or period, which the current service has.",
         "source": "Current-service screen (08-list-filtered-year-2026); RPD regulators’ pain points (rpd-regulators-pain-points), #9",
         "sourceKind": "grounded"
-      },
-      {
-        "type": "missing",
-        "text": "A basic user cannot accept or reject a submission not assigned to them, which any regulator user can do today.",
-        "source": "Current-service screen (details-pending)",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "missing",
-        "text": "No comments, case notes or activity on the submission, and no hint of who last worked on the producer.",
-        "source": "User needs log, CWM-03, CWM-19, CWM-24; Allocation roles and requirements, TL-04, CW-04",
-        "sourceKind": "grounded"
       }
     ],
     "change": [
@@ -73,12 +73,6 @@
         "text": "Search results do not link to the submission or show its assignee.",
         "source": "User needs log, CWM-02",
         "sourceKind": "grounded"
-      },
-      {
-        "type": "change",
-        "text": "The details page does not say who holds the submission, and a basic user on someone else’s case gets no buttons and no reason why.",
-        "source": "User needs log, CWM-16",
-        "sourceKind": "inferred"
       }
     ]
   },
