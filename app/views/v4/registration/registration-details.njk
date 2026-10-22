@@ -256,20 +256,23 @@
       }
     ] %}
 
-    {# Who granted, queried or refused it, and when — held in session. #}
-    {% if submission.actionedBy %}
+    {# Who granted, queried or refused it, and when. On an original with a
+       re-submission, these follow the latest re-submission: that is the
+       decision in play (none yet while it is pending). #}
+    {% set _acted = latestResubmission if submission.resubmissionStatus else submission %}
+    {% if _acted and _acted.actionedBy %}
       {% set _ = baseRows.push({
-        key: { text: submission.actionVerb + " by" },
-        value: { text: submission.actionedBy }
+        key: { text: _acted.actionVerb + " by" },
+        value: { text: _acted.actionedBy }
       }) %}
       {% set _ = baseRows.push({
-        key: { text: submission.actionVerb + " date" },
-        value: { text: submission.actionStamp }
+        key: { text: _acted.actionVerb + " date" },
+        value: { text: _acted.actionStamp }
       }) %}
-      {% if submission.actionReason %}
+      {% if _acted.actionReason %}
         {% set _ = baseRows.push({
           key: { text: "Reason" },
-          value: { text: submission.actionReason }
+          value: { text: _acted.actionReason }
         }) %}
       {% endif %}
     {% endif %}

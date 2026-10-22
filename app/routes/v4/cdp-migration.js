@@ -1869,16 +1869,20 @@ function registerCdpMigrationRoutes (router) {
       querySuccess: querySuccess,
       refuseSuccess: refuseSuccess,
       cancelSuccess: cancelSuccess,
-      activity: registrationActivity(req, submission),
-      activityLabels: registrationActivityLabels(submission),
+      // On an original with re-submissions, the "by" rows and the Activity
+      // follow the latest re-submission, the one now being decided.
+      latestResubmission: decided.filter(function (r) { return r.isResubmission }).slice(-1)[0] || null,
+      activity: registrationActivity(req, submission.isResubmission ? [submission] : decided),
+      activityLabels: REGISTRATION_ACTIVITY_LABELS,
       version: version
     })
   })
 
-  // The registration's Activity: when it was submitted, then each decision
-  // with who took it, newest first. Assignment is not an action, so it is
-  // left out; the query reason is how a note passes between people.
-  function registrationActivity (req, submission) {
+  // The registration's Activity: when each submission arrived, then each
+  // decision with who took it, newest first. On an original, its
+  // re-submissions' actions are in it too. Assignment is not an action, so
+  // it is left out; the query reason is how a note passes between people.
+  function registrationActivity (req, rows) {
     var items = []
     function add (event, e) {
       items.push({
@@ -1891,15 +1895,18 @@ function registerCdpMigrationRoutes (router) {
         sortTime: new Date((e.date || '') + ' ' + (e.time || '')).getTime() || 0
       })
     }
-    add('submitted', { date: submission.date, time: submission.time })
-    var override = getStatusOverrides(req)[submission.refNumber]
-    var entries = (override && override.historyEntries) || []
-    if (entries.length) {
-      entries.forEach(function (e) { add(String(e.action).toLowerCase(), e) })
-    } else {
-      var seeded = seededDecision(submission)
-      if (seeded) add(seeded.action.toLowerCase(), seeded)
-    }
+    rows.forEach(function (row) {
+      var prefix = row.isResubmission ? 'resubmission-' : ''
+      add(prefix + 'submitted', { date: row.date, time: row.time })
+      var override = getStatusOverrides(req)[row.refNumber]
+      var entries = (override && override.historyEntries) || []
+      if (entries.length) {
+        entries.forEach(function (e) { add(prefix + String(e.action).toLowerCase(), e) })
+      } else {
+        var seeded = seededDecision(row)
+        if (seeded) add(prefix + seeded.action.toLowerCase(), seeded)
+      }
+    })
     return items.sort(function (a, b) { return b.sortTime - a.sortTime })
   }
 
@@ -1913,17 +1920,16 @@ function registerCdpMigrationRoutes (router) {
     return h12 + (min ? ':' + (min < 10 ? '0' : '') + min : '') + (h < 12 ? 'am' : 'pm')
   }
 
-  function registrationActivityLabels (submission) {
-    var thing = submission.isResubmission ? 're-submission' : 'registration'
-    return {
-      submitted: submission.isResubmission ? 'Re-submission submitted' : 'Registration submitted',
-      queried: 'Queried ' + thing,
-      granted: 'Granted registration',
-      refused: 'Refused registration',
-      accepted: 'Accepted re-submission',
-      rejected: 'Rejected re-submission',
-      cancelled: 'Cancelled registration'
-    }
+  var REGISTRATION_ACTIVITY_LABELS = {
+    submitted: 'Registration submitted',
+    queried: 'Queried registration',
+    granted: 'Granted registration',
+    refused: 'Refused registration',
+    cancelled: 'Cancelled registration',
+    'resubmission-submitted': 'Re-submission submitted',
+    'resubmission-queried': 'Queried re-submission',
+    'resubmission-accepted': 'Accepted re-submission',
+    'resubmission-rejected': 'Rejected re-submission'
   }
 
   function detailsUrlFor (refNumber) {
