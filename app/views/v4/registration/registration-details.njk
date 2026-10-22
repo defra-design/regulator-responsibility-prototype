@@ -187,8 +187,8 @@
         ]
     }) }}
 
-    {# With a re-submission present, this row is the status of the submission it
-       replaced — labelled so the two statuses cannot be read as one. #}
+    {# The submission's status. With a re-submission present it is dropped
+       below, as Resubmission status leads and the history shows this one. #}
     {% set baseRows = [
       {
         key: {
@@ -319,8 +319,10 @@
           }
         }
       ] %}
+      {# The original's own status row is left out: the submission history
+         shows it, next to the re-submission. #}
       {% for row in baseRows %}
-        {% set _ = summaryRows.push(row) %}
+        {% if not loop.first %}{% set _ = summaryRows.push(row) %}{% endif %}
       {% endfor %}
     {% else %}
       {% set summaryRows = baseRows %}
