@@ -2,8 +2,9 @@
 // Historical submissions on the registration and packaging data details pages
 // ============================================
 //
-// One list per page, most recent submission first: every submission in the
-// current cycle, re-submissions included, then earlier years.
+// One list per page, most recent submission first: every other submission in
+// the current cycle, re-submissions included, then earlier years. The
+// submission on the page is left out, as its details are already above.
 //
 // The data holds only the current year, so earlier years are seeded on
 // orgId, as buildPreviousCertificates does for CSoC: each organisation keeps a stable history.
@@ -49,16 +50,19 @@ function registrationRef (orgId, year) {
   return 'R' + ((year - 1) % 100) + 'EP' + (hash(orgId + '-reg-ref-' + year) % 9000000000 + 1000000000)
 }
 
-// family: the record on the page and its re-submissions, decisions applied.
+// family: the original and its re-submissions, decisions applied.
+// currentRef: the submission on the page, left out of the list.
 // One list, newest first. Every previous year ends granted; now and then
 // a year also has an accepted re-submission. A re-submission shows the
 // original's producer registration number: the data's -R1 suffix is only a key.
-function registrationHistory (family, tagClasses) {
+function registrationHistory (family, currentRef, tagClasses) {
   var record = family[0]
   var orgId = String(record.orgId)
   var year = parseInt(record.year, 10)
 
-  var rows = family.map(function (row) {
+  var rows = family.filter(function (row) {
+    return row.refNumber !== currentRef
+  }).map(function (row) {
     return entry({
       year: year,
       ref: String(row.refNumber).replace(/-R\d+$/, ''),
@@ -104,10 +108,8 @@ function packagingHistory (submission, tagClasses) {
   var year = parseInt((period.match(/(20\d\d)/) || [])[1], 10) || (parseInt(submission.year, 10) - 1)
   var current = new Date(submission.date)
 
-  var currentYear = [entry({
-    period: period,
-    status: submission.displayStatus || submission.packagingStatus
-  }, current, tagClasses)]
+  // The submission on the page is left out: its details are already above.
+  var currentYear = []
 
   // Reporting the second half means the first half of the year is in.
   if (period.indexOf('July to December') === 0 && submission.typeLabel !== 'Small producer') {

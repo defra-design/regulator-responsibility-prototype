@@ -1817,7 +1817,7 @@ function registerCdpMigrationRoutes (router) {
       detailsBase: REG_DETAILS_BASE,
       listUrl: REG_LIST_URL,
       downloadUrl: '/public/submission-files/organisation-details/' + fileName,
-      history: submissionHistory.registrationHistory(historyFamily, REGISTRATION_TAG_CLASSES),
+      history: submissionHistory.registrationHistory(historyFamily, submission.refNumber, REGISTRATION_TAG_CLASSES),
       grantSuccess: grantSuccess,
       querySuccess: querySuccess,
       refuseSuccess: refuseSuccess,
