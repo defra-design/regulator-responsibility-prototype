@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>Component audit playbook</title>
+  <meta name="description" content="A playbook any team can run on its own service to list the components it uses, find duplicates, deviations and misuse, and return results in one shared format so teams can be compared.">
+  <meta name="artifact-type" content="guidance">
+  <meta name="artifact-date" content="2026-10-22">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    /* Self-contained: this file is shared with other teams, so it must read well opened on its own, without the prototype's stylesheet. */
+    body { margin: 0; font-family: Arial, sans-serif; background: #fff; }
+    .govuk-width-container { max-width: 960px; margin: 0 auto; padding: 0 15px; }
+    .govuk-skip-link:not(:focus) { position: absolute; left: -9999px; }
+    .govuk-phase-banner { padding: 10px 0; border-bottom: 1px solid #b1b4b6; font-size: 16px; }
+    .moj-side-navigation__list { list-style: none; padding: 0; }
+    .pb { font-family: Arial, sans-serif; color: #0b0c0c; font-size: 19px; line-height: 1.4; }
+    .pb h1 { font-size: 48px; line-height: 1.05; margin: 0 0 30px; }
+    .pb h2 { font-size: 32px; margin: 0 0 20px; }
+    .pb h3 { font-size: 24px; margin: 40px 0 15px; }
+    .pb p, .pb ul, .pb ol { margin: 0 0 20px; }
+    .pb li { margin-bottom: 5px; }
+    .pb a { color: #1d70b8; }
+    .pb .caption { color: #505a5f; font-size: 24px; display: block; margin-bottom: 5px; }
+    .pb .lede { font-size: 24px; }
+    .pb section { margin-bottom: 60px; }
+    .pb table { width: 100%; border-collapse: collapse; margin-bottom: 30px; font-size: 16px; }
+    .pb caption { text-align: left; font-weight: 700; font-size: 19px; margin-bottom: 10px; }
+    .pb thead tr { background: #f3f2f1; }
+    .pb th, .pb td { padding: 10px; border-bottom: 1px solid #b1b4b6; text-align: left; vertical-align: top; }
+    .pb pre { background: #f3f2f1; padding: 16px 18px; overflow: auto; font-size: 14px; line-height: 1.4; max-height: 420px; margin: 0 0 10px; }
+    .pb code { font-family: monospace; font-size: 0.9em; overflow-wrap: anywhere; }
+    .pb td { overflow-wrap: anywhere; }
+    .pb .scroll { overflow-x: auto; }
+
+    /* The workflow: two lanes, team steps then central steps. */
+    .pb .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 0 0 15px; counter-reset: step var(--start, 0); }
+    .pb .flow li { counter-increment: step; border-top: 5px solid #1d70b8; background: #f3f2f1; padding: 12px; margin: 0; font-size: 16px; }
+    .pb .flow li::before { content: "Step " counter(step); display: block; font-weight: 700; color: #1d70b8; font-size: 14px; margin-bottom: 4px; }
+    .pb .flow li a { font-weight: 700; }
+    .pb .flow--central li { border-top-color: #00703c; }
+    .pb .flow--central li::before { color: #00703c; }
+    .pb .lane { font-weight: 700; margin: 0 0 8px; }
+
+    /* Each step reads the same way: goal, do, output, done when. */
+    .pb .step { border-left: 5px solid #1d70b8; padding-left: 20px; }
+    .pb .step--central { border-left-color: #00703c; }
+    .pb dl.card { display: grid; grid-template-columns: 9em 1fr; gap: 6px 15px; margin: 0 0 20px; }
+    .pb dl.card dt { font-weight: 700; }
+    .pb dl.card dd { margin: 0; }
+    .pb .copy { font: inherit; font-size: 16px; padding: 6px 12px; margin-bottom: 20px; background: #f3f2f1; border: 0; box-shadow: 0 2px 0 #929191; cursor: pointer; }
+    .pb .copy:focus { outline: 3px solid #fd0; background: #fd0; }
+    @media (max-width: 640px) { .pb h1 { font-size: 32px; } .pb dl.card { grid-template-columns: 1fr; } }
+    @media print { .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer, .copy { display: none; } .pb pre { max-height: none; } }
+  </style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">Notes and thinking</strong>
+        <span class="govuk-phase-banner__text">A first version of the playbook, written 22 October 2026 and not yet tried by another team.</span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; Notes and thinking</a>
+
+    <main class="govuk-main-wrapper pb" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#summary">Summary</a></li>
+              <li class="moj-side-navigation__item"><a href="#workflow">The workflow</a></li>
+              <li class="moj-side-navigation__item"><a href="#before">Before you start</a></li>
+              <li class="moj-side-navigation__item"><a href="#step-1">1. Pick the pages</a></li>
+              <li class="moj-side-navigation__item"><a href="#step-2">2. Run the page check</a></li>
+              <li class="moj-side-navigation__item"><a href="#step-3">3. Trace to the code</a></li>
+              <li class="moj-side-navigation__item"><a href="#step-4">4. Check look and behaviour</a></li>
+              <li class="moj-side-navigation__item"><a href="#step-5">5. Send your results</a></li>
+              <li class="moj-side-navigation__item"><a href="#step-6">6. Combine</a></li>
+              <li class="moj-side-navigation__item"><a href="#step-7">7. Play back</a></li>
+              <li class="moj-side-navigation__item"><a href="#rules">Rules to check against</a></li>
+              <li class="moj-side-navigation__item"><a href="#format">Results format</a></li>
+              <li class="moj-side-navigation__item"><a href="#snippet">Page check snippet</a></li>
+              <li class="moj-side-navigation__item"><a href="#prompt">Code trace prompt</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+
+          <span class="caption">Design patterns</span>
+          <h1>Component audit playbook</h1>
+
+          <section id="summary">
+            <h2>Summary</h2>
+            <p class="lede">Each team audits its own service the same way and sends back two CSV files in the same format. One central team combines them to show where services look, behave or are built differently.</p>
+            <p>The audit answers five questions for each service:</p>
+            <ol>
+              <li><strong>What components do we use?</strong> Every component on the pages, with its variant and how often it appears.</li>
+              <li><strong>Where do we have more than one version of the same thing?</strong> Two components doing one job, or a design system component rebuilt locally.</li>
+              <li><strong>Where have we changed a component?</strong> Overridden styles, edited markup, missing parts.</li>
+              <li><strong>Where is a component used wrongly?</strong> For example a link built to look and act like a button, or a button used to go to another page.</li>
+              <li><strong>Where does a component look or behave differently?</strong> Different from the design system, or from other pages that use it.</li>
+            </ol>
+            <p>It looks at both the code and the rendered page, because two services can use the same code and still look different, or use different code and look the same.</p>
+            <p><strong>Time:</strong> about a day per service for steps 1 to 5, done by a designer and a developer together.</p>
+          </section>
+
+          <section id="workflow">
+            <h2>The workflow</h2>
+            <p class="lane">Every team, on its own service</p>
+            <ol class="flow">
+              <li><a href="#step-1">Pick the pages</a><br>One page per page type</li>
+              <li><a href="#step-2">Run the page check</a><br>Snippet in the browser</li>
+              <li><a href="#step-3">Trace to the code</a><br>How each one is built</li>
+              <li><a href="#step-4">Check look and behaviour</a><br>Keyboard, focus, no JavaScript, small screens</li>
+              <li><a href="#step-5">Send your results</a><br>Two CSV files and screenshots</li>
+            </ol>
+            <p class="lane">The central team, once every team has sent results</p>
+            <ol class="flow flow--central" style="--start: 5">
+              <li><a href="#step-6">Combine</a><br>One spreadsheet, one row per component per team</li>
+              <li><a href="#step-7">Play back</a><br>Agree what to standardise</li>
+            </ol>
+            <p>Do step 2 before step 3: step 3 fills in the inventory that step 2 creates. Step 2 works on any technology because it reads the rendered page, so every team's inventory can be compared, whatever they build with.</p>
+          </section>
+
+          <section id="before">
+            <h2>Before you start</h2>
+            <ul>
+              <li>A running copy of your service you can sign in to, in Chrome, Edge or Firefox.</li>
+              <li>Access to the code repository.</li>
+              <li>Your team name and service name, written exactly the same way on every row. The central team joins results on these.</li>
+              <li>Optional: an AI coding assistant such as Claude Code for step 3. The steps work without one; they just take longer.</li>
+            </ul>
+            <p>Use the names in the <a href="https://design-system.service.gov.uk/components/">GOV.UK Design System</a> for components (Button, Summary list, Tag). For components that are not in it, use the name your team uses and say what it does.</p>
+          </section>
+
+          <section id="step-1" class="step">
+            <h2>1. Pick the pages</h2>
+            <dl class="card">
+              <dt>Goal</dt><dd>A short list of pages that between them show every component the service uses.</dd>
+              <dt>Do</dt><dd>List your page types: list or work queue, details, form or question page, check answers, confirmation, error, dashboard. Pick one real page of each. Add any page with a component that appears nowhere else.</dd>
+              <dt>Output</dt><dd>A list of 10 to 25 URLs, each with the state it needs (for example "a case that has been refused", "form with errors showing").</dd>
+              <dt>Done when</dt><dd>Every component the team knows of appears on at least one page.</dd>
+            </dl>
+            <p>Include error states and empty states. That is where components are most often built differently.</p>
+          </section>
+
+          <section id="step-2" class="step">
+            <h2>2. Run the page check</h2>
+            <dl class="card">
+              <dt>Goal</dt><dd>An inventory of what is rendered on each page, and the problems that can be found automatically.</dd>
+              <dt>Do</dt><dd>Set <code>TEAM</code> and <code>SERVICE</code> near the top of the <a href="#snippet">page check snippet</a>. Open each page, open the browser developer tools console, paste the snippet and press Enter. The output is copied to the clipboard. Paste it into a text editor, then copy the rows under each heading into the matching file, <code>inventory.csv</code> or <code>findings.csv</code>. Keep the column header row only once in each file.</dd>
+              <dt>Output</dt><dd>Rows in <code>inventory.csv</code> and <code>findings.csv</code> for every page.</dd>
+              <dt>Done when</dt><dd>Every page from step 1 has been checked, and every finding that needs a person has been confirmed or deleted.</dd>
+            </dl>
+            <p>The snippet finds components by their class prefix: <code>govuk-</code>, <code>moj-</code>, <code>dwp-</code>, <code>hmrc-</code>, <code>hods-</code>, <code>nhsuk-</code>, <code>app-</code> and <code>defra-</code>. If your service uses a different prefix for its own components, add it to the <code>PREFIX</code> line first.</p>
+            <p>For each component it records the variant and the styles that make it look the way it does: font size and weight, colours, border, corner radius, padding and height. When one component renders two different ways on a page, it gets two rows. That is how visual differences show up when the teams' results are combined.</p>
+            <p>Some findings need a person to confirm them. A link whose address contains "delete" or "assign" might change data, or might just open a confirmation page. Check each finding. Delete any row that is not a problem.</p>
+          </section>
+
+          <section id="step-3" class="step">
+            <h2>3. Trace to the code</h2>
+            <dl class="card">
+              <dt>Goal</dt><dd>For each component, how it is built and where. This finds duplicates and changed copies, which the page cannot show.</dd>
+              <dt>Do</dt><dd>Fill in the <code>implementation</code> and <code>source</code> columns in the inventory. Then search the code for the things in the list below. Add a finding row for each one. The <a href="#prompt">code trace prompt</a> does this with an AI coding assistant.</dd>
+              <dt>Output</dt><dd>The inventory completed, and more rows in <code>findings.csv</code> using the DUP and DEV rules.</dd>
+              <dt>Done when</dt><dd>Every inventory row has an implementation and a source.</dd>
+            </dl>
+            <table>
+              <caption>Implementation values</caption>
+              <thead><tr><th scope="col">Value</th><th scope="col">Meaning</th></tr></thead>
+              <tbody>
+                <tr><td><code>ds-component</code></td><td>The design system's own macro, template or component, used as supplied</td></tr>
+                <tr><td><code>ds-markup</code></td><td>The design system's HTML and classes, written by hand instead of using its component</td></tr>
+                <tr><td><code>forked</code></td><td>A copy of a design system component that has been changed locally</td></tr>
+                <tr><td><code>local-component</code></td><td>The team's own reusable component, used in more than one place</td></tr>
+                <tr><td><code>local-markup</code></td><td>One-off HTML and CSS written on the page</td></tr>
+              </tbody>
+            </table>
+            <h3>What to search for</h3>
+            <ul>
+              <li>CSS that targets a design system class, such as <code>.govuk-button { … }</code> or <code>.govuk-tag.my-tag</code>. Each one is a deviation (DEV-01).</li>
+              <li>Folders or files copied from the design system package into the repository (DEV-07).</li>
+              <li>Local components with names like a design system component: <code>status-tag</code>, <code>app-button</code>, <code>panel</code>, <code>banner</code> (DUP-02).</li>
+              <li>The same component built both through the design system component and by hand (DUP-03).</li>
+              <li>Two or more local components that do the same job, such as two status badges or two filter panels (DUP-01, DUP-04).</li>
+              <li>Design system versions in the package file, compared with the <a href="https://github.com/alphagov/govuk-frontend/releases">govuk-frontend releases on GitHub</a> (DEV-06).</li>
+            </ul>
+            <p>Search by name to find candidates, then decide by the job they do. A "badge", a "pill" and a "status label" are all the Tag component. Record each thing under one rule only: a local component that rebuilds a design system component is DUP-02; a copy of a design system component that you changed is <code>forked</code> in the inventory and DEV-07 in the findings.</p>
+          </section>
+
+          <section id="step-4" class="step">
+            <h2>4. Check look and behaviour</h2>
+            <dl class="card">
+              <dt>Goal</dt><dd>Find what only a person can see: focus and hover states, keyboard use, pages without JavaScript, small screens.</dd>
+              <dt>Do</dt><dd>Take one screenshot for each component and variant in the inventory. Then work through the checks below on the pages from step 1.</dd>
+              <dt>Output</dt><dd>A screenshots folder, and more rows in <code>findings.csv</code> using the VIS and BEH rules.</dd>
+              <dt>Done when</dt><dd>Every check has been done on every page type.</dd>
+            </dl>
+            <ul>
+              <li><strong>Screenshots:</strong> in Chrome, right-click the element, choose Inspect, then right-click the highlighted node and choose "Capture node screenshot". Name each file <code>team_component_variant.png</code> using the values from the inventory, with spaces removed and <code>default</code> when there is no variant. For example <code>registrations_govuk-button_secondary.png</code>.</li>
+              <li><strong>Keyboard:</strong> use Tab to get through the page. Can you reach and use every control? Is the order logical? (BEH-04)</li>
+              <li><strong>Focus:</strong> does each control show the yellow focus state used by the design system, or something else? (VIS-02)</li>
+              <li><strong>Hover:</strong> do buttons and links change the way the design system shows? (VIS-03)</li>
+              <li><strong>Without JavaScript:</strong> turn JavaScript off and reload. Do tabs, accordions, sortable tables and filters still work or fall back sensibly? (BEH-02)</li>
+              <li><strong>Small screens:</strong> at 320 pixels wide, or zoomed to 400%, does anything overlap, get cut off or make the page scroll sideways? (BEH-03)</li>
+              <li><strong>Behaviour:</strong> for interactive components (tabs, accordion, details, sortable table, multi-select, character count), does it behave like the design system example? For example, do tabs change the address in the browser? (BEH-01)</li>
+            </ul>
+          </section>
+
+          <section id="step-5" class="step">
+            <h2>5. Send your results</h2>
+            <dl class="card">
+              <dt>Goal</dt><dd>Results the central team can combine without asking you questions.</dd>
+              <dt>Do</dt><dd>Check that every row has your team and service names, written the same way. Set a severity on each finding. Zip the two CSV files and the screenshots folder.</dd>
+              <dt>Output</dt><dd><code>team-name.zip</code> holding <code>inventory.csv</code>, <code>findings.csv</code> and <code>screenshots/</code>.</dd>
+              <dt>Done when</dt><dd>The central team has the zip.</dd>
+            </dl>
+            <table>
+              <caption>Severity</caption>
+              <thead><tr><th scope="col">Severity</th><th scope="col">Use when</th></tr></thead>
+              <tbody>
+                <tr><td>High</td><td>It stops someone completing a task, misleads them, or fails accessibility. For example a control a keyboard cannot reach, or a link that deletes something.</td></tr>
+                <tr><td>Medium</td><td>It works, but people could notice a different way of doing the same thing. For example two button styles for the same action.</td></tr>
+                <tr><td>Low</td><td>Only the look differs, and it does not change how the component works. For example spacing a few pixels off.</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="step-6" class="step step--central">
+            <h2>6. Combine</h2>
+            <dl class="card">
+              <dt>Goal</dt><dd>One view of every component across every team.</dd>
+              <dt>Do</dt><dd>Paste every team's <code>inventory.csv</code> into one sheet and every <code>findings.csv</code> into another. The columns are the same, so the rows stack. Then build the three views below with pivot tables.</dd>
+              <dt>Output</dt><dd>A combined spreadsheet and a board of screenshots.</dd>
+              <dt>Done when</dt><dd>Every team's results are in, and every difference in the views has been looked at.</dd>
+            </dl>
+            <table>
+              <caption>Views to build</caption>
+              <thead><tr><th scope="col">View</th><th scope="col">How</th><th scope="col">What it shows</th></tr></thead>
+              <tbody>
+                <tr><td>Components by team</td><td>Pivot of inventory: rows <code>component_class</code>, columns <code>team</code>, values <code>implementation</code></td><td>Which teams build the same component differently, or not at all</td></tr>
+                <tr><td>Looks by component</td><td>Filter inventory to one component and variant, then compare the style columns across teams</td><td>The same component looking different, measured, not by eye. For example a primary button whose background colour is not the same for every team.</td></tr>
+                <tr><td>Findings by rule</td><td>Pivot of findings: rows <code>rule</code>, columns <code>team</code>, values count</td><td>Problems shared by most teams, which may point to a gap in the design system or its guidance</td></tr>
+              </tbody>
+            </table>
+            <p>For the visual comparison, put the screenshots of one component from every team side by side on a board, one row per component. Differences are quicker to agree on when people can see them.</p>
+          </section>
+
+          <section id="step-7" class="step step--central">
+            <h2>7. Play back</h2>
+            <dl class="card">
+              <dt>Goal</dt><dd>An agreed list of what to standardise, and who does it.</dd>
+              <dt>Do</dt><dd>Run a session with a designer and a developer from each team. Go through the views, starting with high severity findings and components that every team uses. For each difference, decide on one of the outcomes listed below.</dd>
+              <dt>Output</dt><dd>A list of decisions, each with an owner.</dd>
+              <dt>Done when</dt><dd>Every high severity finding and every component that differs between teams has a decision.</dd>
+            </dl>
+            <p>The outcomes are:</p>
+            <ul>
+              <li><strong>Use the design system version:</strong> teams move to it.</li>
+              <li><strong>Agree one local version:</strong> it becomes a shared component that every team uses.</li>
+              <li><strong>Propose it to the design system:</strong> the need is real and other services will have it too.</li>
+              <li><strong>Keep the difference:</strong> there is a user need for it. Write the reason down.</li>
+            </ul>
+          </section>
+
+          <section id="rules">
+            <h2>Rules to check against</h2>
+            <p>Every finding uses one of these IDs, so the same problem has the same name in every team's results. The "Found by" column says how each rule is found.</p>
+            <div class="scroll">
+            <table>
+              <caption>Misuse: a component used for the wrong job</caption>
+              <thead><tr><th scope="col">ID</th><th scope="col">Rule</th><th scope="col">Found by</th></tr></thead>
+              <tbody>
+                <tr><td>MIS-01</td><td>A button is used to go to another page. Use a link.</td><td>Snippet, person</td></tr>
+                <tr><td>MIS-02</td><td>A link changes data (delete, assign, approve) without a form. Use a button in a form.</td><td>Snippet flags it, person confirms</td></tr>
+                <tr><td>MIS-03</td><td>A link is styled as a button without the <code>role="button"</code> that the GOV.UK button component adds. Or a button style is used for an ordinary link in a sentence.</td><td>Snippet, person</td></tr>
+                <tr><td>MIS-04</td><td>A clickable element is not a real link or button: a <code>div</code> or <code>span</code> with a click handler, or a link with no destination.</td><td>Snippet</td></tr>
+                <tr><td>MIS-05</td><td>Headings are chosen for their size: levels are skipped, or there is not exactly one <code>h1</code>.</td><td>Snippet</td></tr>
+                <tr><td>MIS-06</td><td>A table is used for layout, or a table holds what should be a summary list (or the other way round).</td><td>Person</td></tr>
+                <tr><td>MIS-07</td><td>A tag is used as a link or a button.</td><td>Snippet</td></tr>
+                <tr><td>MIS-08</td><td>A select is used where radios would do, or inline radios have more than 2 options.</td><td>Snippet flags it, person confirms</td></tr>
+                <tr><td>MIS-09</td><td>Details hides information that people need to complete the task.</td><td>Person</td></tr>
+                <tr><td>MIS-10</td><td>A field has no label, or uses placeholder text as its label.</td><td>Snippet</td></tr>
+                <tr><td>MIS-11</td><td>Error messages are shown without an error summary, or the summary does not link to the fields.</td><td>Snippet, person</td></tr>
+                <tr><td>MIS-12</td><td>A link or button has no accessible name, such as an icon on its own.</td><td>Snippet</td></tr>
+              </tbody>
+            </table>
+            <table>
+              <caption>Deviation: a component that has been changed</caption>
+              <thead><tr><th scope="col">ID</th><th scope="col">Rule</th><th scope="col">Found by</th></tr></thead>
+              <tbody>
+                <tr><td>DEV-01</td><td>Local CSS overrides the component's styles: colour, spacing, size, borders.</td><td>Code trace</td></tr>
+                <tr><td>DEV-02</td><td>Markup written by hand differs from the design system's current markup, such as missing attributes or an old version.</td><td>Code trace</td></tr>
+                <tr><td>DEV-03</td><td>A required part is missing: a table caption, or hidden text on summary list change links.</td><td>Snippet, code trace</td></tr>
+                <tr><td>DEV-04</td><td>Different variants are used for the same job on different pages, such as a secondary button for "Save" on one page and a primary button on another.</td><td>Combined inventory, person</td></tr>
+                <tr><td>DEV-05</td><td>Tag colours do not come from the design system, or one colour means different things on different pages.</td><td>Combined inventory, person</td></tr>
+                <tr><td>DEV-06</td><td>The design system package is more than one major version behind.</td><td>Code trace</td></tr>
+                <tr><td>DEV-07</td><td>A copy of a design system component has been changed locally.</td><td>Code trace</td></tr>
+              </tbody>
+            </table>
+            <table>
+              <caption>Duplication: more than one version of the same thing</caption>
+              <thead><tr><th scope="col">ID</th><th scope="col">Rule</th><th scope="col">Found by</th></tr></thead>
+              <tbody>
+                <tr><td>DUP-01</td><td>Two or more local components do the same job.</td><td>Code trace</td></tr>
+                <tr><td>DUP-02</td><td>A local component rebuilds one that the design system already has.</td><td>Code trace</td></tr>
+                <tr><td>DUP-03</td><td>The same component is built both through the design system component and by hand.</td><td>Code trace</td></tr>
+                <tr><td>DUP-04</td><td>The same pattern, such as filtering a list or showing a status, is built in different ways.</td><td>Code trace, person</td></tr>
+              </tbody>
+            </table>
+            <table>
+              <caption>Look and behaviour</caption>
+              <thead><tr><th scope="col">ID</th><th scope="col">Rule</th><th scope="col">Found by</th></tr></thead>
+              <tbody>
+                <tr><td>VIS-01</td><td>The rendered size, colour or spacing differs from the design system or from other uses of the same component.</td><td>Snippet style columns, combined inventory</td></tr>
+                <tr><td>VIS-02</td><td>The focus state is missing or different.</td><td>Person</td></tr>
+                <tr><td>VIS-03</td><td>The hover state is missing or different.</td><td>Person</td></tr>
+                <tr><td>BEH-01</td><td>An interactive component behaves differently from the design system example.</td><td>Person</td></tr>
+                <tr><td>BEH-02</td><td>The component does not work, or does not fall back sensibly, without JavaScript.</td><td>Person</td></tr>
+                <tr><td>BEH-03</td><td>The component breaks at 320 pixels wide or 400% zoom.</td><td>Person</td></tr>
+                <tr><td>BEH-04</td><td>The component cannot be used, or is used in an unexpected order, with a keyboard.</td><td>Person</td></tr>
+              </tbody>
+            </table>
+            </div>
+          </section>
+
+          <section id="format">
+            <h2>Results format</h2>
+            <p>Keep the column names and their order exactly as below, even when a column is empty. The central team stacks every team's files, so any change breaks the combine step.</p>
+            <div class="scroll">
+            <table>
+              <caption>inventory.csv: one row per component, variant, element and look, per page</caption>
+              <thead><tr><th scope="col">Column</th><th scope="col">Filled by</th><th scope="col">Example</th></tr></thead>
+              <tbody>
+                <tr><td><code>team</code>, <code>service</code></td><td>You, in the snippet</td><td>Registrations, Report packaging data</td></tr>
+                <tr><td><code>page</code></td><td>Snippet</td><td>/registration/details</td></tr>
+                <tr><td><code>component_class</code></td><td>Snippet</td><td>govuk-button</td></tr>
+                <tr><td><code>variant</code></td><td>Snippet</td><td>secondary</td></tr>
+                <tr><td><code>element</code></td><td>Snippet</td><td>a</td></tr>
+                <tr><td><code>count</code></td><td>Snippet</td><td>3</td></tr>
+                <tr><td><code>example</code></td><td>Snippet</td><td>a "Assign"</td></tr>
+                <tr><td><code>implementation</code></td><td>You, step 3</td><td>ds-component</td></tr>
+                <tr><td><code>source</code></td><td>You, step 3</td><td>app/views/details.njk:42</td></tr>
+                <tr><td><code>font-size</code> to <code>height</code></td><td>Snippet</td><td>19px, 400, rgb(11, 12, 12), rgb(243, 242, 241), …</td></tr>
+              </tbody>
+            </table>
+            <table>
+              <caption>findings.csv: one row per finding</caption>
+              <thead><tr><th scope="col">Column</th><th scope="col">Filled by</th><th scope="col">Example</th></tr></thead>
+              <tbody>
+                <tr><td><code>team</code>, <code>service</code>, <code>page</code></td><td>Snippet</td><td>Registrations, Report packaging data, /registration/details</td></tr>
+                <tr><td><code>rule</code></td><td>Snippet or you</td><td>MIS-03</td></tr>
+                <tr><td><code>component</code></td><td>Snippet or you</td><td>govuk-button</td></tr>
+                <tr><td><code>element</code></td><td>Snippet or you</td><td>a "Continue"</td></tr>
+                <tr><td><code>detail</code></td><td>Snippet or you</td><td>Link styled as a button without role="button"</td></tr>
+                <tr><td><code>source</code></td><td>You</td><td>app/views/details.njk:42</td></tr>
+                <tr><td><code>severity</code></td><td>You</td><td>Medium</td></tr>
+                <tr><td><code>screenshot</code></td><td>You</td><td>registrations_button_link.png</td></tr>
+              </tbody>
+            </table>
+            </div>
+          </section>
+
+          <section id="snippet">
+            <h2>Page check snippet</h2>
+            <p>Paste this into the browser console on each page. It reads the page and changes nothing. Before you paste it, set <code>TEAM</code> and <code>SERVICE</code> near the top of the code. Some browsers ask you to type "allow pasting" the first time.</p>
+            <button type="button" class="copy" data-copy="snippet-code">Copy snippet</button>
+            <pre id="snippet-code"><code>(() =&gt; {
+  // Fill these in once. They go on every row so results from different teams can be combined.
+  const TEAM = '', SERVICE = '', PAGE = location.pathname
+  const PREFIX = /^(govuk|moj|dwp|hmrc|hods|nhsuk|app|defra)-/
+  const LAYOUT = /^govuk-(grid|width-container|main-wrapper|template|!)/
+  const STYLE_PROPS = ['font-size', 'font-weight', 'color', 'background-color', 'border-top-width', 'border-top-color', 'border-radius', 'padding-top', 'padding-left', 'height']
+  const csv = rows =&gt; rows.map(r =&gt; r.map(v =&gt; '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\n')
+  const where = el =&gt; el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + ' "' + (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40) + '"'
+  const named = el =&gt; !!((el.textContent || '').trim() || el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || el.getAttribute('title') || el.querySelector('img[alt]:not([alt=""]), svg title'))
+
+  // 1. Inventory: one row per component, variant, element and look. A component that renders two ways on one page gets two rows.
+  const seen = new Map()
+  document.querySelectorAll('[class]').forEach(el =&gt; {
+    const classes = [...el.classList]
+    classes.filter(c =&gt; PREFIX.test(c) &amp;&amp; !c.includes('__') &amp;&amp; !c.includes('--') &amp;&amp; !LAYOUT.test(c)).forEach(root =&gt; {
+      const variant = classes.filter(c =&gt; c.startsWith(root + '--')).map(c =&gt; c.slice(root.length + 2)).join(' ')
+      const cs = getComputedStyle(el)
+      const look = STYLE_PROPS.map(p =&gt; cs.getPropertyValue(p)).join(' | ')
+      const key = [root, variant, el.tagName, look].join('~')
+      const row = seen.get(key) || { root, variant, tag: el.tagName.toLowerCase(), look, count: 0, example: where(el) }
+      row.count++
+      seen.set(key, row)
+    })
+  })
+  const inventory = [['team', 'service', 'page', 'component_class', 'variant', 'element', 'count', 'example', 'implementation', 'source', ...STYLE_PROPS]]
+  seen.forEach(r =&gt; inventory.push([TEAM, SERVICE, PAGE, r.root, r.variant, r.tag, r.count, r.example, '', '', ...r.look.split(' | ')]))
+
+  // 2. Checks: things that look like one control but behave like another, and parts left out.
+  const findings = [['team', 'service', 'page', 'rule', 'component', 'element', 'detail', 'source', 'severity', 'screenshot']]
+  const component = el =&gt; [...(el.classList || [])].find(c =&gt; PREFIX.test(c) &amp;&amp; !c.includes('--')) || el.tagName.toLowerCase()
+  const flag = (rule, el, detail) =&gt; findings.push([TEAM, SERVICE, PAGE, rule, component(el), where(el), detail, '', '', ''])
+  const buttonLook = el =&gt; /(^|\s)(govuk-button|moj-button|btn|button)(\s|$|-)/.test(el.className)
+  document.querySelectorAll('a').forEach(a =&gt; {
+    const href = a.getAttribute('href')
+    if (href === null || href === '#' || /^javascript:/i.test(href)) flag('MIS-04', a, 'Link with no real destination (none, # or javascript:): a placeholder, or a button built from a link')
+    else if (buttonLook(a) &amp;&amp; a.getAttribute('role') !== 'button') flag('MIS-03', a, 'Link styled as a button without role="button"')
+    if (href &amp;&amp; /\b(delete|remove|cancel|assign|unassign|approve|reject|accept|grant|refuse|sign-?out|logout)\b/i.test(href)) flag('MIS-02', a, 'Link may change data (check it only opens a page): ' + href)
+    if (a.querySelector('.govuk-tag')) flag('MIS-07', a, 'Tag inside a link')
+  })
+  document.querySelectorAll('button, [role="button"], input[type="submit"]').forEach(b =&gt; {
+    if (/location|href|navigate/i.test(b.getAttribute('onclick') || '')) flag('MIS-01', b, 'Button used to go to another page')
+    if (b.tagName === 'BUTTON' &amp;&amp; /govuk-link|(^|\s)link(\s|$)/.test(b.className)) flag('MIS-01', b, 'Button styled as a link: check it does an action, not navigation')
+    if (!named(b) &amp;&amp; !b.value) flag('MIS-12', b, 'Control with no accessible name')
+  })
+  document.querySelectorAll('div[onclick], span[onclick], li[onclick], td[onclick], tr[onclick], img[onclick], div[role="button"], span[role="button"]').forEach(el =&gt; {
+    if (!el.hasAttribute('tabindex')) flag('MIS-04', el, 'Clickable element that a keyboard cannot reach')
+  })
+  document.querySelectorAll('a[href]').forEach(a =&gt; { if (!named(a)) flag('MIS-12', a, 'Link with no accessible name') })
+  let last = 0
+  document.querySelectorAll('main h1, main h2, main h3, main h4, main h5, main h6').forEach(h =&gt; {
+    const level = +h.tagName[1]
+    if (last &amp;&amp; level &gt; last + 1) flag('MIS-05', h, 'Heading skips from h' + last + ' to h' + level)
+    last = level
+  })
+  if (document.querySelectorAll('h1').length !== 1) flag('MIS-05', document.body, document.querySelectorAll('h1').length + ' h1 headings on the page')
+  document.querySelectorAll('input:not([type="hidden"]):not([type="submit"]):not([type="button"]), select, textarea').forEach(f =&gt; {
+    const labelled = (f.id &amp;&amp; document.querySelector('label[for="' + CSS.escape(f.id) + '"]')) || f.closest('label') || f.getAttribute('aria-label') || f.getAttribute('aria-labelledby')
+    if (!labelled) flag('MIS-10', f, 'Field with no label' + (f.placeholder ? ' (placeholder used instead)' : ''))
+  })
+  document.querySelectorAll('select').forEach(s =&gt; flag('MIS-08', s, 'Select with ' + s.options.length + ' options: check whether radios would do'))
+  document.querySelectorAll('.govuk-radios--inline').forEach(r =&gt; { const n = r.querySelectorAll('input[type="radio"]').length; if (n &gt; 2) flag('MIS-08', r, 'Inline radios with ' + n + ' options') })
+  document.querySelectorAll('table').forEach(t =&gt; { if (!t.querySelector('caption') &amp;&amp; !t.getAttribute('aria-label') &amp;&amp; !t.getAttribute('aria-labelledby')) flag('DEV-03', t, 'Table with no caption') })
+  document.querySelectorAll('.govuk-summary-list__actions a').forEach(a =&gt; { if (!a.querySelector('.govuk-visually-hidden')) flag('DEV-03', a, 'Summary list action with no hidden text saying what it changes') })
+  document.querySelectorAll('.govuk-error-message').forEach(m =&gt; { if (!document.querySelector('.govuk-error-summary')) flag('MIS-11', m, 'Error message with no error summary on the page') })
+
+  const out = '### inventory.csv\n' + csv(inventory) + '\n\n### findings.csv\n' + csv(findings)
+  if (typeof copy === 'function') copy(out)
+  console.log(out)
+  return (inventory.length - 1) + ' inventory rows and ' + (findings.length - 1) + ' findings, copied to the clipboard'
+})()</code></pre>
+          </section>
+
+          <section id="prompt">
+            <h2>Code trace prompt</h2>
+            <p>For step 3. Open an AI coding assistant, such as Claude Code, in your repository and paste this prompt, with your <code>inventory.csv</code> in the repository root. Check what it finds before you act on it. It can be wrong.</p>
+            <button type="button" class="copy" data-copy="prompt-text">Copy prompt</button>
+            <pre id="prompt-text">You are auditing this codebase for how its user interface components are built. Do not change any source file. Only fill in inventory.csv and findings.csv.
+
+inventory.csv in the repository root lists every component found on the rendered pages. For each row:
+1. Find where the component is built. Fill in "source" with file:line.
+2. Fill in "implementation" with one of:
+   ds-component    - the design system's own macro, template or component, used as supplied
+   ds-markup       - the design system's HTML and classes, written by hand
+   forked          - a copy of a design system component, changed locally
+   local-component - the team's own reusable component
+   local-markup    - one-off HTML and CSS on the page
+
+Then search the whole codebase and add rows to findings.csv, using exactly these rule IDs:
+- DEV-01 local CSS that targets a design system class (for example .govuk-button, .govuk-tag)
+- DEV-02 hand-written design system markup that differs from the current design system markup
+- DEV-03 required parts missing: table caption, hidden text on summary list change links
+- DEV-06 design system packages more than one major version behind (check package files)
+- DEV-07 design system component files copied into the repository and changed
+- DUP-01 two or more local components that do the same job
+- DUP-02 a local component that rebuilds a design system component (group by the job it does, not its name)
+- DUP-03 the same component built both through the design system component and by hand
+- DUP-04 the same pattern (filtering, status display, list actions) built different ways
+- MIS-01 a button, or a click handler, used to go to another page
+- MIS-02 a link (GET request) that changes data, such as delete, assign or approve
+- MIS-04 a div, span or other non-interactive element with a click handler
+
+findings.csv columns, in this order: team,service,page,rule,component,element,detail,source,severity,screenshot
+Leave page and screenshot empty for findings from the code. Set severity to High, Medium or Low:
+High = stops a task, misleads, or fails accessibility. Medium = works, but people could notice a different way of doing the same thing. Low = only the look differs, and it does not change how the component works.
+
+Finish with a short summary: how many components, how many of each implementation type, and the 5 findings you would fix first.</pre>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll('.copy').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var text = document.getElementById(button.dataset.copy).textContent
+        navigator.clipboard.writeText(text).then(function () { button.textContent = 'Copied' })
+      })
+    })
+  </script>
+</body>
+</html>
