@@ -99,21 +99,15 @@
     "change": [
       {
         "type": "change",
-        "text": "A basic user who opens a submission they do not hold gets no decision buttons, against the team decision that such a case is not blocked.",
-        "source": "memory/project-allocation-workload-and-decided-cases.md",
-        "sourceKind": "team-decision"
+        "text": "A basic user can open a submission that someone else holds, for example from search, but it shows no Grant, Query or Refuse buttons: only the admin user and the person holding it can decide it. The team agreed a basic user is not blocked from opening such a case. Confirm whether that means view only, as now, or that they can decide it too.",
+        "source": "memory/project-allocation-workload-and-decided-cases.md (21 October 2026: a basic user opening a case that is not theirs is not blocked); prototype app/lib/v4/allocation-layer.js detailLocals (canDecide)",
+        "sourceKind": "grounded"
       },
       {
         "type": "change",
-        "text": "The details page shows neither who holds the submission nor an assign control.",
-        "source": "User need CWM-05 in app/docs/caseworking/research/_user-needs.json; app/views/v4/registration/registration-details.njk",
-        "sourceKind": "inferred"
-      },
-      {
-        "type": "change",
-        "text": "Team workload and the basic user's list are per lane, so nobody sees a person's whole registration caseload in one place.",
-        "source": "User needs CWM-17 and CWM-20 in app/docs/caseworking/research/_user-needs.json",
-        "sourceKind": "inferred"
+        "text": "Team workload shows everything assigned to each person, by status, but only for the producer type tab being viewed (large producers, small producers, scheme large or scheme small), as agreed. Pending is the figure that matters for allocating. A basic user's To action and Completed lists are split the same way, so someone with work in more than one producer type has to switch tabs to see it all.",
+        "source": "memory/project-allocation-workload-and-decided-cases.md (21 October 2026: workload is everything assigned, within the producer type); user needs CWM-17 and CWM-20 in app/docs/caseworking/research/_user-needs.json",
+        "sourceKind": "grounded"
       }
     ],
     "explore": [
@@ -234,9 +228,9 @@
             },
             {
               "type": "change",
-              "text": "The basic user's caseload is split by lane, so their whole registration work is spread over four lanes with no total.",
-              "source": "User need CWM-20 (\"to see and sort my work in one place\") in app/docs/caseworking/research/_user-needs.json",
-              "sourceKind": "inferred"
+              "text": "Team workload shows everything assigned to each person, by status, but only for the producer type tab being viewed (large producers, small producers, scheme large or scheme small), as agreed. Pending is the figure that matters for allocating. A basic user's To action and Completed lists are split the same way, so someone with work in more than one producer type has to switch tabs to see it all.",
+              "source": "memory/project-allocation-workload-and-decided-cases.md (21 October 2026: workload is everything assigned, within the producer type); user needs CWM-17 and CWM-20 in app/docs/caseworking/research/_user-needs.json",
+              "sourceKind": "grounded"
             },
             {
               "type": "explore",
