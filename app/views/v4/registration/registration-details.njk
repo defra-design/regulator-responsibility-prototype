@@ -353,7 +353,9 @@
     {% set wf = { activityHeading: "Activity" } %}
     {% set showNoteForm = false %}
     {% set showViewColumn = true %}
-    {% include "v4/includes/allocation/activity.njk" %}
+    <div class="govuk-!-margin-bottom-8">
+      {% include "v4/includes/allocation/activity.njk" %}
+    </div>
 
     {# Grant, Refuse and Query drop away once a registration is granted;
        a granted original can then only be cancelled.
