@@ -99,10 +99,23 @@
         "text": "Anyone who can open a submission can decide it, including a basic user on a submission someone else holds, for example from search. People work from their own queue, so this is a rare case, and every decision is recorded with who took it.",
         "source": "Team decision 22 October 2026; prototype app/lib/v4/allocation-layer.js detailLocals (canDecide)",
         "sourceKind": "grounded"
+      },
+      {
+        "type": "meets",
+        "text": "The admin user's list opens newest first, so new submissions that are not yet allocated are at the top, ready to allocate. Older ones should already be assigned.",
+        "source": "Team decision 22 October 2026",
+        "sourceKind": "team-decision"
       }
     ],
     "missing": [],
-    "change": [],
+    "change": [
+      {
+        "type": "change",
+        "text": "A basic user's To action list also opens newest first, where user need CWM-13 asks to see the oldest submissions first, so they work on them in the right order.",
+        "source": "User need CWM-13 in app/docs/caseworking/research/_user-needs.json; app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html \"not covered\" table (the basic user list sorts oldest first instead of priority)",
+        "sourceKind": "grounded"
+      }
+    ],
     "explore": [
       {
         "type": "explore",
@@ -189,10 +202,16 @@
               "sourceKind": "team-decision"
             },
             {
+              "type": "meets",
+              "text": "The admin user's list opens newest first, so new submissions that are not yet allocated are at the top, ready to allocate. Older ones should already be assigned.",
+              "source": "Team decision 22 October 2026",
+              "sourceKind": "team-decision"
+            },
+            {
               "type": "change",
-              "text": "The list opens newest first, but a basic user is meant to work oldest first; nothing on the admin list points to the oldest unassigned submissions.",
+              "text": "A basic user's To action list also opens newest first, where user need CWM-13 asks to see the oldest submissions first, so they work on them in the right order.",
               "source": "User need CWM-13 in app/docs/caseworking/research/_user-needs.json; app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html \"not covered\" table (the basic user list sorts oldest first instead of priority)",
-              "sourceKind": "inferred"
+              "sourceKind": "grounded"
             }
           ]
         }
