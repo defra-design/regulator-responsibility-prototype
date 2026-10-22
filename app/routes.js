@@ -855,8 +855,17 @@ const DOCS_TOPIC_GROUPS = [
           'rpd-regulators-pain-points',
           'cdp-option-2-1-registration-side-by-side',
           'cdp-option-2-1-packaging-data-side-by-side',
-          'cdp-option-2-1-approved-people-side-by-side'
-        ]
+          'cdp-option-2-1-approved-people-side-by-side',
+          'submission-history-resubmissions'
+        ],
+        // Docs about one journey that live in cdp-across-journeys, filed
+        // under that journey's section without moving them (their URLs stay).
+        sectionOf: {
+          'cdp-option-2-1-registration-side-by-side': 'Registration',
+          'cdp-option-2-1-packaging-data-side-by-side': 'Packaging data',
+          'cdp-option-2-1-approved-people-side-by-side': 'Approved and delegated people',
+          'manage-people-design-options': 'Approved and delegated people'
+        }
       }
     ],
     streamFallback: 'Option 2.0',
@@ -1377,13 +1386,19 @@ function groupAreasByStream (group, areas) {
   });
   const titles = group.streams.map(function (s) { return s.title; }).concat(group.streamFallback);
   return titles.map(function (title) {
+    const sectionOf = (group.streams.find(function (s) { return s.title === title; }) || {}).sectionOf || {};
+    const inStream = function (d) { return (streamOf[d.filename] || group.streamFallback) === title; };
+    const allDocs = [];
+    areas.forEach(function (area) {
+      area.docs.filter(inStream).forEach(function (d) { allDocs.push({ doc: d, section: sectionOf[d.filename] || area.title }); });
+    });
     return {
       title: title,
       archived: !!group.archiveFallback && title === group.streamFallback,
       types: areas.map(function (area) {
         return {
           title: area.title,
-          docs: area.docs.filter(function (d) { return (streamOf[d.filename] || group.streamFallback) === title; })
+          docs: allDocs.filter(function (x) { return x.section === area.title; }).map(function (x) { return x.doc; })
         };
       }).filter(function (t) { return t.docs.length; })
     };
