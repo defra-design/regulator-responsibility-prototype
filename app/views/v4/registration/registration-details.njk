@@ -363,6 +363,12 @@
     })
   }}
 
+    {# Activity, as on CSoC: who took each action and when. No note form:
+       a note passes between people as the reason on a query. #}
+    {% set wf = { activityHeading: "Activity" } %}
+    {% set showNoteForm = false %}
+    {% include "v4/includes/allocation/activity.njk" %}
+
     {# Grant and Refuse drop away once a registration is granted, unless a
        re-submission is outstanding. Query stays available throughout.
        Logic carried from the allocation mirror's action buttons. #}

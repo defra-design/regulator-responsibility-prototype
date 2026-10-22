@@ -675,5 +675,6 @@ module.exports = {
   PERSONAS: PERSONAS,
   personaMiddleware: personaMiddleware,
   isAdmin: isAdmin,
+  basicUsers: basicUsers,
   createAllocation: createAllocation
 }

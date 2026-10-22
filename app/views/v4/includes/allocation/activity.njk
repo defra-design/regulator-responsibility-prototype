@@ -23,10 +23,13 @@
                      submission it was taken on
      commentError    shows the message by the note field; the summary is in
                      detail-body.njk, at the top of the page
+     showNoteForm    false leaves out the add-note form (registration passes
+                     notes through a query instead); shown by default
    ============================================================ #}
 
 <h2 class="govuk-heading-m" id="case-notes">{{ wf.activityHeading or "Submission history" }}</h2>
 
+{% if showNoteForm !== false %}
 <form method="post" action="{{ addCommentUrl }}" novalidate>
   <input type="hidden" name="{{ wf.idParam or 'orgId' }}" value="{{ recordId }}">
   {{ govukTextarea({
@@ -44,6 +47,7 @@
     classes: "govuk-button--secondary"
   }) }}
 </form>
+{% endif %}
 
 {% if activity and activity.length > 0 %}
   {% set activityRows = [] %}

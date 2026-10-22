@@ -588,11 +588,44 @@ function applyStatusOverride (req, refNumber, status, reason) {
 
 // A decision taken on the details page has to move the row between tabs on
 // the list, so both read the same bag.
+// Who decided a registration the data already holds as decided, and when.
+// The data carries no decider, so one is seeded on the reference: a basic
+// user, a few days after it was submitted. Activity records actions, never
+// who merely holds the case, so this is not the holder.
+var REG_DECIDED_STATUSES = ['Queried', 'Granted', 'Refused', 'Accepted', 'Rejected', 'Cancelled']
+var seedHash = require('../../lib/data/certificates').previousYearsHash
+var SEED_MONTHS = require('../../lib/data/certificates').MONTH_NAMES
+
+function seededDecision (row) {
+  if (REG_DECIDED_STATUSES.indexOf(row.registrationStatus) === -1) return null
+  var submitted = new Date(row.date)
+  if (isNaN(submitted)) return null
+  var people = allocationLayer.basicUsers()
+  var h = seedHash(String(row.refNumber) + '-decided')
+  var at = new Date(submitted.getFullYear(), submitted.getMonth(), submitted.getDate() + 2 + h % 9)
+  var hh = 9 + h % 8
+  var mm = h % 60
+  var date = at.getDate() + ' ' + SEED_MONTHS[at.getMonth()] + ' ' + at.getFullYear()
+  var time = (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm
+  return {
+    action: row.registrationStatus,
+    by: people.length ? people[h % people.length].name : 'Unknown user',
+    date: date,
+    time: time,
+    stamp: date + ' at ' + time
+  }
+}
+
 function withStatusOverrides (rows, req) {
   var bag = getStatusOverrides(req)
   return registrations.withResubmissionStatus(rows.map(function (row) {
     var override = bag[row.refNumber]
-    if (!override) return row
+    if (!override) {
+      var seeded = row.actionedBy ? null : seededDecision(row)
+      return seeded
+        ? Object.assign({}, row, { actionedBy: seeded.by, actionVerb: seeded.action, actionStamp: seeded.stamp })
+        : row
+    }
     return Object.assign({}, row, {
       registrationStatus: registrations.tabStatusFor(override.status),
       displayStatus: override.status,
@@ -1836,9 +1869,62 @@ function registerCdpMigrationRoutes (router) {
       querySuccess: querySuccess,
       refuseSuccess: refuseSuccess,
       cancelSuccess: cancelSuccess,
+      activity: registrationActivity(req, submission),
+      activityLabels: registrationActivityLabels(submission),
       version: version
     })
   })
+
+  // The registration's Activity: when it was submitted, then each decision
+  // with who took it, newest first. Assignment is not an action, so it is
+  // left out; the query reason is how a note passes between people.
+  function registrationActivity (req, submission) {
+    var items = []
+    function add (event, e) {
+      items.push({
+        kind: 'system',
+        event: event,
+        by: e.by || '',
+        reason: e.reason || '',
+        dateText: e.date || '',
+        timeText: displayTime(e.time),
+        sortTime: new Date((e.date || '') + ' ' + (e.time || '')).getTime() || 0
+      })
+    }
+    add('submitted', { date: submission.date, time: submission.time })
+    var override = getStatusOverrides(req)[submission.refNumber]
+    var entries = (override && override.historyEntries) || []
+    if (entries.length) {
+      entries.forEach(function (e) { add(String(e.action).toLowerCase(), e) })
+    } else {
+      var seeded = seededDecision(submission)
+      if (seeded) add(seeded.action.toLowerCase(), seeded)
+    }
+    return items.sort(function (a, b) { return b.sortTime - a.sortTime })
+  }
+
+  // "13:20:54" as GOV.UK time: 1:20pm, or 9am on the hour.
+  function displayTime (value) {
+    var m = String(value || '').match(/^(\d{1,2}):(\d{2})/)
+    if (!m) return ''
+    var h = parseInt(m[1], 10)
+    var min = parseInt(m[2], 10)
+    var h12 = h % 12 || 12
+    return h12 + (min ? ':' + (min < 10 ? '0' : '') + min : '') + (h < 12 ? 'am' : 'pm')
+  }
+
+  function registrationActivityLabels (submission) {
+    var thing = submission.isResubmission ? 're-submission' : 'registration'
+    return {
+      submitted: submission.isResubmission ? 'Re-submission submitted' : 'Registration submitted',
+      queried: 'Queried ' + thing,
+      granted: 'Granted registration',
+      refused: 'Refused registration',
+      accepted: 'Accepted re-submission',
+      rejected: 'Rejected re-submission',
+      cancelled: 'Cancelled registration'
+    }
+  }
 
   function detailsUrlFor (refNumber) {
     return REG_DETAILS_BASE + '/registration-details?ref=' + encodeURIComponent(refNumber)
