@@ -6,7 +6,7 @@
   "intro": [
     "Each pair puts a current-service screen (left) beside the Option 2.1 screen that does the same job (right), for both Option 2.1 personas: the admin user, Rachel Adams, and the basic user, Sarah Sheridan. Where one side has no screen that does the job, it says so.",
     "The current-service screens were captured from rwd-dev9 on 28 September 2026, or reused from the Option 2 side-by-side page. The Option 2.1 screens were captured from the prototype at /v4/registration on 21 October 2026, 1280 pixels wide, in a fresh session, and show its sample data rather than the same organisations.",
-    "Flags say whether Option 2.1 meets a need the current service meets today (meets), cannot do something the current service does or a requirement asks for (missing), or does it in a way that needs changing (change). Each flag names its source and whether it is grounded in a document or screen, a team decision, or inferred."
+    "Flags say whether Option 2.1 meets a need the current service meets today (meets), cannot do something the current service does or a requirement asks for (missing), does it in a way that needs changing (change), or has a gap the team will explore as a design option first (design exploration). Each flag names its source and whether it is grounded in a document or screen, a team decision, or inferred."
   ],
   "summary": {
     "meets": [
@@ -69,6 +69,12 @@
         "text": "A producer's packaging data goes to whoever holds its registration, and moves with it when the registration is assigned or unassigned.",
         "source": "Prototype: app/lib/v4/allocation-layer.js (familyKeyOf, afterSave) and the registration and packaging data allocation in app/routes/v4/cdp-migration.js, built 22 October 2026; app/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log.html REG-01",
         "sourceKind": "grounded"
+      },
+      {
+        "type": "meets",
+        "text": "Each list row says whether it is New or a Re-submission in a Submission type column, so a regulator can pick re-submissions out at a glance.",
+        "source": "Prototype: Submission type column, built 22 October 2026 (/changes/submission-type-column); /docs/cdp-across-journeys/design-options/resubmissions-display",
+        "sourceKind": "grounded"
       }
     ],
     "missing": [
@@ -83,18 +89,6 @@
         "text": "The details page has no activity or assignee row, so beyond the latest decision there is no record of who did what, and nothing on the page says who holds the submission.",
         "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-04, TL-11, CW-02, CW-04; user need CWM-24 in app/docs/caseworking/research/_user-needs.json; template app/views/v4/registration/registration-details.njk header comment (\"no Assigned-to row, no activity timeline, no case notes\")",
         "sourceKind": "grounded"
-      },
-      {
-        "type": "missing",
-        "text": "The current service filters by relevant year (2025 to 2027) and by registration type and size together; Option 2.1 replaces type and size with four lanes but has no way to narrow by relevant year.",
-        "source": "Current-service screen ~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/03-list-filtered-pending.png (Relevant year checkboxes); app/docs/cdp-across-journeys/research/rpd-regulators-pain-points.html pain point 9 (filters missing or clumsy)",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "missing",
-        "text": "Nothing tells an admin user that new submissions or re-submissions have arrived, or tells a basic user that work has been assigned to them; both check their list.",
-        "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html \"not covered\" table (CWM-01, notify a basic user when a case is assigned); app/docs/cdp-across-journeys/research/rpd-regulators-pain-points.html pain point 8",
-        "sourceKind": "grounded"
       }
     ],
     "change": [
@@ -103,12 +97,6 @@
         "text": "A re-submission in Option 2.1 is decided with \"Grant registration\" and \"Refuse registration\", which record Granted or Refused, where the current service asks to approve or refuse \"resubmitted data\" and the agreed vocabulary is Accepted or Rejected.",
         "source": "CLAUDE.md \"Status vocabularies\" (re-submission statuses Pending, Queried, Accepted, Rejected); memory/project-resubmission-follows-decision.md; current-service screens ~/Desktop/rwd-dev9-screens/04-registration-submissions/06-resubmission-accept/01-confirm.png and 07-resubmission-reject/01-reason.png",
         "sourceKind": "team-decision"
-      },
-      {
-        "type": "change",
-        "text": "Re-submissions sit in the Pending tab as their own rows but are marked only by the \"-R1\" suffix on the reference, with no column or tag saying they are re-submissions, so a regulator cannot pick them out the way the current service's Resubmission status filter does.",
-        "source": "app/docs/cdp-across-journeys/research/rpd-regulators-pain-points.html pain point 7 (re-uploads after a query are not surfaced); user need CWM-01 in app/docs/caseworking/research/_user-needs.json; current-service screen ~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/12-list-filtered-resubmission-pending.png",
-        "sourceKind": "grounded"
       },
       {
         "type": "change",
@@ -127,6 +115,20 @@
         "text": "Team workload and the basic user's list are per lane, so nobody sees a person's whole registration caseload in one place.",
         "source": "User needs CWM-17 and CWM-20 in app/docs/caseworking/research/_user-needs.json",
         "sourceKind": "inferred"
+      }
+    ],
+    "explore": [
+      {
+        "type": "explore",
+        "text": "The current service filters by relevant year (2025 to 2027); Option 2.1 has no relevant year filter. Relevant year mostly shows which submissions are for older reporting years, so the need to filter by it is weak. Keep a relevant year filter as a design option.",
+        "source": "Current-service screen ~/Desktop/rwd-dev9-screens/04-registration-submissions/01-list (filter panel); team view 22 October 2026 that the need is weak",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "explore",
+        "text": "Nothing tells an admin user that new submissions or re-submissions have arrived, or tells a basic user that work has been assigned to them; both check their list. Design exploration needed: surface it on the dashboard, and on the list or work queue, either as a count of new items or a New tag on each row.",
+        "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html \"not covered\" table (CWM-01, notify a basic user when a case is assigned); app/docs/cdp-across-journeys/research/rpd-regulators-pain-points.html pain point 8; team view 22 October 2026 on where to surface it",
+        "sourceKind": "grounded"
       }
     ]
   },
@@ -171,9 +173,9 @@
               "sourceKind": "grounded"
             },
             {
-              "type": "change",
-              "text": "Re-submissions sit in the Pending tab as their own rows but are marked only by the \"-R1\" suffix on the reference, with no column or tag saying they are re-submissions, so a regulator cannot pick them out the way the current service's Resubmission status filter does.",
-              "source": "app/docs/cdp-across-journeys/research/rpd-regulators-pain-points.html pain point 7 (re-uploads after a query are not surfaced); user need CWM-01 in app/docs/caseworking/research/_user-needs.json; current-service screen ~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/12-list-filtered-resubmission-pending.png",
+              "type": "meets",
+              "text": "Each list row says whether it is New or a Re-submission in a Submission type column, so a regulator can pick re-submissions out at a glance.",
+              "source": "Prototype: Submission type column, built 22 October 2026 (/changes/submission-type-column); /docs/cdp-across-journeys/design-options/resubmissions-display",
               "sourceKind": "grounded"
             },
             {
@@ -183,9 +185,9 @@
               "sourceKind": "grounded"
             },
             {
-              "type": "missing",
-              "text": "The current service filters by relevant year (2025 to 2027) and by registration type and size together; Option 2.1 replaces type and size with four lanes but has no way to narrow by relevant year.",
-              "source": "Current-service screen ~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/03-list-filtered-pending.png (Relevant year checkboxes); app/docs/cdp-across-journeys/research/rpd-regulators-pain-points.html pain point 9 (filters missing or clumsy)",
+              "type": "explore",
+              "text": "The current service filters by relevant year (2025 to 2027); Option 2.1 has no relevant year filter. Relevant year mostly shows which submissions are for older reporting years, so the need to filter by it is weak. Keep a relevant year filter as a design option.",
+              "source": "Current-service screen ~/Desktop/rwd-dev9-screens/04-registration-submissions/01-list (filter panel); team view 22 October 2026 that the need is weak",
               "sourceKind": "grounded"
             },
             {
@@ -238,9 +240,9 @@
               "sourceKind": "inferred"
             },
             {
-              "type": "missing",
-              "text": "Nothing tells an admin user that new submissions or re-submissions have arrived, or tells a basic user that work has been assigned to them; both check their list.",
-              "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html \"not covered\" table (CWM-01, notify a basic user when a case is assigned); app/docs/cdp-across-journeys/research/rpd-regulators-pain-points.html pain point 8",
+              "type": "explore",
+              "text": "Nothing tells an admin user that new submissions or re-submissions have arrived, or tells a basic user that work has been assigned to them; both check their list. Design exploration needed: surface it on the dashboard, and on the list or work queue, either as a count of new items or a New tag on each row.",
+              "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html \"not covered\" table (CWM-01, notify a basic user when a case is assigned); app/docs/cdp-across-journeys/research/rpd-regulators-pain-points.html pain point 8; team view 22 October 2026 on where to surface it",
               "sourceKind": "grounded"
             }
           ]
