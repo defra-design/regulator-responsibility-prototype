@@ -34,7 +34,7 @@
       {% set row = [{ text: entry.year }, { text: entry.ref }] if params.showReference else [{ text: entry.period }] %}
       {% set row = (row.push(
         { text: entry.date },
-        { text: "Re-submission" if entry.resubmission else "New" },
+        { text: "Re-submission" if entry.resubmission else "First submission" },
         { html: statusTagHtml }
       ), row) %}
       {% set row = (row.push({ html: downloadHtml }), row) %}
