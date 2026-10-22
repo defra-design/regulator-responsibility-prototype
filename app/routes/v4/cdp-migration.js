@@ -1869,21 +1869,23 @@ function registerCdpMigrationRoutes (router) {
       querySuccess: querySuccess,
       refuseSuccess: refuseSuccess,
       cancelSuccess: cancelSuccess,
-      // Each submission's Activity is its own: an original and its
-      // re-submission are separate records.
-      activity: registrationActivity(req, [submission]),
+      activity: registrationActivity(req, historyFamily, submission.refNumber),
       activityLabels: REGISTRATION_ACTIVITY_LABELS,
       version: version
     })
   })
 
-  // A submission's Activity: when it arrived, then each decision with who
-  // took it, newest first. Assignment is not an action, so it is left out;
-  // the query reason is how a note passes between people.
-  function registrationActivity (req, rows) {
+  // The Activity of an original and its re-submissions, on either page:
+  // when each arrived, then each decision with who took it, newest first.
+  // Events from another submission link to it, as CSoC's do; deciding stays
+  // on each submission's own page. Assignment is not an action, so it is
+  // left out; the query reason is how a note passes between people.
+  function registrationActivity (req, rows, currentRef) {
     var items = []
+    var viewUrl = null
     function add (event, e) {
       items.push({
+        viewUrl: viewUrl,
         kind: 'system',
         event: event,
         by: e.by || '',
@@ -1894,6 +1896,7 @@ function registerCdpMigrationRoutes (router) {
       })
     }
     rows.forEach(function (row) {
+      viewUrl = row.refNumber === currentRef ? null : detailsUrlFor(row.refNumber)
       var prefix = row.isResubmission ? 'resubmission-' : ''
       add(prefix + 'submitted', { date: row.date, time: row.time })
       var override = getStatusOverrides(req)[row.refNumber]
