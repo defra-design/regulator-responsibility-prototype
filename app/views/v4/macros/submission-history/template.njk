@@ -1,6 +1,6 @@
 {#
   Historical submissions on the registration and packaging data details pages,
-  in a details component: one list, most recent submission first. Each row has a Download and no link to a page. shortcut: every row
+  in its own "Submission history" summary card, always shown: one list, most recent submission first. Each row has a Download and no link to a page. shortcut: every row
   downloads the one sample file (downloadHref), as no record holds its own;
   give rows an href once the data has per-submission files.
 
@@ -11,7 +11,6 @@
                                Submission period (packaging data)
     downloadHref     required  the file each row downloads
 #}
-{% from "govuk/components/details/macro.njk" import govukDetails %}
 {% from "govuk/components/table/macro.njk" import govukTable %}
 {% from "govuk/components/tag/macro.njk" import govukTag %}
 
@@ -55,8 +54,13 @@
   {% endif %}
 {% endset %}
 
-{{ govukDetails({
-  summaryText: "Submission history",
-  classes: "govuk-!-margin-top-6",
-  html: historyHtml
-}) }}
+{# The card shell is written out because govukSummaryList's card holds only
+   summary list rows, not a table. #}
+<div class="govuk-summary-card">
+  <div class="govuk-summary-card__title-wrapper">
+    <h2 class="govuk-summary-card__title">Submission history</h2>
+  </div>
+  <div class="govuk-summary-card__content">
+    {{ historyHtml | safe }}
+  </div>
+</div>

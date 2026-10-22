@@ -2,36 +2,43 @@
   "slug": "submission-history-on-details",
   "title": "Show a producer's submission history on the details pages",
   "type": "new",
-  "categories": ["visual", "data"],
-  "date": "2026-10-22",
-  "why": "A caseworker reviewing a registration or packaging data submission could not see what the producer had submitted before without leaving the page.\n\n**What changed**\n\n- A collapsed \"Submission history\" now sits on both details pages. On registration it is inside the Submission details card, under the file download. On packaging data it sits under the download.\n- It is one list, most recent first. There is no split into current and previous years.\n- Registration columns: Relevant year, Producer registration number, Date submitted, Submission type, Submission status, then a Download link.\n- Packaging data shows Submission period instead of the year and number.\n- Submission type reads New or Re-submission. Each row keeps its own status, so a Rejected re-submission sits above the Granted original it left in place.\n- A re-submission uses the same producer registration number as its original, with no -R1 on the end.\n\n**What is not real yet**\n\n- Earlier years are sample data. Every earlier registration is Granted, some with an Accepted re-submission. Every earlier packaging submission is Accepted.\n- Every Download serves the same sample file.\n- Rows don't link to a page.",
-  "milestones": ["cdp-migration-option-2-1"],
-  "needs": ["INV-04", "INV-05"],
-  "pages": [
-    { "label": "Registration details, a re-submission", "url": "/v4/registration/registration-details?ref=R25EP1011121314-R1" },
-    { "label": "Packaging data details", "url": "/v4/packaging-data/submission-details?ref=R26EP9045344948" }
+  "categories": [
+    "visual",
+    "data"
   ],
-  "beforeAfter": [
+  "date": "2026-10-22",
+  "why": "A caseworker reviewing a registration or packaging data submission could not see what the producer had submitted before without leaving the page.\n\n**What changed**\n\n- Both details pages have a new “Submission history” summary card, straight after Submission details. It is always shown, not hidden behind a link.\n- It is one list, most recent first. There is no split into current and previous years.\n- Registration columns: Relevant year, Producer registration number, Date submitted, Submission type, Submission status, then a Download link.\n- Packaging data shows Submission period instead of the year and number.\n- Submission type reads New or Re-submission. Each row keeps its own status, so a Rejected re-submission sits above the Granted original it left in place.\n- A re-submission uses the same producer registration number as its original, with no -R1 on the end.\n\n**What is not real yet**\n\n- Earlier years are sample data. Every earlier registration is Granted, some with an Accepted re-submission. Every earlier packaging submission is Accepted.\n- Every Download serves the same sample file.\n- Rows don't link to a page.",
+  "milestones": [
+    "cdp-migration-option-2-1"
+  ],
+  "needs": [
+    "INV-04",
+    "INV-05"
+  ],
+  "pages": [
     {
-      "label": "Registration submission details card",
-      "before": "changes/submission-history-on-details/before--registration-submission-details.png",
-      "after": "changes/submission-history-on-details/after--registration-submission-details.png"
+      "label": "Registration details, a re-submission",
+      "url": "/v4/registration/registration-details?ref=R25EP1011121314-R1"
+    },
+    {
+      "label": "Packaging data details",
+      "url": "/v4/packaging-data/submission-details?ref=R26EP9045344948"
     }
   ],
   "samples": [
     {
-      "label": "Registration submission history, open",
-      "image": "changes/submission-history-on-details/after--registration-history-open.png",
+      "label": "Registration submission history",
+      "image": "changes/submission-history-on-details/after--registration-submission-history.png",
       "url": "/v4/registration/registration-details?ref=R25EP1011121314-R1",
       "caption": "A pending re-submission at the top, then its granted original with the same producer registration number, then earlier years.",
-      "alt": "Submission history table with columns Relevant year, Producer registration number, Date submitted, Submission type, Submission status and a Download link. Rows newest first: 2026 Re-submission Pending, 2026 New Granted, 2025 New Granted, 2024 Re-submission Accepted, 2024 New Granted, 2023 New Granted."
+      "alt": "Submission history card with a table: Relevant year, Producer registration number, Date submitted, Submission type, Submission status and a Download link. Rows newest first: 2026 Re-submission Pending, 2026 New Granted, 2025 New Granted, 2024 Re-submission Accepted, 2024 New Granted, 2023 New Granted."
     },
     {
-      "label": "Packaging data submission history, open",
-      "image": "changes/submission-history-on-details/after--packaging-history-open.png",
+      "label": "Packaging data submission history",
+      "image": "changes/submission-history-on-details/after--packaging-submission-history.png",
       "url": "/v4/packaging-data/submission-details?ref=R26EP9045344948",
       "caption": "Packaging data lists each submission period, with an amended report for July to December 2024 shown as a re-submission.",
-      "alt": "Submission history table with columns Submission period, Date submitted, Submission type, Submission status and a Download link. Rows newest first from January to June 2025 back to January to June 2022; July to December 2024 appears twice, once as a pending Re-submission and once as an accepted New submission. All others are New and Accepted."
+      "alt": "Submission history card with a table: Submission period, Date submitted, Submission type, Submission status and a Download link. Rows newest first from January to June 2025 back to January to June 2022; July to December 2024 appears twice, once as a pending Re-submission and once as an accepted New submission. All others are New and Accepted."
     }
   ]
 }
