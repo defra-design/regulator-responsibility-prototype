@@ -52,6 +52,7 @@
             <p class="moj-side-navigation__title">Contents</p>
             <ol class="moj-side-navigation__list">
               <li class="moj-side-navigation__item"><a href="#summary">Summary</a></li>
+              <li class="moj-side-navigation__item"><a href="#poc">Proof of concept, built</a></li>
               <li class="moj-side-navigation__item"><a href="#today">What exists today</a></li>
               <li class="moj-side-navigation__item"><a href="#package">The package</a></li>
               <li class="moj-side-navigation__item"><a href="#site">The documentation site</a></li>
@@ -74,11 +75,22 @@
             <ul class="govuk-list govuk-list--bullet">
               <li><strong>GOV.UK Frontend is the base.</strong> The library adds Defra internal branding, components the GOV.UK Design System does not have, caseworking patterns and page templates on top. It never restyles a GOV.UK component except the service navigation tint that already exists.</li>
               <li><strong>The package is a Prototype Kit plugin.</strong> That is how MoJ Frontend and DWP Frontend ship: a folder with a <code>govuk-prototype-kit.config.json</code> that declares its macros, Sass, assets and page templates. The kit makes every declared macro global in the installing project, so a page calls <code>defraHeader(...)</code> with no import. Confirmed in the kit's own loader (<code>node_modules/govuk-prototype-kit/lib/plugins/plugins.js</code>) and build step (<code>lib/build.js</code>), and in the two installed examples (<code>@ministryofjustice/frontend</code>, <code>@dwp/dwp-frontend</code>).</li>
-              <li><strong>It starts inside this repo</strong>, at <code>packages/defra-wce-internal-frontend/</code>, installed into the prototype as a <code>file:</code> dependency. The prototype is its first consumer and proves every change with the existing snapshot tooling. It moves to its own repo when a second team installs it. npm publishing is a later, one-line change.</li>
+              <li><strong>It starts as a separate proof of concept, not linked to this prototype.</strong> Everything in it is a copy taken on 22 October 2026, so either side can be dropped without touching the other. The prototype only consumes the package once the work is approved. npm publishing is a later, one-line change.</li>
               <li><strong>The site mirrors the GOV.UK Design System's shape</strong>: Get started, Styles, Components, Patterns, plus a Pages section the GOV.UK site does not need. Served by the prototype at <code>/design-system</code> in the Defra documentation chrome that <code>/docs</code> already uses. Every example is the real macro rendered live, so the site cannot drift from the code.</li>
               <li><strong>Everything goes in the package, portfolio-wide.</strong> Components built for certificates of compliance ship too, labelled with the process they came from, so another regulator team can take or leave them. Nothing is held back as pEPR-only.</li>
               <li><strong>v4 is the consumer, v3 is not.</strong> v3 and v4 are independent by rule. v4 is the current CDP work and where the pattern examples already point, so it moves onto the package first. v3 keeps its copies until it is retired.</li>
             </ul>
+          </section>
+
+          <section id="poc">
+            <h2 class="govuk-heading-l">Proof of concept, built</h2>
+            <p class="govuk-body">Built on 22 October 2026 at <code>~/Github/defra-wce-internal-frontend</code>, its own git repository. It exists to show people how a shared library would work and how another team would consume it. It is not approved, and this prototype does not use it.</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong><code>package/</code></strong>: the plugin. Header and footer macros, the Sass partial with the brand colours and the Arial switch, a settings partial for the font tokens, the favicon, and one page template the kit can create. All copied from this prototype; nothing reads from it.</li>
+              <li><strong><code>site/</code></strong>: a fresh Prototype Kit that installs the package from <code>../package</code> and is built with it. Get started, Styles, Components, Patterns, Pages and Contribute, after the GOV.UK Design System. Component examples render the real macros live. Pattern pages are the seven from <a class="govuk-link" href="/docs/design-patterns/patterns/patterns">this library</a>, with screenshots of v4 in place of live frames so the site stands alone.</li>
+            </ul>
+            <p class="govuk-body">What it proved: the kit discovers the package as a dependency, makes both macros global, compiles its Sass with the font token in place, serves its favicon, and lists its page template under Manage your prototype. What it needs: Node 22 or later, which Prototype Kit 14 requires.</p>
+            <p class="govuk-body">Phases 1 to 5 below stand, but they wait for approval. Until then the proof of concept is the thing to show.</p>
           </section>
 
           <section id="today">
