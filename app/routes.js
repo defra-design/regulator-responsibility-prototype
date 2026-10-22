@@ -851,7 +851,6 @@ const DOCS_TOPIC_GROUPS = [
         docs: [
           'cdp-option-2-1-requirements-log',
           'regulator-index-layout-design-options',
-          'resubmissions-with-allocation-design-options',
           'manage-people-design-options',
           'rpd-regulators-pain-points',
           'cdp-option-2-1-registration-side-by-side',
@@ -860,7 +859,9 @@ const DOCS_TOPIC_GROUPS = [
         ]
       }
     ],
-    streamFallback: 'Option 2.0'
+    streamFallback: 'Option 2.0',
+    // Option 2.0 is superseded by 2.1, so its docs sit in a closed details.
+    archiveFallback: true
   }
 ];
 
@@ -1378,6 +1379,7 @@ function groupAreasByStream (group, areas) {
   return titles.map(function (title) {
     return {
       title: title,
+      archived: !!group.archiveFallback && title === group.streamFallback,
       types: areas.map(function (area) {
         return {
           title: area.title,

@@ -49,10 +49,26 @@
             {# Topics with a stream map put each stream under its own heading,
                with the type tables beneath it. #}
             {% for stream in topic.streams %}
-              <h3 class="govuk-heading-l" id="{{ docsAnchor(topic.slug + " " + stream.title) }}">{{ stream.title }}</h3>
-              {% for type in stream.types %}
-                {{ docTable(type.title, type.docs, docsAnchor(topic.slug + ' ' + stream.title + ' ' + type.title)) }}
-              {% endfor %}
+              {% if stream.archived %}
+                {# A superseded stream collapses into an archive details. #}
+                {% set _count = 0 %}
+                {% set streamHtml %}
+                  {% for type in stream.types %}
+                    {% set _count = _count + type.docs.length %}
+                    {{ docTable(type.title, type.docs, docsAnchor(topic.slug + ' ' + stream.title + ' ' + type.title)) }}
+                  {% endfor %}
+                {% endset %}
+                {{ govukDetails({
+                  summaryText: stream.title + " archive (" + _count + " documents)",
+                  html: streamHtml,
+                  attributes: { id: docsAnchor(topic.slug + " " + stream.title) }
+                }) }}
+              {% else %}
+                <h3 class="govuk-heading-l" id="{{ docsAnchor(topic.slug + " " + stream.title) }}">{{ stream.title }}</h3>
+                {% for type in stream.types %}
+                  {{ docTable(type.title, type.docs, docsAnchor(topic.slug + ' ' + stream.title + ' ' + type.title)) }}
+                {% endfor %}
+              {% endif %}
             {% endfor %}
           {% elif topic.areas %}
             {% for area in topic.areas %}
