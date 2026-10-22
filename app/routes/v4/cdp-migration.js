@@ -478,7 +478,12 @@ var regAllocation = allocationLayer.createAllocation({
     return LEGACY_SUB_NAV[value] || (REGISTRATION_SUB_NAV[value] ? value : 'large-producer')
   },
   allRows: function (req) { return withStatusOverrides(allRegistrations(), req) },
-  rowsFor: function (req, lane) { return withStatusOverrides(scopedRegistrations(lane), req) }
+  rowsFor: function (req, lane) { return withStatusOverrides(scopedRegistrations(lane), req) },
+  // Allocated by producer: a query or re-submission stays with whoever holds
+  // the producer. Cancellations are records, not work, so they stay out.
+  familyKeyOf: function (row) { return row.registrationStatus === 'Cancelled' ? null : row.orgId },
+  // The producer's packaging data goes with its registration.
+  afterSave: function (req, owners) { pdAllocation.assignFamilies(req, owners) }
 })
 
 // Allocation for packaging data, approved and delegated people, and
@@ -515,7 +520,11 @@ var pdAllocation = allocationLayer.createAllocation({
   allRows: function (req) { return withPackagingOverrides(loadPackagingData(), req) },
   rowsFor: function (req, lane) {
     return withPackagingOverrides(loadPackagingData().filter(function (s) { return s.producerType === lane }), req)
-  }
+  },
+  // Allocated by producer, and a producer goes to whoever holds its
+  // registration, so the basic user has both in their queue.
+  familyKeyOf: function (row) { return row.orgId },
+  familyOwners: function (req) { return regAllocation.ownersByFamily(req) }
 })
 
 var apAllocation = allocationLayer.createAllocation({

@@ -144,6 +144,14 @@ function isAdmin (req) {
 //   rowsFor(req, v)  the rows on one sub-navigation lane
 //   teamSize         optional: only the first n basic users work this section
 //   seedBatch        optional: seed EVERY pending case, n to a person in turn
+//   familyKeyOf(row) optional: the producer a row belongs to, or null. Every
+//                    row of one producer is held by the same person, so a
+//                    query or re-submission stays with whoever has the
+//                    producer, and assigning or unassigning one moves all.
+//   familyOwners(req) optional: { producer: assignee } from another process,
+//                    taken by a producer here that nobody holds yet
+//   afterSave(req, owners) optional: called with { producer: assignee or '' }
+//                    after an assign or unassign, to carry it to another process
 function createAllocation (config) {
   function team () {
     var all = basicUsers()
@@ -227,12 +235,90 @@ function createAllocation (config) {
         .filter(function (r) { return statusOf(r) === status })
         .forEach(function (row, i) { allocations[row[config.idField]] = people[i % people.length].id })
     })
+    // One person per producer: the other process's holder first, then the
+    // first of its rows already seeded. A producer with more than one row
+    // and nobody holding it (an original and its re-submission, say) is
+    // given to someone, so the re-submission arrives with them.
+    if (config.familyKeyOf) {
+      var outside = config.familyOwners ? config.familyOwners(req) : {}
+      var n = 0
+      families(req).forEach(function (ids, key) {
+        var owner = outside[key] || ids.map(function (id) { return allocations[id] }).filter(Boolean)[0]
+        if (!owner && ids.length > 1) owner = people[n++ % people.length].id
+        if (owner) ids.forEach(function (id) { allocations[id] = owner })
+      })
+    }
     req.session.data[keys.ALLOCATIONS] = allocations
   }
 
+  // producer -> the ids of its rows, for a config with familyKeyOf.
+  function families (req) {
+    var map = new Map()
+    config.allRows(req).forEach(function (row) {
+      var key = config.familyKeyOf(row)
+      if (key === null || key === undefined) return
+      key = String(key)
+      if (!map.has(key)) map.set(key, [])
+      map.get(key).push(row[config.idField])
+    })
+    return map
+  }
+
+  // A row with no entry yet (a new re-submission, say) takes its producer's
+  // holder. An empty string is a deliberate unassign, so it is left alone.
   function allocations (req) {
     seed(req)
-    return req.session.data[keys.ALLOCATIONS] || {}
+    var bag = req.session.data[keys.ALLOCATIONS] || {}
+    if (config.familyKeyOf) {
+      var outside = config.familyOwners ? config.familyOwners(req) : {}
+      families(req).forEach(function (ids, key) {
+        var owner = ids.map(function (id) { return bag[id] }).filter(Boolean)[0] || outside[key]
+        if (!owner) return
+        ids.forEach(function (id) { if (!(id in bag)) bag[id] = owner })
+      })
+    }
+    return bag
+  }
+
+  // Save after a change to `changed`: each one's producer follows it.
+  function save (req, bag, changed) {
+    if (config.familyKeyOf) {
+      var fam = families(req)
+      var keyOf = {}
+      fam.forEach(function (ids, key) { ids.forEach(function (id) { keyOf[id] = key }) })
+      var owners = {}
+      changed.forEach(function (id) {
+        var ids = keyOf[id] !== undefined ? fam.get(keyOf[id]) : [id]
+        ids.forEach(function (other) { bag[other] = bag[id] || '' })
+        if (keyOf[id] !== undefined) owners[keyOf[id]] = bag[id] || ''
+      })
+      req.session.data[keys.ALLOCATIONS] = bag
+      if (config.afterSave) config.afterSave(req, owners)
+      return
+    }
+    req.session.data[keys.ALLOCATIONS] = bag
+  }
+
+  // Give each producer in `owners` to its holder ('' releases it).
+  function assignFamilies (req, owners) {
+    var bag = allocations(req)
+    families(req).forEach(function (ids, key) {
+      if (!(key in owners)) return
+      ids.forEach(function (id) { bag[id] = owners[key] })
+    })
+    req.session.data[keys.ALLOCATIONS] = bag
+  }
+
+  // producer -> holder, for another process to take its producers from.
+  function ownersByFamily (req) {
+    var bag = allocations(req)
+    var owners = {}
+    if (!config.familyKeyOf) return owners
+    families(req).forEach(function (ids, key) {
+      var owner = ids.map(function (id) { return bag[id] }).filter(Boolean)[0]
+      if (owner) owners[key] = owner
+    })
+    return owners
   }
 
   // The allocation stamp on each row.
@@ -402,7 +488,7 @@ function createAllocation (config) {
       }
       var bag = allocations(req)
       pending.ids.forEach(function (id) { bag[id] = memberId })
-      req.session.data[keys.ALLOCATIONS] = bag
+      save(req, bag, pending.ids)
       req.session.data[keys.SUCCESS] = { type: 'assign', count: pending.ids.length, memberName: nameFor(memberId) }
       delete req.session.data[keys.PENDING_ASSIGN]
       backToList(req, res, pending.lane, pending.tab)
@@ -422,8 +508,8 @@ function createAllocation (config) {
         req.session.data[keys.ERROR] = { action: 'unassign', problem: 'already-unassigned', count: selected.length }
         return backToList(req, res, value, req.body.tab)
       }
-      held.forEach(function (id) { delete bag[id] })
-      req.session.data[keys.ALLOCATIONS] = bag
+      held.forEach(function (id) { bag[id] = '' })
+      save(req, bag, held)
       req.session.data[keys.SUCCESS] = { type: 'unassign', count: held.length }
       backToList(req, res, value, req.body.tab)
     })
@@ -450,7 +536,7 @@ function createAllocation (config) {
         return backToList(req, res, value, req.body.tab)
       }
       selected.forEach(function (id) { bag[id] = user.id })
-      req.session.data[keys.ALLOCATIONS] = bag
+      save(req, bag, selected)
       req.session.data[keys.SUCCESS] = { type: 'self-assign', count: selected.length }
       backToList(req, res, value, req.body.tab)
     })
@@ -502,7 +588,7 @@ function createAllocation (config) {
       var bag = allocations(req)
       var pool = unallocatedPool(laneRows(req, value)).slice(0, count)
       pool.forEach(function (r) { bag[r[config.idField]] = locals.memberId })
-      req.session.data[keys.ALLOCATIONS] = bag
+      save(req, bag, pool.map(function (r) { return r[config.idField] }))
       req.session.data[keys.SUCCESS] = { type: 'assign', count: pool.length, memberName: locals.memberName }
       backToList(req, res, value, 'pending')
     })
@@ -567,7 +653,7 @@ function createAllocation (config) {
       var proposed = bulk.proposed || {}
       var bag = allocations(req)
       Object.assign(bag, proposed)
-      req.session.data[keys.ALLOCATIONS] = bag
+      save(req, bag, Object.keys(proposed))
       req.session.data[keys.SUCCESS] = { type: 'distribute', count: Object.keys(proposed).length }
       delete req.session.data[keys.BULK]
       backToList(req, res, bulk.lane, 'pending')
@@ -579,6 +665,8 @@ function createAllocation (config) {
     stamp: stamp,
     listLocals: listLocals,
     detailLocals: detailLocals,
+    ownersByFamily: ownersByFamily,
+    assignFamilies: assignFamilies,
     register: register
   }
 }
