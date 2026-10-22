@@ -221,7 +221,9 @@ ${exportClient}
     var M = window.DocExport.mural
     var COL_W = 640
     var GAP = 60
-    var MAX_SHOT_H = 960
+    // Pixel budget per screenshot: a very tall one is exported narrower,
+    // never cropped, so the paste stays small enough for the clipboard.
+    var MAX_SHOT_PIXELS = 800 * 4000
 
     // One row per pair: title, then the two screenshots (or placeholders)
     // side by side, then a coloured box per flag under them.
@@ -264,18 +266,18 @@ ${exportClient}
           return Promise.resolve(360)
         }
         return M.decodeImage(src, 0).then(function (img) {
-          var natH = Math.round(COL_W * img.naturalHeight / img.naturalWidth)
-          var frameH = Math.min(natH, MAX_SHOT_H)
-          // Cut to the frame from the top, at 800px wide, as JPEG: PNG data
-          // for a whole page of screenshots is too big to paste.
+          // The whole screenshot, full height, as JPEG: PNG data for a whole
+          // page of screenshots is too big to paste.
+          var frameH = Math.round(COL_W * img.naturalHeight / img.naturalWidth)
           var w = Math.min(800, img.naturalWidth)
-          var srcH = Math.round(img.naturalWidth * frameH / COL_W)
-          var h = Math.round(srcH * w / img.naturalWidth)
+          var h = Math.round(img.naturalHeight * w / img.naturalWidth)
+          var scale = Math.min(1, Math.sqrt(MAX_SHOT_PIXELS / (w * h)))
+          w = Math.round(w * scale); h = Math.round(h * scale)
           var c = document.createElement('canvas')
           c.width = w; c.height = h
           var ctx = c.getContext('2d')
           ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h)
-          ctx.drawImage(img, 0, 0, img.naturalWidth, srcH, 0, 0, w, h)
+          ctx.drawImage(img, 0, 0, img.naturalWidth, img.naturalHeight, 0, 0, w, h)
           var image = { uri: c.toDataURL('image/jpeg', 0.85), w: w, h: h }
           c.width = 0; c.height = 0
           widgets.push(M.photo({ id: nid(), order: n, now: now, x: x, y: top, w: COL_W, h: frameH, image: image }))
