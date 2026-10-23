@@ -93,7 +93,8 @@ registered address's postcode. Detail pages still open by address.
 | Registration | "Assigned to me", then Pending, Queried, Granted, Refused, Cancelled | To action (Pending, Queried), Completed | Grant, Query, Refuse only for the admin user or the assigned basic user |
 | Packaging data | "Assigned to me", then Pending, Accepted, Rejected | To action (Pending), Completed | Accept, Reject gated the same way |
 | Approved and delegated people | "Assigned to me", then Pending, Accepted, Rejected | To action (Pending), Completed | Accept, Reject gated the same way |
-| Organisation details | As packaging data. Renders empty, as in option 2: there is no dataset | As packaging data | Gated the same way |
+
+Organisation details submissions were removed from v4 on 23 Oct 2026: regulators no longer review them, and the journey had no dataset. The organisation page under Manage organisation keeps its `organisation-details` name and is unrelated.
 
 On the admin user's list: the allocation panel (To assign, Assigned, the
 Assign button and Team workload) sits under the sub-navigation, followed by an
