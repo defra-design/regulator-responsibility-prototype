@@ -939,10 +939,6 @@ function buildListPageData (allCerts, currentUserId, journeyBase) {
     var day = String(d.getDate()).padStart(2, '0')
     return y + '-' + m + '-' + day
   }
-  var padPercent = function (value) {
-    var n = Math.max(0, Math.min(9999, Math.round(Number(value) || 0)))
-    return String(n).padStart(4, '0')
-  }
 
   var pending = allCerts.filter(function (c) {
     return c.submissionStatus !== 'Not submitted' &&
@@ -978,13 +974,12 @@ function buildListPageData (allCerts, currentUserId, journeyBase) {
     var submissions = cocUtils.buildCurrentYearSubmissions(cert, submissionUrlsFor(cert, journeyBase))
     return Object.assign({}, cert, {
       viewUrl: submissions[submissions.length - 1].viewUrl,
-      notSubmittedSortKey: padPercent(cert.obligationPercent) + '-' + cert.orgName,
       // Regulation 43 is declared in the submission, and this one has not
       // arrived. A cancelled scheme's old declaration belongs to the
       // cancelled submission, not to the one this row is waiting for.
       reg43Status: null
     })
-  }).sort(function (a, b) { return a.notSubmittedSortKey.localeCompare(b.notSubmittedSortKey) })
+  }).sort(function (a, b) { return a.orgName.localeCompare(b.orgName) })
 
   // Allocation stats — three status buckets plus a live "total allocated".
   //   Not submitted   submissionStatus 'Not submitted' or 'Late', plus the

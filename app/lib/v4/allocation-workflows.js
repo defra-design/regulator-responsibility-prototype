@@ -247,6 +247,8 @@ var certificates = {
   }),
 
   columnsFor: function (producerType) {
+    // The list shows the work that comes in, not the figures behind it, so
+    // the obligation columns are left to the submission page.
     var middle = producerType === 'compliance-scheme'
       ? [
         {
@@ -268,40 +270,9 @@ var certificates = {
           emptyText: 'No data',
           emptySortValue: '-1',
           sortValue: { binary: { field: 'reg43Status', equals: 'compliant' } }
-        },
-        {
-          key: 'obligations',
-          kind: 'binary-tag',
-          label: 'Recycling obligations',
-          ariaSort: true,
-          field: 'obligationStatus',
-          equals: 'met',
-          trueLabel: 'Met',
-          falseLabel: 'Not met',
-          sortValue: { binary: { field: 'obligationStatus', equals: 'met' } }
         }
       ]
-      : [
-        {
-          key: 'obligations',
-          kind: 'binary-tag',
-          label: 'Recycling obligations',
-          ariaSort: true,
-          field: 'obligationStatus',
-          equals: 'met',
-          trueLabel: 'Met',
-          falseLabel: 'Not met',
-          sortValue: { binary: { field: 'obligationStatus', equals: 'met' } }
-        },
-        {
-          key: 'percentage',
-          kind: 'percent',
-          label: 'Percentage met',
-          ariaSort: true,
-          field: 'obligationPercent',
-          sortValue: { whenActive: ['notSubmittedSortKey'], fallback: { field: 'obligationPercent' } }
-        }
-      ]
+      : []
 
     return [
       nameColumn({ hrefField: 'viewUrl' }),
@@ -358,9 +329,9 @@ var certificates = {
   tabs: [
     { id: 'mine', label: 'Assigned to me', dataKey: 'mineTab', sortColumn: 'status', sortDir: 'ascending', summaryText: 'assigned to you', captionText: 'Assigned to you', emptyText: 'You have no submissions assigned to you.' },
     // Nothing has arrived to work on, so these rows are not assigned from here.
-    { id: 'not-submitted', label: 'Not submitted', dataKey: 'notSubmittedTab', countKey: 'notSubmittedCount', sortColumn: 'percentage', sortDir: 'ascending', summaryText: 'not submitted', captionText: 'Not submitted', buttonObject: 'not submitted submissions', emptyText: 'All submitted.', downloadable: true, readOnly: true },
+    { id: 'not-submitted', label: 'Not submitted', dataKey: 'notSubmittedTab', countKey: 'notSubmittedCount', sortColumn: 'name', sortDir: 'ascending', summaryText: 'not submitted', captionText: 'Not submitted', buttonObject: 'not submitted submissions', emptyText: 'All submitted.', downloadable: true, readOnly: true },
     { id: 'pending', label: 'Pending', dataKey: 'pendingTab', countKey: 'pendingCount', sortColumn: 'assigned-to', sortDir: 'ascending', summaryText: 'pending submission{n_s}', captionText: 'Pending submissions', emptyText: 'No pending submissions.', downloadable: true },
-    { id: 'accepted', label: 'Accepted', dataKey: 'acceptedTab', countKey: 'acceptedCount', sortColumn: 'date', sortDir: 'ascending', summaryText: 'accepted submission{n_s}', captionText: 'Accepted submissions', emptyText: 'No accepted submissions.', downloadable: true }
+    { id: 'accepted', label: 'Accepted', dataKey: 'acceptedTab', countKey: 'acceptedCount', sortColumn: 'date', sortDir: 'ascending', summaryText: 'accepted submission{n_s}', captionText: 'Accepted submissions', emptyText: 'No accepted submissions.', downloadable: true, readOnly: true }
   ],
 
   ownWorkTabs: ownWorkTabs(),
