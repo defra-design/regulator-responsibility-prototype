@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0c0c">
   <title>Component audit of the prototype</title>
-  <meta name="description" content="The component audit playbook run automatically on every v4 page of the prototype: every component, its variants and looks, and the findings by rule.">
+  <meta name="description" content="The component audit playbook run automatically on every v4 page of the prototype: our own components, the design system components we have customised, and issues by component.">
   <meta name="artifact-type" content="audit">
   <meta name="artifact-date" content="2026-10-23">
   <meta name="generated-by" content="scripts/component-audit.js">
@@ -18,8 +18,8 @@
     .govuk-table__head .govuk-table__row { background: #f3f2f1; }
     .govuk-table__header, .govuk-table__cell { padding: 10px; vertical-align: top; }
     .govuk-table img { max-width: 260px; max-height: 120px; border: 1px solid #b1b4b6; background: #fff; display: block; margin-bottom: 5px; }
+    .govuk-table code { overflow-wrap: anywhere; }
     .app-muted { color: #505a5f; }
-    .app-looks code { font-size: 13px; }
   </style>
 </head>
 <body class="govuk-template__body app-doc">
@@ -40,917 +40,193 @@
 
       <section id="summary">
         <h2 class="govuk-heading-l">Summary</h2>
-        <p class="govuk-body">Steps 1, 2, 5 and 6 of the <a class="govuk-link" href="/docs/design-patterns/guidance/component-audit-playbook">component audit playbook</a>, run by a script on every v4 page of the prototype.</p>
-        <table class="govuk-table">
-          <caption class="govuk-table__caption govuk-table__caption--m">This run</caption>
-          <tbody class="govuk-table__body">
-            <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Pages checked</th><td class="govuk-table__cell">107</td></tr>
-            <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Pages that failed to load</th><td class="govuk-table__cell">0, mostly templates that need a record or session data to render</td></tr>
-            <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Components</th><td class="govuk-table__cell">51, with 85 variant and element combinations</td></tr>
-            <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Variants that render more than one way</th><td class="govuk-table__cell">18</td></tr>
-            <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Findings</th><td class="govuk-table__cell">1,141 under 4 rules</td></tr>
-          </tbody>
-        </table>
-        <p class="govuk-body">Not covered by this run: step 3, tracing each component to the code, and the keyboard, focus, hover and no JavaScript checks in step 4. Findings marked "check" in the playbook still need a person to confirm them.</p>
+        <p class="govuk-body">The <a class="govuk-link" href="/docs/design-patterns/guidance/component-audit-playbook">component audit playbook</a>, run by a script on 103 v4 pages.</p>
+        <ul class="govuk-list govuk-list--bullet">
+          <li><strong>7 of our own components</strong>, listed below.</li>
+          <li><strong>7 design system components we have customised</strong>: local CSS changes how they look on at least one page.</li>
+          <li><strong>16 design system components used as supplied</strong>, not listed: back-link, button, character-count, fieldset, hint, input, inset-text, label, pagination, radios, skip-link, summary-card, summary-list, tabs, textarea, warning-text.</li>
+          <li><strong>9 issues</strong>, one per rule and component.</li>
+          <li><strong>2 v4 links go to pages outside v4</strong>, so were not audited: <code>/v4/certificates-of-compliance/basic-user/producer-certificate → /v3/certificates-of-compliance/main/producer-certificate</code>, <code>/v4/certificates-of-compliance/admin-user/producer-certificate → /v3/certificates-of-compliance/main/producer-certificate</code>.</li>
+        </ul>
       </section>
 
-      <section id="findings">
-        <h2 class="govuk-heading-l">Findings by rule</h2>
-        <div class="moj-scrollable-pane" role="region" tabindex="0">
-        <table class="govuk-table">
-          <caption class="govuk-table__caption govuk-table__caption--m">Findings by rule, with the most common examples</caption>
-          <thead class="govuk-table__head"><tr class="govuk-table__row">
-            <th scope="col" class="govuk-table__header">Rule</th>
-            <th scope="col" class="govuk-table__header">What it means</th>
-            <th scope="col" class="govuk-table__header govuk-table__header--numeric">Findings</th>
-            <th scope="col" class="govuk-table__header govuk-table__header--numeric">Pages</th>
-            <th scope="col" class="govuk-table__header">Most common</th>
-          </tr></thead>
-          <tbody class="govuk-table__body">
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">DEV-03</th>
-                  <td class="govuk-table__cell">A required part is missing: table caption, or hidden text on summary list actions</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">4</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">2</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s"><li>govuk-table table &quot;Material Recycling obligations to meet T&quot; (4) <a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900128">page</a></li></ul></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">MIS-02</th>
-                  <td class="govuk-table__cell">A link may change data (check it only opens a page)</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">337</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">41</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s"><li>govuk-link &quot;Assign to Sarah Sheridan&quot; (29) <a class="govuk-link" href="/v4/approved-persons/">page</a></li><li>govuk-link &quot;Assign to James Cooper&quot; (29) <a class="govuk-link" href="/v4/approved-persons/">page</a></li><li>govuk-link &quot;Assign to Priya Patel&quot; (29) <a class="govuk-link" href="/v4/approved-persons/">page</a></li><li>govuk-link &quot;Assign to Michael O'Brien&quot; (29) <a class="govuk-link" href="/v4/approved-persons/">page</a></li><li>govuk-link &quot;Assign to Hannah Lee&quot; (24) <a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates">page</a></li><li>govuk-link &quot;Assign to Daniel Wright&quot; (24) <a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates">page</a></li><li>govuk-link &quot;Assign to Fatima Khan&quot; (24) <a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates">page</a></li><li>govuk-link &quot;Assign to Ben Taylor&quot; (24) <a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates">page</a></li></ul></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">MIS-04</th>
-                  <td class="govuk-table__cell">A clickable element is not a real link or button</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">799</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">106</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s"><li>a &quot;Sign out&quot; (106) <a class="govuk-link" href="/v4/certificates-of-compliance/accept-certificate">page</a></li><li>defra-internal-footer__link &quot;Accessibility statement&quot; (106) <a class="govuk-link" href="/v4/certificates-of-compliance/accept-certificate">page</a></li><li>defra-internal-footer__link &quot;Cookies&quot; (106) <a class="govuk-link" href="/v4/certificates-of-compliance/accept-certificate">page</a></li><li>defra-internal-footer__link &quot;Privacy&quot; (106) <a class="govuk-link" href="/v4/certificates-of-compliance/accept-certificate">page</a></li><li>govuk-link &quot;Cymraeg&quot; (77) <a class="govuk-link" href="/v4/approved-persons/">page</a></li><li>govuk-link &quot;1&quot; (42) <a class="govuk-link" href="/v4/approved-persons/">page</a></li><li>govuk-link &quot;2&quot; (42) <a class="govuk-link" href="/v4/approved-persons/">page</a></li><li>govuk-link &quot;Next&quot; (42) <a class="govuk-link" href="/v4/approved-persons/">page</a></li></ul></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">MIS-05</th>
-                  <td class="govuk-table__cell">Headings skip a level, or there is not exactly one h1</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s"><li>0 h1 headings on the page (1) <a class="govuk-link" href="/v4/certificates-of-compliance/cancel-certificate-email-preview">page</a></li></ul></td>
-                </tr>
-          </tbody>
-        </table>
-        </div>
-      </section>
-
-      <section id="looks">
-        <h2 class="govuk-heading-l">Components that render more than one way</h2>
-        <p class="govuk-body">The same component, variant and element with different computed styles: font size and weight, colour, background, border, corner radius and padding. Some differences come from context, such as a link inside a dark banner. The rest are deviations to look at.</p>
-        <div class="moj-scrollable-pane" role="region" tabindex="0">
-        <table class="govuk-table">
-          <caption class="govuk-table__caption govuk-table__caption--m">The 40 with the most looks</caption>
-          <thead class="govuk-table__head"><tr class="govuk-table__row">
-            <th scope="col" class="govuk-table__header">Component, variant, element</th>
-            <th scope="col" class="govuk-table__header govuk-table__header--numeric">Looks</th>
-            <th scope="col" class="govuk-table__header">Most common looks (font size · weight · colour · background · border width · border colour · radius · padding top · padding left)</th>
-          </tr></thead>
-          <tbody class="govuk-table__body">
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header"><code>govuk-visually-hidden</code> default <code>span</code></th>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">8</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s app-looks"><li><code>19px · 400 · rgb(11, 12, 12) · rgba(0, 0, 0, 0) · 0px · rgb(11, 12, 12) · 0px · 0px · 0px</code> (10,505)</li><li><code>16px · 400 · rgb(26, 101, 166) · rgba(0, 0, 0, 0) · 0px · rgb(26, 101, 166) · 0px · 0px · 0px</code> (320)</li><li><code>19px · 700 · rgb(11, 12, 12) · rgba(0, 0, 0, 0) · 0px · rgb(11, 12, 12) · 0px · 0px · 0px</code> (111)</li><li><code>16px · 400 · rgb(11, 12, 12) · rgba(0, 0, 0, 0) · 0px · rgb(11, 12, 12) · 0px · 0px · 0px</code> (106)</li><li><code>19px · 400 · rgb(255, 255, 255) · rgba(0, 0, 0, 0) · 0px · rgb(255, 255, 255) · 0px · 0px · 0px</code> (84)</li><li>and 3 more</li></ul></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header"><code>govuk-body</code> default <code>p</code></th>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">4</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s app-looks"><li><code>16px · 700 · rgb(11, 12, 12) · rgba(0, 0, 0, 0) · 0px · rgb(11, 12, 12) · 0px · 0px · 0px</code> (2,420)</li><li><code>19px · 400 · rgb(11, 12, 12) · rgba(0, 0, 0, 0) · 0px · rgb(11, 12, 12) · 0px · 0px · 0px</code> (124)</li><li><code>19px · 700 · rgb(11, 12, 12) · rgba(0, 0, 0, 0) · 0px · rgb(11, 12, 12) · 0px · 0px · 0px</code> (4)</li><li><code>19px · 400 · rgb(72, 73, 73) · rgba(0, 0, 0, 0) · 0px · rgb(72, 73, 73) · 0px · 0px · 0px</code> (2)</li></ul></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header"><code>govuk-link</code> no-visited-state <code>a</code></th>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">4</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s app-looks"><li><code>16px · 400 · rgb(26, 101, 166) · rgba(0, 0, 0, 0) · 0px · rgb(26, 101, 166) · 0px · 0px · 0px</code> (10,756)</li><li><code>19px · 400 · rgb(26, 101, 166) · rgba(0, 0, 0, 0) · 0px · rgb(26, 101, 166) · 0px · 0px · 0px</code> (62)</li><li><code>24px · 700 · rgb(26, 101, 166) · rgba(0, 0, 0, 0) · 0px · rgb(26, 101, 166) · 0px · 0px · 0px</code> (12)</li><li><code>19px · 700 · rgb(26, 101, 166) · rgba(0, 0, 0, 0) · 0px · rgb(26, 101, 166) · 0px · 0px · 0px</code> (6)</li></ul></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header"><code>govuk-link</code> default <code>a</code></th>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">4</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s app-looks"><li><code>19px · 400 · rgb(26, 101, 166) · rgba(0, 0, 0, 0) · 0px · rgb(26, 101, 166) · 0px · 0px · 0px</code> (218)</li><li><code>19px · 700 · rgb(26, 101, 166) · rgba(0, 0, 0, 0) · 0px · rgb(26, 101, 166) · 0px · 0px · 0px</code> (44)</li><li><code>19px · 700 · rgb(255, 255, 255) · rgba(0, 0, 0, 0) · 0px · rgb(255, 255, 255) · 0px · 0px · 0px</code> (42)</li><li><code>16px · 400 · rgb(26, 101, 166) · rgba(0, 0, 0, 0) · 0px · rgb(26, 101, 166) · 0px · 0px · 0px</code> (2)</li></ul></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header"><code>govuk-label</code> default <code>label</code></th>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">3</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s app-looks"><li><code>19px · 400 · rgb(11, 12, 12) · rgba(0, 0, 0, 0) · 0px · rgb(11, 12, 12) · 0px · 0px · 0px</code> (10,350)</li><li><code>19px · 400 · rgb(11, 12, 12) · rgba(0, 0, 0, 0) · 0px · rgb(11, 12, 12) · 0px · 7px · 15px</code> (38)</li><li><code>19px · 700 · rgb(11, 12, 12) · rgba(0, 0, 0, 0) · 0px · rgb(11, 12, 12) · 0px · 0px · 0px</code> (33)</li></ul></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header"><code>govuk-visually-hidden</code> default <code>div</code></th>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">3</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s app-looks"><li><code>19px · 400 · rgb(0, 0, 0) · rgba(0, 0, 0, 0) · 0px · rgb(0, 0, 0) · 0px · 0px · 0px</code> (102)</li><li><code>19px · 400 · rgb(72, 73, 73) · rgba(0, 0, 0, 0) · 0px · rgb(72, 73, 73) · 0px · 0px · 0px</code> (9)</li><li><code>16px · 400 · rgb(0, 0, 0) · rgba(0, 0, 0, 0) · 0px · rgb(0, 0, 0) · 0px · 0px · 0px</code> (9)</li></ul></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header"><code>moj-scrollable-pane</code> default <code>div</code></th>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">3</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s app-looks"><li><code>19px · 400 · rgb(0, 0, 0) · rgb(255, 255, 255) · 0px · rgb(0, 0, 0) · 0px · 0px · 0px</code> (102)</li><li><code>16px · 400 · rgb(0, 0, 0) · rgb(243, 243, 243) · 0px · rgb(0, 0, 0) · 0px · 0px · 0px</code> (29)</li><li><code>16px · 400 · rgb(0, 0, 0) · rgb(255, 255, 255) · 0px · rgb(0, 0, 0) · 0px · 0px · 0px</code> (28)</li></ul></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header"><code>govuk-button-group</code> default <code>div</code></th>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">2</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s app-looks"><li><code>19px · 400 · rgb(0, 0, 0) · rgba(0, 0, 0, 0) · 0px · rgb(0, 0, 0) · 0px · 0px · 0px</code> (82)</li><li><code>16px · 400 · rgb(0, 0, 0) · rgba(0, 0, 0, 0) · 0px · rgb(0, 0, 0) · 0px · 0px · 0px</code> (55)</li></ul></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header"><code>govuk-heading-s</code> default <code>h2</code></th>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">2</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s app-looks"><li><code>19px · 700 · rgb(11, 12, 12) · rgba(0, 0, 0, 0) · 0px · rgb(11, 12, 12) · 0px · 0px · 0px</code> (106)</li><li><code>19px · 700 · rgb(11, 12, 12) · rgba(0, 0, 0, 0) · 1px · rgb(206, 206, 206) · 0px · 15px · 0px</code> (6)</li></ul></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header"><code>govuk-hint</code> default <code>div</code></th>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">2</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s app-looks"><li><code>19px · 400 · rgb(72, 73, 73) · rgba(0, 0, 0, 0) · 0px · rgb(72, 73, 73) · 0px · 0px · 0px</code> (47)</li><li><code>19px · 400 · rgb(72, 73, 73) · rgba(0, 0, 0, 0) · 0px · rgb(72, 73, 73) · 0px · 0px · 59px</code> (13)</li></ul></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header"><code>govuk-input</code> default <code>input</code></th>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">2</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s app-looks"><li><code>19px · 400 · rgb(0, 0, 0) · rgb(255, 255, 255) · 2px · rgb(11, 12, 12) · 0px · 5px · 5px</code> (45)</li><li><code>24px · 400 · rgb(0, 0, 0) · rgb(255, 255, 255) · 2px · rgb(11, 12, 12) · 0px · 5px · 5px</code> (1)</li></ul></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header"><code>govuk-list</code> default <code>ul</code></th>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">2</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s app-looks"><li><code>16px · 400 · rgb(11, 12, 12) · rgba(0, 0, 0, 0) · 0px · rgb(11, 12, 12) · 0px · 0px · 0px</code> (2,420)</li><li><code>19px · 400 · rgb(11, 12, 12) · rgba(0, 0, 0, 0) · 0px · rgb(11, 12, 12) · 0px · 0px · 0px</code> (8)</li></ul></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header"><code>govuk-summary-card</code> default <code>div</code></th>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">2</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s app-looks"><li><code>16px · 400 · rgb(0, 0, 0) · rgba(0, 0, 0, 0) · 1px · rgb(206, 206, 206) · 0px · 0px · 0px</code> (9)</li><li><code>19px · 400 · rgb(0, 0, 0) · rgba(0, 0, 0, 0) · 1px · rgb(206, 206, 206) · 0px · 0px · 0px</code> (6)</li></ul></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header"><code>govuk-tag</code> red <code>strong</code></th>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">2</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s app-looks"><li><code>16px · 400 · rgb(101, 27, 27) · rgb(244, 215, 215) · 0px · rgb(101, 27, 27) · 1px · 2px · 8px</code> (750)</li><li><code>19px · 400 · rgb(101, 27, 27) · rgb(244, 215, 215) · 0px · rgb(101, 27, 27) · 1px · 2px · 8px</code> (9)</li></ul></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header"><code>govuk-tag</code> green <code>strong</code></th>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">2</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s app-looks"><li><code>16px · 400 · rgb(8, 61, 41) · rgb(207, 228, 220) · 0px · rgb(8, 61, 41) · 1px · 2px · 8px</code> (577)</li><li><code>19px · 400 · rgb(8, 61, 41) · rgb(207, 228, 220) · 0px · rgb(8, 61, 41) · 1px · 2px · 8px</code> (71)</li></ul></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header"><code>govuk-tag</code> default <code>strong</code></th>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">2</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s app-looks"><li><code>16px · 400 · rgb(15, 56, 92) · rgb(210, 226, 241) · 0px · rgb(15, 56, 92) · 1px · 2px · 8px</code> (57)</li><li><code>19px · 400 · rgb(15, 56, 92) · rgb(210, 226, 241) · 0px · rgb(15, 56, 92) · 1px · 2px · 8px</code> (13)</li></ul></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header"><code>govuk-tag</code> teal <code>strong</code></th>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">2</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s app-looks"><li><code>16px · 400 · rgb(11, 65, 68) · rgb(208, 230, 231) · 0px · rgb(11, 65, 68) · 1px · 2px · 8px</code> (36)</li><li><code>19px · 400 · rgb(11, 65, 68) · rgb(208, 230, 231) · 0px · rgb(11, 65, 68) · 1px · 2px · 8px</code> (4)</li></ul></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header"><code>govuk-visually-hidden</code> default <code>caption</code></th>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">2</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s app-looks"><li><code>19px · 700 · rgb(11, 12, 12) · rgba(0, 0, 0, 0) · 0px · rgb(11, 12, 12) · 0px · 0px · 0px</code> (146)</li><li><code>24px · 700 · rgb(11, 12, 12) · rgba(0, 0, 0, 0) · 0px · rgb(11, 12, 12) · 0px · 0px · 0px</code> (3)</li></ul></td>
-                </tr>
-          </tbody>
-        </table>
-        </div>
-      </section>
-
-      <section id="components">
-        <h2 class="govuk-heading-l">Components</h2>
-        <p class="govuk-body">Every component found, grouped by the library it comes from. "Looks" is the number of different ways a variant renders; more than 1 is highlighted. The screenshot is the first visible instance the crawl found.</p>
+      <section id="own">
+        <h2 class="govuk-heading-l">Our own components</h2>
         
-            <div class="moj-scrollable-pane" role="region" tabindex="0">
-            <table class="govuk-table">
-              <caption class="govuk-table__caption govuk-table__caption--m">GOV.UK Frontend (39)</caption>
-              <thead class="govuk-table__head"><tr class="govuk-table__row">
-                <th scope="col" class="govuk-table__header">Component</th>
-                <th scope="col" class="govuk-table__header">Variant</th>
-                <th scope="col" class="govuk-table__header">Element</th>
-                <th scope="col" class="govuk-table__header govuk-table__header--numeric">Uses</th>
-                <th scope="col" class="govuk-table__header govuk-table__header--numeric">Looks</th>
-                <th scope="col" class="govuk-table__header">Example</th>
-              </tr></thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>govuk-back-link</code><br><span class="govuk-body-s">97 uses on 97 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>a</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">97</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-back-link_a.png" alt="govuk-back-link default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>govuk-body</code><br><span class="govuk-body-s">2,550 uses on 52 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>p</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">2,550</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric"><strong class="govuk-tag govuk-tag--orange">4</strong></td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-body_p.png" alt="govuk-body default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/approved-persons/">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="2" class="govuk-table__header"><code>govuk-body-l</code><br><span class="govuk-body-s">163 uses on 46 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>p</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">158</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-body-l_p.png" alt="govuk-body-l default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/approved-persons/">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>a</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">5</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-body-l_a.png" alt="govuk-body-l default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/regulator-index">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>govuk-body-m</code><br><span class="govuk-body-s">1 uses on 1 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>p</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-body-m_p.png" alt="govuk-body-m default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/registration/file-download">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="3" class="govuk-table__header"><code>govuk-body-s</code><br><span class="govuk-body-s">665 uses on 106 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>p</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">453</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-body-s_p.png" alt="govuk-body-s default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>span</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">106</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-body-s_span.png" alt="govuk-body-s default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>a</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">106</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-body-s_a.png" alt="govuk-body-s default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="6" class="govuk-table__header"><code>govuk-button</code><br><span class="govuk-body-s">406 uses on 94 pages</span></th>
-                  <td class="govuk-table__cell">secondary</td>
-                  <td class="govuk-table__cell"><code>button</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">167</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-button_secondary_button.png" alt="govuk-button secondary" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/approved-persons/">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>button</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">163</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-button_button.png" alt="govuk-button default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>a</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">35</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-button_a.png" alt="govuk-button default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/approved-persons/">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell">secondary</td>
-                  <td class="govuk-table__cell"><code>a</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">33</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-button_secondary_a.png" alt="govuk-button secondary" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/admin-user/certificates">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell">warning</td>
-                  <td class="govuk-table__cell"><code>a</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">6</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-button_warning_a.png" alt="govuk-button warning" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/organisation-details/submission-details">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell">warning</td>
-                  <td class="govuk-table__cell"><code>button</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">2</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-button_warning_button.png" alt="govuk-button warning" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/manage-account/remove-team-member?id=au-03">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>govuk-button-group</code><br><span class="govuk-body-s">137 uses on 57 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>div</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">137</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric"><strong class="govuk-tag govuk-tag--orange">2</strong></td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-button-group_div.png" alt="govuk-button-group default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/approved-persons/">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>govuk-caption-l</code><br><span class="govuk-body-s">8 uses on 8 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>span</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">8</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-caption-l_span.png" alt="govuk-caption-l default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/basic-user/certificates">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>govuk-caption-xl</code><br><span class="govuk-body-s">8 uses on 8 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>span</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">8</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-caption-xl_span.png" alt="govuk-caption-xl default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/organisation-details/submission-details">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>govuk-character-count</code><br><span class="govuk-body-s">9 uses on 7 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>div</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">9</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-character-count_div.png" alt="govuk-character-count default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/organisation-details/reject-submission">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>govuk-fieldset</code><br><span class="govuk-body-s">18 uses on 18 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>fieldset</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">18</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-fieldset_fieldset.png" alt="govuk-fieldset default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>govuk-form-group</code><br><span class="govuk-body-s">86 uses on 79 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>div</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">86</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-form-group_div.png" alt="govuk-form-group default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>govuk-frontend-supported</code><br><span class="govuk-body-s">106 uses on 106 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>body</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">106</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-frontend-supported_body.png" alt="govuk-frontend-supported default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="2" class="govuk-table__header"><code>govuk-heading-l</code><br><span class="govuk-body-s">53 uses on 37 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>h2</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">27</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-heading-l_h2.png" alt="govuk-heading-l default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/approved-persons/">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>h1</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">26</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-heading-l_h1.png" alt="govuk-heading-l default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/cancel-certificate-check">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="2" class="govuk-table__header"><code>govuk-heading-m</code><br><span class="govuk-body-s">120 uses on 41 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>h2</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">104</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-heading-m_h2.png" alt="govuk-heading-m default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/approved-persons/">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>h3</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">16</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-heading-m_h3.png" alt="govuk-heading-m default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/regulator-index--dashboard">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="2" class="govuk-table__header"><code>govuk-heading-s</code><br><span class="govuk-body-s">114 uses on 106 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>h2</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">112</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric"><strong class="govuk-tag govuk-tag--orange">2</strong></td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-heading-s_h2.png" alt="govuk-heading-s default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>h3</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">2</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-heading-s_h3.png" alt="govuk-heading-s default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900128">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="2" class="govuk-table__header"><code>govuk-heading-xl</code><br><span class="govuk-body-s">103 uses on 45 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>p</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">58</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-heading-xl_p.png" alt="govuk-heading-xl default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/approved-persons/">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>h1</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">45</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-heading-xl_h1.png" alt="govuk-heading-xl default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/approved-persons/">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="3" class="govuk-table__header"><code>govuk-hint</code><br><span class="govuk-body-s">9,113 uses on 60 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>span</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">9,051</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-hint_span.png" alt="govuk-hint default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/approved-persons/">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>div</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">60</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric"><strong class="govuk-tag govuk-tag--orange">2</strong></td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-hint_div.png" alt="govuk-hint default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/cancel-certificate">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>p</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">2</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-hint_p.png" alt="govuk-hint default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900128">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="3" class="govuk-table__header"><code>govuk-input</code><br><span class="govuk-body-s">88 uses on 58 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>input</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">46</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric"><strong class="govuk-tag govuk-tag--orange">2</strong></td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-input_input.png" alt="govuk-input default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/approved-persons/">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell">width-3</td>
-                  <td class="govuk-table__cell"><code>input</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">41</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-input_width-3_input.png" alt="govuk-input width-3" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/approved-persons/assign-count?member=cs-cw-01&amp;=">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell">width-10</td>
-                  <td class="govuk-table__cell"><code>input</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-input_width-10_input.png" alt="govuk-input width-10" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/registration/registration-details?ref=R25EP1718192021-R1">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>govuk-inset-text</code><br><span class="govuk-body-s">3 uses on 3 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>div</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">3</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-inset-text_div.png" alt="govuk-inset-text default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/cancel-certificate-check">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>govuk-js-character-count</code><br><span class="govuk-body-s">9 uses on 7 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>textarea</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">9</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-js-character-count_textarea.png" alt="govuk-js-character-count default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/organisation-details/reject-submission">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="4" class="govuk-table__header"><code>govuk-label</code><br><span class="govuk-body-s">10,450 uses on 79 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>label</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">10,421</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric"><strong class="govuk-tag govuk-tag--orange">3</strong></td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-label_label.png" alt="govuk-label default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell">l</td>
-                  <td class="govuk-table__cell"><code>label</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">13</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-label_l_label.png" alt="govuk-label l" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/manage-account/add-team-member">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell">m</td>
-                  <td class="govuk-table__cell"><code>label</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">12</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-label_m_label.png" alt="govuk-label m" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/regulator-index--search-cards">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell">s</td>
-                  <td class="govuk-table__cell"><code>label</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">4</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-label_s_label.png" alt="govuk-label s" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900128">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>govuk-label-wrapper</code><br><span class="govuk-body-s">13 uses on 13 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>h1</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">13</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-label-wrapper_h1.png" alt="govuk-label-wrapper default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/manage-account/add-team-member">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="2" class="govuk-table__header"><code>govuk-link</code><br><span class="govuk-body-s">11,142 uses on 90 pages</span></th>
-                  <td class="govuk-table__cell">no-visited-state</td>
-                  <td class="govuk-table__cell"><code>a</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">10,836</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric"><strong class="govuk-tag govuk-tag--orange">4</strong></td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-link_no-visited-state_a.png" alt="govuk-link no-visited-state" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/approved-persons/">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>a</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">306</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric"><strong class="govuk-tag govuk-tag--orange">4</strong></td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-link_a.png" alt="govuk-link default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/approved-persons/">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="2" class="govuk-table__header"><code>govuk-list</code><br><span class="govuk-body-s">2,434 uses on 14 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>ul</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">2,428</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric"><strong class="govuk-tag govuk-tag--orange">2</strong></td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-list_ul.png" alt="govuk-list default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/approved-persons/">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell">bullet</td>
-                  <td class="govuk-table__cell"><code>ul</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">6</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-list_bullet_ul.png" alt="govuk-list bullet" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900128">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>govuk-pagination</code><br><span class="govuk-body-s">102 uses on 28 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>nav</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">102</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-pagination_nav.png" alt="govuk-pagination default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/approved-persons/">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>govuk-phase-banner</code><br><span class="govuk-body-s">106 uses on 106 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>div</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">106</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-phase-banner_div.png" alt="govuk-phase-banner default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>govuk-radios</code><br><span class="govuk-body-s">16 uses on 16 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>div</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">16</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-radios_div.png" alt="govuk-radios default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="3" class="govuk-table__header"><code>govuk-section-break</code><br><span class="govuk-body-s">43 uses on 33 pages</span></th>
-                  <td class="govuk-table__cell">xl visible</td>
-                  <td class="govuk-table__cell"><code>hr</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">29</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><br><a class="govuk-link govuk-body-s" href="/v4/approved-persons/">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell">l</td>
-                  <td class="govuk-table__cell"><code>hr</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">12</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900128">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell">m</td>
-                  <td class="govuk-table__cell"><code>hr</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">2</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><br><a class="govuk-link govuk-body-s" href="/v4/manage-organisation/organisation-details?id=900107">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>govuk-service-navigation</code><br><span class="govuk-body-s">106 uses on 106 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>section</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">106</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-service-navigation_section.png" alt="govuk-service-navigation default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>govuk-skip-link</code><br><span class="govuk-body-s">106 uses on 106 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>a</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">106</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>govuk-summary-card</code><br><span class="govuk-body-s">15 uses on 6 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>div</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">15</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric"><strong class="govuk-tag govuk-tag--orange">2</strong></td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-summary-card_div.png" alt="govuk-summary-card default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/organisation-details/submission-details">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>govuk-summary-list</code><br><span class="govuk-body-s">28 uses on 16 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>dl</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">28</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-summary-list_dl.png" alt="govuk-summary-list default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/cancel-certificate-check">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>govuk-table</code><br><span class="govuk-body-s">159 uses on 46 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>table</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">159</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-table_table.png" alt="govuk-table default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/approved-persons/">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>govuk-tabs</code><br><span class="govuk-body-s">34 uses on 34 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>div</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">34</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-tabs_div.png" alt="govuk-tabs default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/approved-persons/">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="7" class="govuk-table__header"><code>govuk-tag</code><br><span class="govuk-body-s">1,545 uses on 106 pages</span></th>
-                  <td class="govuk-table__cell">red</td>
-                  <td class="govuk-table__cell"><code>strong</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">759</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric"><strong class="govuk-tag govuk-tag--orange">2</strong></td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-tag_red_strong.png" alt="govuk-tag red" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/basic-user/certificates">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell">green</td>
-                  <td class="govuk-table__cell"><code>strong</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">648</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric"><strong class="govuk-tag govuk-tag--orange">2</strong></td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-tag_green_strong.png" alt="govuk-tag green" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>strong</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">70</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric"><strong class="govuk-tag govuk-tag--orange">2</strong></td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-tag_strong.png" alt="govuk-tag default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/basic-user/certificates">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell">teal</td>
-                  <td class="govuk-table__cell"><code>strong</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">40</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric"><strong class="govuk-tag govuk-tag--orange">2</strong></td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-tag_teal_strong.png" alt="govuk-tag teal" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/basic-user/certificates">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell">yellow</td>
-                  <td class="govuk-table__cell"><code>strong</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">18</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-tag_yellow_strong.png" alt="govuk-tag yellow" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/basic-user/certificates">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell">grey</td>
-                  <td class="govuk-table__cell"><code>strong</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">6</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/admin-user/certificates">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell">light-blue</td>
-                  <td class="govuk-table__cell"><code>strong</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">4</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-tag_light-blue_strong.png" alt="govuk-tag light-blue" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/regulator-index--dashboard">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>govuk-textarea</code><br><span class="govuk-body-s">13 uses on 11 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>textarea</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">13</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-textarea_textarea.png" alt="govuk-textarea default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/organisation-details/reject-submission">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="5" class="govuk-table__header"><code>govuk-visually-hidden</code><br><span class="govuk-body-s">11,553 uses on 106 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>span</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">11,173</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric"><strong class="govuk-tag govuk-tag--orange">8</strong></td>
-                  <td class="govuk-table__cell"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>caption</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">149</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric"><strong class="govuk-tag govuk-tag--orange">2</strong></td>
-                  <td class="govuk-table__cell"><br><a class="govuk-link govuk-body-s" href="/v4/approved-persons/">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>div</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">120</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric"><strong class="govuk-tag govuk-tag--orange">3</strong></td>
-                  <td class="govuk-table__cell"><br><a class="govuk-link govuk-body-s" href="/v4/approved-persons/">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>h2</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">106</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>h1</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">5</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><br><a class="govuk-link govuk-body-s" href="/v4/regulator-index--cards">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>govuk-warning-text</code><br><span class="govuk-body-s">3 uses on 3 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>div</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">3</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-warning-text_div.png" alt="govuk-warning-text default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/organisation-details/submission-details">Example page</a></td>
-                </tr>
-              </tbody>
-            </table>
-            </div>
-            <div class="moj-scrollable-pane" role="region" tabindex="0">
-            <table class="govuk-table">
-              <caption class="govuk-table__caption govuk-table__caption--m">MoJ Frontend (3)</caption>
-              <thead class="govuk-table__head"><tr class="govuk-table__row">
-                <th scope="col" class="govuk-table__header">Component</th>
-                <th scope="col" class="govuk-table__header">Variant</th>
-                <th scope="col" class="govuk-table__header">Element</th>
-                <th scope="col" class="govuk-table__header govuk-table__header--numeric">Uses</th>
-                <th scope="col" class="govuk-table__header govuk-table__header--numeric">Looks</th>
-                <th scope="col" class="govuk-table__header">Example</th>
-              </tr></thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>moj-scrollable-pane</code><br><span class="govuk-body-s">159 uses on 46 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>div</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">159</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric"><strong class="govuk-tag govuk-tag--orange">3</strong></td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/moj-scrollable-pane_div.png" alt="moj-scrollable-pane default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/approved-persons/">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>moj-search</code><br><span class="govuk-body-s">33 uses on 33 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>search</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">33</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/moj-search_search.png" alt="moj-search default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/approved-persons/">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>moj-sub-navigation</code><br><span class="govuk-body-s">27 uses on 27 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>nav</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">27</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/moj-sub-navigation_nav.png" alt="moj-sub-navigation default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/basic-user/certificates">Example page</a></td>
-                </tr>
-              </tbody>
-            </table>
-            </div>
-            <div class="moj-scrollable-pane" role="region" tabindex="0">
-            <table class="govuk-table">
-              <caption class="govuk-table__caption govuk-table__caption--m">Defra internal (defra-) (3)</caption>
-              <thead class="govuk-table__head"><tr class="govuk-table__row">
-                <th scope="col" class="govuk-table__header">Component</th>
-                <th scope="col" class="govuk-table__header">Variant</th>
-                <th scope="col" class="govuk-table__header">Element</th>
-                <th scope="col" class="govuk-table__header govuk-table__header--numeric">Uses</th>
-                <th scope="col" class="govuk-table__header govuk-table__header--numeric">Looks</th>
-                <th scope="col" class="govuk-table__header">Example</th>
-              </tr></thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>defra-internal</code><br><span class="govuk-body-s">106 uses on 106 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>body</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">106</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/defra-internal_body.png" alt="defra-internal default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>defra-internal-footer</code><br><span class="govuk-body-s">106 uses on 106 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>footer</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">106</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/defra-internal-footer_footer.png" alt="defra-internal-footer default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>defra-internal-header</code><br><span class="govuk-body-s">106 uses on 106 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>header</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">106</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/defra-internal-header_header.png" alt="defra-internal-header default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></td>
-                </tr>
-              </tbody>
-            </table>
-            </div>
-            <div class="moj-scrollable-pane" role="region" tabindex="0">
-            <table class="govuk-table">
-              <caption class="govuk-table__caption govuk-table__caption--m">Prototype’s own (app-) (6)</caption>
-              <thead class="govuk-table__head"><tr class="govuk-table__row">
-                <th scope="col" class="govuk-table__header">Component</th>
-                <th scope="col" class="govuk-table__header">Variant</th>
-                <th scope="col" class="govuk-table__header">Element</th>
-                <th scope="col" class="govuk-table__header govuk-table__header--numeric">Uses</th>
-                <th scope="col" class="govuk-table__header govuk-table__header--numeric">Looks</th>
-                <th scope="col" class="govuk-table__header">Example</th>
-              </tr></thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="2" class="govuk-table__header"><code>app-card</code><br><span class="govuk-body-s">18 uses on 3 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>div</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">11</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/app-card_div.png" alt="app-card default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/regulator-index--dashboard">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  
-                  <td class="govuk-table__cell">clickable</td>
-                  <td class="govuk-table__cell"><code>div</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">7</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/app-card_clickable_div.png" alt="app-card clickable" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/regulator-index--cards">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>app-card-group</code><br><span class="govuk-body-s">5 uses on 3 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>ul</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">5</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/app-card-group_ul.png" alt="app-card-group default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/regulator-index--cards">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>app-empty-state</code><br><span class="govuk-body-s">24 uses on 2 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>span</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">24</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/app-empty-state_span.png" alt="app-empty-state default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/organisation-details/submission-details">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>app-home-search</code><br><span class="govuk-body-s">1 uses on 1 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>div</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/app-home-search_div.png" alt="app-home-search default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/regulator-index--search-cards">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>app-service-list</code><br><span class="govuk-body-s">1 uses on 1 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>ul</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/app-service-list_ul.png" alt="app-service-list default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/regulator-index--service-list">Example page</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <th scope="rowgroup" rowspan="1" class="govuk-table__header"><code>app-task-card</code><br><span class="govuk-body-s">4 uses on 1 pages</span></th>
-                  <td class="govuk-table__cell"><span class="app-muted">default</span></td>
-                  <td class="govuk-table__cell"><code>div</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">4</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-                  <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/app-task-card_div.png" alt="app-task-card default" loading="lazy"><br><a class="govuk-link govuk-body-s" href="/v4/regulator-index--dashboard">Example page</a></td>
-                </tr>
-              </tbody>
-            </table>
-            </div>
+        <div class="moj-scrollable-pane" role="region" tabindex="0">
+        <table class="govuk-table">
+          <caption class="govuk-table__caption govuk-table__caption--m">Components built for the prototype (app- and defra-)</caption>
+          <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Component</th><th scope="col" class="govuk-table__header">Variants</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">Pages</th><th scope="col" class="govuk-table__header">Example</th></tr></thead>
+          <tbody class="govuk-table__body">
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><code>app-card</code></th>
+              <td class="govuk-table__cell">clickable</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">3</td>
+              <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/app-card.png" alt="app-card" loading="lazy"><a class="govuk-link govuk-body-s" href="/v4/regulator-index--cards">Example page</a></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><code>app-card-group</code></th>
+              <td class="govuk-table__cell"><span class="app-muted">None</span></td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">3</td>
+              <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/app-card-group.png" alt="app-card-group" loading="lazy"><a class="govuk-link govuk-body-s" href="/v4/regulator-index--cards">Example page</a></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><code>app-empty-state</code></th>
+              <td class="govuk-table__cell"><span class="app-muted">None</span></td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">2</td>
+              <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/app-empty-state.png" alt="app-empty-state" loading="lazy"><a class="govuk-link govuk-body-s" href="/v4/organisation-details/submission-details">Example page</a></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><code>app-home-search</code></th>
+              <td class="govuk-table__cell"><span class="app-muted">None</span></td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
+              <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/app-home-search.png" alt="app-home-search" loading="lazy"><a class="govuk-link govuk-body-s" href="/v4/regulator-index--search-cards">Example page</a></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><code>app-service-list</code></th>
+              <td class="govuk-table__cell"><span class="app-muted">None</span></td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
+              <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/app-service-list.png" alt="app-service-list" loading="lazy"><a class="govuk-link govuk-body-s" href="/v4/regulator-index--service-list">Example page</a></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><code>defra-internal-footer</code></th>
+              <td class="govuk-table__cell"><span class="app-muted">None</span></td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">102</td>
+              <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/defra-internal-footer.png" alt="defra-internal-footer" loading="lazy"><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><code>defra-internal-header</code></th>
+              <td class="govuk-table__cell"><span class="app-muted">None</span></td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">102</td>
+              <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/defra-internal-header.png" alt="defra-internal-header" loading="lazy"><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+
+      <section id="customised">
+        <h2 class="govuk-heading-l">Customised design system components</h2>
+        <p class="govuk-body">A component is customised when a rule in the prototype's CSS that is not in the design system's own CSS targets it and matches something on a v4 page.</p>
+        
+        <div class="moj-scrollable-pane" role="region" tabindex="0">
+        <table class="govuk-table">
+          <caption class="govuk-table__caption govuk-table__caption--m">GOV.UK and MoJ components changed by local CSS</caption>
+          <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Component</th><th scope="col" class="govuk-table__header">Local CSS rules</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">Pages</th><th scope="col" class="govuk-table__header">Example</th></tr></thead>
+          <tbody class="govuk-table__body">
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><code>govuk-phase-banner</code></th>
+              <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s"><li><code>.v4 .govuk-phase-banner__text-link</code></li><li><code>.v4 .govuk-phase-banner__text-link:focus</code></li><li><code>.v4 .govuk-phase-banner__text-link:hover</code></li></ul></td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">102 of 102</td>
+              <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-phase-banner.png" alt="govuk-phase-banner" loading="lazy"><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><code>govuk-service-navigation</code></th>
+              <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s"><li><code>.defra-internal .govuk-service-navigation</code></li><li><code>.defra-internal .govuk-service-navigation .govuk-service-navigation__container</code></li><li><code>.defra-internal .govuk-service-navigation .govuk-service-navigation__link:hover</code></li><li><code>.defra-internal .govuk-service-navigation &gt; .govuk-width-container</code></li></ul></td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">102 of 102</td>
+              <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-service-navigation.png" alt="govuk-service-navigation" loading="lazy"><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><code>govuk-table</code></th>
+              <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s"><li><code>.govuk-table__row</code></li><li><code>.v4 .moj-scrollable-pane .govuk-table__cell</code></li><li><code>.v4 .moj-scrollable-pane .govuk-table__header</code></li><li><code>.v4 .v3-compact-table .govuk-table__body .govuk-table__cell</code></li><li>and 1 more</li></ul></td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">42 of 42</td>
+              <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-table.png" alt="govuk-table" loading="lazy"><a class="govuk-link govuk-body-s" href="/v4/approved-persons/">Example page</a></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><code>govuk-tag</code></th>
+              <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s"><li><code>.v4 .govuk-tag</code></li><li><code>.v4 .v3-compact-table .govuk-tag</code></li></ul></td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">102 of 102</td>
+              <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-tag.png" alt="govuk-tag" loading="lazy"><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><code>moj-scrollable-pane</code></th>
+              <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s"><li><code>.v4 .v3-allocation-panel .moj-scrollable-pane</code></li></ul></td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">16 of 42</td>
+              <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/moj-scrollable-pane.png" alt="moj-scrollable-pane" loading="lazy"><a class="govuk-link govuk-body-s" href="/v4/approved-persons/">Example page</a></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><code>moj-search</code></th>
+              <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s"><li><code>.v4 .v3-search-flush .moj-search__button</code></li><li><code>.v4 .v3-search-flush .moj-search__input-wrapper &gt; .moj-search__input</code></li></ul></td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">32 of 33</td>
+              <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/moj-search.png" alt="moj-search" loading="lazy"><a class="govuk-link govuk-body-s" href="/v4/approved-persons/">Example page</a></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><code>moj-sub-navigation</code></th>
+              <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s"><li><code>.v4 .moj-sub-navigation</code></li><li><code>.v4 .moj-sub-navigation__item</code></li><li><code>.v4 .moj-sub-navigation__item:last-child</code></li><li><code>.v4 .moj-sub-navigation__link</code></li><li>and 7 more</li></ul></td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">27 of 27</td>
+              <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/moj-sub-navigation.png" alt="moj-sub-navigation" loading="lazy"><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/basic-user/certificates">Example page</a></td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+
+      <section id="issues">
+        <h2 class="govuk-heading-l">Issues by component</h2>
+        
+        <div class="moj-scrollable-pane" role="region" tabindex="0">
+        <table class="govuk-table">
+          <caption class="govuk-table__caption govuk-table__caption--m">Issues found automatically, one per rule and component</caption>
+          <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Rule</th><th scope="col" class="govuk-table__header">Component</th><th scope="col" class="govuk-table__header">What it means</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">Pages</th></tr></thead>
+          <tbody class="govuk-table__body">
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header">MIS-04</th>
+              <td class="govuk-table__cell"><code>a</code></td>
+              <td class="govuk-table__cell">Links with no real destination: placeholders, or buttons built from links</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric"><a class="govuk-link" href="/v4/certificates-of-compliance/accept-certificate">102</a></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header">MIS-04</th>
+              <td class="govuk-table__cell"><code>defra-internal-footer</code></td>
+              <td class="govuk-table__cell">Links with no real destination: placeholders, or buttons built from links</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric"><a class="govuk-link" href="/v4/certificates-of-compliance/accept-certificate">102</a></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header">MIS-04</th>
+              <td class="govuk-table__cell"><code>govuk-link</code></td>
+              <td class="govuk-table__cell">Links with no real destination: placeholders, or buttons built from links</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric"><a class="govuk-link" href="/v4/approved-persons/">77</a></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header">MIS-02</th>
+              <td class="govuk-table__cell"><code>govuk-link</code></td>
+              <td class="govuk-table__cell">A link may change data: check it only opens a page</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric"><a class="govuk-link" href="/v4/approved-persons/">20</a></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header">MIS-02</th>
+              <td class="govuk-table__cell"><code>govuk-button</code></td>
+              <td class="govuk-table__cell">A link may change data: check it only opens a page</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric"><a class="govuk-link" href="/v4/organisation-details/submission-details">8</a></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header">DEV-03</th>
+              <td class="govuk-table__cell"><code>govuk-table</code></td>
+              <td class="govuk-table__cell">A required part is missing: table caption, or hidden text on summary list actions</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900128">2</a></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header">MIS-02</th>
+              <td class="govuk-table__cell"><code>govuk-back-link</code></td>
+              <td class="govuk-table__cell">A link may change data: check it only opens a page</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric"><a class="govuk-link" href="/v4/certificates-of-compliance/cancel-certificate-check">1</a></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header">MIS-04</th>
+              <td class="govuk-table__cell"><code>govuk-back-link</code></td>
+              <td class="govuk-table__cell">Links with no real destination: placeholders, or buttons built from links</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric"><a class="govuk-link" href="/v4/registration/file-download">1</a></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header">MIS-05</th>
+              <td class="govuk-table__cell"><code>body</code></td>
+              <td class="govuk-table__cell">Headings skip a level, or there is not exactly one h1</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric"><a class="govuk-link" href="/v4/certificates-of-compliance/cancel-certificate-email-preview">1</a></td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="govuk-body">The pages number links to an example. Rules are described in the <a class="govuk-link" href="/docs/design-patterns/guidance/component-audit-playbook#rules">playbook</a>.</p>
       </section>
     </main>
   </div>

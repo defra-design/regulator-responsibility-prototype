@@ -5,10 +5,16 @@
 //   node scripts/component-audit.js --build    rebuild the doc from the saved model only
 //
 // Crawl: v4 only, the CDP migration source of truth. Every view file under
-// app/views/v4/ is a starting page, plus every v4 link found on the way (up to 2 query strings per path, so a details page is seen
-// with a real record). Each page gets the page check snippet from the playbook, so
-// the playbook stays its one source, and a check for sideways scroll at 320px.
-// The first visible instance of each component variant is screenshotted.
+// app/views/v4/ is a starting page, plus every v4 link found on the way (up to 2
+// query strings per path, so a details page is seen with a real record). Each page
+// gets the page check snippet from the playbook, so the playbook stays its one
+// source, and a check for sideways scroll at 320px.
+//
+// The doc stays at component level: our own components, design system components
+// only where we have customised them, and findings grouped by component. A design
+// system component counts as customised when a rule in the prototype's stylesheet
+// that is not in the design system's own CSS targets it and matches something on
+// a page.
 //
 // Writes the raw rows in the playbook's format to .tmp/component-audit/*.csv, the
 // aggregated model to app/docs/design-patterns/audits/_component-audit.json and the
@@ -29,12 +35,24 @@ const SKIP = /^\/(docs|changes|public|plugin-assets|manage-prototype|bugs?|build
 const MAX_QUERIES_PER_PATH = 2
 const WORKERS = 4
 
+// The design systems' own CSS and component names: what "as supplied" means.
+const DESIGN_SYSTEMS = [
+  { prefix: 'govuk', title: 'GOV.UK Frontend', css: 'node_modules/govuk-frontend/dist/govuk/govuk-frontend.min.css', components: 'node_modules/govuk-frontend/dist/govuk/components', extra: ['summary-card'] },
+  { prefix: 'moj', title: 'MoJ Frontend', css: 'node_modules/@ministryofjustice/frontend/moj/moj-frontend.min.css', components: 'node_modules/@ministryofjustice/frontend/moj/components', extra: ['scrollable-pane'] }
+]
+const DS_ROOTS = DESIGN_SYSTEMS.flatMap(ds => [...fs.readdirSync(path.join(ROOT, ds.components)).filter(n => !/^_/.test(n)), ...ds.extra].map(n => ds.prefix + '-' + n))
+// Our own components: everything with these prefixes except the brand scope class on <body>.
+const OWN = /^(app|defra)-/
+const NOT_COMPONENTS = ['defra-internal']
+const isComponent = root => DS_ROOTS.includes(root) || (OWN.test(root) && !NOT_COMPONENTS.includes(root))
+const rootOf = cls => (cls || '').replace(/(__|--).*$/, '')
+
 // Rule wording, kept in step with the playbook's rule tables.
 const RULES = {
   'MIS-01': 'A button is used to go to another page',
-  'MIS-02': 'A link may change data (check it only opens a page)',
+  'MIS-02': 'A link may change data: check it only opens a page',
   'MIS-03': 'A link is styled as a button without role="button"',
-  'MIS-04': 'A clickable element is not a real link or button',
+  'MIS-04': 'Links with no real destination: placeholders, or buttons built from links',
   'MIS-05': 'Headings skip a level, or there is not exactly one h1',
   'MIS-07': 'A tag is used inside a link or button',
   'MIS-08': 'A select where radios might do, or inline radios with more than 2 options',
@@ -70,17 +88,23 @@ function snippetFromPlaybook () {
 
 function startPages () {
   const pages = []
-  {
-    const dir = path.join(ROOT, 'app/views', SCOPE)
-    const walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => {
-      const full = path.join(d, e.name)
-      if (e.isDirectory()) { if (!/^(includes|macros|partials|layouts|archive|_)/.test(e.name)) walk(full) } else if (e.name.endsWith('.njk') && !e.name.startsWith('_')) {
-        pages.push('/' + path.relative(path.join(ROOT, 'app/views'), full).replace(/\.njk$/, '').replace(/(^|\/)index$/, '$1'))
-      }
-    })
-    walk(dir)
-  }
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => {
+    const full = path.join(d, e.name)
+    if (e.isDirectory()) { if (!/^(includes|macros|partials|layouts|archive|_)/.test(e.name)) walk(full) } else if (e.name.endsWith('.njk') && !e.name.startsWith('_')) {
+      pages.push('/' + path.relative(path.join(ROOT, 'app/views'), full).replace(/\.njk$/, '').replace(/(^|\/)index$/, '$1'))
+    }
+  })
+  walk(path.join(ROOT, 'app/views', SCOPE))
   return pages
+}
+
+// Every selector in a stylesheet, one per entry, as the browser writes them, so the
+// design system's CSS and the prototype's compiled CSS compare like for like.
+function selectorsIn () {
+  const split = text => { const out = []; let depth = 0; let cur = ''; for (const ch of text) { if (ch === '(') depth++; if (ch === ')') depth--; if (ch === ',' && !depth) { out.push(cur.trim()); cur = '' } else cur += ch } out.push(cur.trim()); return out }
+  const all = []
+  const walk = rules => { for (const r of rules) { if (r.selectorText) split(r.selectorText).forEach(s => all.push(s)); if (r.cssRules) walk(r.cssRules) } }
+  return { split, all, walk }
 }
 
 async function crawl () {
@@ -90,6 +114,14 @@ async function crawl () {
   fs.readdirSync(SHOTS).forEach(f => fs.unlinkSync(path.join(SHOTS, f)))
   const browser = await chromium.launch()
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } })
+
+  const refPage = await context.newPage()
+  const reference = await refPage.evaluate(({ css, helper }) => {
+    const { all, walk } = eval('(' + helper + ')')()
+    const sheet = new CSSStyleSheet(); sheet.replaceSync(css); walk(sheet.cssRules); return all
+  }, { css: DESIGN_SYSTEMS.map(ds => fs.readFileSync(path.join(ROOT, ds.css), 'utf8')).join('\n'), helper: selectorsIn.toString() })
+  await refPage.close()
+
   const queue = []; const queued = new Set(); const queriesByPath = {}
   const enqueue = url => {
     const u = new URL(url, BASE)
@@ -102,7 +134,7 @@ async function crawl () {
   }
   startPages().forEach(enqueue)
 
-  const inventory = []; const findings = []; const failed = []; const shots = {}
+  const inventory = []; const findings = []; const failed = []; const shots = {}; const overrides = []; const redirectedOut = []
   let done = 0
   async function worker () {
     const page = await context.newPage()
@@ -110,49 +142,59 @@ async function crawl () {
       const target = queue.shift()
       try {
         const res = await page.goto(BASE + target, { waitUntil: 'load', timeout: 20000 })
-        const finalPath = new URL(page.url()).pathname
         if (!res || res.status() >= 400) { failed.push({ page: target, status: res ? res.status() : 'none' }); continue }
-        if (SKIP.test(finalPath)) continue
+        const landed = new URL(page.url()).pathname
+        // A v4 link that redirects outside v4 is not a v4 page.
+        if (!landed.startsWith(SCOPE) || SKIP.test(landed)) { redirectedOut.push({ page: target, to: landed }); continue }
         await page.evaluate(snippet)
         const out = await page.evaluate(() => window.__componentAudit)
         const [inv, fnd] = out.split('### findings.csv\n')
-        const label = target
-        parseCsv(inv.replace('### inventory.csv\n', '').trim()).forEach(r => inventory.push({ ...r, page: label }))
-        parseCsv(fnd.trim()).forEach(r => findings.push({ ...r, page: label }))
+        parseCsv(inv.replace('### inventory.csv\n', '').trim()).forEach(r => inventory.push({ ...r, page: target }))
+        parseCsv(fnd.trim()).forEach(r => findings.push({ ...r, page: target }))
         ;(await page.$$eval('a[href]', as => as.map(a => a.href))).forEach(enqueue)
 
-        // One screenshot per component, variant and element: the first one that is visible.
+        // Local rules that target a design system component and match something here.
+        ;(await page.evaluate(({ reference, dsRoots, helper }) => {
+          const { all: local, walk } = eval('(' + helper + ')')()
+          const ref = new Set(reference); const found = []
+          for (const sheet of document.styleSheets) { try { walk(sheet.cssRules) } catch (e) {} }
+          for (const sel of new Set(local)) {
+            if (ref.has(sel)) continue
+            const roots = (sel.match(/\.(govuk|moj)-[a-z0-9-]+/g) || []).map(c => c.slice(1).replace(/(__|--).*$/, '')).filter(r => dsRoots.includes(r))
+            if (!roots.length) continue
+            let hit = false
+            try { hit = !!document.querySelector(sel.replace(/::?(before|after|hover|focus|focus-visible|active|visited|link|placeholder|marker|first-letter)\b/g, '') || '*') } catch (e) {}
+            if (hit) found.push({ root: roots[roots.length - 1], selector: sel })
+          }
+          return found
+        }, { reference, dsRoots: DS_ROOTS, helper: selectorsIn.toString() })).forEach(o => overrides.push({ ...o, page: target }))
+
+        // One screenshot per component: the first visible instance.
         const candidates = await page.evaluate(() => {
-          const PREFIX = /^(govuk|moj|dwp|hmrc|hods|nhsuk|app|defra)-/
-          const LAYOUT = /^govuk-(grid|width-container|main-wrapper|template|!)/
           const out = []
           document.querySelectorAll('[class]').forEach((el, i) => {
-            const classes = [...el.classList]
-            classes.filter(c => PREFIX.test(c) && !c.includes('__') && !c.includes('--') && !LAYOUT.test(c)).forEach(root => {
-              const r = el.getBoundingClientRect()
-              if (r.width < 4 || r.height < 4) return
-              el.setAttribute('data-ca', i)
-              out.push({ key: [root, classes.filter(c => c.startsWith(root + '--')).map(c => c.slice(root.length + 2)).join(' '), el.tagName.toLowerCase()].join('|'), i })
-            })
+            const r = el.getBoundingClientRect()
+            if (r.width < 4 || r.height < 4) return
+            ;[...el.classList].filter(c => !c.includes('__') && !c.includes('--')).forEach(root => { el.setAttribute('data-ca', i); out.push({ root, i }) })
           })
           return out
         })
         for (const c of candidates) {
-          if (shots[c.key]) continue
-          const file = slug(c.key) + '.png'
+          if (shots[c.root] || !isComponent(c.root)) continue
+          const file = slug(c.root) + '.png'
           try {
             const el = await page.$('[data-ca="' + c.i + '"]')
             await el.scrollIntoViewIfNeeded()
             const box = await el.boundingBox()
             if (!box) continue
             await page.screenshot({ path: path.join(SHOTS, file), clip: { x: Math.max(0, box.x - 4), y: Math.max(0, box.y - 4), width: Math.min(box.width + 8, 760), height: Math.min(box.height + 8, 320) } })
-            shots[c.key] = { file, page: label }
+            shots[c.root] = file
           } catch (e) { /* element moved or detached: try it on a later page */ }
         }
 
         await page.setViewportSize({ width: 320, height: 800 })
         if (await page.evaluate(() => document.documentElement.scrollWidth > 322)) {
-          findings.push({ team: '', service: '', page: label, rule: 'BEH-03', component: '', element: 'page', detail: 'Page is ' + await page.evaluate(() => document.documentElement.scrollWidth) + 'px wide at 320px' })
+          findings.push({ team: '', service: '', page: target, rule: 'BEH-03', component: '', element: 'page', detail: 'Page is wider than 320px' })
         }
         await page.setViewportSize({ width: 1280, height: 900 })
       } catch (e) {
@@ -170,107 +212,91 @@ async function crawl () {
   const toCsv = rows => { const head = Object.keys(rows[0] || {}); return [head, ...rows.map(r => head.map(h => r[h]))].map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\n') }
   fs.writeFileSync(path.join(RAW, 'inventory.csv'), toCsv(inventory))
   fs.writeFileSync(path.join(RAW, 'findings.csv'), toCsv(findings))
-  return { inventory, findings, failed, shots, pages: done }
+  fs.writeFileSync(path.join(RAW, 'overrides.csv'), toCsv(overrides))
+  return { inventory, findings, failed, shots, overrides, redirectedOut, pages: done }
 }
 
-// Aggregate the raw rows into what the doc shows: one entry per component, one per rule.
-function model ({ inventory, findings, failed, shots, pages }) {
-  const STYLE = ['font-size', 'font-weight', 'color', 'background-color', 'border-top-width', 'border-top-color', 'border-radius', 'padding-top', 'padding-left', 'height']
+// Aggregate the raw rows into what the doc shows.
+function model ({ inventory, findings, failed, shots, overrides, redirectedOut, pages }) {
   const components = {}
   for (const r of inventory) {
-    const c = components[r.component_class] = components[r.component_class] || { name: r.component_class, instances: 0, pages: new Set(), variants: {} }
-    const vkey = (r.variant || '') + '|' + r.element
-    const v = c.variants[vkey] = c.variants[vkey] || { variant: r.variant, element: r.element, instances: 0, pages: new Set(), looks: {} }
-    const look = STYLE.filter(p => p !== 'height').map(p => r[p]).join(' · ')
-    c.instances += +r.count; v.instances += +r.count
-    c.pages.add(r.page); v.pages.add(r.page)
-    v.looks[look] = (v.looks[look] || 0) + +r.count
+    if (!isComponent(r.component_class)) continue
+    const c = components[r.component_class] = components[r.component_class] || { name: r.component_class, pages: new Set(), variants: new Set() }
+    c.pages.add(r.page)
+    if (r.variant) c.variants.add(r.variant)
+  }
+  const custom = {}
+  for (const o of overrides) {
+    const c = custom[o.root] = custom[o.root] || { selectors: new Set(), pages: new Set() }
+    c.selectors.add(o.selector); c.pages.add(o.page)
   }
   const list = Object.values(components).map(c => ({
     name: c.name,
-    instances: c.instances,
+    own: OWN.test(c.name),
     pages: c.pages.size,
-    variants: Object.values(c.variants).map(v => ({
-      variant: v.variant,
-      element: v.element,
-      instances: v.instances,
-      pages: v.pages.size,
-      examplePage: [...v.pages][0],
-      looks: Object.entries(v.looks).sort((a, b) => b[1] - a[1]).map(([look, count]) => ({ look, count })),
-      shot: (shots[[c.name, v.variant, v.element].join('|')] || {}).file || null
-    })).sort((a, b) => b.instances - a.instances)
+    examplePage: [...c.pages][0],
+    variants: [...c.variants].sort(),
+    shot: shots[c.name] || null,
+    customised: custom[c.name] ? { selectors: [...custom[c.name].selectors].sort(), pages: custom[c.name].pages.size } : null
   })).sort((a, b) => a.name.localeCompare(b.name))
 
-  const rules = {}
+  // One row per rule and component, so a link repeated in the footer of every page is one row.
+  const issues = {}
   for (const f of findings) {
-    const r = rules[f.rule] = rules[f.rule] || { rule: f.rule, count: 0, pages: new Set(), examples: {} }
-    r.count++; r.pages.add(f.page)
-    // Group by the element, so a placeholder link repeated in the footer of every page reads as one example.
-    const ex = f.element === 'page' || /body/.test(f.component) ? f.detail : (f.component ? f.component + ' ' : '') + f.element.replace(/^a |^button /, '')
-    r.examples[ex] = r.examples[ex] || { detail: ex, count: 0, page: f.page }
-    r.examples[ex].count++
+    const component = rootOf(f.component) || f.element
+    const key = f.rule + '|' + component
+    const i = issues[key] = issues[key] || { rule: f.rule, component, pages: new Set(), count: 0, examplePage: f.page }
+    i.pages.add(f.page); i.count++
   }
   return {
     date: new Date().toISOString().slice(0, 10),
-    pagesChecked: pages,
+    pagesChecked: pages - failed.length - redirectedOut.length,
+    redirectedOut: [...new Set(redirectedOut.map(r => r.page.split('?')[0] + ' → ' + r.to))],
     pagesFailed: failed.length,
-    failed: failed.slice(0, 50),
     components: list,
-    rules: Object.values(rules).map(r => ({ rule: r.rule, description: RULES[r.rule] || '', count: r.count, pages: r.pages.size, examples: Object.values(r.examples).sort((a, b) => b.count - a.count).slice(0, 8) })).sort((a, b) => a.rule.localeCompare(b.rule))
+    issues: Object.values(issues).map(i => ({ rule: i.rule, description: RULES[i.rule] || '', component: i.component, pages: i.pages.size, count: i.count, examplePage: i.examplePage })).sort((a, b) => b.pages - a.pages || a.rule.localeCompare(b.rule))
   }
 }
 
 function build (m) {
-  const groups = {}
-  m.components.forEach(c => { const g = c.name.split('-')[0]; (groups[g] = groups[g] || []).push(c) })
-  const groupTitle = { govuk: 'GOV.UK Frontend', moj: 'MoJ Frontend', dwp: 'DWP Frontend', app: 'Prototype’s own (app-)', defra: 'Defra internal (defra-)' }
-  const multiLook = m.components.flatMap(c => c.variants.filter(v => v.looks.length > 1).map(v => ({ c, v })))
-  const totalFindings = m.rules.reduce((n, r) => n + r.count, 0)
+  const own = m.components.filter(c => c.own)
+  const customised = m.components.filter(c => !c.own && c.customised)
+  const asSupplied = m.components.filter(c => !c.own && !c.customised)
   const num = n => n.toLocaleString('en-GB')
+  const shot = c => (c.shot ? `<img src="/public/images/docs/component-audit/${esc(c.shot)}" alt="${esc(c.name)}" loading="lazy">` : '') + `<a class="govuk-link govuk-body-s" href="${esc(c.examplePage)}">Example page</a>`
+  const head = cols => `<thead class="govuk-table__head"><tr class="govuk-table__row">${cols.map(c => `<th scope="col" class="govuk-table__header${c.num ? ' govuk-table__header--numeric' : ''}">${c.t || c}</th>`).join('')}</tr></thead>`
+  const table = (caption, cols, rows) => `
+        <div class="moj-scrollable-pane" role="region" tabindex="0">
+        <table class="govuk-table">
+          <caption class="govuk-table__caption govuk-table__caption--m">${caption}</caption>
+          ${head(cols)}
+          <tbody class="govuk-table__body">${rows.join('')}
+          </tbody>
+        </table>
+        </div>`
+  const MAX_SELECTORS = 4
 
-  const componentRows = c => c.variants.map((v, i) => `
-                <tr class="govuk-table__row">
-                  ${i === 0 ? `<th scope="rowgroup" rowspan="${c.variants.length}" class="govuk-table__header"><code>${esc(c.name)}</code><br><span class="govuk-body-s">${num(c.instances)} uses on ${num(c.pages)} pages</span></th>` : ''}
-                  <td class="govuk-table__cell">${v.variant ? esc(v.variant) : '<span class="app-muted">default</span>'}</td>
-                  <td class="govuk-table__cell"><code>${esc(v.element)}</code></td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">${num(v.instances)}</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">${v.looks.length > 1 ? `<strong class="govuk-tag govuk-tag--orange">${v.looks.length}</strong>` : '1'}</td>
-                  <td class="govuk-table__cell">${v.shot ? `<img src="/public/images/docs/component-audit/${esc(v.shot)}" alt="${esc(c.name + ' ' + (v.variant || 'default'))}" loading="lazy">` : ''}<br><a class="govuk-link govuk-body-s" href="${esc(v.examplePage)}">Example page</a></td>
-                </tr>`).join('')
-
-  const order = ['govuk', 'moj', 'dwp', 'defra', 'app']
-  const sections = Object.entries(groups).sort((a, b) => (order.indexOf(a[0]) + 1 || 99) - (order.indexOf(b[0]) + 1 || 99)).map(([g, cs]) => `
-            <div class="moj-scrollable-pane" role="region" tabindex="0">
-            <table class="govuk-table">
-              <caption class="govuk-table__caption govuk-table__caption--m">${esc(groupTitle[g] || g + '-')} (${cs.length})</caption>
-              <thead class="govuk-table__head"><tr class="govuk-table__row">
-                <th scope="col" class="govuk-table__header">Component</th>
-                <th scope="col" class="govuk-table__header">Variant</th>
-                <th scope="col" class="govuk-table__header">Element</th>
-                <th scope="col" class="govuk-table__header govuk-table__header--numeric">Uses</th>
-                <th scope="col" class="govuk-table__header govuk-table__header--numeric">Looks</th>
-                <th scope="col" class="govuk-table__header">Example</th>
-              </tr></thead>
-              <tbody class="govuk-table__body">${cs.map(componentRows).join('')}
-              </tbody>
-            </table>
-            </div>`).join('')
-
-  const ruleRows = m.rules.map(r => `
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">${esc(r.rule)}</th>
-                  <td class="govuk-table__cell">${esc(r.description)}</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">${num(r.count)}</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">${num(r.pages)}</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s">${r.examples.map(e => `<li>${esc(e.detail)} (${num(e.count)}) <a class="govuk-link" href="${esc(e.page)}">page</a></li>`).join('')}</ul></td>
-                </tr>`).join('')
-
-  const lookRows = multiLook.sort((a, b) => b.v.looks.length - a.v.looks.length).slice(0, 40).map(({ c, v }) => `
-                <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header"><code>${esc(c.name)}</code> ${esc(v.variant || 'default')} <code>${esc(v.element)}</code></th>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">${v.looks.length}</td>
-                  <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s app-looks">${v.looks.slice(0, 5).map(l => `<li><code>${esc(l.look)}</code> (${num(l.count)})</li>`).join('')}${v.looks.length > 5 ? `<li>and ${v.looks.length - 5} more</li>` : ''}</ul></td>
-                </tr>`).join('')
+  const ownRows = own.map(c => `
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><code>${esc(c.name)}</code></th>
+              <td class="govuk-table__cell">${c.variants.length ? c.variants.map(esc).join(', ') : '<span class="app-muted">None</span>'}</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">${num(c.pages)}</td>
+              <td class="govuk-table__cell">${shot(c)}</td>
+            </tr>`)
+  const customRows = customised.map(c => `
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><code>${esc(c.name)}</code></th>
+              <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s">${c.customised.selectors.slice(0, MAX_SELECTORS).map(s => `<li><code>${esc(s)}</code></li>`).join('')}${c.customised.selectors.length > MAX_SELECTORS ? `<li>and ${c.customised.selectors.length - MAX_SELECTORS} more</li>` : ''}</ul></td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">${num(c.customised.pages)} of ${num(c.pages)}</td>
+              <td class="govuk-table__cell">${shot(c)}</td>
+            </tr>`)
+  const issueRows = m.issues.map(i => `
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header">${esc(i.rule)}</th>
+              <td class="govuk-table__cell"><code>${esc(i.component)}</code></td>
+              <td class="govuk-table__cell">${esc(i.description)}</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric"><a class="govuk-link" href="${esc(i.examplePage)}">${num(i.pages)}</a></td>
+            </tr>`)
 
   return `<!DOCTYPE html>
 <html lang="en" class="govuk-template">
@@ -279,7 +305,7 @@ function build (m) {
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0c0c">
   <title>Component audit of the prototype</title>
-  <meta name="description" content="The component audit playbook run automatically on every v4 page of the prototype: every component, its variants and looks, and the findings by rule.">
+  <meta name="description" content="The component audit playbook run automatically on every v4 page of the prototype: our own components, the design system components we have customised, and issues by component.">
   <meta name="artifact-type" content="audit">
   <meta name="artifact-date" content="${m.date}">
   <meta name="generated-by" content="scripts/component-audit.js">
@@ -292,8 +318,8 @@ function build (m) {
     .govuk-table__head .govuk-table__row { background: #f3f2f1; }
     .govuk-table__header, .govuk-table__cell { padding: 10px; vertical-align: top; }
     .govuk-table img { max-width: 260px; max-height: 120px; border: 1px solid #b1b4b6; background: #fff; display: block; margin-bottom: 5px; }
+    .govuk-table code { overflow-wrap: anywhere; }
     .app-muted { color: #505a5f; }
-    .app-looks code { font-size: 13px; }
   </style>
 </head>
 <body class="govuk-template__body app-doc">
@@ -314,59 +340,31 @@ function build (m) {
 
       <section id="summary">
         <h2 class="govuk-heading-l">Summary</h2>
-        <p class="govuk-body">Steps 1, 2, 5 and 6 of the <a class="govuk-link" href="/docs/design-patterns/guidance/component-audit-playbook">component audit playbook</a>, run by a script on every v4 page of the prototype.</p>
-        <table class="govuk-table">
-          <caption class="govuk-table__caption govuk-table__caption--m">This run</caption>
-          <tbody class="govuk-table__body">
-            <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Pages checked</th><td class="govuk-table__cell">${num(m.pagesChecked - m.pagesFailed)}</td></tr>
-            <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Pages that failed to load</th><td class="govuk-table__cell">${num(m.pagesFailed)}, mostly templates that need a record or session data to render</td></tr>
-            <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Components</th><td class="govuk-table__cell">${num(m.components.length)}, with ${num(m.components.reduce((n, c) => n + c.variants.length, 0))} variant and element combinations</td></tr>
-            <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Variants that render more than one way</th><td class="govuk-table__cell">${num(multiLook.length)}</td></tr>
-            <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Findings</th><td class="govuk-table__cell">${num(totalFindings)} under ${m.rules.length} rules</td></tr>
-          </tbody>
-        </table>
-        <p class="govuk-body">Not covered by this run: step 3, tracing each component to the code, and the keyboard, focus, hover and no JavaScript checks in step 4. Findings marked "check" in the playbook still need a person to confirm them.</p>
+        <p class="govuk-body">The <a class="govuk-link" href="/docs/design-patterns/guidance/component-audit-playbook">component audit playbook</a>, run by a script on ${num(m.pagesChecked)} v4 pages.</p>
+        <ul class="govuk-list govuk-list--bullet">
+          <li><strong>${own.length} of our own components</strong>, listed below.</li>
+          <li><strong>${customised.length} design system components we have customised</strong>: local CSS changes how they look on at least one page.</li>
+          <li><strong>${asSupplied.length} design system components used as supplied</strong>, not listed: ${asSupplied.map(c => esc(c.name.replace(/^(govuk|moj)-/, ''))).join(', ')}.</li>
+          <li><strong>${m.issues.length} issues</strong>, one per rule and component.</li>
+          ${m.redirectedOut.length ? `<li><strong>${m.redirectedOut.length} v4 links go to pages outside v4</strong>, so were not audited: ${m.redirectedOut.map(r => '<code>' + esc(r) + '</code>').join(', ')}.</li>` : ''}
+        </ul>
       </section>
 
-      <section id="findings">
-        <h2 class="govuk-heading-l">Findings by rule</h2>
-        <div class="moj-scrollable-pane" role="region" tabindex="0">
-        <table class="govuk-table">
-          <caption class="govuk-table__caption govuk-table__caption--m">Findings by rule, with the most common examples</caption>
-          <thead class="govuk-table__head"><tr class="govuk-table__row">
-            <th scope="col" class="govuk-table__header">Rule</th>
-            <th scope="col" class="govuk-table__header">What it means</th>
-            <th scope="col" class="govuk-table__header govuk-table__header--numeric">Findings</th>
-            <th scope="col" class="govuk-table__header govuk-table__header--numeric">Pages</th>
-            <th scope="col" class="govuk-table__header">Most common</th>
-          </tr></thead>
-          <tbody class="govuk-table__body">${ruleRows}
-          </tbody>
-        </table>
-        </div>
+      <section id="own">
+        <h2 class="govuk-heading-l">Our own components</h2>
+        ${table('Components built for the prototype (app- and defra-)', ['Component', 'Variants', { t: 'Pages', num: true }, 'Example'], ownRows)}
       </section>
 
-      <section id="looks">
-        <h2 class="govuk-heading-l">Components that render more than one way</h2>
-        <p class="govuk-body">The same component, variant and element with different computed styles: font size and weight, colour, background, border, corner radius and padding. Some differences come from context, such as a link inside a dark banner. The rest are deviations to look at.</p>
-        <div class="moj-scrollable-pane" role="region" tabindex="0">
-        <table class="govuk-table">
-          <caption class="govuk-table__caption govuk-table__caption--m">The 40 with the most looks</caption>
-          <thead class="govuk-table__head"><tr class="govuk-table__row">
-            <th scope="col" class="govuk-table__header">Component, variant, element</th>
-            <th scope="col" class="govuk-table__header govuk-table__header--numeric">Looks</th>
-            <th scope="col" class="govuk-table__header">Most common looks (font size · weight · colour · background · border width · border colour · radius · padding top · padding left)</th>
-          </tr></thead>
-          <tbody class="govuk-table__body">${lookRows}
-          </tbody>
-        </table>
-        </div>
+      <section id="customised">
+        <h2 class="govuk-heading-l">Customised design system components</h2>
+        <p class="govuk-body">A component is customised when a rule in the prototype's CSS that is not in the design system's own CSS targets it and matches something on a v4 page.</p>
+        ${table('GOV.UK and MoJ components changed by local CSS', ['Component', 'Local CSS rules', { t: 'Pages', num: true }, 'Example'], customRows)}
       </section>
 
-      <section id="components">
-        <h2 class="govuk-heading-l">Components</h2>
-        <p class="govuk-body">Every component found, grouped by the library it comes from. "Looks" is the number of different ways a variant renders; more than 1 is highlighted. The screenshot is the first visible instance the crawl found.</p>
-        ${sections}
+      <section id="issues">
+        <h2 class="govuk-heading-l">Issues by component</h2>
+        ${table('Issues found automatically, one per rule and component', ['Rule', 'Component', 'What it means', { t: 'Pages', num: true }], issueRows)}
+        <p class="govuk-body">The pages number links to an example. Rules are described in the <a class="govuk-link" href="/docs/design-patterns/guidance/component-audit-playbook#rules">playbook</a>.</p>
       </section>
     </main>
   </div>
@@ -381,7 +379,10 @@ function build (m) {
   else {
     m = model(await crawl())
     fs.writeFileSync(MODEL, JSON.stringify(m, null, 2) + '\n')
+    // Keep only the screenshots the doc shows.
+    const shown = new Set(m.components.filter(c => c.own || c.customised).map(c => c.shot))
+    fs.readdirSync(SHOTS).filter(f => !shown.has(f)).forEach(f => fs.unlinkSync(path.join(SHOTS, f)))
   }
   fs.writeFileSync(DOC, build(m))
-  console.log('Wrote ' + path.relative(ROOT, DOC) + ': ' + m.components.length + ' components, ' + m.rules.length + ' rules, ' + m.pagesChecked + ' pages')
+  console.log('Wrote ' + path.relative(ROOT, DOC) + ': ' + m.components.length + ' components, ' + m.issues.length + ' issues, ' + m.pagesChecked + ' pages')
 })().catch(e => { console.error(e); process.exit(1) })
