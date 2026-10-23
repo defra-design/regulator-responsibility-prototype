@@ -4,8 +4,8 @@
 //   node scripts/component-audit.js            crawl the running prototype, then build
 //   node scripts/component-audit.js --build    rebuild the doc from the saved model only
 //
-// Crawl: every view file under app/views/<version>/ is a starting page, plus every
-// link found on the way (up to 2 query strings per path, so a details page is seen
+// Crawl: v4 only, the CDP migration source of truth. Every view file under
+// app/views/v4/ is a starting page, plus every v4 link found on the way (up to 2 query strings per path, so a details page is seen
 // with a real record). Each page gets the page check snippet from the playbook, so
 // the playbook stays its one source, and a check for sideways scroll at 320px.
 // The first visible instance of each component variant is screenshotted.
@@ -24,7 +24,7 @@ const MODEL = path.join(ROOT, 'app/docs/design-patterns/audits/_component-audit.
 const DOC = path.join(ROOT, 'app/docs/design-patterns/audits/component-audit-prototype.html')
 const SHOTS = path.join(ROOT, 'app/assets/images/docs/component-audit')
 const RAW = path.join(ROOT, '.tmp/component-audit')
-const VERSIONS = ['v0', 'v1', 'v2', 'v3', 'v4']
+const SCOPE = '/v4/'
 const SKIP = /^\/(docs|changes|public|plugin-assets|manage-prototype|bugs?|build-guides|change-theme)(\/|$)|\.(csv|xlsx|pdf|json|zip)$|\/(export|download)[^/]*$|clear|reset|sign-?out|logout/i
 const MAX_QUERIES_PER_PATH = 2
 const WORKERS = 4
@@ -46,7 +46,6 @@ const RULES = {
 }
 
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-const versionOf = page => (page.match(/^\/(v\d)\//) || [])[1] || 'other'
 const slug = s => s.replace(/[^a-z0-9-]+/gi, '_').replace(/^_|_$/g, '').toLowerCase()
 
 function parseCsv (text) {
@@ -71,8 +70,8 @@ function snippetFromPlaybook () {
 
 function startPages () {
   const pages = []
-  for (const v of VERSIONS) {
-    const dir = path.join(ROOT, 'app/views', v)
+  {
+    const dir = path.join(ROOT, 'app/views', SCOPE)
     const walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => {
       const full = path.join(d, e.name)
       if (e.isDirectory()) { if (!/^(includes|macros|partials|layouts|archive|_)/.test(e.name)) walk(full) } else if (e.name.endsWith('.njk') && !e.name.startsWith('_')) {
@@ -94,7 +93,7 @@ async function crawl () {
   const queue = []; const queued = new Set(); const queriesByPath = {}
   const enqueue = url => {
     const u = new URL(url, BASE)
-    if (u.origin !== new URL(BASE).origin || SKIP.test(u.pathname + u.search)) return
+    if (u.origin !== new URL(BASE).origin || !u.pathname.startsWith(SCOPE) || SKIP.test(u.pathname + u.search)) return
     const key = u.pathname + u.search
     if (queued.has(key)) return
     const seen = queriesByPath[u.pathname] = queriesByPath[u.pathname] || new Set()
@@ -179,20 +178,18 @@ function model ({ inventory, findings, failed, shots, pages }) {
   const STYLE = ['font-size', 'font-weight', 'color', 'background-color', 'border-top-width', 'border-top-color', 'border-radius', 'padding-top', 'padding-left', 'height']
   const components = {}
   for (const r of inventory) {
-    const c = components[r.component_class] = components[r.component_class] || { name: r.component_class, instances: 0, pages: new Set(), versions: {}, variants: {} }
+    const c = components[r.component_class] = components[r.component_class] || { name: r.component_class, instances: 0, pages: new Set(), variants: {} }
     const vkey = (r.variant || '') + '|' + r.element
     const v = c.variants[vkey] = c.variants[vkey] || { variant: r.variant, element: r.element, instances: 0, pages: new Set(), looks: {} }
     const look = STYLE.filter(p => p !== 'height').map(p => r[p]).join(' · ')
     c.instances += +r.count; v.instances += +r.count
     c.pages.add(r.page); v.pages.add(r.page)
-    c.versions[versionOf(r.page)] = (c.versions[versionOf(r.page)] || 0) + +r.count
     v.looks[look] = (v.looks[look] || 0) + +r.count
   }
   const list = Object.values(components).map(c => ({
     name: c.name,
     instances: c.instances,
     pages: c.pages.size,
-    versions: c.versions,
     variants: Object.values(c.variants).map(v => ({
       variant: v.variant,
       element: v.element,
@@ -206,9 +203,8 @@ function model ({ inventory, findings, failed, shots, pages }) {
 
   const rules = {}
   for (const f of findings) {
-    const r = rules[f.rule] = rules[f.rule] || { rule: f.rule, count: 0, pages: new Set(), versions: {}, examples: {} }
+    const r = rules[f.rule] = rules[f.rule] || { rule: f.rule, count: 0, pages: new Set(), examples: {} }
     r.count++; r.pages.add(f.page)
-    r.versions[versionOf(f.page)] = (r.versions[versionOf(f.page)] || 0) + 1
     // Group by the element, so a placeholder link repeated in the footer of every page reads as one example.
     const ex = f.element === 'page' || /body/.test(f.component) ? f.detail : (f.component ? f.component + ' ' : '') + f.element.replace(/^a |^button /, '')
     r.examples[ex] = r.examples[ex] || { detail: ex, count: 0, page: f.page }
@@ -220,13 +216,11 @@ function model ({ inventory, findings, failed, shots, pages }) {
     pagesFailed: failed.length,
     failed: failed.slice(0, 50),
     components: list,
-    rules: Object.values(rules).map(r => ({ rule: r.rule, description: RULES[r.rule] || '', count: r.count, pages: r.pages.size, versions: r.versions, examples: Object.values(r.examples).sort((a, b) => b.count - a.count).slice(0, 8) })).sort((a, b) => a.rule.localeCompare(b.rule))
+    rules: Object.values(rules).map(r => ({ rule: r.rule, description: RULES[r.rule] || '', count: r.count, pages: r.pages.size, examples: Object.values(r.examples).sort((a, b) => b.count - a.count).slice(0, 8) })).sort((a, b) => a.rule.localeCompare(b.rule))
   }
 }
 
 function build (m) {
-  const versions = [...VERSIONS, 'other']
-  const usedVersions = versions.filter(v => m.components.some(c => c.versions[v]))
   const groups = {}
   m.components.forEach(c => { const g = c.name.split('-')[0]; (groups[g] = groups[g] || []).push(c) })
   const groupTitle = { govuk: 'GOV.UK Frontend', moj: 'MoJ Frontend', dwp: 'DWP Frontend', app: 'Prototype’s own (app-)', defra: 'Defra internal (defra-)' }
@@ -241,7 +235,6 @@ function build (m) {
                   <td class="govuk-table__cell"><code>${esc(v.element)}</code></td>
                   <td class="govuk-table__cell govuk-table__cell--numeric">${num(v.instances)}</td>
                   <td class="govuk-table__cell govuk-table__cell--numeric">${v.looks.length > 1 ? `<strong class="govuk-tag govuk-tag--orange">${v.looks.length}</strong>` : '1'}</td>
-                  <td class="govuk-table__cell">${usedVersions.filter(x => c.versions[x]).join(', ')}</td>
                   <td class="govuk-table__cell">${v.shot ? `<img src="/public/images/docs/component-audit/${esc(v.shot)}" alt="${esc(c.name + ' ' + (v.variant || 'default'))}" loading="lazy">` : ''}<br><a class="govuk-link govuk-body-s" href="${esc(v.examplePage)}">Example page</a></td>
                 </tr>`).join('')
 
@@ -256,7 +249,6 @@ function build (m) {
                 <th scope="col" class="govuk-table__header">Element</th>
                 <th scope="col" class="govuk-table__header govuk-table__header--numeric">Uses</th>
                 <th scope="col" class="govuk-table__header govuk-table__header--numeric">Looks</th>
-                <th scope="col" class="govuk-table__header">Versions</th>
                 <th scope="col" class="govuk-table__header">Example</th>
               </tr></thead>
               <tbody class="govuk-table__body">${cs.map(componentRows).join('')}
@@ -270,7 +262,6 @@ function build (m) {
                   <td class="govuk-table__cell">${esc(r.description)}</td>
                   <td class="govuk-table__cell govuk-table__cell--numeric">${num(r.count)}</td>
                   <td class="govuk-table__cell govuk-table__cell--numeric">${num(r.pages)}</td>
-                  <td class="govuk-table__cell">${versions.filter(v => r.versions[v]).map(v => v + ': ' + num(r.versions[v])).join('<br>')}</td>
                   <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s">${r.examples.map(e => `<li>${esc(e.detail)} (${num(e.count)}) <a class="govuk-link" href="${esc(e.page)}">page</a></li>`).join('')}</ul></td>
                 </tr>`).join('')
 
@@ -288,7 +279,7 @@ function build (m) {
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0c0c">
   <title>Component audit of the prototype</title>
-  <meta name="description" content="The component audit playbook run automatically on every page of the prototype: every component, its variants and looks, and the findings by rule.">
+  <meta name="description" content="The component audit playbook run automatically on every v4 page of the prototype: every component, its variants and looks, and the findings by rule.">
   <meta name="artifact-type" content="audit">
   <meta name="artifact-date" content="${m.date}">
   <meta name="generated-by" content="scripts/component-audit.js">
@@ -323,7 +314,7 @@ function build (m) {
 
       <section id="summary">
         <h2 class="govuk-heading-l">Summary</h2>
-        <p class="govuk-body">Steps 1, 2, 5 and 6 of the <a class="govuk-link" href="/docs/design-patterns/guidance/component-audit-playbook">component audit playbook</a>, run by a script on every page of the prototype, v0 to v4. Each version is treated as a team, so this is also a trial of the combine step.</p>
+        <p class="govuk-body">Steps 1, 2, 5 and 6 of the <a class="govuk-link" href="/docs/design-patterns/guidance/component-audit-playbook">component audit playbook</a>, run by a script on every v4 page of the prototype.</p>
         <table class="govuk-table">
           <caption class="govuk-table__caption govuk-table__caption--m">This run</caption>
           <tbody class="govuk-table__body">
@@ -347,7 +338,6 @@ function build (m) {
             <th scope="col" class="govuk-table__header">What it means</th>
             <th scope="col" class="govuk-table__header govuk-table__header--numeric">Findings</th>
             <th scope="col" class="govuk-table__header govuk-table__header--numeric">Pages</th>
-            <th scope="col" class="govuk-table__header">By version</th>
             <th scope="col" class="govuk-table__header">Most common</th>
           </tr></thead>
           <tbody class="govuk-table__body">${ruleRows}
