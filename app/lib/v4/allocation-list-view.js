@@ -151,7 +151,9 @@ function buildTabs (tabSpecs, columns, data, opts) {
       // What the tab's buttons act on, for screen readers, where the caption
       // does not read as that on its own.
       buttonObject: spec.buttonObject || null,
-      downloadable: !!spec.downloadable
+      downloadable: !!spec.downloadable,
+      // No selection or allocation actions on this tab, whatever the page allows.
+      readOnly: !!spec.readOnly
     })
   })
 

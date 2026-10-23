@@ -78,8 +78,10 @@
      selectable and offers Unassign alone; otherwise it is read-only. #}
   {% set _isMineTab = tab.id == 'mine' %}
   {% set _mineOwnUnassign = o.mineActionable or o.mineFormAction %}
-  {% set _selectable = ('all' if o.mineActionable else ('mine' if o.mineFormAction else 'none')) if _isMineTab else o.selectable %}
-  {% set _actionButtonText = (o.mineUnassignLabel if _mineOwnUnassign else null) if _isMineTab else o.actionButtonText %}
+  {# A tab the workflow marks readOnly carries no checkboxes or buttons. #}
+  {% set _multiSelect = o.multiSelect and not tab.readOnly %}
+  {% set _selectable = 'none' if tab.readOnly else (('all' if o.mineActionable else ('mine' if o.mineFormAction else 'none')) if _isMineTab else o.selectable) %}
+  {% set _actionButtonText = null if tab.readOnly else ((o.mineUnassignLabel if _mineOwnUnassign else null) if _isMineTab else o.actionButtonText) %}
   {% set _panelFormAction = (o.secondaryButtonFormAction if o.mineActionable else o.mineFormAction) if _isMineTab else null %}
   {% set _secondaryButtonText = null if _isMineTab else o.secondaryButtonText %}
   {% set _tertiaryButtonText = null if _isMineTab else o.tertiaryButtonText %}
@@ -93,7 +95,7 @@
     {# An allocation action on this tab failed: the message sits by the
        checkboxes, inside an error group, as GOV.UK does for a checkbox group.
        The error summary above the heading links to the select-all. #}
-    {% set _showError = o.assignErrorText and tab.id == o.activeTab and tab.rows and tab.rows.length > 0 and o.multiSelect %}
+    {% set _showError = o.assignErrorText and tab.id == o.activeTab and tab.rows and tab.rows.length > 0 and _multiSelect %}
     {% if _showError %}
       <div class="govuk-form-group govuk-form-group--error">
         <p class="govuk-error-message" id="{{ tab.id }}-selection-error">
@@ -101,7 +103,7 @@
         </p>
     {% endif %}
 
-    {% if tab.rows and tab.rows.length > 0 and o.multiSelect and _actionButtonText %}
+    {% if tab.rows and tab.rows.length > 0 and _multiSelect and _actionButtonText %}
       {# Panels that override the wrapping form action use the secondary button
          style; the calling page can also opt the default button into secondary. #}
       {% set _useSecondary = _panelFormAction or o.actionButtonSecondary %}
@@ -153,7 +155,7 @@
     {% endif %}
 
     {% if tab.rows and tab.rows.length > 0 %}
-      {{ cells.renderRowsTable(tab, tab.captionText, o.multiSelect, o.showSelectAll,
+      {{ cells.renderRowsTable(tab, tab.captionText, _multiSelect, o.showSelectAll,
            _selectable, o.detailBasePath, o.currentUserId, o.wf) }}
     {% else %}
       <p class="govuk-body">{{ tab.emptyText }}</p>
