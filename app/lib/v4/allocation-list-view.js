@@ -153,7 +153,9 @@ function buildTabs (tabSpecs, columns, data, opts) {
       buttonObject: spec.buttonObject || null,
       downloadable: !!spec.downloadable,
       // No selection or allocation actions on this tab, whatever the page allows.
-      readOnly: !!spec.readOnly
+      readOnly: !!spec.readOnly,
+      // Rows nobody holds have nothing to unassign.
+      noUnassign: !!spec.noUnassign
     })
   })
 

@@ -83,7 +83,7 @@
   {% set _selectable = 'none' if tab.readOnly else (('all' if o.mineActionable else ('mine' if o.mineFormAction else 'none')) if _isMineTab else o.selectable) %}
   {% set _actionButtonText = null if tab.readOnly else ((o.mineUnassignLabel if _mineOwnUnassign else null) if _isMineTab else o.actionButtonText) %}
   {% set _panelFormAction = (o.secondaryButtonFormAction if o.mineActionable else o.mineFormAction) if _isMineTab else null %}
-  {% set _secondaryButtonText = null if _isMineTab else o.secondaryButtonText %}
+  {% set _secondaryButtonText = null if (_isMineTab or tab.noUnassign) else o.secondaryButtonText %}
   {% set _tertiaryButtonText = null if _isMineTab else o.tertiaryButtonText %}
   {% set _phrase = ('selected ' + ((o.wf.caseNoun or 'submissions') + ' assigned to you')) if _isMineTab else ('selected ' + (tab.buttonObject or (tab.captionText | lower))) %}
 
@@ -107,7 +107,7 @@
       {# Panels that override the wrapping form action use the secondary button
          style; the calling page can also opt the default button into secondary. #}
       {% set _useSecondary = _panelFormAction or o.actionButtonSecondary %}
-      {% if _secondaryButtonText %}
+      {% if _secondaryButtonText or _tertiaryButtonText %}
         <div class="govuk-button-group govuk-!-margin-bottom-4">
           {{ govukButton({
             name: "tab",
@@ -125,13 +125,15 @@
               attributes: ({ formaction: o.tertiaryButtonFormAction } if o.tertiaryButtonFormAction else {})
             }) }}
           {% endif %}
-          {{ govukButton({
-            name: "tab",
-            value: tab.id,
-            html: namedButton(_secondaryButtonText, _phrase),
-            classes: "govuk-button--secondary",
-            attributes: ({ formaction: o.secondaryButtonFormAction } if o.secondaryButtonFormAction else {})
-          }) }}
+          {% if _secondaryButtonText %}
+            {{ govukButton({
+              name: "tab",
+              value: tab.id,
+              html: namedButton(_secondaryButtonText, _phrase),
+              classes: "govuk-button--secondary",
+              attributes: ({ formaction: o.secondaryButtonFormAction } if o.secondaryButtonFormAction else {})
+            }) }}
+          {% endif %}
         </div>
       {% else %}
         {{ govukButton({

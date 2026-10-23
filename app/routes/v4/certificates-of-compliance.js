@@ -154,7 +154,7 @@ function heldCancelReason (req, cert) {
 }
 
 // The list's tabs, so ?tab= can only name one that exists.
-var LIST_TAB_IDS = WF.tabs.map(function (t) { return t.id }).concat('cancelled')
+var LIST_TAB_IDS = WF.tabs.map(function (t) { return t.id })
 function validTab (tab) {
   return LIST_TAB_IDS.indexOf(tab) !== -1 ? tab : null
 }
@@ -902,7 +902,7 @@ function reconcileBulkAssign (req, producerType, members) {
 // The admin list tab an allocation action was taken on, posted by the button
 // pressed, so the user lands back where they were. Pending when unknown.
 function listTabFrom (value) {
-  return ['mine', 'not-submitted', 'pending', 'accepted'].indexOf(value) > -1 ? value : 'pending'
+  return LIST_TAB_IDS.indexOf(value) > -1 ? value : 'unassigned'
 }
 
 // Normalise the ?status= param / session value to a known pool.
@@ -952,8 +952,17 @@ function buildListPageData (allCerts, currentUserId, journeyBase) {
     var key = cert.allocatedTo
       ? '1-' + String(cert.allocatedToName || '').toLowerCase() + '-' + iso + '-' + cert.orgName
       : '0-' + iso + '-' + cert.orgName
-    return Object.assign({}, cert, { pendingSortKey: key })
+    return Object.assign({}, cert, deriveDisplayStatus(cert), {
+      pendingSortKey: key,
+      dateSortKey: iso + '-' + cert.orgName
+    })
   }).sort(function (a, b) { return a.pendingSortKey.localeCompare(b.pendingSortKey) })
+
+  // The list tabs: pending work split by who holds it, then what is done.
+  var unassigned = pending.filter(function (c) { return !c.allocatedTo })
+  var team = pending.filter(function (c) { return c.allocatedTo && c.allocatedTo !== currentUserId })
+  var mine = pending.filter(function (c) { return c.allocatedTo === currentUserId })
+    .sort(function (a, b) { return a.dateSortKey.localeCompare(b.dateSortKey) })
 
   var accepted = allCerts.filter(function (c) {
     return c.reviewStatus === 'Accepted'
@@ -966,6 +975,27 @@ function buildListPageData (allCerts, currentUserId, journeyBase) {
       allocatedToName: cert.reviewedBy || cert.allocatedToName
     })
   }).sort(function (a, b) { return a.acceptedSortKey.localeCompare(b.acceptedSortKey) })
+
+  // Completed: every accepted certificate, with whoever accepted it, and
+  // every cancelled submission, with whoever cancelled it. One row per
+  // submission, newest first, tagged Accepted or Cancelled.
+  var completed = accepted.map(function (cert) {
+    return Object.assign({}, cert, deriveDisplayStatus(cert), {
+      dateSortKey: (toIsoDate(cert.submissionDate) || '') + '-' + cert.orgName
+    })
+  }).concat(cocUtils.buildCancellationRows(allCerts, function (cert) {
+    return submissionUrlsFor(cert, journeyBase)
+  }).data.map(function (row) {
+    return Object.assign({}, row, {
+      submissionDate: row.submittedDateIso,
+      displayStatus: 'Cancelled',
+      displayStatusClass: 'govuk-tag--yellow',
+      allocatedToName: row.by,
+      dateSortKey: (row.submittedDateIso || '') + '-' + row.orgName
+    })
+  })).map(function (row) {
+    return Object.assign(row, { displayStatusSortKey: row.displayStatus + '-' + row.dateSortKey })
+  }).sort(function (a, b) { return b.dateSortKey.localeCompare(a.dateSortKey) })
 
   // Cancelled certs belong here because a cancellation leaves the producer
   // owing a new submission. The row represents that new submission, not the
@@ -1033,6 +1063,10 @@ function buildListPageData (allCerts, currentUserId, journeyBase) {
     pendingTab: { data: pending, count: pending.length },
     acceptedTab: { data: accepted, count: accepted.length },
     notSubmittedTab: { data: notSubmitted, count: notSubmitted.length },
+    unassignedTab: { data: unassigned, count: unassigned.length },
+    teamTab: { data: team, count: team.length },
+    mineTab: { data: mine, count: mine.length },
+    completedTab: { data: completed, count: completed.length },
     pendingCount: pending.length,
     acceptedCount: accepted.length,
     notSubmittedCount: notSubmitted.length,
@@ -1569,94 +1603,6 @@ function registerM3AllocationRoutes (router) {
       return sum + cw.accepted
     }, 0)
 
-    // "Assigned to me" tab — mirrors the caseworker pattern so the team lead
-    // sees the same tab layout. Team leads rarely hold cases themselves, so
-    // this tab is usually empty.
-    var STATUS_SORT_ORDER = { 'Pending': 1, 'Not submitted': 2, 'Accepted': 3, 'Cancelled': 4 }
-    var toIsoDate = function (value) {
-      if (!value) return ''
-      var d = new Date(value)
-      if (isNaN(d.getTime())) return ''
-      var y = d.getFullYear()
-      var m = String(d.getMonth() + 1).padStart(2, '0')
-      var day = String(d.getDate()).padStart(2, '0')
-      return y + '-' + m + '-' + day
-    }
-    // One row per SUBMISSION, as the search results are. A cancelled case is
-    // two pieces of the user's pile, and they belong in different places:
-    // - the cancelled record is only a record, so it drops into its own table
-    //   beneath the list — and it persists with whoever cancelled it (keyed on
-    //   reviewedBy), not on the live allocation, because cancelling returns the
-    //   re-submission it leaves owing to the pot;
-    // - the re-submission is live work; once it has been re-allocated to this
-    //   user it appears in the active list.
-    // Every other case is a single row in the list.
-    var adminJourneyBase = journeyBaseFor('admin-user')
-    var mineActiveRows = []
-    filterToMine(typeFilteredCerts, currentUser.id).forEach(function (cert) {
-      var submissions = cocUtils.buildCurrentYearSubmissions(cert, submissionUrlsFor(cert, adminJourneyBase))
-      // The last submission is the live one — for a re-allocated cancelled cert
-      // that is the re-submission the producer now owes, so the case is ranked
-      // by the status the user is actually being asked to act on.
-      var live = submissions[submissions.length - 1]
-      var liveCert = cert.reviewStatus === 'Cancelled' ? cocUtils.applyOwedSubmissionView(cert) : cert
-      var d = deriveDisplayStatus(liveCert)
-      var rank = STATUS_SORT_ORDER[d.displayStatus] || 9
-      var secondary = d.displayStatus === 'Pending'
-        ? (toIsoDate(cert.submissionDate) || 'zzzz')
-        : 'zzzz'
-      mineActiveRows.push(Object.assign({}, liveCert, {
-        displayStatus: live.status,
-        displayStatusClass: live.statusClass,
-        viewUrl: live.viewUrl,
-        displayStatusSortKey: rank + '-' + secondary + '-' + cert.orgName
-      }))
-    })
-    // The cancelled record persists with whoever cancelled it, independent of
-    // the live allocation: cancelling returns the re-submission to the pot, so
-    // the cert is no longer allocated to anyone, but the closed submission stays
-    // on the canceller's own "Cancelled submissions" table as an audit trail.
-    var mineCancelledRows = []
-    typeFilteredCerts.filter(function (c) {
-      return c.reviewStatus === 'Cancelled' && c.reviewedBy === currentUser.name
-    }).forEach(function (cert) {
-      var submissions = cocUtils.buildCurrentYearSubmissions(cert, submissionUrlsFor(cert, adminJourneyBase))
-      // Everything before the live re-submission has closed — a cancelled record.
-      submissions.slice(0, -1).forEach(function (submission) {
-        mineCancelledRows.push(Object.assign({}, cert, {
-          displayStatus: submission.status,
-          displayStatusClass: submission.statusClass,
-          viewUrl: submission.viewUrl,
-          displayStatusSortKey: (toIsoDate(cert.submissionDate) || '') + '-' + cert.orgName
-        }))
-      })
-    })
-    mineActiveRows.sort(function (a, b) {
-      return a.displayStatusSortKey.localeCompare(b.displayStatusSortKey)
-    })
-    // Most recently cancelled first — a record is read newest-first.
-    mineCancelledRows.sort(function (a, b) {
-      return b.displayStatusSortKey.localeCompare(a.displayStatusSortKey)
-    })
-    data.mineTab = { data: mineActiveRows, count: mineActiveRows.length }
-    data.mineCount = mineActiveRows.length
-    data.mineCancelledTab = {
-      data: mineCancelledRows,
-      count: mineCancelledRows.length,
-      heading: 'Cancelled submissions',
-      headingClasses: 'govuk-heading-s'
-    }
-
-    // The Cancelled tab, built by the same helper main and the CDP options
-    // use — same rows, same order — so a producer's
-    // cancellations read identically wherever the regulator meets them. It
-    // sits outside the allocation tabs because its rows are submissions, not
-    // allocatable cases: nothing on it is assigned or selectable.
-    data.cancellationsTab = cocUtils.buildCancellationRows(
-      typeFilteredCerts,
-      function (cert) { return submissionUrlsFor(cert, adminJourneyBase) }
-    )
-
     var search = buildSearchVars(req, typeFilteredCerts, journeyBaseFor('admin-user'))
 
     var successBanner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
@@ -1668,17 +1614,11 @@ function registerM3AllocationRoutes (router) {
       columns: WF.columnsFor(producerType),
       searchColumns: WF.searchColumnsFor(producerType),
       subNavValue: producerType,
-      base: BASE,
-      extraTable: {
-        rows: mineCancelledRows,
-        count: mineCancelledRows.length,
-        heading: 'Cancelled submissions',
-        headingClasses: 'govuk-heading-s'
-      }
+      base: BASE
     })
 
     // Only a tab the list has; remembered so details' back link returns to it.
-    var activeTab = validTab(req.query.tab) || 'pending'
+    var activeTab = validTab(req.query.tab) || 'unassigned'
     req.session.data[SESSION_KEYS.TAB] = activeTab
 
     res.render(viewName, Object.assign(data, search, listLocals, {
@@ -1970,7 +1910,7 @@ function registerM3AllocationRoutes (router) {
       addCommentUrl: '/' + version + ROUTE_ROOT + '/admin-user/add-comment',
       journeyBase: '/' + version + ROUTE_ROOT + '/admin-user',
       // The back link returns to the tab the list was last on.
-      activeTab: validTab(req.query.tab) || req.session.data[SESSION_KEYS.TAB] || 'pending',
+      activeTab: validTab(req.query.tab) || req.session.data[SESSION_KEYS.TAB] || 'unassigned',
       version: version
     })
   })
@@ -2176,7 +2116,7 @@ function registerM3AllocationRoutes (router) {
       poolCount: poolCount,
       currentCaseload: w.totalAllocated || 0,
       formAction: '/' + version + ROUTE_ROOT + '/admin-user/assign-count',
-      cancelHref: '/' + version + ROUTE_ROOT + '/admin-user/certificates?producer-type=' + producerType + '&tab=pending',
+      cancelHref: '/' + version + ROUTE_ROOT + '/admin-user/certificates?producer-type=' + producerType + '&tab=unassigned',
       version: version
     }
   }
@@ -2239,7 +2179,7 @@ function registerM3AllocationRoutes (router) {
       count: assigned,
       memberName: locals.memberName
     }
-    res.redirect('/' + version + ROUTE_ROOT + '/admin-user/certificates?producer-type=' + producerType + '&tab=pending')
+    res.redirect('/' + version + ROUTE_ROOT + '/admin-user/certificates?producer-type=' + producerType + '&tab=team')
   })
 
   // ------------------------------------------
@@ -2447,6 +2387,7 @@ function registerM3AllocationRoutes (router) {
       var d = deriveDisplayStatus(cert)
       var iso = toIsoDate(cert.submissionDate)
       mineCompleted.push(Object.assign({}, cert, d, {
+        allocatedToName: cert.reviewedBy || cert.allocatedToName,
         displayStatusSortKey: (STATUS_SORT_ORDER[d.displayStatus] || 9) + '-' + (iso || 'zzzz') + '-' + cert.orgName,
         dateSortKey: (iso || '9999-99-99') + '-' + cert.orgName
       }))
@@ -3342,7 +3283,7 @@ function registerM3AllocationRoutes (router) {
       errors: distributeErrors,
       producerType: producerType,
       formAction: '/' + version + ROUTE_ROOT + '/distribute-settings',
-      backHref: '/' + version + ROUTE_ROOT + '/admin-user/certificates?producer-type=' + producerType + '&tab=pending',
+      backHref: '/' + version + ROUTE_ROOT + '/admin-user/certificates?producer-type=' + producerType + '&tab=unassigned',
       version: version
     })
   })
@@ -3449,7 +3390,7 @@ function registerM3AllocationRoutes (router) {
   router.post(ROUTE_ROOT + '/distribute-review', function (req, res) {
     var proposed = req.session.data[SESSION_KEYS.PROPOSED] || {}
     var producerType = req.session.data[KEY_PREFIX + 'bulk-assign-producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
-    var listUrl = '/' + version + ROUTE_ROOT + '/admin-user/certificates?producer-type=' + producerType + '&tab=pending'
+    var listUrl = '/' + version + ROUTE_ROOT + '/admin-user/certificates?producer-type=' + producerType + '&tab=team'
     var proposedIds = Object.keys(proposed)
     // Confirmed already (Back, then Confirm again): nothing left to assign.
     if (proposedIds.length === 0) return res.redirect(listUrl)

@@ -72,13 +72,13 @@ function statusColumn (tabs) {
 
 // Who is carrying the case. Hidden on own-work panels, where every row is the
 // current user's and the column would say the same name all the way down.
-function assignedToColumn () {
+function assignedToColumn (opts) {
   return {
     key: 'assigned-to',
     kind: 'assigned-to',
     label: 'Assigned to',
     ariaSort: true,
-    omitTabs: ['mine', 'to-action', 'completed'],
+    omitTabs: (opts && opts.omitTabs) || ['mine', 'to-action', 'completed'],
     sortValue: { whenActive: ['pendingSortKey'], fallback: { field: 'allocatedToName', or: '!' } }
   }
 }
@@ -298,7 +298,9 @@ var certificates = {
         }
       },
       statusColumn(),
-      assignedToColumn()
+      // Completed keeps the column: a finished submission sits with whoever
+      // decided it.
+      assignedToColumn({ omitTabs: ['mine', 'to-action'] })
     ])
   },
 
@@ -324,14 +326,14 @@ var certificates = {
     ])
   },
 
-  // Cancelled certificates are historical records that sit outside the status
-  // tabs and leave a re-submission in the pot, so they have no tab of their own.
+  // The list is the pending work, split by who holds it, plus what is done.
+  // Not submitted is not work anyone holds, so it has no tab.
   tabs: [
-    { id: 'mine', label: 'Assigned to me', dataKey: 'mineTab', sortColumn: 'status', sortDir: 'ascending', summaryText: 'assigned to you', captionText: 'Assigned to you', emptyText: 'You have no submissions assigned to you.' },
-    // Nothing has arrived to work on, so these rows are not assigned from here.
-    { id: 'not-submitted', label: 'Not submitted', dataKey: 'notSubmittedTab', countKey: 'notSubmittedCount', sortColumn: 'name', sortDir: 'ascending', summaryText: 'not submitted', captionText: 'Not submitted', buttonObject: 'not submitted submissions', emptyText: 'All submitted.', downloadable: true, readOnly: true },
-    { id: 'pending', label: 'Pending', dataKey: 'pendingTab', countKey: 'pendingCount', sortColumn: 'assigned-to', sortDir: 'ascending', summaryText: 'pending submission{n_s}', captionText: 'Pending submissions', emptyText: 'No pending submissions.', downloadable: true },
-    { id: 'accepted', label: 'Accepted', dataKey: 'acceptedTab', countKey: 'acceptedCount', sortColumn: 'date', sortDir: 'ascending', summaryText: 'accepted submission{n_s}', captionText: 'Accepted submissions', emptyText: 'No accepted submissions.', downloadable: true, readOnly: true }
+    { id: 'unassigned', label: 'Unassigned', dataKey: 'unassignedTab', sortColumn: 'date', sortDir: 'ascending', summaryText: 'unassigned submission{n_s}', captionText: 'Unassigned submissions', emptyText: 'No unassigned submissions.', noUnassign: true, downloadable: true },
+    { id: 'team', label: 'Assigned to team', dataKey: 'teamTab', sortColumn: 'assigned-to', sortDir: 'ascending', summaryText: 'submission{n_s} assigned to the team', captionText: 'Submissions assigned to the team', buttonObject: 'submissions assigned to the team', emptyText: 'No submissions assigned to the team.', downloadable: true },
+    { id: 'mine', label: 'Assigned to me', dataKey: 'mineTab', sortColumn: 'date', sortDir: 'ascending', summaryText: 'assigned to you', captionText: 'Assigned to you', emptyText: 'You have no submissions assigned to you.' },
+    // Accepted or cancelled, with the status tag saying which.
+    { id: 'completed', label: 'Completed', dataKey: 'completedTab', sortColumn: 'date', sortDir: 'descending', summaryText: 'completed submission{n_s}', captionText: 'Completed submissions', emptyText: 'No completed submissions.', readOnly: true, downloadable: true }
   ],
 
   ownWorkTabs: ownWorkTabs(),
