@@ -959,7 +959,12 @@ function buildListPageData (allCerts, currentUserId, journeyBase) {
     return c.reviewStatus === 'Accepted'
   }).map(function (cert) {
     var iso = toIsoDate(cert.submissionDate) || 'zzzz'
-    return Object.assign({}, cert, { acceptedSortKey: iso + '-' + cert.orgName })
+    // An accepted certificate stays with whoever accepted it, whatever the
+    // live allocation says.
+    return Object.assign({}, cert, {
+      acceptedSortKey: iso + '-' + cert.orgName,
+      allocatedToName: cert.reviewedBy || cert.allocatedToName
+    })
   }).sort(function (a, b) { return a.acceptedSortKey.localeCompare(b.acceptedSortKey) })
 
   // Cancelled certs belong here because a cancellation leaves the producer
@@ -1557,9 +1562,6 @@ function registerM3AllocationRoutes (router) {
     }, 0)
     // Column totals for the per-caseworker distribution table (a per-loop
     // {% set %} total does not survive a Nunjucks for-loop).
-    data.caseworkerNotSubmittedTotal = workloadRows.reduce(function (sum, cw) {
-      return sum + cw.notSubmitted
-    }, 0)
     data.caseworkerPendingTotal = workloadRows.reduce(function (sum, cw) {
       return sum + cw.pending
     }, 0)
