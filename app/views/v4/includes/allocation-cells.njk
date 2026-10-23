@@ -44,7 +44,7 @@
 {% endmacro %}
 
 {# Opens and closes the wrapper the select-all script looks inside. #}
-{% macro open(kind) %}{% if kind == 'status' or kind == 'mine' %}<div class="v3-multi-select">{% endif %}{% endmacro %}
+{% macro open(kind) %}{% if kind == 'status' or kind == 'mine' %}<div class="v4-multi-select">{% endif %}{% endmacro %}
 {% macro close(kind) %}{% if kind == 'status' or kind == 'mine' %}</div>{% endif %}{% endmacro %}
 
 {# Leading header cells. #}
@@ -52,7 +52,7 @@
   {% if kind == 'status' or kind == 'mine' %}
     <th class="govuk-table__header" scope="col" id="select-{{ tabId }}-select-all" style="width: 40px;">
       <div class="govuk-checkboxes__item govuk-checkboxes--small moj-multi-select__checkbox">
-        <input type="checkbox" class="govuk-checkboxes__input v3-table-select-all" id="select-all-{{ tabId }}">
+        <input type="checkbox" class="govuk-checkboxes__input v4-table-select-all" id="select-all-{{ tabId }}">
         <label class="govuk-label govuk-checkboxes__label" for="select-all-{{ tabId }}">
           <span class="govuk-visually-hidden">Select all</span>
         </label>
@@ -126,7 +126,7 @@
     <form method="post" action="{{ actionBase }}/{{ 'unassign' if row.allocatedTo else 'assign-to-basic-user' }}" novalidate>
       <input type="hidden" name="{{ subNavParam }}" value="{{ subNavValue }}">
       <input type="hidden" name="selected-orgs" value="{{ row.refNumber }}">
-      <button type="submit" class="v3-link-button">{{ 'Unassign' if row.allocatedTo else 'Assign' }}<span class="govuk-visually-hidden"> {{ label }}</span></button>
+      <button type="submit" class="v4-link-button">{{ 'Unassign' if row.allocatedTo else 'Assign' }}<span class="govuk-visually-hidden"> {{ label }}</span></button>
     </form>
   {% endif %}
 {% endmacro %}

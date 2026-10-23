@@ -101,7 +101,7 @@
       {% for invitation in invitations %}
         {# 16px, matching the name and email columns on the members table. The
            class is needed because this cell is a row header, and the 16px rule
-           on .v3-compact-table covers cells only. #}
+           on .v4-compact-table covers cells only. #}
         {% set invitationEmailHtml %}<span class="govuk-!-font-size-16" spellcheck="false">{{ invitation.email }}</span>{% endset %}
         {% set invitationStatusHtml %}
           {{ govukTag({
@@ -131,7 +131,7 @@
           {{ govukTable({
             caption: "Pending invitations",
             captionClasses: "govuk-table__caption--m",
-            classes: "v3-compact-table govuk-!-margin-bottom-9",
+            classes: "v4-compact-table govuk-!-margin-bottom-9",
             firstCellIsHeader: true,
             head: [
               {
@@ -158,7 +158,7 @@
            2026. They used to share the first cell, name over a smaller
            email. #}
         {# Both at 16px. The name needs the class because it sits in a row
-           header, which .v3-compact-table's 16px rule covers cells only, so it
+           header, which .v4-compact-table's 16px rule covers cells only, so it
            would otherwise render at the default 19px. #}
         {% set memberNameHtml %}<span class="govuk-!-font-size-16" spellcheck="false">{{ member.name }}</span>{% endset %}
         {% set memberEmailHtml %}<span class="govuk-!-font-size-16" spellcheck="false">{{ member.email }}</span>{% endset %}
@@ -180,7 +180,7 @@
           {{ govukTable({
             caption: "Your team",
             captionClasses: "govuk-table__caption--m",
-            classes: "v3-compact-table",
+            classes: "v4-compact-table",
             firstCellIsHeader: true,
             head: [
               {

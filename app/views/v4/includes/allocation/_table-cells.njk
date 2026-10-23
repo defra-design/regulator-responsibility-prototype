@@ -87,14 +87,14 @@
      plain wrapper to keep the MoJ module off these tables entirely. #}
   {% if multiSelect %}
     {% if showSelectAll %}
-  <div class="v3-multi-select">
+  <div class="v4-multi-select">
     {% else %}
   <div data-module="moj-multi-select" data-moj-multi-select-id-prefix="select-{{ tab.id }}-">
     {% endif %}
   {% endif %}
   {# Horizontal scroll on narrow viewports so the table never overflows the page. #}
   <div class="moj-scrollable-pane" role="region" tabindex="0">
-  <table class="govuk-table v3-compact-table"
+  <table class="govuk-table v4-compact-table"
     data-module="moj-sortable-table"
     data-paginate-rows="50">
     <caption class="govuk-table__caption govuk-visually-hidden">{{ captionText }}</caption>
@@ -107,7 +107,7 @@
                row is already the current user's. #}
             {% if showSelectAll and (selectable == 'all' or selectable == 'mine') %}
               <div class="govuk-checkboxes__item govuk-checkboxes--small moj-multi-select__checkbox">
-                <input type="checkbox" class="govuk-checkboxes__input v3-table-select-all" id="select-all-{{ tab.id }}">
+                <input type="checkbox" class="govuk-checkboxes__input v4-table-select-all" id="select-all-{{ tab.id }}">
                 <label class="govuk-label govuk-checkboxes__label" for="select-all-{{ tab.id }}">
                   <span class="govuk-visually-hidden">Select all</span>
                 </label>

@@ -86,7 +86,7 @@
           {{ govukNotificationBanner({
             html: cancelBannerHtml,
             titleText: docType + " cancelled",
-            classes: "v3-notification-banner--grey"
+            classes: "v4-notification-banner--grey"
           }) }}
         </div>
       </div>
@@ -221,7 +221,7 @@
    bottom on a light-grey strip so regulators always see them while
    scrolling. Activated when stickyFooter is set by the route. #}
 {% if stickyFooter and not isMonitoring and cert.reviewStatus != 'Cancelled' and(cert.reviewStatus == 'Pending' or cert.reviewStatus == 'Accepted') %}
-  <div class="v3-sticky-actions" role="region" aria-label="Actions">
+  <div class="v4-sticky-actions" role="region" aria-label="Actions">
     <div class="govuk-width-container">
       {% set secondaryClass = "govuk-button--inverse" %}
       {% include version + "/includes/detail-action-buttons.njk" %}

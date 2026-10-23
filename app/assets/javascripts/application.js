@@ -191,7 +191,7 @@ window.GOVUKPrototypeKit.documentReady(() => {
   // table. Operates on every row in the table (all pagination pages), so a
   // checked-but-hidden row still submits with the bulk action.
   // --------------------------------------------
-  document.querySelectorAll('.v3-table-select-all').forEach(function (selectAll) {
+  document.querySelectorAll('.v3-table-select-all, .v4-table-select-all').forEach(function (selectAll) {
     var table = selectAll.closest('table');
     if (!table) return;
     var tbody = table.querySelector('tbody');
@@ -668,7 +668,7 @@ window.GOVUKPrototypeKit.documentReady(() => {
   //   - Keeps the no-JS form submit path intact — this just layers
   //     live filtering on top
   // --------------------------------------------
-  document.querySelectorAll('[data-module="v3-search"]').forEach(function (wrapper) {
+  document.querySelectorAll('[data-module="v3-search"], [data-module="v4-search"]').forEach(function (wrapper) {
     var inputId = wrapper.getAttribute('data-input-id')
     var dataId = wrapper.getAttribute('data-source-id')
     var detailBase = wrapper.getAttribute('data-detail-base')
@@ -731,7 +731,7 @@ window.GOVUKPrototypeKit.documentReady(() => {
         '<strong>' + matches.length + '</strong> result' + (matches.length === 1 ? '' : 's') + ' for "<strong>' + escapeHtml(query) + '</strong>".' +
         '</p>' +
         '<div class="moj-scrollable-pane" role="region" tabindex="0">' +
-        '<table class="govuk-table v3-compact-table govuk-!-margin-top-3 govuk-!-margin-bottom-0">' +
+        '<table class="govuk-table v3-compact-table v4-compact-table govuk-!-margin-top-3 govuk-!-margin-bottom-0">' +
         '<caption class="govuk-table__caption govuk-visually-hidden">' + matches.length + ' result' + (matches.length === 1 ? '' : 's') + ' for "' + escapeHtml(query) + '"</caption>' +
         '<thead class="govuk-table__head"><tr class="govuk-table__row">' +
         '<th class="govuk-table__header" scope="col">Organisation name</th>' +
@@ -786,7 +786,7 @@ window.GOVUKPrototypeKit.documentReady(() => {
   // Opt-in via data-module="v3-note-truncate" on the note text element.
   // --------------------------------------------
   var NOTE_MAX_LINES = 4
-  document.querySelectorAll('[data-module="v3-note-truncate"]').forEach(function (note, i) {
+  document.querySelectorAll('[data-module="v3-note-truncate"], [data-module="v4-note-truncate"]').forEach(function (note, i) {
     var lineHeight = parseFloat(window.getComputedStyle(note).lineHeight)
     if (!lineHeight || isNaN(lineHeight)) lineHeight = 24
     var collapsedHeight = lineHeight * NOTE_MAX_LINES
@@ -806,7 +806,7 @@ window.GOVUKPrototypeKit.documentReady(() => {
 
     var toggle = document.createElement('button')
     toggle.type = 'button'
-    toggle.className = 'v3-note-toggle'
+    toggle.className = 'v3-note-toggle v4-note-toggle'
     toggle.setAttribute('aria-controls', note.id)
 
     function syncToggle () {

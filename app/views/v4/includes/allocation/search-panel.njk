@@ -2,7 +2,7 @@
    Search panel — shared across every v3 allocation list.
 
    A moj-search input that submits via GET, with a server-rendered results
-   table. Where the workflow ships a client-side dataset the v3-search module
+   table. Where the workflow ships a client-side dataset the v4-search module
    takes over as soon as the user types; without JS the GET fallback stands.
 
    The results table renders its cells through the same shared cell macros the
@@ -48,8 +48,8 @@
   }) }}
 {% endif %}
 
-<div class="v3-search-panel govuk-!-margin-bottom-4">
-  <search class="moj-search v3-search-flush">
+<div class="v4-search-panel govuk-!-margin-bottom-4">
+  <search class="moj-search v4-search-flush">
     {# Explicit action drops any hash from the current URL (tabs set
        location.hash on click) so submitting Search lands at the top instead of
        jumping to the tab panel anchor. #}
@@ -104,7 +104,7 @@
       </p>
       {% if searchResults | length > 0 %}
         <div class="moj-scrollable-pane" role="region" tabindex="0">
-          <table class="govuk-table{% if wf.searchTableCompact %} v3-compact-table{% endif %} govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+          <table class="govuk-table{% if wf.searchTableCompact %} v4-compact-table{% endif %} govuk-!-margin-top-3 govuk-!-margin-bottom-0">
             <caption class="govuk-table__caption govuk-visually-hidden">Search results</caption>
             <thead class="govuk-table__head">
               <tr class="govuk-table__row">
@@ -146,13 +146,13 @@
                         <form method="post" action="{{ searchActionBase }}/unassign" novalidate>
                           <input type="hidden" name="{{ wf.subNav.param }}" value="{{ subNavValue }}">
                           <input type="hidden" name="selected-orgs" value="{{ row[wf.idField] }}">
-                          <button type="submit" class="v3-link-button">Unassign<span class="govuk-visually-hidden"> {{ row[wf.rowLabelField or 'orgName'] }}</span></button>
+                          <button type="submit" class="v4-link-button">Unassign<span class="govuk-visually-hidden"> {{ row[wf.rowLabelField or 'orgName'] }}</span></button>
                         </form>
                       {% else %}
                         <form method="post" action="{{ searchActionBase }}/assign-to-basic-user" novalidate>
                           <input type="hidden" name="{{ wf.subNav.param }}" value="{{ subNavValue }}">
                           <input type="hidden" name="selected-orgs" value="{{ row[wf.idField] }}">
-                          <button type="submit" class="v3-link-button">Assign<span class="govuk-visually-hidden"> {{ row[wf.rowLabelField or 'orgName'] }}</span></button>
+                          <button type="submit" class="v4-link-button">Assign<span class="govuk-visually-hidden"> {{ row[wf.rowLabelField or 'orgName'] }}</span></button>
                         </form>
                       {% endif %}
                     </td>
