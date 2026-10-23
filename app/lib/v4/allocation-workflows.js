@@ -340,19 +340,9 @@ var certificates = {
   // A certificate's figure is not a single status: it is read from the
   // submission and the review together, so each column carries its own test.
   // These mirror the tab definitions, so the per-person figures reconcile with
-  // the Not submitted / Pending / Accepted tab counts above them — including
-  // counting the submission a cancellation leaves the producer owing, exactly
-  // as the Not submitted tab lists it.
+  // the Pending / Accepted tab counts above them. Not submitted is not work
+  // anyone holds, so it has no column.
   workloadColumns: [
-    {
-      key: 'notSubmitted',
-      label: 'Not submitted',
-      predicate: function (c) {
-        return c.submissionStatus === 'Not submitted' ||
-               c.submissionStatus === 'Late' ||
-               c.reviewStatus === 'Cancelled'
-      }
-    },
     {
       key: 'pending',
       label: 'Pending',
