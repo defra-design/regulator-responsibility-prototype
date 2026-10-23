@@ -417,7 +417,7 @@
     const href = a.getAttribute('href')
     if (href === null || href === '#' || /^javascript:/i.test(href)) flag('MIS-04', a, 'Link with no real destination (none, # or javascript:): a placeholder, or a button built from a link')
     else if (buttonLook(a) &amp;&amp; a.getAttribute('role') !== 'button') flag('MIS-03', a, 'Link styled as a button without role="button"')
-    if (href &amp;&amp; /\b(delete|remove|cancel|assign|unassign|approve|reject|accept|grant|refuse|sign-?out|logout)\b/i.test(href)) flag('MIS-02', a, 'Link may change data (check it only opens a page): ' + href)
+    if (href &amp;&amp; href[0] !== '#' &amp;&amp; /^(delete|remove|cancel|assign|unassign|approve|reject|accept|grant|refuse)\b/i.test(a.pathname.split('/').pop())) flag('MIS-02', a, 'Link may change data (check it only opens a page): ' + href)
     if (a.querySelector('.govuk-tag')) flag('MIS-07', a, 'Tag inside a link')
   })
   document.querySelectorAll('button, [role="button"], input[type="submit"]').forEach(b =&gt; {
